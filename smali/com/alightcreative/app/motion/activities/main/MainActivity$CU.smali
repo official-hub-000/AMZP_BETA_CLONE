@@ -679,7 +679,10 @@
 
     move-result-object v1
 
-    const/4 v2, 0x4
+    # [TABS FIX] Tutorial and Templates tabs removed from the bottom bar.
+    # Signed-in variant: [Home, Creators, Projects] - fresh variant: [Home, Projects].
+
+    const/4 v2, 0x3
 
     const/4 v4, 0x1
 
@@ -709,30 +712,21 @@
 
     aput-object v2, v1, v3
 
-    sget-object v2, Lygp/cY;->w:Lygp/cY;
-
-    aput-object v2, v1, v6
-
     goto :goto_1
 
     :cond_3
+
+    const/4 v2, 0x2
+
     new-array v1, v2, [Lygp/cY;
 
     sget-object v2, Lygp/cY;->H:Lygp/cY;
 
     aput-object v2, v1, v15
 
-    sget-object v2, Lygp/cY;->X:Lygp/cY;
-
-    aput-object v2, v1, v4
-
     sget-object v2, Lygp/cY;->db:Lygp/cY;
 
-    aput-object v2, v1, v3
-
-    sget-object v2, Lygp/cY;->w:Lygp/cY;
-
-    aput-object v2, v1, v6
+    aput-object v2, v1, v4
 
     :goto_1
     iget-object v2, v0, Lcom/alightcreative/app/motion/activities/main/MainActivity$CU;->j:Lcom/alightcreative/app/motion/activities/main/MainActivity;
