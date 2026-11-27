@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:orientation="vertical" android:background="@drawable/white_corner_bg_big_corner" android:layout_width="295.0dp" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="32.0dp">
+        <Space android:layout_width="match_parent" android:layout_height="16.0dp" />
+        <ImageView android:layout_gravity="center_horizontal" android:id="@id/ivLogo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="guideImg" />
+        <Space android:id="@id/spacer" android:visibility="gone" android:layout_width="match_parent" android:layout_height="16.0dp" />
+        <TextView android:textSize="16.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <Space android:layout_width="match_parent" android:layout_height="8.0dp" />
+        <TextView android:textSize="14.0dp" android:textColor="@color/color_first_level" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:lineSpacingExtra="1.1999817dp" />
+        <Space android:layout_width="match_parent" android:layout_height="24.0dp" />
+        <com.pinguo.blurrr.uiwidgetModule.BlurrrButton android:textStyle="bold" android:id="@id/confirmBt" android:layout_width="match_parent" android:layout_height="48.0dp" android:text="@string/confirm" app:text_size="14" app:type="Primary" />
+        <Space android:layout_width="match_parent" android:layout_height="32.0dp" />
+    </LinearLayout>
+    <androidx.appcompat.widget.AppCompatImageView android:layout_gravity="end|top" android:id="@id/ivClose" android:visibility="gone" android:layout_width="32.0dp" android:layout_height="32.0dp" android:layout_marginTop="16.0dp" android:src="@drawable/icon_circle_close" android:layout_marginEnd="16.0dp" />
+</FrameLayout>

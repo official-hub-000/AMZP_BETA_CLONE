@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="32.0dp" android:width="32.0dp" android:viewportWidth="32.0" android:viewportHeight="32.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <path android:fillColor="@drawable/$ic_huawei_pay__0" android:pathData="M6,0L26,0A6,6 0,0 1,32 6L32,26A6,6 0,0 1,26 32L6,32A6,6 0,0 1,0 26L0,6A6,6 0,0 1,6 0z" />
+    <path android:fillColor="#f2a33a" android:pathData="M5,8C5,6.343 6.343,5 8,5H24C25.657,5 27,6.343 27,8V20H5V8Z" />
+    <path android:fillColor="#f7ce46" android:pathData="M5,13C5,11.343 6.343,10 8,10H24C25.657,10 27,11.343 27,13V20H5V13Z" />
+    <path android:fillColor="#ffffff" android:pathData="M5,18C5,16.343 6.343,15 8,15H24C25.657,15 27,16.343 27,18V20H5V18Z" />
+    <path android:fillColor="@drawable/$ic_huawei_pay__1" android:pathData="M5,23C5,25.209 6.791,27 9,27H23C25.209,27 27,25.209 27,23V20H5V23Z" android:strokeAlpha="0.2" android:fillAlpha="0.2" />
+    <path android:fillColor="#ffffff" android:pathData="M24.455,23.5H25V26.442H24.455V23.5Z" />
+    <path android:fillColor="#ffffff" android:pathData="M21.463,23.5H23.864V23.912H22.008V24.728H23.257V25.14H22.008V26.03H23.943V26.442H21.463V23.5Z" />
+    <path android:fillColor="#ffffff" android:pathData="M16.717,23.5H17.332L17.957,25.738H17.976L18.633,23.5H19.197L19.854,25.738H19.873L20.497,23.5H21.113L20.153,26.442H19.574L18.927,24.229H18.908L18.255,26.442H17.673L16.717,23.5Z" />
+    <path android:fillColor="#ffffff" android:pathData="M14.804,23.5H15.424L16.697,26.442H16.114L15.811,25.705H14.417L14.114,26.442H13.531L14.804,23.5ZM14.58,25.309H15.648L15.126,24.019H15.107L14.58,25.309Z" />
+    <path android:fillColor="#ffffff" android:pathData="M10.434,23.5H10.979V25.334C10.979,25.589 11.044,25.775 11.179,25.898C11.31,26.018 11.524,26.08 11.818,26.08C12.107,26.08 12.322,26.018 12.457,25.898C12.587,25.775 12.657,25.589 12.657,25.334V23.5H13.203V25.326C13.203,25.709 13.082,26.001 12.839,26.203C12.597,26.401 12.256,26.5 11.818,26.5C11.375,26.5 11.035,26.401 10.802,26.207C10.555,26.001 10.434,25.709 10.434,25.326V23.5Z" />
+    <path android:fillColor="#ffffff" android:pathData="M7,23.5H7.545V24.728H9.233V23.5H9.778V26.442H9.233V25.14H7.545V26.442H7V23.5Z" />
+</vector>

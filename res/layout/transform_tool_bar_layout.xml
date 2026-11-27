@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="16.0dp" android:paddingEnd="16.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/dynamicBlurBt" android:background="@drawable/shape_bg" android:layout_width="wrap_content" android:layout_height="40.0dp" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/dynamicBlurIcon" android:layout_width="wrap_content" android:layout_height="wrap_content" app:srcCompat="@drawable/icon_edit_blur" />
+        <TextView android:textSize="12.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:id="@id/dynamicBlurText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/str_dynamic_blur" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/keyFrameLayout" android:background="@drawable/shape_bg" android:layout_width="wrap_content" android:layout_height="40.0dp" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/curveIcon" android:layout_width="wrap_content" android:layout_height="wrap_content" app:srcCompat="@drawable/icon_edit_curve" />
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/keyFrameIcon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="24.0dp" app:srcCompat="@drawable/icon_edit_keyframe" />
+    </LinearLayout>
+    <FrameLayout android:background="@drawable/shape_bg" android:padding="8.0dp" android:layout_width="40.0dp" android:layout_height="40.0dp" android:layout_marginEnd="8.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/keyFrameLayout" app:layout_constraintTop_toTopOf="parent">
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/resetIcon" android:layout_width="match_parent" android:layout_height="match_parent" app:srcCompat="@drawable/icon_edit_reset" />
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

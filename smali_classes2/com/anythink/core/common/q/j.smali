@@ -1,0 +1,119 @@
+.class public final Lcom/anythink/core/common/q/j;
+.super Ljava/lang/Object;
+
+
+# static fields
+.field protected static a:Lcom/anythink/core/common/q/j;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Lcom/anythink/core/common/q/j;
+
+    invoke-direct {v0}, Lcom/anythink/core/common/q/j;-><init>()V
+
+    sput-object v0, Lcom/anythink/core/common/q/j;->a:Lcom/anythink/core/common/q/j;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public static a(Lcom/anythink/core/common/f/ay;)Lcom/anythink/core/api/ATBaseAdAdapter;
+    .locals 0
+
+    :try_start_0
+    invoke-virtual {p0}, Lcom/anythink/core/common/f/ay;->i()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Lcom/anythink/core/common/q/j;->a(Ljava/lang/String;)Lcom/anythink/core/api/ATBaseAdAdapter;
+
+    move-result-object p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-object p0
+
+    :catchall_0
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method private static a(Ljava/lang/Class;)Lcom/anythink/core/api/ATBaseAdAdapter;
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/Class<",
+            "+",
+            "Lcom/anythink/core/common/b/d;",
+            ">;)",
+            "Lcom/anythink/core/api/ATBaseAdAdapter;"
+        }
+    .end annotation
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Ljava/lang/Class;->getDeclaredConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+
+    move-result-object p0
+
+    const/4 v1, 0x1
+
+    invoke-virtual {p0, v1}, Ljava/lang/reflect/AccessibleObject;->setAccessible(Z)V
+
+    invoke-virtual {p0, v0}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/anythink/core/api/ATBaseAdAdapter;
+
+    return-object p0
+.end method
+
+.method public static a(Ljava/lang/String;)Lcom/anythink/core/api/ATBaseAdAdapter;
+    .locals 2
+
+    const/4 v0, 0x0
+
+    if-eqz p0, :cond_0
+
+    invoke-static {p0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object p0
+
+    const-class v1, Lcom/anythink/core/api/ATBaseAdAdapter;
+
+    invoke-virtual {p0, v1}, Ljava/lang/Class;->asSubclass(Ljava/lang/Class;)Ljava/lang/Class;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v0}, Ljava/lang/Class;->getDeclaredConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+
+    move-result-object p0
+
+    const/4 v1, 0x1
+
+    invoke-virtual {p0, v1}, Ljava/lang/reflect/AccessibleObject;->setAccessible(Z)V
+
+    invoke-virtual {p0, v0}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/anythink/core/api/ATBaseAdAdapter;
+
+    return-object p0
+
+    :cond_0
+    return-object v0
+.end method

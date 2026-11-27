@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/bg_bottom_radius_24_white" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="24.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <Space android:layout_width="match_parent" android:layout_height="48.0dp" />
+    <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/color_first_level" android:layout_gravity="start" android:id="@id/tvTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/str_camera_permission_declare" />
+    <Space android:layout_width="match_parent" android:layout_height="20.0dp" />
+    <TextView android:textSize="14.0sp" android:textColor="@color/color_first_level" android:layout_gravity="start" android:id="@id/tvDescription" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/str_camera_permission_desc" />
+    <Space android:layout_width="match_parent" android:layout_height="24.0dp" />
+</LinearLayout>

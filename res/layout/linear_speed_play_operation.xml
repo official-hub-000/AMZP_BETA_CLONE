@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/playOperationView" android:layout_width="match_parent" android:layout_height="40.0dp" app:layout_constraintTop_toTopOf="parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/flPlay" android:layout_width="40.0dp" android:layout_height="40.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <ImageView android:layout_gravity="center" android:id="@id/ivPlay" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/icon_play_pause" android:scaleType="fitCenter" />
+    </FrameLayout>
+    <FrameLayout android:id="@id/flFrameLabel" android:layout_width="24.0dp" android:layout_height="24.0dp" android:alpha="0.38" android:layout_marginEnd="16.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <ImageView android:layout_gravity="center" android:id="@id/ivFrameLabelAction" android:layout_width="14.0dp" android:layout_height="18.0dp" android:src="@drawable/icon_edit_add_label" />
+        <View android:layout_gravity="end|bottom" android:id="@id/vDot" android:layout_width="10.0dp" android:layout_height="10.0dp" />
+    </FrameLayout>
+    <FrameLayout android:id="@id/flGrid" android:layout_width="30.0dp" android:layout_height="30.0dp" android:alpha="0.38" android:layout_marginEnd="6.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/flFrameLabel" app:layout_constraintTop_toTopOf="parent">
+        <ImageView android:layout_gravity="center" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/icon_editor_grid_normal" />
+    </FrameLayout>
+    <FrameLayout android:id="@id/flComposition" android:layout_width="30.0dp" android:layout_height="30.0dp" android:alpha="0.38" android:layout_marginEnd="6.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/flGrid" app:layout_constraintTop_toTopOf="parent">
+        <ImageView android:layout_gravity="center" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/icon_editor_create_composition" />
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

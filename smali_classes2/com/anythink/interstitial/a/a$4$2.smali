@@ -1,0 +1,239 @@
+.class final Lcom/anythink/interstitial/a/a$4$2;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/anythink/interstitial/a/a$4;->run()V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field final synthetic a:Lcom/anythink/interstitial/unitgroup/api/CustomInterstitialAdapter;
+
+.field final synthetic b:Ljava/lang/String;
+
+.field final synthetic c:Lcom/anythink/core/common/f/h;
+
+.field final synthetic d:Lcom/anythink/interstitial/a/a$4;
+
+
+# direct methods
+.method public constructor <init>(Lcom/anythink/interstitial/a/a$4;Lcom/anythink/interstitial/unitgroup/api/CustomInterstitialAdapter;Ljava/lang/String;Lcom/anythink/core/common/f/h;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/anythink/interstitial/a/a$4$2;->d:Lcom/anythink/interstitial/a/a$4;
+
+    iput-object p2, p0, Lcom/anythink/interstitial/a/a$4$2;->a:Lcom/anythink/interstitial/unitgroup/api/CustomInterstitialAdapter;
+
+    iput-object p3, p0, Lcom/anythink/interstitial/a/a$4$2;->b:Ljava/lang/String;
+
+    iput-object p4, p0, Lcom/anythink/interstitial/a/a$4$2;->c:Lcom/anythink/core/common/f/h;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 11
+
+    iget-object v0, p0, Lcom/anythink/interstitial/a/a$4$2;->a:Lcom/anythink/interstitial/unitgroup/api/CustomInterstitialAdapter;
+
+    iget-object v1, p0, Lcom/anythink/interstitial/a/a$4$2;->b:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Lcom/anythink/core/api/ATBaseAdInternalAdapter;->setScenario(Ljava/lang/String;)V
+
+    invoke-static {}, Lcom/anythink/core/common/b/p;->a()Lcom/anythink/core/common/b/p;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/anythink/core/common/b/p;->b()Lcom/anythink/core/api/IExHandler;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_0
+
+    iget-object v2, p0, Lcom/anythink/interstitial/a/a$4$2;->a:Lcom/anythink/interstitial/unitgroup/api/CustomInterstitialAdapter;
+
+    iget-object v3, p0, Lcom/anythink/interstitial/a/a$4$2;->d:Lcom/anythink/interstitial/a/a$4;
+
+    iget-object v3, v3, Lcom/anythink/interstitial/a/a$4;->f:Lcom/anythink/core/api/ATEventInterface;
+
+    invoke-interface {v0, v2, v1, v3}, Lcom/anythink/core/api/IExHandler;->createDataFetchListener(Lcom/anythink/core/api/ATBaseAdAdapter;Lcom/anythink/core/api/BaseAd;Lcom/anythink/core/api/ATEventInterface;)Lcom/anythink/core/api/ATEventInterface;
+
+    move-result-object v0
+
+    invoke-virtual {v2, v0}, Lcom/anythink/core/api/ATBaseAdInternalAdapter;->setAdDownloadListener(Lcom/anythink/core/api/ATEventInterface;)V
+
+    :cond_0
+    new-instance v6, Lcom/anythink/interstitial/a/e;
+
+    iget-object v0, p0, Lcom/anythink/interstitial/a/a$4$2;->a:Lcom/anythink/interstitial/unitgroup/api/CustomInterstitialAdapter;
+
+    iget-object v2, p0, Lcom/anythink/interstitial/a/a$4$2;->d:Lcom/anythink/interstitial/a/a$4;
+
+    iget-object v2, v2, Lcom/anythink/interstitial/a/a$4;->g:Lcom/anythink/interstitial/api/ATInterstitialListener;
+
+    invoke-direct {v6, v0, v2}, Lcom/anythink/interstitial/a/e;-><init>(Lcom/anythink/interstitial/unitgroup/api/CustomInterstitialAdapter;Lcom/anythink/interstitial/api/ATInterstitialListener;)V
+
+    iget-object v0, p0, Lcom/anythink/interstitial/a/a$4$2;->a:Lcom/anythink/interstitial/unitgroup/api/CustomInterstitialAdapter;
+
+    invoke-virtual {v0}, Lcom/anythink/core/api/ATBaseAdInternalAdapter;->isMixNative()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    iget-object v0, p0, Lcom/anythink/interstitial/a/a$4$2;->d:Lcom/anythink/interstitial/a/a$4;
+
+    iget-object v3, v0, Lcom/anythink/interstitial/a/a$4;->j:Lcom/anythink/interstitial/a/a;
+
+    iget-object v4, p0, Lcom/anythink/interstitial/a/a$4$2;->a:Lcom/anythink/interstitial/unitgroup/api/CustomInterstitialAdapter;
+
+    iget-object v5, v0, Lcom/anythink/interstitial/a/a$4;->b:Landroid/app/Activity;
+
+    iget-object v7, v0, Lcom/anythink/interstitial/a/a$4;->a:Lcom/anythink/core/common/f/b;
+
+    iget-object v8, p0, Lcom/anythink/interstitial/a/a$4$2;->c:Lcom/anythink/core/common/f/h;
+
+    iget-object v9, p0, Lcom/anythink/interstitial/a/a$4$2;->b:Ljava/lang/String;
+
+    iget-object v10, v0, Lcom/anythink/interstitial/a/a$4;->h:Lcom/anythink/core/api/ATNativeAdCustomRender;
+
+    invoke-static/range {v3 .. v10}, Lcom/anythink/interstitial/a/a;->a(Lcom/anythink/interstitial/a/a;Lcom/anythink/interstitial/unitgroup/api/CustomInterstitialAdapter;Landroid/app/Activity;Lcom/anythink/interstitial/a/e;Lcom/anythink/core/common/f/b;Lcom/anythink/core/common/f/h;Ljava/lang/String;Lcom/anythink/core/api/ATNativeAdCustomRender;)V
+
+    goto :goto_0
+
+    :cond_1
+    iget-object v0, p0, Lcom/anythink/interstitial/a/a$4$2;->a:Lcom/anythink/interstitial/unitgroup/api/CustomInterstitialAdapter;
+
+    iget-object v2, p0, Lcom/anythink/interstitial/a/a$4$2;->d:Lcom/anythink/interstitial/a/a$4;
+
+    iget-object v2, v2, Lcom/anythink/interstitial/a/a$4;->b:Landroid/app/Activity;
+
+    new-instance v3, Lcom/anythink/interstitial/a/b;
+
+    invoke-direct {v3, v6}, Lcom/anythink/interstitial/a/b;-><init>(Lcom/anythink/interstitial/a/e;)V
+
+    invoke-virtual {v0, v2, v1, v3}, Lcom/anythink/core/api/ATBaseAdInternalAdapter;->internalShow(Landroid/app/Activity;Landroid/view/ViewGroup;Lcom/anythink/core/api/ATCommonImpressionListener;)V
+
+    :goto_0
+    iget-object v0, p0, Lcom/anythink/interstitial/a/a$4$2;->a:Lcom/anythink/interstitial/unitgroup/api/CustomInterstitialAdapter;
+
+    invoke-virtual {v0}, Lcom/anythink/core/common/b/d;->getTrackingInfo()Lcom/anythink/core/common/f/h;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/anythink/core/common/f/ax;->an()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v0}, Lcom/anythink/core/common/f/ax;->am()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v0}, Lcom/anythink/core/common/f/h;->F()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v0}, Lcom/anythink/core/common/f/h;->P()I
+
+    move-result v5
+
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v0
+
+    iget-object v6, p0, Lcom/anythink/interstitial/a/a$4$2;->d:Lcom/anythink/interstitial/a/a$4;
+
+    iget-wide v6, v6, Lcom/anythink/interstitial/a/a$4;->i:J
+
+    sub-long v7, v0, v6
+
+    const-string v1, "4"
+
+    const/4 v6, 0x4
+
+    invoke-static/range {v1 .. v8}, Lcom/anythink/core/common/p/e;->a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIJ)V
+
+    iget-object v0, p0, Lcom/anythink/interstitial/a/a$4$2;->d:Lcom/anythink/interstitial/a/a$4;
+
+    iget v1, v0, Lcom/anythink/interstitial/a/a$4;->e:I
+
+    if-lez v1, :cond_3
+
+    iget-object v0, v0, Lcom/anythink/interstitial/a/a$4;->j:Lcom/anythink/interstitial/a/a;
+
+    invoke-static {v0}, Lcom/anythink/interstitial/a/a;->c(Lcom/anythink/interstitial/a/a;)Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3
+
+    iget-object v0, p0, Lcom/anythink/interstitial/a/a$4$2;->d:Lcom/anythink/interstitial/a/a$4;
+
+    iget-object v0, v0, Lcom/anythink/interstitial/a/a$4;->j:Lcom/anythink/interstitial/a/a;
+
+    invoke-static {v0}, Lcom/anythink/interstitial/a/a;->d(Lcom/anythink/interstitial/a/a;)Landroid/view/View;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_2
+
+    iget-object v0, p0, Lcom/anythink/interstitial/a/a$4$2;->d:Lcom/anythink/interstitial/a/a$4;
+
+    iget-object v0, v0, Lcom/anythink/interstitial/a/a$4;->j:Lcom/anythink/interstitial/a/a;
+
+    invoke-static {v0}, Lcom/anythink/interstitial/a/a;->d(Lcom/anythink/interstitial/a/a;)Landroid/view/View;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/ViewGroup;
+
+    iget-object v1, p0, Lcom/anythink/interstitial/a/a$4$2;->d:Lcom/anythink/interstitial/a/a$4;
+
+    iget-object v1, v1, Lcom/anythink/interstitial/a/a$4;->j:Lcom/anythink/interstitial/a/a;
+
+    invoke-static {v1}, Lcom/anythink/interstitial/a/a;->d(Lcom/anythink/interstitial/a/a;)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+
+    :cond_2
+    iget-object p0, p0, Lcom/anythink/interstitial/a/a$4$2;->d:Lcom/anythink/interstitial/a/a$4;
+
+    iget-object p0, p0, Lcom/anythink/interstitial/a/a$4;->j:Lcom/anythink/interstitial/a/a;
+
+    invoke-static {p0}, Lcom/anythink/interstitial/a/a;->c(Lcom/anythink/interstitial/a/a;)Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    move-result-object p0
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
+
+    :cond_3
+    return-void
+.end method

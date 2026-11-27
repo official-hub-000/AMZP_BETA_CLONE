@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="anythink_random_answers">
+        <item>Flower Shop</item>
+        <item>Star</item>
+        <item>Zoo</item>
+        <item>Giraffe</item>
+        <item>Koala</item>
+        <item>Sandwich Cookies</item>
+        <item>Potato Chips</item>
+        <item>Penguin</item>
+        <item>parking lot</item>
+        <item>Snack Bundle</item>
+    </string-array>
+    <string-array name="coming_rights">
+        <item>@string/str_v_changer</item>
+        <item>@string/str_vip_privilege10</item>
+        <item>@string/str_juice_discount</item>
+        <item>@string/str_3d_model</item>
+        <item>@string/str_limited_fonts</item>
+    </string-array>
+    <array name="effect_param_label_text_sizes">
+        <item>6.0sp</item>
+        <item>7.0sp</item>
+        <item>8.0sp</item>
+        <item>9.0sp</item>
+        <item>10.0sp</item>
+        <item>11.0sp</item>
+        <item>12.0sp</item>
+    </array>
+    <string-array name="exo_controls_playback_speeds">
+        <item>0.25x</item>
+        <item>0.5x</item>
+        <item>0.75x</item>
+        <item>Normal</item>
+        <item>1.25x</item>
+        <item>1.5x</item>
+        <item>2x</item>
+    </string-array>
+    <string-array name="new_rights">
+        <item>@string/str_preset_right</item>
+        <item>@string/str_project_right</item>
+    </string-array>
+    <string-array name="svip_member_rights">
+        <item>@string/str_preset_right</item>
+        <item>@string/str_project_right</item>
+        <item>@string/title_super_resolution</item>
+        <item>@string/str_blur_bread</item>
+        <item>@string/str_v_changer</item>
+        <item>@string/str_ai_interpolate</item>
+        <item>@string/str_vip_privilege1</item>
+        <item>@string/str_vip_privilege2</item>
+        <item>@string/str_vip_privilege4</item>
+        <item>@string/str_vip_privilege8</item>
+        <item>@string/str_pro_bounce_curve</item>
+        <item>@string/str_vip_privilege6</item>
+        <item>@string/str_vip_privilege10</item>
+        <item>@string/str_juice_discount</item>
+        <item>@string/str_3d_model</item>
+        <item>@string/str_limited_fonts</item>
+    </string-array>
+    <string-array name="svip_only_rights">
+        <item>@string/str_preset_right</item>
+        <item>@string/str_project_right</item>
+        <item>@string/title_super_resolution</item>
+        <item>@string/str_blur_bread</item>
+        <item>@string/str_v_changer</item>
+        <item>@string/str_ai_interpolation</item>
+    </string-array>
+    <string-array name="vip_member_rights">
+        <item>@string/title_super_resolution</item>
+        <item>@string/str_blur_bread</item>
+        <item>@string/str_v_changer</item>
+        <item>@string/str_vip_privilege1</item>
+        <item>@string/str_vip_privilege2</item>
+        <item>@string/str_vip_privilege4</item>
+        <item>@string/str_vip_privilege8</item>
+        <item>@string/str_pro_bounce_curve</item>
+        <item>@string/str_vip_privilege6</item>
+        <item>@string/str_vip_privilege10</item>
+        <item>@string/str_juice_discount</item>
+        <item>@string/str_3d_model</item>
+        <item>@string/str_limited_fonts</item>
+    </string-array>
+</resources>

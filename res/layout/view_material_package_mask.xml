@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:id="@id/flMask" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/flContent" android:background="@color/trans_80" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.airbnb.lottie.LottieAnimationView android:layout_gravity="center" android:id="@id/lvLoading" android:visibility="gone" android:layout_width="40.0dp" android:layout_height="40.0dp" app:lottie_autoPlay="true" app:lottie_fileName="lottie_general_loading.json" app:lottie_loop="true" />
+    <androidx.appcompat.widget.AppCompatImageView android:layout_gravity="center" android:id="@id/ivRetry" android:visibility="gone" android:layout_width="24.0dp" android:layout_height="24.0dp" android:tint="@color/white" app:srcCompat="@drawable/icon_edit_reset" />
+    <androidx.appcompat.widget.AppCompatImageView android:layout_gravity="center" android:id="@id/ivSelector" android:visibility="gone" android:layout_width="24.0dp" android:layout_height="24.0dp" android:tint="@color/white" app:srcCompat="@drawable/icon_edit_effect_adjust" />
+</merge>

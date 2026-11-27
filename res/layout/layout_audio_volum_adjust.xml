@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:id="@id/contentView" android:background="@drawable/volume_dialog_bg" android:layout_width="match_parent" android:layout_height="144.0dp" android:elevation="10.0dp">
+        <androidx.appcompat.widget.AppCompatImageView android:layout_gravity="center_horizontal" android:id="@id/confirmButton" android:paddingTop="9.5dp" android:paddingBottom="9.5dp" android:layout_width="36.0dp" android:layout_height="24.0dp" app:srcCompat="@drawable/audio_adjust_layout_hide_icon" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="40.0dp" android:layout_marginTop="40.0dp" android:paddingHorizontal="16.0dp">
+            <TextView android:textSize="12.0dp" android:textColor="@color/black" android:gravity="start|center" android:layout_width="64.0dp" android:layout_height="match_parent" android:text="@string/volume" />
+            <SeekBar android:id="@id/seekbar" android:background="@null" android:layout_width="0.0dp" android:layout_height="wrap_content" android:max="300" android:thumb="@drawable/common_seekbar_thumb" android:layout_weight="1.0" android:min="0" />
+            <com.pinguo.blurrr.uiwidgetModule.BlurrrButton android:id="@id/volumeButton" android:layout_width="64.0dp" android:layout_height="match_parent" app:size_mode="Small" app:type="Secondary" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

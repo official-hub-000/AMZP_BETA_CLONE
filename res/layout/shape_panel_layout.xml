@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingTop="8.0dp" android:paddingBottom="10.0dp" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="16.0dp" android:paddingEnd="16.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <androidx.appcompat.widget.AppCompatImageView android:layout_gravity="start" android:id="@id/colorPen" android:background="@drawable/bg_round_rect_12" android:layout_width="40.0dp" android:layout_height="40.0dp" android:scaleType="centerInside" app:srcCompat="@drawable/ic_color_extractor" />
+        <androidx.appcompat.widget.AppCompatImageView android:layout_gravity="end" android:id="@id/colorChooser" android:background="@drawable/bg_round_rect_12" android:layout_width="40.0dp" android:layout_height="40.0dp" android:scaleType="centerInside" app:srcCompat="@drawable/ic_btn_color_wheel" />
+    </FrameLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerView" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="8.0dp" />
+</LinearLayout>

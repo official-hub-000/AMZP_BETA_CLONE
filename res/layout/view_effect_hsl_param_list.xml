@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="16.0dp" android:paddingEnd="16.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ai.blurrr.video.editor.effect.view.hsl.widget.HSLColorListView android:id="@id/listColors" android:layout_width="match_parent" android:layout_height="32.0dp" />
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="12.0dp" android:textColor="@color/color_first_level" android:layout_width="64.0dp" android:layout_height="wrap_content" android:text="@string/hue" />
+            <ai.blurrr.video.editor.effect.view.hsl.widget.GradientSlider android:id="@id/hueSlider" android:layout_width="0.0dp" android:layout_height="40.0dp" android:progress="40" android:thumb="@drawable/icon_thumb_common" android:layout_weight="1.0" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" android:splitTrack="false" />
+            <com.pinguo.blurrr.uiwidgetModule.BlurrrButton android:textStyle="bold" android:id="@id/hueValueBtn" android:layout_width="64.0dp" android:layout_height="40.0dp" android:text="30" app:size_mode="Medium" app:type="Secondary" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:padding="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="12.0dp" android:textColor="@color/color_first_level" android:layout_width="64.0dp" android:layout_height="wrap_content" android:text="@string/saturation" />
+            <ai.blurrr.video.editor.effect.view.hsl.widget.GradientSlider android:id="@id/saturationSlider" android:layout_width="0.0dp" android:layout_height="40.0dp" android:progress="40" android:thumb="@drawable/icon_thumb_common" android:layout_weight="1.0" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" android:splitTrack="false" />
+            <com.pinguo.blurrr.uiwidgetModule.BlurrrButton android:textStyle="bold" android:id="@id/saturationValueBtn" android:layout_width="64.0dp" android:layout_height="40.0dp" android:text="60" app:size_mode="Medium" app:type="Secondary" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:padding="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="12.0dp" android:textColor="@color/color_first_level" android:layout_width="64.0dp" android:layout_height="wrap_content" android:text="@string/brightness" />
+            <ai.blurrr.video.editor.effect.view.hsl.widget.GradientSlider android:id="@id/brightnessSlider" android:layout_width="0.0dp" android:layout_height="40.0dp" android:progress="40" android:thumb="@drawable/icon_thumb_common" android:layout_weight="1.0" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" android:splitTrack="false" />
+            <com.pinguo.blurrr.uiwidgetModule.BlurrrButton android:textStyle="bold" android:id="@id/brightnessValueBtn" android:layout_width="64.0dp" android:layout_height="40.0dp" android:text="10" app:size_mode="Medium" app:type="Secondary" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

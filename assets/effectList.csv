@@ -1,0 +1,182 @@
+Category	Name
+1	HDR
+1	Exposure
+1	Bright/Con
+1	Saturation
+1	Shadow/Hi
+1	Temp/Tint
+1	HueShift
+1	Selective Color
+1	HSL
+1	Tritone
+1	Tint
+1	CR RGB
+1	CR HSV
+1	LeaveColor
+1	Replace Color
+1	ChangeColor
+1	RGB Split 1
+1	RGB Split 2
+1	Invert
+1	Threshold
+1	Colorama
+1	Posterize
+2	Saber
+2	Saber Heat
+2	Saber Flame
+2	Saber Torch
+2	Saber Comet
+2	Saber Nebula
+2	Saber Ocean
+2	Saber Arc Reactor
+2	Saber Cold
+2	Saber Energy
+2	Lightsaber
+2	Saber Hot
+2	Saber Lava
+2	Saber Electric
+2	Saber Solar
+2	Saber Blaze
+2	Saber Energize
+2	Saber Fuel
+2	Saber Burning
+3	Glow
+3	Deep Glow
+3	Halftone Glow
+3	LightGlow
+3	Edge Rays
+3	Dark Glow
+3	Soft Glow
+3	Rays
+3	Radiation
+3	Light Rays
+3	Light Sweep
+3	Star Glow
+3	Diffuse Light
+3	Flash
+3	Flicker
+3	Vignette
+3	Explosion
+3	Light Source
+3	Iris Light
+4	MotionTile
+4	Transform
+4	Oscillate
+4	Swing
+4	Offset
+4	AutoShake
+4	Movement
+4	Jitter
+4	Pulse
+4	
+7	Gaussian
+7	Directional Blur
+7	Lens Blur
+7	Channel
+7	Zoom Blur
+7	Edge Softness
+7	Spin Blur
+7	Sharpen
+7	USM
+7	High Pass
+7	Linear Streaks
+7	Zoom Streaks
+7	Rotate Streaks
+7	Pixelate
+7	Mosaic
+7	Ground Glass
+7	Frosted Glass
+8	Turbulent Displace
+8	WaveWarp
+8	Trippy Distortion
+8	Water Reflection
+8	Ripple
+8	Liquid Flow
+8	Metal Dissolve
+8	Fragmented Flow
+8	Twirl
+8	Smear
+8	Scale Wipe
+8	Curl
+8	Bend
+8	Page Turn
+8	Drag Glitch
+8	RGB glitch
+8	Offset Glitch
+8	Scanline Glitch
+8	Pixel Sort
+8	Polar Coordinate
+8	Kaleidoscope
+8	Squeeze
+8	Bulge
+8	OC
+8	Fish Eye
+8	Lens
+8	Magnifier
+8	Fragment
+8	Corner Pin
+8	Flip
+8	Mirror
+9	ColorKey
+9	Linear Color Key
+9	Luma Key
+9	Feather
+9	Simple Choker
+9	Fade In/Out
+9	Block Dissolve
+9	VenetianBlinds
+9	Wipe
+9	Glitch Swipe
+9	Radial Wipe
+9	Grid Wipe
+9	FindEdges
+9	PopOut
+9	Ghost
+9	Edge Streamer
+9	Flash Stroke
+9	Edge Flicker
+9	Edge Glow
+9	Glitter Stroke
+9	Neon Stroke
+9	Stroke
+9	Roughen Edges
+9	Crop
+9	Ratio Crop
+9	UnMult
+9	Emboss
+9	C-Emboss
+10	Raindrop
+10	Shadow
+10	Stripe Shadow
+10	Long Shadow
+10	Fill
+10	ColorRamp
+10	4Color Gradient
+10	Grid
+10	Halftone Grid
+10	Halftone Dots
+10	Halftone Lines
+10	Scattered Repeat
+11	Noise
+11	Fractal Noise
+11	Turbulence
+11	Clouds
+12	VCR
+12	VHS
+12	TV
+12	Night Vision
+12	8bit
+12	Lego
+12	Beads
+12	Cross Stitch
+13	Cube
+13	Cylinder
+13	Ring
+13	Sphere
+14	Scrolling Text
+14	Flip Text
+14	3D Light Sweep
+14	Bounce Text
+14	Text Turbulence
+14	Linear Glitch
+14	Shred

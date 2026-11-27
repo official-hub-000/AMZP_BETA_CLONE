@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/translucent_mask" android:background="@drawable/white_solid_24_radius_bg" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/container" android:paddingTop="16.0dp" android:paddingBottom="25.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="24.0dp" android:paddingEnd="24.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <ImageView android:id="@id/closeButton" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_close_24" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+            <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/color_first_level" android:gravity="center" android:id="@id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/create_project_update_project_title" />
+            <FrameLayout android:background="@drawable/gray_corner_bg" android:layout_width="match_parent" android:layout_height="48.0dp" android:layout_marginTop="16.0dp">
+                <EditText android:textSize="14.0sp" android:textColor="@color/color_first_level" android:id="@id/inputText" android:background="@null" android:layout_width="match_parent" android:layout_height="48.0dp" android:maxLines="1" android:singleLine="true" android:maxLength="50" android:fontFamily="@font/montserrat_semi_bold" android:paddingStart="10.0dp" android:layout_marginEnd="80.0dp" />
+                <TextView android:textSize="12.0dp" android:textColor="@color/color_second_level" android:layout_gravity="end|center" android:id="@id/tvInputHint" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="40.0dp" />
+                <androidx.appcompat.widget.AppCompatImageView android:layout_gravity="end|center" android:id="@id/clearBt" android:visibility="invisible" android:layout_width="20.0dp" android:layout_height="20.0dp" android:src="@drawable/edit_text_clear_icon" android:layout_marginStart="10.0dp" android:layout_marginEnd="10.0dp" />
+            </FrameLayout>
+            <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/color_third_level" android:gravity="center" android:id="@id/confirmButton" android:layout_width="match_parent" android:layout_height="48.0dp" android:layout_marginTop="25.0dp" android:text="@string/create_project_submit" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

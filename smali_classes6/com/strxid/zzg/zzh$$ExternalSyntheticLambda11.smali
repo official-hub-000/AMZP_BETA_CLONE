@@ -1,0 +1,59 @@
+.class public final synthetic Lcom/strxid/zzg/zzh$$ExternalSyntheticLambda11;
+.super Ljava/lang/Object;
+.source "Dex2C"
+
+# interfaces
+.implements Landroid/view/View$OnClickListener;
+
+
+# annotations
+.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
+    holder = "Lcom/strxid/zzg/zzh;"
+    method = "lambda$zxc$6"
+    proto = "(Landroid/widget/LinearLayout;Landroid/view/View;Landroid/view/View;)V"
+.end annotation
+
+.annotation build Lcom/android/tools/r8/annotations/SynthesizedClassV2;
+    apiLevel = -0x2
+    kind = 0x1c
+    versionHash = "3b119036505a817327d30bbe4a430e8676906c2ab0a3363856806bcd3b289007"
+.end annotation
+
+
+# instance fields
+.field public final f$0:Landroid/widget/LinearLayout;
+
+.field public final f$1:Landroid/view/View;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 2
+
+    const/16 v0, 0x5d
+
+    const-class v1, Lcom/strxid/zzg/zzh$$ExternalSyntheticLambda11;
+
+    invoke-static {v0, v1}, Lstrxidexprotect0/canifuckyourmom;->registerNativesForClass(ILjava/lang/Class;)V
+
+    invoke-static {v1}, Lstrxidexprotect0/hidden/Hidden0;->special_clinit_93_20(Ljava/lang/Class;)V
+
+    return-void
+.end method
+
+.method public synthetic constructor <init>(Landroid/widget/LinearLayout;Landroid/view/View;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/strxid/zzg/zzh$$ExternalSyntheticLambda11;->f$0:Landroid/widget/LinearLayout;
+
+    iput-object p2, p0, Lcom/strxid/zzg/zzh$$ExternalSyntheticLambda11;->f$1:Landroid/view/View;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final native onClick(Landroid/view/View;)V
+.end method

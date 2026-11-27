@@ -1,0 +1,84 @@
+{
+    "packageKey": "LutPakeageKeyValue",
+    "frameRatio": 0,
+    "time": 0.0,
+    "v": "20211021",
+    "outputSize": {
+        "width": 0,
+        "height": 0
+    },
+    "platform": {
+        "v": "20211020102543",
+        "iphone": {
+            "v": "20211021",
+            "shaderAssetsUrl": ""
+        }
+    },
+    "materials": [
+        {
+            "url": "LutResouceName"
+        }
+    ],
+    "i18ns": [
+        "透明度"
+    ],
+    "shaderParams": [
+        {
+            "pkgEffectGuid": "4070fa17-4bb0-40f0-b2e6-90c65f4c79c5",
+            "pkgParamKey": "_InputTex",
+            "pkgParamType": 5,
+            "pkgParamValue": "",
+            "ui": {
+                "uiEnable": false,
+                "uiType": 0,
+                "uiName": "",
+                "uiMax": "0",
+                "uiMin": "0",
+                "uiStep": "",
+                "uiDefault": "0",
+                "shaderMax": "0",
+                "shaderMin": "0",
+                "uiIndex": 999,
+                "uiItems": []
+            }
+        },
+        {
+            "pkgEffectGuid": "4070fa17-4bb0-40f0-b2e6-90c65f4c79c5",
+            "pkgParamKey": "_InputTexLut",
+            "pkgParamType": 4,
+            "pkgParamValue": "LutResouceName",
+            "ui": {
+                "uiEnable": false,
+                "uiType": 0,
+                "uiName": "",
+                "uiMax": "0",
+                "uiMin": "0",
+                "uiStep": "",
+                "uiDefault": "0",
+                "shaderMax": "0",
+                "shaderMin": "0",
+                "uiIndex": 999,
+                "uiItems": []
+            }
+        },
+        {
+            "pkgEffectGuid": "4070fa17-4bb0-40f0-b2e6-90c65f4c79c5",
+            "pkgParamKey": "_Intensity",
+            "pkgParamType": 0,
+            "pkgParamValue": "1",
+            "ui": {
+                "uiEnable": true,
+                "uiType": 0,
+                "uiName": "透明度",
+                "uiMax": "100",
+                "uiMin": "0",
+                "uiStep": "1",
+                "uiDefault": "100",
+                "shaderMax": "1",
+                "shaderMin": "0",
+                "uiIndex": 999,
+                "uiItems": []
+            }
+        }
+    ]
+}

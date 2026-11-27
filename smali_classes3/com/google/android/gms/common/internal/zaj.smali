@@ -1,0 +1,7 @@
+.class public interface abstract Lcom/google/android/gms/common/internal/zaj;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation build Landroidx/annotation/VisibleForTesting;
+.end annotation

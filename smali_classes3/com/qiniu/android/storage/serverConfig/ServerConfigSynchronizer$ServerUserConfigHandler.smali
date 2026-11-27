@@ -1,0 +1,18 @@
+.class interface abstract Lcom/qiniu/android/storage/serverConfig/ServerConfigSynchronizer$ServerUserConfigHandler;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/qiniu/android/storage/serverConfig/ServerConfigSynchronizer;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "ServerUserConfigHandler"
+.end annotation
+
+
+# virtual methods
+.method public abstract handle(Lcom/qiniu/android/storage/serverConfig/ServerUserConfig;)V
+.end method

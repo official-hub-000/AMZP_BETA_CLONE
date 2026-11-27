@@ -1,0 +1,293 @@
+{
+  "version": 2,
+  "duration": 1,
+  "tracks": [
+    {
+      "elements": [
+        {
+          "filterOpacity": 1,
+          "from": 0,
+          "rate": 1,
+          "id": "638564aa7e366f7d1575904f",
+          "blend": [
+            {
+              "disabled": false,
+              "id": "0",
+              "icon": "",
+              "name": "混合模式",
+              "parameters": [
+                {
+                  "valueType": 1,
+                  "pkgParamKey": "_Opacity",
+                  "keyframes": [],
+                  "pkgParamType": 0,
+                  "targetGuid": "",
+                  "paramValue": "1.0"
+                },
+                {
+                  "valueType": 5,
+                  "pkgParamKey": "_Mode",
+                  "keyframes": [],
+                  "pkgParamType": 1,
+                  "targetGuid": "",
+                  "paramValue": "0"
+                }
+              ]
+            }
+          ],
+          "subEffects": [
+            {
+              "extras": {
+                "matchEffectId": "6385641ae1da649b2cbffeec",
+                "matchEffectName": "ET_Saber_huoyan01_All"
+              },
+              "name": "特效",
+              "parameters": [
+                {
+                  "valueType": 4,
+                  "pkgParamKey": "_Color",
+                  "keyframes": [
+                    {
+                      "value": "1.0,1.0,1.0,1.0",
+                      "time": 0
+                    },
+                    {
+                      "value": "1.0,0.0,0.0,1.0",
+                      "time": 0.46666666666666667
+                    }
+                  ],
+                  "pkgParamType": 2,
+                  "targetGuid": "2b0e55bf-c365-42b7-be19-a7ea4912ac22",
+                  "paramValue": "1.0,1.0,1.0,1.0"
+                },
+                {
+                  "valueType": 4,
+                  "pkgParamKey": "_GlowColors",
+                  "keyframes": [],
+                  "pkgParamType": 2,
+                  "targetGuid": "2b0e55bf-c365-42b7-be19-a7ea4912ac22",
+                  "paramValue": "1.0,0.0,0.0,1.0"
+                },
+                {
+                  "valueType": 4,
+                  "pkgParamKey": "_RelatedParameters0",
+                  "keyframes": [],
+                  "pkgParamType": 12,
+                  "targetGuid": "d9dfb306-9632-488c-b876-dff2cf9fd7cc",
+                  "paramValue": "3.5,3.5,0.0,0.0"
+                },
+                {
+                  "valueType": 1,
+                  "pkgParamKey": "_Opacity",
+                  "keyframes": [],
+                  "pkgParamType": 0,
+                  "targetGuid": "2b0e55bf-c365-42b7-be19-a7ea4912ac22",
+                  "paramValue": "1.0"
+                },
+                {
+                  "valueType": 1,
+                  "pkgParamKey": "_OpacityBottom",
+                  "keyframes": [],
+                  "pkgParamType": 0,
+                  "targetGuid": "2b0e55bf-c365-42b7-be19-a7ea4912ac22",
+                  "paramValue": "1.0"
+                },
+                {
+                  "valueType": 1,
+                  "pkgParamKey": "_Size",
+                  "keyframes": [],
+                  "pkgParamType": 1,
+                  "targetGuid": "2b0e55bf-c365-42b7-be19-a7ea4912ac22",
+                  "paramValue": "1.0"
+                },
+                {
+                  "valueType": 1,
+                  "pkgParamKey": "_RelatedParameters0",
+                  "keyframes": [],
+                  "pkgParamType": 12,
+                  "targetGuid": "114e0af2-88de-4007-b0ca-f78884773f2a",
+                  "paramValue": "0.0"
+                },
+                {
+                  "valueType": 1,
+                  "pkgParamKey": "_Distance",
+                  "keyframes": [],
+                  "pkgParamType": 1,
+                  "targetGuid": "2b0e55bf-c365-42b7-be19-a7ea4912ac22",
+                  "paramValue": "-2.0"
+                }
+              ],
+              "id": "638564aa7e366f7d1575904f",
+              "originalEffectType": 1,
+              "disabled": false,
+              "icon": ""
+            }
+          ],
+          "duration": 1,
+          "type": "3"
+        }
+      ]
+    },
+    {
+      "elements": [
+        {
+          "filterOpacity": 0,
+          "from": 0,
+          "rate": 1,
+          "id": "2B0C7B12-225F-4066-99BB-FCE29BDE28AD",
+          "blend": [
+            {
+              "disabled": false,
+              "id": "0",
+              "icon": "",
+              "name": "混合模式",
+              "parameters": [
+                {
+                  "valueType": 1,
+                  "pkgParamKey": "_Opacity",
+                  "keyframes": [],
+                  "pkgParamType": 0,
+                  "targetGuid": "",
+                  "paramValue": "1.0"
+                },
+                {
+                  "valueType": 5,
+                  "pkgParamKey": "_Mode",
+                  "keyframes": [],
+                  "pkgParamType": 1,
+                  "targetGuid": "",
+                  "paramValue": "0"
+                }
+              ]
+            }
+          ],
+          "sptr": [
+            {
+              "disabled": false,
+              "id": "A74A64E8-0C4D-4D1A-AFC2-9318CE7A009B",
+              "icon": "",
+              "name": "变换",
+              "parameters": [
+                {
+                  "valueType": 4,
+                  "pkgParamKey": "_Position",
+                  "keyframes": [
+                    {
+                      "value": "0.5,0.5,0.0,0.0",
+                      "time": 0,
+                      "curve": {
+                        "type": 0,
+                        "subType": 0,
+                        "besselData": "0.42,0.0|1.0,1.0"
+                      }
+                    },
+                    {
+                      "value": "0.5,0.5,0.0,0.0",
+                      "time": 0.33333333333333331,
+                      "curve": {
+                        "subType": 17,
+                        "type": 1,
+                        "besselData": "",
+                        "bounceData": {
+                          "waveLength": 3,
+                          "bottomSlope": 0,
+                          "bounceSubType": 3
+                        }
+                      }
+                    },
+                    {
+                      "value": "0.5901041666666667,0.5,0.0,0.0",
+                      "time": 0.76666666666666672
+                    }
+                  ],
+                  "pkgParamType": 3,
+                  "targetGuid": "",
+                  "paramValue": "0.5,0.5,0.0,0.0"
+                },
+                {
+                  "valueType": 4,
+                  "pkgParamKey": "_Scale",
+                  "keyframes": [],
+                  "pkgParamType": 3,
+                  "targetGuid": "",
+                  "paramValue": "1.0,1.0,1.0,1.0"
+                },
+                {
+                  "valueType": 4,
+                  "pkgParamKey": "_Rotation",
+                  "keyframes": [],
+                  "pkgParamType": 3,
+                  "targetGuid": "",
+                  "paramValue": "0.0,0.0,0.0,0.0"
+                },
+                {
+                  "valueType": 4,
+                  "pkgParamKey": "_Skew&_SkewAxis",
+                  "keyframes": [],
+                  "pkgParamType": 0,
+                  "targetGuid": "",
+                  "paramValue": "0.0,0.0,0.0,0.0"
+                },
+                {
+                  "valueType": 4,
+                  "pkgParamKey": "_Anchor",
+                  "keyframes": [],
+                  "pkgParamType": 3,
+                  "targetGuid": "",
+                  "paramValue": "0.5,0.5,0.0,0.0"
+                },
+                {
+                  "valueType": 0,
+                  "pkgParamKey": "_ShutterAngle",
+                  "keyframes": [],
+                  "pkgParamType": 1,
+                  "targetGuid": "",
+                  "paramValue": "0"
+                }
+              ]
+            }
+          ],
+          "subEffects": [
+            {
+              "extras": {
+                "matchEffectId": "62f60d627fbec6c1e3aaee62",
+                "matchEffectName": "ET_HueShift_All"
+              },
+              "name": "特效",
+              "parameters": [
+                {
+                  "valueType": 1,
+                  "pkgParamKey": "_Hue",
+                  "keyframes": [
+                    {
+                      "value": "0.0",
+                      "time": 0,
+                      "curve": {
+                        "type": 0,
+                        "subType": 6,
+                        "besselData": "0.0,0.56|0.46,1.0"
+                      }
+                    },
+                    {
+                      "value": "97.0",
+                      "time": 0.43333333333333335
+                    }
+                  ],
+                  "pkgParamType": 0,
+                  "targetGuid": "97c3cd39-969f-4bf7-9ff3-924794f67e4a",
+                  "paramValue": "0.0"
+                }
+              ],
+              "id": "62d7b6b94ca1c4dc67907408",
+              "originalEffectType": 1,
+              "disabled": false,
+              "icon": ""
+            }
+          ],
+          "duration": 1,
+          "type": "0"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:translationZ="@dimen/shadow_size" android:outlineSpotShadowColor="@color/shadow_color" app:cardCornerRadius="12.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="4.0dp" android:paddingEnd="4.0dp">
+        <FrameLayout android:id="@id/flBlur360" android:layout_width="match_parent" android:layout_height="40.0dp" android:layout_marginTop="4.0dp">
+            <TextView android:textSize="12.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:gravity="center" android:layout_gravity="center_vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:text="360" />
+        </FrameLayout>
+        <FrameLayout android:id="@id/flBlur270" android:layout_width="match_parent" android:layout_height="40.0dp" android:layout_marginTop="4.0dp">
+            <TextView android:textSize="12.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:gravity="center" android:layout_gravity="center_vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:text="270" />
+        </FrameLayout>
+        <FrameLayout android:id="@id/flBlur180" android:layout_width="match_parent" android:layout_height="40.0dp" android:layout_marginTop="4.0dp">
+            <TextView android:textSize="12.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:gravity="center" android:layout_gravity="center_vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:text="180" />
+        </FrameLayout>
+        <FrameLayout android:id="@id/flBlur90" android:layout_width="match_parent" android:layout_height="40.0dp" android:layout_marginTop="4.0dp">
+            <TextView android:textSize="12.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:gravity="center" android:layout_gravity="center_vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:text="90" />
+        </FrameLayout>
+        <FrameLayout android:id="@id/flBlur0" android:layout_width="match_parent" android:layout_height="40.0dp" android:layout_marginTop="4.0dp">
+            <TextView android:textSize="12.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:gravity="center" android:layout_gravity="center_vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:text="0" />
+        </FrameLayout>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/dynamicBlurBt" android:layout_width="match_parent" android:layout_height="40.0dp" android:layout_marginTop="4.0dp" android:layout_marginBottom="4.0dp" android:paddingStart="16.0dp" android:paddingEnd="16.0dp">
+            <androidx.appcompat.widget.AppCompatImageView android:id="@id/dynamicBlurIcon" android:layout_width="wrap_content" android:layout_height="wrap_content" app:srcCompat="@drawable/icon_edit_blur" />
+            <TextView android:textSize="12.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:id="@id/dynamicBlurText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/str_dynamic_blur" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

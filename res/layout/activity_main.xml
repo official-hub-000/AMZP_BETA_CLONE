@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/flRoot" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/px1unityContainer" android:layout_width="1.0px" android:layout_height="1.0px" />
+    <FrameLayout android:id="@id/main_fragment_container" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <androidx.fragment.app.FragmentContainerView android:id="@id/fragmentContainerView" android:layout_width="match_parent" android:layout_height="match_parent" />
+</FrameLayout>

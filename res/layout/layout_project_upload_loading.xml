@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ai.blurrr.video.album.view.loading.ReplaceLoadingView android:id="@id/uploadLoading" android:layout_width="match_parent" android:layout_height="match_parent" app:confirm_dialog_button_negative="@string/str_rethinking" app:confirm_dialog_button_positive="@string/str_confirm" app:confirm_dialog_content="@string/str_upload_cancel_confirm_content" app:confirm_dialog_need_toast="false" />
+</FrameLayout>

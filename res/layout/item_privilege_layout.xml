@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.appcompat.widget.AppCompatImageView android:layout_gravity="center_vertical" android:id="@id/ivPrivilegeIcon" android:layout_width="34.0dp" android:layout_height="16.0dp" android:src="@drawable/icon_vip_limit_free" />
+    <androidx.appcompat.widget.AppCompatTextView android:textSize="14.0sp" android:textColor="@color/color_first_level" android:gravity="top" android:id="@id/tvPrivilegeTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/montserrat_semi_bold" android:layout_marginStart="6.0dp" />
+</LinearLayout>

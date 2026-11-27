@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:background="@color/white" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include android:id="@id/playOperation" layout="@layout/linear_speed_play_operation" />
+    <ai.blurrr.video.editor.view.slider.TickMarksSlider android:id="@id/speedSlider" android:layout_width="match_parent" android:layout_height="82.0dp" android:layout_marginBottom="42.0dp" android:max="100" android:min="1" android:layout_marginHorizontal="16.0dp" app:layout_constraintBottom_toBottomOf="parent" app:maxValue="10.0" app:minValue="0.1" app:value="1.0" />
+    <ai.blurrr.video.editor.trackpanel2.speed.LinearSpeedTrackPanel android:id="@id/trackView" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_marginBottom="8.0dp" app:layout_constraintBottom_toTopOf="@id/speedSlider" app:layout_constraintTop_toBottomOf="@id/playOperation" />
+</androidx.constraintlayout.widget.ConstraintLayout>

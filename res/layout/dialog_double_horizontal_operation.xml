@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/white_corner_bg_big_corner" android:padding="24.0dp" android:layout_width="295.0dp" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="16.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:textSize="14.0dp" android:textColor="@color/color_first_level" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" />
+        <androidx.constraintlayout.widget.ConstraintLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="48.0dp" android:layout_marginTop="24.0dp">
+            <com.pinguo.blurrr.uiwidgetModule.BlurrrButton android:id="@id/cancelBt" android:layout_width="0.0dp" android:layout_height="48.0dp" android:text="@string/cancel" android:layout_marginEnd="6.0dp" app:layout_constraintEnd_toStartOf="@id/confirmBt" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:type="Normal" />
+            <com.pinguo.blurrr.uiwidgetModule.BlurrrButton android:textStyle="bold" android:id="@id/confirmBt" android:layout_width="0.0dp" android:layout_height="match_parent" android:text="@string/confirm" android:layout_marginStart="6.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/cancelBt" app:type="Primary" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/progressLayout" android:paddingTop="12.0dp" android:paddingBottom="12.0dp" android:layout_width="wrap_content" android:layout_height="48.0dp" android:paddingStart="16.0dp" android:paddingEnd="16.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/progressIcon" android:layout_width="24.0dp" android:layout_height="24.0dp" app:srcCompat="@drawable/ic_cutout_render" />
+    <TextView android:textSize="14.0dp" android:textColor="@color/white" android:id="@id/progressText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cutout_track_progress_text" />
+</LinearLayout>

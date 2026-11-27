@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/ivSplash" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <TextView android:textSize="12.0sp" android:textColor="@color/trans_30" android:gravity="center" android:layout_gravity="bottom" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="32.0dp" android:text="®️Blurrr️. The Professional Video Editor" android:fontFamily="@font/montserrat_medium" />
+</FrameLayout>

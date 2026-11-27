@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="64.0dp" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:id="@id/bgView" android:background="@drawable/params_picker_anim_view_bg" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/icon" android:layout_width="40.0dp" android:layout_height="40.0dp" android:layout_marginTop="6.0dp" />
+        <TextView android:textSize="10.0dp" android:textColor="@color/color_third_level" android:id="@id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:fontFamily="@font/montserrat_semi_bold_italic" />
+        <TextView android:textSize="12.0dp" android:textColor="@color/color_second_level" android:id="@id/desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1.0dp" android:fontFamily="@font/montserrat_semi_bold_italic" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,159 @@
+.class public final Lai/blurrr/video/editor/main/usecase/k;
+.super Lkotlin/coroutines/jvm/internal/SuspendLambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function2;
+
+
+# instance fields
+.field public n:I
+
+.field public final synthetic t:Lu/f;
+
+.field public final synthetic u:Lai/blurrr/video/editor/main/usecase/j;
+
+.field public final synthetic v:I
+
+.field public final synthetic w:I
+
+.field public final synthetic x:I
+
+
+# direct methods
+.method public constructor <init>(Lu/f;Lai/blurrr/video/editor/main/usecase/j;IIILkotlin/coroutines/Continuation;)V
+    .locals 0
+
+    iput-object p1, p0, Lai/blurrr/video/editor/main/usecase/k;->t:Lu/f;
+
+    iput-object p2, p0, Lai/blurrr/video/editor/main/usecase/k;->u:Lai/blurrr/video/editor/main/usecase/j;
+
+    iput p3, p0, Lai/blurrr/video/editor/main/usecase/k;->v:I
+
+    iput p4, p0, Lai/blurrr/video/editor/main/usecase/k;->w:I
+
+    iput p5, p0, Lai/blurrr/video/editor/main/usecase/k;->x:I
+
+    const/4 p1, 0x2
+
+    invoke-direct {p0, p1, p6}, Lkotlin/coroutines/jvm/internal/SuspendLambda;-><init>(ILkotlin/coroutines/Continuation;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final create(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
+    .locals 7
+
+    new-instance v0, Lai/blurrr/video/editor/main/usecase/k;
+
+    iget v4, p0, Lai/blurrr/video/editor/main/usecase/k;->w:I
+
+    iget v5, p0, Lai/blurrr/video/editor/main/usecase/k;->x:I
+
+    iget-object v1, p0, Lai/blurrr/video/editor/main/usecase/k;->t:Lu/f;
+
+    iget-object v2, p0, Lai/blurrr/video/editor/main/usecase/k;->u:Lai/blurrr/video/editor/main/usecase/j;
+
+    iget v3, p0, Lai/blurrr/video/editor/main/usecase/k;->v:I
+
+    move-object v6, p2
+
+    invoke-direct/range {v0 .. v6}, Lai/blurrr/video/editor/main/usecase/k;-><init>(Lu/f;Lai/blurrr/video/editor/main/usecase/j;IIILkotlin/coroutines/Continuation;)V
+
+    return-object v0
+.end method
+
+.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
+
+    check-cast p1, Lkotlinx/coroutines/CoroutineScope;
+
+    check-cast p2, Lkotlin/coroutines/Continuation;
+
+    invoke-virtual {p0, p1, p2}, Lai/blurrr/video/editor/main/usecase/k;->create(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
+
+    move-result-object p0
+
+    check-cast p0, Lai/blurrr/video/editor/main/usecase/k;
+
+    sget-object p1, LD8/h;->a:LD8/h;
+
+    invoke-virtual {p0, p1}, Lai/blurrr/video/editor/main/usecase/k;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 8
+
+    sget-object v0, Lkotlin/coroutines/intrinsics/CoroutineSingletons;->COROUTINE_SUSPENDED:Lkotlin/coroutines/intrinsics/CoroutineSingletons;
+
+    iget v1, p0, Lai/blurrr/video/editor/main/usecase/k;->n:I
+
+    iget-object v3, p0, Lai/blurrr/video/editor/main/usecase/k;->t:Lu/f;
+
+    const/4 v2, 0x1
+
+    if-eqz v1, :cond_1
+
+    if-ne v1, v2, :cond_0
+
+    invoke-static {p1}, Lkotlin/a;->b(Ljava/lang/Object;)V
+
+    goto :goto_0
+
+    :cond_0
+    new-instance p0, Ljava/lang/IllegalStateException;
+
+    const-string p1, "call to \'resume\' before \'invoke\' with coroutine"
+
+    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+
+    :cond_1
+    invoke-static {p1}, Lkotlin/a;->b(Ljava/lang/Object;)V
+
+    iget-object p1, p0, Lai/blurrr/video/editor/main/usecase/k;->u:Lai/blurrr/video/editor/main/usecase/j;
+
+    iget p1, p1, Lai/blurrr/video/editor/main/usecase/j;->e:F
+
+    iput v2, p0, Lai/blurrr/video/editor/main/usecase/k;->n:I
+
+    invoke-virtual {v3, p1, p0}, Lu/f;->b(FLkotlin/coroutines/jvm/internal/ContinuationImpl;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    if-ne p1, v0, :cond_2
+
+    return-object v0
+
+    :cond_2
+    :goto_0
+    check-cast p1, Ljava/lang/Number;
+
+    invoke-virtual {p1}, Ljava/lang/Number;->intValue()I
+
+    move-result v5
+
+    iget-object p1, v3, Lu/f;->d:Lt/f;
+
+    new-instance v2, Lu/a;
+
+    iget v4, p0, Lai/blurrr/video/editor/main/usecase/k;->v:I
+
+    iget v6, p0, Lai/blurrr/video/editor/main/usecase/k;->w:I
+
+    iget v7, p0, Lai/blurrr/video/editor/main/usecase/k;->x:I
+
+    invoke-direct/range {v2 .. v7}, Lu/a;-><init>(Lu/f;IIII)V
+
+    invoke-virtual {p1, v2}, Lt/f;->f(Lkotlin/jvm/functions/Function2;)V
+
+    sget-object p0, LD8/h;->a:LD8/h;
+
+    return-object p0
+.end method

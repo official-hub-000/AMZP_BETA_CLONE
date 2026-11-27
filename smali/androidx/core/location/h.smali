@@ -1,0 +1,63 @@
+.class public final synthetic Landroidx/core/location/h;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic n:I
+
+.field public final synthetic t:Landroidx/core/location/LocationManagerCompat$LocationListenerTransport;
+
+.field public final synthetic u:Ljava/lang/String;
+
+
+# direct methods
+.method public synthetic constructor <init>(Landroidx/core/location/LocationManagerCompat$LocationListenerTransport;Ljava/lang/String;I)V
+    .locals 0
+
+    iput p3, p0, Landroidx/core/location/h;->n:I
+
+    iput-object p1, p0, Landroidx/core/location/h;->t:Landroidx/core/location/LocationManagerCompat$LocationListenerTransport;
+
+    iput-object p2, p0, Landroidx/core/location/h;->u:Ljava/lang/String;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 1
+
+    iget v0, p0, Landroidx/core/location/h;->n:I
+
+    packed-switch v0, :pswitch_data_0
+
+    iget-object v0, p0, Landroidx/core/location/h;->t:Landroidx/core/location/LocationManagerCompat$LocationListenerTransport;
+
+    iget-object p0, p0, Landroidx/core/location/h;->u:Ljava/lang/String;
+
+    invoke-static {v0, p0}, Landroidx/core/location/LocationManagerCompat$LocationListenerTransport;->e(Landroidx/core/location/LocationManagerCompat$LocationListenerTransport;Ljava/lang/String;)V
+
+    return-void
+
+    :pswitch_0
+    iget-object v0, p0, Landroidx/core/location/h;->t:Landroidx/core/location/LocationManagerCompat$LocationListenerTransport;
+
+    iget-object p0, p0, Landroidx/core/location/h;->u:Ljava/lang/String;
+
+    invoke-static {v0, p0}, Landroidx/core/location/LocationManagerCompat$LocationListenerTransport;->a(Landroidx/core/location/LocationManagerCompat$LocationListenerTransport;Ljava/lang/String;)V
+
+    return-void
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
+.end method

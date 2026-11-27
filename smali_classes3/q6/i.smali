@@ -1,0 +1,33 @@
+.class public final Lq6/i;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/google/android/gms/common/internal/BaseGmsClient$BaseOnConnectionFailedListener;
+
+
+# instance fields
+.field public final synthetic n:Lcom/google/android/gms/common/api/internal/OnConnectionFailedListener;
+
+
+# direct methods
+.method public constructor <init>(Lcom/google/android/gms/common/api/internal/OnConnectionFailedListener;)V
+    .locals 0
+
+    iput-object p1, p0, Lq6/i;->n:Lcom/google/android/gms/common/api/internal/OnConnectionFailedListener;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final y(Lcom/google/android/gms/common/ConnectionResult;)V
+    .locals 0
+
+    iget-object p0, p0, Lq6/i;->n:Lcom/google/android/gms/common/api/internal/OnConnectionFailedListener;
+
+    invoke-interface {p0, p1}, Lcom/google/android/gms/common/api/internal/OnConnectionFailedListener;->y(Lcom/google/android/gms/common/ConnectionResult;)V
+
+    return-void
+.end method

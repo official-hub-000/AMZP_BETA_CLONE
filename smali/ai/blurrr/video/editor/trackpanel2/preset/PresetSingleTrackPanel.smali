@@ -1,0 +1,549 @@
+.class public final Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;
+.super Lai/blurrr/video/editor/trackpanel2/preset/Hilt_PresetSingleTrackPanel;
+
+
+# annotations
+.annotation runtime Ldagger/hilt/android/AndroidEntryPoint;
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0008\n\u0002\u0008\u0003\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0002\u0008\u0004\n\u0002\u0018\u0002\n\u0002\u0008\u0007\n\u0002\u0018\u0002\n\u0002\u0008\t\u0008\u0007\u0018\u00002\u00020\u0001:\u0001!B\'\u0008\u0007\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u0012\n\u0008\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u0004\u0012\u0008\u0008\u0002\u0010\u0007\u001a\u00020\u0006\u00a2\u0006\u0004\u0008\u0008\u0010\tJ\u0015\u0010\r\u001a\u00020\u000c2\u0006\u0010\u000b\u001a\u00020\n\u00a2\u0006\u0004\u0008\r\u0010\u000eJ\r\u0010\u000f\u001a\u00020\n\u00a2\u0006\u0004\u0008\u000f\u0010\u0010R$\u0010\u0018\u001a\u0004\u0018\u00010\u00118\u0006@\u0006X\u0086\u000e\u00a2\u0006\u0012\n\u0004\u0008\u0012\u0010\u0013\u001a\u0004\u0008\u0014\u0010\u0015\"\u0004\u0008\u0016\u0010\u0017R\"\u0010 \u001a\u00020\u00198\u0006@\u0006X\u0087.\u00a2\u0006\u0012\n\u0004\u0008\u001a\u0010\u001b\u001a\u0004\u0008\u001c\u0010\u001d\"\u0004\u0008\u001e\u0010\u001f\u00a8\u0006\""
+    }
+    d2 = {
+        "Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;",
+        "Landroid/widget/FrameLayout;",
+        "Landroid/content/Context;",
+        "context",
+        "Landroid/util/AttributeSet;",
+        "attrs",
+        "",
+        "defStyleAttr",
+        "<init>",
+        "(Landroid/content/Context;Landroid/util/AttributeSet;I)V",
+        "",
+        "scale",
+        "LD8/h;",
+        "setScale",
+        "(F)V",
+        "getScale",
+        "()F",
+        "Lai/blurrr/video/editor/trackpanel/callback/PresetTrackOperationCallback;",
+        "u",
+        "Lai/blurrr/video/editor/trackpanel/callback/PresetTrackOperationCallback;",
+        "getTrackOperationCallback",
+        "()Lai/blurrr/video/editor/trackpanel/callback/PresetTrackOperationCallback;",
+        "setTrackOperationCallback",
+        "(Lai/blurrr/video/editor/trackpanel/callback/PresetTrackOperationCallback;)V",
+        "trackOperationCallback",
+        "Lai/blurrr/video/editor/trackpanel2/viewmodel/SingleTrackPanelViewModel;",
+        "v",
+        "Lai/blurrr/video/editor/trackpanel2/viewmodel/SingleTrackPanelViewModel;",
+        "getViewModel",
+        "()Lai/blurrr/video/editor/trackpanel2/viewmodel/SingleTrackPanelViewModel;",
+        "setViewModel",
+        "(Lai/blurrr/video/editor/trackpanel2/viewmodel/SingleTrackPanelViewModel;)V",
+        "viewModel",
+        "X3/a",
+        "app_marketGoogleRelease"
+    }
+    k = 0x1
+    mv = {
+        0x2,
+        0x0,
+        0x0
+    }
+    xi = 0x30
+.end annotation
+
+.annotation build Lkotlin/jvm/internal/SourceDebugExtension;
+.end annotation
+
+
+# instance fields
+.field public u:Lai/blurrr/video/editor/trackpanel/callback/PresetTrackOperationCallback;
+
+.field public v:Lai/blurrr/video/editor/trackpanel2/viewmodel/SingleTrackPanelViewModel;
+
+.field public final w:Lai/blurrr/video/editor/trackpanel2/view/FrameView;
+
+.field public final x:Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackView;
+
+.field public final y:Lai/blurrr/video/editor/trackpanel2/view/PointerView;
+
+.field public final z:LF1/i;
+
+
+# direct methods
+.method public constructor <init>(Landroid/content/Context;)V
+    .locals 3
+    .param p1    # Landroid/content/Context;
+        .annotation build Lorg/jetbrains/annotations/NotNull;
+        .end annotation
+    .end param
+    .annotation build Lkotlin/jvm/JvmOverloads;
+    .end annotation
+
+    const-string v0, "context"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/d;->e(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const/4 v0, 0x6
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    invoke-direct {p0, p1, v2, v0, v1}, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;II)V
+
+    return-void
+.end method
+
+.method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+    .locals 2
+    .param p1    # Landroid/content/Context;
+        .annotation build Lorg/jetbrains/annotations/NotNull;
+        .end annotation
+    .end param
+    .param p2    # Landroid/util/AttributeSet;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+    .annotation build Lkotlin/jvm/JvmOverloads;
+    .end annotation
+
+    const-string v0, "context"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/d;->e(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const/4 v0, 0x4
+
+    const/4 v1, 0x0
+
+    invoke-direct {p0, p1, p2, v0, v1}, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;II)V
+
+    return-void
+.end method
+
+.method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+    .locals 6
+    .param p1    # Landroid/content/Context;
+        .annotation build Lorg/jetbrains/annotations/NotNull;
+        .end annotation
+    .end param
+    .param p2    # Landroid/util/AttributeSet;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+    .annotation build Lkotlin/jvm/JvmOverloads;
+    .end annotation
+
+    const/16 v0, 0x28
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    const-string v1, "context"
+
+    invoke-static {p1, v1}, Lkotlin/jvm/internal/d;->e(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-direct {p0, p1, p2, p3}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+
+    invoke-virtual {p0}, Landroid/view/View;->isInEditMode()Z
+
+    move-result p2
+
+    if-nez p2, :cond_0
+
+    iget-boolean p2, p0, Lai/blurrr/video/editor/trackpanel2/preset/Hilt_PresetSingleTrackPanel;->t:Z
+
+    if-nez p2, :cond_0
+
+    const/4 p2, 0x1
+
+    iput-boolean p2, p0, Lai/blurrr/video/editor/trackpanel2/preset/Hilt_PresetSingleTrackPanel;->t:Z
+
+    invoke-virtual {p0}, Lai/blurrr/video/editor/trackpanel2/preset/Hilt_PresetSingleTrackPanel;->i()Ljava/lang/Object;
+
+    move-result-object p2
+
+    check-cast p2, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel_GeneratedInjector;
+
+    invoke-interface {p2, p0}, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel_GeneratedInjector;->c(Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;)V
+
+    :cond_0
+    new-instance p2, Lai/blurrr/video/editor/trackpanel2/view/FrameView;
+
+    const/4 p3, 0x0
+
+    const/4 v1, 0x6
+
+    const/4 v2, 0x0
+
+    invoke-direct {p2, p1, p3, v1, v2}, Lai/blurrr/video/editor/trackpanel2/view/FrameView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;II)V
+
+    iput-object p2, p0, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;->w:Lai/blurrr/video/editor/trackpanel2/view/FrameView;
+
+    new-instance v3, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackView;
+
+    invoke-direct {v3, p1, p3, v1, v2}, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;II)V
+
+    iput-object v3, p0, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;->x:Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackView;
+
+    new-instance v4, Lai/blurrr/video/editor/trackpanel2/view/PointerView;
+
+    invoke-direct {v4, p1, p3, v1, v2}, Lai/blurrr/video/editor/trackpanel2/view/PointerView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;II)V
+
+    iput-object v4, p0, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;->y:Lai/blurrr/video/editor/trackpanel2/view/PointerView;
+
+    new-instance p1, LF1/i;
+
+    invoke-direct {p1, p0}, LF1/i;-><init>(Landroid/view/ViewGroup;)V
+
+    iput-object p1, p0, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;->z:LF1/i;
+
+    new-instance p3, LX3/a;
+
+    invoke-direct {p3, p0}, LX3/a;-><init>(Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;)V
+
+    const/4 v1, -0x1
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    const-string v2, "FrameView"
+
+    invoke-virtual {p2, v2}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
+
+    invoke-virtual {p0}, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;->getViewModel()Lai/blurrr/video/editor/trackpanel2/viewmodel/SingleTrackPanelViewModel;
+
+    move-result-object v2
+
+    invoke-virtual {p2, v2}, Lai/blurrr/video/editor/trackpanel2/view/FrameView;->a(Lai/blurrr/video/editor/trackpanel2/viewmodel/TrackSynchronizer;)V
+
+    new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
+
+    invoke-static {v0}, Lcom/pinguo/blurrr/util/extensions/a;->b(Ljava/lang/Number;)I
+
+    move-result v5
+
+    invoke-direct {v2, v1, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {p0, p2, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    const-string p2, "TrackView"
+
+    invoke-virtual {v3, p2}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
+
+    invoke-virtual {p0}, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;->getViewModel()Lai/blurrr/video/editor/trackpanel2/viewmodel/SingleTrackPanelViewModel;
+
+    move-result-object p2
+
+    const-string v2, "viewModel"
+
+    invoke-static {p2, v2}, Lkotlin/jvm/internal/d;->e(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iput-object p2, v3, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackView;->n:Lai/blurrr/video/editor/trackpanel2/viewmodel/SingleTrackPanelViewModel;
+
+    new-instance p2, Landroid/widget/FrameLayout$LayoutParams;
+
+    invoke-static {v0}, Lcom/pinguo/blurrr/util/extensions/a;->b(Ljava/lang/Number;)I
+
+    move-result v2
+
+    invoke-direct {p2, v1, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    invoke-static {v0}, Lcom/pinguo/blurrr/util/extensions/a;->b(Ljava/lang/Number;)I
+
+    move-result v0
+
+    iput v0, p2, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
+
+    invoke-virtual {p0, v3, p2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    const-string p2, "PointerView"
+
+    invoke-virtual {v4, p2}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
+
+    invoke-virtual {p0}, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;->getViewModel()Lai/blurrr/video/editor/trackpanel2/viewmodel/SingleTrackPanelViewModel;
+
+    move-result-object p2
+
+    invoke-virtual {v4, p2}, Lai/blurrr/video/editor/trackpanel2/view/PointerView;->a(Lai/blurrr/video/editor/trackpanel2/viewmodel/TrackSynchronizer;)V
+
+    new-instance p2, Landroid/widget/FrameLayout$LayoutParams;
+
+    invoke-direct {p2, v1, v1}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    const/16 v0, 0x11
+
+    iput v0, p2, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
+
+    invoke-virtual {p0, v4, p2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    iput-object p3, p1, LF1/i;->b:Lai/blurrr/video/editor/trackpanel2/common/GestureHandler$GestureHandlerListener;
+
+    return-void
+.end method
+
+.method public synthetic constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;II)V
+    .locals 0
+
+    and-int/lit8 p3, p3, 0x2
+
+    if-eqz p3, :cond_0
+
+    const/4 p2, 0x0
+
+    :cond_0
+    const/4 p3, 0x0
+
+    invoke-direct {p0, p1, p2, p3}, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(I[I)V
+    .locals 2
+
+    iget-object v0, p0, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;->w:Lai/blurrr/video/editor/trackpanel2/view/FrameView;
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, p2, v1, v1}, Lai/blurrr/video/editor/trackpanel2/view/FrameView;->b([IZZ)V
+
+    invoke-static {p1, p2}, Lkotlin/collections/l;->J(I[I)Z
+
+    move-result p1
+
+    iget-object p0, p0, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;->y:Lai/blurrr/video/editor/trackpanel2/view/PointerView;
+
+    if-eqz p1, :cond_0
+
+    sget-object p1, Lg8/e;->a:Lg8/e;
+
+    invoke-static {p1}, Lg8/e;->k(Lg8/e;)I
+
+    move-result p1
+
+    invoke-virtual {p0, p1}, Lai/blurrr/video/editor/trackpanel2/view/PointerView;->b(I)V
+
+    return-void
+
+    :cond_0
+    invoke-virtual {p0}, Lai/blurrr/video/editor/trackpanel2/view/PointerView;->d()V
+
+    return-void
+.end method
+
+.method public final computeScroll()V
+    .locals 0
+
+    iget-object p0, p0, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;->z:LF1/i;
+
+    invoke-virtual {p0}, LF1/i;->a()V
+
+    return-void
+.end method
+
+.method public final getScale()F
+    .locals 0
+
+    invoke-virtual {p0}, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;->getViewModel()Lai/blurrr/video/editor/trackpanel2/viewmodel/SingleTrackPanelViewModel;
+
+    move-result-object p0
+
+    invoke-interface {p0}, Lai/blurrr/video/editor/trackpanel2/viewmodel/TrackSynchronizer;->w()F
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public final getTrackOperationCallback()Lai/blurrr/video/editor/trackpanel/callback/PresetTrackOperationCallback;
+    .locals 0
+    .annotation build Lorg/jetbrains/annotations/Nullable;
+    .end annotation
+
+    iget-object p0, p0, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;->u:Lai/blurrr/video/editor/trackpanel/callback/PresetTrackOperationCallback;
+
+    return-object p0
+.end method
+
+.method public final getViewModel()Lai/blurrr/video/editor/trackpanel2/viewmodel/SingleTrackPanelViewModel;
+    .locals 0
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+
+    iget-object p0, p0, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;->v:Lai/blurrr/video/editor/trackpanel2/viewmodel/SingleTrackPanelViewModel;
+
+    if-eqz p0, :cond_0
+
+    return-object p0
+
+    :cond_0
+    const-string p0, "viewModel"
+
+    invoke-static {p0}, Lkotlin/jvm/internal/d;->l(Ljava/lang/String;)V
+
+    const/4 p0, 0x0
+
+    throw p0
+.end method
+
+.method public final onDetachedFromWindow()V
+    .locals 5
+
+    invoke-super {p0}, Landroid/view/View;->onDetachedFromWindow()V
+
+    iget-object p0, p0, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;->x:Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackView;
+
+    iget-object v0, p0, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackView;->n:Lai/blurrr/video/editor/trackpanel2/viewmodel/SingleTrackPanelViewModel;
+
+    const-string v1, "_viewModel"
+
+    const/4 v2, 0x0
+
+    if-eqz v0, :cond_3
+
+    invoke-interface {v0}, Lai/blurrr/video/editor/trackpanel2/viewmodel/TrackSynchronizer;->getBounds()Landroid/graphics/Rect;
+
+    move-result-object v0
+
+    iget-object v3, p0, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackView;->n:Lai/blurrr/video/editor/trackpanel2/viewmodel/SingleTrackPanelViewModel;
+
+    if-eqz v3, :cond_2
+
+    invoke-virtual {v0}, Landroid/graphics/Rect;->width()I
+
+    move-result v0
+
+    const/4 v4, 0x0
+
+    invoke-interface {v3, v0, v4}, Lai/blurrr/video/editor/trackpanel2/viewmodel/TrackSynchronizer;->s(II)V
+
+    iget-object v0, p0, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackView;->n:Lai/blurrr/video/editor/trackpanel2/viewmodel/SingleTrackPanelViewModel;
+
+    if-eqz v0, :cond_1
+
+    invoke-interface {v0, v2}, Lai/blurrr/video/editor/trackpanel2/viewmodel/TrackMaskInfo;->d0(LU0/o;)V
+
+    iget-object v0, p0, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackView;->n:Lai/blurrr/video/editor/trackpanel2/viewmodel/SingleTrackPanelViewModel;
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {v0, v2}, Lai/blurrr/video/editor/trackpanel2/viewmodel/SingleTrackPanelViewModel;->b(Lw1/c;)V
+
+    iput-object v2, p0, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackView;->t:LI1/b;
+
+    return-void
+
+    :cond_0
+    invoke-static {v1}, Lkotlin/jvm/internal/d;->l(Ljava/lang/String;)V
+
+    throw v2
+
+    :cond_1
+    invoke-static {v1}, Lkotlin/jvm/internal/d;->l(Ljava/lang/String;)V
+
+    throw v2
+
+    :cond_2
+    invoke-static {v1}, Lkotlin/jvm/internal/d;->l(Ljava/lang/String;)V
+
+    throw v2
+
+    :cond_3
+    invoke-static {v1}, Lkotlin/jvm/internal/d;->l(Ljava/lang/String;)V
+
+    throw v2
+.end method
+
+.method public final onInterceptTouchEvent(Landroid/view/MotionEvent;)Z
+    .locals 0
+
+    const/4 p0, 0x1
+
+    return p0
+.end method
+
+.method public final onMeasure(II)V
+    .locals 3
+
+    invoke-static {p1}, Landroid/view/View$MeasureSpec;->getSize(I)I
+
+    move-result v0
+
+    invoke-static {p2}, Landroid/view/View$MeasureSpec;->getSize(I)I
+
+    move-result v1
+
+    invoke-virtual {p0}, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;->getViewModel()Lai/blurrr/video/editor/trackpanel2/viewmodel/SingleTrackPanelViewModel;
+
+    move-result-object v2
+
+    invoke-interface {v2, v0, v1}, Lai/blurrr/video/editor/trackpanel2/viewmodel/TrackSynchronizer;->s(II)V
+
+    invoke-super {p0, p1, p2}, Landroid/view/View;->onMeasure(II)V
+
+    return-void
+.end method
+
+.method public final onTouchEvent(Landroid/view/MotionEvent;)Z
+    .locals 0
+
+    if-eqz p1, :cond_0
+
+    iget-object p0, p0, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;->z:LF1/i;
+
+    invoke-virtual {p0, p1}, LF1/i;->b(Landroid/view/MotionEvent;)V
+
+    :cond_0
+    const/4 p0, 0x1
+
+    return p0
+.end method
+
+.method public final setScale(F)V
+    .locals 1
+
+    invoke-virtual {p0}, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;->getViewModel()Lai/blurrr/video/editor/trackpanel2/viewmodel/SingleTrackPanelViewModel;
+
+    move-result-object v0
+
+    invoke-interface {v0, p1}, Lai/blurrr/video/editor/trackpanel2/viewmodel/TrackSynchronizer;->T(F)V
+
+    invoke-virtual {p0}, Landroid/view/View;->invalidate()V
+
+    return-void
+.end method
+
+.method public final setTrackOperationCallback(Lai/blurrr/video/editor/trackpanel/callback/PresetTrackOperationCallback;)V
+    .locals 0
+    .param p1    # Lai/blurrr/video/editor/trackpanel/callback/PresetTrackOperationCallback;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+
+    iput-object p1, p0, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;->u:Lai/blurrr/video/editor/trackpanel/callback/PresetTrackOperationCallback;
+
+    return-void
+.end method
+
+.method public final setViewModel(Lai/blurrr/video/editor/trackpanel2/viewmodel/SingleTrackPanelViewModel;)V
+    .locals 1
+    .param p1    # Lai/blurrr/video/editor/trackpanel2/viewmodel/SingleTrackPanelViewModel;
+        .annotation build Lorg/jetbrains/annotations/NotNull;
+        .end annotation
+    .end param
+
+    const-string v0, "<set-?>"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/d;->e(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iput-object p1, p0, Lai/blurrr/video/editor/trackpanel2/preset/PresetSingleTrackPanel;->v:Lai/blurrr/video/editor/trackpanel2/viewmodel/SingleTrackPanelViewModel;
+
+    return-void
+.end method

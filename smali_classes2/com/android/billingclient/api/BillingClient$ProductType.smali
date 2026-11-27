@@ -1,0 +1,23 @@
+.class public interface abstract annotation Lcom/android/billingclient/api/BillingClient$ProductType;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/lang/annotation/Annotation;
+
+
+# annotations
+.annotation runtime Ljava/lang/annotation/Retention;
+    value = .enum Ljava/lang/annotation/RetentionPolicy;->SOURCE:Ljava/lang/annotation/RetentionPolicy;
+.end annotation
+
+
+# static fields
+.field public static final INAPP:Ljava/lang/String; = "inapp"
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field public static final SUBS:Ljava/lang/String; = "subs"
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field

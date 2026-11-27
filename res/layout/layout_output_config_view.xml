@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:orientation="vertical" android:paddingTop="18.0dp" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="16.0dp" android:paddingEnd="16.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="12.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/output_resolution" />
+    <TextView android:textSize="10.0dp" android:textColor="@color/label_secondary" android:id="@id/resolutionText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/montserrat_light" android:textFontWeight="400" />
+    <ai.blurrr.video.initialize.widget.ParamsPickerView android:id="@id/resolutionPickerView" android:background="@drawable/export_resolution_picker_bg" android:layout_width="match_parent" android:layout_height="40.0dp" android:layout_marginTop="16.0dp" />
+    <FrameLayout android:id="@id/bottomContainer" android:paddingTop="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="24.0dp">
+        <TextView android:textSize="10.0dp" android:textStyle="bold" android:textColor="@color/color_danger" android:layout_gravity="center" android:id="@id/warningText" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </FrameLayout>
+</merge>

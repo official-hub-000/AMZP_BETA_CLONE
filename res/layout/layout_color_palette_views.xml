@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/root" android:paddingBottom="23.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="3.0dp" android:paddingEnd="3.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ai.blurrr.video.editor.effect.view.colorview.widget.ColorPlanePanel android:id="@id/colorPlanePanel" android:layout_width="match_parent" android:layout_height="196.0dp" android:layout_marginTop="11.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <ai.blurrr.video.editor.effect.view.colorview.widget.ColorHueBar android:id="@id/colorHueBar" android:layout_width="match_parent" android:layout_height="26.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/colorPlanePanel" />
+    <ai.blurrr.video.editor.effect.view.colorview.widget.ColorOpacityBar android:id="@id/colorOpacityBar" android:layout_width="match_parent" android:layout_height="26.0dp" android:layout_marginTop="14.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/colorHueBar" />
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:background="@drawable/bg_bottom_dialog_24_radius" android:paddingBottom="22.0dp" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingHorizontal="16.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textSize="16.0sp" android:textColor="@color/black" android:id="@id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="32.0dp" android:text="@string/str_payments" android:fontFamily="@font/montserrat_semi_bold" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/pay_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:overScrollMode="never" app:layout_constraintTop_toBottomOf="@id/title" />
+    <TextView android:textSize="12.0sp" android:textColor="@color/color_danger" android:gravity="center" android:id="@id/cancel" android:layout_width="match_parent" android:layout_height="28.0dp" android:layout_marginTop="16.0dp" android:text="@string/cancel" android:fontFamily="@font/montserrat_semi_bold" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/pay_list" />
+</androidx.constraintlayout.widget.ConstraintLayout>

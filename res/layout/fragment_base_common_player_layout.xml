@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
+        <FrameLayout android:id="@id/canvasLayout" android:layout_width="match_parent" android:layout_height="match_parent">
+            <SurfaceView android:layout_gravity="center" android:id="@id/bgSv" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+            <ImageView android:layout_gravity="center" android:id="@id/imgContent" android:background="@null" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="center" />
+            <ai.blurrr.video.editor.player.view.FixRateSurfaceView android:layout_gravity="center" android:id="@id/surfaceView" android:layout_width="match_parent" android:layout_height="match_parent" />
+            <androidx.appcompat.widget.AppCompatImageView android:id="@id/imageMask" android:layout_width="match_parent" android:layout_height="match_parent" />
+        </FrameLayout>
+        <TextView android:textColor="@color/color_first_level" android:id="@id/debugResolution" android:background="@color/white" android:padding="3.0dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:layout_marginStart="20.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <FrameLayout android:id="@id/operationLayout" android:layout_width="match_parent" android:layout_height="40.0dp">
+        <androidx.appcompat.widget.AppCompatImageView android:layout_gravity="center" android:id="@id/playBt" android:padding="8.0dp" android:clickable="false" android:layout_width="40.0dp" android:layout_height="40.0dp" app:srcCompat="@drawable/icon_play_pause" />
+    </FrameLayout>
+    <ai.blurrr.video.editor.trackpanel2.SingleTrackPanel android:id="@id/trackPanel" android:layout_width="match_parent" android:layout_height="96.0dp" />
+</androidx.appcompat.widget.LinearLayoutCompat>

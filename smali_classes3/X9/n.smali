@@ -1,0 +1,12 @@
+.class public final LX9/n;
+.super Ljava/lang/Object;
+
+
+# virtual methods
+.method public final toString()Ljava/lang/String;
+    .locals 0
+
+    const-string p0, "NULL_VALUE"
+
+    return-object p0
+.end method

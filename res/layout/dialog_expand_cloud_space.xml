@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/album_container" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="24.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.appcompat.widget.AppCompatTextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="@color/color_first_level" android:layout_gravity="center_horizontal" android:id="@id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" />
+    <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0sp" android:textColor="@color/label_secondary" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:text="@string/str_expand_cloud_space_desc" />
+    <androidx.appcompat.widget.AppCompatImageView android:layout_gravity="center_horizontal" android:layout_width="200.0dp" android:layout_height="128.0dp" android:layout_marginTop="16.0dp" android:src="@drawable/icon_expand_cloud_space" />
+    <androidx.appcompat.widget.AppCompatTextView android:textStyle="bold" android:textColor="@color/white" android:gravity="center" android:id="@id/tvCommit" android:background="@drawable/bg_round_rect_16_black" android:layout_width="match_parent" android:layout_height="52.0dp" android:layout_marginTop="16.0dp" android:text="@string/str_setup_now" />
+    <androidx.appcompat.widget.AppCompatTextView android:textColor="@color/label_secondary" android:layout_gravity="center_horizontal" android:id="@id/tvCancel" android:paddingTop="20.0dp" android:paddingBottom="28.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/str_later" />
+</LinearLayout>

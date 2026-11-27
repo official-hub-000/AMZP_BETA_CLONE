@@ -1,0 +1,44 @@
+.class public Lorg/apache/tika/exception/FileTooLongException;
+.super Ljava/io/IOException;
+
+
+# direct methods
+.method public constructor <init>(JJ)V
+    .locals 0
+
+    invoke-static {p1, p2, p3, p4}, Lorg/apache/tika/exception/FileTooLongException;->msg(JJ)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public constructor <init>(Ljava/lang/String;)V
+    .locals 0
+
+    invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method private static msg(JJ)Ljava/lang/String;
+    .locals 2
+
+    const-string v0, "File is "
+
+    const-string v1, " bytes, but "
+
+    invoke-static {p0, p1, v0, v1}, LC/a;->p(JLjava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string p1, " is the maximum length allowed.  You can modify maxLength via the setter on the fetcher."
+
+    invoke-static {p0, p2, p3, p1}, Lm/g;->m(Ljava/lang/StringBuilder;JLjava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method

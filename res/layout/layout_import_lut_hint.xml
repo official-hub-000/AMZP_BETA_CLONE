@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/imgImport" android:background="@drawable/bg_lut_import" android:layout_width="80.0dp" android:layout_height="80.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_lut_import" android:scaleType="centerInside" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <TextView android:textSize="10.0dp" android:textColor="@color/color_first_level" android:gravity="center" android:id="@id/txtImportLut" android:layout_width="wrap_content" android:layout_height="14.0dp" android:layout_marginTop="4.0dp" android:text="@string/str_import_lut" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/imgImport" />
+    <TextView android:textSize="12.0dp" android:textColor="@color/label_secondary" android:gravity="center" android:id="@id/txtImportLutHint" android:layout_width="wrap_content" android:layout_height="16.0dp" android:layout_marginTop="20.0dp" android:text="@string/str_try_import_lut" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/txtImportLut" />
+</androidx.constraintlayout.widget.ConstraintLayout>

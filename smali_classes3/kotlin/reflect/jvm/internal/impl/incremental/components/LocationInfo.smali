@@ -1,0 +1,7 @@
+.class public interface abstract Lkotlin/reflect/jvm/internal/impl/incremental/components/LocationInfo;
+.super Ljava/lang/Object;
+
+
+# virtual methods
+.method public abstract a()Ljava/lang/String;
+.end method

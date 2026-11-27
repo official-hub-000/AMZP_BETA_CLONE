@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:gravity="center" android:orientation="vertical" android:clipChildren="false" android:clipToPadding="false" android:layout_width="56.0dp" android:layout_height="56.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/ivFunctionIcon" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/icon_edit_effect" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/ivBadge" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="14.0dp" android:layout_marginTop="-3.0dp" android:layout_marginStart="28.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/ivFunctionIcon" />
+    <androidx.appcompat.widget.AppCompatTextView android:textSize="10.0sp" android:textColor="@color/text_input_gray" android:gravity="center" android:id="@id/tvFunctionName" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:maxLines="2" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="5.0sp" app:layout_constraintTop_toBottomOf="@id/ivFunctionIcon" />
+</androidx.constraintlayout.widget.ConstraintLayout>

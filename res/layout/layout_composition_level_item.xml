@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:background="@drawable/bg_white_radius_12dp" android:layout_width="40.0dp" android:layout_height="40.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textSize="9.0dp" android:textColor="@color/text_input_gray" android:gravity="center" android:id="@id/txtLevel" android:layout_width="wrap_content" android:layout_height="14.0dp" android:layout_marginTop="4.0dp" android:text="@string/composition_level" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <TextView android:textSize="14.0dp" android:textColor="@color/color_first_level" android:gravity="center" android:id="@id/txtLevelNumber" android:layout_width="wrap_content" android:layout_height="18.0dp" android:layout_marginBottom="6.0dp" android:fontFamily="@font/montserrat_italic" android:textFontWeight="600" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat android:orientation="vertical" android:layout_width="52.0dp" android:layout_height="246.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.appcompat.widget.AppCompatImageView android:layout_gravity="center_horizontal" android:id="@id/ivBlur" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/icon_edit_blur" />
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="2.0dp" android:paddingEnd="2.0dp">
+        <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/tvBlur0" android:layout_width="match_parent" android:layout_height="40.0dp" android:layout_marginTop="4.0dp" android:text="0" />
+        <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/tvBlur90" android:layout_width="match_parent" android:layout_height="40.0dp" android:layout_marginTop="4.0dp" android:text="90" />
+        <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/tvBlur180" android:layout_width="match_parent" android:layout_height="40.0dp" android:layout_marginTop="4.0dp" android:text="180" />
+        <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/tvBlur270" android:layout_width="match_parent" android:layout_height="40.0dp" android:layout_marginTop="4.0dp" android:text="270" />
+        <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/tvBlur360" android:layout_width="match_parent" android:layout_height="40.0dp" android:layout_marginTop="4.0dp" android:text="360" />
+        <Space android:layout_width="match_parent" android:layout_height="2.0dp" />
+    </LinearLayout>
+</androidx.appcompat.widget.LinearLayoutCompat>

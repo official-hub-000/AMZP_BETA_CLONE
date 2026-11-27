@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@color/color_second_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="16.0dp" android:paddingEnd="16.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:id="@id/titleLayout" android:layout_width="match_parent" android:layout_height="44.0dp">
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/backBt" android:layout_width="40.0dp" android:layout_height="40.0dp" android:scaleType="centerInside" android:layout_centerVertical="true" android:layout_alignParentStart="true" app:srcCompat="@drawable/icon_back" />
+        <TextView android:textSize="14.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setting_code_import" android:layout_centerInParent="true" />
+    </RelativeLayout>
+    <TextView android:textSize="12.0dp" android:textColor="@color/label_secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:text="@string/import_projectsetting_tip" />
+    <LinearLayout android:orientation="vertical" android:background="@drawable/white_corner_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp">
+        <RelativeLayout android:id="@id/enterLayout" android:layout_width="match_parent" android:layout_height="52.0dp">
+            <TextView android:textSize="14.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/import_project_enter" android:layout_centerVertical="true" android:layout_marginStart="16.0dp" android:layout_alignParentStart="true" />
+            <androidx.appcompat.widget.AppCompatImageView android:id="@id/iconEnterProject" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginEnd="16.0dp" android:layout_alignParentEnd="true" app:srcCompat="@drawable/icon_import_select" />
+        </RelativeLayout>
+        <View android:background="@color/trans_6" android:layout_width="match_parent" android:layout_height="1.0dp" />
+        <RelativeLayout android:id="@id/replaceLayout" android:layout_width="match_parent" android:layout_height="52.0dp">
+            <TextView android:textSize="14.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/import_project_replace" android:layout_centerVertical="true" android:layout_marginStart="16.0dp" android:layout_alignParentStart="true" />
+            <androidx.appcompat.widget.AppCompatImageView android:id="@id/iconReplace" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginEnd="16.0dp" android:layout_alignParentEnd="true" app:srcCompat="@drawable/icon_import_select" />
+        </RelativeLayout>
+    </LinearLayout>
+</LinearLayout>

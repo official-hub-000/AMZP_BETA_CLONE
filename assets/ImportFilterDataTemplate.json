@@ -1,0 +1,133 @@
+{
+    "pkgTracks": [
+        {
+            "pkgTrackGuid": "4c7efdcb-8d2a-4f48-9119-e21cfb8dc832",
+            "pkgClips": [
+                {
+                    "pkgClipGuid": "65f4955d-d094-4520-b115-c13a763f4e2e",
+                    "pkgStart": 0.0,
+                    "pkgEnd": 2.0,
+                    "pkgEffects": [
+                        {
+                            "pkgEffectGuid": "4070fa17-4bb0-40f0-b2e6-90c65f4c79c5",
+                            "pkgStart": 0.0,
+                            "pkgEnd": 2.0,
+                            "pkgEffectName": "3_33_0",
+                            "pkgParameters": [
+                                {
+                                    "pkgParamKey": "_InputTex",
+                                    "pkgParamType": 5,
+                                    "pkgParamValue": "",
+                                    "pkgParamEaseMode": 0,
+                                    "pkgParamEaseGroupType": 0,
+                                    "pkgParamKeyframes": [],
+                                    "pkgSeparatedParamKeyframes": [],
+                                    "pkgRelatedParameter": {
+                                        "min_Double": 0.0,
+                                        "max_Double": 0.0,
+                                        "min_Int": 0,
+                                        "max_Int": 0,
+                                        "min_Vector4": {
+                                            "x": 0.0,
+                                            "y": 0.0,
+                                            "z": 0.0,
+                                            "w": 0.0
+                                        },
+                                        "max_Vector4": {
+                                            "x": 0.0,
+                                            "y": 0.0,
+                                            "z": 0.0,
+                                            "w": 0.0
+                                        },
+                                        "paramType": 0,
+                                        "paramRelatedParameters": []
+                                    },
+                                    "pkgParamKeyframeList": []
+                                },
+                                {
+                                    "pkgParamKey": "_InputTexLut",
+                                    "pkgParamType": 4,
+                                    "pkgParamValue": "LutResouceName",
+                                    "pkgParamEaseMode": 0,
+                                    "pkgParamEaseGroupType": 0,
+                                    "pkgParamKeyframes": [],
+                                    "pkgSeparatedParamKeyframes": [],
+                                    "pkgRelatedParameter": {
+                                        "min_Double": 0.0,
+                                        "max_Double": 0.0,
+                                        "min_Int": 0,
+                                        "max_Int": 0,
+                                        "min_Vector4": {
+                                            "x": 0.0,
+                                            "y": 0.0,
+                                            "z": 0.0,
+                                            "w": 0.0
+                                        },
+                                        "max_Vector4": {
+                                            "x": 0.0,
+                                            "y": 0.0,
+                                            "z": 0.0,
+                                            "w": 0.0
+                                        },
+                                        "paramType": 0,
+                                        "paramRelatedParameters": []
+                                    },
+                                    "pkgParamKeyframeList": []
+                                },
+                                {
+                                    "pkgParamKey": "_Intensity",
+                                    "pkgParamType": 0,
+                                    "pkgParamValue": "1",
+                                    "pkgParamEaseMode": 0,
+                                    "pkgParamEaseGroupType": 0,
+                                    "pkgParamKeyframes": [],
+                                    "pkgSeparatedParamKeyframes": [],
+                                    "pkgRelatedParameter": {
+                                        "min_Double": 0.0,
+                                        "max_Double": 0.0,
+                                        "min_Int": 0,
+                                        "max_Int": 0,
+                                        "min_Vector4": {
+                                            "x": 0.0,
+                                            "y": 0.0,
+                                            "z": 0.0,
+                                            "w": 0.0
+                                        },
+                                        "max_Vector4": {
+                                            "x": 0.0,
+                                            "y": 0.0,
+                                            "z": 0.0,
+                                            "w": 0.0
+                                        },
+                                        "paramType": 0,
+                                        "paramRelatedParameters": []
+                                    },
+                                    "pkgParamKeyframeList": []
+                                }
+                            ],
+                            "pkgAfterParameteres": [],
+                            "pkgStartIndex": 0,
+                            "pkgEndIndex": 0
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "pkgTime": 2.0,
+    "pkgInfo": {
+        "packageKey": "LutPakeageKeyValue",
+        "frameRatio": 0,
+        "outputFrameSize": {
+            "width": 0,
+            "height": 0
+        },
+        "platform": {
+            "v": "20211020102543",
+            "iphone": {
+                "v": "20211021",
+                "shaderAssetsUrl": ""
+            }
+        }
+    }
+}

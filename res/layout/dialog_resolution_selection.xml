@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView android:orientation="vertical" android:layout_width="138.0dp" android:layout_height="wrap_content" android:translationZ="@dimen/shadow_size" android:outlineSpotShadowColor="@color/shadow_color" app:cardCornerRadius="16.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <FrameLayout android:id="@id/flContainer" android:layout_width="match_parent" android:layout_height="32.0dp" android:paddingHorizontal="12.0dp">
+            <TextView android:textSize="10.0dp" android:textStyle="bold" android:textColor="@color/color_second_level" android:layout_gravity="start|center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/preview_resolution" />
+            <ImageView android:layout_gravity="end|center" android:id="@id/ivTriangle" android:layout_width="16.0dp" android:layout_height="16.0dp" android:src="@drawable/icon_top_triangle" />
+        </FrameLayout>
+        <View android:background="@color/trans_6" android:layout_width="match_parent" android:layout_height="0.5dp" />
+        <FrameLayout android:id="@id/flFullContainer" android:layout_width="match_parent" android:layout_height="40.0dp" android:paddingHorizontal="12.0dp">
+            <TextView android:textSize="12.0dp" android:textColor="@color/color_first_level" android:layout_gravity="start|center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/str_full" android:fontFamily="@font/montserrat_regular" />
+            <ImageView android:layout_gravity="end|center" android:layout_width="24.0dp" android:layout_height="24.0dp" />
+        </FrameLayout>
+        <FrameLayout android:id="@id/flHalfContainer" android:layout_width="match_parent" android:layout_height="40.0dp" android:paddingHorizontal="12.0dp">
+            <TextView android:textSize="12.0dp" android:textColor="@color/color_first_level" android:layout_gravity="start|center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/str_half" android:fontFamily="@font/montserrat_regular" />
+            <ImageView android:layout_gravity="end|center" android:layout_width="24.0dp" android:layout_height="24.0dp" />
+        </FrameLayout>
+        <FrameLayout android:id="@id/flQuarterContainer" android:layout_width="match_parent" android:layout_height="40.0dp" android:paddingHorizontal="12.0dp">
+            <TextView android:textSize="12.0dp" android:textColor="@color/color_first_level" android:layout_gravity="start|center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/str_quarter" android:fontFamily="@font/montserrat_regular" />
+            <ImageView android:layout_gravity="end|center" android:layout_width="24.0dp" android:layout_height="24.0dp" />
+        </FrameLayout>
+        <FrameLayout android:id="@id/flEighthContainer" android:layout_width="match_parent" android:layout_height="40.0dp" android:paddingHorizontal="12.0dp">
+            <TextView android:textSize="12.0dp" android:textColor="@color/color_first_level" android:layout_gravity="start|center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/str_eighth" android:fontFamily="@font/montserrat_regular" />
+            <ImageView android:layout_gravity="end|center" android:layout_width="24.0dp" android:layout_height="24.0dp" />
+        </FrameLayout>
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

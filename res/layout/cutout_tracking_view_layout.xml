@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/root" android:background="#a8ffffff" android:layout_width="match_parent" android:layout_height="418.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/stopLayout" android:paddingTop="14.0dp" android:paddingBottom="14.0dp" android:layout_width="wrap_content" android:layout_height="52.0dp" android:layout_marginBottom="80.0dp" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" android:paddingStart="24.0dp" android:paddingEnd="24.0dp">
+        <androidx.appcompat.widget.AppCompatImageView android:layout_width="24.0dp" android:layout_height="24.0dp" app:srcCompat="@drawable/cutout_play" />
+        <TextView android:textSize="16.0dp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cutout_track_progress_stop_text" />
+    </LinearLayout>
+</RelativeLayout>

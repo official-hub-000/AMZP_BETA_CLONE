@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:paddingTop="24.0dp" android:paddingBottom="20.0dp" android:layout_width="295.0dp" android:layout_height="wrap_content" android:paddingStart="24.0dp" android:paddingEnd="24.0dp">
+        <TextView android:textSize="16.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setting_code_import" />
+        <TextView android:textSize="12.0dp" android:textColor="@color/color_first_level" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:text="@string/dialog_import_setting_desc" />
+        <RelativeLayout android:id="@id/enterLayout" android:layout_width="match_parent" android:layout_height="44.0dp" android:layout_marginTop="12.0dp">
+            <TextView android:textSize="14.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/import_project_enter" android:layout_centerVertical="true" android:layout_marginStart="16.0dp" android:layout_alignParentStart="true" />
+            <androidx.appcompat.widget.AppCompatImageView android:id="@id/iconEnterProject" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginEnd="16.0dp" android:layout_alignParentEnd="true" app:srcCompat="@drawable/icon_import_select" />
+        </RelativeLayout>
+        <RelativeLayout android:id="@id/replaceLayout" android:layout_width="match_parent" android:layout_height="44.0dp" android:layout_marginTop="4.0dp">
+            <TextView android:textSize="14.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/import_project_replace" android:layout_centerVertical="true" android:layout_marginStart="16.0dp" android:layout_alignParentStart="true" />
+            <androidx.appcompat.widget.AppCompatImageView android:id="@id/iconReplace" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginEnd="16.0dp" android:layout_alignParentEnd="true" app:srcCompat="@drawable/icon_import_select" />
+        </RelativeLayout>
+        <TextView android:textSize="12.0dp" android:textColor="@color/label_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:text="@string/dialog_import_setting_tip" />
+        <com.pinguo.blurrr.uiwidgetModule.BlurrrButton android:textStyle="bold" android:id="@id/confirmBt" android:layout_width="match_parent" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:text="@string/confirm" app:text_size="14" app:type="Primary" />
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:id="@id/noMoreShowLayer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dp">
+            <ToggleButton android:id="@id/toggleButton" android:background="@drawable/single_toggle_button_bg" android:layout_width="20.0dp" android:layout_height="20.0dp" android:textOn="" android:textOff="" />
+            <TextView android:textSize="14.0dp" android:textStyle="bold" android:textColor="@color/color_second_level" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/no_more_show" android:layout_marginStart="2.0dp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

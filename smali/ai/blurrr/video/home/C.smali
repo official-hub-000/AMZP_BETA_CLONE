@@ -1,0 +1,79 @@
+.class public final Lai/blurrr/video/home/C;
+.super Lkotlin/coroutines/jvm/internal/SuspendLambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function2;
+
+
+# instance fields
+.field public final synthetic n:LW7/v;
+
+
+# direct methods
+.method public constructor <init>(LW7/v;Lkotlin/coroutines/Continuation;)V
+    .locals 0
+
+    iput-object p1, p0, Lai/blurrr/video/home/C;->n:LW7/v;
+
+    const/4 p1, 0x2
+
+    invoke-direct {p0, p1, p2}, Lkotlin/coroutines/jvm/internal/SuspendLambda;-><init>(ILkotlin/coroutines/Continuation;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final create(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
+    .locals 0
+
+    new-instance p1, Lai/blurrr/video/home/C;
+
+    iget-object p0, p0, Lai/blurrr/video/home/C;->n:LW7/v;
+
+    invoke-direct {p1, p0, p2}, Lai/blurrr/video/home/C;-><init>(LW7/v;Lkotlin/coroutines/Continuation;)V
+
+    return-object p1
+.end method
+
+.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
+
+    check-cast p1, Lkotlinx/coroutines/CoroutineScope;
+
+    check-cast p2, Lkotlin/coroutines/Continuation;
+
+    invoke-virtual {p0, p1, p2}, Lai/blurrr/video/home/C;->create(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
+
+    move-result-object p0
+
+    check-cast p0, Lai/blurrr/video/home/C;
+
+    sget-object p1, LD8/h;->a:LD8/h;
+
+    invoke-virtual {p0, p1}, Lai/blurrr/video/home/C;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+
+    return-object p1
+.end method
+
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 1
+
+    sget-object v0, Lkotlin/coroutines/intrinsics/CoroutineSingletons;->COROUTINE_SUSPENDED:Lkotlin/coroutines/intrinsics/CoroutineSingletons;
+
+    invoke-static {p1}, Lkotlin/a;->b(Ljava/lang/Object;)V
+
+    sget-object p1, Lx/j;->a:Lx/j;
+
+    iget-object p0, p0, Lai/blurrr/video/home/C;->n:LW7/v;
+
+    iget-object p0, p0, LW7/v;->d:Lcom/pinguo/blurrr/model/domain/ProjectConfig;
+
+    sget-object v0, Lai/blurrr/video/collect/gen/project_basic/project_status;->project_status_draft_open:Lai/blurrr/video/collect/gen/project_basic/project_status;
+
+    invoke-static {p1, p0, v0}, Lx/j;->c(Lx/j;Lcom/pinguo/blurrr/model/domain/ProjectConfig;Lai/blurrr/video/collect/gen/project_basic/project_status;)V
+
+    sget-object p0, LD8/h;->a:LD8/h;
+
+    return-object p0
+.end method

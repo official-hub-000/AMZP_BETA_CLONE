@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:gravity="fill_horizontal|center" android:id="@id/background">
+        <shape android:shape="rectangle">
+            <corners android:radius="4.0dp" />
+            <size android:height="12.0dp" />
+            <solid android:color="@color/trans_8" />
+        </shape>
+    </item>
+    <item android:gravity="fill_horizontal|center" android:id="@id/progress">
+        <scale android:scaleWidth="100%">
+            <shape android:shape="rectangle">
+                <corners android:topLeftRadius="4.0dp" android:bottomLeftRadius="4.0dp" />
+                <size android:height="12.0dp" />
+                <solid android:color="@color/color_danger" />
+            </shape>
+        </scale>
+    </item>
+</layer-list>

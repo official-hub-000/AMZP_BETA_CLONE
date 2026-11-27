@@ -1,0 +1,94 @@
+.class final Lcom/anythink/core/d/f$1;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/anythink/core/common/j/l;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/anythink/core/d/f;->a(Lcom/anythink/core/common/f/ab;Lcom/anythink/core/d/f$a;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field final synthetic a:Lcom/anythink/core/d/f$a;
+
+.field final synthetic b:Lcom/anythink/core/d/f;
+
+
+# direct methods
+.method public constructor <init>(Lcom/anythink/core/d/f;Lcom/anythink/core/d/f$a;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/anythink/core/d/f$1;->b:Lcom/anythink/core/d/f;
+
+    iput-object p2, p0, Lcom/anythink/core/d/f$1;->a:Lcom/anythink/core/d/f$a;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final onLoadCanceled(I)V
+    .locals 0
+
+    iget-object p0, p0, Lcom/anythink/core/d/f$1;->a:Lcom/anythink/core/d/f$a;
+
+    if-eqz p0, :cond_0
+
+    const-string p1, "Request cancel"
+
+    invoke-interface {p0, p1}, Lcom/anythink/core/d/f$a;->a(Ljava/lang/String;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final onLoadError(ILjava/lang/String;Lcom/anythink/core/api/AdError;)V
+    .locals 0
+
+    iget-object p0, p0, Lcom/anythink/core/d/f$1;->a:Lcom/anythink/core/d/f$a;
+
+    if-eqz p0, :cond_1
+
+    if-eqz p2, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const-string p2, "Request Strategy error."
+
+    :goto_0
+    invoke-interface {p0, p2}, Lcom/anythink/core/d/f$a;->a(Ljava/lang/String;)V
+
+    :cond_1
+    return-void
+.end method
+
+.method public final onLoadFinish(ILjava/lang/Object;)V
+    .locals 0
+
+    iget-object p1, p0, Lcom/anythink/core/d/f$1;->b:Lcom/anythink/core/d/f;
+
+    invoke-static {p1}, Lcom/anythink/core/d/f;->a(Lcom/anythink/core/d/f;)Landroid/content/Context;
+
+    iget-object p0, p0, Lcom/anythink/core/d/f$1;->a:Lcom/anythink/core/d/f$a;
+
+    invoke-static {p2, p0}, Lcom/anythink/core/d/f;->a(Ljava/lang/Object;Lcom/anythink/core/d/f$a;)V
+
+    return-void
+.end method
+
+.method public final onLoadStart(I)V
+    .locals 0
+
+    return-void
+.end method

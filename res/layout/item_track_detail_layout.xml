@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/root" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="44.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:orientation="horizontal" android:id="@id/flContainer" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.google.android.material.imageview.ShapeableImageView android:layout_gravity="start|center" android:id="@id/ivEyeBg" android:background="#f2f7f7f7" android:layout_width="40.0dp" android:layout_height="40.0dp" app:shapeAppearance="@style/trackEyeBgStyle" />
+    <ImageView android:layout_gravity="start|center" android:id="@id/ivEye" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/icon_track_eye_open" android:layout_marginStart="10.0dp" />
+    <FrameLayout android:layout_gravity="end|center" android:id="@id/flDrag" android:layout_width="34.0dp" android:layout_height="match_parent">
+        <ImageView android:layout_gravity="start|center" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/icon_edit_drag" />
+    </FrameLayout>
+</FrameLayout>

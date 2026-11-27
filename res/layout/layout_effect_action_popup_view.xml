@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/effect_action_popup_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:translationZ="@dimen/shadow_size" android:outlineSpotShadowColor="@color/shadow_color"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:id="@id/copyEffectBtn" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_weight="1.0">
+        <ImageView android:id="@id/iconCopyEffect" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_edit_effect_list_popup_action_copy" android:layout_centerVertical="true" android:contentDescription="icon" android:layout_marginStart="12.0dp" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/color_first_level" android:gravity="start" android:id="@id/tvCopyEffect" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/edit_effect_copy_action" android:layout_centerVertical="true" android:fontFamily="@font/montserrat_bold" android:layout_marginStart="6.0dp" android:layout_toEndOf="@id/iconCopyEffect" />
+    </RelativeLayout>
+    <ImageView android:id="@id/divider" android:background="#0f000000" android:layout_width="match_parent" android:layout_height="1.0dp" android:contentDescription="divider" />
+    <RelativeLayout android:id="@id/deleteEffectBtn" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_weight="1.0">
+        <ImageView android:id="@id/iconDeleteEffect" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_edit_effect_list_popup_action_delete" android:layout_centerVertical="true" android:contentDescription="icon" android:layout_marginStart="12.0dp" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/color_first_level" android:gravity="start" android:id="@id/tvDeleteEffect" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/edit_effect_delete_action" android:layout_centerVertical="true" android:fontFamily="@font/montserrat_bold" android:layout_marginStart="6.0dp" android:layout_toEndOf="@id/iconDeleteEffect" />
+    </RelativeLayout>
+</LinearLayout>

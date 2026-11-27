@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:clipChildren="false" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/playerContainer" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_marginTop="82.0dp" android:layout_marginBottom="8.0dp" app:layout_constraintBottom_toTopOf="@id/divider" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <FrameLayout android:id="@id/flMagnifier" android:visibility="invisible" android:layout_width="120.0dp" android:layout_height="120.0dp" android:layout_marginTop="8.0dp" android:layout_marginStart="8.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/playerContainer">
+        <ai.blurrr.video.editor.cutout.view.MattingMagnifierView android:id="@id/magnifierView" android:background="@null" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </FrameLayout>
+    <View android:id="@id/divider" android:background="@color/trans_6" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginBottom="8.0dp" app:layout_constraintBottom_toTopOf="@id/selfLayout" app:layout_constraintTop_toBottomOf="@id/playerContainer" />
+    <LinearLayout android:orientation="vertical" android:id="@id/selfLayout" android:paddingBottom="16.0dp" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.pinguo.blurrr.uiwidgetModule.BlurrrButton android:id="@id/resetAllBt" android:layout_width="40.0dp" android:layout_height="40.0dp" android:layout_alignParentStart="true" app:icon="@drawable/icon_edit_reset" app:size_mode="Square" app:type="Secondary" />
+            <com.pinguo.blurrr.uiwidgetModule.BlurrrButton android:id="@id/resetCurrentBt" android:layout_width="40.0dp" android:layout_height="40.0dp" android:layout_marginStart="8.0dp" android:layout_toEndOf="@id/resetAllBt" app:icon="@drawable/icon_edit_cutout_reset_current" app:size_mode="Square" app:type="Secondary" />
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/mainStructCutout" android:background="@drawable/bg_theme_black_stroke_radius_12" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="40.0dp" android:layout_alignParentEnd="true">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@id/ivSalientMatting" android:layout_width="24.0dp" android:layout_height="24.0dp" app:srcCompat="@drawable/icon_edit_cutout_main_struct" />
+                <TextView android:textSize="12.0dp" android:textStyle="bold" android:textColor="@color/black" android:id="@id/tvSalientMatting" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/main_struct_cutout" android:layout_marginStart="2.0dp" />
+            </LinearLayout>
+        </RelativeLayout>
+        <ai.blurrr.video.editor.cutout.view.BrushPanelInterceptionView android:orientation="vertical" android:id="@id/llBrushPanel" android:background="@drawable/bg_white_radius_12_stroke" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp">
+            <LinearLayout android:orientation="horizontal" android:background="@drawable/shape_bg" android:layout_width="match_parent" android:layout_height="40.0dp">
+                <FrameLayout android:id="@id/penView" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0">
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+                        <androidx.appcompat.widget.AppCompatImageView android:layout_width="24.0dp" android:layout_height="24.0dp" app:srcCompat="@drawable/icon_edit_cutout_pen_unselect" />
+                        <TextView android:textSize="12.0dp" android:textStyle="bold" android:textColor="@color/label_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pen" android:layout_marginStart="4.0dp" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/penViewSelect" android:background="@drawable/white_radius_10" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="2.0dp" android:elevation="@dimen/shadow_size" android:outlineSpotShadowColor="@color/shadow_color">
+                        <androidx.appcompat.widget.AppCompatImageView android:id="@id/ivPen" android:layout_width="24.0dp" android:layout_height="24.0dp" app:srcCompat="@drawable/icon_edit_cutout_pen" />
+                        <TextView android:textSize="12.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:id="@id/tvPen" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pen" android:layout_marginStart="4.0dp" />
+                    </LinearLayout>
+                </FrameLayout>
+                <FrameLayout android:id="@id/eraserView" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0">
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+                        <androidx.appcompat.widget.AppCompatImageView android:layout_width="24.0dp" android:layout_height="24.0dp" app:srcCompat="@drawable/icon_edit_cutout_eraser_unselect" />
+                        <TextView android:textSize="12.0dp" android:textStyle="bold" android:textColor="@color/label_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/eraser" android:layout_marginStart="4.0dp" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/eraserViewSelect" android:background="@drawable/white_radius_10" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="2.0dp" android:elevation="@dimen/shadow_size" android:outlineSpotShadowColor="@color/shadow_color">
+                        <androidx.appcompat.widget.AppCompatImageView android:id="@id/ivEraser" android:layout_width="24.0dp" android:layout_height="24.0dp" app:srcCompat="@drawable/icon_edit_cutout_eraser" />
+                        <TextView android:textSize="12.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:id="@id/tvEraser" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/eraser" android:layout_marginStart="4.0dp" />
+                    </LinearLayout>
+                </FrameLayout>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="40.0dp" android:paddingStart="16.0dp" android:paddingEnd="16.0dp">
+                <TextView android:textSize="10.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:id="@id/tvSeekbarLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/size" />
+                <SeekBar android:id="@id/seekbar" android:background="@null" android:layout_width="0.0dp" android:layout_height="wrap_content" android:maxHeight="6.0dp" android:max="100" android:progress="10" android:progressDrawable="@drawable/cutout_seekbar_bg" android:thumb="@drawable/cutout_seekbar_thumb" android:layout_weight="1.0" android:layout_marginStart="16.0dp" android:splitTrack="false" android:min="0" />
+                <TextView android:textSize="10.0dp" android:textStyle="bold" android:textColor="@color/color_first_level" android:id="@id/sizeValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="10" android:layout_marginStart="16.0dp" />
+            </LinearLayout>
+        </ai.blurrr.video.editor.cutout.view.BrushPanelInterceptionView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/trackParent" android:background="@color/white" android:layout_width="match_parent" android:layout_height="64.0dp" android:layout_marginTop="8.0dp" android:outlineSpotShadowColor="@color/shadow_color" app:cardCornerRadius="12.0dp" app:cardElevation="@dimen/shadow_size">
+            <LinearLayout android:orientation="horizontal" android:id="@id/trackLayout" android:background="@drawable/bg_white_radius_12_stroke" android:layout_width="match_parent" android:layout_height="64.0dp">
+                <ai.blurrr.video.editor.cutout.view.EditCutoutOperationView android:id="@id/forwardFrame" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" />
+                <ai.blurrr.video.editor.cutout.view.EditCutoutOperationView android:id="@id/forwardTrack" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="8.0dp" />
+                <ai.blurrr.video.editor.cutout.view.EditCutoutOperationView android:id="@id/backwardTrack" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="8.0dp" />
+                <ai.blurrr.video.editor.cutout.view.EditCutoutOperationView android:id="@id/backwardFrame" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="8.0dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <FrameLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="50.0dp" android:layout_marginTop="8.0dp">
+            <com.pinguo.blurrr.uiwidgetModule.BlurrrButton android:layout_gravity="start|center" android:id="@id/closeBt" android:layout_width="40.0dp" android:layout_height="40.0dp" app:icon="@drawable/icon_close" app:size_mode="Square" app:type="Secondary" />
+            <com.pinguo.blurrr.uiwidgetModule.BlurrrButton android:layout_gravity="end|center" android:id="@id/confirmBt" android:layout_width="40.0dp" android:layout_height="40.0dp" app:icon="@drawable/icon_confirm" app:size_mode="Square" app:type="Secondary" />
+            <TextView android:textSize="14.0dp" android:textStyle="bold" android:textColor="@color/black" android:layout_gravity="center" android:id="@id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cut_out" android:drawablePadding="2.0dp" app:drawableEndCompat="@drawable/icon_edit_vip_small" />
+        </FrameLayout>
+    </LinearLayout>
+    <ai.blurrr.video.editor.cutout.view.CutoutTrackingView android:id="@id/cutoutTrackingView" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
+    <ai.blurrr.video.editor.cutout.view.CutoutProgressView android:id="@id/cutoutProgressView" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <ai.blurrr.video.editor.cutout.view.CutoutGuideView android:id="@id/guideView" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>
