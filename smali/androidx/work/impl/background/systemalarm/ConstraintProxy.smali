@@ -1,0 +1,189 @@
+.class public abstract Landroidx/work/impl/background/systemalarm/ConstraintProxy;
+.super Landroid/content/BroadcastReceiver;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Landroidx/work/impl/background/systemalarm/ConstraintProxy$NetworkStateProxy;,
+        Landroidx/work/impl/background/systemalarm/ConstraintProxy$StorageNotLowProxy;,
+        Landroidx/work/impl/background/systemalarm/ConstraintProxy$BatteryChargingProxy;,
+        Landroidx/work/impl/background/systemalarm/ConstraintProxy$BatteryNotLowProxy;
+    }
+.end annotation
+
+
+# static fields
+.field public static final hUw:Ljava/lang/String;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 1
+
+    const-string v0, "ConstraintProxy"
+
+    invoke-static {v0}, Landroidx/work/F;->q(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Landroidx/work/impl/background/systemalarm/ConstraintProxy;->hUw:Ljava/lang/String;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
+
+    return-void
+.end method
+
+.method public static hUw(Landroid/content/Context;Ljava/util/List;)V
+    .locals 7
+
+    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object p1
+
+    const/4 v0, 0x0
+
+    move v1, v0
+
+    move v2, v1
+
+    move v3, v2
+
+    move v4, v3
+
+    :cond_0
+    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v5
+
+    if-eqz v5, :cond_2
+
+    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, LeX4/et;
+
+    iget-object v5, v5, LeX4/et;->uKP:Landroidx/work/CU;
+
+    invoke-virtual {v5}, Landroidx/work/CU;->q()Z
+
+    move-result v6
+
+    or-int/2addr v1, v6
+
+    invoke-virtual {v5}, Landroidx/work/CU;->H()Z
+
+    move-result v6
+
+    or-int/2addr v2, v6
+
+    invoke-virtual {v5}, Landroidx/work/CU;->ojl()Z
+
+    move-result v6
+
+    or-int/2addr v3, v6
+
+    invoke-virtual {v5}, Landroidx/work/CU;->j()Landroidx/work/D;
+
+    move-result-object v5
+
+    sget-object v6, Landroidx/work/D;->j:Landroidx/work/D;
+
+    if-eq v5, v6, :cond_1
+
+    const/4 v5, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    move v5, v0
+
+    :goto_0
+    or-int/2addr v4, v5
+
+    if-eqz v1, :cond_0
+
+    if-eqz v2, :cond_0
+
+    if-eqz v3, :cond_0
+
+    if-eqz v4, :cond_0
+
+    :cond_2
+    invoke-static {p0, v1, v2, v3, v4}, Landroidx/work/impl/background/systemalarm/ConstraintProxyUpdateReceiver;->hUw(Landroid/content/Context;ZZZZ)Landroid/content/Intent;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Landroid/content/Context;->sendBroadcast(Landroid/content/Intent;)V
+
+    return-void
+.end method
+
+.method public static synthetic hUw$001(Landroidx/work/F;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Throwable;)V
+    .locals 1
+
+    invoke-virtual/range {p0 .. p3}, Landroidx/work/F;->hUw(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Throwable;)V
+
+    return-void
+.end method
+
+.method public static synthetic startService$002(Landroid/content/Context;Landroid/content/Intent;)Landroid/content/ComponentName;
+    .locals 1
+
+    invoke-virtual/range {p0 .. p1}, Landroid/content/Context;->startService(Landroid/content/Intent;)Landroid/content/ComponentName;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
+    .locals 8
+
+    const-class v1, Landroidx/work/impl/background/systemalarm/ConstraintProxy;
+
+    const v4, 0x3
+
+    new-array v2, v4, [Ljava/lang/Object;
+
+    const v4, 0x0
+
+    aput-object p0, v2, v4
+
+    const v4, 0x1
+
+    aput-object p1, v2, v4
+
+    const v4, 0x2
+
+    aput-object p2, v2, v4
+
+    const v4, 0x2
+
+    new-array v3, v4, [Ljava/lang/Object;
+
+    const v4, 0x0
+
+    aput-object v1, v3, v4
+
+    const v4, 0x1
+
+    aput-object v2, v3, v4
+
+    const-string/jumbo v0, "yj0QHR7spaOGKRK9"
+
+    invoke-static {v0, v3}, Lcom/pairip/VMRunner;->invoke(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    return-void
+.end method

@@ -1,0 +1,55 @@
+.class public final synthetic Ljq8/n7M;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function1;
+
+
+# instance fields
+.field public final synthetic cD:Lcom/alightcreative/app/motion/scene/SceneSelection;
+
+.field public final synthetic j:Ljq8/js;
+
+.field public final synthetic q:I
+
+.field public final synthetic x:I
+
+
+# direct methods
+.method public synthetic constructor <init>(Ljq8/js;Lcom/alightcreative/app/motion/scene/SceneSelection;II)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Ljq8/n7M;->j:Ljq8/js;
+
+    iput-object p2, p0, Ljq8/n7M;->cD:Lcom/alightcreative/app/motion/scene/SceneSelection;
+
+    iput p3, p0, Ljq8/n7M;->x:I
+
+    iput p4, p0, Ljq8/n7M;->q:I
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 4
+
+    iget-object v0, p0, Ljq8/n7M;->j:Ljq8/js;
+
+    iget-object v1, p0, Ljq8/n7M;->cD:Lcom/alightcreative/app/motion/scene/SceneSelection;
+
+    iget v2, p0, Ljq8/n7M;->x:I
+
+    iget v3, p0, Ljq8/n7M;->q:I
+
+    check-cast p1, Landroidx/activity/qfV;
+
+    invoke-static {v0, v1, v2, v3, p1}, Ljq8/js;->z2f(Ljq8/js;Lcom/alightcreative/app/motion/scene/SceneSelection;IILandroidx/activity/qfV;)Lkotlin/Unit;
+
+    move-result-object p1
+
+    return-object p1
+.end method

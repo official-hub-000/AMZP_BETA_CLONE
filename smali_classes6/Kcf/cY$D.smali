@@ -1,0 +1,56 @@
+.class final LKcf/cY$D;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function0;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = LKcf/cY;->Txi(LGZ0/Xo;LGZ0/mW;Liu7/Tn;ZZZLGZ0/LxM;LLCA/N5W;LGZ0/hz8;Landroidx/compose/ui/focus/Enc;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x18
+    name = null
+.end annotation
+
+
+# instance fields
+.field final synthetic j:LKcf/cY;
+
+
+# direct methods
+.method constructor <init>(LKcf/cY;)V
+    .locals 0
+
+    iput-object p1, p0, LKcf/cY$D;->j:LKcf/cY;
+
+    const/4 p1, 0x0
+
+    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public bridge synthetic invoke()Ljava/lang/Object;
+    .locals 1
+
+    invoke-virtual {p0}, LKcf/cY$D;->invoke()V
+
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+.end method
+
+.method public final invoke()V
+    .locals 1
+
+    iget-object v0, p0, LKcf/cY$D;->j:LKcf/cY;
+
+    invoke-static {v0}, LsSS/Enc;->ojl(LsSS/qfV;)V
+
+    return-void
+.end method

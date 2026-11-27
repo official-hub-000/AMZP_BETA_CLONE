@@ -1,0 +1,45 @@
+.class public final synthetic Landroidx/media3/exoplayer/i2;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic cD:Landroid/util/Pair;
+
+.field public final synthetic j:Landroidx/media3/exoplayer/a9t$xfY;
+
+.field public final synthetic x:Lcc4/qfV;
+
+
+# direct methods
+.method public synthetic constructor <init>(Landroidx/media3/exoplayer/a9t$xfY;Landroid/util/Pair;Lcc4/qfV;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Landroidx/media3/exoplayer/i2;->j:Landroidx/media3/exoplayer/a9t$xfY;
+
+    iput-object p2, p0, Landroidx/media3/exoplayer/i2;->cD:Landroid/util/Pair;
+
+    iput-object p3, p0, Landroidx/media3/exoplayer/i2;->x:Lcc4/qfV;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 3
+
+    iget-object v0, p0, Landroidx/media3/exoplayer/i2;->j:Landroidx/media3/exoplayer/a9t$xfY;
+
+    iget-object v1, p0, Landroidx/media3/exoplayer/i2;->cD:Landroid/util/Pair;
+
+    iget-object v2, p0, Landroidx/media3/exoplayer/i2;->x:Lcc4/qfV;
+
+    invoke-static {v0, v1, v2}, Landroidx/media3/exoplayer/a9t$xfY;->Bb(Landroidx/media3/exoplayer/a9t$xfY;Landroid/util/Pair;Lcc4/qfV;)V
+
+    return-void
+.end method

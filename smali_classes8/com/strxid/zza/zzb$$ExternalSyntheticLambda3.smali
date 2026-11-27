@@ -1,0 +1,71 @@
+.class public final synthetic Lcom/strxid/zza/zzb$$ExternalSyntheticLambda3;
+.super Ljava/lang/Object;
+.source "Dex2C"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# annotations
+.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
+    holder = "Lcom/strxid/zza/zzb;"
+    method = "lambda$xyz$3"
+    proto = "(Ljava/lang/ref/WeakReference;Landroid/content/SharedPreferences;IILorg/json/JSONObject;)V"
+.end annotation
+
+.annotation build Lcom/android/tools/r8/annotations/SynthesizedClassV2;
+    apiLevel = -0x2
+    kind = 0x1c
+    versionHash = "cbd4c57888e08b903a50082e8040806b0c79bdc3f3008bd67f5febb2a47b439e"
+.end annotation
+
+
+# instance fields
+.field public final f$0:Ljava/lang/ref/WeakReference;
+
+.field public final f$1:Landroid/content/SharedPreferences;
+
+.field public final f$2:I
+
+.field public final f$3:I
+
+.field public final f$4:Lorg/json/JSONObject;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 2
+
+    const/16 v0, 0x1d
+
+    const-class v1, Lcom/strxid/zza/zzb$$ExternalSyntheticLambda3;
+
+    invoke-static {v0, v1}, LX0/FvckYov;->registerNativesForClass(ILjava/lang/Class;)V
+
+    invoke-static {v1}, LX0/hidden/Hidden0;->special_clinit_29_20(Ljava/lang/Class;)V
+
+    return-void
+.end method
+
+.method public synthetic constructor <init>(Ljava/lang/ref/WeakReference;Landroid/content/SharedPreferences;IILorg/json/JSONObject;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/strxid/zza/zzb$$ExternalSyntheticLambda3;->f$0:Ljava/lang/ref/WeakReference;
+
+    iput-object p2, p0, Lcom/strxid/zza/zzb$$ExternalSyntheticLambda3;->f$1:Landroid/content/SharedPreferences;
+
+    iput p3, p0, Lcom/strxid/zza/zzb$$ExternalSyntheticLambda3;->f$2:I
+
+    iput p4, p0, Lcom/strxid/zza/zzb$$ExternalSyntheticLambda3;->f$3:I
+
+    iput-object p5, p0, Lcom/strxid/zza/zzb$$ExternalSyntheticLambda3;->f$4:Lorg/json/JSONObject;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final native run()V
+.end method

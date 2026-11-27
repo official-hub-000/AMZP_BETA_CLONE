@@ -1,0 +1,56 @@
+.class public abstract Lio/grpc/ManagedChannelProvider;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lio/grpc/ManagedChannelProvider$ProviderNotFoundException;
+    }
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public static x()Lio/grpc/ManagedChannelProvider;
+    .locals 2
+
+    invoke-static {}, Lio/grpc/ManagedChannelRegistry;->j()Lio/grpc/ManagedChannelRegistry;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lio/grpc/ManagedChannelRegistry;->x()Lio/grpc/ManagedChannelProvider;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    return-object v0
+
+    :cond_0
+    new-instance v0, Lio/grpc/ManagedChannelProvider$ProviderNotFoundException;
+
+    const-string v1, "No functional channel service provider found. Try adding a dependency on the grpc-okhttp, grpc-netty, or grpc-netty-shaded artifact"
+
+    invoke-direct {v0, v1}, Lio/grpc/ManagedChannelProvider$ProviderNotFoundException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+.end method
+
+
+# virtual methods
+.method protected abstract cD()I
+.end method
+
+.method protected abstract hUw(Ljava/lang/String;)Lio/grpc/m;
+.end method
+
+.method protected abstract j()Z
+.end method

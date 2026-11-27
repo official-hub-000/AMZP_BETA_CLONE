@@ -1,0 +1,322 @@
+.class final Lz1V/XSt$CU;
+.super Lkotlin/coroutines/jvm/internal/SuspendLambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function1;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lz1V/XSt;->cD(Ljava/util/Collection;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x18
+    name = null
+.end annotation
+
+
+# instance fields
+.field final synthetic H:Lz1V/XSt;
+
+.field final synthetic X:Ljava/util/Collection;
+
+.field cD:Ljava/lang/Object;
+
+.field j:Ljava/lang/Object;
+
+.field q:I
+
+.field x:Ljava/lang/Object;
+
+
+# direct methods
+.method constructor <init>(Lz1V/XSt;Ljava/util/Collection;Lkotlin/coroutines/Continuation;)V
+    .locals 0
+
+    iput-object p1, p0, Lz1V/XSt$CU;->H:Lz1V/XSt;
+
+    iput-object p2, p0, Lz1V/XSt$CU;->X:Ljava/util/Collection;
+
+    const/4 p1, 0x1
+
+    invoke-direct {p0, p1, p3}, Lkotlin/coroutines/jvm/internal/SuspendLambda;-><init>(ILkotlin/coroutines/Continuation;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final create(Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
+    .locals 3
+
+    new-instance v0, Lz1V/XSt$CU;
+
+    iget-object v1, p0, Lz1V/XSt$CU;->H:Lz1V/XSt;
+
+    iget-object v2, p0, Lz1V/XSt$CU;->X:Ljava/util/Collection;
+
+    invoke-direct {v0, v1, v2, p1}, Lz1V/XSt$CU;-><init>(Lz1V/XSt;Ljava/util/Collection;Lkotlin/coroutines/Continuation;)V
+
+    return-object v0
+.end method
+
+.method public final hUw(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    .locals 1
+
+    invoke-virtual {p0, p1}, Lz1V/XSt$CU;->create(Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
+
+    move-result-object p1
+
+    check-cast p1, Lz1V/XSt$CU;
+
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    invoke-virtual {p1, v0}, Lz1V/XSt$CU;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public bridge synthetic invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
+
+    check-cast p1, Lkotlin/coroutines/Continuation;
+
+    invoke-virtual {p0, p1}, Lz1V/XSt$CU;->hUw(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 8
+
+    invoke-static {}, Lkotlin/coroutines/intrinsics/IntrinsicsKt;->getCOROUTINE_SUSPENDED()Ljava/lang/Object;
+
+    move-result-object v0
+
+    iget v1, p0, Lz1V/XSt$CU;->q:I
+
+    const/4 v2, 0x2
+
+    const/4 v3, 0x1
+
+    const/4 v4, 0x0
+
+    if-eqz v1, :cond_2
+
+    if-eq v1, v3, :cond_1
+
+    if-ne v1, v2, :cond_0
+
+    iget-object v0, p0, Lz1V/XSt$CU;->cD:Ljava/lang/Object;
+
+    check-cast v0, Lz1V/XSt;
+
+    iget-object v1, p0, Lz1V/XSt$CU;->j:Ljava/lang/Object;
+
+    check-cast v1, Lm3G/xfY;
+
+    :try_start_0
+    invoke-static {p1}, Lkotlin/ResultKt;->throwOnFailure(Ljava/lang/Object;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto/16 :goto_3
+
+    :catchall_0
+    move-exception p1
+
+    goto/16 :goto_4
+
+    :cond_0
+    new-instance p1, Ljava/lang/IllegalStateException;
+
+    const-string v0, "call to \'resume\' before \'invoke\' with coroutine"
+
+    invoke-direct {p1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+
+    :cond_1
+    iget-object v1, p0, Lz1V/XSt$CU;->x:Ljava/lang/Object;
+
+    check-cast v1, Ljava/util/Collection;
+
+    iget-object v3, p0, Lz1V/XSt$CU;->cD:Ljava/lang/Object;
+
+    check-cast v3, Lz1V/XSt;
+
+    iget-object v5, p0, Lz1V/XSt$CU;->j:Ljava/lang/Object;
+
+    check-cast v5, Lm3G/xfY;
+
+    invoke-static {p1}, Lkotlin/ResultKt;->throwOnFailure(Ljava/lang/Object;)V
+
+    move-object p1, v5
+
+    move-object v5, v1
+
+    move-object v1, v3
+
+    goto :goto_0
+
+    :cond_2
+    invoke-static {p1}, Lkotlin/ResultKt;->throwOnFailure(Ljava/lang/Object;)V
+
+    iget-object p1, p0, Lz1V/XSt$CU;->H:Lz1V/XSt;
+
+    invoke-static {p1}, Lz1V/XSt;->H(Lz1V/XSt;)Lm3G/xfY;
+
+    move-result-object p1
+
+    iget-object v1, p0, Lz1V/XSt$CU;->H:Lz1V/XSt;
+
+    iget-object v5, p0, Lz1V/XSt$CU;->X:Ljava/util/Collection;
+
+    iput-object p1, p0, Lz1V/XSt$CU;->j:Ljava/lang/Object;
+
+    iput-object v1, p0, Lz1V/XSt$CU;->cD:Ljava/lang/Object;
+
+    iput-object v5, p0, Lz1V/XSt$CU;->x:Ljava/lang/Object;
+
+    iput v3, p0, Lz1V/XSt$CU;->q:I
+
+    invoke-interface {p1, v4, p0}, Lm3G/xfY;->ojl(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+
+    move-result-object v3
+
+    if-ne v3, v0, :cond_3
+
+    goto :goto_2
+
+    :cond_3
+    :goto_0
+    :try_start_1
+    invoke-static {v1}, Lz1V/XSt;->q(Lz1V/XSt;)Lz1V/CU;
+
+    move-result-object v3
+
+    check-cast v5, Ljava/lang/Iterable;
+
+    new-instance v6, Ljava/util/ArrayList;
+
+    const/16 v7, 0xa
+
+    invoke-static {v5, v7}, Lkotlin/collections/CollectionsKt;->collectionSizeOrDefault(Ljava/lang/Iterable;I)I
+
+    move-result v7
+
+    invoke-direct {v6, v7}, Ljava/util/ArrayList;-><init>(I)V
+
+    invoke-interface {v5}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+
+    move-result-object v5
+
+    :goto_1
+    invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v7
+
+    if-eqz v7, :cond_4
+
+    invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v7
+
+    check-cast v7, Lcom/bendingspoons/spidersense/domain/entities/CompleteDebugEvent;
+
+    invoke-virtual {v7}, Lcom/bendingspoons/spidersense/domain/entities/CompleteDebugEvent;->getId()Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-interface {v6, v7}, Ljava/util/Collection;->add(Ljava/lang/Object;)Z
+
+    goto :goto_1
+
+    :catchall_1
+    move-exception v0
+
+    move-object v1, p1
+
+    move-object p1, v0
+
+    goto :goto_4
+
+    :cond_4
+    iput-object p1, p0, Lz1V/XSt$CU;->j:Ljava/lang/Object;
+
+    iput-object v1, p0, Lz1V/XSt$CU;->cD:Ljava/lang/Object;
+
+    iput-object v4, p0, Lz1V/XSt$CU;->x:Ljava/lang/Object;
+
+    iput v2, p0, Lz1V/XSt$CU;->q:I
+
+    invoke-interface {v3, v6, p0}, Lz1V/CU;->hUw(Ljava/util/Collection;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+
+    move-result-object v2
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    if-ne v2, v0, :cond_5
+
+    :goto_2
+    return-object v0
+
+    :cond_5
+    move-object v0, v1
+
+    move-object v1, p1
+
+    move-object p1, v2
+
+    :goto_3
+    :try_start_2
+    check-cast p1, Ljava/lang/Number;
+
+    invoke-virtual {p1}, Ljava/lang/Number;->intValue()I
+
+    move-result p1
+
+    invoke-virtual {v0}, Lz1V/XSt;->w()LrKn/soy;
+
+    move-result-object v0
+
+    invoke-interface {v0}, LrKn/soy;->getValue()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/Number;
+
+    invoke-virtual {v2}, Ljava/lang/Number;->longValue()J
+
+    move-result-wide v2
+
+    int-to-long v5, p1
+
+    sub-long/2addr v2, v5
+
+    invoke-static {v2, v3}, Lkotlin/coroutines/jvm/internal/Boxing;->boxLong(J)Ljava/lang/Long;
+
+    move-result-object p1
+
+    invoke-interface {v0, p1}, LrKn/soy;->setValue(Ljava/lang/Object;)V
+
+    sget-object p1, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    invoke-interface {v1, v4}, Lm3G/xfY;->F0(Ljava/lang/Object;)V
+
+    sget-object p1, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object p1
+
+    :goto_4
+    invoke-interface {v1, v4}, Lm3G/xfY;->F0(Ljava/lang/Object;)V
+
+    throw p1
+.end method

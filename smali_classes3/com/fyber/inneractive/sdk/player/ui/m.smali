@@ -1,0 +1,13 @@
+.class public interface abstract Lcom/fyber/inneractive/sdk/player/ui/m;
+.super Ljava/lang/Object;
+
+
+# virtual methods
+.method public abstract a()Z
+.end method
+
+.method public abstract destroy()V
+.end method
+
+.method public abstract getContext()Landroid/content/Context;
+.end method

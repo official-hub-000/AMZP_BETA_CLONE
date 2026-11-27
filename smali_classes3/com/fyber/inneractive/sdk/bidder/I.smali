@@ -1,0 +1,50 @@
+.class public final Lcom/fyber/inneractive/sdk/bidder/I;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/fyber/inneractive/sdk/protobuf/f0;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(I)Lcom/fyber/inneractive/sdk/protobuf/e0;
+    .locals 1
+
+    if-eqz p1, :cond_2
+
+    const/4 v0, 0x1
+
+    if-eq p1, v0, :cond_1
+
+    const/4 v0, 0x2
+
+    if-eq p1, v0, :cond_0
+
+    const/4 p1, 0x0
+
+    return-object p1
+
+    :cond_0
+    sget-object p1, Lcom/fyber/inneractive/sdk/bidder/J;->VIDEO:Lcom/fyber/inneractive/sdk/bidder/J;
+
+    return-object p1
+
+    :cond_1
+    sget-object p1, Lcom/fyber/inneractive/sdk/bidder/J;->DISPLAY:Lcom/fyber/inneractive/sdk/bidder/J;
+
+    return-object p1
+
+    :cond_2
+    sget-object p1, Lcom/fyber/inneractive/sdk/bidder/J;->UNITCONTENTTYPEUNKNOWN:Lcom/fyber/inneractive/sdk/bidder/J;
+
+    return-object p1
+.end method

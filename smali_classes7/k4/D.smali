@@ -1,0 +1,46 @@
+.class final Lk4/D;
+.super Ljava/lang/Object;
+
+
+# static fields
+.field public static final hUw:Lk4/D;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Lk4/D;
+
+    invoke-direct {v0}, Lk4/D;-><init>()V
+
+    sput-object v0, Lk4/D;->hUw:Lk4/D;
+
+    return-void
+.end method
+
+.method private constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final hUw(Landroid/graphics/Canvas;Ljava/lang/CharSequence;IIIIFFZLandroid/graphics/Paint;)V
+    .locals 0
+
+    invoke-virtual/range {p1 .. p10}, Landroid/graphics/Canvas;->drawTextRun(Ljava/lang/CharSequence;IIIIFFZLandroid/graphics/Paint;)V
+
+    return-void
+.end method
+
+.method public final j(Landroid/graphics/Canvas;[CIIIIFFZLandroid/graphics/Paint;)V
+    .locals 0
+
+    invoke-virtual/range {p1 .. p10}, Landroid/graphics/Canvas;->drawTextRun([CIIIIFFZLandroid/graphics/Paint;)V
+
+    return-void
+.end method

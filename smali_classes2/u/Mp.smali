@@ -1,0 +1,205 @@
+.class public final Lu/Mp;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lu/g;
+
+
+# instance fields
+.field private final cD:Ljava/lang/Object;
+
+.field private final hUw:F
+
+.field private final j:F
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 0
+
+    return-void
+.end method
+
+.method public constructor <init>(FFLjava/lang/Object;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput p1, p0, Lu/Mp;->hUw:F
+
+    iput p2, p0, Lu/Mp;->j:F
+
+    iput-object p3, p0, Lu/Mp;->cD:Ljava/lang/Object;
+
+    return-void
+.end method
+
+.method public synthetic constructor <init>(FFLjava/lang/Object;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+    .locals 0
+
+    and-int/lit8 p5, p4, 0x1
+
+    if-eqz p5, :cond_0
+
+    const/high16 p1, 0x3f800000    # 1.0f
+
+    :cond_0
+    and-int/lit8 p5, p4, 0x2
+
+    if-eqz p5, :cond_1
+
+    const p2, 0x44bb8000    # 1500.0f
+
+    :cond_1
+    and-int/lit8 p4, p4, 0x4
+
+    if-eqz p4, :cond_2
+
+    const/4 p3, 0x0
+
+    :cond_2
+    invoke-direct {p0, p1, p2, p3}, Lu/Mp;-><init>(FFLjava/lang/Object;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final H()F
+    .locals 1
+
+    iget v0, p0, Lu/Mp;->j:F
+
+    return v0
+.end method
+
+.method public final X()Ljava/lang/Object;
+    .locals 1
+
+    iget-object v0, p0, Lu/Mp;->cD:Ljava/lang/Object;
+
+    return-object v0
+.end method
+
+.method public equals(Ljava/lang/Object;)Z
+    .locals 3
+
+    instance-of v0, p1, Lu/Mp;
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_0
+
+    check-cast p1, Lu/Mp;
+
+    iget v0, p1, Lu/Mp;->hUw:F
+
+    iget v2, p0, Lu/Mp;->hUw:F
+
+    cmpg-float v0, v0, v2
+
+    if-nez v0, :cond_0
+
+    iget v0, p1, Lu/Mp;->j:F
+
+    iget v2, p0, Lu/Mp;->j:F
+
+    cmpg-float v0, v0, v2
+
+    if-nez v0, :cond_0
+
+    iget-object p1, p1, Lu/Mp;->cD:Ljava/lang/Object;
+
+    iget-object v0, p0, Lu/Mp;->cD:Ljava/lang/Object;
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_0
+
+    const/4 p1, 0x1
+
+    return p1
+
+    :cond_0
+    return v1
+.end method
+
+.method public bridge synthetic hUw(Lu/MfS;)Lu/f;
+    .locals 0
+
+    invoke-virtual {p0, p1}, Lu/Mp;->ojl(Lu/MfS;)Lu/u;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public hashCode()I
+    .locals 2
+
+    iget-object v0, p0, Lu/Mp;->cD:Ljava/lang/Object;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->hashCode()I
+
+    move-result v0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    :goto_0
+    mul-int/lit8 v0, v0, 0x1f
+
+    iget v1, p0, Lu/Mp;->hUw:F
+
+    invoke-static {v1}, Ljava/lang/Float;->hashCode(F)I
+
+    move-result v1
+
+    add-int/2addr v0, v1
+
+    mul-int/lit8 v0, v0, 0x1f
+
+    iget v1, p0, Lu/Mp;->j:F
+
+    invoke-static {v1}, Ljava/lang/Float;->hashCode(F)I
+
+    move-result v1
+
+    add-int/2addr v0, v1
+
+    return v0
+.end method
+
+.method public ojl(Lu/MfS;)Lu/u;
+    .locals 4
+
+    new-instance v0, Lu/u;
+
+    iget v1, p0, Lu/Mp;->hUw:F
+
+    iget v2, p0, Lu/Mp;->j:F
+
+    iget-object v3, p0, Lu/Mp;->cD:Ljava/lang/Object;
+
+    invoke-static {p1, v3}, Lu/qfV;->hUw(Lu/MfS;Ljava/lang/Object;)Lu/m;
+
+    move-result-object p1
+
+    invoke-direct {v0, v1, v2, p1}, Lu/u;-><init>(FFLu/m;)V
+
+    return-object v0
+.end method
+
+.method public final q()F
+    .locals 1
+
+    iget v0, p0, Lu/Mp;->hUw:F
+
+    return v0
+.end method

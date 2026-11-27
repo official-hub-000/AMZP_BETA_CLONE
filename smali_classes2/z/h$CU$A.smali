@@ -1,0 +1,110 @@
+.class final Lz/h$CU$A;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements LrKn/cY;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lz/h$CU;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x18
+    name = null
+.end annotation
+
+
+# instance fields
+.field final synthetic cD:Lu/AF;
+
+.field final synthetic j:LS1F/Ih;
+
+.field final synthetic x:LS1F/eHL;
+
+
+# direct methods
+.method constructor <init>(LS1F/Ih;Lu/AF;LS1F/eHL;)V
+    .locals 0
+
+    iput-object p1, p0, Lz/h$CU$A;->j:LS1F/Ih;
+
+    iput-object p2, p0, Lz/h$CU$A;->cD:Lu/AF;
+
+    iput-object p3, p0, Lz/h$CU$A;->x:LS1F/eHL;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final hUw(ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    .locals 2
+
+    iget-object p2, p0, Lz/h$CU$A;->j:LS1F/Ih;
+
+    if-eqz p1, :cond_0
+
+    iget-object p1, p0, Lz/h$CU$A;->x:LS1F/eHL;
+
+    invoke-static {p1}, Lz/h;->X(LS1F/eHL;)Lkotlin/jvm/functions/Function2;
+
+    move-result-object p1
+
+    iget-object v0, p0, Lz/h$CU$A;->cD:Lu/AF;
+
+    invoke-virtual {v0}, Lu/AF;->X()Ljava/lang/Object;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lz/h$CU$A;->cD:Lu/AF;
+
+    invoke-virtual {v1}, Lu/AF;->pM1()Ljava/lang/Object;
+
+    move-result-object v1
+
+    invoke-interface {p1, v0, v1}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Ljava/lang/Boolean;
+
+    invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result p1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 p1, 0x0
+
+    :goto_0
+    invoke-static {p1}, Lkotlin/coroutines/jvm/internal/Boxing;->boxBoolean(Z)Ljava/lang/Boolean;
+
+    move-result-object p1
+
+    invoke-interface {p2, p1}, LS1F/j;->setValue(Ljava/lang/Object;)V
+
+    sget-object p1, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object p1
+.end method
+
+.method public bridge synthetic j(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    .locals 0
+
+    check-cast p1, Ljava/lang/Boolean;
+
+    invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result p1
+
+    invoke-virtual {p0, p1, p2}, Lz/h$CU$A;->hUw(ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    return-object p1
+.end method

@@ -1,0 +1,121 @@
+.class public abstract LlM/qfV;
+.super Ljava/lang/Object;
+
+
+# static fields
+.field private static final hUw:Ljava/lang/Object;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Ljava/lang/Object;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    sput-object v0, LlM/qfV;->hUw:Ljava/lang/Object;
+
+    return-void
+.end method
+
+.method private static final H(II)V
+    .locals 3
+
+    if-ltz p0, :cond_0
+
+    if-ge p0, p1, :cond_0
+
+    return-void
+
+    :cond_0
+    new-instance v0, Ljava/lang/IndexOutOfBoundsException;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "index ("
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string p0, ") is out of bound of [0, "
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const/16 p0, 0x29
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {v0, p0}, Ljava/lang/IndexOutOfBoundsException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+.end method
+
+.method private static final R6()Ljava/lang/Void;
+    .locals 2
+
+    new-instance v0, Ljava/lang/IllegalStateException;
+
+    const-string v1, "Cannot call set before the first call to next() or previous() or immediately after a call to add() or remove()"
+
+    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+.end method
+
+.method public static final synthetic cD()Ljava/lang/Void;
+    .locals 1
+
+    invoke-static {}, LlM/qfV;->q()Ljava/lang/Void;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public static final synthetic hUw()Ljava/lang/Object;
+    .locals 1
+
+    sget-object v0, LlM/qfV;->hUw:Ljava/lang/Object;
+
+    return-object v0
+.end method
+
+.method public static final synthetic j()Ljava/lang/Void;
+    .locals 1
+
+    invoke-static {}, LlM/qfV;->R6()Ljava/lang/Void;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method private static final q()Ljava/lang/Void;
+    .locals 2
+
+    new-instance v0, Ljava/lang/IllegalStateException;
+
+    const-string v1, "Cannot modify a state list through an iterator"
+
+    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+.end method
+
+.method public static final synthetic x(II)V
+    .locals 0
+
+    invoke-static {p0, p1}, LlM/qfV;->H(II)V
+
+    return-void
+.end method

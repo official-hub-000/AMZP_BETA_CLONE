@@ -1,0 +1,7 @@
+.class public interface abstract Lcom/fyber/inneractive/sdk/util/M;
+.super Ljava/lang/Object;
+
+
+# virtual methods
+.method public abstract a(FLandroid/graphics/Rect;)V
+.end method

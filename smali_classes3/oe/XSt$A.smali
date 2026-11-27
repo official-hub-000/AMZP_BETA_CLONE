@@ -1,0 +1,201 @@
+.class final Loe/XSt$A;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function2;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Loe/XSt;->cD(Landroidx/compose/ui/h;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;LS1F/Enc;II)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x18
+    name = null
+.end annotation
+
+
+# instance fields
+.field final synthetic j:Lkotlin/jvm/functions/Function0;
+
+
+# direct methods
+.method constructor <init>(Lkotlin/jvm/functions/Function0;)V
+    .locals 0
+
+    iput-object p1, p0, Loe/XSt$A;->j:Lkotlin/jvm/functions/Function0;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method private static final cD(Lkotlin/jvm/functions/Function0;)Lkotlin/Unit;
+    .locals 0
+
+    invoke-interface {p0}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
+
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object p0
+.end method
+
+.method public static synthetic hUw(Lkotlin/jvm/functions/Function0;)Lkotlin/Unit;
+    .locals 0
+
+    invoke-static {p0}, Loe/XSt$A;->cD(Lkotlin/jvm/functions/Function0;)Lkotlin/Unit;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+
+# virtual methods
+.method public bridge synthetic invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
+
+    check-cast p1, LS1F/Enc;
+
+    check-cast p2, Ljava/lang/Number;
+
+    invoke-virtual {p2}, Ljava/lang/Number;->intValue()I
+
+    move-result p2
+
+    invoke-virtual {p0, p1, p2}, Loe/XSt$A;->j(LS1F/Enc;I)V
+
+    sget-object p1, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object p1
+.end method
+
+.method public final j(LS1F/Enc;I)V
+    .locals 13
+
+    move v0, p2
+
+    and-int/lit8 v1, v0, 0x3
+
+    const/4 v2, 0x2
+
+    if-ne v1, v2, :cond_1
+
+    invoke-interface {p1}, LS1F/Enc;->uKP()Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    invoke-interface {p1}, LS1F/Enc;->cv()V
+
+    return-void
+
+    :cond_1
+    :goto_0
+    invoke-static {}, LS1F/Zv9;->X9x()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2
+
+    const/4 v1, -0x1
+
+    const-string v2, "com.bendingspoons.forceupdater.internal.ForceUpdateDialog.<anonymous> (ForceUpdateDialog.kt:25)"
+
+    const v3, -0x419b905c
+
+    invoke-static {v3, p2, v1, v2}, LS1F/Zv9;->AM(IIILjava/lang/String;)V
+
+    :cond_2
+    iget-object v0, p0, Loe/XSt$A;->j:Lkotlin/jvm/functions/Function0;
+
+    if-nez v0, :cond_3
+
+    goto :goto_1
+
+    :cond_3
+    const v1, -0x7c9a0909
+
+    const v1, 0x75f663f8
+
+    invoke-interface {p1, v1}, LS1F/Enc;->AI(I)V
+
+    invoke-interface {p1, v0}, LS1F/Enc;->w0(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    invoke-interface {p1}, LS1F/Enc;->x1()Ljava/lang/Object;
+
+    move-result-object v2
+
+    if-nez v1, :cond_4
+
+    sget-object v1, LS1F/Enc;->hUw:LS1F/Enc$xfY;
+
+    invoke-virtual {v1}, LS1F/Enc$xfY;->hUw()Ljava/lang/Object;
+
+    move-result-object v1
+
+    if-ne v2, v1, :cond_5
+
+    :cond_4
+    new-instance v2, Loe/V;
+
+    invoke-direct {v2, v0}, Loe/V;-><init>(Lkotlin/jvm/functions/Function0;)V
+
+    invoke-interface {p1, v2}, LS1F/Enc;->FT(Ljava/lang/Object;)V
+
+    :cond_5
+    move-object v0, v2
+
+    check-cast v0, Lkotlin/jvm/functions/Function0;
+
+    invoke-interface {p1}, LS1F/Enc;->d()V
+
+    sget-object v1, Loe/xfY;->hUw:Loe/xfY;
+
+    invoke-virtual {v1}, Loe/xfY;->j()Lkotlin/jvm/functions/Function3;
+
+    move-result-object v9
+
+    const/high16 v11, 0x30000000
+
+    const/16 v12, 0x1fe
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    const/4 v8, 0x0
+
+    move-object v10, p1
+
+    invoke-static/range {v0 .. v12}, LYOD/c;->j(Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/h;ZLC/NcE;LYOD/XSt;LYOD/cY;LQ/c;LfE2/g;Ll2/F;Lkotlin/jvm/functions/Function3;LS1F/Enc;II)V
+
+    :goto_1
+    invoke-static {}, LS1F/Zv9;->X9x()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_6
+
+    invoke-static {}, LS1F/Zv9;->GO()V
+
+    :cond_6
+    return-void
+.end method

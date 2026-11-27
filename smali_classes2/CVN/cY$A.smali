@@ -1,0 +1,68 @@
+.class public final LCVN/cY$A;
+.super Lcom/google/protobuf/s$A;
+
+# interfaces
+.implements Lcom/google/protobuf/aW8;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = LCVN/cY;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "A"
+.end annotation
+
+
+# direct methods
+.method private constructor <init>()V
+    .locals 1
+
+    invoke-static {}, LCVN/cY;->uKP()LCVN/cY;
+
+    move-result-object v0
+
+    invoke-direct {p0, v0}, Lcom/google/protobuf/s$A;-><init>(Lcom/google/protobuf/s;)V
+
+    return-void
+.end method
+
+.method synthetic constructor <init>(LCVN/c;)V
+    .locals 0
+
+    invoke-direct {p0}, LCVN/cY$A;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public ojl(Ljava/lang/String;)LCVN/cY$A;
+    .locals 1
+
+    invoke-virtual {p0}, Lcom/google/protobuf/s$A;->copyOnWrite()V
+
+    iget-object v0, p0, Lcom/google/protobuf/s$A;->instance:Lcom/google/protobuf/s;
+
+    check-cast v0, LCVN/cY;
+
+    invoke-static {v0, p1}, LCVN/cY;->j(LCVN/cY;Ljava/lang/String;)V
+
+    return-object p0
+.end method
+
+.method public uKP(I)LCVN/cY$A;
+    .locals 1
+
+    invoke-virtual {p0}, Lcom/google/protobuf/s$A;->copyOnWrite()V
+
+    iget-object v0, p0, Lcom/google/protobuf/s$A;->instance:Lcom/google/protobuf/s;
+
+    check-cast v0, LCVN/cY;
+
+    invoke-static {v0, p1}, LCVN/cY;->ojl(LCVN/cY;I)V
+
+    return-object p0
+.end method

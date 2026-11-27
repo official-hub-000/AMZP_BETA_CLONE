@@ -1,0 +1,14 @@
+.class public abstract synthetic Lw9w/i2;
+.super Ljava/lang/Object;
+
+
+# direct methods
+.method public static synthetic hUw(ILandroid/view/animation/Interpolator;J)Landroid/view/WindowInsetsAnimation;
+    .locals 1
+
+    new-instance v0, Landroid/view/WindowInsetsAnimation;
+
+    invoke-direct {v0, p0, p1, p2, p3}, Landroid/view/WindowInsetsAnimation;-><init>(ILandroid/view/animation/Interpolator;J)V
+
+    return-object v0
+.end method

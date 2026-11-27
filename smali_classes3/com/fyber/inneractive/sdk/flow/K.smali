@@ -1,0 +1,62 @@
+.class public final Lcom/fyber/inneractive/sdk/flow/K;
+.super Landroid/os/CountDownTimer;
+
+
+# instance fields
+.field public final synthetic a:Lcom/fyber/inneractive/sdk/flow/N;
+
+
+# direct methods
+.method public constructor <init>(Lcom/fyber/inneractive/sdk/flow/N;J)V
+    .locals 2
+
+    iput-object p1, p0, Lcom/fyber/inneractive/sdk/flow/K;->a:Lcom/fyber/inneractive/sdk/flow/N;
+
+    const-wide/16 v0, 0x3e8
+
+    invoke-direct {p0, p2, p3, v0, v1}, Landroid/os/CountDownTimer;-><init>(JJ)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final onFinish()V
+    .locals 2
+
+    iget-object v0, p0, Lcom/fyber/inneractive/sdk/flow/K;->a:Lcom/fyber/inneractive/sdk/flow/N;
+
+    iget-object v0, v0, Lcom/fyber/inneractive/sdk/flow/N;->v:Lcom/fyber/inneractive/sdk/flow/K;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Landroid/os/CountDownTimer;->cancel()V
+
+    :cond_0
+    iget-object v0, p0, Lcom/fyber/inneractive/sdk/flow/K;->a:Lcom/fyber/inneractive/sdk/flow/N;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Lcom/fyber/inneractive/sdk/flow/N;->d(Z)V
+
+    return-void
+.end method
+
+.method public final onTick(J)V
+    .locals 1
+
+    iget-object v0, p0, Lcom/fyber/inneractive/sdk/flow/K;->a:Lcom/fyber/inneractive/sdk/flow/N;
+
+    long-to-int p1, p1
+
+    div-int/lit16 p1, p1, 0x3e8
+
+    iget-object p2, v0, Lcom/fyber/inneractive/sdk/flow/N;->k:Lcom/fyber/inneractive/sdk/interfaces/e;
+
+    if-eqz p2, :cond_0
+
+    invoke-interface {p2, p1}, Lcom/fyber/inneractive/sdk/interfaces/e;->updateCloseCountdown(I)V
+
+    :cond_0
+    return-void
+.end method

@@ -1,0 +1,18 @@
+.class public interface abstract LmBC/V$xfY;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = LmBC/V;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "xfY"
+.end annotation
+
+
+# virtual methods
+.method public abstract onConsentFormLoadFailure(LmBC/XSt;)V
+.end method

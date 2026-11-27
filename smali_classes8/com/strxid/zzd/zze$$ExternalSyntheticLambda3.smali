@@ -1,0 +1,55 @@
+.class public final synthetic Lcom/strxid/zzd/zze$$ExternalSyntheticLambda3;
+.super Ljava/lang/Object;
+.source "Dex2C"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# annotations
+.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
+    holder = "Lcom/strxid/zzd/zze;"
+    method = "lambda$cvb$2"
+    proto = "(Landroid/app/Activity;)V"
+.end annotation
+
+.annotation build Lcom/android/tools/r8/annotations/SynthesizedClassV2;
+    apiLevel = -0x2
+    kind = 0x1c
+    versionHash = "3b119036505a817327d30bbe4a430e8676906c2ab0a3363856806bcd3b289007"
+.end annotation
+
+
+# instance fields
+.field public final f$0:Landroid/app/Activity;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 2
+
+    const/16 v0, 0x5d
+
+    const-class v1, Lcom/strxid/zzd/zze$$ExternalSyntheticLambda3;
+
+    invoke-static {v0, v1}, LX0/FvckYov;->registerNativesForClass(ILjava/lang/Class;)V
+
+    invoke-static {v1}, LX0/hidden/Hidden0;->special_clinit_93_20(Ljava/lang/Class;)V
+
+    return-void
+.end method
+
+.method public synthetic constructor <init>(Landroid/app/Activity;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/strxid/zzd/zze$$ExternalSyntheticLambda3;->f$0:Landroid/app/Activity;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final native run()V
+.end method

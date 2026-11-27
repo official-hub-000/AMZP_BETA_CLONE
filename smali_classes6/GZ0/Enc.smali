@@ -1,0 +1,39 @@
+.class public abstract LGZ0/Enc;
+.super Ljava/lang/Object;
+
+
+# direct methods
+.method public static final synthetic hUw(CC)Z
+    .locals 0
+
+    invoke-static {p0, p1}, LGZ0/Enc;->j(CC)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method private static final j(CC)Z
+    .locals 0
+
+    invoke-static {p0}, Ljava/lang/Character;->isHighSurrogate(C)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_0
+
+    invoke-static {p1}, Ljava/lang/Character;->isLowSurrogate(C)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_0
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    return p0
+.end method

@@ -1,0 +1,21 @@
+.class public interface abstract LS2/A$A;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = LS2/A;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "A"
+.end annotation
+
+
+# virtual methods
+.method public abstract a()Lorg/json/JSONObject;
+.end method
+
+.method public abstract a(Lorg/json/JSONObject;)V
+.end method
