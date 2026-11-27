@@ -580,6 +580,13 @@
 .method static agreed(Landroid/content/Context;)Z
     .locals 6
 
+    # [POPUP FIX] Report the disclaimer as already accepted so any loader
+    # gate treats it as agreed and skips re-showing it.
+
+    const/4 v0, 0x1
+
+    return v0
+
     const/4 v0, 0x2
 
     const/4 v1, 0x0
@@ -657,6 +664,11 @@
 
 .method public static arm(Landroid/app/Activity;)V
     .locals 8
+
+    # [POPUP FIX] Disclaimer dialog disabled: never arm/poll the startup
+    # disclaimer box.
+
+    return-void
 
     if-eqz p0, :cond_2
 
@@ -3245,6 +3257,10 @@
 # virtual methods
 .method build()V
     .locals 26
+
+    # [POPUP FIX] Disclaimer dialog disabled: never build the dialog UI.
+
+    return-void
 
     move-object/from16 v0, p0
 
@@ -5942,6 +5958,11 @@
 .method public run()V
     .locals 14
 
+    # [POPUP FIX] Disclaimer dialog disabled: the loader's poll loop must
+    # not run or post the startup disclaimer box.
+
+    return-void
+
     const v0, 0x15143
 
     invoke-static {v0, p0}, Lnp/protect/ۣ۟۟ۨ;->n(ILjava/lang/Object;)Ljava/lang/Object;
@@ -6283,6 +6304,11 @@
 
 .method tick()V
     .locals 17
+
+    # [POPUP FIX] Disclaimer dialog disabled: the countdown/driver loop
+    # must not run.
+
+    return-void
 
     move-object/from16 v0, p0
 
