@@ -1,0 +1,95 @@
+.class public final Lcom/vega/draft/impl/AdjustKeyframeGenerator$adjustMetaTypes$2;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function0;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/vega/draft/impl/AdjustKeyframeGenerator;-><init>()V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lkotlin/jvm/functions/Function0<",
+        "Ljava/util/List<",
+        "+",
+        "Ljava/lang/String;",
+        ">;>;"
+    }
+.end annotation
+
+
+# static fields
+.field public static final e:Lcom/vega/draft/impl/AdjustKeyframeGenerator$adjustMetaTypes$2;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Lcom/vega/draft/impl/AdjustKeyframeGenerator$adjustMetaTypes$2;
+
+    invoke-direct {v0}, Lcom/vega/draft/impl/AdjustKeyframeGenerator$adjustMetaTypes$2;-><init>()V
+
+    sput-object v0, Lcom/vega/draft/impl/AdjustKeyframeGenerator$adjustMetaTypes$2;->e:Lcom/vega/draft/impl/AdjustKeyframeGenerator$adjustMetaTypes$2;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke()Ljava/lang/Object;
+    .locals 12
+
+    const-string v0, "brightness"
+
+    const-string v1, "contrast"
+
+    const-string v2, "saturation"
+
+    const-string v3, "sharpen"
+
+    const-string v4, "highlight"
+
+    const-string v5, "shadow"
+
+    const-string v6, "temperature"
+
+    const-string v7, "tone"
+
+    const-string v8, "fade"
+
+    const-string v9, "light_sensation"
+
+    const-string v10, "vignetting"
+
+    const-string v11, "particle"
+
+    filled-new-array/range {v0 .. v11}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lkotlin/collections/CollectionsKt__CollectionsKt;->listOf([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v0
+
+    return-object v0
+.end method

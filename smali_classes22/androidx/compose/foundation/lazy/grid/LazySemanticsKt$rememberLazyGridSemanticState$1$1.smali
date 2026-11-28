@@ -1,0 +1,161 @@
+.class public final Landroidx/compose/foundation/lazy/grid/LazySemanticsKt$rememberLazyGridSemanticState$1$1;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Landroidx/compose/foundation/lazy/layout/LazyLayoutSemanticState;
+
+
+# instance fields
+.field public final synthetic a:Landroidx/compose/foundation/lazy/grid/LazyGridState;
+
+
+# direct methods
+.method public constructor <init>(Landroidx/compose/foundation/lazy/grid/LazyGridState;)V
+    .locals 0
+
+    iput-object p1, p0, Landroidx/compose/foundation/lazy/grid/LazySemanticsKt$rememberLazyGridSemanticState$1$1;->a:Landroidx/compose/foundation/lazy/grid/LazyGridState;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a()I
+    .locals 1
+
+    iget-object v0, p0, Landroidx/compose/foundation/lazy/grid/LazySemanticsKt$rememberLazyGridSemanticState$1$1;->a:Landroidx/compose/foundation/lazy/grid/LazyGridState;
+
+    iget-object v0, v0, Landroidx/compose/foundation/lazy/grid/LazyGridState;->a:Landroidx/compose/foundation/lazy/grid/LazyGridScrollPosition;
+
+    iget-object v0, v0, Landroidx/compose/foundation/lazy/grid/LazyGridScrollPosition;->b:Landroidx/compose/runtime/ParcelableSnapshotMutableIntState;
+
+    invoke-virtual {v0}, Landroidx/compose/runtime/SnapshotMutableIntStateImpl;->d()I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public final b()Z
+    .locals 1
+
+    iget-object v0, p0, Landroidx/compose/foundation/lazy/grid/LazySemanticsKt$rememberLazyGridSemanticState$1$1;->a:Landroidx/compose/foundation/lazy/grid/LazyGridState;
+
+    invoke-virtual {v0}, Landroidx/compose/foundation/lazy/grid/LazyGridState;->b()Z
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public final c()I
+    .locals 1
+
+    iget-object v0, p0, Landroidx/compose/foundation/lazy/grid/LazySemanticsKt$rememberLazyGridSemanticState$1$1;->a:Landroidx/compose/foundation/lazy/grid/LazyGridState;
+
+    invoke-virtual {v0}, Landroidx/compose/foundation/lazy/grid/LazyGridState;->g()I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public final d(ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(I",
+            "Lkotlin/coroutines/Continuation<",
+            "-",
+            "Lkotlin/Unit;",
+            ">;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    iget-object v0, p0, Landroidx/compose/foundation/lazy/grid/LazySemanticsKt$rememberLazyGridSemanticState$1$1;->a:Landroidx/compose/foundation/lazy/grid/LazyGridState;
+
+    invoke-static {v0, p1, p2}, Landroidx/compose/foundation/lazy/grid/LazyGridState;->j(Landroidx/compose/foundation/lazy/grid/LazyGridState;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    invoke-static {}, Lkotlin/coroutines/intrinsics/IntrinsicsKt__IntrinsicsKt;->getCOROUTINE_SUSPENDED()Ljava/lang/Object;
+
+    move-result-object v0
+
+    if-ne v1, v0, :cond_0
+
+    return-object v1
+
+    :cond_0
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+.end method
+
+.method public final e()Landroidx/compose/ui/semantics/CollectionInfo;
+    .locals 2
+
+    new-instance v1, Landroidx/compose/ui/semantics/CollectionInfo;
+
+    const/4 v0, -0x1
+
+    invoke-direct {v1, v0, v0}, Landroidx/compose/ui/semantics/CollectionInfo;-><init>(II)V
+
+    return-object v1
+.end method
+
+.method public final synthetic f()F
+    .locals 1
+
+    invoke-static {p0}, Landroidx/compose/foundation/lazy/layout/LazyLayoutSemanticState$-CC;->$default$pseudoScrollOffset(Landroidx/compose/foundation/lazy/layout/LazyLayoutSemanticState;)F
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public final synthetic g()F
+    .locals 1
+
+    invoke-static {p0}, Landroidx/compose/foundation/lazy/layout/LazyLayoutSemanticState$-CC;->$default$pseudoMaxScrollOffset(Landroidx/compose/foundation/lazy/layout/LazyLayoutSemanticState;)F
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public final h(FLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(F",
+            "Lkotlin/coroutines/Continuation<",
+            "-",
+            "Lkotlin/Unit;",
+            ">;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    iget-object v0, p0, Landroidx/compose/foundation/lazy/grid/LazySemanticsKt$rememberLazyGridSemanticState$1$1;->a:Landroidx/compose/foundation/lazy/grid/LazyGridState;
+
+    invoke-static {v0, p1, p2}, Landroidx/compose/foundation/gestures/ScrollExtensionsKt;->b(Landroidx/compose/foundation/gestures/ScrollableState;FLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    invoke-static {}, Lkotlin/coroutines/intrinsics/IntrinsicsKt__IntrinsicsKt;->getCOROUTINE_SUSPENDED()Ljava/lang/Object;
+
+    move-result-object v0
+
+    if-ne v1, v0, :cond_0
+
+    return-object v1
+
+    :cond_0
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+.end method

@@ -1,0 +1,98 @@
+.class public Lcom/ss/android/ad/splash/core/video/VolumeChangeObserver$VolumeBroadcastReceiver;
+.super Landroid/content/BroadcastReceiver;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/ss/android/ad/splash/core/video/VolumeChangeObserver;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "VolumeBroadcastReceiver"
+.end annotation
+
+
+# instance fields
+.field public mObserverWeakReference:Ljava/lang/ref/WeakReference;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/lang/ref/WeakReference<",
+            "Lcom/ss/android/ad/splash/core/video/VolumeChangeObserver;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(Lcom/ss/android/ad/splash/core/video/VolumeChangeObserver;)V
+    .locals 1
+
+    invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
+
+    new-instance v0, Ljava/lang/ref/WeakReference;
+
+    invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    iput-object v0, p0, Lcom/ss/android/ad/splash/core/video/VolumeChangeObserver$VolumeBroadcastReceiver;->mObserverWeakReference:Ljava/lang/ref/WeakReference;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
+    .locals 2
+
+    invoke-virtual {p2}, Landroid/content/Intent;->getAction()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v0, "android.media.VOLUME_CHANGED_ACTION"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const-string v1, "android.media.EXTRA_VOLUME_STREAM_TYPE"
+
+    const/4 v0, -0x1
+
+    invoke-virtual {p2, v1, v0}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
+
+    move-result v1
+
+    const/4 v0, 0x3
+
+    if-ne v1, v0, :cond_0
+
+    iget-object v0, p0, Lcom/ss/android/ad/splash/core/video/VolumeChangeObserver$VolumeBroadcastReceiver;->mObserverWeakReference:Ljava/lang/ref/WeakReference;
+
+    invoke-virtual {v0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/ss/android/ad/splash/core/video/VolumeChangeObserver;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Lcom/ss/android/ad/splash/core/video/VolumeChangeObserver;->getVolumeChangeListener()Lcom/ss/android/ad/splash/core/video/VolumeChangeObserver$VolumeChangeListener;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {v0}, Lcom/ss/android/ad/splash/core/video/VolumeChangeObserver;->getCurrentMusicVolume()I
+
+    move-result v0
+
+    if-ltz v0, :cond_0
+
+    invoke-interface {v1, v0}, Lcom/ss/android/ad/splash/core/video/VolumeChangeObserver$VolumeChangeListener;->onVolumeChanged(I)V
+
+    :cond_0
+    return-void
+.end method

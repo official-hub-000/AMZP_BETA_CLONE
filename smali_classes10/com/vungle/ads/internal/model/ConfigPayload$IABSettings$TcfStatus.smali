@@ -1,0 +1,227 @@
+.class public final enum Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+.super Ljava/lang/Enum;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x4019
+    name = "TcfStatus"
+.end annotation
+
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus$Companion;
+    }
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Enum<",
+        "Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;",
+        ">;"
+    }
+.end annotation
+
+
+# static fields
+.field public static final synthetic $VALUES:[Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+
+.field public static final enum ALLOW_ID:Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+
+.field public static final Companion:Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus$Companion;
+
+.field public static final enum DISABLE_ID:Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+
+.field public static final enum LEGACY:Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+
+.field public static final rawValueMap:Ljava/util/Map;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Map<",
+            "Ljava/lang/Integer;",
+            "Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+
+# instance fields
+.field public final rawValue:I
+
+
+# direct methods
+.method public static final synthetic $values()[Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+    .locals 3
+
+    const/4 v0, 0x3
+
+    new-array v2, v0, [Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+
+    const/4 v1, 0x0
+
+    sget-object v0, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;->ALLOW_ID:Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+
+    aput-object v0, v2, v1
+
+    const/4 v1, 0x1
+
+    sget-object v0, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;->DISABLE_ID:Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+
+    aput-object v0, v2, v1
+
+    const/4 v1, 0x2
+
+    sget-object v0, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;->LEGACY:Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+
+    aput-object v0, v2, v1
+
+    return-object v2
+.end method
+
+.method public static constructor <clinit>()V
+    .locals 6
+
+    new-instance v1, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+
+    const-string v0, "ALLOW_ID"
+
+    const/4 v5, 0x0
+
+    invoke-direct {v1, v0, v5, v5}, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;-><init>(Ljava/lang/String;II)V
+
+    sput-object v1, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;->ALLOW_ID:Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+
+    new-instance v2, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+
+    const-string v1, "DISABLE_ID"
+
+    const/4 v0, 0x1
+
+    invoke-direct {v2, v1, v0, v0}, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;-><init>(Ljava/lang/String;II)V
+
+    sput-object v2, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;->DISABLE_ID:Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+
+    new-instance v2, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+
+    const-string v1, "LEGACY"
+
+    const/4 v0, 0x2
+
+    invoke-direct {v2, v1, v0, v0}, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;-><init>(Ljava/lang/String;II)V
+
+    sput-object v2, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;->LEGACY:Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+
+    invoke-static {}, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;->$values()[Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;->$VALUES:[Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+
+    new-instance v0, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus$Companion;
+
+    invoke-direct {v0}, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus$Companion;-><init>()V
+
+    sput-object v0, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;->Companion:Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus$Companion;
+
+    invoke-static {}, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;->values()[Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+
+    move-result-object v4
+
+    array-length v0, v4
+
+    invoke-static {v0}, Lkotlin/collections/MapsKt__MapsJVMKt;->mapCapacity(I)I
+
+    move-result v1
+
+    const/16 v0, 0x10
+
+    invoke-static {v1, v0}, Lkotlin/ranges/RangesKt___RangesKt;->coerceAtLeast(II)I
+
+    move-result v0
+
+    new-instance v3, Ljava/util/LinkedHashMap;
+
+    invoke-direct {v3, v0}, Ljava/util/LinkedHashMap;-><init>(I)V
+
+    array-length v2, v4
+
+    :goto_0
+    if-ge v5, v2, :cond_0
+
+    aget-object v1, v4, v5
+
+    iget v0, v1, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;->rawValue:I
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    invoke-virtual {v3, v0, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    sput-object v3, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;->rawValueMap:Ljava/util/Map;
+
+    return-void
+.end method
+
+.method public constructor <init>(Ljava/lang/String;II)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(I)V"
+        }
+    .end annotation
+
+    invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
+
+    iput p3, p0, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;->rawValue:I
+
+    return-void
+.end method
+
+.method public static valueOf(Ljava/lang/String;)Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+    .locals 1
+
+    const-class v0, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+
+    invoke-static {v0, p0}, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+
+    return-object v0
+.end method
+
+.method public static values()[Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+    .locals 1
+
+    sget-object v0, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;->$VALUES:[Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+
+    invoke-virtual {v0}, [Ljava/lang/Object;->clone()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, [Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;
+
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public final getRawValue()I
+    .locals 1
+
+    iget v0, p0, Lcom/vungle/ads/internal/model/ConfigPayload$IABSettings$TcfStatus;->rawValue:I
+
+    return v0
+.end method

@@ -1,0 +1,80 @@
+.class public final synthetic LX/1S9;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Landroid/view/View$OnTouchListener;
+
+
+# instance fields
+.field public final synthetic a:Lcom/lemon/neoaccount/impl/step/birthday/FirstSetBirthdayFragment;
+
+.field public final synthetic b:Landroid/widget/EditText;
+
+.field public final synthetic c:Landroid/widget/TextView;
+
+.field public final synthetic d:Lkotlin/jvm/internal/Ref$BooleanRef;
+
+
+# direct methods
+.method public synthetic constructor <init>(Landroid/widget/EditText;Landroid/widget/TextView;Lcom/lemon/neoaccount/impl/step/birthday/FirstSetBirthdayFragment;Lkotlin/jvm/internal/Ref$BooleanRef;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p3, p0, LX/1S9;->a:Lcom/lemon/neoaccount/impl/step/birthday/FirstSetBirthdayFragment;
+
+    iput-object p1, p0, LX/1S9;->b:Landroid/widget/EditText;
+
+    iput-object p2, p0, LX/1S9;->c:Landroid/widget/TextView;
+
+    iput-object p4, p0, LX/1S9;->d:Lkotlin/jvm/internal/Ref$BooleanRef;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
+    .locals 6
+
+    iget-object v5, p0, LX/1S9;->a:Lcom/lemon/neoaccount/impl/step/birthday/FirstSetBirthdayFragment;
+
+    iget-object v4, p0, LX/1S9;->b:Landroid/widget/EditText;
+
+    iget-object v3, p0, LX/1S9;->c:Landroid/widget/TextView;
+
+    iget-object v2, p0, LX/1S9;->d:Lkotlin/jvm/internal/Ref$BooleanRef;
+
+    iget-object v1, v5, Lcom/lemon/neoaccount/impl/step/birthday/FirstSetBirthdayFragment;->m:Landroid/widget/DatePicker;
+
+    if-nez v1, :cond_0
+
+    const-string v0, "birthdaySelector"
+
+    invoke-static {v0}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+
+    const/4 v1, 0x0
+
+    :cond_0
+    const/16 v0, 0x8
+
+    invoke-virtual {v1, v0}, Landroid/view/View;->setVisibility(I)V
+
+    sget-object v0, Lcom/vega/infrastructure/util/KeyboardUtils;->a:Lcom/vega/infrastructure/util/KeyboardUtils;
+
+    invoke-static {p1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {p1}, Lcom/vega/infrastructure/util/KeyboardUtils;->b(Landroid/view/View;)V
+
+    new-instance v0, Lcom/lemon/neoaccount/impl/step/birthday/FirstSetBirthdayFragment$setupViewYearEditorStyle$7$1;
+
+    invoke-direct {v0, v4, v3, v5}, Lcom/lemon/neoaccount/impl/step/birthday/FirstSetBirthdayFragment$setupViewYearEditorStyle$7$1;-><init>(Landroid/widget/EditText;Landroid/widget/TextView;Lcom/lemon/neoaccount/impl/step/birthday/FirstSetBirthdayFragment;)V
+
+    invoke-static {v5, v2, v4, v3, v0}, Lcom/lemon/neoaccount/impl/step/birthday/FirstSetBirthdayFragment;->h4(Lcom/lemon/neoaccount/impl/step/birthday/FirstSetBirthdayFragment;Lkotlin/jvm/internal/Ref$BooleanRef;Landroid/widget/EditText;Landroid/widget/TextView;Lkotlin/jvm/functions/Function1;)V
+
+    const/4 v0, 0x0
+
+    return v0
+.end method

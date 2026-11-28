@@ -1,0 +1,103 @@
+.class public final Lcom/vega/edit/aitranslator/task/AITranslationVideoTaskPostHandler$exportVideo$2$1$callback$1;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/vega/middlebridge/client/callback/video/IStartClipVideoCallback;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/vega/edit/aitranslator/task/AITranslationVideoTaskPostHandler$exportVideo$2$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic a:Lkotlinx/coroutines/CancellableContinuation;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lkotlinx/coroutines/CancellableContinuation<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field public final synthetic b:Ljava/lang/String;
+
+
+# direct methods
+.method public constructor <init>(Ljava/lang/String;Lkotlinx/coroutines/CancellableContinuation;)V
+    .locals 0
+
+    iput-object p2, p0, Lcom/vega/edit/aitranslator/task/AITranslationVideoTaskPostHandler$exportVideo$2$1$callback$1;->a:Lkotlinx/coroutines/CancellableContinuation;
+
+    iput-object p1, p0, Lcom/vega/edit/aitranslator/task/AITranslationVideoTaskPostHandler$exportVideo$2$1$callback$1;->b:Ljava/lang/String;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Lcom/vega/middlebridge/swig/StartClipVideoRespStruct;)V
+    .locals 6
+
+    invoke-virtual {p1}, Lcom/vega/middlebridge/swig/StartClipVideoRespStruct;->c()I
+
+    move-result v1
+
+    const/4 v0, 0x2
+
+    if-eq v1, v0, :cond_0
+
+    const/4 v0, 0x4
+
+    if-ne v1, v0, :cond_1
+
+    iget-object v1, p0, Lcom/vega/edit/aitranslator/task/AITranslationVideoTaskPostHandler$exportVideo$2$1$callback$1;->a:Lkotlinx/coroutines/CancellableContinuation;
+
+    iget-object v0, p0, Lcom/vega/edit/aitranslator/task/AITranslationVideoTaskPostHandler$exportVideo$2$1$callback$1;->b:Ljava/lang/String;
+
+    invoke-static {v0}, Lkotlin/Result;->constructor-impl(Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-interface {v1, v0}, Lkotlin/coroutines/Continuation;->resumeWith(Ljava/lang/Object;)V
+
+    :cond_0
+    :goto_0
+    return-void
+
+    :cond_1
+    const/4 v0, 0x5
+
+    if-ne v1, v0, :cond_0
+
+    iget-object v5, p0, Lcom/vega/edit/aitranslator/task/AITranslationVideoTaskPostHandler$exportVideo$2$1$callback$1;->a:Lkotlinx/coroutines/CancellableContinuation;
+
+    new-instance v4, Lcom/vega/edit/base/ai/AITranslatorTaskException;
+
+    const/4 v3, 0x0
+
+    const/16 v2, 0xa
+
+    const-string v1, "clip or compress video fail"
+
+    const v0, -0x62340
+
+    invoke-direct {v4, v1, v0, v3, v2}, Lcom/vega/edit/base/ai/AITranslatorTaskException;-><init>(Ljava/lang/String;ILjava/util/Map;I)V
+
+    invoke-static {v4}, Lkotlin/ResultKt;->createFailure(Ljava/lang/Throwable;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lkotlin/Result;->constructor-impl(Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-interface {v5, v0}, Lkotlin/coroutines/Continuation;->resumeWith(Ljava/lang/Object;)V
+
+    goto :goto_0
+.end method

@@ -1,0 +1,105 @@
+.class public final Lcom/vega/audio/musicimport/extract/MusicExtractUtil$extractAudio$1;
+.super Lkotlin/coroutines/jvm/internal/ContinuationImpl;
+
+
+# annotations
+.annotation runtime Lkotlin/coroutines/jvm/internal/DebugMetadata;
+    c = "com.vega.audio.musicimport.extract.MusicExtractUtil"
+    f = "MusicExtractUtil.kt"
+    i = {
+        0x0,
+        0x0,
+        0x1,
+        0x1,
+        0x1
+    }
+    l = {
+        0x31,
+        0x3e
+    }
+    m = "extractAudio"
+    n = {
+        "context",
+        "duration",
+        "context",
+        "addMusics",
+        "duration"
+    }
+    s = {
+        "L$0",
+        "J$0",
+        "L$0",
+        "L$1",
+        "J$0"
+    }
+.end annotation
+
+
+# instance fields
+.field public q:Ljava/lang/Object;
+
+.field public r:Ljava/lang/Object;
+
+.field public s:Ljava/lang/Object;
+
+.field public t:Ljava/lang/Object;
+
+.field public u:J
+
+.field public synthetic v:Ljava/lang/Object;
+
+.field public final synthetic w:Lcom/vega/audio/musicimport/extract/MusicExtractUtil;
+
+.field public x:I
+
+
+# direct methods
+.method public constructor <init>(Lcom/vega/audio/musicimport/extract/MusicExtractUtil;Lkotlin/coroutines/Continuation;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/vega/audio/musicimport/extract/MusicExtractUtil;",
+            "Lkotlin/coroutines/Continuation<",
+            "-",
+            "Lcom/vega/audio/musicimport/extract/MusicExtractUtil$extractAudio$1;",
+            ">;)V"
+        }
+    .end annotation
+
+    iput-object p1, p0, Lcom/vega/audio/musicimport/extract/MusicExtractUtil$extractAudio$1;->w:Lcom/vega/audio/musicimport/extract/MusicExtractUtil;
+
+    invoke-direct {p0, p2}, Lkotlin/coroutines/jvm/internal/ContinuationImpl;-><init>(Lkotlin/coroutines/Continuation;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 5
+
+    iput-object p1, p0, Lcom/vega/audio/musicimport/extract/MusicExtractUtil$extractAudio$1;->v:Ljava/lang/Object;
+
+    iget v1, p0, Lcom/vega/audio/musicimport/extract/MusicExtractUtil$extractAudio$1;->x:I
+
+    const/high16 v0, -0x80000000
+
+    or-int/2addr v1, v0
+
+    iput v1, p0, Lcom/vega/audio/musicimport/extract/MusicExtractUtil$extractAudio$1;->x:I
+
+    iget-object v0, p0, Lcom/vega/audio/musicimport/extract/MusicExtractUtil$extractAudio$1;->w:Lcom/vega/audio/musicimport/extract/MusicExtractUtil;
+
+    const/4 v3, 0x0
+
+    const-wide/16 v1, 0x0
+
+    move-object v4, v3
+
+    invoke-virtual/range {v0 .. v5}, Lcom/vega/audio/musicimport/extract/MusicExtractUtil;->a(JLandroid/content/Context;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    return-object v0
+.end method

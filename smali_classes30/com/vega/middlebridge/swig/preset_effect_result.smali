@@ -1,0 +1,125 @@
+.class public Lcom/vega/middlebridge/swig/preset_effect_result;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/vega/middlebridge/swig/preset_effect_result$CustomCleanupWrapper;
+    }
+.end annotation
+
+
+# instance fields
+.field public final transient a:J
+
+.field public final transient b:Lcom/vega/middlebridge/swig/preset_effect_result$CustomCleanupWrapper;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 3
+
+    invoke-static {}, Lcom/vega/middlebridge/swig/PresetManagerModuleJNI;->new_preset_effect_result()J
+
+    move-result-wide v1
+
+    const/4 v0, 0x1
+
+    invoke-direct {p0, v1, v2, v0}, Lcom/vega/middlebridge/swig/preset_effect_result;-><init>(JZ)V
+
+    return-void
+.end method
+
+.method public constructor <init>(JZ)V
+    .locals 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-wide p1, p0, Lcom/vega/middlebridge/swig/preset_effect_result;->a:J
+
+    if-eqz p3, :cond_0
+
+    new-instance v0, Lcom/vega/middlebridge/swig/preset_effect_result$CustomCleanupWrapper;
+
+    invoke-direct {v0, p1, p2, p3}, Lcom/vega/middlebridge/swig/preset_effect_result$CustomCleanupWrapper;-><init>(JZ)V
+
+    iput-object v0, p0, Lcom/vega/middlebridge/swig/preset_effect_result;->b:Lcom/vega/middlebridge/swig/preset_effect_result$CustomCleanupWrapper;
+
+    nop
+
+    invoke-static {p0, v0}, Lsun/misc/Cleaner;->create(Ljava/lang/Object;Ljava/lang/Runnable;)Lsun/misc/Cleaner;
+
+    :goto_0
+    return-void
+
+    :cond_0
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lcom/vega/middlebridge/swig/preset_effect_result;->b:Lcom/vega/middlebridge/swig/preset_effect_result$CustomCleanupWrapper;
+
+    goto :goto_0
+.end method
+
+.method public static a(Lcom/vega/middlebridge/swig/preset_effect_result;)J
+    .locals 1
+
+    if-nez p0, :cond_0
+
+    const-wide/16 v0, 0x0
+
+    :goto_0
+    return-wide v0
+
+    :cond_0
+    iget-object v0, p0, Lcom/vega/middlebridge/swig/preset_effect_result;->b:Lcom/vega/middlebridge/swig/preset_effect_result$CustomCleanupWrapper;
+
+    if-eqz v0, :cond_1
+
+    iget-wide v0, v0, Lcom/vega/middlebridge/swig/preset_effect_result$CustomCleanupWrapper;->a:J
+
+    goto :goto_0
+
+    :cond_1
+    iget-wide v0, p0, Lcom/vega/middlebridge/swig/preset_effect_result;->a:J
+
+    goto :goto_0
+.end method
+
+
+# virtual methods
+.method public final b()Lcom/vega/middlebridge/swig/LVVEMetaType;
+    .locals 2
+
+    iget-wide v0, p0, Lcom/vega/middlebridge/swig/preset_effect_result;->a:J
+
+    invoke-static {v0, v1, p0}, Lcom/vega/middlebridge/swig/PresetManagerModuleJNI;->preset_effect_result_type_get(JLcom/vega/middlebridge/swig/preset_effect_result;)I
+
+    move-result v0
+
+    invoke-static {v0}, Lcom/vega/middlebridge/swig/LVVEMetaType;->a(I)Lcom/vega/middlebridge/swig/LVVEMetaType;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public final c(Ljava/lang/String;)V
+    .locals 2
+
+    iget-wide v0, p0, Lcom/vega/middlebridge/swig/preset_effect_result;->a:J
+
+    invoke-static {v0, v1, p0, p1}, Lcom/vega/middlebridge/swig/PresetManagerModuleJNI;->preset_effect_result_id_set(JLcom/vega/middlebridge/swig/preset_effect_result;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public final d(Ljava/lang/String;)V
+    .locals 2
+
+    iget-wide v0, p0, Lcom/vega/middlebridge/swig/preset_effect_result;->a:J
+
+    invoke-static {v0, v1, p0, p1}, Lcom/vega/middlebridge/swig/PresetManagerModuleJNI;->preset_effect_result_path_set(JLcom/vega/middlebridge/swig/preset_effect_result;Ljava/lang/String;)V
+
+    return-void
+.end method

@@ -1,0 +1,83 @@
+.class public final synthetic LX/1wD;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/util/concurrent/Callable;
+
+
+# instance fields
+.field public final synthetic a:Lcom/ss/android/ugc/aweme/video/config/ISdkReporterInfoFetcher;
+
+.field public final synthetic b:Lcom/ss/android/ugc/playerkit/simapicommon/model/SimVideoUrlModel;
+
+.field public final synthetic c:Lcom/ss/android/ugc/playerkit/config/BusinessType;
+
+.field public final synthetic d:Lcom/ss/android/ugc/aweme/video/simplayer/ISimPlayer$IVideoInfoProvider;
+
+.field public final synthetic e:Ljava/lang/String;
+
+.field public final synthetic f:Ljava/lang/Long;
+
+.field public final synthetic g:Lcom/ss/android/ugc/playerkit/model/PlayerEvent;
+
+.field public final synthetic h:Lcom/ss/android/ugc/aweme/video/config/ISdkSimReporterListener;
+
+.field public final synthetic i:Ljava/util/HashMap;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lcom/ss/android/ugc/aweme/video/config/ISdkReporterInfoFetcher;Lcom/ss/android/ugc/playerkit/simapicommon/model/SimVideoUrlModel;Lcom/ss/android/ugc/playerkit/config/BusinessType;Lcom/ss/android/ugc/aweme/video/simplayer/ISimPlayer$IVideoInfoProvider;Ljava/lang/String;Ljava/lang/Long;Lcom/ss/android/ugc/playerkit/model/PlayerEvent;Lcom/ss/android/ugc/aweme/video/config/ISdkSimReporterListener;Ljava/util/HashMap;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, LX/1wD;->a:Lcom/ss/android/ugc/aweme/video/config/ISdkReporterInfoFetcher;
+
+    iput-object p2, p0, LX/1wD;->b:Lcom/ss/android/ugc/playerkit/simapicommon/model/SimVideoUrlModel;
+
+    iput-object p3, p0, LX/1wD;->c:Lcom/ss/android/ugc/playerkit/config/BusinessType;
+
+    iput-object p4, p0, LX/1wD;->d:Lcom/ss/android/ugc/aweme/video/simplayer/ISimPlayer$IVideoInfoProvider;
+
+    iput-object p5, p0, LX/1wD;->e:Ljava/lang/String;
+
+    iput-object p6, p0, LX/1wD;->f:Ljava/lang/Long;
+
+    iput-object p7, p0, LX/1wD;->g:Lcom/ss/android/ugc/playerkit/model/PlayerEvent;
+
+    iput-object p8, p0, LX/1wD;->h:Lcom/ss/android/ugc/aweme/video/config/ISdkSimReporterListener;
+
+    iput-object p9, p0, LX/1wD;->i:Ljava/util/HashMap;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final call()Ljava/lang/Object;
+    .locals 9
+
+    iget-object v0, p0, LX/1wD;->a:Lcom/ss/android/ugc/aweme/video/config/ISdkReporterInfoFetcher;
+
+    iget-object v1, p0, LX/1wD;->b:Lcom/ss/android/ugc/playerkit/simapicommon/model/SimVideoUrlModel;
+
+    iget-object v2, p0, LX/1wD;->c:Lcom/ss/android/ugc/playerkit/config/BusinessType;
+
+    iget-object v3, p0, LX/1wD;->d:Lcom/ss/android/ugc/aweme/video/simplayer/ISimPlayer$IVideoInfoProvider;
+
+    iget-object v4, p0, LX/1wD;->e:Ljava/lang/String;
+
+    iget-object v5, p0, LX/1wD;->f:Ljava/lang/Long;
+
+    iget-object v6, p0, LX/1wD;->g:Lcom/ss/android/ugc/playerkit/model/PlayerEvent;
+
+    iget-object v7, p0, LX/1wD;->h:Lcom/ss/android/ugc/aweme/video/config/ISdkSimReporterListener;
+
+    iget-object v8, p0, LX/1wD;->i:Ljava/util/HashMap;
+
+    invoke-static/range {v0 .. v8}, Lcom/ss/android/ugc/aweme/video/simplayer/SimReporterSdkImpl;->lambda$reportVideoPause$10(Lcom/ss/android/ugc/aweme/video/config/ISdkReporterInfoFetcher;Lcom/ss/android/ugc/playerkit/simapicommon/model/SimVideoUrlModel;Lcom/ss/android/ugc/playerkit/config/BusinessType;Lcom/ss/android/ugc/aweme/video/simplayer/ISimPlayer$IVideoInfoProvider;Ljava/lang/String;Ljava/lang/Long;Lcom/ss/android/ugc/playerkit/model/PlayerEvent;Lcom/ss/android/ugc/aweme/video/config/ISdkSimReporterListener;Ljava/util/HashMap;)Lcom/ss/android/ugc/aweme/simreporter/VideoBlockInfo;
+
+    move-result-object v0
+
+    return-object v0
+.end method

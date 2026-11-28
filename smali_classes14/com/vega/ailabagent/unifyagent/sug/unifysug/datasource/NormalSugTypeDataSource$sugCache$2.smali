@@ -1,0 +1,69 @@
+.class public final Lcom/vega/ailabagent/unifyagent/sug/unifysug/datasource/NormalSugTypeDataSource$sugCache$2;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function0;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/vega/ailabagent/unifyagent/sug/unifysug/datasource/NormalSugTypeDataSource;-><init>(Landroidx/fragment/app/Fragment;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lkotlin/jvm/functions/Function0<",
+        "Ljava/util/Map<",
+        "Lcom/vega/feedx/unifyagent/InputSugScene;",
+        "Ljava/util/List<",
+        "+",
+        "Lcom/vega/ailabagent/unifyagent/sug/AiLabAgentSugItem;",
+        ">;>;>;"
+    }
+.end annotation
+
+
+# static fields
+.field public static final e:Lcom/vega/ailabagent/unifyagent/sug/unifysug/datasource/NormalSugTypeDataSource$sugCache$2;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Lcom/vega/ailabagent/unifyagent/sug/unifysug/datasource/NormalSugTypeDataSource$sugCache$2;
+
+    invoke-direct {v0}, Lcom/vega/ailabagent/unifyagent/sug/unifysug/datasource/NormalSugTypeDataSource$sugCache$2;-><init>()V
+
+    sput-object v0, Lcom/vega/ailabagent/unifyagent/sug/unifysug/datasource/NormalSugTypeDataSource$sugCache$2;->e:Lcom/vega/ailabagent/unifyagent/sug/unifysug/datasource/NormalSugTypeDataSource$sugCache$2;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke()Ljava/lang/Object;
+    .locals 1
+
+    new-instance v0, Ljava/util/LinkedHashMap;
+
+    invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
+
+    return-object v0
+.end method

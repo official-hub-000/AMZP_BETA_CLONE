@@ -1,0 +1,39 @@
+.class public Lcom/mbridge/msdk/splash/manager/g$b;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/mbridge/msdk/splash/manager/g;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "b"
+.end annotation
+
+
+# static fields
+.field public static final a:Lcom/mbridge/msdk/splash/manager/g;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Lcom/mbridge/msdk/splash/manager/g;
+
+    invoke-direct {v0}, Lcom/mbridge/msdk/splash/manager/g;-><init>()V
+
+    sput-object v0, Lcom/mbridge/msdk/splash/manager/g$b;->a:Lcom/mbridge/msdk/splash/manager/g;
+
+    return-void
+.end method
+
+.method public static synthetic a()Lcom/mbridge/msdk/splash/manager/g;
+    .locals 1
+
+    sget-object v0, Lcom/mbridge/msdk/splash/manager/g$b;->a:Lcom/mbridge/msdk/splash/manager/g;
+
+    return-object v0
+.end method

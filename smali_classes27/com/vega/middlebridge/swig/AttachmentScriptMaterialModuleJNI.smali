@@ -1,0 +1,80 @@
+.class public Lcom/vega/middlebridge/swig/AttachmentScriptMaterialModuleJNI;
+.super Ljava/lang/Object;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 1
+
+    :try_start_0
+    const-string v0, "middle-bridge"
+
+    invoke-static {v0}, Lcom/GlobalProxyLancet;->com_vega_launcher_lancet_SoLoadLancet_loadLibrary(Ljava/lang/String;)V
+    :try_end_0
+    .catch Ljava/lang/UnsatisfiedLinkError; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public static final native AttachmentScriptMaterial_SWIGSmartPtrUpcast(J)J
+.end method
+
+.method public static final native AttachmentScriptMaterial_getMedias(JLcom/vega/middlebridge/swig/AttachmentScriptMaterial;)J
+.end method
+
+.method public static final native AttachmentScriptMaterial_getNodeName(JLcom/vega/middlebridge/swig/AttachmentScriptMaterial;)Ljava/lang/String;
+.end method
+
+.method public static final native AttachmentScriptMaterial_getTexts(JLcom/vega/middlebridge/swig/AttachmentScriptMaterial;)J
+.end method
+
+.method public static final native AttachmentScriptMaterial_isEqual(JLcom/vega/middlebridge/swig/AttachmentScriptMaterial;JLcom/vega/middlebridge/swig/Node;)Z
+.end method
+
+.method public static final native AttachmentScriptMaterial_resetIsDirty(JLcom/vega/middlebridge/swig/AttachmentScriptMaterial;)V
+.end method
+
+.method public static final native AttachmentScriptMaterial_setId(JLcom/vega/middlebridge/swig/AttachmentScriptMaterial;Ljava/lang/String;)V
+.end method
+
+.method public static final native AttachmentScriptMaterial_setMedias(JLcom/vega/middlebridge/swig/AttachmentScriptMaterial;JLcom/vega/middlebridge/swig/VectorOfAttachmentScriptMedia;)V
+.end method
+
+.method public static final native AttachmentScriptMaterial_setTexts(JLcom/vega/middlebridge/swig/AttachmentScriptMaterial;JLcom/vega/middlebridge/swig/VectorOfAttachmentScriptText;)V
+.end method
+
+.method public static final native delete_AttachmentScriptMaterial(J)V
+.end method
+
+.method public static final native from_json__SWIG_6(JJLcom/vega/middlebridge/swig/AttachmentScriptMaterial;)V
+.end method
+
+.method public static final native from_json__SWIG_7(Ljava/lang/String;JLcom/vega/middlebridge/swig/AttachmentScriptMaterial;)V
+.end method
+
+.method public static final native new_AttachmentScriptMaterial__SWIG_0(Ljava/lang/String;ZZ)J
+.end method
+
+.method public static final native new_AttachmentScriptMaterial__SWIG_1(Ljava/lang/String;Z)J
+.end method
+
+.method public static final native new_AttachmentScriptMaterial__SWIG_2(Z)J
+.end method
+
+.method public static final native new_AttachmentScriptMaterial__SWIG_3()J
+.end method
+
+.method public static final native to_json__SWIG_6(JJLcom/vega/middlebridge/swig/AttachmentScriptMaterial;)V
+.end method
+
+.method public static final native to_json__SWIG_7(JLcom/vega/middlebridge/swig/AttachmentScriptMaterial;)Ljava/lang/String;
+.end method

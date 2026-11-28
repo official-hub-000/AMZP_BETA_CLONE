@@ -1,0 +1,243 @@
+.class public abstract Lcom/google/android/gms/ads/internal/client/zzec;
+.super Lcom/google/android/gms/internal/ads/zzayu;
+
+# interfaces
+.implements Lcom/google/android/gms/ads/internal/client/zzed;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 1
+
+    const-string v0, "com.google.android.gms.ads.internal.client.IVideoController"
+
+    invoke-direct {p0, v0}, Lcom/google/android/gms/internal/ads/zzayu;-><init>(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public static zzb(Landroid/os/IBinder;)Lcom/google/android/gms/ads/internal/client/zzed;
+    .locals 2
+
+    if-nez p0, :cond_0
+
+    const/4 v0, 0x0
+
+    return-object v0
+
+    :cond_0
+    const-string v0, "com.google.android.gms.ads.internal.client.IVideoController"
+
+    invoke-interface {p0, v0}, Landroid/os/IBinder;->queryLocalInterface(Ljava/lang/String;)Landroid/os/IInterface;
+
+    move-result-object v1
+
+    instance-of v0, v1, Lcom/google/android/gms/ads/internal/client/zzed;
+
+    if-eqz v0, :cond_1
+
+    check-cast v1, Lcom/google/android/gms/ads/internal/client/zzed;
+
+    return-object v1
+
+    :cond_1
+    new-instance v0, Lcom/google/android/gms/ads/internal/client/zzeb;
+
+    invoke-direct {v0, p0}, Lcom/google/android/gms/ads/internal/client/zzeb;-><init>(Landroid/os/IBinder;)V
+
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public final zzde(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
+    .locals 3
+
+    packed-switch p1, :pswitch_data_0
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :pswitch_0
+    invoke-interface {p0}, Lcom/google/android/gms/ads/internal/client/zzed;->zzn()V
+
+    invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V
+
+    goto/16 :goto_1
+
+    :pswitch_1
+    invoke-interface {p0}, Lcom/google/android/gms/ads/internal/client/zzed;->zzo()Z
+
+    move-result v0
+
+    invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V
+
+    invoke-virtual {p3, v0}, Landroid/os/Parcel;->writeInt(I)V
+
+    goto/16 :goto_1
+
+    :pswitch_2
+    invoke-interface {p0}, Lcom/google/android/gms/ads/internal/client/zzed;->zzi()Lcom/google/android/gms/ads/internal/client/zzeg;
+
+    move-result-object v0
+
+    invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V
+
+    invoke-static {p3, v0}, Lcom/google/android/gms/internal/ads/zzayv;->zzg(Landroid/os/Parcel;Landroid/os/IInterface;)V
+
+    goto/16 :goto_1
+
+    :pswitch_3
+    invoke-interface {p0}, Lcom/google/android/gms/ads/internal/client/zzed;->zzp()Z
+
+    move-result v0
+
+    invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V
+
+    invoke-virtual {p3, v0}, Landroid/os/Parcel;->writeInt(I)V
+
+    goto :goto_1
+
+    :pswitch_4
+    invoke-interface {p0}, Lcom/google/android/gms/ads/internal/client/zzed;->zze()F
+
+    move-result v0
+
+    invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V
+
+    invoke-virtual {p3, v0}, Landroid/os/Parcel;->writeFloat(F)V
+
+    goto :goto_1
+
+    :pswitch_5
+    invoke-virtual {p2}, Landroid/os/Parcel;->readStrongBinder()Landroid/os/IBinder;
+
+    move-result-object v2
+
+    if-nez v2, :cond_0
+
+    const/4 v1, 0x0
+
+    :goto_0
+    invoke-static {p2}, Lcom/google/android/gms/internal/ads/zzayv;->zzd(Landroid/os/Parcel;)V
+
+    invoke-interface {p0, v1}, Lcom/google/android/gms/ads/internal/client/zzed;->zzm(Lcom/google/android/gms/ads/internal/client/zzeg;)V
+
+    invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V
+
+    goto :goto_1
+
+    :cond_0
+    const-string v0, "com.google.android.gms.ads.internal.client.IVideoLifecycleCallbacks"
+
+    invoke-interface {v2, v0}, Landroid/os/IBinder;->queryLocalInterface(Ljava/lang/String;)Landroid/os/IInterface;
+
+    move-result-object v1
+
+    instance-of v0, v1, Lcom/google/android/gms/ads/internal/client/zzeg;
+
+    if-eqz v0, :cond_1
+
+    check-cast v1, Lcom/google/android/gms/ads/internal/client/zzeg;
+
+    goto :goto_0
+
+    :cond_1
+    new-instance v1, Lcom/google/android/gms/ads/internal/client/zzee;
+
+    invoke-direct {v1, v2}, Lcom/google/android/gms/ads/internal/client/zzee;-><init>(Landroid/os/IBinder;)V
+
+    goto :goto_0
+
+    :pswitch_6
+    invoke-interface {p0}, Lcom/google/android/gms/ads/internal/client/zzed;->zzf()F
+
+    move-result v0
+
+    invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V
+
+    invoke-virtual {p3, v0}, Landroid/os/Parcel;->writeFloat(F)V
+
+    goto :goto_1
+
+    :pswitch_7
+    invoke-interface {p0}, Lcom/google/android/gms/ads/internal/client/zzed;->zzg()F
+
+    move-result v0
+
+    invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V
+
+    invoke-virtual {p3, v0}, Landroid/os/Parcel;->writeFloat(F)V
+
+    goto :goto_1
+
+    :pswitch_8
+    invoke-interface {p0}, Lcom/google/android/gms/ads/internal/client/zzed;->zzh()I
+
+    move-result v0
+
+    invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V
+
+    invoke-virtual {p3, v0}, Landroid/os/Parcel;->writeInt(I)V
+
+    goto :goto_1
+
+    :pswitch_9
+    invoke-interface {p0}, Lcom/google/android/gms/ads/internal/client/zzed;->zzq()Z
+
+    move-result v0
+
+    invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V
+
+    invoke-virtual {p3, v0}, Landroid/os/Parcel;->writeInt(I)V
+
+    goto :goto_1
+
+    :pswitch_a
+    invoke-static {p2}, Lcom/google/android/gms/internal/ads/zzayv;->zzh(Landroid/os/Parcel;)Z
+
+    move-result v0
+
+    invoke-static {p2}, Lcom/google/android/gms/internal/ads/zzayv;->zzd(Landroid/os/Parcel;)V
+
+    invoke-interface {p0, v0}, Lcom/google/android/gms/ads/internal/client/zzed;->zzj(Z)V
+
+    invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V
+
+    goto :goto_1
+
+    :pswitch_b
+    invoke-interface {p0}, Lcom/google/android/gms/ads/internal/client/zzed;->zzk()V
+
+    invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V
+
+    goto :goto_1
+
+    :pswitch_c
+    invoke-interface {p0}, Lcom/google/android/gms/ads/internal/client/zzed;->zzl()V
+
+    invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V
+
+    :goto_1
+    const/4 v0, 0x1
+
+    return v0
+
+    :pswitch_data_0
+    .packed-switch 0x1
+        :pswitch_c
+        :pswitch_b
+        :pswitch_a
+        :pswitch_9
+        :pswitch_8
+        :pswitch_7
+        :pswitch_6
+        :pswitch_5
+        :pswitch_4
+        :pswitch_3
+        :pswitch_2
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
+.end method

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ys">#90000000</color>
+    <color name="yu">#90000000</color>
+    <color name="yv">#de000000</color>
+    <color name="yx">@android:color/white</color>
+    <color name="yy">#deffffff</color>
+    <color name="yz">@android:color/black</color>
+    <color name="ya">#deffffff</color>
+</resources>

@@ -1,0 +1,137 @@
+.class public final Lcom/vega/feedx/comment/ui/next/CommentNextViewModel$startRequestReply$2;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function1;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lkotlin/jvm/functions/Function1<",
+        "Lcom/vega/core/net/Response<",
+        "Lcom/vega/feedx/comment/bean/ReplyListResp;",
+        ">;",
+        "Lcom/vega/core/net/Response<",
+        "Lcom/vega/feedx/comment/bean/ReplyListResp;",
+        ">;>;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic e:Lcom/vega/feedx/comment/ui/next/CommentNextViewModel;
+
+.field public final synthetic f:Lcom/vega/feedx/comment/bean/CommentItem;
+
+
+# direct methods
+.method public constructor <init>(Lcom/vega/feedx/comment/ui/next/CommentNextViewModel;Lcom/vega/feedx/comment/bean/CommentItem;)V
+    .locals 1
+
+    iput-object p1, p0, Lcom/vega/feedx/comment/ui/next/CommentNextViewModel$startRequestReply$2;->e:Lcom/vega/feedx/comment/ui/next/CommentNextViewModel;
+
+    iput-object p2, p0, Lcom/vega/feedx/comment/ui/next/CommentNextViewModel$startRequestReply$2;->f:Lcom/vega/feedx/comment/bean/CommentItem;
+
+    const/4 v0, 0x1
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 18
+
+    move-object/from16 v3, p1
+
+    check-cast v3, Lcom/vega/core/net/Response;
+
+    const-string v0, ""
+
+    invoke-static {v3, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {v3}, Lcom/vega/core/net/Response;->getRet()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v0, "0"
+
+    invoke-static {v1, v0}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v3}, Lcom/vega/core/net/Response;->getData()Ljava/lang/Object;
+
+    move-result-object v9
+
+    check-cast v9, Lcom/vega/feedx/comment/bean/ReplyListResp;
+
+    const-wide/16 v10, 0x0
+
+    const/4 v14, 0x0
+
+    move-object/from16 v0, p0
+
+    iget-object v2, v0, Lcom/vega/feedx/comment/ui/next/CommentNextViewModel$startRequestReply$2;->e:Lcom/vega/feedx/comment/ui/next/CommentNextViewModel;
+
+    iget-object v0, v0, Lcom/vega/feedx/comment/ui/next/CommentNextViewModel$startRequestReply$2;->f:Lcom/vega/feedx/comment/bean/CommentItem;
+
+    invoke-virtual {v0}, Lcom/vega/feedx/comment/bean/CommentItem;->getReply()Lcom/vega/feedx/comment/bean/Reply;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/vega/feedx/comment/bean/Reply;->getReplyList()Ljava/util/List;
+
+    move-result-object v1
+
+    invoke-virtual {v3}, Lcom/vega/core/net/Response;->getData()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/feedx/comment/bean/ReplyListResp;
+
+    invoke-virtual {v0}, Lcom/vega/feedx/comment/bean/ReplyListResp;->getCommentList()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-virtual {v2, v1, v0}, Lcom/vega/feedx/comment/ui/next/CommentNextViewModel;->o6(Ljava/util/List;Ljava/util/List;)Ljava/util/List;
+
+    move-result-object v15
+
+    const/16 v16, 0x7
+
+    const-wide/16 v7, 0x0
+
+    move-wide v12, v10
+
+    move-object/from16 v17, v4
+
+    invoke-static/range {v9 .. v17}, Lcom/vega/feedx/comment/bean/ReplyListResp;->copy$default(Lcom/vega/feedx/comment/bean/ReplyListResp;JJZLjava/util/List;ILjava/lang/Object;)Lcom/vega/feedx/comment/bean/ReplyListResp;
+
+    move-result-object v6
+
+    const/16 v11, 0x3b
+
+    move-object v5, v4
+
+    move-object v9, v4
+
+    move-object v10, v4
+
+    move-object v12, v4
+
+    invoke-static/range {v3 .. v12}, Lcom/vega/core/net/Response;->copy$default(Lcom/vega/core/net/Response;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;JLjava/lang/String;Ljava/lang/Object;ILjava/lang/Object;)Lcom/vega/core/net/Response;
+
+    move-result-object v3
+
+    :cond_0
+    return-object v3
+.end method

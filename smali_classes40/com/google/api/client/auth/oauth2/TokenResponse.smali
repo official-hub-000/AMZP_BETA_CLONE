@@ -1,0 +1,80 @@
+.class public Lcom/google/api/client/auth/oauth2/TokenResponse;
+.super Lcom/google/api/client/json/GenericJson;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Lcom/google/api/client/json/GenericJson;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public bridge synthetic a()Lcom/google/api/client/util/GenericData;
+    .locals 1
+
+    invoke-virtual {p0}, Lcom/google/api/client/auth/oauth2/TokenResponse;->i()Lcom/google/api/client/auth/oauth2/TokenResponse;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public bridge synthetic clone()Ljava/lang/Object;
+    .locals 1
+
+    invoke-virtual {p0}, Lcom/google/api/client/auth/oauth2/TokenResponse;->i()Lcom/google/api/client/auth/oauth2/TokenResponse;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public bridge synthetic d(Ljava/lang/Object;Ljava/lang/String;)V
+    .locals 0
+
+    invoke-virtual {p0, p1, p2}, Lcom/google/api/client/auth/oauth2/TokenResponse;->j(Ljava/lang/Object;Ljava/lang/String;)Lcom/google/api/client/auth/oauth2/TokenResponse;
+
+    return-void
+.end method
+
+.method public bridge synthetic e()Lcom/google/api/client/json/GenericJson;
+    .locals 1
+
+    invoke-virtual {p0}, Lcom/google/api/client/auth/oauth2/TokenResponse;->i()Lcom/google/api/client/auth/oauth2/TokenResponse;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public bridge synthetic f(Ljava/lang/Object;Ljava/lang/String;)Lcom/google/api/client/json/GenericJson;
+    .locals 0
+
+    invoke-virtual {p0, p1, p2}, Lcom/google/api/client/auth/oauth2/TokenResponse;->j(Ljava/lang/Object;Ljava/lang/String;)Lcom/google/api/client/auth/oauth2/TokenResponse;
+
+    return-object p0
+.end method
+
+.method public i()Lcom/google/api/client/auth/oauth2/TokenResponse;
+    .locals 1
+
+    invoke-super {p0}, Lcom/google/api/client/json/GenericJson;->e()Lcom/google/api/client/json/GenericJson;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/google/api/client/auth/oauth2/TokenResponse;
+
+    return-object v0
+.end method
+
+.method public j(Ljava/lang/Object;Ljava/lang/String;)Lcom/google/api/client/auth/oauth2/TokenResponse;
+    .locals 0
+
+    invoke-super {p0, p1, p2}, Lcom/google/api/client/json/GenericJson;->f(Ljava/lang/Object;Ljava/lang/String;)Lcom/google/api/client/json/GenericJson;
+
+    return-object p0
+.end method

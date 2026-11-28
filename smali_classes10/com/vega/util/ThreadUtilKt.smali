@@ -1,0 +1,24 @@
+.class public final Lcom/vega/util/ThreadUtilKt;
+.super Ljava/lang/Object;
+
+
+# static fields
+.field public static final a:Lcom/bytedance/bpea/transmit/delegate/BPEAHandler;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 2
+
+    new-instance v1, Lcom/bytedance/bpea/transmit/delegate/BPEAHandler;
+
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
+    move-result-object v0
+
+    invoke-direct {v1, v0}, Lcom/bytedance/bpea/transmit/delegate/BPEAHandler;-><init>(Landroid/os/Looper;)V
+
+    sput-object v1, Lcom/vega/util/ThreadUtilKt;->a:Lcom/bytedance/bpea/transmit/delegate/BPEAHandler;
+
+    return-void
+.end method

@@ -1,0 +1,36 @@
+.class public final Lcom/google/android/gms/internal/ads/zzdso;
+.super Lcom/google/android/gms/internal/ads/zzdss;
+
+
+# instance fields
+.field public final zzf:Lcom/google/android/gms/ads/nonagon/util/logging/csi/CsiParamDefaults;
+
+
+# direct methods
+.method public constructor <init>(Ljava/util/concurrent/Executor;Lcom/google/android/gms/ads/internal/util/client/zzu;Lcom/google/android/gms/ads/nonagon/util/logging/csi/CsiParamDefaults;Lcom/google/android/gms/ads/nonagon/util/logging/csi/CsiUrlBuilder;Landroid/content/Context;)V
+    .locals 1
+
+    invoke-direct {p0, p1, p2, p4, p5}, Lcom/google/android/gms/internal/ads/zzdss;-><init>(Ljava/util/concurrent/Executor;Lcom/google/android/gms/ads/internal/util/client/zzu;Lcom/google/android/gms/ads/nonagon/util/logging/csi/CsiUrlBuilder;Landroid/content/Context;)V
+
+    iput-object p3, p0, Lcom/google/android/gms/internal/ads/zzdso;->zzf:Lcom/google/android/gms/ads/nonagon/util/logging/csi/CsiParamDefaults;
+
+    iget-object v0, p0, Lcom/google/android/gms/internal/ads/zzdss;->zza:Ljava/util/Map;
+
+    invoke-virtual {p3, v0}, Lcom/google/android/gms/ads/nonagon/util/logging/csi/CsiParamDefaults;->set(Ljava/util/Map;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final zza()Ljava/util/Map;
+    .locals 2
+
+    new-instance v1, Ljava/util/HashMap;
+
+    iget-object v0, p0, Lcom/google/android/gms/internal/ads/zzdss;->zza:Ljava/util/Map;
+
+    invoke-direct {v1, v0}, Ljava/util/HashMap;-><init>(Ljava/util/Map;)V
+
+    return-object v1
+.end method

@@ -1,0 +1,98 @@
+.class public Lcom/ss/ttm/player/SensorData;
+.super Ljava/lang/Object;
+
+
+# instance fields
+.field public accel:[F
+
+.field public mHandle:J
+
+.field public mListener:Landroid/hardware/SensorEventListener;
+
+.field public mSensorManager:Landroid/hardware/SensorManager;
+
+.field public magnet:[F
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 2
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    const/4 v1, 0x3
+
+    new-array v0, v1, [F
+
+    iput-object v0, p0, Lcom/ss/ttm/player/SensorData;->magnet:[F
+
+    new-array v0, v1, [F
+
+    iput-object v0, p0, Lcom/ss/ttm/player/SensorData;->accel:[F
+
+    return-void
+.end method
+
+.method public static final native _writeData(JIFFF)V
+.end method
+
+
+# virtual methods
+.method public finalize()V
+    .locals 0
+
+    invoke-virtual {p0}, Lcom/ss/ttm/player/SensorData;->stop()V
+
+    return-void
+.end method
+
+.method public initListeners()Ljava/lang/Boolean;
+    .locals 1
+
+    sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    return-object v0
+.end method
+
+.method public setHandle(JLcom/ss/ttm/player/TTPlayer;)V
+    .locals 0
+
+    iput-wide p1, p0, Lcom/ss/ttm/player/SensorData;->mHandle:J
+
+    invoke-virtual {p3}, Lcom/ss/ttm/player/TTPlayer;->getContext()Landroid/content/Context;
+
+    return-void
+.end method
+
+.method public start()I
+    .locals 1
+
+    invoke-virtual {p0}, Lcom/ss/ttm/player/SensorData;->initListeners()Ljava/lang/Boolean;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_0
+    const/4 v0, -0x1
+
+    return v0
+.end method
+
+.method public stop()V
+    .locals 2
+
+    const-wide/16 v0, 0x0
+
+    iput-wide v0, p0, Lcom/ss/ttm/player/SensorData;->mHandle:J
+
+    return-void
+.end method

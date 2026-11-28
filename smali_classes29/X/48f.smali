@@ -1,0 +1,101 @@
+.class public final synthetic LX/48f;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function2;
+
+
+# instance fields
+.field public final synthetic a:Ljava/util/List;
+
+.field public final synthetic b:Landroidx/compose/ui/Modifier;
+
+.field public final synthetic c:Z
+
+.field public final synthetic d:Z
+
+.field public final synthetic e:J
+
+.field public final synthetic f:Lkotlin/jvm/functions/Function1;
+
+.field public final synthetic g:Lkotlin/jvm/functions/Function2;
+
+.field public final synthetic h:I
+
+.field public final synthetic i:I
+
+
+# direct methods
+.method public synthetic constructor <init>(Ljava/util/List;Landroidx/compose/ui/Modifier;ZZJLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;II)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, LX/48f;->a:Ljava/util/List;
+
+    iput-object p2, p0, LX/48f;->b:Landroidx/compose/ui/Modifier;
+
+    iput-boolean p3, p0, LX/48f;->c:Z
+
+    iput-boolean p4, p0, LX/48f;->d:Z
+
+    iput-wide p5, p0, LX/48f;->e:J
+
+    iput-object p7, p0, LX/48f;->f:Lkotlin/jvm/functions/Function1;
+
+    iput-object p8, p0, LX/48f;->g:Lkotlin/jvm/functions/Function2;
+
+    iput p9, p0, LX/48f;->h:I
+
+    iput p10, p0, LX/48f;->i:I
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 13
+
+    move-object v10, p1
+
+    iget-object v2, p0, LX/48f;->a:Ljava/util/List;
+
+    iget-object v3, p0, LX/48f;->b:Landroidx/compose/ui/Modifier;
+
+    iget-boolean v4, p0, LX/48f;->c:Z
+
+    iget-boolean v5, p0, LX/48f;->d:Z
+
+    iget-wide v6, p0, LX/48f;->e:J
+
+    iget-object v8, p0, LX/48f;->f:Lkotlin/jvm/functions/Function1;
+
+    iget-object v9, p0, LX/48f;->g:Lkotlin/jvm/functions/Function2;
+
+    iget v1, p0, LX/48f;->h:I
+
+    iget v12, p0, LX/48f;->i:I
+
+    check-cast v10, Landroidx/compose/runtime/Composer;
+
+    check-cast p2, Ljava/lang/Integer;
+
+    invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
+
+    const-string v0, ""
+
+    invoke-static {v2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    or-int/lit8 v0, v1, 0x1
+
+    invoke-static {v0}, Landroidx/compose/runtime/RecomposeScopeImplKt;->a(I)I
+
+    move-result v11
+
+    invoke-static/range {v2 .. v12}, Lcom/lemon/clipmonetize/biz/commerce_page/lv_oversea/ui/base/banner/VideoBannerKt;->a(Ljava/util/List;Landroidx/compose/ui/Modifier;ZZJLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+.end method

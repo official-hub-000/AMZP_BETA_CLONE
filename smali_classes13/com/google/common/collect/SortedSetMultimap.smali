@@ -1,0 +1,44 @@
+.class public interface abstract Lcom/google/common/collect/SortedSetMultimap;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/google/common/collect/SetMultimap;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<K:",
+        "Ljava/lang/Object;",
+        "V:",
+        "Ljava/lang/Object;",
+        ">",
+        "Ljava/lang/Object;",
+        "Lcom/google/common/collect/SetMultimap<",
+        "TK;TV;>;"
+    }
+.end annotation
+
+
+# virtual methods
+.method public abstract a(Ljava/lang/Object;)Ljava/util/SortedSet;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/Object;",
+            ")",
+            "Ljava/util/SortedSet<",
+            "TV;>;"
+        }
+    .end annotation
+.end method
+
+.method public abstract get(Ljava/lang/Object;)Ljava/util/SortedSet;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(TK;)",
+            "Ljava/util/SortedSet<",
+            "TV;>;"
+        }
+    .end annotation
+.end method

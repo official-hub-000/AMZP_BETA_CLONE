@@ -1,0 +1,39 @@
+.class public final synthetic LX/01G;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic a:Landroidx/window/area/WindowAreaControllerImpl$RearDisplaySessionConsumer;
+
+
+# direct methods
+.method public synthetic constructor <init>(Landroidx/window/area/WindowAreaControllerImpl$RearDisplaySessionConsumer;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, LX/01G;->a:Landroidx/window/area/WindowAreaControllerImpl$RearDisplaySessionConsumer;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 2
+
+    iget-object v1, p0, LX/01G;->a:Landroidx/window/area/WindowAreaControllerImpl$RearDisplaySessionConsumer;
+
+    const-string v0, ""
+
+    invoke-static {v1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iget-object v0, v1, Landroidx/window/area/WindowAreaControllerImpl$RearDisplaySessionConsumer;->b:Landroidx/window/area/WindowAreaSessionCallback;
+
+    invoke-interface {v0}, Landroidx/window/area/WindowAreaSessionCallback;->a()V
+
+    return-void
+.end method

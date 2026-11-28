@@ -1,0 +1,47 @@
+.class public Lcom/bytedance/android/broker/generate/ShopDelegateImpl1849450195$1;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljavax/inject/Provider;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/bytedance/android/broker/generate/ShopDelegateImpl1849450195;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Ljavax/inject/Provider<",
+        "Lcom/xt/retouch/aiexpand/impl/AiExpandModuleImpl;",
+        ">;"
+    }
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final get()Ljava/lang/Object;
+    .locals 1
+
+    new-instance v0, Lcom/xt/retouch/aiexpand/impl/AiExpandModuleImpl;
+
+    invoke-direct {v0}, Lcom/xt/retouch/aiexpand/impl/AiExpandModuleImpl;-><init>()V
+
+    return-object v0
+.end method

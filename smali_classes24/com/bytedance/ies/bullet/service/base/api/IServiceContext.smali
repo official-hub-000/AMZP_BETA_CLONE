@@ -1,0 +1,45 @@
+.class public interface abstract Lcom/bytedance/ies/bullet/service/base/api/IServiceContext;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/bytedance/ies/bullet/service/base/api/IServiceContext$DefaultImpls;
+    }
+.end annotation
+
+
+# virtual methods
+.method public abstract getContext()Landroid/content/Context;
+.end method
+
+.method public abstract getDependency(Ljava/lang/Class;)Ljava/lang/Object;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<T:",
+            "Ljava/lang/Object;",
+            ">(",
+            "Ljava/lang/Class<",
+            "TT;>;)TT;"
+        }
+    .end annotation
+.end method
+
+.method public abstract getExtra()Lcom/bytedance/ies/bullet/service/base/api/IDependencyProvider;
+.end method
+
+.method public abstract isDebug()Z
+.end method
+
+.method public abstract putDependency(Ljava/lang/Class;Ljava/lang/Object;)V
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<T:",
+            "Ljava/lang/Object;",
+            ">(",
+            "Ljava/lang/Class<",
+            "TT;>;TT;)V"
+        }
+    .end annotation
+.end method

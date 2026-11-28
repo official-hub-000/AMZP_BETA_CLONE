@@ -1,0 +1,33 @@
+.class public Landroidx/core/app/NotificationCompat$CarExtender$Api29Impl;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/core/app/NotificationCompat$CarExtender;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "Api29Impl"
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public static a(Landroid/app/RemoteInput;)I
+    .locals 0
+
+    invoke-virtual {p0}, Landroid/app/RemoteInput;->getEditChoicesBeforeSending()I
+
+    move-result p0
+
+    return p0
+.end method

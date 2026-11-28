@@ -1,0 +1,43 @@
+.class public final Lcom/google/firebase/functions/ktx/FirebaseFunctionsKtxRegistrar;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/google/firebase/components/ComponentRegistrar;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public getComponents()Ljava/util/List;
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/List<",
+            "Lcom/google/firebase/components/Component<",
+            "*>;>;"
+        }
+    .end annotation
+
+    const-string v1, "fire-fun-ktx"
+
+    const-string v0, "unspecified"
+
+    invoke-static {v1, v0}, Lcom/google/firebase/platforminfo/LibraryVersionComponent;->a(Ljava/lang/String;Ljava/lang/String;)Lcom/google/firebase/components/Component;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lkotlin/collections/CollectionsKt__CollectionsJVMKt;->listOf(Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v0
+
+    return-object v0
+.end method

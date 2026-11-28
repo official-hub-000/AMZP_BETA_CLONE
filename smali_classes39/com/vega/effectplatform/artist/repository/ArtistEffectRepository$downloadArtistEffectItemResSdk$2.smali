@@ -1,0 +1,80 @@
+.class public final Lcom/vega/effectplatform/artist/repository/ArtistEffectRepository$downloadArtistEffectItemResSdk$2;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function2;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lkotlin/jvm/functions/Function2<",
+        "Lcom/lemon/librespool/model/gen/RequestError;",
+        "Lcom/lemon/librespool/model/gen/RequestCommonRet;",
+        "Lkotlin/Unit;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic e:Lcom/vega/effectplatform/artist/repository/IDownloadRpVimoListener;
+
+
+# direct methods
+.method public constructor <init>(Lcom/vega/effectplatform/VimoEffectManager$downloadArtistItem$2$downloadListener$1;)V
+    .locals 1
+
+    iput-object p1, p0, Lcom/vega/effectplatform/artist/repository/ArtistEffectRepository$downloadArtistEffectItemResSdk$2;->e:Lcom/vega/effectplatform/artist/repository/IDownloadRpVimoListener;
+
+    const/4 v0, 0x2
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 4
+
+    check-cast p1, Lcom/lemon/librespool/model/gen/RequestError;
+
+    check-cast p2, Lcom/lemon/librespool/model/gen/RequestCommonRet;
+
+    const-string v0, ""
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    new-instance v3, Lcom/vega/effectplatform/artist/repository/ExceptionResultRp;
+
+    invoke-virtual {p1}, Lcom/lemon/librespool/model/gen/RequestError;->getCode()I
+
+    move-result v0
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-virtual {p1}, Lcom/lemon/librespool/model/gen/RequestError;->getMsg()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p2}, Lcom/lemon/librespool/model/gen/RequestCommonRet;->getLogId()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {v3, v2, v1, v0}, Lcom/vega/effectplatform/artist/repository/ExceptionResultRp;-><init>(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)V
+
+    iget-object v0, p0, Lcom/vega/effectplatform/artist/repository/ArtistEffectRepository$downloadArtistEffectItemResSdk$2;->e:Lcom/vega/effectplatform/artist/repository/IDownloadRpVimoListener;
+
+    invoke-interface {v0, v3}, Lcom/vega/effectplatform/artist/repository/IDownloadRpVimoListener;->a(Lcom/vega/effectplatform/artist/repository/ExceptionResultRp;)V
+
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+.end method

@@ -1,0 +1,7 @@
+.class public interface abstract Lcom/mbridge/msdk/foundation/download/core/IDownloadTask;
+.super Ljava/lang/Object;
+
+
+# virtual methods
+.method public abstract run()Lcom/mbridge/msdk/foundation/download/DownloadResponse;
+.end method

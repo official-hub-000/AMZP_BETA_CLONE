@@ -1,0 +1,25 @@
+.class public abstract Lcom/vega/property/optional/ui/favorites/intent/PFavoriteIntent;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/vega/property/optional/ui/mvi/PIntent;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/vega/property/optional/ui/favorites/intent/PFavoriteIntent$FilterChange;,
+        Lcom/vega/property/optional/ui/favorites/intent/PFavoriteIntent$LoadMore;,
+        Lcom/vega/property/optional/ui/favorites/intent/PFavoriteIntent$Refresh;
+    }
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method

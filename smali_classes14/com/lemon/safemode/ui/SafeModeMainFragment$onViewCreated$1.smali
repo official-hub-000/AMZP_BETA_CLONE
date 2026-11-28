@@ -1,0 +1,86 @@
+.class public final Lcom/lemon/safemode/ui/SafeModeMainFragment$onViewCreated$1;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function1;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/lemon/safemode/ui/SafeModeMainFragment;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lkotlin/jvm/functions/Function1<",
+        "Landroid/view/View;",
+        "Lkotlin/Unit;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic e:Landroidx/fragment/app/FragmentManager;
+
+
+# direct methods
+.method public constructor <init>(Landroidx/fragment/app/FragmentManager;)V
+    .locals 1
+
+    iput-object p1, p0, Lcom/lemon/safemode/ui/SafeModeMainFragment$onViewCreated$1;->e:Landroidx/fragment/app/FragmentManager;
+
+    const/4 v0, 0x1
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 4
+
+    iget-object v0, p0, Lcom/lemon/safemode/ui/SafeModeMainFragment$onViewCreated$1;->e:Landroidx/fragment/app/FragmentManager;
+
+    invoke-virtual {v0}, Landroidx/fragment/app/FragmentManager;->beginTransaction()Landroidx/fragment/app/FragmentTransaction;
+
+    move-result-object v3
+
+    new-instance v1, Lcom/lemon/safemode/ui/SafeModeRepairFragment;
+
+    invoke-direct {v1}, Lcom/lemon/safemode/ui/SafeModeRepairFragment;-><init>()V
+
+    const v0, 0x7f090e45
+
+    const-string v2, "fragment_repair"
+
+    invoke-virtual {v3, v0, v1, v2}, Landroidx/fragment/app/FragmentTransaction;->add(ILandroidx/fragment/app/Fragment;Ljava/lang/String;)Landroidx/fragment/app/FragmentTransaction;
+
+    iget-object v1, p0, Lcom/lemon/safemode/ui/SafeModeMainFragment$onViewCreated$1;->e:Landroidx/fragment/app/FragmentManager;
+
+    const-string v0, "fragment_home"
+
+    invoke-virtual {v1, v0}, Landroidx/fragment/app/FragmentManager;->findFragmentByTag(Ljava/lang/String;)Landroidx/fragment/app/Fragment;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    invoke-virtual {v3, v0}, Landroidx/fragment/app/FragmentTransaction;->hide(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;
+
+    invoke-virtual {v3, v2}, Landroidx/fragment/app/FragmentTransaction;->addToBackStack(Ljava/lang/String;)Landroidx/fragment/app/FragmentTransaction;
+
+    invoke-virtual {v3}, Landroidx/fragment/app/FragmentTransaction;->commit()I
+
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+.end method

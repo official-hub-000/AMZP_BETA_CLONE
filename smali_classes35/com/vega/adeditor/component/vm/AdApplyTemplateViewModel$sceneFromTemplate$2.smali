@@ -1,0 +1,131 @@
+.class public final Lcom/vega/adeditor/component/vm/AdApplyTemplateViewModel$sceneFromTemplate$2;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function0;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/vega/adeditor/component/vm/AdApplyTemplateViewModel;-><init>(Lcom/vega/container/session/core/ISession;Lcom/vega/adeditor/component/model/AdApplyTemplateRepository;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lkotlin/jvm/functions/Function0<",
+        "Ljava/lang/Boolean;",
+        ">;"
+    }
+.end annotation
+
+
+# static fields
+.field public static final e:Lcom/vega/adeditor/component/vm/AdApplyTemplateViewModel$sceneFromTemplate$2;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Lcom/vega/adeditor/component/vm/AdApplyTemplateViewModel$sceneFromTemplate$2;
+
+    invoke-direct {v0}, Lcom/vega/adeditor/component/vm/AdApplyTemplateViewModel$sceneFromTemplate$2;-><init>()V
+
+    sput-object v0, Lcom/vega/adeditor/component/vm/AdApplyTemplateViewModel$sceneFromTemplate$2;->e:Lcom/vega/adeditor/component/vm/AdApplyTemplateViewModel$sceneFromTemplate$2;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke()Ljava/lang/Object;
+    .locals 3
+
+    sget-object v0, Lcom/vega/adeditor/utils/AdComponentEditRouter;->a:Lcom/vega/adeditor/utils/AdComponentEditRouter;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    sget-object v0, Lcom/vega/adeditor/utils/AdComponentEditRouter;->b:Lcom/vega/adeditor/utils/EditData;
+
+    const/4 v2, 0x0
+
+    if-eqz v0, :cond_3
+
+    iget-object v0, v0, Lcom/vega/adeditor/utils/EditData;->p:Ljava/lang/String;
+
+    :goto_0
+    invoke-static {v0}, Lcom/vega/core/ext/ExtentionKt;->isNotNullOrEmpty(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2
+
+    sget-object v0, Lcom/vega/adeditor/utils/AdComponentEditRouter;->b:Lcom/vega/adeditor/utils/EditData;
+
+    if-eqz v0, :cond_1
+
+    iget-object v0, v0, Lcom/vega/adeditor/utils/EditData;->q:Ljava/lang/String;
+
+    :goto_1
+    invoke-static {v0}, Lcom/vega/core/ext/ExtentionKt;->isNotNullOrEmpty(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2
+
+    sget-object v1, Lcom/vega/adeditor/utils/AdComponentEditRouter;->b:Lcom/vega/adeditor/utils/EditData;
+
+    if-eqz v1, :cond_0
+
+    iget-object v0, v1, Lcom/vega/adeditor/utils/EditData;->p:Ljava/lang/String;
+
+    iget-object v2, v1, Lcom/vega/adeditor/utils/EditData;->q:Ljava/lang/String;
+
+    :goto_2
+    invoke-static {v0, v2}, Lcom/vega/middlebridge/swig/AdDraftManagerModuleJNI;->AdMakerTemplateUtil_sceneFromTemplate(Ljava/lang/String;Ljava/lang/String;)Z
+
+    move-result v0
+
+    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v0
+
+    :goto_3
+    return-object v0
+
+    :cond_0
+    move-object v0, v2
+
+    goto :goto_2
+
+    :cond_1
+    move-object v0, v2
+
+    goto :goto_1
+
+    :cond_2
+    sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    goto :goto_3
+
+    :cond_3
+    move-object v0, v2
+
+    goto :goto_0
+.end method

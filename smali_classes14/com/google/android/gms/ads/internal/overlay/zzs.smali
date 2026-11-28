@@ -1,0 +1,68 @@
+.class public final Lcom/google/android/gms/ads/internal/overlay/zzs;
+.super Landroid/animation/AnimatorListenerAdapter;
+
+
+# instance fields
+.field public final synthetic zza:Lcom/google/android/gms/ads/internal/overlay/zzu;
+
+
+# direct methods
+.method public constructor <init>(Lcom/google/android/gms/ads/internal/overlay/zzu;)V
+    .locals 0
+
+    invoke-static {p1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+
+    iput-object p1, p0, Lcom/google/android/gms/ads/internal/overlay/zzs;->zza:Lcom/google/android/gms/ads/internal/overlay/zzu;
+
+    invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
+
+    return-void
+.end method
+
+.method private final zza(Z)V
+    .locals 1
+
+    iget-object v0, p0, Lcom/google/android/gms/ads/internal/overlay/zzs;->zza:Lcom/google/android/gms/ads/internal/overlay/zzu;
+
+    invoke-virtual {v0, p1}, Landroid/view/View;->setEnabled(Z)V
+
+    invoke-static {v0}, Lcom/google/android/gms/ads/internal/overlay/zzu;->zza(Lcom/google/android/gms/ads/internal/overlay/zzu;)Landroid/widget/ImageButton;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Landroid/view/View;->setEnabled(Z)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final onAnimationCancel(Landroid/animation/Animator;)V
+    .locals 1
+
+    const/4 v0, 0x1
+
+    invoke-direct {p0, v0}, Lcom/google/android/gms/ads/internal/overlay/zzs;->zza(Z)V
+
+    return-void
+.end method
+
+.method public final onAnimationEnd(Landroid/animation/Animator;)V
+    .locals 1
+
+    const/4 v0, 0x1
+
+    invoke-direct {p0, v0}, Lcom/google/android/gms/ads/internal/overlay/zzs;->zza(Z)V
+
+    return-void
+.end method
+
+.method public final onAnimationStart(Landroid/animation/Animator;)V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Lcom/google/android/gms/ads/internal/overlay/zzs;->zza(Z)V
+
+    return-void
+.end method

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="APKTOOL_RENAMED_0x7f1304dc" parent="@style/hx">
+        <item name="android:text">@string/APKTOOL_RENAMED_0x7f12047a</item>
+    </style>
+</resources>

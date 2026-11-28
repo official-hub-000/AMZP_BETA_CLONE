@@ -1,0 +1,179 @@
+.class public final LX/2iE;
+.super Ljava/util/concurrent/atomic/AtomicReference;
+
+# interfaces
+.implements Lio/reactivex/SingleObserver;
+.implements Lio/reactivex/disposables/Disposable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<T:",
+        "Ljava/lang/Object;",
+        ">",
+        "Ljava/util/concurrent/atomic/AtomicReference<",
+        "Lio/reactivex/disposables/Disposable;",
+        ">;",
+        "Lio/reactivex/SingleObserver<",
+        "TT;>;",
+        "Lio/reactivex/disposables/Disposable;"
+    }
+.end annotation
+
+
+# static fields
+.field public static final serialVersionUID:J = 0x44996dc9ab295821L
+
+
+# instance fields
+.field public final a:Lio/reactivex/functions/BiConsumer;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lio/reactivex/functions/BiConsumer<",
+            "-TT;-",
+            "Ljava/lang/Throwable;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(Lio/reactivex/functions/BiConsumer;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lio/reactivex/functions/BiConsumer<",
+            "-TT;-",
+            "Ljava/lang/Throwable;",
+            ">;)V"
+        }
+    .end annotation
+
+    invoke-direct {p0}, Ljava/util/concurrent/atomic/AtomicReference;-><init>()V
+
+    iput-object p1, p0, LX/2iE;->a:Lio/reactivex/functions/BiConsumer;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final dispose()V
+    .locals 0
+
+    invoke-static {p0}, Lio/reactivex/internal/disposables/DisposableHelper;->dispose(Ljava/util/concurrent/atomic/AtomicReference;)Z
+
+    return-void
+.end method
+
+.method public final isDisposed()Z
+    .locals 2
+
+    invoke-virtual {p0}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+
+    move-result-object v1
+
+    sget-object v0, Lio/reactivex/internal/disposables/DisposableHelper;->DISPOSED:Lio/reactivex/internal/disposables/DisposableHelper;
+
+    if-ne v1, v0, :cond_0
+
+    const/4 v0, 0x1
+
+    :goto_0
+    return v0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    goto :goto_0
+.end method
+
+.method public final onError(Ljava/lang/Throwable;)V
+    .locals 4
+
+    :try_start_0
+    sget-object v0, Lio/reactivex/internal/disposables/DisposableHelper;->DISPOSED:Lio/reactivex/internal/disposables/DisposableHelper;
+
+    invoke-virtual {p0, v0}, Ljava/util/concurrent/atomic/AtomicReference;->lazySet(Ljava/lang/Object;)V
+
+    iget-object v1, p0, LX/2iE;->a:Lio/reactivex/functions/BiConsumer;
+
+    const/4 v0, 0x0
+
+    invoke-interface {v1, v0, p1}, Lio/reactivex/functions/BiConsumer;->accept(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    goto :goto_0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :catchall_0
+    move-exception v3
+
+    invoke-static {v3}, Lio/reactivex/exceptions/Exceptions;->throwIfFatal(Ljava/lang/Throwable;)V
+
+    new-instance v2, Lio/reactivex/exceptions/CompositeException;
+
+    const/4 v0, 0x2
+
+    new-array v1, v0, [Ljava/lang/Throwable;
+
+    const/4 v0, 0x0
+
+    aput-object p1, v1, v0
+
+    const/4 v0, 0x1
+
+    aput-object v3, v1, v0
+
+    invoke-direct {v2, v1}, Lio/reactivex/exceptions/CompositeException;-><init>([Ljava/lang/Throwable;)V
+
+    invoke-static {v2}, Lio/reactivex/plugins/RxJavaPlugins;->onError(Ljava/lang/Throwable;)V
+
+    :goto_0
+    return-void
+.end method
+
+.method public final onSubscribe(Lio/reactivex/disposables/Disposable;)V
+    .locals 0
+
+    invoke-static {p0, p1}, Lio/reactivex/internal/disposables/DisposableHelper;->setOnce(Ljava/util/concurrent/atomic/AtomicReference;Lio/reactivex/disposables/Disposable;)Z
+
+    return-void
+.end method
+
+.method public final onSuccess(Ljava/lang/Object;)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(TT;)V"
+        }
+    .end annotation
+
+    :try_start_0
+    sget-object v0, Lio/reactivex/internal/disposables/DisposableHelper;->DISPOSED:Lio/reactivex/internal/disposables/DisposableHelper;
+
+    invoke-virtual {p0, v0}, Ljava/util/concurrent/atomic/AtomicReference;->lazySet(Ljava/lang/Object;)V
+
+    iget-object v1, p0, LX/2iE;->a:Lio/reactivex/functions/BiConsumer;
+
+    const/4 v0, 0x0
+
+    invoke-interface {v1, p1, v0}, Lio/reactivex/functions/BiConsumer;->accept(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    goto :goto_0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :catchall_0
+    move-exception v0
+
+    invoke-static {v0}, Lio/reactivex/exceptions/Exceptions;->throwIfFatal(Ljava/lang/Throwable;)V
+
+    invoke-static {v0}, Lio/reactivex/plugins/RxJavaPlugins;->onError(Ljava/lang/Throwable;)V
+
+    :goto_0
+    return-void
+.end method

@@ -1,0 +1,334 @@
+.class public Lcom/bytedance/bdinstall/util/HardwareUtils;
+.super Ljava/lang/Object;
+
+
+# static fields
+.field private static final short:[S
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 52
+
+    const/16 v0, 0x248
+
+    invoke-static {v0}, LJNI/MillenniumMods;->classes3Init0(I)V
+
+    const v0, 0x114
+
+    new-array v0, v0, [S
+
+    fill-array-data v0, :array_0
+
+    sput-object v0, Lcom/bytedance/bdinstall/util/HardwareUtils;->short:[S
+
+    return-void
+
+    :array_0
+    .array-data 2
+        0x7fcs
+        0x7f3s
+        0x7f9s
+        0x7efs
+        0x7f2s
+        0x7f4s
+        0x7f9s
+        0x7c2s
+        0x7f4s
+        0x7f9s
+        0x64es
+        0x62as
+        0x607s
+        0x608s
+        0x602s
+        0x614s
+        0x609s
+        0x60fs
+        0x602s
+        0x649s
+        0x605s
+        0x609s
+        0x608s
+        0x612s
+        0x603s
+        0x608s
+        0x612s
+        0x649s
+        0x625s
+        0x609s
+        0x608s
+        0x612s
+        0x603s
+        0x608s
+        0x612s
+        0x634s
+        0x603s
+        0x615s
+        0x609s
+        0x60as
+        0x610s
+        0x603s
+        0x614s
+        0x65ds
+        0x62as
+        0x60cs
+        0x607s
+        0x610s
+        0x607s
+        0x649s
+        0x60as
+        0x607s
+        0x608s
+        0x601s
+        0x649s
+        0x635s
+        0x612s
+        0x614s
+        0x60fs
+        0x608s
+        0x601s
+        0x65ds
+        0x64fs
+        0x62as
+        0x60cs
+        0x607s
+        0x610s
+        0x607s
+        0x649s
+        0x60as
+        0x607s
+        0x608s
+        0x601s
+        0x649s
+        0x635s
+        0x612s
+        0x614s
+        0x60fs
+        0x608s
+        0x601s
+        0x65ds
+        0x297s
+        0x289s
+        0x2b1s
+        0x289s
+        0x2b6s
+        0x294s
+        0x2b2s
+        0x299s
+        0x2a0s
+        0x2cbs
+        0x2dcs
+        0x2aas
+        0x2a5s
+        0x2b5s
+        0x298s
+        0x29as
+        0x2a2s
+        0x2b5s
+        0x28as
+        0x2b4s
+        0x2aas
+        0x29es
+        0x2a3s
+        0x2bbs
+        0x29es
+        0x283s
+        0x29fs
+        0x2b9s
+        0x2bds
+        0x286s
+        0x298s
+        0x2cbs
+        0x29fs
+        0x2a0s
+        0x29as
+        0x2b8s
+        0x2b6s
+        0x2d8s
+        0x28as
+        0x296s
+        0x2aas
+        0x2a9s
+        0x2c5s
+        0x2b0s
+        0x2bcs
+        0x2a2s
+        0x297s
+        0x2b9s
+        0x29ds
+        0x29es
+        0x2b1s
+        0x2b0s
+        0x29es
+        0x283s
+        0x285s
+        0x2a0s
+        0x4a4s
+        0x4abs
+        0x4a1s
+        0x4b7s
+        0x4aas
+        0x4acs
+        0x4a1s
+        0x4eas
+        0x4b5s
+        0x4b7s
+        0x4aas
+        0x4b3s
+        0x4acs
+        0x4a1s
+        0x4a0s
+        0x4b7s
+        0x4eas
+        0x496s
+        0x4a0s
+        0x4b1s
+        0x4b1s
+        0x4acs
+        0x4abs
+        0x4a2s
+        0x4b6s
+        0x4e1s
+        0x496s
+        0x4a0s
+        0x4a6s
+        0x4b0s
+        0x4b7s
+        0x4a0s
+        0x323s
+        0x321s
+        0x330s
+        0x317s
+        0x330s
+        0x336s
+        0x32ds
+        0x32as
+        0x323s
+        0x508s
+        0x503s
+        0x514s
+        0x503s
+        0x54cs
+        0x50es
+        0x503s
+        0x50cs
+        0x505s
+        0x54cs
+        0x531s
+        0x516s
+        0x510s
+        0x50bs
+        0x50cs
+        0x505s
+        0x7f2s
+        0x7fds
+        0x7f7s
+        0x7e1s
+        0x7fcs
+        0x7fas
+        0x7f7s
+        0x7bcs
+        0x7e3s
+        0x7e1s
+        0x7fcs
+        0x7e5s
+        0x7fas
+        0x7f7s
+        0x7f6s
+        0x7e1s
+        0x7bcs
+        0x7c0s
+        0x7f6s
+        0x7e7s
+        0x7e7s
+        0x7fas
+        0x7fds
+        0x7f4s
+        0x7e0s
+        0x7b7s
+        0x7c0s
+        0x7f6s
+        0x7f0s
+        0x7e6s
+        0x7e1s
+        0x7f6s
+        0x138s
+        0x13as
+        0x12bs
+        0x10cs
+        0x12bs
+        0x12ds
+        0x136s
+        0x131s
+        0x138s
+        0x747s
+        0x748s
+        0x742s
+        0x754s
+        0x749s
+        0x74fs
+        0x742s
+        0x709s
+        0x756s
+        0x754s
+        0x749s
+        0x750s
+        0x74fs
+        0x742s
+        0x743s
+        0x754s
+        0x709s
+        0x775s
+        0x743s
+        0x752s
+        0x752s
+        0x74fs
+        0x748s
+        0x741s
+        0x755s
+        0x702s
+        0x775s
+        0x743s
+        0x745s
+        0x753s
+        0x754s
+        0x743s
+        0x7dfs
+        0x7dds
+        0x7ccs
+        0x7ebs
+        0x7ccs
+        0x7cas
+        0x7d1s
+        0x7d6s
+        0x7dfs
+    .end array-data
+.end method
+
+.method public constructor <init>()V
+    .locals 51
+
+    move-object/from16 v0, p0
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public static native a(Landroid/content/ContentResolver;)Ljava/lang/String;
+.end method
+
+.method public static native ۟ۡ۠۠ۦ(Ljava/lang/Object;Ljava/lang/Object;ILjava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Z)V
+.end method
+
+.method public static native ۟ۦۦ۠ۦ()[S
+.end method
+
+.method public static native ۣ۠۠ۨ(Ljava/lang/Object;)Z
+.end method
+
+.method public static native ۠ۦۣۢ(Ljava/lang/Object;)Ljava/lang/Object;
+.end method
+
+.method public static native ۨ۠ۢ(Ljava/lang/Object;ILjava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Lcom/bytedance/helios/statichook/api/Result;
+.end method

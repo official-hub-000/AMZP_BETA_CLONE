@@ -1,0 +1,38 @@
+.class public abstract Landroidx/core/app/NotificationCompatSideChannelService;
+.super Landroid/app/Service;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Landroidx/core/app/NotificationCompatSideChannelService$NotificationSideChannelStub;
+    }
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Landroid/app/Service;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final onBind(Landroid/content/Intent;)Landroid/os/IBinder;
+    .locals 2
+
+    invoke-virtual {p1}, Landroid/content/Intent;->getAction()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v0, "android.support.BIND_NOTIFICATION_SIDE_CHANNEL"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    const/4 v0, 0x0
+
+    return-object v0
+.end method

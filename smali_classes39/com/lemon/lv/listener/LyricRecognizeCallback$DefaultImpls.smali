@@ -1,0 +1,13 @@
+.class public final Lcom/lemon/lv/listener/LyricRecognizeCallback$DefaultImpls;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/lemon/lv/listener/LyricRecognizeCallback;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "DefaultImpls"
+.end annotation

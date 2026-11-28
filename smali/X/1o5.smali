@@ -1,0 +1,88 @@
+.class public final synthetic LX/1o5;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Landroid/view/View$OnClickListener;
+
+
+# instance fields
+.field public final synthetic a:Lcom/xt/retouch/composition/impl/composition/CropFragment;
+
+.field public final synthetic b:Lcom/example/composition_impl/databinding/XtLayoutFragmentCompositionBinding;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lcom/example/composition_impl/databinding/XtLayoutFragmentCompositionBinding;Lcom/xt/retouch/composition/impl/composition/CropFragment;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p2, p0, LX/1o5;->a:Lcom/xt/retouch/composition/impl/composition/CropFragment;
+
+    iput-object p1, p0, LX/1o5;->b:Lcom/example/composition_impl/databinding/XtLayoutFragmentCompositionBinding;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final onClick(Landroid/view/View;)V
+    .locals 7
+
+    iget-object v6, p0, LX/1o5;->a:Lcom/xt/retouch/composition/impl/composition/CropFragment;
+
+    iget-object v1, p0, LX/1o5;->b:Lcom/example/composition_impl/databinding/XtLayoutFragmentCompositionBinding;
+
+    invoke-virtual {v6}, Lcom/xt/retouch/composition/impl/composition/CropFragment;->q4()Lcom/xt/retouch/composition/impl/composition/CropViewModel;
+
+    move-result-object v0
+
+    iget-object v0, v0, Lcom/xt/retouch/composition/impl/composition/CropViewModel;->d:Landroidx/lifecycle/MutableLiveData;
+
+    invoke-virtual {v0}, Landroidx/lifecycle/LiveData;->getValue()Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Lcom/xt/retouch/edit/base/model/PerspectiveStatus;
+
+    if-eqz v5, :cond_0
+
+    iget-object v2, v1, Lcom/example/composition_impl/databinding/XtLayoutFragmentCompositionBinding;->z:Lcom/xt/retouch/edit/base/view/composition/CompositionView;
+
+    const-string v0, ""
+
+    invoke-static {v2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iget v1, v5, Lcom/xt/retouch/edit/base/model/PerspectiveStatus;->b:F
+
+    const/4 v0, 0x1
+
+    invoke-virtual {v2, v1, v0}, Lcom/xt/retouch/edit/base/view/composition/CompositionView;->y(FZ)V
+
+    invoke-virtual {v6}, Lcom/xt/retouch/composition/impl/composition/CropFragment;->q4()Lcom/xt/retouch/composition/impl/composition/CropViewModel;
+
+    move-result-object v0
+
+    iget-object v4, v0, Lcom/xt/retouch/composition/impl/composition/CropViewModel;->d:Landroidx/lifecycle/MutableLiveData;
+
+    new-instance v3, Lcom/xt/retouch/edit/base/model/PerspectiveStatus;
+
+    sget-object v2, Lcom/xt/retouch/edit/base/model/PerspectiveStatus$Orientation;->a:Lcom/xt/retouch/edit/base/model/PerspectiveStatus$Orientation;
+
+    iget v1, v5, Lcom/xt/retouch/edit/base/model/PerspectiveStatus;->b:F
+
+    iget v0, v5, Lcom/xt/retouch/edit/base/model/PerspectiveStatus;->c:F
+
+    invoke-direct {v3, v2, v1, v0}, Lcom/xt/retouch/edit/base/model/PerspectiveStatus;-><init>(Lcom/xt/retouch/edit/base/model/PerspectiveStatus$Orientation;FF)V
+
+    invoke-virtual {v4, v3}, Landroidx/lifecycle/LiveData;->setValue(Ljava/lang/Object;)V
+
+    :cond_0
+    invoke-virtual {v6}, Lcom/xt/retouch/composition/impl/composition/CropFragment;->q4()Lcom/xt/retouch/composition/impl/composition/CropViewModel;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/xt/retouch/composition/impl/composition/CropViewModel;->z6()V
+
+    return-void
+.end method

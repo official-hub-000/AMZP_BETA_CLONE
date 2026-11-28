@@ -1,0 +1,23 @@
+.class public final synthetic Lcom/vega/recorder/effect/props/view/PropsItemViewHolder$WhenMappings;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/vega/recorder/effect/props/view/PropsItemViewHolder;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1001
+    name = "WhenMappings"
+.end annotation
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 0
+
+    invoke-static {}, Lcom/vega/recorder/effect/repository/DownloadableItemState$State;->values()[Lcom/vega/recorder/effect/repository/DownloadableItemState$State;
+
+    return-void
+.end method

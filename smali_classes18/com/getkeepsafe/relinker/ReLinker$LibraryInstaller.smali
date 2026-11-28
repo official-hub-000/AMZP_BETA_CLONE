@@ -1,0 +1,18 @@
+.class public interface abstract Lcom/getkeepsafe/relinker/ReLinker$LibraryInstaller;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/getkeepsafe/relinker/ReLinker;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "LibraryInstaller"
+.end annotation
+
+
+# virtual methods
+.method public abstract a(Landroid/content/Context;[Ljava/lang/String;Ljava/lang/String;Lcom/bytedance/security/android/aopcheck/PolarisFileWrapper;Lcom/getkeepsafe/relinker/ReLinkerInstance;)V
+.end method

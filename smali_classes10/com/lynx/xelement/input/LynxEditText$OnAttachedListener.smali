@@ -1,0 +1,18 @@
+.class public interface abstract Lcom/lynx/xelement/input/LynxEditText$OnAttachedListener;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/lynx/xelement/input/LynxEditText;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "OnAttachedListener"
+.end annotation
+
+
+# virtual methods
+.method public abstract onAttachedToWindow(I)V
+.end method

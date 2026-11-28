@@ -1,0 +1,70 @@
+.class public final Lcom/vega/cloud/sharedraft/model/ShareDraftRepository$getShareInfo$response$1;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function0;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lkotlin/jvm/functions/Function0<",
+        "Lcom/bytedance/retrofit2/SsResponse<",
+        "Lcom/vega/cloud/sharedraft/model/api/ShareReviewResponse<",
+        "Ljava/lang/Object;",
+        ">;>;>;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic e:Lcom/vega/cloud/sharedraft/model/api/GetShareInfoParam;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lcom/vega/cloud/sharedraft/model/ShareDraftRepository$getShareInfo$response$1;->e:Lcom/vega/cloud/sharedraft/model/api/GetShareInfoParam;
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke()Ljava/lang/Object;
+    .locals 3
+
+    sget-object v2, Lcom/vega/cloud/sharedraft/model/ShareDraftRepository;->b:Lcom/vega/cloud/sharedraft/model/api/ShareDraftService;
+
+    sget-object v1, Lcom/vega/core/net/TypedJson;->b:Lcom/vega/core/net/TypedJson$Companion;
+
+    iget-object v0, p0, Lcom/vega/cloud/sharedraft/model/ShareDraftRepository$getShareInfo$response$1;->e:Lcom/vega/cloud/sharedraft/model/api/GetShareInfoParam;
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {v0}, Lcom/vega/core/net/TypedJson$Companion;->b(Ljava/lang/Object;)Lcom/vega/core/net/TypedJson;
+
+    move-result-object v0
+
+    invoke-interface {v2, v0}, Lcom/vega/cloud/sharedraft/model/api/ShareDraftService;->getShareInfo(Lcom/vega/core/net/TypedJson;)Lcom/bytedance/retrofit2/Call;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Lcom/bytedance/retrofit2/Call;->execute()Lcom/bytedance/retrofit2/SsResponse;
+
+    move-result-object v1
+
+    const-string v0, ""
+
+    invoke-static {v1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    return-object v1
+.end method

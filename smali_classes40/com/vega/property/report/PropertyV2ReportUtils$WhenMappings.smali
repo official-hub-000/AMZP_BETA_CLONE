@@ -1,0 +1,23 @@
+.class public final synthetic Lcom/vega/property/report/PropertyV2ReportUtils$WhenMappings;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/vega/property/report/PropertyV2ReportUtils;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1001
+    name = "WhenMappings"
+.end annotation
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 0
+
+    invoke-static {}, Lcom/vega/property/optional/ui/home/data/PropertyPageTabType;->values()[Lcom/vega/property/optional/ui/home/data/PropertyPageTabType;
+
+    return-void
+.end method

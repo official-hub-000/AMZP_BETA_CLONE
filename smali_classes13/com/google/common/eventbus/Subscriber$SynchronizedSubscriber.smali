@@ -1,0 +1,13 @@
+.class public final Lcom/google/common/eventbus/Subscriber$SynchronizedSubscriber;
+.super Lcom/google/common/eventbus/Subscriber;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/google/common/eventbus/Subscriber;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "SynchronizedSubscriber"
+.end annotation

@@ -1,0 +1,53 @@
+.class public Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/core/hardware/fingerprint/FingerprintManagerCompat;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "CryptoObject"
+.end annotation
+
+
+# instance fields
+.field public final a:Ljava/security/Signature;
+
+.field public final b:Ljavax/crypto/Cipher;
+
+.field public final c:Ljavax/crypto/Mac;
+
+
+# direct methods
+.method public constructor <init>(Ljava/security/Signature;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;->a:Ljava/security/Signature;
+
+    return-void
+.end method
+
+.method public constructor <init>(Ljavax/crypto/Cipher;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;->b:Ljavax/crypto/Cipher;
+
+    return-void
+.end method
+
+.method public constructor <init>(Ljavax/crypto/Mac;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;->c:Ljavax/crypto/Mac;
+
+    return-void
+.end method

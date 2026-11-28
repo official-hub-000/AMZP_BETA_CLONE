@@ -1,0 +1,23 @@
+.class public final synthetic Lcom/vega/feedx/main/ui/preview/quick/presenter/FeedCommentPresenter$WhenMappings;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/vega/feedx/main/ui/preview/quick/presenter/FeedCommentPresenter;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1001
+    name = "WhenMappings"
+.end annotation
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 0
+
+    invoke-static {}, Lcom/vega/feedx/comment/bean/CommentItem$CommentType;->values()[Lcom/vega/feedx/comment/bean/CommentItem$CommentType;
+
+    return-void
+.end method

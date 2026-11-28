@@ -1,0 +1,85 @@
+.class public final Lcom/vega/edit/cover/viewmodel/TemplateCoverViewModel$textStyleViewModel$2;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function0;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/vega/edit/cover/viewmodel/TemplateCoverViewModel;-><init>(Lcom/vega/edit/cover/model/CoverCacheRepository;Lcom/vega/libeffect/repository/TextStyleRepository;Lcom/vega/libeffect/repository/ColorRepository;Ljavax/inject/Provider;Lcom/vega/edit/base/model/repository/EditCacheRepository;Ljavax/inject/Provider;Ljavax/inject/Provider;Lcom/vega/libeffect/repository/CategoriesRepository;Lcom/vega/container/session/core/ISession;Lcom/vega/edit/base/sticker/repository/StickerCacheRepository;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lkotlin/jvm/functions/Function0<",
+        "Lcom/vega/edit/cover/viewmodel/TemplateCoverTextStyleViewModelImpl;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic e:Lcom/vega/edit/cover/viewmodel/TemplateCoverViewModel;
+
+
+# direct methods
+.method public constructor <init>(Lcom/vega/edit/cover/viewmodel/TemplateCoverViewModel;)V
+    .locals 1
+
+    iput-object p1, p0, Lcom/vega/edit/cover/viewmodel/TemplateCoverViewModel$textStyleViewModel$2;->e:Lcom/vega/edit/cover/viewmodel/TemplateCoverViewModel;
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke()Ljava/lang/Object;
+    .locals 10
+
+    new-instance v1, Lcom/vega/edit/cover/viewmodel/TemplateCoverTextStyleViewModelImpl;
+
+    iget-object v0, p0, Lcom/vega/edit/cover/viewmodel/TemplateCoverViewModel$textStyleViewModel$2;->e:Lcom/vega/edit/cover/viewmodel/TemplateCoverViewModel;
+
+    iget-object v2, v0, Lcom/vega/edit/cover/viewmodel/TemplateCoverViewModel;->x:Lcom/vega/container/session/core/ISession;
+
+    iget-object v3, v0, Lcom/vega/edit/cover/viewmodel/TemplateCoverViewModel;->p:Lcom/vega/edit/cover/model/CoverCacheRepository;
+
+    iget-object v0, v0, Lcom/vega/edit/cover/viewmodel/TemplateCoverViewModel;->u:Ljavax/inject/Provider;
+
+    invoke-interface {v0}, Ljavax/inject/Provider;->get()Ljava/lang/Object;
+
+    move-result-object v4
+
+    const-string v0, ""
+
+    invoke-static {v4, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v4, Lcom/vega/libeffect/repository/AllEffectsRepository;
+
+    iget-object v0, p0, Lcom/vega/edit/cover/viewmodel/TemplateCoverViewModel$textStyleViewModel$2;->e:Lcom/vega/edit/cover/viewmodel/TemplateCoverViewModel;
+
+    iget-object v5, v0, Lcom/vega/edit/cover/viewmodel/TemplateCoverViewModel;->q:Lcom/vega/libeffect/repository/TextStyleRepository;
+
+    iget-object v6, v0, Lcom/vega/edit/cover/viewmodel/TemplateCoverViewModel;->r:Lcom/vega/libeffect/repository/ColorRepository;
+
+    iget-object v7, v0, Lcom/vega/edit/cover/viewmodel/TemplateCoverViewModel;->v:Ljavax/inject/Provider;
+
+    iget-object v8, v0, Lcom/vega/edit/cover/viewmodel/TemplateCoverViewModel;->w:Lcom/vega/libeffect/repository/CategoriesRepository;
+
+    iget-object v9, v0, Lcom/vega/edit/cover/viewmodel/TemplateCoverViewModel;->y:Lcom/vega/edit/base/sticker/repository/StickerCacheRepository;
+
+    invoke-direct/range {v1 .. v9}, Lcom/vega/edit/cover/viewmodel/TemplateCoverTextStyleViewModelImpl;-><init>(Lcom/vega/container/session/core/ISession;Lcom/vega/edit/cover/model/CoverCacheRepository;Lcom/vega/libeffect/repository/AllEffectsRepository;Lcom/vega/libeffect/repository/TextStyleRepository;Lcom/vega/libeffect/repository/ColorRepository;Ljavax/inject/Provider;Lcom/vega/libeffect/repository/CategoriesRepository;Lcom/vega/edit/base/sticker/repository/StickerCacheRepository;)V
+
+    return-object v1
+.end method

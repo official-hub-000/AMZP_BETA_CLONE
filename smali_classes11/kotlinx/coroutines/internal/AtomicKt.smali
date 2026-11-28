@@ -1,0 +1,44 @@
+.class public final Lkotlinx/coroutines/internal/AtomicKt;
+.super Ljava/lang/Object;
+
+
+# static fields
+.field public static final NO_DECISION:Ljava/lang/Object;
+
+.field public static final RETRY_ATOMIC:Ljava/lang/Object;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 2
+
+    new-instance v1, Lkotlinx/coroutines/internal/Symbol;
+
+    const-string v0, "NO_DECISION"
+
+    invoke-direct {v1, v0}, Lkotlinx/coroutines/internal/Symbol;-><init>(Ljava/lang/String;)V
+
+    sput-object v1, Lkotlinx/coroutines/internal/AtomicKt;->NO_DECISION:Ljava/lang/Object;
+
+    new-instance v1, Lkotlinx/coroutines/internal/Symbol;
+
+    const-string v0, "RETRY_ATOMIC"
+
+    invoke-direct {v1, v0}, Lkotlinx/coroutines/internal/Symbol;-><init>(Ljava/lang/String;)V
+
+    sput-object v1, Lkotlinx/coroutines/internal/AtomicKt;->RETRY_ATOMIC:Ljava/lang/Object;
+
+    return-void
+.end method
+
+.method public static synthetic getNO_DECISION$annotations()V
+    .locals 0
+
+    return-void
+.end method
+
+.method public static synthetic getRETRY_ATOMIC$annotations()V
+    .locals 0
+
+    return-void
+.end method

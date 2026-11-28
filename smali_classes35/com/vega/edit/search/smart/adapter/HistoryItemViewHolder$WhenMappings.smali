@@ -1,0 +1,23 @@
+.class public final synthetic Lcom/vega/edit/search/smart/adapter/HistoryItemViewHolder$WhenMappings;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/vega/edit/search/smart/adapter/HistoryItemViewHolder;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1001
+    name = "WhenMappings"
+.end annotation
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 0
+
+    invoke-static {}, Lcom/vega/edit/search/smart/util/SearchHistoryDataType;->values()[Lcom/vega/edit/search/smart/util/SearchHistoryDataType;
+
+    return-void
+.end method

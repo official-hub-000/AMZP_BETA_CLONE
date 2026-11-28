@@ -1,0 +1,25 @@
+.class public interface abstract Lcom/vega/feedx/unifyagent/UnifyAgentHomepageSettings;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/vega/config/IConfigSetting;
+
+
+# annotations
+.annotation runtime Lcom/bytedance/news/common/settings/api/annotation/Settings;
+    storageKey = "agent_settings"
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Lcom/vega/config/IConfigSetting<",
+        "Lcom/vega/feedx/unifyagent/UnifyAgentHomepageConfig;",
+        ">;"
+    }
+.end annotation
+
+
+# virtual methods
+.method public abstract getConfig()Lcom/vega/feedx/unifyagent/UnifyAgentHomepageConfig;
+.end method

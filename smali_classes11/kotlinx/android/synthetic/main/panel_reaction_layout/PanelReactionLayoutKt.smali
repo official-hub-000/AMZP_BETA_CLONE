@@ -1,0 +1,1144 @@
+.class public final Lkotlinx/android/synthetic/main/panel_reaction_layout/PanelReactionLayoutKt;
+.super Ljava/lang/Object;
+
+
+# direct methods
+.method public static final getBottomBarrier(Landroid/app/Activity;)Landroidx/constraintlayout/widget/Barrier;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f09077c
+
+    const-class v0, Landroidx/constraintlayout/widget/Barrier;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/constraintlayout/widget/Barrier;
+
+    return-object v0
+.end method
+
+.method public static final getBottomBarrier(Landroidx/appcompat/app/AppCompatDialog;)Landroidx/constraintlayout/widget/Barrier;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f09077c
+
+    const-class v0, Landroidx/constraintlayout/widget/Barrier;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/constraintlayout/widget/Barrier;
+
+    return-object v0
+.end method
+
+.method public static final getBottomBarrier(Landroidx/fragment/app/Fragment;)Landroidx/constraintlayout/widget/Barrier;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f09077c
+
+    const-class v0, Landroidx/constraintlayout/widget/Barrier;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/constraintlayout/widget/Barrier;
+
+    return-object v0
+.end method
+
+.method public static final getBottomBarrier(Lcom/kanyun/kace/AndroidExtensionsBase;)Landroidx/constraintlayout/widget/Barrier;
+    .locals 2
+
+    const v1, 0x7f09077c
+
+    const-class v0, Landroidx/constraintlayout/widget/Barrier;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/constraintlayout/widget/Barrier;
+
+    return-object v0
+.end method
+
+.method public static final getCl_reaction_panel(Landroid/app/Activity;)Landroidx/constraintlayout/widget/ConstraintLayout;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f090c1f
+
+    const-class v0, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    return-object v0
+.end method
+
+.method public static final getCl_reaction_panel(Landroidx/appcompat/app/AppCompatDialog;)Landroidx/constraintlayout/widget/ConstraintLayout;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f090c1f
+
+    const-class v0, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    return-object v0
+.end method
+
+.method public static final getCl_reaction_panel(Landroidx/fragment/app/Fragment;)Landroidx/constraintlayout/widget/ConstraintLayout;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f090c1f
+
+    const-class v0, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    return-object v0
+.end method
+
+.method public static final getCl_reaction_panel(Lcom/kanyun/kace/AndroidExtensionsBase;)Landroidx/constraintlayout/widget/ConstraintLayout;
+    .locals 2
+
+    const v1, 0x7f090c1f
+
+    const-class v0, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    return-object v0
+.end method
+
+.method public static final getExpression_edit_text(Landroid/app/Activity;)Lcom/vega/theme/VegaEditText;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f091408
+
+    const-class v0, Lcom/vega/theme/VegaEditText;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/theme/VegaEditText;
+
+    return-object v0
+.end method
+
+.method public static final getExpression_edit_text(Landroidx/appcompat/app/AppCompatDialog;)Lcom/vega/theme/VegaEditText;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f091408
+
+    const-class v0, Lcom/vega/theme/VegaEditText;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/theme/VegaEditText;
+
+    return-object v0
+.end method
+
+.method public static final getExpression_edit_text(Landroidx/fragment/app/Fragment;)Lcom/vega/theme/VegaEditText;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f091408
+
+    const-class v0, Lcom/vega/theme/VegaEditText;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/theme/VegaEditText;
+
+    return-object v0
+.end method
+
+.method public static final getExpression_edit_text(Lcom/kanyun/kace/AndroidExtensionsBase;)Lcom/vega/theme/VegaEditText;
+    .locals 2
+
+    const v1, 0x7f091408
+
+    const-class v0, Lcom/vega/theme/VegaEditText;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/theme/VegaEditText;
+
+    return-object v0
+.end method
+
+.method public static final getLl_reaction_container(Landroid/app/Activity;)Landroid/widget/LinearLayout;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f09237e
+
+    const-class v0, Landroid/widget/LinearLayout;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/LinearLayout;
+
+    return-object v0
+.end method
+
+.method public static final getLl_reaction_container(Landroidx/appcompat/app/AppCompatDialog;)Landroid/widget/LinearLayout;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f09237e
+
+    const-class v0, Landroid/widget/LinearLayout;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/LinearLayout;
+
+    return-object v0
+.end method
+
+.method public static final getLl_reaction_container(Landroidx/fragment/app/Fragment;)Landroid/widget/LinearLayout;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f09237e
+
+    const-class v0, Landroid/widget/LinearLayout;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/LinearLayout;
+
+    return-object v0
+.end method
+
+.method public static final getLl_reaction_container(Lcom/kanyun/kace/AndroidExtensionsBase;)Landroid/widget/LinearLayout;
+    .locals 2
+
+    const v1, 0x7f09237e
+
+    const-class v0, Landroid/widget/LinearLayout;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/LinearLayout;
+
+    return-object v0
+.end method
+
+.method public static final getReference_photo_layout(Landroid/app/Activity;)Landroid/view/View;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f092edb
+
+    const-class v0, Landroid/view/View;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public static final getReference_photo_layout(Landroidx/appcompat/app/AppCompatDialog;)Landroid/view/View;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f092edb
+
+    const-class v0, Landroid/view/View;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public static final getReference_photo_layout(Landroidx/fragment/app/Fragment;)Landroid/view/View;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f092edb
+
+    const-class v0, Landroid/view/View;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public static final getReference_photo_layout(Lcom/kanyun/kace/AndroidExtensionsBase;)Landroid/view/View;
+    .locals 2
+
+    const v1, 0x7f092edb
+
+    const-class v0, Landroid/view/View;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public static final getRl_actor_list(Landroid/app/Activity;)Landroidx/recyclerview/widget/RecyclerView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f093065
+
+    const-class v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    return-object v0
+.end method
+
+.method public static final getRl_actor_list(Landroidx/appcompat/app/AppCompatDialog;)Landroidx/recyclerview/widget/RecyclerView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f093065
+
+    const-class v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    return-object v0
+.end method
+
+.method public static final getRl_actor_list(Landroidx/fragment/app/Fragment;)Landroidx/recyclerview/widget/RecyclerView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f093065
+
+    const-class v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    return-object v0
+.end method
+
+.method public static final getRl_actor_list(Lcom/kanyun/kace/AndroidExtensionsBase;)Landroidx/recyclerview/widget/RecyclerView;
+    .locals 2
+
+    const v1, 0x7f093065
+
+    const-class v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    return-object v0
+.end method
+
+.method public static final getRl_reaction_duration(Landroid/app/Activity;)Landroidx/recyclerview/widget/RecyclerView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f093079
+
+    const-class v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    return-object v0
+.end method
+
+.method public static final getRl_reaction_duration(Landroidx/appcompat/app/AppCompatDialog;)Landroidx/recyclerview/widget/RecyclerView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f093079
+
+    const-class v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    return-object v0
+.end method
+
+.method public static final getRl_reaction_duration(Landroidx/fragment/app/Fragment;)Landroidx/recyclerview/widget/RecyclerView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f093079
+
+    const-class v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    return-object v0
+.end method
+
+.method public static final getRl_reaction_duration(Lcom/kanyun/kace/AndroidExtensionsBase;)Landroidx/recyclerview/widget/RecyclerView;
+    .locals 2
+
+    const v1, 0x7f093079
+
+    const-class v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    return-object v0
+.end method
+
+.method public static final getRl_reaction_list(Landroid/app/Activity;)Landroidx/recyclerview/widget/RecyclerView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f09307a
+
+    const-class v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    return-object v0
+.end method
+
+.method public static final getRl_reaction_list(Landroidx/appcompat/app/AppCompatDialog;)Landroidx/recyclerview/widget/RecyclerView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f09307a
+
+    const-class v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    return-object v0
+.end method
+
+.method public static final getRl_reaction_list(Landroidx/fragment/app/Fragment;)Landroidx/recyclerview/widget/RecyclerView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f09307a
+
+    const-class v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    return-object v0
+.end method
+
+.method public static final getRl_reaction_list(Lcom/kanyun/kace/AndroidExtensionsBase;)Landroidx/recyclerview/widget/RecyclerView;
+    .locals 2
+
+    const v1, 0x7f09307a
+
+    const-class v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    return-object v0
+.end method
+
+.method public static final getRoot_scroll_view(Landroid/app/Activity;)Landroid/widget/ScrollView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f0930a3
+
+    const-class v0, Landroid/widget/ScrollView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/ScrollView;
+
+    return-object v0
+.end method
+
+.method public static final getRoot_scroll_view(Landroidx/appcompat/app/AppCompatDialog;)Landroid/widget/ScrollView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f0930a3
+
+    const-class v0, Landroid/widget/ScrollView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/ScrollView;
+
+    return-object v0
+.end method
+
+.method public static final getRoot_scroll_view(Landroidx/fragment/app/Fragment;)Landroid/widget/ScrollView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f0930a3
+
+    const-class v0, Landroid/widget/ScrollView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/ScrollView;
+
+    return-object v0
+.end method
+
+.method public static final getRoot_scroll_view(Lcom/kanyun/kace/AndroidExtensionsBase;)Landroid/widget/ScrollView;
+    .locals 2
+
+    const v1, 0x7f0930a3
+
+    const-class v0, Landroid/widget/ScrollView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/ScrollView;
+
+    return-object v0
+.end method
+
+.method public static final getTv_desc(Landroid/app/Activity;)Landroid/widget/TextView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f093f2a
+
+    const-class v0, Landroid/widget/TextView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/TextView;
+
+    return-object v0
+.end method
+
+.method public static final getTv_desc(Landroidx/appcompat/app/AppCompatDialog;)Landroid/widget/TextView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f093f2a
+
+    const-class v0, Landroid/widget/TextView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/TextView;
+
+    return-object v0
+.end method
+
+.method public static final getTv_desc(Landroidx/fragment/app/Fragment;)Landroid/widget/TextView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f093f2a
+
+    const-class v0, Landroid/widget/TextView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/TextView;
+
+    return-object v0
+.end method
+
+.method public static final getTv_desc(Lcom/kanyun/kace/AndroidExtensionsBase;)Landroid/widget/TextView;
+    .locals 2
+
+    const v1, 0x7f093f2a
+
+    const-class v0, Landroid/widget/TextView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/TextView;
+
+    return-object v0
+.end method
+
+.method public static final getTv_desc_reaction(Landroid/app/Activity;)Landroid/widget/TextView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f093f30
+
+    const-class v0, Landroid/widget/TextView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/TextView;
+
+    return-object v0
+.end method
+
+.method public static final getTv_desc_reaction(Landroidx/appcompat/app/AppCompatDialog;)Landroid/widget/TextView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f093f30
+
+    const-class v0, Landroid/widget/TextView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/TextView;
+
+    return-object v0
+.end method
+
+.method public static final getTv_desc_reaction(Landroidx/fragment/app/Fragment;)Landroid/widget/TextView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f093f30
+
+    const-class v0, Landroid/widget/TextView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/TextView;
+
+    return-object v0
+.end method
+
+.method public static final getTv_desc_reaction(Lcom/kanyun/kace/AndroidExtensionsBase;)Landroid/widget/TextView;
+    .locals 2
+
+    const v1, 0x7f093f30
+
+    const-class v0, Landroid/widget/TextView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/TextView;
+
+    return-object v0
+.end method
+
+.method public static final getTv_duration(Landroid/app/Activity;)Landroid/widget/TextView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f093f65
+
+    const-class v0, Landroid/widget/TextView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/TextView;
+
+    return-object v0
+.end method
+
+.method public static final getTv_duration(Landroidx/appcompat/app/AppCompatDialog;)Landroid/widget/TextView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f093f65
+
+    const-class v0, Landroid/widget/TextView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/TextView;
+
+    return-object v0
+.end method
+
+.method public static final getTv_duration(Landroidx/fragment/app/Fragment;)Landroid/widget/TextView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f093f65
+
+    const-class v0, Landroid/widget/TextView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/TextView;
+
+    return-object v0
+.end method
+
+.method public static final getTv_duration(Lcom/kanyun/kace/AndroidExtensionsBase;)Landroid/widget/TextView;
+    .locals 2
+
+    const v1, 0x7f093f65
+
+    const-class v0, Landroid/widget/TextView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/TextView;
+
+    return-object v0
+.end method
+
+.method public static final getTv_upload_photo_layout(Landroid/app/Activity;)Landroidx/constraintlayout/widget/ConstraintLayout;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f0942aa
+
+    const-class v0, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    return-object v0
+.end method
+
+.method public static final getTv_upload_photo_layout(Landroidx/appcompat/app/AppCompatDialog;)Landroidx/constraintlayout/widget/ConstraintLayout;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f0942aa
+
+    const-class v0, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    return-object v0
+.end method
+
+.method public static final getTv_upload_photo_layout(Landroidx/fragment/app/Fragment;)Landroidx/constraintlayout/widget/ConstraintLayout;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f0942aa
+
+    const-class v0, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    return-object v0
+.end method
+
+.method public static final getTv_upload_photo_layout(Lcom/kanyun/kace/AndroidExtensionsBase;)Landroidx/constraintlayout/widget/ConstraintLayout;
+    .locals 2
+
+    const v1, 0x7f0942aa
+
+    const-class v0, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    return-object v0
+.end method
+
+.method public static final getTv_upload_photo_title(Landroid/app/Activity;)Lcom/vega/theme/text/VegaTextView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f0942ab
+
+    const-class v0, Lcom/vega/theme/text/VegaTextView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/theme/text/VegaTextView;
+
+    return-object v0
+.end method
+
+.method public static final getTv_upload_photo_title(Landroidx/appcompat/app/AppCompatDialog;)Lcom/vega/theme/text/VegaTextView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f0942ab
+
+    const-class v0, Lcom/vega/theme/text/VegaTextView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/theme/text/VegaTextView;
+
+    return-object v0
+.end method
+
+.method public static final getTv_upload_photo_title(Landroidx/fragment/app/Fragment;)Lcom/vega/theme/text/VegaTextView;
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lcom/kanyun/kace/AndroidExtensionsBase;
+
+    const v1, 0x7f0942ab
+
+    const-class v0, Lcom/vega/theme/text/VegaTextView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/theme/text/VegaTextView;
+
+    return-object v0
+.end method
+
+.method public static final getTv_upload_photo_title(Lcom/kanyun/kace/AndroidExtensionsBase;)Lcom/vega/theme/text/VegaTextView;
+    .locals 2
+
+    const v1, 0x7f0942ab
+
+    const-class v0, Lcom/vega/theme/text/VegaTextView;
+
+    invoke-interface {p0, p0, v1, v0}, Lcom/kanyun/kace/AndroidExtensionsBase;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/theme/text/VegaTextView;
+
+    return-object v0
+.end method

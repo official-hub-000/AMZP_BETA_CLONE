@@ -1,0 +1,22 @@
+.class public final Lkotlinx/android/synthetic/main/panel_template_video_adjust/view/PanelTemplateVideoAdjustKt;
+.super Ljava/lang/Object;
+
+
+# direct methods
+.method public static final getTemplate_adjust_panel(Landroid/view/View;)Landroid/widget/RelativeLayout;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f0938d1
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/RelativeLayout;
+
+    return-object v0
+.end method

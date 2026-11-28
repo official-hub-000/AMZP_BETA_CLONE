@@ -1,0 +1,200 @@
+.class public final Lkotlinx/android/synthetic/main/panel_filter/view/PanelFilterKt;
+.super Ljava/lang/Object;
+
+
+# direct methods
+.method public static final getCategoryLayout(Landroid/view/View;)Landroidx/constraintlayout/widget/ConstraintLayout;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f090a8c
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    return-object v0
+.end method
+
+.method public static final getFilter_strength(Landroid/view/View;)Landroid/view/View;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f09159c
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public static final getInternal_button(Landroid/view/View;)Lcom/vega/ui/AlphaButton;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f091c9f
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/ui/AlphaButton;
+
+    return-object v0
+.end method
+
+.method public static final getPbFilter(Landroid/view/View;)Lcom/vega/ui/PanelBottomBar;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f092a95
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/ui/PanelBottomBar;
+
+    return-object v0
+.end method
+
+.method public static final getPbFilterLoading(Landroid/view/View;)Lcom/vega/ui/widget/LoadingView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f092a96
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/ui/widget/LoadingView;
+
+    return-object v0
+.end method
+
+.method public static final getRvCategory(Landroid/view/View;)Landroidx/recyclerview/widget/RecyclerView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f0930d7
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    return-object v0
+.end method
+
+.method public static final getRvCollectFilter(Landroid/view/View;)Landroidx/recyclerview/widget/RecyclerView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f0930d9
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    return-object v0
+.end method
+
+.method public static final getRvFilter(Landroid/view/View;)Landroidx/recyclerview/widget/RecyclerView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f0930e3
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    return-object v0
+.end method
+
+.method public static final getStateView(Landroid/view/View;)Lcom/vega/ui/state/pressed/PressedStateStateViewGroupLayout;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f093683
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/ui/state/pressed/PressedStateStateViewGroupLayout;
+
+    return-object v0
+.end method
+
+.method public static final getTtvApplyStrengthToAll(Landroid/view/View;)Lcom/vega/ui/TintTextView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f093c2f
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/ui/TintTextView;
+
+    return-object v0
+.end method
+
+.method public static final getTvFilterLoadFailed(Landroid/view/View;)Lcom/vega/theme/text/VegaTextView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f093cef
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/theme/text/VegaTextView;
+
+    return-object v0
+.end method

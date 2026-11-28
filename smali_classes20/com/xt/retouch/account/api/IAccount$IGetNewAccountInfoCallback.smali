@@ -1,0 +1,13 @@
+.class public interface abstract Lcom/xt/retouch/account/api/IAccount$IGetNewAccountInfoCallback;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/xt/retouch/account/api/IAccount;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "IGetNewAccountInfoCallback"
+.end annotation

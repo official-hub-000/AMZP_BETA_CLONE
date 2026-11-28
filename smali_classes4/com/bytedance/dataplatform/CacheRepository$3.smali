@@ -1,0 +1,65 @@
+.class public final Lcom/bytedance/dataplatform/CacheRepository$3;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic a:Landroid/content/Context;
+
+.field public final synthetic b:Ljava/lang/String;
+
+.field public final synthetic c:Ljava/lang/String;
+
+.field public final synthetic d:Ljava/util/Set;
+
+
+# direct methods
+.method public constructor <init>(Landroid/content/Context;Ljava/lang/String;Ljava/util/Set;)V
+    .locals 1
+
+    iput-object p1, p0, Lcom/bytedance/dataplatform/CacheRepository$3;->a:Landroid/content/Context;
+
+    const-string v0, "SP_EXPERIMENT_CACHE"
+
+    iput-object v0, p0, Lcom/bytedance/dataplatform/CacheRepository$3;->b:Ljava/lang/String;
+
+    iput-object p2, p0, Lcom/bytedance/dataplatform/CacheRepository$3;->c:Ljava/lang/String;
+
+    iput-object p3, p0, Lcom/bytedance/dataplatform/CacheRepository$3;->d:Ljava/util/Set;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 3
+
+    iget-object v1, p0, Lcom/bytedance/dataplatform/CacheRepository$3;->a:Landroid/content/Context;
+
+    iget-object v0, p0, Lcom/bytedance/dataplatform/CacheRepository$3;->b:Ljava/lang/String;
+
+    invoke-static {v1, v0}, Lcom/bytedance/dataplatform/CacheRepository;->c(Landroid/content/Context;Ljava/lang/String;)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v2
+
+    iget-object v1, p0, Lcom/bytedance/dataplatform/CacheRepository$3;->c:Ljava/lang/String;
+
+    iget-object v0, p0, Lcom/bytedance/dataplatform/CacheRepository$3;->d:Ljava/util/Set;
+
+    invoke-interface {v2, v1, v0}, Landroid/content/SharedPreferences$Editor;->putStringSet(Ljava/lang/String;Ljava/util/Set;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    return-void
+.end method

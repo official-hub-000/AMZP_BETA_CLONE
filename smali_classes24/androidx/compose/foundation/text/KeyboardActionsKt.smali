@@ -1,0 +1,2 @@
+.class public final Landroidx/compose/foundation/text/KeyboardActionsKt;
+.super Ljava/lang/Object;

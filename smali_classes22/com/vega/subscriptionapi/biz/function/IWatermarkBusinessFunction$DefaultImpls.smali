@@ -1,0 +1,13 @@
+.class public final Lcom/vega/subscriptionapi/biz/function/IWatermarkBusinessFunction$DefaultImpls;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/vega/subscriptionapi/biz/function/IWatermarkBusinessFunction;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "DefaultImpls"
+.end annotation

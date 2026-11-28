@@ -1,0 +1,114 @@
+.class public final Lcom/vega/materialgenerate/di/LvmaterialgenerateMainKt$modules$1;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function1;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/vega/materialgenerate/di/LvmaterialgenerateMainKt;->a(Lcom/vega/materialgenerate/di/LvmaterialgenerateMainModule;)Ljava/util/List;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lkotlin/jvm/functions/Function1<",
+        "LX/4Si;",
+        "Lkotlin/Unit;",
+        ">;"
+    }
+.end annotation
+
+
+# static fields
+.field public static final e:Lcom/vega/materialgenerate/di/LvmaterialgenerateMainKt$modules$1;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Lcom/vega/materialgenerate/di/LvmaterialgenerateMainKt$modules$1;
+
+    invoke-direct {v0}, Lcom/vega/materialgenerate/di/LvmaterialgenerateMainKt$modules$1;-><init>()V
+
+    sput-object v0, Lcom/vega/materialgenerate/di/LvmaterialgenerateMainKt$modules$1;->e:Lcom/vega/materialgenerate/di/LvmaterialgenerateMainKt$modules$1;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 1
+
+    const/4 v0, 0x1
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 8
+
+    check-cast p1, LX/4Si;
+
+    const-string v0, ""
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    sget-object v5, Lcom/vega/materialgenerate/di/LvmaterialgenerateMainKt$modules$1$1;->e:Lcom/vega/materialgenerate/di/LvmaterialgenerateMainKt$modules$1$1;
+
+    const/4 v4, 0x0
+
+    sget-object v0, Lorg/koin/core/registry/ScopeRegistry;->Companion:LX/0yM;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    sget-object v2, Lorg/koin/core/registry/ScopeRegistry;->rootScopeQualifier:LX/3qi;
+
+    sget-object v6, Lorg/koin/core/definition/Kind;->b:Lorg/koin/core/definition/Kind;
+
+    invoke-static {}, Lkotlin/collections/CollectionsKt__CollectionsKt;->emptyList()Ljava/util/List;
+
+    move-result-object v7
+
+    new-instance v1, LX/4Sg;
+
+    const-class v0, Lcom/vega/audio/tone/manager/TextToAudioService;
+
+    invoke-static {v0}, Lkotlin/jvm/internal/Reflection;->getOrCreateKotlinClass(Ljava/lang/Class;)Lkotlin/reflect/KClass;
+
+    move-result-object v3
+
+    invoke-direct/range {v1 .. v7}, LX/4Sg;-><init>(Lorg/koin/core/qualifier/Qualifier;Lkotlin/reflect/KClass;Lorg/koin/core/qualifier/Qualifier;Lkotlin/jvm/functions/Function2;Lorg/koin/core/definition/Kind;Ljava/util/List;)V
+
+    new-instance v0, LX/4So;
+
+    invoke-direct {v0, v1}, LX/4So;-><init>(LX/4Sg;)V
+
+    invoke-virtual {p1, v0}, LX/4Si;->c(LX/4Sf;)V
+
+    new-instance v1, LX/4Sp;
+
+    invoke-direct {v1, p1, v0}, LX/4Sp;-><init>(LX/4Si;LX/4Sf;)V
+
+    const-class v0, Lcom/vega/audio/tone/manager/TextToAudioService;
+
+    invoke-static {v0}, Lkotlin/jvm/internal/Reflection;->getOrCreateKotlinClass(Ljava/lang/Class;)Lkotlin/reflect/KClass;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, LX/4Sl;->a(LX/4Sp;Lkotlin/reflect/KClass;)V
+
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+.end method

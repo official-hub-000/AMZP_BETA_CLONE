@@ -1,0 +1,542 @@
+.class public final Lcom/vega/main/QuestionnaireAbTest;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/bytedance/news/common/settings/api/annotation/IDefaultValueProvider;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Lcom/bytedance/news/common/settings/api/annotation/IDefaultValueProvider<",
+        "Lcom/vega/main/QuestionnaireAbTest;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final enableBusinessAdjust:Z
+    .annotation runtime Lcom/google/gson/annotations/SerializedName;
+        value = "enable_business_adjust"
+    .end annotation
+.end field
+
+.field public final landingConfig:I
+    .annotation runtime Lcom/google/gson/annotations/SerializedName;
+        value = "landing_config"
+    .end annotation
+.end field
+
+.field public final landingForever:Z
+    .annotation runtime Lcom/google/gson/annotations/SerializedName;
+        value = "landing_forever"
+    .end annotation
+.end field
+
+.field public final nextDayShow:Z
+    .annotation runtime Lcom/google/gson/annotations/SerializedName;
+        value = "enable_new_user_next_day_show"
+    .end annotation
+.end field
+
+.field public final questionShowLimit:Z
+    .annotation runtime Lcom/google/gson/annotations/SerializedName;
+        value = "enable_question_show_limit"
+    .end annotation
+.end field
+
+.field public final showQuestionnaire:Z
+    .annotation runtime Lcom/google/gson/annotations/SerializedName;
+        value = "show_questionnaire"
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 9
+
+    const/4 v1, 0x0
+
+    const/16 v7, 0x3f
+
+    const/4 v8, 0x0
+
+    move-object v0, p0
+
+    move v2, v1
+
+    move v3, v1
+
+    move v4, v1
+
+    move v5, v1
+
+    move v6, v1
+
+    invoke-direct/range {v0 .. v8}, Lcom/vega/main/QuestionnaireAbTest;-><init>(ZZZIZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    return-void
+.end method
+
+.method public constructor <init>(ZZZIZZ)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-boolean p1, p0, Lcom/vega/main/QuestionnaireAbTest;->showQuestionnaire:Z
+
+    iput-boolean p2, p0, Lcom/vega/main/QuestionnaireAbTest;->nextDayShow:Z
+
+    iput-boolean p3, p0, Lcom/vega/main/QuestionnaireAbTest;->questionShowLimit:Z
+
+    iput p4, p0, Lcom/vega/main/QuestionnaireAbTest;->landingConfig:I
+
+    iput-boolean p5, p0, Lcom/vega/main/QuestionnaireAbTest;->landingForever:Z
+
+    iput-boolean p6, p0, Lcom/vega/main/QuestionnaireAbTest;->enableBusinessAdjust:Z
+
+    return-void
+.end method
+
+.method public synthetic constructor <init>(ZZZIZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+    .locals 1
+
+    and-int/lit8 v0, p7, 0x1
+
+    if-eqz v0, :cond_0
+
+    const/4 p1, 0x0
+
+    :cond_0
+    and-int/lit8 v0, p7, 0x2
+
+    if-eqz v0, :cond_1
+
+    const/4 p2, 0x0
+
+    :cond_1
+    and-int/lit8 v0, p7, 0x4
+
+    if-eqz v0, :cond_2
+
+    const/4 p3, 0x0
+
+    :cond_2
+    and-int/lit8 v0, p7, 0x8
+
+    if-eqz v0, :cond_3
+
+    const/4 p4, 0x0
+
+    :cond_3
+    and-int/lit8 v0, p7, 0x10
+
+    if-eqz v0, :cond_4
+
+    const/4 p5, 0x0
+
+    :cond_4
+    and-int/lit8 v0, p7, 0x20
+
+    if-eqz v0, :cond_5
+
+    const/4 p6, 0x0
+
+    :cond_5
+    invoke-direct/range {p0 .. p6}, Lcom/vega/main/QuestionnaireAbTest;-><init>(ZZZIZZ)V
+
+    return-void
+.end method
+
+.method public static synthetic copy$default(Lcom/vega/main/QuestionnaireAbTest;ZZZIZZILjava/lang/Object;)Lcom/vega/main/QuestionnaireAbTest;
+    .locals 1
+
+    and-int/lit8 v0, p7, 0x1
+
+    if-eqz v0, :cond_0
+
+    iget-boolean p1, p0, Lcom/vega/main/QuestionnaireAbTest;->showQuestionnaire:Z
+
+    :cond_0
+    and-int/lit8 v0, p7, 0x2
+
+    if-eqz v0, :cond_1
+
+    iget-boolean p2, p0, Lcom/vega/main/QuestionnaireAbTest;->nextDayShow:Z
+
+    :cond_1
+    and-int/lit8 v0, p7, 0x4
+
+    if-eqz v0, :cond_2
+
+    iget-boolean p3, p0, Lcom/vega/main/QuestionnaireAbTest;->questionShowLimit:Z
+
+    :cond_2
+    and-int/lit8 v0, p7, 0x8
+
+    if-eqz v0, :cond_3
+
+    iget p4, p0, Lcom/vega/main/QuestionnaireAbTest;->landingConfig:I
+
+    :cond_3
+    and-int/lit8 v0, p7, 0x10
+
+    if-eqz v0, :cond_4
+
+    iget-boolean p5, p0, Lcom/vega/main/QuestionnaireAbTest;->landingForever:Z
+
+    :cond_4
+    and-int/lit8 v0, p7, 0x20
+
+    if-eqz v0, :cond_5
+
+    iget-boolean p6, p0, Lcom/vega/main/QuestionnaireAbTest;->enableBusinessAdjust:Z
+
+    :cond_5
+    invoke-virtual/range {p0 .. p6}, Lcom/vega/main/QuestionnaireAbTest;->copy(ZZZIZZ)Lcom/vega/main/QuestionnaireAbTest;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public final copy(ZZZIZZ)Lcom/vega/main/QuestionnaireAbTest;
+    .locals 7
+
+    new-instance v0, Lcom/vega/main/QuestionnaireAbTest;
+
+    move v1, p1
+
+    move v2, p2
+
+    move v3, p3
+
+    move v4, p4
+
+    move v5, p5
+
+    move v6, p6
+
+    invoke-direct/range {v0 .. v6}, Lcom/vega/main/QuestionnaireAbTest;-><init>(ZZZIZZ)V
+
+    return-object v0
+.end method
+
+.method public create()Lcom/vega/main/QuestionnaireAbTest;
+    .locals 9
+
+    new-instance v0, Lcom/vega/main/QuestionnaireAbTest;
+
+    const/4 v1, 0x0
+
+    const/16 v7, 0x3f
+
+    const/4 v8, 0x0
+
+    move v2, v1
+
+    move v3, v1
+
+    move v4, v1
+
+    move v5, v1
+
+    move v6, v1
+
+    invoke-direct/range {v0 .. v8}, Lcom/vega/main/QuestionnaireAbTest;-><init>(ZZZIZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    return-object v0
+.end method
+
+.method public bridge synthetic create()Ljava/lang/Object;
+    .locals 1
+
+    invoke-virtual {p0}, Lcom/vega/main/QuestionnaireAbTest;->create()Lcom/vega/main/QuestionnaireAbTest;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public equals(Ljava/lang/Object;)Z
+    .locals 4
+
+    const/4 v3, 0x1
+
+    if-ne p0, p1, :cond_0
+
+    return v3
+
+    :cond_0
+    instance-of v0, p1, Lcom/vega/main/QuestionnaireAbTest;
+
+    const/4 v2, 0x0
+
+    if-nez v0, :cond_1
+
+    return v2
+
+    :cond_1
+    check-cast p1, Lcom/vega/main/QuestionnaireAbTest;
+
+    iget-boolean v1, p0, Lcom/vega/main/QuestionnaireAbTest;->showQuestionnaire:Z
+
+    iget-boolean v0, p1, Lcom/vega/main/QuestionnaireAbTest;->showQuestionnaire:Z
+
+    if-eq v1, v0, :cond_2
+
+    return v2
+
+    :cond_2
+    iget-boolean v1, p0, Lcom/vega/main/QuestionnaireAbTest;->nextDayShow:Z
+
+    iget-boolean v0, p1, Lcom/vega/main/QuestionnaireAbTest;->nextDayShow:Z
+
+    if-eq v1, v0, :cond_3
+
+    return v2
+
+    :cond_3
+    iget-boolean v1, p0, Lcom/vega/main/QuestionnaireAbTest;->questionShowLimit:Z
+
+    iget-boolean v0, p1, Lcom/vega/main/QuestionnaireAbTest;->questionShowLimit:Z
+
+    if-eq v1, v0, :cond_4
+
+    return v2
+
+    :cond_4
+    iget v1, p0, Lcom/vega/main/QuestionnaireAbTest;->landingConfig:I
+
+    iget v0, p1, Lcom/vega/main/QuestionnaireAbTest;->landingConfig:I
+
+    if-eq v1, v0, :cond_5
+
+    return v2
+
+    :cond_5
+    iget-boolean v1, p0, Lcom/vega/main/QuestionnaireAbTest;->landingForever:Z
+
+    iget-boolean v0, p1, Lcom/vega/main/QuestionnaireAbTest;->landingForever:Z
+
+    if-eq v1, v0, :cond_6
+
+    return v2
+
+    :cond_6
+    iget-boolean v1, p0, Lcom/vega/main/QuestionnaireAbTest;->enableBusinessAdjust:Z
+
+    iget-boolean v0, p1, Lcom/vega/main/QuestionnaireAbTest;->enableBusinessAdjust:Z
+
+    if-eq v1, v0, :cond_7
+
+    return v2
+
+    :cond_7
+    return v3
+.end method
+
+.method public final getEnableBusinessAdjust()Z
+    .locals 1
+
+    iget-boolean v0, p0, Lcom/vega/main/QuestionnaireAbTest;->enableBusinessAdjust:Z
+
+    return v0
+.end method
+
+.method public final getLandingConfig()I
+    .locals 1
+
+    iget v0, p0, Lcom/vega/main/QuestionnaireAbTest;->landingConfig:I
+
+    return v0
+.end method
+
+.method public final getLandingForever()Z
+    .locals 1
+
+    iget-boolean v0, p0, Lcom/vega/main/QuestionnaireAbTest;->landingForever:Z
+
+    return v0
+.end method
+
+.method public final getNextDayShow()Z
+    .locals 1
+
+    iget-boolean v0, p0, Lcom/vega/main/QuestionnaireAbTest;->nextDayShow:Z
+
+    return v0
+.end method
+
+.method public final getQuestionShowLimit()Z
+    .locals 1
+
+    iget-boolean v0, p0, Lcom/vega/main/QuestionnaireAbTest;->questionShowLimit:Z
+
+    return v0
+.end method
+
+.method public final getShowQuestionnaire()Z
+    .locals 1
+
+    iget-boolean v0, p0, Lcom/vega/main/QuestionnaireAbTest;->showQuestionnaire:Z
+
+    return v0
+.end method
+
+.method public hashCode()I
+    .locals 3
+
+    iget-boolean v0, p0, Lcom/vega/main/QuestionnaireAbTest;->showQuestionnaire:Z
+
+    const/16 v2, 0x4cf
+
+    if-eqz v0, :cond_4
+
+    const/16 v0, 0x4cf
+
+    :goto_0
+    mul-int/lit8 v1, v0, 0x1f
+
+    iget-boolean v0, p0, Lcom/vega/main/QuestionnaireAbTest;->nextDayShow:Z
+
+    if-eqz v0, :cond_3
+
+    const/16 v0, 0x4cf
+
+    :goto_1
+    add-int/2addr v1, v0
+
+    mul-int/lit8 v1, v1, 0x1f
+
+    iget-boolean v0, p0, Lcom/vega/main/QuestionnaireAbTest;->questionShowLimit:Z
+
+    if-eqz v0, :cond_2
+
+    const/16 v0, 0x4cf
+
+    :goto_2
+    add-int/2addr v1, v0
+
+    mul-int/lit8 v1, v1, 0x1f
+
+    iget v0, p0, Lcom/vega/main/QuestionnaireAbTest;->landingConfig:I
+
+    add-int/2addr v1, v0
+
+    mul-int/lit8 v1, v1, 0x1f
+
+    iget-boolean v0, p0, Lcom/vega/main/QuestionnaireAbTest;->landingForever:Z
+
+    if-eqz v0, :cond_1
+
+    const/16 v0, 0x4cf
+
+    :goto_3
+    add-int/2addr v1, v0
+
+    mul-int/lit8 v1, v1, 0x1f
+
+    iget-boolean v0, p0, Lcom/vega/main/QuestionnaireAbTest;->enableBusinessAdjust:Z
+
+    if-eqz v0, :cond_0
+
+    :goto_4
+    add-int/2addr v1, v2
+
+    return v1
+
+    :cond_0
+    const/16 v2, 0x4d5
+
+    goto :goto_4
+
+    :cond_1
+    const/16 v0, 0x4d5
+
+    goto :goto_3
+
+    :cond_2
+    const/16 v0, 0x4d5
+
+    goto :goto_2
+
+    :cond_3
+    const/16 v0, 0x4d5
+
+    goto :goto_1
+
+    :cond_4
+    const/16 v0, 0x4d5
+
+    goto :goto_0
+.end method
+
+.method public toString()Ljava/lang/String;
+    .locals 2
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v0, "QuestionnaireAbTest(showQuestionnaire="
+
+    invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-boolean v0, p0, Lcom/vega/main/QuestionnaireAbTest;->showQuestionnaire:Z
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v0, ", nextDayShow="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v0, p0, Lcom/vega/main/QuestionnaireAbTest;->nextDayShow:Z
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v0, ", questionShowLimit="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v0, p0, Lcom/vega/main/QuestionnaireAbTest;->questionShowLimit:Z
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v0, ", landingConfig="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v0, p0, Lcom/vega/main/QuestionnaireAbTest;->landingConfig:I
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v0, ", landingForever="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v0, p0, Lcom/vega/main/QuestionnaireAbTest;->landingForever:Z
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v0, ", enableBusinessAdjust="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v0, p0, Lcom/vega/main/QuestionnaireAbTest;->enableBusinessAdjust:Z
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const/16 v0, 0x29
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method

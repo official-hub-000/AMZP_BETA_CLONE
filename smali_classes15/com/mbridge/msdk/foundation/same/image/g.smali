@@ -1,0 +1,7 @@
+.class public interface abstract Lcom/mbridge/msdk/foundation/same/image/g;
+.super Ljava/lang/Object;
+
+
+# virtual methods
+.method public abstract a(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
+.end method

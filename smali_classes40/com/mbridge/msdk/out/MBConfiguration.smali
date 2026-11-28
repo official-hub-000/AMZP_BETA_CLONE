@@ -1,0 +1,16 @@
+.class public Lcom/mbridge/msdk/out/MBConfiguration;
+.super Ljava/lang/Object;
+
+
+# static fields
+.field public static final SDK_VERSION:Ljava/lang/String; = "MAL_16.9.91"
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method

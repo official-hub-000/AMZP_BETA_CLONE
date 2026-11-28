@@ -1,0 +1,10 @@
+.class public interface abstract Lcom/lemon/lv/airplane/IHomeRequestHandler;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/lemon/lv/airplane/IHomeRequestHandler$DefaultImpls;
+    }
+.end annotation

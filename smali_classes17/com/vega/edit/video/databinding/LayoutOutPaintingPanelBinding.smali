@@ -1,0 +1,15 @@
+.class public final Lcom/vega/edit/video/databinding/LayoutOutPaintingPanelBinding;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Landroidx/viewbinding/ViewBinding;
+
+
+# virtual methods
+.method public final getRoot()Landroid/view/View;
+    .locals 1
+
+    const/4 v0, 0x0
+
+    return-object v0
+.end method

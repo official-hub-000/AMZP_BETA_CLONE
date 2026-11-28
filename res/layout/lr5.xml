@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout n0:orientation="vertical" n0:layout_width="match_parent" n0:layout_height="wrap_content"
+  xmlns:n0="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/APKTOOL_RENAMED_0x7f0c12bf" />
+    <include n0:layout_width="match_parent" n0:layout_height="50.0dp" layout="@layout/l_b" />
+    <include n0:layout_width="match_parent" n0:layout_height="50.0dp" layout="@layout/l_c" />
+    <include layout="@layout/l_e" />
+    <include layout="@layout/l_a" />
+    <include layout="@layout/l_g" />
+    <include layout="@layout/l_i" />
+    <include layout="@layout/l_h" />
+    <include layout="@layout/l_8" />
+    <include n0:layout_width="match_parent" n0:layout_height="50.0dp" layout="@layout/l_y" />
+</LinearLayout>

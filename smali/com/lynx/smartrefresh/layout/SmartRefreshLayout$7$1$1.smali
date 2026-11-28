@@ -1,0 +1,73 @@
+.class public Lcom/lynx/smartrefresh/layout/SmartRefreshLayout$7$1$1;
+.super Landroid/animation/AnimatorListenerAdapter;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/lynx/smartrefresh/layout/SmartRefreshLayout$7$1;->run()V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic a:Lcom/lynx/smartrefresh/layout/SmartRefreshLayout$7$1;
+
+
+# direct methods
+.method public constructor <init>(Lcom/lynx/smartrefresh/layout/SmartRefreshLayout$7$1;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/lynx/smartrefresh/layout/SmartRefreshLayout$7$1$1;->a:Lcom/lynx/smartrefresh/layout/SmartRefreshLayout$7$1;
+
+    invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final onAnimationEnd(Landroid/animation/Animator;)V
+    .locals 3
+
+    iget-object v0, p0, Lcom/lynx/smartrefresh/layout/SmartRefreshLayout$7$1$1;->a:Lcom/lynx/smartrefresh/layout/SmartRefreshLayout$7$1;
+
+    iget-object v2, v0, Lcom/lynx/smartrefresh/layout/SmartRefreshLayout$7$1;->b:Lcom/lynx/smartrefresh/layout/SmartRefreshLayout$7;
+
+    iget-object v1, v2, Lcom/lynx/smartrefresh/layout/SmartRefreshLayout$7;->e:Lcom/lynx/smartrefresh/layout/SmartRefreshLayout;
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, v1, Lcom/lynx/smartrefresh/layout/SmartRefreshLayout;->mFooterLocked:Z
+
+    iget-boolean v0, v2, Lcom/lynx/smartrefresh/layout/SmartRefreshLayout$7;->c:Z
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, 0x1
+
+    invoke-virtual {v1, v0}, Lcom/lynx/smartrefresh/layout/SmartRefreshLayout;->setNoMoreData(Z)Lcom/lynx/smartrefresh/layout/api/RefreshLayout;
+
+    :cond_0
+    iget-object v0, p0, Lcom/lynx/smartrefresh/layout/SmartRefreshLayout$7$1$1;->a:Lcom/lynx/smartrefresh/layout/SmartRefreshLayout$7$1;
+
+    iget-object v0, v0, Lcom/lynx/smartrefresh/layout/SmartRefreshLayout$7$1;->b:Lcom/lynx/smartrefresh/layout/SmartRefreshLayout$7;
+
+    iget-object v2, v0, Lcom/lynx/smartrefresh/layout/SmartRefreshLayout$7;->e:Lcom/lynx/smartrefresh/layout/SmartRefreshLayout;
+
+    iget-object v1, v2, Lcom/lynx/smartrefresh/layout/SmartRefreshLayout;->mState:Lcom/lynx/smartrefresh/layout/constant/RefreshState;
+
+    sget-object v0, Lcom/lynx/smartrefresh/layout/constant/RefreshState;->w:Lcom/lynx/smartrefresh/layout/constant/RefreshState;
+
+    if-ne v1, v0, :cond_1
+
+    sget-object v0, Lcom/lynx/smartrefresh/layout/constant/RefreshState;->h:Lcom/lynx/smartrefresh/layout/constant/RefreshState;
+
+    invoke-virtual {v2, v0}, Lcom/lynx/smartrefresh/layout/SmartRefreshLayout;->notifyStateChanged(Lcom/lynx/smartrefresh/layout/constant/RefreshState;)V
+
+    :cond_1
+    return-void
+.end method

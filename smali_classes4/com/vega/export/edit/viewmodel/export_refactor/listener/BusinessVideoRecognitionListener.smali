@@ -1,0 +1,68 @@
+.class public final Lcom/vega/export/edit/viewmodel/export_refactor/listener/BusinessVideoRecognitionListener;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/lemon/editexport/base/IExportFinishListener;
+
+
+# instance fields
+.field public final a:Lcom/vega/container/session/core/ISession;
+
+.field public final b:Lcom/lemon/editexport/feature/ExportData;
+
+
+# direct methods
+.method public constructor <init>(Lcom/vega/container/session/core/ISession;Lcom/lemon/editexport/feature/ExportData;)V
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/vega/export/edit/viewmodel/export_refactor/listener/BusinessVideoRecognitionListener;->a:Lcom/vega/container/session/core/ISession;
+
+    iput-object p2, p0, Lcom/vega/export/edit/viewmodel/export_refactor/listener/BusinessVideoRecognitionListener;->b:Lcom/lemon/editexport/feature/ExportData;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Lcom/lemon/editexport/data/ExportFinishParams;)V
+    .locals 7
+
+    const-string v0, ""
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iget-boolean v0, p1, Lcom/lemon/editexport/data/ExportFinishParams;->a:Z
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p1, Lcom/lemon/editexport/data/ExportFinishParams;->c:Lcom/lemon/editexport/data/ExportConfigParams;
+
+    sget-object v1, Lkotlinx/coroutines/GlobalScope;->INSTANCE:Lkotlinx/coroutines/GlobalScope;
+
+    invoke-static {}, Lkotlinx/coroutines/Dispatchers;->getIO()Lkotlinx/coroutines/CoroutineDispatcher;
+
+    move-result-object v2
+
+    const/4 v3, 0x0
+
+    new-instance v4, Lcom/vega/export/edit/viewmodel/export_refactor/listener/BusinessVideoRecognitionListener$tryBusinessVideoRecognition$1;
+
+    invoke-direct {v4, v0, p0, v3}, Lcom/vega/export/edit/viewmodel/export_refactor/listener/BusinessVideoRecognitionListener$tryBusinessVideoRecognition$1;-><init>(Lcom/lemon/editexport/data/ExportConfigParams;Lcom/vega/export/edit/viewmodel/export_refactor/listener/BusinessVideoRecognitionListener;Lkotlin/coroutines/Continuation;)V
+
+    const/4 v5, 0x2
+
+    move-object v6, v3
+
+    invoke-static/range {v1 .. v6}, Lkotlinx/coroutines/BuildersKt__Builders_commonKt;->launch$default(Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/CoroutineContext;Lkotlinx/coroutines/CoroutineStart;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lkotlinx/coroutines/Job;
+
+    :cond_0
+    return-void
+.end method

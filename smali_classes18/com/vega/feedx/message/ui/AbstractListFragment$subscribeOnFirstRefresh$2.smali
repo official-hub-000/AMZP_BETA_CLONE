@@ -1,0 +1,94 @@
+.class public final Lcom/vega/feedx/message/ui/AbstractListFragment$subscribeOnFirstRefresh$2;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function0;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lkotlin/jvm/functions/Function0<",
+        "Lkotlin/Unit;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic e:Lcom/vega/feedx/message/ui/AbstractListFragment;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lcom/vega/feedx/message/ui/AbstractListFragment<",
+            "Ljava/lang/Object;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(Lcom/vega/feedx/message/ui/AbstractListFragment;)V
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/vega/feedx/message/ui/AbstractListFragment<",
+            "Ljava/lang/Object;",
+            ">;)V"
+        }
+    .end annotation
+
+    iput-object p1, p0, Lcom/vega/feedx/message/ui/AbstractListFragment$subscribeOnFirstRefresh$2;->e:Lcom/vega/feedx/message/ui/AbstractListFragment;
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke()Ljava/lang/Object;
+    .locals 6
+
+    iget-object v3, p0, Lcom/vega/feedx/message/ui/AbstractListFragment$subscribeOnFirstRefresh$2;->e:Lcom/vega/feedx/message/ui/AbstractListFragment;
+
+    sget-object v0, Lcom/vega/main/ui/PageLoadingState;->b:Lcom/vega/main/ui/PageLoadingState;
+
+    iput-object v0, v3, Lcom/vega/feedx/message/ui/AbstractListFragment;->u:Lcom/vega/main/ui/PageLoadingState;
+
+    const-string v2, ""
+
+    invoke-static {v3, v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v1, 0x7f093683
+
+    const-class v0, Lcom/vega/ui/state/pressed/PressedStateStateViewGroupLayout;
+
+    invoke-virtual {v3, v3, v1, v0}, Lcom/vega/infrastructure/koin/KoinScopeFragment;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/ui/widget/StateViewGroupLayout;
+
+    invoke-static {v0, v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string v1, "loading"
+
+    const/4 v2, 0x0
+
+    const/4 v4, 0x0
+
+    const/16 v5, 0xe
+
+    move v3, v2
+
+    invoke-static/range {v0 .. v5}, Lcom/vega/ui/widget/StateViewGroupLayout;->j(Lcom/vega/ui/widget/StateViewGroupLayout;Ljava/lang/Object;ZZLjava/lang/String;I)V
+
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+.end method

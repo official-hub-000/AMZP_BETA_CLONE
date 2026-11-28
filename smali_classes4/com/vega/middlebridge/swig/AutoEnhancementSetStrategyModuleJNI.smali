@@ -1,0 +1,102 @@
+.class public Lcom/vega/middlebridge/swig/AutoEnhancementSetStrategyModuleJNI;
+.super Ljava/lang/Object;
+
+
+# static fields
+.field public static final synthetic a:I
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 1
+
+    :try_start_0
+    const-string v0, "middle-bridge"
+
+    invoke-static {v0}, Lcom/GlobalProxyLancet;->com_vega_launcher_lancet_SoLoadLancet_loadLibrary(Ljava/lang/String;)V
+    :try_end_0
+    .catch Ljava/lang/UnsatisfiedLinkError; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public static final native AutoEnhancementSetStrategyReqStruct_SWIGSmartPtrUpcast(J)J
+.end method
+
+.method public static final native AutoEnhancementSetStrategyReqStruct_materialId_get(JLcom/vega/middlebridge/swig/AutoEnhancementSetStrategyReqStruct;)Ljava/lang/String;
+.end method
+
+.method public static final native AutoEnhancementSetStrategyReqStruct_materialId_set(JLcom/vega/middlebridge/swig/AutoEnhancementSetStrategyReqStruct;Ljava/lang/String;)V
+.end method
+
+.method public static final native AutoEnhancementSetStrategyReqStruct_strategyList_get(JLcom/vega/middlebridge/swig/AutoEnhancementSetStrategyReqStruct;)J
+.end method
+
+.method public static final native AutoEnhancementSetStrategyReqStruct_strategyList_set(JLcom/vega/middlebridge/swig/AutoEnhancementSetStrategyReqStruct;JLcom/vega/middlebridge/swig/VectorOfAttachmentAutoEnhancementStrategy;)V
+.end method
+
+.method public static final native AutoEnhancementSetStrategyRespStruct_SWIGSmartPtrUpcast(J)J
+.end method
+
+.method public static final native VectorOfAttachmentAutoEnhancementStrategy_capacity(JLcom/vega/middlebridge/swig/VectorOfAttachmentAutoEnhancementStrategy;)J
+.end method
+
+.method public static final native VectorOfAttachmentAutoEnhancementStrategy_clear(JLcom/vega/middlebridge/swig/VectorOfAttachmentAutoEnhancementStrategy;)V
+.end method
+
+.method public static final native VectorOfAttachmentAutoEnhancementStrategy_doAdd__SWIG_0(JLcom/vega/middlebridge/swig/VectorOfAttachmentAutoEnhancementStrategy;JLcom/vega/middlebridge/swig/AttachmentAutoEnhancementStrategy;)V
+.end method
+
+.method public static final native VectorOfAttachmentAutoEnhancementStrategy_doAdd__SWIG_1(JLcom/vega/middlebridge/swig/VectorOfAttachmentAutoEnhancementStrategy;IJLcom/vega/middlebridge/swig/AttachmentAutoEnhancementStrategy;)V
+.end method
+
+.method public static final native VectorOfAttachmentAutoEnhancementStrategy_doGet(JLcom/vega/middlebridge/swig/VectorOfAttachmentAutoEnhancementStrategy;I)J
+.end method
+
+.method public static final native VectorOfAttachmentAutoEnhancementStrategy_doRemove(JLcom/vega/middlebridge/swig/VectorOfAttachmentAutoEnhancementStrategy;I)J
+.end method
+
+.method public static final native VectorOfAttachmentAutoEnhancementStrategy_doRemoveRange(JLcom/vega/middlebridge/swig/VectorOfAttachmentAutoEnhancementStrategy;II)V
+.end method
+
+.method public static final native VectorOfAttachmentAutoEnhancementStrategy_doSet(JLcom/vega/middlebridge/swig/VectorOfAttachmentAutoEnhancementStrategy;IJLcom/vega/middlebridge/swig/AttachmentAutoEnhancementStrategy;)J
+.end method
+
+.method public static final native VectorOfAttachmentAutoEnhancementStrategy_doSize(JLcom/vega/middlebridge/swig/VectorOfAttachmentAutoEnhancementStrategy;)I
+.end method
+
+.method public static final native VectorOfAttachmentAutoEnhancementStrategy_isEmpty(JLcom/vega/middlebridge/swig/VectorOfAttachmentAutoEnhancementStrategy;)Z
+.end method
+
+.method public static final native VectorOfAttachmentAutoEnhancementStrategy_reserve(JLcom/vega/middlebridge/swig/VectorOfAttachmentAutoEnhancementStrategy;J)V
+.end method
+
+.method public static final native delete_AutoEnhancementSetStrategyReqStruct(J)V
+.end method
+
+.method public static final native delete_AutoEnhancementSetStrategyRespStruct(J)V
+.end method
+
+.method public static final native delete_VectorOfAttachmentAutoEnhancementStrategy(J)V
+.end method
+
+.method public static final native kAutoEnhancementSetStrategy_get()Ljava/lang/String;
+.end method
+
+.method public static final native new_AutoEnhancementSetStrategyReqStruct()J
+.end method
+
+.method public static final native new_AutoEnhancementSetStrategyRespStruct()J
+.end method
+
+.method public static final native new_VectorOfAttachmentAutoEnhancementStrategy()J
+.end method

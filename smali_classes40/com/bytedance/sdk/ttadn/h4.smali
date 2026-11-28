@@ -1,0 +1,151 @@
+.class public Lcom/bytedance/sdk/ttadn/h4;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/bytedance/sdk/ttadn/x4;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<T:",
+        "Ljava/lang/Object;",
+        ">",
+        "Ljava/lang/Object;",
+        "Lcom/bytedance/sdk/ttadn/x4;"
+    }
+.end annotation
+
+
+# instance fields
+.field public a:I
+
+.field public b:Ljava/lang/Object;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "TT;"
+        }
+    .end annotation
+.end field
+
+.field public c:Ljava/lang/String;
+
+.field public d:Ljava/util/Map;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Map<",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field public e:Lcom/bytedance/sdk/ttadn/y4;
+
+
+# direct methods
+.method public constructor <init>(ILjava/lang/Object;Ljava/lang/String;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(ITT;",
+            "Ljava/lang/String;",
+            ")V"
+        }
+    .end annotation
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput p1, p0, Lcom/bytedance/sdk/ttadn/h4;->a:I
+
+    iput-object p2, p0, Lcom/bytedance/sdk/ttadn/h4;->b:Ljava/lang/Object;
+
+    iput-object p3, p0, Lcom/bytedance/sdk/ttadn/h4;->c:Ljava/lang/String;
+
+    return-void
+.end method
+
+.method public constructor <init>(ILjava/lang/Object;Ljava/lang/String;Ljava/util/Map;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(ITT;",
+            "Ljava/lang/String;",
+            "Ljava/util/Map<",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            ">;)V"
+        }
+    .end annotation
+
+    invoke-direct {p0, p1, p2, p3}, Lcom/bytedance/sdk/ttadn/h4;-><init>(ILjava/lang/Object;Ljava/lang/String;)V
+
+    iput-object p4, p0, Lcom/bytedance/sdk/ttadn/h4;->d:Ljava/util/Map;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public a()Lcom/bytedance/sdk/ttadn/y4;
+    .locals 1
+
+    iget-object v0, p0, Lcom/bytedance/sdk/ttadn/h4;->e:Lcom/bytedance/sdk/ttadn/y4;
+
+    return-object v0
+.end method
+
+.method public a(Lcom/bytedance/sdk/ttadn/y4;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/bytedance/sdk/ttadn/h4;->e:Lcom/bytedance/sdk/ttadn/y4;
+
+    return-void
+.end method
+
+.method public b()Ljava/lang/String;
+    .locals 1
+
+    iget-object v0, p0, Lcom/bytedance/sdk/ttadn/h4;->c:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method public getCode()I
+    .locals 1
+
+    iget v0, p0, Lcom/bytedance/sdk/ttadn/h4;->a:I
+
+    return v0
+.end method
+
+.method public getData()Ljava/lang/Object;
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()TT;"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lcom/bytedance/sdk/ttadn/h4;->b:Ljava/lang/Object;
+
+    return-object v0
+.end method
+
+.method public getHeaders()Ljava/util/Map;
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/Map<",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lcom/bytedance/sdk/ttadn/h4;->d:Ljava/util/Map;
+
+    return-object v0
+.end method

@@ -1,0 +1,122 @@
+.class public Lcom/ss/android/common/util/ToolUtils$MyMediaScannerConnectionClient;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Landroid/media/MediaScannerConnection$MediaScannerConnectionClient;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/ss/android/common/util/ToolUtils;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "MyMediaScannerConnectionClient"
+.end annotation
+
+
+# instance fields
+.field public conn:Landroid/media/MediaScannerConnection;
+
+.field public mContext:Landroid/content/Context;
+
+.field public mImagePath:Ljava/lang/String;
+
+
+# direct methods
+.method public constructor <init>(Landroid/content/Context;Ljava/lang/String;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/ss/android/common/util/ToolUtils$MyMediaScannerConnectionClient;->mContext:Landroid/content/Context;
+
+    iput-object p2, p0, Lcom/ss/android/common/util/ToolUtils$MyMediaScannerConnectionClient;->mImagePath:Ljava/lang/String;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public onMediaScannerConnected()V
+    .locals 3
+
+    :try_start_0
+    iget-object v2, p0, Lcom/ss/android/common/util/ToolUtils$MyMediaScannerConnectionClient;->conn:Landroid/media/MediaScannerConnection;
+
+    iget-object v1, p0, Lcom/ss/android/common/util/ToolUtils$MyMediaScannerConnectionClient;->mImagePath:Ljava/lang/String;
+
+    const-string v0, "image/*"
+
+    invoke-virtual {v2, v1, v0}, Landroid/media/MediaScannerConnection;->scanFile(Ljava/lang/String;Ljava/lang/String;)V
+
+    goto :goto_0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    move-exception v0
+
+    invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
+
+    :goto_0
+    return-void
+.end method
+
+.method public onScanCompleted(Ljava/lang/String;Landroid/net/Uri;)V
+    .locals 1
+
+    iget-object v0, p0, Lcom/ss/android/common/util/ToolUtils$MyMediaScannerConnectionClient;->conn:Landroid/media/MediaScannerConnection;
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0}, Landroid/media/MediaScannerConnection;->isConnected()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lcom/ss/android/common/util/ToolUtils$MyMediaScannerConnectionClient;->conn:Landroid/media/MediaScannerConnection;
+
+    invoke-virtual {v0}, Landroid/media/MediaScannerConnection;->disconnect()V
+
+    :cond_0
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lcom/ss/android/common/util/ToolUtils$MyMediaScannerConnectionClient;->conn:Landroid/media/MediaScannerConnection;
+
+    :cond_1
+    return-void
+.end method
+
+.method public startScan()V
+    .locals 2
+
+    iget-object v0, p0, Lcom/ss/android/common/util/ToolUtils$MyMediaScannerConnectionClient;->conn:Landroid/media/MediaScannerConnection;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Landroid/media/MediaScannerConnection;->isConnected()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lcom/ss/android/common/util/ToolUtils$MyMediaScannerConnectionClient;->conn:Landroid/media/MediaScannerConnection;
+
+    invoke-virtual {v0}, Landroid/media/MediaScannerConnection;->disconnect()V
+
+    :cond_0
+    new-instance v1, Landroid/media/MediaScannerConnection;
+
+    iget-object v0, p0, Lcom/ss/android/common/util/ToolUtils$MyMediaScannerConnectionClient;->mContext:Landroid/content/Context;
+
+    invoke-direct {v1, v0, p0}, Landroid/media/MediaScannerConnection;-><init>(Landroid/content/Context;Landroid/media/MediaScannerConnection$MediaScannerConnectionClient;)V
+
+    iput-object v1, p0, Lcom/ss/android/common/util/ToolUtils$MyMediaScannerConnectionClient;->conn:Landroid/media/MediaScannerConnection;
+
+    invoke-virtual {v1}, Landroid/media/MediaScannerConnection;->connect()V
+
+    return-void
+.end method

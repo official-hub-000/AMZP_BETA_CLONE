@@ -1,0 +1,60 @@
+.class public final Lcom/google/android/gms/internal/ads/zzfbp;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/google/android/gms/ads/rewarded/OnAdMetadataChangedListener;
+
+
+# instance fields
+.field public final synthetic zza:Lcom/google/android/gms/ads/internal/client/zzdq;
+
+.field public final synthetic zzb:Lcom/google/android/gms/internal/ads/zzfbr;
+
+
+# direct methods
+.method public constructor <init>(Lcom/google/android/gms/internal/ads/zzfbr;Lcom/google/android/gms/ads/internal/client/zzdq;)V
+    .locals 0
+
+    iput-object p2, p0, Lcom/google/android/gms/internal/ads/zzfbp;->zza:Lcom/google/android/gms/ads/internal/client/zzdq;
+
+    invoke-static {p1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+
+    iput-object p1, p0, Lcom/google/android/gms/internal/ads/zzfbp;->zzb:Lcom/google/android/gms/internal/ads/zzfbr;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final onAdMetadataChanged()V
+    .locals 2
+
+    iget-object v0, p0, Lcom/google/android/gms/internal/ads/zzfbp;->zzb:Lcom/google/android/gms/internal/ads/zzfbr;
+
+    invoke-static {v0}, Lcom/google/android/gms/internal/ads/zzfbr;->zzu(Lcom/google/android/gms/internal/ads/zzfbr;)Lcom/google/android/gms/internal/ads/zzdon;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    :try_start_0
+    iget-object v0, p0, Lcom/google/android/gms/internal/ads/zzfbp;->zza:Lcom/google/android/gms/ads/internal/client/zzdq;
+
+    invoke-interface {v0}, Lcom/google/android/gms/ads/internal/client/zzdq;->zze()V
+
+    return-void
+    :try_end_0
+    .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    move-exception v1
+
+    const-string v0, "#007 Could not call remote method."
+
+    invoke-static {v0, v1}, Lcom/google/android/gms/ads/internal/util/client/zzo;->zzl(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    :cond_0
+    return-void
+.end method

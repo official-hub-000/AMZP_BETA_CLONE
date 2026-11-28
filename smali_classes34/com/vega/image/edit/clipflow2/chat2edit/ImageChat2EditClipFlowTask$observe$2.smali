@@ -1,0 +1,130 @@
+.class public final Lcom/vega/image/edit/clipflow2/chat2edit/ImageChat2EditClipFlowTask$observe$2;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function1;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lkotlin/jvm/functions/Function1<",
+        "Lkotlin/Pair<",
+        "+",
+        "Lcom/vega/clipflow/ClipflowNode<",
+        "**>;+",
+        "Lcom/vega/clipflow/swig/ClipFlowNodeEvent;",
+        ">;",
+        "Lkotlin/Unit;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic e:Lcom/vega/image/edit/clipflow2/chat2edit/ImageChat2EditClipFlowTask;
+
+.field public final synthetic f:Landroidx/lifecycle/Observer;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Landroidx/lifecycle/Observer<",
+            "Lcom/vega/image/edit/clipflow2/chat2edit/ImageChat2EditTaskManager$TaskInfo;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(Lcom/vega/image/edit/clipflow2/chat2edit/ImageChat2EditClipFlowTask;LX/1BW;)V
+    .locals 1
+
+    iput-object p1, p0, Lcom/vega/image/edit/clipflow2/chat2edit/ImageChat2EditClipFlowTask$observe$2;->e:Lcom/vega/image/edit/clipflow2/chat2edit/ImageChat2EditClipFlowTask;
+
+    iput-object p2, p0, Lcom/vega/image/edit/clipflow2/chat2edit/ImageChat2EditClipFlowTask$observe$2;->f:Landroidx/lifecycle/Observer;
+
+    const/4 v0, 0x1
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 5
+
+    check-cast p1, Lkotlin/Pair;
+
+    invoke-virtual {p1}, Lkotlin/Pair;->getFirst()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Lcom/vega/clipflow/ClipflowNode;
+
+    invoke-virtual {p1}, Lkotlin/Pair;->getSecond()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Lcom/vega/clipflow/swig/ClipFlowNodeEvent;
+
+    iget-object v2, p0, Lcom/vega/image/edit/clipflow2/chat2edit/ImageChat2EditClipFlowTask$observe$2;->e:Lcom/vega/image/edit/clipflow2/chat2edit/ImageChat2EditClipFlowTask;
+
+    invoke-virtual {v3}, Lcom/vega/clipflow/swig/ClipFlowNodeEvent;->b()Lcom/vega/clipflow/swig/ClipFlowEventType;
+
+    move-result-object v1
+
+    invoke-virtual {v3}, Lcom/vega/clipflow/swig/ClipFlowNodeEvent;->f()Lcom/vega/clipflow/swig/ClipflowExecuteResultInfo;
+
+    move-result-object v0
+
+    invoke-virtual {v2, v1, v0}, Lcom/vega/image/edit/clipflow2/chat2edit/ImageChat2EditClipFlowTask;->x0(Lcom/vega/clipflow/swig/ClipFlowEventType;Lcom/vega/clipflow/swig/ClipflowExecuteResultInfo;)Lcom/vega/image/edit/clipflow2/chat2edit/ImageChat2EditTaskManager$TaskInfo;
+
+    move-result-object v2
+
+    iget-object v0, p0, Lcom/vega/image/edit/clipflow2/chat2edit/ImageChat2EditClipFlowTask$observe$2;->f:Landroidx/lifecycle/Observer;
+
+    invoke-interface {v0, v2}, Landroidx/lifecycle/Observer;->onChanged(Ljava/lang/Object;)V
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v0, "nodesEvent: "
+
+    invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v4}, Lcom/vega/clipflow/ClipflowNode;->k()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const/16 v0, 0x20
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Lcom/vega/clipflow/swig/ClipFlowNodeEvent;->b()Lcom/vega/clipflow/swig/ClipFlowEventType;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v0, " state: "
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v0, "ImageChat2EditClipFlowTask"
+
+    invoke-static {v0, v1}, Lcom/vega/log/BLog;->i(Ljava/lang/String;Ljava/lang/String;)V
+
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+.end method

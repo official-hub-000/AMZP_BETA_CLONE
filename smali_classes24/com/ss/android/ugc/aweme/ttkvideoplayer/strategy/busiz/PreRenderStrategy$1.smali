@@ -1,0 +1,56 @@
+.class public Lcom/ss/android/ugc/aweme/ttkvideoplayer/strategy/busiz/PreRenderStrategy$1;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/ss/android/ugc/aweme/ttkvideoplayer/strategy/busiz/PreRenderStrategy;->triggerPreRender(IZ)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic this$0:Lcom/ss/android/ugc/aweme/ttkvideoplayer/strategy/busiz/PreRenderStrategy;
+
+.field public final synthetic val$isBelowCurrent:Z
+
+.field public final synthetic val$type:I
+
+
+# direct methods
+.method public constructor <init>(Lcom/ss/android/ugc/aweme/ttkvideoplayer/strategy/busiz/PreRenderStrategy;IZ)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/ss/android/ugc/aweme/ttkvideoplayer/strategy/busiz/PreRenderStrategy$1;->this$0:Lcom/ss/android/ugc/aweme/ttkvideoplayer/strategy/busiz/PreRenderStrategy;
+
+    iput p2, p0, Lcom/ss/android/ugc/aweme/ttkvideoplayer/strategy/busiz/PreRenderStrategy$1;->val$type:I
+
+    iput-boolean p3, p0, Lcom/ss/android/ugc/aweme/ttkvideoplayer/strategy/busiz/PreRenderStrategy$1;->val$isBelowCurrent:Z
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public run()V
+    .locals 3
+
+    iget-object v2, p0, Lcom/ss/android/ugc/aweme/ttkvideoplayer/strategy/busiz/PreRenderStrategy$1;->this$0:Lcom/ss/android/ugc/aweme/ttkvideoplayer/strategy/busiz/PreRenderStrategy;
+
+    iget v1, p0, Lcom/ss/android/ugc/aweme/ttkvideoplayer/strategy/busiz/PreRenderStrategy$1;->val$type:I
+
+    iget-boolean v0, p0, Lcom/ss/android/ugc/aweme/ttkvideoplayer/strategy/busiz/PreRenderStrategy$1;->val$isBelowCurrent:Z
+
+    invoke-virtual {v2, v1, v0}, Lcom/ss/android/ugc/aweme/ttkvideoplayer/strategy/busiz/PreRenderStrategy;->triggerPreRenderReal(IZ)V
+
+    return-void
+.end method

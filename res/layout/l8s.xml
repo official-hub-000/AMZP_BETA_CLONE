@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout n0:orientation="vertical" n0:id="@id/llAnchorEmptyView" n0:layout_width="match_parent" n0:layout_height="wrap_content"
+  xmlns:n0="http://schemas.android.com/apk/res/android">
+    <ImageView n0:layout_gravity="center" n0:background="@drawable/nbk" n0:layout_width="wrap_content" n0:layout_height="wrap_content" />
+    <com.vega.theme.text.VegaTextView n0:textSize="12.0dp" n0:textColor="@color/vb" n0:gravity="center" n0:layout_gravity="center" n0:layout_width="wrap_content" n0:layout_height="wrap_content" n0:layout_marginTop="8.0dp" n0:text="@string/qq0" n0:layout_marginStart="33.0dp" n0:layout_marginEnd="33.0dp" n1:layout_constraintEnd_toEndOf="parent" n1:layout_constraintStart_toStartOf="parent"
+      xmlns:n1="http://schemas.android.com/apk/res-auto" />
+    <com.vega.ui.state.pressed.PressedStateTextView n0:textSize="12.0dp" n0:textColor="@color/km_" n0:gravity="center" n0:layout_gravity="center" n0:id="@id/btOpenTiktok" n0:background="@drawable/la-" n0:paddingTop="6.0dp" n0:paddingBottom="6.0dp" n0:layout_width="wrap_content" n0:layout_height="wrap_content" n0:layout_marginTop="16.0dp" n0:text="@string/qqj" n0:drawablePadding="6.0dp" n0:drawableStart="@drawable/o71" n0:paddingStart="16.0dp" n0:paddingEnd="16.0dp" />
+</LinearLayout>

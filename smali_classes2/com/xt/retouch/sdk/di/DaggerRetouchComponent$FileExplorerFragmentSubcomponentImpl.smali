@@ -1,0 +1,70 @@
+.class public final Lcom/xt/retouch/sdk/di/DaggerRetouchComponent$FileExplorerFragmentSubcomponentImpl;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/xt/retouch/debug/di/DebugBuilderModule_ContributeFileExplorerFragment$FileExplorerFragmentSubcomponent;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/xt/retouch/sdk/di/DaggerRetouchComponent;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x11
+    name = "FileExplorerFragmentSubcomponentImpl"
+.end annotation
+
+
+# instance fields
+.field public final synthetic a:Lcom/xt/retouch/sdk/di/DaggerRetouchComponent;
+
+
+# direct methods
+.method public constructor <init>(Lcom/xt/retouch/sdk/di/DaggerRetouchComponent;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/xt/retouch/sdk/di/DaggerRetouchComponent$FileExplorerFragmentSubcomponentImpl;->a:Lcom/xt/retouch/sdk/di/DaggerRetouchComponent;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final inject(Ljava/lang/Object;)V
+    .locals 2
+
+    check-cast p1, Lcom/xt/retouch/basearchitect/component/RetouchFragment;
+
+    iget-object v0, p0, Lcom/xt/retouch/sdk/di/DaggerRetouchComponent$FileExplorerFragmentSubcomponentImpl;->a:Lcom/xt/retouch/sdk/di/DaggerRetouchComponent;
+
+    invoke-virtual {v0}, Lcom/xt/retouch/sdk/di/DaggerRetouchComponent;->c()Ljava/util/Map;
+
+    move-result-object v1
+
+    invoke-static {}, Ljava/util/Collections;->emptyMap()Ljava/util/Map;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, Ldagger/android/DispatchingAndroidInjector_Factory;->newInstance(Ljava/util/Map;Ljava/util/Map;)LX/1m7;
+
+    move-result-object v0
+
+    invoke-static {p1, v0}, LX/1ap;->a(Ldagger/android/support/DaggerFragment;LX/1m7;)V
+
+    iget-object v0, p0, Lcom/xt/retouch/sdk/di/DaggerRetouchComponent$FileExplorerFragmentSubcomponentImpl;->a:Lcom/xt/retouch/sdk/di/DaggerRetouchComponent;
+
+    iget-object v0, v0, Lcom/xt/retouch/sdk/di/DaggerRetouchComponent;->o:Ljavax/inject/Provider;
+
+    invoke-interface {v0}, Ljavax/inject/Provider;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/app/Application;
+
+    iput-object v0, p1, Lcom/xt/retouch/basearchitect/component/RetouchFragment;->app:Landroid/app/Application;
+
+    return-void
+.end method

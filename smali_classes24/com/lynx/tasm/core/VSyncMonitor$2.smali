@@ -1,0 +1,44 @@
+.class public final Lcom/lynx/tasm/core/VSyncMonitor$2;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Landroid/view/Choreographer$FrameCallback;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/lynx/tasm/core/VSyncMonitor;->request(J)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic val$nativePtr:J
+
+
+# direct methods
+.method public constructor <init>(J)V
+    .locals 0
+
+    iput-wide p1, p0, Lcom/lynx/tasm/core/VSyncMonitor$2;->val$nativePtr:J
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public doFrame(J)V
+    .locals 2
+
+    iget-wide v0, p0, Lcom/lynx/tasm/core/VSyncMonitor$2;->val$nativePtr:J
+
+    invoke-static {v0, v1, p1, p2}, Lcom/lynx/tasm/core/VSyncMonitor;->doFrame(JJ)V
+
+    return-void
+.end method

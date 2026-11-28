@@ -1,0 +1,119 @@
+.class public final Lcom/vega/subscription/core/BusinessFunctionServiceImplKt$initSubscribeSDK$4;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function3;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/vega/subscription/core/BusinessFunctionServiceImplKt;->a()V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lkotlin/jvm/functions/Function3<",
+        "Ljava/lang/String;",
+        "Lorg/json/JSONObject;",
+        "Lkotlin/jvm/functions/Function1<",
+        "-",
+        "Ljava/lang/Object;",
+        "+",
+        "Lkotlin/Unit;",
+        ">;",
+        "Lkotlin/Unit;",
+        ">;"
+    }
+.end annotation
+
+
+# static fields
+.field public static final e:Lcom/vega/subscription/core/BusinessFunctionServiceImplKt$initSubscribeSDK$4;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Lcom/vega/subscription/core/BusinessFunctionServiceImplKt$initSubscribeSDK$4;
+
+    invoke-direct {v0}, Lcom/vega/subscription/core/BusinessFunctionServiceImplKt$initSubscribeSDK$4;-><init>()V
+
+    sput-object v0, Lcom/vega/subscription/core/BusinessFunctionServiceImplKt$initSubscribeSDK$4;->e:Lcom/vega/subscription/core/BusinessFunctionServiceImplKt$initSubscribeSDK$4;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 1
+
+    const/4 v0, 0x3
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 7
+
+    check-cast p2, Lorg/json/JSONObject;
+
+    const-string v0, ""
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {p3, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const/4 v3, 0x0
+
+    if-eqz p2, :cond_0
+
+    const-string v0, "data"
+
+    invoke-virtual {p2, v0}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_0
+
+    const-string v0, "enter_from"
+
+    invoke-virtual {v1, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    if-nez v0, :cond_1
+
+    :cond_0
+    const-string v0, "reward_task_success"
+
+    :cond_1
+    sget-object v1, Lkotlinx/coroutines/GlobalScope;->INSTANCE:Lkotlinx/coroutines/GlobalScope;
+
+    invoke-static {}, Lkotlinx/coroutines/Dispatchers;->getIO()Lkotlinx/coroutines/CoroutineDispatcher;
+
+    move-result-object v2
+
+    new-instance v4, Lcom/vega/subscription/core/BusinessFunctionServiceImplKt$initSubscribeSDK$4$1;
+
+    invoke-direct {v4, v0, v3}, Lcom/vega/subscription/core/BusinessFunctionServiceImplKt$initSubscribeSDK$4$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
+
+    const/4 v5, 0x2
+
+    move-object v6, v3
+
+    invoke-static/range {v1 .. v6}, Lkotlinx/coroutines/BuildersKt__Builders_commonKt;->launch$default(Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/CoroutineContext;Lkotlinx/coroutines/CoroutineStart;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lkotlinx/coroutines/Job;
+
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+.end method

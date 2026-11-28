@@ -1,0 +1,41 @@
+.class public Lcom/lynx/tasm/ui/image/LynxImage$1$3;
+.super Lcom/lynx/tasm/behavior/Behavior;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/lynx/tasm/ui/image/LynxImage$1;->create()Ljava/util/List;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic this$0:Lcom/lynx/tasm/ui/image/LynxImage$1;
+
+
+# direct methods
+.method public constructor <init>(Lcom/lynx/tasm/ui/image/LynxImage$1;Ljava/lang/String;ZZ)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/lynx/tasm/ui/image/LynxImage$1$3;->this$0:Lcom/lynx/tasm/ui/image/LynxImage$1;
+
+    invoke-direct {p0, p2, p3, p4}, Lcom/lynx/tasm/behavior/Behavior;-><init>(Ljava/lang/String;ZZ)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public createShadowNode()Lcom/lynx/tasm/behavior/shadow/ShadowNode;
+    .locals 1
+
+    new-instance v0, Lcom/lynx/tasm/ui/image/FrescoInlineImageShadowNode;
+
+    invoke-direct {v0}, Lcom/lynx/tasm/ui/image/FrescoInlineImageShadowNode;-><init>()V
+
+    return-object v0
+.end method

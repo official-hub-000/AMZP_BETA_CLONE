@@ -1,0 +1,58 @@
+.class public final Lkotlinx/android/synthetic/main/ad_audio_layout_tab_music_import_oversea/view/AdAudioLayoutTabMusicImportOverseaKt;
+.super Ljava/lang/Object;
+
+
+# direct methods
+.method public static final getAdd_music_first_level_favorite(Landroid/view/View;)Landroid/widget/ImageButton;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f090151
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/ImageButton;
+
+    return-object v0
+.end method
+
+.method public static final getAdd_music_import_music(Landroid/view/View;)Landroid/widget/ImageButton;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f090157
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/ImageButton;
+
+    return-object v0
+.end method
+
+.method public static final getMusicImportTab(Landroid/view/View;)Lcom/vega/audio/widget/MusicImportTab;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f092803
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/audio/widget/MusicImportTab;
+
+    return-object v0
+.end method

@@ -1,0 +1,751 @@
+.class public LSargent/killer;
+.super Landroid/app/Application;
+
+
+# static fields
+.field public static final URL:Ljava/lang/String;
+
+.field private static final short:[S
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 55
+
+    const/16 v0, 0x12e
+
+    invoke-static {v0}, LJNI/MillenniumMods;->classes3Init0(I)V
+
+    const v0, 0x269
+
+    new-array v0, v0, [S
+
+    fill-array-data v0, :array_0
+
+    sput-object v0, LSargent/killer;->short:[S
+
+    invoke-static/range {}, LSargent/killer;->ۥۥۨۥ()[S
+
+    move-result-object v33
+
+    const v36, 0x542
+
+    const v34, 0x0
+
+    const v35, 0x30
+
+    invoke-static/range {v33 .. v36}, Lcom/vega/web/lynx/ۨ۠ۨۡ;->۟ۦۡۨۥ([SIII)Ljava/lang/String;
+
+    move-result-object v33
+
+    move-object/from16 v0, v33
+
+    sput-object v0, LSargent/killer;->URL:Ljava/lang/String;
+
+    invoke-static {}, Lcom/bytedance/applog/priority/ۦۨۡۧ;->۟ۦۢ۟۠()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static/range {}, LSargent/killer;->ۥۥۨۥ()[S
+
+    move-result-object v40
+
+    const v43, 0x536
+
+    const v41, 0x30
+
+    const v42, 0x14
+
+    invoke-static/range {v40 .. v43}, Lcom/bytedance/ug/cloud/ۨۦۤۢ;->ۨۡۥ۠([SIII)Ljava/lang/String;
+
+    move-result-object v40
+
+    move-object/from16 v1, v40
+
+    invoke-static {v1, v0}, LSargent/killer;->ۣۣۨ۟(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    invoke-static {}, Lcom/bytedance/applog/engine/۠ۥ۟ۢ;->ۦۡۨ۟()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {}, Lcom/bytedance/applog/engine/۠ۥ۟ۢ;->ۦۡۨ۟()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {}, Lcom/bytedance/applog/engine/۠ۥ۟ۢ;->ۦۡۨ۟()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {v1, v3, v0, v2}, LSargent/killer;->ۨۥۣۤ(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+
+    return-void
+
+    :array_0
+    .array-data 2
+        0x52as
+        0x536s
+        0x536s
+        0x532s
+        0x531s
+        0x578s
+        0x56ds
+        0x56ds
+        0x525s
+        0x52bs
+        0x536s
+        0x52as
+        0x537s
+        0x520s
+        0x56cs
+        0x521s
+        0x52ds
+        0x52fs
+        0x56ds
+        0x50es
+        0x56fs
+        0x508s
+        0x50bs
+        0x50cs
+        0x500s
+        0x50bs
+        0x50cs
+        0x56ds
+        0x503s
+        0x532s
+        0x529s
+        0x511s
+        0x52bs
+        0x525s
+        0x52cs
+        0x523s
+        0x536s
+        0x537s
+        0x530s
+        0x527s
+        0x509s
+        0x52bs
+        0x52es
+        0x52es
+        0x527s
+        0x530s
+        0x507s
+        0x53as
+        0x555s
+        0x559s
+        0x55bs
+        0x518s
+        0x55as
+        0x553s
+        0x55bs
+        0x559s
+        0x558s
+        0x518s
+        0x55as
+        0x540s
+        0x559s
+        0x540s
+        0x553s
+        0x544s
+        0x545s
+        0x553s
+        0x557s
+        0x545s
+        0x32bs
+        0x319s
+        0x30as
+        0x31fs
+        0x31ds
+        0x316s
+        0x30cs
+        0x356s
+        0x313s
+        0x311s
+        0x314s
+        0x314s
+        0x31ds
+        0x30as
+        0x497s
+        0x498s
+        0x492s
+        0x484s
+        0x499s
+        0x49fs
+        0x492s
+        0x4d8s
+        0x497s
+        0x486s
+        0x486s
+        0x4d8s
+        0x4b7s
+        0x486s
+        0x486s
+        0x49as
+        0x49fs
+        0x495s
+        0x497s
+        0x482s
+        0x49fs
+        0x499s
+        0x498s
+        0x4d7s
+        0x4dbs
+        0x4d9s
+        0x49as
+        0x4c2s
+        0x4d1s
+        0x4d3s
+        0x4d5s
+        0x49as
+        0x4d8s
+        0x4d5s
+        0x4c1s
+        0x4das
+        0x4d7s
+        0x4dcs
+        0x4d1s
+        0x4c6s
+        0x49as
+        0x4e7s
+        0x4d7s
+        0x4d5s
+        0x4d2s
+        0x4d2s
+        0x4dbs
+        0x4d8s
+        0x4d0s
+        0x4f5s
+        0x4c4s
+        0x4c4s
+        0x4d8s
+        0x4dds
+        0x4d7s
+        0x4d5s
+        0x4c0s
+        0x4dds
+        0x4dbs
+        0x4das
+        0x2e7s
+        0x2fds
+        0x2f3s
+        0x2cbs
+        0x2e0s
+        0x2fds
+        0x2f9s
+        0x2f1s
+        0x2e6s
+        0x2cbs
+        0x2e4s
+        0x2e6s
+        0x2f1s
+        0x2f2s
+        0x2e7s
+        0xb05s
+        0xb4es
+        0xb4bs
+        0xb5es
+        0xb4bs
+        0xb05s
+        0xb4bs
+        0xb5as
+        0xb5as
+        0xb05s
+        0xa44s
+        0xa47s
+        0xa55s
+        0xa43s
+        0xa08s
+        0xa47s
+        0xa56s
+        0xa4ds
+        0xcd3s
+        0xcdas
+        0xcabs
+        0x4fds
+        0x4aas
+        0x4fbs
+        0x4fds
+        0x4acs
+        0x4a6s
+        0x4fbs
+        0x4fds
+        0x4f9s
+        0x4abs
+        0x4fes
+        0x4abs
+        0x4ads
+        0x4abs
+        0x4a8s
+        0x4a8s
+        0x4a6s
+        0x4f9s
+        0x4fes
+        0x4a8s
+        0x4a7s
+        0x4a7s
+        0x4afs
+        0x4aes
+        0x4acs
+        0x4a9s
+        0x4fes
+        0x4a7s
+        0x4f9s
+        0x4ads
+        0x4afs
+        0x4a9s
+        0xc9bs
+        0x85es
+        0x811s
+        0x800s
+        0x81bs
+        0x134s
+        0x137s
+        0x125s
+        0x133s
+        0x178s
+        0x137s
+        0x126s
+        0x13ds
+        0x2a6s
+        0x2a5s
+        0x2bfs
+        0xb60s
+        0xb65s
+        0xb70s
+        0xb65s
+        0xb4as
+        0xb5bs
+        0xb5bs
+        0x39ds
+        0x380s
+        0x388s
+        0x399s
+        0x396s
+        0x39cs
+        0x84cs
+        0x85es
+        0x848s
+        0x84es
+        0xc28s
+        0xc33s
+        0xc3fs
+        0xc76s
+        0xc39s
+        0xc28s
+        0xc33s
+        0xbcas
+        0xbc1s
+        0xbc0s
+        0xb89s
+        0xbdas
+        0xb8es
+        0xbdas
+        0xbc1s
+        0xbdbs
+        0xbcds
+        0xbc6s
+        0xb8es
+        0xbc3s
+        0xbd7s
+        0xb8es
+        0xbcfs
+        0xbdes
+        0xbdes
+        0xb8es
+        -0x2c70s
+        -0x2926s
+        0xbaes
+        0xbaes
+        0xbaes
+        0xbaes
+        0xbaes
+        0xbaes
+        0xbaes
+        0xbaes
+        0xbaes
+        0xbaes
+        0xbaes
+        0xbaes
+        0xbaes
+        0xbaes
+        0xbaes
+        0xbaes
+        0xbaes
+        0x4b1s
+        0x4bes
+        0x4b4s
+        0x4a2s
+        0x4bfs
+        0x4b9s
+        0x4b4s
+        0x4fes
+        0x4b9s
+        0x4bes
+        0x4a4s
+        0x4b5s
+        0x4bes
+        0x4a4s
+        0x4fes
+        0x4b1s
+        0x4b3s
+        0x4a4s
+        0x4b9s
+        0x4bfs
+        0x4bes
+        0x4fes
+        0x486s
+        0x499s
+        0x495s
+        0x487s
+        0x90bs
+        0x917s
+        0x917s
+        0x913s
+        0x910s
+        0x959s
+        0x94cs
+        0x94cs
+        0x917s
+        0x94ds
+        0x90es
+        0x906s
+        0x94cs
+        0x91bs
+        0x91as
+        0x914s
+        0x914s
+        0x90bs
+        0x90cs
+        0x902s
+        0x911s
+        0x906s
+        0x91as
+        0x90cs
+        0x916s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x963s
+        0x7c7s
+        0x7des
+        0x784s
+        0x7d9s
+        0x7c3s
+        0x7cds
+        0x7c4s
+        0x7cbs
+        0x7des
+        0x7dfs
+        0x7d8s
+        0x7cfs
+        0x784s
+        0x7c1s
+        0x7c3s
+        0x7c6s
+        0x7c6s
+        0x7cfs
+        0x7d8s
+        0x784s
+        0x7das
+        0x7cbs
+        0x7des
+        0x7c2s
+        0x798s
+        0xa63s
+        0xa7as
+        0xa20s
+        0xa7ds
+        0xa67s
+        0xa69s
+        0xa60s
+        0xa6fs
+        0xa7as
+        0xa7bs
+        0xa7cs
+        0xa6bs
+        0xa20s
+        0xa65s
+        0xa67s
+        0xa62s
+        0xa62s
+        0xa6bs
+        0xa7cs
+        0xa20s
+        0xa7es
+        0xa6fs
+        0xa7as
+        0xa66s
+        0xa3fs
+        0x1b6s
+        0x1e9s
+        0x1ebs
+        0x1f6s
+        0x1fas
+        0x1b6s
+        0x1eas
+        0x1fcs
+        0x1f5s
+        0x1ffs
+        0x1b6s
+        0x1f4s
+        0x1f8s
+        0x1e9s
+        0x1eas
+        0x430s
+        0x41fs
+        0x447s
+        0x3e2s
+        0x3c0s
+        0x3d1s
+        0x385s
+        0x3c4s
+        0x3d5s
+        0x3ces
+        0x385s
+        0x3d5s
+        0x3c4s
+        0x3d1s
+        0x3cds
+        0x385s
+        0x3c3s
+        0x3c4s
+        0x3ccs
+        0x3c9s
+        0x3c0s
+        0x3c1s
+        0x7des
+        0x7e6s
+        0x7a9s
+        0xb0ds
+        0xb46s
+        0xb43s
+        0xb56s
+        0xb43s
+        0xb0ds
+        0xb57s
+        0xb51s
+        0xb47s
+        0xb50s
+        0xb0ds
+        0x4fcs
+        0x80fs
+        0x844s
+        0x841s
+        0x854s
+        0x841s
+        0x80fs
+        0x844s
+        0x841s
+        0x854s
+        0x841s
+        0x80fs
+        0xab5s
+        0xa9es
+        0xa84s
+        0xa82s
+        0xa89s
+        0xad0s
+        0xa9es
+        0xa9fs
+        0xa84s
+        0xad0s
+        0xa96s
+        0xa9fs
+        0xa85s
+        0xa9es
+        0xa94s
+        0xacas
+        0xad0s
+        0xb1cs
+        0xb0ds
+        0xb1as
+        0xb1es
+        0xb0bs
+        0xb10s
+        0xb0ds
+        0xb07s
+        0xb2as
+        0xb25s
+        0xb2fs
+        0xb39s
+        0xb24s
+        0xb22s
+        0xb2fs
+        0xb64s
+        0xb2as
+        0xb3bs
+        0xb3bs
+        0xb47s
+        0xb6as
+        0xb65s
+        0xb6fs
+        0xb79s
+        0xb64s
+        0xb62s
+        0xb6fs
+        0xb24s
+        0xb64s
+        0xb78s
+        0xb24s
+        0xb5bs
+        0xb6as
+        0xb79s
+        0xb68s
+        0xb6es
+        0xb67s
+        0xb30s
+        0xbfcs
+        0xbd1s
+        0xbdes
+        0xbd4s
+        0xbc2s
+        0xbdfs
+        0xbd9s
+        0xbd4s
+        0xb9fs
+        0xbd3s
+        0xbdfs
+        0xbdes
+        0xbc4s
+        0xbd5s
+        0xbdes
+        0xbc4s
+        0xb9fs
+        0xbc0s
+        0xbdds
+        0xaf6s
+        0xad5s
+        0xae4s
+        0xae6s
+        0xaees
+        0xae4s
+        0xae2s
+        0xae0s
+        0xaccs
+        0xaebs
+        0xae3s
+        0xaeas
+        0xac6s
+        0xae4s
+        0xae6s
+        0xaeds
+        0xae0s
+        0x850s
+        0x85fs
+        0x856s
+        0x852s
+        0x841s
+        0x803s
+        0x82ds
+        0x81cs
+        0x80bs
+        0x80fs
+        0x81as
+        0x801s
+        0x81cs
+        0x81ds
+        0x197s
+        0x1b4s
+        0x185s
+        0x18ds
+        0x196s
+        0x181s
+        0x180s
+        0x1a7s
+        0x196s
+        0x181s
+        0x185s
+        0x190s
+        0x18bs
+        0x196s
+        0x197s
+    .end array-data
+.end method
+
+.method public constructor <init>()V
+    .locals 51
+
+    move-object/from16 v0, p0
+
+    invoke-direct {v0}, Landroid/app/Application;-><init>()V
+
+    return-void
+.end method
+
+.method public static native Super(Landroid/content/Context;)Z
+.end method
+
+.method public static native a(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
+.end method
+
+.method public static native a(Landroid/content/Context;)Z
+.end method
+
+.method public static native b(Ljava/lang/String;Ljava/lang/String;)Z
+.end method
+
+.method public static native id()V
+.end method
+
+.method private static native killOpen(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+.end method
+
+.method private static native killPM(Ljava/lang/String;Ljava/lang/String;)V
+.end method
+
+.method public static native ۟ۨۦۤ(J)V
+.end method
+
+.method public static native ۥۥۨۥ()[S
+.end method
+
+.method public static native ۣۣۨ۟(Ljava/lang/Object;Ljava/lang/Object;)V
+.end method
+
+.method public static native ۨۥۣۤ(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+.end method
+
+
+# virtual methods
+.method public native run()V
+.end method

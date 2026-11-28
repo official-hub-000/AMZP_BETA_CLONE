@@ -1,0 +1,109 @@
+.class public final Lcom/vega/cutsameedit/compose/task/CutSameSmartMotionTask;
+.super Lcom/vega/cutsameedit/compose/task/CutSameComposeTask;
+
+# interfaces
+.implements Lcom/vega/cutsameedit/compose/adapter/CutSameComposeTaskAdapter;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/vega/cutsameedit/compose/task/CutSameSmartMotionTask$Creator;
+    }
+.end annotation
+
+
+# instance fields
+.field public final E:Lcom/vega/cutsameedit/compose/task/CutSameComposeParam;
+
+
+# direct methods
+.method public constructor <init>(Lcom/vega/cutsameedit/compose/task/CutSameComposeParam;)V
+    .locals 2
+
+    const-string v0, ""
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iget-object v0, p1, Lcom/vega/cutsameedit/compose/task/CutSameComposeParam;->c:Lcom/vega/edward/templatecore/editor/draft/CutSameData;
+
+    invoke-static {v0}, Lkotlin/collections/CollectionsKt__CollectionsJVMKt;->listOf(Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v1
+
+    sget-object v0, Lcom/vega/cutsameedit/compose/task/ComposeTask;->x:Lcom/vega/cutsameedit/compose/task/ComposeTask;
+
+    invoke-direct {p0, v1, v0}, Lcom/vega/cutsameedit/compose/task/CutSameComposeTask;-><init>(Ljava/util/List;Lcom/vega/cutsameedit/compose/task/ComposeTask;)V
+
+    iput-object p1, p0, Lcom/vega/cutsameedit/compose/task/CutSameSmartMotionTask;->E:Lcom/vega/cutsameedit/compose/task/CutSameComposeParam;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final r(Lcom/vega/taskexecutor/BaseExecutorData;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    .locals 7
+
+    iget-object v0, p0, Lcom/vega/cutsameedit/compose/task/CutSameSmartMotionTask;->E:Lcom/vega/cutsameedit/compose/task/CutSameComposeParam;
+
+    iget-object v0, v0, Lcom/vega/cutsameedit/compose/task/CutSameComposeParam;->b:Lcom/vega/edward/templatecore/editor/draft/session/ICutSameSession;
+
+    invoke-interface {v0}, Lcom/vega/edward/templatecore/editor/draft/session/LiteSession;->b()Lcom/vega/middlebridge/lyrasession/LyraSession;
+
+    move-result-object v2
+
+    if-nez v2, :cond_0
+
+    sget-object v3, Lcom/vega/taskexecutor/TaskResult;->e:Lcom/vega/taskexecutor/TaskResult$Companion;
+
+    const-string v2, "lyra session empty"
+
+    const/4 v1, 0x4
+
+    const/16 v0, 0x4e2c
+
+    invoke-static {v3, v0, v2, v1}, Lcom/vega/taskexecutor/TaskResult$Companion;->b(Lcom/vega/taskexecutor/TaskResult$Companion;ILjava/lang/String;I)Lcom/vega/taskexecutor/TaskResult;
+
+    move-result-object v0
+
+    :goto_0
+    return-object v0
+
+    :cond_0
+    iget-object v0, p0, Lcom/vega/cutsameedit/compose/task/CutSameSmartMotionTask;->E:Lcom/vega/cutsameedit/compose/task/CutSameComposeParam;
+
+    invoke-virtual {v0}, Lcom/vega/cutsameedit/compose/task/CutSameComposeParam;->a()Lcom/vega/edward/templatecore/editor/compose/session/ITemplateComposerWrapper;
+
+    move-result-object v3
+
+    iget-object v0, p0, Lcom/vega/cutsameedit/compose/task/CutSameSmartMotionTask;->E:Lcom/vega/cutsameedit/compose/task/CutSameComposeParam;
+
+    iget-object v0, v0, Lcom/vega/cutsameedit/compose/task/CutSameComposeParam;->c:Lcom/vega/edward/templatecore/editor/draft/CutSameData;
+
+    invoke-static {v0}, Lkotlin/collections/CollectionsKt__CollectionsJVMKt;->listOf(Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v4
+
+    iget-object v0, p0, Lcom/vega/cutsameedit/compose/task/CutSameSmartMotionTask;->E:Lcom/vega/cutsameedit/compose/task/CutSameComposeParam;
+
+    iget-object v5, v0, Lcom/vega/cutsameedit/compose/task/CutSameComposeParam;->e:Ljava/lang/String;
+
+    new-instance v6, Lcom/vega/cutsameedit/compose/task/CutSameSmartMotionTask$onStart$2;
+
+    invoke-direct {v6, p0}, Lcom/vega/cutsameedit/compose/task/CutSameSmartMotionTask$onStart$2;-><init>(Lcom/vega/cutsameedit/compose/task/CutSameSmartMotionTask;)V
+
+    new-instance v0, Lcom/vega/cutsameedit/biz/edit/video/smartmotion/TemplateSmartMotionHelper;
+
+    const/4 v1, 0x0
+
+    invoke-direct/range {v0 .. v6}, Lcom/vega/cutsameedit/biz/edit/video/smartmotion/TemplateSmartMotionHelper;-><init>(ZLcom/vega/middlebridge/lyrasession/LyraSession;Lcom/vega/edward/templatecore/editor/compose/session/ITemplateComposerWrapper;Ljava/util/List;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+
+    check-cast p2, Lkotlin/coroutines/jvm/internal/ContinuationImpl;
+
+    invoke-virtual {v0, p2}, Lcom/vega/cutsameedit/biz/edit/video/smartmotion/TemplateSmartMotionHelper;->e(Lkotlin/coroutines/jvm/internal/ContinuationImpl;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    goto :goto_0
+.end method

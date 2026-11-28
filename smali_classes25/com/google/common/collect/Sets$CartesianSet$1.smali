@@ -1,0 +1,39 @@
+.class public Lcom/google/common/collect/Sets$CartesianSet$1;
+.super Lcom/google/common/collect/ImmutableList;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lcom/google/common/collect/ImmutableList<",
+        "Ljava/util/List<",
+        "Ljava/lang/Object;",
+        ">;>;"
+    }
+.end annotation
+
+
+# virtual methods
+.method public final get(I)Ljava/lang/Object;
+    .locals 1
+
+    const/4 v0, 0x0
+
+    throw v0
+.end method
+
+.method public final h()Z
+    .locals 1
+
+    const/4 v0, 0x1
+
+    return v0
+.end method
+
+.method public final size()I
+    .locals 1
+
+    const/4 v0, 0x0
+
+    throw v0
+.end method

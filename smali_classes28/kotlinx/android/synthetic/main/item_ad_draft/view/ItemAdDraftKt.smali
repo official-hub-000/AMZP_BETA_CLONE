@@ -1,0 +1,484 @@
+.class public final Lkotlinx/android/synthetic/main/item_ad_draft/view/ItemAdDraftKt;
+.super Ljava/lang/Object;
+
+
+# direct methods
+.method public static final getAsyncInfo(Landroid/view/View;)Landroid/widget/LinearLayout;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f0905ab
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/LinearLayout;
+
+    return-object v0
+.end method
+
+.method public static final getAsyncInfo_divider(Landroid/view/View;)Landroid/view/View;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f0905ac
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public static final getAsyncInfo_icon(Landroid/view/View;)Landroid/widget/ImageView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f0905ad
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/ImageView;
+
+    return-object v0
+.end method
+
+.method public static final getAsyncInfo_icon_new(Landroid/view/View;)Lcom/vega/ui/state/pressed/PressedStateImageView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f0905ae
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/ui/state/pressed/PressedStateImageView;
+
+    return-object v0
+.end method
+
+.method public static final getAsyncInfo_tips(Landroid/view/View;)Lcom/vega/ui/state/pressed/PressedStateTextView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f0905af
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/ui/state/pressed/PressedStateTextView;
+
+    return-object v0
+.end method
+
+.method public static final getAsyncInfo_tips_new(Landroid/view/View;)Lcom/vega/theme/text/VegaTextView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f0905b0
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/theme/text/VegaTextView;
+
+    return-object v0
+.end method
+
+.method public static final getAsyncTaskIndeterminateProgress(Landroid/view/View;)Landroid/widget/ProgressBar;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f0905b1
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/ProgressBar;
+
+    return-object v0
+.end method
+
+.method public static final getAsyncTaskProgress(Landroid/view/View;)Lcom/vega/ui/dialog/RoundProgressView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f0905b2
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/ui/dialog/RoundProgressView;
+
+    return-object v0
+.end method
+
+.method public static final getDraft_grid_view_layout(Landroid/view/View;)Lcom/vega/ui/state/pressed/PressedStateConstraintLayout;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f0911ae
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/ui/state/pressed/PressedStateConstraintLayout;
+
+    return-object v0
+.end method
+
+.method public static final getIvCloudAlreadyBackUpIcon(Landroid/view/View;)Landroid/widget/ImageView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f091da7
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/ImageView;
+
+    return-object v0
+.end method
+
+.method public static final getIvDraftSnapshot(Landroid/view/View;)Lcom/facebook/drawee/view/SimpleDraweeView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f091dc4
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/facebook/drawee/view/SimpleDraweeView;
+
+    return-object v0
+.end method
+
+.method public static final getIvDraftSnapshot_root(Landroid/view/View;)Landroidx/cardview/widget/CardView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f091dc5
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/cardview/widget/CardView;
+
+    return-object v0
+.end method
+
+.method public static final getIvMore(Landroid/view/View;)Lcom/vega/ui/state/pressed/PressedStateImageView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f091e03
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/ui/state/pressed/PressedStateImageView;
+
+    return-object v0
+.end method
+
+.method public static final getIvMoreNew(Landroid/view/View;)Lcom/vega/ui/state/pressed/PressedStateImageView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f091e04
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/ui/state/pressed/PressedStateImageView;
+
+    return-object v0
+.end method
+
+.method public static final getIvSelect(Landroid/view/View;)Landroid/widget/ImageView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f091e3c
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/ImageView;
+
+    return-object v0
+.end method
+
+.method public static final getIvSelectNew(Landroid/view/View;)Landroid/widget/ImageView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f091e3f
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/ImageView;
+
+    return-object v0
+.end method
+
+.method public static final getSceneName(Landroid/view/View;)Lcom/vega/theme/text/VegaTextView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f093212
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/theme/text/VegaTextView;
+
+    return-object v0
+.end method
+
+.method public static final getTvDuration(Landroid/view/View;)Lcom/vega/theme/text/VegaTextView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f093cd0    # 1.8242E38f
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/theme/text/VegaTextView;
+
+    return-object v0
+.end method
+
+.method public static final getTvDurationNew(Landroid/view/View;)Lcom/vega/theme/text/VegaTextView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f093cd2
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/theme/text/VegaTextView;
+
+    return-object v0
+.end method
+
+.method public static final getTvName(Landroid/view/View;)Lcom/vega/theme/text/VegaTextView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f093d3d
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/theme/text/VegaTextView;
+
+    return-object v0
+.end method
+
+.method public static final getTvNameNew(Landroid/view/View;)Lcom/vega/theme/text/VegaTextView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f093d3e
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/theme/text/VegaTextView;
+
+    return-object v0
+.end method
+
+.method public static final getTvPackSize(Landroid/view/View;)Lcom/vega/theme/text/VegaTextView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f093d51
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/theme/text/VegaTextView;
+
+    return-object v0
+.end method
+
+.method public static final getTvPackSizeNew(Landroid/view/View;)Lcom/vega/theme/text/VegaTextView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f093d52
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/theme/text/VegaTextView;
+
+    return-object v0
+.end method
+
+.method public static final getTvScriptLabel(Landroid/view/View;)Lcom/vega/theme/text/VegaTextView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f093da2
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/theme/text/VegaTextView;
+
+    return-object v0
+.end method
+
+.method public static final getTvUpdateTime(Landroid/view/View;)Lcom/vega/ui/state/pressed/PressedStateTextView;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f093e00
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/ui/state/pressed/PressedStateTextView;
+
+    return-object v0
+.end method
+
+.method public static final getVCambium(Landroid/view/View;)Landroid/view/View;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f0943a8
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public static final getVDivider(Landroid/view/View;)Landroid/view/View;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v0, 0x7f0943ae
+
+    invoke-static {p0, v0}, Lcom/kanyun/kace/KaceViewUtils;->a(Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object v0
+
+    return-object v0
+.end method

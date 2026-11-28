@@ -1,0 +1,93 @@
+.class public final Lcom/vega/web/WebBaseActivity$mMenuChooseLayoutSizeGetListener$1;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/vega/web/WebBaseActivity;-><init>()V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic a:Lcom/vega/web/WebBaseActivity;
+
+
+# direct methods
+.method public constructor <init>(Lcom/vega/web/WebBaseActivity;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/vega/web/WebBaseActivity$mMenuChooseLayoutSizeGetListener$1;->a:Lcom/vega/web/WebBaseActivity;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final onGlobalLayout()V
+    .locals 4
+
+    iget-object v1, p0, Lcom/vega/web/WebBaseActivity$mMenuChooseLayoutSizeGetListener$1;->a:Lcom/vega/web/WebBaseActivity;
+
+    const-string v3, ""
+
+    invoke-static {v1, v3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-class v0, Lcom/vega/ui/MenuChooseLayout;
+
+    const v2, 0x7f0924d1
+
+    invoke-virtual {v1, v1, v2, v0}, Lcom/vega/web/WebBaseActivity;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/View;->getHeight()I
+
+    move-result v0
+
+    if-lez v0, :cond_0
+
+    iget-object v1, p0, Lcom/vega/web/WebBaseActivity$mMenuChooseLayoutSizeGetListener$1;->a:Lcom/vega/web/WebBaseActivity;
+
+    invoke-static {v1, v3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-class v0, Lcom/vega/ui/MenuChooseLayout;
+
+    invoke-virtual {v1, v1, v2, v0}, Lcom/vega/web/WebBaseActivity;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/View;->getHeight()I
+
+    move-result v0
+
+    iput v0, v1, Lcom/vega/web/WebBaseActivity;->w:I
+
+    iget-object v1, p0, Lcom/vega/web/WebBaseActivity$mMenuChooseLayoutSizeGetListener$1;->a:Lcom/vega/web/WebBaseActivity;
+
+    invoke-static {v1, v3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-class v0, Lcom/vega/ui/MenuChooseLayout;
+
+    invoke-virtual {v1, v1, v2, v0}, Lcom/vega/web/WebBaseActivity;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p0}, Landroid/view/ViewTreeObserver;->removeOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
+
+    :cond_0
+    return-void
+.end method

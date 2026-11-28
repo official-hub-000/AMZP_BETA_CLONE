@@ -1,0 +1,2 @@
+.class public final Landroidx/compose/material/icons/sharp/AccountBoxKt;
+.super Ljava/lang/Object;

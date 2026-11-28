@@ -1,0 +1,93 @@
+.class public final Lcom/vega/publish/template/teamtemplate/TeamTemplateTaskListBuilder$createPublishTask$3;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function4;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lkotlin/jvm/functions/Function4<",
+        "Ljava/lang/Boolean;",
+        "Lcom/vega/templatepublish/task/PublishExecutorData;",
+        "Ljava/lang/Integer;",
+        "Ljava/lang/String;",
+        "Lkotlin/Unit;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic e:Lcom/vega/publish/template/publish/IPublishListener;
+
+
+# direct methods
+.method public constructor <init>(Lcom/vega/publish/template/publish/IPublishListener;)V
+    .locals 1
+
+    iput-object p1, p0, Lcom/vega/publish/template/teamtemplate/TeamTemplateTaskListBuilder$createPublishTask$3;->e:Lcom/vega/publish/template/publish/IPublishListener;
+
+    const/4 v0, 0x4
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 7
+
+    check-cast p1, Ljava/lang/Boolean;
+
+    invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v1
+
+    check-cast p2, Lcom/vega/templatepublish/task/PublishExecutorData;
+
+    check-cast p3, Ljava/lang/Number;
+
+    invoke-virtual {p3}, Ljava/lang/Number;->intValue()I
+
+    const-string v0, ""
+
+    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {p4, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    if-eqz v1, :cond_0
+
+    iget-object v0, p2, Lcom/vega/templatepublish/task/PublishExecutorData;->e:Lcom/vega/draft/templateoperation/ITemplateOutputService;
+
+    if-eqz v0, :cond_0
+
+    iget-object v1, p0, Lcom/vega/publish/template/teamtemplate/TeamTemplateTaskListBuilder$createPublishTask$3;->e:Lcom/vega/publish/template/publish/IPublishListener;
+
+    const/4 v2, 0x0
+
+    invoke-interface {v0}, Lcom/vega/draft/templateoperation/ITemplateOutputService;->getFragment()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/vega/publish/template/publish/ReportUtilsKt;->a(Ljava/util/List;)Ljava/lang/String;
+
+    move-result-object v3
+
+    const/16 v6, 0xd
+
+    move-object v4, v2
+
+    move-object v5, v2
+
+    invoke-static/range {v1 .. v6}, Lcom/vega/publish/template/publish/IPublishListener$DefaultImpls;->a(Lcom/vega/publish/template/publish/IPublishListener;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;I)V
+
+    :cond_0
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+.end method

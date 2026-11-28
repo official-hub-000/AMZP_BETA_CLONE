@@ -1,0 +1,294 @@
+.class public final Lcom/xt/retouch/clone/util/PatchConfig;
+.super Ljava/lang/Object;
+
+
+# instance fields
+.field public final a:Lcom/xt/retouch/clone/util/OperationType;
+
+.field public final b:Z
+
+.field public final c:F
+
+.field public final d:Lcom/xt/retouch/clone/util/SamplingType;
+
+.field public final e:Landroid/graphics/RectF;
+
+.field public final f:Landroid/graphics/RectF;
+
+
+# direct methods
+.method public constructor <init>(Lcom/xt/retouch/clone/util/OperationType;ZFLcom/xt/retouch/clone/util/SamplingType;Landroid/graphics/RectF;Landroid/graphics/RectF;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/xt/retouch/clone/util/PatchConfig;->a:Lcom/xt/retouch/clone/util/OperationType;
+
+    iput-boolean p2, p0, Lcom/xt/retouch/clone/util/PatchConfig;->b:Z
+
+    iput p3, p0, Lcom/xt/retouch/clone/util/PatchConfig;->c:F
+
+    iput-object p4, p0, Lcom/xt/retouch/clone/util/PatchConfig;->d:Lcom/xt/retouch/clone/util/SamplingType;
+
+    iput-object p5, p0, Lcom/xt/retouch/clone/util/PatchConfig;->e:Landroid/graphics/RectF;
+
+    iput-object p6, p0, Lcom/xt/retouch/clone/util/PatchConfig;->f:Landroid/graphics/RectF;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 4
+
+    const/4 v3, 0x1
+
+    if-ne p0, p1, :cond_0
+
+    return v3
+
+    :cond_0
+    instance-of v0, p1, Lcom/xt/retouch/clone/util/PatchConfig;
+
+    const/4 v2, 0x0
+
+    if-nez v0, :cond_1
+
+    return v2
+
+    :cond_1
+    check-cast p1, Lcom/xt/retouch/clone/util/PatchConfig;
+
+    iget-object v1, p0, Lcom/xt/retouch/clone/util/PatchConfig;->a:Lcom/xt/retouch/clone/util/OperationType;
+
+    iget-object v0, p1, Lcom/xt/retouch/clone/util/PatchConfig;->a:Lcom/xt/retouch/clone/util/OperationType;
+
+    if-eq v1, v0, :cond_2
+
+    return v2
+
+    :cond_2
+    iget-boolean v1, p0, Lcom/xt/retouch/clone/util/PatchConfig;->b:Z
+
+    iget-boolean v0, p1, Lcom/xt/retouch/clone/util/PatchConfig;->b:Z
+
+    if-eq v1, v0, :cond_3
+
+    return v2
+
+    :cond_3
+    iget v1, p0, Lcom/xt/retouch/clone/util/PatchConfig;->c:F
+
+    iget v0, p1, Lcom/xt/retouch/clone/util/PatchConfig;->c:F
+
+    invoke-static {v1, v0}, Ljava/lang/Float;->compare(FF)I
+
+    move-result v0
+
+    if-eqz v0, :cond_4
+
+    return v2
+
+    :cond_4
+    iget-object v1, p0, Lcom/xt/retouch/clone/util/PatchConfig;->d:Lcom/xt/retouch/clone/util/SamplingType;
+
+    iget-object v0, p1, Lcom/xt/retouch/clone/util/PatchConfig;->d:Lcom/xt/retouch/clone/util/SamplingType;
+
+    if-eq v1, v0, :cond_5
+
+    return v2
+
+    :cond_5
+    iget-object v1, p0, Lcom/xt/retouch/clone/util/PatchConfig;->e:Landroid/graphics/RectF;
+
+    iget-object v0, p1, Lcom/xt/retouch/clone/util/PatchConfig;->e:Landroid/graphics/RectF;
+
+    invoke-static {v1, v0}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_6
+
+    return v2
+
+    :cond_6
+    iget-object v1, p0, Lcom/xt/retouch/clone/util/PatchConfig;->f:Landroid/graphics/RectF;
+
+    iget-object v0, p1, Lcom/xt/retouch/clone/util/PatchConfig;->f:Landroid/graphics/RectF;
+
+    invoke-static {v1, v0}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_7
+
+    return v2
+
+    :cond_7
+    return v3
+.end method
+
+.method public final hashCode()I
+    .locals 3
+
+    iget-object v0, p0, Lcom/xt/retouch/clone/util/PatchConfig;->a:Lcom/xt/retouch/clone/util/OperationType;
+
+    const/4 v2, 0x0
+
+    if-nez v0, :cond_4
+
+    const/4 v0, 0x0
+
+    :goto_0
+    mul-int/lit8 v1, v0, 0x1f
+
+    iget-boolean v0, p0, Lcom/xt/retouch/clone/util/PatchConfig;->b:Z
+
+    if-eqz v0, :cond_3
+
+    const/16 v0, 0x4cf
+
+    :goto_1
+    add-int/2addr v1, v0
+
+    mul-int/lit8 v1, v1, 0x1f
+
+    iget v0, p0, Lcom/xt/retouch/clone/util/PatchConfig;->c:F
+
+    invoke-static {v0}, Ljava/lang/Float;->floatToIntBits(F)I
+
+    move-result v0
+
+    add-int/2addr v1, v0
+
+    mul-int/lit8 v1, v1, 0x1f
+
+    iget-object v0, p0, Lcom/xt/retouch/clone/util/PatchConfig;->d:Lcom/xt/retouch/clone/util/SamplingType;
+
+    if-nez v0, :cond_2
+
+    const/4 v0, 0x0
+
+    :goto_2
+    add-int/2addr v1, v0
+
+    mul-int/lit8 v1, v1, 0x1f
+
+    iget-object v0, p0, Lcom/xt/retouch/clone/util/PatchConfig;->e:Landroid/graphics/RectF;
+
+    if-nez v0, :cond_1
+
+    const/4 v0, 0x0
+
+    :goto_3
+    add-int/2addr v1, v0
+
+    mul-int/lit8 v1, v1, 0x1f
+
+    iget-object v0, p0, Lcom/xt/retouch/clone/util/PatchConfig;->f:Landroid/graphics/RectF;
+
+    if-nez v0, :cond_0
+
+    :goto_4
+    add-int/2addr v1, v2
+
+    return v1
+
+    :cond_0
+    invoke-virtual {v0}, Landroid/graphics/RectF;->hashCode()I
+
+    move-result v2
+
+    goto :goto_4
+
+    :cond_1
+    invoke-virtual {v0}, Landroid/graphics/RectF;->hashCode()I
+
+    move-result v0
+
+    goto :goto_3
+
+    :cond_2
+    invoke-virtual {v0}, Ljava/lang/Enum;->hashCode()I
+
+    move-result v0
+
+    goto :goto_2
+
+    :cond_3
+    const/16 v0, 0x4d5
+
+    goto :goto_1
+
+    :cond_4
+    invoke-virtual {v0}, Ljava/lang/Enum;->hashCode()I
+
+    move-result v0
+
+    goto :goto_0
+.end method
+
+.method public final toString()Ljava/lang/String;
+    .locals 2
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v0, "PatchConfig(type="
+
+    invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v0, p0, Lcom/xt/retouch/clone/util/PatchConfig;->a:Lcom/xt/retouch/clone/util/OperationType;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v0, ", push="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v0, p0, Lcom/xt/retouch/clone/util/PatchConfig;->b:Z
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v0, ", degree="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v0, p0, Lcom/xt/retouch/clone/util/PatchConfig;->c:F
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+
+    const-string v0, ", area="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v0, p0, Lcom/xt/retouch/clone/util/PatchConfig;->d:Lcom/xt/retouch/clone/util/SamplingType;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v0, ", src="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v0, p0, Lcom/xt/retouch/clone/util/PatchConfig;->e:Landroid/graphics/RectF;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v0, ", dst="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v0, p0, Lcom/xt/retouch/clone/util/PatchConfig;->f:Landroid/graphics/RectF;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const/16 v0, 0x29
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method

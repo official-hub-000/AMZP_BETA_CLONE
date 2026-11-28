@@ -1,0 +1,52 @@
+.class public final Lcom/vega/edit/digitalhuman/digital/template/DigitalHumanTemplateTabSlice$openVarHeightAnim$2;
+.super Landroid/animation/AnimatorListenerAdapter;
+
+
+# instance fields
+.field public final synthetic a:Lcom/vega/edit/digitalhuman/digital/template/DigitalHumanTemplateTabSlice;
+
+
+# direct methods
+.method public constructor <init>(Lcom/vega/edit/digitalhuman/digital/template/DigitalHumanTemplateTabSlice;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/vega/edit/digitalhuman/digital/template/DigitalHumanTemplateTabSlice$openVarHeightAnim$2;->a:Lcom/vega/edit/digitalhuman/digital/template/DigitalHumanTemplateTabSlice;
+
+    invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final onAnimationCancel(Landroid/animation/Animator;)V
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {p0, p1}, Lcom/vega/edit/digitalhuman/digital/template/DigitalHumanTemplateTabSlice$openVarHeightAnim$2;->onAnimationEnd(Landroid/animation/Animator;)V
+
+    return-void
+.end method
+
+.method public final onAnimationEnd(Landroid/animation/Animator;)V
+    .locals 3
+
+    const-string v0, ""
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    new-instance v2, Lcom/vega/edit/digitalhuman/digital/template/DigitalHumanTemplateTabSlice$openVarHeightAnim$2$onAnimationEnd$1;
+
+    iget-object v0, p0, Lcom/vega/edit/digitalhuman/digital/template/DigitalHumanTemplateTabSlice$openVarHeightAnim$2;->a:Lcom/vega/edit/digitalhuman/digital/template/DigitalHumanTemplateTabSlice;
+
+    invoke-direct {v2, v0}, Lcom/vega/edit/digitalhuman/digital/template/DigitalHumanTemplateTabSlice$openVarHeightAnim$2$onAnimationEnd$1;-><init>(Lcom/vega/edit/digitalhuman/digital/template/DigitalHumanTemplateTabSlice;)V
+
+    const-wide/16 v0, 0x12c
+
+    invoke-static {v0, v1, v2}, Lcom/vega/infrastructure/extensions/ThreadUtilKt;->b(JLkotlin/jvm/functions/Function0;)V
+
+    return-void
+.end method

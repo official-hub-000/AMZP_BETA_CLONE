@@ -1,0 +1,28 @@
+.class public interface abstract annotation Lcom/bykv/vk/openvk/preload/a/a/a;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/lang/annotation/Annotation;
+
+
+# annotations
+.annotation system Ldalvik/annotation/AnnotationDefault;
+    value = .subannotation Lcom/bykv/vk/openvk/preload/a/a/a;
+        b = true
+    .end subannotation
+.end annotation
+
+
+# virtual methods
+.method public abstract a()Ljava/lang/Class;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/lang/Class<",
+            "*>;"
+        }
+    .end annotation
+.end method
+
+.method public abstract b()Z
+.end method

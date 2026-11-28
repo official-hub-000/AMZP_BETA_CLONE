@@ -1,0 +1,64 @@
+.class public final enum Lorg/jsoup/parser/TokeniserState$66;
+.super Lorg/jsoup/parser/TokeniserState;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lorg/jsoup/parser/TokeniserState;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x4011
+    name = null
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 2
+
+    const-string v1, "BogusDoctype"
+
+    const/16 v0, 0x41
+
+    invoke-direct {p0, v1, v0}, Lorg/jsoup/parser/TokeniserState;-><init>(Ljava/lang/String;I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final c(LX/4wQ;LX/4wR;)V
+    .locals 3
+
+    invoke-virtual {p2}, LX/4wR;->e()C
+
+    move-result v2
+
+    sget-object v1, Lorg/jsoup/parser/TokeniserState;->a:Lorg/jsoup/parser/TokeniserState$1;
+
+    const/16 v0, 0x3e
+
+    if-eq v2, v0, :cond_1
+
+    const v0, 0xffff
+
+    if-eq v2, v0, :cond_0
+
+    :goto_0
+    return-void
+
+    :cond_0
+    invoke-virtual {p1}, LX/4wQ;->j()V
+
+    invoke-virtual {p1, v1}, LX/4wQ;->o(Lorg/jsoup/parser/TokeniserState;)V
+
+    goto :goto_0
+
+    :cond_1
+    invoke-virtual {p1}, LX/4wQ;->j()V
+
+    invoke-virtual {p1, v1}, LX/4wQ;->o(Lorg/jsoup/parser/TokeniserState;)V
+
+    goto :goto_0
+.end method

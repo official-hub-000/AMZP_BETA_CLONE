@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mos">Cancel</string>
+    <string name="mou">Delete</string>
+    <string name="mov">Delete all</string>
+    <string name="mow">"This can't be undone."</string>
+    <string name="mox">Delete ads link history?</string>
+    <string name="moz">Your selections were deleted.</string>
+    <string name="moa">"Websites you've visited by clicking on links in TikTok ads from the last 30 days will be displayed here."</string>
+    <string name="mob">No ads link history</string>
+    <string name="moc">Last week</string>
+    <string name="mod">Ads link history</string>
+    <string name="mof">This week</string>
+    <string name="mog">Pengaturan browser</string>
+    <string name="moh">Salin Tautan</string>
+    <string name="moi">Tautan disalin</string>
+    <string name="moj">Riwayat</string>
+    <string name="mo0">Buka di browser</string>
+    <string name="mo2">Laporkan</string>
+    <string name="mo3">Coba lagi</string>
+    <string name="mo4">Bagikan</string>
+    <string name="mo5">Lainnya</string>
+</resources>

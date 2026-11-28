@@ -1,0 +1,50 @@
+.class public final Lcom/google/android/gms/internal/ads/zzbci;
+.super Ljava/lang/Object;
+
+
+# instance fields
+.field public zza:Lcom/google/android/gms/internal/ads/zzayy;
+
+.field public zzb:Z
+
+.field public final zzc:Ljava/util/concurrent/ExecutorService;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    sget-object v0, Lcom/google/android/gms/ads/internal/util/client/zzb;->zzb:Ljava/util/concurrent/ExecutorService;
+
+    iput-object v0, p0, Lcom/google/android/gms/internal/ads/zzbci;->zzc:Ljava/util/concurrent/ExecutorService;
+
+    return-void
+.end method
+
+.method public constructor <init>(Landroid/content/Context;)V
+    .locals 2
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    sget-object v1, Lcom/google/android/gms/ads/internal/util/client/zzb;->zzb:Ljava/util/concurrent/ExecutorService;
+
+    iput-object v1, p0, Lcom/google/android/gms/internal/ads/zzbci;->zzc:Ljava/util/concurrent/ExecutorService;
+
+    new-instance v0, Lcom/google/android/gms/internal/ads/zzbcd;
+
+    invoke-direct {v0, p0, p1}, Lcom/google/android/gms/internal/ads/zzbcd;-><init>(Lcom/google/android/gms/internal/ads/zzbci;Landroid/content/Context;)V
+
+    invoke-interface {v1, v0}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
+
+    return-void
+.end method
+
+.method public static bridge synthetic zza(Lcom/google/android/gms/internal/ads/zzbci;)Ljava/util/concurrent/ExecutorService;
+    .locals 0
+
+    iget-object p0, p0, Lcom/google/android/gms/internal/ads/zzbci;->zzc:Ljava/util/concurrent/ExecutorService;
+
+    return-object p0
+.end method

@@ -1,0 +1,21 @@
+.class public abstract Lcn/capcut/ad/model/StageResult;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcn/capcut/ad/model/StageResult$Failure;,
+        Lcn/capcut/ad/model/StageResult$Success;
+    }
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method

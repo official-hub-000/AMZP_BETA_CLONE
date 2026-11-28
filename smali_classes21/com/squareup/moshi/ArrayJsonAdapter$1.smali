@@ -1,0 +1,109 @@
+.class public Lcom/squareup/moshi/ArrayJsonAdapter$1;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/squareup/moshi/JsonAdapter$Factory;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/squareup/moshi/ArrayJsonAdapter;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Ljava/lang/reflect/Type;Ljava/util/Set;Lcom/squareup/moshi/Moshi;)Lcom/squareup/moshi/JsonAdapter;
+    .locals 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/reflect/Type;",
+            "Ljava/util/Set<",
+            "+",
+            "Ljava/lang/annotation/Annotation;",
+            ">;",
+            "Lcom/squareup/moshi/Moshi;",
+            ")",
+            "Lcom/squareup/moshi/JsonAdapter<",
+            "*>;"
+        }
+    .end annotation
+
+    instance-of v0, p1, Ljava/lang/reflect/GenericArrayType;
+
+    const/4 v3, 0x0
+
+    if-eqz v0, :cond_1
+
+    check-cast p1, Ljava/lang/reflect/GenericArrayType;
+
+    invoke-interface {p1}, Ljava/lang/reflect/GenericArrayType;->getGenericComponentType()Ljava/lang/reflect/Type;
+
+    move-result-object v1
+
+    :goto_0
+    if-nez v1, :cond_2
+
+    :cond_0
+    return-object v3
+
+    :cond_1
+    instance-of v0, p1, Ljava/lang/Class;
+
+    if-eqz v0, :cond_0
+
+    check-cast p1, Ljava/lang/Class;
+
+    invoke-virtual {p1}, Ljava/lang/Class;->getComponentType()Ljava/lang/Class;
+
+    move-result-object v1
+
+    goto :goto_0
+
+    :cond_2
+    invoke-interface {p2}, Ljava/util/Set;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_3
+
+    return-object v3
+
+    :cond_3
+    invoke-static {v1}, Lcom/squareup/moshi/Types;->c(Ljava/lang/reflect/Type;)Ljava/lang/Class;
+
+    move-result-object v2
+
+    invoke-virtual {p3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    sget-object v0, Lcom/squareup/moshi/internal/Util;->a:Ljava/util/Set;
+
+    invoke-virtual {p3, v1, v0, v3}, Lcom/squareup/moshi/Moshi;->a(Ljava/lang/reflect/Type;Ljava/util/Set;Ljava/lang/String;)Lcom/squareup/moshi/JsonAdapter;
+
+    move-result-object v0
+
+    new-instance v1, Lcom/squareup/moshi/ArrayJsonAdapter;
+
+    invoke-direct {v1, v2, v0}, Lcom/squareup/moshi/ArrayJsonAdapter;-><init>(Ljava/lang/Class;Lcom/squareup/moshi/JsonAdapter;)V
+
+    new-instance v0, Lcom/squareup/moshi/JsonAdapter$2;
+
+    invoke-direct {v0, v1}, Lcom/squareup/moshi/JsonAdapter$2;-><init>(Lcom/squareup/moshi/JsonAdapter;)V
+
+    return-object v0
+.end method

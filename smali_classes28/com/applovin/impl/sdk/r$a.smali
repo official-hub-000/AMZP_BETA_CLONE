@@ -1,0 +1,110 @@
+.class public Lcom/applovin/impl/sdk/r$a;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Landroid/os/OutcomeReceiver;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/applovin/impl/sdk/r;->b(Ljava/util/List;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic a:Lcom/applovin/impl/sdk/r;
+
+
+# direct methods
+.method public constructor <init>(Lcom/applovin/impl/sdk/r;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/r$a;->a:Lcom/applovin/impl/sdk/r;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public a(Ljava/lang/Exception;)V
+    .locals 3
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/r$a;->a:Lcom/applovin/impl/sdk/r;
+
+    iget-object v0, v0, Lcom/applovin/impl/sdk/r;->a:Lcom/applovin/impl/sdk/k;
+
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/k;->O()Lcom/applovin/impl/sdk/o;
+
+    invoke-static {}, Lcom/applovin/impl/sdk/o;->a()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/r$a;->a:Lcom/applovin/impl/sdk/r;
+
+    iget-object v0, v0, Lcom/applovin/impl/sdk/r;->a:Lcom/applovin/impl/sdk/k;
+
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/k;->O()Lcom/applovin/impl/sdk/o;
+
+    move-result-object v2
+
+    const-string v1, "PrivacySandboxService"
+
+    const-string v0, "Failed to register impression"
+
+    invoke-virtual {v2, v1, v0, p1}, Lcom/applovin/impl/sdk/o;->a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public bridge synthetic onError(Ljava/lang/Throwable;)V
+    .locals 0
+
+    check-cast p1, Ljava/lang/Exception;
+
+    invoke-virtual {p0, p1}, Lcom/applovin/impl/sdk/r$a;->a(Ljava/lang/Exception;)V
+
+    return-void
+.end method
+
+.method public onResult(Ljava/lang/Object;)V
+    .locals 3
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/r$a;->a:Lcom/applovin/impl/sdk/r;
+
+    iget-object v0, v0, Lcom/applovin/impl/sdk/r;->a:Lcom/applovin/impl/sdk/k;
+
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/k;->O()Lcom/applovin/impl/sdk/o;
+
+    invoke-static {}, Lcom/applovin/impl/sdk/o;->a()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/r$a;->a:Lcom/applovin/impl/sdk/r;
+
+    iget-object v0, v0, Lcom/applovin/impl/sdk/r;->a:Lcom/applovin/impl/sdk/k;
+
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/k;->O()Lcom/applovin/impl/sdk/o;
+
+    move-result-object v2
+
+    const-string v1, "PrivacySandboxService"
+
+    const-string v0, "Successfully registered impression"
+
+    invoke-virtual {v2, v1, v0}, Lcom/applovin/impl/sdk/o;->a(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_0
+    return-void
+.end method

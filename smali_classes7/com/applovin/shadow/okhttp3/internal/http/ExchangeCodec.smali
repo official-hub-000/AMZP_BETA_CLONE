@@ -1,0 +1,58 @@
+.class public interface abstract Lcom/applovin/shadow/okhttp3/internal/http/ExchangeCodec;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/applovin/shadow/okhttp3/internal/http/ExchangeCodec$Companion;
+    }
+.end annotation
+
+
+# static fields
+.field public static final Companion:Lcom/applovin/shadow/okhttp3/internal/http/ExchangeCodec$Companion;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 1
+
+    sget-object v0, Lcom/applovin/shadow/okhttp3/internal/http/ExchangeCodec$Companion;->$$INSTANCE:Lcom/applovin/shadow/okhttp3/internal/http/ExchangeCodec$Companion;
+
+    sput-object v0, Lcom/applovin/shadow/okhttp3/internal/http/ExchangeCodec;->Companion:Lcom/applovin/shadow/okhttp3/internal/http/ExchangeCodec$Companion;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public abstract cancel()V
+.end method
+
+.method public abstract createRequestBody(Lcom/applovin/shadow/okhttp3/Request;J)Lcom/applovin/shadow/okio/Sink;
+.end method
+
+.method public abstract finishRequest()V
+.end method
+
+.method public abstract flushRequest()V
+.end method
+
+.method public abstract getConnection()Lcom/applovin/shadow/okhttp3/internal/connection/RealConnection;
+.end method
+
+.method public abstract openResponseBodySource(Lcom/applovin/shadow/okhttp3/Response;)Lcom/applovin/shadow/okio/Source;
+.end method
+
+.method public abstract readResponseHeaders(Z)Lcom/applovin/shadow/okhttp3/Response$Builder;
+.end method
+
+.method public abstract reportedContentLength(Lcom/applovin/shadow/okhttp3/Response;)J
+.end method
+
+.method public abstract trailers()Lcom/applovin/shadow/okhttp3/Headers;
+.end method
+
+.method public abstract writeRequestHeaders(Lcom/applovin/shadow/okhttp3/Request;)V
+.end method

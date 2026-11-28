@@ -1,0 +1,68 @@
+.class public final Lcom/google/common/io/Closer$SuppressingSuppressor;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/google/common/io/Closer$Suppressor;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/google/common/io/Closer;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "SuppressingSuppressor"
+.end annotation
+
+
+# instance fields
+.field public final a:Ljava/lang/reflect/Method;
+
+
+# direct methods
+.method public constructor <init>(Ljava/lang/reflect/Method;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/google/common/io/Closer$SuppressingSuppressor;->a:Ljava/lang/reflect/Method;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Ljava/io/Closeable;Ljava/lang/Throwable;Ljava/lang/Throwable;)V
+    .locals 3
+
+    if-ne p2, p3, :cond_0
+
+    return-void
+
+    :cond_0
+    :try_start_0
+    iget-object v2, p0, Lcom/google/common/io/Closer$SuppressingSuppressor;->a:Ljava/lang/reflect/Method;
+
+    const/4 v0, 0x1
+
+    new-array v1, v0, [Ljava/lang/Object;
+
+    const/4 v0, 0x0
+
+    aput-object p3, v1, v0
+
+    invoke-virtual {v2, p2, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    goto :goto_0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :catchall_0
+    sget-object v0, Lcom/google/common/io/Closer$LoggingSuppressor;->a:Lcom/google/common/io/Closer$LoggingSuppressor;
+
+    invoke-virtual {v0, p1, p2, p3}, Lcom/google/common/io/Closer$LoggingSuppressor;->a(Ljava/io/Closeable;Ljava/lang/Throwable;Ljava/lang/Throwable;)V
+
+    :goto_0
+    return-void
+.end method

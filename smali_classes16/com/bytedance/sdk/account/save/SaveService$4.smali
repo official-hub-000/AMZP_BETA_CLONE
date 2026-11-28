@@ -1,0 +1,134 @@
+.class public final Lcom/bytedance/sdk/account/save/SaveService$4;
+.super Lcom/bytedance/sdk/account/save/async/Command;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/bytedance/sdk/account/save/SaveService;->delete(ILjava/lang/Object;Lcom/bytedance/sdk/account/save/callback/DeleteCallback;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lcom/bytedance/sdk/account/save/async/Command<",
+        "Lcom/bytedance/sdk/account/save/SaveService$Result;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic val$callback:Lcom/bytedance/sdk/account/save/callback/DeleteCallback;
+
+.field public final synthetic val$data:Ljava/lang/Object;
+
+.field public final synthetic val$deleteType:I
+
+
+# direct methods
+.method public constructor <init>(ILjava/lang/Object;Lcom/bytedance/sdk/account/save/callback/DeleteCallback;)V
+    .locals 0
+
+    iput p1, p0, Lcom/bytedance/sdk/account/save/SaveService$4;->val$deleteType:I
+
+    iput-object p2, p0, Lcom/bytedance/sdk/account/save/SaveService$4;->val$data:Ljava/lang/Object;
+
+    iput-object p3, p0, Lcom/bytedance/sdk/account/save/SaveService$4;->val$callback:Lcom/bytedance/sdk/account/save/callback/DeleteCallback;
+
+    invoke-direct {p0}, Lcom/bytedance/sdk/account/save/async/Command;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public doInBackground()Lcom/bytedance/sdk/account/save/SaveService$Result;
+    .locals 3
+
+    invoke-static {}, Lcom/bytedance/sdk/account/save/database/DBService;->getInstance()Lcom/bytedance/sdk/account/save/database/DBService;
+
+    move-result-object v2
+
+    iget v1, p0, Lcom/bytedance/sdk/account/save/SaveService$4;->val$deleteType:I
+
+    iget-object v0, p0, Lcom/bytedance/sdk/account/save/SaveService$4;->val$data:Ljava/lang/Object;
+
+    invoke-virtual {v2, v1, v0}, Lcom/bytedance/sdk/account/save/database/DBService;->delete(ILjava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    new-instance v2, Lcom/bytedance/sdk/account/save/SaveService$Result;
+
+    const/4 v1, 0x0
+
+    const/4 v0, 0x0
+
+    invoke-direct {v2, v1, v0}, Lcom/bytedance/sdk/account/save/SaveService$Result;-><init>(ILjava/lang/String;)V
+
+    :goto_0
+    return-object v2
+
+    :cond_0
+    new-instance v2, Lcom/bytedance/sdk/account/save/SaveService$Result;
+
+    const/4 v1, -0x5
+
+    const-string v0, "Failed to delete data or there is no data"
+
+    invoke-direct {v2, v1, v0}, Lcom/bytedance/sdk/account/save/SaveService$Result;-><init>(ILjava/lang/String;)V
+
+    goto :goto_0
+.end method
+
+.method public bridge synthetic doInBackground()Ljava/lang/Object;
+    .locals 1
+
+    invoke-virtual {p0}, Lcom/bytedance/sdk/account/save/SaveService$4;->doInBackground()Lcom/bytedance/sdk/account/save/SaveService$Result;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public onPostExecute(Lcom/bytedance/sdk/account/save/SaveService$Result;)V
+    .locals 3
+
+    iget-object v2, p0, Lcom/bytedance/sdk/account/save/SaveService$4;->val$callback:Lcom/bytedance/sdk/account/save/callback/DeleteCallback;
+
+    if-nez v2, :cond_0
+
+    return-void
+
+    :cond_0
+    iget v1, p1, Lcom/bytedance/sdk/account/save/SaveService$Result;->code:I
+
+    if-nez v1, :cond_1
+
+    invoke-interface {v2}, Lcom/bytedance/sdk/account/save/callback/DeleteCallback;->onSuccess()V
+
+    :goto_0
+    return-void
+
+    :cond_1
+    iget-object v0, p1, Lcom/bytedance/sdk/account/save/SaveService$Result;->msg:Ljava/lang/String;
+
+    invoke-interface {v2, v1, v0}, Lcom/bytedance/sdk/account/save/callback/DeleteCallback;->onError(ILjava/lang/String;)V
+
+    goto :goto_0
+.end method
+
+.method public bridge synthetic onPostExecute(Ljava/lang/Object;)V
+    .locals 0
+
+    check-cast p1, Lcom/bytedance/sdk/account/save/SaveService$Result;
+
+    invoke-virtual {p0, p1}, Lcom/bytedance/sdk/account/save/SaveService$4;->onPostExecute(Lcom/bytedance/sdk/account/save/SaveService$Result;)V
+
+    return-void
+.end method

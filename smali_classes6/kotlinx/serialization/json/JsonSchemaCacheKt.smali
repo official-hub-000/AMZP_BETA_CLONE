@@ -1,0 +1,24 @@
+.class public final Lkotlinx/serialization/json/JsonSchemaCacheKt;
+.super Ljava/lang/Object;
+
+
+# direct methods
+.method public static final getSchemaCache(Lkotlinx/serialization/json/Json;)Lkotlinx/serialization/json/internal/DescriptorSchemaCache;
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {p0}, Lkotlinx/serialization/json/Json;->get_schemaCache$kotlinx_serialization_json()Lkotlinx/serialization/json/internal/DescriptorSchemaCache;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public static synthetic getSchemaCache$annotations(Lkotlinx/serialization/json/Json;)V
+    .locals 0
+
+    return-void
+.end method

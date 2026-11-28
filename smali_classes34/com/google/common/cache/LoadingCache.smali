@@ -1,0 +1,33 @@
+.class public interface abstract Lcom/google/common/cache/LoadingCache;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/google/common/cache/Cache;
+.implements Lcom/google/common/base/Function;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<K:",
+        "Ljava/lang/Object;",
+        "V:",
+        "Ljava/lang/Object;",
+        ">",
+        "Ljava/lang/Object;",
+        "Lcom/google/common/cache/Cache<",
+        "TK;TV;>;",
+        "Lcom/google/common/base/Function<",
+        "TK;TV;>;"
+    }
+.end annotation
+
+
+# virtual methods
+.method public abstract get(Ljava/lang/Object;)Ljava/lang/Object;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(TK;)TV;"
+        }
+    .end annotation
+.end method

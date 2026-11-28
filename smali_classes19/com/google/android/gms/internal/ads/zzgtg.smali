@@ -1,0 +1,2 @@
+.class public final synthetic Lcom/google/android/gms/internal/ads/zzgtg;
+.super Ljava/lang/Object;

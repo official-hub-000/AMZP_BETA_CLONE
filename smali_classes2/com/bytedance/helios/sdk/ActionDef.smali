@@ -1,0 +1,13 @@
+.class public interface abstract Lcom/bytedance/helios/sdk/ActionDef;
+.super Ljava/lang/Object;
+
+
+# virtual methods
+.method public abstract a()Ljava/lang/String;
+.end method
+
+.method public abstract b()Ljava/lang/String;
+.end method
+
+.method public abstract c()[I
+.end method

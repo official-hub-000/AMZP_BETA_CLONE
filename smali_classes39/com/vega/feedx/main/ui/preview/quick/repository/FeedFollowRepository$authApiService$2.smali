@@ -1,0 +1,102 @@
+.class public final Lcom/vega/feedx/main/ui/preview/quick/repository/FeedFollowRepository$authApiService$2;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function0;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/vega/feedx/main/ui/preview/quick/repository/FeedFollowRepository;-><init>()V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lkotlin/jvm/functions/Function0<",
+        "Lcom/vega/feedx/api/AuthorApiService;",
+        ">;"
+    }
+.end annotation
+
+
+# static fields
+.field public static final e:Lcom/vega/feedx/main/ui/preview/quick/repository/FeedFollowRepository$authApiService$2;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Lcom/vega/feedx/main/ui/preview/quick/repository/FeedFollowRepository$authApiService$2;
+
+    invoke-direct {v0}, Lcom/vega/feedx/main/ui/preview/quick/repository/FeedFollowRepository$authApiService$2;-><init>()V
+
+    sput-object v0, Lcom/vega/feedx/main/ui/preview/quick/repository/FeedFollowRepository$authApiService$2;->e:Lcom/vega/feedx/main/ui/preview/quick/repository/FeedFollowRepository$authApiService$2;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke()Ljava/lang/Object;
+    .locals 2
+
+    sget-object v1, Lcom/vega/feedx/main/ui/preview/quick/AuthorApiHolder;->a:Lcom/vega/feedx/main/ui/preview/quick/AuthorApiHolder;
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    sget-object v0, Lcom/vega/feedx/main/ui/preview/quick/AuthorApiHolder;->b:Lcom/vega/feedx/api/AuthorApiService;
+
+    if-nez v0, :cond_1
+
+    monitor-enter v1
+
+    :try_start_0
+    sget-object v0, Lcom/vega/feedx/main/ui/preview/quick/AuthorApiHolder;->b:Lcom/vega/feedx/api/AuthorApiService;
+
+    if-nez v0, :cond_0
+
+    new-instance v0, Lcom/vega/feedx/api/FeedApiServiceFactory;
+
+    invoke-direct {v0}, Lcom/vega/feedx/api/FeedApiServiceFactory;-><init>()V
+
+    invoke-virtual {v0}, Lcom/vega/feedx/api/FeedApiServiceFactory;->d()Lcom/vega/feedx/api/AuthorApiService;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/vega/feedx/main/ui/preview/quick/AuthorApiHolder;->b:Lcom/vega/feedx/api/AuthorApiService;
+
+    goto :goto_0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :catchall_0
+    move-exception v0
+
+    monitor-exit v1
+
+    throw v0
+
+    :cond_0
+    :goto_0
+    monitor-exit v1
+
+    :cond_1
+    return-object v0
+.end method

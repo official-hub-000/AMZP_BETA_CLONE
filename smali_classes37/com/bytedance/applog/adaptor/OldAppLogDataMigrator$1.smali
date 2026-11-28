@@ -1,0 +1,504 @@
+.class public final Lcom/bytedance/applog/adaptor/OldAppLogDataMigrator$1;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/bytedance/applog/adaptor/OldAppLogDataMigrator;->migrateStayDuration(Lcom/bytedance/applog/AppLogInstance;Lcom/bytedance/applog/store/DbStore;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = null
+.end annotation
+
+
+# static fields
+.field private static final short:[S
+
+
+# instance fields
+.field public final synthetic val$dbStore:Lcom/bytedance/applog/store/DbStore;
+
+.field public final synthetic val$instance:Lcom/bytedance/applog/AppLogInstance;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 52
+
+    const/16 v0, 0xec
+
+    invoke-static {v0}, LJNI/MillenniumMods;->classes3Init0(I)V
+
+    const v0, 0x1ac
+
+    new-array v0, v0, [S
+
+    fill-array-data v0, :array_0
+
+    sput-object v0, Lcom/bytedance/applog/adaptor/OldAppLogDataMigrator$1;->short:[S
+
+    return-void
+
+    :array_0
+    .array-data 2
+        0x8e7s
+        0x8e5s
+        0x8f2s
+        0x8efs
+        0x8f0s
+        0x8efs
+        0x8f2s
+        0x8e3s
+        0x8f5s
+        0x5c1s
+        0x5d0s
+        0x5d7s
+        0x5c4s
+        0x5d1s
+        0x5ccs
+        0x5cas
+        0x5cbs
+        0x441s
+        0x466s
+        0x473s
+        0x460s
+        0x466s
+        0x432s
+        0x466s
+        0x47ds
+        0x432s
+        0x476s
+        0x47ds
+        0x432s
+        0x47fs
+        0x47bs
+        0x475s
+        0x460s
+        0x473s
+        0x466s
+        0x477s
+        0x432s
+        0x461s
+        0x466s
+        0x473s
+        0x46bs
+        0x432s
+        0x476s
+        0x467s
+        0x460s
+        0x473s
+        0x466s
+        0x47bs
+        0x47ds
+        0x47cs
+        0x432s
+        0x476s
+        0x473s
+        0x466s
+        0x473s
+        0x432s
+        0x466s
+        0x473s
+        0x461s
+        0x479s
+        0x43cs
+        0x43cs
+        0x43cs
+        0x1fas
+        0x1fas
+        0x1d6s
+        0x1e8s
+        0x1f9s
+        0x1f9s
+        0x1d6s
+        0x1e5s
+        0x1e6s
+        0x1ees
+        0x1a7s
+        0x1eds
+        0x1ebs
+        0x9acs
+        0x9bas
+        0x9b3s
+        0x9bas
+        0x9bcs
+        0x9abs
+        0x9ffs
+        0x9afs
+        0x9f1s
+        0x9b1s
+        0x9bes
+        0x9b2s
+        0x9bas
+        0x9f3s
+        0x9ffs
+        0x9afs
+        0x9f1s
+        0x9bbs
+        0x9aas
+        0x9ads
+        0x9bes
+        0x9abs
+        0x9b6s
+        0x9b0s
+        0x9b1s
+        0x9f3s
+        0x9ffs
+        0x9acs
+        0x9f1s
+        0x9a9s
+        0x9bes
+        0x9b3s
+        0x9aas
+        0x9bas
+        0x9f3s
+        0x9ffs
+        0x9acs
+        0x9f1s
+        0x9abs
+        0x9b6s
+        0x9b2s
+        0x9bas
+        0x9acs
+        0x9abs
+        0x9bes
+        0x9b2s
+        0x9afs
+        0x9ffs
+        0x9b9s
+        0x9ads
+        0x9b0s
+        0x9b2s
+        0x9ffs
+        0x9afs
+        0x9bes
+        0x9b8s
+        0x9bas
+        0x9ffs
+        0x9afs
+        0x9ffs
+        0x9b3s
+        0x9bas
+        0x9b9s
+        0x9abs
+        0x9ffs
+        0x9b5s
+        0x9b0s
+        0x9b6s
+        0x9b1s
+        0x9ffs
+        0x9acs
+        0x9bas
+        0x9acs
+        0x9acs
+        0x9b6s
+        0x9b0s
+        0x9b1s
+        0x9ffs
+        0x9bes
+        0x9acs
+        0x9ffs
+        0x9acs
+        0x9ffs
+        0x9b0s
+        0x9b1s
+        0x9ffs
+        0x9afs
+        0x9f1s
+        0x9acs
+        0x9bas
+        0x9acs
+        0x9acs
+        0x9b6s
+        0x9b0s
+        0x9b1s
+        0x980s
+        0x9b6s
+        0x9bbs
+        0x9ffs
+        0x9ffs
+        0x9e2s
+        0x9ffs
+        0x9acs
+        0x9f1s
+        0x980s
+        0x9b6s
+        0x9bbs
+        0x9ffs
+        0x9a8s
+        0x9b7s
+        0x9bas
+        0x9ads
+        0x9bas
+        0x9ffs
+        0x9acs
+        0x9f1s
+        0x9a9s
+        0x9bes
+        0x9b3s
+        0x9aas
+        0x9bas
+        0x9ffs
+        0x9b6s
+        0x9acs
+        0x9ffs
+        0x9b1s
+        0x9b0s
+        0x9abs
+        0x9ffs
+        0x9b1s
+        0x9aas
+        0x9b3s
+        0x9b3s
+        0x9ffs
+        0x9bes
+        0x9b1s
+        0x9bbs
+        0x9ffs
+        0x9acs
+        0x9f1s
+        0x9abs
+        0x9b6s
+        0x9b2s
+        0x9bas
+        0x9acs
+        0x9abs
+        0x9bes
+        0x9b2s
+        0x9afs
+        0x9ffs
+        0x9b6s
+        0x9acs
+        0x9ffs
+        0x9b1s
+        0x9b0s
+        0x9abs
+        0x9ffs
+        0x9b1s
+        0x9aas
+        0x9b3s
+        0x9b3s
+        0x34as
+        0x34fs
+        0x35as
+        0x34bs
+        0x35as
+        0x347s
+        0x343s
+        0x34bs
+        0x32fs
+        0x339s
+        0x32fs
+        0x32fs
+        0x335s
+        0x333s
+        0x332s
+        0x303s
+        0x335s
+        0x338s
+        0xaa5s
+        0xaa6s
+        0xaaas
+        0xaa8s
+        0xaa5s
+        0xa96s
+        0xabds
+        0xaa0s
+        0xaa4s
+        0xaacs
+        0xa96s
+        0xaa4s
+        0xabas
+        0x4a7s
+        0x4a4s
+        0x499s
+        0x4b5s
+        0x4a2s
+        0x4ads
+        0x499s
+        0x4b0s
+        0x4a3s
+        0x4b4s
+        0x4b5s
+        0x4afs
+        0x4a9s
+        0x4a8s
+        0x184s
+        0x182s
+        0x194s
+        0x183s
+        0x1aes
+        0x184s
+        0x19fs
+        0x198s
+        0x180s
+        0x184s
+        0x194s
+        0x1aes
+        0x198s
+        0x195s
+        0x79cs
+        0x78ds
+        0x789s
+        0x7b7s
+        0x78ds
+        0x79es
+        0x78ds
+        0x786s
+        0x79cs
+        0x7b7s
+        0x781s
+        0x786s
+        0x78cs
+        0x78ds
+        0x790s
+        0x46as
+        0x451s
+        0x44as
+        0x45fs
+        0x452s
+        0x41es
+        0x445s
+        0x443s
+        0x41es
+        0x44as
+        0x45bs
+        0x44cs
+        0x453s
+        0x457s
+        0x450s
+        0x45fs
+        0x44as
+        0x45bs
+        0x41es
+        0x458s
+        0x451s
+        0x44bs
+        0x450s
+        0x45as
+        0x410s
+        0x216s
+        0x237s
+        0x278s
+        0x22cs
+        0x23ds
+        0x22as
+        0x235s
+        0x231s
+        0x236s
+        0x239s
+        0x22cs
+        0x23ds
+        0x278s
+        0x23es
+        0x237s
+        0x22ds
+        0x236s
+        0x23cs
+        0x276s
+        0x974s
+        0x945s
+        0x947s
+        0x94fs
+        0x904s
+        0x957s
+        0x945s
+        0x952s
+        0x941s
+        0x940s
+        0x91es
+        0x904s
+        0x95fs
+        0x959s
+        0x90as
+        0x747s
+        0x756s
+        0x750s
+        0x752s
+        0x8dbs
+        0x8f8s
+        0x8f0s
+        0x8b4s
+        0x8efs
+        0x8e9s
+        0x8b4s
+        0x8e4s
+        0x8f5s
+        0x8f3s
+        0x8f1s
+        0x8e7s
+        0x8b4s
+        0x8f0s
+        0x8f1s
+        0x8f8s
+        0x8f1s
+        0x8e0s
+        0x8f1s
+        0x8f0s
+        0x8bas
+        0x2d2s
+        0x2f0s
+        0x2ffs
+        0x2ffs
+        0x2fes
+        0x2e5s
+        0x2b1s
+        0x2fcs
+        0x2f8s
+        0x2f6s
+        0x2e3s
+        0x2f0s
+        0x2e5s
+        0x2f4s
+        0x2b1s
+        0x2fes
+        0x2fds
+        0x2f5s
+        0x2b1s
+        0x2f0s
+        0x2e1s
+        0x2e1s
+        0x2fds
+        0x2fes
+        0x2f6s
+        0x2b1s
+        0x2e2s
+        0x2f5s
+        0x2b1s
+        0x2f5s
+        0x2f0s
+        0x2e5s
+        0x2f0s
+    .end array-data
+.end method
+
+.method public constructor <init>(Lcom/bytedance/applog/AppLogInstance;Lcom/bytedance/applog/store/DbStore;)V
+    .locals 51
+
+    move-object/from16 v2, p2
+
+    move-object/from16 v1, p1
+
+    move-object/from16 v0, p0
+
+    iput-object v1, v0, Lcom/bytedance/applog/adaptor/OldAppLogDataMigrator$1;->val$instance:Lcom/bytedance/applog/AppLogInstance;
+
+    iput-object v2, v0, Lcom/bytedance/applog/adaptor/OldAppLogDataMigrator$1;->val$dbStore:Lcom/bytedance/applog/store/DbStore;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public static native ۣۢۡۢ()[S
+.end method
+
+
+# virtual methods
+.method public native run()V
+.end method

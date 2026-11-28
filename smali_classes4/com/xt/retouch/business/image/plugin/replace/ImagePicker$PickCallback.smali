@@ -1,0 +1,27 @@
+.class public interface abstract Lcom/xt/retouch/business/image/plugin/replace/ImagePicker$PickCallback;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/xt/retouch/business/image/plugin/replace/ImagePicker;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "PickCallback"
+.end annotation
+
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/xt/retouch/business/image/plugin/replace/ImagePicker$PickCallback$DefaultImpls;
+    }
+.end annotation
+
+
+# virtual methods
+.method public abstract a(Ljava/lang/String;)V
+.end method
+
+.method public abstract onCanceled()V
+.end method

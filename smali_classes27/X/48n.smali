@@ -1,0 +1,71 @@
+.class public final synthetic LX/48n;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function2;
+
+
+# instance fields
+.field public final synthetic a:Ljava/util/List;
+
+.field public final synthetic b:Lkotlin/jvm/functions/Function1;
+
+.field public final synthetic c:I
+
+.field public final synthetic d:I
+
+
+# direct methods
+.method public synthetic constructor <init>(Ljava/util/List;IILkotlin/jvm/functions/Function1;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, LX/48n;->a:Ljava/util/List;
+
+    iput-object p4, p0, LX/48n;->b:Lkotlin/jvm/functions/Function1;
+
+    iput p2, p0, LX/48n;->c:I
+
+    iput p3, p0, LX/48n;->d:I
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 5
+
+    iget-object v4, p0, LX/48n;->a:Ljava/util/List;
+
+    iget-object v3, p0, LX/48n;->b:Lkotlin/jvm/functions/Function1;
+
+    iget v2, p0, LX/48n;->c:I
+
+    iget v1, p0, LX/48n;->d:I
+
+    check-cast p1, Landroidx/compose/runtime/Composer;
+
+    check-cast p2, Ljava/lang/Integer;
+
+    invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
+
+    nop
+
+    const-string v0, ""
+
+    invoke-static {v4, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    or-int/lit8 v0, v2, 0x1
+
+    invoke-static {v0}, Landroidx/compose/runtime/RecomposeScopeImplKt;->a(I)I
+
+    move-result v0
+
+    invoke-static {v0, v1, p1, v4, v3}, Lcom/lemon/clipmonetize/biz/commerce_page/lv_oversea/ui/sub_page/subscribe_manage/detain/DetainFirstModalKt;->d(IILandroidx/compose/runtime/Composer;Ljava/util/List;Lkotlin/jvm/functions/Function1;)V
+
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+.end method

@@ -1,0 +1,360 @@
+.class public Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "Builder"
+.end annotation
+
+
+# instance fields
+.field public final adObject:Lorg/json/JSONObject;
+
+.field public advertiser:Ljava/lang/String;
+
+.field public body:Ljava/lang/String;
+
+.field public callToAction:Ljava/lang/String;
+
+.field public clickDestinationBackupUri:Landroid/net/Uri;
+
+.field public clickDestinationUri:Landroid/net/Uri;
+
+.field public clickTrackingRequests:Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Lcom/applovin/impl/sdk/network/e;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field public clickTrackingUrls:Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field public final fullResponse:Lorg/json/JSONObject;
+
+.field public iconUri:Landroid/net/Uri;
+
+.field public impressionRequests:Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Lcom/applovin/impl/sdk/network/e;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field public jsTrackers:Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field public mainImageAspectRatio:F
+
+.field public mainImageUri:Landroid/net/Uri;
+
+.field public privacyDestinationUri:Landroid/net/Uri;
+
+.field public privacyIconUri:Landroid/net/Uri;
+
+.field public final sdk:Lcom/applovin/impl/sdk/k;
+
+.field public starRating:Ljava/lang/Double;
+
+.field public title:Ljava/lang/String;
+
+.field public vastAd:Lcom/applovin/impl/l7;
+
+.field public viewableMRC100Requests:Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Lcom/applovin/impl/sdk/network/e;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field public viewableMRC50Requests:Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Lcom/applovin/impl/sdk/network/e;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field public viewableVideo50Requests:Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Lcom/applovin/impl/sdk/network/e;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(Lorg/json/JSONObject;Lorg/json/JSONObject;Lcom/applovin/impl/sdk/k;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->adObject:Lorg/json/JSONObject;
+
+    iput-object p2, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->fullResponse:Lorg/json/JSONObject;
+
+    iput-object p3, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->sdk:Lcom/applovin/impl/sdk/k;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public build()Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
+    .locals 1
+
+    new-instance v0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
+
+    invoke-direct {v0, p0}, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;-><init>(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)V
+
+    return-object v0
+.end method
+
+.method public setAdvertiser(Ljava/lang/String;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
+    .locals 0
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->advertiser:Ljava/lang/String;
+
+    return-object p0
+.end method
+
+.method public setBody(Ljava/lang/String;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
+    .locals 0
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->body:Ljava/lang/String;
+
+    return-object p0
+.end method
+
+.method public setCallToAction(Ljava/lang/String;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
+    .locals 0
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->callToAction:Ljava/lang/String;
+
+    return-object p0
+.end method
+
+.method public setClickDestinationBackupUri(Landroid/net/Uri;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
+    .locals 0
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->clickDestinationBackupUri:Landroid/net/Uri;
+
+    return-object p0
+.end method
+
+.method public setClickDestinationUri(Landroid/net/Uri;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
+    .locals 0
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->clickDestinationUri:Landroid/net/Uri;
+
+    return-object p0
+.end method
+
+.method public setClickTrackingRequests(Ljava/util/List;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Lcom/applovin/impl/sdk/network/e;",
+            ">;)",
+            "Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;"
+        }
+    .end annotation
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->clickTrackingRequests:Ljava/util/List;
+
+    return-object p0
+.end method
+
+.method public setClickTrackingUrls(Ljava/util/List;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;)",
+            "Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;"
+        }
+    .end annotation
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->clickTrackingUrls:Ljava/util/List;
+
+    return-object p0
+.end method
+
+.method public setIconUri(Landroid/net/Uri;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
+    .locals 0
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->iconUri:Landroid/net/Uri;
+
+    return-object p0
+.end method
+
+.method public setImpressionRequests(Ljava/util/List;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Lcom/applovin/impl/sdk/network/e;",
+            ">;)",
+            "Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;"
+        }
+    .end annotation
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->impressionRequests:Ljava/util/List;
+
+    return-object p0
+.end method
+
+.method public setJsTrackers(Ljava/util/List;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;)",
+            "Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;"
+        }
+    .end annotation
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->jsTrackers:Ljava/util/List;
+
+    return-object p0
+.end method
+
+.method public setMainImageUri(Landroid/net/Uri;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
+    .locals 0
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->mainImageUri:Landroid/net/Uri;
+
+    return-object p0
+.end method
+
+.method public setPrivacyDestinationUri(Landroid/net/Uri;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
+    .locals 0
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->privacyDestinationUri:Landroid/net/Uri;
+
+    return-object p0
+.end method
+
+.method public setPrivacyIconUri(Landroid/net/Uri;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
+    .locals 0
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->privacyIconUri:Landroid/net/Uri;
+
+    return-object p0
+.end method
+
+.method public setStarRating(Ljava/lang/Double;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
+    .locals 0
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->starRating:Ljava/lang/Double;
+
+    return-object p0
+.end method
+
+.method public setTitle(Ljava/lang/String;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
+    .locals 0
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->title:Ljava/lang/String;
+
+    return-object p0
+.end method
+
+.method public setVastAd(Lcom/applovin/impl/l7;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
+    .locals 0
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->vastAd:Lcom/applovin/impl/l7;
+
+    return-object p0
+.end method
+
+.method public setViewableMRC100Requests(Ljava/util/List;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Lcom/applovin/impl/sdk/network/e;",
+            ">;)",
+            "Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;"
+        }
+    .end annotation
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->viewableMRC100Requests:Ljava/util/List;
+
+    return-object p0
+.end method
+
+.method public setViewableMRC50Requests(Ljava/util/List;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Lcom/applovin/impl/sdk/network/e;",
+            ">;)",
+            "Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;"
+        }
+    .end annotation
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->viewableMRC50Requests:Ljava/util/List;
+
+    return-object p0
+.end method
+
+.method public setViewableVideo50Requests(Ljava/util/List;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Lcom/applovin/impl/sdk/network/e;",
+            ">;)",
+            "Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;"
+        }
+    .end annotation
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->viewableVideo50Requests:Ljava/util/List;
+
+    return-object p0
+.end method

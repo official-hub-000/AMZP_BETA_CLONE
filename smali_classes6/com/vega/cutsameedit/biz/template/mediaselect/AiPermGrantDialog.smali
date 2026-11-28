@@ -1,0 +1,40 @@
+.class public final Lcom/vega/cutsameedit/biz/template/mediaselect/AiPermGrantDialog;
+.super Ljava/lang/Object;
+
+
+# static fields
+.field public static final a:Lcom/vega/cutsameedit/biz/template/mediaselect/AiPermGrantDialog;
+
+.field public static final b:Ljava/lang/String;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Lcom/vega/cutsameedit/biz/template/mediaselect/AiPermGrantDialog;
+
+    invoke-direct {v0}, Lcom/vega/cutsameedit/biz/template/mediaselect/AiPermGrantDialog;-><init>()V
+
+    sput-object v0, Lcom/vega/cutsameedit/biz/template/mediaselect/AiPermGrantDialog;->a:Lcom/vega/cutsameedit/biz/template/mediaselect/AiPermGrantDialog;
+
+    sget-object v0, Lcom/vega/core/setting/SettingUrlConfig;->a:Lcom/vega/core/setting/SettingUrlConfig;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {}, Lcom/vega/core/setting/SettingUrlConfig;->b()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/vega/cutsameedit/biz/template/mediaselect/AiPermGrantDialog;->b:Ljava/lang/String;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method

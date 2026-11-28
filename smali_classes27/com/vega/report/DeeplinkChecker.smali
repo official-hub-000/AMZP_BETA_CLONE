@@ -1,0 +1,23 @@
+.class public final Lcom/vega/report/DeeplinkChecker;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/vega/tracing/DeeplinkParseTracing$IDeeplinkTraceChecker;
+
+
+# instance fields
+.field public final a:Ljava/lang/String;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    const-string v0, "capcut://template/detail"
+
+    iput-object v0, p0, Lcom/vega/report/DeeplinkChecker;->a:Ljava/lang/String;
+
+    return-void
+.end method

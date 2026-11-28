@@ -1,0 +1,80 @@
+.class public final Lcom/vege/genai/preview/BasePreviewActivity$initView$3$1;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function1;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/vege/genai/preview/BasePreviewActivity;->p1(Landroid/view/ViewGroup;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lkotlin/jvm/functions/Function1<",
+        "Landroid/view/ViewGroup;",
+        "Lkotlin/Unit;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic e:Lcom/vege/genai/preview/BasePreviewActivity;
+
+
+# direct methods
+.method public constructor <init>(Lcom/vege/genai/preview/BasePreviewActivity;)V
+    .locals 1
+
+    iput-object p1, p0, Lcom/vege/genai/preview/BasePreviewActivity$initView$3$1;->e:Lcom/vege/genai/preview/BasePreviewActivity;
+
+    const/4 v0, 0x1
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 6
+
+    iget-object v0, p0, Lcom/vege/genai/preview/BasePreviewActivity$initView$3$1;->e:Lcom/vege/genai/preview/BasePreviewActivity;
+
+    iget-object v0, v0, Lcom/vege/genai/preview/BasePreviewActivity;->U:Lcom/vege/genai/preview/view/MusicView;
+
+    if-nez v0, :cond_0
+
+    const v0, 0x7f12346a
+
+    const/4 v1, 0x0
+
+    const/16 v5, 0xfe
+
+    move v2, v1
+
+    move v3, v1
+
+    move v4, v1
+
+    invoke-static/range {v0 .. v5}, Lcom/vega/util/ToastUtilKt;->d(IIIIII)V
+
+    :goto_0
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+
+    :cond_0
+    invoke-virtual {v0}, Lcom/vege/genai/preview/view/MusicView;->b()V
+
+    goto :goto_0
+.end method

@@ -1,0 +1,40 @@
+.class public final Lcom/google/android/gms/internal/ads/zzhc;
+.super Lcom/google/android/gms/internal/ads/zzha;
+
+
+# instance fields
+.field public final zzc:I
+
+
+# direct methods
+.method public constructor <init>(ILjava/lang/String;Ljava/io/IOException;Ljava/util/Map;Lcom/google/android/gms/internal/ads/zzgo;[B)V
+    .locals 6
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v0, "Response code: "
+
+    invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const/16 v4, 0x7d4
+
+    const/4 v5, 0x1
+
+    move-object v0, p0
+
+    move-object v2, p3
+
+    move-object v3, p5
+
+    invoke-direct/range {v0 .. v5}, Lcom/google/android/gms/internal/ads/zzha;-><init>(Ljava/lang/String;Ljava/io/IOException;Lcom/google/android/gms/internal/ads/zzgo;II)V
+
+    iput p1, v0, Lcom/google/android/gms/internal/ads/zzhc;->zzc:I
+
+    return-void
+.end method

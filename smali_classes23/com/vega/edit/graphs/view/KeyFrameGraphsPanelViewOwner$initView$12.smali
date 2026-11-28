@@ -1,0 +1,91 @@
+.class public final Lcom/vega/edit/graphs/view/KeyFrameGraphsPanelViewOwner$initView$12;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function1;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/vega/edit/graphs/view/KeyFrameGraphsPanelViewOwner;->U()Landroid/view/View;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lkotlin/jvm/functions/Function1<",
+        "Ljava/lang/Integer;",
+        "Lkotlin/Unit;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic e:Lcom/vega/edit/graphs/view/KeyFrameGraphsPanelViewOwner;
+
+
+# direct methods
+.method public constructor <init>(Lcom/vega/edit/graphs/view/KeyFrameGraphsPanelViewOwner;)V
+    .locals 1
+
+    iput-object p1, p0, Lcom/vega/edit/graphs/view/KeyFrameGraphsPanelViewOwner$initView$12;->e:Lcom/vega/edit/graphs/view/KeyFrameGraphsPanelViewOwner;
+
+    const/4 v0, 0x1
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 4
+
+    check-cast p1, Ljava/lang/Integer;
+
+    iget-object v3, p0, Lcom/vega/edit/graphs/view/KeyFrameGraphsPanelViewOwner$initView$12;->e:Lcom/vega/edit/graphs/view/KeyFrameGraphsPanelViewOwner;
+
+    invoke-static {p1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+
+    move-result v2
+
+    iget-object v0, p0, Lcom/vega/edit/graphs/view/KeyFrameGraphsPanelViewOwner$initView$12;->e:Lcom/vega/edit/graphs/view/KeyFrameGraphsPanelViewOwner;
+
+    iget-object v0, v0, Lcom/vega/edit/graphs/view/KeyFrameGraphsPanelViewOwner;->q:Lcom/vega/infrastructure/vm/ViewModelActivity;
+
+    invoke-static {v0}, Lcom/vega/ui/activity/ActivitySystemBarExtensionsKt;->c(Landroid/app/Activity;)I
+
+    move-result v1
+
+    iget-object v0, v3, Lcom/vega/edit/graphs/view/KeyFrameGraphsPanelViewOwner;->I:Landroid/view/View;
+
+    if-nez v0, :cond_0
+
+    const-string v0, "groupPointEdit"
+
+    invoke-static {v0}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+
+    const/4 v0, 0x0
+
+    :cond_0
+    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v0
+
+    sub-int/2addr v2, v1
+
+    iput v2, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+.end method

@@ -1,0 +1,26 @@
+.class public interface abstract Lcom/google/android/gms/auth/api/signin/GoogleSignInOptionsExtension;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation runtime Ljava/lang/Deprecated;
+.end annotation
+
+
+# virtual methods
+.method public abstract getExtensionType()I
+.end method
+
+.method public abstract getImpliedScopes()Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/List<",
+            "Lcom/google/android/gms/common/api/Scope;",
+            ">;"
+        }
+    .end annotation
+.end method
+
+.method public abstract toBundle()Landroid/os/Bundle;
+.end method

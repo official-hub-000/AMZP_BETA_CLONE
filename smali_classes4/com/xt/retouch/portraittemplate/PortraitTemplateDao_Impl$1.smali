@@ -1,0 +1,132 @@
+.class public Lcom/xt/retouch/portraittemplate/PortraitTemplateDao_Impl$1;
+.super Landroidx/room/EntityInsertionAdapter;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Landroidx/room/EntityInsertionAdapter<",
+        "Lcom/xt/retouch/effect/data/PortraitTemplateEntity;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic b:Lcom/xt/retouch/portraittemplate/PortraitTemplateDao_Impl;
+
+
+# direct methods
+.method public constructor <init>(Lcom/xt/retouch/portraittemplate/PortraitTemplateDao_Impl;Lcom/xt/retouch/effect/data/EffectDataBase;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/xt/retouch/portraittemplate/PortraitTemplateDao_Impl$1;->b:Lcom/xt/retouch/portraittemplate/PortraitTemplateDao_Impl;
+
+    invoke-direct {p0, p2}, Landroidx/room/EntityInsertionAdapter;-><init>(Landroidx/room/RoomDatabase;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final bind(Landroidx/sqlite/db/SupportSQLiteStatement;Ljava/lang/Object;)V
+    .locals 3
+
+    check-cast p2, Lcom/xt/retouch/effect/data/PortraitTemplateEntity;
+
+    invoke-virtual {p2}, Lcom/xt/retouch/effect/data/PortraitTemplateEntity;->getId()Ljava/lang/String;
+
+    move-result-object v1
+
+    const/4 v0, 0x1
+
+    invoke-interface {p1, v0, v1}, Landroidx/sqlite/db/SupportSQLiteProgram;->bindString(ILjava/lang/String;)V
+
+    const/4 v1, 0x2
+
+    invoke-virtual {p2}, Lcom/xt/retouch/effect/data/PortraitTemplateEntity;->getCoverUrl()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-interface {p1, v1, v0}, Landroidx/sqlite/db/SupportSQLiteProgram;->bindString(ILjava/lang/String;)V
+
+    const/4 v1, 0x3
+
+    invoke-virtual {p2}, Lcom/xt/retouch/effect/data/PortraitTemplateEntity;->getLocalZipUrl()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-interface {p1, v1, v0}, Landroidx/sqlite/db/SupportSQLiteProgram;->bindString(ILjava/lang/String;)V
+
+    const/4 v2, 0x4
+
+    invoke-virtual {p2}, Lcom/xt/retouch/effect/data/PortraitTemplateEntity;->getCreateTime()J
+
+    move-result-wide v0
+
+    invoke-interface {p1, v2, v0, v1}, Landroidx/sqlite/db/SupportSQLiteProgram;->bindLong(IJ)V
+
+    const/4 v1, 0x5
+
+    invoke-virtual {p2}, Lcom/xt/retouch/effect/data/PortraitTemplateEntity;->getZipFileMd5()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-interface {p1, v1, v0}, Landroidx/sqlite/db/SupportSQLiteProgram;->bindString(ILjava/lang/String;)V
+
+    iget-object v0, p0, Lcom/xt/retouch/portraittemplate/PortraitTemplateDao_Impl$1;->b:Lcom/xt/retouch/portraittemplate/PortraitTemplateDao_Impl;
+
+    iget-object v1, v0, Lcom/xt/retouch/portraittemplate/PortraitTemplateDao_Impl;->c:Lcom/xt/retouch/effect/data/FieldConvert;
+
+    invoke-virtual {p2}, Lcom/xt/retouch/effect/data/PortraitTemplateEntity;->getResourceIdList()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {v0}, Lcom/xt/retouch/effect/data/FieldConvert;->b(Ljava/util/List;)Ljava/lang/String;
+
+    move-result-object v1
+
+    const/4 v0, 0x6
+
+    invoke-interface {p1, v0, v1}, Landroidx/sqlite/db/SupportSQLiteProgram;->bindString(ILjava/lang/String;)V
+
+    iget-object v0, p0, Lcom/xt/retouch/portraittemplate/PortraitTemplateDao_Impl$1;->b:Lcom/xt/retouch/portraittemplate/PortraitTemplateDao_Impl;
+
+    iget-object v1, v0, Lcom/xt/retouch/portraittemplate/PortraitTemplateDao_Impl;->c:Lcom/xt/retouch/effect/data/FieldConvert;
+
+    invoke-virtual {p2}, Lcom/xt/retouch/effect/data/PortraitTemplateEntity;->getFeatureList()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {v0}, Lcom/xt/retouch/effect/data/FieldConvert;->b(Ljava/util/List;)Ljava/lang/String;
+
+    move-result-object v1
+
+    const/4 v0, 0x7
+
+    invoke-interface {p1, v0, v1}, Landroidx/sqlite/db/SupportSQLiteProgram;->bindString(ILjava/lang/String;)V
+
+    invoke-virtual {p2}, Lcom/xt/retouch/effect/data/PortraitTemplateEntity;->getHasUnZip()Z
+
+    move-result v0
+
+    const/16 v2, 0x8
+
+    int-to-long v0, v0
+
+    invoke-interface {p1, v2, v0, v1}, Landroidx/sqlite/db/SupportSQLiteProgram;->bindLong(IJ)V
+
+    return-void
+.end method
+
+.method public final createQuery()Ljava/lang/String;
+    .locals 1
+
+    const-string v0, "INSERT OR IGNORE INTO `PortraitTemplateEntity` (`id`,`coverUrl`,`localZipUrl`,`createTime`,`zipFileMd5`,`resourceIdList`,`featureList`,`hasUnZip`) VALUES (?,?,?,?,?,?,?,?)"
+
+    return-object v0
+.end method

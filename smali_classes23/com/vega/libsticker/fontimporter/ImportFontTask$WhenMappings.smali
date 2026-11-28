@@ -1,0 +1,23 @@
+.class public final synthetic Lcom/vega/libsticker/fontimporter/ImportFontTask$WhenMappings;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/vega/libsticker/fontimporter/ImportFontTask;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1001
+    name = "WhenMappings"
+.end annotation
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 0
+
+    invoke-static {}, Lcom/vega/libsticker/utils/ImportErrorCode;->values()[Lcom/vega/libsticker/utils/ImportErrorCode;
+
+    return-void
+.end method

@@ -1,0 +1,41 @@
+.class public final Lcom/google/android/gms/internal/ads/zzbzj;
+.super Ljava/lang/Object;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final zza(Landroid/content/Context;I)Lcom/google/common/util/concurrent/ListenableFuture;
+    .locals 3
+
+    new-instance v2, Lcom/google/android/gms/internal/ads/zzcak;
+
+    invoke-direct {v2}, Lcom/google/android/gms/internal/ads/zzcak;-><init>()V
+
+    invoke-static {}, Lcom/google/android/gms/ads/internal/client/zzbb;->zzb()Lcom/google/android/gms/ads/internal/util/client/zzf;
+
+    invoke-static {p1}, Lcom/google/android/gms/ads/internal/util/client/zzf;->zzy(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    sget-object v1, Lcom/google/android/gms/internal/ads/zzcaf;->zza:Lcom/google/android/gms/internal/ads/zzgdy;
+
+    new-instance v0, Lcom/google/android/gms/internal/ads/zzbzi;
+
+    invoke-direct {v0, p0, p1, v2}, Lcom/google/android/gms/internal/ads/zzbzi;-><init>(Lcom/google/android/gms/internal/ads/zzbzj;Landroid/content/Context;Lcom/google/android/gms/internal/ads/zzcak;)V
+
+    invoke-interface {v1, v0}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
+
+    :cond_0
+    return-object v2
+.end method

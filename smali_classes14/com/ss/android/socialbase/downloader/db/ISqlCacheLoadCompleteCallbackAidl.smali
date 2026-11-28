@@ -1,0 +1,19 @@
+.class public interface abstract Lcom/ss/android/socialbase/downloader/db/ISqlCacheLoadCompleteCallbackAidl;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Landroid/os/IInterface;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/ss/android/socialbase/downloader/db/ISqlCacheLoadCompleteCallbackAidl$Stub;,
+        Lcom/ss/android/socialbase/downloader/db/ISqlCacheLoadCompleteCallbackAidl$Default;
+    }
+.end annotation
+
+
+# virtual methods
+.method public abstract callback(Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Z)V
+.end method

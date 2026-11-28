@@ -1,0 +1,5 @@
+.class public interface abstract Landroidx/compose/ui/text/platform/AndroidTypeface;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Landroidx/compose/ui/text/font/Typeface;

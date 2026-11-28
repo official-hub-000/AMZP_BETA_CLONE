@@ -1,0 +1,34 @@
+.class public Lcom/vega/middlebridge/swig/PatchClipFlowParams;
+.super Lcom/vega/clipflow/swig/ClipflowNodeBaseParam;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/vega/middlebridge/swig/PatchClipFlowParams$CustomCleanupWrapper;
+    }
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 4
+
+    invoke-static {}, Lcom/vega/middlebridge/swig/ClipflowPatchParamModuleJNI;->new_PatchClipFlowParams()J
+
+    move-result-wide v2
+
+    invoke-static {v2, v3}, Lcom/vega/middlebridge/swig/ClipflowPatchParamModuleJNI;->PatchClipFlowParams_SWIGSmartPtrUpcast(J)J
+
+    move-result-wide v0
+
+    invoke-direct {p0, v0, v1}, Lcom/vega/clipflow/swig/ClipflowNodeBaseParam;-><init>(J)V
+
+    new-instance v0, Lcom/vega/middlebridge/swig/PatchClipFlowParams$CustomCleanupWrapper;
+
+    invoke-direct {v0, v2, v3}, Lcom/vega/middlebridge/swig/PatchClipFlowParams$CustomCleanupWrapper;-><init>(J)V
+
+    invoke-static {p0, v0}, Lsun/misc/Cleaner;->create(Ljava/lang/Object;Ljava/lang/Runnable;)Lsun/misc/Cleaner;
+
+    return-void
+.end method

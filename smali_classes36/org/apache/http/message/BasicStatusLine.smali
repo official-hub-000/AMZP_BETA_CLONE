@@ -1,0 +1,97 @@
+.class public Lorg/apache/http/message/BasicStatusLine;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lorg/apache/http/StatusLine;
+.implements Ljava/lang/Cloneable;
+.implements Ljava/io/Serializable;
+
+
+# static fields
+.field public static final serialVersionUID:J = -0x21e85bd4afe13085L
+
+
+# instance fields
+.field public final protoVersion:Lorg/apache/http/ProtocolVersion;
+
+.field public final reasonPhrase:Ljava/lang/String;
+
+.field public final statusCode:I
+
+
+# direct methods
+.method public constructor <init>(Lorg/apache/http/ProtocolVersion;ILjava/lang/String;)V
+    .locals 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    const-string v0, "Version"
+
+    invoke-static {p1, v0}, Lorg/apache/http/util/Args;->notNull(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    iput-object p1, p0, Lorg/apache/http/message/BasicStatusLine;->protoVersion:Lorg/apache/http/ProtocolVersion;
+
+    const-string v0, "Status code"
+
+    invoke-static {p2, v0}, Lorg/apache/http/util/Args;->notNegative(ILjava/lang/String;)I
+
+    iput p2, p0, Lorg/apache/http/message/BasicStatusLine;->statusCode:I
+
+    iput-object p3, p0, Lorg/apache/http/message/BasicStatusLine;->reasonPhrase:Ljava/lang/String;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public clone()Ljava/lang/Object;
+    .locals 1
+
+    invoke-super {p0}, Ljava/lang/Object;->clone()Ljava/lang/Object;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public getProtocolVersion()Lorg/apache/http/ProtocolVersion;
+    .locals 1
+
+    iget-object v0, p0, Lorg/apache/http/message/BasicStatusLine;->protoVersion:Lorg/apache/http/ProtocolVersion;
+
+    return-object v0
+.end method
+
+.method public getReasonPhrase()Ljava/lang/String;
+    .locals 1
+
+    iget-object v0, p0, Lorg/apache/http/message/BasicStatusLine;->reasonPhrase:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method public getStatusCode()I
+    .locals 1
+
+    iget v0, p0, Lorg/apache/http/message/BasicStatusLine;->statusCode:I
+
+    return v0
+.end method
+
+.method public toString()Ljava/lang/String;
+    .locals 2
+
+    sget-object v1, Lorg/apache/http/message/BasicLineFormatter;->INSTANCE:Lorg/apache/http/message/BasicLineFormatter;
+
+    const/4 v0, 0x0
+
+    invoke-virtual {v1, v0, p0}, Lorg/apache/http/message/BasicLineFormatter;->formatStatusLine(Lorg/apache/http/util/CharArrayBuffer;Lorg/apache/http/StatusLine;)Lorg/apache/http/util/CharArrayBuffer;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lorg/apache/http/util/CharArrayBuffer;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method

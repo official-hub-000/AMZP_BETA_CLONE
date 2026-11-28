@@ -1,0 +1,64 @@
+.class public final Lcn/everphoto/network/entity/NAction;
+.super Ljava/lang/Object;
+
+
+# instance fields
+.field public final actionContent:Ljava/lang/String;
+    .annotation runtime Lcom/google/gson/annotations/SerializedName;
+        value = "action_content"
+    .end annotation
+.end field
+
+.field public final actionType:Ljava/lang/Long;
+    .annotation runtime Lcom/google/gson/annotations/SerializedName;
+        value = "action_type"
+    .end annotation
+.end field
+
+.field public final actionUrl:Ljava/lang/String;
+    .annotation runtime Lcom/google/gson/annotations/SerializedName;
+        value = "action_url"
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcn/everphoto/network/entity/NAction;->actionType:Ljava/lang/Long;
+
+    iput-object p2, p0, Lcn/everphoto/network/entity/NAction;->actionUrl:Ljava/lang/String;
+
+    iput-object p3, p0, Lcn/everphoto/network/entity/NAction;->actionContent:Ljava/lang/String;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final getActionContent()Ljava/lang/String;
+    .locals 1
+
+    iget-object v0, p0, Lcn/everphoto/network/entity/NAction;->actionContent:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method public final getActionType()Ljava/lang/Long;
+    .locals 1
+
+    iget-object v0, p0, Lcn/everphoto/network/entity/NAction;->actionType:Ljava/lang/Long;
+
+    return-object v0
+.end method
+
+.method public final getActionUrl()Ljava/lang/String;
+    .locals 1
+
+    iget-object v0, p0, Lcn/everphoto/network/entity/NAction;->actionUrl:Ljava/lang/String;
+
+    return-object v0
+.end method

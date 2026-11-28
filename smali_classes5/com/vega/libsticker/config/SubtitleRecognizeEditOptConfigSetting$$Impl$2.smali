@@ -1,0 +1,37 @@
+.class public Lcom/vega/libsticker/config/SubtitleRecognizeEditOptConfigSetting$$Impl$2;
+.super Lcom/google/gson/reflect/TypeToken;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/vega/libsticker/config/SubtitleRecognizeEditOptConfigSetting$$Impl;->getConfig()Lcom/vega/libsticker/config/SubtitleRecognizeEditOptConfig;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lcom/google/gson/reflect/TypeToken<",
+        "Lcom/vega/libsticker/config/SubtitleRecognizeEditOptConfig;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic this$0:Lcom/vega/libsticker/config/SubtitleRecognizeEditOptConfigSetting$$Impl;
+
+
+# direct methods
+.method public constructor <init>(Lcom/vega/libsticker/config/SubtitleRecognizeEditOptConfigSetting$$Impl;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/vega/libsticker/config/SubtitleRecognizeEditOptConfigSetting$$Impl$2;->this$0:Lcom/vega/libsticker/config/SubtitleRecognizeEditOptConfigSetting$$Impl;
+
+    invoke-direct {p0}, Lcom/google/gson/reflect/TypeToken;-><init>()V
+
+    return-void
+.end method

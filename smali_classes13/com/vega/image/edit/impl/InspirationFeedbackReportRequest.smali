@@ -1,0 +1,539 @@
+.class public final Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;
+.super Ljava/lang/Object;
+
+
+# instance fields
+.field public final actionType:I
+    .annotation runtime Lcom/google/gson/annotations/SerializedName;
+        value = "action_type"
+    .end annotation
+.end field
+
+.field public final candidateMsgIds:Ljava/util/List;
+    .annotation runtime Lcom/google/gson/annotations/SerializedName;
+        value = "candidate_msg_ids"
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field public final candidateMtxTaskIds:Ljava/util/List;
+    .annotation runtime Lcom/google/gson/annotations/SerializedName;
+        value = "candidate_mtx_task_ids"
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field public final requestId:Ljava/lang/String;
+    .annotation runtime Lcom/google/gson/annotations/SerializedName;
+        value = "request_id"
+    .end annotation
+.end field
+
+.field public final scene:I
+    .annotation runtime Lcom/google/gson/annotations/SerializedName;
+        value = "scene"
+    .end annotation
+.end field
+
+.field public final selectedMsgId:Ljava/lang/String;
+    .annotation runtime Lcom/google/gson/annotations/SerializedName;
+        value = "selected_msg_id"
+    .end annotation
+.end field
+
+.field public final selectedMtxTaskId:Ljava/lang/String;
+    .annotation runtime Lcom/google/gson/annotations/SerializedName;
+        value = "selected_mtx_task_id"
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)V
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(II",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;",
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;)V"
+        }
+    .end annotation
+
+    const-string v0, ""
+
+    invoke-static {p3, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {p4, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {p5, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {p6, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {p7, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput p1, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->scene:I
+
+    iput p2, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->actionType:I
+
+    iput-object p3, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->requestId:Ljava/lang/String;
+
+    iput-object p4, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->selectedMtxTaskId:Ljava/lang/String;
+
+    iput-object p5, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->selectedMsgId:Ljava/lang/String;
+
+    iput-object p6, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->candidateMtxTaskIds:Ljava/util/List;
+
+    iput-object p7, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->candidateMsgIds:Ljava/util/List;
+
+    return-void
+.end method
+
+.method public static synthetic copy$default(Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;
+    .locals 1
+
+    and-int/lit8 v0, p8, 0x1
+
+    if-eqz v0, :cond_0
+
+    iget p1, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->scene:I
+
+    :cond_0
+    and-int/lit8 v0, p8, 0x2
+
+    if-eqz v0, :cond_1
+
+    iget p2, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->actionType:I
+
+    :cond_1
+    and-int/lit8 v0, p8, 0x4
+
+    if-eqz v0, :cond_2
+
+    iget-object p3, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->requestId:Ljava/lang/String;
+
+    :cond_2
+    and-int/lit8 v0, p8, 0x8
+
+    if-eqz v0, :cond_3
+
+    iget-object p4, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->selectedMtxTaskId:Ljava/lang/String;
+
+    :cond_3
+    and-int/lit8 v0, p8, 0x10
+
+    if-eqz v0, :cond_4
+
+    iget-object p5, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->selectedMsgId:Ljava/lang/String;
+
+    :cond_4
+    and-int/lit8 v0, p8, 0x20
+
+    if-eqz v0, :cond_5
+
+    iget-object p6, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->candidateMtxTaskIds:Ljava/util/List;
+
+    :cond_5
+    and-int/lit8 v0, p8, 0x40
+
+    if-eqz v0, :cond_6
+
+    iget-object p7, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->candidateMsgIds:Ljava/util/List;
+
+    :cond_6
+    invoke-virtual/range {p0 .. p7}, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->copy(IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public final copy(IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;
+    .locals 8
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(II",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;",
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;)",
+            "Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;"
+        }
+    .end annotation
+
+    const-string v0, ""
+
+    move-object v3, p3
+
+    invoke-static {v3, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    move-object v4, p4
+
+    invoke-static {v4, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    move-object v5, p5
+
+    invoke-static {v5, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    move-object v6, p6
+
+    invoke-static {v6, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    move-object v7, p7
+
+    invoke-static {v7, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    new-instance v0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;
+
+    move v1, p1
+
+    move v2, p2
+
+    invoke-direct/range {v0 .. v7}, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;-><init>(IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)V
+
+    return-object v0
+.end method
+
+.method public equals(Ljava/lang/Object;)Z
+    .locals 4
+
+    const/4 v3, 0x1
+
+    if-ne p0, p1, :cond_0
+
+    return v3
+
+    :cond_0
+    instance-of v0, p1, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;
+
+    const/4 v2, 0x0
+
+    if-nez v0, :cond_1
+
+    return v2
+
+    :cond_1
+    check-cast p1, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;
+
+    iget v1, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->scene:I
+
+    iget v0, p1, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->scene:I
+
+    if-eq v1, v0, :cond_2
+
+    return v2
+
+    :cond_2
+    iget v1, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->actionType:I
+
+    iget v0, p1, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->actionType:I
+
+    if-eq v1, v0, :cond_3
+
+    return v2
+
+    :cond_3
+    iget-object v1, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->requestId:Ljava/lang/String;
+
+    iget-object v0, p1, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->requestId:Ljava/lang/String;
+
+    invoke-static {v1, v0}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_4
+
+    return v2
+
+    :cond_4
+    iget-object v1, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->selectedMtxTaskId:Ljava/lang/String;
+
+    iget-object v0, p1, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->selectedMtxTaskId:Ljava/lang/String;
+
+    invoke-static {v1, v0}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_5
+
+    return v2
+
+    :cond_5
+    iget-object v1, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->selectedMsgId:Ljava/lang/String;
+
+    iget-object v0, p1, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->selectedMsgId:Ljava/lang/String;
+
+    invoke-static {v1, v0}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_6
+
+    return v2
+
+    :cond_6
+    iget-object v1, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->candidateMtxTaskIds:Ljava/util/List;
+
+    iget-object v0, p1, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->candidateMtxTaskIds:Ljava/util/List;
+
+    invoke-static {v1, v0}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_7
+
+    return v2
+
+    :cond_7
+    iget-object v1, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->candidateMsgIds:Ljava/util/List;
+
+    iget-object v0, p1, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->candidateMsgIds:Ljava/util/List;
+
+    invoke-static {v1, v0}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_8
+
+    return v2
+
+    :cond_8
+    return v3
+.end method
+
+.method public final getActionType()I
+    .locals 1
+
+    iget v0, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->actionType:I
+
+    return v0
+.end method
+
+.method public final getCandidateMsgIds()Ljava/util/List;
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->candidateMsgIds:Ljava/util/List;
+
+    return-object v0
+.end method
+
+.method public final getCandidateMtxTaskIds()Ljava/util/List;
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->candidateMtxTaskIds:Ljava/util/List;
+
+    return-object v0
+.end method
+
+.method public final getRequestId()Ljava/lang/String;
+    .locals 1
+
+    iget-object v0, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->requestId:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method public final getScene()I
+    .locals 1
+
+    iget v0, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->scene:I
+
+    return v0
+.end method
+
+.method public final getSelectedMsgId()Ljava/lang/String;
+    .locals 1
+
+    iget-object v0, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->selectedMsgId:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method public final getSelectedMtxTaskId()Ljava/lang/String;
+    .locals 1
+
+    iget-object v0, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->selectedMtxTaskId:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method public hashCode()I
+    .locals 2
+
+    iget v0, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->scene:I
+
+    mul-int/lit8 v1, v0, 0x1f
+
+    iget v0, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->actionType:I
+
+    add-int/2addr v1, v0
+
+    mul-int/lit8 v1, v1, 0x1f
+
+    iget-object v0, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->requestId:Ljava/lang/String;
+
+    invoke-virtual {v0}, Ljava/lang/String;->hashCode()I
+
+    move-result v0
+
+    add-int/2addr v1, v0
+
+    mul-int/lit8 v1, v1, 0x1f
+
+    iget-object v0, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->selectedMtxTaskId:Ljava/lang/String;
+
+    invoke-virtual {v0}, Ljava/lang/String;->hashCode()I
+
+    move-result v0
+
+    add-int/2addr v1, v0
+
+    mul-int/lit8 v1, v1, 0x1f
+
+    iget-object v0, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->selectedMsgId:Ljava/lang/String;
+
+    invoke-virtual {v0}, Ljava/lang/String;->hashCode()I
+
+    move-result v0
+
+    add-int/2addr v1, v0
+
+    mul-int/lit8 v1, v1, 0x1f
+
+    iget-object v0, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->candidateMtxTaskIds:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->hashCode()I
+
+    move-result v0
+
+    add-int/2addr v1, v0
+
+    mul-int/lit8 v1, v1, 0x1f
+
+    iget-object v0, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->candidateMsgIds:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->hashCode()I
+
+    move-result v0
+
+    add-int/2addr v1, v0
+
+    return v1
+.end method
+
+.method public toString()Ljava/lang/String;
+    .locals 2
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v0, "InspirationFeedbackReportRequest(scene="
+
+    invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget v0, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->scene:I
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v0, ", actionType="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v0, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->actionType:I
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v0, ", requestId="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v0, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->requestId:Ljava/lang/String;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, ", selectedMtxTaskId="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v0, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->selectedMtxTaskId:Ljava/lang/String;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, ", selectedMsgId="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v0, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->selectedMsgId:Ljava/lang/String;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, ", candidateMtxTaskIds="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v0, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->candidateMtxTaskIds:Ljava/util/List;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v0, ", candidateMsgIds="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v0, p0, Lcom/vega/image/edit/impl/InspirationFeedbackReportRequest;->candidateMsgIds:Ljava/util/List;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const/16 v0, 0x29
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method

@@ -1,0 +1,46 @@
+.class public Lbykvm_19do/k$c;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lbykvm_19do/b$i;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lbykvm_19do/k;->onRewardedAdShow()V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic a:Lbykvm_19do/k;
+
+
+# direct methods
+.method public constructor <init>(Lbykvm_19do/k;)V
+    .locals 0
+
+    iput-object p1, p0, Lbykvm_19do/k$c;->a:Lbykvm_19do/k;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public onRewardVerify(Lcom/bytedance/msdk/api/reward/RewardItem;)V
+    .locals 1
+
+    new-instance v0, Lbykvm_19do/k$c$a;
+
+    invoke-direct {v0, p0, p1}, Lbykvm_19do/k$c$a;-><init>(Lbykvm_19do/k$c;Lcom/bytedance/msdk/api/reward/RewardItem;)V
+
+    invoke-static {v0}, Lcom/bytedance/msdk/adapter/util/ThreadHelper;->runOnUiThread(Ljava/lang/Runnable;)V
+
+    return-void
+.end method

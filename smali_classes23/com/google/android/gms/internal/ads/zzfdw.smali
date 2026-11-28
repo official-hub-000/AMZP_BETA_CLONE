@@ -1,0 +1,110 @@
+.class public final synthetic Lcom/google/android/gms/internal/ads/zzfdw;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic zza:Ljava/io/InputStream;
+
+.field public final synthetic zzb:Landroid/os/ParcelFileDescriptor;
+
+
+# direct methods
+.method public synthetic constructor <init>(Ljava/io/InputStream;Landroid/os/ParcelFileDescriptor;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/google/android/gms/internal/ads/zzfdw;->zza:Ljava/io/InputStream;
+
+    iput-object p2, p0, Lcom/google/android/gms/internal/ads/zzfdw;->zzb:Landroid/os/ParcelFileDescriptor;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 3
+
+    iget-object v2, p0, Lcom/google/android/gms/internal/ads/zzfdw;->zza:Ljava/io/InputStream;
+
+    iget-object v1, p0, Lcom/google/android/gms/internal/ads/zzfdw;->zzb:Landroid/os/ParcelFileDescriptor;
+
+    :try_start_0
+    new-instance v0, Landroid/os/ParcelFileDescriptor$AutoCloseOutputStream;
+
+    invoke-direct {v0, v1}, Landroid/os/ParcelFileDescriptor$AutoCloseOutputStream;-><init>(Landroid/os/ParcelFileDescriptor;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_2
+
+    :try_start_1
+    invoke-static {v2, v0}, Lcom/google/android/gms/common/util/IOUtils;->copyStream(Ljava/io/InputStream;Ljava/io/OutputStream;)J
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    :try_start_2
+    invoke-virtual {v0}, Landroid/os/ParcelFileDescriptor$AutoCloseOutputStream;->close()V
+
+    if-eqz v2, :cond_0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_2
+
+    :try_start_3
+    invoke-virtual {v2}, Ljava/io/InputStream;->close()V
+
+    :cond_0
+    return-void
+    :try_end_3
+    .catch Ljava/io/IOException; {:try_start_3 .. :try_end_3} :catch_0
+
+    :catchall_0
+    move-exception v1
+
+    :try_start_4
+    invoke-virtual {v0}, Landroid/os/ParcelFileDescriptor$AutoCloseOutputStream;->close()V
+
+    goto :goto_0
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_1
+
+    :catchall_1
+    move-exception v0
+
+    :try_start_5
+    invoke-virtual {v1, v0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
+    :goto_0
+    throw v1
+    :try_end_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_2
+
+    :catchall_2
+    move-exception v1
+
+    if-eqz v2, :cond_1
+
+    :try_start_6
+    invoke-virtual {v2}, Ljava/io/InputStream;->close()V
+
+    goto :goto_1
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_3
+
+    :catchall_3
+    move-exception v0
+
+    :try_start_7
+    invoke-virtual {v1, v0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
+    :cond_1
+    :goto_1
+    throw v1
+    :try_end_7
+    .catch Ljava/io/IOException; {:try_start_7 .. :try_end_7} :catch_0
+
+    :catch_0
+    return-void
+.end method

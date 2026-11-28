@@ -1,0 +1,37 @@
+.class public Lcom/vega/nextfeed/config/MainFeedFirstFrameConfigSetting$$Impl$2;
+.super Lcom/google/gson/reflect/TypeToken;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/vega/nextfeed/config/MainFeedFirstFrameConfigSetting$$Impl;->getConfig()Lcom/vega/nextfeed/config/MainFeedFirstFrameConfig;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lcom/google/gson/reflect/TypeToken<",
+        "Lcom/vega/nextfeed/config/MainFeedFirstFrameConfig;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic this$0:Lcom/vega/nextfeed/config/MainFeedFirstFrameConfigSetting$$Impl;
+
+
+# direct methods
+.method public constructor <init>(Lcom/vega/nextfeed/config/MainFeedFirstFrameConfigSetting$$Impl;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/vega/nextfeed/config/MainFeedFirstFrameConfigSetting$$Impl$2;->this$0:Lcom/vega/nextfeed/config/MainFeedFirstFrameConfigSetting$$Impl;
+
+    invoke-direct {p0}, Lcom/google/gson/reflect/TypeToken;-><init>()V
+
+    return-void
+.end method

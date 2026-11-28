@@ -1,0 +1,85 @@
+.class public final Lcom/vega/audio/lipsync/viewlifecycle/CustomPanelViewLifecycle$importReferencePhoto$1;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function1;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lkotlin/jvm/functions/Function1<",
+        "Landroidx/activity/result/ActivityResult;",
+        "Lkotlin/Unit;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic e:Lcom/vega/audio/lipsync/viewlifecycle/CustomPanelViewLifecycle;
+
+
+# direct methods
+.method public constructor <init>(Lcom/vega/audio/lipsync/viewlifecycle/CustomPanelViewLifecycle;)V
+    .locals 1
+
+    iput-object p1, p0, Lcom/vega/audio/lipsync/viewlifecycle/CustomPanelViewLifecycle$importReferencePhoto$1;->e:Lcom/vega/audio/lipsync/viewlifecycle/CustomPanelViewLifecycle;
+
+    const/4 v0, 0x1
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 3
+
+    check-cast p1, Landroidx/activity/result/ActivityResult;
+
+    const-string v0, ""
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iget-object v2, p1, Landroidx/activity/result/ActivityResult;->b:Landroid/content/Intent;
+
+    const/4 v1, 0x0
+
+    if-eqz v2, :cond_0
+
+    const-string v0, "media_data"
+
+    invoke-virtual {v2, v0}, Landroid/content/Intent;->getSerializableExtra(Ljava/lang/String;)Ljava/io/Serializable;
+
+    move-result-object v1
+
+    :cond_0
+    instance-of v0, v1, Lcom/vega/gallery/local/MediaData;
+
+    if-eqz v0, :cond_1
+
+    if-nez v1, :cond_2
+
+    :cond_1
+    :goto_0
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+
+    :cond_2
+    iget-object v0, p0, Lcom/vega/audio/lipsync/viewlifecycle/CustomPanelViewLifecycle$importReferencePhoto$1;->e:Lcom/vega/audio/lipsync/viewlifecycle/CustomPanelViewLifecycle;
+
+    invoke-virtual {v0}, Lcom/vega/audio/lipsync/viewlifecycle/CustomPanelViewLifecycle;->y()Lcom/vega/audio/lipsync/viewmodel/LipSyncViewModel;
+
+    move-result-object v0
+
+    iget-object v0, v0, Lcom/vega/audio/lipsync/viewmodel/LipSyncViewModel;->m:Landroidx/lifecycle/MutableLiveData;
+
+    invoke-static {v0, v1}, Lcom/vega/core/ext/LiveDataExtKt;->o(Landroidx/lifecycle/LiveData;Ljava/lang/Object;)V
+
+    goto :goto_0
+.end method

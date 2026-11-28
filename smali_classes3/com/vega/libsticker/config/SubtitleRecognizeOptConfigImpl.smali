@@ -1,0 +1,39 @@
+.class public final Lcom/vega/libsticker/config/SubtitleRecognizeOptConfigImpl;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/service/sticker/ISubtitleRecognizeOptConfigApi;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a()Z
+    .locals 1
+
+    const-class v0, Lcom/vega/libsticker/config/SubtitleRecognizePanelOptConfigSetting;
+
+    invoke-static {v0}, Lkotlin/jvm/internal/Reflection;->getOrCreateKotlinClass(Ljava/lang/Class;)Lkotlin/reflect/KClass;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/vega/config/ConfigSettingsKt;->a(Lkotlin/reflect/KClass;)Lcom/vega/config/IConfig;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/libsticker/config/SubtitleRecognizePanelOptConfig;
+
+    invoke-virtual {v0}, Lcom/vega/libsticker/config/SubtitleRecognizePanelOptConfig;->a()Z
+
+    move-result v0
+
+    return v0
+.end method

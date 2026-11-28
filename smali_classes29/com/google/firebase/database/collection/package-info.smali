@@ -1,0 +1,2 @@
+.class public interface abstract synthetic Lcom/google/firebase/database/collection/package-info;
+.super Ljava/lang/Object;

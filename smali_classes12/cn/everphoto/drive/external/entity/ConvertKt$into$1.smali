@@ -1,0 +1,15 @@
+.class public final Lcn/everphoto/drive/external/entity/ConvertKt$into$1;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcn/everphoto/drive/entity/EntriesDownloadListener;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method

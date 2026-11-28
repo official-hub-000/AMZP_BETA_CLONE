@@ -1,0 +1,13 @@
+.class public interface abstract Lcom/getkeepsafe/relinker/ReLinker$Logger;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/getkeepsafe/relinker/ReLinker;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "Logger"
+.end annotation

@@ -1,0 +1,21 @@
+.class public interface abstract Lcom/ss/android/ugc/aweme/player/sdk/PlayerLog$PlayerLogCallback;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/ss/android/ugc/aweme/player/sdk/PlayerLog;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "PlayerLogCallback"
+.end annotation
+
+
+# virtual methods
+.method public abstract ensureNotReachHere(Ljava/lang/Throwable;Ljava/lang/String;)V
+.end method
+
+.method public abstract onLog(Ljava/lang/String;Ljava/lang/String;)V
+.end method

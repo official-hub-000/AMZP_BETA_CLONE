@@ -1,0 +1,44 @@
+.class public abstract Landroidx/compose/ui/graphics/vector/VectorProperty;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Landroidx/compose/ui/graphics/vector/VectorProperty$Fill;,
+        Landroidx/compose/ui/graphics/vector/VectorProperty$FillAlpha;,
+        Landroidx/compose/ui/graphics/vector/VectorProperty$PathData;,
+        Landroidx/compose/ui/graphics/vector/VectorProperty$PivotX;,
+        Landroidx/compose/ui/graphics/vector/VectorProperty$PivotY;,
+        Landroidx/compose/ui/graphics/vector/VectorProperty$Rotation;,
+        Landroidx/compose/ui/graphics/vector/VectorProperty$ScaleX;,
+        Landroidx/compose/ui/graphics/vector/VectorProperty$ScaleY;,
+        Landroidx/compose/ui/graphics/vector/VectorProperty$Stroke;,
+        Landroidx/compose/ui/graphics/vector/VectorProperty$StrokeAlpha;,
+        Landroidx/compose/ui/graphics/vector/VectorProperty$StrokeLineWidth;,
+        Landroidx/compose/ui/graphics/vector/VectorProperty$TranslateX;,
+        Landroidx/compose/ui/graphics/vector/VectorProperty$TranslateY;,
+        Landroidx/compose/ui/graphics/vector/VectorProperty$TrimPathEnd;,
+        Landroidx/compose/ui/graphics/vector/VectorProperty$TrimPathOffset;,
+        Landroidx/compose/ui/graphics/vector/VectorProperty$TrimPathStart;
+    }
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<T:",
+        "Ljava/lang/Object;",
+        ">",
+        "Ljava/lang/Object;"
+    }
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method

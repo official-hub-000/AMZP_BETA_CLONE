@@ -1,0 +1,46 @@
+.class public final Lcom/vega/cutsameedit/biz/edit/text/CutSameTextDurationEditViewOwner$frameRequest$2$1;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/vega/edit/cover/model/CoverFrameRequest$Invalidator;
+
+
+# instance fields
+.field public final synthetic a:Lcom/vega/cutsameedit/biz/edit/text/CutSameTextDurationEditViewOwner;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lcom/vega/cutsameedit/biz/edit/text/CutSameTextDurationEditViewOwner$frameRequest$2$1;->a:Lcom/vega/cutsameedit/biz/edit/text/CutSameTextDurationEditViewOwner;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invalidate()V
+    .locals 1
+
+    iget-object v0, p0, Lcom/vega/cutsameedit/biz/edit/text/CutSameTextDurationEditViewOwner$frameRequest$2$1;->a:Lcom/vega/cutsameedit/biz/edit/text/CutSameTextDurationEditViewOwner;
+
+    iget-object v0, v0, Lcom/vega/cutsameedit/biz/edit/text/CutSameTextDurationEditViewOwner;->q:Lcom/vega/edit/cover/view/CoverFrameView;
+
+    if-nez v0, :cond_0
+
+    const-string v0, "cutsameFrameView"
+
+    invoke-static {v0}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+
+    const/4 v0, 0x0
+
+    :cond_0
+    invoke-virtual {v0}, Landroid/view/View;->postInvalidate()V
+
+    return-void
+.end method

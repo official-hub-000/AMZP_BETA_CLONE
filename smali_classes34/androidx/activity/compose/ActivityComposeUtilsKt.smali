@@ -1,0 +1,2 @@
+.class public final Landroidx/activity/compose/ActivityComposeUtilsKt;
+.super Ljava/lang/Object;

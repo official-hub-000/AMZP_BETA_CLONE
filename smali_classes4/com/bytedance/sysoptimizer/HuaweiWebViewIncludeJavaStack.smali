@@ -1,0 +1,38 @@
+.class public Lcom/bytedance/sysoptimizer/HuaweiWebViewIncludeJavaStack;
+.super Ljava/lang/Object;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public static native nStart()I
+.end method
+
+.method public static start(Landroid/content/Context;)I
+    .locals 0
+
+    invoke-static {p0}, Lcom/bytedance/sysoptimizer/SysOptimizer;->loadOptimizerLibrary(Landroid/content/Context;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_0
+
+    invoke-static {}, Lcom/bytedance/android/bytehook/ByteHook;->init()I
+
+    invoke-static {}, Lcom/bytedance/sysoptimizer/HuaweiWebViewIncludeJavaStack;->nStart()I
+
+    move-result p0
+
+    return p0
+
+    :cond_0
+    const/4 p0, -0x1
+
+    return p0
+.end method

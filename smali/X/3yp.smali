@@ -1,0 +1,33 @@
+.class public final synthetic LX/3yp;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/applovin/impl/sdk/c$b;
+
+
+# instance fields
+.field public final synthetic a:Lcom/applovin/impl/sdk/d;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lcom/applovin/impl/sdk/d;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, LX/3yp;->a:Lcom/applovin/impl/sdk/d;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Lcom/applovin/impl/sdk/c$a;)V
+    .locals 1
+
+    iget-object v0, p0, LX/3yp;->a:Lcom/applovin/impl/sdk/d;
+
+    invoke-static {v0, p1}, Lcom/applovin/impl/sdk/d;->d(Lcom/applovin/impl/sdk/d;Lcom/applovin/impl/sdk/c$a;)V
+
+    return-void
+.end method

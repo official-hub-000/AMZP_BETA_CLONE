@@ -1,0 +1,10 @@
+.class public Lcom/vega/middlebridge/swig/IMuteVideoFetcher;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/vega/middlebridge/swig/IMuteVideoFetcher$CustomCleanupWrapper;
+    }
+.end annotation

@@ -1,0 +1,121 @@
+.class public Lcom/mbridge/msdk/timer/a$b;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/mbridge/msdk/reward/adapter/a;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/mbridge/msdk/timer/a;->a(Ljava/lang/String;Ljava/lang/String;Z)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic a:Lcom/mbridge/msdk/reward/adapter/c;
+
+.field public final synthetic b:Lcom/mbridge/msdk/timer/a;
+
+
+# direct methods
+.method public constructor <init>(Lcom/mbridge/msdk/timer/a;Lcom/mbridge/msdk/reward/adapter/c;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/mbridge/msdk/timer/a$b;->b:Lcom/mbridge/msdk/timer/a;
+
+    iput-object p2, p0, Lcom/mbridge/msdk/timer/a$b;->a:Lcom/mbridge/msdk/reward/adapter/c;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public a(Ljava/lang/String;Lcom/mbridge/msdk/foundation/same/report/metrics/c;)V
+    .locals 3
+
+    iget-object v0, p0, Lcom/mbridge/msdk/timer/a$b;->b:Lcom/mbridge/msdk/timer/a;
+
+    iget-object v2, v0, Lcom/mbridge/msdk/timer/a;->k:Landroid/os/Handler;
+
+    iget-object v0, p0, Lcom/mbridge/msdk/timer/a$b;->b:Lcom/mbridge/msdk/timer/a;
+
+    iget-object v1, v0, Lcom/mbridge/msdk/timer/a;->k:Landroid/os/Handler;
+
+    const/4 v0, 0x2
+
+    invoke-virtual {v1, v0}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
+
+    move-result-object v0
+
+    invoke-virtual {v2, v0}, Landroid/os/Handler;->sendMessage(Landroid/os/Message;)Z
+
+    iget-object v1, p0, Lcom/mbridge/msdk/timer/a$b;->a:Lcom/mbridge/msdk/reward/adapter/c;
+
+    const/4 v0, 0x0
+
+    invoke-virtual {v1, v0}, Lcom/mbridge/msdk/reward/adapter/c;->a(Lcom/mbridge/msdk/reward/adapter/a;)V
+
+    return-void
+.end method
+
+.method public a(Ljava/util/List;Lcom/mbridge/msdk/foundation/error/b;Lcom/mbridge/msdk/foundation/same/report/metrics/c;)V
+    .locals 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Lcom/mbridge/msdk/foundation/entity/CampaignEx;",
+            ">;",
+            "Lcom/mbridge/msdk/foundation/error/b;",
+            "Lcom/mbridge/msdk/foundation/same/report/metrics/c;",
+            ")V"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lcom/mbridge/msdk/timer/a$b;->b:Lcom/mbridge/msdk/timer/a;
+
+    iget-object v2, v0, Lcom/mbridge/msdk/timer/a;->k:Landroid/os/Handler;
+
+    iget-object v0, p0, Lcom/mbridge/msdk/timer/a$b;->b:Lcom/mbridge/msdk/timer/a;
+
+    iget-object v1, v0, Lcom/mbridge/msdk/timer/a;->k:Landroid/os/Handler;
+
+    const/4 v0, 0x2
+
+    invoke-virtual {v1, v0}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
+
+    move-result-object v0
+
+    invoke-virtual {v2, v0}, Landroid/os/Handler;->sendMessage(Landroid/os/Message;)Z
+
+    iget-object v1, p0, Lcom/mbridge/msdk/timer/a$b;->a:Lcom/mbridge/msdk/reward/adapter/c;
+
+    const/4 v0, 0x0
+
+    invoke-virtual {v1, v0}, Lcom/mbridge/msdk/reward/adapter/c;->a(Lcom/mbridge/msdk/reward/adapter/a;)V
+
+    return-void
+.end method
+
+.method public a(Ljava/util/List;Lcom/mbridge/msdk/foundation/same/report/metrics/c;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Lcom/mbridge/msdk/foundation/entity/CampaignEx;",
+            ">;",
+            "Lcom/mbridge/msdk/foundation/same/report/metrics/c;",
+            ")V"
+        }
+    .end annotation
+
+    return-void
+.end method

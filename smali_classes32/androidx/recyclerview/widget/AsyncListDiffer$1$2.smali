@@ -1,0 +1,63 @@
+.class public Landroidx/recyclerview/widget/AsyncListDiffer$1$2;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Landroidx/recyclerview/widget/AsyncListDiffer$1;->run()V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic a:Landroidx/recyclerview/widget/DiffUtil$DiffResult;
+
+.field public final synthetic b:Landroidx/recyclerview/widget/AsyncListDiffer$1;
+
+
+# direct methods
+.method public constructor <init>(Landroidx/recyclerview/widget/AsyncListDiffer$1;Landroidx/recyclerview/widget/DiffUtil$DiffResult;)V
+    .locals 0
+
+    iput-object p1, p0, Landroidx/recyclerview/widget/AsyncListDiffer$1$2;->b:Landroidx/recyclerview/widget/AsyncListDiffer$1;
+
+    iput-object p2, p0, Landroidx/recyclerview/widget/AsyncListDiffer$1$2;->a:Landroidx/recyclerview/widget/DiffUtil$DiffResult;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 5
+
+    iget-object v4, p0, Landroidx/recyclerview/widget/AsyncListDiffer$1$2;->b:Landroidx/recyclerview/widget/AsyncListDiffer$1;
+
+    iget-object v3, v4, Landroidx/recyclerview/widget/AsyncListDiffer$1;->e:Landroidx/recyclerview/widget/AsyncListDiffer;
+
+    iget v1, v3, Landroidx/recyclerview/widget/AsyncListDiffer;->mMaxScheduledGeneration:I
+
+    iget v0, v4, Landroidx/recyclerview/widget/AsyncListDiffer$1;->c:I
+
+    if-ne v1, v0, :cond_0
+
+    iget-object v2, v4, Landroidx/recyclerview/widget/AsyncListDiffer$1;->b:Ljava/util/List;
+
+    iget-object v1, p0, Landroidx/recyclerview/widget/AsyncListDiffer$1$2;->a:Landroidx/recyclerview/widget/DiffUtil$DiffResult;
+
+    iget-object v0, v4, Landroidx/recyclerview/widget/AsyncListDiffer$1;->d:Ljava/lang/Runnable;
+
+    invoke-virtual {v3, v2, v1, v0}, Landroidx/recyclerview/widget/AsyncListDiffer;->latchList(Ljava/util/List;Landroidx/recyclerview/widget/DiffUtil$DiffResult;Ljava/lang/Runnable;)V
+
+    :cond_0
+    return-void
+.end method

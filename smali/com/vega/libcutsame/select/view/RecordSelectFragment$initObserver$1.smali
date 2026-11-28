@@ -1,0 +1,137 @@
+.class public final Lcom/vega/libcutsame/select/view/RecordSelectFragment$initObserver$1;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function1;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/vega/libcutsame/select/view/RecordSelectFragment;->c4()V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lkotlin/jvm/functions/Function1<",
+        "Lcom/vega/edward/templatecore/editor/draft/CutSameData;",
+        "Lkotlin/Unit;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic e:Lcom/vega/libcutsame/select/view/RecordSelectFragment;
+
+
+# direct methods
+.method public constructor <init>(Lcom/vega/libcutsame/select/view/RecordSelectFragment;)V
+    .locals 1
+
+    iput-object p1, p0, Lcom/vega/libcutsame/select/view/RecordSelectFragment$initObserver$1;->e:Lcom/vega/libcutsame/select/view/RecordSelectFragment;
+
+    const/4 v0, 0x1
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 4
+
+    check-cast p1, Lcom/vega/edward/templatecore/editor/draft/CutSameData;
+
+    sget-object v0, Lcom/vega/libcutsame/config/CutSameOptimizeSettings;->a:Lcom/vega/libcutsame/config/CutSameOptimizeSettings;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {}, Lcom/vega/libcutsame/config/CutSameOptimizeSettings;->b()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lcom/vega/libcutsame/select/view/RecordSelectFragment$initObserver$1;->e:Lcom/vega/libcutsame/select/view/RecordSelectFragment;
+
+    iget-object v0, v0, Lcom/vega/libcutsame/select/view/RecordSelectFragment;->k:Lcom/vega/recorderapi/cutsame/RecorderCutSameApi;
+
+    invoke-static {v0}, Ljava/util/Objects;->toString(Ljava/lang/Object;)Ljava/lang/String;
+
+    :cond_0
+    if-eqz p1, :cond_4
+
+    iget-object v3, p0, Lcom/vega/libcutsame/select/view/RecordSelectFragment$initObserver$1;->e:Lcom/vega/libcutsame/select/view/RecordSelectFragment;
+
+    invoke-virtual {v3}, Lcom/vega/libcutsame/select/view/RecordSelectFragment;->a4()Lcom/vega/libcutsame/select/viewmodel/CutSameDataViewModel;
+
+    move-result-object v0
+
+    iget-object v0, v0, Lcom/vega/libcutsame/select/viewmodel/CutSameDataViewModel;->C:Landroidx/lifecycle/LiveData;
+
+    invoke-virtual {v0}, Landroidx/lifecycle/LiveData;->getValue()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Boolean;
+
+    if-nez v0, :cond_1
+
+    sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    :cond_1
+    invoke-static {v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v2
+
+    invoke-virtual {v3}, Lcom/vega/libcutsame/select/view/RecordSelectFragment;->a4()Lcom/vega/libcutsame/select/viewmodel/CutSameDataViewModel;
+
+    move-result-object v0
+
+    iget-boolean v0, v0, Lcom/vega/libcutsame/select/viewmodel/CutSameDataViewModel;->q:Z
+
+    if-eqz v0, :cond_2
+
+    const/4 v2, 0x0
+
+    :cond_2
+    iget-object v1, v3, Lcom/vega/libcutsame/select/view/RecordSelectFragment;->k:Lcom/vega/recorderapi/cutsame/RecorderCutSameApi;
+
+    if-eqz v1, :cond_4
+
+    invoke-virtual {v3}, Lcom/vega/libcutsame/select/view/RecordSelectFragment;->a4()Lcom/vega/libcutsame/select/viewmodel/CutSameDataViewModel;
+
+    move-result-object v0
+
+    iget-object v0, v0, Lcom/vega/libcutsame/select/viewmodel/CutSameDataViewModel;->h:Landroidx/lifecycle/MutableLiveData;
+
+    invoke-virtual {v0}, Landroidx/lifecycle/LiveData;->getValue()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/util/List;
+
+    if-nez v0, :cond_3
+
+    invoke-static {}, Lkotlin/collections/CollectionsKt__CollectionsKt;->emptyList()Ljava/util/List;
+
+    move-result-object v0
+
+    :cond_3
+    invoke-interface {v1, p1, v0, v2}, Lcom/vega/recorderapi/cutsame/RecorderCutSameApi;->l(Lcom/vega/edward/templatecore/editor/draft/CutSameData;Ljava/util/List;Z)V
+
+    :cond_4
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+.end method

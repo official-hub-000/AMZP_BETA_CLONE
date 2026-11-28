@@ -1,0 +1,33 @@
+.class public final Landroidx/compose/animation/core/TransitionKt$updateTransition$1$1$invoke$$inlined$onDispose$1;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Landroidx/compose/runtime/DisposableEffectResult;
+
+
+# instance fields
+.field public final synthetic a:Landroidx/compose/animation/core/Transition;
+
+
+# direct methods
+.method public constructor <init>(Landroidx/compose/animation/core/Transition;)V
+    .locals 0
+
+    iput-object p1, p0, Landroidx/compose/animation/core/TransitionKt$updateTransition$1$1$invoke$$inlined$onDispose$1;->a:Landroidx/compose/animation/core/Transition;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final dispose()V
+    .locals 1
+
+    iget-object v0, p0, Landroidx/compose/animation/core/TransitionKt$updateTransition$1$1$invoke$$inlined$onDispose$1;->a:Landroidx/compose/animation/core/Transition;
+
+    invoke-virtual {v0}, Landroidx/compose/animation/core/Transition;->h()V
+
+    return-void
+.end method

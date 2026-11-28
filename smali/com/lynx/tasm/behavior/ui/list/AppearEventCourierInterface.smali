@@ -1,0 +1,19 @@
+.class public interface abstract Lcom/lynx/tasm/behavior/ui/list/AppearEventCourierInterface;
+.super Ljava/lang/Object;
+
+
+# virtual methods
+.method public abstract dispose()V
+.end method
+
+.method public abstract holderAttached(Lcom/lynx/tasm/behavior/ui/list/ListViewHolder;)V
+.end method
+
+.method public abstract onListLayout()V
+.end method
+
+.method public abstract onListNodeAttached(Lcom/lynx/tasm/behavior/ui/list/ListViewHolder;)V
+.end method
+
+.method public abstract onListNodeDetached(Lcom/lynx/tasm/behavior/ui/list/ListViewHolder;)V
+.end method

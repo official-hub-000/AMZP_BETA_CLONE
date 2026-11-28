@@ -1,0 +1,227 @@
+.class public Lcom/applovin/impl/o2$b;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/applovin/impl/o2;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "b"
+.end annotation
+
+
+# instance fields
+.field public final a:Lcom/applovin/impl/o2$c;
+
+.field public b:Z
+
+.field public c:Landroid/text/SpannedString;
+
+.field public d:Landroid/text/SpannedString;
+
+.field public e:Ljava/lang/String;
+
+.field public f:Ljava/lang/String;
+
+.field public g:I
+
+.field public h:I
+
+.field public i:I
+
+.field public j:I
+
+.field public k:I
+
+.field public l:I
+
+.field public m:Z
+
+
+# direct methods
+.method public constructor <init>(Lcom/applovin/impl/o2$c;)V
+    .locals 2
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    const/4 v1, 0x0
+
+    iput v1, p0, Lcom/applovin/impl/o2$b;->g:I
+
+    iput v1, p0, Lcom/applovin/impl/o2$b;->h:I
+
+    const/high16 v0, -0x1000000
+
+    iput v0, p0, Lcom/applovin/impl/o2$b;->i:I
+
+    iput v0, p0, Lcom/applovin/impl/o2$b;->j:I
+
+    iput v1, p0, Lcom/applovin/impl/o2$b;->k:I
+
+    iput v1, p0, Lcom/applovin/impl/o2$b;->l:I
+
+    iput-object p1, p0, Lcom/applovin/impl/o2$b;->a:Lcom/applovin/impl/o2$c;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public a(I)Lcom/applovin/impl/o2$b;
+    .locals 0
+
+    iput p1, p0, Lcom/applovin/impl/o2$b;->h:I
+
+    return-object p0
+.end method
+
+.method public a(Landroid/content/Context;)Lcom/applovin/impl/o2$b;
+    .locals 1
+
+    const v0, 0x7f0804da
+
+    iput v0, p0, Lcom/applovin/impl/o2$b;->h:I
+
+    const v0, 0x7f060140
+
+    invoke-static {v0, p1}, Lcom/applovin/impl/m0;->a(ILandroid/content/Context;)I
+
+    move-result v0
+
+    iput v0, p0, Lcom/applovin/impl/o2$b;->l:I
+
+    return-object p0
+.end method
+
+.method public a(Landroid/text/SpannedString;)Lcom/applovin/impl/o2$b;
+    .locals 0
+
+    iput-object p1, p0, Lcom/applovin/impl/o2$b;->d:Landroid/text/SpannedString;
+
+    return-object p0
+.end method
+
+.method public a(Ljava/lang/String;)Lcom/applovin/impl/o2$b;
+    .locals 0
+
+    iput-object p1, p0, Lcom/applovin/impl/o2$b;->f:Ljava/lang/String;
+
+    return-object p0
+.end method
+
+.method public a(Z)Lcom/applovin/impl/o2$b;
+    .locals 0
+
+    iput-boolean p1, p0, Lcom/applovin/impl/o2$b;->b:Z
+
+    return-object p0
+.end method
+
+.method public a()Lcom/applovin/impl/o2;
+    .locals 1
+
+    new-instance v0, Lcom/applovin/impl/o2;
+
+    invoke-direct {v0, p0}, Lcom/applovin/impl/o2;-><init>(Lcom/applovin/impl/o2$b;)V
+
+    return-object v0
+.end method
+
+.method public b(I)Lcom/applovin/impl/o2$b;
+    .locals 0
+
+    iput p1, p0, Lcom/applovin/impl/o2$b;->l:I
+
+    return-object p0
+.end method
+
+.method public b(Landroid/text/SpannedString;)Lcom/applovin/impl/o2$b;
+    .locals 0
+
+    iput-object p1, p0, Lcom/applovin/impl/o2$b;->c:Landroid/text/SpannedString;
+
+    return-object p0
+.end method
+
+.method public b(Ljava/lang/String;)Lcom/applovin/impl/o2$b;
+    .locals 0
+
+    iput-object p1, p0, Lcom/applovin/impl/o2$b;->e:Ljava/lang/String;
+
+    return-object p0
+.end method
+
+.method public b(Z)Lcom/applovin/impl/o2$b;
+    .locals 0
+
+    iput-boolean p1, p0, Lcom/applovin/impl/o2$b;->m:Z
+
+    return-object p0
+.end method
+
+.method public c(I)Lcom/applovin/impl/o2$b;
+    .locals 0
+
+    iput p1, p0, Lcom/applovin/impl/o2$b;->j:I
+
+    return-object p0
+.end method
+
+.method public c(Ljava/lang/String;)Lcom/applovin/impl/o2$b;
+    .locals 1
+
+    invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    new-instance v0, Landroid/text/SpannedString;
+
+    invoke-direct {v0, p1}, Landroid/text/SpannedString;-><init>(Ljava/lang/CharSequence;)V
+
+    :goto_0
+    invoke-virtual {p0, v0}, Lcom/applovin/impl/o2$b;->a(Landroid/text/SpannedString;)Lcom/applovin/impl/o2$b;
+
+    return-object p0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    goto :goto_0
+.end method
+
+.method public d(I)Lcom/applovin/impl/o2$b;
+    .locals 0
+
+    iput p1, p0, Lcom/applovin/impl/o2$b;->i:I
+
+    return-object p0
+.end method
+
+.method public d(Ljava/lang/String;)Lcom/applovin/impl/o2$b;
+    .locals 1
+
+    invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    new-instance v0, Landroid/text/SpannedString;
+
+    invoke-direct {v0, p1}, Landroid/text/SpannedString;-><init>(Ljava/lang/CharSequence;)V
+
+    :goto_0
+    invoke-virtual {p0, v0}, Lcom/applovin/impl/o2$b;->b(Landroid/text/SpannedString;)Lcom/applovin/impl/o2$b;
+
+    return-object p0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    goto :goto_0
+.end method

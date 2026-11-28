@@ -1,0 +1,119 @@
+.class public final Lcom/vega/kmp/agent/core/util/collection/CopyOnWriteArrayList$iterator$1;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/util/Iterator;
+.implements Lkotlin/jvm/internal/markers/KMutableIterator;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/vega/kmp/agent/core/util/collection/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Ljava/util/Iterator<",
+        "TT;>;",
+        "Lkotlin/jvm/internal/markers/KMutableIterator;"
+    }
+.end annotation
+
+
+# instance fields
+.field public a:I
+
+.field public final synthetic b:Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "TT;>;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(Ljava/util/List;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "+TT;>;)V"
+        }
+    .end annotation
+
+    iput-object p1, p0, Lcom/vega/kmp/agent/core/util/collection/CopyOnWriteArrayList$iterator$1;->b:Ljava/util/List;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final hasNext()Z
+    .locals 2
+
+    iget v1, p0, Lcom/vega/kmp/agent/core/util/collection/CopyOnWriteArrayList$iterator$1;->a:I
+
+    iget-object v0, p0, Lcom/vega/kmp/agent/core/util/collection/CopyOnWriteArrayList$iterator$1;->b:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    if-ge v1, v0, :cond_0
+
+    const/4 v0, 0x1
+
+    :goto_0
+    return v0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    goto :goto_0
+.end method
+
+.method public final next()Ljava/lang/Object;
+    .locals 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()TT;"
+        }
+    .end annotation
+
+    iget-object v2, p0, Lcom/vega/kmp/agent/core/util/collection/CopyOnWriteArrayList$iterator$1;->b:Ljava/util/List;
+
+    iget v1, p0, Lcom/vega/kmp/agent/core/util/collection/CopyOnWriteArrayList$iterator$1;->a:I
+
+    add-int/lit8 v0, v1, 0x1
+
+    iput v0, p0, Lcom/vega/kmp/agent/core/util/collection/CopyOnWriteArrayList$iterator$1;->a:I
+
+    invoke-interface {v2, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public final remove()V
+    .locals 2
+
+    new-instance v1, Ljava/lang/UnsupportedOperationException;
+
+    const-string v0, "Iterator.remove is unsupported"
+
+    invoke-direct {v1, v0}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
+
+    throw v1
+.end method

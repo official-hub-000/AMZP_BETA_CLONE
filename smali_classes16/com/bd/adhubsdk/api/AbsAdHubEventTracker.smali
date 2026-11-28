@@ -1,0 +1,15 @@
+.class public interface abstract Lcom/bd/adhubsdk/api/AbsAdHubEventTracker;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/bd/adhubsdk/api/AbsAdHubEventTracker$DefaultImpls;
+    }
+.end annotation
+
+
+# virtual methods
+.method public abstract a()V
+.end method

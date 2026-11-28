@@ -1,0 +1,93 @@
+.class public final Lcom/google/android/gms/dynamic/zad;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/google/android/gms/dynamic/zah;
+
+
+# instance fields
+.field public final synthetic zaa:Landroid/widget/FrameLayout;
+
+.field public final synthetic zab:Landroid/view/LayoutInflater;
+
+.field public final synthetic zac:Landroid/view/ViewGroup;
+
+.field public final synthetic zad:Landroid/os/Bundle;
+
+.field public final synthetic zae:Lcom/google/android/gms/dynamic/DeferredLifecycleHelper;
+
+
+# direct methods
+.method public constructor <init>(Lcom/google/android/gms/dynamic/DeferredLifecycleHelper;Landroid/widget/FrameLayout;Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/google/android/gms/dynamic/zad;->zae:Lcom/google/android/gms/dynamic/DeferredLifecycleHelper;
+
+    iput-object p2, p0, Lcom/google/android/gms/dynamic/zad;->zaa:Landroid/widget/FrameLayout;
+
+    iput-object p3, p0, Lcom/google/android/gms/dynamic/zad;->zab:Landroid/view/LayoutInflater;
+
+    iput-object p4, p0, Lcom/google/android/gms/dynamic/zad;->zac:Landroid/view/ViewGroup;
+
+    iput-object p5, p0, Lcom/google/android/gms/dynamic/zad;->zad:Landroid/os/Bundle;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public static INVOKEVIRTUAL_com_google_android_gms_dynamic_zad_com_vega_launcher_lancet_RemoveViewLancet_removeAllViews(Landroid/widget/FrameLayout;)V
+    .locals 1
+
+    sget-object v0, Lcom/vega/launcher/lancet/RemoveViewLancet;->a:Lcom/vega/launcher/lancet/RemoveViewLancet$Companion;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    const/4 v0, 0x0
+
+    invoke-static {v0, p0}, Lcom/vega/launcher/lancet/RemoveViewLancet$Companion;->a(Landroid/view/View;Ljava/lang/Object;)V
+
+    invoke-virtual {p0}, Landroid/view/ViewGroup;->removeAllViews()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final zaa()I
+    .locals 1
+
+    const/4 v0, 0x2
+
+    return v0
+.end method
+
+.method public final zab(Lcom/google/android/gms/dynamic/LifecycleDelegate;)V
+    .locals 4
+
+    iget-object v0, p0, Lcom/google/android/gms/dynamic/zad;->zaa:Landroid/widget/FrameLayout;
+
+    invoke-static {v0}, Lcom/google/android/gms/dynamic/zad;->INVOKEVIRTUAL_com_google_android_gms_dynamic_zad_com_vega_launcher_lancet_RemoveViewLancet_removeAllViews(Landroid/widget/FrameLayout;)V
+
+    iget-object v0, p0, Lcom/google/android/gms/dynamic/zad;->zae:Lcom/google/android/gms/dynamic/DeferredLifecycleHelper;
+
+    invoke-static {v0}, Lcom/google/android/gms/dynamic/DeferredLifecycleHelper;->zaa(Lcom/google/android/gms/dynamic/DeferredLifecycleHelper;)Lcom/google/android/gms/dynamic/LifecycleDelegate;
+
+    move-result-object v3
+
+    iget-object v2, p0, Lcom/google/android/gms/dynamic/zad;->zab:Landroid/view/LayoutInflater;
+
+    iget-object v1, p0, Lcom/google/android/gms/dynamic/zad;->zac:Landroid/view/ViewGroup;
+
+    iget-object v0, p0, Lcom/google/android/gms/dynamic/zad;->zad:Landroid/os/Bundle;
+
+    invoke-interface {v3, v2, v1, v0}, Lcom/google/android/gms/dynamic/LifecycleDelegate;->onCreateView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;
+
+    move-result-object v1
+
+    iget-object v0, p0, Lcom/google/android/gms/dynamic/zad;->zaa:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    return-void
+.end method

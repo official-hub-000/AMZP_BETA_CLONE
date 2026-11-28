@@ -1,0 +1,88 @@
+.class public Lcom/vega/ve/db/dao/StableDao_Impl$1;
+.super Landroidx/room/EntityInsertionAdapter;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Landroidx/room/EntityInsertionAdapter<",
+        "Lcom/vega/ve/db/entity/StableEntity;",
+        ">;"
+    }
+.end annotation
+
+
+# direct methods
+.method public constructor <init>(Lcom/vega/ve/db/DraftDatabase;)V
+    .locals 0
+
+    invoke-direct {p0, p1}, Landroidx/room/EntityInsertionAdapter;-><init>(Landroidx/room/RoomDatabase;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final bind(Landroidx/sqlite/db/SupportSQLiteStatement;Ljava/lang/Object;)V
+    .locals 3
+
+    check-cast p2, Lcom/vega/ve/db/entity/StableEntity;
+
+    invoke-virtual {p2}, Lcom/vega/ve/db/entity/StableEntity;->getId()J
+
+    move-result-wide v1
+
+    const/4 v0, 0x1
+
+    invoke-interface {p1, v0, v1, v2}, Landroidx/sqlite/db/SupportSQLiteProgram;->bindLong(IJ)V
+
+    const/4 v1, 0x2
+
+    invoke-virtual {p2}, Lcom/vega/ve/db/entity/StableEntity;->getVideoId()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-interface {p1, v1, v0}, Landroidx/sqlite/db/SupportSQLiteProgram;->bindString(ILjava/lang/String;)V
+
+    const/4 v1, 0x3
+
+    invoke-virtual {p2}, Lcom/vega/ve/db/entity/StableEntity;->getVideoPath()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-interface {p1, v1, v0}, Landroidx/sqlite/db/SupportSQLiteProgram;->bindString(ILjava/lang/String;)V
+
+    const/4 v1, 0x4
+
+    invoke-virtual {p2}, Lcom/vega/ve/db/entity/StableEntity;->getMatrixPath()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-interface {p1, v1, v0}, Landroidx/sqlite/db/SupportSQLiteProgram;->bindString(ILjava/lang/String;)V
+
+    const/4 v2, 0x5
+
+    invoke-virtual {p2}, Lcom/vega/ve/db/entity/StableEntity;->getStartTime()J
+
+    move-result-wide v0
+
+    invoke-interface {p1, v2, v0, v1}, Landroidx/sqlite/db/SupportSQLiteProgram;->bindLong(IJ)V
+
+    const/4 v2, 0x6
+
+    invoke-virtual {p2}, Lcom/vega/ve/db/entity/StableEntity;->getEndTime()J
+
+    move-result-wide v0
+
+    invoke-interface {p1, v2, v0, v1}, Landroidx/sqlite/db/SupportSQLiteProgram;->bindLong(IJ)V
+
+    return-void
+.end method
+
+.method public final createQuery()Ljava/lang/String;
+    .locals 1
+
+    const-string v0, "INSERT OR REPLACE INTO `StableEntity` (`id`,`videoId`,`videoPath`,`matrixPath`,`startTime`,`endTime`) VALUES (?,?,?,?,?,?)"
+
+    return-object v0
+.end method

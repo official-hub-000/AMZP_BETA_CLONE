@@ -1,0 +1,257 @@
+.class public Lcom/iab/omid/library/bytedance1/internal/h;
+.super Ljava/lang/Object;
+
+
+# static fields
+.field public static final a:Lcom/iab/omid/library/bytedance1/internal/h;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Lcom/iab/omid/library/bytedance1/internal/h;
+
+    invoke-direct {v0}, Lcom/iab/omid/library/bytedance1/internal/h;-><init>()V
+
+    sput-object v0, Lcom/iab/omid/library/bytedance1/internal/h;->a:Lcom/iab/omid/library/bytedance1/internal/h;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public static INVOKEVIRTUAL_com_iab_omid_library_bytedance1_internal_h_com_vega_launcher_lancet_WebviewLancet_loadUrl(Landroid/webkit/WebView;Ljava/lang/String;)V
+    .locals 3
+
+    const/4 v0, 0x1
+
+    new-array v2, v0, [Ljava/lang/Object;
+
+    const/4 v0, 0x0
+
+    aput-object p1, v2, v0
+
+    const-string v1, "WebviewLancet"
+
+    const-string v0, "loadUrl: %s"
+
+    invoke-static {v1, v0, v2}, Lcom/vega/log/BLog;->i(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)V
+
+    invoke-static {}, Lcom/vega/launcher/lancet/WebviewLancet;->a()V
+
+    invoke-virtual {p0, p1}, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public static b(Landroid/webkit/WebView;Ljava/lang/String;)V
+    .locals 2
+
+    if-eqz p0, :cond_0
+
+    invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    const/4 v0, 0x0
+
+    :try_start_0
+    invoke-virtual {p0, p1, v0}, Landroid/webkit/WebView;->evaluateJavascript(Ljava/lang/String;Landroid/webkit/ValueCallback;)V
+
+    goto :goto_0
+    :try_end_0
+    .catch Ljava/lang/IllegalStateException; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v0, "javascript: "
+
+    invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/iab/omid/library/bytedance1/internal/h;->INVOKEVIRTUAL_com_iab_omid_library_bytedance1_internal_h_com_vega_launcher_lancet_WebviewLancet_loadUrl(Landroid/webkit/WebView;Ljava/lang/String;)V
+
+    :cond_0
+    :goto_0
+    return-void
+.end method
+
+
+# virtual methods
+.method public final varargs a(Landroid/webkit/WebView;Ljava/lang/String;[Ljava/lang/Object;)V
+    .locals 5
+
+    if-eqz p1, :cond_3
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    const/16 v0, 0x80
+
+    invoke-direct {v3, v0}, Ljava/lang/StringBuilder;-><init>(I)V
+
+    const-string v0, "if(window.omidBridge!==undefined){omidBridge."
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, "("
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    array-length v0, p3
+
+    if-lez v0, :cond_5
+
+    array-length v4, p3
+
+    const/4 v2, 0x0
+
+    :goto_0
+    if-ge v2, v4, :cond_4
+
+    aget-object v1, p3, v2
+
+    if-nez v1, :cond_0
+
+    const-string v1, "null"
+
+    :goto_1
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :goto_2
+    const-string v0, ","
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    instance-of v0, v1, Ljava/lang/String;
+
+    if-eqz v0, :cond_2
+
+    invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v0, "{"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    goto :goto_1
+
+    :cond_1
+    const/16 v0, 0x22
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    goto :goto_2
+
+    :cond_2
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    goto :goto_2
+
+    :cond_3
+    const-string v0, "The WebView is null for "
+
+    invoke-virtual {v0, p2}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v0, Lcom/iab/omid/library/bytedance1/a;->a:Ljava/lang/Boolean;
+
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_7
+
+    invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_7
+
+    const-string v0, "OMIDLIB"
+
+    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    goto :goto_3
+
+    :cond_4
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->length()I
+
+    move-result v0
+
+    add-int/lit8 v0, v0, -0x1
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->setLength(I)V
+
+    :cond_5
+    const-string v0, ")}"
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {p1}, Landroid/webkit/WebView;->getHandler()Landroid/os/Handler;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_6
+
+    invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
+
+    move-result-object v1
+
+    invoke-virtual {v2}, Landroid/os/Handler;->getLooper()Landroid/os/Looper;
+
+    move-result-object v0
+
+    if-ne v1, v0, :cond_8
+
+    :cond_6
+    invoke-static {p1, v3}, Lcom/iab/omid/library/bytedance1/internal/h;->b(Landroid/webkit/WebView;Ljava/lang/String;)V
+
+    :cond_7
+    :goto_3
+    return-void
+
+    :cond_8
+    new-instance v0, Lcom/iab/omid/library/bytedance1/internal/h$a;
+
+    invoke-direct {v0, p0, p1, v3}, Lcom/iab/omid/library/bytedance1/internal/h$a;-><init>(Lcom/iab/omid/library/bytedance1/internal/h;Landroid/webkit/WebView;Ljava/lang/String;)V
+
+    invoke-virtual {v2, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    goto :goto_3
+.end method

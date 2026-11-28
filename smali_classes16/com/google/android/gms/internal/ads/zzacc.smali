@@ -1,0 +1,45 @@
+.class public final synthetic Lcom/google/android/gms/internal/ads/zzacc;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic zza:Lcom/google/android/gms/internal/ads/zzaci;
+
+.field public final synthetic zzb:J
+
+.field public final synthetic zzc:I
+
+
+# direct methods
+.method public synthetic constructor <init>(Lcom/google/android/gms/internal/ads/zzaci;JI)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/google/android/gms/internal/ads/zzacc;->zza:Lcom/google/android/gms/internal/ads/zzaci;
+
+    iput-wide p2, p0, Lcom/google/android/gms/internal/ads/zzacc;->zzb:J
+
+    iput p4, p0, Lcom/google/android/gms/internal/ads/zzacc;->zzc:I
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 4
+
+    iget-object v3, p0, Lcom/google/android/gms/internal/ads/zzacc;->zza:Lcom/google/android/gms/internal/ads/zzaci;
+
+    iget-wide v1, p0, Lcom/google/android/gms/internal/ads/zzacc;->zzb:J
+
+    iget v0, p0, Lcom/google/android/gms/internal/ads/zzacc;->zzc:I
+
+    invoke-static {v3, v1, v2, v0}, Lcom/google/android/gms/internal/ads/zzaci;->zzc(Lcom/google/android/gms/internal/ads/zzaci;JI)V
+
+    return-void
+.end method

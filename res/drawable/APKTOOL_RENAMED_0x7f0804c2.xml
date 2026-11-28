@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list android:oneshot="false"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:duration="100" android:drawable="@drawable/nkc" />
+    <item android:duration="100" android:drawable="@drawable/nkg" />
+    <item android:duration="100" android:drawable="@drawable/nkh" />
+    <item android:duration="100" android:drawable="@drawable/nki" />
+    <item android:duration="100" android:drawable="@drawable/nkj" />
+    <item android:duration="100" android:drawable="@drawable/nk0" />
+    <item android:duration="100" android:drawable="@drawable/nk1" />
+    <item android:duration="100" android:drawable="@drawable/nk2" />
+    <item android:duration="100" android:drawable="@drawable/nk3" />
+    <item android:duration="100" android:drawable="@drawable/nkd" />
+    <item android:duration="100" android:drawable="@drawable/nke" />
+    <item android:duration="100" android:drawable="@drawable/nkf" />
+</animation-list>

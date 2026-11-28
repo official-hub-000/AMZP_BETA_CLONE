@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout n0:orientation="vertical" n0:layout_width="match_parent" n0:layout_height="50.0dp"
+  xmlns:n0="http://schemas.android.com/apk/res/android">
+    <View n0:background="@color/APKTOOL_RENAMED_0x7f06062f" n0:layout_width="match_parent" n0:layout_height="1.0dp" />
+    <com.vega.theme.text.VegaTextView n0:textColor="@color/_e" n0:gravity="center" n0:id="@id/reportName" n0:layout_width="match_parent" n0:layout_height="match_parent" n0:text="@string/l66" />
+</LinearLayout>

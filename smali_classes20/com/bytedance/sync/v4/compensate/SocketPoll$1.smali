@@ -1,0 +1,38 @@
+.class public Lcom/bytedance/sync/v4/compensate/SocketPoll$1;
+.super Lcom/bytedance/sync/Singleton;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lcom/bytedance/sync/Singleton<",
+        "Landroid/os/Handler;",
+        ">;"
+    }
+.end annotation
+
+
+# virtual methods
+.method public final a([Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 3
+
+    new-instance v2, Lcom/bytedance/bpea/transmit/delegate/BPEAHandler;
+
+    const-class v0, Lcom/bytedance/sync/interfaze/ILooper;
+
+    invoke-static {v0}, Lcom/ss/android/ug/bus/UgBusFramework;->getService(Ljava/lang/Class;)Lcom/ss/android/ug/bus/IUgBusService;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/bytedance/sync/interfaze/ILooper;
+
+    invoke-interface {v0}, Lcom/bytedance/sync/interfaze/ILooper;->get()Landroid/os/Looper;
+
+    move-result-object v1
+
+    const/4 v0, 0x0
+
+    invoke-direct {v2, v1, v0}, Lcom/bytedance/bpea/transmit/delegate/BPEAHandler;-><init>(Landroid/os/Looper;Landroid/os/Handler$Callback;)V
+
+    return-object v2
+.end method

@@ -1,0 +1,71 @@
+.class public final synthetic LX/1XW;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Landroid/view/View$OnClickListener;
+
+
+# instance fields
+.field public final synthetic a:Lcom/xt/retouch/business/templatetob/fragment/frameview/ShapeLayerFrameView;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lcom/xt/retouch/business/templatetob/fragment/frameview/ShapeLayerFrameView;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, LX/1XW;->a:Lcom/xt/retouch/business/templatetob/fragment/frameview/ShapeLayerFrameView;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final onClick(Landroid/view/View;)V
+    .locals 5
+
+    iget-object v2, p0, LX/1XW;->a:Lcom/xt/retouch/business/templatetob/fragment/frameview/ShapeLayerFrameView;
+
+    iget-object v0, v2, Lcom/xt/retouch/business/templatetob/fragment/frameview/ShapeLayerFrameView;->z0:Lcom/xt/retouch/business/api/report/IBusinessPicReporter;
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {v0}, Lcom/xt/retouch/business/api/report/IBusinessPicReporter;->b()Lcom/xt/retouch/business/api/report/BusinessReportContext;
+
+    move-result-object v1
+
+    if-nez v1, :cond_2
+
+    :cond_0
+    :goto_0
+    invoke-virtual {v2}, Lcom/xt/retouch/edit/base/view/layer/BusiniessMaterialLayerFrameView;->getStickerEventListener()Lcom/xt/retouch/edit/base/view/layer/StickerFrameView$StickerEventListener;
+
+    move-result-object v4
+
+    if-eqz v4, :cond_1
+
+    new-instance v3, Lcom/xt/retouch/edit/base/view/BaseLayerFrameView$FrameEvent;
+
+    invoke-virtual {v2}, Lcom/xt/retouch/edit/base/view/BaseLayerFrameView;->getLayerInfo()Lcom/retouch/layermanager/api/layer/Layer;
+
+    move-result-object v2
+
+    const/4 v1, 0x0
+
+    const-string v0, "edit_svg"
+
+    invoke-direct {v3, v2, v0, v1}, Lcom/xt/retouch/edit/base/view/BaseLayerFrameView$FrameEvent;-><init>(Lcom/retouch/layermanager/api/layer/Layer;Ljava/lang/String;F)V
+
+    invoke-interface {v4, v3}, Lcom/xt/retouch/edit/base/view/layer/StickerFrameView$StickerEventListener;->a(Lcom/xt/retouch/edit/base/view/BaseLayerFrameView$FrameEvent;)V
+
+    :cond_1
+    return-void
+
+    :cond_2
+    sget-object v0, Lcom/xt/retouch/business/api/report/BusinessReportContext$PanelSource;->b:Lcom/xt/retouch/business/api/report/BusinessReportContext$PanelSource;
+
+    invoke-virtual {v1, v0}, Lcom/xt/retouch/business/api/report/BusinessReportContext;->b(Lcom/xt/retouch/business/api/report/BusinessReportContext$PanelSource;)V
+
+    goto :goto_0
+.end method

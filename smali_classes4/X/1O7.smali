@@ -1,0 +1,33 @@
+.class public final synthetic LX/1O7;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Landroid/view/View$OnClickListener;
+
+
+# instance fields
+.field public final synthetic a:Lcom/xt/edit/design/cutout/piceditor/PicCutoutFragment;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lcom/xt/edit/design/cutout/piceditor/PicCutoutFragment;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, LX/1O7;->a:Lcom/xt/edit/design/cutout/piceditor/PicCutoutFragment;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final onClick(Landroid/view/View;)V
+    .locals 1
+
+    iget-object v0, p0, LX/1O7;->a:Lcom/xt/edit/design/cutout/piceditor/PicCutoutFragment;
+
+    invoke-virtual {v0}, Lcom/xt/edit/design/cutout/piceditor/PicCutoutFragment;->d4()V
+
+    return-void
+.end method

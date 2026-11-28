@@ -1,0 +1,2 @@
+.class public interface abstract Landroidx/compose/ui/text/font/FontFamilyTypefaceAdapter;
+.super Ljava/lang/Object;

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-selector
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true" android:id="@id/on" android:drawable="@drawable/lg-" />
+    <item android:id="@id/off" android:drawable="@drawable/lg8" />
+    <transition android:drawable="@drawable/APKTOOL_RENAMED_0x7f08103d" android:toId="@id/off" android:fromId="@id/on" />
+    <transition android:drawable="@drawable/lg9" android:toId="@id/on" android:fromId="@id/off" />
+</animated-selector>

@@ -1,0 +1,30 @@
+.class public final Lcom/vega/publish/template/publish/viewmodel/TemplateConfigAggregationScrollableComponents;
+.super Ljava/lang/Object;
+
+
+# instance fields
+.field public final a:Landroidx/lifecycle/LiveData;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Landroidx/lifecycle/LiveData<",
+            "Lcom/vega/publish/template/publish/viewmodel/TemplateConfigAggregationState;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(Landroidx/lifecycle/MutableLiveData;)V
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/vega/publish/template/publish/viewmodel/TemplateConfigAggregationScrollableComponents;->a:Landroidx/lifecycle/LiveData;
+
+    return-void
+.end method

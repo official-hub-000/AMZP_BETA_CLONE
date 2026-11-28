@@ -1,0 +1,85 @@
+.class public final Lcom/vega/feedx/nativefeed/feedlist/domain/BaseFeedListUseCase$RequestResult;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/vega/feedx/nativefeed/feedlist/domain/BaseFeedListUseCase;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "RequestResult"
+.end annotation
+
+
+# instance fields
+.field public final a:Lcom/vega/core/net/Response;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lcom/vega/core/net/Response<",
+            "Lcom/vega/feedx/nativefeed/feedlist/domain/WrapPageListResponseData;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field public final b:Z
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 3
+
+    const/4 v2, 0x3
+
+    const/4 v1, 0x0
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v1, v0, v2}, Lcom/vega/feedx/nativefeed/feedlist/domain/BaseFeedListUseCase$RequestResult;-><init>(Lcom/vega/core/net/Response;ZI)V
+
+    return-void
+.end method
+
+.method public constructor <init>(Lcom/vega/core/net/Response;Z)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/vega/core/net/Response<",
+            "Lcom/vega/feedx/nativefeed/feedlist/domain/WrapPageListResponseData;",
+            ">;Z)V"
+        }
+    .end annotation
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/vega/feedx/nativefeed/feedlist/domain/BaseFeedListUseCase$RequestResult;->a:Lcom/vega/core/net/Response;
+
+    iput-boolean p2, p0, Lcom/vega/feedx/nativefeed/feedlist/domain/BaseFeedListUseCase$RequestResult;->b:Z
+
+    return-void
+.end method
+
+.method public synthetic constructor <init>(Lcom/vega/core/net/Response;ZI)V
+    .locals 1
+
+    and-int/lit8 v0, p3, 0x1
+
+    if-eqz v0, :cond_0
+
+    const/4 p1, 0x0
+
+    :cond_0
+    and-int/lit8 v0, p3, 0x2
+
+    if-eqz v0, :cond_1
+
+    const/4 p2, 0x0
+
+    :cond_1
+    invoke-direct {p0, p1, p2}, Lcom/vega/feedx/nativefeed/feedlist/domain/BaseFeedListUseCase$RequestResult;-><init>(Lcom/vega/core/net/Response;Z)V
+
+    return-void
+.end method

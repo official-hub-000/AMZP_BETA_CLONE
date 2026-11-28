@@ -1,0 +1,52 @@
+.class public final Lcom/vega/search/history/SearchHistory$bindViewEvent$1$4;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function0;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lkotlin/jvm/functions/Function0<",
+        "Lkotlin/Unit;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic e:Lcom/vega/search/history/SearchHistory;
+
+
+# direct methods
+.method public constructor <init>(Lcom/vega/search/history/SearchHistory;)V
+    .locals 1
+
+    iput-object p1, p0, Lcom/vega/search/history/SearchHistory$bindViewEvent$1$4;->e:Lcom/vega/search/history/SearchHistory;
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke()Ljava/lang/Object;
+    .locals 2
+
+    iget-object v0, p0, Lcom/vega/search/history/SearchHistory$bindViewEvent$1$4;->e:Lcom/vega/search/history/SearchHistory;
+
+    iget-object v1, v0, Lcom/vega/search/history/SearchHistory;->o:Lcom/vega/search/history/model/SearchHistoryModel;
+
+    iget-object v0, v0, Lcom/vega/search/history/SearchHistory;->d:Lcom/vega/search/history/SearchHistoryScene;
+
+    invoke-virtual {v1, v0}, Lcom/vega/search/history/model/SearchHistoryModel;->w6(Lcom/vega/search/history/SearchHistoryScene;)V
+
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+.end method

@@ -1,0 +1,15 @@
+.class public Lcom/bytedance/ies/abmock/scope/module/Profile;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/bytedance/ies/abmock/scope/IScope;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method

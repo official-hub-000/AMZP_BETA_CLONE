@@ -1,0 +1,13 @@
+.class public interface abstract Lcom/ss/android/token/TokenConstants$Result;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/ss/android/token/TokenConstants;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "Result"
+.end annotation

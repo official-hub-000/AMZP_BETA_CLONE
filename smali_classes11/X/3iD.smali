@@ -1,0 +1,65 @@
+.class public final synthetic LX/3iD;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic a:Lcom/vega/edit/figure/view/panel/auto/preset/FigureAutoPresetPagerLifecycle;
+
+.field public final synthetic b:Ljava/util/List;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lcom/vega/edit/figure/view/panel/auto/preset/FigureAutoPresetPagerLifecycle;Ljava/util/List;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, LX/3iD;->a:Lcom/vega/edit/figure/view/panel/auto/preset/FigureAutoPresetPagerLifecycle;
+
+    iput-object p2, p0, LX/3iD;->b:Ljava/util/List;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 4
+
+    iget-object v3, p0, LX/3iD;->a:Lcom/vega/edit/figure/view/panel/auto/preset/FigureAutoPresetPagerLifecycle;
+
+    iget-object v2, p0, LX/3iD;->b:Ljava/util/List;
+
+    iget-object v1, v3, Lcom/vega/edit/figure/view/panel/auto/preset/FigureAutoPresetPagerLifecycle;->K:Landroidx/recyclerview/widget/RecyclerView;
+
+    if-nez v1, :cond_0
+
+    :goto_0
+    iget-object v0, v3, Lcom/vega/edit/figure/view/panel/auto/preset/FigureAutoPresetPagerLifecycle;->N:Lcom/vega/edit/figure/view/panel/auto/preset/FigureAutoPresetSliderItemAdapter;
+
+    invoke-virtual {v0, v2}, Lcom/vega/edit/figure/view/panel/auto/preset/FigureAutoPresetSliderItemAdapter;->b0(Ljava/util/List;)V
+
+    return-void
+
+    :cond_0
+    invoke-interface {v2}, Ljava/util/List;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    const/16 v0, 0x8
+
+    :goto_1
+    invoke-virtual {v1, v0}, Landroid/view/View;->setVisibility(I)V
+
+    goto :goto_0
+
+    :cond_1
+    const/4 v0, 0x0
+
+    goto :goto_1
+.end method

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout n0:orientation="horizontal" n0:layout_width="wrap_content" n0:layout_height="wrap_content"
+  xmlns:n0="http://schemas.android.com/apk/res/android">
+    <LinearLayout n0:gravity="center_horizontal" n0:orientation="vertical" n0:layout_width="wrap_content" n0:layout_height="wrap_content" n0:layout_marginRight="10.0dp">
+        <ImageView n0:layout_width="wrap_content" n0:layout_height="wrap_content" n0:src="@drawable/l3s" />
+        <com.vega.theme.text.VegaTextView n0:textSize="10.0dp" n0:textStyle="bold" n0:textColor="@color/se" n0:layout_width="wrap_content" n0:layout_height="wrap_content" n0:text="@string/q4f" />
+    </LinearLayout>
+    <LinearLayout n0:gravity="center_horizontal" n0:orientation="vertical" n0:layout_width="wrap_content" n0:layout_height="wrap_content" n0:layout_marginLeft="10.0dp" n0:layout_marginRight="10.0dp">
+        <ImageView n0:layout_width="wrap_content" n0:layout_height="wrap_content" n0:src="@drawable/l30" />
+        <com.vega.theme.text.VegaTextView n0:textSize="10.0dp" n0:textStyle="bold" n0:textColor="@color/se" n0:layout_width="wrap_content" n0:layout_height="wrap_content" n0:text="@string/lq5" />
+    </LinearLayout>
+    <LinearLayout n0:gravity="center_horizontal" n0:orientation="vertical" n0:layout_width="wrap_content" n0:layout_height="wrap_content" n0:layout_marginLeft="10.0dp">
+        <ImageView n0:layout_width="wrap_content" n0:layout_height="wrap_content" n0:src="@drawable/l3h" />
+        <com.vega.theme.text.VegaTextView n0:textSize="10.0dp" n0:textStyle="bold" n0:textColor="@color/se" n0:layout_width="wrap_content" n0:layout_height="wrap_content" n0:text="@string/qda" />
+    </LinearLayout>
+</LinearLayout>

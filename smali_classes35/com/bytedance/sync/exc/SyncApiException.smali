@@ -1,0 +1,41 @@
+.class public Lcom/bytedance/sync/exc/SyncApiException;
+.super Ljava/lang/Exception;
+
+# interfaces
+.implements Lcom/bytedance/sync/exc/SyncException;
+
+
+# instance fields
+.field public final a:I
+
+
+# direct methods
+.method public constructor <init>(ILjava/lang/String;)V
+    .locals 0
+
+    invoke-direct {p0, p2}, Ljava/lang/Exception;-><init>(Ljava/lang/String;)V
+
+    iput p1, p0, Lcom/bytedance/sync/exc/SyncApiException;->a:I
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a()Ljava/lang/String;
+    .locals 1
+
+    invoke-virtual {p0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public final getErrorCode()I
+    .locals 1
+
+    iget v0, p0, Lcom/bytedance/sync/exc/SyncApiException;->a:I
+
+    return v0
+.end method

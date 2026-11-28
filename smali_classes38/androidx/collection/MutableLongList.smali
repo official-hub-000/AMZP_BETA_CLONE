@@ -1,0 +1,24 @@
+.class public final Landroidx/collection/MutableLongList;
+.super Landroidx/collection/LongList;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 1
+
+    const/16 v0, 0x10
+
+    invoke-direct {p0, v0}, Landroidx/collection/LongList;-><init>(I)V
+
+    return-void
+.end method
+
+.method public constructor <init>(I)V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Landroidx/collection/LongList;-><init>(I)V
+
+    return-void
+.end method

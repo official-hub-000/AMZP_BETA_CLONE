@@ -1,0 +1,28 @@
+.class public interface abstract Lttpobfuscated/xa;
+.super Ljava/lang/Object;
+
+
+# virtual methods
+.method public abstract a()Ljava/lang/String;
+.end method
+
+.method public abstract a(Lttpobfuscated/ga;)Ljava/lang/String;
+.end method
+
+.method public abstract a(Lttpobfuscated/h7;Lttpobfuscated/lc;)Ljava/lang/String;
+.end method
+
+.method public abstract a(II)V
+.end method
+
+.method public abstract a(IILttpobfuscated/h7;Lttpobfuscated/lc;Lttpobfuscated/hc;)V
+.end method
+
+.method public abstract a(Ljava/lang/String;)V
+.end method
+
+.method public abstract a(Lttp/orbu/sdk/requestvalidator/OrbuResult;Ljava/lang/Throwable;)V
+.end method
+
+.method public abstract b()Ljava/lang/Throwable;
+.end method

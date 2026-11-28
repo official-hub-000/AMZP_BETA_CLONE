@@ -1,0 +1,66 @@
+.class public final Lcom/vega/launcher/init/InitManager$checkActivityStatus$1;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/vega/core/api/LoginStateListener;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final c()V
+    .locals 0
+
+    return-void
+.end method
+
+.method public final h()V
+    .locals 0
+
+    return-void
+.end method
+
+.method public final j(Z)V
+    .locals 6
+
+    if-eqz p1, :cond_0
+
+    sget-object v0, Lcom/vega/launcher/init/InitManager;->a:Lcom/vega/launcher/init/InitManager;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    sget-object v0, Lkotlinx/coroutines/GlobalScope;->INSTANCE:Lkotlinx/coroutines/GlobalScope;
+
+    invoke-static {}, Lkotlinx/coroutines/Dispatchers;->getIO()Lkotlinx/coroutines/CoroutineDispatcher;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    new-instance v3, Lcom/vega/launcher/init/InitManager$requestActivityStatus$1;
+
+    invoke-direct {v3, v2}, Lcom/vega/launcher/init/InitManager$requestActivityStatus$1;-><init>(Lkotlin/coroutines/Continuation;)V
+
+    const/4 v4, 0x2
+
+    move-object v5, v2
+
+    invoke-static/range {v0 .. v5}, Lkotlinx/coroutines/BuildersKt__Builders_commonKt;->launch$default(Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/CoroutineContext;Lkotlinx/coroutines/CoroutineStart;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lkotlinx/coroutines/Job;
+
+    :cond_0
+    return-void
+.end method
+
+.method public final k()V
+    .locals 0
+
+    return-void
+.end method

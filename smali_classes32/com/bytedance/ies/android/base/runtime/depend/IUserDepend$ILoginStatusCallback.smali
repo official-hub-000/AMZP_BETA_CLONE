@@ -1,0 +1,13 @@
+.class public interface abstract Lcom/bytedance/ies/android/base/runtime/depend/IUserDepend$ILoginStatusCallback;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/bytedance/ies/android/base/runtime/depend/IUserDepend;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "ILoginStatusCallback"
+.end annotation

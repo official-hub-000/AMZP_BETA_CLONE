@@ -1,0 +1,124 @@
+.class public final Lcom/vega/commonedit/digitalhuman/customize/guide/BaseCustomizeGuideDialog$notifyRecord$1$1;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function1;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/vega/commonedit/digitalhuman/customize/guide/BaseCustomizeGuideDialog$notifyRecord$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Lkotlin/jvm/functions/Function1<",
+        "Lcom/vega/commonedit/digitalhuman/record/DigitalHumanRecordResult;",
+        "Landroid/content/Intent;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic a:Lcom/vega/commonedit/digitalhuman/customize/guide/BaseCustomizeGuideDialog;
+
+.field public final synthetic b:Landroidx/fragment/app/FragmentActivity;
+
+
+# direct methods
+.method public constructor <init>(Lcom/vega/commonedit/digitalhuman/customize/guide/BaseCustomizeGuideDialog;Landroidx/fragment/app/FragmentActivity;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/vega/commonedit/digitalhuman/customize/guide/BaseCustomizeGuideDialog$notifyRecord$1$1;->a:Lcom/vega/commonedit/digitalhuman/customize/guide/BaseCustomizeGuideDialog;
+
+    iput-object p2, p0, Lcom/vega/commonedit/digitalhuman/customize/guide/BaseCustomizeGuideDialog$notifyRecord$1$1;->b:Landroidx/fragment/app/FragmentActivity;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 8
+
+    check-cast p1, Lcom/vega/commonedit/digitalhuman/record/DigitalHumanRecordResult;
+
+    const-string v0, ""
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iget-object v0, p1, Lcom/vega/commonedit/digitalhuman/record/DigitalHumanRecordResult;->a:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v3
+
+    new-array v4, v3, [Ljava/lang/String;
+
+    const/4 v2, 0x0
+
+    const/4 v1, 0x0
+
+    :goto_0
+    if-ge v1, v3, :cond_0
+
+    iget-object v0, p1, Lcom/vega/commonedit/digitalhuman/record/DigitalHumanRecordResult;->a:Ljava/util/List;
+
+    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    aput-object v0, v4, v1
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    iget-object v0, p1, Lcom/vega/commonedit/digitalhuman/record/DigitalHumanRecordResult;->b:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    new-array v5, v1, [Ljava/lang/String;
+
+    :goto_1
+    if-ge v2, v1, :cond_1
+
+    iget-object v0, p1, Lcom/vega/commonedit/digitalhuman/record/DigitalHumanRecordResult;->b:Ljava/util/List;
+
+    invoke-interface {v0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    aput-object v0, v5, v2
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_1
+
+    :cond_1
+    iget-object v2, p0, Lcom/vega/commonedit/digitalhuman/customize/guide/BaseCustomizeGuideDialog$notifyRecord$1$1;->a:Lcom/vega/commonedit/digitalhuman/customize/guide/BaseCustomizeGuideDialog;
+
+    iget-object v3, p0, Lcom/vega/commonedit/digitalhuman/customize/guide/BaseCustomizeGuideDialog$notifyRecord$1$1;->b:Landroidx/fragment/app/FragmentActivity;
+
+    const/4 v6, 0x1
+
+    const-string v7, "record"
+
+    invoke-virtual/range {v2 .. v7}, Lcom/vega/commonedit/digitalhuman/customize/guide/BaseCustomizeGuideDialog;->Y3(Landroidx/fragment/app/FragmentActivity;[Ljava/lang/String;[Ljava/lang/String;ZLjava/lang/String;)Landroid/content/Intent;
+
+    move-result-object v0
+
+    return-object v0
+.end method

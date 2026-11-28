@@ -1,0 +1,148 @@
+.class public final synthetic Lcn/capcut/ad/analyze/CNTeaEventListener$eventHandlers$2$7;
+.super LX/315;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function1;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcn/capcut/ad/analyze/CNTeaEventListener;-><init>(Ljava/util/Map;Ljava/lang/String;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1001
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "LX/315;",
+        "Lkotlin/jvm/functions/Function1<",
+        "Lcn/capcut/ad/model/AdEvent;",
+        "Lkotlin/Unit;",
+        ">;"
+    }
+.end annotation
+
+
+# direct methods
+.method public constructor <init>(Lcn/capcut/ad/analyze/CNTeaEventListener;)V
+    .locals 7
+
+    const/4 v1, 0x1
+
+    const-class v3, Lcn/capcut/ad/analyze/CNTeaEventListener;
+
+    const-string v4, "onAdLoadTimeout"
+
+    const-string v5, "onAdLoadTimeout(Lcn/capcut/ad/model/AdEvent;)V"
+
+    const/4 v6, 0x0
+
+    move-object v0, p0
+
+    move-object v2, p1
+
+    invoke-direct/range {v0 .. v6}, LX/315;-><init>(ILjava/lang/Object;Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 15
+
+    move-object/from16 v2, p1
+
+    check-cast v2, Lcn/capcut/ad/model/AdEvent;
+
+    const-string v1, ""
+
+    invoke-static {v2, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iget-object v0, p0, Lkotlin/jvm/internal/CallableReference;->receiver:Ljava/lang/Object;
+
+    check-cast v0, Lcn/capcut/ad/analyze/CNTeaEventListener;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {v2, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v2, Lcn/capcut/ad/model/AdEvent$AdLoadTimeout;
+
+    invoke-virtual {v0}, Lcn/capcut/ad/analyze/CNTeaEventListener;->d()Lcn/capcut/ad/reporter/impl/RequestAdReporter;
+
+    move-result-object v4
+
+    iget-object v0, v2, Lcn/capcut/ad/model/AdEvent$AdLoadTimeout;->b:Lcn/capcut/ad/flow/handler/StageContext;
+
+    invoke-virtual {v0}, Lcn/capcut/ad/flow/handler/StageContext;->c()Lcn/capcut/ad/model/AdRequest;
+
+    invoke-virtual {v4}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    sget-object v5, Lcn/capcut/ad/reporter/RequestStage;->d:Lcn/capcut/ad/reporter/RequestStage;
+
+    sget-object v6, Lcn/capcut/ad/reporter/RequestType;->b:Lcn/capcut/ad/reporter/RequestType;
+
+    invoke-virtual {v4}, Lcn/capcut/ad/reporter/impl/RequestAdReporter;->a()Lcn/capcut/ad/reporter/model/AdBizParam$RequestState;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_1
+
+    iget-object v7, v0, Lcn/capcut/ad/reporter/model/AdBizParam$RequestState;->a:Ljava/lang/String;
+
+    :goto_0
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v2
+
+    invoke-virtual {v4}, Lcn/capcut/ad/reporter/impl/RequestAdReporter;->a()Lcn/capcut/ad/reporter/model/AdBizParam$RequestState;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    iget-wide v0, v0, Lcn/capcut/ad/reporter/model/AdBizParam$RequestState;->b:J
+
+    :goto_1
+    sub-long/2addr v2, v0
+
+    const/4 v8, 0x0
+
+    invoke-static {v2, v3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v9
+
+    const/16 v0, 0x7531
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v10
+
+    const-string v11, "timeout"
+
+    const/16 v14, 0xb18
+
+    move-object v12, v8
+
+    move-object v13, v8
+
+    invoke-static/range {v4 .. v14}, Lcn/capcut/ad/reporter/impl/RequestAdReporter;->b(Lcn/capcut/ad/reporter/impl/RequestAdReporter;Lcn/capcut/ad/reporter/RequestStage;Lcn/capcut/ad/reporter/RequestType;Ljava/lang/String;Lcn/capcut/ad/model/AdMaterial;Ljava/lang/Long;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Long;Ljava/util/Map;I)V
+
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+
+    :cond_0
+    const-wide/16 v0, 0x0
+
+    goto :goto_1
+
+    :cond_1
+    const/4 v7, 0x0
+
+    goto :goto_0
+.end method

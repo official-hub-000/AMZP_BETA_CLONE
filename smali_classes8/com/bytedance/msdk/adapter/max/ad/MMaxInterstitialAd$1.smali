@@ -1,0 +1,284 @@
+.class public Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd$1;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/applovin/mediation/MaxAdListener;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic a:Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd;
+
+
+# direct methods
+.method public constructor <init>(Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd$1;->a:Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public onAdClicked(Lcom/applovin/mediation/MaxAd;)V
+    .locals 2
+
+    const-string v1, "TTMediationSDK_MAX"
+
+    const-string v0, "MaxInterstitialAd  callback - onAdClicked"
+
+    invoke-static {v1, v0}, Lcom/bd/adhubsdk/utils/AdHubLogger;->a(Ljava/lang/String;Ljava/lang/String;)V
+
+    iget-object v0, p0, Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd$1;->a:Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd;
+
+    invoke-virtual {v0}, Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd;->MaxInterstitialAdClick()V
+
+    return-void
+.end method
+
+.method public onAdDisplayFailed(Lcom/applovin/mediation/MaxAd;Lcom/applovin/mediation/MaxError;)V
+    .locals 4
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v0, "MaxInterstitialAd  callback - onAdDisplayFailed, errorMsg: "
+
+    invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-interface {p2}, Lcom/applovin/mediation/MaxError;->getMessage()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, ", errorCode: "
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-interface {p2}, Lcom/applovin/mediation/MaxError;->getCode()I
+
+    move-result v0
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v0, "TTMediationSDK_MAX"
+
+    invoke-static {v0, v1}, Lcom/bd/adhubsdk/utils/AdHubLogger;->a(Ljava/lang/String;Ljava/lang/String;)V
+
+    iget-object v3, p0, Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd$1;->a:Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd;
+
+    new-instance v2, Lcom/bytedance/msdk/api/AdError;
+
+    invoke-interface {p2}, Lcom/applovin/mediation/MaxError;->getCode()I
+
+    move-result v1
+
+    invoke-interface {p2}, Lcom/applovin/mediation/MaxError;->getMessage()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {v2, v1, v0}, Lcom/bytedance/msdk/api/AdError;-><init>(ILjava/lang/String;)V
+
+    invoke-virtual {v3, v2}, Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd;->MaxInterstitialAdShowFail(Lcom/bytedance/msdk/api/AdError;)V
+
+    return-void
+.end method
+
+.method public onAdDisplayed(Lcom/applovin/mediation/MaxAd;)V
+    .locals 2
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v0, "MaxInterstitialAd   callback - onAdDisplayed, adn: "
+
+    invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-interface {p1}, Lcom/applovin/mediation/MaxAd;->getNetworkName()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v0, "TTMediationSDK_MAX"
+
+    invoke-static {v0, v1}, Lcom/bd/adhubsdk/utils/AdHubLogger;->a(Ljava/lang/String;Ljava/lang/String;)V
+
+    iget-object v0, p0, Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd$1;->a:Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd;
+
+    invoke-virtual {v0, p1}, Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd;->setSubAdnExtraInfo(Lcom/applovin/mediation/MaxAd;)V
+
+    iget-object v0, p0, Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd$1;->a:Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd;
+
+    invoke-virtual {v0}, Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd;->MaxInterstitialAdShow()V
+
+    return-void
+.end method
+
+.method public onAdHidden(Lcom/applovin/mediation/MaxAd;)V
+    .locals 2
+
+    const-string v1, "TTMediationSDK_MAX"
+
+    const-string v0, "MaxInterstitialAd  callback - onAdHidden"
+
+    invoke-static {v1, v0}, Lcom/bd/adhubsdk/utils/AdHubLogger;->a(Ljava/lang/String;Ljava/lang/String;)V
+
+    iget-object v0, p0, Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd$1;->a:Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd;
+
+    invoke-virtual {v0}, Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd;->MaxInterstitialAdClose()V
+
+    return-void
+.end method
+
+.method public onAdLoadFailed(Ljava/lang/String;Lcom/applovin/mediation/MaxError;)V
+    .locals 4
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v0, "Max InterstitialAd load fail callback - onAdLoadFailed, errorMsg: "
+
+    invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-interface {p2}, Lcom/applovin/mediation/MaxError;->getMessage()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, ", errorCode: "
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-interface {p2}, Lcom/applovin/mediation/MaxError;->getCode()I
+
+    move-result v0
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v0, "TTMediationSDK_MAX"
+
+    invoke-static {v0, v1}, Lcom/bd/adhubsdk/utils/AdHubLogger;->a(Ljava/lang/String;Ljava/lang/String;)V
+
+    iget-object v3, p0, Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd$1;->a:Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd;
+
+    new-instance v2, Lcom/bytedance/msdk/api/AdError;
+
+    invoke-interface {p2}, Lcom/applovin/mediation/MaxError;->getCode()I
+
+    move-result v1
+
+    invoke-interface {p2}, Lcom/applovin/mediation/MaxError;->getMessage()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {v2, v1, v0}, Lcom/bytedance/msdk/api/AdError;-><init>(ILjava/lang/String;)V
+
+    invoke-virtual {v3, v2}, Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd;->notifyMaxInterstitialAdFailed(Lcom/bytedance/msdk/api/AdError;)V
+
+    return-void
+.end method
+
+.method public onAdLoaded(Lcom/applovin/mediation/MaxAd;)V
+    .locals 5
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    const-string v0, "Max InterstitialAd load success callback - onAdLoaded, adn: "
+
+    invoke-direct {v2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-interface {p1}, Lcom/applovin/mediation/MaxAd;->getNetworkName()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, " adunit="
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-interface {p1}, Lcom/applovin/mediation/MaxAd;->getAdUnitId()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, ", revenue: "
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-interface {p1}, Lcom/applovin/mediation/MaxAd;->getRevenue()D
+
+    move-result-wide v0
+
+    invoke-virtual {v2, v0, v1}, Ljava/lang/StringBuilder;->append(D)Ljava/lang/StringBuilder;
+
+    const-string v0, ", precision: "
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-interface {p1}, Lcom/applovin/mediation/MaxAd;->getRevenuePrecision()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v0, "TTMediationSDK_MAX"
+
+    invoke-static {v0, v1}, Lcom/bd/adhubsdk/utils/AdHubLogger;->a(Ljava/lang/String;Ljava/lang/String;)V
+
+    iget-object v4, p0, Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd$1;->a:Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd;
+
+    invoke-interface {p1}, Lcom/applovin/mediation/MaxAd;->getRevenue()D
+
+    move-result-wide v2
+
+    const-wide v0, 0x408f400000000000L    # 1000.0
+
+    mul-double/2addr v2, v0
+
+    const-wide/high16 v0, 0x4059000000000000L    # 100.0
+
+    mul-double/2addr v2, v0
+
+    invoke-virtual {v4, v2, v3}, Lcom/bytedance/msdk/base/TTBaseAd;->setCpm(D)V
+
+    iget-object v0, p0, Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd$1;->a:Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd;
+
+    invoke-virtual {v0, p1}, Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd;->setSubAdnExtraInfo(Lcom/applovin/mediation/MaxAd;)V
+
+    iget-object v0, p0, Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd$1;->a:Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd;
+
+    invoke-virtual {v0, v0}, Lcom/bytedance/msdk/adapter/max/ad/MMaxInterstitialAd;->notifyMaxInterstitialAdLoaded(Lcom/bytedance/msdk/base/TTBaseAd;)V
+
+    return-void
+.end method

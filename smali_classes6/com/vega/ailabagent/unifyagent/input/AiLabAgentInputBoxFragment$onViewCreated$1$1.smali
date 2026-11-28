@@ -1,0 +1,156 @@
+.class public final Lcom/vega/ailabagent/unifyagent/input/AiLabAgentInputBoxFragment$onViewCreated$1$1;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function1;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/vega/ailabagent/unifyagent/input/AiLabAgentInputBoxFragment;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lkotlin/jvm/functions/Function1<",
+        "Lcom/vega/ailabagent/unifyagent/data/AiLabAgentInputData;",
+        "Lcom/vega/ailabagent/unifyagent/data/AiLabAgentInputData;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic e:Ljava/lang/Object;
+
+
+# direct methods
+.method public constructor <init>(Ljava/lang/Object;)V
+    .locals 1
+
+    iput-object p1, p0, Lcom/vega/ailabagent/unifyagent/input/AiLabAgentInputBoxFragment$onViewCreated$1$1;->e:Ljava/lang/Object;
+
+    const/4 v0, 0x1
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 26
+
+    move-object/from16 v2, p1
+
+    check-cast v2, Lcom/vega/ailabagent/unifyagent/data/AiLabAgentInputData;
+
+    const-string v0, ""
+
+    invoke-static {v2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const/4 v3, 0x0
+
+    move-object/from16 v1, p0
+
+    iget-object v0, v1, Lcom/vega/ailabagent/unifyagent/input/AiLabAgentInputBoxFragment$onViewCreated$1$1;->e:Ljava/lang/Object;
+
+    check-cast v0, Lcom/vega/ailabagent/common/data/SelectPanelDataEvent;
+
+    iget-object v4, v0, Lcom/vega/ailabagent/common/data/SelectPanelDataEvent;->b:Lcom/vega/ailabagent/common/data/VideoRatio;
+
+    if-nez v4, :cond_0
+
+    invoke-virtual {v2}, Lcom/vega/ailabagent/unifyagent/data/AiLabAgentInputData;->r()Lcom/vega/ailabagent/common/data/VideoRatio;
+
+    move-result-object v4
+
+    :cond_0
+    iget-object v0, v1, Lcom/vega/ailabagent/unifyagent/input/AiLabAgentInputBoxFragment$onViewCreated$1$1;->e:Ljava/lang/Object;
+
+    check-cast v0, Lcom/vega/ailabagent/common/data/SelectPanelDataEvent;
+
+    iget-object v5, v0, Lcom/vega/ailabagent/common/data/SelectPanelDataEvent;->a:Lcom/vega/ailabagent/common/data/VisualStyle;
+
+    if-nez v5, :cond_1
+
+    invoke-virtual {v2}, Lcom/vega/ailabagent/unifyagent/data/AiLabAgentInputData;->x()Lcom/vega/ailabagent/common/data/VisualStyle;
+
+    move-result-object v5
+
+    :cond_1
+    iget-object v0, v1, Lcom/vega/ailabagent/unifyagent/input/AiLabAgentInputBoxFragment$onViewCreated$1$1;->e:Ljava/lang/Object;
+
+    check-cast v0, Lcom/vega/ailabagent/common/data/SelectPanelDataEvent;
+
+    iget-object v6, v0, Lcom/vega/ailabagent/common/data/SelectPanelDataEvent;->c:Lcom/vega/bean/ToneInfo;
+
+    if-nez v6, :cond_2
+
+    invoke-virtual {v2}, Lcom/vega/ailabagent/unifyagent/data/AiLabAgentInputData;->u()Lcom/vega/bean/ToneInfo;
+
+    move-result-object v6
+
+    :cond_2
+    iget-object v0, v1, Lcom/vega/ailabagent/unifyagent/input/AiLabAgentInputBoxFragment$onViewCreated$1$1;->e:Ljava/lang/Object;
+
+    check-cast v0, Lcom/vega/ailabagent/common/data/SelectPanelDataEvent;
+
+    iget-object v7, v0, Lcom/vega/ailabagent/common/data/SelectPanelDataEvent;->d:Lcom/vega/textaihuman/model/DigitalHumanPresenterModel;
+
+    if-nez v7, :cond_3
+
+    invoke-virtual {v2}, Lcom/vega/ailabagent/unifyagent/data/AiLabAgentInputData;->m()Lcom/vega/textaihuman/model/DigitalHumanPresenterModel;
+
+    move-result-object v7
+
+    :cond_3
+    const/16 v19, 0x0
+
+    const v25, 0x7fffe1
+
+    move-object v8, v3
+
+    move-object v9, v3
+
+    move-object v10, v3
+
+    move-object v11, v3
+
+    move-object v12, v3
+
+    move-object v13, v3
+
+    move-object v14, v3
+
+    move-object v15, v3
+
+    move-object/from16 v16, v3
+
+    move-object/from16 v17, v3
+
+    move-object/from16 v18, v3
+
+    move/from16 v20, v19
+
+    move-object/from16 v21, v3
+
+    move-object/from16 v22, v3
+
+    move-object/from16 v23, v3
+
+    move-object/from16 v24, v3
+
+    invoke-static/range {v2 .. v25}, Lcom/vega/ailabagent/unifyagent/data/AiLabAgentInputData;->k(Lcom/vega/ailabagent/unifyagent/data/AiLabAgentInputData;Ljava/lang/String;Lcom/vega/ailabagent/common/data/VideoRatio;Lcom/vega/ailabagent/common/data/VisualStyle;Lcom/vega/bean/ToneInfo;Lcom/vega/textaihuman/model/DigitalHumanPresenterModel;Ljava/util/List;Ljava/util/List;Lcom/vega/ailabagent/trendsagent/data/DynamicTabSubmissionData;Lcom/vega/ailabagent/unifyagent/data/TrendsTemplateInfo;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Lcom/vega/ailabagent/unifyagent/sug/AiLabAgentSugItem;Ljava/util/List;Ljava/lang/String;ZZLcom/vega/ailabagent/unifyagent/data/AiLabAgentTemplateInfo;Lcom/vega/ailabagent/unifyagent/data/AutoCutPostEditTemplateInfo;Ljava/util/List;Ljava/lang/String;I)Lcom/vega/ailabagent/unifyagent/data/AiLabAgentInputData;
+
+    move-result-object v0
+
+    return-object v0
+.end method

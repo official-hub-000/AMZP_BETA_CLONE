@@ -1,0 +1,83 @@
+.class public Lcom/ttnet/org/chromium/net/AndroidNetworkLibrary$1;
+.super Landroid/net/ConnectivityManager$NetworkCallback;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/ttnet/org/chromium/net/AndroidNetworkLibrary;->alwaysUpCellularOnThreadPool()V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic val$cm:Landroid/net/ConnectivityManager;
+
+
+# direct methods
+.method public constructor <init>(Landroid/net/ConnectivityManager;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/ttnet/org/chromium/net/AndroidNetworkLibrary$1;->val$cm:Landroid/net/ConnectivityManager;
+
+    invoke-direct {p0}, Landroid/net/ConnectivityManager$NetworkCallback;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public onAvailable(Landroid/net/Network;)V
+    .locals 3
+
+    iget-object v0, p0, Lcom/ttnet/org/chromium/net/AndroidNetworkLibrary$1;->val$cm:Landroid/net/ConnectivityManager;
+
+    invoke-virtual {v0, p1}, Landroid/net/ConnectivityManager;->getNetworkCapabilities(Landroid/net/Network;)Landroid/net/NetworkCapabilities;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {v1, v2}, Landroid/net/NetworkCapabilities;->hasTransport(I)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const/16 v0, 0xc
+
+    invoke-virtual {v1, v0}, Landroid/net/NetworkCapabilities;->hasCapability(I)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-static {}, Lcom/ttnet/org/chromium/net/AndroidNetworkLibraryJni;->get()Lcom/ttnet/org/chromium/net/AndroidNetworkLibrary$Natives;
+
+    move-result-object v2
+
+    const/4 v1, 0x1
+
+    const/4 v0, -0x1
+
+    invoke-interface {v2, v1, v0}, Lcom/ttnet/org/chromium/net/AndroidNetworkLibrary$Natives;->onCellularAlwaysUp(ZI)V
+
+    :goto_0
+    return-void
+
+    :cond_0
+    invoke-static {}, Lcom/ttnet/org/chromium/net/AndroidNetworkLibraryJni;->get()Lcom/ttnet/org/chromium/net/AndroidNetworkLibrary$Natives;
+
+    move-result-object v1
+
+    const/16 v0, 0x8
+
+    invoke-interface {v1, v2, v0}, Lcom/ttnet/org/chromium/net/AndroidNetworkLibrary$Natives;->onCellularAlwaysUp(ZI)V
+
+    goto :goto_0
+.end method

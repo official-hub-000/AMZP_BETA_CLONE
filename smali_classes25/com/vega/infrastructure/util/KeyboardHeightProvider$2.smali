@@ -1,0 +1,91 @@
+.class public final Lcom/vega/infrastructure/util/KeyboardHeightProvider$2;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function0;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/vega/infrastructure/util/KeyboardHeightProvider;-><init>(Landroid/app/Activity;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lkotlin/jvm/functions/Function0<",
+        "Lkotlin/Unit;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic e:Lcom/vega/infrastructure/util/KeyboardHeightProvider;
+
+
+# direct methods
+.method public constructor <init>(Lcom/vega/infrastructure/util/KeyboardHeightProvider;)V
+    .locals 1
+
+    iput-object p1, p0, Lcom/vega/infrastructure/util/KeyboardHeightProvider$2;->e:Lcom/vega/infrastructure/util/KeyboardHeightProvider;
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke()Ljava/lang/Object;
+    .locals 3
+
+    iget-object v0, p0, Lcom/vega/infrastructure/util/KeyboardHeightProvider$2;->e:Lcom/vega/infrastructure/util/KeyboardHeightProvider;
+
+    iget-object v0, v0, Lcom/vega/infrastructure/util/KeyboardHeightProvider;->keyboardIgnoreRect:Landroid/graphics/Rect;
+
+    invoke-virtual {v0}, Landroid/graphics/Rect;->height()I
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    iget-object v2, p0, Lcom/vega/infrastructure/util/KeyboardHeightProvider$2;->e:Lcom/vega/infrastructure/util/KeyboardHeightProvider;
+
+    iget-object v0, v2, Lcom/vega/infrastructure/util/KeyboardHeightProvider;->keyboardIgnoreWindow:Lcom/vega/infrastructure/util/KeyboardIgnoreWindow;
+
+    iget-object v1, v0, Lcom/vega/infrastructure/util/KeyboardIgnoreWindow;->a:Landroid/view/View;
+
+    iget-object v0, v2, Lcom/vega/infrastructure/util/KeyboardHeightProvider;->keyboardIgnoreRect:Landroid/graphics/Rect;
+
+    invoke-virtual {v1, v0}, Landroid/view/View;->getWindowVisibleDisplayFrame(Landroid/graphics/Rect;)V
+
+    :cond_0
+    iget-object v0, p0, Lcom/vega/infrastructure/util/KeyboardHeightProvider$2;->e:Lcom/vega/infrastructure/util/KeyboardHeightProvider;
+
+    iget-object v0, v0, Lcom/vega/infrastructure/util/KeyboardHeightProvider;->keyboardIgnoreWindow:Lcom/vega/infrastructure/util/KeyboardIgnoreWindow;
+
+    invoke-virtual {v0}, Landroid/widget/PopupWindow;->isShowing()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    iget-object v0, p0, Lcom/vega/infrastructure/util/KeyboardHeightProvider$2;->e:Lcom/vega/infrastructure/util/KeyboardHeightProvider;
+
+    iget-object v0, v0, Lcom/vega/infrastructure/util/KeyboardHeightProvider;->keyboardIgnoreWindow:Lcom/vega/infrastructure/util/KeyboardIgnoreWindow;
+
+    invoke-virtual {v0}, Landroid/widget/PopupWindow;->dismiss()V
+
+    :cond_1
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+.end method

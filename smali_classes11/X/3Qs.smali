@@ -1,0 +1,45 @@
+.class public final synthetic LX/3Qs;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic a:I
+
+.field public final synthetic b:Ljava/lang/String;
+
+.field public final synthetic c:Ljava/util/Map;
+
+
+# direct methods
+.method public synthetic constructor <init>(ILjava/lang/String;Ljava/util/Map;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput p1, p0, LX/3Qs;->a:I
+
+    iput-object p2, p0, LX/3Qs;->b:Ljava/lang/String;
+
+    iput-object p3, p0, LX/3Qs;->c:Ljava/util/Map;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 3
+
+    iget v2, p0, LX/3Qs;->a:I
+
+    iget-object v1, p0, LX/3Qs;->b:Ljava/lang/String;
+
+    iget-object v0, p0, LX/3Qs;->c:Ljava/util/Map;
+
+    invoke-static {v2, v1, v0}, Lcom/lynx/tasm/eventreport/LynxEventReporter;->h(ILjava/lang/String;Ljava/util/Map;)V
+
+    return-void
+.end method

@@ -1,0 +1,1811 @@
+.class public final Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/vega/edit/widget/CropAdjustRect$CropListener;
+
+
+# instance fields
+.field public final synthetic a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+
+# direct methods
+.method public constructor <init>(Lcom/vega/edit/video/view/VideoFrameAdjustActivity;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Landroid/graphics/Rect;)V
+    .locals 9
+
+    const-string v7, ""
+
+    invoke-static {p1, v7}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    new-instance v4, Landroid/graphics/PointF;
+
+    invoke-direct {v4}, Landroid/graphics/PointF;-><init>()V
+
+    iget-object v6, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget-object v3, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->F:Landroid/graphics/Rect;
+
+    iget v1, v3, Landroid/graphics/Rect;->right:I
+
+    iget v0, v3, Landroid/graphics/Rect;->left:I
+
+    sub-int/2addr v1, v0
+
+    int-to-float v1, v1
+
+    const/high16 v2, 0x40000000    # 2.0f
+
+    div-float/2addr v1, v2
+
+    int-to-float v0, v0
+
+    add-float/2addr v1, v0
+
+    iput v1, v4, Landroid/graphics/PointF;->x:F
+
+    iget v1, v3, Landroid/graphics/Rect;->bottom:I
+
+    iget v0, v3, Landroid/graphics/Rect;->top:I
+
+    sub-int/2addr v1, v0
+
+    int-to-float v1, v1
+
+    div-float/2addr v1, v2
+
+    int-to-float v0, v0
+
+    add-float/2addr v1, v0
+
+    iput v1, v4, Landroid/graphics/PointF;->y:F
+
+    new-instance v3, Landroid/graphics/Matrix;
+
+    invoke-direct {v3}, Landroid/graphics/Matrix;-><init>()V
+
+    iget-object v8, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->F:Landroid/graphics/Rect;
+
+    iget v1, v8, Landroid/graphics/Rect;->right:I
+
+    iget v0, v8, Landroid/graphics/Rect;->left:I
+
+    sub-int/2addr v1, v0
+
+    const/4 v5, 0x2
+
+    div-int/2addr v1, v5
+
+    add-int/2addr v1, v0
+
+    int-to-float v2, v1
+
+    iget v1, v8, Landroid/graphics/Rect;->bottom:I
+
+    iget v0, v8, Landroid/graphics/Rect;->top:I
+
+    sub-int/2addr v1, v0
+
+    div-int/2addr v1, v5
+
+    add-int/2addr v1, v0
+
+    int-to-float v1, v1
+
+    iget v0, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->J:F
+
+    invoke-virtual {v3, v0, v2, v1}, Landroid/graphics/Matrix;->setRotate(FFF)V
+
+    iget v0, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->I:F
+
+    invoke-virtual {v3, v0, v0, v2, v1}, Landroid/graphics/Matrix;->postScale(FFFF)Z
+
+    iget v2, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->K:F
+
+    iget v0, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->x:I
+
+    int-to-float v0, v0
+
+    mul-float/2addr v2, v0
+
+    iget v1, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->L:F
+
+    iget v0, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->y:I
+
+    int-to-float v0, v0
+
+    mul-float/2addr v1, v0
+
+    invoke-virtual {v3, v2, v1}, Landroid/graphics/Matrix;->postTranslate(FF)Z
+
+    new-array v1, v5, [F
+
+    iget v0, v4, Landroid/graphics/PointF;->x:F
+
+    const/4 v6, 0x0
+
+    aput v0, v1, v6
+
+    iget v0, v4, Landroid/graphics/PointF;->y:F
+
+    const/4 v4, 0x1
+
+    aput v0, v1, v4
+
+    new-array v2, v5, [F
+
+    invoke-virtual {v3, v2, v1}, Landroid/graphics/Matrix;->mapPoints([F[F)V
+
+    iget-object v5, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget-object v1, v5, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->U:Landroid/graphics/PointF;
+
+    aget v0, v2, v6
+
+    iput v0, v1, Landroid/graphics/PointF;->x:F
+
+    aget v0, v2, v4
+
+    iput v0, v1, Landroid/graphics/PointF;->y:F
+
+    new-instance v4, Landroid/graphics/Rect;
+
+    iget-object v2, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    invoke-static {v2, v7}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v1, 0x7f094470
+
+    const-class v0, Lcom/vega/edit/widget/CropAdjustRect;
+
+    invoke-virtual {v2, v2, v1, v0}, Lcom/vega/infrastructure/base/BaseActivity;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/edit/widget/CropAdjustRect;
+
+    invoke-virtual {v0}, Lcom/vega/edit/widget/CropAdjustRect;->getWhiteRect()Landroid/graphics/Rect;
+
+    move-result-object v0
+
+    invoke-direct {v4, v0}, Landroid/graphics/Rect;-><init>(Landroid/graphics/Rect;)V
+
+    iput-object v4, v5, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->V:Landroid/graphics/Rect;
+
+    sget-boolean v0, Lcom/vega/performance/PerformanceManagerHelper;->blogEnable:Z
+
+    if-eqz v0, :cond_0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v0, "down originCenterPoint:"
+
+    invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v0, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget-object v0, v0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->U:Landroid/graphics/PointF;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v0, "  videoFrameOriginalRect: "
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v0, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget-object v0, v0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->F:Landroid/graphics/Rect;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v0, " matrix: "
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v0, "VideoFrameAdjustActivity"
+
+    invoke-static {v0, v1}, Lcom/vega/log/BLog;->i(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final b(F)V
+    .locals 6
+
+    iget-object v2, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget-boolean v0, v2, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->S:Z
+
+    if-eqz v0, :cond_0
+
+    return-void
+
+    :cond_0
+    const-string v0, ""
+
+    invoke-static {v2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v1, 0x7f094470
+
+    const-class v0, Lcom/vega/edit/widget/CropAdjustRect;
+
+    invoke-virtual {v2, v2, v1, v0}, Lcom/vega/infrastructure/base/BaseActivity;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/edit/widget/CropAdjustRect;
+
+    invoke-virtual {v0}, Lcom/vega/edit/widget/CropAdjustRect;->getWhiteRect()Landroid/graphics/Rect;
+
+    move-result-object v4
+
+    new-instance v3, Landroid/graphics/Point;
+
+    invoke-direct {v3}, Landroid/graphics/Point;-><init>()V
+
+    iget v1, v4, Landroid/graphics/Rect;->right:I
+
+    iget v0, v4, Landroid/graphics/Rect;->left:I
+
+    sub-int/2addr v1, v0
+
+    div-int/lit8 v2, v1, 0x2
+
+    add-int/2addr v2, v0
+
+    iput v2, v3, Landroid/graphics/Point;->x:I
+
+    iget v1, v4, Landroid/graphics/Rect;->bottom:I
+
+    iget v0, v4, Landroid/graphics/Rect;->top:I
+
+    sub-int/2addr v1, v0
+
+    div-int/lit8 v1, v1, 0x2
+
+    add-int/2addr v1, v0
+
+    iput v1, v3, Landroid/graphics/Point;->y:I
+
+    int-to-float v3, v2
+
+    iget-object v5, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget-object v2, v5, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->X:Landroid/graphics/PointF;
+
+    iget v0, v2, Landroid/graphics/PointF;->x:F
+
+    sub-float/2addr v3, v0
+
+    int-to-float v1, v1
+
+    iget v0, v2, Landroid/graphics/PointF;->y:F
+
+    sub-float/2addr v1, v0
+
+    iget v4, v5, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->K:F
+
+    iget v0, v5, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->x:I
+
+    int-to-float v0, v0
+
+    div-float/2addr v3, v0
+
+    mul-float/2addr v3, p1
+
+    add-float/2addr v4, v3
+
+    iget v3, v5, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->L:F
+
+    iget v0, v5, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->y:I
+
+    int-to-float v0, v0
+
+    div-float/2addr v1, v0
+
+    mul-float/2addr v1, p1
+
+    add-float/2addr v3, v1
+
+    iget v2, v5, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->T:F
+
+    iget v0, v5, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->I:F
+
+    sub-float/2addr v0, v2
+
+    mul-float/2addr v0, p1
+
+    add-float/2addr v2, v0
+
+    iget-object v1, v5, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->v:Lcom/vega/edit/video/SimpleVideoPlayer;
+
+    if-nez v1, :cond_1
+
+    const-string v0, "videoEditor"
+
+    invoke-static {v0}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+
+    const/4 v1, 0x0
+
+    :cond_1
+    iget-object v0, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget v0, v0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->J:F
+
+    invoke-virtual {v1, v2, v4, v3, v0}, Lcom/vega/edit/video/SimpleVideoPlayer;->k(FFFF)V
+
+    return-void
+.end method
+
+.method public final c(Landroid/graphics/Point;Landroid/graphics/Point;Landroid/graphics/Point;Landroid/graphics/Point;)Z
+    .locals 6
+
+    const-string v0, ""
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {p3, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {p4, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iget-object v5, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget v4, v5, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->J:F
+
+    iget v3, v5, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->I:F
+
+    iget v2, v5, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->K:F
+
+    iget v0, v5, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->x:I
+
+    int-to-float v0, v0
+
+    mul-float/2addr v2, v0
+
+    iget v1, v5, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->L:F
+
+    iget v0, v5, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->y:I
+
+    int-to-float v0, v0
+
+    mul-float/2addr v1, v0
+
+    invoke-virtual {v5, v4, v3, v2, v1}, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->y1(FFFF)Ljava/util/List;
+
+    move-result-object v4
+
+    const/4 v0, 0x4
+
+    new-array v1, v0, [Landroid/graphics/Point;
+
+    const/4 v0, 0x0
+
+    aput-object p1, v1, v0
+
+    const/4 v0, 0x1
+
+    aput-object p2, v1, v0
+
+    const/4 v0, 0x2
+
+    aput-object p4, v1, v0
+
+    const/4 v0, 0x3
+
+    aput-object p3, v1, v0
+
+    invoke-static {v1}, Lkotlin/collections/CollectionsKt__CollectionsKt;->listOf([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v1
+
+    sget-object v0, Lcom/vega/core/utils/GeometryUtils;->a:Lcom/vega/core/utils/GeometryUtils;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {v4, v1}, Lcom/vega/core/utils/GeometryUtils;->e(Ljava/util/List;Ljava/util/List;)Z
+
+    move-result v0
+
+    xor-int/lit8 v3, v0, 0x1
+
+    if-eqz v3, :cond_1
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    check-cast v4, Ljava/util/ArrayList;
+
+    invoke-virtual {v4}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :goto_0
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/graphics/Point;
+
+    invoke-virtual {v0}, Landroid/graphics/Point;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, ","
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_0
+
+    :cond_0
+    sget-boolean v0, Lcom/vega/performance/PerformanceManagerHelper;->blogEnable:Z
+
+    if-eqz v0, :cond_1
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v0, "isUnableToCropToThisPoint = true, leftTop="
+
+    invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v0, " rightTop="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v0, " leftBottom="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v0, " rightBottom="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p4}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v0, ", videoFramePointList="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v0, "VideoFrameAdjustActivity"
+
+    invoke-static {v0, v1}, Lcom/vega/log/BLog;->i(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_1
+    return v3
+.end method
+
+.method public final d(IIIIIIII)V
+    .locals 18
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v0, "originalWidth="
+
+    invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    move/from16 v5, p5
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v0, " originalHeight="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move/from16 v7, p6
+
+    invoke-virtual {v1, v7}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v0, " targetWidth="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move/from16 v6, p7
+
+    invoke-virtual {v1, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v0, " targetHeight="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move/from16 v8, p8
+
+    invoke-virtual {v1, v8}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v2, "VideoFrameAdjustActivity"
+
+    invoke-static {v2, v0}, Lcom/vega/log/BLog;->e(Ljava/lang/String;Ljava/lang/String;)V
+
+    int-to-float v3, v6
+
+    int-to-float v0, v5
+
+    div-float/2addr v3, v0
+
+    int-to-float v1, v8
+
+    int-to-float v0, v7
+
+    div-float/2addr v1, v0
+
+    invoke-static {v3, v1}, Ljava/lang/Math;->min(FF)F
+
+    move-result v4
+
+    move-object/from16 v3, p0
+
+    iget-object v10, v3, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget v1, v10, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->I:F
+
+    mul-float/2addr v1, v4
+
+    const/high16 v0, 0x42480000    # 50.0f
+
+    cmpl-float v0, v1, v0
+
+    const/4 v9, 0x1
+
+    if-lez v0, :cond_0
+
+    iput-boolean v9, v10, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->S:Z
+
+    return-void
+
+    :cond_0
+    const/4 v0, 0x0
+
+    invoke-virtual {v10, v0}, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->B1(Z)V
+
+    iget-object v1, v3, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iput-boolean v9, v1, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->R:Z
+
+    iget v0, v1, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->I:F
+
+    iput v0, v1, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->T:F
+
+    iput v0, v1, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->Y:F
+
+    mul-float/2addr v0, v4
+
+    iput v0, v1, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->I:F
+
+    iput v4, v1, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->a0:F
+
+    iget-object v9, v1, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->V:Landroid/graphics/Rect;
+
+    iget v0, v9, Landroid/graphics/Rect;->left:I
+
+    move/from16 v17, p1
+
+    add-int v0, v0, v17
+
+    iget v15, v9, Landroid/graphics/Rect;->top:I
+
+    move/from16 v10, p2
+
+    add-int/2addr v15, v10
+
+    iget v14, v9, Landroid/graphics/Rect;->right:I
+
+    move/from16 v11, p3
+
+    add-int/2addr v14, v11
+
+    iget v13, v9, Landroid/graphics/Rect;->bottom:I
+
+    move/from16 v9, p4
+
+    add-int/2addr v13, v9
+
+    iget-object v12, v1, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->W:Landroid/graphics/PointF;
+
+    sub-int/2addr v14, v0
+
+    int-to-float v14, v14
+
+    const/high16 v16, 0x40000000    # 2.0f
+
+    div-float v14, v14, v16
+
+    int-to-float v0, v0
+
+    add-float/2addr v14, v0
+
+    iput v14, v12, Landroid/graphics/PointF;->x:F
+
+    sub-int/2addr v13, v15
+
+    int-to-float v13, v13
+
+    div-float v13, v13, v16
+
+    int-to-float v0, v15
+
+    add-float/2addr v13, v0
+
+    iput v13, v12, Landroid/graphics/PointF;->y:F
+
+    iget-object v12, v1, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->X:Landroid/graphics/PointF;
+
+    iget-object v1, v1, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->U:Landroid/graphics/PointF;
+
+    iget v0, v1, Landroid/graphics/PointF;->x:F
+
+    sub-float/2addr v14, v0
+
+    mul-float/2addr v14, v4
+
+    add-float/2addr v0, v14
+
+    iput v0, v12, Landroid/graphics/PointF;->x:F
+
+    iget v0, v1, Landroid/graphics/PointF;->y:F
+
+    sub-float/2addr v13, v0
+
+    mul-float/2addr v13, v4
+
+    add-float/2addr v0, v13
+
+    iput v0, v12, Landroid/graphics/PointF;->y:F
+
+    sget-boolean v0, Lcom/vega/performance/PerformanceManagerHelper;->blogEnable:Z
+
+    if-eqz v0, :cond_1
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v0, "start deltaLeft: "
+
+    invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    move/from16 v0, v17
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v0, " deltaRight="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v11}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v0, " deltaTop: "
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v10}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v0, " deltaBottom="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v0, "  targetHeight: "
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v8}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v0, " originalHeight: "
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v7}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v0, " targetWidth "
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v0, " originWidth: "
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v0, " deltaScale:"
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+
+    const/16 v0, 0x20
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v2, v0}, Lcom/vega/log/BLog;->i(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_1
+    sget-boolean v0, Lcom/vega/performance/PerformanceManagerHelper;->blogEnable:Z
+
+    if-eqz v0, :cond_2
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v0, "start scaleStartCenterPoint: "
+
+    invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v0, v3, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget-object v0, v0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->W:Landroid/graphics/PointF;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v0, ",  scaleEndCenterPoint: "
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v0, v3, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget-object v0, v0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->X:Landroid/graphics/PointF;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v2, v0}, Lcom/vega/log/BLog;->i(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_2
+    return-void
+.end method
+
+.method public final e(IIII)Z
+    .locals 3
+
+    int-to-float v2, p3
+
+    int-to-float v0, p1
+
+    div-float/2addr v2, v0
+
+    int-to-float v1, p4
+
+    int-to-float v0, p2
+
+    div-float/2addr v1, v0
+
+    invoke-static {v2, v1}, Ljava/lang/Math;->min(FF)F
+
+    move-result v2
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v0, "curScale * deltaScale: "
+
+    invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v0, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget v0, v0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->I:F
+
+    mul-float/2addr v0, v2
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v0, "sliver"
+
+    invoke-static {v0, v1}, Lcom/vega/log/BLog;->e(Ljava/lang/String;Ljava/lang/String;)V
+
+    iget-object v0, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget v1, v0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->I:F
+
+    mul-float/2addr v1, v2
+
+    const/high16 v0, 0x3f800000    # 1.0f
+
+    cmpg-float v0, v1, v0
+
+    if-gez v0, :cond_0
+
+    const/4 v0, 0x1
+
+    :goto_0
+    return v0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    goto :goto_0
+.end method
+
+.method public final f()V
+    .locals 15
+
+    iget-object v1, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget-boolean v0, v1, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->S:Z
+
+    const/4 v5, 0x0
+
+    if-eqz v0, :cond_0
+
+    iput-boolean v5, v1, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->S:Z
+
+    return-void
+
+    :cond_0
+    const/4 v8, 0x1
+
+    invoke-virtual {v1, v8}, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->B1(Z)V
+
+    iget-object v1, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    const-string v9, ""
+
+    invoke-static {v1, v9}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-class v0, Lcom/vega/edit/widget/CropAdjustRect;
+
+    const v7, 0x7f094470
+
+    invoke-virtual {v1, v1, v7, v0}, Lcom/vega/infrastructure/base/BaseActivity;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/edit/widget/CropAdjustRect;
+
+    invoke-virtual {v0}, Lcom/vega/edit/widget/CropAdjustRect;->getWhiteRect()Landroid/graphics/Rect;
+
+    move-result-object v0
+
+    iput-object v0, v1, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->g0:Landroid/graphics/Rect;
+
+    new-instance v6, Landroid/graphics/PointF;
+
+    invoke-direct {v6}, Landroid/graphics/PointF;-><init>()V
+
+    iget-object v10, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget-object v2, v10, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->g0:Landroid/graphics/Rect;
+
+    iget v1, v2, Landroid/graphics/Rect;->right:I
+
+    iget v0, v2, Landroid/graphics/Rect;->left:I
+
+    sub-int/2addr v1, v0
+
+    int-to-float v4, v1
+
+    const/high16 v3, 0x40000000    # 2.0f
+
+    div-float/2addr v4, v3
+
+    int-to-float v0, v0
+
+    add-float/2addr v4, v0
+
+    iput v4, v6, Landroid/graphics/PointF;->x:F
+
+    iget v1, v2, Landroid/graphics/Rect;->bottom:I
+
+    iget v0, v2, Landroid/graphics/Rect;->top:I
+
+    sub-int/2addr v1, v0
+
+    int-to-float v2, v1
+
+    div-float/2addr v2, v3
+
+    int-to-float v0, v0
+
+    add-float/2addr v2, v0
+
+    iput v2, v6, Landroid/graphics/PointF;->y:F
+
+    iget-object v1, v10, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->X:Landroid/graphics/PointF;
+
+    iget v0, v1, Landroid/graphics/PointF;->x:F
+
+    sub-float/2addr v4, v0
+
+    iget v0, v1, Landroid/graphics/PointF;->y:F
+
+    sub-float/2addr v2, v0
+
+    sget-boolean v0, Lcom/vega/performance/PerformanceManagerHelper;->blogEnable:Z
+
+    const-string v3, "VideoFrameAdjustActivity"
+
+    if-eqz v0, :cond_1
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v0, "pointerCenter="
+
+    invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v0, " originCenterPoint ="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v0, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget-object v0, v0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->U:Landroid/graphics/PointF;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v0, " scaleEndCenterPoint: "
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v0, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget-object v0, v0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->X:Landroid/graphics/PointF;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v0, "  scaleStartCenterPoint: "
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v0, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget-object v0, v0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->W:Landroid/graphics/PointF;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v3, v0}, Lcom/vega/log/BLog;->i(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_1
+    sget-boolean v0, Lcom/vega/performance/PerformanceManagerHelper;->blogEnable:Z
+
+    if-eqz v0, :cond_2
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v0, "curScale="
+
+    invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v0, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget v0, v0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->I:F
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+
+    const-string v0, " lastScale:"
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v0, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget v0, v0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->Y:F
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+
+    const-string v0, " currTransX="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v0, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget v0, v0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->K:F
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+
+    const-string v0, " currTransY="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v0, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget v0, v0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->L:F
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+
+    const-string v0, " dx:"
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+
+    const-string v0, " dy: "
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+
+    const-string v0, "  lastDeltaScale:"
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v0, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget v0, v0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->a0:F
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+
+    const-string v0, " pointerCenter:"
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v3, v0}, Lcom/vega/log/BLog;->i(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_2
+    iget-object v6, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iget v11, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->J:F
+
+    iget v10, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->I:F
+
+    iget v3, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->K:F
+
+    iget v0, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->x:I
+
+    int-to-float v0, v0
+
+    mul-float/2addr v3, v0
+
+    add-float/2addr v3, v4
+
+    iget v1, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->L:F
+
+    iget v0, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->y:I
+
+    int-to-float v0, v0
+
+    mul-float/2addr v1, v0
+
+    add-float/2addr v1, v2
+
+    invoke-virtual {v6, v11, v10, v3, v1}, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->y1(FFFF)Ljava/util/List;
+
+    move-result-object v3
+
+    sget-object v1, Lcom/vega/core/utils/GeometryUtils;->a:Lcom/vega/core/utils/GeometryUtils;
+
+    invoke-static {v6, v9}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-class v0, Lcom/vega/edit/widget/CropAdjustRect;
+
+    invoke-virtual {v6, v6, v7, v0}, Lcom/vega/infrastructure/base/BaseActivity;->findViewByIdCached(Lcom/kanyun/kace/AndroidExtensionsBase;ILjava/lang/Class;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/edit/widget/CropAdjustRect;
+
+    invoke-virtual {v0}, Lcom/vega/edit/widget/CropAdjustRect;->getWhiteRect()Landroid/graphics/Rect;
+
+    move-result-object v0
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {v0}, Lcom/vega/core/utils/GeometryUtils;->f(Landroid/graphics/Rect;)Ljava/util/List;
+
+    move-result-object v9
+
+    invoke-static {v3, v9}, Lcom/vega/core/utils/GeometryUtils;->a(Ljava/util/List;Ljava/util/List;)Ljava/util/List;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/util/ArrayList;
+
+    invoke-virtual {v1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v10
+
+    :goto_0
+    const/4 v7, 0x1
+
+    :goto_1
+    invoke-interface {v10}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_4
+
+    invoke-interface {v10}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Boolean;
+
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v0
+
+    if-eqz v7, :cond_3
+
+    if-eqz v0, :cond_3
+
+    goto :goto_0
+
+    :cond_3
+    const/4 v7, 0x0
+
+    goto :goto_1
+
+    :cond_4
+    if-nez v7, :cond_18
+
+    invoke-virtual {v1, v5}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Boolean;
+
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v0
+
+    const v14, 0x7f7fffff    # Float.MAX_VALUE
+
+    if-nez v0, :cond_8
+
+    invoke-virtual {v1, v8}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Boolean;
+
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v0
+
+    if-nez v0, :cond_8
+
+    sget-object v7, Lcom/vega/core/utils/GeometryUtils;->a:Lcom/vega/core/utils/GeometryUtils;
+
+    invoke-interface {v9, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/graphics/Point;
+
+    invoke-virtual {v7}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {v0, v3}, Lcom/vega/core/utils/GeometryUtils;->c(Landroid/graphics/Point;Ljava/util/List;)Ljava/util/List;
+
+    move-result-object v7
+
+    invoke-interface {v9, v8}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/graphics/Point;
+
+    invoke-static {v0, v3}, Lcom/vega/core/utils/GeometryUtils;->c(Landroid/graphics/Point;Ljava/util/List;)Ljava/util/List;
+
+    move-result-object v11
+
+    if-eqz v7, :cond_5
+
+    check-cast v7, Ljava/util/ArrayList;
+
+    invoke-virtual {v7}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v7
+
+    const v10, 0x7f7fffff    # Float.MAX_VALUE
+
+    :goto_2
+    invoke-interface {v7}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_6
+
+    invoke-interface {v7}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Number;
+
+    invoke-virtual {v0}, Ljava/lang/Number;->floatValue()F
+
+    move-result v0
+
+    invoke-virtual {v6, v0, v10}, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->u1(FF)F
+
+    move-result v10
+
+    goto :goto_2
+
+    :cond_5
+    const v10, 0x7f7fffff    # Float.MAX_VALUE
+
+    :cond_6
+    if-eqz v11, :cond_7
+
+    check-cast v11, Ljava/util/ArrayList;
+
+    invoke-virtual {v11}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v7
+
+    :goto_3
+    invoke-interface {v7}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_7
+
+    invoke-interface {v7}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Number;
+
+    invoke-virtual {v0}, Ljava/lang/Number;->floatValue()F
+
+    move-result v0
+
+    invoke-virtual {v6, v0, v10}, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->u1(FF)F
+
+    move-result v10
+
+    goto :goto_3
+
+    :cond_7
+    cmpg-float v0, v10, v14
+
+    if-nez v0, :cond_9
+
+    :cond_8
+    :goto_4
+    const/4 v7, 0x2
+
+    invoke-virtual {v1, v7}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Boolean;
+
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v0
+
+    const/4 v11, 0x3
+
+    if-nez v0, :cond_d
+
+    invoke-virtual {v1, v11}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Boolean;
+
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v0
+
+    if-nez v0, :cond_d
+
+    sget-object v10, Lcom/vega/core/utils/GeometryUtils;->a:Lcom/vega/core/utils/GeometryUtils;
+
+    invoke-interface {v9, v7}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/graphics/Point;
+
+    invoke-virtual {v10}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {v0, v3}, Lcom/vega/core/utils/GeometryUtils;->c(Landroid/graphics/Point;Ljava/util/List;)Ljava/util/List;
+
+    move-result-object v10
+
+    invoke-interface {v9, v11}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/graphics/Point;
+
+    invoke-static {v0, v3}, Lcom/vega/core/utils/GeometryUtils;->c(Landroid/graphics/Point;Ljava/util/List;)Ljava/util/List;
+
+    move-result-object v12
+
+    if-eqz v10, :cond_a
+
+    check-cast v10, Ljava/util/ArrayList;
+
+    invoke-virtual {v10}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v13
+
+    const v10, 0x7f7fffff    # Float.MAX_VALUE
+
+    :goto_5
+    invoke-interface {v13}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_b
+
+    invoke-interface {v13}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Number;
+
+    invoke-virtual {v0}, Ljava/lang/Number;->floatValue()F
+
+    move-result v0
+
+    invoke-virtual {v6, v0, v10}, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->u1(FF)F
+
+    move-result v10
+
+    goto :goto_5
+
+    :cond_9
+    sub-float/2addr v2, v10
+
+    goto :goto_4
+
+    :cond_a
+    const v10, 0x7f7fffff    # Float.MAX_VALUE
+
+    :cond_b
+    if-eqz v12, :cond_c
+
+    check-cast v12, Ljava/util/ArrayList;
+
+    invoke-virtual {v12}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v12
+
+    :goto_6
+    invoke-interface {v12}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_c
+
+    invoke-interface {v12}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Number;
+
+    invoke-virtual {v0}, Ljava/lang/Number;->floatValue()F
+
+    move-result v0
+
+    invoke-virtual {v6, v0, v10}, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->u1(FF)F
+
+    move-result v10
+
+    goto :goto_6
+
+    :cond_c
+    cmpg-float v0, v10, v14
+
+    if-nez v0, :cond_e
+
+    :cond_d
+    :goto_7
+    invoke-virtual {v1, v5}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Boolean;
+
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v0
+
+    if-nez v0, :cond_12
+
+    invoke-virtual {v1, v11}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Boolean;
+
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v0
+
+    if-nez v0, :cond_12
+
+    sget-object v10, Lcom/vega/core/utils/GeometryUtils;->a:Lcom/vega/core/utils/GeometryUtils;
+
+    invoke-interface {v9, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/graphics/Point;
+
+    invoke-virtual {v10}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {v0, v3}, Lcom/vega/core/utils/GeometryUtils;->b(Landroid/graphics/Point;Ljava/util/List;)Ljava/util/List;
+
+    move-result-object v12
+
+    invoke-interface {v9, v11}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/graphics/Point;
+
+    invoke-static {v0, v3}, Lcom/vega/core/utils/GeometryUtils;->b(Landroid/graphics/Point;Ljava/util/List;)Ljava/util/List;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_f
+
+    check-cast v0, Ljava/util/ArrayList;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v10
+
+    const v11, 0x7f7fffff    # Float.MAX_VALUE
+
+    :goto_8
+    invoke-interface {v10}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_10
+
+    invoke-interface {v10}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Number;
+
+    invoke-virtual {v0}, Ljava/lang/Number;->floatValue()F
+
+    move-result v0
+
+    invoke-virtual {v6, v0, v11}, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->u1(FF)F
+
+    move-result v11
+
+    goto :goto_8
+
+    :cond_e
+    sub-float/2addr v2, v10
+
+    goto :goto_7
+
+    :cond_f
+    const v11, 0x7f7fffff    # Float.MAX_VALUE
+
+    :cond_10
+    if-eqz v12, :cond_11
+
+    check-cast v12, Ljava/util/ArrayList;
+
+    invoke-virtual {v12}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v10
+
+    :goto_9
+    invoke-interface {v10}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_11
+
+    invoke-interface {v10}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Number;
+
+    invoke-virtual {v0}, Ljava/lang/Number;->floatValue()F
+
+    move-result v0
+
+    invoke-virtual {v6, v0, v11}, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->u1(FF)F
+
+    move-result v11
+
+    goto :goto_9
+
+    :cond_11
+    cmpg-float v0, v11, v14
+
+    if-nez v0, :cond_13
+
+    :cond_12
+    :goto_a
+    invoke-virtual {v1, v8}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Boolean;
+
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v0
+
+    if-nez v0, :cond_17
+
+    invoke-virtual {v1, v7}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Boolean;
+
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v0
+
+    if-nez v0, :cond_17
+
+    sget-object v1, Lcom/vega/core/utils/GeometryUtils;->a:Lcom/vega/core/utils/GeometryUtils;
+
+    invoke-interface {v9, v8}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/graphics/Point;
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {v0, v3}, Lcom/vega/core/utils/GeometryUtils;->b(Landroid/graphics/Point;Ljava/util/List;)Ljava/util/List;
+
+    move-result-object v1
+
+    invoke-interface {v9, v7}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/graphics/Point;
+
+    invoke-static {v0, v3}, Lcom/vega/core/utils/GeometryUtils;->b(Landroid/graphics/Point;Ljava/util/List;)Ljava/util/List;
+
+    move-result-object v7
+
+    if-eqz v1, :cond_14
+
+    check-cast v1, Ljava/util/ArrayList;
+
+    invoke-virtual {v1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    const v3, 0x7f7fffff    # Float.MAX_VALUE
+
+    :goto_b
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_15
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Number;
+
+    invoke-virtual {v0}, Ljava/lang/Number;->floatValue()F
+
+    move-result v0
+
+    invoke-virtual {v6, v0, v3}, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->u1(FF)F
+
+    move-result v3
+
+    goto :goto_b
+
+    :cond_13
+    sub-float/2addr v4, v11
+
+    goto :goto_a
+
+    :cond_14
+    const v3, 0x7f7fffff    # Float.MAX_VALUE
+
+    :cond_15
+    if-eqz v7, :cond_16
+
+    check-cast v7, Ljava/util/ArrayList;
+
+    invoke-virtual {v7}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :goto_c
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_16
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Number;
+
+    invoke-virtual {v0}, Ljava/lang/Number;->floatValue()F
+
+    move-result v0
+
+    invoke-virtual {v6, v0, v3}, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->u1(FF)F
+
+    move-result v3
+
+    goto :goto_c
+
+    :cond_16
+    cmpg-float v0, v3, v14
+
+    if-nez v0, :cond_1a
+
+    :cond_17
+    :goto_d
+    iget v8, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->J:F
+
+    iget v7, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->I:F
+
+    iget v3, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->K:F
+
+    iget v0, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->x:I
+
+    int-to-float v0, v0
+
+    mul-float/2addr v3, v0
+
+    add-float/2addr v3, v4
+
+    iget v1, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->L:F
+
+    iget v0, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->y:I
+
+    int-to-float v0, v0
+
+    mul-float/2addr v1, v0
+
+    add-float/2addr v1, v2
+
+    invoke-virtual {v6, v8, v7, v3, v1}, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->y1(FFFF)Ljava/util/List;
+
+    move-result-object v1
+
+    sget-object v0, Lcom/vega/core/utils/GeometryUtils;->a:Lcom/vega/core/utils/GeometryUtils;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {v1, v9}, Lcom/vega/core/utils/GeometryUtils;->e(Ljava/util/List;Ljava/util/List;)Z
+
+    :cond_18
+    iget v1, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->K:F
+
+    iget v0, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->x:I
+
+    int-to-float v0, v0
+
+    div-float/2addr v4, v0
+
+    add-float/2addr v1, v4
+
+    iput v1, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->K:F
+
+    iget v1, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->L:F
+
+    iget v0, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->y:I
+
+    int-to-float v0, v0
+
+    div-float/2addr v2, v0
+
+    add-float/2addr v1, v2
+
+    iput v1, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->L:F
+
+    iget v0, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->I:F
+
+    iput v0, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->Y:F
+
+    iget-object v4, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->v:Lcom/vega/edit/video/SimpleVideoPlayer;
+
+    if-nez v4, :cond_19
+
+    const-string v0, "videoEditor"
+
+    invoke-static {v0}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+
+    const/4 v4, 0x0
+
+    :cond_19
+    iget v3, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->I:F
+
+    iget v2, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->K:F
+
+    iget v1, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->L:F
+
+    iget v0, v6, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->J:F
+
+    invoke-virtual {v4, v3, v2, v1, v0}, Lcom/vega/edit/video/SimpleVideoPlayer;->k(FFFF)V
+
+    iget-object v0, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    iput-boolean v5, v0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->R:Z
+
+    return-void
+
+    :cond_1a
+    sub-float/2addr v4, v3
+
+    goto :goto_d
+.end method
+
+.method public final g()V
+    .locals 2
+
+    iget-object v1, p0, Lcom/vega/edit/video/view/VideoFrameAdjustActivity$setWhiteRectCropListener$1;->a:Lcom/vega/edit/video/view/VideoFrameAdjustActivity;
+
+    const/4 v0, 0x1
+
+    invoke-virtual {v1, v0}, Lcom/vega/edit/video/view/VideoFrameAdjustActivity;->B1(Z)V
+
+    return-void
+.end method

@@ -1,0 +1,12 @@
+.class public final Lcom/google/zxing/datamatrix/encoder/X12Encoder;
+.super Lcom/google/zxing/datamatrix/encoder/C40Encoder;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Lcom/google/zxing/datamatrix/encoder/C40Encoder;-><init>()V
+
+    return-void
+.end method

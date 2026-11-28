@@ -1,0 +1,79 @@
+.class public final synthetic Lcom/bytedance/amg/lumigene/nativebridge/api/Mgs0FrameReadGuard$a;
+.super LX/315;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function0;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/bytedance/amg/lumigene/nativebridge/api/Mgs0FrameReadGuard;-><init>(Lkotlin/jvm/functions/Function0;JJLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1001
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "LX/315;",
+        "Lkotlin/jvm/functions/Function0<",
+        "Ljava/lang/Long;",
+        ">;"
+    }
+.end annotation
+
+
+# static fields
+.field public static final a:Lcom/bytedance/amg/lumigene/nativebridge/api/Mgs0FrameReadGuard$a;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Lcom/bytedance/amg/lumigene/nativebridge/api/Mgs0FrameReadGuard$a;
+
+    invoke-direct {v0}, Lcom/bytedance/amg/lumigene/nativebridge/api/Mgs0FrameReadGuard$a;-><init>()V
+
+    sput-object v0, Lcom/bytedance/amg/lumigene/nativebridge/api/Mgs0FrameReadGuard$a;->a:Lcom/bytedance/amg/lumigene/nativebridge/api/Mgs0FrameReadGuard$a;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 6
+
+    const/4 v1, 0x0
+
+    const-class v2, Ljava/lang/System;
+
+    const-string v3, "nanoTime"
+
+    const-string v4, "nanoTime()J"
+
+    move-object v0, p0
+
+    move v5, v1
+
+    invoke-direct/range {v0 .. v5}, LX/315;-><init>(ILjava/lang/Class;Ljava/lang/String;Ljava/lang/String;I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke()Ljava/lang/Object;
+    .locals 2
+
+    invoke-static {}, Ljava/lang/System;->nanoTime()J
+
+    move-result-wide v0
+
+    invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v0
+
+    return-object v0
+.end method

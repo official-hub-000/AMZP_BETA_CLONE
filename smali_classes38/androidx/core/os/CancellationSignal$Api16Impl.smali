@@ -1,0 +1,43 @@
+.class public Landroidx/core/os/CancellationSignal$Api16Impl;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/core/os/CancellationSignal;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "Api16Impl"
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public static a(Ljava/lang/Object;)V
+    .locals 0
+
+    check-cast p0, Landroid/os/CancellationSignal;
+
+    invoke-virtual {p0}, Landroid/os/CancellationSignal;->cancel()V
+
+    return-void
+.end method
+
+.method public static b()Landroid/os/CancellationSignal;
+    .locals 1
+
+    new-instance v0, Landroid/os/CancellationSignal;
+
+    invoke-direct {v0}, Landroid/os/CancellationSignal;-><init>()V
+
+    return-object v0
+.end method

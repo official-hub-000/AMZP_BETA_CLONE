@@ -1,0 +1,121 @@
+.class public final Lcom/vega/feedx/main/ui/preview/quick/viewmodel/FeedPinViewModel;
+.super Lcom/vega/feedx/main/ui/preview/quick/viewmodel/BaseFeedViewModel;
+
+
+# instance fields
+.field public final c:Landroidx/lifecycle/MutableLiveData;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Landroidx/lifecycle/MutableLiveData<",
+            "Lcom/vega/feedx/main/ui/preview/quick/QAsync<",
+            "Lcom/vega/feedx/main/bean/FeedItem;",
+            ">;>;"
+        }
+    .end annotation
+.end field
+
+.field public final d:Lkotlin/Lazy;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 2
+
+    invoke-direct {p0}, Lcom/vega/feedx/main/ui/preview/quick/viewmodel/BaseFeedViewModel;-><init>()V
+
+    new-instance v1, Landroidx/lifecycle/MutableLiveData;
+
+    sget-object v0, Lcom/vega/feedx/main/ui/preview/quick/QUninitialized;->a:Lcom/vega/feedx/main/ui/preview/quick/QUninitialized;
+
+    invoke-direct {v1, v0}, Landroidx/lifecycle/MutableLiveData;-><init>(Ljava/lang/Object;)V
+
+    iput-object v1, p0, Lcom/vega/feedx/main/ui/preview/quick/viewmodel/FeedPinViewModel;->c:Landroidx/lifecycle/MutableLiveData;
+
+    sget-object v0, Lcom/vega/feedx/main/ui/preview/quick/viewmodel/FeedPinViewModel$repository$2;->e:Lcom/vega/feedx/main/ui/preview/quick/viewmodel/FeedPinViewModel$repository$2;
+
+    invoke-static {v0}, Lkotlin/LazyKt__LazyJVMKt;->lazy(Lkotlin/jvm/functions/Function0;)Lkotlin/Lazy;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/vega/feedx/main/ui/preview/quick/viewmodel/FeedPinViewModel;->d:Lkotlin/Lazy;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final l6(Lcom/vega/feedx/main/bean/FeedItem;Z)V
+    .locals 14
+
+    const-string v4, ""
+
+    move-object v7, p1
+
+    invoke-static {v7, v4}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iget-object v1, p0, Lcom/vega/feedx/main/ui/preview/quick/viewmodel/FeedPinViewModel;->c:Landroidx/lifecycle/MutableLiveData;
+
+    new-instance v0, Lcom/vega/feedx/main/ui/preview/quick/QLoading;
+
+    invoke-direct {v0}, Lcom/vega/feedx/main/ui/preview/quick/QLoading;-><init>()V
+
+    invoke-virtual {v1, v0}, Landroidx/lifecycle/LiveData;->setValue(Ljava/lang/Object;)V
+
+    iget-object v0, p0, Lcom/vega/feedx/main/ui/preview/quick/viewmodel/FeedPinViewModel;->d:Lkotlin/Lazy;
+
+    invoke-interface {v0}, Lkotlin/Lazy;->getValue()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/vega/feedx/main/ui/preview/quick/repository/BaseFeedRepository;
+
+    new-instance v5, Lcom/vega/feedx/main/api/FeedItemRequestData;
+
+    sget-object v6, Lcom/vega/feedx/ItemType;->t:Lcom/vega/feedx/ItemType;
+
+    const/4 v8, 0x0
+
+    const/4 v12, 0x0
+
+    const/16 v13, 0x1fc
+
+    move-object v9, v8
+
+    move-object v10, v8
+
+    move-object v11, v8
+
+    invoke-direct/range {v5 .. v13}, Lcom/vega/feedx/main/api/FeedItemRequestData;-><init>(Lcom/vega/feedx/ItemType;Lcom/vega/feedx/main/bean/FeedItem;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcom/vega/feedx/main/api/AnchorExportPaidTemplateData;ZI)V
+
+    invoke-virtual {v0, v5}, Lcom/vega/feedx/main/ui/preview/quick/repository/BaseFeedRepository;->a(Lcom/vega/feedx/base/bean/BaseItemRequestData;)Lio/reactivex/Observable;
+
+    move-result-object v3
+
+    new-instance v0, Lcom/vega/feedx/main/ui/preview/quick/viewmodel/FeedPinViewModel$pinItem$1;
+
+    move/from16 v1, p2
+
+    invoke-direct {v0, p0, v1}, Lcom/vega/feedx/main/ui/preview/quick/viewmodel/FeedPinViewModel$pinItem$1;-><init>(Lcom/vega/feedx/main/ui/preview/quick/viewmodel/FeedPinViewModel;Z)V
+
+    new-instance v2, LX/2QZ;
+
+    invoke-direct {v2, v0}, LX/2QZ;-><init>(Lkotlin/jvm/functions/Function1;)V
+
+    new-instance v1, Lcom/vega/feedx/main/ui/preview/quick/viewmodel/FeedPinViewModel$pinItem$2;
+
+    invoke-direct {v1, p0}, Lcom/vega/feedx/main/ui/preview/quick/viewmodel/FeedPinViewModel$pinItem$2;-><init>(Lcom/vega/feedx/main/ui/preview/quick/viewmodel/FeedPinViewModel;)V
+
+    new-instance v0, LX/2Qa;
+
+    invoke-direct {v0, v1}, LX/2Qa;-><init>(Lkotlin/jvm/functions/Function1;)V
+
+    invoke-virtual {v3, v2, v0}, Lio/reactivex/Observable;->subscribe(Lio/reactivex/functions/Consumer;Lio/reactivex/functions/Consumer;)Lio/reactivex/disposables/Disposable;
+
+    move-result-object v0
+
+    invoke-static {v0, v4}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {p0, v0}, Lcom/vega/feedx/main/ui/preview/quick/viewmodel/BaseFeedViewModel;->k6(Lio/reactivex/disposables/Disposable;)V
+
+    return-void
+.end method

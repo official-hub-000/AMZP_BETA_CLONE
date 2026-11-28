@@ -1,0 +1,16 @@
+.class public interface abstract Lcom/google/rpc/QuotaFailure$ViolationOrBuilder;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/google/protobuf/MessageLiteOrBuilder;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/google/rpc/QuotaFailure;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "ViolationOrBuilder"
+.end annotation

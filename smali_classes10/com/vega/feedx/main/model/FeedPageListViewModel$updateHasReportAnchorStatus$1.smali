@@ -1,0 +1,123 @@
+.class public final Lcom/vega/feedx/main/model/FeedPageListViewModel$updateHasReportAnchorStatus$1;
+.super Lkotlin/jvm/internal/Lambda;
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function1;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lkotlin/jvm/functions/Function1<",
+        "Lcom/vega/feedx/main/model/FeedPageListState;",
+        "Lcom/vega/feedx/main/model/FeedPageListState;",
+        ">;"
+    }
+.end annotation
+
+
+# static fields
+.field public static final e:Lcom/vega/feedx/main/model/FeedPageListViewModel$updateHasReportAnchorStatus$1;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Lcom/vega/feedx/main/model/FeedPageListViewModel$updateHasReportAnchorStatus$1;
+
+    invoke-direct {v0}, Lcom/vega/feedx/main/model/FeedPageListViewModel$updateHasReportAnchorStatus$1;-><init>()V
+
+    sput-object v0, Lcom/vega/feedx/main/model/FeedPageListViewModel$updateHasReportAnchorStatus$1;->e:Lcom/vega/feedx/main/model/FeedPageListViewModel$updateHasReportAnchorStatus$1;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 1
+
+    const/4 v0, 0x1
+
+    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 32
+
+    move-object/from16 v1, p1
+
+    check-cast v1, Lcom/vega/feedx/main/model/FeedPageListState;
+
+    const-string v0, ""
+
+    invoke-static {v1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const/4 v2, 0x0
+
+    const-wide/16 v3, 0x0
+
+    const/4 v10, 0x0
+
+    const/16 v26, 0x1
+
+    const v31, -0x8000001
+
+    move-object v5, v2
+
+    move-object v6, v2
+
+    move-object v7, v2
+
+    move-object v8, v2
+
+    move-object v9, v2
+
+    move v11, v10
+
+    move-object v12, v2
+
+    move-object v13, v2
+
+    move-object v14, v2
+
+    move v15, v10
+
+    move-object/from16 v16, v2
+
+    move/from16 v17, v10
+
+    move-object/from16 v18, v2
+
+    move/from16 v19, v10
+
+    move-object/from16 v20, v2
+
+    move/from16 v21, v10
+
+    move/from16 v22, v10
+
+    move-object/from16 v23, v2
+
+    move/from16 v24, v10
+
+    move-object/from16 v25, v2
+
+    move-object/from16 v27, v2
+
+    move-object/from16 v28, v2
+
+    move-object/from16 v29, v2
+
+    move/from16 v30, v10
+
+    invoke-static/range {v1 .. v31}, Lcom/vega/feedx/main/model/FeedPageListState;->g(Lcom/vega/feedx/main/model/FeedPageListState;Lcom/vega/feedx/ListType;JLcom/bytedance/jedi/arch/ext/list/ListState;Ljava/lang/String;Lcom/bytedance/jedi/arch/Async;Lcom/vega/feedx/main/model/ListParams;Lcom/vega/feedx/main/model/ListExtra;ZZLcom/vega/feedx/main/bean/FeedItem;Lcom/vega/feedx/main/bean/FeedItem;Lcom/vega/feedx/main/bean/FeedItem;ILjava/lang/String;ZLorg/json/JSONObject;ZLjava/lang/String;ZZLjava/lang/String;ZLorg/json/JSONObject;ZLjava/lang/String;Lcom/vega/feedx/main/bean/FeedItem;Ljava/lang/String;ZI)Lcom/vega/feedx/main/model/FeedPageListState;
+
+    move-result-object v0
+
+    return-object v0
+.end method

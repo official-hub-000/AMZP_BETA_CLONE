@@ -1,0 +1,387 @@
+.class public Landroidx/constraintlayout/widget/ConstraintSet$Transform;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/constraintlayout/widget/ConstraintSet;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "Transform"
+.end annotation
+
+
+# static fields
+.field public static final n:Landroid/util/SparseIntArray;
+
+
+# instance fields
+.field public a:Z
+
+.field public b:F
+
+.field public c:F
+
+.field public d:F
+
+.field public e:F
+
+.field public f:F
+
+.field public g:F
+
+.field public h:F
+
+.field public i:F
+
+.field public j:F
+
+.field public k:F
+
+.field public l:Z
+
+.field public m:F
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 8
+
+    new-instance v7, Landroid/util/SparseIntArray;
+
+    invoke-direct {v7}, Landroid/util/SparseIntArray;-><init>()V
+
+    sput-object v7, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->n:Landroid/util/SparseIntArray;
+
+    const/4 v6, 0x6
+
+    const/4 v5, 0x1
+
+    invoke-virtual {v7, v6, v5}, Landroid/util/SparseIntArray;->append(II)V
+
+    const/4 v4, 0x7
+
+    const/4 v3, 0x2
+
+    invoke-virtual {v7, v4, v3}, Landroid/util/SparseIntArray;->append(II)V
+
+    const/16 v2, 0x8
+
+    const/4 v1, 0x3
+
+    invoke-virtual {v7, v2, v1}, Landroid/util/SparseIntArray;->append(II)V
+
+    const/4 v0, 0x4
+
+    invoke-virtual {v7, v0, v0}, Landroid/util/SparseIntArray;->append(II)V
+
+    const/4 v0, 0x5
+
+    invoke-virtual {v7, v0, v0}, Landroid/util/SparseIntArray;->append(II)V
+
+    const/4 v0, 0x0
+
+    invoke-virtual {v7, v0, v6}, Landroid/util/SparseIntArray;->append(II)V
+
+    invoke-virtual {v7, v5, v4}, Landroid/util/SparseIntArray;->append(II)V
+
+    invoke-virtual {v7, v3, v2}, Landroid/util/SparseIntArray;->append(II)V
+
+    const/16 v0, 0x9
+
+    invoke-virtual {v7, v1, v0}, Landroid/util/SparseIntArray;->append(II)V
+
+    const/16 v1, 0xa
+
+    invoke-virtual {v7, v0, v1}, Landroid/util/SparseIntArray;->append(II)V
+
+    const/16 v0, 0xb
+
+    invoke-virtual {v7, v1, v0}, Landroid/util/SparseIntArray;->append(II)V
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    const/high16 v0, 0x3f800000    # 1.0f
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->e:F
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->f:F
+
+    const/high16 v0, 0x7fc00000    # Float.NaN
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->g:F
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->h:F
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Landroidx/constraintlayout/widget/ConstraintSet$Transform;)V
+    .locals 1
+
+    iget-boolean v0, p1, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->a:Z
+
+    iput-boolean v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->a:Z
+
+    iget v0, p1, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->b:F
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->b:F
+
+    iget v0, p1, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->c:F
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->c:F
+
+    iget v0, p1, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->d:F
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->d:F
+
+    iget v0, p1, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->e:F
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->e:F
+
+    iget v0, p1, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->f:F
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->f:F
+
+    iget v0, p1, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->g:F
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->g:F
+
+    iget v0, p1, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->h:F
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->h:F
+
+    iget v0, p1, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->i:F
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->i:F
+
+    iget v0, p1, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->j:F
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->j:F
+
+    iget v0, p1, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->k:F
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->k:F
+
+    iget-boolean v0, p1, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->l:Z
+
+    iput-boolean v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->l:Z
+
+    iget v0, p1, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->m:F
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->m:F
+
+    return-void
+.end method
+
+.method public final b(Landroid/content/Context;Landroid/util/AttributeSet;)V
+    .locals 6
+
+    const/16 v0, 0xb
+
+    new-array v0, v0, [I
+
+    fill-array-data v0, :array_0
+
+    invoke-virtual {p1, p2, v0}, Landroid/content/Context;->obtainStyledAttributes(Landroid/util/AttributeSet;[I)Landroid/content/res/TypedArray;
+
+    move-result-object v4
+
+    const/4 v3, 0x1
+
+    iput-boolean v3, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->a:Z
+
+    invoke-virtual {v4}, Landroid/content/res/TypedArray;->getIndexCount()I
+
+    move-result v2
+
+    const/4 v1, 0x0
+
+    :goto_0
+    if-ge v1, v2, :cond_0
+
+    invoke-virtual {v4, v1}, Landroid/content/res/TypedArray;->getIndex(I)I
+
+    move-result v5
+
+    sget-object v0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->n:Landroid/util/SparseIntArray;
+
+    invoke-virtual {v0, v5}, Landroid/util/SparseIntArray;->get(I)I
+
+    move-result v0
+
+    packed-switch v0, :pswitch_data_0
+
+    :goto_1
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    :pswitch_0
+    iget v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->b:F
+
+    invoke-virtual {v4, v5, v0}, Landroid/content/res/TypedArray;->getFloat(IF)F
+
+    move-result v0
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->b:F
+
+    goto :goto_1
+
+    :pswitch_1
+    iget v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->c:F
+
+    invoke-virtual {v4, v5, v0}, Landroid/content/res/TypedArray;->getFloat(IF)F
+
+    move-result v0
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->c:F
+
+    goto :goto_1
+
+    :pswitch_2
+    iget v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->d:F
+
+    invoke-virtual {v4, v5, v0}, Landroid/content/res/TypedArray;->getFloat(IF)F
+
+    move-result v0
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->d:F
+
+    goto :goto_1
+
+    :pswitch_3
+    iget v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->e:F
+
+    invoke-virtual {v4, v5, v0}, Landroid/content/res/TypedArray;->getFloat(IF)F
+
+    move-result v0
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->e:F
+
+    goto :goto_1
+
+    :pswitch_4
+    iget v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->f:F
+
+    invoke-virtual {v4, v5, v0}, Landroid/content/res/TypedArray;->getFloat(IF)F
+
+    move-result v0
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->f:F
+
+    goto :goto_1
+
+    :pswitch_5
+    iget v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->g:F
+
+    invoke-virtual {v4, v5, v0}, Landroid/content/res/TypedArray;->getDimension(IF)F
+
+    move-result v0
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->g:F
+
+    goto :goto_1
+
+    :pswitch_6
+    iget v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->h:F
+
+    invoke-virtual {v4, v5, v0}, Landroid/content/res/TypedArray;->getDimension(IF)F
+
+    move-result v0
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->h:F
+
+    goto :goto_1
+
+    :pswitch_7
+    iget v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->i:F
+
+    invoke-virtual {v4, v5, v0}, Landroid/content/res/TypedArray;->getDimension(IF)F
+
+    move-result v0
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->i:F
+
+    goto :goto_1
+
+    :pswitch_8
+    iget v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->j:F
+
+    invoke-virtual {v4, v5, v0}, Landroid/content/res/TypedArray;->getDimension(IF)F
+
+    move-result v0
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->j:F
+
+    goto :goto_1
+
+    :pswitch_9
+    iget v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->k:F
+
+    invoke-virtual {v4, v5, v0}, Landroid/content/res/TypedArray;->getDimension(IF)F
+
+    move-result v0
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->k:F
+
+    goto :goto_1
+
+    :pswitch_a
+    iput-boolean v3, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->l:Z
+
+    iget v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->m:F
+
+    invoke-virtual {v4, v5, v0}, Landroid/content/res/TypedArray;->getDimension(IF)F
+
+    move-result v0
+
+    iput v0, p0, Landroidx/constraintlayout/widget/ConstraintSet$Transform;->m:F
+
+    goto :goto_1
+
+    :cond_0
+    invoke-virtual {v4}, Landroid/content/res/TypedArray;->recycle()V
+
+    return-void
+
+    :array_0
+    .array-data 4
+        0x1010320
+        0x1010321
+        0x1010322
+        0x1010323
+        0x1010324
+        0x1010325
+        0x1010326
+        0x1010327
+        0x1010328
+        0x10103fa
+        0x1010440
+    .end array-data
+
+    :pswitch_data_0
+    .packed-switch 0x1
+        :pswitch_0
+        :pswitch_1
+        :pswitch_2
+        :pswitch_3
+        :pswitch_4
+        :pswitch_5
+        :pswitch_6
+        :pswitch_7
+        :pswitch_8
+        :pswitch_9
+        :pswitch_a
+    .end packed-switch
+.end method

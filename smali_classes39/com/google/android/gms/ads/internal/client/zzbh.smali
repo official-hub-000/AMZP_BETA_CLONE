@@ -1,0 +1,10 @@
+.class public interface abstract Lcom/google/android/gms/ads/internal/client/zzbh;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Landroid/os/IInterface;
+
+
+# virtual methods
+.method public abstract zzb()V
+.end method

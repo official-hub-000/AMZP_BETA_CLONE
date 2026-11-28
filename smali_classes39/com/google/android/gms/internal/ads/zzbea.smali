@@ -1,0 +1,39 @@
+.class public final synthetic Lcom/google/android/gms/internal/ads/zzbea;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic zza:Lcom/google/android/gms/internal/ads/zzbed;
+
+.field public final synthetic zzb:I
+
+
+# direct methods
+.method public synthetic constructor <init>(Lcom/google/android/gms/internal/ads/zzbed;I)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/google/android/gms/internal/ads/zzbea;->zza:Lcom/google/android/gms/internal/ads/zzbed;
+
+    iput p2, p0, Lcom/google/android/gms/internal/ads/zzbea;->zzb:I
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 2
+
+    iget-object v1, p0, Lcom/google/android/gms/internal/ads/zzbea;->zza:Lcom/google/android/gms/internal/ads/zzbed;
+
+    iget v0, p0, Lcom/google/android/gms/internal/ads/zzbea;->zzb:I
+
+    invoke-static {v1, v0}, Lcom/google/android/gms/internal/ads/zzbed;->zzb(Lcom/google/android/gms/internal/ads/zzbed;I)V
+
+    return-void
+.end method

@@ -1,0 +1,41 @@
+.class public final synthetic LX/11B;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic a:Lcom/vega/edit/image/view/elements/ImageTextPanel;
+
+.field public final synthetic b:I
+
+
+# direct methods
+.method public synthetic constructor <init>(Lcom/vega/edit/image/view/elements/ImageTextPanel;I)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, LX/11B;->a:Lcom/vega/edit/image/view/elements/ImageTextPanel;
+
+    iput p2, p0, LX/11B;->b:I
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 2
+
+    iget-object v0, p0, LX/11B;->a:Lcom/vega/edit/image/view/elements/ImageTextPanel;
+
+    iget v1, p0, LX/11B;->b:I
+
+    iget-object v0, v0, Lcom/vega/edit/image/view/elements/ImageTextPanel;->U:Lcom/vega/edit/image/view/base/TexTabAdapter;
+
+    invoke-virtual {v0, v1}, Lcom/vega/edit/image/view/base/TexTabAdapter;->X(I)V
+
+    return-void
+.end method

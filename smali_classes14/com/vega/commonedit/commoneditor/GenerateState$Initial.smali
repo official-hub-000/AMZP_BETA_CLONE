@@ -1,0 +1,25 @@
+.class public final Lcom/vega/commonedit/commoneditor/GenerateState$Initial;
+.super Lcom/vega/commonedit/commoneditor/GenerateState;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/vega/commonedit/commoneditor/GenerateState;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "Initial"
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 1
+
+    const-string v0, ""
+
+    invoke-direct {p0, v0}, Lcom/vega/commonedit/commoneditor/GenerateState;-><init>(Ljava/lang/String;)V
+
+    return-void
+.end method

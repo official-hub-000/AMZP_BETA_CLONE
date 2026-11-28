@@ -1,0 +1,31 @@
+.class public Lcom/mbridge/msdk/videocommon/download/f$a;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/mbridge/msdk/videocommon/download/f;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "a"
+.end annotation
+
+
+# static fields
+.field public static a:Lcom/mbridge/msdk/videocommon/download/f;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Lcom/mbridge/msdk/videocommon/download/f;
+
+    invoke-direct {v0}, Lcom/mbridge/msdk/videocommon/download/f;-><init>()V
+
+    sput-object v0, Lcom/mbridge/msdk/videocommon/download/f$a;->a:Lcom/mbridge/msdk/videocommon/download/f;
+
+    return-void
+.end method

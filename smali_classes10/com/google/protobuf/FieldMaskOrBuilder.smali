@@ -1,0 +1,33 @@
+.class public interface abstract Lcom/google/protobuf/FieldMaskOrBuilder;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/google/protobuf/MessageLiteOrBuilder;
+
+
+# virtual methods
+.method public abstract synthetic getDefaultInstanceForType()Lcom/google/protobuf/MessageLite;
+.end method
+
+.method public abstract getPaths(I)Ljava/lang/String;
+.end method
+
+.method public abstract getPathsBytes(I)Lcom/google/protobuf/ByteString;
+.end method
+
+.method public abstract getPathsCount()I
+.end method
+
+.method public abstract getPathsList()Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end method
+
+.method public abstract synthetic isInitialized()Z
+.end method

@@ -1,0 +1,27 @@
+.class public final Lcom/google/android/gms/internal/ads/zzdub;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/google/android/gms/internal/ads/zzhgr;
+
+
+# direct methods
+.method public static zza(JLandroid/content/Context;Lcom/google/android/gms/internal/ads/zzdtp;Lcom/google/android/gms/internal/ads/zzche;Ljava/lang/String;)Lcom/google/android/gms/internal/ads/zzdua;
+    .locals 1
+
+    new-instance v0, Lcom/google/android/gms/internal/ads/zzdua;
+
+    invoke-direct/range {v0 .. v6}, Lcom/google/android/gms/internal/ads/zzdua;-><init>(JLandroid/content/Context;Lcom/google/android/gms/internal/ads/zzdtp;Lcom/google/android/gms/internal/ads/zzche;Ljava/lang/String;)V
+
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public final bridge synthetic zzb()Ljava/lang/Object;
+    .locals 1
+
+    const/4 v0, 0x0
+
+    throw v0
+.end method

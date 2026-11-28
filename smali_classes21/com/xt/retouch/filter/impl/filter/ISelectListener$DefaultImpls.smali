@@ -1,0 +1,13 @@
+.class public final Lcom/xt/retouch/filter/impl/filter/ISelectListener$DefaultImpls;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/xt/retouch/filter/impl/filter/ISelectListener;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "DefaultImpls"
+.end annotation

@@ -1,0 +1,59 @@
+.class public final synthetic LX/3CG;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Landroidx/lifecycle/Observer;
+
+
+# instance fields
+.field public final synthetic a:Lcom/vega/edit/filter/view/FilterTrackAdapter;
+
+.field public final synthetic b:Z
+
+.field public final synthetic c:Z
+
+
+# direct methods
+.method public synthetic constructor <init>(Lcom/vega/edit/filter/view/FilterTrackAdapter;ZZ)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, LX/3CG;->a:Lcom/vega/edit/filter/view/FilterTrackAdapter;
+
+    iput-boolean p2, p0, LX/3CG;->b:Z
+
+    iput-boolean p3, p0, LX/3CG;->c:Z
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final onChanged(Ljava/lang/Object;)V
+    .locals 7
+
+    iget-object v1, p0, LX/3CG;->a:Lcom/vega/edit/filter/view/FilterTrackAdapter;
+
+    iget-boolean v4, p0, LX/3CG;->b:Z
+
+    iget-boolean v5, p0, LX/3CG;->c:Z
+
+    check-cast p1, Lcom/vega/edit/base/multitrack/MultiTrackUpdateEvent;
+
+    nop
+
+    const-string v0, ""
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iget-object v2, p1, Lcom/vega/edit/base/multitrack/MultiTrackUpdateEvent;->b:Lcom/vega/edit/base/multitrack/UpdateTrackParams;
+
+    const/4 v3, 0x0
+
+    const/4 v6, 0x2
+
+    invoke-static/range {v1 .. v6}, Lcom/vega/edit/base/multitrack/BaseTrackAdapter;->U(Lcom/vega/edit/base/multitrack/BaseTrackAdapter;Lcom/vega/edit/base/multitrack/UpdateTrackParams;Ljava/lang/String;ZZI)V
+
+    return-void
+.end method

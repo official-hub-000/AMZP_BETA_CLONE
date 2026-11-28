@@ -1,0 +1,129 @@
+.class public final Lcom/bytedance/sdk/openadsdk/dr/cq$26;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/bytedance/sdk/openadsdk/EHY/cq/WK;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/bytedance/sdk/openadsdk/dr/cq;->cq(Lcom/bytedance/sdk/openadsdk/core/model/Eg;Ljava/lang/String;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic WK:Lcom/bytedance/sdk/openadsdk/core/model/Eg;
+
+
+# direct methods
+.method public constructor <init>(Lcom/bytedance/sdk/openadsdk/core/model/Eg;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/bytedance/sdk/openadsdk/dr/cq$26;->WK:Lcom/bytedance/sdk/openadsdk/core/model/Eg;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public WK()Lorg/json/JSONObject;
+    .locals 4
+
+    new-instance v2, Lorg/json/JSONObject;
+
+    invoke-direct {v2}, Lorg/json/JSONObject;-><init>()V
+
+    :try_start_0
+    new-instance v3, Lorg/json/JSONObject;
+
+    invoke-direct {v3}, Lorg/json/JSONObject;-><init>()V
+
+    const-string v1, "url"
+
+    iget-object v0, p0, Lcom/bytedance/sdk/openadsdk/dr/cq$26;->WK:Lcom/bytedance/sdk/openadsdk/core/model/Eg;
+
+    invoke-virtual {v0}, Lcom/bytedance/sdk/openadsdk/core/model/Eg;->pu()Lcom/bytedance/sdk/openadsdk/core/epp/be/WK;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/bytedance/sdk/openadsdk/core/epp/be/WK;->cq()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v3, v1, v0}, Lorg/json/JSONObject;->putOpt(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    const-string v1, "id"
+
+    iget-object v0, p0, Lcom/bytedance/sdk/openadsdk/dr/cq$26;->WK:Lcom/bytedance/sdk/openadsdk/core/model/Eg;
+
+    invoke-virtual {v0}, Lcom/bytedance/sdk/openadsdk/core/model/Eg;->pu()Lcom/bytedance/sdk/openadsdk/core/epp/be/WK;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/bytedance/sdk/openadsdk/core/epp/be/WK;->WK()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v3, v1, v0}, Lorg/json/JSONObject;->putOpt(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    const-string v1, "md5"
+
+    iget-object v0, p0, Lcom/bytedance/sdk/openadsdk/dr/cq$26;->WK:Lcom/bytedance/sdk/openadsdk/core/model/Eg;
+
+    invoke-virtual {v0}, Lcom/bytedance/sdk/openadsdk/core/model/Eg;->pu()Lcom/bytedance/sdk/openadsdk/core/epp/be/WK;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/bytedance/sdk/openadsdk/core/epp/be/WK;->Kn()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v3, v1, v0}, Lorg/json/JSONObject;->putOpt(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    iget-object v0, p0, Lcom/bytedance/sdk/openadsdk/dr/cq$26;->WK:Lcom/bytedance/sdk/openadsdk/core/model/Eg;
+
+    invoke-virtual {v0}, Lcom/bytedance/sdk/openadsdk/core/model/Eg;->jHY()Lcom/bykv/vk/openvk/WK/WK/WK/cq/Kn;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    const-string v1, "render_type"
+
+    iget-object v0, p0, Lcom/bytedance/sdk/openadsdk/dr/cq$26;->WK:Lcom/bytedance/sdk/openadsdk/core/model/Eg;
+
+    invoke-virtual {v0}, Lcom/bytedance/sdk/openadsdk/core/model/Eg;->jHY()Lcom/bykv/vk/openvk/WK/WK/WK/cq/Kn;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/bykv/vk/openvk/WK/WK/WK/cq/Kn;->dr()I
+
+    move-result v0
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    invoke-virtual {v3, v1, v0}, Lorg/json/JSONObject;->putOpt(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    :cond_0
+    const-string v1, "ad_extra_data"
+
+    invoke-virtual {v3}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v2, v1, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    return-object v2
+.end method

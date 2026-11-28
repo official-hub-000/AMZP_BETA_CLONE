@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout n0:gravity="center_vertical" n0:orientation="horizontal" n0:background="@drawable/kou" n0:paddingTop="0.0dp" n0:paddingBottom="0.0dp" n0:clipChildren="false" n0:clipToPadding="false" n0:layout_width="wrap_content" n0:layout_height="44.0dp" n0:paddingStart="8.0dp" n0:paddingEnd="20.0dp"
+  xmlns:n0="http://schemas.android.com/apk/res/android">
+    <FrameLayout n0:layout_gravity="bottom" n0:id="@id/ailab_resource_slot_icon_container" n0:clipChildren="false" n0:clipToPadding="false" n0:layout_width="48.0dp" n0:layout_height="52.0dp" n0:layout_marginBottom="8.0dp">
+        <com.facebook.drawee.view.SimpleDraweeView n0:id="@id/ailab_resource_slot_icon" n0:visibility="gone" n0:layout_width="match_parent" n0:layout_height="match_parent" />
+    </FrameLayout>
+    <TextView n0:textSize="16.0sp" n0:textColor="#ff1c1c1e" n0:id="@id/ailab_resource_slot_text" n0:layout_width="wrap_content" n0:layout_height="wrap_content" n0:layout_marginStart="12.0dp" />
+    <TextView n0:textSize="16.0sp" n0:textColor="#ff1c1c1e" n0:id="@id/ailab_resource_slot_arrow" n0:layout_width="wrap_content" n0:layout_height="wrap_content" n0:text="→" n0:layout_marginStart="12.0dp" />
+</LinearLayout>

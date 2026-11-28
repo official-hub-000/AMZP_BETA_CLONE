@@ -1,0 +1,59 @@
+.class public final Lcom/mbridge/msdk/playercommon/exoplayer2/util/SystemClock;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/mbridge/msdk/playercommon/exoplayer2/util/Clock;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public createHandler(Landroid/os/Looper;Landroid/os/Handler$Callback;)Lcom/mbridge/msdk/playercommon/exoplayer2/util/HandlerWrapper;
+    .locals 2
+
+    new-instance v1, Lcom/mbridge/msdk/playercommon/exoplayer2/util/SystemHandlerWrapper;
+
+    new-instance v0, Lcom/bytedance/bpea/transmit/delegate/BPEAHandler;
+
+    invoke-direct {v0, p1, p2}, Lcom/bytedance/bpea/transmit/delegate/BPEAHandler;-><init>(Landroid/os/Looper;Landroid/os/Handler$Callback;)V
+
+    invoke-direct {v1, v0}, Lcom/mbridge/msdk/playercommon/exoplayer2/util/SystemHandlerWrapper;-><init>(Landroid/os/Handler;)V
+
+    return-object v1
+.end method
+
+.method public elapsedRealtime()J
+    .locals 2
+
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v0
+
+    return-wide v0
+.end method
+
+.method public sleep(J)V
+    .locals 0
+
+    invoke-static {p1, p2}, Landroid/os/SystemClock;->sleep(J)V
+
+    return-void
+.end method
+
+.method public uptimeMillis()J
+    .locals 2
+
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+
+    move-result-wide v0
+
+    return-wide v0
+.end method

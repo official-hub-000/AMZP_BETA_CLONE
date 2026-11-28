@@ -1,0 +1,170 @@
+.class public Lcom/google/android/flexbox/FlexLine;
+.super Ljava/lang/Object;
+
+
+# instance fields
+.field public a:I
+
+.field public b:I
+
+.field public c:I
+
+.field public d:I
+
+.field public e:I
+
+.field public f:I
+
+.field public g:I
+
+.field public h:I
+
+.field public i:I
+
+.field public j:F
+
+.field public k:F
+
+.field public l:I
+
+.field public m:I
+
+.field public final n:Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Ljava/lang/Integer;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field public o:I
+
+.field public p:I
+
+.field public q:Z
+
+.field public r:Z
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    const v0, 0x7fffffff
+
+    iput v0, p0, Lcom/google/android/flexbox/FlexLine;->a:I
+
+    iput v0, p0, Lcom/google/android/flexbox/FlexLine;->b:I
+
+    const/high16 v0, -0x80000000
+
+    iput v0, p0, Lcom/google/android/flexbox/FlexLine;->c:I
+
+    iput v0, p0, Lcom/google/android/flexbox/FlexLine;->d:I
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object v0, p0, Lcom/google/android/flexbox/FlexLine;->n:Ljava/util/List;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Landroid/view/View;IIII)V
+    .locals 4
+
+    invoke-virtual {p1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v3
+
+    check-cast v3, Lcom/google/android/flexbox/FlexItem;
+
+    iget v2, p0, Lcom/google/android/flexbox/FlexLine;->a:I
+
+    invoke-virtual {p1}, Landroid/view/View;->getLeft()I
+
+    move-result v1
+
+    invoke-interface {v3}, Lcom/google/android/flexbox/FlexItem;->i0()I
+
+    move-result v0
+
+    sub-int/2addr v1, v0
+
+    sub-int/2addr v1, p2
+
+    invoke-static {v2, v1}, Ljava/lang/Math;->min(II)I
+
+    move-result v0
+
+    iput v0, p0, Lcom/google/android/flexbox/FlexLine;->a:I
+
+    iget v2, p0, Lcom/google/android/flexbox/FlexLine;->b:I
+
+    invoke-virtual {p1}, Landroid/view/View;->getTop()I
+
+    move-result v1
+
+    invoke-interface {v3}, Lcom/google/android/flexbox/FlexItem;->s()I
+
+    move-result v0
+
+    sub-int/2addr v1, v0
+
+    sub-int/2addr v1, p3
+
+    invoke-static {v2, v1}, Ljava/lang/Math;->min(II)I
+
+    move-result v0
+
+    iput v0, p0, Lcom/google/android/flexbox/FlexLine;->b:I
+
+    iget v2, p0, Lcom/google/android/flexbox/FlexLine;->c:I
+
+    invoke-virtual {p1}, Landroid/view/View;->getRight()I
+
+    move-result v1
+
+    invoke-interface {v3}, Lcom/google/android/flexbox/FlexItem;->o0()I
+
+    move-result v0
+
+    add-int/2addr v1, v0
+
+    add-int/2addr v1, p4
+
+    invoke-static {v2, v1}, Ljava/lang/Math;->max(II)I
+
+    move-result v0
+
+    iput v0, p0, Lcom/google/android/flexbox/FlexLine;->c:I
+
+    iget v2, p0, Lcom/google/android/flexbox/FlexLine;->d:I
+
+    invoke-virtual {p1}, Landroid/view/View;->getBottom()I
+
+    move-result v1
+
+    invoke-interface {v3}, Lcom/google/android/flexbox/FlexItem;->F()I
+
+    move-result v0
+
+    add-int/2addr v1, v0
+
+    add-int/2addr v1, p5
+
+    invoke-static {v2, v1}, Ljava/lang/Math;->max(II)I
+
+    move-result v0
+
+    iput v0, p0, Lcom/google/android/flexbox/FlexLine;->d:I
+
+    return-void
+.end method

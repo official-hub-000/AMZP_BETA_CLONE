@@ -1,0 +1,85 @@
+.class public final Lcom/vega/edit/aitranslator/AITranslatorMainPlayer$initPlayer$4$1;
+.super Lcom/vega/ui/widget/OnSliderSeekbarChangeListener;
+
+
+# instance fields
+.field public final synthetic a:Lcom/vega/edit/aitranslator/AITranslatorMainPlayer;
+
+
+# direct methods
+.method public constructor <init>(Lcom/vega/edit/aitranslator/AITranslatorMainPlayer;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/vega/edit/aitranslator/AITranslatorMainPlayer$initPlayer$4$1;->a:Lcom/vega/edit/aitranslator/AITranslatorMainPlayer;
+
+    invoke-direct {p0}, Lcom/vega/ui/widget/OnSliderSeekbarChangeListener;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a()V
+    .locals 2
+
+    iget-object v0, p0, Lcom/vega/edit/aitranslator/AITranslatorMainPlayer$initPlayer$4$1;->a:Lcom/vega/edit/aitranslator/AITranslatorMainPlayer;
+
+    iget-object v1, v0, Lcom/vega/edit/aitranslator/AITranslatorMainPlayer;->p:Lcom/bytedance/bpea/transmit/delegate/BPEAHandler;
+
+    const/16 v0, 0x3e9
+
+    invoke-virtual {v1, v0}, Landroid/os/Handler;->removeMessages(I)V
+
+    return-void
+.end method
+
+.method public final b(I)V
+    .locals 4
+
+    iget-object v0, p0, Lcom/vega/edit/aitranslator/AITranslatorMainPlayer$initPlayer$4$1;->a:Lcom/vega/edit/aitranslator/AITranslatorMainPlayer;
+
+    iget-object v3, v0, Lcom/vega/edit/aitranslator/AITranslatorMainPlayer;->j:Lcom/vega/theme/text/VegaTextView;
+
+    sget-object v2, Lcom/vega/core/utils/TimeUtil;->a:Lcom/vega/core/utils/TimeUtil;
+
+    int-to-long v0, p1
+
+    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {v0, v1}, Lcom/vega/core/utils/TimeUtil;->b(J)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v3, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    iget-object v0, p0, Lcom/vega/edit/aitranslator/AITranslatorMainPlayer$initPlayer$4$1;->a:Lcom/vega/edit/aitranslator/AITranslatorMainPlayer;
+
+    iget-object v1, v0, Lcom/vega/edit/aitranslator/AITranslatorMainPlayer;->m:Lcom/vega/libmedia/VideoPlayer;
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {v0}, Lcom/vega/edit/aitranslator/AITranslatorMainPlayer;->c()I
+
+    move-result v0
+
+    add-int/2addr p1, v0
+
+    sget-object v0, Lcom/vega/edit/aitranslator/AITranslatorMainPlayer$initPlayer$4$1$onChange$1;->e:Lcom/vega/edit/aitranslator/AITranslatorMainPlayer$initPlayer$4$1$onChange$1;
+
+    invoke-virtual {v1, p1, v0}, Lcom/vega/libmedia/VideoPlayer;->o0(ILkotlin/jvm/functions/Function1;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final c(I)V
+    .locals 2
+
+    iget-object v1, p0, Lcom/vega/edit/aitranslator/AITranslatorMainPlayer$initPlayer$4$1;->a:Lcom/vega/edit/aitranslator/AITranslatorMainPlayer;
+
+    iget-object v0, v1, Lcom/vega/edit/aitranslator/AITranslatorMainPlayer;->o:Lcom/vega/edit/aitranslator/AITranslatorMainPlayer$ControllerState;
+
+    invoke-virtual {v1, v0}, Lcom/vega/edit/aitranslator/AITranslatorMainPlayer;->e(Lcom/vega/edit/aitranslator/AITranslatorMainPlayer$ControllerState;)V
+
+    return-void
+.end method
