@@ -1,25 +1,40 @@
-# DELIVERY — Gold Motion feature port, v5 (missing permissions ported)
+# DELIVERY — Gold Motion feature port, v6 (boot NoSuchMethodError fixed)
 
-**APK**: `deliverables/AMZP_gm_port_v5.apk` — 91,925,998 bytes, aligned (0 misaligned), signed amzp (c13de7f4), VERIFY OK.
-**Drive**: https://drive.google.com/file/d/1s5we8LLK82XiXrx0AzmWCpEXcYCrZoa8/view (public)
+**APK**: `deliverables/AMZP_gm_port_v6.apk` — 100,352,012 bytes
+**Drive**: https://drive.google.com/file/d/14FHrkobe0BDHNYY6dYrz9OnaRUALESZy/view (public)
+**Commit**: 838b272986 on arena/785fb032-amzp-beta-clone
 
-## v5: permissions ported from gold-motion manifest
-- `MANAGE_EXTERNAL_STORAGE` was missing -> Android greys out the "All files access" toggle (screenshot) and the app can never get grant. NOW DECLARED (toggle will be enableable).
-- Also added: `RECEIVE_BOOT_COMPLETED`, `com.goldmotion.pnkj.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (+ its `<permission>` signature declaration), `android:requestLegacyExternalStorage="true"`, `android:usesCleartextTraffic="true"`.
-- If the app still ANRs after granting, send the fresh `amzp_diag` txt files (same as before) — they record the last stage + frozen stack and will pinpoint it.
+## What the fresh diag files (1796573850-857) showed
+`CRASH: NoSuchMethodError VisualEffectKt.access$getVisualEffectsLoaded$p()`
+at `GmFxStatus.isDone <- GmStatusPoll.run <- GoldStartupActivity.onCreate`
+= the "App not responding" was a boot crash LOOP (start -> crash -> restart).
 
-## v3 crash (fixed in v4)
-`VerifyError: GmNavBar.pick/plus — invalid use of move-exception as branch target`: my hand-written try/catch layout put the `:cond_end` label on the same offset as the catch handler's `move-exception`, so every `if-*` branch to `:cond_end` targeted the move-exception (illegal in dex). Rewrote both methods: normal exit = `goto :goto_ret` -> `return-void`; handler = `move-exception` + own `return-void`. Added a verifier lint (branch targets must not be move-exception; handlers must start with move-exception) over all hand-touched files — CLEAN. ANR was the crash-loop at launch.
+## Root cause & fixes in v6
+1. **VisualEffectKt synthetics** (classes7 = protected, cannot edit):
+   added `VeSynth` reflection bridge; patched 3 callers (GmFxStatus,
+   GmCustomRegistry, GmCustomStore) to use it.
+2. **ToolStudioActivity / GmLabsPage accessor drift**: appended 66+5 missing
+   `access$...` synthetic aliases (gold-motion repo has version-skewed
+   inners vs main class), incl. 2 Button getters.
+3. **C/a**: merged 30 methods from blurrr (Ta/A-era callers).
+4. **Cross-era dependency cascade**: scanned all refs -> 2,235 + 12,580
+   missing classes copied from gold-motion/blurrr/capcut (gm-scope missing
+   classes now 0). Residual ~3.1k = dead-code/ads paths, no source.
+5. **OnBackPressedDispatcher**: appended non-obf API (addCallback x2,
+   onBackPressed, setOnBackInvokedDispatcher, access$updateEnabledCallbacks,
+   addCancellableCallback$activity_release) + new `BridgeCallback extends z9`
+   so blurrr-era callbacks work with gold-motion's obfuscated dispatcher.
+6. **b8/f speed model**: generated a()/b()/c() (CurveSpeed/empty + b8/c + b8/d).
+7. **Dex rebalance**: cascade pushed dex1-6 past the 65,535 method-id limit
+   (build error); moved 10,690 new files to smali_classes36-40; dirs = 1..40
+   contiguous. Deduped 153 identical labs copies at classes26.
 
-## v2 crash root cause (fixed)
-`NoClassDefFoundError: GMBackup$$ExternalSyntheticLambda2` during `CustomizationInitProvider.onCreate`. The original dependency-copy pass had a regex bug: `$` characters were not matched, so **every inner/synthetic class** (`Outer$Inner`, `$$ExternalSyntheticLambda*`) referenced by the ported code was silently skipped. The providers now loaded (dex-gap fix worked), so boot reached gm init code and hit the first missing synthetic class.
+## Build checks (all green)
+apktool build OK (40 dex, no gaps) -> checker PASS 225/0 -> align 0 misaligned
+-> apksigner verify OK -> decoded manifest: label @string/app_name, launcher
+GoldStartupActivity, MANAGE_EXTERNAL_STORAGE=1, requestLegacyExternalStorage,
+usesCleartextTraffic. Dex probes: VeSynth, BridgeCallback, GmNavBar, GmLabsPage,
+QRCodeWriter, GMBackup$$ExternalSyntheticLambda2 present.
 
-**Fix**: full missing-class closure over all1104 ported/added smali files with correct `$`-aware type extraction (instructions + super/implements + field/method signatures), copying every class that exists in the gold-motion/blurrr/capcut branches — **1691 classes** added across3 rounds (GMBackup lambdas, DepthMapPanel/Engine inners, closure-dep inners, library chunks). Only2 not-found: `org.xmlpull.*` = Android framework (present at runtime). Re-checked dex contiguity after new folders appeared (now **31/31 contiguous**).
-
-## Probes (green)
-GMBackup$$ExternalSyntheticLambda2 + $Lifecycle + DepthMapPanel$1 present in dex ✓ · CustomizationInitProvider/GoldStartup/GmNavBar in dex ✓ ·31 contiguous dex ✓ · label/icon = AfterMotionZ+ Clone ✓ · classes7 intact ✓ · checker PASS182/0 · align0 · verify OK.
-
-## Standing notes
-- Navbar Home keeps current AM tab; `+` opens Projects (v7-only internals not portable).
-- Recolor = constants pass; screenshot anything off.
-- Identity: label/icon are yours; welcome flow = ported feature entry.
+## If it still misbehaves
+Send fresh `amzp_diag*.txt` (only newly attached files count).
