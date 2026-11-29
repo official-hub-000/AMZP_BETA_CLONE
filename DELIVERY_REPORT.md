@@ -1,49 +1,24 @@
-# Delivery Report — AMZP v21: v19 stable base + full 3D Labs
+# DELIVERY — Gold Motion full branch port (gm_port_v1)
 
-**File:** `AMZP_v21_labs_stable.apk` (87,669,670 bytes)
-**Drive:** https://drive.google.com/file/d/1pCkb5n6ZS_JU13HnYqc3Jr9xe805l5FV/view?usp=drivesdk
-**Date:** 2026-11-29
+**APK**: `deliverables/AMZP_gm_port_v1.apk` — 89,988,360 bytes, aligned (0 misaligned), signed amzp keystore (c13de7f4), apksigner VERIFY OK.
+**Drive**: https://drive.google.com/file/d/1TbTIhQqA-TI3o7vmY8jNRN3bMcfjXYJ4/view (public)
+**Git**: commit `0ddd0ba477` on `arena/785fb032-amzp-beta-clone`.
+**Install**: same signing key as v21/v2 — clean install OR update-over-install both work.
 
-## Install steps
-1. Uninstall the current install **only if it is still the crashing build** (cert
-   `3dcc…`). If you already installed `AMZP_3dlabs_signed_v2.apk`, this is a direct
-   update — install over it, keep everything.
-2. Install `AMZP_v21_labs_stable.apk`.
-3. Main screen → tap the **“3D Labs”** pill (bottom-left).
+## What was ported from `origin/gold-motion`
+- **~900 gold-motion classes** across smali_classes{25,30,31,32,34}: navbar (real GmNavBar/Click/Sync), startup (GoldStartup, OnboardingDone, splash), tools (261), AI (GoldAi), customize (Custom FX), share, tracking, tutorial, update, templates, projects, labs, export/expression, textanim/beatmark.
+- **Transitive deps** copied until closure clean: E7/KlM/Uk/bYi/bn5/hN helpers, androidx activity/result, firebase-ui bits, otaliastudios Transcoder, Hq chain, plain **zxing** (QR) from blurrr+capcut branches (50 files).
+- **Resources**: 252 missing res files copied (layouts/drawables/anims incl. `activity_edit_navbar`, `gold_motion_icon/launcher`), gm-prefixed values merged, ids/attrs/style gaps filled iteratively until aapt2 link passed.
+- **Manifest**: launcher moved MainActivity → `com.goldmotion.startup.GoldStartupActivity` (MAIN/LAUNCHER, Theme.App.Starting); app label **"Gold Motion"**, icon gold_motion_icon; registered 9 gm activities (Customization/ToolStudio/YtvdBridge/SafeTutorial/GoldAi/XmlSave/RemoteImport/OnboardingDone) + 4 InitProviders (authorities rewritten to `com.alightcreative.motioo.*`).
+- **Resource-ID remap**: gm smali carried gold-motion's numeric 0x7f ids — all literals remapped via their public.xml → name → this build's ids (56 literals/22 files + inflate layout id), so gm layouts/colors now resolve against this app's resources.
+- **Bottom navbar wired**: `GmNavBar.pick` rewritten for this app's screens (Home = detach overlays + return to MainActivity; Projects/Templates = page overlays; 3D Labs = LabsHostActivity; `+` = Projects page). Nav auto-installs on MainActivity/GoldStartup/LabsHost via LabsTabBar lifecycle hook.
+- **Status bar fix**: LabsHostActivity sets `fitsSystemWindows(true)` on the decor view (targetSdk36 edge-to-edge overlap).
+- **Palette recolor**: hardcoded golds → app gold `#D9B45B` (dark golds `#9A7F3E`), near-black bgs → `#121A1B`; shared color names automatically resolve to this app's palette via the id remap.
 
-## What this build is
-Exactly your request: **the v19 stable base + the full 3D Labs feature, no buddy.**
+## Probe results (all green)
+np/protect classes7 = 2062 files intact · no armeabi · no amzp_fx · no getRotationX/Y · manifest: GoldStartup launcher + label/icon + LabsHost + gm activities + providers · GmNavBar real (`plus -> projects`) · zxing QRCodeWriter present · setFitsSystemWindows present · checker PASS 161/0.
 
-Ported from the v19 state (commit `61e3b7a02`, byte-for-byte,13 files):
-- **Tabs fix** — Tutorial & Templates removed from the bottom bar (this is what
-  opened popups; v19’s note: “stable mod, no popups, no tabs”).
-- **Application chain fix** — `ZiE/AWD` now extends `android.app.Application`
-  directly instead of the `com/strxid` wrapper, with the v19 `CrashReport`
-  ensure/mark instrumentation (`strxid` crash-report files ported as-is).
-- **MainActivity / strxid `zzb, zzbc, zzw` / `nextmotion kzqam, kzqdx`** — the rest
-  of v19’s crash-fix set, taken verbatim from the v19 commit.
-- **arm64-only** — `lib/armeabi-v7a` dropped (same as v19; your device is arm64),
-  APK is87.7 MB.
-
-Kept from the previous delivery (still required):
-- **np/protect startup-crash fix** (UTF-8 build + classes7 never reassembled;
-  probe:371/2062 class_defs — exact match with the reference dex).
-- **Full 3D Labs**:156 ported gold-motion classes, `LabsHostActivity`, manifest
-  entry, navbar stubs, resource-id patch, “3D Labs” pill on the main screen.
-
-Not included (per your instruction): **buddy — removed. FX feature — not present
-(anything v19 removed was never in this base).**
-
-## Validation
-- Probes on the final APK: np/protect371/2062 ✓ · labs markers in `classes10.dex` ✓ ·
-  no `getRotationX/Y` ✓ · no `armeabi` ✓ · no FX ✓ · manifest has LabsHostActivity ✓ ·
-  CrashReport present ✓.
-- `check_smali2`:161 files,0 errors (pre-port; the13 ported v19 files are
-  verbatim copies of a device-proven build).
-- zipalign (0 misaligned) → apksigner **Verifies: v2 ✓ v3 ✓** (minSdk24).
-
-## Caveats
-- Static + parity validation only; the13 ported files are byte-identical to the
-  device-tested v19 build, everything else is the previously validated labs set.
-- The old signing key (cert `3dcc…`) is unrecoverable — if you were still on the
-  original-key install, this is the one uninstall; afterwards updates are seamless.
+## Known watch-items (device test)
+1. Navbar **Home** on MainActivity keeps the current AM tab (branch's `uRg` AM-tab-switch was v7-specific; not portable) — overlays do clear.
+2. Navbar **`+`** opens the Projects page (gold-motion's create flow depended on v7 MainActivity internals `۟۟ۦۡۥ/F()` which do not exist in this build).
+3. Recolor is a best-effort constant pass — send screenshots of any screen that still looks off and it will be patched.
