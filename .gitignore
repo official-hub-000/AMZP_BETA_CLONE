@@ -1,0 +1,3 @@
+build/
+deliverables/*.apk
+toolchain_local/ref_classes7.dex

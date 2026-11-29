@@ -157,6 +157,12 @@
 
     invoke-virtual {p0, v0}, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
 
+    new-instance v0, Lcom/amzp/labs/LabsTabBar;
+
+    invoke-direct {v0}, Lcom/amzp/labs/LabsTabBar;-><init>()V
+
+    invoke-virtual {p0, v0}, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
+
     return-void
 .end method
 
