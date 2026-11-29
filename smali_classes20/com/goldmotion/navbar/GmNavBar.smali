@@ -645,11 +645,13 @@
     :cond_end
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+    goto :goto_ret
 
     :catch_0
     move-exception v0
+    return-void
 
-    :goto_0
+    :goto_ret
     return-void
 .end method
 
@@ -672,11 +674,13 @@
     :cond_end
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+    goto :goto_ret
 
     :catch_0
     move-exception v0
+    return-void
 
-    :goto_0
+    :goto_ret
     return-void
 .end method
 
