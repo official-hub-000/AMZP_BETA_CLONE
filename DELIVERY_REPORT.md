@@ -1,53 +1,49 @@
-# Delivery Report — AMZP 3D Labs (crash fix) — v2
+# Delivery Report — AMZP v21: v19 stable base + full 3D Labs
 
-**File:** `AMZP_3dlabs_signed_v2.apk` (99,209,356 bytes)
-**Drive:** https://drive.google.com/file/d/1RT_2RUl5KzTrjMWmVbott4qhoS90O2cg/view?usp=drivesdk
+**File:** `AMZP_v21_labs_stable.apk` (87,669,670 bytes)
+**Drive:** https://drive.google.com/file/d/1pCkb5n6ZS_JU13HnYqc3Jr9xe805l5FV/view?usp=drivesdk
 **Date:** 2026-11-29
 
 ## Install steps
-1. **Uninstall** the currently installed AMZP build (it crashes at startup anyway).
-2. Install `AMZP_3dlabs_signed_v2.apk` from the Drive link.
-3. Open the app → on the main screen tap the **“3D Labs”** pill (bottom-left) → the 3D Labs page opens.
+1. Uninstall the current install **only if it is still the crashing build** (cert
+   `3dcc…`). If you already installed `AMZP_3dlabs_signed_v2.apk`, this is a direct
+   update — install over it, keep everything.
+2. Install `AMZP_v21_labs_stable.apk`.
+3. Main screen → tap the **“3D Labs”** pill (bottom-left).
 
-> Signing key changed (the original keystore was lost with a workspace reset), so a
-> one-time uninstall is required. New cert SHA-256: `c13de7f4…c6b47c1`.
+## What this build is
+Exactly your request: **the v19 stable base + the full 3D Labs feature, no buddy.**
 
-## What was fixed
-**Startup crash (`NoClassDefFoundError: np/protect/…`).** Root cause: the build ran in a
-POSIX (ASCII) locale, so Java could not read the Unicode filenames of the 371
-`np/protect/*` obfuscator classes; whenever `classes7.dex` was re-assembled they were
-silently dropped (class count 2062 → 1691) and AppLovin’s init provider crashed the app
-before any UI appeared. Proven by dex comparison; fixed by building under `C.UTF-8`
-(restored exactly 371/2062) and by never re-assembling `classes7` (the rotation-getter
-patch was moved out of `Transform` into the Labs code itself).
+Ported from the v19 state (commit `61e3b7a02`, byte-for-byte,13 files):
+- **Tabs fix** — Tutorial & Templates removed from the bottom bar (this is what
+  opened popups; v19’s note: “stable mod, no popups, no tabs”).
+- **Application chain fix** — `ZiE/AWD` now extends `android.app.Application`
+  directly instead of the `com/strxid` wrapper, with the v19 `CrashReport`
+  ensure/mark instrumentation (`strxid` crash-report files ported as-is).
+- **MainActivity / strxid `zzb, zzbc, zzw` / `nextmotion kzqam, kzqdx`** — the rest
+  of v19’s crash-fix set, taken verbatim from the v19 commit.
+- **arm64-only** — `lib/armeabi-v7a` dropped (same as v19; your device is arm64),
+  APK is87.7 MB.
 
-## What’s in this build
-- **3D Labs tab** (per your instruction, the buddy feature was removed):
-  - 153 `com.goldmotion.labs` + 3 `com.goldmotion.gm3d` classes ported from the
-    gold-motion source tree.
-  - `LabsHostActivity` (manifest-registered, portrait, NoActionBar) +
-    `GmNavBar`/`GmStockContent` stubs (gold-motion navbar is not part of this app).
-  - “3D Labs” pill button on the main screen, wired through
-    `Application.ActivityLifecycleCallbacks` (no buddy code involved).
-  - Resource-id patch `0x7f0a02d4 → android.R.id.content` (gold-motion’s resource id
-    does not exist in this app).
-  - Device-tilt rotation (`Transform.getRotationX/Y`) is stubbed to `0.0f` — this app’s
-    scenes have no X/Y rotation data; the labs content renders with a fixed camera.
+Kept from the previous delivery (still required):
+- **np/protect startup-crash fix** (UTF-8 build + classes7 never reassembled;
+  probe:371/2062 class_defs — exact match with the reference dex).
+- **Full 3D Labs**:156 ported gold-motion classes, `LabsHostActivity`, manifest
+  entry, navbar stubs, resource-id patch, “3D Labs” pill on the main screen.
 
-## Validation (static only — no device run yet)
-- `check_smali2` over all 161 new/modified smali files: **0 errors** (register bounds,
-  invoke ranges, const/4, move-result pairing, labels, interface completeness).
-- Dependency scan of all 156 ported classes: only the two intended stubs missing
-  before stubbing; 0 broken references after.
-- Build probes: `classes7` = 371 np/protect / 2062 class_defs (byte-count match with
-  reference); `classes10.dex` contains LabsHostActivity, LabsTabBar, GmLabsPage,
-  GmNavBar, GmStockContent, Gm3d; no `getRotationX/Y` refs; binary manifest contains
-  `com.amzp.labs.LabsHostActivity`; `AlightMotionApplication` registers the pill hook.
-- zipalign (4-byte, all 2749 stored entries aligned) → apksigner sign →
-  **apksigner verify: Verifies, v2 ✓ v3 ✓** (minSdk 24 → v1 not required).
+Not included (per your instruction): **buddy — removed. FX feature — not present
+(anything v19 removed was never in this base).**
 
-## Known caveats
-- Static validation only — no on-device run from this session. If anything misbehaves,
-  send a screenshot/logcat and it will be fixed in the next build.
-- The previously delivered buddy feature is **not** in this build (removed per your
-  request); it can be restored later from the old APK if you re-upload it.
+## Validation
+- Probes on the final APK: np/protect371/2062 ✓ · labs markers in `classes10.dex` ✓ ·
+  no `getRotationX/Y` ✓ · no `armeabi` ✓ · no FX ✓ · manifest has LabsHostActivity ✓ ·
+  CrashReport present ✓.
+- `check_smali2`:161 files,0 errors (pre-port; the13 ported v19 files are
+  verbatim copies of a device-proven build).
+- zipalign (0 misaligned) → apksigner **Verifies: v2 ✓ v3 ✓** (minSdk24).
+
+## Caveats
+- Static + parity validation only; the13 ported files are byte-identical to the
+  device-tested v19 build, everything else is the previously validated labs set.
+- The old signing key (cert `3dcc…`) is unrecoverable — if you were still on the
+  original-key install, this is the one uninstall; afterwards updates are seamless.

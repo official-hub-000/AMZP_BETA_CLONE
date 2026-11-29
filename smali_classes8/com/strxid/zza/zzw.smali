@@ -12,24 +12,24 @@
 
 
 # direct methods
-.method static bridge native synthetic -$$Nest$smkwl(Landroid/content/Context;Ljava/lang/String;)V
-.end method
+.method static bridge synthetic -$$Nest$smkwl(Landroid/content/Context;Ljava/lang/String;)V
+    .locals 0
+        return-void
+    .end method
 
-.method static bridge native synthetic -$$Nest$smqtw(Landroid/content/Context;Ljava/lang/Throwable;Ljava/lang/String;)Ljava/lang/String;
-.end method
+
+.method static bridge synthetic -$$Nest$smqtw(Landroid/content/Context;Ljava/lang/Throwable;Ljava/lang/String;)Ljava/lang/String;
+    .locals 1
+        const/4 v0, 0x0
+        return-object v0
+    .end method
+
 
 .method static constructor <clinit>()V
     .locals 2
 
-    const/16 v0, 0x4f
-
-    const-class v1, Lcom/strxid/zza/zzw;
-
-    invoke-static {v0, v1}, LX0/FvckYov;->registerNativesForClass(ILjava/lang/Class;)V
-
-    invoke-static {v1}, LX0/hidden/Hidden0;->special_clinit_79_100(Ljava/lang/Class;)V
-
     return-void
+
 .end method
 
 .method public constructor <init>()V
@@ -40,23 +40,46 @@
     return-void
 .end method
 
-.method private static native capitalize(Ljava/lang/String;)Ljava/lang/String;
-.end method
+.method private static capitalize(Ljava/lang/String;)Ljava/lang/String;
+    .locals 0
+        return-object p0
+    .end method
 
-.method private static native hbf(Landroid/app/Activity;)V
-.end method
 
-.method private static native kwl(Landroid/content/Context;Ljava/lang/String;)V
-.end method
+.method private static hbf(Landroid/app/Activity;)V
+    .locals 0
+        return-void
+    .end method
 
-.method static native synthetic lambda$xyz$0(Landroid/app/Activity;)V
-.end method
 
-.method private static native qtw(Landroid/content/Context;Ljava/lang/Throwable;Ljava/lang/String;)Ljava/lang/String;
-.end method
+.method private static kwl(Landroid/content/Context;Ljava/lang/String;)V
+    .locals 0
+        return-void
+    .end method
 
-.method public static native xyz(Landroid/app/Activity;)V
-.end method
 
-.method private static native yzn(Ljava/lang/String;)Landroid/graphics/Bitmap;
-.end method
+.method static synthetic lambda$xyz$0(Landroid/app/Activity;)V
+    .locals 0
+        return-void
+    .end method
+
+
+.method private static qtw(Landroid/content/Context;Ljava/lang/Throwable;Ljava/lang/String;)Ljava/lang/String;
+    .locals 1
+        const/4 v0, 0x0
+        return-object v0
+    .end method
+
+
+.method public static xyz(Landroid/app/Activity;)V
+    .locals 0
+        return-void
+    .end method
+
+
+.method private static yzn(Ljava/lang/String;)Landroid/graphics/Bitmap;
+    .locals 1
+        const/4 v0, 0x0
+        return-object v0
+    .end method
+

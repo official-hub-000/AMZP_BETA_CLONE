@@ -553,6 +553,10 @@
 
     invoke-static {v1}, LX0/hidden/Hidden0;->special_clinit_1_00(Ljava/lang/Class;)V
 
+    const-string v0, "stage: main-clinit (VM program) done\n"
+
+    invoke-static {v0}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
+
     return-void
 .end method
 

@@ -1,5 +1,5 @@
 .class public abstract LZiE/AWD;
-.super Lcom/strxid;
+.super Landroid/app/Application;
 
 # interfaces
 .implements LXv/CU;
@@ -92,13 +92,27 @@
     invoke-interface {v0, v1}, LZiE/CU;->j(Lcom/alightcreative/app/motion/AlightMotionApplication;)V
 
     :cond_0
+    const-string v0, "stage: app-delegate init done\n"
+
+    invoke-static {v0}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
+
     return-void
 .end method
 
 .method public onCreate()V
-    .locals 0
+    .locals 1
+
+    invoke-static {p0}, Lcom/strxid/zza/CrashReport;->ensure(Landroid/content/Context;)V
+
+    const-string v0, "stage: awd-onCreate enter\n"
+
+    invoke-static {v0}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
 
     invoke-virtual {p0}, LZiE/AWD;->j()V
+
+    const-string v0, "stage: awd-onCreate j() done\n"
+
+    invoke-static {v0}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
 
     invoke-super {p0}, Landroid/app/Application;->onCreate()V
 

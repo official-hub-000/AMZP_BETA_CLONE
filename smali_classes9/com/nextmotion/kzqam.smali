@@ -1017,6 +1017,11 @@
 .method public static ost(Landroid/app/Activity;)V
     .locals 8
 
+    # [POPUP FIX] AMZ splash overlay disabled: never attach the animated
+    # splash box to the activity window at launch.
+
+    return-void
+
     const/4 v0, 0x1
 
     new-array v1, v0, [Ljava/lang/Object;

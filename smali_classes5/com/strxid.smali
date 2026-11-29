@@ -10,6 +10,10 @@
 .method static constructor <clinit>()V
     .locals 4
 
+    const/4 v0, 0x0
+
+    invoke-static {v0}, Lcom/strxid/zza/CrashReport;->ensure(Landroid/content/Context;)V
+
     const-string v0, "MIIFhjCCA26gAwIBAgIUBMdZhEBy5lwWhwAx6ggUQ6vWn20wDQYJKoZIhvcNAQELBQAwdDELMAkG\nA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcTDU1vdW50YWluIFZpZXcxFDAS\nBgNVBAoTC0dvb2dsZSBJbmMuMRAwDgYDVQQLEwdBbmRyb2lkMRAwDgYDVQQDEwdBbmRyb2lkMB4X\nDTE4MDQwNTEwMzAzNVoXDTQ4MDQwNTEwMzAzNVowdDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNh\nbGlmb3JuaWExFjAUBgNVBAcTDU1vdW50YWluIFZpZXcxFDASBgNVBAoTC0dvb2dsZSBJbmMuMRAw\nDgYDVQQLEwdBbmRyb2lkMRAwDgYDVQQDEwdBbmRyb2lkMIICIjANBgkqhkiG9w0BAQEFAAOCAg8A\nMIICCgKCAgEAyfx4NESIyUWJJ5v1yg4zdd3UR+wjRkGDL+kUvOFvjtOY/5nAtEBw48fKiHCJjJGi\noOMt8AHUgQOrKNxvZw+qAaodsyWQLlpc78oyZmAbRobG0QqOSuWO2sg16v+d83X9cV5A8/1HPBau\n0S6OXZjfl9P9GOL/lLzUS+cXuP85gX5opBFjzdJdJDq4OdggWIBfbIvwGhxLbVAb8AElU3x+OIb1\nOZj3LwLE5/YZx+6gFvm7UI/hioYLLKwDiA+MTjpMG81tpJpPjLP/a0cAz38MIE87RrdSrWdeWIaE\nWqeTk/0zflbaOlE06H/sKmhOfnIkYwbYGxoHTlpSJP1a4Vi9KfApaeiQR4uQExC3iid3UViWk3tN\n48xrDXnQF+3vd/vGrBTn4O1uZRhCrZRtcPAeQmyZwZ4OnIY7tDlqFCF0QwCWHFpQhEB3rkEmOLMh\ngqVSarC5Pksswzd9stX0Jz56t3pvNoZuRoihQoIf44fQwsXWF4aMi8eusYs24XA+i4xoc1Eurxyj\nyp8XCcrUxwKw4foL2P7NV6FHCvAywNJ71c18QrT9X9faJynP+paPl3A8chL2jSlijNOBy55LZzDq\nakxr07F2NVOIFwLv1VhYWQOxk0YbEHVTVpHor6ZzMCjZQK8zwQTOVw9G6eHsRHL1aSqLTeBEVaIB\n7A3jURZf6UcCAwEAAaMQMA4wDAYDVR0TBAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAgEAK2Bgijq2\nBDVn6KvuaPZyAliJ2f7w2b0hyECXYywB/zBeyOyYCw82sfGstTnK6wftmCCDSoN2/WAkEz0Bw/7f\nIH+isChkdLjnSEhiETWx34t5L7c1L/0Z0zhuuLAxz5zFmJ8GRIkaB3xd1KrZlOih67sugo3n2T2Z\nM0cbYg1Yyph0bKQ6dsPTeEmHv/LQhZdYxtsSDb7Fs9cvL6soah67aMywcLoOhp6nNaB6gw8by6sf\nrVBx6hDAqguEhznNAa6KZtKWP3Q49EpQVivkIq1MO7oesan7+KcFutya8LmGfwqhUpBTjta+P02C\nsokBejdXMPAhoXO2rQBS9uKQH/uvmc4fvYzoZmBmJu/qvgubZLEoyChNGZ7vZMN5k9CPWCLvMIzS\naIm4D26wKUz5ronFqzfId2yiVYPGsHTRTzKFsF8Glt7iIhF8+FrERaoaUvsw4yyU21PhYt1K1Kqv\nY7EN3QPh57105qWijVinjH+noG8oCdPim37RvhX2Er4hC/Hjpfz9Xr2uNbbsIVAatyyV+4qLXQck\nEo7zLUDg9ZHbTceOjzI/gs5FISwK8bBWcmQa3/CCa1bEYqE6EbDR9uppPbhLJc2mAWs7dbOgnCV8\n6G4P1UBEw4z0H0QepjfIEGXcH1vzvM/SVsDWcHrVpCVhrwd894SEqgVFcpMpL5Jca9o=\n"
 
     const-string v1, "com.alightcreative.motioo"
@@ -23,6 +27,10 @@
     const-string v3, ""
 
     invoke-static {v1, v3, v0, v2}, Lcom/strxid;->killOpen(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    const-string v0, "stage: strxid-clinit done\n"
+
+    invoke-static {v0}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
 
     return-void
 .end method
