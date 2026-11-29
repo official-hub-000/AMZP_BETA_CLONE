@@ -1,23 +1,17 @@
-# DELIVERY — Gold Motion feature port, v2 (crash fixed)
+# DELIVERY — Gold Motion feature port, v3 (boot crash #2 fixed)
 
-**APK**: `deliverables/AMZP_gm_port_v2.apk` — 90,008,840 bytes, aligned (0 misaligned), signed amzp (c13de7f4), VERIFY OK.
-**Drive**: https://drive.google.com/file/d/1-e5HK8CDXzOCwtlxC3IQfX-Zh_sh61oE/view (public)
-**Install**: same key as v21 — update over the crashing install or clean install both fine.
+**APK**: `deliverables/AMZP_gm_port_v3.apk` — 91,934,189 bytes, aligned (0 misaligned), signed amzp (c13de7f4), VERIFY OK.
+**Drive**: https://drive.google.com/file/d/1DnwYwq_na1HdixryGs-T9flWY4UuOioP/view (public)
 
-## v1 crash root cause (fixed)
-Copying the gold-motion code brought its multi-dex folder layout along, leaving **gaps in the dex index** (missing classes11/18/21/22/24/26/33). Android loads `classes.dex, classes2.dex, …` in order and **stops at the first missing index**, so every class from classes12 up — i.e. all gold-motion code, incl. `com.goldmotion.ai.GoldAiInitProvider` — was invisible at boot → `ClassNotFoundException` while installing providers → instant crash.
+## v2 crash root cause (fixed)
+`NoClassDefFoundError: GMBackup$$ExternalSyntheticLambda2` during `CustomizationInitProvider.onCreate`. The original dependency-copy pass had a regex bug: `$` characters were not matched, so **every inner/synthetic class** (`Outer$Inner`, `$$ExternalSyntheticLambda*`) referenced by the ported code was silently skipped. The providers now loaded (dex-gap fix worked), so boot reached gm init code and hit the first missing synthetic class.
 
-**Fix**: renumbered all `smali_classesN` folders to a contiguous block (1..27; `smali_classes7` and `smali_classes10` stayed at their paths). Verified in the built APK: 27 contiguous dex files, all 4 providers + GoldStartupActivity + GmNavBar + GmLabsPage + zxing present in dex.
+**Fix**: full missing-class closure over all1104 ported/added smali files with correct `$`-aware type extraction (instructions + super/implements + field/method signatures), copying every class that exists in the gold-motion/blurrr/capcut branches — **1691 classes** added across3 rounds (GMBackup lambdas, DepthMapPanel/Engine inners, closure-dep inners, library chunks). Only2 not-found: `org.xmlpull.*` = Android framework (present at runtime). Re-checked dex contiguity after new folders appeared (now **31/31 contiguous**).
 
-## Identity restored (this is YOUR app, not a gold-motion rebuild)
-- App label back to `@string/app_name` (**AfterMotionZ+ Clone**), icon back to `@mipmap/ic_launcher`.
-- No "Gold Motion" strings left in the manifest.
-- Kept as *features inside your app*: the gold-motion welcome/onboarding entry flow (GoldStartupActivity still boots the app), bottom navbar, Custom FX, tools/AI/templates/projects screens, export/fps options, labs (status-bar fixed), palette recolor to your app's colors.
+## Probes (green)
+GMBackup$$ExternalSyntheticLambda2 + $Lifecycle + DepthMapPanel$1 present in dex ✓ · CustomizationInitProvider/GoldStartup/GmNavBar in dex ✓ ·31 contiguous dex ✓ · label/icon = AfterMotionZ+ Clone ✓ · classes7 intact ✓ · checker PASS182/0 · align0 · verify OK.
 
-## Probes (all green)
-27/27 contiguous dex · providers+navbar+labs+zxing found in dex · label/icon reverted · GoldStartup launcher · LabsHost registered · classes7 intact (2064 smali files) · no armeabi · no FX · checker PASS 161/0.
-
-## Watch-items
-1. Navbar **Home** keeps the current AM tab (branch's `uRg` was v7-only); overlays do clear.
-2. Navbar **`+`** opens the Projects page (gm create flow was v7 MainActivity internals).
-3. Recolor is a constants pass — screenshot anything off and it gets patched.
+## Standing notes
+- Navbar Home keeps current AM tab; `+` opens Projects (v7-only internals not portable).
+- Recolor = constants pass; screenshot anything off.
+- Identity: label/icon are yours; welcome flow = ported feature entry.
