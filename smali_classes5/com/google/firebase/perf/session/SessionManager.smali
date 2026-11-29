@@ -488,3 +488,62 @@
 
     throw p1
 .end method
+
+.method public final perfSession()LgC/NS;
+    .locals 2
+
+    const/4 v1, 0x4
+
+    iget-object v0, p0, Lcom/google/firebase/perf/session/SessionManager;->perfSession:LgC/NS;
+
+    const/4 v1, 0x2
+
+    return-object v0
+.end method
+
+.method public updatePerfSessionIfExpired()Z
+    .locals 2
+
+    const/4 v1, 0x3
+
+    iget-object v0, p0, Lcom/google/firebase/perf/session/SessionManager;->perfSession:LgC/NS;
+
+    const/4 v1, 0x2
+
+    invoke-virtual {v0}, LgC/NS;->Z()Z
+
+    move-result v0
+
+    const/4 v1, 0x6
+
+    if-eqz v0, :cond_0
+
+    const/4 v1, 0x3
+
+    iget-object v0, p0, Lcom/google/firebase/perf/session/SessionManager;->appStateMonitor:Lcom/google/firebase/perf/application/NS;
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0}, Lcom/google/firebase/perf/application/NS;->XF()LUnq/Jl;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    invoke-virtual {p0, v0}, Lcom/google/firebase/perf/session/SessionManager;->updatePerfSession(LUnq/Jl;)V
+
+    const/4 v1, 0x3
+
+    const/4 v0, 0x1
+
+    const/4 v1, 0x3
+
+    return v0
+
+    :cond_0
+    const/4 v1, 0x6
+
+    const/4 v0, 0x0
+
+    return v0
+.end method

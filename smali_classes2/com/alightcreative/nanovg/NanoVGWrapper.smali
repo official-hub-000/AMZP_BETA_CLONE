@@ -91,6 +91,7 @@
 
 # static fields
 .field public static final hUw:Lcom/alightcreative/nanovg/NanoVGWrapper;
+.field public static final XF:Lcom/alightcreative/nanovg/NanoVGWrapper;
 
 
 # direct methods

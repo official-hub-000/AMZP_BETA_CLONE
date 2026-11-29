@@ -1437,3 +1437,241 @@
 
     return-object v1
 .end method
+
+.method public final getRotationX()F
+    .locals 1
+
+    iget v0, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->rotationX:F
+
+    return v0
+.end method
+
+.method public final getRotationXKeyable()Lcom/alightcreative/app/motion/scene/Keyable;
+    .locals 1
+
+    iget-object v0, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->rotationXKeyable:Lcom/alightcreative/app/motion/scene/Keyable;
+
+    return-object v0
+.end method
+
+.method public final getRotationY()F
+    .locals 1
+
+    iget v0, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->rotationY:F
+
+    return v0
+.end method
+
+.method public final getRotationYKeyable()Lcom/alightcreative/app/motion/scene/Keyable;
+    .locals 1
+
+    iget-object v0, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->rotationYKeyable:Lcom/alightcreative/app/motion/scene/Keyable;
+
+    return-object v0
+.end method
+
+.method public final goldMotionCopyWithRotationAxis(ILcom/alightcreative/app/motion/scene/Keyable;)Lcom/alightcreative/app/motion/scene/KeyableTransform;
+    .locals 12
+
+    const-string v0, "rotationKeyable"
+
+    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const/4 v0, 0x2
+
+    if-ne p1, v0, :cond_0
+
+    move-object v0, p0
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    move-object v4, p2
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    const/4 v8, 0x0
+
+    const/4 v9, 0x0
+
+    const/16 v10, 0x1f7
+
+    const/4 v11, 0x0
+
+    invoke-static/range {v0 .. v11}, Lcom/alightcreative/app/motion/scene/KeyableTransform;->copy$default(Lcom/alightcreative/app/motion/scene/KeyableTransform;Lcom/alightcreative/app/motion/scene/Keyable;Lcom/alightcreative/app/motion/scene/Keyable;Lcom/alightcreative/app/motion/scene/Keyable;Lcom/alightcreative/app/motion/scene/Keyable;FFLcom/alightcreative/app/motion/scene/Keyable;Lcom/alightcreative/app/motion/scene/Keyable;ZILjava/lang/Object;)Lcom/alightcreative/app/motion/scene/KeyableTransform;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_0
+    move-object v0, p0
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    const/4 v8, 0x0
+
+    const/4 v9, 0x0
+
+    const/16 v10, 0x1ff
+
+    const/4 v11, 0x0
+
+    invoke-static/range {v0 .. v11}, Lcom/alightcreative/app/motion/scene/KeyableTransform;->copy$default(Lcom/alightcreative/app/motion/scene/KeyableTransform;Lcom/alightcreative/app/motion/scene/Keyable;Lcom/alightcreative/app/motion/scene/Keyable;Lcom/alightcreative/app/motion/scene/Keyable;Lcom/alightcreative/app/motion/scene/Keyable;FFLcom/alightcreative/app/motion/scene/Keyable;Lcom/alightcreative/app/motion/scene/Keyable;ZILjava/lang/Object;)Lcom/alightcreative/app/motion/scene/KeyableTransform;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Lcom/alightcreative/app/motion/scene/KeyableTransform;->getRotationXKeyable()Lcom/alightcreative/app/motion/scene/Keyable;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Lcom/alightcreative/app/motion/scene/KeyableTransform;->setRotationXKeyable(Lcom/alightcreative/app/motion/scene/Keyable;)V
+
+    invoke-virtual {p0}, Lcom/alightcreative/app/motion/scene/KeyableTransform;->getRotationYKeyable()Lcom/alightcreative/app/motion/scene/Keyable;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Lcom/alightcreative/app/motion/scene/KeyableTransform;->setRotationYKeyable(Lcom/alightcreative/app/motion/scene/Keyable;)V
+
+    if-nez p1, :cond_1
+
+    invoke-virtual {v0, p2}, Lcom/alightcreative/app/motion/scene/KeyableTransform;->setRotationXKeyable(Lcom/alightcreative/app/motion/scene/Keyable;)V
+
+    return-object v0
+
+    :cond_1
+    invoke-virtual {v0, p2}, Lcom/alightcreative/app/motion/scene/KeyableTransform;->setRotationYKeyable(Lcom/alightcreative/app/motion/scene/Keyable;)V
+
+    return-object v0
+.end method
+
+.method public final setRotationX(F)V
+    .locals 1
+
+    iput p1, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->rotationX:F
+
+    invoke-static {p1}, Lcom/alightcreative/app/motion/scene/KeyableKt;->keyable(F)Lcom/alightcreative/app/motion/scene/KeyableFloat;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->rotationXKeyable:Lcom/alightcreative/app/motion/scene/Keyable;
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->valueAtTimeCache0Tf:Lcom/alightcreative/app/motion/scene/Transform;
+
+    iput-object v0, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->valueAtTimeCache1Tf:Lcom/alightcreative/app/motion/scene/Transform;
+
+    iput-object v0, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->valueAtTimeCache2Tf:Lcom/alightcreative/app/motion/scene/Transform;
+
+    return-void
+.end method
+
+.method public final setRotationXKeyable(Lcom/alightcreative/app/motion/scene/Keyable;)V
+    .locals 2
+
+    const-string v0, "rotationXKeyable"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iput-object p1, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->rotationXKeyable:Lcom/alightcreative/app/motion/scene/Keyable;
+
+    const/4 v0, 0x0
+
+    invoke-static {p1, v0}, Lcom/alightcreative/app/motion/scene/KeyableKt;->valueAtTime(Lcom/alightcreative/app/motion/scene/Keyable;F)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Number;
+
+    invoke-virtual {v0}, Ljava/lang/Number;->floatValue()F
+
+    move-result v0
+
+    iput v0, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->rotationX:F
+
+    const/4 v1, 0x0
+
+    iput-object v1, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->valueAtTimeCache0Tf:Lcom/alightcreative/app/motion/scene/Transform;
+
+    iput-object v1, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->valueAtTimeCache1Tf:Lcom/alightcreative/app/motion/scene/Transform;
+
+    iput-object v1, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->valueAtTimeCache2Tf:Lcom/alightcreative/app/motion/scene/Transform;
+
+    return-void
+.end method
+
+.method public final setRotationY(F)V
+    .locals 1
+
+    iput p1, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->rotationY:F
+
+    invoke-static {p1}, Lcom/alightcreative/app/motion/scene/KeyableKt;->keyable(F)Lcom/alightcreative/app/motion/scene/KeyableFloat;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->rotationYKeyable:Lcom/alightcreative/app/motion/scene/Keyable;
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->valueAtTimeCache0Tf:Lcom/alightcreative/app/motion/scene/Transform;
+
+    iput-object v0, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->valueAtTimeCache1Tf:Lcom/alightcreative/app/motion/scene/Transform;
+
+    iput-object v0, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->valueAtTimeCache2Tf:Lcom/alightcreative/app/motion/scene/Transform;
+
+    return-void
+.end method
+
+.method public final setRotationYKeyable(Lcom/alightcreative/app/motion/scene/Keyable;)V
+    .locals 2
+
+    const-string v0, "rotationYKeyable"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iput-object p1, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->rotationYKeyable:Lcom/alightcreative/app/motion/scene/Keyable;
+
+    const/4 v0, 0x0
+
+    invoke-static {p1, v0}, Lcom/alightcreative/app/motion/scene/KeyableKt;->valueAtTime(Lcom/alightcreative/app/motion/scene/Keyable;F)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Number;
+
+    invoke-virtual {v0}, Ljava/lang/Number;->floatValue()F
+
+    move-result v0
+
+    iput v0, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->rotationY:F
+
+    const/4 v1, 0x0
+
+    iput-object v1, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->valueAtTimeCache0Tf:Lcom/alightcreative/app/motion/scene/Transform;
+
+    iput-object v1, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->valueAtTimeCache1Tf:Lcom/alightcreative/app/motion/scene/Transform;
+
+    iput-object v1, p0, Lcom/alightcreative/app/motion/scene/KeyableTransform;->valueAtTimeCache2Tf:Lcom/alightcreative/app/motion/scene/Transform;
+
+    return-void
+.end method

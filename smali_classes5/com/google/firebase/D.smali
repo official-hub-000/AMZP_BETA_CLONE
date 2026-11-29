@@ -357,3 +357,156 @@
 
     return-object v0
 .end method
+
+.method public static XF(Landroid/content/Context;)Lcom/google/firebase/D;
+    .locals 10
+
+    const-string v9, "  ~@~@~@~@~@~@~@~@~@~@~   Smob - Mod obfuscation tool v1.4 by Kirlif\'   ~@~@~@~@~@~@~@~@~@~@~  "
+
+    new-instance v0, Lub/kL;
+
+    const/4 v9, 0x5
+
+    invoke-direct {v0, p0}, Lub/kL;-><init>(Landroid/content/Context;)V
+
+    const/4 v9, 0x2
+
+    const-string p0, "_gomlgidpape_"
+
+    const-string p0, "google_app_id"
+
+    const/4 v9, 0x4
+
+    invoke-virtual {v0, p0}, Lub/kL;->XF(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    const/4 v9, 0x5
+
+    invoke-static {v2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result p0
+
+    const/4 v9, 0x6
+
+    if-eqz p0, :cond_0
+
+    const/4 v9, 0x4
+
+    const/4 p0, 0x0
+
+    const/4 v9, 0x3
+
+    return-object p0
+
+    :cond_0
+    const/4 v9, 0x7
+
+    new-instance p0, Lcom/google/firebase/D;
+
+    const/4 v9, 0x4
+
+    const-string v1, "epiaokeogy__og"
+
+    const-string v1, "google_api_key"
+
+    invoke-virtual {v0, v1}, Lub/kL;->XF(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    const/4 v9, 0x2
+
+    const-string v1, "eibldbaeutr_fsasebra_"
+
+    const-string v1, "firebase_database_url"
+
+    const/4 v9, 0x5
+
+    invoke-virtual {v0, v1}, Lub/kL;->XF(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    const/4 v9, 0x0
+
+    const-string v1, "dai_gguIctrnk"
+
+    const-string v1, "ga_trackingId"
+
+    const/4 v9, 0x7
+
+    invoke-virtual {v0, v1}, Lub/kL;->XF(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    const/4 v9, 0x6
+
+    const-string v1, "ddgtcSupneef_admlrI"
+
+    const-string v1, "gcm_defaultSenderId"
+
+    const/4 v9, 0x5
+
+    invoke-virtual {v0, v1}, Lub/kL;->XF(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
+    const/4 v9, 0x5
+
+    const-string/jumbo v1, "tlgserbcquagoe_etgkoo"
+
+    const-string v1, "google_storage_bucket"
+
+    const/4 v9, 0x3
+
+    invoke-virtual {v0, v1}, Lub/kL;->XF(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
+
+    const/4 v9, 0x4
+
+    const-string/jumbo v1, "pesi_torjd"
+
+    const-string/jumbo v1, "project_id"
+
+    const/4 v9, 0x0
+
+    invoke-virtual {v0, v1}, Lub/kL;->XF(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v8
+
+    move-object v1, p0
+
+    move-object v1, p0
+
+    const/4 v9, 0x6
+
+    invoke-direct/range {v1 .. v8}, Lcom/google/firebase/D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    const/4 v9, 0x5
+
+    return-object p0
+.end method
+
+.method public Z()Ljava/lang/String;
+    .locals 2
+
+    const/4 v1, 0x6
+
+    iget-object v0, p0, Lcom/google/firebase/D;->g:Ljava/lang/String;
+
+    const/4 v1, 0x2
+
+    return-object v0
+.end method
+
+.method public r5()Ljava/lang/String;
+    .locals 2
+
+    const/4 v1, 0x5
+
+    iget-object v0, p0, Lcom/google/firebase/D;->h:Ljava/lang/String;
+
+    const/4 v1, 0x3
+
+    return-object v0
+.end method

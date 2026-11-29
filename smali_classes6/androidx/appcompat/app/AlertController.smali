@@ -1644,3 +1644,452 @@
 
     return p1
 .end method
+
+.method public BW(ILandroid/view/KeyEvent;)Z
+    .locals 1
+
+    const/4 v0, 0x3
+
+    iget-object p1, p0, Landroidx/appcompat/app/AlertController;->V9h:Landroidx/core/widget/NestedScrollView;
+
+    const/4 v0, 0x7
+
+    if-eqz p1, :cond_0
+
+    const/4 v0, 0x7
+
+    invoke-virtual {p1, p2}, Landroidx/core/widget/NestedScrollView;->Bq3(Landroid/view/KeyEvent;)Z
+
+    move-result p1
+
+    const/4 v0, 0x2
+
+    if-eqz p1, :cond_0
+
+    const/4 v0, 0x1
+
+    const/4 p1, 0x1
+
+    const/4 v0, 0x5
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x4
+
+    const/4 p1, 0x0
+
+    :goto_0
+    const/4 v0, 0x5
+
+    return p1
+.end method
+
+.method public Bq3(Landroid/view/View;)V
+    .locals 1
+
+    iput-object p1, p0, Landroidx/appcompat/app/AlertController;->BW:Landroid/view/View;
+
+    const/4 v0, 0x1
+
+    const/4 p1, 0x0
+
+    const/4 v0, 0x1
+
+    iput p1, p0, Landroidx/appcompat/app/AlertController;->b:I
+
+    const/4 v0, 0x3
+
+    iput-boolean p1, p0, Landroidx/appcompat/app/AlertController;->km:Z
+
+    const/4 v0, 0x7
+
+    return-void
+.end method
+
+.method public D3D()V
+    .locals 3
+
+    const/4 v2, 0x6
+
+    invoke-direct {p0}, Landroidx/appcompat/app/AlertController;->J()I
+
+    move-result v0
+
+    const/4 v2, 0x4
+
+    iget-object v1, p0, Landroidx/appcompat/app/AlertController;->h:Landroidx/appcompat/app/Ikr;
+
+    const/4 v2, 0x5
+
+    invoke-virtual {v1, v0}, Landroidx/appcompat/app/Ikr;->setContentView(I)V
+
+    const/4 v2, 0x5
+
+    invoke-direct {p0}, Landroidx/appcompat/app/AlertController;->GK()V
+
+    const/4 v2, 0x0
+
+    return-void
+.end method
+
+.method public Dmx(Ljava/lang/CharSequence;)V
+    .locals 2
+
+    const/4 v1, 0x7
+
+    iput-object p1, p0, Landroidx/appcompat/app/AlertController;->Z:Ljava/lang/CharSequence;
+
+    const/4 v1, 0x2
+
+    iget-object v0, p0, Landroidx/appcompat/app/AlertController;->MDU:Landroid/widget/TextView;
+
+    const/4 v1, 0x6
+
+    if-eqz v0, :cond_0
+
+    const/4 v1, 0x5
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    :cond_0
+    const/4 v1, 0x2
+
+    return-void
+.end method
+
+.method public I4t(I)V
+    .locals 2
+
+    const/4 v1, 0x3
+
+    const/4 v0, 0x0
+
+    const/4 v1, 0x7
+
+    iput-object v0, p0, Landroidx/appcompat/app/AlertController;->BW:Landroid/view/View;
+
+    const/4 v1, 0x6
+
+    iput p1, p0, Landroidx/appcompat/app/AlertController;->b:I
+
+    const/4 v1, 0x2
+
+    const/4 p1, 0x0
+
+    const/4 v1, 0x3
+
+    iput-boolean p1, p0, Landroidx/appcompat/app/AlertController;->km:Z
+
+    return-void
+.end method
+
+.method public JrO(Ljava/lang/CharSequence;)V
+    .locals 2
+
+    const/4 v1, 0x2
+
+    iput-object p1, p0, Landroidx/appcompat/app/AlertController;->D3D:Ljava/lang/CharSequence;
+
+    const/4 v1, 0x5
+
+    iget-object v0, p0, Landroidx/appcompat/app/AlertController;->XHC:Landroid/widget/TextView;
+
+    const/4 v1, 0x6
+
+    if-eqz v0, :cond_0
+
+    const/4 v1, 0x5
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    :cond_0
+    const/4 v1, 0x2
+
+    return-void
+.end method
+
+.method public Z()Landroid/widget/ListView;
+    .locals 2
+
+    iget-object v0, p0, Landroidx/appcompat/app/AlertController;->g:Landroid/widget/ListView;
+
+    const/4 v1, 0x5
+
+    return-object v0
+.end method
+
+.method public g(ILandroid/view/KeyEvent;)Z
+    .locals 1
+
+    const/4 v0, 0x7
+
+    iget-object p1, p0, Landroidx/appcompat/app/AlertController;->V9h:Landroidx/core/widget/NestedScrollView;
+
+    const/4 v0, 0x4
+
+    if-eqz p1, :cond_0
+
+    const/4 v0, 0x2
+
+    invoke-virtual {p1, p2}, Landroidx/core/widget/NestedScrollView;->Bq3(Landroid/view/KeyEvent;)Z
+
+    move-result p1
+
+    const/4 v0, 0x2
+
+    if-eqz p1, :cond_0
+
+    const/4 v0, 0x0
+
+    const/4 p1, 0x1
+
+    const/4 v0, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    const/4 p1, 0x0
+
+    :goto_0
+    const/4 v0, 0x6
+
+    return p1
+.end method
+
+.method public km(Landroid/graphics/drawable/Drawable;)V
+    .locals 3
+
+    const/4 v2, 0x4
+
+    iput-object p1, p0, Landroidx/appcompat/app/AlertController;->uD:Landroid/graphics/drawable/Drawable;
+
+    const/4 v2, 0x1
+
+    const/4 v0, 0x0
+
+    const/4 v2, 0x5
+
+    iput v0, p0, Landroidx/appcompat/app/AlertController;->dyF:I
+
+    const/4 v2, 0x7
+
+    iget-object v1, p0, Landroidx/appcompat/app/AlertController;->L7G:Landroid/widget/ImageView;
+
+    const/4 v2, 0x5
+
+    if-eqz v1, :cond_1
+
+    const/4 v2, 0x0
+
+    if-eqz p1, :cond_0
+
+    const/4 v2, 0x2
+
+    invoke-virtual {v1, v0}, Landroid/widget/ImageView;->setVisibility(I)V
+
+    const/4 v2, 0x0
+
+    iget-object v0, p0, Landroidx/appcompat/app/AlertController;->L7G:Landroid/widget/ImageView;
+
+    const/4 v2, 0x6
+
+    invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v2, 0x5
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v2, 0x1
+
+    const/16 p1, 0x8
+
+    const/4 v2, 0x3
+
+    invoke-virtual {v1, p1}, Landroid/widget/ImageView;->setVisibility(I)V
+
+    :cond_1
+    :goto_0
+    const/4 v2, 0x2
+
+    return-void
+.end method
+
+.method public pdH(Landroid/view/View;)V
+    .locals 1
+
+    const/4 v0, 0x4
+
+    iput-object p1, p0, Landroidx/appcompat/app/AlertController;->V4L:Landroid/view/View;
+
+    const/4 v0, 0x2
+
+    return-void
+.end method
+
+.method public q(I)V
+    .locals 2
+
+    const/4 v1, 0x3
+
+    const/4 v0, 0x0
+
+    const/4 v1, 0x7
+
+    iput-object v0, p0, Landroidx/appcompat/app/AlertController;->uD:Landroid/graphics/drawable/Drawable;
+
+    const/4 v1, 0x1
+
+    iput p1, p0, Landroidx/appcompat/app/AlertController;->dyF:I
+
+    const/4 v1, 0x3
+
+    iget-object v0, p0, Landroidx/appcompat/app/AlertController;->L7G:Landroid/widget/ImageView;
+
+    const/4 v1, 0x4
+
+    if-eqz v0, :cond_1
+
+    const/4 v1, 0x0
+
+    if-eqz p1, :cond_0
+
+    const/4 v1, 0x0
+
+    const/4 p1, 0x0
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setVisibility(I)V
+
+    const/4 v1, 0x6
+
+    iget-object p1, p0, Landroidx/appcompat/app/AlertController;->L7G:Landroid/widget/ImageView;
+
+    const/4 v1, 0x4
+
+    iget v0, p0, Landroidx/appcompat/app/AlertController;->dyF:I
+
+    const/4 v1, 0x4
+
+    invoke-virtual {p1, v0}, Landroid/widget/ImageView;->setImageResource(I)V
+
+    const/4 v1, 0x2
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v1, 0x4
+
+    const/16 p1, 0x8
+
+    const/4 v1, 0x7
+
+    invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setVisibility(I)V
+
+    :cond_1
+    :goto_0
+    const/4 v1, 0x1
+
+    return-void
+.end method
+
+.method public qu(I)I
+    .locals 4
+
+    const/4 v3, 0x0
+
+    new-instance v0, Landroid/util/TypedValue;
+
+    invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
+
+    const/4 v3, 0x1
+
+    iget-object v1, p0, Landroidx/appcompat/app/AlertController;->XF:Landroid/content/Context;
+
+    const/4 v3, 0x7
+
+    invoke-virtual {v1}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
+
+    move-result-object v1
+
+    const/4 v3, 0x1
+
+    const/4 v2, 0x1
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v1, p1, v0, v2}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
+
+    const/4 v3, 0x2
+
+    iget p1, v0, Landroid/util/TypedValue;->resourceId:I
+
+    const/4 v3, 0x4
+
+    return p1
+.end method
+
+.method public r5(I)Landroid/widget/Button;
+    .locals 2
+
+    const/4 v1, 0x5
+
+    const/4 v0, -0x3
+
+    const/4 v1, 0x4
+
+    if-eq p1, v0, :cond_2
+
+    const/4 v1, 0x0
+
+    const/4 v0, -0x2
+
+    const/4 v1, 0x4
+
+    if-eq p1, v0, :cond_1
+
+    const/4 v1, 0x4
+
+    const/4 v0, -0x1
+
+    const/4 v1, 0x6
+
+    if-eq p1, v0, :cond_0
+
+    const/4 v1, 0x2
+
+    const/4 p1, 0x0
+
+    const/4 v1, 0x7
+
+    return-object p1
+
+    :cond_0
+    const/4 v1, 0x4
+
+    iget-object p1, p0, Landroidx/appcompat/app/AlertController;->JrO:Landroid/widget/Button;
+
+    const/4 v1, 0x5
+
+    return-object p1
+
+    :cond_1
+    const/4 v1, 0x6
+
+    iget-object p1, p0, Landroidx/appcompat/app/AlertController;->Bq3:Landroid/widget/Button;
+
+    return-object p1
+
+    :cond_2
+    const/4 v1, 0x7
+
+    iget-object p1, p0, Landroidx/appcompat/app/AlertController;->pyv:Landroid/widget/Button;
+
+    const/4 v1, 0x7
+
+    return-object p1
+.end method

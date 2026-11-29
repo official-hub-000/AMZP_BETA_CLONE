@@ -599,3 +599,15 @@
 
     return-object v0
 .end method
+
+.method public final getUserPreviewMode()LBf/Z;
+    .locals 2
+
+    const/4 v1, 0x2
+
+    iget-object v0, p0, Lcom/alightcreative/app/motion/scene/SceneHolderState;->userPreviewMode:LBf/Z;
+
+    const/4 v1, 0x5
+
+    return-object v0
+.end method

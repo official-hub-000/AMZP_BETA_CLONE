@@ -1288,3 +1288,47 @@
 
     throw v0
 .end method
+
+.method public static b()Lcom/google/firebase/iid/FirebaseInstanceId;
+    .locals 2
+
+    const/4 v1, 0x2
+
+    invoke-static {}, Lcom/google/firebase/Jl;->q()Lcom/google/firebase/Jl;
+
+    move-result-object v0
+
+    const/4 v1, 0x2
+
+    invoke-static {v0}, Lcom/google/firebase/iid/FirebaseInstanceId;->getInstance(Lcom/google/firebase/Jl;)Lcom/google/firebase/iid/FirebaseInstanceId;
+
+    move-result-object v0
+
+    const/4 v1, 0x2
+
+    return-object v0
+.end method
+
+.method public g()Ljava/lang/String;
+    .locals 2
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+
+    const/4 v1, 0x1
+
+    iget-object v0, p0, Lcom/google/firebase/iid/FirebaseInstanceId;->h:Lcom/google/firebase/Jl;
+
+    invoke-static {v0}, Lcom/google/firebase/iid/FirebaseInstanceId;->qu(Lcom/google/firebase/Jl;)V
+
+    const/4 v1, 0x7
+
+    invoke-direct {p0}, Lcom/google/firebase/iid/FirebaseInstanceId;->MDU()V
+
+    invoke-virtual {p0}, Lcom/google/firebase/iid/FirebaseInstanceId;->BW()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v1, 0x4
+
+    return-object v0
+.end method

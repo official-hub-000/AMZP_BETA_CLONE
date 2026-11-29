@@ -508,3 +508,19 @@
 
     return-void
 .end method
+
+.method public XF(Ljava/lang/String;Landroid/os/Bundle;)V
+    .locals 2
+
+    const/4 v1, 0x5
+
+    iget-object v0, p0, Lcom/google/firebase/analytics/FirebaseAnalytics;->XF:Lcom/google/android/gms/internal/measurement/X;
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, p1, p2}, Lcom/google/android/gms/internal/measurement/X;->d(Ljava/lang/String;Landroid/os/Bundle;)V
+
+    const/4 v1, 0x4
+
+    return-void
+.end method

@@ -58,7 +58,7 @@
 .method public static isDone()Z
     .locals 4
 
-    invoke-static {}, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->access$getVisualEffectsLoaded$p()Ljava/util/concurrent/CountDownLatch;
+    invoke-static {}, Lcom/goldmotion/startup/VeSynth;->getLoadedLatch()Ljava/util/concurrent/CountDownLatch;
 
     move-result-object v0
 

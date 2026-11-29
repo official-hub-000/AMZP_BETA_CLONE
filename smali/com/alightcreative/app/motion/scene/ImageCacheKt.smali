@@ -1675,3 +1675,489 @@
 
     return-object p0
 .end method
+
+.method public static final loadImageFromUri(LE7/JDF;Landroid/net/Uri;Z)Landroid/graphics/Bitmap;
+    .locals 13
+
+    const-string/jumbo v0, "tesveecstorlnon"
+
+    const-string/jumbo v0, "contentResolver"
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string/jumbo v0, "iur"
+
+    const-string/jumbo v0, "uri"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    sget-object v0, Lcom/alightcreative/app/motion/scene/ImageCacheKt;->uriBitmapCache:Lcom/alightcreative/app/motion/scene/BitmapLruCache;
+
+    new-instance v1, Lcom/alightcreative/app/motion/scene/CacheKey;
+
+    invoke-direct {v1, p1, p2}, Lcom/alightcreative/app/motion/scene/CacheKey;-><init>(Landroid/net/Uri;Z)V
+
+    invoke-virtual {v0, v1}, Landroid/util/LruCache;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Landroid/graphics/Bitmap;
+
+    if-eqz v2, :cond_0
+
+    return-object v2
+
+    :cond_0
+    invoke-virtual {p1}, Landroid/net/Uri;->getScheme()Ljava/lang/String;
+
+    move-result-object v2
+
+    sget-object v3, LT1g/Jl;->XF:LT1g/Jl;
+
+    invoke-virtual {v3}, LT1g/Jl;->XF()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-static {v2, v4}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v2
+
+    const/4 v4, 0x0
+
+    if-eqz v2, :cond_2
+
+    invoke-virtual {v3, p1}, LT1g/Jl;->Z(Landroid/net/Uri;)Landroid/graphics/Bitmap;
+
+    move-result-object p0
+
+    if-nez p0, :cond_1
+
+    return-object v4
+
+    :cond_1
+    invoke-virtual {v0, v1, p0}, Landroid/util/LruCache;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    return-object p0
+
+    :cond_2
+    new-instance v2, Landroid/graphics/BitmapFactory$Options;
+
+    invoke-direct {v2}, Landroid/graphics/BitmapFactory$Options;-><init>()V
+
+    :try_start_0
+    const-string/jumbo v3, "r"
+
+    const-string/jumbo v3, "r"
+
+    invoke-virtual {p0, p1, v3}, LE7/JDF;->qu(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/res/AssetFileDescriptor;
+
+    move-result-object v3
+    :try_end_0
+    .catch Ljava/lang/SecurityException; {:try_start_0 .. :try_end_0} :catch_2
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_2
+
+    const/4 v5, 0x1
+
+    :try_start_1
+    iput-boolean v5, v2, Landroid/graphics/BitmapFactory$Options;->inJustDecodeBounds:Z
+
+    new-instance v6, Ljava/io/FileInputStream;
+
+    invoke-virtual {v3}, Landroid/content/res/AssetFileDescriptor;->getFileDescriptor()Ljava/io/FileDescriptor;
+
+    move-result-object v7
+
+    invoke-direct {v6, v7}, Ljava/io/FileInputStream;-><init>(Ljava/io/FileDescriptor;)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_2
+
+    :try_start_2
+    invoke-virtual {v3}, Landroid/content/res/AssetFileDescriptor;->getStartOffset()J
+
+    move-result-wide v7
+
+    invoke-virtual {v6, v7, v8}, Ljava/io/FileInputStream;->skip(J)J
+
+    invoke-static {v6, v4, v2}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;Landroid/graphics/Rect;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    :try_start_3
+    invoke-static {v6, v4}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_2
+
+    :try_start_4
+    invoke-static {v3, v4}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+    :try_end_4
+    .catch Ljava/lang/SecurityException; {:try_start_4 .. :try_end_4} :catch_2
+    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_2
+
+    const/4 v3, 0x0
+
+    iput-boolean v3, v2, Landroid/graphics/BitmapFactory$Options;->inJustDecodeBounds:Z
+
+    iput v5, v2, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
+
+    invoke-static {}, LAQU/lf;->r5()J
+
+    move-result-wide v6
+
+    const/4 v3, 0x2
+
+    int-to-long v8, v3
+
+    sget-wide v10, Lcom/alightcreative/app/motion/scene/ImageCacheKt;->GB:J
+
+    mul-long/2addr v8, v10
+
+    cmp-long v6, v6, v8
+
+    if-lez v6, :cond_3
+
+    const/16 v6, 0x1000
+
+    goto :goto_0
+
+    :cond_3
+    const/16 v6, 0x800
+
+    :goto_0
+    invoke-static {v2}, Lcom/alightcreative/app/motion/scene/ImageCacheKt;->getScaledWidth(Landroid/graphics/BitmapFactory$Options;)I
+
+    move-result v7
+
+    if-gt v7, v6, :cond_7
+
+    invoke-static {v2}, Lcom/alightcreative/app/motion/scene/ImageCacheKt;->getScaledHeight(Landroid/graphics/BitmapFactory$Options;)I
+
+    move-result v7
+
+    if-gt v7, v6, :cond_7
+
+    invoke-static {v2}, Lcom/alightcreative/app/motion/scene/ImageCacheKt;->getScaledMemory(Landroid/graphics/BitmapFactory$Options;)I
+
+    move-result v7
+
+    invoke-virtual {v0}, Landroid/util/LruCache;->maxSize()I
+
+    move-result v8
+
+    div-int/lit8 v8, v8, 0x3
+
+    if-le v7, v8, :cond_4
+
+    goto/16 :goto_4
+
+    :cond_4
+    new-instance v6, Ljava/lang/StringBuilder;
+
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string/jumbo v7, "o:eml liWded "
+
+    const-string v7, "Will decode: "
+
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v6, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v7, "( "
+
+    const-string v7, " ("
+
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v8, v2, Landroid/graphics/BitmapFactory$Options;->outWidth:I
+
+    invoke-virtual {v6, v8}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const/16 v8, 0x78
+
+    invoke-virtual {v6, v8}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    iget v9, v2, Landroid/graphics/BitmapFactory$Options;->outHeight:I
+
+    invoke-virtual {v6, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string/jumbo v9, "s @=o"
+
+    const-string v9, " @ss="
+
+    invoke-virtual {v6, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v9, v2, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
+
+    invoke-virtual {v6, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v9, "  >-"
+
+    const-string v9, " -> "
+
+    invoke-virtual {v6, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-static {v2}, Lcom/alightcreative/app/motion/scene/ImageCacheKt;->getScaledWidth(Landroid/graphics/BitmapFactory$Options;)I
+
+    move-result v9
+
+    invoke-virtual {v6, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v6, v8}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    invoke-static {v2}, Lcom/alightcreative/app/motion/scene/ImageCacheKt;->getScaledHeight(Landroid/graphics/BitmapFactory$Options;)I
+
+    move-result v9
+
+    invoke-virtual {v6, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const/16 v9, 0x29
+
+    invoke-virtual {v6, v9}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v6
+
+    const-string v9, "ahtiabemBrCUci"
+
+    const-string v9, "BitmapUriCache"
+
+    invoke-static {v9, v6}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    :try_start_5
+    invoke-static {p0, p1, v2}, Lcom/alightcreative/app/motion/scene/ImageCacheKt;->loadImageFromUri$loadImage(LE7/JDF;Landroid/net/Uri;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
+
+    move-result-object p0
+    :try_end_5
+    .catch Ljava/lang/OutOfMemoryError; {:try_start_5 .. :try_end_5} :catch_0
+
+    goto :goto_1
+
+    :catch_0
+    invoke-static {v5}, Lcom/alightcreative/app/motion/scene/ImageCacheKt;->trimImageCacheMemory(Z)V
+
+    :try_start_6
+    invoke-static {p0, p1, v2}, Lcom/alightcreative/app/motion/scene/ImageCacheKt;->loadImageFromUri$loadImage(LE7/JDF;Landroid/net/Uri;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
+
+    move-result-object p0
+    :try_end_6
+    .catch Ljava/lang/OutOfMemoryError; {:try_start_6 .. :try_end_6} :catch_1
+
+    goto :goto_1
+
+    :catch_1
+    iget v5, v2, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
+
+    mul-int/2addr v5, v3
+
+    iput v5, v2, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
+
+    invoke-static {p0, p1, v2}, Lcom/alightcreative/app/motion/scene/ImageCacheKt;->loadImageFromUri$loadImage(LE7/JDF;Landroid/net/Uri;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
+
+    move-result-object p0
+
+    :goto_1
+    const-string/jumbo v2, "Buwme"
+
+    const-string/jumbo v2, "newBm"
+
+    const/4 v3, 0x0
+
+    if-eqz p2, :cond_5
+
+    invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result p2
+
+    invoke-virtual {p0}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result v5
+
+    sget-object v6, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
+
+    invoke-static {p2, v5, v6}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
+
+    move-result-object p2
+
+    new-instance v5, Landroid/graphics/Canvas;
+
+    invoke-direct {v5, p2}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
+
+    invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v6
+
+    int-to-float v6, v6
+
+    const/high16 v10, 0x40000000    # 2.0f
+
+    div-float/2addr v6, v10
+
+    invoke-virtual {p0}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result v11
+
+    int-to-float v11, v11
+
+    div-float/2addr v11, v10
+
+    const/high16 v10, -0x40800000    # -1.0f
+
+    const/high16 v12, 0x3f800000    # 1.0f
+
+    invoke-virtual {v5, v10, v12, v6, v11}, Landroid/graphics/Canvas;->scale(FFFF)V
+
+    invoke-virtual {v5, p0, v3, v3, v4}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V
+
+    invoke-static {p2, v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    :goto_2
+    move-object p0, p2
+
+    goto :goto_3
+
+    :cond_5
+    sget-object p2, Lcom/alightcreative/app/motion/scene/ImageCacheKt;->SUPPORTED_CONFIGS:Ljava/util/List;
+
+    invoke-virtual {p0}, Landroid/graphics/Bitmap;->getConfig()Landroid/graphics/Bitmap$Config;
+
+    move-result-object v5
+
+    invoke-interface {p2, v5}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+
+    move-result p2
+
+    if-nez p2, :cond_6
+
+    invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result p2
+
+    invoke-virtual {p0}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result v5
+
+    sget-object v6, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
+
+    invoke-static {p2, v5, v6}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
+
+    move-result-object p2
+
+    new-instance v5, Landroid/graphics/Canvas;
+
+    invoke-direct {v5, p2}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
+
+    invoke-virtual {v5, p0, v3, v3, v4}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V
+
+    invoke-static {p2, v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    goto :goto_2
+
+    :cond_6
+    :goto_3
+    invoke-virtual {v0, v1, p0}, Landroid/util/LruCache;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v0, "cdD:de po"
+
+    const-string v0, "Decoded: "
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result p1
+
+    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2, v8}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result p1
+
+    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const/16 p1, 0x20
+
+    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Landroid/graphics/Bitmap;->getAllocationByteCount()I
+
+    move-result p1
+
+    div-int/lit16 p1, p1, 0x400
+
+    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string/jumbo p1, ")kb"
+
+    const-string/jumbo p1, "kb)"
+
+    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {v9, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    return-object p0
+
+    :cond_7
+    :goto_4
+    iget v7, v2, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
+
+    mul-int/2addr v7, v3
+
+    iput v7, v2, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
+
+    goto/16 :goto_0
+
+    :catchall_0
+    move-exception p0
+
+    :try_start_7
+    throw p0
+    :try_end_7
+    .catchall {:try_start_7 .. :try_end_7} :catchall_1
+
+    :catchall_1
+    move-exception p1
+
+    :try_start_8
+    invoke-static {v6, p0}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+
+    throw p1
+    :try_end_8
+    .catchall {:try_start_8 .. :try_end_8} :catchall_2
+
+    :catchall_2
+    move-exception p0
+
+    :try_start_9
+    throw p0
+    :try_end_9
+    .catchall {:try_start_9 .. :try_end_9} :catchall_3
+
+    :catchall_3
+    move-exception p1
+
+    :try_start_a
+    invoke-static {v3, p0}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+
+    throw p1
+    :try_end_a
+    .catch Ljava/lang/SecurityException; {:try_start_a .. :try_end_a} :catch_2
+    .catch Ljava/io/IOException; {:try_start_a .. :try_end_a} :catch_2
+
+    :catch_2
+    return-object v4
+.end method

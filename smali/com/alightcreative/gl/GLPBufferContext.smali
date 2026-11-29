@@ -935,3 +935,339 @@
 
     return-void
 .end method
+
+.method public final BW()V
+    .locals 9
+
+    const/4 v8, 0x3
+
+    iget-boolean v0, p0, Lcom/alightcreative/gl/GLPBufferContext;->J:Z
+
+    const/4 v8, 0x4
+
+    const/4 v1, 0x0
+
+    const/4 v8, 0x6
+
+    const/4 v2, 0x1
+
+    const/4 v8, 0x6
+
+    if-nez v0, :cond_0
+
+    move v0, v2
+
+    move v0, v2
+
+    const/4 v8, 0x3
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v8, 0x2
+
+    move v0, v1
+
+    move v0, v1
+
+    :goto_0
+    const/4 v8, 0x6
+
+    const-string v3, "0"
+
+    const-string v3, "0"
+
+    const/4 v8, 0x1
+
+    if-nez v0, :cond_3
+
+    const/4 v8, 0x3
+
+    invoke-static {v3}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v0
+
+    const/4 v8, 0x4
+
+    if-eqz v0, :cond_1
+
+    const/4 v8, 0x4
+
+    move v0, v2
+
+    move v0, v2
+
+    const/4 v8, 0x1
+
+    move v1, v0
+
+    move v1, v0
+
+    const/4 v8, 0x6
+
+    goto :goto_1
+
+    :cond_1
+    const/4 v8, 0x4
+
+    invoke-static {}, LuC/vdD;->XF()I
+
+    move-result v2
+
+    const/4 v8, 0x7
+
+    const/16 v0, 0x20
+
+    const/4 v8, 0x5
+
+    move v1, v0
+
+    move v1, v0
+
+    const/4 v8, 0x3
+
+    move v0, v2
+
+    move v0, v2
+
+    :goto_1
+    mul-int/lit8 v2, v2, 0x5
+
+    const/4 v8, 0x6
+
+    rem-int/2addr v2, v0
+
+    const/4 v8, 0x1
+
+    if-nez v2, :cond_2
+
+    const/4 v8, 0x6
+
+    const-string v0, "go/`Couiaoe%/`"
+
+    const-string v0, "Cig`o%`faeoo\""
+
+    const/4 v8, 0x2
+
+    goto :goto_2
+
+    :cond_2
+    const-string/jumbo v0, "/du859/pf2d6"
+
+    const-string/jumbo v0, "\ud829\udf65"
+
+    const/4 v8, 0x6
+
+    const/16 v2, 0x14
+
+    const/4 v8, 0x1
+
+    invoke-static {v0, v2}, Ln0q/f;->h(Ljava/lang/String;I)Ljava/lang/String;
+
+    move-result-object v0
+
+    :goto_2
+    const/4 v8, 0x6
+
+    invoke-static {v1, v0}, LuC/vdD;->h(ILjava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v8, 0x1
+
+    new-instance v1, Ljava/lang/IllegalStateException;
+
+    const/4 v8, 0x7
+
+    invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v8, 0x4
+
+    invoke-direct {v1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    const/4 v8, 0x1
+
+    throw v1
+
+    :cond_3
+    const/4 v8, 0x2
+
+    invoke-static {v3}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v0
+
+    if-eqz v0, :cond_4
+
+    const/4 v8, 0x0
+
+    const/16 v0, 0xd
+
+    const/4 v8, 0x5
+
+    move v1, v2
+
+    move v1, v2
+
+    const/4 v8, 0x0
+
+    move v4, v1
+
+    move v4, v1
+
+    const/4 v8, 0x6
+
+    move v5, v4
+
+    move v5, v4
+
+    move-object v6, v3
+
+    move-object v6, v3
+
+    const/4 v8, 0x0
+
+    goto :goto_3
+
+    :cond_4
+    const/4 v8, 0x7
+
+    const/4 v0, 0x3
+
+    const/4 v8, 0x5
+
+    const/4 v4, 0x7
+
+    const/4 v8, 0x3
+
+    const-string v5, "82"
+
+    const-string v5, "28"
+
+    move-object v6, v5
+
+    move-object v6, v5
+
+    const/4 v8, 0x5
+
+    move v5, v1
+
+    move v5, v1
+
+    const/4 v8, 0x4
+
+    move v1, v0
+
+    move v1, v0
+
+    const/4 v8, 0x3
+
+    move v0, v4
+
+    const/4 v8, 0x7
+
+    move v4, v5
+
+    move v4, v5
+
+    :goto_3
+    const/4 v8, 0x2
+
+    const/4 v7, 0x0
+
+    const/4 v8, 0x4
+
+    if-eqz v0, :cond_5
+
+    const/4 v8, 0x2
+
+    invoke-static {p0, v4, v5, v1, v7}, Lcom/alightcreative/gl/GLPBufferContext;->D3D(Lcom/alightcreative/gl/GLPBufferContext;IIILjava/lang/Object;)V
+
+    const/4 v8, 0x2
+
+    invoke-direct {p0}, Lcom/alightcreative/gl/GLPBufferContext;->qu()V
+
+    const/4 v8, 0x5
+
+    goto :goto_4
+
+    :cond_5
+    move-object v3, v6
+
+    move-object v3, v6
+
+    :goto_4
+    const/4 v8, 0x5
+
+    invoke-static {v3}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v0
+
+    const/4 v8, 0x6
+
+    if-eqz v0, :cond_6
+
+    const/4 v8, 0x4
+
+    goto :goto_5
+
+    :cond_6
+    const/4 v8, 0x2
+
+    invoke-direct {p0}, Lcom/alightcreative/gl/GLPBufferContext;->g()V
+
+    move-object v7, p0
+
+    move-object v7, p0
+
+    :goto_5
+    const/4 v8, 0x6
+
+    invoke-virtual {v7}, Lcom/alightcreative/gl/GLPBufferContext;->b()I
+
+    const/4 v8, 0x0
+
+    iput-boolean v2, p0, Lcom/alightcreative/gl/GLPBufferContext;->J:Z
+
+    const/4 v8, 0x1
+
+    return-void
+.end method
+
+.method public final J()V
+    .locals 2
+
+    :try_start_0
+    const/4 v1, 0x5
+
+    iget-boolean v0, p0, Lcom/alightcreative/gl/GLPBufferContext;->J:Z
+
+    const/4 v1, 0x2
+
+    if-nez v0, :cond_0
+
+    const/4 v1, 0x5
+
+    return-void
+
+    :cond_0
+    const/4 v1, 0x4
+
+    invoke-virtual {p0}, Lcom/alightcreative/gl/GLPBufferContext;->f()V
+
+    const/4 v1, 0x4
+
+    const/4 v0, 0x0
+
+    const/4 v1, 0x2
+
+    iput-boolean v0, p0, Lcom/alightcreative/gl/GLPBufferContext;->J:Z
+    :try_end_0
+    .catch Lcom/alightcreative/gl/GLPBufferContext$IOException; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    const/4 v1, 0x3
+
+    return-void
+.end method

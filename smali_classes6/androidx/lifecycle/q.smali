@@ -83,3 +83,32 @@
 
     return-void
 .end method
+
+.method public static final h(Landroid/view/View;Landroidx/lifecycle/zNj;)V
+    .locals 2
+    .annotation build Lkotlin/jvm/JvmName;
+        name = "set"
+    .end annotation
+
+    const/4 v1, 0x5
+
+    const-string v0, ">ssit<"
+
+    const-string v0, "<this>"
+
+    const/4 v1, 0x0
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const/4 v1, 0x5
+
+    sget v0, LbHO/NS;->XF:I
+
+    const/4 v1, 0x4
+
+    invoke-virtual {p0, v0, p1}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+
+    const/4 v1, 0x3
+
+    return-void
+.end method

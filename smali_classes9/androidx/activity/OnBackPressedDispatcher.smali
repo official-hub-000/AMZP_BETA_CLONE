@@ -650,3 +650,100 @@
 
     return-void
 .end method
+
+.method public final addCallback(Landroidx/lifecycle/LifecycleOwner;Landroidx/activity/OnBackPressedCallback;)V
+    .locals 2
+
+    const-string v0, "owner"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/d;->e(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string v0, "onBackPressedCallback"
+
+    invoke-static {p2, v0}, Lkotlin/jvm/internal/d;->e(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-interface {p1}, Landroidx/lifecycle/LifecycleOwner;->getLifecycle()Landroidx/lifecycle/Lifecycle;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroidx/lifecycle/Lifecycle;->getCurrentState()Landroidx/lifecycle/Lifecycle$State;
+
+    move-result-object v0
+
+    sget-object v1, Landroidx/lifecycle/Lifecycle$State;->DESTROYED:Landroidx/lifecycle/Lifecycle$State;
+
+    if-ne v0, v1, :cond_0
+
+    return-void
+
+    :cond_0
+    new-instance v0, Landroidx/activity/OnBackPressedDispatcher$LifecycleOnBackPressedCancellable;
+
+    invoke-direct {v0, p0, p1, p2}, Landroidx/activity/OnBackPressedDispatcher$LifecycleOnBackPressedCancellable;-><init>(Landroidx/activity/OnBackPressedDispatcher;Landroidx/lifecycle/Lifecycle;Landroidx/activity/OnBackPressedCallback;)V
+
+    invoke-virtual {p2, v0}, Landroidx/activity/OnBackPressedCallback;->addCancellable(Landroidx/activity/Cancellable;)V
+
+    new-instance p1, Landroidx/activity/OnBackPressedDispatcher$addCallback$1;
+
+    invoke-direct {p1, p0}, Landroidx/activity/OnBackPressedDispatcher$addCallback$1;-><init>(Ljava/lang/Object;)V
+
+    invoke-virtual {p2, p1}, Landroidx/activity/OnBackPressedCallback;->setEnabledChangedCallback$activity_release(Lkotlin/jvm/functions/Function0;)V
+
+    return-void
+.end method
+
+.method public final addCancellableCallback$activity_release(Landroidx/activity/OnBackPressedCallback;)Landroidx/activity/Cancellable;
+    .locals 2
+
+    const-string v0, "onBackPressedCallback"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/d;->e(Ljava/lang/Object;Ljava/lang/String;)V
+
+    new-instance v0, Landroidx/activity/OnBackPressedDispatcher$BridgeCallback;
+
+    invoke-direct {v0, p0, p1}, Landroidx/activity/OnBackPressedDispatcher$BridgeCallback;-><init>(Landroidx/activity/OnBackPressedDispatcher;Landroidx/activity/OnBackPressedCallback;)V
+
+    iget-object v1, p0, Landroidx/activity/OnBackPressedDispatcher;->h:Lkotlin/collections/ArrayDeque;
+
+    invoke-interface {v1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    invoke-virtual {p1, v0}, Landroidx/activity/OnBackPressedCallback;->addCancellable(Landroidx/activity/Cancellable;)V
+
+    return-object v0
+.end method
+
+.method public final addCallback(Landroidx/activity/OnBackPressedCallback;)V
+    .locals 1
+
+    const-string v0, "onBackPressedCallback"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/d;->e(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {p0, p1}, Landroidx/activity/OnBackPressedDispatcher;->addCancellableCallback$activity_release(Landroidx/activity/OnBackPressedCallback;)Landroidx/activity/Cancellable;
+
+    return-void
+.end method
+
+.method public static final access$updateEnabledCallbacks(Landroidx/activity/OnBackPressedDispatcher;)V
+    .locals 0
+
+    invoke-virtual {p0}, Landroidx/activity/OnBackPressedDispatcher;->Z()Z
+
+    return-void
+.end method
+
+.method public onBackPressed()V
+    .locals 0
+
+    invoke-virtual {p0}, Landroidx/activity/OnBackPressedDispatcher;->D3D()V
+
+    return-void
+.end method
+
+.method public setOnBackInvokedDispatcher(Landroid/window/OnBackInvokedDispatcher;)V
+    .locals 0
+
+    invoke-virtual {p0, p1}, Landroidx/activity/OnBackPressedDispatcher;->g(Landroid/window/OnBackInvokedDispatcher;)V
+
+    return-void
+.end method

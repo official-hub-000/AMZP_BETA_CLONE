@@ -383,3 +383,37 @@
 
     return-object v0
 .end method
+
+.method public final a()Lcom/pinguo/blurrr/model/domain/speedcontrol/CurveSpeed;
+    .locals 3
+
+    new-instance v0, Lcom/pinguo/blurrr/model/domain/speedcontrol/CurveSpeed;
+
+    sget-object v1, Lkotlin/collections/EmptyList;->INSTANCE:Lkotlin/collections/EmptyList;
+
+    sget-object v2, Lcom/pinguo/blurrr/model/domain/speedcontrol/BuiltinCurveSpeedType;->CUSTOM:Lcom/pinguo/blurrr/model/domain/speedcontrol/BuiltinCurveSpeedType;
+
+    invoke-direct {v0, v1, v2}, Lcom/pinguo/blurrr/model/domain/speedcontrol/CurveSpeed;-><init>(Ljava/util/List;Lcom/pinguo/blurrr/model/domain/speedcontrol/BuiltinCurveSpeedType;)V
+
+    return-object v0
+.end method
+
+.method public final b()Lb8/c;
+    .locals 1
+
+    new-instance v0, Lb8/c;
+
+    invoke-direct {v0}, Lb8/c;-><init>()V
+
+    return-object v0
+.end method
+
+.method public final c()Lb8/d;
+    .locals 1
+
+    new-instance v0, Lb8/d;
+
+    invoke-direct {v0}, Lb8/d;-><init>()V
+
+    return-object v0
+.end method

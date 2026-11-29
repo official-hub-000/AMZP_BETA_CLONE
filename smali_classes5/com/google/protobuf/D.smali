@@ -4957,3 +4957,28 @@
 
     return v0
 .end method
+
+.method public static jk(Lcom/google/protobuf/qR;)Lcom/google/protobuf/D;
+    .locals 2
+
+    const/4 v1, 0x3
+
+    iget-object v0, p0, Lcom/google/protobuf/qR;->qu:Lcom/google/protobuf/D;
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_0
+
+    const/4 v1, 0x5
+
+    return-object v0
+
+    :cond_0
+    new-instance v0, Lcom/google/protobuf/D;
+
+    invoke-direct {v0, p0}, Lcom/google/protobuf/D;-><init>(Lcom/google/protobuf/qR;)V
+
+    const/4 v1, 0x7
+
+    return-object v0
+.end method

@@ -312,3 +312,15 @@
 
     return-object v0
 .end method
+
+.method public final getSpeedFunction()LjgX/NS;
+    .locals 2
+
+    const/4 v1, 0x2
+
+    iget-object v0, p0, Lcom/alightcreative/app/motion/scene/timemapping/TimeMapping;->speedFunction:LjgX/NS;
+
+    const/4 v1, 0x0
+
+    return-object v0
+.end method

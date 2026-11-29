@@ -167,3 +167,35 @@
 
     return-void
 .end method
+
+.method public final BW()F
+    .locals 3
+
+    const/4 v2, 0x1
+
+    iget v0, p0, Lu/D;->qu:F
+
+    const/4 v2, 0x5
+
+    iget v1, p0, Lu/D;->h:F
+
+    const/4 v2, 0x6
+
+    sub-float/2addr v0, v1
+
+    const/4 v2, 0x3
+
+    return v0
+.end method
+
+.method public final pdH()F
+    .locals 2
+
+    const/4 v1, 0x0
+
+    iget v0, p0, Lu/D;->h:F
+
+    const/4 v1, 0x0
+
+    return v0
+.end method

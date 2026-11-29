@@ -13621,3 +13621,50 @@
 
     return-void
 .end method
+
+.method static synthetic access$6100(Ljava/lang/String;)V
+    .locals 0
+
+    .line 60
+    invoke-static {p0}, Lcom/goldmotion/labs/GmLabsPage;->log(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method static synthetic access$6400(Landroid/app/Activity;Ljava/lang/String;)V
+    .locals 0
+
+    .line 60
+    invoke-static {p0, p1}, Lcom/goldmotion/labs/GmLabsPage;->post(Landroid/app/Activity;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method static synthetic access$6500(Landroid/app/Activity;)Ljava/io/File;
+    .locals 0
+
+    .line 60
+    invoke-static {p0}, Lcom/goldmotion/labs/GmLabsPage;->texturesDir(Landroid/app/Activity;)Ljava/io/File;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static synthetic access$6600()Ljava/util/HashMap;
+    .locals 1
+
+    .line 60
+    sget-object v0, Lcom/goldmotion/labs/GmLabsPage;->sTexCache:Ljava/util/HashMap;
+
+    return-object v0
+.end method
+
+.method static synthetic access$6900(Landroid/app/Activity;Landroid/net/Uri;Landroid/net/Uri;)V
+    .locals 0
+
+    .line 60
+    invoke-static {p0, p1, p2}, Lcom/goldmotion/labs/GmLabsPage;->doImportObj(Landroid/app/Activity;Landroid/net/Uri;Landroid/net/Uri;)V
+
+    return-void
+.end method

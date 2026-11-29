@@ -8976,3 +8976,2087 @@
 
     return v0
 .end method
+
+.method Ajh()Landroid/view/LayoutInflater$Factory2;
+    .locals 2
+
+    const/4 v1, 0x3
+
+    iget-object v0, p0, Landroidx/fragment/app/FragmentManager;->D3D:Landroidx/fragment/app/kL;
+
+    const/4 v1, 0x6
+
+    return-object v0
+.end method
+
+.method public Dmx()Landroidx/fragment/app/l;
+    .locals 2
+
+    const/4 v1, 0x0
+
+    new-instance v0, Landroidx/fragment/app/NS;
+
+    const/4 v1, 0x1
+
+    invoke-direct {v0, p0}, Landroidx/fragment/app/NS;-><init>(Landroidx/fragment/app/FragmentManager;)V
+
+    const/4 v1, 0x5
+
+    return-object v0
+.end method
+
+.method public I9A(Ljava/lang/String;Ljava/io/FileDescriptor;Ljava/io/PrintWriter;[Ljava/lang/String;)V
+    .locals 5
+
+    const/4 v4, 0x3
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const/4 v4, 0x5
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const/4 v4, 0x3
+
+    const-string v1, "    "
+
+    const-string v1, "    "
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const/4 v4, 0x1
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v4, 0x6
+
+    iget-object v1, p0, Landroidx/fragment/app/FragmentManager;->r5:Landroidx/fragment/app/Uz0;
+
+    const/4 v4, 0x3
+
+    invoke-virtual {v1, p1, p2, p3, p4}, Landroidx/fragment/app/Uz0;->Z(Ljava/lang/String;Ljava/io/FileDescriptor;Ljava/io/PrintWriter;[Ljava/lang/String;)V
+
+    const/4 v4, 0x7
+
+    iget-object p2, p0, Landroidx/fragment/app/FragmentManager;->Z:Ljava/util/ArrayList;
+
+    const/4 v4, 0x3
+
+    const/4 p4, 0x0
+
+    const/4 v4, 0x5
+
+    if-eqz p2, :cond_0
+
+    const/4 v4, 0x5
+
+    invoke-virtual {p2}, Ljava/util/ArrayList;->size()I
+
+    move-result p2
+
+    const/4 v4, 0x3
+
+    if-lez p2, :cond_0
+
+    const/4 v4, 0x7
+
+    invoke-virtual {p3, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x2
+
+    const-string v1, " rssae tmdnMa:erCgeusent"
+
+    const-string v1, "Fragments Created Menus:"
+
+    const/4 v4, 0x4
+
+    invoke-virtual {p3, v1}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
+
+    const/4 v4, 0x0
+
+    move v1, p4
+
+    move v1, p4
+
+    :goto_0
+    const/4 v4, 0x2
+
+    if-ge v1, p2, :cond_0
+
+    const/4 v4, 0x7
+
+    iget-object v2, p0, Landroidx/fragment/app/FragmentManager;->Z:Ljava/util/ArrayList;
+
+    const/4 v4, 0x5
+
+    invoke-virtual {v2, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    const/4 v4, 0x7
+
+    check-cast v2, Landroidx/fragment/app/Fragment;
+
+    const/4 v4, 0x2
+
+    invoke-virtual {p3, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x1
+
+    const-string v3, " # "
+
+    const-string v3, "  #"
+
+    const/4 v4, 0x5
+
+    invoke-virtual {p3, v3}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x4
+
+    invoke-virtual {p3, v1}, Ljava/io/PrintWriter;->print(I)V
+
+    const/4 v4, 0x1
+
+    const-string v3, " :"
+
+    const-string v3, ": "
+
+    const/4 v4, 0x2
+
+    invoke-virtual {p3, v3}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x2
+
+    invoke-virtual {v2}, Landroidx/fragment/app/Fragment;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    const/4 v4, 0x2
+
+    invoke-virtual {p3, v2}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
+
+    const/4 v4, 0x4
+
+    add-int/lit8 v1, v1, 0x1
+
+    const/4 v4, 0x6
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v4, 0x3
+
+    iget-object p2, p0, Landroidx/fragment/app/FragmentManager;->qu:Ljava/util/ArrayList;
+
+    const/4 v4, 0x5
+
+    if-eqz p2, :cond_1
+
+    const/4 v4, 0x3
+
+    invoke-virtual {p2}, Ljava/util/ArrayList;->size()I
+
+    move-result p2
+
+    const/4 v4, 0x4
+
+    if-lez p2, :cond_1
+
+    const/4 v4, 0x0
+
+    invoke-virtual {p3, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x7
+
+    const-string/jumbo v1, "k:kmBcaSc t"
+
+    const-string v1, "Back Stack:"
+
+    invoke-virtual {p3, v1}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
+
+    const/4 v4, 0x5
+
+    move v1, p4
+
+    move v1, p4
+
+    :goto_1
+    const/4 v4, 0x0
+
+    if-ge v1, p2, :cond_1
+
+    const/4 v4, 0x3
+
+    iget-object v2, p0, Landroidx/fragment/app/FragmentManager;->qu:Ljava/util/ArrayList;
+
+    const/4 v4, 0x5
+
+    invoke-virtual {v2, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    const/4 v4, 0x0
+
+    check-cast v2, Landroidx/fragment/app/NS;
+
+    const/4 v4, 0x1
+
+    invoke-virtual {p3, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x0
+
+    const-string v3, "  #"
+
+    const-string v3, "  #"
+
+    const/4 v4, 0x3
+
+    invoke-virtual {p3, v3}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x1
+
+    invoke-virtual {p3, v1}, Ljava/io/PrintWriter;->print(I)V
+
+    const/4 v4, 0x0
+
+    const-string v3, " :"
+
+    const-string v3, ": "
+
+    const/4 v4, 0x6
+
+    invoke-virtual {p3, v3}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v2}, Landroidx/fragment/app/NS;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    const/4 v4, 0x0
+
+    invoke-virtual {p3, v3}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
+
+    const/4 v4, 0x6
+
+    invoke-virtual {v2, v0, p3}, Landroidx/fragment/app/NS;->uD(Ljava/lang/String;Ljava/io/PrintWriter;)V
+
+    const/4 v4, 0x2
+
+    add-int/lit8 v1, v1, 0x1
+
+    const/4 v4, 0x2
+
+    goto :goto_1
+
+    :cond_1
+    const/4 v4, 0x4
+
+    invoke-virtual {p3, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x4
+
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    const/4 v4, 0x6
+
+    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const/4 v4, 0x4
+
+    const-string/jumbo v0, "keSnoaI Bc d a:xtc"
+
+    const-string v0, "Back Stack Index: "
+
+    const/4 v4, 0x0
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v0, p0, Landroidx/fragment/app/FragmentManager;->b:Ljava/util/concurrent/atomic/AtomicInteger;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicInteger;->get()I
+
+    move-result v0
+
+    const/4 v4, 0x3
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const/4 v4, 0x1
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    const/4 v4, 0x3
+
+    invoke-virtual {p3, p2}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
+
+    const/4 v4, 0x3
+
+    iget-object p2, p0, Landroidx/fragment/app/FragmentManager;->XF:Ljava/util/ArrayList;
+
+    const/4 v4, 0x3
+
+    monitor-enter p2
+
+    :try_start_0
+    iget-object v0, p0, Landroidx/fragment/app/FragmentManager;->XF:Ljava/util/ArrayList;
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    const/4 v4, 0x0
+
+    if-lez v0, :cond_2
+
+    const/4 v4, 0x1
+
+    invoke-virtual {p3, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x7
+
+    const-string/jumbo v1, "nniegbAtnos Pcid"
+
+    const-string v1, "Pending Actions:"
+
+    const/4 v4, 0x3
+
+    invoke-virtual {p3, v1}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
+
+    :goto_2
+    const/4 v4, 0x0
+
+    if-ge p4, v0, :cond_2
+
+    const/4 v4, 0x4
+
+    iget-object v1, p0, Landroidx/fragment/app/FragmentManager;->XF:Ljava/util/ArrayList;
+
+    const/4 v4, 0x4
+
+    invoke-virtual {v1, p4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    const/4 v4, 0x7
+
+    check-cast v1, Landroidx/fragment/app/FragmentManager$co;
+
+    invoke-virtual {p3, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x3
+
+    const-string v2, " # "
+
+    const-string v2, "  #"
+
+    const/4 v4, 0x1
+
+    invoke-virtual {p3, v2}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x4
+
+    invoke-virtual {p3, p4}, Ljava/io/PrintWriter;->print(I)V
+
+    const/4 v4, 0x4
+
+    const-string v2, ": "
+
+    const-string v2, ": "
+
+    const/4 v4, 0x7
+
+    invoke-virtual {p3, v2}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x6
+
+    invoke-virtual {p3, v1}, Ljava/io/PrintWriter;->println(Ljava/lang/Object;)V
+
+    const/4 v4, 0x0
+
+    add-int/lit8 p4, p4, 0x1
+
+    const/4 v4, 0x1
+
+    goto :goto_2
+
+    :cond_2
+    const/4 v4, 0x0
+
+    monitor-exit p2
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    invoke-virtual {p3, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x4
+
+    const-string p2, "FragmentManager misc state:"
+
+    const/4 v4, 0x6
+
+    invoke-virtual {p3, p2}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
+
+    const/4 v4, 0x4
+
+    invoke-virtual {p3, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x2
+
+    const-string/jumbo p2, "s  mHout"
+
+    const-string p2, "  mHost="
+
+    const/4 v4, 0x5
+
+    invoke-virtual {p3, p2}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x7
+
+    iget-object p2, p0, Landroidx/fragment/app/FragmentManager;->Lpi:Landroidx/fragment/app/rLs;
+
+    const/4 v4, 0x4
+
+    invoke-virtual {p3, p2}, Ljava/io/PrintWriter;->println(Ljava/lang/Object;)V
+
+    const/4 v4, 0x0
+
+    invoke-virtual {p3, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x5
+
+    const-string p2, "emo=C tprn an"
+
+    const-string p2, "  mContainer="
+
+    const/4 v4, 0x5
+
+    invoke-virtual {p3, p2}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x5
+
+    iget-object p2, p0, Landroidx/fragment/app/FragmentManager;->pyv:Landroidx/fragment/app/GcS;
+
+    const/4 v4, 0x2
+
+    invoke-virtual {p3, p2}, Ljava/io/PrintWriter;->println(Ljava/lang/Object;)V
+
+    const/4 v4, 0x4
+
+    iget-object p2, p0, Landroidx/fragment/app/FragmentManager;->D:Landroidx/fragment/app/Fragment;
+
+    const/4 v4, 0x6
+
+    if-eqz p2, :cond_3
+
+    const/4 v4, 0x1
+
+    invoke-virtual {p3, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x2
+
+    const-string/jumbo p2, "r tePm nqa"
+
+    const-string p2, "  mParent="
+
+    const/4 v4, 0x0
+
+    invoke-virtual {p3, p2}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x4
+
+    iget-object p2, p0, Landroidx/fragment/app/FragmentManager;->D:Landroidx/fragment/app/Fragment;
+
+    const/4 v4, 0x3
+
+    invoke-virtual {p3, p2}, Ljava/io/PrintWriter;->println(Ljava/lang/Object;)V
+
+    :cond_3
+    const/4 v4, 0x6
+
+    invoke-virtual {p3, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x7
+
+    const-string/jumbo p2, "u sa mrteStC"
+
+    const-string p2, "  mCurState="
+
+    const/4 v4, 0x0
+
+    invoke-virtual {p3, p2}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    iget p2, p0, Landroidx/fragment/app/FragmentManager;->jSk:I
+
+    const/4 v4, 0x7
+
+    invoke-virtual {p3, p2}, Ljava/io/PrintWriter;->print(I)V
+
+    const/4 v4, 0x6
+
+    const-string p2, "Saem vaeS=dmt"
+
+    const-string p2, " mStateSaved="
+
+    const/4 v4, 0x4
+
+    invoke-virtual {p3, p2}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x3
+
+    iget-boolean p2, p0, Landroidx/fragment/app/FragmentManager;->qr:Z
+
+    const/4 v4, 0x2
+
+    invoke-virtual {p3, p2}, Ljava/io/PrintWriter;->print(Z)V
+
+    const/4 v4, 0x1
+
+    const/4 p2, 0x0
+
+    const/4 v4, 0x3
+
+    sget-object p2, Lcom/alightcreative/room/BHSs/Jdue;->zPnNAA:Ljava/lang/String;
+
+    const/4 v4, 0x5
+
+    invoke-virtual {p3, p2}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x1
+
+    iget-boolean p2, p0, Landroidx/fragment/app/FragmentManager;->PL:Z
+
+    const/4 v4, 0x7
+
+    invoke-virtual {p3, p2}, Ljava/io/PrintWriter;->print(Z)V
+
+    const/4 v4, 0x7
+
+    const-string p2, "edm=ostrDy o"
+
+    const-string p2, " mDestroyed="
+
+    const/4 v4, 0x1
+
+    invoke-virtual {p3, p2}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x5
+
+    iget-boolean p2, p0, Landroidx/fragment/app/FragmentManager;->d:Z
+
+    const/4 v4, 0x5
+
+    invoke-virtual {p3, p2}, Ljava/io/PrintWriter;->println(Z)V
+
+    const/4 v4, 0x2
+
+    iget-boolean p2, p0, Landroidx/fragment/app/FragmentManager;->E:Z
+
+    const/4 v4, 0x2
+
+    if-eqz p2, :cond_4
+
+    invoke-virtual {p3, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x2
+
+    const-string p1, "dnteub=NmdMeve Ienl ia"
+
+    const-string p1, "  mNeedMenuInvalidate="
+
+    invoke-virtual {p3, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    const/4 v4, 0x1
+
+    iget-boolean p1, p0, Landroidx/fragment/app/FragmentManager;->E:Z
+
+    const/4 v4, 0x2
+
+    invoke-virtual {p3, p1}, Ljava/io/PrintWriter;->println(Z)V
+
+    :cond_4
+    const/4 v4, 0x2
+
+    return-void
+
+    :catchall_0
+    move-exception p1
+
+    :try_start_1
+    const/4 v4, 0x0
+
+    monitor-exit p2
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    const/4 v4, 0x0
+
+    throw p1
+.end method
+
+.method JrO(Landroidx/fragment/app/rLs;Landroidx/fragment/app/GcS;Landroidx/fragment/app/Fragment;)V
+    .locals 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroidx/fragment/app/rLs<",
+            "*>;",
+            "Landroidx/fragment/app/GcS;",
+            "Landroidx/fragment/app/Fragment;",
+            ")V"
+        }
+    .end annotation
+
+    const/4 v3, 0x2
+
+    iget-object v0, p0, Landroidx/fragment/app/FragmentManager;->Lpi:Landroidx/fragment/app/rLs;
+
+    const/4 v3, 0x7
+
+    if-nez v0, :cond_f
+
+    const/4 v3, 0x1
+
+    iput-object p1, p0, Landroidx/fragment/app/FragmentManager;->Lpi:Landroidx/fragment/app/rLs;
+
+    const/4 v3, 0x5
+
+    iput-object p2, p0, Landroidx/fragment/app/FragmentManager;->pyv:Landroidx/fragment/app/GcS;
+
+    const/4 v3, 0x7
+
+    iput-object p3, p0, Landroidx/fragment/app/FragmentManager;->D:Landroidx/fragment/app/Fragment;
+
+    if-eqz p3, :cond_0
+
+    const/4 v3, 0x0
+
+    new-instance p2, Landroidx/fragment/app/FragmentManager$S;
+
+    const/4 v3, 0x5
+
+    invoke-direct {p2, p0, p3}, Landroidx/fragment/app/FragmentManager$S;-><init>(Landroidx/fragment/app/FragmentManager;Landroidx/fragment/app/Fragment;)V
+
+    const/4 v3, 0x1
+
+    invoke-virtual {p0, p2}, Landroidx/fragment/app/FragmentManager;->f(Landroidx/fragment/app/C;)V
+
+    const/4 v3, 0x4
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v3, 0x0
+
+    instance-of p2, p1, Landroidx/fragment/app/C;
+
+    const/4 v3, 0x0
+
+    if-eqz p2, :cond_1
+
+    move-object p2, p1
+
+    move-object p2, p1
+
+    const/4 v3, 0x1
+
+    check-cast p2, Landroidx/fragment/app/C;
+
+    const/4 v3, 0x2
+
+    invoke-virtual {p0, p2}, Landroidx/fragment/app/FragmentManager;->f(Landroidx/fragment/app/C;)V
+
+    :cond_1
+    :goto_0
+    const/4 v3, 0x5
+
+    iget-object p2, p0, Landroidx/fragment/app/FragmentManager;->D:Landroidx/fragment/app/Fragment;
+
+    const/4 v3, 0x7
+
+    if-eqz p2, :cond_2
+
+    const/4 v3, 0x2
+
+    invoke-direct {p0}, Landroidx/fragment/app/FragmentManager;->lwc()V
+
+    :cond_2
+    const/4 v3, 0x0
+
+    instance-of p2, p1, Landroidx/activity/co;
+
+    const/4 v3, 0x6
+
+    if-eqz p2, :cond_4
+
+    move-object p2, p1
+
+    move-object p2, p1
+
+    const/4 v3, 0x1
+
+    check-cast p2, Landroidx/activity/co;
+
+    const/4 v3, 0x0
+
+    invoke-interface {p2}, Landroidx/activity/co;->getOnBackPressedDispatcher()Landroidx/activity/OnBackPressedDispatcher;
+
+    move-result-object v0
+
+    const/4 v3, 0x6
+
+    iput-object v0, p0, Landroidx/fragment/app/FragmentManager;->g:Landroidx/activity/OnBackPressedDispatcher;
+
+    const/4 v3, 0x5
+
+    if-eqz p3, :cond_3
+
+    move-object p2, p3
+
+    move-object p2, p3
+
+    :cond_3
+    const/4 v3, 0x3
+
+    iget-object v1, p0, Landroidx/fragment/app/FragmentManager;->BW:Landroidx/activity/z9;
+
+    const/4 v3, 0x7
+
+    invoke-virtual {v0, p2, v1}, Landroidx/activity/OnBackPressedDispatcher;->r5(Landroidx/lifecycle/zNj;Landroidx/activity/z9;)V
+
+    :cond_4
+    const/4 v3, 0x7
+
+    if-eqz p3, :cond_5
+
+    const/4 v3, 0x0
+
+    iget-object p1, p3, Landroidx/fragment/app/Fragment;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
+
+    const/4 v3, 0x6
+
+    invoke-direct {p1, p3}, Landroidx/fragment/app/FragmentManager;->l4(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/peO;
+
+    move-result-object p1
+
+    const/4 v3, 0x4
+
+    iput-object p1, p0, Landroidx/fragment/app/FragmentManager;->jc:Landroidx/fragment/app/peO;
+
+    const/4 v3, 0x2
+
+    goto :goto_1
+
+    :cond_5
+    const/4 v3, 0x5
+
+    instance-of p2, p1, Landroidx/lifecycle/zNr;
+
+    const/4 v3, 0x0
+
+    if-eqz p2, :cond_6
+
+    const/4 v3, 0x5
+
+    check-cast p1, Landroidx/lifecycle/zNr;
+
+    const/4 v3, 0x4
+
+    invoke-interface {p1}, Landroidx/lifecycle/zNr;->getViewModelStore()Landroidx/lifecycle/OVU;
+
+    move-result-object p1
+
+    const/4 v3, 0x1
+
+    invoke-static {p1}, Landroidx/fragment/app/peO;->BW(Landroidx/lifecycle/OVU;)Landroidx/fragment/app/peO;
+
+    move-result-object p1
+
+    const/4 v3, 0x2
+
+    iput-object p1, p0, Landroidx/fragment/app/FragmentManager;->jc:Landroidx/fragment/app/peO;
+
+    const/4 v3, 0x4
+
+    goto :goto_1
+
+    :cond_6
+    const/4 v3, 0x0
+
+    new-instance p1, Landroidx/fragment/app/peO;
+
+    const/4 v3, 0x2
+
+    const/4 p2, 0x0
+
+    const/4 v3, 0x6
+
+    invoke-direct {p1, p2}, Landroidx/fragment/app/peO;-><init>(Z)V
+
+    const/4 v3, 0x3
+
+    iput-object p1, p0, Landroidx/fragment/app/FragmentManager;->jc:Landroidx/fragment/app/peO;
+
+    :goto_1
+    const/4 v3, 0x2
+
+    iget-object p1, p0, Landroidx/fragment/app/FragmentManager;->jc:Landroidx/fragment/app/peO;
+
+    const/4 v3, 0x0
+
+    invoke-virtual {p0}, Landroidx/fragment/app/FragmentManager;->hg()Z
+
+    move-result p2
+
+    const/4 v3, 0x0
+
+    invoke-virtual {p1, p2}, Landroidx/fragment/app/peO;->q(Z)V
+
+    const/4 v3, 0x1
+
+    iget-object p1, p0, Landroidx/fragment/app/FragmentManager;->r5:Landroidx/fragment/app/Uz0;
+
+    const/4 v3, 0x3
+
+    iget-object p2, p0, Landroidx/fragment/app/FragmentManager;->jc:Landroidx/fragment/app/peO;
+
+    const/4 v3, 0x7
+
+    invoke-virtual {p1, p2}, Landroidx/fragment/app/Uz0;->V9h(Landroidx/fragment/app/peO;)V
+
+    const/4 v3, 0x5
+
+    iget-object p1, p0, Landroidx/fragment/app/FragmentManager;->Lpi:Landroidx/fragment/app/rLs;
+
+    const/4 v3, 0x4
+
+    instance-of p2, p1, LALs/Jl;
+
+    const/4 v3, 0x4
+
+    if-eqz p2, :cond_7
+
+    const/4 v3, 0x2
+
+    if-nez p3, :cond_7
+
+    check-cast p1, LALs/Jl;
+
+    const/4 v3, 0x7
+
+    invoke-interface {p1}, LALs/Jl;->getSavedStateRegistry()Landroidx/savedstate/NS;
+
+    move-result-object p1
+
+    const/4 v3, 0x4
+
+    new-instance p2, Landroidx/fragment/app/z4A;
+
+    const/4 v3, 0x5
+
+    invoke-direct {p2, p0}, Landroidx/fragment/app/z4A;-><init>(Landroidx/fragment/app/FragmentManager;)V
+
+    const/4 v3, 0x6
+
+    const-string/jumbo v0, "pteomrgtqrdsfir:doauansnp"
+
+    const-string v0, "android:support:fragments"
+
+    const/4 v3, 0x2
+
+    invoke-virtual {p1, v0, p2}, Landroidx/savedstate/NS;->BW(Ljava/lang/String;Landroidx/savedstate/NS$f;)V
+
+    const/4 v3, 0x1
+
+    invoke-virtual {p1, v0}, Landroidx/savedstate/NS;->h(Ljava/lang/String;)Landroid/os/Bundle;
+
+    move-result-object p1
+
+    const/4 v3, 0x4
+
+    if-eqz p1, :cond_7
+
+    const/4 v3, 0x7
+
+    invoke-virtual {p0, p1}, Landroidx/fragment/app/FragmentManager;->Lkp(Landroid/os/Parcelable;)V
+
+    :cond_7
+    const/4 v3, 0x2
+
+    iget-object p1, p0, Landroidx/fragment/app/FragmentManager;->Lpi:Landroidx/fragment/app/rLs;
+
+    const/4 v3, 0x6
+
+    instance-of p2, p1, Landroidx/activity/result/Jl;
+
+    if-eqz p2, :cond_9
+
+    const/4 v3, 0x6
+
+    check-cast p1, Landroidx/activity/result/Jl;
+
+    const/4 v3, 0x3
+
+    invoke-interface {p1}, Landroidx/activity/result/Jl;->getActivityResultRegistry()Landroidx/activity/result/ActivityResultRegistry;
+
+    move-result-object p1
+
+    const/4 v3, 0x4
+
+    if-eqz p3, :cond_8
+
+    const/4 v3, 0x3
+
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    const/4 v3, 0x5
+
+    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const/4 v3, 0x1
+
+    iget-object v0, p3, Landroidx/fragment/app/Fragment;->mWho:Ljava/lang/String;
+
+    const/4 v3, 0x3
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const/4 v3, 0x1
+
+    const-string v0, ":"
+
+    const-string v0, ":"
+
+    const/4 v3, 0x1
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const/4 v3, 0x1
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    const/4 v3, 0x6
+
+    goto :goto_2
+
+    :cond_8
+    const/4 v3, 0x7
+
+    const-string p2, ""
+
+    const-string p2, ""
+
+    :goto_2
+    const/4 v3, 0x4
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const/4 v3, 0x5
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const/4 v3, 0x6
+
+    const-string/jumbo v1, "grsgaFneaMtanmer"
+
+    const-string v1, "FragmentManager:"
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const/4 v3, 0x3
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const/4 v3, 0x7
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    const/4 v3, 0x1
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const/4 v3, 0x1
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const/4 v3, 0x4
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const/4 v3, 0x5
+
+    const-string v1, "AeamuyicvtrtortStlRsti"
+
+    const-string v1, "StartActivityForResult"
+
+    const/4 v3, 0x2
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v3, 0x2
+
+    new-instance v1, LbYi/f;
+
+    const/4 v3, 0x3
+
+    invoke-direct {v1}, LbYi/f;-><init>()V
+
+    const/4 v3, 0x2
+
+    new-instance v2, Landroidx/fragment/app/FragmentManager$J;
+
+    const/4 v3, 0x3
+
+    invoke-direct {v2, p0}, Landroidx/fragment/app/FragmentManager$J;-><init>(Landroidx/fragment/app/FragmentManager;)V
+
+    const/4 v3, 0x1
+
+    invoke-virtual {p1, v0, v1, v2}, Landroidx/activity/result/ActivityResultRegistry;->J(Ljava/lang/String;LbYi/NS;Landroidx/activity/result/lf;)Landroidx/activity/result/f;
+
+    move-result-object v0
+
+    const/4 v3, 0x2
+
+    iput-object v0, p0, Landroidx/fragment/app/FragmentManager;->L7G:Landroidx/activity/result/f;
+
+    const/4 v3, 0x2
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const/4 v3, 0x6
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string/jumbo v1, "tFSRooIesnrSndeelneautttrr"
+
+    const-string v1, "StartIntentSenderForResult"
+
+    const/4 v3, 0x2
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const/4 v3, 0x7
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v3, 0x6
+
+    new-instance v1, Landroidx/fragment/app/FragmentManager$qR;
+
+    const/4 v3, 0x6
+
+    invoke-direct {v1}, Landroidx/fragment/app/FragmentManager$qR;-><init>()V
+
+    const/4 v3, 0x7
+
+    new-instance v2, Landroidx/fragment/app/FragmentManager$Q8S;
+
+    invoke-direct {v2, p0}, Landroidx/fragment/app/FragmentManager$Q8S;-><init>(Landroidx/fragment/app/FragmentManager;)V
+
+    const/4 v3, 0x2
+
+    invoke-virtual {p1, v0, v1, v2}, Landroidx/activity/result/ActivityResultRegistry;->J(Ljava/lang/String;LbYi/NS;Landroidx/activity/result/lf;)Landroidx/activity/result/f;
+
+    move-result-object v0
+
+    const/4 v3, 0x7
+
+    iput-object v0, p0, Landroidx/fragment/app/FragmentManager;->MDU:Landroidx/activity/result/f;
+
+    const/4 v3, 0x1
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const/4 v3, 0x7
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const/4 v3, 0x2
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const/4 v3, 0x0
+
+    const-string/jumbo p2, "neiouberistsRsmseq"
+
+    const-string p2, "RequestPermissions"
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const/4 v3, 0x5
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    const/4 v3, 0x0
+
+    new-instance v0, LbYi/lf;
+
+    const/4 v3, 0x7
+
+    invoke-direct {v0}, LbYi/lf;-><init>()V
+
+    const/4 v3, 0x1
+
+    new-instance v1, Landroidx/fragment/app/FragmentManager$NS;
+
+    const/4 v3, 0x1
+
+    invoke-direct {v1, p0}, Landroidx/fragment/app/FragmentManager$NS;-><init>(Landroidx/fragment/app/FragmentManager;)V
+
+    const/4 v3, 0x5
+
+    invoke-virtual {p1, p2, v0, v1}, Landroidx/activity/result/ActivityResultRegistry;->J(Ljava/lang/String;LbYi/NS;Landroidx/activity/result/lf;)Landroidx/activity/result/f;
+
+    move-result-object p1
+
+    const/4 v3, 0x6
+
+    iput-object p1, p0, Landroidx/fragment/app/FragmentManager;->XHC:Landroidx/activity/result/f;
+
+    :cond_9
+    const/4 v3, 0x4
+
+    iget-object p1, p0, Landroidx/fragment/app/FragmentManager;->Lpi:Landroidx/fragment/app/rLs;
+
+    const/4 v3, 0x1
+
+    instance-of p2, p1, Landroidx/core/content/S;
+
+    const/4 v3, 0x7
+
+    if-eqz p2, :cond_a
+
+    const/4 v3, 0x2
+
+    check-cast p1, Landroidx/core/content/S;
+
+    const/4 v3, 0x5
+
+    iget-object p2, p0, Landroidx/fragment/app/FragmentManager;->s:Landroidx/core/util/NS;
+
+    const/4 v3, 0x0
+
+    invoke-interface {p1, p2}, Landroidx/core/content/S;->addOnConfigurationChangedListener(Landroidx/core/util/NS;)V
+
+    :cond_a
+    const/4 v3, 0x6
+
+    iget-object p1, p0, Landroidx/fragment/app/FragmentManager;->Lpi:Landroidx/fragment/app/rLs;
+
+    const/4 v3, 0x3
+
+    instance-of p2, p1, Landroidx/core/content/J;
+
+    const/4 v3, 0x1
+
+    if-eqz p2, :cond_b
+
+    const/4 v3, 0x6
+
+    check-cast p1, Landroidx/core/content/J;
+
+    const/4 v3, 0x1
+
+    iget-object p2, p0, Landroidx/fragment/app/FragmentManager;->Dmx:Landroidx/core/util/NS;
+
+    const/4 v3, 0x2
+
+    invoke-interface {p1, p2}, Landroidx/core/content/J;->addOnTrimMemoryListener(Landroidx/core/util/NS;)V
+
+    :cond_b
+    const/4 v3, 0x1
+
+    iget-object p1, p0, Landroidx/fragment/app/FragmentManager;->Lpi:Landroidx/fragment/app/rLs;
+
+    const/4 v3, 0x6
+
+    instance-of p2, p1, Landroidx/core/app/idB;
+
+    const/4 v3, 0x5
+
+    if-eqz p2, :cond_c
+
+    const/4 v3, 0x7
+
+    check-cast p1, Landroidx/core/app/idB;
+
+    const/4 v3, 0x1
+
+    iget-object p2, p0, Landroidx/fragment/app/FragmentManager;->I4t:Landroidx/core/util/NS;
+
+    const/4 v3, 0x7
+
+    invoke-interface {p1, p2}, Landroidx/core/app/idB;->addOnMultiWindowModeChangedListener(Landroidx/core/util/NS;)V
+
+    :cond_c
+    const/4 v3, 0x4
+
+    iget-object p1, p0, Landroidx/fragment/app/FragmentManager;->Lpi:Landroidx/fragment/app/rLs;
+
+    const/4 v3, 0x0
+
+    instance-of p2, p1, Landroidx/core/app/Uz0;
+
+    const/4 v3, 0x0
+
+    if-eqz p2, :cond_d
+
+    const/4 v3, 0x3
+
+    check-cast p1, Landroidx/core/app/Uz0;
+
+    const/4 v3, 0x4
+
+    iget-object p2, p0, Landroidx/fragment/app/FragmentManager;->Bq3:Landroidx/core/util/NS;
+
+    const/4 v3, 0x3
+
+    invoke-interface {p1, p2}, Landroidx/core/app/Uz0;->addOnPictureInPictureModeChangedListener(Landroidx/core/util/NS;)V
+
+    :cond_d
+    const/4 v3, 0x1
+
+    iget-object p1, p0, Landroidx/fragment/app/FragmentManager;->Lpi:Landroidx/fragment/app/rLs;
+
+    const/4 v3, 0x0
+
+    instance-of p2, p1, Landroidx/core/view/rLs;
+
+    const/4 v3, 0x1
+
+    if-eqz p2, :cond_e
+
+    const/4 v3, 0x0
+
+    if-nez p3, :cond_e
+
+    const/4 v3, 0x0
+
+    check-cast p1, Landroidx/core/view/rLs;
+
+    const/4 v3, 0x0
+
+    iget-object p2, p0, Landroidx/fragment/app/FragmentManager;->t4x:Landroidx/core/view/DdJ;
+
+    const/4 v3, 0x7
+
+    invoke-interface {p1, p2}, Landroidx/core/view/rLs;->addMenuProvider(Landroidx/core/view/DdJ;)V
+
+    :cond_e
+    return-void
+
+    :cond_f
+    const/4 v3, 0x7
+
+    new-instance p1, Ljava/lang/IllegalStateException;
+
+    const/4 v3, 0x1
+
+    const-string/jumbo p2, "tcaleeutradyAad "
+
+    const-string p2, "Already attached"
+
+    const/4 v3, 0x3
+
+    invoke-direct {p1, p2}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    const/4 v3, 0x5
+
+    throw p1
+.end method
+
+.method public L()Ljava/util/List;
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/List<",
+            "Landroidx/fragment/app/Fragment;",
+            ">;"
+        }
+    .end annotation
+
+    const/4 v1, 0x5
+
+    iget-object v0, p0, Landroidx/fragment/app/FragmentManager;->r5:Landroidx/fragment/app/Uz0;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0}, Landroidx/fragment/app/Uz0;->JrO()Ljava/util/List;
+
+    move-result-object v0
+
+    const/4 v1, 0x4
+
+    return-object v0
+.end method
+
+.method L7G(Landroid/view/MenuItem;)Z
+    .locals 5
+
+    const/4 v4, 0x2
+
+    iget v0, p0, Landroidx/fragment/app/FragmentManager;->jSk:I
+
+    const/4 v4, 0x2
+
+    const/4 v1, 0x0
+
+    const/4 v4, 0x3
+
+    const/4 v2, 0x1
+
+    const/4 v4, 0x5
+
+    if-ge v0, v2, :cond_0
+
+    const/4 v4, 0x6
+
+    return v1
+
+    :cond_0
+    const/4 v4, 0x1
+
+    iget-object v0, p0, Landroidx/fragment/app/FragmentManager;->r5:Landroidx/fragment/app/Uz0;
+
+    const/4 v4, 0x6
+
+    invoke-virtual {v0}, Landroidx/fragment/app/Uz0;->JrO()Ljava/util/List;
+
+    move-result-object v0
+
+    const/4 v4, 0x4
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :cond_1
+    const/4 v4, 0x3
+
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    const/4 v4, 0x6
+
+    if-eqz v3, :cond_2
+
+    const/4 v4, 0x5
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    const/4 v4, 0x2
+
+    check-cast v3, Landroidx/fragment/app/Fragment;
+
+    const/4 v4, 0x0
+
+    if-eqz v3, :cond_1
+
+    const/4 v4, 0x3
+
+    invoke-virtual {v3, p1}, Landroidx/fragment/app/Fragment;->performContextItemSelected(Landroid/view/MenuItem;)Z
+
+    move-result v3
+
+    const/4 v4, 0x7
+
+    if-eqz v3, :cond_1
+
+    const/4 v4, 0x0
+
+    return v2
+
+    :cond_2
+    const/4 v4, 0x3
+
+    return v1
+.end method
+
+.method MDU()V
+    .locals 3
+
+    const/4 v2, 0x6
+
+    const/4 v0, 0x0
+
+    const/4 v2, 0x5
+
+    iput-boolean v0, p0, Landroidx/fragment/app/FragmentManager;->qr:Z
+
+    const/4 v2, 0x5
+
+    iput-boolean v0, p0, Landroidx/fragment/app/FragmentManager;->PL:Z
+
+    iget-object v1, p0, Landroidx/fragment/app/FragmentManager;->jc:Landroidx/fragment/app/peO;
+
+    const/4 v2, 0x4
+
+    invoke-virtual {v1, v0}, Landroidx/fragment/app/peO;->q(Z)V
+
+    const/4 v2, 0x2
+
+    const/4 v0, 0x1
+
+    const/4 v2, 0x6
+
+    invoke-direct {p0, v0}, Landroidx/fragment/app/FragmentManager;->IU(I)V
+
+    const/4 v2, 0x0
+
+    return-void
+.end method
+
+.method public Ma()V
+    .locals 5
+
+    const/4 v4, 0x2
+
+    new-instance v0, Landroidx/fragment/app/FragmentManager$vrp;
+
+    const/4 v4, 0x6
+
+    const/4 v1, 0x0
+
+    const/4 v4, 0x6
+
+    const/4 v2, -0x1
+
+    const/4 v4, 0x7
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x7
+
+    invoke-direct {v0, p0, v1, v2, v3}, Landroidx/fragment/app/FragmentManager$vrp;-><init>(Landroidx/fragment/app/FragmentManager;Ljava/lang/String;II)V
+
+    const/4 v4, 0x0
+
+    invoke-virtual {p0, v0, v3}, Landroidx/fragment/app/FragmentManager;->uQd(Landroidx/fragment/app/FragmentManager$co;Z)V
+
+    const/4 v4, 0x5
+
+    return-void
+.end method
+
+.method Ohk()V
+    .locals 3
+
+    const/4 v2, 0x3
+
+    const/4 v0, 0x1
+
+    const/4 v2, 0x6
+
+    iput-boolean v0, p0, Landroidx/fragment/app/FragmentManager;->PL:Z
+
+    const/4 v2, 0x7
+
+    iget-object v1, p0, Landroidx/fragment/app/FragmentManager;->jc:Landroidx/fragment/app/peO;
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v0}, Landroidx/fragment/app/peO;->q(Z)V
+
+    const/4 v2, 0x4
+
+    const/4 v0, 0x4
+
+    const/4 v2, 0x7
+
+    invoke-direct {p0, v0}, Landroidx/fragment/app/FragmentManager;->IU(I)V
+
+    const/4 v2, 0x3
+
+    return-void
+.end method
+
+.method PO()V
+    .locals 3
+
+    const/4 v2, 0x6
+
+    const/4 v0, 0x0
+
+    const/4 v2, 0x4
+
+    iput-boolean v0, p0, Landroidx/fragment/app/FragmentManager;->qr:Z
+
+    const/4 v2, 0x1
+
+    iput-boolean v0, p0, Landroidx/fragment/app/FragmentManager;->PL:Z
+
+    const/4 v2, 0x3
+
+    iget-object v1, p0, Landroidx/fragment/app/FragmentManager;->jc:Landroidx/fragment/app/peO;
+
+    const/4 v2, 0x5
+
+    invoke-virtual {v1, v0}, Landroidx/fragment/app/peO;->q(Z)V
+
+    const/4 v2, 0x0
+
+    const/4 v0, 0x7
+
+    const/4 v2, 0x3
+
+    invoke-direct {p0, v0}, Landroidx/fragment/app/FragmentManager;->IU(I)V
+
+    const/4 v2, 0x6
+
+    return-void
+.end method
+
+.method UO()V
+    .locals 3
+
+    const/4 v2, 0x2
+
+    const/4 v0, 0x0
+
+    const/4 v2, 0x0
+
+    iput-boolean v0, p0, Landroidx/fragment/app/FragmentManager;->qr:Z
+
+    const/4 v2, 0x0
+
+    iput-boolean v0, p0, Landroidx/fragment/app/FragmentManager;->PL:Z
+
+    const/4 v2, 0x2
+
+    iget-object v1, p0, Landroidx/fragment/app/FragmentManager;->jc:Landroidx/fragment/app/peO;
+
+    const/4 v2, 0x2
+
+    invoke-virtual {v1, v0}, Landroidx/fragment/app/peO;->q(Z)V
+
+    const/4 v2, 0x0
+
+    const/4 v0, 0x5
+
+    const/4 v2, 0x3
+
+    invoke-direct {p0, v0}, Landroidx/fragment/app/FragmentManager;->IU(I)V
+
+    const/4 v2, 0x0
+
+    return-void
+.end method
+
+.method V4L()V
+    .locals 3
+
+    const/4 v2, 0x0
+
+    const/4 v0, 0x1
+
+    const/4 v2, 0x1
+
+    iput-boolean v0, p0, Landroidx/fragment/app/FragmentManager;->d:Z
+
+    const/4 v2, 0x7
+
+    invoke-virtual {p0, v0}, Landroidx/fragment/app/FragmentManager;->paW(Z)Z
+
+    const/4 v2, 0x5
+
+    invoke-direct {p0}, Landroidx/fragment/app/FragmentManager;->xOU()V
+
+    invoke-direct {p0}, Landroidx/fragment/app/FragmentManager;->jSk()V
+
+    const/4 v2, 0x7
+
+    const/4 v0, -0x1
+
+    invoke-direct {p0, v0}, Landroidx/fragment/app/FragmentManager;->IU(I)V
+
+    const/4 v2, 0x2
+
+    iget-object v0, p0, Landroidx/fragment/app/FragmentManager;->Lpi:Landroidx/fragment/app/rLs;
+
+    const/4 v2, 0x0
+
+    instance-of v1, v0, Landroidx/core/content/J;
+
+    const/4 v2, 0x7
+
+    if-eqz v1, :cond_0
+
+    const/4 v2, 0x5
+
+    check-cast v0, Landroidx/core/content/J;
+
+    const/4 v2, 0x7
+
+    iget-object v1, p0, Landroidx/fragment/app/FragmentManager;->Dmx:Landroidx/core/util/NS;
+
+    const/4 v2, 0x4
+
+    invoke-interface {v0, v1}, Landroidx/core/content/J;->removeOnTrimMemoryListener(Landroidx/core/util/NS;)V
+
+    :cond_0
+    const/4 v2, 0x5
+
+    iget-object v0, p0, Landroidx/fragment/app/FragmentManager;->Lpi:Landroidx/fragment/app/rLs;
+
+    const/4 v2, 0x2
+
+    instance-of v1, v0, Landroidx/core/content/S;
+
+    const/4 v2, 0x4
+
+    if-eqz v1, :cond_1
+
+    check-cast v0, Landroidx/core/content/S;
+
+    const/4 v2, 0x7
+
+    iget-object v1, p0, Landroidx/fragment/app/FragmentManager;->s:Landroidx/core/util/NS;
+
+    const/4 v2, 0x7
+
+    invoke-interface {v0, v1}, Landroidx/core/content/S;->removeOnConfigurationChangedListener(Landroidx/core/util/NS;)V
+
+    :cond_1
+    const/4 v2, 0x4
+
+    iget-object v0, p0, Landroidx/fragment/app/FragmentManager;->Lpi:Landroidx/fragment/app/rLs;
+
+    const/4 v2, 0x6
+
+    instance-of v1, v0, Landroidx/core/app/idB;
+
+    const/4 v2, 0x3
+
+    if-eqz v1, :cond_2
+
+    const/4 v2, 0x6
+
+    check-cast v0, Landroidx/core/app/idB;
+
+    const/4 v2, 0x4
+
+    iget-object v1, p0, Landroidx/fragment/app/FragmentManager;->I4t:Landroidx/core/util/NS;
+
+    const/4 v2, 0x4
+
+    invoke-interface {v0, v1}, Landroidx/core/app/idB;->removeOnMultiWindowModeChangedListener(Landroidx/core/util/NS;)V
+
+    :cond_2
+    const/4 v2, 0x5
+
+    iget-object v0, p0, Landroidx/fragment/app/FragmentManager;->Lpi:Landroidx/fragment/app/rLs;
+
+    const/4 v2, 0x1
+
+    instance-of v1, v0, Landroidx/core/app/Uz0;
+
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_3
+
+    const/4 v2, 0x1
+
+    check-cast v0, Landroidx/core/app/Uz0;
+
+    const/4 v2, 0x4
+
+    iget-object v1, p0, Landroidx/fragment/app/FragmentManager;->Bq3:Landroidx/core/util/NS;
+
+    const/4 v2, 0x5
+
+    invoke-interface {v0, v1}, Landroidx/core/app/Uz0;->removeOnPictureInPictureModeChangedListener(Landroidx/core/util/NS;)V
+
+    :cond_3
+    const/4 v2, 0x6
+
+    iget-object v0, p0, Landroidx/fragment/app/FragmentManager;->Lpi:Landroidx/fragment/app/rLs;
+
+    instance-of v1, v0, Landroidx/core/view/rLs;
+
+    const/4 v2, 0x7
+
+    if-eqz v1, :cond_4
+
+    const/4 v2, 0x4
+
+    iget-object v1, p0, Landroidx/fragment/app/FragmentManager;->D:Landroidx/fragment/app/Fragment;
+
+    const/4 v2, 0x2
+
+    if-nez v1, :cond_4
+
+    const/4 v2, 0x5
+
+    check-cast v0, Landroidx/core/view/rLs;
+
+    iget-object v1, p0, Landroidx/fragment/app/FragmentManager;->t4x:Landroidx/core/view/DdJ;
+
+    const/4 v2, 0x4
+
+    invoke-interface {v0, v1}, Landroidx/core/view/rLs;->removeMenuProvider(Landroidx/core/view/DdJ;)V
+
+    :cond_4
+    const/4 v2, 0x2
+
+    const/4 v0, 0x0
+
+    const/4 v2, 0x2
+
+    iput-object v0, p0, Landroidx/fragment/app/FragmentManager;->Lpi:Landroidx/fragment/app/rLs;
+
+    const/4 v2, 0x2
+
+    iput-object v0, p0, Landroidx/fragment/app/FragmentManager;->pyv:Landroidx/fragment/app/GcS;
+
+    const/4 v2, 0x3
+
+    iput-object v0, p0, Landroidx/fragment/app/FragmentManager;->D:Landroidx/fragment/app/Fragment;
+
+    const/4 v2, 0x0
+
+    iget-object v1, p0, Landroidx/fragment/app/FragmentManager;->g:Landroidx/activity/OnBackPressedDispatcher;
+
+    const/4 v2, 0x5
+
+    if-eqz v1, :cond_5
+
+    const/4 v2, 0x5
+
+    iget-object v1, p0, Landroidx/fragment/app/FragmentManager;->BW:Landroidx/activity/z9;
+
+    const/4 v2, 0x6
+
+    invoke-virtual {v1}, Landroidx/activity/z9;->qu()V
+
+    const/4 v2, 0x3
+
+    iput-object v0, p0, Landroidx/fragment/app/FragmentManager;->g:Landroidx/activity/OnBackPressedDispatcher;
+
+    :cond_5
+    const/4 v2, 0x6
+
+    iget-object v0, p0, Landroidx/fragment/app/FragmentManager;->L7G:Landroidx/activity/result/f;
+
+    const/4 v2, 0x4
+
+    if-eqz v0, :cond_6
+
+    const/4 v2, 0x4
+
+    invoke-virtual {v0}, Landroidx/activity/result/f;->r5()V
+
+    const/4 v2, 0x6
+
+    iget-object v0, p0, Landroidx/fragment/app/FragmentManager;->MDU:Landroidx/activity/result/f;
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v0}, Landroidx/activity/result/f;->r5()V
+
+    const/4 v2, 0x7
+
+    iget-object v0, p0, Landroidx/fragment/app/FragmentManager;->XHC:Landroidx/activity/result/f;
+
+    const/4 v2, 0x7
+
+    invoke-virtual {v0}, Landroidx/activity/result/f;->r5()V
+
+    :cond_6
+    const/4 v2, 0x5
+
+    return-void
+.end method
+
+.method V9h()V
+    .locals 3
+
+    const/4 v2, 0x0
+
+    const/4 v0, 0x0
+
+    const/4 v2, 0x1
+
+    iput-boolean v0, p0, Landroidx/fragment/app/FragmentManager;->qr:Z
+
+    const/4 v2, 0x4
+
+    iput-boolean v0, p0, Landroidx/fragment/app/FragmentManager;->PL:Z
+
+    const/4 v2, 0x0
+
+    iget-object v1, p0, Landroidx/fragment/app/FragmentManager;->jc:Landroidx/fragment/app/peO;
+
+    const/4 v2, 0x2
+
+    invoke-virtual {v1, v0}, Landroidx/fragment/app/peO;->q(Z)V
+
+    const/4 v2, 0x0
+
+    const/4 v0, 0x4
+
+    invoke-direct {p0, v0}, Landroidx/fragment/app/FragmentManager;->IU(I)V
+
+    const/4 v2, 0x7
+
+    return-void
+.end method
+
+.method public Y7(Landroidx/fragment/app/FragmentManager$D;)V
+    .locals 2
+
+    iget-object v0, p0, Landroidx/fragment/app/FragmentManager;->km:Landroidx/fragment/app/mlu;
+
+    const/4 v1, 0x4
+
+    invoke-virtual {v0, p1}, Landroidx/fragment/app/mlu;->s(Landroidx/fragment/app/FragmentManager$D;)V
+
+    const/4 v1, 0x2
+
+    return-void
+.end method
+
+.method fr()V
+    .locals 3
+
+    const/4 v2, 0x0
+
+    iget-object v0, p0, Landroidx/fragment/app/FragmentManager;->Lpi:Landroidx/fragment/app/rLs;
+
+    const/4 v2, 0x2
+
+    if-nez v0, :cond_0
+
+    const/4 v2, 0x3
+
+    return-void
+
+    :cond_0
+    const/4 v2, 0x3
+
+    const/4 v0, 0x0
+
+    const/4 v2, 0x5
+
+    iput-boolean v0, p0, Landroidx/fragment/app/FragmentManager;->qr:Z
+
+    const/4 v2, 0x2
+
+    iput-boolean v0, p0, Landroidx/fragment/app/FragmentManager;->PL:Z
+
+    const/4 v2, 0x2
+
+    iget-object v1, p0, Landroidx/fragment/app/FragmentManager;->jc:Landroidx/fragment/app/peO;
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v1, v0}, Landroidx/fragment/app/peO;->q(Z)V
+
+    const/4 v2, 0x4
+
+    iget-object v0, p0, Landroidx/fragment/app/FragmentManager;->r5:Landroidx/fragment/app/Uz0;
+
+    const/4 v2, 0x3
+
+    invoke-virtual {v0}, Landroidx/fragment/app/Uz0;->JrO()Ljava/util/List;
+
+    move-result-object v0
+
+    const/4 v2, 0x1
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :cond_1
+    :goto_0
+    const/4 v2, 0x6
+
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    const/4 v2, 0x2
+
+    if-eqz v1, :cond_2
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    const/4 v2, 0x1
+
+    check-cast v1, Landroidx/fragment/app/Fragment;
+
+    const/4 v2, 0x5
+
+    if-eqz v1, :cond_1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1}, Landroidx/fragment/app/Fragment;->noteStateNotSaved()V
+
+    const/4 v2, 0x3
+
+    goto :goto_0
+
+    :cond_2
+    const/4 v2, 0x2
+
+    return-void
+.end method
+
+.method jc()V
+    .locals 2
+
+    const/4 v1, 0x4
+
+    const/4 v0, 0x5
+
+    const/4 v1, 0x7
+
+    invoke-direct {p0, v0}, Landroidx/fragment/app/FragmentManager;->IU(I)V
+
+    const/4 v1, 0x2
+
+    return-void
+.end method
+
+.method paW(Z)Z
+    .locals 3
+
+    const/4 v2, 0x5
+
+    invoke-direct {p0, p1}, Landroidx/fragment/app/FragmentManager;->LH(Z)V
+
+    const/4 v2, 0x3
+
+    const/4 p1, 0x0
+
+    :goto_0
+    const/4 v2, 0x5
+
+    iget-object v0, p0, Landroidx/fragment/app/FragmentManager;->zq7:Ljava/util/ArrayList;
+
+    const/4 v2, 0x0
+
+    iget-object v1, p0, Landroidx/fragment/app/FragmentManager;->CW:Ljava/util/ArrayList;
+
+    const/4 v2, 0x0
+
+    invoke-direct {p0, v0, v1}, Landroidx/fragment/app/FragmentManager;->uhm(Ljava/util/ArrayList;Ljava/util/ArrayList;)Z
+
+    move-result v0
+
+    const/4 v2, 0x5
+
+    if-eqz v0, :cond_0
+
+    const/4 p1, 0x1
+
+    shl-int/2addr v2, p1
+
+    iput-boolean p1, p0, Landroidx/fragment/app/FragmentManager;->h:Z
+
+    :try_start_0
+    const/4 v2, 0x1
+
+    iget-object v0, p0, Landroidx/fragment/app/FragmentManager;->zq7:Ljava/util/ArrayList;
+
+    const/4 v2, 0x3
+
+    iget-object v1, p0, Landroidx/fragment/app/FragmentManager;->CW:Ljava/util/ArrayList;
+
+    const/4 v2, 0x4
+
+    invoke-direct {p0, v0, v1}, Landroidx/fragment/app/FragmentManager;->bUg(Ljava/util/ArrayList;Ljava/util/ArrayList;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    const/4 v2, 0x1
+
+    invoke-direct {p0}, Landroidx/fragment/app/FragmentManager;->t4x()V
+
+    const/4 v2, 0x6
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p1
+
+    const/4 v2, 0x4
+
+    invoke-direct {p0}, Landroidx/fragment/app/FragmentManager;->t4x()V
+
+    throw p1
+
+    :cond_0
+    const/4 v2, 0x7
+
+    invoke-direct {p0}, Landroidx/fragment/app/FragmentManager;->lwc()V
+
+    const/4 v2, 0x5
+
+    invoke-direct {p0}, Landroidx/fragment/app/FragmentManager;->kf()V
+
+    const/4 v2, 0x3
+
+    iget-object v0, p0, Landroidx/fragment/app/FragmentManager;->r5:Landroidx/fragment/app/Uz0;
+
+    const/4 v2, 0x6
+
+    invoke-virtual {v0}, Landroidx/fragment/app/Uz0;->h()V
+
+    const/4 v2, 0x2
+
+    return p1
+.end method
+
+.method public qTc(Landroidx/fragment/app/FragmentManager$D;Z)V
+    .locals 2
+
+    const/4 v1, 0x4
+
+    iget-object v0, p0, Landroidx/fragment/app/FragmentManager;->km:Landroidx/fragment/app/mlu;
+
+    const/4 v1, 0x3
+
+    invoke-virtual {v0, p1, p2}, Landroidx/fragment/app/mlu;->JrO(Landroidx/fragment/app/FragmentManager$D;Z)V
+
+    const/4 v1, 0x2
+
+    return-void
+.end method

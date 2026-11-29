@@ -5438,3 +5438,15 @@
 
     return p0
 .end method
+
+.method public static synthetic qu(Lcom/applovin/exoplayer2/f/i;)I
+    .locals 1
+
+    invoke-static {p0}, Lcom/applovin/exoplayer2/f/l;->a(Lcom/applovin/exoplayer2/f/i;)I
+
+    move-result p0
+
+    const/4 v0, 0x4
+
+    return p0
+.end method

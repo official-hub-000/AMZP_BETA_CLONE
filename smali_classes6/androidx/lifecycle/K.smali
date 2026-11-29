@@ -270,3 +270,21 @@
 
     throw v0
 .end method
+
+.method public static final Z(Landroid/app/Activity;)V
+    .locals 2
+    .annotation runtime Lkotlin/jvm/JvmStatic;
+    .end annotation
+
+    const/4 v1, 0x0
+
+    sget-object v0, Landroidx/lifecycle/K;->Z:Landroidx/lifecycle/K$lf;
+
+    const/4 v1, 0x5
+
+    invoke-virtual {v0, p0}, Landroidx/lifecycle/K$lf;->r5(Landroid/app/Activity;)V
+
+    const/4 v1, 0x0
+
+    return-void
+.end method

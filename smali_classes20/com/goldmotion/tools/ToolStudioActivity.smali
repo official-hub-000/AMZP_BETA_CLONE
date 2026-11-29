@@ -14724,3 +14724,591 @@
     .line 1772
     return-void
 .end method
+
+.method static synthetic access$1000(Lcom/goldmotion/tools/ToolStudioActivity;Z)V
+    .locals 0
+
+    .line 55
+    invoke-direct {p0, p1}, Lcom/goldmotion/tools/ToolStudioActivity;->stopReversePreview(Z)V
+
+    return-void
+.end method
+
+.method static synthetic access$1700(Lcom/goldmotion/tools/ToolStudioActivity;)Lcom/goldmotion/tools/ToolStudioActivity$QualitySplitView;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->qualitySplit:Lcom/goldmotion/tools/ToolStudioActivity$QualitySplitView;
+
+    return-object p0
+.end method
+
+.method static synthetic access$1800(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/net/Uri;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->mediaUri:Landroid/net/Uri;
+
+    return-object p0
+.end method
+
+.method static synthetic access$1900(Lcom/goldmotion/tools/ToolStudioActivity;)Ljava/lang/String;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->mediaMime:Ljava/lang/String;
+
+    return-object p0
+.end method
+
+.method static synthetic access$2000(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/graphics/Bitmap;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->generatedPreviewBitmap:Landroid/graphics/Bitmap;
+
+    return-object p0
+.end method
+
+.method static synthetic access$2002(Lcom/goldmotion/tools/ToolStudioActivity;Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
+    .locals 0
+
+    .line 55
+    iput-object p1, p0, Lcom/goldmotion/tools/ToolStudioActivity;->generatedPreviewBitmap:Landroid/graphics/Bitmap;
+
+    return-object p1
+.end method
+
+.method static synthetic access$2400(Lcom/goldmotion/tools/ToolStudioActivity;)I
+    .locals 0
+
+    .line 55
+    iget p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->reversePreviewGeneration:I
+
+    return p0
+.end method
+
+.method static synthetic access$2500(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/graphics/Bitmap;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->reversePreviewBitmap:Landroid/graphics/Bitmap;
+
+    return-object p0
+.end method
+
+.method static synthetic access$2502(Lcom/goldmotion/tools/ToolStudioActivity;Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
+    .locals 0
+
+    .line 55
+    iput-object p1, p0, Lcom/goldmotion/tools/ToolStudioActivity;->reversePreviewBitmap:Landroid/graphics/Bitmap;
+
+    return-object p1
+.end method
+
+.method static synthetic access$2600(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/widget/ImageView;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->imagePreview:Landroid/widget/ImageView;
+
+    return-object p0
+.end method
+
+.method static synthetic access$2700(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/widget/SeekBar;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->playBar:Landroid/widget/SeekBar;
+
+    return-object p0
+.end method
+
+.method static synthetic access$2800(Lcom/goldmotion/tools/ToolStudioActivity;Ljava/lang/String;)V
+    .locals 0
+
+    .line 55
+    invoke-direct {p0, p1}, Lcom/goldmotion/tools/ToolStudioActivity;->toast(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method static synthetic access$3700(Lcom/goldmotion/tools/ToolStudioActivity;)Z
+    .locals 0
+
+    .line 55
+    iget-boolean p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->qualityBeforeMode:Z
+
+    return p0
+.end method
+
+.method static synthetic access$400(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/widget/VideoView;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->videoPreview:Landroid/widget/VideoView;
+
+    return-object p0
+.end method
+
+.method static synthetic access$4000(Lcom/goldmotion/tools/ToolStudioActivity;)Z
+    .locals 0
+
+    .line 55
+    iget-boolean p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->qualityBeforeMode:Z
+
+    return p0
+.end method
+
+.method static synthetic access$4500(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/widget/ProgressBar;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->processingProgress:Landroid/widget/ProgressBar;
+
+    return-object p0
+.end method
+
+.method static synthetic access$4600(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/widget/TextView;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->processingPercent:Landroid/widget/TextView;
+
+    return-object p0
+.end method
+
+.method static synthetic access$4800(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/widget/ProgressBar;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->processingProgress:Landroid/widget/ProgressBar;
+
+    return-object p0
+.end method
+
+.method static synthetic access$4802(Lcom/goldmotion/tools/ToolStudioActivity;I)I
+    .locals 0
+
+    .line 55
+    iput p1, p0, Lcom/goldmotion/tools/ToolStudioActivity;->upscalePreviewPositionMs:I
+
+    return p1
+.end method
+
+.method static synthetic access$4900(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/widget/TextView;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->processingStatus:Landroid/widget/TextView;
+
+    return-object p0
+.end method
+
+.method static synthetic access$500(Lcom/goldmotion/tools/ToolStudioActivity;)I
+    .locals 0
+
+    .line 55
+    iget p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->previewPositionMs:I
+
+    return p0
+.end method
+
+.method static synthetic access$5002(Lcom/goldmotion/tools/ToolStudioActivity;Z)Z
+    .locals 0
+
+    .line 55
+    iput-boolean p1, p0, Lcom/goldmotion/tools/ToolStudioActivity;->upscaleGenerated:Z
+
+    return p1
+.end method
+
+.method static synthetic access$502(Lcom/goldmotion/tools/ToolStudioActivity;I)I
+    .locals 0
+
+    .line 55
+    iput p1, p0, Lcom/goldmotion/tools/ToolStudioActivity;->previewPositionMs:I
+
+    return p1
+.end method
+
+.method static synthetic access$5102(Lcom/goldmotion/tools/ToolStudioActivity;I)I
+    .locals 0
+
+    .line 55
+    iput p1, p0, Lcom/goldmotion/tools/ToolStudioActivity;->upscalePreviewPositionMs:I
+
+    return p1
+.end method
+
+.method static synthetic access$5200(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/widget/TextView;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->emptyPreview:Landroid/widget/TextView;
+
+    return-object p0
+.end method
+
+.method static synthetic access$5200(Lcom/goldmotion/tools/ToolStudioActivity;Ljava/lang/String;)V
+    .locals 0
+
+    .line 55
+    invoke-direct {p0, p1}, Lcom/goldmotion/tools/ToolStudioActivity;->failProcessing(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method static synthetic access$5302(Lcom/goldmotion/tools/ToolStudioActivity;Z)Z
+    .locals 0
+
+    .line 55
+    iput-boolean p1, p0, Lcom/goldmotion/tools/ToolStudioActivity;->upscaleGenerated:Z
+
+    return p1
+.end method
+
+.method static synthetic access$5400(Lcom/goldmotion/tools/ToolStudioActivity;)I
+    .locals 0
+
+    .line 55
+    iget p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->qualityPreviewGeneration:I
+
+    return p0
+.end method
+
+.method static synthetic access$5500(Lcom/goldmotion/tools/ToolStudioActivity;Ljava/lang/String;)V
+    .locals 0
+
+    .line 55
+    invoke-direct {p0, p1}, Lcom/goldmotion/tools/ToolStudioActivity;->finishProcessing(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method static synthetic access$5700(Lcom/goldmotion/tools/ToolStudioActivity;)I
+    .locals 0
+
+    .line 55
+    iget p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->qualityPreviewGeneration:I
+
+    return p0
+.end method
+
+.method static synthetic access$6000(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/widget/TextView;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->professionalPreview:Landroid/widget/TextView;
+
+    return-object p0
+.end method
+
+.method static synthetic access$6200(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/widget/TextView;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->professionalPreview:Landroid/widget/TextView;
+
+    return-object p0
+.end method
+
+.method static synthetic access$6400(Lcom/goldmotion/tools/ToolStudioActivity;)V
+    .locals 0
+
+    .line 55
+    invoke-direct {p0}, Lcom/goldmotion/tools/ToolStudioActivity;->startProfessionalTextPreview()V
+
+    return-void
+.end method
+
+.method static synthetic access$6600(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/widget/TextView;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->professionalPreview:Landroid/widget/TextView;
+
+    return-object p0
+.end method
+
+.method static synthetic access$6600(Lcom/goldmotion/tools/ToolStudioActivity;)Z
+    .locals 0
+
+    .line 55
+    iget-boolean p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->textPreviewRunning:Z
+
+    return p0
+.end method
+
+.method static synthetic access$6602(Lcom/goldmotion/tools/ToolStudioActivity;Z)Z
+    .locals 0
+
+    .line 55
+    iput-boolean p1, p0, Lcom/goldmotion/tools/ToolStudioActivity;->textPreviewRunning:Z
+
+    return p1
+.end method
+
+.method static synthetic access$6800(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/widget/Switch;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->textLoop:Landroid/widget/Switch;
+
+    return-object p0
+.end method
+
+.method static synthetic access$6800(Lcom/goldmotion/tools/ToolStudioActivity;)V
+    .locals 0
+
+    .line 55
+    invoke-direct {p0}, Lcom/goldmotion/tools/ToolStudioActivity;->prepareTextForTimeline()V
+
+    return-void
+.end method
+
+.method static synthetic access$6800(Lcom/goldmotion/tools/ToolStudioActivity;)Z
+    .locals 0
+
+    .line 55
+    iget-boolean p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->textPreviewRunning:Z
+
+    return p0
+.end method
+
+.method static synthetic access$6802(Lcom/goldmotion/tools/ToolStudioActivity;Z)Z
+    .locals 0
+
+    .line 55
+    iput-boolean p1, p0, Lcom/goldmotion/tools/ToolStudioActivity;->textPreviewRunning:Z
+
+    return p1
+.end method
+
+.method static synthetic access$7000(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/widget/Switch;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->textLoop:Landroid/widget/Switch;
+
+    return-object p0
+.end method
+
+.method static synthetic access$7100(Lcom/goldmotion/tools/ToolStudioActivity;)I
+    .locals 0
+
+    .line 55
+    iget p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->bgBrushMode:I
+
+    return p0
+.end method
+
+.method static synthetic access$7200(Lcom/goldmotion/tools/ToolStudioActivity;)Lcom/goldmotion/tools/ToolStudioActivity$BgCutTouchView;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->bgCutTouch:Lcom/goldmotion/tools/ToolStudioActivity$BgCutTouchView;
+
+    return-object p0
+.end method
+
+.method static synthetic access$7200(Lcom/goldmotion/tools/ToolStudioActivity;)Z
+    .locals 0
+
+    .line 55
+    iget-boolean p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->textPreviewRunning:Z
+
+    return p0
+.end method
+
+.method static synthetic access$7202(Lcom/goldmotion/tools/ToolStudioActivity;Z)Z
+    .locals 0
+
+    .line 55
+    iput-boolean p1, p0, Lcom/goldmotion/tools/ToolStudioActivity;->textPreviewRunning:Z
+
+    return p1
+.end method
+
+.method static synthetic access$7300(Lcom/goldmotion/tools/ToolStudioActivity;)I
+    .locals 0
+
+    .line 55
+    iget p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->bgBrushMode:I
+
+    return p0
+.end method
+
+.method static synthetic access$7400(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/widget/FrameLayout;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->processingLayer:Landroid/widget/FrameLayout;
+
+    return-object p0
+.end method
+
+.method static synthetic access$7400(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/widget/Switch;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->textLoop:Landroid/widget/Switch;
+
+    return-object p0
+.end method
+
+.method static synthetic access$7400(Lcom/goldmotion/tools/ToolStudioActivity;)Lcom/goldmotion/tools/ToolStudioActivity$BgCutTouchView;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->bgCutTouch:Lcom/goldmotion/tools/ToolStudioActivity$BgCutTouchView;
+
+    return-object p0
+.end method
+
+.method static synthetic access$7502(Lcom/goldmotion/tools/ToolStudioActivity;Z)Z
+    .locals 0
+
+    .line 55
+    iput-boolean p1, p0, Lcom/goldmotion/tools/ToolStudioActivity;->bgManualEdited:Z
+
+    return p1
+.end method
+
+.method static synthetic access$7600(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/widget/FrameLayout;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->processingLayer:Landroid/widget/FrameLayout;
+
+    return-object p0
+.end method
+
+.method static synthetic access$7700(Lcom/goldmotion/tools/ToolStudioActivity;)I
+    .locals 0
+
+    .line 55
+    iget p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->bgBrushMode:I
+
+    return p0
+.end method
+
+.method static synthetic access$7702(Lcom/goldmotion/tools/ToolStudioActivity;Z)Z
+    .locals 0
+
+    .line 55
+    iput-boolean p1, p0, Lcom/goldmotion/tools/ToolStudioActivity;->bgManualEdited:Z
+
+    return p1
+.end method
+
+.method static synthetic access$7800(Lcom/goldmotion/tools/ToolStudioActivity;)Lcom/goldmotion/tools/ToolStudioActivity$BgCutTouchView;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->bgCutTouch:Lcom/goldmotion/tools/ToolStudioActivity$BgCutTouchView;
+
+    return-object p0
+.end method
+
+.method static synthetic access$800(Lcom/goldmotion/tools/ToolStudioActivity;)V
+    .locals 0
+
+    .line 55
+    invoke-direct {p0}, Lcom/goldmotion/tools/ToolStudioActivity;->updateTimeLabel()V
+
+    return-void
+.end method
+
+.method static synthetic access$8000(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/widget/FrameLayout;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->processingLayer:Landroid/widget/FrameLayout;
+
+    return-object p0
+.end method
+
+.method static synthetic access$8102(Lcom/goldmotion/tools/ToolStudioActivity;Z)Z
+    .locals 0
+
+    .line 55
+    iput-boolean p1, p0, Lcom/goldmotion/tools/ToolStudioActivity;->bgManualEdited:Z
+
+    return p1
+.end method
+
+.method static synthetic access$8300(Lcom/goldmotion/tools/ToolStudioActivity;Landroid/widget/LinearLayout;)V
+    .locals 0
+
+    .line 55
+    invoke-direct {p0, p1}, Lcom/goldmotion/tools/ToolStudioActivity;->runProjectDoctor(Landroid/widget/LinearLayout;)V
+
+    return-void
+.end method
+
+.method static synthetic access$8700(Lcom/goldmotion/tools/ToolStudioActivity;Landroid/widget/LinearLayout;)V
+    .locals 0
+
+    .line 55
+    invoke-direct {p0, p1}, Lcom/goldmotion/tools/ToolStudioActivity;->runProjectDoctor(Landroid/widget/LinearLayout;)V
+
+    return-void
+.end method
+
+.method static synthetic access$8900(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/net/Uri;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->pendingOutput:Landroid/net/Uri;
+
+    return-object p0
+.end method
+
+.method static synthetic access$900(Lcom/goldmotion/tools/ToolStudioActivity;)Z
+    .locals 0
+
+    .line 55
+    iget-boolean p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->transportSeeking:Z
+
+    return p0
+.end method
+
+.method static synthetic access$9100(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/net/Uri;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->pendingOutput:Landroid/net/Uri;
+
+    return-object p0
+.end method
+
+.method static synthetic access$9500(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/net/Uri;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->pendingOutput:Landroid/net/Uri;
+
+    return-object p0
+.end method
+
+.method static synthetic access$9700(Lcom/goldmotion/tools/ToolStudioActivity;)Ljava/util/concurrent/atomic/AtomicBoolean;
+    .locals 0
+
+    .line 55
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->cancelExport:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    return-object p0
+.end method
+
+.method static synthetic access$5100(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/widget/Button;
+    .locals 0
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->upscaleExport:Landroid/widget/Button;
+    return-object p0
+.end method
+
+.method static synthetic access$5400(Lcom/goldmotion/tools/ToolStudioActivity;)Landroid/widget/Button;
+    .locals 0
+    iget-object p0, p0, Lcom/goldmotion/tools/ToolStudioActivity;->upscaleExport:Landroid/widget/Button;
+    return-object p0
+.end method

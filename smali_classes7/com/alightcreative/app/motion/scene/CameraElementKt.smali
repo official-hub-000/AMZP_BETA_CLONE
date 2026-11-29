@@ -2298,3 +2298,51 @@
 
     return-object v0
 .end method
+
+.method public static final applyCameraAndParenting(Lcom/alightcreative/app/motion/scene/SceneElement;Lcom/alightcreative/app/motion/scene/Scene;FLBf/Z;)Lcom/alightcreative/app/motion/scene/SceneElement;
+    .locals 2
+
+    const-string v1, "  ~@~@~@~@~@~@~@~@~@~@~   Smob - Mod obfuscation tool v1.4 by Kirlif\'   ~@~@~@~@~@~@~@~@~@~@~  "
+
+    const-string/jumbo v0, "thsio<"
+
+    const-string v0, "<this>"
+
+    const/4 v1, 0x5
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string/jumbo v0, "bencs"
+
+    const-string/jumbo v0, "scene"
+
+    const/4 v1, 0x3
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const/4 v1, 0x3
+
+    const-string/jumbo v0, "weesrvuProdMeui"
+
+    const-string/jumbo v0, "userPreviewMode"
+
+    const/4 v1, 0x6
+
+    invoke-static {p3, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const/4 v1, 0x1
+
+    invoke-static {p0, p1, p2}, Lcom/alightcreative/app/motion/scene/LayerParentingKt;->applyLayerParenting(Lcom/alightcreative/app/motion/scene/SceneElement;Lcom/alightcreative/app/motion/scene/Scene;F)Lcom/alightcreative/app/motion/scene/SceneElement;
+
+    move-result-object p0
+
+    const/4 v1, 0x1
+
+    invoke-static {p0, p1, p3, p2}, Lcom/alightcreative/app/motion/scene/CameraElementKt;->bakeCamera(Lcom/alightcreative/app/motion/scene/SceneElement;Lcom/alightcreative/app/motion/scene/Scene;LBf/Z;F)Lcom/alightcreative/app/motion/scene/SceneElement;
+
+    move-result-object p0
+
+    const/4 v1, 0x1
+
+    return-object p0
+.end method

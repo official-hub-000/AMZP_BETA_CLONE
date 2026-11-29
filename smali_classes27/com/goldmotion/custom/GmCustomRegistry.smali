@@ -426,7 +426,7 @@
 
     .line 88
     :try_start_0
-    invoke-static {}, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->access$getLoadedVisualEffects$p()Ljava/util/Map;
+    invoke-static {}, Lcom/goldmotion/startup/VeSynth;->getLoadedMap()Ljava/util/Map;
 
     move-result-object v0
     :try_end_0

@@ -2898,3 +2898,210 @@
 
     throw p1
 .end method
+
+.method public static final visualEffectFromXml(Ljava/lang/String;Landroid/net/Uri;Lcom/alightcreative/account/Jl;)Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;
+    .locals 4
+
+    const/4 v3, 0x2
+
+    const-string/jumbo v0, "emseXctff"
+
+    const-string/jumbo v0, "effectXml"
+
+    const/4 v3, 0x1
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const/4 v3, 0x2
+
+    const-string/jumbo v0, "iur"
+
+    const-string/jumbo v0, "uri"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const/4 v3, 0x6
+
+    const-string/jumbo v0, "Marmanagip"
+
+    const-string/jumbo v0, "iapManager"
+
+    const/4 v3, 0x6
+
+    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const/4 v3, 0x0
+
+    invoke-static {}, Landroid/util/Xml;->newPullParser()Lorg/xmlpull/v1/XmlPullParser;
+
+    move-result-object v0
+
+    const/4 v3, 0x1
+
+    const/4 v1, 0x1
+
+    :try_start_0
+    const/4 v3, 0x2
+
+    const-string/jumbo v2, "rcslot-:ppa/ts/ex.tsc1nul/meoaghps.oreacdheull//poef#rmstm"
+
+    const-string/jumbo v2, "http://xmlpull.org/v1/doc/features.html#process-namespaces"
+
+    invoke-interface {v0, v2, v1}, Lorg/xmlpull/v1/XmlPullParser;->setFeature(Ljava/lang/String;Z)V
+
+    const/4 v3, 0x3
+
+    new-instance v2, Ljava/io/StringReader;
+
+    const/4 v3, 0x5
+
+    invoke-direct {v2, p0}, Ljava/io/StringReader;-><init>(Ljava/lang/String;)V
+
+    const/4 v3, 0x3
+
+    invoke-interface {v0, v2}, Lorg/xmlpull/v1/XmlPullParser;->setInput(Ljava/io/Reader;)V
+
+    const/4 v3, 0x1
+
+    invoke-interface {v0}, Lorg/xmlpull/v1/XmlPullParser;->nextTag()I
+
+    const/4 v3, 0x5
+
+    const-string/jumbo p0, "spareb"
+
+    const-string/jumbo p0, "parser"
+
+    const/4 v3, 0x6
+
+    invoke-static {v0, p0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const/4 v3, 0x7
+
+    const/4 p0, 0x0
+
+    const/4 v3, 0x2
+
+    invoke-static {v0, p0, p1, p2}, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectParserKt;->readEffect(Lorg/xmlpull/v1/XmlPullParser;Ljava/lang/String;Landroid/net/Uri;Lcom/alightcreative/account/Jl;)Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;
+
+    move-result-object p0
+    :try_end_0
+    .catch Lcom/alightcreative/app/motion/scene/MalformedXMLException; {:try_start_0 .. :try_end_0} :catch_1
+    .catch Lorg/xmlpull/v1/XmlPullParserException; {:try_start_0 .. :try_end_0} :catch_0
+
+    const/4 v3, 0x0
+
+    return-object p0
+
+    :catch_0
+    move-exception p0
+
+    const/4 v3, 0x6
+
+    new-instance p1, Lcom/alightcreative/app/motion/scene/MalformedXMLException;
+
+    const/4 v3, 0x1
+
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    const/4 v3, 0x4
+
+    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const/4 v3, 0x5
+
+    const-string v2, "f:X oludrM aLme"
+
+    const-string v2, "Malformed XML: "
+
+    const/4 v3, 0x3
+
+    invoke-virtual {p2, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const/4 v3, 0x3
+
+    invoke-interface {v0}, Lorg/xmlpull/v1/XmlPullParser;->getPositionDescription()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v3, 0x7
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const/4 v3, 0x6
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    const/4 v3, 0x6
+
+    invoke-direct {p1, p2, p0, v1}, Lcom/alightcreative/app/motion/scene/MalformedXMLException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Z)V
+
+    const/4 v3, 0x3
+
+    throw p1
+
+    :catch_1
+    move-exception p0
+
+    const/4 v3, 0x0
+
+    invoke-virtual {p0}, Lcom/alightcreative/app/motion/scene/MalformedXMLException;->getHasPositionInfo()Z
+
+    move-result p1
+
+    const/4 v3, 0x0
+
+    if-eqz p1, :cond_0
+
+    const/4 v3, 0x1
+
+    throw p0
+
+    :cond_0
+    const/4 v3, 0x0
+
+    new-instance p1, Lcom/alightcreative/app/motion/scene/MalformedXMLException;
+
+    const/4 v3, 0x6
+
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    const/4 v3, 0x4
+
+    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const/4 v3, 0x0
+
+    const-string v2, "ane dcrplemeS:fMo"
+
+    const-string v2, "Malformed Scene: "
+
+    const/4 v3, 0x6
+
+    invoke-virtual {p2, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const/4 v3, 0x2
+
+    invoke-interface {v0}, Lorg/xmlpull/v1/XmlPullParser;->getPositionDescription()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v3, 0x3
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const/4 v3, 0x3
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    const/4 v3, 0x2
+
+    invoke-direct {p1, p2, p0, v1}, Lcom/alightcreative/app/motion/scene/MalformedXMLException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Z)V
+
+    const/4 v3, 0x5
+
+    throw p1
+.end method

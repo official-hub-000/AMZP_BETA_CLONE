@@ -1347,3 +1347,19 @@
 
     return-object v0
 .end method
+
+.method public final getRotationX()F
+    .locals 1
+
+    iget v0, p0, Lcom/alightcreative/app/motion/scene/Transform;->rotationX:F
+
+    return v0
+.end method
+
+.method public final getRotationY()F
+    .locals 1
+
+    iget v0, p0, Lcom/alightcreative/app/motion/scene/Transform;->rotationY:F
+
+    return v0
+.end method

@@ -238,3 +238,9 @@
 
 .method public abstract update(Lcom/alightcreative/app/motion/scene/SceneElement;)V
 .end method
+
+.method public abstract getEditEnv()Lcom/alightcreative/app/motion/scene/EditEnv;
+.end method
+
+.method public abstract getUserPreviewMode()LBf/Z;
+.end method
