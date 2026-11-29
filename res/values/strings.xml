@@ -3439,6 +3439,7 @@ Uninstalling the app will not cancel your subscription."</string>
     <string name="tab_bar_projects">Projects</string>
     <string name="tab_bar_templates">Your Templates</string>
     <string name="tab_bar_tutorials">Tutorials</string>
+    <string name="tab_bar_labs">3D Labs</string>
     <string name="tag">Tag</string>
     <string name="tap_to_close">Tap to close</string>
     <string name="tap_to_load_more">Tap to load more</string>

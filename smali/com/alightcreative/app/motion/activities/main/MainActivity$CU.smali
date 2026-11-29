@@ -73,13 +73,34 @@
 .end method
 
 .method private static final F0(Lcom/alightcreative/app/motion/activities/main/MainActivity;Lygp/cY;Landroidx/activity/qfV;)Lkotlin/Unit;
-    .locals 1
+    .locals 2
 
     const-string v0, "it"
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
+    # [3D LABS] Tab tap funnel: the Labs entry opens LabsHostActivity instead of switching native tabs.
+    sget-object v0, Lygp/cY;->LABS:Lygp/cY;
+
+    if-ne p1, v0, :not_labs
+
+    new-instance v0, Landroid/content/Intent;
+
+    const-class v1, Lcom/amzp/labs/LabsHostActivity;
+
+    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object p0
+
+    :not_labs
+
     invoke-virtual {p0, p1}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->K(Lygp/cY;)V
+
+    invoke-static {p0, p1}, Lcom/amzp/home/HomeCardController;->onTabChanged(Landroid/app/Activity;Lygp/cY;)V
 
     sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
 
@@ -680,9 +701,9 @@
     move-result-object v1
 
     # [TABS FIX] Tutorial and Templates tabs removed from the bottom bar.
-    # Signed-in variant: [Home, Creators, Projects] - fresh variant: [Home, Projects].
+    # Signed-in variant: [Home, Creators, Projects, 3D Labs] - fresh variant: [Home, Projects, 3D Labs].
 
-    const/4 v2, 0x3
+    const/4 v2, 0x4
 
     const/4 v4, 0x1
 
@@ -712,11 +733,17 @@
 
     aput-object v2, v1, v3
 
+    sget-object v2, Lygp/cY;->LABS:Lygp/cY;
+
+    const/4 v3, 0x3
+
+    aput-object v2, v1, v3
+
     goto :goto_1
 
     :cond_3
 
-    const/4 v2, 0x2
+    const/4 v2, 0x3
 
     new-array v1, v2, [Lygp/cY;
 
@@ -727,6 +754,12 @@
     sget-object v2, Lygp/cY;->db:Lygp/cY;
 
     aput-object v2, v1, v4
+
+    sget-object v2, Lygp/cY;->LABS:Lygp/cY;
+
+    const/4 v3, 0x2
+
+    aput-object v2, v1, v3
 
     :goto_1
     iget-object v2, v0, Lcom/alightcreative/app/motion/activities/main/MainActivity$CU;->j:Lcom/alightcreative/app/motion/activities/main/MainActivity;

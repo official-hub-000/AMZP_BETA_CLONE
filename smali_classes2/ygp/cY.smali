@@ -17,6 +17,8 @@
 
 .field public static final enum w:Lygp/cY;
 
+.field public static final enum LABS:Lygp/cY;
+
 
 # instance fields
 .field private final cD:I
@@ -122,6 +124,24 @@
 
     sput-object v4, Lygp/cY;->w:Lygp/cY;
 
+    new-instance v4, Lygp/cY;
+
+    const v9, 0x7f0806c5
+
+    const v10, 0x7f0806c4
+
+    const-string v5, "LABS"
+
+    const/4 v6, 0x5
+
+    const-string v7, "labs"
+
+    const v8, 0x7f140d4a
+
+    invoke-direct/range {v4 .. v10}, Lygp/cY;-><init>(Ljava/lang/String;ILjava/lang/String;III)V
+
+    sput-object v4, Lygp/cY;->LABS:Lygp/cY;
+
     invoke-static {}, Lygp/cY;->hUw()[Lygp/cY;
 
     move-result-object v0
@@ -154,7 +174,7 @@
 .end method
 
 .method private static final synthetic hUw()[Lygp/cY;
-    .locals 5
+    .locals 6
 
     sget-object v0, Lygp/cY;->H:Lygp/cY;
 
@@ -166,7 +186,9 @@
 
     sget-object v4, Lygp/cY;->w:Lygp/cY;
 
-    filled-new-array {v0, v1, v2, v3, v4}, [Lygp/cY;
+    sget-object v5, Lygp/cY;->LABS:Lygp/cY;
+
+    filled-new-array/range {v0 .. v5}, [Lygp/cY;
 
     move-result-object v0
 
