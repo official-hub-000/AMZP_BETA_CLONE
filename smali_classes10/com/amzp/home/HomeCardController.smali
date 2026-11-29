@@ -548,7 +548,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_2
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
@@ -781,6 +781,8 @@
     return-void
 
     :cond_9
+    const/4 v1, 0x0
+
     sput-boolean v1, Lcom/amzp/home/HomeCardController;->sDialogOpen:Z
 
     return-void
@@ -1058,9 +1060,7 @@
 
     invoke-direct {v8, v10, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-static {p0, v6}, Lcom/amzp/home/HomeCardController;->dp(Landroid/content/Context;F)I
-
-    move-result v10
+    move v10, v6
 
     iput v10, v8, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
