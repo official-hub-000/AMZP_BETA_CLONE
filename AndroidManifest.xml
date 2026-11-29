@@ -64,7 +64,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
     <permission android:name="com.alightcreative.motioo.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
     <uses-permission android:name="com.alightcreative.motioo.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
-    <application android:allowBackup="true" android:appCategory="game" android:extractNativeLibs="true" android:hardwareAccelerated="true" android:icon="@mipmap/ic_launcher" android:isGame="true" android:label="@string/app_name" android:largeHeap="true" android:name="com.pairip.application.Application" android:supportsRtl="true" android:theme="@style/AppTheme.NoActionBar">
+    <application android:allowBackup="true" android:appCategory="game" android:extractNativeLibs="true" android:hardwareAccelerated="true" android:icon="@drawable/gold_motion_icon" android:isGame="true" android:label="Gold Motion" android:largeHeap="true" android:name="com.pairip.application.Application" android:supportsRtl="true" android:theme="@style/AppTheme.NoActionBar">
         <activity android:excludeFromRecents="true" android:exported="false" android:name="com.strxid.zza.zzw$CopyActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
         <activity android:name="com.alightcreative.app.motion.activities.DeviceMismatchNoticeActivity"/>
         <activity android:exported="false" android:name="com.bendingspoons.uicomponent.opensource.OpenSourceLibrariesActivity" android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"/>
@@ -79,10 +79,7 @@
         <meta-data android:name="google_analytics_default_allow_ad_user_data" android:value="false"/>
         <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-6708589877934833~7430066441"/>
         <activity android:exported="true" android:label="@string/app_name" android:launchMode="singleTask" android:name="com.alightcreative.app.motion.activities.main.MainActivity" android:screenOrientation="portrait" android:theme="@style/Theme.App.Starting" android:windowSoftInputMode="adjustPan">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
-            </intent-filter>
+            
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
@@ -526,6 +523,37 @@
         <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:excludeFromRecents="true" android:name="com.fyber.inneractive.sdk.activities.InternalStoreWebpageActivity" android:screenOrientation="sensor" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
         <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:hardwareAccelerated="true" android:name="com.fyber.inneractive.sdk.activities.FyberReportAdActivity" android:screenOrientation="fullUser"/>
         <service android:exported="false" android:foregroundServiceType="dataSync" android:name="com.nextmotion.tro"/>
+            <!-- GOLD-MOTION PORTED COMPONENTS -->
+        <activity android:exported="false" android:name="com.goldmotion.customize.CustomizationActivity" android:screenOrientation="portrait" android:theme="@style/AppTheme.NoActionBar"/>
+        <activity android:exported="false" android:name="com.goldmotion.tools.ToolStudioActivity" android:screenOrientation="portrait" android:theme="@style/AppTheme.NoActionBar"/>
+        <activity android:exported="false" android:name="com.goldmotion.tools.YtvdBridgeActivity" android:screenOrientation="portrait" android:theme="@style/AppTheme.NoActionBar"/>
+        <activity android:exported="false" android:name="com.goldmotion.tutorial.SafeTutorialActivity" android:screenOrientation="portrait" android:theme="@style/AppTheme.NoActionBar"/>
+        <activity android:excludeFromRecents="true" android:exported="false" android:name="com.goldmotion.ai.GoldAiActivity" android:screenOrientation="portrait" android:theme="@style/Theme.Transparent" android:windowSoftInputMode="adjustResize"/>
+        <activity android:excludeFromRecents="true" android:exported="false" android:name="com.goldmotion.share.XmlSaveActivity" android:theme="@style/Theme.Transparent"/>
+        <activity android:exported="true" android:name="com.goldmotion.share.RemoteImportActivity" android:screenOrientation="portrait" android:theme="@style/AppTheme.NoActionBar"><intent-filter xmlns:ns0="http://schemas.android.com/apk/res/android">
+                <action ns0:name="android.intent.action.VIEW" />
+                <category ns0:name="android.intent.category.DEFAULT" />
+                <category ns0:name="android.intent.category.BROWSABLE" />
+                <data ns0:host="import" ns0:scheme="goldmotion" />
+                <data ns0:host="import" ns0:scheme="intent" />
+            </intent-filter>
+            <intent-filter xmlns:ns0="http://schemas.android.com/apk/res/android">
+                <action ns0:name="android.intent.action.VIEW" />
+                <category ns0:name="android.intent.category.DEFAULT" />
+                <category ns0:name="android.intent.category.BROWSABLE" />
+                <data ns0:host="npsvzzmajpkdeztlbdde.supabase.co" ns0:pathPrefix="/goldmotion/import/" ns0:scheme="https" />
+            </intent-filter>
+        </activity>
+        <activity android:exported="true" android:label="Gold Motion" android:name="com.goldmotion.startup.GoldStartupActivity" android:screenOrientation="portrait" android:theme="@style/Theme.App.Starting"><intent-filter xmlns:ns0="http://schemas.android.com/apk/res/android">
+                <action ns0:name="android.intent.action.MAIN" />
+                <category ns0:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:excludeFromRecents="true" android:exported="false" android:name="com.goldmotion.startup.OnboardingDoneActivity" android:noHistory="true" android:theme="@style/AppTheme.MainScreen"/>
+        <provider android:authorities="com.alightcreative.motioo.goldai.init" android:exported="false" android:initOrder="100" android:name="com.goldmotion.ai.GoldAiInitProvider"/>
+        <provider android:authorities="com.alightcreative.motioo.goldupdate.init" android:exported="false" android:initOrder="90" android:name="com.goldmotion.update.ForceUpdateInitProvider"/>
+        <provider android:authorities="com.alightcreative.motioo.customization.init" android:exported="false" android:initOrder="80" android:name="com.goldmotion.customize.CustomizationInitProvider"/>
+        <provider android:authorities="com.alightcreative.motioo.performance.init" android:exported="false" android:initOrder="70" android:name="com.goldmotion.performance.PerformanceInitProvider"/>
     </application>
     <uses-permission android:name="com.android.vending.CHECK_LICENSE"/>
 </manifest>

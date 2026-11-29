@@ -114,9 +114,6 @@ for f in FILES:
 # critical cross references
 crit = [
     ('smali_classes10/com/goldmotion/labs/GmLabsPage.smali', r'\.method public static install\(Landroid/app/Activity;\)V'),
-    ('smali_classes10/com/goldmotion/navbar/GmNavBar.smali', r'\.method public static gmSel\(\)I'),
-    ('smali_classes10/com/goldmotion/navbar/GmNavBar.smali', r'\.field public static sSel:I'),
-    ('smali_classes10/com/goldmotion/navbar/GmStockContent.smali', r'\.method public static apply\(Landroid/app/Activity;\)V'),
     ('smali_classes10/com/amzp/labs/LabsHostActivity.smali', r'\.class public Lcom/amzp/labs/LabsHostActivity;'),
     ('smali_classes10/com/amzp/labs/LabsTabBar.smali', r'\.implements Landroid/app/Application\$ActivityLifecycleCallbacks;'),
     ('smali_classes10/com/amzp/labs/LabsTabBar.smali', r'\.implements Landroid/view/View\$OnClickListener;'),

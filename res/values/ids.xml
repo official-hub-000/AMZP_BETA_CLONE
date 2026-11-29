@@ -2365,4 +2365,47 @@
     <id name="youtubeIcon" />
     <id name="youtubeText" />
     <id name="zoom" />
+
+<id name="gmTutorialBlockEnd" />
+    
+<id name="gmTutorialBlockStart" />
+    
+<id name="gmTutorialTouchBlocker" />
+    
+<id name="gmBezierHolder" />
+    
+<id name="gmCurveTypes" />
+    
+<id name="gmCustomHolder" />
+    
+<id name="gmPresetRow" />
+    
+<id name="gmRedoButton" />
+    
+<id name="gmTopBar" />
+    
+<id name="gmUndoButton" />
+
+    <id name="presetWiggleSoft" />
+    <id name="exprBtnClose" />
+    <id name="presetPulse" />
+    <id name="exprTitle" />
+    <id name="exprCodeInput" />
+    <id name="presetInertia" />
+    <id name="exprPropertySpinner" />
+    <id name="aboveKeyboardView" />
+    <id name="presetBounce" />
+    <id name="presetWiggleHard" />
+    <id name="contentBarrier" />
+    <id name="presetSine" />
+    <id name="exprFpsSpinner" />
+    <id name="contentSurface" />
+    <id name="exprBtnCancel" />
+    <id name="exprBtnApply" />
+    <id name="contentRBarrier" />
+    <id name="contentLBarrier" />
+    <id name="contentTBarrier" />
+    <id name="contentVBarrier" />
+    <id name="contentBBarrier" />
+    <id name="editEasingHolder" />
 </resources>

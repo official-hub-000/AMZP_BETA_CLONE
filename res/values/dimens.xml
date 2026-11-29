@@ -1276,4 +1276,7 @@
     <dimen name="unselectedHeaderOffset">8.0dp</dimen>
     <dimen name="vertical_spinner_popup_height">179.0dp</dimen>
     <dimen name="vertical_spinner_popup_width">45.0dp</dimen>
+
+<dimen name="gm_meter_thickness">3.0dp</dimen>
+
 </resources>

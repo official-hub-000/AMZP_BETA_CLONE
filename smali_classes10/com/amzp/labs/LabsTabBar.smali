@@ -181,10 +181,57 @@
 .end method
 
 .method public onActivityResumed(Landroid/app/Activity;)V
-    .locals 0
+    .locals 3
 
     invoke-direct {p0, p1}, Lcom/amzp/labs/LabsTabBar;->attachTo(Landroid/app/Activity;)V
 
+    if-eqz p1, :gm_ret
+
+    invoke-virtual {p1}, Landroid/app/Activity;->getClass()Ljava/lang/Class;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "com.alightcreative.app.motion.activities.main.MainActivity"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :gm_check2
+
+    invoke-static {p1}, Lcom/goldmotion/navbar/GmNavBar;->install(Landroid/app/Activity;)V
+
+    goto :gm_ret
+
+    :gm_check2
+    const-string v1, "com.goldmotion.startup.GoldStartupActivity"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :gm_check3
+
+    invoke-static {p1}, Lcom/goldmotion/navbar/GmNavBar;->install(Landroid/app/Activity;)V
+
+    goto :gm_ret
+
+    :gm_check3
+    const-string v1, "com.amzp.labs.LabsHostActivity"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :gm_ret
+
+    invoke-static {p1}, Lcom/goldmotion/navbar/GmNavBar;->install(Landroid/app/Activity;)V
+
+    :gm_ret
     return-void
 .end method
 

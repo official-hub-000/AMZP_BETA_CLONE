@@ -3639,4 +3639,33 @@ You should use this option with caution, and only with the guidance of Alight Cr
     <string name="zoom_in">Zoom In</string>
     <string name="zoom_out">Zoom Out</string>
     <string name="z_shape">Renders a complex parallax starfield that can be animated in two dimensions.</string>
+
+<string name="gold_home_create_body">Build edits with precise keyframes, layers, and timing controls.</string>
+    
+<string name="gold_home_create_title">Create without limits</string>
+    
+<string name="gold_home_effects_body">Shape a distinct look with the full motion and visual effects toolkit.</string>
+    
+<string name="gold_home_effects_title">Gold Effects</string>
+    
+<string name="gold_home_export_body">Move from idea to a clean, high-quality export in one workspace.</string>
+    
+<string name="gold_home_export_title">Ready for the final frame</string>
+    
+<string name="gold_home_ready">Gold Motion is ready</string>
+    
+<string name="gold_home_subtitle">A focused workspace for clean animation, bold effects, and polished exports.</string>
+    
+<string name="gold_home_title">Make motion yours.</string>
+    
+<string name="gold_motion_banner_message">Create bold edits with the Gold Motion experience.</string>
+    
+<string name="gold_motion_banner_title">Welcome to Gold Motion</string>
+    
+<string name="gold_motion_effects_label">Gold Effects</string>
+    
+<string name="gold_motion_mod_credit">MOD by pnkj</string>
+    
+<string name="gm_proj_search_hint">Search projects</string>
+
 </resources>
