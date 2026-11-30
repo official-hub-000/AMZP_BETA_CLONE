@@ -1099,6 +1099,59 @@
 
     iput v4, v2, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
+    # Pin the card 12dp below the REAL top bar (measured in window
+    # coordinates) so it can never ride up into the status bar, whatever
+    # the status-bar insets do. Falls back to the fixed formula when the
+    # bar has not been laid out yet.
+    const v4, 0x7f0a0891
+
+    invoke-virtual {p0, v4}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v4
+
+    if-eqz v4, :pos_fallback
+
+    const/4 v5, 0x2
+
+    new-array v5, v5, [I
+
+    const/4 v6, 0x2
+
+    new-array v6, v6, [I
+
+    invoke-virtual {p1, v5}, Landroid/view/View;->getLocationOnWindow([I)V
+
+    invoke-virtual {v4, v6}, Landroid/view/View;->getLocationOnWindow([I)V
+
+    invoke-virtual {v4}, Landroid/view/View;->getHeight()I
+
+    move-result v7
+
+    if-lez v7, :pos_fallback
+
+    const/4 v10, 0x1
+
+    aget v8, v6, v10
+
+    aget v9, v5, v10
+
+    sub-int v8, v8, v9
+
+    add-int v8, v8, v7
+
+    const/high16 v4, 0x41400000    # 12.0f
+
+    invoke-static {p0, v4}, Lcom/amzp/home/HomeCardController;->dp(Landroid/content/Context;F)I
+
+    move-result v4
+
+    add-int v8, v8, v4
+
+    iput v8, v2, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
+
+    goto :pos_done
+
+    :pos_fallback
     invoke-static {p0}, Lcom/amzp/home/HomeCardController;->statusBarHeight(Landroid/content/Context;)I
 
     move-result v4
@@ -1111,7 +1164,7 @@
 
     add-int/2addr v4, v5
 
-    const/high16 v5, 0x41000000    # 8.0f
+    const/high16 v5, 0x41800000    # 16.0f
 
     invoke-static {p0, v5}, Lcom/amzp/home/HomeCardController;->dp(Landroid/content/Context;F)I
 
@@ -1120,6 +1173,8 @@
     add-int/2addr v4, v5
 
     iput v4, v2, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
+
+    :pos_done
 
     const/high16 v4, 0x41400000    # 12.0f
 
