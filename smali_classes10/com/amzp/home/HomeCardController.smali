@@ -1119,9 +1119,9 @@
 
     new-array v6, v6, [I
 
-    invoke-virtual {p1, v5}, Landroid/view/View;->getLocationOnWindow([I)V
+    invoke-virtual {p1, v5}, Landroid/view/View;->getLocationInWindow([I)V
 
-    invoke-virtual {v4, v6}, Landroid/view/View;->getLocationOnWindow([I)V
+    invoke-virtual {v4, v6}, Landroid/view/View;->getLocationInWindow([I)V
 
     invoke-virtual {v4}, Landroid/view/View;->getHeight()I
 
