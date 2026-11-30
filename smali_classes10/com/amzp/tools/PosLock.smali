@@ -24,6 +24,10 @@
 
 .field static sMaxPx:I
 
+.field static sPinMin:I
+
+.field static sPinMax:I
+
 
 # direct methods
 .method public constructor <init>()V
@@ -71,7 +75,7 @@
 
     sput v4, Lcom/amzp/tools/PosLock;->sTargetX:I
 
-    const/high16 v7, 0x42000000    # 32.0f
+    const/high16 v7, 0x41c00000    # 24.0f  (marker net)
 
     mul-float/2addr v7, v3
 
@@ -79,13 +83,29 @@
 
     sput v7, Lcom/amzp/tools/PosLock;->sMinPx:I
 
-    const/high16 v7, 0x42880000    # 72.0f
+    const/high16 v7, 0x42f00000    # 120.0f (marker net)
 
     mul-float/2addr v7, v3
 
     float-to-int v7, v7
 
     sput v7, Lcom/amzp/tools/PosLock;->sMaxPx:I
+
+    const/high16 v7, 0x42000000    # 32.0f (strict pin)
+
+    mul-float/2addr v7, v3
+
+    float-to-int v7, v7
+
+    sput v7, Lcom/amzp/tools/PosLock;->sPinMin:I
+
+    const/high16 v7, 0x42880000    # 72.0f (strict pin)
+
+    mul-float/2addr v7, v3
+
+    float-to-int v7, v7
+
+    sput v7, Lcom/amzp/tools/PosLock;->sPinMax:I
 
     # ---- tabsSpacer (bottom tab strip,72dp) ----
     const v5, 0x7f0a0831
@@ -410,7 +430,7 @@
 
     sput v4, Lcom/amzp/tools/PosLock;->sTargetX:I
 
-    const/high16 v3, 0x42000000    # 32.0f
+    const/high16 v3, 0x41c00000    # 24.0f (marker net)
 
     mul-float/2addr v3, v1
 
@@ -418,13 +438,29 @@
 
     sput v3, Lcom/amzp/tools/PosLock;->sMinPx:I
 
-    const/high16 v3, 0x42880000    # 72.0f
+    const/high16 v3, 0x42f00000    # 120.0f (marker net)
 
     mul-float/2addr v3, v1
 
     float-to-int v3, v3
 
     sput v3, Lcom/amzp/tools/PosLock;->sMaxPx:I
+
+    const/high16 v3, 0x42000000    # 32.0f (strict pin)
+
+    mul-float/2addr v3, v1
+
+    float-to-int v3, v3
+
+    sput v3, Lcom/amzp/tools/PosLock;->sPinMin:I
+
+    const/high16 v3, 0x42880000    # 72.0f (strict pin)
+
+    mul-float/2addr v3, v1
+
+    float-to-int v3, v3
+
+    sput v3, Lcom/amzp/tools/PosLock;->sPinMax:I
 
     :no_strip
     invoke-static {v0}, Lcom/amzp/tools/PosLock;->pinWalk(Landroid/view/View;)V
@@ -451,18 +487,7 @@
 
     if-lez v1, :group
 
-    # qualify: ImageView OR clickable
-    instance-of v2, p0, Landroid/widget/ImageView;
-
-    if-nez v2, :qual_ok
-
-    invoke-virtual {p0}, Landroid/view/View;->isClickable()Z
-
-    move-result v2
-
-    if-eqz v2, :group
-
-    :qual_ok
+    # [AMZP v20] wide net: any square view in range gets marked; strict pin later
     invoke-virtual {p0}, Landroid/view/View;->getWidth()I
 
     move-result v2
@@ -555,6 +580,56 @@
     if-nez v0, :group
 
     :do_pin
+    # [AMZP v20] MARK every wide-net candidate by type (diagnostic build)
+    instance-of v0, p0, Landroid/widget/ImageView;
+
+    if-eqz v0, :mark_click
+
+    const v1, 0x66ff0000    # red = ImageView
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    goto :strict
+
+    :mark_click
+    invoke-virtual {p0}, Landroid/view/View;->isClickable()Z
+
+    move-result v0
+
+    if-eqz v0, :mark_other
+
+    const v1, 0x6600ff00    # green = clickable non-ImageView
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    goto :strict
+
+    :mark_other
+    const v1, 0x660000ff    # blue = other square view
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    :strict
+    # [AMZP v20] strict pin: (ImageView || clickable) &&32-72dp
+    instance-of v0, p0, Landroid/widget/ImageView;
+
+    if-nez v0, :try_pin
+
+    invoke-virtual {p0}, Landroid/view/View;->isClickable()Z
+
+    move-result v0
+
+    if-eqz v0, :group
+
+    :try_pin
+    sget v0, Lcom/amzp/tools/PosLock;->sPinMin:I
+
+    if-lt v2, v0, :group
+
+    sget v0, Lcom/amzp/tools/PosLock;->sPinMax:I
+
+    if-gt v2, v0, :group
+
     # dx
     sget v0, Lcom/amzp/tools/PosLock;->sTargetX:I
 
