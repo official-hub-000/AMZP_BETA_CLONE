@@ -302,7 +302,13 @@
     :cond_2
     const/4 v4, 0x0
 
-    invoke-virtual {v3, v4}, Landroid/view/View;->getChildAt(I)Landroid/view/View;
+    instance-of v5, v3, Landroid/view/ViewGroup;
+
+    if-eqz v5, :cond_8
+
+    check-cast v3, Landroid/view/ViewGroup;
+
+    invoke-virtual {v3, v4}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v4
 
@@ -456,6 +462,9 @@
     :cond_7
     invoke-static {p0}, Lcom/amzp/home/HomeCardController;->maybeShowDialog(Landroid/app/Activity;)V
 
+    return-void
+
+    :cond_8
     return-void
 .end method
 
