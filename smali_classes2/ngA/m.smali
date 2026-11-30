@@ -2572,13 +2572,15 @@
     :cond_70
     # [TEMPLATE OPTION] Make sure the Templates scene-type page is present in
     # the ProjectListTab pager even if the native scene-type list omits it.
-    new-instance v2, Ljava/util/ArrayList;
+    # Uses only v14/v15/v3: v2 and v7 stay untouched (they feed the m$A
+    # argument shuffle - clobbering v2 caused a VerifyError in v9).
+    new-instance v14, Ljava/util/ArrayList;
 
-    invoke-direct {v2, v1}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+    invoke-direct {v14, v1}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
     sget-object v15, LQB/cY;->cD:LQB/cY;
 
-    invoke-virtual {v2, v15}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
+    invoke-virtual {v14, v15}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
     move-result v3
 
@@ -2586,19 +2588,19 @@
 
     const/4 v3, 0x0
 
-    invoke-virtual {v2, v3, v15}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
+    invoke-virtual {v14, v3, v15}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
 
     :ensure_tpl
 
     sget-object v15, LQB/cY;->x:LQB/cY;
 
-    invoke-virtual {v2, v15}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
+    invoke-virtual {v14, v15}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
     move-result v3
 
     if-nez v3, :done_tpl
 
-    invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
+    invoke-virtual {v14}, Ljava/util/ArrayList;->size()I
 
     move-result v3
 
@@ -2610,7 +2612,7 @@
 
     sget-object v15, LQB/cY;->x:LQB/cY;
 
-    invoke-virtual {v2, v3, v15}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
+    invoke-virtual {v14, v3, v15}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
 
     goto :done_tpl
 
@@ -2618,11 +2620,11 @@
 
     sget-object v15, LQB/cY;->x:LQB/cY;
 
-    invoke-virtual {v2, v15}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v14, v15}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     :done_tpl
 
-    move-object v1, v2
+    move-object v1, v14
 
     new-instance v3, LngA/qfV;
 
