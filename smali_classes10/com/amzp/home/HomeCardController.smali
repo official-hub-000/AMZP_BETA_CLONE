@@ -141,6 +141,16 @@
     return-void
 
     :cond_0
+    check-cast p0, Lcom/alightcreative/app/motion/activities/main/MainActivity;
+
+    # [DEFAULT TAB] The Home tab is gone; sync the native content to Projects
+    # on every main-screen resume (runs inside Activity.onResume, before the
+    # first frame) so the app always opens on the Projects tab. Idempotent -
+    # K is the same call the navbar tap makes.
+    sget-object v0, Lygp/cY;->db:Lygp/cY;
+
+    invoke-virtual {p0, v0}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->K(Lygp/cY;)V
+
     invoke-static {p0}, Lcom/amzp/home/HomeCardController;->contentOf(Landroid/app/Activity;)Landroid/view/ViewGroup;
 
     move-result-object v0
@@ -150,38 +160,6 @@
     return-void
 
     :cond_1
-    # [FAB SHIFT] Move the center + create button to the left third of the bar
-    # so with three tabs it sits between Home and Projects instead of covering
-    # the Projects icon. -screenWidth/6 turns center (1/2) into 1/3.
-    const v1, 0x7f0a02d7
-
-    invoke-virtual {p0, v1}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
-
-    move-result-object v1
-
-    if-eqz v1, :fab_done
-
-    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
-
-    move-result-object v2
-
-    iget v3, v2, Landroid/util/DisplayMetrics;->widthPixels:I
-
-    const/4 v2, 0x6
-
-    div-int/2addr v3, v2
-
-    neg-int v3, v3
-
-    int-to-float v3, v3
-
-    invoke-virtual {v1, v3}, Landroid/view/View;->setTranslationX(F)V
-
-    :fab_done
     invoke-static {p0}, Lcom/amzp/home/HomeCardController;->refreshGreeting(Landroid/app/Activity;)V
 
     return-void

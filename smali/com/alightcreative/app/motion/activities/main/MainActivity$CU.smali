@@ -706,12 +706,12 @@
 
     move-result-object v1
 
-    # [TABS FIX v3] Three tabs in both variants: [Home, Projects, 3D Labs].
-    # Templates removed permanently. The center + FAB is shifted to the left
-    # third by HomeCardController.attach so it sits between Home and Projects
-    # instead of covering the middle tab.
+    # [TABS FIX v4] Home tab removed permanently. Both variants:
+    # [Projects, 3D Labs] - two tabs flank the centered + FAB (1/4, 1/2, 3/4).
+    # HomeCardController.attach syncs the native content to Projects on every
+    # main-screen resume, so the app always opens on the Projects tab.
 
-    const/4 v2, 0x3
+    const/4 v2, 0x2
 
     const/4 v4, 0x1
 
@@ -729,19 +729,13 @@
 
     new-array v1, v2, [Lygp/cY;
 
-    sget-object v2, Lygp/cY;->H:Lygp/cY;
+    sget-object v2, Lygp/cY;->db:Lygp/cY;
 
     aput-object v2, v1, v15
 
-    sget-object v2, Lygp/cY;->db:Lygp/cY;
-
-    const/4 v3, 0x1
-
-    aput-object v2, v1, v3
-
     sget-object v2, Lygp/cY;->LABS:Lygp/cY;
 
-    const/4 v3, 0x2
+    const/4 v3, 0x1
 
     aput-object v2, v1, v3
 
@@ -749,23 +743,17 @@
 
     :cond_3
 
-    const/4 v2, 0x3
+    const/4 v2, 0x2
 
     new-array v1, v2, [Lygp/cY;
 
-    sget-object v2, Lygp/cY;->H:Lygp/cY;
+    sget-object v2, Lygp/cY;->db:Lygp/cY;
 
     aput-object v2, v1, v15
 
-    sget-object v2, Lygp/cY;->db:Lygp/cY;
-
-    const/4 v3, 0x1
-
-    aput-object v2, v1, v3
-
     sget-object v2, Lygp/cY;->LABS:Lygp/cY;
 
-    const/4 v3, 0x2
+    const/4 v3, 0x1
 
     aput-object v2, v1, v3
 
