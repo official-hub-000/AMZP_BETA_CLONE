@@ -75,7 +75,7 @@
 
     sput v4, Lcom/amzp/tools/PosLock;->sTargetX:I
 
-    const/high16 v7, 0x41c00000    # 24.0f  (marker net)
+    const/high16 v7, 0x41800000    # 16.0f  (marker net)
 
     mul-float/2addr v7, v3
 
@@ -83,7 +83,7 @@
 
     sput v7, Lcom/amzp/tools/PosLock;->sMinPx:I
 
-    const/high16 v7, 0x42f00000    # 120.0f (marker net)
+    const/high16 v7, 0x42c80000    # 100.0f (marker net)
 
     mul-float/2addr v7, v3
 
@@ -430,7 +430,7 @@
 
     sput v4, Lcom/amzp/tools/PosLock;->sTargetX:I
 
-    const/high16 v3, 0x41c00000    # 24.0f (marker net)
+    const/high16 v3, 0x41800000    # 16.0f (marker net)
 
     mul-float/2addr v3, v1
 
@@ -438,7 +438,7 @@
 
     sput v3, Lcom/amzp/tools/PosLock;->sMinPx:I
 
-    const/high16 v3, 0x42f00000    # 120.0f (marker net)
+    const/high16 v3, 0x42c80000    # 100.0f (marker net)
 
     mul-float/2addr v3, v1
 
@@ -463,6 +463,30 @@
     sput v3, Lcom/amzp/tools/PosLock;->sPinMax:I
 
     :no_strip
+    # [AMZP v21] loop-proof dot: red square drawn OVER content, top-left of decor
+    invoke-virtual {v0}, Landroid/view/View;->getOverlay()Landroid/view/ViewOverlay;
+
+    move-result-object v2
+
+    if-eqz v2, :walk
+
+    invoke-virtual {v2}, Landroid/view/ViewOverlay;->clear()V
+
+    new-instance v3, Landroid/graphics/drawable/ColorDrawable;
+
+    const v4, 0x66ff0000
+
+    invoke-direct {v3, v4}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+
+    const/4 v5, 0x0
+
+    const/16 v4, 0x18
+
+    invoke-virtual {v3, v5, v5, v4, v4}, Landroid/graphics/drawable/ColorDrawable;->setBounds(IIII)V
+
+    invoke-virtual {v2, v3}, Landroid/view/ViewOverlay;->add(Landroid/graphics/drawable/Drawable;)V
+
+    :walk
     invoke-static {v0}, Lcom/amzp/tools/PosLock;->pinWalk(Landroid/view/View;)V
 
     :try_end_0
@@ -496,15 +520,28 @@
 
     move-result v3
 
-    if-ne v2, v3, :group
+    # v7 = max dim, v8 = min dim
+    if-ge v2, v3, :w_ge_h
 
+    move v7, v3
+
+    move v8, v2
+
+    goto :sz_chk
+
+    :w_ge_h
+    move v7, v2
+
+    move v8, v3
+
+    :sz_chk
     sget v4, Lcom/amzp/tools/PosLock;->sMinPx:I
 
-    if-lt v2, v4, :group
+    if-lt v8, v4, :group
 
     sget v4, Lcom/amzp/tools/PosLock;->sMaxPx:I
 
-    if-gt v2, v4, :group
+    if-gt v7, v4, :group
 
     # screen position of the candidate
     const/4 v4, 0x2
@@ -580,6 +617,9 @@
     if-nez v0, :group
 
     :do_pin
+    # [AMZP v21] non-square candidates -> yellow
+    if-ne v2, v3, :mark_nonsq
+
     # [AMZP v20] MARK every wide-net candidate by type (diagnostic build)
     instance-of v0, p0, Landroid/widget/ImageView;
 
@@ -608,6 +648,15 @@
     const v1, 0x660000ff    # blue = other square view
 
     invoke-virtual {p0, v1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    goto :strict
+
+    :mark_nonsq
+    const v1, 0x66ffff00    # yellow = non-square in range
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    goto :group
 
     :strict
     # [AMZP v20] strict pin: (ImageView || clickable) &&32-72dp
