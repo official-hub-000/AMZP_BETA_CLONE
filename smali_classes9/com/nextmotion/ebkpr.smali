@@ -7473,6 +7473,11 @@
     # [AMZP v12] swap the SID icon for the tools icon (and re-assert on every show)
     invoke-static {v1}, Lcom/amzp/tools/ToolsFab;->dress(Landroid/view/Window;)V
 
+    # [AMZP v16] keep the bubble anchored (x=16dp, y=tab strip) every150ms
+    move-object/from16 v6, p0
+
+    invoke-static {v6, v1, v2}, Lcom/amzp/tools/Anchor;->start(Landroid/app/Activity;Landroid/view/Window;Landroid/view/WindowManager$LayoutParams;)V
+
     new-array v3, v0, [Ljava/lang/Object;
 
     aput-object v2, v3, v12

@@ -86,9 +86,7 @@
 
     aget v5, v8, v5               # spacer top on screen
 
-    shr-int/lit8 v7, v7, 1         # height / 2
-
-    add-int v6, v5, v7             # spacer vertical centre
+    add-int v6, v5, v7             # spacer bottom (top + height)
 
     :no_spacer
 
@@ -246,11 +244,7 @@
 
     if-ltz v6, :y_ok               # no spacer => keep current y
 
-    shr-int/lit8 v7, v7, 1         # view height / 2
-
-    add-int v7, v6, v7             # spacer centre + half view
-
-    sub-int v0, v2, v7             # bottom-gravity offset
+    sub-int v0, v2, v6             # y = screenH - stripBottom (bottom align)
 
     :y_ok
 
