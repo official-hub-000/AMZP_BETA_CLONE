@@ -13197,6 +13197,48 @@
 
     invoke-static {v1}, Lcom/goldmotion/labs/GmLabsPage;->log(Ljava/lang/String;)V
 
+    # [AMZP v11] Options sheet: fresh open / JSON restore never selects an
+    # object, so the bottom object-options panel (sSheet) stays GONE even
+    # though the scene has objects. Auto-select the first scene object here
+    # (after build + restore) so syncSheet shows all options immediately.
+    sget-object v1, Lcom/goldmotion/labs/GmLabsPage;->sView:Lcom/goldmotion/labs/GmLabsView;
+
+    if-eqz v1, :amzp_nosel
+
+    invoke-virtual {v1}, Lcom/goldmotion/labs/GmLabsView;->selected()Lcom/goldmotion/labs/GmObject;
+
+    move-result-object v3
+
+    if-nez v3, :amzp_nosel
+
+    invoke-virtual {v1}, Lcom/goldmotion/labs/GmLabsView;->scene()Ljava/util/List;
+
+    move-result-object v1
+
+    if-eqz v1, :amzp_nosel
+
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v3
+
+    if-lez v3, :amzp_nosel
+
+    const/4 v3, 0x0
+
+    invoke-interface {v1, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lcom/goldmotion/labs/GmObject;
+
+    sget-object v3, Lcom/goldmotion/labs/GmLabsPage;->sView:Lcom/goldmotion/labs/GmLabsView;
+
+    if-eqz v3, :amzp_nosel
+
+    invoke-virtual {v3, v1}, Lcom/goldmotion/labs/GmLabsView;->select(Lcom/goldmotion/labs/GmObject;)V
+
+    :amzp_nosel
+
     .line 216
     :cond_2
     sget-object v1, Lcom/goldmotion/labs/GmLabsPage;->sPage:Landroid/view/View;
