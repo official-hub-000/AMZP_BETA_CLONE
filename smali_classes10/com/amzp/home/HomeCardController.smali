@@ -18,65 +18,7 @@
     return-void
 .end method
 
-.method public static onTabChanged(Landroid/app/Activity;Lygp/cY;)V
-    .locals 2
 
-    if-eqz p0, :cond_1
-
-    instance-of v0, p0, Lcom/alightcreative/app/motion/activities/main/MainActivity;
-
-    if-nez v0, :cond_0
-
-    goto :cond_1
-
-    :cond_0
-    invoke-static {p0, p1}, Lcom/amzp/home/HomeCardController;->updateLabsVisibility(Landroid/app/Activity;Lygp/cY;)V
-
-    :cond_1
-    return-void
-.end method
-
-.method private static updateLabsVisibility(Landroid/app/Activity;Lygp/cY;)V
-    .locals 3
-
-    invoke-static {p0}, Lcom/amzp/home/HomeCardController;->contentOf(Landroid/app/Activity;)Landroid/view/ViewGroup;
-
-    move-result-object v0
-
-    if-nez v0, :cond_0
-
-    return-void
-
-    :cond_0
-    const-string v1, "amzp-labs-card"
-
-    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
-
-    move-result-object v0
-
-    if-nez v0, :cond_1
-
-    return-void
-
-    :cond_1
-    const/4 v1, 0x0
-
-    if-eqz p1, :cond_3
-
-    sget-object v2, Lygp/cY;->H:Lygp/cY;
-
-    if-ne p1, v2, :cond_2
-
-    goto :cond_3
-
-    :cond_2
-    const/16 v1, 0x8
-
-    :cond_3
-    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
-
-    return-void
-.end method
 
 .method private static contentOf(Landroid/app/Activity;)Landroid/view/ViewGroup;
     .locals 2
@@ -208,6 +150,38 @@
     return-void
 
     :cond_1
+    # [FAB SHIFT] Move the center + create button to the left third of the bar
+    # so with three tabs it sits between Home and Projects instead of covering
+    # the Projects icon. -screenWidth/6 turns center (1/2) into 1/3.
+    const v1, 0x7f0a02d7
+
+    invoke-virtual {p0, v1}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    if-eqz v1, :fab_done
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v2
+
+    iget v3, v2, Landroid/util/DisplayMetrics;->widthPixels:I
+
+    const/4 v2, 0x6
+
+    div-int/2addr v3, v2
+
+    neg-int v3, v3
+
+    int-to-float v3, v3
+
+    invoke-virtual {v1, v3}, Landroid/view/View;->setTranslationX(F)V
+
+    :fab_done
     invoke-static {p0}, Lcom/amzp/home/HomeCardController;->refreshGreeting(Landroid/app/Activity;)V
 
     return-void
@@ -762,399 +736,6 @@
     return-void
 .end method
 
-.method private static buildLabsCard(Landroid/app/Activity;Landroid/view/ViewGroup;)V
-    .locals 11
-
-    new-instance v0, Landroid/widget/LinearLayout;
-
-    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    const/4 v1, 0x1
-
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    const-string v2, "amzp-labs-card"
-
-    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
-
-    const v2, 0x7f08065b
-
-    invoke-virtual {p0, v2}, Landroid/app/Activity;->getDrawable(I)Landroid/graphics/drawable/Drawable;
-
-    move-result-object v2
-
-    if-eqz v2, :cond_0
-
-    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    :cond_0
-    const/high16 v2, 0x41000000    # 8.0f
-
-    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setElevation(F)V
-
-    const/high16 v2, 0x41600000    # 14.0f
-
-    invoke-static {p0, v2}, Lcom/amzp/home/HomeCardController;->dp(Landroid/content/Context;F)I
-
-    move-result v2
-
-    invoke-virtual {v0, v2, v2, v2, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    new-instance v2, Landroid/widget/LinearLayout;
-
-    invoke-direct {v2, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    const/4 v3, 0x0
-
-    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    const/16 v4, 0x10
-
-    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
-
-    new-instance v4, Landroid/widget/ImageView;
-
-    invoke-direct {v4, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
-
-    const v5, 0x7f0803b0
-
-    invoke-virtual {v4, v5}, Landroid/widget/ImageView;->setImageResource(I)V
-
-    const/high16 v5, 0x42200000    # 40.0f
-
-    invoke-static {p0, v5}, Lcom/amzp/home/HomeCardController;->dp(Landroid/content/Context;F)I
-
-    move-result v5
-
-    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v6, v5, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    const/high16 v5, 0x41200000    # 10.0f
-
-    invoke-static {p0, v5}, Lcom/amzp/home/HomeCardController;->dp(Landroid/content/Context;F)I
-
-    move-result v5
-
-    invoke-virtual {v6, v3, v3, v5, v3}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
-
-    invoke-virtual {v2, v4, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    new-instance v4, Landroid/widget/LinearLayout;
-
-    invoke-direct {v4, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    invoke-virtual {v4, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    new-instance v5, Landroid/widget/TextView;
-
-    invoke-direct {v5, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    const-string v6, "3D Labs"
-
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    const/high16 v6, 0x41800000    # 16.0f
-
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextSize(F)V
-
-    sget-object v6, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
-
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    const v6, 0x7f060011
-
-    invoke-virtual {p0, v6}, Landroid/app/Activity;->getColor(I)I
-
-    move-result v6
-
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextColor(I)V
-
-    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    new-instance v5, Landroid/widget/TextView;
-
-    invoke-direct {v5, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    const-string v6, "Scenes \u00b7 Models \u00b7 Keyframes \u00b7 Export"
-
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    const/high16 v6, 0x41300000    # 11.0f
-
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextSize(F)V
-
-    const v6, -0xaaaaab
-
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextColor(I)V
-
-    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    const/4 v2, 0x6
-
-    new-array v2, v2, [Ljava/lang/String;
-
-    const-string v4, "New scene"
-
-    aput-object v4, v2, v3
-
-    const-string v4, "Import glTF"
-
-    aput-object v4, v2, v1
-
-    const-string v4, "Shapes"
-
-    const/4 v5, 0x2
-
-    aput-object v4, v2, v5
-
-    const-string v4, "Keyframes"
-
-    const/4 v5, 0x3
-
-    aput-object v4, v2, v5
-
-    const-string v4, "Textures"
-
-    const/4 v5, 0x4
-
-    aput-object v4, v2, v5
-
-    const-string v4, "Export"
-
-    const/4 v5, 0x5
-
-    aput-object v4, v2, v5
-
-    const/4 v4, 0x0
-
-    :goto_0
-    const/4 v5, 0x3
-
-    if-ge v4, v5, :cond_3
-
-    new-instance v5, Landroid/widget/LinearLayout;
-
-    invoke-direct {v5, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    invoke-virtual {v5, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    const/high16 v6, 0x40a00000    # 5.0f
-
-    invoke-static {p0, v6}, Lcom/amzp/home/HomeCardController;->dp(Landroid/content/Context;F)I
-
-    move-result v6
-
-    if-nez v4, :cond_1
-
-    const/high16 v7, 0x41800000    # 16.0f
-
-    invoke-static {p0, v7}, Lcom/amzp/home/HomeCardController;->dp(Landroid/content/Context;F)I
-
-    move-result v7
-
-    goto :goto_1
-
-    :cond_1
-    const/4 v7, 0x0
-
-    :goto_1
-    invoke-virtual {v5, v3, v7, v3, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    const/4 v7, 0x0
-
-    :goto_2
-    const/4 v8, 0x3
-
-    if-ge v7, v8, :cond_2
-
-    add-int v8, v7, v4
-
-    aget-object v8, v2, v8
-
-    new-instance v9, Landroid/widget/TextView;
-
-    invoke-direct {v9, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    invoke-virtual {v9, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    const/high16 v8, 0x41400000    # 12.0f
-
-    invoke-virtual {v9, v8}, Landroid/widget/TextView;->setTextSize(F)V
-
-    const v8, 0x7f060011
-
-    invoke-virtual {p0, v8}, Landroid/app/Activity;->getColor(I)I
-
-    move-result v8
-
-    invoke-virtual {v9, v8}, Landroid/widget/TextView;->setTextColor(I)V
-
-    const/high16 v8, 0x40e00000    # 7.0f
-
-    invoke-static {p0, v8}, Lcom/amzp/home/HomeCardController;->dp(Landroid/content/Context;F)I
-
-    move-result v8
-
-    const/high16 v10, 0x40c00000    # 6.0f
-
-    invoke-static {p0, v10}, Lcom/amzp/home/HomeCardController;->dp(Landroid/content/Context;F)I
-
-    move-result v10
-
-    invoke-virtual {v9, v8, v10, v8, v10}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    new-instance v8, Landroid/graphics/drawable/GradientDrawable;
-
-    invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
-
-    const/high16 v10, 0x41600000    # 14.0f
-
-    invoke-virtual {v8, v10}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
-
-    const v10, 0xffeaeaec
-
-    invoke-virtual {v8, v10}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-
-    invoke-virtual {v9, v8}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    new-instance v8, Lcom/amzp/home/HomeCardController$7;
-
-    invoke-direct {v8, p0}, Lcom/amzp/home/HomeCardController$7;-><init>(Landroid/content/Context;)V
-
-    invoke-virtual {v9, v8}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v10, -0x2
-
-    invoke-direct {v8, v10, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    move v10, v6
-
-    iput v10, v8, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
-
-    iput v10, v8, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
-
-    invoke-virtual {v5, v9, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    add-int/lit8 v7, v7, 0x1
-
-    goto :goto_2
-
-    :cond_2
-    invoke-virtual {v0, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    add-int/lit8 v4, v4, 0x3
-
-    goto :goto_0
-
-    :cond_3
-    new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
-
-    const/4 v4, -0x2
-
-    invoke-direct {v2, v4, v4}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
-
-    const v4, 0x800035
-
-    iput v4, v2, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
-
-    # Pin the card 12dp below the REAL top bar (measured in window
-    # coordinates) so it can never ride up into the status bar, whatever
-    # the status-bar insets do. Falls back to the fixed formula when the
-    # bar has not been laid out yet.
-    const v4, 0x7f0a0891
-
-    invoke-virtual {p0, v4}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
-
-    move-result-object v4
-
-    if-eqz v4, :pos_fallback
-
-    const/4 v5, 0x2
-
-    new-array v5, v5, [I
-
-    const/4 v6, 0x2
-
-    new-array v6, v6, [I
-
-    invoke-virtual {p1, v5}, Landroid/view/View;->getLocationInWindow([I)V
-
-    invoke-virtual {v4, v6}, Landroid/view/View;->getLocationInWindow([I)V
-
-    invoke-virtual {v4}, Landroid/view/View;->getHeight()I
-
-    move-result v7
-
-    if-lez v7, :pos_fallback
-
-    const/4 v10, 0x1
-
-    aget v8, v6, v10
-
-    aget v9, v5, v10
-
-    sub-int v8, v8, v9
-
-    add-int v8, v8, v7
-
-    const/high16 v4, 0x41400000    # 12.0f
-
-    invoke-static {p0, v4}, Lcom/amzp/home/HomeCardController;->dp(Landroid/content/Context;F)I
-
-    move-result v4
-
-    add-int v8, v8, v4
-
-    iput v8, v2, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
-
-    goto :pos_done
-
-    :pos_fallback
-    invoke-static {p0}, Lcom/amzp/home/HomeCardController;->statusBarHeight(Landroid/content/Context;)I
-
-    move-result v4
-
-    const/high16 v5, 0x42640000    # 57.0f
-
-    invoke-static {p0, v5}, Lcom/amzp/home/HomeCardController;->dp(Landroid/content/Context;F)I
-
-    move-result v5
-
-    add-int/2addr v4, v5
-
-    const/high16 v5, 0x41800000    # 16.0f
-
-    invoke-static {p0, v5}, Lcom/amzp/home/HomeCardController;->dp(Landroid/content/Context;F)I
-
-    move-result v5
-
-    add-int/2addr v4, v5
-
-    iput v4, v2, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
-
-    :pos_done
-
-    const/high16 v4, 0x41400000    # 12.0f
-
-    invoke-static {p0, v4}, Lcom/amzp/home/HomeCardController;->dp(Landroid/content/Context;F)I
-
-    move-result v4
-
-    iput v4, v2, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
-
-    iput v4, v2, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
-
-    invoke-virtual {p1, v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    return-void
-.end method
 
 .method private static playConfetti(Landroid/app/Activity;)V
     .locals 4

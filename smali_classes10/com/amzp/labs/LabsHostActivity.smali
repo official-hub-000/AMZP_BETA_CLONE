@@ -65,10 +65,25 @@
 .end method
 
 .method protected onPause()V
-    .locals 1
+    .locals 2
 
     invoke-super {p0}, Landroid/app/Activity;->onPause()V
 
+    # [TAB SWITCH] When finishing, drop the closing animation so leaving labs
+    # feels like switching tabs, not closing an app.
+    invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
+
+    move-result v0
+
+    if-eqz v0, :no_close_anim
+
+    const/4 v0, 0x0
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1}, Landroid/app/Activity;->overridePendingTransition(II)V
+
+    :no_close_anim
     const/4 v0, 0x0
 
     sput v0, Lcom/goldmotion/navbar/GmNavBar;->sSel:I

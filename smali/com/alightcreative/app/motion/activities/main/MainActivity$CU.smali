@@ -92,6 +92,14 @@
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
 
+    # [TAB SWITCH] No activity-opening animation - labs appears instantly,
+    # the same way native tab changes swap content.
+    const/4 v0, 0x0
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1}, Landroid/app/Activity;->overridePendingTransition(II)V
+
     sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
 
     return-object p0
@@ -698,11 +706,12 @@
 
     move-result-object v1
 
-    # [TABS FIX v2] Four tabs in both variants: [Home, Projects, Templates, 3D Labs].
-    # An even count keeps the middle slot clear of the center + FAB - with three
-    # tabs the Projects icon sat exactly under the FAB and looked removed.
+    # [TABS FIX v3] Three tabs in both variants: [Home, Projects, 3D Labs].
+    # Templates removed permanently. The center + FAB is shifted to the left
+    # third by HomeCardController.attach so it sits between Home and Projects
+    # instead of covering the middle tab.
 
-    const/4 v2, 0x4
+    const/4 v2, 0x3
 
     const/4 v4, 0x1
 
@@ -730,15 +739,9 @@
 
     aput-object v2, v1, v3
 
-    sget-object v2, Lygp/cY;->w:Lygp/cY;
-
-    const/4 v3, 0x2
-
-    aput-object v2, v1, v3
-
     sget-object v2, Lygp/cY;->LABS:Lygp/cY;
 
-    const/4 v3, 0x3
+    const/4 v3, 0x2
 
     aput-object v2, v1, v3
 
@@ -746,7 +749,7 @@
 
     :cond_3
 
-    const/4 v2, 0x4
+    const/4 v2, 0x3
 
     new-array v1, v2, [Lygp/cY;
 
@@ -760,15 +763,9 @@
 
     aput-object v2, v1, v3
 
-    sget-object v2, Lygp/cY;->w:Lygp/cY;
-
-    const/4 v3, 0x2
-
-    aput-object v2, v1, v3
-
     sget-object v2, Lygp/cY;->LABS:Lygp/cY;
 
-    const/4 v3, 0x3
+    const/4 v3, 0x2
 
     aput-object v2, v1, v3
 
