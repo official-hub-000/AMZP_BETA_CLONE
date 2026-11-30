@@ -5690,6 +5690,30 @@
 
     iput v4, v3, Landroid/view/WindowManager$LayoutParams;->y:I
 
+    # [AMZP v13] pin the floating tools button to the LEFT edge: x = 16dp
+    move-object/from16 v9, p0
+
+    invoke-virtual {v9}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v9
+
+    invoke-virtual {v9}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v9
+
+    iget v11, v9, Landroid/util/DisplayMetrics;->density:F
+
+    const/high16 v12, 0x41800000    # 16.0f
+
+    mul-float/2addr v11, v12
+
+    float-to-int v11, v11
+
+    iput v11, v3, Landroid/view/WindowManager$LayoutParams;->x:I
+
+    # [AMZP v13] swap the SID icon for the tools icon (re-asserted on every show)
+    invoke-static {v0}, Lcom/amzp/tools/ToolsFab;->dress(Landroid/view/Window;)V
+
     new-array v4, v8, [Ljava/lang/Object;
 
     aput-object v3, v4, v5
