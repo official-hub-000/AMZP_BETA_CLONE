@@ -14,7 +14,7 @@
 
 # virtual methods
 .method protected onCreate(Landroid/os/Bundle;)V
-    .locals 1
+    .locals 5
 
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
@@ -23,6 +23,43 @@
     sput v0, Lcom/goldmotion/navbar/GmNavBar;->sSel:I
 
     invoke-static {p0}, Lcom/goldmotion/labs/GmLabsPage;->install(Landroid/app/Activity;)V
+
+    # [STATUS BAR] Pad the decor below the status bar so the labs UI never
+    # draws underneath it - same effective behaviour as MainActivity's
+    # fitsSystemWindows. Runs after install() so nothing can re-reset it.
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    const-string v2, "status_bar_height"
+
+    const-string v3, "dimen"
+
+    const-string v4, "android"
+
+    invoke-virtual {v1, v2, v3, v4}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v2
+
+    if-eqz v2, :no_status_pad
+
+    invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2, v1, v2, v2}, Landroid/view/View;->setPadding(IIII)V
+
+    :no_status_pad
 
     return-void
 .end method
@@ -42,7 +79,7 @@
 .end method
 
 .method protected onResume()V
-    .locals 1
+    .locals 5
 
     invoke-super {p0}, Landroid/app/Activity;->onResume()V
 
@@ -51,6 +88,43 @@
     sput v0, Lcom/goldmotion/navbar/GmNavBar;->sSel:I
 
     invoke-static {p0}, Lcom/goldmotion/labs/GmLabsPage;->install(Landroid/app/Activity;)V
+
+    # [STATUS BAR] Pad the decor below the status bar so the labs UI never
+    # draws underneath it - same effective behaviour as MainActivity's
+    # fitsSystemWindows. Runs after install() so nothing can re-reset it.
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    const-string v2, "status_bar_height"
+
+    const-string v3, "dimen"
+
+    const-string v4, "android"
+
+    invoke-virtual {v1, v2, v3, v4}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v2
+
+    if-eqz v2, :no_status_pad
+
+    invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2, v1, v2, v2}, Landroid/view/View;->setPadding(IIII)V
+
+    :no_status_pad
 
     return-void
 .end method

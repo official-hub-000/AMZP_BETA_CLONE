@@ -208,42 +208,7 @@
     return-void
 
     :cond_1
-    const-string v1, "amzp-labs-card"
-
-    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
-
-    move-result-object v1
-
-    if-nez v1, :cond_2
-
-    invoke-static {p0, v0}, Lcom/amzp/home/HomeCardController;->buildLabsCard(Landroid/app/Activity;Landroid/view/ViewGroup;)V
-
-    :cond_2
     invoke-static {p0}, Lcom/amzp/home/HomeCardController;->refreshGreeting(Landroid/app/Activity;)V
-
-    :try_start_0
-    move-object v0, p0
-
-    check-cast v0, Lcom/alightcreative/app/motion/activities/main/MainActivity;
-
-    invoke-static {v0}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->z8(Lcom/alightcreative/app/motion/activities/main/MainActivity;)Lygp/cY;
-
-    move-result-object v0
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
-
-    goto :goto_0
-
-    :catch_0
-    const/4 v0, 0x0
-
-    :goto_0
-    if-nez v0, :cond_3
-
-    sget-object v0, Lygp/cY;->H:Lygp/cY;
-
-    :cond_3
-    invoke-static {p0, v0}, Lcom/amzp/home/HomeCardController;->updateLabsVisibility(Landroid/app/Activity;Lygp/cY;)V
 
     return-void
 .end method

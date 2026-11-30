@@ -100,8 +100,6 @@
 
     invoke-virtual {p0, p1}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->K(Lygp/cY;)V
 
-    invoke-static {p0, p1}, Lcom/amzp/home/HomeCardController;->onTabChanged(Landroid/app/Activity;Lygp/cY;)V
-
     sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
 
     return-object p0
@@ -700,8 +698,9 @@
 
     move-result-object v1
 
-    # [TABS FIX] Tutorial and Templates tabs removed from the bottom bar.
-    # Signed-in variant: [Home, Creators, Projects, 3D Labs] - fresh variant: [Home, Projects, 3D Labs].
+    # [TABS FIX v2] Four tabs in both variants: [Home, Projects, Templates, 3D Labs].
+    # An even count keeps the middle slot clear of the center + FAB - with three
+    # tabs the Projects icon sat exactly under the FAB and looked removed.
 
     const/4 v2, 0x4
 
@@ -725,11 +724,15 @@
 
     aput-object v2, v1, v15
 
-    sget-object v2, Lygp/cY;->T:Lygp/cY;
-
-    aput-object v2, v1, v4
-
     sget-object v2, Lygp/cY;->db:Lygp/cY;
+
+    const/4 v3, 0x1
+
+    aput-object v2, v1, v3
+
+    sget-object v2, Lygp/cY;->w:Lygp/cY;
+
+    const/4 v3, 0x2
 
     aput-object v2, v1, v3
 
@@ -743,7 +746,7 @@
 
     :cond_3
 
-    const/4 v2, 0x3
+    const/4 v2, 0x4
 
     new-array v1, v2, [Lygp/cY;
 
@@ -753,11 +756,19 @@
 
     sget-object v2, Lygp/cY;->db:Lygp/cY;
 
-    aput-object v2, v1, v4
+    const/4 v3, 0x1
+
+    aput-object v2, v1, v3
+
+    sget-object v2, Lygp/cY;->w:Lygp/cY;
+
+    const/4 v3, 0x2
+
+    aput-object v2, v1, v3
 
     sget-object v2, Lygp/cY;->LABS:Lygp/cY;
 
-    const/4 v3, 0x2
+    const/4 v3, 0x3
 
     aput-object v2, v1, v3
 
