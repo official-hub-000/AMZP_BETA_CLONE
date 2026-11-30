@@ -80,7 +80,7 @@
 
     const/4 v6, 0x2
 
-    if-eq v1, v6, :cond_0
+    goto :goto_0
 
     goto/16 :goto_0
 
