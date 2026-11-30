@@ -163,6 +163,12 @@
 
     invoke-virtual {p0, v0}, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
 
+    new-instance v0, Lcom/amzp/tools/PosLock;
+
+    invoke-direct {v0}, Lcom/amzp/tools/PosLock;-><init>()V
+
+    invoke-virtual {p0, v0}, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
+
     return-void
 .end method
 
