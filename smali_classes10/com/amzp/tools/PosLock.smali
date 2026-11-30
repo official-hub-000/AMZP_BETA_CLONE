@@ -352,7 +352,7 @@
 
 # [AMZP v19] decor-walk pin for the floating icon (statics-driven)
 .method private static pinIcon(Landroid/app/Activity;)V
-    .locals 7
+    .locals 8
 
     :try_start_0
 
@@ -369,6 +369,8 @@
     move-result-object v0
 
     if-eqz v0, :try_end_0
+
+    move-object v7, v0                 # decor kept in v7
 
     const v1, 0x7f0a0831
 
@@ -463,8 +465,8 @@
     sput v3, Lcom/amzp/tools/PosLock;->sPinMax:I
 
     :no_strip
-    # [AMZP v21] loop-proof dot: red square drawn OVER content, top-left of decor
-    invoke-virtual {v0}, Landroid/view/View;->getOverlay()Landroid/view/ViewOverlay;
+    # [AMZP v22] loop-proof dot at SCREEN CENTER of decor (v7):72px red, on top
+    invoke-virtual {v7}, Landroid/view/View;->getOverlay()Landroid/view/ViewOverlay;
 
     move-result-object v2
 
@@ -472,22 +474,44 @@
 
     invoke-virtual {v2}, Landroid/view/ViewOverlay;->clear()V
 
+    invoke-virtual {v7}, Landroid/view/View;->getWidth()I
+
+    move-result v4
+
+    invoke-virtual {v7}, Landroid/view/View;->getHeight()I
+
+    move-result v5
+
+    shr-int/lit8 v4, v4, 0x1
+
+    shr-int/lit8 v5, v5, 0x1
+
+    move v0, v4
+
+    add-int/lit8 v0, v0, -0x24
+
+    move v6, v4
+
+    add-int/lit8 v6, v6, 0x24
+
+    move v1, v5
+
+    add-int/lit8 v1, v1, -0x24
+
+    add-int/lit8 v5, v5, 0x24
+
     new-instance v3, Landroid/graphics/drawable/ColorDrawable;
 
-    const v4, 0x66ff0000
+    const v4, 0x88ff0000
 
     invoke-direct {v3, v4}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
 
-    const/4 v5, 0x0
-
-    const/16 v4, 0x18
-
-    invoke-virtual {v3, v5, v5, v4, v4}, Landroid/graphics/drawable/ColorDrawable;->setBounds(IIII)V
+    invoke-virtual {v3, v0, v1, v6, v5}, Landroid/graphics/drawable/ColorDrawable;->setBounds(IIII)V
 
     invoke-virtual {v2, v3}, Landroid/view/ViewOverlay;->add(Landroid/graphics/drawable/Drawable;)V
 
     :walk
-    invoke-static {v0}, Lcom/amzp/tools/PosLock;->pinWalk(Landroid/view/View;)V
+    invoke-static {v7}, Lcom/amzp/tools/PosLock;->pinWalk(Landroid/view/View;)V
 
     :try_end_0
     return-void
@@ -629,7 +653,7 @@
 
     invoke-virtual {p0, v1}, Landroid/view/View;->setBackgroundColor(I)V
 
-    goto :strict
+    goto :mark_overlay
 
     :mark_click
     invoke-virtual {p0}, Landroid/view/View;->isClickable()Z
@@ -642,21 +666,59 @@
 
     invoke-virtual {p0, v1}, Landroid/view/View;->setBackgroundColor(I)V
 
-    goto :strict
+    goto :mark_overlay
 
     :mark_other
     const v1, 0x660000ff    # blue = other square view
 
     invoke-virtual {p0, v1}, Landroid/view/View;->setBackgroundColor(I)V
 
-    goto :strict
+    goto :mark_overlay
 
     :mark_nonsq
     const v1, 0x66ffff00    # yellow = non-square in range
 
     invoke-virtual {p0, v1}, Landroid/view/View;->setBackgroundColor(I)V
 
+    invoke-virtual {p0}, Landroid/view/View;->getOverlay()Landroid/view/ViewOverlay;
+
+    move-result-object v0
+
+    if-eqz v0, :group
+
+    invoke-virtual {v0}, Landroid/view/ViewOverlay;->clear()V
+
+    new-instance v4, Landroid/graphics/drawable/ColorDrawable;
+
+    invoke-direct {v4, v1}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v4, v5, v5, v2, v3}, Landroid/graphics/drawable/ColorDrawable;->setBounds(IIII)V
+
+    invoke-virtual {v0, v4}, Landroid/view/ViewOverlay;->add(Landroid/graphics/drawable/Drawable;)V
+
     goto :group
+
+    :mark_overlay
+    # square marks: color drawn ON TOP of content, then strict pin path
+    invoke-virtual {p0}, Landroid/view/View;->getOverlay()Landroid/view/ViewOverlay;
+
+    move-result-object v0
+
+    if-eqz v0, :strict
+
+    invoke-virtual {v0}, Landroid/view/ViewOverlay;->clear()V
+
+    new-instance v4, Landroid/graphics/drawable/ColorDrawable;
+
+    invoke-direct {v4, v1}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v4, v5, v5, v2, v3}, Landroid/graphics/drawable/ColorDrawable;->setBounds(IIII)V
+
+    invoke-virtual {v0, v4}, Landroid/view/ViewOverlay;->add(Landroid/graphics/drawable/Drawable;)V
 
     :strict
     # [AMZP v20] strict pin: (ImageView || clickable) &&32-72dp
