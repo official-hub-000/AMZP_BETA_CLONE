@@ -14,6 +14,16 @@
 
 .field private static sRunning:Z
 
+.field static sTargetX:I
+
+.field static sStripTop:I
+
+.field static sStripBottom:I
+
+.field static sMinPx:I
+
+.field static sMaxPx:I
+
 
 # direct methods
 .method public constructor <init>()V
@@ -59,6 +69,24 @@
 
     float-to-int v4, v4            # x target = 16dp
 
+    sput v4, Lcom/amzp/tools/PosLock;->sTargetX:I
+
+    const/high16 v7, 0x42000000    # 32.0f
+
+    mul-float/2addr v7, v3
+
+    float-to-int v7, v7
+
+    sput v7, Lcom/amzp/tools/PosLock;->sMinPx:I
+
+    const/high16 v7, 0x42880000    # 72.0f
+
+    mul-float/2addr v7, v3
+
+    float-to-int v7, v7
+
+    sput v7, Lcom/amzp/tools/PosLock;->sMaxPx:I
+
     # ---- tabsSpacer (bottom tab strip,72dp) ----
     const v5, 0x7f0a0831
 
@@ -67,6 +95,12 @@
     move-result-object v5
 
     const/4 v6, -0x1               # spacerCenterY = -1 => keep current y
+
+    const/4 v7, -0x1
+
+    sput v7, Lcom/amzp/tools/PosLock;->sStripTop:I
+
+    sput v7, Lcom/amzp/tools/PosLock;->sStripBottom:I
 
     if-eqz v5, :no_spacer
 
@@ -87,6 +121,10 @@
     aget v5, v8, v5               # spacer top on screen
 
     add-int v6, v5, v7             # spacer bottom (top + height)
+
+    sput v5, Lcom/amzp/tools/PosLock;->sStripTop:I
+
+    sput v6, Lcom/amzp/tools/PosLock;->sStripBottom:I
 
     :no_spacer
 
@@ -173,13 +211,16 @@
     const/4 v13, 0x0               # i
 
     :loop
-    if-ge v13, v12, :amzp_v18_pin
+    if-ge v13, v12, :try_end_0
 
     invoke-interface {v9, v13}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v14
 
     check-cast v14, Landroid/view/View;
+
+    # [AMZP v19] pin inside EVERY window root (overlay windows included)
+    invoke-static {v14}, Lcom/amzp/tools/PosLock;->pinWalk(Landroid/view/View;)V
 
     invoke-interface {v10, v13}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
@@ -281,13 +322,6 @@
 
     goto :loop
 
-    :amzp_v18_pin
-
-    # [AMZP v18] pin the floating icon inside the decor tree (p0=v16 here: .locals16)
-    move-object/from16 v7, p0
-
-    invoke-static {v7}, Lcom/amzp/tools/PosLock;->pinIcon(Landroid/app/Activity;)V
-
     :try_end_0
     return-void
 
@@ -296,9 +330,9 @@
 .end method
 
 
-# [AMZP v18] decor-walk pin for the floating SID icon
+# [AMZP v19] decor-walk pin for the floating icon (statics-driven)
 .method private static pinIcon(Landroid/app/Activity;)V
-    .locals 8
+    .locals 7
 
     :try_start_0
 
@@ -322,27 +356,39 @@
 
     move-result-object v1
 
-    if-eqz v1, :try_end_0
+    const/4 v2, -0x1
 
-    const/4 v2, 0x2
+    sput v2, Lcom/amzp/tools/PosLock;->sStripTop:I
 
-    new-array v2, v2, [I
+    sput v2, Lcom/amzp/tools/PosLock;->sStripBottom:I
 
-    invoke-virtual {v1, v2}, Landroid/view/View;->getLocationOnScreen([I)V
-
-    const/4 v3, 0x0
-
-    aget v3, v2, v3                 # spacerLeft
-
-    const/4 v4, 0x1
-
-    aget v4, v2, v4                 # spacerTop
+    if-eqz v1, :no_strip
 
     invoke-virtual {v1}, Landroid/view/View;->getHeight()I
 
-    move-result v1
+    move-result v2
 
-    add-int/2addr v4, v1            # spacerBottom
+    if-gtz v2, :no_strip
+
+    const/4 v3, 0x2
+
+    new-array v3, v3, [I
+
+    invoke-virtual {v1, v3}, Landroid/view/View;->getLocationOnScreen([I)V
+
+    const/4 v4, 0x0
+
+    aget v4, v3, v4                 # spacerLeft
+
+    const/4 v5, 0x1
+
+    aget v5, v3, v5                 # spacerTop
+
+    sput v5, Lcom/amzp/tools/PosLock;->sStripTop:I
+
+    add-int/2addr v2, v5            # spacerBottom
+
+    sput v2, Lcom/amzp/tools/PosLock;->sStripBottom:I
 
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
@@ -354,27 +400,34 @@
 
     iget v1, v1, Landroid/util/DisplayMetrics;->density:F
 
-    const/high16 v2, 0x41800000    # 16.0f
+    const/high16 v3, 0x41800000    # 16.0f
 
-    mul-float/2addr v2, v1
+    mul-float/2addr v3, v1
 
-    float-to-int v2, v2             #16dp px
+    float-to-int v3, v3
 
-    add-int/2addr v3, v2            # targetX = spacerLeft + 16dp
+    add-int/2addr v4, v3            # targetX = spacerLeft + 16dp
 
-    const/high16 v2, 0x42100000    # 36.0f
+    sput v4, Lcom/amzp/tools/PosLock;->sTargetX:I
 
-    mul-float/2addr v2, v1
+    const/high16 v3, 0x42000000    # 32.0f
 
-    float-to-int v5, v2             # minPx = 36dp
+    mul-float/2addr v3, v1
 
-    const/high16 v2, 0x42700000    # 60.0f
+    float-to-int v3, v3
 
-    mul-float/2addr v2, v1
+    sput v3, Lcom/amzp/tools/PosLock;->sMinPx:I
 
-    float-to-int v6, v2             # maxPx = 60dp
+    const/high16 v3, 0x42880000    # 72.0f
 
-    invoke-static {v0, v3, v4, v5, v6}, Lcom/amzp/tools/PosLock;->pinWalk(Landroid/view/View;IIII)V
+    mul-float/2addr v3, v1
+
+    float-to-int v3, v3
+
+    sput v3, Lcom/amzp/tools/PosLock;->sMaxPx:I
+
+    :no_strip
+    invoke-static {v0}, Lcom/amzp/tools/PosLock;->pinWalk(Landroid/view/View;)V
 
     :try_end_0
     return-void
@@ -383,128 +436,158 @@
     return-void
 .end method
 
-.method private static pinWalk(Landroid/view/View;IIII)V
-    .locals 10
+.method private static pinWalk(Landroid/view/View;)V
+    .locals 9
 
     :try_start_0
 
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_all
 
-    instance-of v0, p0, Landroid/widget/ImageView;
+    sget v0, Lcom/amzp/tools/PosLock;->sStripBottom:I
 
-    if-eqz v0, :check_group
+    if-lez v0, :group
 
-    move-object v0, p0
+    sget v1, Lcom/amzp/tools/PosLock;->sStripTop:I
 
-    check-cast v0, Landroid/widget/ImageView;
+    if-lez v1, :group
 
-    invoke-virtual {v0}, Landroid/widget/ImageView;->getWidth()I
+    # qualify: ImageView OR clickable
+    instance-of v2, p0, Landroid/widget/ImageView;
 
-    move-result v1
+    if-nez v2, :qual_ok
 
-    invoke-virtual {v0}, Landroid/widget/ImageView;->getHeight()I
+    invoke-virtual {p0}, Landroid/view/View;->isClickable()Z
 
     move-result v2
 
-    if-ne v1, v2, :check_group
+    if-eqz v2, :group
 
-    if-lt v1, p3, :check_group
+    :qual_ok
+    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
 
-    if-gt v1, p4, :check_group
+    move-result v2
+
+    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
+
+    move-result v3
+
+    if-ne v2, v3, :group
+
+    sget v4, Lcom/amzp/tools/PosLock;->sMinPx:I
+
+    if-lt v2, v4, :group
+
+    sget v4, Lcom/amzp/tools/PosLock;->sMaxPx:I
+
+    if-gt v2, v4, :group
+
+    # screen position of the candidate
+    const/4 v4, 0x2
+
+    new-array v4, v4, [I
+
+    invoke-virtual {p0, v4}, Landroid/view/View;->getLocationOnScreen([I)V
+
+    const/4 v5, 0x0
+
+    aget v5, v4, v5                 # left
+
+    const/4 v6, 0x1
+
+    aget v6, v4, v6                 # top
+
+    # band guard: already in/near the tab strip (FAB, tab icons) -> leave
+    shr-int/lit8 v7, v3, 1
+
+    add-int/2addr v7, v6            # center Y
+
+    if-ge v7, v1, :group
 
     # skip anything inside the top bar
-    move-object v3, p0
+    move-object v7, p0
 
-    const/4 v4, 0x0
+    const/4 v8, 0x0
 
     :parent_loop
-    if-eqz v3, :parent_done
+    if-eqz v7, :parent_done
 
-    invoke-virtual {v3}, Landroid/view/View;->getId()I
+    invoke-virtual {v7}, Landroid/view/View;->getId()I
 
-    move-result v5
+    move-result v0
 
-    const v6, 0x7f0a0891
+    const v1, 0x7f0a0891
 
-    if-ne v5, v6, :parent_next
+    if-ne v0, v1, :parent_next
 
-    const/4 v4, 0x1
+    const/4 v8, 0x1
 
     goto :parent_done
 
     :parent_next
-    invoke-virtual {v3}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+    invoke-virtual {v7}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
-    move-result-object v3
+    move-result-object v7
 
-    instance-of v5, v3, Landroid/view/View;
+    instance-of v0, v7, Landroid/view/View;
 
-    if-eqz v5, :parent_done
+    if-eqz v0, :parent_done
 
-    check-cast v3, Landroid/view/View;
+    check-cast v7, Landroid/view/View;
 
     goto :parent_loop
 
     :parent_done
-    if-nez v4, :check_group
+    if-nez v8, :group
 
     # skip our own tools cover
-    invoke-virtual {v0}, Landroid/widget/ImageView;->getTag()Ljava/lang/Object;
+    invoke-virtual {p0}, Landroid/view/View;->getTag()Ljava/lang/Object;
 
-    move-result-object v3
+    move-result-object v0
 
-    if-eqz v3, :do_pin
+    if-eqz v0, :do_pin
 
-    const-string v5, "amzp-tools-cover"
+    const-string v1, "amzp-tools-cover"
 
-    invoke-virtual {v5, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v3
+    move-result v0
 
-    if-nez v3, :check_group
+    if-nez v0, :group
 
     :do_pin
-    const/4 v3, 0x2
+    # dx
+    sget v0, Lcom/amzp/tools/PosLock;->sTargetX:I
 
-    new-array v3, v3, [I
+    sub-int/2addr v0, v5            # dx = targetX - left
 
-    invoke-virtual {v0, v3}, Landroid/widget/ImageView;->getLocationOnScreen([I)V
+    invoke-virtual {p0}, Landroid/view/View;->getTranslationX()F
 
-    const/4 v5, 0x0
+    move-result v1
 
-    aget v5, v3, v5                 # viewLeft
+    int-to-float v0, v0
 
-    const/4 v6, 0x1
+    add-float/2addr v1, v0
 
-    aget v6, v3, v6                 # viewTop
+    invoke-virtual {p0, v1}, Landroid/view/View;->setTranslationX(F)V
 
-    sub-int v7, p1, v5              # dx
+    # dy = stripBottom - height - top
+    sget v0, Lcom/amzp/tools/PosLock;->sStripBottom:I
 
-    invoke-virtual {v0}, Landroid/widget/ImageView;->getTranslationX()F
+    sub-int/2addr v0, v3
 
-    move-result v5
+    sub-int/2addr v0, v6
 
-    int-to-float v7, v7
+    invoke-virtual {p0}, Landroid/view/View;->getTranslationY()F
 
-    add-float/2addr v5, v7
+    move-result v1
 
-    invoke-virtual {v0, v5}, Landroid/widget/ImageView;->setTranslationX(F)V
+    int-to-float v0, v0
 
-    sub-int v5, p2, v1
+    add-float/2addr v1, v0
 
-    sub-int v6, v5, v6              # dy = spacerBottom - viewH - viewTop
+    invoke-virtual {p0, v1}, Landroid/view/View;->setTranslationY(F)V
 
-    invoke-virtual {v0}, Landroid/widget/ImageView;->getTranslationY()F
-
-    move-result v5
-
-    int-to-float v6, v6
-
-    add-float/2addr v5, v6
-
-    invoke-virtual {v0, v5}, Landroid/widget/ImageView;->setTranslationY(F)V
-
-    :check_group
+    :group
     instance-of v0, p0, Landroid/view/ViewGroup;
 
     if-eqz v0, :try_end_0
@@ -528,7 +611,7 @@
 
     if-eqz v3, :child_next
 
-    invoke-static {v3, p1, p2, p3, p4}, Lcom/amzp/tools/PosLock;->pinWalk(Landroid/view/View;IIII)V
+    invoke-static {v3}, Lcom/amzp/tools/PosLock;->pinWalk(Landroid/view/View;)V
 
     :child_next
     add-int/lit8 v2, v2, 0x1
@@ -641,6 +724,8 @@
     sget-object v0, Lcom/amzp/tools/PosLock;->sAct:Landroid/app/Activity;
 
     if-eqz v0, :ret
+
+    invoke-static {v0}, Lcom/amzp/tools/PosLock;->pinIcon(Landroid/app/Activity;)V
 
     invoke-static {v0}, Lcom/amzp/tools/PosLock;->enforce(Landroid/app/Activity;)V
 
