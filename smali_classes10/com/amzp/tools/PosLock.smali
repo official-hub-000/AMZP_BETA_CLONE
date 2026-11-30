@@ -212,9 +212,9 @@
     # skip toast / system windows (type >=2000)
     iget v3, v15, Landroid/view/WindowManager$LayoutParams;->type:I
 
-    const/16 v5, 0x7d0
+    const/16 v5, 0x7d2
 
-    if-ge v3, v5, :next
+    if-eq v3, v5, :next
 
     # visible size >0 and bubble-sized (not a sheet / dialog)
     invoke-virtual {v14}, Landroid/view/View;->getWidth()I

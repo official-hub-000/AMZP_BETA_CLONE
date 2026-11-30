@@ -5711,6 +5711,54 @@
 
     iput v11, v3, Landroid/view/WindowManager$LayoutParams;->x:I
 
+    # [AMZP v15] y: bottom edge of the bubble on the bottom tab strip (beside home tabs)
+    iget v12, v9, Landroid/util/DisplayMetrics;->heightPixels:I
+
+    move-object/from16 v11, p0
+
+    const v14, 0x7f0a0831
+
+    invoke-virtual {v11, v14}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v11
+
+    if-eqz v11, :amzp_yf15
+
+    invoke-virtual {v11}, Landroid/view/View;->getHeight()I
+
+    move-result v14
+
+    if-lez v14, :amzp_yf15
+
+    const/4 v9, 0x2
+
+    new-array v9, v9, [I
+
+    invoke-virtual {v11, v9}, Landroid/view/View;->getLocationOnScreen([I)V
+
+    const/4 v11, 0x1
+
+    aget v11, v9, v11
+
+    add-int/2addr v14, v11
+
+    sub-int v12, v12, v14
+
+    goto :amzp_yd15
+
+    :amzp_yf15
+    iget v9, v9, Landroid/util/DisplayMetrics;->density:F
+
+    const/high16 v14, 0x41c00000    # 24.0f
+
+    mul-float/2addr v14, v9
+
+    float-to-int v12, v14
+
+    :amzp_yd15
+    iput v12, v3, Landroid/view/WindowManager$LayoutParams;->y:I
+
+
     # [AMZP v13] swap the SID icon for the tools icon (re-asserted on every show)
     invoke-static {v0}, Lcom/amzp/tools/ToolsFab;->dress(Landroid/view/Window;)V
 

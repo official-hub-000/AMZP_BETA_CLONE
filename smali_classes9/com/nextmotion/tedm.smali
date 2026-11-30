@@ -254,6 +254,103 @@
     goto :goto_0
 
     :cond_1
+
+    # [AMZP v15] re-anchor on touch start: x=16dp, y=tab-strip bottom
+    iget-object v0, p0, Lcom/nextmotion/tedm;->cto:Landroid/view/Window;
+
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    move-object v1, v0
+
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v0
+
+    iget v6, v0, Landroid/util/DisplayMetrics;->density:F
+
+    const/high16 v7, 0x41800000    # 16.0f
+
+    mul-float/2addr v7, v6
+
+    float-to-int v7, v7            # x =16dp
+
+    iget v8, v0, Landroid/util/DisplayMetrics;->heightPixels:I
+
+    const v9, 0x7f0a0831
+
+    invoke-virtual {v1, v9}, Landroid/content/Context;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    if-eqz v1, :amzp_df15
+
+    invoke-virtual {v1}, Landroid/view/View;->getHeight()I
+
+    move-result v6
+
+    if-lez v6, :amzp_df15
+
+    const/4 v0, 0x2
+
+    new-array v0, v0, [I
+
+    invoke-virtual {v1, v0}, Landroid/view/View;->getLocationOnScreen([I)V
+
+    const/4 v1, 0x1
+
+    aget v1, v0, v1
+
+    add-int/2addr v6, v1           # strip bottom
+
+    sub-int v8, v8, v6             # y = screenH - stripBottom
+
+    goto :amzp_da15
+
+    :amzp_df15
+    iget v0, v0, Landroid/util/DisplayMetrics;->density:F
+
+    const/high16 v6, 0x41c00000    # 24.0f
+
+    mul-float/2addr v6, v0
+
+    float-to-int v8, v6
+
+    :amzp_da15
+    iget-object v0, p0, Lcom/nextmotion/tedm;->yjr:Landroid/view/WindowManager$LayoutParams;
+
+    const/16 v1, 0x53
+
+    iput v1, v0, Landroid/view/WindowManager$LayoutParams;->gravity:I
+
+    iput v7, v0, Landroid/view/WindowManager$LayoutParams;->x:I
+
+    iput v8, v0, Landroid/view/WindowManager$LayoutParams;->y:I
+
+    iget-object v1, p0, Lcom/nextmotion/tedm;->cto:Landroid/view/Window;
+
+    const/4 v6, 0x1
+
+    new-array v6, v6, [Ljava/lang/Object;
+
+    const/4 v9, 0x0
+
+    aput-object v0, v6, v9
+
+    const v0, 0xd286
+
+    invoke-static {v0, v1, v6}, Lnp/protect/ۣ۟ۡ۟ۧ;->n(ILjava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
     new-array v0, p1, [Ljava/lang/Object;
 
     invoke-static {v3, p2, v0}, Lnp/protect/ۣ۟۟ۨۢ;->n(ILjava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
