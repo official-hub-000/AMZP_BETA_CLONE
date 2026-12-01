@@ -7,6 +7,11 @@
 # static fields
 .field private static sLastTapMs:J
 
+# [AMZP v35] theme sampling state for navLabelColor
+.field private static sBestY:I
+
+.field private static sBestColor:I
+
 
 # direct methods
 .method public constructor <init>()V
@@ -149,6 +154,55 @@
 
     invoke-virtual {v0, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
+    # [AMZP v35] match the sibling tab theme: copy the Projects label color onto
+    # BOTH the gear and the "Tools" label (light navbar -> dark glyphs, and the
+    # reverse on dark screens). v34 forced white -> invisible on this white bar.
+    invoke-static {p0}, Lcom/nextmotion/AmzpMenuBridge;->navLabelColor(Landroid/content/Context;)I
+
+    move-result v2
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    const/4 v4, 0x0             # reference-typed on BOTH branches (verifier-safe merge)
+
+    if-eqz v3, :no_ic
+
+    check-cast v3, Landroid/widget/ImageView;
+
+    sget-object v4, Landroid/graphics/PorterDuff$Mode;->SRC_IN:Landroid/graphics/PorterDuff$Mode;
+
+    invoke-virtual {v3, v2, v4}, Landroid/widget/ImageView;->setColorFilter(ILandroid/graphics/PorterDuff$Mode;)V
+
+    invoke-virtual {v3}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v4
+
+    if-eqz v4, :no_ic
+
+    const/16 v5, 0xff
+
+    invoke-virtual {v4, v5}, Landroid/graphics/drawable/Drawable;->setAlpha(I)V
+
+    :no_ic
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    if-eqz v3, :no_lb
+
+    check-cast v3, Landroid/widget/TextView;
+
+    invoke-virtual {v3, v2}, Landroid/widget/TextView;->setTextColor(I)V
+
+    :no_lb
+
     # ---- listeners on the whole column (icon AND label are tappable) ----
     new-instance v1, Lcom/nextmotion/AmzpMenuBridge;
 
@@ -204,41 +258,16 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 8
+    .locals 1
 
-    if-eqz p1, :ret
+    :try_start_0
 
-    # [AMZP v33] double-tap gate: a single (accidental) tap does nothing;
-    # two taps within450ms open the features sheet.
-    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_all
 
-    move-result-wide v0                # v0:v1 = now
-
-    sget-wide v2, Lcom/nextmotion/AmzpMenuBridge;->sLastTapMs:J   # v2:v3 = last
-
-    const-wide/16 v6, 0x0
-
-    cmp-long v4, v2, v6                # last == 0 ?
-
-    if-nez v4, :have_last
-
-    sput-wide v0, Lcom/nextmotion/AmzpMenuBridge;->sLastTapMs:J
-
-    return-void
-
-    :have_last
-
-    sub-long v4, v0, v2                # v4:v5 = now - last
-
-    const-wide/16 v6, 0x1c2            # 450ms
-
-    cmp-long v4, v4, v6                # clobbers v4 (diff already consumed)
-
-    if-gtz v4, :arm                    # too slow -> treat as first tap
-
-    const-wide/16 v4, 0x0
-
-    sput-wide v4, Lcom/nextmotion/AmzpMenuBridge;->sLastTapMs:J
+    # [AMZP v35] single tap opens the After Motion Z Labs features sheet directly.
+    # The "popup everywhere" problem was the floating SID icon (removed in v34,
+    # its Sort Effects trigger neutered) - not this tab.
+    if-eqz p1, :try_end_0
 
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
@@ -246,13 +275,10 @@
 
     invoke-static {v0}, Lcom/nextmotion/AmzpMenuBridge;->open(Landroid/content/Context;)V
 
+    :try_end_0
     return-void
 
-    :arm
-
-    sput-wide v0, Lcom/nextmotion/AmzpMenuBridge;->sLastTapMs:J
-
-    :ret
+    :catch_all
     return-void
 .end method
 
@@ -274,6 +300,128 @@
 
     :no
     const/4 v0, 0x0
+
+    return v0
+.end method
+
+
+# [AMZP v35] DFS: record the bottom-most TextView whose text == "Projects"
+# (the navbar label; the screen title has the same text but a smaller y).
+.method private static collectLabel(Landroid/view/View;)V
+    .locals 4
+
+    if-eqz p0, :ret
+
+    instance-of v0, p0, Landroid/widget/TextView;
+
+    if-eqz v0, :kids
+
+    invoke-virtual {p0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v0
+
+    if-eqz v0, :kids
+
+    const-string v1, "Projects"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :kids
+
+    const/4 v0, 0x2
+
+    new-array v0, v0, [I
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->getLocationOnScreen([I)V
+
+    const/4 v1, 0x1
+
+    aget v1, v0, v1                 # y (bigger = lower on screen)
+
+    sget v0, Lcom/nextmotion/AmzpMenuBridge;->sBestY:I
+
+    if-le v1, v0, :kids             # not lower than the best so far
+
+    sput v1, Lcom/nextmotion/AmzpMenuBridge;->sBestY:I
+
+    invoke-virtual {p0}, Landroid/widget/TextView;->getCurrentTextColor()I
+
+    move-result v0
+
+    sput v0, Lcom/nextmotion/AmzpMenuBridge;->sBestColor:I
+
+    :kids
+    instance-of v0, p0, Landroid/view/ViewGroup;
+
+    if-eqz v0, :ret
+
+    check-cast v0, Landroid/view/ViewGroup;
+
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    :child_loop
+    if-ge v2, v1, :ret
+
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    if-eqz v3, :child_next
+
+    invoke-static {v3}, Lcom/nextmotion/AmzpMenuBridge;->collectLabel(Landroid/view/View;)V
+
+    :child_next
+    add-int/lit8 v2, v2, 0x1
+
+    goto :child_loop
+
+    :ret
+    return-void
+.end method
+
+# [AMZP v35] color of the bottom-most "Projects" navbar label; falls back to
+# #1C1C1E (the light-navbar glyph color) when sampling finds nothing.
+.method private static navLabelColor(Landroid/content/Context;)I
+    .locals 1
+
+    const/4 v0, -0x1
+
+    sput v0, Lcom/nextmotion/AmzpMenuBridge;->sBestY:I
+
+    const v0, 0xff1c1c1e
+
+    sput v0, Lcom/nextmotion/AmzpMenuBridge;->sBestColor:I
+
+    instance-of v0, p0, Landroid/app/Activity;
+
+    if-eqz v0, :done
+
+    move-object v0, p0
+
+    check-cast v0, Landroid/app/Activity;
+
+    invoke-virtual {v0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    if-eqz v0, :done
+
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v0
+
+    if-eqz v0, :done
+
+    invoke-static {v0}, Lcom/nextmotion/AmzpMenuBridge;->collectLabel(Landroid/view/View;)V
+
+    :done
+    sget v0, Lcom/nextmotion/AmzpMenuBridge;->sBestColor:I
 
     return v0
 .end method

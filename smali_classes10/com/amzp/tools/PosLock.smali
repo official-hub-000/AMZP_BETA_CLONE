@@ -659,6 +659,26 @@
 
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_all
 
+    # [AMZP v35] NEVER hide our Tools tab: it is a LinearLayout column now and
+    # would otherwise match the non-ImageView signature-hide rule (v34 bug).
+    invoke-virtual {p0}, Landroid/view/View;->getTag()Ljava/lang/Object;
+
+    move-result-object v0
+
+    if-eqz v0, :not_ours
+
+    const-string v1, "amzp-sid-tab"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :not_ours        # not our tab -> normal walk
+
+    return-void                 # ours -> never hide
+
+    :not_ours
+
     # [AMZP v29] hide the floating SID menu(s):
     #  1) exact ncu.TAG bubble -> also kill its listener so no auto ncu.dialog
     invoke-static {p0}, Lcom/nextmotion/AmzpMenuBridge;->isBubble(Landroid/view/View;)Z
