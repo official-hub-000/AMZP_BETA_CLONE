@@ -46,23 +46,9 @@
 
     invoke-direct {v0, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    # [AMZP v29] tools icon with black outline, same style as Projects/3D Labs tabs
-    # resolve id at runtime (avoids hardcoding a regenerated R id)
-    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v1
-
-    const-string v2, "amzp_tab_tools"
-
-    const-string v3, "drawable"
-
-    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v1, v2, v3, v4}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
-
-    move-result v1
+    # [AMZP v30] tools/gear icon: reuse EXISTING pinned drawable (baseline_settings_24,
+    # id from public.xml - no resource-table changes vs the last stable build)
+    const v1, 0x7f080243
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
 
