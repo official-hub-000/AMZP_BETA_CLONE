@@ -450,15 +450,10 @@
     goto :next
 
     :apply
-    const/16 v3, 0x53               # BOTTOM | LEFT
-
-    iput v3, v15, Landroid/view/WindowManager$LayoutParams;->gravity:I
-
-    iput v4, v15, Landroid/view/WindowManager$LayoutParams;->x:I
-
-    iput v0, v15, Landroid/view/WindowManager$LayoutParams;->y:I
-
-    invoke-interface {v11, v14, v15}, Landroid/view/WindowManager;->updateViewLayout(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    # [AMZP v44] cross-window updateViewLayout REMOVED (legacy floater pin).
+    # Floater is HIDDEN by pinWalk/scrub, never repositioned; mutating a window
+    # via WindowManager was the last native-risk path in the tick.
+    goto :next
 
     :next
     add-int/lit8 v13, v13, 0x1
@@ -1592,6 +1587,12 @@
 .method public run()V
     .locals 3
 
+    # [AMZP v44] ANY Throwable in a step is swallowed and the tick RE-POSTS:
+    # a thrown step previously fell out of run() with NO re-post (dead chain)
+    # or out to the main looper (crash). The loop must survive everything.
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :guard
+
+    :try_start_0
     sget-boolean v0, Lcom/amzp/tools/PosLock;->sRunning:Z
 
     if-eqz v0, :ret
@@ -1608,6 +1609,13 @@
 
     invoke-static {v0}, Lcom/amzp/tools/PosLock;->scrubPage(Landroid/app/Activity;)V
 
+    :try_end_0
+    goto :chain
+
+    :guard
+    move-exception v0
+
+    :chain
     sget-boolean v0, Lcom/amzp/tools/PosLock;->sRunning:Z
 
     if-eqz v0, :ret
