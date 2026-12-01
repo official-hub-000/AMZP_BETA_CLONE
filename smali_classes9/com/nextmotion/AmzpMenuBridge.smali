@@ -48,173 +48,78 @@
 
 # [AMZP v29] build the SID tab view (tools outline icon, tap -> features sheet)
 .method public static createTab(Landroid/content/Context;)Landroid/view/View;
-    .locals 6
+    .locals 5
 
     if-eqz p0, :fail
 
-    # [AMZP v34] full nav tab: gear icon + "Tools" label (matches Projects / 3D Labs)
-    new-instance v0, Landroid/widget/LinearLayout;
+    # [AMZP v37] EXACT v33b body - this rendered visibly in v33; v34's column
+    # rewrite silently failed on-device, so we ship the proven code and add the
+    # "Tools" label as a SEPARATE view from PosLock.ensureSidTab.
+    new-instance v0, Landroid/widget/ImageView;
 
-    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v0, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    const/4 v1, 0x1
+    const v1, 0x7f080243
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    const/4 v1, 0x1
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V    # CENTER_HORIZONTAL
+    move-result-object v1
 
-    # ---- gear icon (existing pinned drawable, full-opacity white) ----
-    new-instance v1, Landroid/widget/ImageView;
+    if-eqz v1, :no_alpha
 
-    invoke-direct {v1, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+    const/16 v2, 0xff
 
-    const v2, 0x7f080243    # baseline_settings_24
-
-    invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setImageResource(I)V
-
-    invoke-virtual {v1}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v2
-
-    if-eqz v2, :no_alpha
-
-    const/16 v3, 0xff
-
-    invoke-virtual {v2, v3}, Landroid/graphics/drawable/Drawable;->setAlpha(I)V
+    invoke-virtual {v1, v2}, Landroid/graphics/drawable/Drawable;->setAlpha(I)V
 
     :no_alpha
 
-    const v2, -0x1
+    const v1, -0x1
 
-    sget-object v3, Landroid/graphics/PorterDuff$Mode;->SRC_IN:Landroid/graphics/PorterDuff$Mode;
+    sget-object v2, Landroid/graphics/PorterDuff$Mode;->SRC_IN:Landroid/graphics/PorterDuff$Mode;
 
-    invoke-virtual {v1, v2, v3}, Landroid/widget/ImageView;->setColorFilter(ILandroid/graphics/PorterDuff$Mode;)V
+    invoke-virtual {v0, v1, v2}, Landroid/widget/ImageView;->setColorFilter(ILandroid/graphics/PorterDuff$Mode;)V
 
-    sget-object v2, Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;
+    sget-object v1, Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;
 
-    invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    const/high16 v2, 0x40800000    # 4.0f
+    const/high16 v1, 0x40800000    # 4.0f
 
-    invoke-static {p0, v2}, Lcom/nextmotion/wsx;->dp(Landroid/content/Context;F)I
+    invoke-static {p0, v1}, Lcom/nextmotion/wsx;->dp(Landroid/content/Context;F)I
 
-    move-result v2
+    move-result v1
 
-    invoke-virtual {v1, v2, v2, v2, v2}, Landroid/widget/ImageView;->setPadding(IIII)V
+    invoke-virtual {v0, v1, v1, v1, v1}, Landroid/widget/ImageView;->setPadding(IIII)V
 
-    # icon size28dp
-    const/high16 v2, 0x41e00000    # 28.0f
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
-    invoke-static {p0, v2}, Lcom/nextmotion/wsx;->dp(Landroid/content/Context;F)I
+    move-result-object v1
 
-    move-result v2
+    invoke-virtual {v1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
 
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+    move-result-object v1
 
-    invoke-direct {v3, v2, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    iget v1, v1, Landroid/util/DisplayMetrics;->density:F
 
-    invoke-virtual {v0, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    const/high16 v2, 0x41000000    # 8.0f
 
-    # ---- "Tools" label ----
-    new-instance v1, Landroid/widget/TextView;
+    mul-float/2addr v2, v1
 
-    invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setElevation(F)V
 
-    const-string v2, "Tools"
-
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    const v2, -0x1    # white, same as sibling labels
-
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
-
-    const/high16 v2, 0x41300000    # 11.0f
-
-    const/4 v3, 0x2                # COMPLEX_UNIT_SP
-
-    invoke-virtual {v1, v2, v3}, Landroid/widget/TextView;->setTextSize(IF)V
-
-    const/high16 v2, 0x40000000    # 2.0f (top gap)
-
-    invoke-static {p0, v2}, Lcom/nextmotion/wsx;->dp(Landroid/content/Context;F)I
-
-    move-result v2
-
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v4, -0x2
-
-    const/4 v5, -0x2
-
-    invoke-direct {v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    iput v2, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
-
-    invoke-virtual {v0, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    # [AMZP v35] match the sibling tab theme: copy the Projects label color onto
-    # BOTH the gear and the "Tools" label (light navbar -> dark glyphs, and the
-    # reverse on dark screens). v34 forced white -> invisible on this white bar.
-    invoke-static {p0}, Lcom/nextmotion/AmzpMenuBridge;->navLabelColor(Landroid/content/Context;)I
-
-    move-result v2
-
-    const/4 v3, 0x0
-
-    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v3
-
-    const/4 v4, 0x0             # reference-typed on BOTH branches (verifier-safe merge)
-
-    if-eqz v3, :no_ic
-
-    check-cast v3, Landroid/widget/ImageView;
-
-    sget-object v4, Landroid/graphics/PorterDuff$Mode;->SRC_IN:Landroid/graphics/PorterDuff$Mode;
-
-    invoke-virtual {v3, v2, v4}, Landroid/widget/ImageView;->setColorFilter(ILandroid/graphics/PorterDuff$Mode;)V
-
-    invoke-virtual {v3}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v4
-
-    if-eqz v4, :no_ic
-
-    const/16 v5, 0xff
-
-    invoke-virtual {v4, v5}, Landroid/graphics/drawable/Drawable;->setAlpha(I)V
-
-    :no_ic
-
-    const/4 v3, 0x1
-
-    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v3
-
-    if-eqz v3, :no_lb
-
-    check-cast v3, Landroid/widget/TextView;
-
-    invoke-virtual {v3, v2}, Landroid/widget/TextView;->setTextColor(I)V
-
-    :no_lb
-
-    # ---- listeners on the whole column (icon AND label are tappable) ----
     new-instance v1, Lcom/nextmotion/AmzpMenuBridge;
 
     invoke-direct {v1}, Lcom/nextmotion/AmzpMenuBridge;-><init>()V
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
 
     const-string v1, "amzp-sid-tab"
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setTag(Ljava/lang/Object;)V
 
     return-object v0
 

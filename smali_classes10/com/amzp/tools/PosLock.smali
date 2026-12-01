@@ -631,9 +631,18 @@
 
     move-result-object v1
 
-    if-nez v1, :raised
+    if-eqz v1, :make
 
-    # ---- first creation ----
+    # [AMZP v37] migrate: v34-v36 installed a LinearLayout column under this tag
+    # (the broken invisible tab) - remove it and rebuild the proven v33 icon.
+    instance-of v2, v1, Landroid/widget/ImageView;
+
+    if-nez v2, :raised
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+
+    :make
+    # ---- creation: EXACT v29/v33 placement (fixed28dp, left16, bottom30) ----
     invoke-static {p0}, Lcom/nextmotion/AmzpMenuBridge;->createTab(Landroid/content/Context;)Landroid/view/View;
 
     move-result-object v1
@@ -651,11 +660,11 @@
 
     iget v2, v2, Landroid/util/DisplayMetrics;->density:F
 
-    # [AMZP v34] wrap-content column (icon + "Tools" label), bottom aligned so the
-    # label sits on the same baseline as Projects / 3D Labs labels
-    const/4 v3, -0x2    # MATCH? no: WRAP_CONTENT = -2
+    const/high16 v3, 0x41e00000    # 28.0f
 
-    const/4 v3, -0x2
+    mul-float/2addr v3, v2
+
+    float-to-int v3, v3
 
     new-instance v4, Landroid/widget/FrameLayout$LayoutParams;
 
@@ -665,8 +674,7 @@
 
     iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    # left margin14dp -> column centered ~x30dp like before
-    const/high16 v3, 0x41600000    # 14.0f
+    const/high16 v3, 0x41800000    # 16.0f
 
     mul-float/2addr v3, v2
 
@@ -674,8 +682,7 @@
 
     iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
-    # bottom margin14dp -> label bottom matches sibling label row
-    const/high16 v3, 0x41600000    # 14.0f
+    const/high16 v3, 0x41f00000    # 30.0f
 
     mul-float/2addr v3, v2
 
@@ -685,6 +692,43 @@
 
     invoke-virtual {v0, v1, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
+    # [AMZP v37] "Tools" label as a SEPARATE simple view (own tag, own listener)
+    const/4 v3, -0x2
+
+    new-instance v4, Landroid/widget/FrameLayout$LayoutParams;
+
+    invoke-direct {v4, v3, v3}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    const/16 v3, 0x53
+
+    iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
+
+    const/high16 v3, 0x41200000    # 10.0f
+
+    mul-float/2addr v3, v2
+
+    float-to-int v3, v3
+
+    iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
+
+    const/high16 v3, 0x41400000    # 12.0f
+
+    mul-float/2addr v3, v2
+
+    float-to-int v3, v3
+
+    iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
+
+    invoke-static {p0}, Lcom/amzp/tools/PosLock;->newLabel(Landroid/content/Context;)Landroid/view/View;
+
+    move-result-object v3
+
+    if-eqz v3, :no_lb
+
+    invoke-virtual {v0, v3, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    :no_lb
+
     :raised
     # keep the tab above the Compose navbar so taps reach it
     invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->bringChildToFront(Landroid/view/View;)V
@@ -692,6 +736,24 @@
     const/high16 v2, 0x41c00000    # 24.0f
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setElevation(F)V
+
+    # [AMZP v37] label: front + elevation, then theme-paint icon AND label
+    const-string v2, "amzp-sid-tab-label"
+
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v2
+
+    if-eqz v2, :paint
+
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->bringChildToFront(Landroid/view/View;)V
+
+    const/high16 v3, 0x41c00000    # 24.0f
+
+    invoke-virtual {v2, v3}, Landroid/view/View;->setElevation(F)V
+
+    :paint
+    invoke-static {p0, v1, v2}, Lcom/amzp/tools/PosLock;->paintTab(Landroid/app/Activity;Landroid/view/View;Landroid/view/View;)V
 
     :try_end_0
     return-void
@@ -1014,6 +1076,133 @@
     return-void
 
     :catch_all
+    return-void
+.end method
+
+# [AMZP v37] the "Tools" caption under the gear (separate view -> each piece is
+# as simple as the v33 gear that is proven to render).
+.method private static newLabel(Landroid/content/Context;)Landroid/view/View;
+    .locals 3
+
+    if-eqz p0, :fail
+
+    new-instance v0, Landroid/widget/TextView;
+
+    invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    const-string v1, "Tools"
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const v1, 0xff1c1c1e
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/high16 v1, 0x41300000    # 11.0f
+
+    const/4 v2, 0x2                # COMPLEX_UNIT_SP
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/TextView;->setTextSize(IF)V
+
+    const/4 v2, 0x1                # CENTER so the caption sits under the gear
+
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setGravity(I)V
+
+    const-string v1, "amzp-sid-tab-label"
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
+
+    # tapping the caption opens the features sheet too
+    new-instance v1, Lcom/nextmotion/AmzpMenuBridge;
+
+    invoke-direct {v1}, Lcom/nextmotion/AmzpMenuBridge;-><init>()V
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
+
+    return-object v0
+
+    :fail
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+# [AMZP v37] theme paint: glyph color follows the system night flag (uiMode) -
+# day -> #1C1C1E (matches the white Projects navbar), night -> white. Applied
+# EVERY tick so theme toggles track live. No view-tree sampling (navbar labels
+# are Compose -> not findable as TextViews; sampling picked up the white chip).
+.method private static paintTab(Landroid/app/Activity;Landroid/view/View;Landroid/view/View;)V
+    .locals 4
+
+    if-eqz p0, :ret
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    if-eqz v0, :ret
+
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object v0
+
+    if-eqz v0, :ret
+
+    iget v0, v0, Landroid/content/res/Configuration;->uiMode:I
+
+    const/16 v1, 0x30              # UI_MODE_NIGHT_MASK
+
+    and-int/2addr v0, v1
+
+    const/16 v1, 0x20              # UI_MODE_NIGHT_YES
+
+    if-ne v0, v1, :day
+
+    const v0, -0x1                 # night -> white
+
+    goto :paint
+
+    :day
+    const v0, 0xff1c1c1e           # day -> dark, matches Projects/3D Labs
+
+    :paint
+    if-eqz p1, :lb
+
+    instance-of v1, p1, Landroid/widget/ImageView;
+
+    if-eqz v1, :lb
+
+    check-cast p1, Landroid/widget/ImageView;
+
+    invoke-virtual {p1}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    if-eqz v1, :al
+
+    const/16 v2, 0xff
+
+    invoke-virtual {v1, v2}, Landroid/graphics/drawable/Drawable;->setAlpha(I)V
+
+    :al
+    sget-object v1, Landroid/graphics/PorterDuff$Mode;->SRC_IN:Landroid/graphics/PorterDuff$Mode;
+
+    invoke-virtual {p1, v0, v1}, Landroid/widget/ImageView;->setColorFilter(ILandroid/graphics/PorterDuff$Mode;)V
+
+    :lb
+    if-eqz p2, :ret
+
+    instance-of v1, p2, Landroid/widget/TextView;
+
+    if-eqz v1, :ret
+
+    check-cast p2, Landroid/widget/TextView;
+
+    invoke-virtual {p2, v0}, Landroid/widget/TextView;->setTextColor(I)V
+
+    :ret
     return-void
 .end method
 
