@@ -17,21 +17,48 @@
     return-void
 .end method
 
-# [AMZP v29] open the SID FEATURES sheet (ewygn.panel = "After Motion Z Labs" menu).
-# NEVER call ncu.dialog here: that is the "Sort Effects" popup the user complained about.
+# [AMZP v40] open the features as a FULL PAGE (AmzpToolsPage activity) instead
+# of the ewygn.panel dialog the user called "spamming". Debounced via
+# sLastTapMs (1200 ms) so one physical tap can never stack two windows.
+# NEVER call ncu.dialog here: that is the "Sort Effects" popup (standing ban).
 .method public static open(Landroid/content/Context;)V
-    .locals 1
+    .locals 4
 
     if-eqz p0, :ret
 
     :try_start_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_all
 
-    move-object v0, p0
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
-    check-cast v0, Landroid/app/Activity;
+    move-result-wide v0
 
-    invoke-static {v0}, Lcom/nextmotion/ewygn;->panel(Landroid/app/Activity;)V
+    sget-wide v2, Lcom/nextmotion/AmzpMenuBridge;->sLastTapMs:J
+
+    sub-long/2addr v0, v2
+
+    const-wide v2, 0x4b0
+
+    cmp-long v2, v0, v2
+
+    if-gez v2, :go
+
+    return-void
+
+    :go
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    sput-wide v0, Lcom/nextmotion/AmzpMenuBridge;->sLastTapMs:J
+
+    new-instance v0, Landroid/content/Intent;
+
+    const-class v1, Lcom/nextmotion/AmzpToolsPage;
+
+    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
 
     :try_end_0
     :catch_all

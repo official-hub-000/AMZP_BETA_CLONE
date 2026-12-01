@@ -17,7 +17,9 @@ python3 - <<EOF
 import zipfile, struct, sys
 z = zipfile.ZipFile("build_$VER")
 n = struct.unpack_from("<I", z.read("classes9.dex"), 96)[0]
-assert n == 2260, f"classes9 has {n} classes, expected 2260 — locale dropped files!"
+# >=2260 (not ==): v40 adds com.nextmotion.AmzpToolsPage (+1). The locale bug
+# DROPS ~82 Arabic-named classes -> n would fall well below 2260 and fail here.
+assert n >= 2260, f"classes9 has {n} classes, expected >=2260 — locale dropped files!"
 print("classes9:", n, "OK")
 EOF
 python3 toolchain_local/align_apk.py "build_$VER" "build_${VER}a.apk"

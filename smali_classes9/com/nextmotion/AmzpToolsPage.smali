@@ -1,0 +1,241 @@
+.class public Lcom/nextmotion/AmzpToolsPage;
+.super Landroid/app/Activity;
+.implements Landroid/view/View$OnClickListener;
+
+
+# [AMZP v40] Full-screen "After Motion Z Labs" features PAGE replacing the
+# ewygn.panel dialog popup (user: "pop up is spamming" + "I want a new page
+# instead of the pop up"). Lives in com.nextmotion ON PURPOSE: ewygn.items(),
+# ewygn.row() and ewygn.text() are package-private, so this class MUST share
+# the package or ART throws IllegalAccessError (the wqea lesson).
+# Rows are built by ewygn.row() itself, so every feature's tap action
+# (ygou.onClick -> dismiss(null-safe) -> launch(activity, id)) is the exact
+# original behaviour - nothing is re-implemented, nothing can drift.
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Landroid/app/Activity;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method protected onCreate(Landroid/os/Bundle;)V
+    .locals 10
+
+    invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
+
+    :try_start_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_all
+
+    # ---- density (dp -> px for paddings/margins) ----
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v0
+
+    iget v2, v0, Landroid/util/DisplayMetrics;->density:F
+
+    # ---- scroll container, panel navy #1E2239 ----
+    new-instance v0, Landroid/widget/ScrollView;
+
+    invoke-direct {v0, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+
+    const v1, 0xff1e2239
+
+    invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->setBackgroundColor(I)V
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->setFillViewport(Z)V
+
+    # ---- column ----
+    new-instance v1, Landroid/widget/LinearLayout;
+
+    invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    const/high16 v3, 0x41a00000    # 20.0f
+
+    mul-float/2addr v3, v2
+
+    float-to-int v3, v3
+
+    invoke-virtual {v1, v3, v3, v3, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    # ---- title ----
+    const-string v4, "After Motion Z Labs"
+
+    const/high16 v5, 0x41b00000    # 22.0f
+
+    const v6, 0xff00ffa8
+
+    invoke-static {p0, v4, v5, v6}, Lcom/nextmotion/ewygn;->text(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/TextView;
+
+    move-result-object v4
+
+    if-eqz v4, :no_title
+
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v8, -0x2
+
+    const/4 v9, -0x2
+
+    invoke-direct {v7, v8, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v1, v4, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    :no_title
+
+    # ---- subtitle ----
+    const-string v4, "Features Added By Satriyaid"
+
+    const/high16 v5, 0x41400000    # 12.0f
+
+    const v6, 0xff8e91a3
+
+    invoke-static {p0, v4, v5, v6}, Lcom/nextmotion/ewygn;->text(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/TextView;
+
+    move-result-object v4
+
+    if-eqz v4, :no_sub
+
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v8, -0x2
+
+    const/4 v9, -0x2
+
+    invoke-direct {v7, v8, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    const/high16 v8, 0x40a00000    # 5.0f
+
+    mul-float/2addr v8, v2
+
+    float-to-int v8, v8
+
+    iput v8, v7, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    invoke-virtual {v1, v4, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    :no_sub
+
+    # ---- feature rows (ewygn.items() = the15 ffrv entries; ewygn.row()
+    #      builds each card AND wires its original click -> launch) ----
+    invoke-static {}, Lcom/nextmotion/ewygn;->items()[Lcom/nextmotion/ffrv;
+
+    move-result-object v5
+
+    if-eqz v5, :after_rows
+
+    array-length v6, v5
+
+    const/4 v7, 0x0
+
+    :loop
+    if-ge v7, v6, :after_rows
+
+    aget-object v8, v5, v7
+
+    if-eqz v8, :next
+
+    const/4 v3, 0x0               # null Dialog: ygou.onClick guards dismiss in try/catch
+
+    invoke-static {p0, v3, v8}, Lcom/nextmotion/ewygn;->row(Landroid/app/Activity;Landroid/app/Dialog;Lcom/nextmotion/ffrv;)Landroid/view/View;
+
+    move-result-object v9
+
+    if-eqz v9, :next
+
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v4, -0x1
+
+    const/4 v8, -0x2
+
+    invoke-direct {v3, v4, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    const/high16 v4, 0x41200000    # 10.0f
+
+    mul-float/2addr v4, v2
+
+    float-to-int v4, v4
+
+    iput v4, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    invoke-virtual {v1, v9, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    :next
+    add-int/lit8 v7, v7, 0x1
+
+    goto :loop
+
+    :after_rows
+
+    # ---- CLOSE (same affordance as the old dialog) ----
+    const-string v4, "CLOSE"
+
+    const/high16 v5, 0x41700000    # 15.0f
+
+    const v6, 0xff00ffa8
+
+    invoke-static {p0, v4, v5, v6}, Lcom/nextmotion/ewygn;->text(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/TextView;
+
+    move-result-object v4
+
+    if-eqz v4, :no_close
+
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v8, -0x2
+
+    const/4 v9, -0x2
+
+    invoke-direct {v7, v8, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    const/high16 v8, 0x41c00000    # 24.0f
+
+    mul-float/2addr v8, v2
+
+    float-to-int v8, v8
+
+    iput v8, v7, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    invoke-virtual {v4, p0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-virtual {v1, v4, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    :no_close
+
+    invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
+
+    invoke-virtual {p0, v0}, Lcom/nextmotion/AmzpToolsPage;->setContentView(Landroid/view/View;)V
+
+    :try_end_0
+    :catch_all
+    return-void
+.end method
+
+
+.method public onClick(Landroid/view/View;)V
+    .locals 0
+
+    :try_start_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_all
+
+    invoke-virtual {p0}, Lcom/nextmotion/AmzpToolsPage;->finish()V
+
+    :try_end_0
+    :catch_all
+    return-void
+.end method

@@ -607,7 +607,7 @@
 
 # [AMZP v27] add the SID tab into the bottom nav row (idempotent, always on top)
 .method private static ensureSidTab(Landroid/app/Activity;)V
-    .locals 5
+    .locals 7
 
     :try_start_0
 
@@ -660,7 +660,7 @@
 
     iget v2, v2, Landroid/util/DisplayMetrics;->density:F
 
-    const/high16 v3, 0x41e00000    # 28.0f
+    const/high16 v3, 0x42000000    # 32.0f  [AMZP v40] match Projects/3D Labs glyph size
 
     mul-float/2addr v3, v2
 
@@ -682,7 +682,7 @@
 
     iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
-    const/high16 v3, 0x41f00000    # 30.0f
+    const/high16 v3, 0x42a80000    # 53.0f  [AMZP v40] icon centre = Projects/3D Labs icon centre
 
     mul-float/2addr v3, v2
 
@@ -692,30 +692,46 @@
 
     invoke-virtual {v0, v1, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    # [AMZP v37] "Tools" label as a SEPARATE simple view (own tag, own listener)
-    const/4 v3, -0x2
+    # [AMZP v40] label LP: width = icon box (32dp) so TextView CENTER gravity
+    # centres the caption under the gear; bottom26dp aligns the caption row
+    # with the Projects / 3D Labs captions.
+    const/high16 v3, 0x41800000    # 16.0f
+
+    mul-float/2addr v3, v2
+
+    float-to-int v3, v3
+
+    move v5, v3                    # leftMargin = 16dp (same as icon)
+
+    const/high16 v3, 0x41d00000    # 26.0f
+
+    mul-float/2addr v3, v2
+
+    float-to-int v3, v3
+
+    move v6, v3                    # bottomMargin = 26dp
+
+    const/high16 v3, 0x42000000    # 32.0f
+
+    mul-float/2addr v3, v2
+
+    float-to-int v3, v3            # width = 32dp
+
+    const/4 v2, -0x2               # height = wrap_content (density consumed)
 
     new-instance v4, Landroid/widget/FrameLayout$LayoutParams;
 
-    invoke-direct {v4, v3, v3}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v4, v3, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     const/16 v3, 0x53
 
     iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    const/high16 v3, 0x41200000    # 10.0f
-
-    mul-float/2addr v3, v2
-
-    float-to-int v3, v3
+    move v3, v5
 
     iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
-    const/high16 v3, 0x41400000    # 12.0f
-
-    mul-float/2addr v3, v2
-
-    float-to-int v3, v3
+    move v3, v6
 
     iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
 
@@ -1122,15 +1138,25 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    const/high16 v1, 0x41300000    # 11.0f
+    const/high16 v1, 0x41300000    # 11.0f  size
 
-    const/4 v2, 0x2                # COMPLEX_UNIT_SP
+    const/4 v2, 0x1                # COMPLEX_UNIT_SP  [AMZP v40] was2 + swapped args
 
-    invoke-virtual {v0, v1, v2}, Landroid/widget/TextView;->setTextSize(IF)V
+    invoke-virtual {v0, v2, v1}, Landroid/widget/TextView;->setTextSize(IF)V    # (int unit, float size)
 
-    const/4 v2, 0x1                # CENTER so the caption sits under the gear
+    const/16 v2, 0x11              # Gravity.CENTER  [AMZP v40] was 1 = LEFT
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setGravity(I)V
+
+    sget-object v1, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
+
+    const/4 v2, 0x1                # Typeface.BOLD  [AMZP v40] match nav label weight
+
+    invoke-static {v1, v2}, Landroid/graphics/Typeface;->create(Landroid/graphics/Typeface;I)Landroid/graphics/Typeface;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
     const-string v1, "amzp-sid-tab-label"
 
