@@ -68,9 +68,48 @@
 
     mul-float/2addr v3, v2
 
-    float-to-int v3, v3
+    float-to-int v3, v3            # side/bottom pad = 20dp
 
-    invoke-virtual {v1, v3, v3, v3, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    # top pad = status_bar_height + 16dp  [AMZP v41] title was under the status bar
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v4
+
+    const-string v5, "status_bar_height"
+
+    const-string v6, "dimen"
+
+    const-string v7, "android"
+
+    invoke-virtual {v4, v5, v6, v7}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v5
+
+    if-lez v5, :no_sh
+
+    invoke-virtual {v4, v5}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    move-result v4
+
+    goto :sh_ok
+
+    :no_sh
+    const/high16 v4, 0x41c00000    # 24.0f fallback
+
+    mul-float/2addr v4, v2
+
+    float-to-int v4, v4
+
+    :sh_ok
+    const/high16 v5, 0x41800000    # 16.0f
+
+    mul-float/2addr v5, v2
+
+    float-to-int v5, v5
+
+    add-int/2addr v4, v5           # statusH + 16dp
+
+    invoke-virtual {v1, v3, v4, v3, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     # ---- title ----
     const-string v4, "After Motion Z Labs"
@@ -220,6 +259,8 @@
     invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
 
     invoke-virtual {p0, v0}, Lcom/nextmotion/AmzpToolsPage;->setContentView(Landroid/view/View;)V
+
+    invoke-static {p0}, Lcom/amzp/tools/PosLock;->scrubPage(Landroid/app/Activity;)V    # [AMZP v41]
 
     :try_end_0
     :catch_all

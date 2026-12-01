@@ -615,6 +615,16 @@
 
     if-eqz p0, :try_end_0
 
+    # [AMZP v41] the Tools tab belongs to the app screens, never to our own
+    # full-page ToolsPage (it was rendering on top of the features rows).
+    instance-of v2, p0, Lcom/nextmotion/AmzpToolsPage;
+
+    if-eqz v2, :not_ours_page
+
+    return-void
+
+    :not_ours_page
+
     const v0, 0x01020002    # android.R.id.content
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
@@ -682,7 +692,7 @@
 
     iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
-    const/high16 v3, 0x42a80000    # 53.0f  [AMZP v40] icon centre = Projects/3D Labs icon centre
+    const/high16 v3, 0x42340000    # 45.0f  [AMZP v41] recalibrated d=3.0: centre y=2520 = Projects
 
     mul-float/2addr v3, v2
 
@@ -1119,6 +1129,206 @@
     return-void
 .end method
 
+# [AMZP v41] extra floater scrub for AmzpToolsPage. The page has no tabsSpacer
+# so pinWalk's signature-hide is disabled there, and the page's SID copy can
+# lack ncu's tag/drawable signatures — so use a geometric rule too: roughly
+# square,60-260px, hugging the right screen edge (chevrons are19px wide and
+#115px from the edge, cards are1124px wide — both safely excluded).
+.method public static scrubPage(Landroid/app/Activity;)V
+    .locals 4
+
+    :try_start_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_all
+
+    if-eqz p0, :ret
+
+    instance-of v0, p0, Lcom/nextmotion/AmzpToolsPage;
+
+    if-eqz v0, :ret
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    if-eqz v0, :ret
+
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v0
+
+    if-eqz v0, :ret
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v1
+
+    iget v1, v1, Landroid/util/DisplayMetrics;->widthPixels:I
+
+    invoke-static {v0, v1}, Lcom/amzp/tools/PosLock;->scrubView(Landroid/view/View;I)V
+
+    :try_end_0
+    :ret
+    return-void
+
+    :catch_all
+    return-void
+.end method
+
+.method private static scrubView(Landroid/view/View;I)V
+    .locals 5
+
+    :try_start_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_all
+
+    if-eqz p0, :ret
+
+    invoke-virtual {p0}, Landroid/view/View;->getTag()Ljava/lang/Object;
+
+    move-result-object v0
+
+    if-eqz v0, :tag_done
+
+    const-string v1, "amzp-sid-tab"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :lbl_chk
+
+    goto :recurse
+
+    :lbl_chk
+    const-string v1, "amzp-sid-tab-label"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :tag_done
+
+    goto :recurse
+
+    :tag_done
+    invoke-static {p0}, Lcom/amzp/tools/PosLock;->bub(Landroid/view/View;)Z
+
+    move-result v0
+
+    if-nez v0, :geom
+
+    goto :hide
+
+    :geom
+    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
+
+    move-result v0
+
+    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
+
+    move-result v1
+
+    const/16 v2, 0x3c              # 60px min
+
+    if-ge v0, v2, :recurse
+
+    if-ge v1, v2, :recurse
+
+    const/16 v2, 0x104             # 260px max
+
+    if-gt v0, v2, :recurse
+
+    if-gt v1, v2, :recurse
+
+    sub-int v2, v0, v1
+
+    invoke-static {v2}, Ljava/lang/Math;->abs(I)I
+
+    move-result v2
+
+    const/16 v3, 0x18              # 24px tolerance
+
+    if-gt v2, v3, :wider
+
+    goto :sq_ok
+
+    :wider
+    shr-int/lit8 v3, v0, 0x2       # width/4
+
+    if-gt v2, v3, :recurse
+
+    :sq_ok
+    const/4 v2, 0x2
+
+    new-array v2, v2, [I
+
+    invoke-virtual {p0, v2}, Landroid/view/View;->getLocationOnScreen([I)V
+
+    const/4 v3, 0x0
+
+    aget v3, v2, v3               # left
+
+    add-int/2addr v3, v0           # right edge
+
+    add-int/lit8 v4, p1, -0x3c     # screenW - 60
+
+    if-ge v3, v4, :recurse
+
+    :hide
+    const/4 v0, 0x4                # INVISIBLE
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setVisibility(I)V
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setClickable(Z)V
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    const/high16 v0, 0x00000000
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setAlpha(F)V
+
+    :recurse
+    instance-of v0, p0, Landroid/view/ViewGroup;
+
+    if-eqz v0, :ret
+
+    check-cast p0, Landroid/view/ViewGroup;
+
+    invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    :cloop
+    if-ge v1, v0, :ret
+
+    invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v2
+
+    if-eqz v2, :cnext
+
+    invoke-static {v2, p1}, Lcom/amzp/tools/PosLock;->scrubView(Landroid/view/View;I)V
+
+    :cnext
+    add-int/lit8 v1, v1, 0x1
+
+    goto :cloop
+
+    :try_end_0
+    :ret
+    return-void
+
+    :catch_all
+    return-void
+.end method
+
 # [AMZP v37] the "Tools" caption under the gear (separate view -> each piece is
 # as simple as the v33 gear that is proven to render).
 .method private static newLabel(Landroid/content/Context;)Landroid/view/View;
@@ -1361,6 +1571,8 @@
     invoke-static {v0}, Lcom/amzp/tools/PosLock;->ensureSidTab(Landroid/app/Activity;)V
 
     invoke-static {v0}, Lcom/amzp/tools/PosLock;->enforce(Landroid/app/Activity;)V
+
+    invoke-static {v0}, Lcom/amzp/tools/PosLock;->scrubPage(Landroid/app/Activity;)V
 
     sget-boolean v0, Lcom/amzp/tools/PosLock;->sRunning:Z
 
