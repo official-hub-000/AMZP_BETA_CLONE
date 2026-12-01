@@ -277,13 +277,7 @@
 
     check-cast v14, Landroid/view/View;
 
-    # [AMZP v26] only walk the activity decor (skip dialogs/overlay windows)
-    if-eqz v8, :next
-
-    if-ne v14, v8, :next
-
-    invoke-static {v14}, Lcom/amzp/tools/PosLock;->pinWalk(Landroid/view/View;)V
-
+    # [AMZP v34] fetch params first (shared by decor + overlay branches)
     invoke-interface {v10, v13}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v15
@@ -293,6 +287,45 @@
     if-eqz v14, :next
 
     if-eqz v15, :next
+
+    if-eqz v8, :next
+
+    # decor -> full walk, then the existing pin/snap logic below
+    if-ne v14, v8, :ovl
+
+    invoke-static {v14}, Lcom/amzp/tools/PosLock;->pinWalk(Landroid/view/View;)V
+
+    goto :token_check
+
+    :ovl
+    # [AMZP v34] overlay window: remove the floating SID icon inside it
+    iget v3, v15, Landroid/view/WindowManager$LayoutParams;->type:I
+
+    const/16 v5, 0x7d0             #2000: system-window floor (dialogs/IME below)
+
+    if-lt v3, v5, :ovl_sys
+
+    const/4 v5, 0x0
+
+    invoke-static {v14, v5}, Lcom/amzp/tools/PosLock;->pinWalkOverlay(Landroid/view/View;Z)V
+
+    goto :next
+
+    :ovl_sys
+    const/16 v5, 0x7d2             # toast2002: skip
+
+    if-ne v3, v5, :ovl_full
+
+    goto :next
+
+    :ovl_full
+    const/4 v5, 0x1
+
+    invoke-static {v14, v5}, Lcom/amzp/tools/PosLock;->pinWalkOverlay(Landroid/view/View;Z)V
+
+    goto :next
+
+    :token_check
 
     # attached?
     invoke-virtual {v14}, Landroid/view/View;->getWindowToken()Landroid/os/IBinder;
@@ -570,23 +603,22 @@
 
     iget v2, v2, Landroid/util/DisplayMetrics;->density:F
 
-    #28dp square - matches Projects / 3D Labs tab icon size
-    const/high16 v3, 0x41e00000    # 28.0f
+    # [AMZP v34] wrap-content column (icon + "Tools" label), bottom aligned so the
+    # label sits on the same baseline as Projects / 3D Labs labels
+    const/4 v3, -0x2    # MATCH? no: WRAP_CONTENT = -2
 
-    mul-float/2addr v3, v2
-
-    float-to-int v3, v3
+    const/4 v3, -0x2
 
     new-instance v4, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v4, v3, v3}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
-    const/16 v3, 0x53    # BOTTOM | LEFT (v32: empty slot beside Projects, no cell overlap)
+    const/16 v3, 0x53    # BOTTOM | LEFT (empty slot beside Projects)
 
     iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    # left margin16dp -> icon center ~30dp, left of the Projects cell (~90dp)
-    const/high16 v3, 0x41800000    # 16.0f
+    # left margin14dp -> column centered ~x30dp like before
+    const/high16 v3, 0x41600000    # 14.0f
 
     mul-float/2addr v3, v2
 
@@ -594,8 +626,8 @@
 
     iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
-    # bottom margin30dp -> icon center ~44dp from bottom = same row as other tab icons
-    const/high16 v3, 0x41f00000    # 30.0f
+    # bottom margin14dp -> label bottom matches sibling label row
+    const/high16 v3, 0x41600000    # 14.0f
 
     mul-float/2addr v3, v2
 
@@ -772,6 +804,131 @@
     if-eqz v3, :child_next
 
     invoke-static {v3}, Lcom/amzp/tools/PosLock;->pinWalk(Landroid/view/View;)V
+
+    :child_next
+    add-int/lit8 v2, v2, 0x1
+
+    goto :child_loop
+
+    :try_end_0
+    return-void
+
+    :catch_all
+    return-void
+.end method
+
+# [AMZP v34] hide the floating SID icon inside ITS OWN overlay window.
+# p1=allowSignature: false -> only the exact ncu.TAG bubble (safe in any window);
+# true -> also any clickable24-100dp view (the floater may be untagged).
+.method private static pinWalkOverlay(Landroid/view/View;Z)V
+    .locals 4
+
+    :try_start_0
+
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_all
+
+    invoke-static {p0}, Lcom/nextmotion/AmzpMenuBridge;->isBubble(Landroid/view/View;)Z
+
+    move-result v0
+
+    if-nez v0, :check_sig
+
+    const/4 v0, 0x4
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setVisibility(I)V
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setClickable(Z)V
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    goto :recurse
+
+    :check_sig
+
+    if-eqz p1, :recurse
+
+    invoke-virtual {p0}, Landroid/view/View;->isClickable()Z
+
+    move-result v0
+
+    if-eqz v0, :recurse
+
+    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
+
+    move-result v1
+
+    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
+
+    move-result v2
+
+    sget v3, Lcom/amzp/tools/PosLock;->sPinMin:I
+
+    if-lt v1, v3, :recurse
+
+    if-lt v2, v3, :recurse
+
+    sget v3, Lcom/amzp/tools/PosLock;->sPinMax:I
+
+    if-gt v1, v3, :recurse
+
+    if-gt v2, v3, :recurse
+
+    invoke-virtual {p0}, Landroid/view/View;->getTag()Ljava/lang/Object;
+
+    move-result-object v1
+
+    if-eqz v1, :hide
+
+    const-string v2, "amzp-sid-tab"
+
+    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :recurse
+
+    :hide
+    const/4 v1, 0x4
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->setClickable(Z)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    :recurse
+    instance-of v0, p0, Landroid/view/ViewGroup;
+
+    if-eqz v0, :try_end_0
+
+    move-object v0, p0
+
+    check-cast v0, Landroid/view/ViewGroup;
+
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    :child_loop
+    if-ge v2, v1, :try_end_0
+
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    if-eqz v3, :child_next
+
+    invoke-static {v3, p1}, Lcom/amzp/tools/PosLock;->pinWalkOverlay(Landroid/view/View;Z)V
 
     :child_next
     add-int/lit8 v2, v2, 0x1
