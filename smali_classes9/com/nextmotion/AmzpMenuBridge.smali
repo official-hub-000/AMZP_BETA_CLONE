@@ -70,12 +70,9 @@
 
     :no_alpha
 
-    # [AMZP v33] same color as Projects / 3D Labs icons: force pure white
     const v1, -0x1    # #FFFFFFFF
 
-    invoke-static {}, Landroid/graphics/PorterDuff$Mode;->SRC_IN:Landroid/graphics/PorterDuff$Mode;
-
-    move-result-object v2
+    sget-object v2, Landroid/graphics/PorterDuff$Mode;->SRC_IN:Landroid/graphics/PorterDuff$Mode;
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/ImageView;->setColorFilter(ILandroid/graphics/PorterDuff$Mode;)V
 
