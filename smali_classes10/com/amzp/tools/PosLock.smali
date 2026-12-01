@@ -99,7 +99,7 @@
 
     sput v7, Lcom/amzp/tools/PosLock;->sMaxPx:I
 
-    const/high16 v7, 0x42000000    # 32.0f (strict pin)
+    const/high16 v7, 0x41c00000    # 24.0f (strict pin)
 
     mul-float/2addr v7, v3
 
@@ -107,7 +107,7 @@
 
     sput v7, Lcom/amzp/tools/PosLock;->sPinMin:I
 
-    const/high16 v7, 0x42880000    # 72.0f (strict pin)
+    const/high16 v7, 0x42c80000    # 100.0f (strict pin)
 
     mul-float/2addr v7, v3
 
@@ -277,7 +277,11 @@
 
     check-cast v14, Landroid/view/View;
 
-    # [AMZP v19] pin inside EVERY window root (overlay windows included)
+    # [AMZP v26] only walk the activity decor (skip dialogs/overlay windows)
+    if-eqz v8, :next
+
+    if-ne v14, v8, :next
+
     invoke-static {v14}, Lcom/amzp/tools/PosLock;->pinWalk(Landroid/view/View;)V
 
     invoke-interface {v10, v13}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -379,61 +383,6 @@
     add-int/lit8 v13, v13, 0x1
 
     goto :loop
-
-    # [AMZP v23] post-loop pass: wash every non-activity window root blue
-    const/4 v13, 0x0
-
-    :loop2
-    if-ge v13, v12, :try_end_0
-
-    invoke-interface {v9, v13}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v14
-
-    check-cast v14, Landroid/view/View;
-
-    if-eqz v14, :next2
-
-    if-eqz v8, :next2
-
-    if-eq v14, v8, :next2
-
-    :try_start_wash
-    invoke-virtual {v14}, Landroid/view/View;->getOverlay()Landroid/view/ViewOverlay;
-
-    move-result-object v2
-
-    if-eqz v2, :next2
-
-    invoke-virtual {v2}, Landroid/view/ViewOverlay;->clear()V
-
-    new-instance v3, Landroid/graphics/drawable/ColorDrawable;
-
-    const v4, 0x330000ff
-
-    invoke-direct {v3, v4}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
-
-    const/4 v4, 0x0
-
-    invoke-virtual {v14}, Landroid/view/View;->getWidth()I
-
-    move-result v6
-
-    invoke-virtual {v14}, Landroid/view/View;->getHeight()I
-
-    move-result v7
-
-    invoke-virtual {v3, v4, v4, v6, v7}, Landroid/graphics/drawable/ColorDrawable;->setBounds(IIII)V
-
-    invoke-virtual {v2, v3}, Landroid/view/ViewOverlay;->add(Landroid/graphics/drawable/Drawable;)V
-
-    :try_end_wash
-    .catch Ljava/lang/Throwable; {:try_start_wash .. :try_end_wash} :next2
-
-    :next2
-    add-int/lit8 v13, v13, 0x1
-
-    goto :loop2
 
     :try_end_0
     return-void
@@ -549,7 +498,7 @@
 
     sput v3, Lcom/amzp/tools/PosLock;->sMaxPx:I
 
-    const/high16 v3, 0x42000000    # 32.0f (strict pin)
+    const/high16 v3, 0x41c00000    # 24.0f (strict pin)
 
     mul-float/2addr v3, v1
 
@@ -557,7 +506,7 @@
 
     sput v3, Lcom/amzp/tools/PosLock;->sPinMin:I
 
-    const/high16 v3, 0x42880000    # 72.0f (strict pin)
+    const/high16 v3, 0x42c80000    # 100.0f (strict pin)
 
     mul-float/2addr v3, v1
 
@@ -566,71 +515,6 @@
     sput v3, Lcom/amzp/tools/PosLock;->sPinMax:I
 
     :no_strip
-    # [AMZP v22] loop-proof dot at SCREEN CENTER of decor (v7):72px red, on top
-    invoke-virtual {v7}, Landroid/view/View;->getOverlay()Landroid/view/ViewOverlay;
-
-    move-result-object v2
-
-    if-eqz v2, :walk
-
-    invoke-virtual {v2}, Landroid/view/ViewOverlay;->clear()V
-
-    invoke-virtual {v7}, Landroid/view/View;->getWidth()I
-
-    move-result v4
-
-    invoke-virtual {v7}, Landroid/view/View;->getHeight()I
-
-    move-result v5
-
-    shr-int/lit8 v4, v4, 0x1
-
-    shr-int/lit8 v5, v5, 0x1
-
-    move v0, v4
-
-    add-int/lit8 v0, v0, -0x24
-
-    move v6, v4
-
-    add-int/lit8 v6, v6, 0x24
-
-    move v1, v5
-
-    add-int/lit8 v1, v1, -0x24
-
-    add-int/lit8 v5, v5, 0x24
-
-    new-instance v3, Landroid/graphics/drawable/ColorDrawable;
-
-    sget-boolean v4, Lcom/amzp/tools/PosLock;->sReflOK:Z
-
-    if-eqz v4, :dot_blue
-
-    sget-boolean v4, Lcom/amzp/tools/PosLock;->sStripOK:Z
-
-    if-eqz v4, :dot_orange
-
-    const v4, 0x88ff0000    # red = refl OK + strip found
-
-    goto :dot_color
-
-    :dot_orange
-    const v4, 0x88ff8800    # orange = refl OK but tabsSpacer MISSING
-
-    goto :dot_color
-
-    :dot_blue
-    const v4, 0x880000ff    # blue = reflection BLOCKED
-
-    :dot_color
-    invoke-direct {v3, v4}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
-
-    invoke-virtual {v3, v0, v1, v6, v5}, Landroid/graphics/drawable/ColorDrawable;->setBounds(IIII)V
-
-    invoke-virtual {v2, v3}, Landroid/view/ViewOverlay;->add(Landroid/graphics/drawable/Drawable;)V
-
-    :walk
     invoke-static {v7}, Lcom/amzp/tools/PosLock;->pinWalk(Landroid/view/View;)V
 
     :try_end_0
@@ -655,7 +539,6 @@
 
     if-lez v1, :group
 
-    # [AMZP v20] wide net: any square view in range gets marked; strict pin later
     invoke-virtual {p0}, Landroid/view/View;->getWidth()I
 
     move-result v2
@@ -664,26 +547,6 @@
 
     move-result v3
 
-    # v7 = max dim, v8 = min dim
-    if-ge v2, v3, :w_ge_h
-
-    move v7, v3
-
-    move v8, v2
-
-    goto :sz_chk
-
-    :w_ge_h
-    move v7, v2
-
-    move v8, v3
-
-    :sz_chk
-    sget v4, Lcom/amzp/tools/PosLock;->sMinPx:I
-
-    if-lt v8, v4, :group
-
-    # screen position of the candidate
     const/4 v4, 0x2
 
     new-array v4, v4, [I
@@ -698,14 +561,14 @@
 
     aget v6, v4, v6                 # top
 
-    # band guard: already in/near the tab strip (FAB, tab icons) -> leave
-    shr-int/lit8 v7, v3, 1
+    # band guard: center must be above the tab strip
+    shr-int/lit8 v7, v3, 0x1
 
-    add-int/2addr v7, v6            # center Y
+    add-int/2addr v7, v6
 
     if-ge v7, v1, :group
 
-    # skip anything inside the top bar
+    # skip anything under the top bar
     move-object v7, p0
 
     const/4 v8, 0x0
@@ -741,140 +604,10 @@
     :parent_done
     if-nez v8, :group
 
-    # [AMZP v23] cover-tag skip REMOVED - the bubble may itself carry this tag
-    :do_pin
-    # [AMZP v24] recompute max dim into v4 (v7 holds parent object by now)
-    if-ge v2, v3, :mx_wh
-
-    move v4, v3
-
-    goto :mx_done
-
-    :mx_wh
-    move v4, v2
-
-    :mx_done
-    # big views (max>100dp): orange outline marker, no pin
-    sget v0, Lcom/amzp/tools/PosLock;->sMaxPx:I
-
-    if-gt v4, v0, :mark_big
-
-    # [AMZP v21] non-square candidates -> yellow
-    if-ne v2, v3, :mark_nonsq
-
-    # [AMZP v20] MARK every wide-net candidate by type (diagnostic build)
+    # [AMZP v26] pin ONLY the bubble signature: non-ImageView + clickable
     instance-of v0, p0, Landroid/widget/ImageView;
 
-    if-eqz v0, :mark_click
-
-    const v1, 0x66ff0000    # red = ImageView
-
-    invoke-virtual {p0, v1}, Landroid/view/View;->setBackgroundColor(I)V
-
-    goto :mark_overlay
-
-    :mark_click
-    invoke-virtual {p0}, Landroid/view/View;->isClickable()Z
-
-    move-result v0
-
-    if-eqz v0, :mark_other
-
-    const v1, 0x6600ff00    # green = clickable non-ImageView
-
-    invoke-virtual {p0, v1}, Landroid/view/View;->setBackgroundColor(I)V
-
-    goto :mark_overlay
-
-    :mark_other
-    const v1, 0x660000ff    # blue = other square view
-
-    invoke-virtual {p0, v1}, Landroid/view/View;->setBackgroundColor(I)V
-
-    goto :mark_overlay
-
-    :mark_nonsq
-    const v1, 0x66ffff00    # yellow = non-square in range
-
-    invoke-virtual {p0, v1}, Landroid/view/View;->setBackgroundColor(I)V
-
-    invoke-virtual {p0}, Landroid/view/View;->getOverlay()Landroid/view/ViewOverlay;
-
-    move-result-object v0
-
-    if-eqz v0, :group
-
-    invoke-virtual {v0}, Landroid/view/ViewOverlay;->clear()V
-
-    new-instance v4, Landroid/graphics/drawable/ColorDrawable;
-
-    invoke-direct {v4, v1}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
-
-    const/4 v5, 0x0
-
-    invoke-virtual {v4, v5, v5, v2, v3}, Landroid/graphics/drawable/ColorDrawable;->setBounds(IIII)V
-
-    invoke-virtual {v0, v4}, Landroid/view/ViewOverlay;->add(Landroid/graphics/drawable/Drawable;)V
-
-    goto :group
-
-    :mark_big
-    # orange stroke outline over the big view (bounds0,0,w,h)
-    invoke-virtual {p0}, Landroid/view/View;->getOverlay()Landroid/view/ViewOverlay;
-
-    move-result-object v0
-
-    if-eqz v0, :group
-
-    invoke-virtual {v0}, Landroid/view/ViewOverlay;->clear()V
-
-    new-instance v4, Landroid/graphics/drawable/GradientDrawable;
-
-    invoke-direct {v4}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
-
-    const/4 v5, 0x0
-
-    invoke-virtual {v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-
-    const/16 v5, 0x8
-
-    const v6, 0xffff8800
-
-    invoke-virtual {v4, v5, v6}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
-
-    const/4 v5, 0x0
-
-    invoke-virtual {v4, v5, v5, v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setBounds(IIII)V
-
-    invoke-virtual {v0, v4}, Landroid/view/ViewOverlay;->add(Landroid/graphics/drawable/Drawable;)V
-
-    goto :group
-
-    :mark_overlay
-    # square marks: color drawn ON TOP of content, then strict pin path
-    invoke-virtual {p0}, Landroid/view/View;->getOverlay()Landroid/view/ViewOverlay;
-
-    move-result-object v0
-
-    if-eqz v0, :strict
-
-    invoke-virtual {v0}, Landroid/view/ViewOverlay;->clear()V
-
-    new-instance v4, Landroid/graphics/drawable/ColorDrawable;
-
-    invoke-direct {v4, v1}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
-
-    const/4 v5, 0x0
-
-    invoke-virtual {v4, v5, v5, v2, v3}, Landroid/graphics/drawable/ColorDrawable;->setBounds(IIII)V
-
-    invoke-virtual {v0, v4}, Landroid/view/ViewOverlay;->add(Landroid/graphics/drawable/Drawable;)V
-
-    :strict
-    # [AMZP v20] strict pin: (ImageView || clickable) &&32-72dp
-    instance-of v0, p0, Landroid/widget/ImageView;
-
-    if-nez v0, :try_pin
+    if-nez v0, :group
 
     invoke-virtual {p0}, Landroid/view/View;->isClickable()Z
 
@@ -882,7 +615,7 @@
 
     if-eqz v0, :group
 
-    :try_pin
+    # width must be32-72dp
     sget v0, Lcom/amzp/tools/PosLock;->sPinMin:I
 
     if-lt v2, v0, :group
@@ -891,10 +624,25 @@
 
     if-gt v2, v0, :group
 
-    # dx
+    # fresh location (left/top)
+    const/4 v4, 0x2
+
+    new-array v4, v4, [I
+
+    invoke-virtual {p0, v4}, Landroid/view/View;->getLocationOnScreen([I)V
+
+    const/4 v5, 0x0
+
+    aget v5, v4, v5
+
+    const/4 v6, 0x1
+
+    aget v6, v4, v6
+
+    # dx = targetX - left
     sget v0, Lcom/amzp/tools/PosLock;->sTargetX:I
 
-    sub-int/2addr v0, v5            # dx = targetX - left
+    sub-int/2addr v0, v5
 
     invoke-virtual {p0}, Landroid/view/View;->getTranslationX()F
 
