@@ -1,6 +1,11 @@
 .class public Lcom/nextmotion/AmzpMenuBridge;
 .super Ljava/lang/Object;
 .implements Landroid/view/View$OnClickListener;
+.implements Landroid/view/View$OnLongClickListener;
+
+
+# static fields
+.field private static sLastTapMs:J
 
 
 # direct methods
@@ -65,6 +70,15 @@
 
     :no_alpha
 
+    # [AMZP v33] same color as Projects / 3D Labs icons: force pure white
+    const v1, -0x1    # #FFFFFFFF
+
+    invoke-static {}, Landroid/graphics/PorterDuff$Mode;->SRC_IN:Landroid/graphics/PorterDuff$Mode;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/ImageView;->setColorFilter(ILandroid/graphics/PorterDuff$Mode;)V
+
     sget-object v1, Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
@@ -101,6 +115,8 @@
     invoke-direct {v1}, Lcom/nextmotion/AmzpMenuBridge;-><init>()V
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
 
     # idempotency tag
     const-string v1, "amzp-sid-tab"
@@ -149,16 +165,76 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 0
+    .locals 8
 
     if-eqz p1, :ret
 
+    # [AMZP v33] double-tap gate: a single (accidental) tap does nothing;
+    # two taps within450ms open the features sheet.
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+
+    move-result-wide v0                # v0:v1 = now
+
+    sget-wide v2, Lcom/nextmotion/AmzpMenuBridge;->sLastTapMs:J   # v2:v3 = last
+
+    const-wide/16 v6, 0x0
+
+    cmp-long v4, v2, v6                # last == 0 ?
+
+    if-nez v4, :have_last
+
+    sput-wide v0, Lcom/nextmotion/AmzpMenuBridge;->sLastTapMs:J
+
+    return-void
+
+    :have_last
+
+    sub-long v4, v0, v2                # v4:v5 = now - last
+
+    const-wide/16 v6, 0x1c2            # 450ms
+
+    cmp-long v4, v4, v6                # clobbers v4 (diff already consumed)
+
+    if-gtz v4, :arm                    # too slow -> treat as first tap
+
+    const-wide/16 v4, 0x0
+
+    sput-wide v4, Lcom/nextmotion/AmzpMenuBridge;->sLastTapMs:J
+
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
-    move-result-object p1
+    move-result-object v0
 
-    invoke-static {p1}, Lcom/nextmotion/AmzpMenuBridge;->open(Landroid/content/Context;)V
+    invoke-static {v0}, Lcom/nextmotion/AmzpMenuBridge;->open(Landroid/content/Context;)V
+
+    return-void
+
+    :arm
+
+    sput-wide v0, Lcom/nextmotion/AmzpMenuBridge;->sLastTapMs:J
 
     :ret
     return-void
+.end method
+
+# [AMZP v33] long-press also opens (deliberate press-and-hold)
+.method public onLongClick(Landroid/view/View;)Z
+    .locals 1
+
+    if-eqz p1, :no
+
+    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/nextmotion/AmzpMenuBridge;->open(Landroid/content/Context;)V
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :no
+    const/4 v0, 0x0
+
+    return v0
 .end method
