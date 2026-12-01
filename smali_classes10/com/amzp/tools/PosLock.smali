@@ -581,18 +581,18 @@
 
     invoke-direct {v4, v3, v3}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
-    const/16 v3, 0x55    # BOTTOM | RIGHT (v29: away from Projects tab)
+    const/16 v3, 0x53    # BOTTOM | LEFT (v32: empty slot beside Projects, no cell overlap)
 
     iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    # right margin16dp (v29)
+    # left margin16dp -> icon center ~30dp, left of the Projects cell (~90dp)
     const/high16 v3, 0x41800000    # 16.0f
 
     mul-float/2addr v3, v2
 
     float-to-int v3, v3
 
-    iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
+    iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
     # bottom margin30dp -> icon center ~44dp from bottom = same row as other tab icons
     const/high16 v3, 0x41f00000    # 30.0f
