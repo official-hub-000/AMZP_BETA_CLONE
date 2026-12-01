@@ -140,7 +140,7 @@
 
     move-result v7
 
-    if-gtz v7, :no_spacer
+    if-lez v7, :no_spacer
 
     const/4 v8, 0x2
 
@@ -487,7 +487,7 @@
 
     move-result v2
 
-    if-gtz v2, :no_strip
+    if-lez v2, :no_strip
 
     const/4 v3, 0x2
 
@@ -505,13 +505,13 @@
 
     sput v5, Lcom/amzp/tools/PosLock;->sStripTop:I
 
-    const/4 v2, 0x1
-
-    sput-boolean v2, Lcom/amzp/tools/PosLock;->sStripOK:Z
-
-    add-int/2addr v2, v5            # spacerBottom
+    add-int/2addr v2, v5            # spacerBottom = top + height (v2=height)
 
     sput v2, Lcom/amzp/tools/PosLock;->sStripBottom:I
+
+    const/4 v3, 0x1
+
+    sput-boolean v3, Lcom/amzp/tools/PosLock;->sStripOK:Z
 
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
