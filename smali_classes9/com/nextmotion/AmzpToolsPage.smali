@@ -261,15 +261,34 @@
     invoke-static {p0}, Lcom/amzp/tools/PosLock;->scrubPage(Landroid/app/Activity;)V    # [AMZP v41]
 
     :try_end_0
+    goto :done                      # [AMZP v43] SUCCESS must skip the handler!
+
     :catch_all
-    # [AMZP v42] never leave a black/empty page: log the failure, then show a
-    # minimal navy+title screen instead of nothing.
+    # real failure only: log the exception, then show a minimal fallback screen
+    move-exception v0
+
     :try_start_fb
     .catch Ljava/lang/Throwable; {:try_start_fb .. :try_end_fb} :fb_fail
 
-    const-string v0, "page-onCreate-fail: "
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-static {v0}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "page-fail: "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v2, "\n"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v2}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
 
     new-instance v0, Landroid/widget/TextView;
 
@@ -300,12 +319,10 @@
     invoke-virtual {p0, v0}, Lcom/nextmotion/AmzpToolsPage;->setContentView(Landroid/view/View;)V
 
     :try_end_fb
-    goto :fb_done
+    goto :done
 
     :fb_fail
-    return-void
-
-    :fb_done
+    :done
     return-void
 .end method
 
