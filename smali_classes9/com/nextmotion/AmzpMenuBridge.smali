@@ -12,21 +12,33 @@
     return-void
 .end method
 
-# [AMZP v27] open the SID bubble menu (same path as the floating icon's tap)
+# [AMZP v29] open the SID FEATURES sheet (ewygn.panel = "After Motion Z Labs" menu).
+# NEVER call ncu.dialog here: that is the "Sort Effects" popup the user complained about.
 .method public static open(Landroid/content/Context;)V
-    .locals 0
+    .locals 1
 
     if-eqz p0, :ret
 
-    invoke-static {p0}, Lcom/nextmotion/ncu;->dialog(Landroid/content/Context;)V
+    :try_start_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_all
+
+    move-object v0, p0
+
+    check-cast v0, Landroid/app/Activity;
+
+    invoke-static {v0}, Lcom/nextmotion/ewygn;->panel(Landroid/app/Activity;)V
+
+    :try_end_0
+    :catch_all
+    return-void
 
     :ret
     return-void
 .end method
 
-# [AMZP v27] build the SID tab view (dark circle + wqea logo, tap -> menu)
+# [AMZP v29] build the SID tab view (tools outline icon, tap -> features sheet)
 .method public static createTab(Landroid/content/Context;)Landroid/view/View;
-    .locals 4
+    .locals 5
 
     if-eqz p0, :fail
 
@@ -34,36 +46,32 @@
 
     invoke-direct {v0, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    # dark circle background
-    new-instance v1, Landroid/graphics/drawable/GradientDrawable;
+    # [AMZP v29] tools icon with black outline, same style as Projects/3D Labs tabs
+    # resolve id at runtime (avoids hardcoding a regenerated R id)
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
-    invoke-direct {v1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    move-result-object v1
 
-    const/4 v2, 0x1
+    const-string v2, "amzp_tab_tools"
 
-    invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
+    const-string v3, "drawable"
 
-    const v2, -0xd2d2d8
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
-    invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    move-result-object v4
 
-    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v1, v2, v3, v4}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
-    # SID logo (same drawable the floating icon uses)
-    new-instance v1, Lcom/nextmotion/wqea;
+    move-result v1
 
-    const/4 v2, -0x1
-
-    invoke-direct {v1, p0, v2}, Lcom/nextmotion/wqea;-><init>(Landroid/content/Context;I)V
-
-    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
 
     sget-object v1, Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    # padding =6dp
-    const/high16 v1, 0x40c00000    # 6.0f
+    # padding =4dp
+    const/high16 v1, 0x40800000    # 4.0f
 
     invoke-static {p0, v1}, Lcom/nextmotion/wsx;->dp(Landroid/content/Context;F)I
 
@@ -88,7 +96,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setElevation(F)V
 
-    # tap -> same menu as the floating icon
+    # tap -> SID features sheet (ewygn.panel via open())
     new-instance v1, Lcom/nextmotion/AmzpMenuBridge;
 
     invoke-direct {v1}, Lcom/nextmotion/AmzpMenuBridge;-><init>()V
@@ -150,7 +158,7 @@
 
     move-result-object p1
 
-    invoke-static {p1}, Lcom/nextmotion/ncu;->dialog(Landroid/content/Context;)V
+    invoke-static {p1}, Lcom/nextmotion/AmzpMenuBridge;->open(Landroid/content/Context;)V
 
     :ret
     return-void

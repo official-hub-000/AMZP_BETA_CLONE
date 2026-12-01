@@ -581,18 +581,18 @@
 
     invoke-direct {v4, v3, v3}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
-    const/16 v3, 0x53    # BOTTOM | LEFT
+    const/16 v3, 0x55    # BOTTOM | RIGHT (v29: away from Projects tab)
 
     iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    # left margin16dp
+    # right margin16dp (v29)
     const/high16 v3, 0x41800000    # 16.0f
 
     mul-float/2addr v3, v2
 
     float-to-int v3, v3
 
-    iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
+    iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
 
     # bottom margin30dp -> icon center ~44dp from bottom = same row as other tab icons
     const/high16 v3, 0x41f00000    # 30.0f
@@ -621,18 +621,127 @@
 .end method
 
 .method private static pinWalk(Landroid/view/View;)V
-    .locals 3
+    .locals 9
 
     :try_start_0
 
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_all
 
-    # [AMZP v28] hide ONLY the original floating SID icon (exact tag match)
+    # [AMZP v29] hide the floating SID menu(s):
+    #  1) exact ncu.TAG bubble -> also kill its listener so no auto ncu.dialog
     invoke-static {p0}, Lcom/nextmotion/AmzpMenuBridge;->isBubble(Landroid/view/View;)Z
 
     move-result v0
 
+    if-eqz v0, :sig_hide
+
+    const/4 v0, 0x4    # View.INVISIBLE
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setVisibility(I)V
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setClickable(Z)V
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    goto :not_bubble
+
+    :sig_hide
+    #  2) v27 signature hide: any non-ImageView clickable24-100dp in the nav band
+    sget v0, Lcom/amzp/tools/PosLock;->sStripBottom:I
+
+    if-lez v0, :not_bubble
+
+    sget v1, Lcom/amzp/tools/PosLock;->sStripTop:I
+
+    if-lez v1, :not_bubble
+
+    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
+
+    move-result v2
+
+    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
+
+    move-result v3
+
+    const/4 v4, 0x2
+
+    new-array v4, v4, [I
+
+    invoke-virtual {p0, v4}, Landroid/view/View;->getLocationOnScreen([I)V
+
+    const/4 v5, 0x0
+
+    aget v5, v4, v5                 # left
+
+    const/4 v6, 0x1
+
+    aget v6, v4, v6                 # top
+
+    shr-int/lit8 v7, v3, 0x1
+
+    add-int/2addr v7, v6
+
+    if-ge v7, v1, :not_bubble       # center must be above the tab strip
+
+    move-object v7, p0
+
+    const/4 v8, 0x0
+
+    :parent_loop
+
+    if-eqz v7, :parent_done
+
+    invoke-virtual {v7}, Landroid/view/View;->getId()I
+
+    move-result v0
+
+    const v1, 0x7f0a0891
+
+    if-ne v0, v1, :parent_next
+
+    const/4 v8, 0x1
+
+    goto :parent_done
+
+    :parent_next
+
+    invoke-virtual {v7}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v7
+
+    instance-of v0, v7, Landroid/view/View;
+
+    if-eqz v0, :parent_done
+
+    check-cast v7, Landroid/view/View;
+
+    goto :parent_loop
+
+    :parent_done
+
+    if-nez v8, :not_bubble          # skip anything under the top bar
+
+    instance-of v0, p0, Landroid/widget/ImageView;
+
+    if-nez v0, :not_bubble
+
+    invoke-virtual {p0}, Landroid/view/View;->isClickable()Z
+
+    move-result v0
+
     if-eqz v0, :not_bubble
+
+    sget v0, Lcom/amzp/tools/PosLock;->sPinMin:I
+
+    if-lt v2, v0, :not_bubble
+
+    sget v0, Lcom/amzp/tools/PosLock;->sPinMax:I
+
+    if-gt v2, v0, :not_bubble
 
     const/4 v0, 0x4    # View.INVISIBLE
 
