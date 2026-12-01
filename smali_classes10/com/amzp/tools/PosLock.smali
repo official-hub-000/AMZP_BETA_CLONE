@@ -524,9 +524,9 @@
     return-void
 .end method
 
-# [AMZP v27] add the SID tab into the bottom nav row (idempotent)
+# [AMZP v27] add the SID tab into the bottom nav row (idempotent, always on top)
 .method private static ensureSidTab(Landroid/app/Activity;)V
-    .locals 6
+    .locals 5
 
     :try_start_0
 
@@ -550,8 +550,9 @@
 
     move-result-object v1
 
-    if-nez v1, :try_end_0
+    if-nez v1, :raised
 
+    # ---- first creation ----
     invoke-static {p0}, Lcom/nextmotion/AmzpMenuBridge;->createTab(Landroid/content/Context;)Landroid/view/View;
 
     move-result-object v1
@@ -569,8 +570,8 @@
 
     iget v2, v2, Landroid/util/DisplayMetrics;->density:F
 
-    #40dp square
-    const/high16 v3, 0x42200000    # 40.0f
+    #28dp square - matches Projects / 3D Labs tab icon size
+    const/high16 v3, 0x41e00000    # 28.0f
 
     mul-float/2addr v3, v2
 
@@ -593,8 +594,8 @@
 
     iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
-    # bottom margin16dp (centers the40dp icon in the72dp band)
-    const/high16 v3, 0x41800000    # 16.0f
+    # bottom margin30dp -> icon center ~44dp from bottom = same row as other tab icons
+    const/high16 v3, 0x41f00000    # 30.0f
 
     mul-float/2addr v3, v2
 
@@ -604,6 +605,14 @@
 
     invoke-virtual {v0, v1, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
+    :raised
+    # keep the tab above the Compose navbar so taps reach it
+    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->bringChildToFront(Landroid/view/View;)V
+
+    const/high16 v2, 0x41c00000    # 24.0f
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->setElevation(F)V
+
     :try_end_0
     return-void
 
@@ -612,111 +621,24 @@
 .end method
 
 .method private static pinWalk(Landroid/view/View;)V
-    .locals 9
+    .locals 3
 
     :try_start_0
 
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_all
 
-    sget v0, Lcom/amzp/tools/PosLock;->sStripBottom:I
-
-    if-lez v0, :group
-
-    sget v1, Lcom/amzp/tools/PosLock;->sStripTop:I
-
-    if-lez v1, :group
-
-    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
-
-    move-result v2
-
-    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
-
-    move-result v3
-
-    const/4 v4, 0x2
-
-    new-array v4, v4, [I
-
-    invoke-virtual {p0, v4}, Landroid/view/View;->getLocationOnScreen([I)V
-
-    const/4 v5, 0x0
-
-    aget v5, v4, v5                 # left
-
-    const/4 v6, 0x1
-
-    aget v6, v4, v6                 # top
-
-    # band guard: center must be above the tab strip
-    shr-int/lit8 v7, v3, 0x1
-
-    add-int/2addr v7, v6
-
-    if-ge v7, v1, :group
-
-    # skip anything under the top bar
-    move-object v7, p0
-
-    const/4 v8, 0x0
-
-    :parent_loop
-    if-eqz v7, :parent_done
-
-    invoke-virtual {v7}, Landroid/view/View;->getId()I
+    # [AMZP v28] hide ONLY the original floating SID icon (exact tag match)
+    invoke-static {p0}, Lcom/nextmotion/AmzpMenuBridge;->isBubble(Landroid/view/View;)Z
 
     move-result v0
 
-    const v1, 0x7f0a0891
+    if-eqz v0, :not_bubble
 
-    if-ne v0, v1, :parent_next
-
-    const/4 v8, 0x1
-
-    goto :parent_done
-
-    :parent_next
-    invoke-virtual {v7}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v7
-
-    instance-of v0, v7, Landroid/view/View;
-
-    if-eqz v0, :parent_done
-
-    check-cast v7, Landroid/view/View;
-
-    goto :parent_loop
-
-    :parent_done
-    if-nez v8, :group
-
-    # [AMZP v26] pin ONLY the bubble signature: non-ImageView + clickable
-    instance-of v0, p0, Landroid/widget/ImageView;
-
-    if-nez v0, :group
-
-    invoke-virtual {p0}, Landroid/view/View;->isClickable()Z
-
-    move-result v0
-
-    if-eqz v0, :group
-
-    # width must be32-72dp
-    sget v0, Lcom/amzp/tools/PosLock;->sPinMin:I
-
-    if-lt v2, v0, :group
-
-    sget v0, Lcom/amzp/tools/PosLock;->sPinMax:I
-
-    if-gt v2, v0, :group
-
-    # [AMZP v27] the SID icon now lives as a bottom-nav tab: hide the floater
     const/4 v0, 0x4    # View.INVISIBLE
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setVisibility(I)V
 
-    :group
+    :not_bubble
     instance-of v0, p0, Landroid/view/ViewGroup;
 
     if-eqz v0, :try_end_0
