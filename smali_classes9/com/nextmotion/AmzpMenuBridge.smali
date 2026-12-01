@@ -165,6 +165,8 @@
 
     if-eqz v0, :desc
 
+    check-cast p0, Landroid/widget/ImageView;    # [AMZP v38] VerifyError fix
+
     invoke-virtual {p0}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
@@ -265,6 +267,8 @@
     instance-of v0, p0, Landroid/widget/TextView;
 
     if-eqz v0, :kids
+
+    check-cast p0, Landroid/widget/TextView;    # [AMZP v38] VerifyError fix
 
     invoke-virtual {p0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
 

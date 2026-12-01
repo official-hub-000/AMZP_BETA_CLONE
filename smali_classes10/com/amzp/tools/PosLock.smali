@@ -791,7 +791,7 @@
 
     # [AMZP v29] hide the floating SID menu(s):
     #  1) exact ncu.TAG bubble -> also kill its listener so no auto ncu.dialog
-    invoke-static {p0}, Lcom/nextmotion/AmzpMenuBridge;->isBubble(Landroid/view/View;)Z
+    invoke-static {p0}, Lcom/amzp/tools/PosLock;->bub(Landroid/view/View;)Z
 
     move-result v0
 
@@ -951,6 +951,30 @@
     return-void
 .end method
 
+.method private static bub(Landroid/view/View;)Z
+    .locals 1
+
+    :try_start_0
+
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch
+
+    # [AMZP v38] isolate bridge failures: if AmzpMenuBridge ever fails to load
+    # again (v35-v37 VerifyError), degrade to the signature path instead of
+    # aborting the entire hide-walk on every view.
+    invoke-static {p0}, Lcom/nextmotion/AmzpMenuBridge;->isBubble(Landroid/view/View;)Z
+
+    move-result v0
+
+    :try_end_0
+    goto :done
+
+    :catch
+    const/4 v0, 0x0
+
+    :done
+    return v0
+.end method
+
 # [AMZP v34] hide the floating SID icon inside ITS OWN overlay window.
 # p1=allowSignature: false -> only the exact ncu.TAG bubble (safe in any window);
 # true -> also any clickable24-100dp view (the floater may be untagged).
@@ -961,7 +985,7 @@
 
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_all
 
-    invoke-static {p0}, Lcom/nextmotion/AmzpMenuBridge;->isBubble(Landroid/view/View;)Z
+    invoke-static {p0}, Lcom/amzp/tools/PosLock;->bub(Landroid/view/View;)Z
 
     move-result v0
 
