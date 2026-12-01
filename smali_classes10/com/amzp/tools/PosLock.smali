@@ -298,28 +298,76 @@
     goto :token_check
 
     :ovl
-    # [AMZP v34] overlay window: remove the floating SID icon inside it
+    # [AMZP v36] SID-floater window handling (v34 had the type test INVERTED):
+    # toast skipped; system overlays (type>=2000) and small app windows
+    # (root <=150dp, measured) get the full signature pass; big <2000 roots are
+    # dialogs/sheets -> marker-only pass so menus stay usable.
     iget v3, v15, Landroid/view/WindowManager$LayoutParams;->type:I
 
-    const/16 v5, 0x7d0             #2000: system-window floor (dialogs/IME below)
+    const/16 v5, 0x7d2             # toast2002: skip
 
-    if-lt v3, v5, :ovl_sys
+    if-ne v3, v5, :ovl_live
 
-    const/4 v5, 0x0
+    goto :next
+
+    :ovl_live
+    const/16 v5, 0x7d0             #2000
+
+    if-ge v3, v5, :ovl_full        # system overlay -> full pass
+
+    invoke-virtual {v14}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v3
+
+    if-eqz v3, :ovl_mark
+
+    invoke-virtual {v3}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v3
+
+    iget v5, v3, Landroid/util/DisplayMetrics;->density:F
+
+    const/high16 v3, 0x43160000    # 150.0f
+
+    mul-float/2addr v3, v5
+
+    float-to-int v5, v3            # v5 =150dp px
+
+    invoke-virtual {v14}, Landroid/view/View;->getWidth()I
+
+    move-result v3
+
+    if-gtz v3, :ovl_wide
+
+    goto :ovl_mark                 # unmeasured -> fail safe (markers only)
+
+    :ovl_wide
+    if-gt v3, v5, :ovl_mark
+
+    invoke-virtual {v14}, Landroid/view/View;->getHeight()I
+
+    move-result v3
+
+    if-gtz v3, :ovl_tall
+
+    goto :ovl_mark
+
+    :ovl_tall
+    if-gt v3, v5, :ovl_mark
+
+    :ovl_full
+    const/4 v5, 0x1
 
     invoke-static {v14, v5}, Lcom/amzp/tools/PosLock;->pinWalkOverlay(Landroid/view/View;Z)V
 
     goto :next
 
-    :ovl_sys
-    const/16 v5, 0x7d2             # toast2002: skip
-
-    if-ne v3, v5, :ovl_full
-
-    goto :next
-
-    :ovl_full
-    const/4 v5, 0x1
+    :ovl_mark
+    const/4 v5, 0x0
 
     invoke-static {v14, v5}, Lcom/amzp/tools/PosLock;->pinWalkOverlay(Landroid/view/View;Z)V
 
@@ -699,6 +747,10 @@
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    const/high16 v0, 0x00000000    # 0.0f - stay gone even if something re-shows it
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setAlpha(F)V
+
     goto :not_bubble
 
     :sig_hide
@@ -851,7 +903,7 @@
 
     move-result v0
 
-    if-nez v0, :check_sig
+    if-eqz v0, :check_sig        # [AMZP v36] FALSE -> signature checks (was inverted in v34!)
 
     const/4 v0, 0x4
 
@@ -865,18 +917,17 @@
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    const/high16 v0, 0x00000000    # 0.0f - defeat re-show that only resets visibility
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setAlpha(F)V
+
     goto :recurse
 
     :check_sig
 
     if-eqz p1, :recurse
 
-    invoke-virtual {p0}, Landroid/view/View;->isClickable()Z
-
-    move-result v0
-
-    if-eqz v0, :recurse
-
+    # [AMZP v36] no isClickable gate: overlay floaters may handle touch themselves
     invoke-virtual {p0}, Landroid/view/View;->getWidth()I
 
     move-result v1
@@ -923,6 +974,10 @@
     const/4 v1, 0x0
 
     invoke-virtual {p0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    const/high16 v1, 0x00000000    # 0.0f
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->setAlpha(F)V
 
     :recurse
     instance-of v0, p0, Landroid/view/ViewGroup;

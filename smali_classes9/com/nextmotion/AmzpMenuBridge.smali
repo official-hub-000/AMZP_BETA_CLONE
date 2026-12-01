@@ -227,17 +227,62 @@
 
 # [AMZP v28] true only for the original floating SID icon (its ncu.TAG marker)
 .method public static isBubble(Landroid/view/View;)Z
-    .locals 2
+    .locals 3
 
     if-eqz p0, :no
 
+    # [AMZP v36]1) exact ncu.TAG
     invoke-virtual {p0}, Landroid/view/View;->getTag()Ljava/lang/Object;
+
+    move-result-object v0
+
+    if-eqz v0, :draw
+
+    invoke-static {}, Lcom/nextmotion/ncu;->q7()Ljava/lang/String;
+
+    move-result-object v1
+
+    if-eqz v1, :draw
+
+    invoke-virtual {v0, v1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :draw
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :draw
+    #2) SID-logo drawable (wqea - only ncu bubbles draw it) regardless of tag
+    instance-of v0, p0, Landroid/widget/ImageView;
+
+    if-eqz v0, :desc
+
+    invoke-virtual {p0}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    if-eqz v0, :desc
+
+    instance-of v1, v0, Lcom/nextmotion/wqea;
+
+    if-eqz v1, :desc
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :desc
+    #3) contentDescription == ncu.q5() (set only by ncu.install)
+    invoke-virtual {p0}, Landroid/view/View;->getContentDescription()Ljava/lang/CharSequence;
 
     move-result-object v0
 
     if-eqz v0, :no
 
-    invoke-static {}, Lcom/nextmotion/ncu;->q7()Ljava/lang/String;
+    invoke-static {}, Lcom/nextmotion/ncu;->q5()Ljava/lang/String;
 
     move-result-object v1
 
