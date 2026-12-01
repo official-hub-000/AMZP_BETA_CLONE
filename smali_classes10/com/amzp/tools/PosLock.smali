@@ -26,6 +26,8 @@
 
 .field static sReflOK:Z
 
+.field static sStripOK:Z
+
 .field static sPinMin:I
 
 .field static sPinMax:I
@@ -128,6 +130,10 @@
 
     sput v7, Lcom/amzp/tools/PosLock;->sStripBottom:I
 
+    const/4 v7, 0x0
+
+    sput-boolean v7, Lcom/amzp/tools/PosLock;->sStripOK:Z
+
     if-eqz v5, :no_spacer
 
     invoke-virtual {v5}, Landroid/view/View;->getHeight()I
@@ -151,6 +157,10 @@
     sput v5, Lcom/amzp/tools/PosLock;->sStripTop:I
 
     sput v6, Lcom/amzp/tools/PosLock;->sStripBottom:I
+
+    const/4 v7, 0x1
+
+    sput-boolean v7, Lcom/amzp/tools/PosLock;->sStripOK:Z
 
     :no_spacer
 
@@ -467,6 +477,10 @@
 
     sput v2, Lcom/amzp/tools/PosLock;->sStripBottom:I
 
+    const/4 v2, 0x0
+
+    sput-boolean v2, Lcom/amzp/tools/PosLock;->sStripOK:Z
+
     if-eqz v1, :no_strip
 
     invoke-virtual {v1}, Landroid/view/View;->getHeight()I
@@ -490,6 +504,10 @@
     aget v5, v3, v5                 # spacerTop
 
     sput v5, Lcom/amzp/tools/PosLock;->sStripTop:I
+
+    const/4 v2, 0x1
+
+    sput-boolean v2, Lcom/amzp/tools/PosLock;->sStripOK:Z
 
     add-int/2addr v2, v5            # spacerBottom
 
@@ -589,7 +607,16 @@
 
     if-eqz v4, :dot_blue
 
-    const v4, 0x88ff0000    # red = windows enumerated OK
+    sget-boolean v4, Lcom/amzp/tools/PosLock;->sStripOK:Z
+
+    if-eqz v4, :dot_orange
+
+    const v4, 0x88ff0000    # red = refl OK + strip found
+
+    goto :dot_color
+
+    :dot_orange
+    const v4, 0x88ff8800    # orange = refl OK but tabsSpacer MISSING
 
     goto :dot_color
 
@@ -656,10 +683,6 @@
 
     if-lt v8, v4, :group
 
-    sget v4, Lcom/amzp/tools/PosLock;->sMaxPx:I
-
-    if-gt v7, v4, :group
-
     # screen position of the candidate
     const/4 v4, 0x2
 
@@ -720,6 +743,22 @@
 
     # [AMZP v23] cover-tag skip REMOVED - the bubble may itself carry this tag
     :do_pin
+    # [AMZP v24] recompute max dim into v4 (v7 holds parent object by now)
+    if-ge v2, v3, :mx_wh
+
+    move v4, v3
+
+    goto :mx_done
+
+    :mx_wh
+    move v4, v2
+
+    :mx_done
+    # big views (max>100dp): orange outline marker, no pin
+    sget v0, Lcom/amzp/tools/PosLock;->sMaxPx:I
+
+    if-gt v4, v0, :mark_big
+
     # [AMZP v21] non-square candidates -> yellow
     if-ne v2, v3, :mark_nonsq
 
@@ -774,6 +813,38 @@
     const/4 v5, 0x0
 
     invoke-virtual {v4, v5, v5, v2, v3}, Landroid/graphics/drawable/ColorDrawable;->setBounds(IIII)V
+
+    invoke-virtual {v0, v4}, Landroid/view/ViewOverlay;->add(Landroid/graphics/drawable/Drawable;)V
+
+    goto :group
+
+    :mark_big
+    # orange stroke outline over the big view (bounds0,0,w,h)
+    invoke-virtual {p0}, Landroid/view/View;->getOverlay()Landroid/view/ViewOverlay;
+
+    move-result-object v0
+
+    if-eqz v0, :group
+
+    invoke-virtual {v0}, Landroid/view/ViewOverlay;->clear()V
+
+    new-instance v4, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v4}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    const/16 v5, 0x8
+
+    const v6, 0xffff8800
+
+    invoke-virtual {v4, v5, v6}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v4, v5, v5, v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setBounds(IIII)V
 
     invoke-virtual {v0, v4}, Landroid/view/ViewOverlay;->add(Landroid/graphics/drawable/Drawable;)V
 
