@@ -524,6 +524,93 @@
     return-void
 .end method
 
+# [AMZP v27] add the SID tab into the bottom nav row (idempotent)
+.method private static ensureSidTab(Landroid/app/Activity;)V
+    .locals 6
+
+    :try_start_0
+
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_all
+
+    if-eqz p0, :try_end_0
+
+    const v0, 0x01020002    # android.R.id.content
+
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    if-eqz v0, :try_end_0
+
+    check-cast v0, Landroid/view/ViewGroup;
+
+    const-string v1, "amzp-sid-tab"
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v1
+
+    if-nez v1, :try_end_0
+
+    invoke-static {p0}, Lcom/nextmotion/AmzpMenuBridge;->createTab(Landroid/content/Context;)Landroid/view/View;
+
+    move-result-object v1
+
+    if-eqz v1, :try_end_0
+
+    # density
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v2
+
+    iget v2, v2, Landroid/util/DisplayMetrics;->density:F
+
+    #40dp square
+    const/high16 v3, 0x42200000    # 40.0f
+
+    mul-float/2addr v3, v2
+
+    float-to-int v3, v3
+
+    new-instance v4, Landroid/widget/FrameLayout$LayoutParams;
+
+    invoke-direct {v4, v3, v3}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    const/16 v3, 0x53    # BOTTOM | LEFT
+
+    iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
+
+    # left margin16dp
+    const/high16 v3, 0x41800000    # 16.0f
+
+    mul-float/2addr v3, v2
+
+    float-to-int v3, v3
+
+    iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
+
+    # bottom margin16dp (centers the40dp icon in the72dp band)
+    const/high16 v3, 0x41800000    # 16.0f
+
+    mul-float/2addr v3, v2
+
+    float-to-int v3, v3
+
+    iput v3, v4, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
+
+    invoke-virtual {v0, v1, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    :try_end_0
+    return-void
+
+    :catch_all
+    return-void
+.end method
+
 .method private static pinWalk(Landroid/view/View;)V
     .locals 9
 
@@ -624,52 +711,10 @@
 
     if-gt v2, v0, :group
 
-    # fresh location (left/top)
-    const/4 v4, 0x2
+    # [AMZP v27] the SID icon now lives as a bottom-nav tab: hide the floater
+    const/4 v0, 0x4    # View.INVISIBLE
 
-    new-array v4, v4, [I
-
-    invoke-virtual {p0, v4}, Landroid/view/View;->getLocationOnScreen([I)V
-
-    const/4 v5, 0x0
-
-    aget v5, v4, v5
-
-    const/4 v6, 0x1
-
-    aget v6, v4, v6
-
-    # dx = targetX - left
-    sget v0, Lcom/amzp/tools/PosLock;->sTargetX:I
-
-    sub-int/2addr v0, v5
-
-    invoke-virtual {p0}, Landroid/view/View;->getTranslationX()F
-
-    move-result v1
-
-    int-to-float v0, v0
-
-    add-float/2addr v1, v0
-
-    invoke-virtual {p0, v1}, Landroid/view/View;->setTranslationX(F)V
-
-    # dy = stripBottom - height - top
-    sget v0, Lcom/amzp/tools/PosLock;->sStripBottom:I
-
-    sub-int/2addr v0, v3
-
-    sub-int/2addr v0, v6
-
-    invoke-virtual {p0}, Landroid/view/View;->getTranslationY()F
-
-    move-result v1
-
-    int-to-float v0, v0
-
-    add-float/2addr v1, v0
-
-    invoke-virtual {p0, v1}, Landroid/view/View;->setTranslationY(F)V
+    invoke-virtual {p0, v0}, Landroid/view/View;->setVisibility(I)V
 
     :group
     instance-of v0, p0, Landroid/view/ViewGroup;
@@ -810,6 +855,8 @@
     if-eqz v0, :ret
 
     invoke-static {v0}, Lcom/amzp/tools/PosLock;->pinIcon(Landroid/app/Activity;)V
+
+    invoke-static {v0}, Lcom/amzp/tools/PosLock;->ensureSidTab(Landroid/app/Activity;)V
 
     invoke-static {v0}, Lcom/amzp/tools/PosLock;->enforce(Landroid/app/Activity;)V
 
