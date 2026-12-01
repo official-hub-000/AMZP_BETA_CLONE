@@ -24,6 +24,8 @@
 
 .field static sMaxPx:I
 
+.field static sReflOK:Z
+
 .field static sPinMin:I
 
 .field static sPinMax:I
@@ -49,6 +51,10 @@
     :try_start_0
 
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_all
+
+    const/4 v1, 0x0
+
+    sput-boolean v1, Lcom/amzp/tools/PosLock;->sReflOK:Z
 
     move-object/from16 v0, p0
 
@@ -191,6 +197,10 @@
 
     check-cast v8, Ljava/util/List;
 
+    const/4 v9, 0x1
+
+    sput-boolean v9, Lcom/amzp/tools/PosLock;->sReflOK:Z
+
     const-string v9, "mParams"
 
     invoke-virtual {v5, v9}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -223,6 +233,24 @@
     move-object v10, v5
 
     move-object v11, v7
+
+    # [AMZP v23] cache activity decor in v8 (v1/v2 = screen dims, live in loop)
+    invoke-virtual {v0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v8
+
+    if-eqz v8, :no_dec
+
+    invoke-virtual {v8}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v8
+
+    goto :dec_done
+
+    :no_dec
+    const/4 v8, 0x0
+
+    :dec_done
 
     invoke-interface {v9}, Ljava/util/List;->size()I
 
@@ -341,6 +369,61 @@
     add-int/lit8 v13, v13, 0x1
 
     goto :loop
+
+    # [AMZP v23] post-loop pass: wash every non-activity window root blue
+    const/4 v13, 0x0
+
+    :loop2
+    if-ge v13, v12, :try_end_0
+
+    invoke-interface {v9, v13}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v14
+
+    check-cast v14, Landroid/view/View;
+
+    if-eqz v14, :next2
+
+    if-eqz v8, :next2
+
+    if-eq v14, v8, :next2
+
+    :try_start_wash
+    invoke-virtual {v14}, Landroid/view/View;->getOverlay()Landroid/view/ViewOverlay;
+
+    move-result-object v2
+
+    if-eqz v2, :next2
+
+    invoke-virtual {v2}, Landroid/view/ViewOverlay;->clear()V
+
+    new-instance v3, Landroid/graphics/drawable/ColorDrawable;
+
+    const v4, 0x330000ff
+
+    invoke-direct {v3, v4}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v14}, Landroid/view/View;->getWidth()I
+
+    move-result v6
+
+    invoke-virtual {v14}, Landroid/view/View;->getHeight()I
+
+    move-result v7
+
+    invoke-virtual {v3, v4, v4, v6, v7}, Landroid/graphics/drawable/ColorDrawable;->setBounds(IIII)V
+
+    invoke-virtual {v2, v3}, Landroid/view/ViewOverlay;->add(Landroid/graphics/drawable/Drawable;)V
+
+    :try_end_wash
+    .catch Ljava/lang/Throwable; {:try_start_wash .. :try_end_wash} :next2
+
+    :next2
+    add-int/lit8 v13, v13, 0x1
+
+    goto :loop2
 
     :try_end_0
     return-void
@@ -502,8 +585,18 @@
 
     new-instance v3, Landroid/graphics/drawable/ColorDrawable;
 
-    const v4, 0x88ff0000
+    sget-boolean v4, Lcom/amzp/tools/PosLock;->sReflOK:Z
 
+    if-eqz v4, :dot_blue
+
+    const v4, 0x88ff0000    # red = windows enumerated OK
+
+    goto :dot_color
+
+    :dot_blue
+    const v4, 0x880000ff    # blue = reflection BLOCKED
+
+    :dot_color
     invoke-direct {v3, v4}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
 
     invoke-virtual {v3, v0, v1, v6, v5}, Landroid/graphics/drawable/ColorDrawable;->setBounds(IIII)V
@@ -625,21 +718,7 @@
     :parent_done
     if-nez v8, :group
 
-    # skip our own tools cover
-    invoke-virtual {p0}, Landroid/view/View;->getTag()Ljava/lang/Object;
-
-    move-result-object v0
-
-    if-eqz v0, :do_pin
-
-    const-string v1, "amzp-tools-cover"
-
-    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :group
-
+    # [AMZP v23] cover-tag skip REMOVED - the bubble may itself carry this tag
     :do_pin
     # [AMZP v21] non-square candidates -> yellow
     if-ne v2, v3, :mark_nonsq
