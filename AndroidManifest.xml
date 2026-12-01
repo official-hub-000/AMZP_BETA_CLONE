@@ -123,7 +123,7 @@
         </activity>
         <activity android:exported="false" android:name="com.amzp.labs.LabsHostActivity" android:screenOrientation="portrait" android:theme="@style/AppTheme.NoActionBar" android:windowSoftInputMode="adjustResize"/>
         <!-- [AMZP v40] full-page replacement for the ewygn.panel popup -->
-        <activity android:exported="false" android:name="com.nextmotion.AmzpToolsPage" android:screenOrientation="portrait" android:theme="@style/AppTheme.NoActionBar" android:windowSoftInputMode="adjustResize"/>
+        <activity android:exported="false" android:name="com.nextmotion.AmzpToolsPage" android:launchMode="singleTop" android:screenOrientation="portrait" android:theme="@style/AppTheme.NoActionBar" android:windowSoftInputMode="adjustResize"/>
         <activity android:label="@string/title_activity_edit" android:name="com.alightcreative.app.motion.activities.EditActivity" android:parentActivityName="com.alightcreative.app.motion.activities.main.MainActivity" android:screenOrientation="portrait" android:theme="@style/AppTheme.NoActionBar" android:windowSoftInputMode="adjustPan">
             <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".activities.main.MainActivity"/>
         </activity>

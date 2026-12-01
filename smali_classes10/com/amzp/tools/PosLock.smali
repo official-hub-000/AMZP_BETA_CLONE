@@ -1503,6 +1503,40 @@
 .method public onActivityResumed(Landroid/app/Activity;)V
     .locals 2
 
+    :try_start_bc
+    .catch Ljava/lang/Throwable; {:try_start_bc .. :try_end_bc} :bc_fail
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "resume: "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "\n"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
+
+    :try_end_bc
+    :bc_fail
+
     sput-object p1, Lcom/amzp/tools/PosLock;->sAct:Landroid/app/Activity;
 
     sget-object v0, Lcom/amzp/tools/PosLock;->sHandler:Landroid/os/Handler;

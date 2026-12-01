@@ -188,9 +188,7 @@
 
     if-eqz v8, :next
 
-    const/4 v3, 0x0               # null Dialog: ygou.onClick guards dismiss in try/catch
-
-    invoke-static {p0, v3, v8}, Lcom/nextmotion/ewygn;->row(Landroid/app/Activity;Landroid/app/Dialog;Lcom/nextmotion/ffrv;)Landroid/view/View;
+    invoke-static {p0, v8}, Lcom/nextmotion/AmzpToolsPage;->safeRow(Landroid/app/Activity;Lcom/nextmotion/ffrv;)Landroid/view/View;    # [AMZP v42]
 
     move-result-object v9
 
@@ -264,7 +262,75 @@
 
     :try_end_0
     :catch_all
+    # [AMZP v42] never leave a black/empty page: log the failure, then show a
+    # minimal navy+title screen instead of nothing.
+    :try_start_fb
+    .catch Ljava/lang/Throwable; {:try_start_fb .. :try_end_fb} :fb_fail
+
+    const-string v0, "page-onCreate-fail: "
+
+    invoke-static {v0}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
+
+    new-instance v0, Landroid/widget/TextView;
+
+    invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    const v1, 0xff1e2239
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setBackgroundColor(I)V
+
+    const-string v1, "After Motion Z Labs"
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const v1, 0xff00ffa8
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/4 v2, 0x1                # COMPLEX_UNIT_SP
+
+    const/high16 v1, 0x41b00000    # 22.0f
+
+    invoke-virtual {v0, v2, v1}, Landroid/widget/TextView;->setTextSize(IF)V
+
+    const/16 v1, 0x11
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
+
+    invoke-virtual {p0, v0}, Lcom/nextmotion/AmzpToolsPage;->setContentView(Landroid/view/View;)V
+
+    :try_end_fb
+    goto :fb_done
+
+    :fb_fail
     return-void
+
+    :fb_done
+    return-void
+.end method
+
+
+# [AMZP v42] one row = one try: a single failing feature card can no longer
+# abort the whole page (that was a black-screen path).
+.method private static safeRow(Landroid/app/Activity;Lcom/nextmotion/ffrv;)Landroid/view/View;
+    .locals 1
+
+    :try_start_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :fail
+
+    const/4 v0, 0x0                # null Dialog: ygou.onClick guards dismiss
+
+    invoke-static {p0, v0, p1}, Lcom/nextmotion/ewygn;->row(Landroid/app/Activity;Landroid/app/Dialog;Lcom/nextmotion/ffrv;)Landroid/view/View;
+
+    move-result-object v0
+
+    :try_end_0
+    return-object v0
+
+    :fail
+    const/4 v0, 0x0
+
+    return-object v0
 .end method
 
 
