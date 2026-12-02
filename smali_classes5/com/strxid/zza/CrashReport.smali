@@ -5,6 +5,7 @@
 # static fields
 .field public static lastBeat:J
 .field public static mainHandler:Landroid/os/Handler;
+.field public static bgHandler:Landroid/os/Handler;
 .field private static appCtx:Landroid/content/Context;
 .field private static diagUri:Landroid/net/Uri;
 .field private static installed:Z
@@ -99,6 +100,26 @@
 
     invoke-virtual {v1}, Ljava/lang/Thread;->start()V
 
+    # [AMZP v45] background writer thread: every diag write from the MAIN
+    # thread hops here - a stalled MediaStore can no longer ANR the app.
+    new-instance v0, Landroid/os/HandlerThread;
+
+    const-string v2, "amzp-bg"
+
+    invoke-direct {v0, v2}, Landroid/os/HandlerThread;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Landroid/os/HandlerThread;->start()V
+
+    invoke-virtual {v0}, Landroid/os/HandlerThread;->getLooper()Landroid/os/Looper;
+
+    move-result-object v0
+
+    new-instance v2, Landroid/os/Handler;
+
+    invoke-direct {v2, v0}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+
+    sput-object v2, Lcom/strxid/zza/CrashReport;->bgHandler:Landroid/os/Handler;
+
     :cond_ret
     return-void
 .end method
@@ -192,7 +213,43 @@
     return-void
 .end method
 
+# [AMZP v45] mark(): on the main thread, hop the write to bgHandler;
+# anywhere else, write inline. The dying-crash path ($H) calls write()
+# directly so nothing is lost when the process exits.
 .method public static mark(Ljava/lang/String;)V
+    .locals 3
+
+    sget-object v0, Lcom/strxid/zza/CrashReport;->bgHandler:Landroid/os/Handler;
+
+    if-eqz v0, :inline
+
+    invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
+
+    move-result-object v1
+
+    if-eqz v1, :inline
+
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
+    move-result-object v2
+
+    if-ne v1, v2, :inline
+
+    new-instance v1, Lcom/strxid/zza/CrashReport$M;
+
+    invoke-direct {v1, p0}, Lcom/strxid/zza/CrashReport$M;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+
+    :inline
+    invoke-static {p0}, Lcom/strxid/zza/CrashReport;->write(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public static write(Ljava/lang/String;)V
     .locals 4
 
     :try_start_0

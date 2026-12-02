@@ -18,8 +18,8 @@
     .locals 10
 
     :try_start_0
-    invoke-static {p0}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
-
+    # [AMZP v45] full stack (header + frames) is marked AFTER it is built,
+    # so amzp_diag.txt alone now carries the exact frozen frames.
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -83,6 +83,8 @@
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v2
+
+    invoke-static {v2}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
 
     invoke-virtual {v2}, Ljava/lang/String;->getBytes()[B
 
@@ -192,100 +194,79 @@
 
 
 # virtual methods
+# [AMZP v45] PERPETUAL watchdog: checks every 8s for the life of the
+# process (v44 stopped after ~46s, which is exactly why freezes that began
+# later never appeared in the diag). Frozen -> dump() writes the MAIN
+# THREAD STACK into amzp_diag.txt + amzp_anr.txt.
 .method public run()V
     .locals 8
 
-    :try_start_0
-    const-wide/16 v0, 0xfa0
-
-    invoke-static {v0, v1}, Ljava/lang/Thread;->sleep(J)V
-
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
-
-    move-result-wide v0
-
-    sget-wide v2, Lcom/strxid/zza/CrashReport;->lastBeat:J
-
-    sub-long v0, v0, v2
-
-    const-wide/16 v2, 0xbb8
-
-    cmp-long v4, v0, v2
-
-    if-lez v4, :cond_1
-
-    const-string v4, "ANR: main thread frozen at ~4s (no heartbeat >3s)\n"
-
-    invoke-static {v4}, Lcom/strxid/zza/CrashReport$W;->dump(Ljava/lang/String;)V
-
-    :cond_1
-    const-wide/16 v0, 0x2ee0
-
-    invoke-static {v0, v1}, Ljava/lang/Thread;->sleep(J)V
-
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
-
-    move-result-wide v0
-
-    sget-wide v2, Lcom/strxid/zza/CrashReport;->lastBeat:J
-
-    sub-long v0, v0, v2
-
-    const-wide/16 v2, 0xbb8
-
-    cmp-long v4, v0, v2
-
-    if-lez v4, :cond_2
-
-    const-string v4, "ANR: main thread frozen at ~12s (no heartbeat >3s)\n"
-
-    invoke-static {v4}, Lcom/strxid/zza/CrashReport$W;->dump(Ljava/lang/String;)V
-
-    goto :goto_12done
-
-    :cond_2
-    const-string v4, "info: main thread alive at ~12s\n"
-
-    invoke-static {v4}, Lcom/strxid/zza/CrashReport$W;->dump(Ljava/lang/String;)V
-
-    :goto_12done
-    const-wide/16 v0, 0x7530
-
-    invoke-static {v0, v1}, Ljava/lang/Thread;->sleep(J)V
-
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
-
-    move-result-wide v0
-
-    sget-wide v2, Lcom/strxid/zza/CrashReport;->lastBeat:J
-
-    sub-long v0, v0, v2
-
-    const-wide/16 v2, 0xbb8
-
-    cmp-long v4, v0, v2
-
-    if-lez v4, :cond_3
-
-    const-string v4, "ANR: main thread STILL frozen at ~42s (no heartbeat >3s)\n"
-
-    invoke-static {v4}, Lcom/strxid/zza/CrashReport$W;->dump(Ljava/lang/String;)V
-
-    goto :goto_last
-
-    :cond_3
-    const-string v4, "info: main thread alive at ~42s\n"
-
-    invoke-static {v4}, Lcom/strxid/zza/CrashReport$W;->dump(Ljava/lang/String;)V
-
-    :goto_last
-    :try_end_0
     .catch Ljava/lang/InterruptedException; {:try_start_0 .. :try_end_0} :catch_0
 
+    :try_start_0
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0              # v0,v1 = start
+
+    :loop
+    const-wide/16 v2, 0x1f40         # 8000ms
+
+    invoke-static {v2, v3}, Ljava/lang/Thread;->sleep(J)V
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v2              # v2,v3 = now
+
+    sget-wide v4, Lcom/strxid/zza/CrashReport;->lastBeat:J
+
+    sub-long/2addr v2, v4            # v2,v3 = now - lastBeat
+
+    const-wide/16 v4, 0xbb8          # 3000ms
+
+    cmp-long v6, v2, v4
+
+    if-lez v6, :loop                 # heartbeat fresh -> keep watching
+
+    # ---- frozen: build "ANR: ... at ~Ns" with the main thread stack ----
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v2
+
+    sub-long/2addr v2, v0            # elapsed ms since watchdog start
+
+    const-wide/16 v4, 0x3e8          # 1000
+
+    div-long/2addr v2, v4            # seconds
+
+    long-to-int v6, v2
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "ANR: main thread frozen at ~"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v3, "s (no heartbeat >3s)\n"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {v3}, Lcom/strxid/zza/CrashReport$W;->dump(Ljava/lang/String;)V
+
+    goto :loop
+
+    :try_end_0
     return-void
 
     :catch_0
-    move-exception v4
+    move-exception v0
 
     return-void
 .end method

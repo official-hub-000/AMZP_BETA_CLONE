@@ -91,7 +91,7 @@
 
     move-result-object v5
 
-    invoke-static {v5}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
+    invoke-static {v5}, Lcom/strxid/zza/CrashReport;->write(Ljava/lang/String;)V
 
     sget-object v6, Lcom/strxid/zza/CrashReport;->appCtx:Landroid/content/Context;
 
