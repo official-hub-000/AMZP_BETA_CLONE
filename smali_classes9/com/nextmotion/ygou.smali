@@ -44,6 +44,10 @@
 .method public onClick(Landroid/view/View;)V
     .locals 3
 
+    const-string v0, "row-launch: tapped\n"
+
+    invoke-static {v0}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
+
     const p1, 0x16a0e
 
     const/4 v0, 0x0

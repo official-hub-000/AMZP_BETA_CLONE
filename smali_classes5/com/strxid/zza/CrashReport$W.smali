@@ -204,14 +204,22 @@
     .catch Ljava/lang/InterruptedException; {:try_start_0 .. :try_end_0} :catch_0
 
     :try_start_0
+    const-string v7, "stage: watchdog v46 armed (5s cadence)\n"
+
+    invoke-static {v7}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
+
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0              # v0,v1 = start
 
+    const/4 v7, 0x0                  # loop counter
+
     :loop
-    const-wide/16 v2, 0x1f40         # 8000ms
+    const-wide/16 v2, 0x1388         # 5000ms
 
     invoke-static {v2, v3}, Ljava/lang/Thread;->sleep(J)V
+
+    add-int/lit8 v7, v7, 0x1
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
@@ -225,7 +233,48 @@
 
     cmp-long v6, v2, v4
 
-    if-lez v6, :loop                 # heartbeat fresh -> keep watching
+    if-gtz v6, :frozen               # heartbeat stale -> frozen path
+
+    # ---- alive: log a sparse timeline marker every 4th check (~20s) ----
+    and-int/lit8 v6, v7, 0x3
+
+    if-nez v6, :loop
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v2
+
+    sub-long/2addr v2, v0            # elapsed ms
+
+    const-wide/16 v4, 0x3e8
+
+    div-long/2addr v2, v4            # seconds
+
+    long-to-int v6, v2
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "info: alive ~"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v3, "s\n"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {v3}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
+
+    goto :loop
+
+    :frozen
 
     # ---- frozen: build "ANR: ... at ~Ns" with the main thread stack ----
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
