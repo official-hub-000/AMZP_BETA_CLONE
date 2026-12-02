@@ -126,15 +126,34 @@
 
     new-instance v4, Lygp/cY;
 
-    const v9, 0x7f0806c5
+    const v9, 0x7f0806c5    # gm_nav_ic_cube_on (cube icon) for active
 
-    const v10, 0x7f0806c4
+    const v10, 0x7f0806c4    # gm_nav_ic_cube (cube icon) for inactive
 
-    const-string v5, "LABS"
+    const-string v5, "3D Labs"    # label back to "3D Labs"
 
     const/4 v6, 0x5
 
-    const-string v7, "labs"
+    const-string v7, "labs"    # tag back to "labs"
+
+    const v8, 0x7f140d4a
+
+    invoke-direct/range {v4 .. v10}, Lygp/cY;-><init>(Ljava/lang/String;ILjava/lang/String;III)V
+
+    sput-object v4, Lygp/cY;->LABS:Lygp/cY;
+
+    # AMZP Tools tab REPLACES Labs tab (gear icon -> AmzpToolsPage)
+    new-instance v4, Lygp/cY;
+
+    const v9, 0x7f080243    # baseline_settings_24 (gear icon) for active
+
+    const v10, 0x7f080243    # baseline_settings_24 (gear icon) for inactive
+
+    const-string v5, "Tools"    # label "Tools"
+
+    const/4 v6, 0x5          # ordinal 5 (REPLACES LABS=5)
+
+    const-string v7, "tools"  # tag "tools"
 
     const v8, 0x7f140d4a
 

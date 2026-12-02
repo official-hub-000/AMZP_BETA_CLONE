@@ -601,7 +601,8 @@
 .end method
 
 # [AMZP v27] add the SID tab into the bottom nav row (idempotent, always on top)
-.method private static ensureSidTab(Landroid/app/Activity;)V
+# Made public so LabsTabBar (com.amzp.labs) can inject the Tools tab beside Projects.
+.method public static ensureSidTab(Landroid/app/Activity;)V
     .locals 7
 
     :try_start_0
