@@ -204,7 +204,7 @@
     .catch Ljava/lang/InterruptedException; {:try_start_0 .. :try_end_0} :catch_0
 
     :try_start_0
-    const-string v7, "stage: watchdog v46 armed (5s cadence)\n"
+    const-string v7, "stage: watchdog v47 armed (5s cadence)\n"
 
     invoke-static {v7}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
 
@@ -235,10 +235,16 @@
 
     if-gtz v6, :frozen               # heartbeat stale -> frozen path
 
-    # ---- alive: log a sparse timeline marker every 4th check (~20s) ----
+    # ---- alive: log EVERY check for the first4 (~5/10/15/20s), then every 4th ----
+    const/4 v6, 0x4
+
+    if-le v7, v6, :alive
+
     and-int/lit8 v6, v7, 0x3
 
     if-nez v6, :loop
+
+    :alive
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 

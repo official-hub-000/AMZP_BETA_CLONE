@@ -10,6 +10,7 @@
 .field private static diagUri:Landroid/net/Uri;
 .field private static installed:Z
 .field private static prev:Ljava/lang/Thread$UncaughtExceptionHandler;
+.field public static ourH:Ljava/lang/Thread$UncaughtExceptionHandler;
 
 
 # direct methods
@@ -56,6 +57,8 @@
     invoke-direct {v0}, Lcom/strxid/zza/CrashReport$H;-><init>()V
 
     invoke-static {v0}, Ljava/lang/Thread;->setDefaultUncaughtExceptionHandler(Ljava/lang/Thread$UncaughtExceptionHandler;)V
+
+    sput-object v0, Lcom/strxid/zza/CrashReport;->ourH:Ljava/lang/Thread$UncaughtExceptionHandler;
 
     sget-object v0, Lcom/strxid/zza/CrashReport;->appCtx:Landroid/content/Context;
 
@@ -210,7 +213,7 @@
     move-exception v0
 
     :goto_end
-    const-string v0, "stage: diag v46 armed\n"
+    const-string v0, "stage: diag v47 armed\n"
 
     invoke-static {v0}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
 

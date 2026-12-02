@@ -1496,7 +1496,7 @@
 .end method
 
 .method public onActivityResumed(Landroid/app/Activity;)V
-    .locals 2
+    .locals 4
 
     :try_start_bc
     .catch Ljava/lang/Throwable; {:try_start_bc .. :try_end_bc} :bc_fail
@@ -1533,6 +1533,47 @@
     :bc_fail
 
     sput-object p1, Lcom/amzp/tools/PosLock;->sAct:Landroid/app/Activity;
+
+    # [AMZP v47] re-assert OUR crash handler every resume: SDKs (AppLovin et
+    # al) re-register later and would otherwise swallow the CRASH: breadcrumb.
+    sget-object v0, Lcom/strxid/zza/CrashReport;->ourH:Ljava/lang/Thread$UncaughtExceptionHandler;
+
+    if-eqz v0, :no_reassert
+
+    invoke-static {}, Ljava/lang/Thread;->getDefaultUncaughtExceptionHandler()Ljava/lang/Thread$UncaughtExceptionHandler;
+
+    move-result-object v1
+
+    if-ne v1, v0, :do_reassert
+
+    goto :no_reassert
+
+    :do_reassert
+    invoke-static {v0}, Ljava/lang/Thread;->setDefaultUncaughtExceptionHandler(Ljava/lang/Thread$UncaughtExceptionHandler;)V
+
+    :no_reassert
+
+    # [AMZP v47] page survival breadcrumb: written5s after page resume IFF the
+    # main thread is still alive - its presence/absence splits "died" vs "pulled".
+    instance-of v0, p1, Lcom/nextmotion/AmzpToolsPage;
+
+    if-eqz v0, :no_pageok
+
+    new-instance v0, Lcom/strxid/zza/CrashReport$M;
+
+    const-string v1, "page-ok: survived5s\n"
+
+    invoke-direct {v0, v1}, Lcom/strxid/zza/CrashReport$M;-><init>(Ljava/lang/String;)V
+
+    sget-object v1, Lcom/strxid/zza/CrashReport;->mainHandler:Landroid/os/Handler;
+
+    if-eqz v1, :no_pageok
+
+    const-wide/16 v2, 0x1388
+
+    invoke-virtual {v1, v0, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    :no_pageok
 
     sget-object v0, Lcom/amzp/tools/PosLock;->sHandler:Landroid/os/Handler;
 
