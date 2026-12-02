@@ -109,6 +109,35 @@
 
     :not_labs
 
+    # [AMZP v51] 3D Labs tab -> LabsHostActivity (beside Projects)
+    sget-object v0, Lygp/cY;->LAB3D:Lygp/cY;
+
+    if-ne p1, v0, :not_3dlabs
+
+    new-instance v0, Landroid/content/Intent;
+
+    const-class v1, Lcom/amzp/labs/LabsHostActivity;
+
+    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    const v1, 0x24000000    # FLAG_ACTIVITY_CLEAR_TOP | FLAG_ACTIVITY_SINGLE_TOP
+
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+
+    const/4 v0, 0x0
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1}, Landroid/app/Activity;->overridePendingTransition(II)V
+
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object p0
+
+    :not_3dlabs
+
     invoke-virtual {p0, p1}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->K(Lygp/cY;)V
 
     sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
@@ -730,15 +759,24 @@
 
     if-ne v1, v4, :cond_3
 
+    # [AMZP v51] bar = Projects | 3D Labs | Tools
+    const/4 v2, 0x3
+
     new-array v1, v2, [Lygp/cY;
 
     sget-object v2, Lygp/cY;->db:Lygp/cY;
 
     aput-object v2, v1, v15
 
-    sget-object v2, Lygp/cY;->LABS:Lygp/cY;
+    sget-object v2, Lygp/cY;->LAB3D:Lygp/cY;
 
     const/4 v3, 0x1
+
+    aput-object v2, v1, v3
+
+    sget-object v2, Lygp/cY;->LABS:Lygp/cY;
+
+    const/4 v3, 0x2
 
     aput-object v2, v1, v3
 
@@ -746,7 +784,8 @@
 
     :cond_3
 
-    const/4 v2, 0x2
+    # [AMZP v51] bar = Projects | 3D Labs | Tools
+    const/4 v2, 0x3
 
     new-array v1, v2, [Lygp/cY;
 
@@ -754,9 +793,15 @@
 
     aput-object v2, v1, v15
 
-    sget-object v2, Lygp/cY;->LABS:Lygp/cY;
+    sget-object v2, Lygp/cY;->LAB3D:Lygp/cY;
 
     const/4 v3, 0x1
+
+    aput-object v2, v1, v3
+
+    sget-object v2, Lygp/cY;->LABS:Lygp/cY;
+
+    const/4 v3, 0x2
 
     aput-object v2, v1, v3
 

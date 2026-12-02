@@ -19,6 +19,8 @@
 
 .field public static final enum LABS:Lygp/cY;
 
+.field public static final enum LAB3D:Lygp/cY;
+
 
 # instance fields
 .field private final cD:I
@@ -161,6 +163,25 @@
 
     sput-object v4, Lygp/cY;->LABS:Lygp/cY;
 
+    # [AMZP v51] 3D Labs tab restored BESIDE Projects (cube icons, label 3D Labs)
+    new-instance v4, Lygp/cY;
+
+    const v9, 0x7f0806c5    # gm_nav_ic_cube_on (active)
+
+    const v10, 0x7f0806c4   # gm_nav_ic_cube (inactive)
+
+    const-string v5, "LAB3D"    # enum name
+
+    const/4 v6, 0x6         # ordinal 6
+
+    const-string v7, "labs"  # tag (same as original Labs tab)
+
+    const v8, 0x7f140d4a    # tab_bar_labs = "3D Labs"
+
+    invoke-direct/range {v4 .. v10}, Lygp/cY;-><init>(Ljava/lang/String;ILjava/lang/String;III)V
+
+    sput-object v4, Lygp/cY;->LAB3D:Lygp/cY;
+
     invoke-static {}, Lygp/cY;->hUw()[Lygp/cY;
 
     move-result-object v0
@@ -193,7 +214,7 @@
 .end method
 
 .method private static final synthetic hUw()[Lygp/cY;
-    .locals 6
+    .locals 7
 
     sget-object v0, Lygp/cY;->H:Lygp/cY;
 
@@ -207,7 +228,9 @@
 
     sget-object v5, Lygp/cY;->LABS:Lygp/cY;
 
-    filled-new-array/range {v0 .. v5}, [Lygp/cY;
+    sget-object v6, Lygp/cY;->LAB3D:Lygp/cY;
+
+    filled-new-array/range {v0 .. v6}, [Lygp/cY;
 
     move-result-object v0
 

@@ -204,7 +204,7 @@
     .catch Ljava/lang/InterruptedException; {:try_start_0 .. :try_end_0} :catch_0
 
     :try_start_0
-    const-string v7, "stage: watchdog v50 armed (5s cadence)\n"
+    const-string v7, "stage: watchdog v51 armed (5s cadence)\n"
 
     invoke-static {v7}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
 
