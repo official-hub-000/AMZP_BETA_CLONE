@@ -192,17 +192,7 @@
 .end method
 
 .method public loadAd()V
-    .locals 2
-
-    iget-object v0, p0, Lcom/applovin/mediation/ads/MaxInterstitialAd;->a:Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;
-
-    const-string v1, "loadAd()"
-
-    invoke-virtual {v0, v1}, Lcom/applovin/impl/mediation/ads/a;->logApiCall(Ljava/lang/String;)V
-
-    iget-object v0, p0, Lcom/applovin/mediation/ads/MaxInterstitialAd;->a:Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;
-
-    invoke-virtual {v0}, Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd()V
+    .locals 0
 
     return-void
 .end method
