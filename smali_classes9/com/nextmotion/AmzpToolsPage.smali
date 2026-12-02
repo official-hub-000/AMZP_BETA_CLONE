@@ -258,37 +258,20 @@
 
     invoke-virtual {p0, v0}, Lcom/nextmotion/AmzpToolsPage;->setContentView(Landroid/view/View;)V
 
-    invoke-static {p0}, Lcom/amzp/tools/PosLock;->scrubPage(Landroid/app/Activity;)V    # [AMZP v41]
+    # REMOVED: scrubPage() here runs BEFORE layout, so unmeasured views (0x0)
+    # match PosLock's "small bubble" criteria and get setVisibility(INVISIBLE)+setAlpha(0),
+    # turning the whole page black. PosLock's own postDelayed enforce() loop already
+    # scrubs bubbles after layout, so this redundant pre-layout call is dropped.
+    # [AMZP v41 scrubPage removed — fixes black AmzpToolsPage]
 
     :try_end_0
     goto :done                      # [AMZP v43] SUCCESS must skip the handler!
 
     :catch_all
-    # real failure only: log the exception, then show a minimal fallback screen
+    # real failure only: show a minimal fallback screen so the page is never blank.
+    # CrashReport.mark() is intentionally NOT called here first - if it throws,
+    # it must not prevent setContentView from running.
     move-exception v0
-
-    :try_start_fb
-    .catch Ljava/lang/Throwable; {:try_start_fb .. :try_end_fb} :fb_fail
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "page-fail: "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    const-string v2, "\n"
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-static {v2}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
 
     new-instance v0, Landroid/widget/TextView;
 
@@ -318,10 +301,8 @@
 
     invoke-virtual {p0, v0}, Lcom/nextmotion/AmzpToolsPage;->setContentView(Landroid/view/View;)V
 
-    :try_end_fb
     goto :done
 
-    :fb_fail
     :done
     return-void
 .end method

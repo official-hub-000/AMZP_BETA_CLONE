@@ -182,8 +182,7 @@
 
     if-eqz v0, :cond_2
 
-    iget-object v0, p0, Lcom/bendingspoons/secretmenu/ui/overlay/view/InvisibleOverlayView;->cD:Landroid/view/View;
-
+    # SID floating icon removed - do not create ImageButton
     if-eqz v0, :cond_0
 
     return-void
