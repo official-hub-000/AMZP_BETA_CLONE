@@ -151,6 +151,8 @@
 
     invoke-virtual {p0, v0}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->K(Lygp/cY;)V
 
+    invoke-static {p0}, Lcom/amzp/home/HomeCardController;->sanitizeTopBar(Landroid/app/Activity;)V
+
     invoke-static {p0}, Lcom/amzp/home/HomeCardController;->contentOf(Landroid/app/Activity;)Landroid/view/ViewGroup;
 
     move-result-object v0
@@ -165,8 +167,141 @@
     return-void
 .end method
 
+.method private static sanitizeTopBar(Landroid/app/Activity;)V
+    .locals 7
+
+    # [AMZP v52] hide hamburger/profile (re-assert) + injected feedback/patcher icons by x-band
+    const v0, 0x7f0a0891    # topBar
+
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    if-eqz v0, :done
+
+    instance-of v1, v0, Landroid/view/ViewGroup;
+
+    if-eqz v1, :done
+
+    check-cast v0, Landroid/view/ViewGroup;
+
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getWidth()I
+
+    move-result v1
+
+    if-lez v1, :done
+
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v2
+
+    const/4 v3, 0x0
+
+    :loop
+
+    if-ge v3, v2, :done
+
+    invoke-virtual {v0, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    if-nez v4, :next
+
+    invoke-virtual {v4}, Landroid/view/View;->getId()I
+
+    move-result v5
+
+    const v6, 0x7f0a021c    # buttonSideMenu (hamburger)
+
+    if-ne v5, v6, :k1
+
+    goto :kill
+
+    :k1
+
+    const v6, 0x7f0a08e7    # userProfileImage (profile)
+
+    if-ne v5, v6, :k2
+
+    goto :kill
+
+    :k2
+
+    const v6, 0x7f0a01d1    # buttonAccount (profile tap target)
+
+    if-ne v5, v6, :k3
+
+    goto :kill
+
+    :k3
+
+    const v6, 0x7f0a022a    # buttonTutorial
+
+    if-ne v5, v6, :k4
+
+    goto :kill
+
+    :k4
+
+    # t=left+right (2*center). kill when t*1000 in (426W,566W) or (1614W,1746W)
+    invoke-virtual {v4}, Landroid/view/View;->getLeft()I
+
+    move-result v5
+
+    invoke-virtual {v4}, Landroid/view/View;->getRight()I
+
+    move-result v6
+
+    add-int v5, v5, v6    # t = left+right = 2*center
+
+    mul-int/lit16 v5, v5, 0x3e8        # t*1000
+
+    mul-int/lit16 v6, v1, 0x1aa        # W*426
+
+    if-le v5, v6, :b2
+
+    mul-int/lit16 v6, v1, 0x236        # W*566
+
+    if-ge v5, v6, :b2
+
+    goto :kill
+
+    :b2
+
+    mul-int/lit16 v6, v1, 0x64e        # W*1614
+
+    if-le v5, v6, :next
+
+    mul-int/lit16 v6, v1, 0x6ce        # W*1746
+
+    if-ge v5, v6, :next
+
+    goto :kill
+
+    :next
+
+    add-int/lit8 v3, v3, 0x1
+
+    goto :loop
+
+    :kill
+
+    const/16 v6, 0x8
+
+    invoke-virtual {v4, v6}, Landroid/view/View;->setVisibility(I)V
+
+    goto :next
+
+    :done
+
+    return-void
+.end method
+
 .method static refreshGreeting(Landroid/app/Activity;)V
     .locals 9
+
+    # [AMZP v52] late-pass sanitizer (injected icons may land after first resume)
+    invoke-static {p0}, Lcom/amzp/home/HomeCardController;->sanitizeTopBar(Landroid/app/Activity;)V
 
     const-string v0, "amzp_greeting"
 

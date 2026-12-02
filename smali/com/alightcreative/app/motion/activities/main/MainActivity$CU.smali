@@ -138,6 +138,17 @@
 
     :not_3dlabs
 
+    # [AMZP v52] spacer slot: click does nothing (it only reserves the FAB gap)
+    sget-object v0, Lygp/cY;->SPACER:Lygp/cY;
+
+    if-ne p1, v0, :not_spacer
+
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object p0
+
+    :not_spacer
+
     invoke-virtual {p0, p1}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->K(Lygp/cY;)V
 
     sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
@@ -760,7 +771,8 @@
     if-ne v1, v4, :cond_3
 
     # [AMZP v51] bar = Projects | 3D Labs | Tools
-    const/4 v2, 0x3
+    # [AMZP v52] bar = Projects | 3D Labs | (FAB gap) | spacer | Tools
+    const/4 v2, 0x4
 
     new-array v1, v2, [Lygp/cY;
 
@@ -774,9 +786,15 @@
 
     aput-object v2, v1, v3
 
-    sget-object v2, Lygp/cY;->LABS:Lygp/cY;
+    sget-object v2, Lygp/cY;->SPACER:Lygp/cY;
 
     const/4 v3, 0x2
+
+    aput-object v2, v1, v3
+
+    sget-object v2, Lygp/cY;->LABS:Lygp/cY;
+
+    const/4 v3, 0x3
 
     aput-object v2, v1, v3
 
@@ -785,7 +803,8 @@
     :cond_3
 
     # [AMZP v51] bar = Projects | 3D Labs | Tools
-    const/4 v2, 0x3
+    # [AMZP v52] bar = Projects | 3D Labs | (FAB gap) | spacer | Tools
+    const/4 v2, 0x4
 
     new-array v1, v2, [Lygp/cY;
 
@@ -799,9 +818,15 @@
 
     aput-object v2, v1, v3
 
-    sget-object v2, Lygp/cY;->LABS:Lygp/cY;
+    sget-object v2, Lygp/cY;->SPACER:Lygp/cY;
 
     const/4 v3, 0x2
+
+    aput-object v2, v1, v3
+
+    sget-object v2, Lygp/cY;->LABS:Lygp/cY;
+
+    const/4 v3, 0x3
 
     aput-object v2, v1, v3
 

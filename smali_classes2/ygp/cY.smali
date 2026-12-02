@@ -21,6 +21,8 @@
 
 .field public static final enum LAB3D:Lygp/cY;
 
+.field public static final enum SPACER:Lygp/cY;
+
 
 # instance fields
 .field private final cD:I
@@ -157,7 +159,7 @@
 
     const-string v7, "tools"  # tag "tools"
 
-    const v8, 0x7f140d4a
+    const v8, 0x7f140d4b    # [v52] amzp_tab_tools = "Tools" (was 0x7f140d4a = 3D Labs!)
 
     invoke-direct/range {v4 .. v10}, Lygp/cY;-><init>(Ljava/lang/String;ILjava/lang/String;III)V
 
@@ -181,6 +183,25 @@
     invoke-direct/range {v4 .. v10}, Lygp/cY;-><init>(Ljava/lang/String;ILjava/lang/String;III)V
 
     sput-object v4, Lygp/cY;->LAB3D:Lygp/cY;
+
+    # [AMZP v52] invisible spacer slot so the + FAB never covers a tab
+    new-instance v4, Lygp/cY;
+
+    const v9, 0x7f0806c6   # amzp_tab_spacer (transparent) active
+
+    const v10, 0x7f0806c6  # transparent inactive
+
+    const-string v5, "SPACER"
+
+    const/4 v6, 0x7        # ordinal 7
+
+    const-string v7, "spacer"
+
+    const v8, 0x7f140d4c   # " " (blank label)
+
+    invoke-direct/range {v4 .. v10}, Lygp/cY;-><init>(Ljava/lang/String;ILjava/lang/String;III)V
+
+    sput-object v4, Lygp/cY;->SPACER:Lygp/cY;
 
     invoke-static {}, Lygp/cY;->hUw()[Lygp/cY;
 
@@ -214,7 +235,7 @@
 .end method
 
 .method private static final synthetic hUw()[Lygp/cY;
-    .locals 7
+    .locals 8
 
     sget-object v0, Lygp/cY;->H:Lygp/cY;
 
@@ -230,7 +251,9 @@
 
     sget-object v6, Lygp/cY;->LAB3D:Lygp/cY;
 
-    filled-new-array/range {v0 .. v6}, [Lygp/cY;
+    sget-object v7, Lygp/cY;->SPACER:Lygp/cY;
+
+    filled-new-array/range {v0 .. v7}, [Lygp/cY;
 
     move-result-object v0
 
