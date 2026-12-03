@@ -169,7 +169,7 @@
     return-void
 .end method
 
-.method private static sanitizeTopBar(Landroid/app/Activity;)V
+.method static sanitizeTopBar(Landroid/app/Activity;)V
     .locals 6
 
     # [AMZP v54] full decor-tree scrub: ids + desc keywords + top x-bands + SID badge band
