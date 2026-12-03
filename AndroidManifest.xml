@@ -298,6 +298,7 @@
         <activity android:name="com.alightcreative.app.motion.activities.effectbrowser.EffectBrowserActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustNothing"/>
         <activity android:name="com.alightcreative.app.motion.activities.FontBrowserActivity" android:screenOrientation="portrait"/>
         <activity android:name="com.alightcreative.importer.projectpackage.ElementDownloadActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.nextmotion.zp" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:exported="false" android:screenOrientation="portrait"/>
         <activity android:name="com.alightcreative.monetization.ui.PaywallActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize"/>
         <activity android:name="com.alightcreative.app.motion.activities.survey.SurveyActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize"/>
         <activity android:name="com.alightcreative.onboarding.ui.OnboardingActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize"/>

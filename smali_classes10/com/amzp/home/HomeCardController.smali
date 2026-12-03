@@ -226,7 +226,25 @@
     if-nez v0, :ret
 
 
-    # [AMZP v63] floating SID badge class - pure identity kill.
+        # [AMZP v64] whole home top bar removed at user request (dark-mode
+    # sun, feedback bubble, greeting, logo) - identity kill on the bar's
+    # id, main-screen only; content below lifts automatically.
+    sget-boolean v7, Lcom/amzp/home/HomeCardController;->sMain:Z
+
+    if-eqz v7, :notbar64
+
+    invoke-virtual {p0}, Landroid/view/View;->getId()I
+
+    move-result v0
+
+    const v1, 0x7f0a0891    # topBar
+
+    if-ne v0, v1, :notbar64
+
+    goto :kill
+
+    :notbar64
+# [AMZP v63] floating SID badge class - pure identity kill.
     instance-of v0, p0, Lcom/nextmotion/newv;
     if-eqz v0, :novid63
     goto :kill
@@ -382,6 +400,22 @@
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v1
     if-nez v1, :kill
+    const-string v1, "amzp_sun"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :kill
+
+    const-string v1, "amzp-greeting-card"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :kill
+
     goto :recurse
 
     :kill
@@ -511,6 +545,9 @@
 .method private static addSun(Landroid/app/Activity;)V
     .locals 6
 
+
+    # [AMZP v64] dark-mode sun removed (removed at user request - do not bring back).
+    return-void
     # [AMZP v60] own dark/light toggle replacing the chain sun (ic_brightness)
     if-eqz p0, :ret
     :try_start_0
@@ -606,6 +643,9 @@
 .method static refreshGreeting(Landroid/app/Activity;)V
     .locals 9
 
+
+    # [AMZP v64] greeting text removed (removed at user request - do not bring back).
+    return-void
     # [AMZP v52] late-pass sanitizer (injected icons may land after first resume)
     invoke-static {p0}, Lcom/amzp/home/HomeCardController;->sanitizeTopBar(Landroid/app/Activity;)V
 
@@ -829,6 +869,9 @@
 .method private static maybeShowDialog(Landroid/app/Activity;)V
     .locals 4
 
+
+    # [AMZP v64] greeting dialog removed (removed at user request - do not bring back).
+    return-void
     sget-boolean v0, Lcom/amzp/home/HomeCardController;->sDialogOpen:Z
 
     if-eqz v0, :cond_0
@@ -882,6 +925,9 @@
 .method public static showGreetingDialog(Landroid/app/Activity;)V
     .locals 12
 
+
+    # [AMZP v64] greeting dialog removed (removed at user request - do not bring back).
+    return-void
     if-eqz p0, :cond_9
 
     invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z

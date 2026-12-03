@@ -138,29 +138,52 @@
 
     :not_3dlabs
 
-    # [AMZP v63] Download tab opens the AMZP Labs tools page
-# (com.nextmotion.AmzpToolsPage - 'After Motion Z Labs' features list),
-# same target as the Tools tab. ElementDownloadActivity (the
-# alightcreative.com/elements website) is rejected by user request.
+        # [AMZP v64] Download tab -> the old top-bar download button's popup,
+    # rebuilt at user request (the button itself stays removed): Import
+    # ZIP (system picker -> squ.kp -> official import) and Import
+    # Alight Motion link (paste -> MainActivity.s official link import).
     sget-object v0, Lygp/cY;->SPACER:Lygp/cY;
 
     if-ne p1, v0, :not_spacer
 
     :try_start_dl
+    new-instance v0, Landroid/app/AlertDialog$Builder;
 
-    new-instance v0, Landroid/content/Intent;
+    invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-class v1, Lcom/nextmotion/AmzpToolsPage;
+    const-string v1, "Import"
 
-    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
-    invoke-virtual {p0, v0}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->startActivity(Landroid/content/Intent;)V
+    const/4 v1, 0x2
 
-    const/4 v0, 0x0
+    new-array v1, v1, [Ljava/lang/CharSequence;
 
-    const/4 v1, 0x0
+    const/4 v2, 0x0
 
-    invoke-virtual {p0, v0, v1}, Landroid/app/Activity;->overridePendingTransition(II)V
+    const-string v3, "Import ZIP"
+
+    aput-object v3, v1, v2
+
+    const/4 v2, 0x1
+
+    const-string v3, "Import Alight Motion link"
+
+    aput-object v3, v1, v2
+
+    new-instance v2, Lcom/amzp/home/DlPick;
+
+    invoke-direct {v2, p0}, Lcom/amzp/home/DlPick;-><init>(Lcom/alightcreative/app/motion/activities/main/MainActivity;)V
+
+    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    const-string v1, "Cancel"
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     :try_end_dl
     .catchall {:try_start_dl .. :try_end_dl} :dl_catch
