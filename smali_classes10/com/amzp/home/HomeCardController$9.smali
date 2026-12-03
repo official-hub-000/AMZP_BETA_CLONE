@@ -14,22 +14,18 @@
     return-void
 .end method
 
-.method public final run()V
+.method public run()V
     .locals 4
+
     iget-object v0, p0, Lcom/amzp/home/HomeCardController$9;->j:Landroid/app/Activity;
-    if-eqz v0, :done
+    if-eqz v0, :post
     invoke-static {v0}, Lcom/amzp/home/HomeCardController;->sanitizeTopBar(Landroid/app/Activity;)V
-    iget v1, p0, Lcom/amzp/home/HomeCardController$9;->cD:I
-    const/16 v2, 0x8
-    if-ge v1, v2, :done
-    add-int/lit8 v1, v1, 0x1
-    iput v1, p0, Lcom/amzp/home/HomeCardController$9;->cD:I
-    new-instance v2, Landroid/os/Handler;
-    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
-    move-result-object v3
-    invoke-direct {v2, v3}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
-    const-wide/16 v0, 0x5dc
-    invoke-virtual {v2, p0, v0, v1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+    :post
+    iget-object v0, p0, Lcom/amzp/home/HomeCardController$9;->cD:Landroid/os/Handler;
+    if-eqz v0, :done
+    const-wide/16 v1, 0x7d0
+    invoke-virtual {v0, p0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
     :done
     return-void
 .end method
+

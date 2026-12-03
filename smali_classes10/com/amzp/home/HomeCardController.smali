@@ -10,6 +10,8 @@
 
 
 # direct methods
+.field private static sSweep:Ljava/lang/Runnable;
+
 .method public constructor <init>()V
     .locals 0
 
@@ -201,10 +203,10 @@
     move-result v0
     if-nez v0, :ret
 
-    # --- known ids (XML-gone views, belt) ---
+    # --- known ids (XML-gone views) ---
     invoke-virtual {p0}, Landroid/view/View;->getId()I
     move-result v0
-    const v1, 0x7f0a021c    # buttonSideMenu (hamburger)
+    const v1, 0x7f0a021c    # buttonSideMenu
     if-ne v0, v1, :k1
     goto :kill
     :k1
@@ -226,9 +228,9 @@
     new-array v0, v0, [I
     invoke-virtual {p0, v0}, Landroid/view/View;->getLocationOnScreen([I)V
     const/4 v1, 0x0
-    aget v1, v0, v1          # x
+    aget v1, v0, v1
     const/4 v2, 0x1
-    aget v2, v0, v2          # y
+    aget v2, v0, v2
     invoke-virtual {p0}, Landroid/view/View;->getWidth()I
     move-result v3
     invoke-virtual {p0}, Landroid/view/View;->getHeight()I
@@ -238,66 +240,93 @@
     shr-int/lit8 v6, v4, 1
     add-int v6, v2, v6       # cy
 
-    # top region? cy*100 < H*13
+    # --- KEEP-ZONE: top region AND cx in (0.04,0.23) - theme toggle lives here ---
+    mul-int/lit8 v7, v6, 0x64
+    mul-int/lit16 v0, p2, 0xd
+    if-ge v7, v0, :notop
+    mul-int/lit16 v7, v5, 0x3e8
+    mul-int/lit16 v0, p1, 0x28       # 40
+    if-le v7, v0, :notop
+    mul-int/lit16 v0, p1, 0xe6       # 230
+    if-ge v7, v0, :notop
+    goto :recurse
+
+    # --- content-description kills (position free) ---
+    :notop
+    invoke-virtual {p0}, Landroid/view/View;->getContentDescription()Ljava/lang/CharSequence;
+    move-result-object v0
+    if-eqz v0, :bands
+    invoke-interface {v0}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+    move-result-object v0
+    if-eqz v0, :bands
+    invoke-virtual {v0}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
+    move-result-object v0
+    const-string v1, "patcher"
+    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move-result v1
+    if-eqz v1, :d1
+    goto :kill
+    :d1
+    const-string v1, "import from package"
+    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move-result v1
+    if-eqz v1, :d2
+    goto :kill
+    :d2
+    const-string v1, "feedback"
+    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move-result v1
+    if-eqz v1, :d3
+    goto :kill
+    :d3
+    const-string v1, "sid"
+    invoke-virtual {v0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    move-result v1
+    if-eqz v1, :bands
+    goto :kill
+
+    # --- top bands (widened to v56 measured positions) ---
+    :bands
     mul-int/lit8 v7, v6, 0x64
     mul-int/lit16 v0, p2, 0xd
     if-ge v7, v0, :badge
-
-    # KEEP-ZONE (0.04..0.23): theme toggle lives here - never kill
-    mul-int/lit16 v7, v5, 0x3e8      # cx*1000
-    mul-int/lit16 v0, p1, 0x28       # 40
-    if-le v7, v0, :band1
-    goto :recurse
-    :band1
-    mul-int/lit16 v0, p1, 0xe6       # 230
-    if-ge v7, v0, :band1b
-    goto :recurse
-    :band1b
-
-    # narrow exact bands (top region only):
-    # feedback icon ~0.246 -> (235,285)
-    mul-int/lit16 v0, p1, 0xeb       # 235
+    mul-int/lit16 v7, v5, 0x3e8
+    # feedback bubble (220,300)
+    mul-int/lit16 v0, p1, 0xdc       # 220
     if-le v7, v0, :b2
-    mul-int/lit16 v0, p1, 0x11d      # 285
+    mul-int/lit16 v0, p1, 0x12c      # 300
     if-ge v7, v0, :b2
     goto :kill
     :b2
-    # top download arrow ~0.742 -> (720,770)
-    mul-int/lit16 v0, p1, 0x2d0      # 720
+    # top download arrow (800,900)
+    mul-int/lit16 v0, p1, 0x320      # 800
     if-le v7, v0, :b3
-    mul-int/lit16 v0, p1, 0x302      # 770
+    mul-int/lit16 v0, p1, 0x384      # 900
     if-ge v7, v0, :b3
     goto :kill
     :b3
-    # patcher gear ~0.840 -> (820,860)
-    mul-int/lit16 v0, p1, 0x334      # 820
-    if-le v7, v0, :b4
-    mul-int/lit16 v0, p1, 0x35c      # 860
-    if-ge v7, v0, :b4
-    goto :kill
-    :b4
-    # right-edge mod icon ~0.986 -> (930,1020)
+    # right-edge patcher (930,1020)
     mul-int/lit16 v0, p1, 0x3a2      # 930
     if-le v7, v0, :badge
     mul-int/lit16 v0, p1, 0x3fc      # 1020
     if-ge v7, v0, :badge
     goto :kill
 
-    # --- SID badge band: mid-right, small view ---
+    # --- SID badge band: mid-right, small (y widened to 65) ---
     :badge
-    mul-int/lit8 v7, v5, 0x64        # cx*100
+    mul-int/lit8 v7, v5, 0x64
     mul-int/lit16 v0, p1, 0x50       # 80
     if-le v7, v0, :recurse
     mul-int/lit16 v0, p1, 0x66       # 102
     if-ge v7, v0, :recurse
-    mul-int/lit8 v7, v6, 0x64        # cy*100
+    mul-int/lit8 v7, v6, 0x64
     mul-int/lit16 v0, p2, 0x2a       # 42
     if-le v7, v0, :recurse
-    mul-int/lit16 v0, p2, 0x3c       # 60
+    mul-int/lit16 v0, p2, 0x41       # 65
     if-ge v7, v0, :recurse
-    div-int/lit8 v0, p1, 0x5         # W/5
+    div-int/lit8 v0, p1, 0x5
     if-ge v3, v0, :recurse
-    div-int/lit8 v0, p2, 0x8         # H/8
+    div-int/lit8 v0, p2, 0x8
     if-ge v4, v0, :recurse
     goto :kill
 
@@ -324,21 +353,79 @@
     return-void
 .end method
 
+.method public static findAndClick(Landroid/view/View;Ljava/lang/String;)Z
+    .locals 3
+
+    if-eqz p0, :no
+    invoke-virtual {p0}, Landroid/view/View;->getContentDescription()Ljava/lang/CharSequence;
+    move-result-object v0
+    if-eqz v0, :recurse
+    invoke-interface {v0}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+    move-result-object v0
+    if-eqz v0, :recurse
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-eqz v1, :recurse
+    invoke-virtual {p0}, Landroid/view/View;->performClick()Z
+    const/4 v0, 0x1
+    return v0
+
+    :recurse
+    instance-of v0, p0, Landroid/view/ViewGroup;
+    if-eqz v0, :no
+    check-cast p0, Landroid/view/ViewGroup;
+    invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
+    move-result v0
+    const/4 v1, 0x0
+    :loop
+    if-ge v1, v0, :no
+    invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+    move-result-object v2
+    invoke-static {v2, p1}, Lcom/amzp/home/HomeCardController;->findAndClick(Landroid/view/View;Ljava/lang/String;)Z
+    move-result v2
+    if-eqz v2, :next
+    const/4 v0, 0x1
+    return v0
+    :next
+    add-int/lit8 v1, v1, 0x1
+    goto :loop
+
+    :no
+    const/4 v0, 0x0
+    return v0
+.end method
+
+
+
+
 
 .method private static scheduleSweep(Landroid/app/Activity;)V
     .locals 4
 
-    new-instance v0, Lcom/amzp/home/HomeCardController$9;
-    const/4 v1, 0x1
-    invoke-direct {v0, p0, v1}, Lcom/amzp/home/HomeCardController$9;-><init>(Landroid/app/Activity;I)V
-    new-instance v1, Landroid/os/Handler;
+    if-eqz p0, :ret
+    :try_start_0
+    new-instance v0, Landroid/os/Handler;
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
-    move-result-object v2
-    invoke-direct {v1, v2}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
-    const-wide/16 v2, 0x190
-    invoke-virtual {v1, v0, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+    move-result-object v1
+    invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+    sget-object v1, Lcom/amzp/home/HomeCardController;->sSweep:Ljava/lang/Runnable;
+    if-eqz v1, :noold
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+    :noold
+    new-instance v1, Lcom/amzp/home/HomeCardController$9;
+    const/4 v2, 0x0
+    invoke-direct {v1, p0, v2}, Lcom/amzp/home/HomeCardController$9;-><init>(Landroid/app/Activity;I)V
+    sput-object v1, Lcom/amzp/home/HomeCardController;->sSweep:Ljava/lang/Runnable;
+    const-wide/16 v2, 0x3e8
+    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :catchall_0
+    :ret
     return-void
 .end method
+
+
 
 
 .method static refreshGreeting(Landroid/app/Activity;)V

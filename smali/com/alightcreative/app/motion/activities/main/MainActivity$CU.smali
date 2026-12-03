@@ -138,10 +138,32 @@
 
     :not_3dlabs
 
-    # [AMZP v56] Download slot: performClick on the real top download icon (x band 0.72-0.77)
+    # [AMZP v57] Download: click real icon by content description (position free)
     sget-object v0, Lygp/cY;->SPACER:Lygp/cY;
 
     if-ne p1, v0, :not_spacer
+
+    invoke-virtual {p0}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->getWindow()Landroid/view/Window;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v2
+
+    const-string v3, "Import From Package Local"
+
+    invoke-static {v2, v3}, Lcom/amzp/home/HomeCardController;->findAndClick(Landroid/view/View;Ljava/lang/String;)Z
+
+    move-result v4
+
+    if-eqz v4, :dl_band
+
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object p0
+
+    :dl_band
 
     const v0, 0x7f0a0891
 
@@ -187,13 +209,13 @@
 
     add-int v5, v5, v6
 
-    mul-int/lit16 v5, v5, 0x3e8    # t*1000
+    mul-int/lit16 v5, v5, 0x3e8
 
-    mul-int/lit16 v6, v1, 0x2d0    # W*720
+    mul-int/lit16 v6, v1, 0x320    # W*800
 
     if-le v5, v6, :dl_next
 
-    mul-int/lit16 v6, v1, 0x302    # W*770
+    mul-int/lit16 v6, v1, 0x384    # W*900
 
     if-ge v5, v6, :dl_next
 
@@ -211,7 +233,6 @@
 
     :dl_fb
 
-    # fallback: original protected dispatch (icon not created yet)
     invoke-virtual {p0}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->getWindow()Landroid/view/Window;
 
     move-result-object v1
