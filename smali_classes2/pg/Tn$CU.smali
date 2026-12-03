@@ -2986,7 +2986,8 @@
 
     const v6, 0xfb141
 
-    move/from16 v7, p11
+    # [AMZP v66] always send liteVersion=true: official no-membership import path
+    const/4 v7, 0x1
 
     move-object v3, v11
 
