@@ -136,11 +136,6 @@
 .method private static attach(Landroid/app/Activity;)V
     .locals 4
 
-    # [AMZP v60] sanitize/scrub/sun run for EVERY activity (badge shows on tools/editor screens too)
-    invoke-static {p0}, Lcom/amzp/home/HomeCardController;->sanitizeTopBar(Landroid/app/Activity;)V
-    invoke-static {p0}, Lcom/amzp/home/HomeCardController;->scheduleSweep(Landroid/app/Activity;)V
-    invoke-static {p0}, Lcom/amzp/home/HomeCardController;->addSun(Landroid/app/Activity;)V
-
     instance-of v0, p0, Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
     if-nez v0, :cond_0
@@ -161,6 +156,8 @@
     invoke-static {p0}, Lcom/amzp/home/HomeCardController;->sanitizeTopBar(Landroid/app/Activity;)V
 
     invoke-static {p0}, Lcom/amzp/home/HomeCardController;->scheduleSweep(Landroid/app/Activity;)V
+    # [AMZP v61] theme toggle belongs to Projects only
+    invoke-static {p0}, Lcom/amzp/home/HomeCardController;->addSun(Landroid/app/Activity;)V
 
     invoke-static {p0}, Lcom/amzp/home/HomeCardController;->contentOf(Landroid/app/Activity;)Landroid/view/ViewGroup;
 
@@ -265,10 +262,10 @@
     :notop
     invoke-virtual {p0}, Landroid/view/View;->getContentDescription()Ljava/lang/CharSequence;
     move-result-object v0
-    if-eqz v0, :bands
+    if-eqz v0, :recurse
     invoke-interface {v0}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
     move-result-object v0
-    if-eqz v0, :bands
+    if-eqz v0, :recurse
     invoke-virtual {v0}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
     move-result-object v0
     const-string v1, "patcher"
@@ -299,10 +296,10 @@
     :tagcheck
     invoke-virtual {p0}, Landroid/view/View;->getTag()Ljava/lang/Object;
     move-result-object v0
-    if-eqz v0, :bands
+    if-eqz v0, :recurse
     invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
     move-result-object v0
-    if-eqz v0, :bands
+    if-eqz v0, :recurse
     const-string v1, "nm_zip_import"
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v1
@@ -311,52 +308,7 @@
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v1
     if-nez v1, :kill
-    goto :bands
-
-    # --- top bands (widened to v56 measured positions) ---
-    :bands
-    mul-int/lit8 v7, v6, 0x64
-    mul-int/lit16 v0, p2, 0xd
-    if-ge v7, v0, :badge
-    mul-int/lit16 v7, v5, 0x3e8
-    # feedback bubble (220,300)
-    mul-int/lit16 v0, p1, 0xdc       # 220
-    if-le v7, v0, :b2
-    mul-int/lit16 v0, p1, 0x12c      # 300
-    if-ge v7, v0, :b2
-    goto :kill
-    :b2
-    # top download arrow (800,900)
-    mul-int/lit16 v0, p1, 0x320      # 800
-    if-le v7, v0, :b3
-    mul-int/lit16 v0, p1, 0x384      # 900
-    if-ge v7, v0, :b3
-    goto :kill
-    :b3
-    # right-edge patcher (930,1020)
-    mul-int/lit16 v0, p1, 0x3a2      # 930
-    if-le v7, v0, :badge
-    mul-int/lit16 v0, p1, 0x3fc      # 1020
-    if-ge v7, v0, :badge
-    goto :kill
-
-    # --- SID badge band: mid-right, small (y widened to 65) ---
-    :badge
-    mul-int/lit8 v7, v5, 0x64
-    mul-int/lit16 v0, p1, 0x50       # 80
-    if-le v7, v0, :recurse
-    mul-int/lit16 v0, p1, 0x66       # 102
-    if-ge v7, v0, :recurse
-    mul-int/lit8 v7, v6, 0x64
-    mul-int/lit16 v0, p2, 0x2a       # 42
-    if-le v7, v0, :recurse
-    mul-int/lit16 v0, p2, 0x5a       # 90 (v60: badge sits ~0.84H)
-    if-ge v7, v0, :recurse
-    div-int/lit8 v0, p1, 0x5
-    if-ge v3, v0, :recurse
-    div-int/lit8 v0, p2, 0x8
-    if-ge v4, v0, :recurse
-    goto :kill
+    goto :recurse
 
     :kill
     const/16 v0, 0x8
