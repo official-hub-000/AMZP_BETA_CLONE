@@ -174,7 +174,8 @@
 .method static sanitizeTopBar(Landroid/app/Activity;)V
     .locals 6
 
-    # [AMZP v54] full decor-tree scrub: ids + desc keywords + top x-bands + SID badge band
+    # [AMZP v58] full decor-tree scrub - wrapped: a sweep error must never crash the app
+    :try_start_0
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
     move-result-object v0
     if-eqz v0, :done
@@ -191,9 +192,13 @@
     move-result v2
     if-lez v2, :done
     invoke-static {v0, v1, v2}, Lcom/amzp/home/HomeCardController;->sweepView(Landroid/view/View;II)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :catchall_0
     :done
     return-void
 .end method
+
 
 .method private static sweepView(Landroid/view/View;II)V
     .locals 8
@@ -282,7 +287,27 @@
     const-string v1, "sid"
     invoke-virtual {v0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
     move-result v1
-    if-eqz v1, :bands
+    if-eqz v1, :tagcheck
+    goto :kill
+
+    # [AMZP v58] tag identity kills (decrypted)
+    :tagcheck
+    invoke-virtual {p0}, Landroid/view/View;->getTag()Ljava/lang/Object;
+    move-result-object v0
+    if-eqz v0, :bands
+    invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+    move-result-object v0
+    if-eqz v0, :bands
+    const-string v1, "nm_zip_import"
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-nez v1, :tg2
+    goto :kill
+    :tg2
+    const-string v1, "nm_patcher"
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-nez v1, :bands
     goto :kill
 
     # --- top bands (widened to v56 measured positions) ---
@@ -366,7 +391,11 @@
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v1
     if-eqz v1, :recurse
+    :try_start_c
     invoke-virtual {p0}, Landroid/view/View;->performClick()Z
+    :try_end_c
+    .catchall {:try_start_c .. :try_end_c} :cok
+    :cok
     const/4 v0, 0x1
     return v0
 
@@ -416,7 +445,7 @@
     const/4 v2, 0x0
     invoke-direct {v1, p0, v2}, Lcom/amzp/home/HomeCardController$9;-><init>(Landroid/app/Activity;I)V
     sput-object v1, Lcom/amzp/home/HomeCardController;->sSweep:Ljava/lang/Runnable;
-    const-wide/16 v2, 0x3e8
+    const-wide/16 v2, 0x0
     invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0

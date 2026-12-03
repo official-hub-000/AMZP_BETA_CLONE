@@ -138,10 +138,12 @@
 
     :not_3dlabs
 
-    # [AMZP v57] Download: click real icon by content description (position free)
+    # [AMZP v58] Download: click real icon by content description (position free) - wrapped
     sget-object v0, Lygp/cY;->SPACER:Lygp/cY;
 
     if-ne p1, v0, :not_spacer
+
+    :try_start_dl
 
     invoke-virtual {p0}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->getWindow()Landroid/view/Window;
 
@@ -255,6 +257,13 @@
 
     invoke-static {v2, v3, v4}, Lnp/protect/۟ۧۥۣ;->n(ILjava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object p0
+
+    :try_end_dl
+    .catchall {:try_start_dl .. :try_end_dl} :dl_catch
+    :dl_catch
     sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
 
     return-object p0

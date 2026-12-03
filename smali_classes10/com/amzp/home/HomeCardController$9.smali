@@ -19,7 +19,16 @@
 
     iget-object v0, p0, Lcom/amzp/home/HomeCardController$9;->j:Landroid/app/Activity;
     if-eqz v0, :post
+    invoke-virtual {v0}, Landroid/app/Activity;->isDestroyed()Z
+    move-result v1
+    if-eqz v1, :alive
+    return-void
+    :alive
+    :try_start_0
     invoke-static {v0}, Lcom/amzp/home/HomeCardController;->sanitizeTopBar(Landroid/app/Activity;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :cs
+    :cs
     :post
     iget-object v0, p0, Lcom/amzp/home/HomeCardController$9;->cD:Landroid/os/Handler;
     if-eqz v0, :done
@@ -28,4 +37,5 @@
     :done
     return-void
 .end method
+
 
