@@ -213,7 +213,7 @@
     move-exception v0
 
     :goto_end
-    const-string v0, "stage: diag v64 armed\n"
+    const-string v0, "stage: diag v65 armed\n"
 
     invoke-static {v0}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
 

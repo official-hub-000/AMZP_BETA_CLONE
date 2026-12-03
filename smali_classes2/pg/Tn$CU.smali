@@ -1322,7 +1322,10 @@
 
     const v11, 0x7f140140
 
-    if-nez v0, :cond_2d
+        # [AMZP v65] membership paywall bypass: treat every link as
+    # download="allowed" at the original decision point, so the
+    # sub-required-size / entitlement dialogs are never reached.
+    goto/16 :cond_2d
 
     invoke-virtual/range {v18 .. v18}, Lcom/alightcreative/importer/projectpackage/AlightLinkMetadataResponse;->getDownload()Ljava/lang/String;
 

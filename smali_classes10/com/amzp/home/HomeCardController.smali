@@ -155,6 +155,24 @@
     :cond_0
     check-cast p0, Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
+    # [AMZP v65] belt: force the home top bar hidden on every resume,
+    # independent of the sweep and of sMain (v64 sweep kill alone was
+    # not enough on device).
+    const v0, 0x7f0a0891    # topBar
+
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    if-eqz v0, :nob65
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    :nob65
+
+
     # [DEFAULT TAB] The Home tab is gone; sync the native content to Projects
     # on every main-screen resume (runs inside Activity.onResume, before the
     # first frame) so the app always opens on the Projects tab. Idempotent -
@@ -348,16 +366,18 @@
     if-le v7, v0, :notop
     mul-int/lit16 v0, p1, 0xe6       # 230
     if-ge v7, v0, :notop
-    goto :recurse
+    nop
 
     # --- content-description kills (position free) ---
+    # [AMZP v65] null-desc falls through to tagcheck (was :recurse, which
+    # made every tag kill dead for desc-less views like amzp_sun).
     :notop
     invoke-virtual {p0}, Landroid/view/View;->getContentDescription()Ljava/lang/CharSequence;
     move-result-object v0
-    if-eqz v0, :recurse
+    if-eqz v0, :tagcheck
     invoke-interface {v0}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
     move-result-object v0
-    if-eqz v0, :recurse
+    if-eqz v0, :tagcheck
     invoke-virtual {v0}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
     move-result-object v0
     const-string v1, "patcher"
