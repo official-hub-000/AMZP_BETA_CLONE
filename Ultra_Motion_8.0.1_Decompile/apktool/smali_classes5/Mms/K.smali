@@ -1,0 +1,184 @@
+.class final LMms/K;
+.super LMms/rv6;
+
+
+# instance fields
+.field private HI:I
+
+.field private final az:Ljava/util/List;
+
+.field private final qie:Lkotlinx/serialization/json/nKK;
+
+.field private final ty:I
+
+
+# direct methods
+.method public constructor <init>(Lkotlinx/serialization/json/n;Lkotlinx/serialization/json/nKK;)V
+    .locals 8
+
+    const-string v0, "json"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string v0, "value"
+
+    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const/16 v6, 0xc
+
+    const/4 v7, 0x0
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    move-object v1, p0
+
+    move-object v2, p1
+
+    move-object v3, p2
+
+    invoke-direct/range {v1 .. v7}, LMms/rv6;-><init>(Lkotlinx/serialization/json/n;Lkotlinx/serialization/json/nKK;Ljava/lang/String;LEJn/Wre;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    iput-object v3, v1, LMms/K;->qie:Lkotlinx/serialization/json/nKK;
+
+    invoke-virtual {p0}, LMms/K;->Po6()Lkotlinx/serialization/json/nKK;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Lkotlinx/serialization/json/nKK;->keySet()Ljava/util/Set;
+
+    move-result-object p1
+
+    check-cast p1, Ljava/lang/Iterable;
+
+    invoke-static {p1}, Lkotlin/collections/CollectionsKt;->toList(Ljava/lang/Iterable;)Ljava/util/List;
+
+    move-result-object p1
+
+    iput-object p1, v1, LMms/K;->az:Ljava/util/List;
+
+    invoke-interface {p1}, Ljava/util/List;->size()I
+
+    move-result p1
+
+    mul-int/lit8 p1, p1, 0x2
+
+    iput p1, v1, LMms/K;->ty:I
+
+    const/4 p1, -0x1
+
+    iput p1, v1, LMms/K;->HI:I
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public Po6()Lkotlinx/serialization/json/nKK;
+    .locals 1
+
+    iget-object v0, p0, LMms/K;->qie:Lkotlinx/serialization/json/nKK;
+
+    return-object v0
+.end method
+
+.method protected Y(LEJn/Wre;I)Ljava/lang/String;
+    .locals 1
+
+    const-string v0, "descriptor"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    div-int/lit8 p2, p2, 0x2
+
+    iget-object p1, p0, LMms/K;->az:Ljava/util/List;
+
+    invoke-interface {p1, p2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Ljava/lang/String;
+
+    return-object p1
+.end method
+
+.method protected m(Ljava/lang/String;)Lkotlinx/serialization/json/Dsr;
+    .locals 1
+
+    const-string v0, "tag"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iget v0, p0, LMms/K;->HI:I
+
+    rem-int/lit8 v0, v0, 0x2
+
+    if-nez v0, :cond_0
+
+    invoke-static {p1}, Lkotlinx/serialization/json/C;->t(Ljava/lang/String;)Lkotlinx/serialization/json/qf;
+
+    move-result-object p1
+
+    return-object p1
+
+    :cond_0
+    invoke-virtual {p0}, LMms/K;->Po6()Lkotlinx/serialization/json/nKK;
+
+    move-result-object v0
+
+    invoke-static {v0, p1}, Lkotlin/collections/MapsKt;->getValue(Ljava/util/Map;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lkotlinx/serialization/json/Dsr;
+
+    return-object p1
+.end method
+
+.method public nY(LEJn/Wre;)I
+    .locals 1
+
+    const-string v0, "descriptor"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iget p1, p0, LMms/K;->HI:I
+
+    iget v0, p0, LMms/K;->ty:I
+
+    add-int/lit8 v0, v0, -0x1
+
+    if-ge p1, v0, :cond_0
+
+    add-int/lit8 p1, p1, 0x1
+
+    iput p1, p0, LMms/K;->HI:I
+
+    return p1
+
+    :cond_0
+    const/4 p1, -0x1
+
+    return p1
+.end method
+
+.method public bridge synthetic qm()Lkotlinx/serialization/json/Dsr;
+    .locals 1
+
+    invoke-virtual {p0}, LMms/K;->Po6()Lkotlinx/serialization/json/nKK;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public t(LEJn/Wre;)V
+    .locals 1
+
+    const-string v0, "descriptor"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    return-void
+.end method

@@ -1,0 +1,43 @@
+.class final synthetic Lcom/google/firebase/iid/eO;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements LuOq/CN3;
+
+
+# static fields
+.field static final n:LuOq/CN3;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Lcom/google/firebase/iid/eO;
+
+    invoke-direct {v0}, Lcom/google/firebase/iid/eO;-><init>()V
+
+    sput-object v0, Lcom/google/firebase/iid/eO;->n:LuOq/CN3;
+
+    return-void
+.end method
+
+.method private constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public n(LuOq/Ml;)Ljava/lang/Object;
+    .locals 0
+
+    invoke-static {p1}, Lcom/google/firebase/iid/Registrar;->lambda$getComponents$1$Registrar(LuOq/Ml;)LQc1/j;
+
+    move-result-object p1
+
+    return-object p1
+.end method

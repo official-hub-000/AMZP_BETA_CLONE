@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/erzypmbfrmgcpqx4" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ScrollView android:id="@id/msamldni8xeui36c" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:layout_height="wrap_content" style="@style/FirebaseUI.WrapperStyle">
+            <TextView android:textStyle="bold" android:layout_gravity="top" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ivs9s5861mopnl3v" style="@style/FirebaseUI.Text.Heading" />
+            <ImageView android:layout_gravity="center" android:paddingBottom="@dimen/fui_field_padding_vert" android:layout_width="wrap_content" android:layout_height="wrap_content" android:adjustViewBounds="true" android:maxWidth="128.0dp" android:maxHeight="128.0dp" app:srcCompat="@drawable/ecdpuk14kwqvyq3o" />
+            <TextView android:id="@id/no6dwitw8w8vacir" android:layout_width="match_parent" android:layout_height="wrap_content" android:textIsSelectable="false" style="@style/FirebaseUI.Text.BodyText" />
+            <TextView android:id="@id/dp69w5f6j7tdmrd0" android:layout_width="match_parent" android:layout_height="wrap_content" android:textIsSelectable="false" style="@style/FirebaseUI.Text.BodyText" />
+            <TextView android:id="@id/ymij69sgoqb4lfif" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/tst6nn8crylpaijc" style="@style/FirebaseUI.Text.Link" />
+            <TextView android:id="@id/tmfi18d2n70wycg6" style="@style/FirebaseUI.PrivacyFooter" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

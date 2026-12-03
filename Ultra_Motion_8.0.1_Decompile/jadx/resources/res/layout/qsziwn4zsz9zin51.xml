@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:paddingTop="8dp"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layoutDirection="ltr">
+    <include
+        android:id="@+id/tgxw5y033o7szo1o"
+        layout="@layout/amr9ibs0hy51gjne"/>
+    <include layout="@layout/tuuqse5r9nn1u64e"/>
+    <include
+        android:id="@+id/t14doqca7gka6lh3"
+        layout="@layout/amr9ibs0hy51gjne"/>
+</LinearLayout>

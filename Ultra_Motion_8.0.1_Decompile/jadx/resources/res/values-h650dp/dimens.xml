@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="popupMaxHeight">620dp</dimen>
+    <dimen name="purchase_bi_bg_max_height">250dp</dimen>
+    <dimen name="purchase_continue_bottom_margin">16dp</dimen>
+    <dimen name="purchase_continue_height">60dp</dimen>
+    <dimen name="purchase_feature_height">131dp</dimen>
+    <dimen name="purchase_feature_icon_size">126dp</dimen>
+    <dimen name="purchase_feature_list_topmargin">10dp</dimen>
+    <dimen name="purchase_feature_width">92dp</dimen>
+    <dimen name="purchase_maintitle_text">18dp</dimen>
+    <dimen name="purchase_option_label_text">12dp</dimen>
+    <dimen name="purchase_option_subtext">13dp</dimen>
+    <dimen name="purchase_option_text">16dp</dimen>
+    <dimen name="purchase_option_total_text">14dp</dimen>
+    <dimen name="purchase_option_vertical_margin">10dp</dimen>
+    <dimen name="purchase_top_guideline">313dp</dimen>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:background="@color/gjfclehl2u1r3n0f" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <FrameLayout android:layout_gravity="center_horizontal" android:id="@id/j0t4gwy2fgiat1u6" android:background="@android:color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" />
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
+            <FrameLayout android:layout_gravity="center" android:id="@id/xn5a2f6evva10k5a" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <FrameLayout android:id="@id/msh2zk2r2blkxleh" android:background="@android:color/white" android:layout_width="@dimen/applovin_sdk_mrec_width" android:layout_height="@dimen/applovin_sdk_mrec_height" />
+                <FrameLayout android:id="@id/fna8isxdhj3rjlqq" android:background="@android:color/white" android:layout_width="@dimen/applovin_sdk_mrec_width" android:layout_height="@dimen/applovin_sdk_mrec_height" />
+            </FrameLayout>
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:padding="4.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <Button android:id="@id/n9m81hcxoom83egq" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MREC" />
+                <Button android:id="@id/qcer9akywz3kgegi" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Native" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@id/r165uudraj36n399" android:background="@android:color/white" android:paddingLeft="8.0dp" android:paddingTop="4.0dp" android:paddingRight="8.0dp" android:paddingBottom="4.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="8.0dp" android:paddingVertical="4.0dp">
+            <RelativeLayout android:orientation="horizontal" android:id="@id/yxfwepaythdcg4m5" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:layout_marginBottom="4.0dp" android:layout_marginVertical="4.0dp">
+                <com.applovin.impl.mediation.debugger.ui.testmode.AdControlButton android:id="@id/t0u6ths1warpvdm2" android:layout_width="@dimen/applovin_sdk_adControlButton_width" android:layout_height="@dimen/applovin_sdk_adControlButton_height" />
+                <TextView android:id="@id/rppw2tt8uezhcu6f" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dp" android:text="Banner" android:layout_toRightOf="@id/t0u6ths1warpvdm2" android:layout_centerInParent="true" android:layout_marginStart="8.0dp" android:layout_toEndOf="@id/t0u6ths1warpvdm2" />
+                <Switch android:id="@id/whihl9ev7qxgbcva" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:thumb="@drawable/p97wbeln6iv5fzg7" android:text="Test Native" android:layout_alignParentRight="true" android:layout_centerInParent="true" android:track="@drawable/h7so21c0xpeez0p4" android:switchPadding="8.0dp" android:layout_alignParentEnd="true" />
+            </RelativeLayout>
+            <RelativeLayout android:orientation="horizontal" android:id="@id/wnctjw56meepjiqf" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:layout_marginBottom="4.0dp" android:layout_marginVertical="4.0dp">
+                <com.applovin.impl.mediation.debugger.ui.testmode.AdControlButton android:id="@id/hjoke3bnw2908uql" android:layout_width="@dimen/applovin_sdk_adControlButton_width" android:layout_height="@dimen/applovin_sdk_adControlButton_height" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dp" android:text="MREC" android:layout_toRightOf="@id/hjoke3bnw2908uql" android:layout_centerInParent="true" android:layout_marginStart="8.0dp" android:layout_toEndOf="@id/hjoke3bnw2908uql" />
+                <Switch android:id="@id/zakg1ns4baebz0yh" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:thumb="@drawable/p97wbeln6iv5fzg7" android:text="Test Native" android:layout_alignParentRight="true" android:layout_centerInParent="true" android:track="@drawable/h7so21c0xpeez0p4" android:switchPadding="8.0dp" android:layout_alignParentEnd="true" />
+            </RelativeLayout>
+            <RelativeLayout android:orientation="horizontal" android:id="@id/cv9iaaek6twu5hvn" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:layout_marginBottom="4.0dp" android:layout_marginVertical="4.0dp">
+                <com.applovin.impl.mediation.debugger.ui.testmode.AdControlButton android:id="@id/b6mob30d5mz4h6yc" android:layout_width="@dimen/applovin_sdk_adControlButton_width" android:layout_height="@dimen/applovin_sdk_adControlButton_height" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dp" android:text="Interstitial" android:layout_toRightOf="@id/b6mob30d5mz4h6yc" android:layout_centerInParent="true" android:layout_marginStart="8.0dp" android:layout_toEndOf="@id/b6mob30d5mz4h6yc" />
+            </RelativeLayout>
+            <RelativeLayout android:orientation="horizontal" android:id="@id/jnozkclcvpn27j4v" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:layout_marginBottom="4.0dp" android:layout_marginVertical="4.0dp">
+                <com.applovin.impl.mediation.debugger.ui.testmode.AdControlButton android:id="@id/o7swzvdzo155mpxp" android:layout_width="@dimen/applovin_sdk_adControlButton_width" android:layout_height="@dimen/applovin_sdk_adControlButton_height" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dp" android:text="App Open" android:layout_toRightOf="@id/o7swzvdzo155mpxp" android:layout_centerInParent="true" android:layout_marginStart="8.0dp" android:layout_toEndOf="@id/o7swzvdzo155mpxp" />
+            </RelativeLayout>
+            <RelativeLayout android:orientation="horizontal" android:id="@id/ynhwzoc8symj2bv6" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:layout_marginBottom="4.0dp" android:layout_marginVertical="4.0dp">
+                <com.applovin.impl.mediation.debugger.ui.testmode.AdControlButton android:id="@id/u8r7o4x7n9zcw8ze" android:layout_width="@dimen/applovin_sdk_adControlButton_width" android:layout_height="@dimen/applovin_sdk_adControlButton_height" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dp" android:text="Rewarded" android:layout_toRightOf="@id/u8r7o4x7n9zcw8ze" android:layout_centerInParent="true" android:layout_marginStart="8.0dp" android:layout_toEndOf="@id/u8r7o4x7n9zcw8ze" />
+            </RelativeLayout>
+            <RelativeLayout android:orientation="horizontal" android:id="@id/mhn3v780f3ixos6j" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:layout_marginBottom="4.0dp" android:layout_marginVertical="4.0dp">
+                <com.applovin.impl.mediation.debugger.ui.testmode.AdControlButton android:id="@id/ebt3vowh47ta2f1t" android:layout_width="@dimen/applovin_sdk_adControlButton_width" android:layout_height="@dimen/applovin_sdk_adControlButton_height" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dp" android:text="Native" android:layout_toRightOf="@id/ebt3vowh47ta2f1t" android:layout_centerInParent="true" android:layout_marginStart="8.0dp" android:layout_toEndOf="@id/ebt3vowh47ta2f1t" />
+            </RelativeLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

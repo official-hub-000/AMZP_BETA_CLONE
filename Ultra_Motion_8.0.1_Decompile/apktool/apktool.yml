@@ -1,0 +1,21 @@
+version: 3.0.3-dirty
+apkFileName: Ultra_Motion_8.0.1.apk
+usesFramework:
+  ids:
+  - 1
+sdkInfo:
+  minSdkVersion: 24
+  targetSdkVersion: 36
+versionInfo:
+  versionCode: 80102026
+  versionName: 8.0.1
+resourcesInfo:
+  packageId: 127
+doNotCompress:
+- arsc
+- gif
+- jpg
+- png
+- so
+- assets/dexopt/baseline.prof
+- assets/dexopt/baseline.profm

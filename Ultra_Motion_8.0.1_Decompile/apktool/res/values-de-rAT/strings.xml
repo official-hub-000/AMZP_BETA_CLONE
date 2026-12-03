@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="j8laeuph264y8m20">App-Logo</string>
+    <string name="kwkl7rwi3oxsnnev">Telefonnummer wurde automatisch bestätigt</string>
+    <string name="cw7y5gubqqnax4n7">Speichern</string>
+    <string name="gmig7ovsh5jp21ny">Senden</string>
+    <string name="o7nn5xfjxlt8w8lh">Folgen Sie der an %1$s gesendeten Anleitung, um Ihr Passwort zurückzusetzen.</string>
+    <string name="m7pd4f6gljsuppzz">Weiter</string>
+    <string name="wcrh7k9rak4w9dq3">Land</string>
+    <string name="i3l8q0z1bklopkx7">Registrierung des E-Mail-Kontos fehlgeschlagen</string>
+    <string name="padqhs4lyj90n9gl">E-Mail-Adresse</string>
+    <string name="hnwq3vxblmjr9w1z">E-Mail-Adresse bestätigen</string>
+    <string name="lhjclrohb0cgwr67">E-Mail-Adresse bestätigen, um Anmeldung fortzusetzen</string>
+    <string name="m3bdwe0bipx0k3px">"Sie haben versucht, %1$s auf einem Gerät, auf dem Sie nicht angemeldet sind, mit Ihrem E-Mail-Konto zu verbinden.
+
+Wenn Sie Ihr %1$s-Konto weiterhin verbinden möchten, öffnen Sie den Link bitte auf dem Gerät, auf dem Sie den Anmeldevorgang gestartet haben. Andernfalls tippen Sie auf \"Weiter\", um sich auf diesem Gerät anzumelden."</string>
+    <string name="sso7es4mxqurctel">Sitzung beendet</string>
+    <string name="mz1f1mtc9l0cav10">Die mit dieser Anmeldeanfrage verknüpfte Sitzung ist entweder abgelaufen oder wurde gelöscht.</string>
+    <string name="zanbdt06mk7ukek7">Ablehnen</string>
+    <string name="viksyeicrlb1g0jh">Wir haben eine Anmelde-E-Mail mit zusätzlichen Informationen an %1$s gesendet. Bitte öffnen Sie die E-Mail, um die Anmeldung abzuschließen.</string>
+    <string name="ivs9s5861mopnl3v">"Anmelde-E-Mail gesendet
+"</string>
+    <string name="od1gu2cc8rkibql3">Anmelden nicht möglich</string>
+    <string name="tewapzhvg75ynzoe">Der Aktionscode ist ungültig. Möglicherweise ist der Code fehlerhaft oder abgelaufen oder er wurde bereits verwendet.</string>
+    <string name="zcriw4yc2mj2rnld">Erneut senden</string>
+    <string name="bvvfde6k350hds7m">Probleme beim Empfangen von E-Mails?</string>
+    <string name="p8xg1949kgl9sfhw">"Versuchen Sie es mit diesen gängigen Korrekturen:
+• Prüfen Sie, ob die E-Mail als Spam markiert oder gefiltert wurde.
+• Prüfen Sie Ihre Internetverbindung.
+• Prüfen Sie, ob Sie die E-Mail-Adresse korrekt geschrieben haben.
+• Prüfen Sie, ob Ihr Posteingang über genügend Speicherplatz verfügt oder ob es Probleme mit den Einstellungen gibt.
+"</string>
+    <string name="w0ap42mn7hyxrtaw">Neues Gerät oder neuer Browser erkannt.</string>
+    <string name="mhkf3z3nlut2o0n6">Öffnen Sie den Link mit demselben Gerät oder Browser, mit dem Sie die Anmeldung begonnen haben.</string>
+    <string name="awyju8zk438f5e84">Geben Sie den 6-stelligen Code ein, der gesendet wurde an</string>
+    <string name="pahs97vcptuy7126">Diese E-Mail-Adresse passt zu keinem Konto</string>
+    <string name="yotxn9ua9mzvh7jf">Falsches Passwort</string>
+    <string name="kzn29yhfkykex80c">Bei der Bestätigung Ihrer Telefonnummer ist ein Problem aufgetreten</string>
+    <string name="rk29n523c1jigfpw">Dieser Code ist nicht mehr gültig</string>
+    <string name="l22nkcm2hblle7lm">Diese Telefonnummer wurde schon zu oft verwendet</string>
+    <string name="izltkj94ro4ukf2i">Ein unbekannter Fehler ist aufgetreten.</string>
+    <string name="ay299pokwe3m7552">E-Mail</string>
+    <string name="sl7idlq9am2xc6kl">Facebook</string>
+    <string name="utuw3uby42d3lrjy">GitHub</string>
+    <string name="fui_idp_name_google">Google</string>
+    <string name="ca3ltkh7v1wjql60">Telefon</string>
+    <string name="ao2p0fm6wkzzlx3o">Twitter</string>
+    <string name="jhlk40wja4moxge6">Falscher Code. Versuchen Sie es noch einmal.</string>
+    <string name="a3a3gc17cekfts5k">Ungültige E-Mail-Adresse</string>
+    <string name="r16kqfj6jf5y13xs">Geben Sie eine gültige Telefonnummer ein</string>
+    <string name="l8nnhepgu6tbonaj">E-Mail-Adresse eingeben, um fortzufahren</string>
+    <string name="xub0yn2xrxcgn51f">Geben Sie einen Vor- und Nachnamen ein.</string>
+    <string name="jzt2xoito0qf77w8">Vor- und Nachname</string>
+    <string name="n6ps4trdjea6r2pf">Neues Passwort</string>
+    <string name="ymcjie0oe9g2ingl">Weiter</string>
+    <string name="uohx367o80418qgi">Netzwerkfehler. Überprüfen Sie Ihre Internetverbindung.</string>
+    <string name="ksi83uwhqut1akl5">Passwort</string>
+    <string name="d8j5akm2kbku0nrs">In der an diese E-Mail-Adresse gesendeten Anleitung wird beschrieben, wie Sie Ihr Passwort zurücksetzen können.</string>
+    <string name="sv66e63jksaulkt9">Telefonnummer</string>
+    <string name="r2zn6j7lrtwafb5u">Datenschutzerklärung</string>
+    <string name="rsernqqbggo8n0l8">Auf vorhandene Konten wird geprüft…</string>
+    <string name="rbst7wvk179x6e5a">Wird geladen…</string>
+    <string name="oyhibbl4l1ttacj4">Wird gesendet…</string>
+    <string name="d9rwog9g5f516wyj">Anmeldung wird durchgeführt…</string>
+    <string name="la61ao26oa01oqzh">Registrierung wird durchgeführt…</string>
+    <string name="mef9xlbfoozpj6pb">Pflichtfeld.</string>
+    <string name="jl4q7py8xde1jl5a">Code erneut senden</string>
+    <string name="nbvqv2gqi026hnvy">Code in 0:%02d erneut senden</string>
+    <string name="kg04os6jc3yo41dn">Als Gast fortfahren</string>
+    <string name="krhymlvsdssimn4q">Anmelden</string>
+    <string name="lfbmjsb9a4xc634j">Über Apple anmelden</string>
+    <string name="oly5f6r6w9np40zk">Mit einer E-Mail-Adresse anmelden</string>
+    <string name="mj8gmugyuhlkjm8u">Über Facebook anmelden</string>
+    <string name="cmnf0huwxoko29ji">Über GitHub anmelden</string>
+    <string name="fui_sign_in_with_google">Über Google anmelden</string>
+    <string name="h14ijvgbmy1imkal">Über Microsoft anmelden</string>
+    <string name="onmic0ft2g1lmfu7">Mit einer Telefonnummer anmelden</string>
+    <string name="g8fyft5e1j4qmqg8">Mit einer Telefonnummer anmelden</string>
+    <string name="wmffjmmywmy67grm">Über Twitter anmelden</string>
+    <string name="xee6i4srnqmt5o9o">Über Yahoo anmelden</string>
+    <string name="ev5mve8xpoujyaqd">Wenn Sie auf “%1$s” tippen, erhalten Sie möglicherweise eine SMS. Es können Gebühren für SMS und Datenübertragung anfallen.</string>
+    <string name="vvhmd0oe9y3as4v9">Indem Sie auf “%1$s” tippen, stimmen Sie unseren %2$s und unserer %3$s zu. Sie erhalten möglicherweise eine SMS und es können Gebühren für die Nachricht und die Datenübertragung anfallen.</string>
+    <string name="yd1fwefqt5j5traq">Nutzungsbedingungen</string>
+    <string name="s3rnhgipotsmav4v">Im Posteingang nachsehen</string>
+    <string name="a85lxck9jxtfr49w">Passwort zurücksetzen</string>
+    <string name="zpj0ud46i4xdlfoy">Registrieren</string>
+    <string name="d032mmdnls5thkp7">Indem Sie fortfahren, stimmen Sie unseren %1$s und unserer %2$s zu.</string>
+    <string name="b8uxtpmc36ukl783">%1$s     %2$s</string>
+    <string name="tst6nn8crylpaijc">Probleme bei der Anmeldung?</string>
+    <string name="vgqb6py1swtzyklk">Telefonnummer bestätigen</string>
+    <string name="w7ma7sdckkln4kp0">Telefonnummer eingeben</string>
+    <string name="opp6uut6et2vrqjl">Telefonnummer bestätigen</string>
+    <string name="i140eu1dvex9v357">Wird verifiziert…</string>
+    <string name="dqzvzc0am05z0i30">Willkommen zurück!</string>
+    <string name="irouskxrb8598a1u">"Sie haben schon ein Konto
+"</string>
+    <string name="hh6dnxwu1x0aljlw">"Sie haben %1$s schon benutzt. Sie können Ihr %2$s-Konto mit %1$s verbinden, indem Sie sich über den folgenden E-Mail-Link anmelden.
+
+Öffnen Sie den Link mit demselben Gerät oder Browser, um Ihr %2$s-Konto mit dieser E-Mail-Adresse zu verbinden."</string>
+    <string name="ere2adwnli26sdo9">Sie haben bereits ein Konto</string>
+    <string name="rapk9epb28cagrhx">Sie haben %1$s bereits verwendet. Melden Sie sich mit %2$s an, um fortzufahren.</string>
+    <string name="qbm32c9rya2196ho">Sie haben %1$s bereits zur Anmeldung verwendet. Geben Sie das Passwort für dieses Konto ein.</string>
+</resources>

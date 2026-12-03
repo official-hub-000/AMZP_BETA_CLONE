@@ -1,0 +1,123 @@
+.class public final Lcom/google/android/exoplayer2/util/NotificationUtil;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/google/android/exoplayer2/util/NotificationUtil$Importance;
+    }
+.end annotation
+
+
+# static fields
+.field public static final IMPORTANCE_DEFAULT:I = 0x3
+
+.field public static final IMPORTANCE_HIGH:I = 0x4
+
+.field public static final IMPORTANCE_LOW:I = 0x2
+
+.field public static final IMPORTANCE_MIN:I = 0x1
+
+.field public static final IMPORTANCE_NONE:I = 0x0
+
+.field public static final IMPORTANCE_UNSPECIFIED:I = -0x3e8
+
+
+# direct methods
+.method private constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public static createNotificationChannel(Landroid/content/Context;Ljava/lang/String;III)V
+    .locals 2
+    .param p2    # I
+        .annotation build Landroidx/annotation/StringRes;
+        .end annotation
+    .end param
+    .param p3    # I
+        .annotation build Landroidx/annotation/StringRes;
+        .end annotation
+    .end param
+
+    sget v0, Lcom/google/android/exoplayer2/util/Util;->SDK_INT:I
+
+    const/16 v1, 0x1a
+
+    if-lt v0, v1, :cond_1
+
+    const-string v0, "notification"
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/app/NotificationManager;
+
+    invoke-static {v0}, Lcom/google/android/exoplayer2/util/Assertions;->checkNotNull(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/app/NotificationManager;
+
+    invoke-static {}, Landroidx/media3/common/util/Pl;->n()V
+
+    invoke-virtual {p0, p2}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-static {p1, p2, p4}, Landroidx/browser/trusted/I28;->n(Ljava/lang/String;Ljava/lang/CharSequence;I)Landroid/app/NotificationChannel;
+
+    move-result-object p1
+
+    if-eqz p3, :cond_0
+
+    invoke-virtual {p0, p3}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p1, p0}, Landroidx/media3/common/util/qz;->n(Landroid/app/NotificationChannel;Ljava/lang/String;)V
+
+    :cond_0
+    invoke-static {v0, p1}, Landroidx/browser/trusted/w6;->n(Landroid/app/NotificationManager;Landroid/app/NotificationChannel;)V
+
+    :cond_1
+    return-void
+.end method
+
+.method public static setNotification(Landroid/content/Context;ILandroid/app/Notification;)V
+    .locals 1
+    .param p2    # Landroid/app/Notification;
+        .annotation build Landroidx/annotation/Nullable;
+        .end annotation
+    .end param
+
+    const-string v0, "notification"
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/app/NotificationManager;
+
+    invoke-static {p0}, Lcom/google/android/exoplayer2/util/Assertions;->checkNotNull(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/app/NotificationManager;
+
+    if-eqz p2, :cond_0
+
+    invoke-virtual {p0, p1, p2}, Landroid/app/NotificationManager;->notify(ILandroid/app/Notification;)V
+
+    return-void
+
+    :cond_0
+    invoke-virtual {p0, p1}, Landroid/app/NotificationManager;->cancel(I)V
+
+    return-void
+.end method

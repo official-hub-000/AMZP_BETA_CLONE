@@ -1,0 +1,5 @@
+package LQ;
+
+/* JADX INFO: loaded from: classes4.dex */
+public interface w6 extends TFv.CN3, CN3 {
+}

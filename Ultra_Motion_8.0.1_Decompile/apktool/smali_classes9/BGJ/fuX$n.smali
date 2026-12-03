@@ -1,0 +1,18 @@
+.class public interface abstract LBGJ/fuX$n;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = LBGJ/fuX;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "n"
+.end annotation
+
+
+# virtual methods
+.method public abstract HI()LXsz/Ml;
+.end method

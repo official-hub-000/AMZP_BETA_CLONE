@@ -1,0 +1,25 @@
+.class public interface abstract Lcom/google/android/gms/internal/ads/zzafa;
+.super Ljava/lang/Object;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 0
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public abstract zza()[Lcom/google/android/gms/internal/ads/zzaeu;
+.end method
+
+.method public zzb(Landroid/net/Uri;Ljava/util/Map;)[Lcom/google/android/gms/internal/ads/zzaeu;
+    .locals 0
+
+    invoke-interface {p0}, Lcom/google/android/gms/internal/ads/zzafa;->zza()[Lcom/google/android/gms/internal/ads/zzaeu;
+
+    move-result-object p1
+
+    return-object p1
+.end method

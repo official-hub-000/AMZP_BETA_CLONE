@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="j8laeuph264y8m20">"Logo de l'application"</string>
+    <string name="kwkl7rwi3oxsnnev">Numéro de téléphone validé automatiquement</string>
+    <string name="cw7y5gubqqnax4n7">Enregistrer</string>
+    <string name="gmig7ovsh5jp21ny">Envoyer</string>
+    <string name="o7nn5xfjxlt8w8lh">"Suivez les instructions envoyées à l'adresse %1$s pour récupérer votre mot de passe."</string>
+    <string name="m7pd4f6gljsuppzz">Continuer</string>
+    <string name="wcrh7k9rak4w9dq3">Pays</string>
+    <string name="i3l8q0z1bklopkx7">Échec de la création du compte avec une adresse e-mail</string>
+    <string name="padqhs4lyj90n9gl">E-mail</string>
+    <string name="hnwq3vxblmjr9w1z">Confirmez votre adresse e-mail</string>
+    <string name="lhjclrohb0cgwr67">Confirmez votre adresse e-mail pour vous connecter</string>
+    <string name="m3bdwe0bipx0k3px">"Vous aviez décidé d'associer votre compte %1$s à votre adresse e-mail, mais vous avez ouvert le lien sur un appareil différent de celui avec lequel vous vous êtes connecté.
+
+Si vous souhaitez toujours associer votre compte %1$s, ouvrez le lien sur l'appareil avec lequel vous avez commencé à vous connecter. Sinon, appuyez sur \"Continuer\" pour vous connecter depuis un autre appareil."</string>
+    <string name="sso7es4mxqurctel">Session terminée</string>
+    <string name="mz1f1mtc9l0cav10">La session associée à cette demande de connexion a expiré ou a été effacée.</string>
+    <string name="zanbdt06mk7ukek7">Ignorer</string>
+    <string name="viksyeicrlb1g0jh">Un e-mail de connexion avec des instructions supplémentaires a été envoyé à %1$s. Consultez cet e-mail pour vous connecter.</string>
+    <string name="ivs9s5861mopnl3v">"E-mail de connexion envoyé
+"</string>
+    <string name="od1gu2cc8rkibql3">Impossible de se connecter</string>
+    <string name="tewapzhvg75ynzoe">"Le code d'action n'est pas valide. Ce problème peut survenir si le code est incorrect, s'il est arrivé à expiration ou s'il a déjà été utilisé."</string>
+    <string name="zcriw4yc2mj2rnld">Renvoyer</string>
+    <string name="bvvfde6k350hds7m">"Vous n'avez pas reçu l'e-mail ?"</string>
+    <string name="p8xg1949kgl9sfhw">"Essayez les solutions courantes suivantes :
+• Vérifiez que l'e-mail n'a ni été marqué comme spam ni été filtré.
+• Vérifiez votre connexion Internet.
+• Vérifiez que votre adresse e-mail est correcte.
+• Vérifiez que votre boîte de réception n'est pas pleine et que les paramètres sont correctement définis.
+"</string>
+    <string name="w0ap42mn7hyxrtaw">Nouveau navigateur ou nouvel appareil détecté</string>
+    <string name="mhkf3z3nlut2o0n6">"Essayez d'ouvrir le lien en utilisant le même appareil ou navigateur que celui sur lequel vous avez commencé le processus de connexion."</string>
+    <string name="awyju8zk438f5e84">Saisissez le code à six chiffres envoyé au</string>
+    <string name="pahs97vcptuy7126">Cette adresse e-mail ne correspond à aucun compte existant</string>
+    <string name="yotxn9ua9mzvh7jf">Mot de passe incorrect.</string>
+    <string name="kzn29yhfkykex80c">Un problème est survenu lors de la validation de votre numéro de téléphone</string>
+    <string name="rk29n523c1jigfpw">"Ce code n'est plus valide"</string>
+    <string name="l22nkcm2hblle7lm">Ce numéro de téléphone a été utilisé un trop grand nombre de fois</string>
+    <string name="izltkj94ro4ukf2i">"Une erreur inconnue s'est produite."</string>
+    <string name="ay299pokwe3m7552">Adresse e-mail</string>
+    <string name="sl7idlq9am2xc6kl">Facebook</string>
+    <string name="utuw3uby42d3lrjy">GitHub</string>
+    <string name="fui_idp_name_google">Google</string>
+    <string name="ca3ltkh7v1wjql60">Numéro de téléphone</string>
+    <string name="ao2p0fm6wkzzlx3o">Twitter</string>
+    <string name="jhlk40wja4moxge6">Code erroné. Veuillez réessayer.</string>
+    <string name="a3a3gc17cekfts5k">"Cette adresse e-mail n'est pas valide"</string>
+    <string name="r16kqfj6jf5y13xs">Saisissez un numéro de téléphone valide</string>
+    <string name="l8nnhepgu6tbonaj">Saisissez votre adresse e-mail pour continuer</string>
+    <string name="xub0yn2xrxcgn51f">Veuillez saisir un prénom et un nom.</string>
+    <string name="jzt2xoito0qf77w8">Nom et prénom</string>
+    <string name="n6ps4trdjea6r2pf">Nouveau mot de passe</string>
+    <string name="ymcjie0oe9g2ingl">Suivant</string>
+    <string name="uohx367o80418qgi">Erreur de réseau, vérifiez votre connexion Internet.</string>
+    <string name="ksi83uwhqut1akl5">Mot de passe</string>
+    <string name="d8j5akm2kbku0nrs">Les instructions relatives à la réinitialisation de votre mot de passe seront envoyées à cette adresse e-mail.</string>
+    <string name="sv66e63jksaulkt9">Numéro de téléphone</string>
+    <string name="r2zn6j7lrtwafb5u">Règles de confidentialité</string>
+    <string name="rsernqqbggo8n0l8">Vérification des comptes existants…</string>
+    <string name="rbst7wvk179x6e5a">Chargement…</string>
+    <string name="oyhibbl4l1ttacj4">Envoi…</string>
+    <string name="d9rwog9g5f516wyj">Connexion…</string>
+    <string name="la61ao26oa01oqzh">Inscription…</string>
+    <string name="mef9xlbfoozpj6pb">Ce champ est obligatoire.</string>
+    <string name="jl4q7py8xde1jl5a">Renvoyer le code</string>
+    <string name="nbvqv2gqi026hnvy">Renvoyer le code dans 0:%02d</string>
+    <string name="kg04os6jc3yo41dn">"Continuer en tant qu'invité"</string>
+    <string name="krhymlvsdssimn4q">Se connecter</string>
+    <string name="lfbmjsb9a4xc634j">Se connecter avec Apple</string>
+    <string name="oly5f6r6w9np40zk">Se connecter avec une adresse e-mail</string>
+    <string name="mj8gmugyuhlkjm8u">Se connecter avec Facebook</string>
+    <string name="cmnf0huwxoko29ji">Se connecter avec GitHub</string>
+    <string name="fui_sign_in_with_google">Se connecter avec Google</string>
+    <string name="h14ijvgbmy1imkal">Se connecter avec Microsoft</string>
+    <string name="onmic0ft2g1lmfu7">Se connecter avec un téléphone</string>
+    <string name="g8fyft5e1j4qmqg8">Connectez-vous avec votre numéro de téléphone</string>
+    <string name="wmffjmmywmy67grm">Se connecter avec Twitter</string>
+    <string name="xee6i4srnqmt5o9o">Se connecter avec Yahoo</string>
+    <string name="ev5mve8xpoujyaqd">"En appuyant sur “%1$s”, vous déclencherez peut-être l'envoi d'un SMS. Des frais de messages et de données peuvent être facturés."</string>
+    <string name="vvhmd0oe9y3as4v9">"En appuyant sur “%1$s”, vous acceptez les %2$s et les %3$s. Vous déclencherez peut-être l'envoi d'un SMS. Des frais de messages et de données peuvent être facturés."</string>
+    <string name="yd1fwefqt5j5traq">"Conditions d'utilisation"</string>
+    <string name="s3rnhgipotsmav4v">Consultez votre boîte de réception</string>
+    <string name="a85lxck9jxtfr49w">Récupérer votre mot de passe</string>
+    <string name="zpj0ud46i4xdlfoy">"S'inscrire"</string>
+    <string name="d032mmdnls5thkp7">En continuant, vous acceptez les %1$s et les %2$s.</string>
+    <string name="b8uxtpmc36ukl783">%1$s   %2$s</string>
+    <string name="tst6nn8crylpaijc">Vous ne parvenez pas à vous connecter ?</string>
+    <string name="vgqb6py1swtzyklk">Valider le numéro de téléphone</string>
+    <string name="w7ma7sdckkln4kp0">Saisissez votre numéro de téléphone</string>
+    <string name="opp6uut6et2vrqjl">Valider votre numéro de téléphone</string>
+    <string name="i140eu1dvex9v357">Validation…</string>
+    <string name="dqzvzc0am05z0i30">Bienvenue !</string>
+    <string name="irouskxrb8598a1u">"Vous avez déjà un compte
+"</string>
+    <string name="hh6dnxwu1x0aljlw">"Vous avez déjà utilisé l'adresse %1$s. Vous pouvez associer votre compte %2$s à l'adresse %1$s en vous connectant via le lien envoyé par e-mail ci-dessous.
+
+Pour associer votre compte %2$s à cette adresse e-mail, vous devez ouvrir le lien sur le même appareil ou dans le même navigateur."</string>
+    <string name="ere2adwnli26sdo9">Vous avez déjà un compte</string>
+    <string name="rapk9epb28cagrhx">"Vous avez déjà utilisé l'adresse e-mail %1$s. Connectez-vous avec %2$s pour continuer."</string>
+    <string name="qbm32c9rya2196ho">"Vous avez déjà utilisé l'adresse e-mail %1$s pour vous connecter. Saisissez le mot de passe du compte."</string>
+</resources>

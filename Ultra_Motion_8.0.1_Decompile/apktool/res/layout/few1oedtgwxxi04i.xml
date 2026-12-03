@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="horizontal" android:id="@id/headerFrame" android:background="#f85" android:layout_width="0.0dp" android:layout_height="50.0dp" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintRight_toRightOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <ImageButton android:id="@id/backButton" android:background="@android:color/transparent" android:layout_width="50.0dp" android:layout_height="50.0dp" app:srcCompat="@drawable/wb8olawnqchhyvjc" />
+        <TextView android:textColor="#fff" android:gravity="center" android:layout_width="0.0dp" android:layout_height="match_parent" android:text="@string/qab5nhm1szajrhqd" android:layout_weight="1.0" />
+        <ImageButton android:id="@id/overflow" android:background="@android:color/transparent" android:visibility="invisible" android:layout_width="50.0dp" android:layout_height="50.0dp" android:contentDescription="@string/overflow" android:elevation="4.0dp" app:srcCompat="@drawable/psljshlrkfsnj1h8" />
+    </LinearLayout>
+    <FrameLayout android:id="@id/h2pwhopd43h39e6j" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintRight_toRightOf="parent" app:layout_constraintTop_toBottomOf="@id/headerFrame" />
+</androidx.constraintlayout.widget.ConstraintLayout>

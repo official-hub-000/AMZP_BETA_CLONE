@@ -1,0 +1,29 @@
+.class final Lcom/google/crypto/tink/shaded/protobuf/Md;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/google/crypto/tink/shaded/protobuf/psW;
+
+
+# direct methods
+.method constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public newInstance(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
+
+    check-cast p1, Lcom/google/crypto/tink/shaded/protobuf/Q;
+
+    invoke-virtual {p1}, Lcom/google/crypto/tink/shaded/protobuf/Q;->fD()Lcom/google/crypto/tink/shaded/protobuf/Q;
+
+    move-result-object p1
+
+    return-object p1
+.end method

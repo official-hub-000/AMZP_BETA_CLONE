@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@id/aihtz003cip4j1no" style="@style/FirebaseUI.TopProgressBar" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_height="wrap_content" style="@style/FirebaseUI.WrapperStyle">
+            <TextView android:id="@id/m7u6rljjx4kee1t0" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/dqzvzc0am05z0i30" app:layout_constraintTop_toTopOf="parent" style="@style/FirebaseUI.Text.Heading" />
+            <TextView android:id="@id/vhphe81mjs79po3z" android:layout_width="match_parent" android:layout_height="wrap_content" android:textIsSelectable="false" app:layout_constraintTop_toBottomOf="@id/m7u6rljjx4kee1t0" style="@style/FirebaseUI.Text.BodyText" />
+            <com.google.android.material.textfield.TextInputLayout android:id="@id/lg6hc0qa2dmru2ll" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/fui_field_padding_vert" app:layout_constraintTop_toBottomOf="@id/vhphe81mjs79po3z" app:passwordToggleEnabled="true" style="@style/FirebaseUI.TextInputLayout.PasswordField">
+                <com.google.android.material.textfield.TextInputEditText android:id="@id/password" style="@style/FirebaseUI.TextInputEditText.PasswordField" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView android:id="@id/ymij69sgoqb4lfif" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/fui_field_padding_vert" android:text="@string/tst6nn8crylpaijc" app:layout_constraintEnd_toStartOf="@id/j2mic8udr7yh519c" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/lg6hc0qa2dmru2ll" style="@style/FirebaseUI.Text.Link" />
+            <Button android:id="@id/j2mic8udr7yh519c" android:text="@string/krhymlvsdssimn4q" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/ymij69sgoqb4lfif" app:layout_constraintTop_toTopOf="@id/ymij69sgoqb4lfif" style="@style/FirebaseUI.Button" />
+            <TextView android:id="@id/tmfi18d2n70wycg6" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/j2mic8udr7yh519c" style="@style/FirebaseUI.PrivacyFooter" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+</LinearLayout>

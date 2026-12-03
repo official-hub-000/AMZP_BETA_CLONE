@@ -1,0 +1,41 @@
+.class abstract Lcg/w6$n;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcg/w6;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1a
+    name = "n"
+.end annotation
+
+
+# static fields
+.field static final n:Lcom/google/protobuf/K;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 4
+
+    sget-object v0, Lcom/google/protobuf/CM$n;->STRING:Lcom/google/protobuf/CM$n;
+
+    sget-object v1, Lcom/google/protobuf/CM$n;->MESSAGE:Lcom/google/protobuf/CM$n;
+
+    invoke-static {}, Lcg/CN3;->ty()Lcg/CN3;
+
+    move-result-object v2
+
+    const-string v3, ""
+
+    invoke-static {v0, v3, v1, v2}, Lcom/google/protobuf/K;->newDefaultInstance(Lcom/google/protobuf/CM$n;Ljava/lang/Object;Lcom/google/protobuf/CM$n;Ljava/lang/Object;)Lcom/google/protobuf/K;
+
+    move-result-object v0
+
+    sput-object v0, Lcg/w6$n;->n:Lcom/google/protobuf/K;
+
+    return-void
+.end method

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.button.MaterialButtonToggleGroup android:orientation="horizontal" android:id="@id/a97iodcdbdaovwm2" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" app:checkedButton="@id/dziw6fcf97lylma8" app:selectionRequired="true" app:singleSelection="true"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <Button android:id="@id/dziw6fcf97lylma8" android:layout_width="0.0dp" android:text="@string/w7mycsgbcm8p32fn" android:layout_weight="1.0" android:insetTop="4.0dp" android:insetBottom="4.0dp" style="?materialButtonOutlinedStyle" />
+    <Button android:id="@id/vk9fwa7tzuu2czei" android:layout_width="0.0dp" android:text="@string/ea5om1bcbk9i6tuf" android:layout_weight="1.0" android:insetTop="4.0dp" android:insetBottom="4.0dp" style="?materialButtonOutlinedStyle" />
+</com.google.android.material.button.MaterialButtonToggleGroup>

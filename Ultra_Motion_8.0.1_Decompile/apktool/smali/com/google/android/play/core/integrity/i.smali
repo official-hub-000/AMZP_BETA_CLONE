@@ -1,0 +1,44 @@
+.class public final Lcom/google/android/play/core/integrity/i;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/google/android/play/core/integrity/k;
+
+
+# direct methods
+.method constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Landroid/os/Bundle;)Lcom/google/android/gms/common/api/ApiException;
+    .locals 2
+    .annotation build Landroidx/annotation/Nullable;
+    .end annotation
+
+    const/4 v0, 0x0
+
+    sget-object v0, LqcD/nehv/Apsps;->tgsmjHKaKHevS:Ljava/lang/String;
+
+    invoke-virtual {p1, v0}, Landroid/os/BaseBundle;->getInt(Ljava/lang/String;)I
+
+    move-result p1
+
+    const/4 v0, 0x0
+
+    if-nez p1, :cond_0
+
+    return-object v0
+
+    :cond_0
+    new-instance v1, Lcom/google/android/play/core/integrity/IntegrityServiceException;
+
+    invoke-direct {v1, p1, v0}, Lcom/google/android/play/core/integrity/IntegrityServiceException;-><init>(ILjava/lang/Throwable;)V
+
+    return-object v1
+.end method

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:paddingLeft="8dp"
+    android:paddingRight="8dp"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/effect_setting_height_med">
+    <TextView
+        android:textColor="@color/W1"
+        android:gravity="center"
+        android:id="@+id/nsbyk766ms9856p8"
+        android:padding="3dp"
+        android:layout_width="65dp"
+        android:layout_height="match_parent"
+        android:maxLines="2"
+        android:textDirection="locale"
+        android:textAlignment="center"/>
+    <EditText
+        android:textSize="15dp"
+        android:textColor="?attr/amAccentColor"
+        android:id="@+id/wv1q2pd1r8xp18e3"
+        android:background="@drawable/bory2opav98lforh"
+        android:paddingLeft="5dp"
+        android:paddingRight="5dp"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="8dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginRight="4dp"
+        android:layout_marginBottom="4dp"
+        android:layout_weight="1"
+        android:inputType="textMultiLine"
+        android:imeOptions="actionDone"/>
+</LinearLayout>

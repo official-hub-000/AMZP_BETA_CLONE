@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector android:drawable="@drawable/iy5ravcohv805efk"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <set android:interpolator="@interpolator/m3_sys_motion_easing_emphasized" android:shareInterpolator="true">
+        <target android:name="@string/acj9hmo1mtl43hze" android:animation="@drawable/slmaja8crga02deh" />
+        <target android:name="@string/acj9hmo1mtl43hze" android:animation="@drawable/cmd2ebv2r3kct9p0" />
+    </set>
+</animated-vector>

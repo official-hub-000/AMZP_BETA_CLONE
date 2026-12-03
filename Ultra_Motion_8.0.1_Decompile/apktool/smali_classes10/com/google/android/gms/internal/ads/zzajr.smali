@@ -1,0 +1,16 @@
+.class interface abstract Lcom/google/android/gms/internal/ads/zzajr;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/google/android/gms/internal/ads/zzafy;
+
+
+# virtual methods
+.method public abstract zze(J)J
+.end method
+
+.method public abstract zzf()J
+.end method
+
+.method public abstract zzg()I
+.end method

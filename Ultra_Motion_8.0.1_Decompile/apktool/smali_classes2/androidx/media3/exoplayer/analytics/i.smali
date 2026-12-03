@@ -1,0 +1,14 @@
+.class public abstract synthetic Landroidx/media3/exoplayer/analytics/i;
+.super Ljava/lang/Object;
+
+
+# direct methods
+.method public static bridge synthetic n(Landroid/media/metrics/PlaybackErrorEvent$Builder;I)Landroid/media/metrics/PlaybackErrorEvent$Builder;
+    .locals 0
+
+    invoke-virtual {p0, p1}, Landroid/media/metrics/PlaybackErrorEvent$Builder;->setErrorCode(I)Landroid/media/metrics/PlaybackErrorEvent$Builder;
+
+    move-result-object p0
+
+    return-object p0
+.end method

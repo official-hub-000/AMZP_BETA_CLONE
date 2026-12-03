@@ -1,0 +1,17 @@
+.class public interface abstract Lcom/google/android/gms/internal/ads/zzfik;
+.super Ljava/lang/Object;
+
+
+# virtual methods
+.method public abstract zza()Lcom/google/android/gms/internal/ads/zzfil;
+.end method
+
+.method public abstract zzb(Ljava/lang/String;)Lcom/google/android/gms/internal/ads/zzfik;
+    .param p1    # Ljava/lang/String;
+        .annotation build Landroidx/annotation/Nullable;
+        .end annotation
+    .end param
+.end method
+
+.method public abstract zzc(Landroid/content/Context;)Lcom/google/android/gms/internal/ads/zzfik;
+.end method

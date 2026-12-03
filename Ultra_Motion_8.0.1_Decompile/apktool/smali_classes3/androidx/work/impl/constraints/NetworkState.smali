@@ -1,0 +1,184 @@
+.class public Landroidx/work/impl/constraints/NetworkState;
+.super Ljava/lang/Object;
+
+
+# instance fields
+.field private n:Z
+
+.field private nr:Z
+
+.field private rl:Z
+
+.field private t:Z
+
+
+# direct methods
+.method public constructor <init>(ZZZZ)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-boolean p1, p0, Landroidx/work/impl/constraints/NetworkState;->n:Z
+
+    iput-boolean p2, p0, Landroidx/work/impl/constraints/NetworkState;->rl:Z
+
+    iput-boolean p3, p0, Landroidx/work/impl/constraints/NetworkState;->t:Z
+
+    iput-boolean p4, p0, Landroidx/work/impl/constraints/NetworkState;->nr:Z
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public equals(Ljava/lang/Object;)Z
+    .locals 4
+
+    const/4 v0, 0x1
+
+    if-ne p0, p1, :cond_0
+
+    return v0
+
+    :cond_0
+    instance-of v1, p1, Landroidx/work/impl/constraints/NetworkState;
+
+    const/4 v2, 0x0
+
+    if-nez v1, :cond_1
+
+    return v2
+
+    :cond_1
+    check-cast p1, Landroidx/work/impl/constraints/NetworkState;
+
+    iget-boolean v1, p0, Landroidx/work/impl/constraints/NetworkState;->n:Z
+
+    iget-boolean v3, p1, Landroidx/work/impl/constraints/NetworkState;->n:Z
+
+    if-ne v1, v3, :cond_2
+
+    iget-boolean v1, p0, Landroidx/work/impl/constraints/NetworkState;->rl:Z
+
+    iget-boolean v3, p1, Landroidx/work/impl/constraints/NetworkState;->rl:Z
+
+    if-ne v1, v3, :cond_2
+
+    iget-boolean v1, p0, Landroidx/work/impl/constraints/NetworkState;->t:Z
+
+    iget-boolean v3, p1, Landroidx/work/impl/constraints/NetworkState;->t:Z
+
+    if-ne v1, v3, :cond_2
+
+    iget-boolean v1, p0, Landroidx/work/impl/constraints/NetworkState;->nr:Z
+
+    iget-boolean p1, p1, Landroidx/work/impl/constraints/NetworkState;->nr:Z
+
+    if-ne v1, p1, :cond_2
+
+    return v0
+
+    :cond_2
+    return v2
+.end method
+
+.method public hashCode()I
+    .locals 2
+
+    iget-boolean v0, p0, Landroidx/work/impl/constraints/NetworkState;->n:Z
+
+    iget-boolean v1, p0, Landroidx/work/impl/constraints/NetworkState;->rl:Z
+
+    if-eqz v1, :cond_0
+
+    add-int/lit8 v0, v0, 0x10
+
+    :cond_0
+    iget-boolean v1, p0, Landroidx/work/impl/constraints/NetworkState;->t:Z
+
+    if-eqz v1, :cond_1
+
+    add-int/lit16 v0, v0, 0x100
+
+    :cond_1
+    iget-boolean v1, p0, Landroidx/work/impl/constraints/NetworkState;->nr:Z
+
+    if-eqz v1, :cond_2
+
+    add-int/lit16 v0, v0, 0x1000
+
+    :cond_2
+    return v0
+.end method
+
+.method public n()Z
+    .locals 1
+
+    iget-boolean v0, p0, Landroidx/work/impl/constraints/NetworkState;->n:Z
+
+    return v0
+.end method
+
+.method public nr()Z
+    .locals 1
+
+    iget-boolean v0, p0, Landroidx/work/impl/constraints/NetworkState;->rl:Z
+
+    return v0
+.end method
+
+.method public rl()Z
+    .locals 1
+
+    iget-boolean v0, p0, Landroidx/work/impl/constraints/NetworkState;->t:Z
+
+    return v0
+.end method
+
+.method public t()Z
+    .locals 1
+
+    iget-boolean v0, p0, Landroidx/work/impl/constraints/NetworkState;->nr:Z
+
+    return v0
+.end method
+
+.method public toString()Ljava/lang/String;
+    .locals 4
+
+    iget-boolean v0, p0, Landroidx/work/impl/constraints/NetworkState;->n:Z
+
+    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v0
+
+    iget-boolean v1, p0, Landroidx/work/impl/constraints/NetworkState;->rl:Z
+
+    invoke-static {v1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v1
+
+    iget-boolean v2, p0, Landroidx/work/impl/constraints/NetworkState;->t:Z
+
+    invoke-static {v2}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v2
+
+    iget-boolean v3, p0, Landroidx/work/impl/constraints/NetworkState;->nr:Z
+
+    invoke-static {v3}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v3
+
+    filled-new-array {v0, v1, v2, v3}, [Ljava/lang/Object;
+
+    move-result-object v0
+
+    const-string v1, "[ Connected=%b Validated=%b Metered=%b NotRoaming=%b ]"
+
+    invoke-static {v1, v0}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method

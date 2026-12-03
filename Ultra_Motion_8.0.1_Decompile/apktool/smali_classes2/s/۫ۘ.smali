@@ -1,0 +1,53 @@
+.class final Ls/۫ۘ;
+.super Ljava/lang/Object;
+
+
+# instance fields
+.field ۖۖ:I
+
+.field ۖۗ:J
+
+.field ۖۘ:J
+
+.field ۖۙ:I
+
+.field ۖۚ:J
+
+.field ۖۛ:I
+
+.field ۖۜ:I
+
+.field ۖ۟:Ljava/lang/String;
+
+.field ۖ۠:J
+
+
+# direct methods
+.method constructor <init>()V
+    .locals 2
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    invoke-static {}, Ls/ۖۖۗۗ;->ۨۧۦۡ()I
+
+    move-result v0
+
+    if-ltz v0, :cond_0
+
+    const-string v0, "mX5MDTxc10C5R4nkXojST"
+
+    invoke-static {v0}, Ls/ۖۖۗۖ;->۟۟۟ۡۡ(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Ljava/lang/Float;->parseFloat(Ljava/lang/String;)F
+
+    move-result v0
+
+    sget-object v1, Ljava/lang/System;->out:Ljava/io/PrintStream;
+
+    invoke-virtual {v1, v0}, Ljava/io/PrintStream;->println(F)V
+
+    :cond_0
+    return-void
+.end method

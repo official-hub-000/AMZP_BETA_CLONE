@@ -1,0 +1,102 @@
+package com.alightcreative.app.motion.activities.main;
+
+import KC.yr;
+import android.content.Context;
+import android.os.Bundle;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.p015activity.contextaware.OnContextAvailableListener;
+import androidx.p017lifecycle.ViewModelProvider;
+
+/* JADX INFO: loaded from: classes9.dex */
+public abstract class I28 extends AppCompatActivity implements j9J.w6 {
+
+    /* JADX INFO: renamed from: n, reason: collision with root package name */
+    public BGJ.CN3 f49115n;
+
+    /* JADX INFO: renamed from: t, reason: collision with root package name */
+    public volatile BGJ.j f49116t;
+
+    /* JADX INFO: renamed from: O, reason: collision with root package name */
+    public final Object f49114O = new Object();
+    public boolean J2 = false;
+
+    public class j implements OnContextAvailableListener {
+        public j() {
+        }
+
+        @Override // androidx.p015activity.contextaware.OnContextAvailableListener
+        public void n(Context context) {
+            I28.this.xg();
+        }
+    }
+
+    public I28() {
+        piY();
+    }
+
+    private void eTf() {
+        if (getApplication() instanceof j9J.n) {
+            BGJ.CN3 cn3Rl = ijL().rl();
+            this.f49115n = cn3Rl;
+            if (cn3Rl.rl()) {
+                this.f49115n.t(getDefaultViewModelCreationExtras());
+            }
+        }
+    }
+
+    private void piY() {
+        addOnContextAvailableListener(new j());
+    }
+
+    @Override // j9J.n
+    public final Object Z() {
+        return ijL().Z();
+    }
+
+    @Override // androidx.p015activity.ComponentActivity, androidx.p017lifecycle.HasDefaultViewModelProviderFactory
+    public ViewModelProvider.Factory getDefaultViewModelProviderFactory() {
+        return Dj9.j.n(this, super.getDefaultViewModelProviderFactory());
+    }
+
+    public final BGJ.j ijL() {
+        if (this.f49116t == null) {
+            synchronized (this.f49114O) {
+                try {
+                    if (this.f49116t == null) {
+                        this.f49116t = m();
+                    }
+                } catch (Throwable th) {
+                    throw th;
+                }
+            }
+        }
+        return this.f49116t;
+    }
+
+    protected BGJ.j m() {
+        return new BGJ.j(this);
+    }
+
+    @Override // androidx.fragment.app.FragmentActivity, androidx.p015activity.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity
+    protected void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        eTf();
+    }
+
+    @Override // androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
+    protected void onDestroy() {
+        super.onDestroy();
+        BGJ.CN3 cn3 = this.f49115n;
+        if (cn3 != null) {
+            cn3.n();
+        }
+    }
+
+    protected void xg() {
+        if (this.J2) {
+            return;
+        }
+        this.J2 = true;
+        ((yr) Z()).te((MainActivity) j9J.I28.n(this));
+    }
+}

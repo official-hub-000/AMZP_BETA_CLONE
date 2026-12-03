@@ -1,0 +1,31 @@
+.class public interface abstract LHih/j;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        LHih/j$j;
+    }
+.end annotation
+
+
+# static fields
+.field public static final n:LHih/j$j;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    sget-object v0, LHih/j$j;->n:LHih/j$j;
+
+    sput-object v0, LHih/j;->n:LHih/j$j;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public abstract n(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+.end method

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/lnvmzs49hz71pdvg"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <Space
+        android:id="@+id/zl8blfilyc2l3jgv"
+        android:layout_width="9dp"
+        android:layout_height="0dp"
+        app:layout_constraintLeft_toLeftOf="@+id/buttonCloseAdd"/>
+    <ImageView
+        android:id="@+id/buttonCloseAdd"
+        android:layout_width="@dimen/add_button_size"
+        android:layout_height="@dimen/add_button_size"
+        android:src="@drawable/b7eeevi12vlynsf0"
+        android:scaleType="center"
+        app:layout_constraintRight_toRightOf="parent"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="effect_popup_width">345dp</dimen>
+    <dimen name="mini_color_picker_alpha_width">32dp</dimen>
+    <dimen name="mini_color_picker_button_width">64dp</dimen>
+    <dimen name="purchase_option_width">320dp</dimen>
+</resources>

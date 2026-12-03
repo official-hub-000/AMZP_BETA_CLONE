@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/zt9ualrhpalkrua2"
+        android:title="@string/y0bgx1yti7d7ioiz"/>
+    <item
+        android:id="@+id/ptnl2rqh1ijio5dc"
+        android:title="@string/n5snkt7me1m9434z"/>
+    <item
+        android:id="@+id/v4rshg73araylmrq"
+        android:title="@string/bb1locx3gpa5k7t3"/>
+    <item
+        android:id="@+id/t414kxjq62e2s05c"
+        android:title="@string/c0vbimz0ns8kpnph"/>
+</menu>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.FitWindowsLinearLayout android:orientation="vertical" android:id="@id/sd7rkxqzmi3w8npj" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.appcompat.widget.ViewStubCompat android:id="@id/eh1dedgxaj3an5ph" android:layout="@layout/s1jpzfw3dsv7nyzs" android:inflatedId="@id/eg1ddz2mp2b47ag9" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <include layout="@layout/jyhu78u0ildqxbil" />
+</androidx.appcompat.widget.FitWindowsLinearLayout>

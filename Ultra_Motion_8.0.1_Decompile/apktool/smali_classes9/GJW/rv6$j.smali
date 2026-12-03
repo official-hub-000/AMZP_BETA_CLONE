@@ -1,0 +1,34 @@
+.class public final LGJW/rv6$j;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lkotlin/coroutines/CoroutineContext$Key;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = LGJW/rv6;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "j"
+.end annotation
+
+
+# direct methods
+.method private constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public synthetic constructor <init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+    .locals 0
+
+    invoke-direct {p0}, LGJW/rv6$j;-><init>()V
+
+    return-void
+.end method

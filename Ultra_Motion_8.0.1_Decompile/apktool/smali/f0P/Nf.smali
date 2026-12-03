@@ -1,0 +1,33 @@
+.class public final synthetic Lf0P/Nf;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Landroid/view/View$OnClickListener;
+
+
+# instance fields
+.field public final synthetic n:Lf0P/mnr;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lf0P/mnr;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lf0P/Nf;->n:Lf0P/mnr;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final onClick(Landroid/view/View;)V
+    .locals 1
+
+    iget-object v0, p0, Lf0P/Nf;->n:Lf0P/mnr;
+
+    invoke-static {v0, p1}, Lf0P/mnr;->uG(Lf0P/mnr;Landroid/view/View;)V
+
+    return-void
+.end method

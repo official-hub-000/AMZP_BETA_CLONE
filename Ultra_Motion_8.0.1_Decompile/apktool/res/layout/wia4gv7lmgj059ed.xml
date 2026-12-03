@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:id="@id/rqunyqvkg8ey5xud" android:background="?scrimBackground" android:layout_width="match_parent" android:layout_height="match_parent" android:alpha="0.0" />
+    <com.google.android.material.internal.ClippableRoundedCornerLayout android:id="@id/doeqdeadaq42s5ge" android:focusable="true" android:focusableInTouchMode="true" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:id="@id/nnjqqc7di9qf5tpq" android:layout_width="match_parent" android:layout_height="match_parent">
+            <View android:id="@id/om7ophgvnd1oibmc" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <FrameLayout android:id="@id/r86ez7e3ar0bekhn" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <FrameLayout android:id="@id/f6c8u3965wl32m2y" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.google.android.material.appbar.MaterialToolbar android:layout_gravity="end" android:id="@id/j2olhdfrwlrz890x" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" app:navigationIcon="@null" style="?materialSearchViewToolbarStyle" />
+                <com.google.android.material.appbar.MaterialToolbar android:id="@id/jeywfhs8xu2im8sv" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="wrap_content" app:navigationContentDescription="@string/l2u4qdqn4y4wjq70" style="?materialSearchViewToolbarStyle">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="?materialSearchViewToolbarHeight">
+                        <TextView android:id="@id/lv0u7z6p1i3yqewh" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" style="?materialSearchViewPrefixStyle" />
+                        <EditText android:id="@id/mgkh7ckwq3d692c7" android:background="@null" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" android:inputType="textNoSuggestions" android:imeOptions="actionSearch|flagNoExtractUi" android:textDirection="firstStrong" android:importantForAutofill="no" />
+                        <ImageButton android:id="@id/j407n9yxymdgfuo4" android:background="?actionBarItemBackground" android:padding="16.0dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="@string/htgxk19cyyk6pecl" app:srcCompat="@drawable/quqy22hdr94txg31" />
+                    </LinearLayout>
+                </com.google.android.material.appbar.MaterialToolbar>
+            </FrameLayout>
+            <View android:id="@id/xhyao52vltbxgzdj" android:background="?colorOutline" android:layout_width="match_parent" android:layout_height="@dimen/m3_searchview_divider_size" />
+            <com.google.android.material.internal.TouchObserverFrameLayout android:id="@id/x1nnrfvt8c6znm4l" android:layout_width="match_parent" android:layout_height="match_parent" />
+        </LinearLayout>
+    </com.google.android.material.internal.ClippableRoundedCornerLayout>
+</merge>

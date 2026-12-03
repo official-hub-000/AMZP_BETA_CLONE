@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:id="@+id/qhnkyqa9f3o4vrfr"
+    android:background="@drawable/b42tm1j2h5mpja1u"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/list_panel_item_height"
+    android:layout_margin="@dimen/list_panel_padding">
+    <ImageView
+        android:id="@+id/b0uki6zuvmrv5dfb"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="8dp"
+        app:srcCompat="@drawable/otvjfr5ki0y4qbel"/>
+    <TextView
+        android:textColor="@color/W1"
+        android:layout_gravity="center_vertical"
+        android:id="@+id/title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/qf5mc6wrsvceslix"
+        android:layout_weight="1"/>
+    <ImageView
+        android:id="@+id/cmxww0r3q6fgq5d3"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:layout_width="32dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="4dp"
+        android:paddingVertical="10dp"
+        app:srcCompat="@drawable/lbqhnoplx9a78pks"/>
+</LinearLayout>

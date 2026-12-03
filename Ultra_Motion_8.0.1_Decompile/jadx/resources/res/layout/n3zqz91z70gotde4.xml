@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <CheckedTextView
+        android:textAppearance="@style/TextAppearance.AppCompat.Body2"
+        android:gravity="start|center_vertical"
+        android:id="@+id/a8a00u74xfxl9d73"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:maxLines="1"
+        android:drawablePadding="@dimen/design_navigation_icon_padding"
+        android:layout_weight="1"/>
+    <ViewStub
+        android:id="@+id/pr4025krc1zxsyrz"
+        android:layout="@layout/u0kmv8tr13qym0t9"
+        android:inflatedId="@+id/wbaxht9jh0mxonyn"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"/>
+</merge>

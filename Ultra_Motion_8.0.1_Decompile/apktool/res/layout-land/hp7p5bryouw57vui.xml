@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:id="@id/o7dust27zg1i4i13" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.helper.widget.Flow android:orientation="vertical" android:id="@id/qv7tsg651d3ba1at" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" app:constraint_referenced_ids="al13go18sttsogyq,a97iodcdbdaovwm2" app:flow_verticalGap="@dimen/material_clock_period_toggle_vertical_gap" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <include android:id="@id/al13go18sttsogyq" android:layout_width="wrap_content" android:layout_height="wrap_content" layout="@layout/sdraodri0rofxgqg" />
+    <include android:id="@id/a97iodcdbdaovwm2" android:layout_width="0.0dp" android:layout_height="wrap_content" layout="@layout/s4c9nsouejtpe4d8" />
+    <com.google.android.material.timepicker.ClockFaceView android:id="@id/ez38rano13hh397z" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/clock_face_margin_start" app:layout_constraintStart_toEndOf="@id/qv7tsg651d3ba1at" app:layout_constraintTop_toTopOf="parent" />
+</merge>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:id="@+id/vk835n71jft6ivj9"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include layout="@layout/ts9bsfwffvlr9dux"/>
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/q2sow50lx7uf7ave"
+        android:paddingLeft="@dimen/mtrl_calendar_content_padding"
+        android:paddingRight="@dimen/mtrl_calendar_content_padding"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/mtrl_calendar_content_padding"
+        android:paddingEnd="@dimen/mtrl_calendar_content_padding"/>
+</LinearLayout>

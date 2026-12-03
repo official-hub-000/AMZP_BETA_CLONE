@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:state_pressed="true"
+        android:color="@color/mhykvvzyjhg45d52"/>
+    <item
+        android:state_selected="true"
+        android:color="@color/uf6m5r1jfl1e1k6x"/>
+    <item android:color="@color/ifs2wh2au3zbiwoj"/>
+</selector>

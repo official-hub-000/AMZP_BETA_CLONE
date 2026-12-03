@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:background="@drawable/ja15vsr5ptyqk71a" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageButton android:id="@id/ihjn4hjljd77q0e1" android:background="@android:color/transparent" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_weight="1.0" app:srcCompat="@drawable/e0myiivl17o5484p" />
+    <ImageButton android:id="@id/wgd73p3yr1f8df97" android:background="@android:color/transparent" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_weight="1.0" app:srcCompat="@drawable/avk5lzfi9irpfas1" />
+    <ImageButton android:id="@id/cfprt5r7ycpz4lej" android:background="@android:color/transparent" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_weight="1.0" app:srcCompat="@drawable/y544fmubtyi660b6" />
+    <ImageButton android:id="@id/buttonAdd" android:background="@android:color/transparent" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_weight="1.0" app:srcCompat="@drawable/dsgfqaa45ah3lb3o" />
+    <ImageButton android:id="@id/buttonClose" android:background="@android:color/transparent" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_weight="1.0" app:srcCompat="@drawable/d2rj106hdhostst2" />
+</LinearLayout>

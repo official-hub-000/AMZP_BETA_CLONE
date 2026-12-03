@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.button.MaterialButtonToggleGroup android:orientation="vertical" android:id="@id/a97iodcdbdaovwm2" android:visibility="gone" android:layout_width="@dimen/material_clock_period_toggle_width" android:layout_height="@dimen/material_clock_period_toggle_height" android:contentDescription="@string/exvac7l2mhbojv5o" app:checkedButton="@id/dziw6fcf97lylma8" app:selectionRequired="true" app:singleSelection="true"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.button.MaterialButton android:id="@id/dziw6fcf97lylma8" android:layout_width="wrap_content" android:text="@string/w7mycsgbcm8p32fn" android:insetTop="8.0dp" style="?materialButtonOutlinedStyle" />
+    <com.google.android.material.button.MaterialButton android:id="@id/vk9fwa7tzuu2czei" android:layout_width="wrap_content" android:text="@string/ea5om1bcbk9i6tuf" android:insetBottom="8.0dp" style="?materialButtonOutlinedStyle" />
+</com.google.android.material.button.MaterialButtonToggleGroup>

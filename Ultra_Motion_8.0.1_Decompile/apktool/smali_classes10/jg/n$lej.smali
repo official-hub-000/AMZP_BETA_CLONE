@@ -1,0 +1,66 @@
+.class public final Ljg/n$lej;
+.super Ljg/n;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Ljg/n;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "lej"
+.end annotation
+
+
+# instance fields
+.field private final J2:Lpq/Ml;
+
+.field private final O:Lf/eO;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 0
+
+    return-void
+.end method
+
+.method public constructor <init>(Lf/eO;)V
+    .locals 2
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Ljg/n;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    iput-object p1, p0, Ljg/n$lej;->O:Lf/eO;
+
+    new-instance v0, Lpq/Ml;
+
+    invoke-direct {v0}, Lpq/Ml;-><init>()V
+
+    if-eqz p1, :cond_0
+
+    const-string v1, "paywall_type"
+
+    invoke-static {p1}, LrWZ/j;->J2(Lf/eO;)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {v0, v1, p1}, Lpq/Ml;->O(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_0
+    iput-object v0, p0, Ljg/n$lej;->J2:Lpq/Ml;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public n()Lpq/Ml;
+    .locals 1
+
+    iget-object v0, p0, Ljg/n$lej;->J2:Lpq/Ml;
+
+    return-object v0
+.end method

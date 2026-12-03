@@ -1,0 +1,11 @@
+package htt;
+
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+
+/* JADX INFO: loaded from: classes6.dex */
+public interface n {
+    Rect getBounds();
+
+    Drawable nr();
+}

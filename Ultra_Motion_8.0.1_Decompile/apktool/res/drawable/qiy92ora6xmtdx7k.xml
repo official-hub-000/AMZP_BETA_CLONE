@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-selector android:height="@dimen/mtrl_switch_thumb_size" android:width="@dimen/mtrl_switch_thumb_size"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:state_pressed="true" android:id="@id/pressed" android:drawable="@drawable/u6m9olz8qw0r9ff4" />
+    <item android:state_checked="true" android:id="@id/checked" android:drawable="@drawable/iy5ravcohv805efk" />
+    <item android:id="@id/nrfsw9vpd7zz323z" android:drawable="@drawable/iy5ravcohv805efk" app:state_with_icon="true" />
+    <item android:id="@id/unchecked" android:drawable="@drawable/f007q07iwm75e2xm" />
+    <transition android:drawable="@drawable/s46fpz5ywcopepi9" android:toId="@id/checked" android:fromId="@id/pressed" />
+    <transition android:drawable="@drawable/s46fpz5ywcopepi9" android:toId="@id/nrfsw9vpd7zz323z" android:fromId="@id/pressed" />
+    <transition android:drawable="@drawable/b124ef9s1nnb9mdd" android:toId="@id/unchecked" android:fromId="@id/pressed" />
+    <transition android:drawable="@drawable/a2mpay2yuqsl1awv" android:toId="@id/pressed" android:fromId="@id/checked" />
+    <transition android:drawable="@drawable/u8yprr95z95c6lux" android:toId="@id/unchecked" android:fromId="@id/checked" />
+    <transition android:drawable="@drawable/a2mpay2yuqsl1awv" android:toId="@id/pressed" android:fromId="@id/nrfsw9vpd7zz323z" />
+    <transition android:drawable="@drawable/k9yogwf96lqofoji" android:toId="@id/pressed" android:fromId="@id/unchecked" />
+    <transition android:drawable="@drawable/m7nyhwhirzx2y3po" android:toId="@id/checked" android:fromId="@id/unchecked" />
+</animated-selector>

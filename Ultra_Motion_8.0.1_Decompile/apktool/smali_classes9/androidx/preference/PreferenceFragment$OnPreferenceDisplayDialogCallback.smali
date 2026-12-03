@@ -1,0 +1,18 @@
+.class public interface abstract Landroidx/preference/PreferenceFragment$OnPreferenceDisplayDialogCallback;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/preference/PreferenceFragment;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "OnPreferenceDisplayDialogCallback"
+.end annotation
+
+
+# virtual methods
+.method public abstract n(Landroidx/preference/PreferenceFragment;Landroidx/preference/Preference;)Z
+.end method

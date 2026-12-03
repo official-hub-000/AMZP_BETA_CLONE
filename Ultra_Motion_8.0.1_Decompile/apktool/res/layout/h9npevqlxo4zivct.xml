@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@id/aihtz003cip4j1no" style="@style/FirebaseUI.TopProgressBar" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:layout_height="wrap_content" style="@style/FirebaseUI.WrapperStyle">
+            <TextView android:id="@id/m7u6rljjx4kee1t0" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/bvvfde6k350hds7m" style="@style/FirebaseUI.Text.Heading" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/fui_field_padding_vert" android:text="@string/p8xg1949kgl9sfhw" android:textIsSelectable="false" style="@style/FirebaseUI.Text.BodyText" />
+            <Button android:id="@id/g8rrhcfuchy7e4v8" android:text="@string/zcriw4yc2mj2rnld" style="@style/FirebaseUI.Button" />
+            <TextView android:id="@id/tmfi18d2n70wycg6" style="@style/FirebaseUI.PrivacyFooter" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

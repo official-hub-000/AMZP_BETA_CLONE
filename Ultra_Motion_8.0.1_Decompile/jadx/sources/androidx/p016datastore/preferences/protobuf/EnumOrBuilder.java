@@ -1,0 +1,5 @@
+package androidx.p016datastore.preferences.protobuf;
+
+/* JADX INFO: loaded from: classes6.dex */
+public interface EnumOrBuilder extends MessageLiteOrBuilder {
+}

@@ -1,0 +1,32 @@
+package androidx.core.view;
+
+import android.content.Context;
+import android.view.PointerIcon;
+import androidx.annotation.RequiresApi;
+
+/* JADX INFO: loaded from: classes5.dex */
+public final class PointerIconCompat {
+
+    /* JADX INFO: renamed from: n, reason: collision with root package name */
+    private final PointerIcon f40532n;
+
+    /* JADX INFO: loaded from: classes7.dex */
+    @RequiresApi
+    static class Api24Impl {
+        static PointerIcon n(Context context, int i2) {
+            return PointerIcon.getSystemIcon(context, i2);
+        }
+    }
+
+    private PointerIconCompat(PointerIcon pointerIcon) {
+        this.f40532n = pointerIcon;
+    }
+
+    public static PointerIconCompat rl(Context context, int i2) {
+        return new PointerIconCompat(Api24Impl.n(context, i2));
+    }
+
+    public Object n() {
+        return this.f40532n;
+    }
+}

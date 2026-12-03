@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:state_enabled="false"
+        android:drawable="@drawable/cgfezipph36pxj7y"
+        android:state_activated="true"/>
+    <item
+        android:state_enabled="false"
+        android:drawable="@drawable/awqjt7bvvpnjg5pd"/>
+    <item
+        android:drawable="@drawable/gt4s4z7aspmpdnvj"
+        android:state_activated="true"/>
+    <item android:drawable="@drawable/b9h0g4lpfkly20dv"/>
+</selector>

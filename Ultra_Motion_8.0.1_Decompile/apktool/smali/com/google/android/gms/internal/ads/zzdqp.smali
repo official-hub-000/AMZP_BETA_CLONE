@@ -1,0 +1,37 @@
+.class public final Lcom/google/android/gms/internal/ads/zzdqp;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/google/android/gms/internal/ads/zzikg;
+
+
+# direct methods
+.method private constructor <init>(Lcom/google/android/gms/internal/ads/zzdql;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public static zza(Lcom/google/android/gms/internal/ads/zzdql;)Lcom/google/android/gms/internal/ads/zzdqp;
+    .locals 1
+
+    new-instance v0, Lcom/google/android/gms/internal/ads/zzdqp;
+
+    invoke-direct {v0, p0}, Lcom/google/android/gms/internal/ads/zzdqp;-><init>(Lcom/google/android/gms/internal/ads/zzdql;)V
+
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public final bridge synthetic zzb()Ljava/lang/Object;
+    .locals 1
+    .annotation build Landroidx/annotation/Nullable;
+    .end annotation
+
+    const/4 v0, 0x0
+
+    return-object v0
+.end method

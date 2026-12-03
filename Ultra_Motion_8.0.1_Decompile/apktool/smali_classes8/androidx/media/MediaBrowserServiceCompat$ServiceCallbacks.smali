@@ -1,0 +1,27 @@
+.class interface abstract Landroidx/media/MediaBrowserServiceCompat$ServiceCallbacks;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/media/MediaBrowserServiceCompat;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x60a
+    name = "ServiceCallbacks"
+.end annotation
+
+
+# virtual methods
+.method public abstract asBinder()Landroid/os/IBinder;
+.end method
+
+.method public abstract n(Ljava/lang/String;Ljava/util/List;Landroid/os/Bundle;Landroid/os/Bundle;)V
+.end method
+
+.method public abstract rl()V
+.end method
+
+.method public abstract t(Ljava/lang/String;Landroid/support/v4/media/session/MediaSessionCompat$Token;Landroid/os/Bundle;)V
+.end method

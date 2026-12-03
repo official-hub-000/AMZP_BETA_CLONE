@@ -1,0 +1,33 @@
+.class public final synthetic LglP/Ml;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/google/android/ump/ConsentForm$OnConsentFormDismissedListener;
+
+
+# instance fields
+.field public final synthetic n:LglP/I28;
+
+
+# direct methods
+.method public synthetic constructor <init>(LglP/I28;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, LglP/Ml;->n:LglP/I28;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final onConsentFormDismissed(Lcom/google/android/ump/FormError;)V
+    .locals 1
+
+    iget-object v0, p0, LglP/Ml;->n:LglP/I28;
+
+    invoke-static {v0, p1}, LglP/I28;->t(LglP/I28;Lcom/google/android/ump/FormError;)V
+
+    return-void
+.end method

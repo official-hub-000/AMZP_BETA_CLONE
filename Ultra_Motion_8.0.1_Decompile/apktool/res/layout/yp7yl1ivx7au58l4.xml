@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/animatorSettingsPanel" android:padding="@dimen/list_panel_padding" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="left|center" android:orientation="horizontal" android:id="@id/lzg2f5gjd0sru66p" android:background="@drawable/zak9nwnxbmmqvxqn" android:paddingLeft="3.0dp" android:paddingRight="4.0dp" android:layout_width="0.0dp" android:layout_height="@dimen/list_panel_item_height" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintRight_toRightOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <ImageView android:layout_width="18.0dp" android:layout_height="18.0dp" android:layout_marginLeft="8.0dp" android:tint="#fff" android:alpha="0.9" app:srcCompat="@drawable/huzs992pialolbq6" />
+        <ImageView android:id="@id/kkjynyhcwvmmsxba" android:layout_width="18.0dp" android:layout_height="18.0dp" android:layout_margin="8.0dp" android:tint="#fff" />
+        <TextView android:textColor="#ffffff" android:id="@id/vqdpbr5ogh8l03vh" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginRight="4.0dp" android:layout_weight="1.0" />
+        <ImageButton android:id="@id/oomdeg0q5x4vh1ox" android:background="@android:color/transparent" android:layout_width="36.0dp" android:layout_height="36.0dp" android:tint="?amPanelListIconTint" app:srcCompat="@drawable/fvoyayeg2t0y0hx3" />
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/ez1w16yixc5qv3vm" android:background="@drawable/vkkzhmuy61pt40wn" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layoutManager="LinearLayoutManager" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/lzg2f5gjd0sru66p" />
+</androidx.constraintlayout.widget.ConstraintLayout>

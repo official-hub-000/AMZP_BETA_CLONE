@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:drawable="@drawable/z1ddn59oyzble89v">
+    <target
+        android:name="strike_thru_path"
+        android:animation="@drawable/t1h2qy8iun0v21p0"/>
+    <target
+        android:name="strike_thru_mask"
+        android:animation="@drawable/l004jxr94drh9p17"/>
+    <target
+        android:name="left_corner_mask"
+        android:animation="@drawable/ipk2jqlwat0cyy5y"/>
+    <target
+        android:name="right_corner_mask"
+        android:animation="@drawable/zqtiava1z9e41hwj"/>
+</animated-vector>

@@ -1,0 +1,8 @@
+package i6;
+
+/* JADX INFO: loaded from: classes3.dex */
+public abstract class CN3 {
+    public static boolean n() {
+        return true;
+    }
+}

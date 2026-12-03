@@ -1,0 +1,27 @@
+.class public final synthetic LY/I28;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Landroidx/core/view/OnApplyWindowInsetsListener;
+
+
+# direct methods
+.method public synthetic constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final n(Landroid/view/View;Landroidx/core/view/WindowInsetsCompat;)Landroidx/core/view/WindowInsetsCompat;
+    .locals 0
+
+    invoke-static {p1, p2}, Lcom/alightcreative/app/motion/activities/effectbrowser/EffectBrowserActivity;->C(Landroid/view/View;Landroidx/core/view/WindowInsetsCompat;)Landroidx/core/view/WindowInsetsCompat;
+
+    move-result-object p1
+
+    return-object p1
+.end method

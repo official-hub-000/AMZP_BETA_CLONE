@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:background="@android:color/white" android:paddingBottom="@dimen/default_margin" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="300.0dp" android:minHeight="250.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/uyviukdrrns858fd" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/default_margin" android:layout_toLeftOf="@id/nkthou9nd89kqgfi" android:layout_alignParentTop="true" android:layout_toStartOf="@id/nkthou9nd89kqgfi">
+        <FrameLayout android:id="@id/uqpqn0s1ihvydg97" android:layout_marginRight="@dimen/default_margin" android:layout_marginEnd="@dimen/default_margin" style="@style/SmallIconView">
+            <ImageView android:id="@id/gz5gwvp8j9otn5gj" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:adjustViewBounds="true" />
+        </FrameLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="50.0dp">
+            <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <TextView style="@style/com.applovin.mediation.nativeAds.MaxNativeAdView.SmallAdBadgeTextView" />
+                <TextView android:id="@id/ulpzsj3oneml026f" android:paddingEnd="28.0dp" style="@style/com.applovin.mediation.nativeAds.MaxNativeAdView.SmallScrollingTitleTextView" />
+            </LinearLayout>
+            <FrameLayout android:id="@id/kwlvyzoq1pav3xf1" android:layout_width="wrap_content" android:layout_height="0.0dp" android:layout_weight="1.0" />
+            <TextView android:id="@id/e1xa29pm3wfo0lzt" style="@style/com.applovin.mediation.nativeAds.MaxNativeAdView.SmallScrollingBodyTextView" />
+        </LinearLayout>
+    </LinearLayout>
+    <FrameLayout android:id="@id/nkthou9nd89kqgfi" android:layout_width="wrap_content" android:layout_height="20.0dp" android:layout_marginTop="2.0dp" android:layout_marginRight="2.0dp" android:minWidth="20.0dp" android:layout_alignParentTop="true" android:layout_alignParentRight="true" android:layout_marginEnd="2.0dp" android:layout_alignParentEnd="true" />
+    <TextView android:id="@id/bz60uobjikiiopzc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dp" android:layout_marginRight="8.0dp" android:layout_marginBottom="8.0dp" android:maxLines="3" android:layout_below="@id/uyviukdrrns858fd" android:layout_marginHorizontal="8.0dp" style="@style/com.applovin.mediation.nativeAds.MaxNativeAdView.SmallVerticalBodyTextSize" />
+    <FrameLayout android:id="@id/jqayg7hgl967puie" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_above="@id/qwv7xf73pnc7yh5y" android:layout_below="@id/bz60uobjikiiopzc" android:layout_centerHorizontal="true" />
+    <Button android:textSize="15.0sp" android:id="@id/qwv7xf73pnc7yh5y" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/default_margin" android:singleLine="false" android:layout_alignParentBottom="true" style="@style/com.applovin.mediation.nativeAds.MaxNativeAdView.CTAButton" />
+</RelativeLayout>

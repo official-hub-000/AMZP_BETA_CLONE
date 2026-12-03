@@ -1,0 +1,659 @@
+.class public final Landroidx/compose/material/DragGestureDetectorCopyKt;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u0000J\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0002\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010\u0002\n\u0002\u0008\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\u0008\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0005\u001aa\u0010\u000e\u001a\u0004\u0018\u00010\u0006*\u00020\u00002\u0006\u0010\u0002\u001a\u00020\u00012\u0006\u0010\u0004\u001a\u00020\u000326\u0010\r\u001a2\u0012\u0013\u0012\u00110\u0006\u00a2\u0006\u000c\u0008\u0007\u0012\u0008\u0008\u0008\u0012\u0004\u0008\u0008(\t\u0012\u0013\u0012\u00110\n\u00a2\u0006\u000c\u0008\u0007\u0012\u0008\u0008\u0008\u0012\u0004\u0008\u0008(\u000b\u0012\u0004\u0012\u00020\u000c0\u0005H\u0080@\u00f8\u0001\u0000\u00a2\u0006\u0004\u0008\u000e\u0010\u000f\u001a\u001e\u0010\u0012\u001a\u00020\u0011*\u00020\u00102\u0006\u0010\u0002\u001a\u00020\u0001H\u0002\u00f8\u0001\u0000\u00a2\u0006\u0004\u0008\u0012\u0010\u0013\u001a\u001e\u0010\u0015\u001a\u00020\n*\u00020\u00142\u0006\u0010\u0004\u001a\u00020\u0003H\u0000\u00f8\u0001\u0000\u00a2\u0006\u0004\u0008\u0015\u0010\u0016\"\u0014\u0010\u0019\u001a\u00020\u00178\u0002X\u0082\u0004\u00a2\u0006\u0006\n\u0004\u0008\u000e\u0010\u0018\"\u0014\u0010\u001a\u001a\u00020\u00178\u0002X\u0082\u0004\u00a2\u0006\u0006\n\u0004\u0008\u0012\u0010\u0018\"\u0014\u0010\u001b\u001a\u00020\n8\u0002X\u0082\u0004\u00a2\u0006\u0006\n\u0004\u0008\u0015\u0010\u0018\u0082\u0002\u0007\n\u0005\u0008\u00a1\u001e0\u0001\u00a8\u0006\u001c"
+    }
+    d2 = {
+        "Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;",
+        "Landroidx/compose/ui/input/pointer/PointerId;",
+        "pointerId",
+        "Landroidx/compose/ui/input/pointer/PointerType;",
+        "pointerType",
+        "Lkotlin/Function2;",
+        "Landroidx/compose/ui/input/pointer/PointerInputChange;",
+        "Lkotlin/ParameterName;",
+        "name",
+        "change",
+        "",
+        "overSlop",
+        "",
+        "onPointerSlopReached",
+        "n",
+        "(Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;JILkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+        "Landroidx/compose/ui/input/pointer/PointerEvent;",
+        "",
+        "rl",
+        "(Landroidx/compose/ui/input/pointer/PointerEvent;J)Z",
+        "Landroidx/compose/ui/platform/ViewConfiguration;",
+        "t",
+        "(Landroidx/compose/ui/platform/ViewConfiguration;I)F",
+        "Landroidx/compose/ui/unit/Dp;",
+        "F",
+        "mouseSlop",
+        "defaultTouchSlop",
+        "mouseToTouchSlopRatio",
+        "material_release"
+    }
+    k = 0x2
+    mv = {
+        0x1,
+        0x9,
+        0x0
+    }
+    xi = 0x30
+.end annotation
+
+.annotation build Lkotlin/jvm/internal/SourceDebugExtension;
+    value = {
+        "SMAP\nDragGestureDetectorCopy.kt\nKotlin\n*S Kotlin\n*F\n+ 1 DragGestureDetectorCopy.kt\nandroidx/compose/material/DragGestureDetectorCopyKt\n+ 2 ListUtils.kt\nandroidx/compose/ui/util/ListUtilsKt\n+ 3 Dp.kt\nandroidx/compose/ui/unit/DpKt\n+ 4 Dp.kt\nandroidx/compose/ui/unit/Dp\n*L\n1#1,116:1\n54#1,10:117\n64#1,4:136\n68#1,29:147\n116#2,2:127\n33#2,6:129\n118#2:135\n33#2,6:140\n118#2:146\n116#2,2:176\n33#2,6:178\n118#2:184\n116#2,2:185\n33#2,6:187\n118#2:193\n116#2,2:194\n33#2,6:196\n118#2:202\n159#3:203\n149#3:204\n78#4:205\n*S KotlinDebug\n*F\n+ 1 DragGestureDetectorCopy.kt\nandroidx/compose/material/DragGestureDetectorCopyKt\n*L\n41#1:117,10\n41#1:136,4\n41#1:147,29\n41#1:127,2\n41#1:129,6\n41#1:135\n41#1:140,6\n41#1:146\n63#1:176,2\n63#1:178,6\n63#1:184\n67#1:185,2\n67#1:187,6\n67#1:193\n104#1:194,2\n104#1:196,6\n104#1:202\n106#1:203\n107#1:204\n108#1:205\n*E\n"
+    }
+.end annotation
+
+
+# static fields
+.field private static final n:F
+
+.field private static final rl:F
+
+.field private static final t:F
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 2
+
+    const-wide/high16 v0, 0x3fc0000000000000L    # 0.125
+
+    double-to-float v0, v0
+
+    invoke-static {v0}, Landroidx/compose/ui/unit/Dp;->KN(F)F
+
+    move-result v0
+
+    sput v0, Landroidx/compose/material/DragGestureDetectorCopyKt;->n:F
+
+    const/16 v1, 0x12
+
+    int-to-float v1, v1
+
+    invoke-static {v1}, Landroidx/compose/ui/unit/Dp;->KN(F)F
+
+    move-result v1
+
+    sput v1, Landroidx/compose/material/DragGestureDetectorCopyKt;->rl:F
+
+    div-float/2addr v0, v1
+
+    sput v0, Landroidx/compose/material/DragGestureDetectorCopyKt;->t:F
+
+    return-void
+.end method
+
+.method public static final n(Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;JILkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    .locals 20
+
+    move-wide/from16 v0, p1
+
+    move-object/from16 v2, p5
+
+    instance-of v3, v2, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;
+
+    if-eqz v3, :cond_0
+
+    move-object v3, v2
+
+    check-cast v3, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;
+
+    iget v4, v3, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->S:I
+
+    const/high16 v5, -0x80000000
+
+    and-int v6, v4, v5
+
+    if-eqz v6, :cond_0
+
+    sub-int/2addr v4, v5
+
+    iput v4, v3, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->S:I
+
+    goto :goto_0
+
+    :cond_0
+    new-instance v3, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;
+
+    invoke-direct {v3, v2}, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;-><init>(Lkotlin/coroutines/Continuation;)V
+
+    :goto_0
+    iget-object v2, v3, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->Z:Ljava/lang/Object;
+
+    invoke-static {}, Lkotlin/coroutines/intrinsics/IntrinsicsKt;->getCOROUTINE_SUSPENDED()Ljava/lang/Object;
+
+    move-result-object v4
+
+    iget v5, v3, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->S:I
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x2
+
+    const/4 v8, 0x1
+
+    const/4 v9, 0x0
+
+    if-eqz v5, :cond_3
+
+    if-eq v5, v8, :cond_2
+
+    if-ne v5, v7, :cond_1
+
+    iget v0, v3, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->o:F
+
+    iget v1, v3, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->r:F
+
+    iget-object v5, v3, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->J2:Ljava/lang/Object;
+
+    check-cast v5, Landroidx/compose/ui/input/pointer/PointerInputChange;
+
+    iget-object v10, v3, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->O:Ljava/lang/Object;
+
+    check-cast v10, Lkotlin/jvm/internal/Ref$LongRef;
+
+    iget-object v11, v3, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->t:Ljava/lang/Object;
+
+    check-cast v11, Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;
+
+    iget-object v12, v3, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->n:Ljava/lang/Object;
+
+    check-cast v12, Lkotlin/jvm/functions/Function2;
+
+    invoke-static {v2}, Lkotlin/ResultKt;->throwOnFailure(Ljava/lang/Object;)V
+
+    move v2, v0
+
+    move-object/from16 v18, v9
+
+    move-object v0, v11
+
+    move-object v11, v10
+
+    move-object v10, v3
+
+    move v3, v1
+
+    move-object v1, v12
+
+    goto/16 :goto_9
+
+    :cond_1
+    new-instance v0, Ljava/lang/IllegalStateException;
+
+    const-string v1, "call to \'resume\' before \'invoke\' with coroutine"
+
+    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :cond_2
+    iget v0, v3, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->o:F
+
+    iget v1, v3, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->r:F
+
+    iget-object v5, v3, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->O:Ljava/lang/Object;
+
+    check-cast v5, Lkotlin/jvm/internal/Ref$LongRef;
+
+    iget-object v10, v3, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->t:Ljava/lang/Object;
+
+    check-cast v10, Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;
+
+    iget-object v11, v3, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->n:Ljava/lang/Object;
+
+    check-cast v11, Lkotlin/jvm/functions/Function2;
+
+    invoke-static {v2}, Lkotlin/ResultKt;->throwOnFailure(Ljava/lang/Object;)V
+
+    move-object/from16 v19, v3
+
+    move v3, v0
+
+    move-object v0, v10
+
+    move-object/from16 v10, v19
+
+    move-object/from16 v19, v5
+
+    move v5, v1
+
+    move-object v1, v11
+
+    move-object/from16 v11, v19
+
+    goto :goto_2
+
+    :cond_3
+    invoke-static {v2}, Lkotlin/ResultKt;->throwOnFailure(Ljava/lang/Object;)V
+
+    invoke-interface/range {p0 .. p0}, Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;->UF()Landroidx/compose/ui/input/pointer/PointerEvent;
+
+    move-result-object v2
+
+    invoke-static {v2, v0, v1}, Landroidx/compose/material/DragGestureDetectorCopyKt;->rl(Landroidx/compose/ui/input/pointer/PointerEvent;J)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_4
+
+    return-object v9
+
+    :cond_4
+    invoke-interface/range {p0 .. p0}, Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;->getViewConfiguration()Landroidx/compose/ui/platform/ViewConfiguration;
+
+    move-result-object v2
+
+    move/from16 v5, p3
+
+    invoke-static {v2, v5}, Landroidx/compose/material/DragGestureDetectorCopyKt;->t(Landroidx/compose/ui/platform/ViewConfiguration;I)F
+
+    move-result v2
+
+    new-instance v5, Lkotlin/jvm/internal/Ref$LongRef;
+
+    invoke-direct {v5}, Lkotlin/jvm/internal/Ref$LongRef;-><init>()V
+
+    iput-wide v0, v5, Lkotlin/jvm/internal/Ref$LongRef;->element:J
+
+    move-object/from16 v0, p0
+
+    move-object/from16 v1, p4
+
+    move-object v10, v5
+
+    move-object v5, v3
+
+    move v3, v2
+
+    move v2, v6
+
+    :goto_1
+    iput-object v1, v5, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->n:Ljava/lang/Object;
+
+    iput-object v0, v5, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->t:Ljava/lang/Object;
+
+    iput-object v10, v5, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->O:Ljava/lang/Object;
+
+    iput-object v9, v5, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->J2:Ljava/lang/Object;
+
+    iput v3, v5, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->r:F
+
+    iput v2, v5, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->o:F
+
+    iput v8, v5, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->S:I
+
+    invoke-static {v0, v9, v5, v8, v9}, Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;->pJg(Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;Landroidx/compose/ui/input/pointer/PointerEventPass;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v11
+
+    if-ne v11, v4, :cond_5
+
+    goto/16 :goto_8
+
+    :cond_5
+    move/from16 v19, v3
+
+    move v3, v2
+
+    move-object v2, v11
+
+    move-object v11, v10
+
+    move-object v10, v5
+
+    move/from16 v5, v19
+
+    :goto_2
+    check-cast v2, Landroidx/compose/ui/input/pointer/PointerEvent;
+
+    invoke-virtual {v2}, Landroidx/compose/ui/input/pointer/PointerEvent;->t()Ljava/util/List;
+
+    move-result-object v12
+
+    invoke-interface {v12}, Ljava/util/List;->size()I
+
+    move-result v13
+
+    const/4 v15, 0x0
+
+    :goto_3
+    if-ge v15, v13, :cond_7
+
+    invoke-interface {v12, v15}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v16
+
+    move-object/from16 v17, v16
+
+    check-cast v17, Landroidx/compose/ui/input/pointer/PointerInputChange;
+
+    move-object/from16 v18, v9
+
+    invoke-virtual/range {v17 .. v17}, Landroidx/compose/ui/input/pointer/PointerInputChange;->J2()J
+
+    move-result-wide v8
+
+    move/from16 v17, v15
+
+    iget-wide v14, v11, Lkotlin/jvm/internal/Ref$LongRef;->element:J
+
+    invoke-static {v8, v9, v14, v15}, Landroidx/compose/ui/input/pointer/PointerId;->t(JJ)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_6
+
+    goto :goto_4
+
+    :cond_6
+    add-int/lit8 v15, v17, 0x1
+
+    move-object/from16 v9, v18
+
+    const/4 v8, 0x1
+
+    goto :goto_3
+
+    :cond_7
+    move-object/from16 v18, v9
+
+    move-object/from16 v16, v18
+
+    :goto_4
+    invoke-static/range {v16 .. v16}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    move-object/from16 v8, v16
+
+    check-cast v8, Landroidx/compose/ui/input/pointer/PointerInputChange;
+
+    invoke-virtual {v8}, Landroidx/compose/ui/input/pointer/PointerInputChange;->ck()Z
+
+    move-result v9
+
+    if-eqz v9, :cond_8
+
+    return-object v18
+
+    :cond_8
+    invoke-static {v8}, Landroidx/compose/ui/input/pointer/PointerEventKt;->nr(Landroidx/compose/ui/input/pointer/PointerInputChange;)Z
+
+    move-result v9
+
+    if-eqz v9, :cond_d
+
+    invoke-virtual {v2}, Landroidx/compose/ui/input/pointer/PointerEvent;->t()Ljava/util/List;
+
+    move-result-object v2
+
+    invoke-interface {v2}, Ljava/util/List;->size()I
+
+    move-result v8
+
+    const/4 v14, 0x0
+
+    :goto_5
+    if-ge v14, v8, :cond_a
+
+    invoke-interface {v2, v14}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v9
+
+    move-object v12, v9
+
+    check-cast v12, Landroidx/compose/ui/input/pointer/PointerInputChange;
+
+    invoke-virtual {v12}, Landroidx/compose/ui/input/pointer/PointerInputChange;->xMQ()Z
+
+    move-result v12
+
+    if-eqz v12, :cond_9
+
+    goto :goto_6
+
+    :cond_9
+    add-int/lit8 v14, v14, 0x1
+
+    goto :goto_5
+
+    :cond_a
+    move-object/from16 v9, v18
+
+    :goto_6
+    check-cast v9, Landroidx/compose/ui/input/pointer/PointerInputChange;
+
+    if-nez v9, :cond_b
+
+    return-object v18
+
+    :cond_b
+    invoke-virtual {v9}, Landroidx/compose/ui/input/pointer/PointerInputChange;->J2()J
+
+    move-result-wide v8
+
+    iput-wide v8, v11, Lkotlin/jvm/internal/Ref$LongRef;->element:J
+
+    move v2, v3
+
+    move v3, v5
+
+    :cond_c
+    :goto_7
+    move-object v5, v10
+
+    move-object v10, v11
+
+    move-object/from16 v9, v18
+
+    const/4 v8, 0x1
+
+    goto/16 :goto_1
+
+    :cond_d
+    invoke-virtual {v8}, Landroidx/compose/ui/input/pointer/PointerInputChange;->KN()J
+
+    move-result-wide v12
+
+    invoke-virtual {v8}, Landroidx/compose/ui/input/pointer/PointerInputChange;->gh()J
+
+    move-result-wide v14
+
+    invoke-static {v12, v13}, Landroidx/compose/ui/geometry/Offset;->az(J)F
+
+    move-result v2
+
+    invoke-static {v14, v15}, Landroidx/compose/ui/geometry/Offset;->az(J)F
+
+    move-result v9
+
+    sub-float/2addr v2, v9
+
+    add-float/2addr v2, v3
+
+    invoke-static {v2}, Ljava/lang/Math;->abs(F)F
+
+    move-result v3
+
+    cmpg-float v3, v3, v5
+
+    if-gez v3, :cond_f
+
+    sget-object v3, Landroidx/compose/ui/input/pointer/PointerEventPass;->O:Landroidx/compose/ui/input/pointer/PointerEventPass;
+
+    iput-object v1, v10, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->n:Ljava/lang/Object;
+
+    iput-object v0, v10, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->t:Ljava/lang/Object;
+
+    iput-object v11, v10, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->O:Ljava/lang/Object;
+
+    iput-object v8, v10, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->J2:Ljava/lang/Object;
+
+    iput v5, v10, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->r:F
+
+    iput v2, v10, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->o:F
+
+    iput v7, v10, Landroidx/compose/material/DragGestureDetectorCopyKt$awaitHorizontalPointerSlopOrCancellation$1;->S:I
+
+    invoke-interface {v0, v3, v10}, Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;->HBN(Landroidx/compose/ui/input/pointer/PointerEventPass;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+
+    move-result-object v3
+
+    if-ne v3, v4, :cond_e
+
+    :goto_8
+    return-object v4
+
+    :cond_e
+    move v3, v5
+
+    move-object v5, v8
+
+    :goto_9
+    invoke-virtual {v5}, Landroidx/compose/ui/input/pointer/PointerInputChange;->ck()Z
+
+    move-result v5
+
+    if-eqz v5, :cond_c
+
+    return-object v18
+
+    :cond_f
+    invoke-static {v2}, Ljava/lang/Math;->signum(F)F
+
+    move-result v3
+
+    mul-float/2addr v3, v5
+
+    sub-float/2addr v2, v3
+
+    invoke-static {v2}, Lkotlin/coroutines/jvm/internal/Boxing;->boxFloat(F)Ljava/lang/Float;
+
+    move-result-object v2
+
+    invoke-interface {v1, v8, v2}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-virtual {v8}, Landroidx/compose/ui/input/pointer/PointerInputChange;->ck()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_10
+
+    return-object v8
+
+    :cond_10
+    move v3, v5
+
+    move v2, v6
+
+    goto :goto_7
+.end method
+
+.method private static final rl(Landroidx/compose/ui/input/pointer/PointerEvent;J)Z
+    .locals 6
+
+    invoke-virtual {p0}, Landroidx/compose/ui/input/pointer/PointerEvent;->t()Ljava/util/List;
+
+    move-result-object p0
+
+    invoke-interface {p0}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    move v2, v1
+
+    :goto_0
+    if-ge v2, v0, :cond_1
+
+    invoke-interface {p0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    move-object v4, v3
+
+    check-cast v4, Landroidx/compose/ui/input/pointer/PointerInputChange;
+
+    invoke-virtual {v4}, Landroidx/compose/ui/input/pointer/PointerInputChange;->J2()J
+
+    move-result-wide v4
+
+    invoke-static {v4, v5, p1, p2}, Landroidx/compose/ui/input/pointer/PointerId;->t(JJ)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_0
+
+    goto :goto_1
+
+    :cond_0
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    const/4 v3, 0x0
+
+    :goto_1
+    check-cast v3, Landroidx/compose/ui/input/pointer/PointerInputChange;
+
+    const/4 p0, 0x1
+
+    if-eqz v3, :cond_2
+
+    invoke-virtual {v3}, Landroidx/compose/ui/input/pointer/PointerInputChange;->xMQ()Z
+
+    move-result p1
+
+    if-ne p1, p0, :cond_2
+
+    move v1, p0
+
+    :cond_2
+    xor-int/2addr p0, v1
+
+    return p0
+.end method
+
+.method public static final t(Landroidx/compose/ui/platform/ViewConfiguration;I)F
+    .locals 1
+
+    sget-object v0, Landroidx/compose/ui/input/pointer/PointerType;->rl:Landroidx/compose/ui/input/pointer/PointerType$Companion;
+
+    invoke-virtual {v0}, Landroidx/compose/ui/input/pointer/PointerType$Companion;->rl()I
+
+    move-result v0
+
+    invoke-static {p1, v0}, Landroidx/compose/ui/input/pointer/PointerType;->KN(II)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_0
+
+    invoke-interface {p0}, Landroidx/compose/ui/platform/ViewConfiguration;->Uo()F
+
+    move-result p0
+
+    sget p1, Landroidx/compose/material/DragGestureDetectorCopyKt;->t:F
+
+    mul-float/2addr p0, p1
+
+    return p0
+
+    :cond_0
+    invoke-interface {p0}, Landroidx/compose/ui/platform/ViewConfiguration;->Uo()F
+
+    move-result p0
+
+    return p0
+.end method

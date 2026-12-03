@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/garxp9jox8kra721" android:state_activated="true" />
+    <item android:drawable="@drawable/qhugly7o0x0t9mij" />
+</selector>

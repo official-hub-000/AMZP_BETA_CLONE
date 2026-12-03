@@ -1,0 +1,155 @@
+.class final Lcom/google/android/exoplayer2/util/GlProgram$j;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/google/android/exoplayer2/util/GlProgram;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1a
+    name = "j"
+.end annotation
+
+
+# instance fields
+.field private O:I
+
+.field public final n:Ljava/lang/String;
+
+.field private nr:Ljava/nio/Buffer;
+
+.field private final rl:I
+
+.field private final t:I
+
+
+# direct methods
+.method private constructor <init>(Ljava/lang/String;II)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/google/android/exoplayer2/util/GlProgram$j;->n:Ljava/lang/String;
+
+    iput p2, p0, Lcom/google/android/exoplayer2/util/GlProgram$j;->rl:I
+
+    iput p3, p0, Lcom/google/android/exoplayer2/util/GlProgram$j;->t:I
+
+    return-void
+.end method
+
+.method public static rl(II)Lcom/google/android/exoplayer2/util/GlProgram$j;
+    .locals 12
+
+    const/4 v1, 0x1
+
+    new-array v2, v1, [I
+
+    const v3, 0x8b8a
+
+    const/4 v11, 0x0
+
+    invoke-static {p0, v3, v2, v11}, Landroid/opengl/GLES20;->glGetProgramiv(II[II)V
+
+    aget v2, v2, v11
+
+    new-array v9, v2, [B
+
+    new-array v3, v1, [I
+
+    new-array v5, v1, [I
+
+    new-array v7, v1, [I
+
+    const/4 v8, 0x0
+
+    const/4 v10, 0x0
+
+    const/4 v4, 0x0
+
+    const/4 v6, 0x0
+
+    move v0, p0
+
+    move v1, p1
+
+    invoke-static/range {v0 .. v10}, Landroid/opengl/GLES20;->glGetActiveAttrib(III[II[II[II[BI)V
+
+    new-instance v1, Ljava/lang/String;
+
+    invoke-static {v9}, Lcom/google/android/exoplayer2/util/GlProgram;->access$000([B)I
+
+    move-result v2
+
+    invoke-direct {v1, v9, v11, v2}, Ljava/lang/String;-><init>([BII)V
+
+    invoke-static {p0, v1}, Lcom/google/android/exoplayer2/util/GlProgram;->access$100(ILjava/lang/String;)I
+
+    move-result v0
+
+    new-instance v2, Lcom/google/android/exoplayer2/util/GlProgram$j;
+
+    invoke-direct {v2, v1, p1, v0}, Lcom/google/android/exoplayer2/util/GlProgram$j;-><init>(Ljava/lang/String;II)V
+
+    return-object v2
+.end method
+
+
+# virtual methods
+.method public n()V
+    .locals 7
+
+    iget-object v0, p0, Lcom/google/android/exoplayer2/util/GlProgram$j;->nr:Ljava/nio/Buffer;
+
+    const-string v1, "call setBuffer before bind"
+
+    invoke-static {v0, v1}, Lcom/google/android/exoplayer2/util/Assertions;->checkNotNull(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    move-object v6, v0
+
+    check-cast v6, Ljava/nio/Buffer;
+
+    const v0, 0x8892
+
+    const/4 v1, 0x0
+
+    invoke-static {v0, v1}, Landroid/opengl/GLES20;->glBindBuffer(II)V
+
+    iget v1, p0, Lcom/google/android/exoplayer2/util/GlProgram$j;->t:I
+
+    iget v2, p0, Lcom/google/android/exoplayer2/util/GlProgram$j;->O:I
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    const/16 v3, 0x1406
+
+    invoke-static/range {v1 .. v6}, Landroid/opengl/GLES20;->glVertexAttribPointer(IIIZILjava/nio/Buffer;)V
+
+    iget v0, p0, Lcom/google/android/exoplayer2/util/GlProgram$j;->rl:I
+
+    invoke-static {v0}, Landroid/opengl/GLES20;->glEnableVertexAttribArray(I)V
+
+    invoke-static {}, Lcom/google/android/exoplayer2/util/GlUtil;->checkGlError()V
+
+    return-void
+.end method
+
+.method public t([FI)V
+    .locals 0
+
+    invoke-static {p1}, Lcom/google/android/exoplayer2/util/GlUtil;->createBuffer([F)Ljava/nio/FloatBuffer;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/google/android/exoplayer2/util/GlProgram$j;->nr:Ljava/nio/Buffer;
+
+    iput p2, p0, Lcom/google/android/exoplayer2/util/GlProgram$j;->O:I
+
+    return-void
+.end method

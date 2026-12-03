@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:icon="@drawable/ac_ic_settings"
+        android:id="@+id/action_settings"
+        android:title="@string/action_settings"/>
+    <item
+        android:icon="@drawable/jyji1vhbi3b6dezi"
+        android:id="@+id/qr4vkk27xvnstyar"
+        android:title="@string/about"/>
+    <item
+        android:icon="@drawable/jyji1vhbi3b6dezi"
+        android:id="@+id/x74a8sxc5yesjyec"
+        android:title="@string/kmvs5guj2bw1z4sb"/>
+    <item
+        android:icon="@drawable/ta5si2opg8ahgs9x"
+        android:id="@+id/juu3j9nkxto3w079"
+        android:title="@string/my_account"/>
+    <item
+        android:icon="@drawable/amyrlwu0rbcjd6ab"
+        android:id="@+id/kp2bfehef2npko7r"
+        android:title="@string/tutorial"/>
+    <item
+        android:id="@+id/h5wn4tzt7998auuy"
+        android:visible="false"
+        android:title="@string/egiwzlysh2qrlfuo"/>
+    <item
+        android:id="@+id/qm2wqjngerdhgjca"
+        android:visible="false"
+        android:title="@string/ra3wduaak3loyzvs"/>
+    <item
+        android:id="@+id/nnd4o2an02bzc5vs"
+        android:title="@string/privacy_policy"/>
+    <item
+        android:id="@+id/q8izbxy6wcsho392"
+        android:title="@string/terms_of_service"/>
+    <item
+        android:icon="@drawable/usich54a3vn1kshg"
+        android:id="@+id/xw5h9mzmvdshxqn4"
+        android:visible="false"
+        android:title="@string/qab5nhm1szajrhqd"/>
+</menu>

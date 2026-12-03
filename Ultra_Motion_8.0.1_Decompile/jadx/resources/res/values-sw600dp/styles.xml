@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.Design.TabLayout" parent="@style/Base.Widget.Design.TabLayout">
+        <item name="tabGravity">center</item>
+        <item name="tabMode">fixed</item>
+    </style>
+    <style name="ia_expand_collapse_button_style" parent="@style/ia_top_right_overlay">
+        <item name="android:background">@drawable/w6iv0qycxkx66r32</item>
+        <item name="android:padding">@dimen/ia_image_control_padding</item>
+        <item name="android:layout_width">@dimen/ia_image_control_size</item>
+        <item name="android:layout_height">@dimen/ia_image_control_size</item>
+        <item name="android:src">@drawable/msgzhzlpmqlznkef</item>
+        <item name="android:scaleType">3</item>
+    </style>
+    <style name="ia_mute_button_style" parent="@style/ia_top_left_overlay">
+        <item name="android:background">@drawable/fdo1x9prp1t5qiz4</item>
+        <item name="android:padding">@dimen/ia_image_control_padding</item>
+        <item name="android:layout_width">@dimen/ia_image_control_size</item>
+        <item name="android:layout_height">@dimen/ia_image_control_size</item>
+        <item name="android:src">@drawable/kmvr9y4lllmfv86b</item>
+        <item name="android:scaleType">3</item>
+    </style>
+</resources>

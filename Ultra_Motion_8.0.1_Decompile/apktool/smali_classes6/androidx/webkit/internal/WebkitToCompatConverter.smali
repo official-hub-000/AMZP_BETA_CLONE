@@ -1,0 +1,86 @@
+.class public Landroidx/webkit/internal/WebkitToCompatConverter;
+.super Ljava/lang/Object;
+
+
+# instance fields
+.field private final n:Lorg/chromium/support_lib_boundary/WebkitToCompatConverterBoundaryInterface;
+
+
+# direct methods
+.method public constructor <init>(Lorg/chromium/support_lib_boundary/WebkitToCompatConverterBoundaryInterface;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Landroidx/webkit/internal/WebkitToCompatConverter;->n:Lorg/chromium/support_lib_boundary/WebkitToCompatConverterBoundaryInterface;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public O(Landroid/webkit/WebResourceError;)Ljava/lang/reflect/InvocationHandler;
+    .locals 1
+
+    iget-object v0, p0, Landroidx/webkit/internal/WebkitToCompatConverter;->n:Lorg/chromium/support_lib_boundary/WebkitToCompatConverterBoundaryInterface;
+
+    invoke-interface {v0, p1}, Lorg/chromium/support_lib_boundary/WebkitToCompatConverterBoundaryInterface;->convertWebResourceError(Ljava/lang/Object;)Ljava/lang/reflect/InvocationHandler;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public n(Ljava/lang/reflect/InvocationHandler;)Landroid/webkit/SafeBrowsingResponse;
+    .locals 1
+
+    iget-object v0, p0, Landroidx/webkit/internal/WebkitToCompatConverter;->n:Lorg/chromium/support_lib_boundary/WebkitToCompatConverterBoundaryInterface;
+
+    invoke-interface {v0, p1}, Lorg/chromium/support_lib_boundary/WebkitToCompatConverterBoundaryInterface;->convertSafeBrowsingResponse(Ljava/lang/reflect/InvocationHandler;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    invoke-static {p1}, Landroidx/webkit/internal/C;->n(Ljava/lang/Object;)Landroid/webkit/SafeBrowsingResponse;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public nr(Ljava/lang/reflect/InvocationHandler;)Landroid/webkit/WebResourceError;
+    .locals 1
+
+    iget-object v0, p0, Landroidx/webkit/internal/WebkitToCompatConverter;->n:Lorg/chromium/support_lib_boundary/WebkitToCompatConverterBoundaryInterface;
+
+    invoke-interface {v0, p1}, Lorg/chromium/support_lib_boundary/WebkitToCompatConverterBoundaryInterface;->convertWebResourceError(Ljava/lang/reflect/InvocationHandler;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Landroid/webkit/WebResourceError;
+
+    return-object p1
+.end method
+
+.method public rl(Landroid/webkit/SafeBrowsingResponse;)Ljava/lang/reflect/InvocationHandler;
+    .locals 1
+
+    iget-object v0, p0, Landroidx/webkit/internal/WebkitToCompatConverter;->n:Lorg/chromium/support_lib_boundary/WebkitToCompatConverterBoundaryInterface;
+
+    invoke-interface {v0, p1}, Lorg/chromium/support_lib_boundary/WebkitToCompatConverterBoundaryInterface;->convertSafeBrowsingResponse(Ljava/lang/Object;)Ljava/lang/reflect/InvocationHandler;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public t(Landroid/webkit/WebMessagePort;)Ljava/lang/reflect/InvocationHandler;
+    .locals 1
+
+    iget-object v0, p0, Landroidx/webkit/internal/WebkitToCompatConverter;->n:Lorg/chromium/support_lib_boundary/WebkitToCompatConverterBoundaryInterface;
+
+    invoke-interface {v0, p1}, Lorg/chromium/support_lib_boundary/WebkitToCompatConverterBoundaryInterface;->convertWebMessagePort(Ljava/lang/Object;)Ljava/lang/reflect/InvocationHandler;
+
+    move-result-object p1
+
+    return-object p1
+.end method

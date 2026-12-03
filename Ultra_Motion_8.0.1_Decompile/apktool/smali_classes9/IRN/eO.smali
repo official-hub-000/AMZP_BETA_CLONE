@@ -1,0 +1,682 @@
+.class public LIRN/eO;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        LIRN/eO$j;
+    }
+.end annotation
+
+
+# instance fields
+.field private final J2:LIRN/C;
+
+.field private final O:LIRN/eO$j;
+
+.field private final Uo:Ljava/util/concurrent/atomic/AtomicMarkableReference;
+
+.field private final n:LIRN/CN3;
+
+.field private final nr:LIRN/eO$j;
+
+.field private final rl:LZlm/Wre;
+
+.field private t:Ljava/lang/String;
+
+
+# direct methods
+.method public constructor <init>(Ljava/lang/String;LE8K/CN3;LZlm/Wre;)V
+    .locals 3
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    new-instance v0, LIRN/eO$j;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, p0, v1}, LIRN/eO$j;-><init>(LIRN/eO;Z)V
+
+    iput-object v0, p0, LIRN/eO;->nr:LIRN/eO$j;
+
+    new-instance v0, LIRN/eO$j;
+
+    const/4 v2, 0x1
+
+    invoke-direct {v0, p0, v2}, LIRN/eO$j;-><init>(LIRN/eO;Z)V
+
+    iput-object v0, p0, LIRN/eO;->O:LIRN/eO$j;
+
+    new-instance v0, LIRN/C;
+
+    const/16 v2, 0x80
+
+    invoke-direct {v0, v2}, LIRN/C;-><init>(I)V
+
+    iput-object v0, p0, LIRN/eO;->J2:LIRN/C;
+
+    new-instance v0, Ljava/util/concurrent/atomic/AtomicMarkableReference;
+
+    const/4 v2, 0x0
+
+    invoke-direct {v0, v2, v1}, Ljava/util/concurrent/atomic/AtomicMarkableReference;-><init>(Ljava/lang/Object;Z)V
+
+    iput-object v0, p0, LIRN/eO;->Uo:Ljava/util/concurrent/atomic/AtomicMarkableReference;
+
+    iput-object p1, p0, LIRN/eO;->t:Ljava/lang/String;
+
+    new-instance p1, LIRN/CN3;
+
+    invoke-direct {p1, p2}, LIRN/CN3;-><init>(LE8K/CN3;)V
+
+    iput-object p1, p0, LIRN/eO;->n:LIRN/CN3;
+
+    iput-object p3, p0, LIRN/eO;->rl:LZlm/Wre;
+
+    return-void
+.end method
+
+.method static synthetic J2(LIRN/eO;)LIRN/CN3;
+    .locals 0
+
+    iget-object p0, p0, LIRN/eO;->n:LIRN/CN3;
+
+    return-object p0
+.end method
+
+.method static synthetic O(LIRN/eO;)Ljava/lang/String;
+    .locals 0
+
+    iget-object p0, p0, LIRN/eO;->t:Ljava/lang/String;
+
+    return-object p0
+.end method
+
+.method private az()V
+    .locals 4
+
+    iget-object v0, p0, LIRN/eO;->Uo:Ljava/util/concurrent/atomic/AtomicMarkableReference;
+
+    monitor-enter v0
+
+    :try_start_0
+    iget-object v1, p0, LIRN/eO;->Uo:Ljava/util/concurrent/atomic/AtomicMarkableReference;
+
+    invoke-virtual {v1}, Ljava/util/concurrent/atomic/AtomicMarkableReference;->isMarked()Z
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {p0}, LIRN/eO;->mUb()Ljava/lang/String;
+
+    move-result-object v1
+
+    iget-object v3, p0, LIRN/eO;->Uo:Ljava/util/concurrent/atomic/AtomicMarkableReference;
+
+    invoke-virtual {v3, v1, v2}, Ljava/util/concurrent/atomic/AtomicMarkableReference;->set(Ljava/lang/Object;Z)V
+
+    const/4 v2, 0x1
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception v1
+
+    goto :goto_1
+
+    :cond_0
+    const/4 v1, 0x0
+
+    :goto_0
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    if-eqz v2, :cond_1
+
+    iget-object v0, p0, LIRN/eO;->n:LIRN/CN3;
+
+    iget-object v2, p0, LIRN/eO;->t:Ljava/lang/String;
+
+    invoke-virtual {v0, v2, v1}, LIRN/CN3;->Z(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_1
+    return-void
+
+    :goto_1
+    :try_start_1
+    monitor-exit v0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    throw v1
+.end method
+
+.method public static gh(Ljava/lang/String;LE8K/CN3;LZlm/Wre;)LIRN/eO;
+    .locals 3
+
+    new-instance v0, LIRN/CN3;
+
+    invoke-direct {v0, p1}, LIRN/CN3;-><init>(LE8K/CN3;)V
+
+    new-instance v1, LIRN/eO;
+
+    invoke-direct {v1, p0, p1, p2}, LIRN/eO;-><init>(Ljava/lang/String;LE8K/CN3;LZlm/Wre;)V
+
+    iget-object p1, v1, LIRN/eO;->nr:LIRN/eO$j;
+
+    iget-object p1, p1, LIRN/eO$j;->n:Ljava/util/concurrent/atomic/AtomicMarkableReference;
+
+    invoke-virtual {p1}, Ljava/util/concurrent/atomic/AtomicMarkableReference;->getReference()Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, LIRN/I28;
+
+    const/4 p2, 0x0
+
+    invoke-virtual {v0, p0, p2}, LIRN/CN3;->xMQ(Ljava/lang/String;Z)Ljava/util/Map;
+
+    move-result-object v2
+
+    invoke-virtual {p1, v2}, LIRN/I28;->O(Ljava/util/Map;)V
+
+    iget-object p1, v1, LIRN/eO;->O:LIRN/eO$j;
+
+    iget-object p1, p1, LIRN/eO$j;->n:Ljava/util/concurrent/atomic/AtomicMarkableReference;
+
+    invoke-virtual {p1}, Ljava/util/concurrent/atomic/AtomicMarkableReference;->getReference()Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, LIRN/I28;
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v0, p0, v2}, LIRN/CN3;->xMQ(Ljava/lang/String;Z)Ljava/util/Map;
+
+    move-result-object v2
+
+    invoke-virtual {p1, v2}, LIRN/I28;->O(Ljava/util/Map;)V
+
+    iget-object p1, v1, LIRN/eO;->Uo:Ljava/util/concurrent/atomic/AtomicMarkableReference;
+
+    invoke-virtual {v0, p0}, LIRN/CN3;->gh(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {p1, v2, p2}, Ljava/util/concurrent/atomic/AtomicMarkableReference;->set(Ljava/lang/Object;Z)V
+
+    iget-object p1, v1, LIRN/eO;->J2:LIRN/C;
+
+    invoke-virtual {v0, p0}, LIRN/CN3;->mUb(Ljava/lang/String;)Ljava/util/List;
+
+    move-result-object p0
+
+    invoke-virtual {p1, p0}, LIRN/C;->t(Ljava/util/List;)Z
+
+    return-object v1
+.end method
+
+.method public static synthetic n(LIRN/eO;)V
+    .locals 0
+
+    invoke-direct {p0}, LIRN/eO;->az()V
+
+    return-void
+.end method
+
+.method static synthetic nr(LIRN/eO;)LZlm/Wre;
+    .locals 0
+
+    iget-object p0, p0, LIRN/eO;->rl:LZlm/Wre;
+
+    return-object p0
+.end method
+
+.method public static qie(Ljava/lang/String;LE8K/CN3;)Ljava/lang/String;
+    .locals 1
+
+    new-instance v0, LIRN/CN3;
+
+    invoke-direct {v0, p1}, LIRN/CN3;-><init>(LE8K/CN3;)V
+
+    invoke-virtual {v0, p0}, LIRN/CN3;->gh(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static synthetic rl(LIRN/eO;Ljava/util/List;)V
+    .locals 1
+
+    iget-object v0, p0, LIRN/eO;->n:LIRN/CN3;
+
+    iget-object p0, p0, LIRN/eO;->t:Ljava/lang/String;
+
+    invoke-virtual {v0, p0, p1}, LIRN/CN3;->o(Ljava/lang/String;Ljava/util/List;)V
+
+    return-void
+.end method
+
+.method public static synthetic t(LIRN/eO;Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V
+    .locals 2
+
+    invoke-virtual {p0}, LIRN/eO;->mUb()Ljava/lang/String;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, LIRN/eO;->n:LIRN/CN3;
+
+    invoke-virtual {p0}, LIRN/eO;->mUb()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, p1, v1}, LIRN/CN3;->Z(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_0
+    invoke-interface {p2}, Ljava/util/Map;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    iget-object v0, p0, LIRN/eO;->n:LIRN/CN3;
+
+    invoke-virtual {v0, p1, p2}, LIRN/CN3;->Ik(Ljava/lang/String;Ljava/util/Map;)V
+
+    :cond_1
+    invoke-interface {p3}, Ljava/util/List;->isEmpty()Z
+
+    move-result p2
+
+    if-nez p2, :cond_2
+
+    iget-object p0, p0, LIRN/eO;->n:LIRN/CN3;
+
+    invoke-virtual {p0, p1, p3}, LIRN/CN3;->o(Ljava/lang/String;Ljava/util/List;)V
+
+    :cond_2
+    return-void
+.end method
+
+
+# virtual methods
+.method public HI(Ljava/lang/String;Ljava/lang/String;)Z
+    .locals 1
+
+    iget-object v0, p0, LIRN/eO;->O:LIRN/eO$j;
+
+    invoke-virtual {v0, p1, p2}, LIRN/eO$j;->O(Ljava/lang/String;Ljava/lang/String;)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public Ik(Ljava/lang/String;)V
+    .locals 3
+
+    const/16 v0, 0x400
+
+    invoke-static {p1, v0}, LIRN/I28;->t(Ljava/lang/String;I)Ljava/lang/String;
+
+    move-result-object p1
+
+    iget-object v0, p0, LIRN/eO;->Uo:Ljava/util/concurrent/atomic/AtomicMarkableReference;
+
+    monitor-enter v0
+
+    :try_start_0
+    iget-object v1, p0, LIRN/eO;->Uo:Ljava/util/concurrent/atomic/AtomicMarkableReference;
+
+    invoke-virtual {v1}, Ljava/util/concurrent/atomic/AtomicMarkableReference;->getReference()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/String;
+
+    invoke-static {p1, v1}, LQNA/Dsr;->nY(Ljava/lang/String;Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    monitor-exit v0
+
+    return-void
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_0
+
+    :cond_0
+    iget-object v1, p0, LIRN/eO;->Uo:Ljava/util/concurrent/atomic/AtomicMarkableReference;
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v1, p1, v2}, Ljava/util/concurrent/atomic/AtomicMarkableReference;->set(Ljava/lang/Object;Z)V
+
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    iget-object p1, p0, LIRN/eO;->rl:LZlm/Wre;
+
+    iget-object p1, p1, LZlm/Wre;->rl:LZlm/I28;
+
+    new-instance v0, LIRN/Pl;
+
+    invoke-direct {v0, p0}, LIRN/Pl;-><init>(LIRN/eO;)V
+
+    invoke-virtual {p1, v0}, LZlm/I28;->nr(Ljava/lang/Runnable;)Lcom/google/android/gms/tasks/Task;
+
+    return-void
+
+    :goto_0
+    :try_start_1
+    monitor-exit v0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    throw p1
+.end method
+
+.method public KN()Ljava/util/Map;
+    .locals 1
+
+    iget-object v0, p0, LIRN/eO;->O:LIRN/eO$j;
+
+    invoke-virtual {v0}, LIRN/eO$j;->rl()Ljava/util/Map;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public Uo(Ljava/util/Map;)Ljava/util/Map;
+    .locals 7
+
+    invoke-interface {p1}, Ljava/util/Map;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-object p1, p0, LIRN/eO;->nr:LIRN/eO$j;
+
+    invoke-virtual {p1}, LIRN/eO$j;->rl()Ljava/util/Map;
+
+    move-result-object p1
+
+    return-object p1
+
+    :cond_0
+    iget-object v0, p0, LIRN/eO;->nr:LIRN/eO$j;
+
+    invoke-virtual {v0}, LIRN/eO$j;->rl()Ljava/util/Map;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/util/HashMap;
+
+    invoke-direct {v1, v0}, Ljava/util/HashMap;-><init>(Ljava/util/Map;)V
+
+    invoke-interface {p1}, Ljava/util/Map;->entrySet()Ljava/util/Set;
+
+    move-result-object p1
+
+    invoke-interface {p1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object p1
+
+    const/4 v0, 0x0
+
+    :goto_0
+    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    const/16 v3, 0x400
+
+    if-eqz v2, :cond_3
+
+    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/util/Map$Entry;
+
+    invoke-interface {v2}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/lang/String;
+
+    invoke-static {v4, v3}, LIRN/I28;->t(Ljava/lang/String;I)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v1}, Ljava/util/HashMap;->size()I
+
+    move-result v5
+
+    const/16 v6, 0x40
+
+    if-lt v5, v6, :cond_2
+
+    invoke-virtual {v1, v4}, Ljava/util/HashMap;->containsKey(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_1
+
+    goto :goto_1
+
+    :cond_1
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_0
+
+    :cond_2
+    :goto_1
+    invoke-interface {v2}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/String;
+
+    invoke-static {v2, v3}, LIRN/I28;->t(Ljava/lang/String;I)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v4, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    goto :goto_0
+
+    :cond_3
+    if-lez v0, :cond_4
+
+    invoke-static {}, Lh1M/CN3;->J2()Lh1M/CN3;
+
+    move-result-object p1
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "Ignored "
+
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v0, " keys when adding event specific keys. Maximum allowable: "
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Lh1M/CN3;->gh(Ljava/lang/String;)V
+
+    :cond_4
+    invoke-static {v1}, Ljava/util/Collections;->unmodifiableMap(Ljava/util/Map;)Ljava/util/Map;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public ck(Ljava/lang/String;)V
+    .locals 5
+
+    iget-object v0, p0, LIRN/eO;->t:Ljava/lang/String;
+
+    monitor-enter v0
+
+    :try_start_0
+    iput-object p1, p0, LIRN/eO;->t:Ljava/lang/String;
+
+    iget-object v1, p0, LIRN/eO;->nr:LIRN/eO$j;
+
+    invoke-virtual {v1}, LIRN/eO$j;->rl()Ljava/util/Map;
+
+    move-result-object v1
+
+    iget-object v2, p0, LIRN/eO;->J2:LIRN/C;
+
+    invoke-virtual {v2}, LIRN/C;->rl()Ljava/util/List;
+
+    move-result-object v2
+
+    iget-object v3, p0, LIRN/eO;->rl:LZlm/Wre;
+
+    iget-object v3, v3, LZlm/Wre;->rl:LZlm/I28;
+
+    new-instance v4, LIRN/o;
+
+    invoke-direct {v4, p0, p1, v1, v2}, LIRN/o;-><init>(LIRN/eO;Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V
+
+    invoke-virtual {v3, v4}, LZlm/I28;->nr(Ljava/lang/Runnable;)Lcom/google/android/gms/tasks/Task;
+
+    monitor-exit v0
+
+    return-void
+
+    :catchall_0
+    move-exception p1
+
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw p1
+.end method
+
+.method public mUb()Ljava/lang/String;
+    .locals 1
+
+    iget-object v0, p0, LIRN/eO;->Uo:Ljava/util/concurrent/atomic/AtomicMarkableReference;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicMarkableReference;->getReference()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method public r(Ljava/util/List;)Z
+    .locals 3
+
+    iget-object v0, p0, LIRN/eO;->J2:LIRN/C;
+
+    monitor-enter v0
+
+    :try_start_0
+    iget-object v1, p0, LIRN/eO;->J2:LIRN/C;
+
+    invoke-virtual {v1, p1}, LIRN/C;->t(Ljava/util/List;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_0
+
+    const/4 p1, 0x0
+
+    monitor-exit v0
+
+    return p1
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_0
+
+    :cond_0
+    iget-object p1, p0, LIRN/eO;->J2:LIRN/C;
+
+    invoke-virtual {p1}, LIRN/C;->rl()Ljava/util/List;
+
+    move-result-object p1
+
+    iget-object v1, p0, LIRN/eO;->rl:LZlm/Wre;
+
+    iget-object v1, v1, LZlm/Wre;->rl:LZlm/I28;
+
+    new-instance v2, LIRN/qz;
+
+    invoke-direct {v2, p0, p1}, LIRN/qz;-><init>(LIRN/eO;Ljava/util/List;)V
+
+    invoke-virtual {v1, v2}, LZlm/I28;->nr(Ljava/lang/Runnable;)Lcom/google/android/gms/tasks/Task;
+
+    const/4 p1, 0x1
+
+    monitor-exit v0
+
+    return p1
+
+    :goto_0
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw p1
+.end method
+
+.method public ty(Ljava/lang/String;Ljava/lang/String;)Z
+    .locals 1
+
+    iget-object v0, p0, LIRN/eO;->nr:LIRN/eO$j;
+
+    invoke-virtual {v0, p1, p2}, LIRN/eO$j;->O(Ljava/lang/String;Ljava/lang/String;)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public xMQ()Ljava/util/List;
+    .locals 1
+
+    iget-object v0, p0, LIRN/eO;->J2:LIRN/C;
+
+    invoke-virtual {v0}, LIRN/C;->n()Ljava/util/List;
+
+    move-result-object v0
+
+    return-object v0
+.end method

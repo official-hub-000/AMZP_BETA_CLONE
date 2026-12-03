@@ -1,0 +1,30 @@
+package com.google.android.gms.internal.ads;
+
+import androidx.annotation.RestrictTo;
+
+/* JADX INFO: loaded from: classes2.dex */
+@RestrictTo
+public final class zzagd extends zzafi {
+    private final long zza;
+
+    public zzagd(zzaev zzaevVar, long j2) {
+        super(zzaevVar);
+        zzgrc.zza(zzaevVar.zzn() >= j2);
+        this.zza = j2;
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzafi, com.google.android.gms.internal.ads.zzaev
+    public final long zzm() {
+        return super.zzm() - this.zza;
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzafi, com.google.android.gms.internal.ads.zzaev
+    public final long zzn() {
+        return super.zzn() - this.zza;
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzafi, com.google.android.gms.internal.ads.zzaev
+    public final long zzo() {
+        return super.zzo() - this.zza;
+    }
+}

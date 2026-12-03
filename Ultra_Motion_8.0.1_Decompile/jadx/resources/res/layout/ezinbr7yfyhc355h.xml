@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="62dp"
+    android:layout_height="match_parent">
+    <com.facebook.drawee.view.SimpleDraweeView
+        android:id="@+id/v3l36n4005w2n2v2"
+        android:layout_width="47dp"
+        android:layout_height="47dp"
+        app:failureImage="@drawable/uo1tyaym70y3hpxe"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:placeholderImage="@drawable/w308jrkqsxscci9y"
+        app:roundAsCircle="true"/>
+    <ImageView
+        android:id="@+id/t5dykho09k0dwase"
+        android:layout_width="47dp"
+        android:layout_height="47dp"
+        android:src="@drawable/b3hynokcoof9ezgl"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+    <ImageView
+        android:id="@+id/rlh1r1a787u5jylm"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/jyg3mh5vx0bkzxv6"
+        app:layout_constraintBottom_toBottomOf="@+id/t5dykho09k0dwase"
+        app:layout_constraintEnd_toEndOf="@+id/t5dykho09k0dwase"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

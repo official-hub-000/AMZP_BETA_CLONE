@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include layout="@layout/mqqm0ix8wnt269pt"/>
+    <FrameLayout
+        android:id="@+id/gjimoqwbo9zyx2qx"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <androidx.recyclerview.widget.RecyclerView
+            android:layout_gravity="center_horizontal"
+            android:id="@+id/dhvjo2c914d73g3a"
+            android:scrollbars="none"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"/>
+        <LinearLayout
+            android:orientation="vertical"
+            android:id="@+id/fhgdqnb21r8v9vu1"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent">
+            <include layout="@layout/ch4ag8sh8bpv3dlg"/>
+            <include layout="@layout/s0v6gcrped7ys3hv"/>
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

@@ -1,0 +1,27 @@
+.class public final synthetic Landroidx/compose/animation/core/CN3;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Landroidx/compose/animation/core/Easing;
+
+
+# direct methods
+.method public synthetic constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final n(F)F
+    .locals 0
+
+    invoke-static {p1}, Landroidx/compose/animation/core/EasingKt;->n(F)F
+
+    move-result p1
+
+    return p1
+.end method

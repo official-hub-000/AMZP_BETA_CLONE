@@ -1,0 +1,51 @@
+.class public final Lcom/google/android/gms/internal/ads/zzcwc;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/google/android/gms/internal/ads/zzikg;
+
+
+# instance fields
+.field private final zza:Lcom/google/android/gms/internal/ads/zzikp;
+
+
+# direct methods
+.method private constructor <init>(Lcom/google/android/gms/internal/ads/zzikp;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/google/android/gms/internal/ads/zzcwc;->zza:Lcom/google/android/gms/internal/ads/zzikp;
+
+    return-void
+.end method
+
+.method public static zza(Lcom/google/android/gms/internal/ads/zzikp;)Lcom/google/android/gms/internal/ads/zzcwc;
+    .locals 1
+
+    new-instance v0, Lcom/google/android/gms/internal/ads/zzcwc;
+
+    invoke-direct {v0, p0}, Lcom/google/android/gms/internal/ads/zzcwc;-><init>(Lcom/google/android/gms/internal/ads/zzikp;)V
+
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public final bridge synthetic zzb()Ljava/lang/Object;
+    .locals 2
+
+    iget-object v0, p0, Lcom/google/android/gms/internal/ads/zzcwc;->zza:Lcom/google/android/gms/internal/ads/zzikp;
+
+    check-cast v0, Lcom/google/android/gms/internal/ads/zzcus;
+
+    invoke-virtual {v0}, Lcom/google/android/gms/internal/ads/zzcus;->zza()Lcom/google/android/gms/internal/ads/zzccn;
+
+    move-result-object v0
+
+    new-instance v1, Lcom/google/android/gms/internal/ads/zzcwb;
+
+    invoke-direct {v1, v0}, Lcom/google/android/gms/internal/ads/zzcwb;-><init>(Lcom/google/android/gms/internal/ads/zzccn;)V
+
+    return-object v1
+.end method

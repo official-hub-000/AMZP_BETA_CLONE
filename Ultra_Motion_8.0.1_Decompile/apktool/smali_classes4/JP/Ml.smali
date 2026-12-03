@@ -1,0 +1,28 @@
+.class public abstract LJP/Ml;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        LJP/Ml$j;
+    }
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public abstract n(LJP/Ml$j;Ljava/lang/String;)V
+.end method
+
+.method public varargs abstract rl(LJP/Ml$j;Ljava/lang/String;[Ljava/lang/Object;)V
+.end method

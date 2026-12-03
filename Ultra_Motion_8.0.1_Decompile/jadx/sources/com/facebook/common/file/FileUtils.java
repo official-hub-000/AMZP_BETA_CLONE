@@ -1,0 +1,75 @@
+package com.facebook.common.file;
+
+import Hh.C;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+
+/* JADX INFO: loaded from: classes5.dex */
+public abstract class FileUtils {
+
+    /* JADX INFO: loaded from: classes3.dex */
+    public static class CreateDirectoryException extends IOException {
+        public CreateDirectoryException(String str) {
+            super(str);
+        }
+
+        public CreateDirectoryException(String str, Throwable th) {
+            super(str);
+            initCause(th);
+        }
+    }
+
+    /* JADX INFO: loaded from: classes.dex */
+    public static class FileDeleteException extends IOException {
+        public FileDeleteException(String str) {
+            super(str);
+        }
+    }
+
+    public static class ParentDirNotFoundException extends FileNotFoundException {
+        public ParentDirNotFoundException(String str) {
+            super(str);
+        }
+    }
+
+    /* JADX INFO: loaded from: classes.dex */
+    public static class RenameException extends IOException {
+        public RenameException(String str, Throwable th) {
+            super(str);
+            initCause(th);
+        }
+    }
+
+    public static void n(File file) throws CreateDirectoryException {
+        if (file.exists()) {
+            if (file.isDirectory()) {
+                return;
+            }
+            if (!file.delete()) {
+                throw new CreateDirectoryException(file.getAbsolutePath(), new FileDeleteException(file.getAbsolutePath()));
+            }
+        }
+        if (!file.mkdirs() && !file.isDirectory()) {
+            throw new CreateDirectoryException(file.getAbsolutePath());
+        }
+    }
+
+    public static void rl(File file, File file2) throws RenameException {
+        Throwable fileDeleteException;
+        C.Uo(file);
+        C.Uo(file2);
+        file2.delete();
+        if (file.renameTo(file2)) {
+            return;
+        }
+        if (file2.exists()) {
+            fileDeleteException = new FileDeleteException(file2.getAbsolutePath());
+        } else if (file.getParentFile().exists()) {
+            fileDeleteException = !file.exists() ? new FileNotFoundException(file.getAbsolutePath()) : null;
+        } else {
+            fileDeleteException = new ParentDirNotFoundException(file.getAbsolutePath());
+        }
+        throw new RenameException("Unknown error renaming " + file.getAbsolutePath() + " to " + file2.getAbsolutePath(), fileDeleteException);
+    }
+}

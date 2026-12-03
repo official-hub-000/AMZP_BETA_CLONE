@@ -1,0 +1,328 @@
+.class public final LgX/Dsr;
+.super Ljava/lang/Object;
+
+
+# static fields
+.field private static final rl:LgX/Dsr;
+
+
+# instance fields
+.field private final n:Ljava/util/concurrent/atomic/AtomicReference;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, LgX/Dsr;
+
+    invoke-direct {v0}, LgX/Dsr;-><init>()V
+
+    sput-object v0, LgX/Dsr;->rl:LgX/Dsr;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 2
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    new-instance v0, Ljava/util/concurrent/atomic/AtomicReference;
+
+    new-instance v1, LgX/QJ$n;
+
+    invoke-direct {v1}, LgX/QJ$n;-><init>()V
+
+    invoke-virtual {v1}, LgX/QJ$n;->O()LgX/QJ;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Ljava/util/concurrent/atomic/AtomicReference;-><init>(Ljava/lang/Object;)V
+
+    iput-object v0, p0, LgX/Dsr;->n:Ljava/util/concurrent/atomic/AtomicReference;
+
+    return-void
+.end method
+
+.method public static n()LgX/Dsr;
+    .locals 1
+
+    sget-object v0, LgX/Dsr;->rl:LgX/Dsr;
+
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public declared-synchronized J2(LgX/w6;)V
+    .locals 2
+
+    monitor-enter p0
+
+    :try_start_0
+    new-instance v0, LgX/QJ$n;
+
+    iget-object v1, p0, LgX/Dsr;->n:Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-virtual {v1}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, LgX/QJ;
+
+    invoke-direct {v0, v1}, LgX/QJ$n;-><init>(LgX/QJ;)V
+
+    invoke-virtual {v0, p1}, LgX/QJ$n;->Uo(LgX/w6;)LgX/QJ$n;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, LgX/QJ$n;->O()LgX/QJ;
+
+    move-result-object p1
+
+    iget-object v0, p0, LgX/Dsr;->n:Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-virtual {v0, p1}, Ljava/util/concurrent/atomic/AtomicReference;->set(Ljava/lang/Object;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    monitor-exit p0
+
+    return-void
+
+    :catchall_0
+    move-exception p1
+
+    :try_start_1
+    monitor-exit p0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    throw p1
+.end method
+
+.method public declared-synchronized KN(LgX/C;)V
+    .locals 2
+
+    monitor-enter p0
+
+    :try_start_0
+    new-instance v0, LgX/QJ$n;
+
+    iget-object v1, p0, LgX/Dsr;->n:Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-virtual {v1}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, LgX/QJ;
+
+    invoke-direct {v0, v1}, LgX/QJ$n;-><init>(LgX/QJ;)V
+
+    invoke-virtual {v0, p1}, LgX/QJ$n;->xMQ(LgX/C;)LgX/QJ$n;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, LgX/QJ$n;->O()LgX/QJ;
+
+    move-result-object p1
+
+    iget-object v0, p0, LgX/Dsr;->n:Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-virtual {v0, p1}, Ljava/util/concurrent/atomic/AtomicReference;->set(Ljava/lang/Object;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    monitor-exit p0
+
+    return-void
+
+    :catchall_0
+    move-exception p1
+
+    :try_start_1
+    monitor-exit p0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    throw p1
+.end method
+
+.method public declared-synchronized O(LgX/n;)V
+    .locals 2
+
+    monitor-enter p0
+
+    :try_start_0
+    new-instance v0, LgX/QJ$n;
+
+    iget-object v1, p0, LgX/Dsr;->n:Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-virtual {v1}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, LgX/QJ;
+
+    invoke-direct {v0, v1}, LgX/QJ$n;-><init>(LgX/QJ;)V
+
+    invoke-virtual {v0, p1}, LgX/QJ$n;->J2(LgX/n;)LgX/QJ$n;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, LgX/QJ$n;->O()LgX/QJ;
+
+    move-result-object p1
+
+    iget-object v0, p0, LgX/Dsr;->n:Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-virtual {v0, p1}, Ljava/util/concurrent/atomic/AtomicReference;->set(Ljava/lang/Object;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    monitor-exit p0
+
+    return-void
+
+    :catchall_0
+    move-exception p1
+
+    :try_start_1
+    monitor-exit p0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    throw p1
+.end method
+
+.method public declared-synchronized Uo(LgX/aC;)V
+    .locals 2
+
+    monitor-enter p0
+
+    :try_start_0
+    new-instance v0, LgX/QJ$n;
+
+    iget-object v1, p0, LgX/Dsr;->n:Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-virtual {v1}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, LgX/QJ;
+
+    invoke-direct {v0, v1}, LgX/QJ$n;-><init>(LgX/QJ;)V
+
+    invoke-virtual {v0, p1}, LgX/QJ$n;->KN(LgX/aC;)LgX/QJ$n;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, LgX/QJ$n;->O()LgX/QJ;
+
+    move-result-object p1
+
+    iget-object v0, p0, LgX/Dsr;->n:Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-virtual {v0, p1}, Ljava/util/concurrent/atomic/AtomicReference;->set(Ljava/lang/Object;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    monitor-exit p0
+
+    return-void
+
+    :catchall_0
+    move-exception p1
+
+    :try_start_1
+    monitor-exit p0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    throw p1
+.end method
+
+.method public nr(LgX/Xo;LgAe/SPz;)LgAe/CN3;
+    .locals 1
+
+    if-eqz p2, :cond_1
+
+    invoke-virtual {p0, p1}, LgX/Dsr;->rl(LgX/z;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    :try_start_0
+    new-instance v0, LgX/I28;
+
+    invoke-direct {v0, p1, p2}, LgX/I28;-><init>(LgX/Xo;LgAe/SPz;)V
+    :try_end_0
+    .catch Ljava/security/GeneralSecurityException; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-object v0
+
+    :catch_0
+    move-exception p1
+
+    new-instance p2, Lcom/google/crypto/tink/internal/TinkBugException;
+
+    const-string v0, "Creating a LegacyProtoKey failed"
+
+    invoke-direct {p2, v0, p1}, Lcom/google/crypto/tink/internal/TinkBugException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw p2
+
+    :cond_0
+    invoke-virtual {p0, p1, p2}, LgX/Dsr;->t(LgX/z;LgAe/SPz;)LgAe/CN3;
+
+    move-result-object p1
+
+    return-object p1
+
+    :cond_1
+    new-instance p1, Ljava/lang/NullPointerException;
+
+    const-string p2, "access cannot be null"
+
+    invoke-direct {p1, p2}, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+.end method
+
+.method public rl(LgX/z;)Z
+    .locals 1
+
+    iget-object v0, p0, LgX/Dsr;->n:Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, LgX/QJ;
+
+    invoke-virtual {v0, p1}, LgX/QJ;->O(LgX/z;)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public t(LgX/z;LgAe/SPz;)LgAe/CN3;
+    .locals 1
+
+    iget-object v0, p0, LgX/Dsr;->n:Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, LgX/QJ;
+
+    invoke-virtual {v0, p1, p2}, LgX/QJ;->J2(LgX/z;LgAe/SPz;)LgAe/CN3;
+
+    move-result-object p1
+
+    return-object p1
+.end method

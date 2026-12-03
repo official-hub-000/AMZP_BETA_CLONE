@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/aihtz003cip4j1no"
+        style="@style/FirebaseUI.TopProgressBar"/>
+    <ScrollView
+        android:id="@+id/msamldni8xeui36c"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_height="wrap_content"
+            style="@style/FirebaseUI.WrapperStyle">
+            <TextView
+                android:id="@+id/ssnrsjaspoisc8k8"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/m3bdwe0bipx0k3px"
+                android:textIsSelectable="false"
+                style="@style/FirebaseUI.Text.BodyText"/>
+            <Button
+                android:id="@+id/efvkk0wezzj0u8ws"
+                android:text="@string/m7pd4f6gljsuppzz"
+                style="@style/FirebaseUI.Button"/>
+            <TextView
+                android:id="@+id/tmfi18d2n70wycg6"
+                style="@style/FirebaseUI.PrivacyFooter"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

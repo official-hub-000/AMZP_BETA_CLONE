@@ -1,0 +1,24 @@
+.class public LKlN/I28;
+.super Ljava/lang/Object;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public n(Landroid/os/Handler;Landroid/content/Context;LKlN/j;LKlN/w6;)LKlN/Ml;
+    .locals 1
+
+    new-instance v0, LKlN/Ml;
+
+    invoke-direct {v0, p1, p2, p3, p4}, LKlN/Ml;-><init>(Landroid/os/Handler;Landroid/content/Context;LKlN/j;LKlN/w6;)V
+
+    return-object v0
+.end method

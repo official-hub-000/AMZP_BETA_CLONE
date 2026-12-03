@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:id="@+id/aseb9ybbstvzmx66"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp">
+    <androidx.appcompat.widget.AppCompatTextView
+        android:textSize="35dp"
+        android:textStyle="bold"
+        android:textColor="@color/W1"
+        android:id="@+id/m8ixsw6wcy949ui7"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_10dp"
+        android:layout_marginBottom="@dimen/margin_10dp"
+        android:textAlignment="center"/>
+    <androidx.appcompat.widget.AppCompatTextView
+        android:textSize="15dp"
+        android:textColor="@color/W1"
+        android:id="@+id/ssq4agcy6ryfx8qc"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/margin_10dp"
+        android:textAlignment="center"/>
+    <VideoView
+        android:id="@+id/zywe7vz45xhyw80q"
+        android:layout_width="200dp"
+        android:layout_height="353dp"
+        android:layout_marginBottom="@dimen/margin_10dp"/>
+    <androidx.appcompat.widget.AppCompatTextView
+        android:textSize="15dp"
+        android:textColor="@color/W1"
+        android:id="@+id/l7zh0531if0v3wdi"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAlignment="center"/>
+</LinearLayout>

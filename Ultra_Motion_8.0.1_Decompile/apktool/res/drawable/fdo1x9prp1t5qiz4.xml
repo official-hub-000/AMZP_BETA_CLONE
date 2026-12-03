@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape android:shape="oval"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/bf8cthfzyqghh4ih" />
+    <stroke android:width="@dimen/ia_overlay_stroke_width" android:color="@color/ose244k7q83zghxp" />
+</shape>

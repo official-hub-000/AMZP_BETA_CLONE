@@ -1,0 +1,15 @@
+package com.alightcreative.app.motion.activities;
+
+import android.view.View;
+
+/* JADX INFO: loaded from: classes.dex */
+public final /* synthetic */ class xe implements View.OnClickListener {
+
+    /* JADX INFO: renamed from: n, reason: collision with root package name */
+    public final /* synthetic */ EditActivity f49513n;
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        EditActivity.hu(this.f49513n, view);
+    }
+}

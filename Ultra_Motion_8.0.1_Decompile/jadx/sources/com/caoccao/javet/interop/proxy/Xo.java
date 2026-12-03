@@ -1,0 +1,17 @@
+package com.caoccao.javet.interop.proxy;
+
+import com.caoccao.javet.interop.callback.IJavetDirectCallable;
+import com.caoccao.javet.values.V8Value;
+import java.io.Serializable;
+
+/* JADX INFO: loaded from: classes4.dex */
+public final /* synthetic */ class Xo implements IJavetDirectCallable.NoThisAndResult, Serializable {
+
+    /* JADX INFO: renamed from: n, reason: collision with root package name */
+    public final /* synthetic */ IJavetDirectProxyHandler f55447n;
+
+    @Override // com.caoccao.javet.interop.callback.IJavetDirectCallable.NoThisAndResult
+    public final V8Value call(V8Value[] v8ValueArr) {
+        return this.f55447n.toJSON(v8ValueArr);
+    }
+}

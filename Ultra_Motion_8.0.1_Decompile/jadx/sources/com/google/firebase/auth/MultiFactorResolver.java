@@ -1,0 +1,8 @@
+package com.google.firebase.auth;
+
+import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
+
+/* JADX INFO: loaded from: classes10.dex */
+public abstract class MultiFactorResolver extends AbstractSafeParcelable {
+    public abstract MultiFactorSession T3L();
+}

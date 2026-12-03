@@ -1,0 +1,31 @@
+.class public Landroidx/appcompat/widget/TooltipCompat;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Landroidx/appcompat/widget/TooltipCompat$Api26Impl;
+    }
+.end annotation
+
+
+# direct methods
+.method public static n(Landroid/view/View;Ljava/lang/CharSequence;)V
+    .locals 2
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1a
+
+    if-lt v0, v1, :cond_0
+
+    invoke-static {p0, p1}, Landroidx/appcompat/widget/TooltipCompat$Api26Impl;->n(Landroid/view/View;Ljava/lang/CharSequence;)V
+
+    return-void
+
+    :cond_0
+    invoke-static {p0, p1}, Landroidx/appcompat/widget/TooltipCompatHandler;->Uo(Landroid/view/View;Ljava/lang/CharSequence;)V
+
+    return-void
+.end method

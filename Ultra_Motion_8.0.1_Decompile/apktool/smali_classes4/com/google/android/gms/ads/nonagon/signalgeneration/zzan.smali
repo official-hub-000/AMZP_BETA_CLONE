@@ -1,0 +1,35 @@
+.class final synthetic Lcom/google/android/gms/ads/nonagon/signalgeneration/zzan;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/google/android/gms/internal/ads/zzgyv;
+
+
+# instance fields
+.field private final synthetic zza:Lcom/google/android/gms/ads/nonagon/signalgeneration/zzau;
+
+
+# direct methods
+.method synthetic constructor <init>(Lcom/google/android/gms/ads/nonagon/signalgeneration/zzau;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/google/android/gms/ads/nonagon/signalgeneration/zzan;->zza:Lcom/google/android/gms/ads/nonagon/signalgeneration/zzau;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final synthetic zza()Lcom/google/common/util/concurrent/Xo;
+    .locals 1
+
+    iget-object v0, p0, Lcom/google/android/gms/ads/nonagon/signalgeneration/zzan;->zza:Lcom/google/android/gms/ads/nonagon/signalgeneration/zzau;
+
+    invoke-virtual {v0}, Lcom/google/android/gms/ads/nonagon/signalgeneration/zzau;->zzs()Lcom/google/common/util/concurrent/Xo;
+
+    move-result-object v0
+
+    return-object v0
+.end method

@@ -1,0 +1,894 @@
+.class public Lcom/safedk/android/analytics/events/RedirectEvent;
+.super Lcom/safedk/android/analytics/events/base/StatsEvent;
+
+
+# static fields
+.field public static final a:I = 0x1d4c0
+
+.field public static final b:Ljava/lang/String; = "redirect"
+
+.field public static final c:Ljava/lang/String; = "redirect_url"
+
+.field public static final d:Ljava/lang/String; = "redirect_type"
+
+.field public static final e:Ljava/lang/String; = "foreground_activity"
+
+.field public static final f:Ljava/lang/String; = "max_events"
+
+.field public static final g:Ljava/lang/String; = "touch_ts"
+
+.field public static final h:Ljava/lang/String; = "external"
+
+.field public static final i:Ljava/lang/String; = "internal"
+
+.field public static final j:Ljava/lang/String; = "customtab"
+
+.field public static final k:Ljava/lang/String; = "suspected_store_kit"
+
+.field private static final l:Ljava/lang/String; = "RedirectEvent"
+
+.field private static final serialVersionUID:J
+
+
+# instance fields
+.field private m:Ljava/lang/String;
+
+.field private n:Ljava/lang/String;
+
+.field private o:Ljava/lang/String;
+
+.field private p:Ljava/lang/String;
+
+.field private q:Lcom/safedk/android/analytics/events/MaxEvents;
+
+.field private r:J
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 1
+
+    invoke-direct {p0}, Lcom/safedk/android/analytics/events/base/StatsEvent;-><init>()V
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->q:Lcom/safedk/android/analytics/events/MaxEvents;
+
+    return-void
+.end method
+
+.method public constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JJ)V
+    .locals 13
+
+    move-object v0, p0
+
+    move-object v1, p1
+
+    move-object v2, p2
+
+    move-object/from16 v3, p3
+
+    move-object/from16 v4, p4
+
+    sget-object v5, Lcom/safedk/android/analytics/StatsCollector$EventType;->m:Lcom/safedk/android/analytics/StatsCollector$EventType;
+
+    invoke-direct {p0, p1, v5}, Lcom/safedk/android/analytics/events/base/StatsEvent;-><init>(Ljava/lang/String;Lcom/safedk/android/analytics/StatsCollector$EventType;)V
+
+    const/4 v5, 0x0
+
+    iput-object v5, v0, Lcom/safedk/android/analytics/events/RedirectEvent;->q:Lcom/safedk/android/analytics/events/MaxEvents;
+
+    const/16 v5, 0xc
+
+    new-array v5, v5, [Ljava/lang/Object;
+
+    const-string v6, "RedirectEvent ctor started, sdk="
+
+    const/4 v7, 0x0
+
+    aput-object v6, v5, v7
+
+    const/4 v6, 0x1
+
+    aput-object v1, v5, v6
+
+    const-string v8, ", redirectUrl="
+
+    const/4 v9, 0x2
+
+    aput-object v8, v5, v9
+
+    const/4 v8, 0x3
+
+    aput-object v2, v5, v8
+
+    const-string v10, ", redirectType="
+
+    const/4 v11, 0x4
+
+    aput-object v10, v5, v11
+
+    const/4 v10, 0x5
+
+    aput-object v3, v5, v10
+
+    const/4 v10, 0x6
+
+    const-string v12, ", foregroundActivity="
+
+    aput-object v12, v5, v10
+
+    const/4 v10, 0x7
+
+    aput-object v4, v5, v10
+
+    const/16 v10, 0x8
+
+    const-string v12, " ,timestamp="
+
+    aput-object v12, v5, v10
+
+    invoke-static/range {p5 .. p6}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v10
+
+    const/16 v12, 0x9
+
+    aput-object v10, v5, v12
+
+    const/16 v10, 0xa
+
+    const-string v12, ", touchTs="
+
+    aput-object v12, v5, v10
+
+    invoke-static/range {p7 .. p8}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v10
+
+    const/16 v12, 0xb
+
+    aput-object v10, v5, v12
+
+    const-string v10, "RedirectEvent"
+
+    invoke-static {v10, v5}, Lcom/safedk/android/utils/Logger;->d(Ljava/lang/String;[Ljava/lang/Object;)I
+
+    new-array v5, v9, [Ljava/lang/Object;
+
+    const-string v12, "RedirectEvent ctor SdksMapping.getSdkNameByPackage()="
+
+    aput-object v12, v5, v7
+
+    invoke-static {p1}, Lcom/safedk/android/utils/SdksMapping;->getSdkNameByPackage(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v12
+
+    aput-object v12, v5, v6
+
+    invoke-static {v10, v5}, Lcom/safedk/android/utils/Logger;->d(Ljava/lang/String;[Ljava/lang/Object;)I
+
+    new-array v5, v9, [Ljava/lang/Object;
+
+    const-string v12, "RedirectEvent ctor SdksMapping.getSdkPackageByClass()="
+
+    aput-object v12, v5, v7
+
+    invoke-static {p1}, Lcom/safedk/android/utils/SdksMapping;->getSdkPackageByClass(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v12
+
+    aput-object v12, v5, v6
+
+    invoke-static {v10, v5}, Lcom/safedk/android/utils/Logger;->d(Ljava/lang/String;[Ljava/lang/Object;)I
+
+    invoke-static {p1}, Lcom/safedk/android/utils/SdksMapping;->getSdkUUIDByPackage(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_0
+
+    invoke-static {}, Lcom/safedk/android/utils/SdksMapping;->getAllSdkVersionsMap()Ljava/util/Map;
+
+    move-result-object v12
+
+    if-eqz v12, :cond_0
+
+    invoke-static {}, Lcom/safedk/android/utils/SdksMapping;->getAllSdkVersionsMap()Ljava/util/Map;
+
+    move-result-object v12
+
+    invoke-interface {v12, v5}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v12
+
+    if-eqz v12, :cond_0
+
+    invoke-static {}, Lcom/safedk/android/utils/SdksMapping;->getAllSdkVersionsMap()Ljava/util/Map;
+
+    move-result-object v8
+
+    invoke-interface {v8, v5}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Ljava/lang/String;
+
+    iput-object v5, v0, Lcom/safedk/android/analytics/events/RedirectEvent;->m:Ljava/lang/String;
+
+    new-array v8, v9, [Ljava/lang/Object;
+
+    const-string v9, "RedirectEvent ctor sdkVersion="
+
+    aput-object v9, v8, v7
+
+    aput-object v5, v8, v6
+
+    invoke-static {v10, v8}, Lcom/safedk/android/utils/Logger;->d(Ljava/lang/String;[Ljava/lang/Object;)I
+
+    goto :goto_0
+
+    :cond_0
+    new-array v5, v11, [Ljava/lang/Object;
+
+    const-string v11, "RedirectEvent ctor cannot find version for sdk "
+
+    aput-object v11, v5, v7
+
+    aput-object v1, v5, v6
+
+    const-string v6, " , SdkVersionsMap="
+
+    aput-object v6, v5, v9
+
+    invoke-static {}, Lcom/safedk/android/utils/SdksMapping;->getAllSdkVersionsMap()Ljava/util/Map;
+
+    move-result-object v6
+
+    aput-object v6, v5, v8
+
+    invoke-static {v10, v5}, Lcom/safedk/android/utils/Logger;->d(Ljava/lang/String;[Ljava/lang/Object;)I
+
+    :goto_0
+    iput-object v2, v0, Lcom/safedk/android/analytics/events/RedirectEvent;->n:Ljava/lang/String;
+
+    iput-object v3, v0, Lcom/safedk/android/analytics/events/RedirectEvent;->o:Ljava/lang/String;
+
+    iput-object v4, v0, Lcom/safedk/android/analytics/events/RedirectEvent;->p:Ljava/lang/String;
+
+    invoke-static/range {p7 .. p8}, Lcom/safedk/android/utils/n;->b(J)J
+
+    move-result-wide v5
+
+    iput-wide v5, v0, Lcom/safedk/android/analytics/events/RedirectEvent;->r:J
+
+    iput-boolean v7, v0, Lcom/safedk/android/analytics/events/RedirectEvent;->I:Z
+
+    return-void
+.end method
+
+.method public static b(Landroid/os/Bundle;)Ljava/lang/String;
+    .locals 4
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    sget-object v2, Lcom/safedk/android/analytics/StatsCollector$EventType;->m:Lcom/safedk/android/analytics/StatsCollector$EventType;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v2, "_"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "redirect_url"
+
+    invoke-virtual {p0, v1}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    if-nez v3, :cond_0
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_0
+
+    :cond_0
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p0, v1}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :goto_0
+    const-string v1, "timestamp"
+
+    invoke-virtual {p0, v1}, Landroid/os/Bundle;->getLong(Ljava/lang/String;)J
+
+    move-result-wide v1
+
+    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    const/4 p0, 0x2
+
+    new-array p0, p0, [Ljava/lang/Object;
+
+    const/4 v1, 0x0
+
+    const-string v2, "Getting key from bundle : "
+
+    aput-object v2, p0, v1
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    aput-object v2, p0, v1
+
+    const-string v1, "RedirectEvent"
+
+    invoke-static {v1, p0}, Lcom/safedk/android/utils/Logger;->d(Ljava/lang/String;[Ljava/lang/Object;)I
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+
+# virtual methods
+.method public a()Lcom/safedk/android/analytics/StatsCollector$EventType;
+    .locals 1
+
+    sget-object v0, Lcom/safedk/android/analytics/StatsCollector$EventType;->m:Lcom/safedk/android/analytics/StatsCollector$EventType;
+
+    return-object v0
+.end method
+
+.method public a(Lcom/safedk/android/analytics/events/MaxEvents;)V
+    .locals 5
+
+    invoke-static {}, Lcom/safedk/android/analytics/brandsafety/p;->a()Lcom/safedk/android/analytics/brandsafety/p;
+
+    move-result-object v0
+
+    monitor-enter v0
+
+    :try_start_0
+    invoke-virtual {p1}, Lcom/safedk/android/analytics/events/MaxEvents;->clone()Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lcom/safedk/android/analytics/events/MaxEvents;
+
+    iput-object p1, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->q:Lcom/safedk/android/analytics/events/MaxEvents;
+
+    const-string v1, "RedirectEvent"
+
+    const/4 v2, 0x4
+
+    new-array v2, v2, [Ljava/lang/Object;
+
+    const/4 v3, 0x0
+
+    const-string v4, "setMaxEvents , added "
+
+    aput-object v4, v2, v3
+
+    const/4 v3, 0x1
+
+    invoke-virtual {p1}, Lcom/safedk/android/analytics/events/MaxEvents;->size()I
+
+    move-result p1
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p1
+
+    aput-object p1, v2, v3
+
+    const/4 p1, 0x2
+
+    const-string v3, " items. content : "
+
+    aput-object v3, v2, p1
+
+    const/4 p1, 0x3
+
+    iget-object v3, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->q:Lcom/safedk/android/analytics/events/MaxEvents;
+
+    aput-object v3, v2, p1
+
+    invoke-static {v1, v2}, Lcom/safedk/android/utils/Logger;->d(Ljava/lang/String;[Ljava/lang/Object;)I
+
+    monitor-exit v0
+
+    return-void
+
+    :catchall_0
+    move-exception p1
+
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw p1
+.end method
+
+.method public a(Lcom/safedk/android/analytics/events/base/StatsEvent;)V
+    .locals 1
+
+    check-cast p1, Lcom/safedk/android/analytics/events/RedirectEvent;
+
+    iget-boolean v0, p1, Lcom/safedk/android/analytics/events/RedirectEvent;->I:Z
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->I:Z
+
+    :cond_0
+    invoke-virtual {p1}, Lcom/safedk/android/analytics/events/RedirectEvent;->f()Ljava/lang/String;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {p0}, Lcom/safedk/android/analytics/events/RedirectEvent;->f()Ljava/lang/String;
+
+    move-result-object v0
+
+    if-nez v0, :cond_1
+
+    invoke-virtual {p1}, Lcom/safedk/android/analytics/events/RedirectEvent;->f()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Lcom/safedk/android/analytics/events/RedirectEvent;->a(Ljava/lang/String;)V
+
+    :cond_1
+    return-void
+.end method
+
+.method public a(Ljava/lang/String;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->n:Ljava/lang/String;
+
+    return-void
+.end method
+
+.method public a(Lorg/json/JSONObject;)V
+    .locals 3
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lorg/json/JSONException;
+        }
+    .end annotation
+
+    if-eqz p1, :cond_0
+
+    const-wide/16 v0, 0x0
+
+    const-string v2, "touchTs"
+
+    invoke-virtual {p1, v2, v0, v1}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
+
+    move-result-wide v0
+
+    iput-wide v0, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->r:J
+
+    const-string v0, "sdkVersion"
+
+    const-string v1, ""
+
+    invoke-virtual {p1, v0, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->m:Ljava/lang/String;
+
+    const-string v0, "redirectUrl"
+
+    invoke-virtual {p1, v0, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->n:Ljava/lang/String;
+
+    const-string v0, "redirectType"
+
+    invoke-virtual {p1, v0, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->o:Ljava/lang/String;
+
+    const-string v0, "foregroundActivity"
+
+    invoke-virtual {p1, v0, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->p:Ljava/lang/String;
+
+    const-string v0, "maxEvents"
+
+    invoke-virtual {p1, v0}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_0
+
+    new-instance v0, Lcom/safedk/android/analytics/events/MaxEvents;
+
+    invoke-direct {v0}, Lcom/safedk/android/analytics/events/MaxEvents;-><init>()V
+
+    iput-object v0, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->q:Lcom/safedk/android/analytics/events/MaxEvents;
+
+    invoke-virtual {v0, p1}, Lcom/safedk/android/analytics/events/MaxEvents;->a(Lorg/json/JSONObject;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public a_()Z
+    .locals 5
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    iget-wide v2, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->G:J
+
+    sub-long/2addr v0, v2
+
+    const-wide/32 v2, 0x1d4c0
+
+    cmp-long v4, v0, v2
+
+    if-gtz v4, :cond_1
+
+    iget-object v0, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->n:Ljava/lang/String;
+
+    if-nez v0, :cond_1
+
+    iget-boolean v0, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->I:Z
+
+    if-eqz v0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    goto :goto_1
+
+    :cond_1
+    :goto_0
+    const/4 v0, 0x1
+
+    :goto_1
+    return v0
+.end method
+
+.method public b()Ljava/lang/String;
+    .locals 4
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    sget-object v2, Lcom/safedk/android/analytics/StatsCollector$EventType;->m:Lcom/safedk/android/analytics/StatsCollector$EventType;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v2, "_"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v1, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->n:Ljava/lang/String;
+
+    if-nez v1, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget-object v3, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->n:Ljava/lang/String;
+
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    :goto_0
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-wide v1, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->G:J
+
+    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    const/4 v1, 0x2
+
+    new-array v1, v1, [Ljava/lang/Object;
+
+    const/4 v2, 0x0
+
+    const-string v3, "Getting key from object : "
+
+    aput-object v3, v1, v2
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    aput-object v3, v1, v2
+
+    const-string v2, "RedirectEvent"
+
+    invoke-static {v2, v1}, Lcom/safedk/android/utils/Logger;->d(Ljava/lang/String;[Ljava/lang/Object;)I
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public d()Landroid/os/Bundle;
+    .locals 4
+
+    invoke-super {p0}, Lcom/safedk/android/analytics/events/base/StatsEvent;->d()Landroid/os/Bundle;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->m:Ljava/lang/String;
+
+    const-string v2, "sdk_version"
+
+    invoke-virtual {v0, v2, v1}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
+
+    iget-object v1, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->n:Ljava/lang/String;
+
+    const/4 v2, 0x0
+
+    sget-object v2, LqcD/nehv/Apsps;->phQC:Ljava/lang/String;
+
+    invoke-virtual {v0, v2, v1}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
+
+    iget-object v1, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->o:Ljava/lang/String;
+
+    const-string v2, "redirect_type"
+
+    invoke-virtual {v0, v2, v1}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
+
+    iget-object v1, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->p:Ljava/lang/String;
+
+    const-string v2, "foreground_activity"
+
+    invoke-virtual {v0, v2, v1}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
+
+    iget-wide v1, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->r:J
+
+    const-string v3, "touch_ts"
+
+    invoke-virtual {v0, v3, v1, v2}, Landroid/os/Bundle;->putLong(Ljava/lang/String;J)V
+
+    iget-object v1, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->q:Lcom/safedk/android/analytics/events/MaxEvents;
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {v1}, Lcom/safedk/android/analytics/events/MaxEvents;->size()I
+
+    move-result v1
+
+    if-lez v1, :cond_0
+
+    invoke-static {}, Lcom/safedk/android/analytics/brandsafety/p;->a()Lcom/safedk/android/analytics/brandsafety/p;
+
+    move-result-object v1
+
+    monitor-enter v1
+
+    :try_start_0
+    const-string v2, "max_events"
+
+    iget-object v3, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->q:Lcom/safedk/android/analytics/events/MaxEvents;
+
+    invoke-virtual {v3}, Lcom/safedk/android/analytics/events/MaxEvents;->a()Ljava/util/ArrayList;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v2, v3}, Landroid/os/Bundle;->putParcelableArrayList(Ljava/lang/String;Ljava/util/ArrayList;)V
+
+    monitor-exit v1
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception v0
+
+    monitor-exit v1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw v0
+
+    :cond_0
+    :goto_0
+    const/4 v1, 0x2
+
+    new-array v1, v1, [Ljava/lang/Object;
+
+    const/4 v2, 0x0
+
+    const-string v3, "Redirect Event toBundle : "
+
+    aput-object v3, v1, v2
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v0}, Landroid/os/Bundle;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    aput-object v3, v1, v2
+
+    const-string v2, "RedirectEvent"
+
+    invoke-static {v2, v1}, Lcom/safedk/android/utils/Logger;->d(Ljava/lang/String;[Ljava/lang/Object;)I
+
+    return-object v0
+.end method
+
+.method public f()Ljava/lang/String;
+    .locals 1
+
+    iget-object v0, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->n:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method public i()Lorg/json/JSONObject;
+    .locals 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lorg/json/JSONException;
+        }
+    .end annotation
+
+    new-instance v0, Lorg/json/JSONObject;
+
+    invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
+
+    iget-wide v1, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->r:J
+
+    const/4 v3, 0x0
+
+    sget-object v3, Landroidx/media3/database/Kr/FlTC;->aFBeLHiuzfvx:Ljava/lang/String;
+
+    invoke-virtual {v0, v3, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    iget-object v1, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->m:Ljava/lang/String;
+
+    invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    iget-object v1, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->m:Ljava/lang/String;
+
+    const-string v2, "sdkVersion"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    :cond_0
+    iget-object v1, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->n:Ljava/lang/String;
+
+    invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_1
+
+    iget-object v1, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->n:Ljava/lang/String;
+
+    const/4 v2, 0x0
+
+    sget-object v2, Lcom/google/android/gms/ads/identifier/Ov/YmsTEL;->xqPpdglBG:Ljava/lang/String;
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    :cond_1
+    iget-object v1, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->o:Ljava/lang/String;
+
+    invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_2
+
+    iget-object v1, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->o:Ljava/lang/String;
+
+    const-string v2, "redirectType"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    :cond_2
+    iget-object v1, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->p:Ljava/lang/String;
+
+    invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_3
+
+    iget-object v1, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->p:Ljava/lang/String;
+
+    const-string v2, "foregroundActivity"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    :cond_3
+    iget-object v1, p0, Lcom/safedk/android/analytics/events/RedirectEvent;->q:Lcom/safedk/android/analytics/events/MaxEvents;
+
+    if-eqz v1, :cond_4
+
+    invoke-virtual {v1}, Lcom/safedk/android/analytics/events/MaxEvents;->i()Lorg/json/JSONObject;
+
+    move-result-object v1
+
+    const-string v2, "maxEvents"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    :cond_4
+    return-object v0
+.end method

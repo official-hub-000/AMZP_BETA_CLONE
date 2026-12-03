@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<set android:shareInterpolator="false" android:zAdjustment="top"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <translate android:interpolator="@android:interpolator/fast_out_linear_in" android:duration="160" android:fromYDelta="0.0" android:toYDelta="2.7999997%" />
+    <alpha android:interpolator="@android:interpolator/linear" android:duration="14" android:fillAfter="true" android:startOffset="104" android:fromAlpha="1.0" android:toAlpha="0.773443" />
+    <alpha android:interpolator="@android:interpolator/linear" android:duration="14" android:fillAfter="true" android:startOffset="118" android:fromAlpha="1.0" android:toAlpha="0.687478" />
+    <alpha android:interpolator="@android:interpolator/linear" android:duration="14" android:fillAfter="true" android:startOffset="132" android:fromAlpha="1.0" android:toAlpha="0.516868" />
+    <alpha android:interpolator="@android:interpolator/linear" android:duration="14" android:fillAfter="true" android:startOffset="146" android:fromAlpha="1.0" android:toAlpha="0.0" />
+</set>

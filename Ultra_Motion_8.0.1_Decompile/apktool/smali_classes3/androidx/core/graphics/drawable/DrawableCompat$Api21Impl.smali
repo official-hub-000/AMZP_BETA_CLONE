@@ -1,0 +1,94 @@
+.class Landroidx/core/graphics/drawable/DrawableCompat$Api21Impl;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation build Landroidx/annotation/RequiresApi;
+.end annotation
+
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/core/graphics/drawable/DrawableCompat;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x8
+    name = "Api21Impl"
+.end annotation
+
+
+# direct methods
+.method static J2(Landroid/graphics/drawable/Drawable;IIII)V
+    .locals 0
+
+    invoke-virtual {p0, p1, p2, p3, p4}, Landroid/graphics/drawable/Drawable;->setHotspotBounds(IIII)V
+
+    return-void
+.end method
+
+.method static KN(Landroid/graphics/drawable/Drawable;Landroid/content/res/ColorStateList;)V
+    .locals 0
+
+    invoke-virtual {p0, p1}, Landroid/graphics/drawable/Drawable;->setTintList(Landroid/content/res/ColorStateList;)V
+
+    return-void
+.end method
+
+.method static O(Landroid/graphics/drawable/Drawable;FF)V
+    .locals 0
+
+    invoke-virtual {p0, p1, p2}, Landroid/graphics/drawable/Drawable;->setHotspot(FF)V
+
+    return-void
+.end method
+
+.method static Uo(Landroid/graphics/drawable/Drawable;I)V
+    .locals 0
+
+    invoke-virtual {p0, p1}, Landroid/graphics/drawable/Drawable;->setTint(I)V
+
+    return-void
+.end method
+
+.method static n(Landroid/graphics/drawable/Drawable;Landroid/content/res/Resources$Theme;)V
+    .locals 0
+
+    invoke-virtual {p0, p1}, Landroid/graphics/drawable/Drawable;->applyTheme(Landroid/content/res/Resources$Theme;)V
+
+    return-void
+.end method
+
+.method static nr(Landroid/graphics/drawable/Drawable;Landroid/content/res/Resources;Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;Landroid/content/res/Resources$Theme;)V
+    .locals 0
+
+    invoke-virtual {p0, p1, p2, p3, p4}, Landroid/graphics/drawable/Drawable;->inflate(Landroid/content/res/Resources;Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;Landroid/content/res/Resources$Theme;)V
+
+    return-void
+.end method
+
+.method static rl(Landroid/graphics/drawable/Drawable;)Z
+    .locals 0
+
+    invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->canApplyTheme()Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static t(Landroid/graphics/drawable/Drawable;)Landroid/graphics/ColorFilter;
+    .locals 0
+
+    invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->getColorFilter()Landroid/graphics/ColorFilter;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static xMQ(Landroid/graphics/drawable/Drawable;Landroid/graphics/PorterDuff$Mode;)V
+    .locals 0
+
+    invoke-virtual {p0, p1}, Landroid/graphics/drawable/Drawable;->setTintMode(Landroid/graphics/PorterDuff$Mode;)V
+
+    return-void
+.end method

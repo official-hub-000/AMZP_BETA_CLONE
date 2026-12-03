@@ -1,0 +1,26 @@
+.class final LT5/n$n;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements LT5/n$j;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = LT5/n;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1a
+    name = "n"
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method

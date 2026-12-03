@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:state_pressed="false"
+        android:drawable="@color/hdno0bv2dgcm9672"
+        android:state_activated="true"/>
+    <item
+        android:state_pressed="true"
+        android:drawable="@color/r9y716pn58jtfnhl"
+        android:state_activated="true"/>
+    <item
+        android:state_pressed="true"
+        android:drawable="@color/b30y4s993kt93eux"
+        android:state_activated="false"/>
+    <item android:drawable="@color/hsvgqybvbu6r92ew"/>
+</selector>

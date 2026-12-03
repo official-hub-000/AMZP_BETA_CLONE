@@ -1,0 +1,14 @@
+.class public abstract synthetic Lkotlin/io/path/g9s;
+.super Ljava/lang/Object;
+
+
+# direct methods
+.method public static bridge synthetic n(Ljava/nio/file/Path;[B[Ljava/nio/file/OpenOption;)Ljava/nio/file/Path;
+    .locals 0
+
+    invoke-static {p0, p1, p2}, Ljava/nio/file/Files;->write(Ljava/nio/file/Path;[B[Ljava/nio/file/OpenOption;)Ljava/nio/file/Path;
+
+    move-result-object p0
+
+    return-object p0
+.end method

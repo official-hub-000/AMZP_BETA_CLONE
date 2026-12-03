@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:background="@color/jxwl6nqx3mt99tmt" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/g4144viqc8czxl9m" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true" />
+    <ImageView android:id="@id/goa349smjvp9p2an" android:visibility="invisible" style="@style/ia_mute_button_style" />
+    <TextView android:id="@id/ozrztgo8ulb5jx3a" android:visibility="gone" style="@style/ia_tv_remaining_time_style" />
+    <TextView android:textAppearance="@style/ia_video_overlay_text_view" android:ellipsize="end" android:gravity="center" android:id="@id/vr8lch66mvapwha5" android:background="@drawable/z3wo0fnzu8jeinet" android:padding="@dimen/ia_video_text_padding" android:visibility="gone" android:layout_width="@dimen/ia_video_overlay_button_width" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/ia_video_control_margin" android:layout_marginBottom="@dimen/ia_video_control_margin" android:maxLines="1" android:layout_alignParentLeft="true" android:layout_alignParentBottom="true" />
+    <FrameLayout android:id="@id/qfer847qr5ur4y9n" android:background="@color/og7q7oh3ubxr6orf" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:id="@id/rxpiidl05k15tsk1" style="@style/ia_play_button_style" />
+    </FrameLayout>
+    <FrameLayout android:id="@id/fvq00z2pjiprq9om" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true" />
+    <FrameLayout android:id="@id/ia_endcard_video_overlay" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true" android:contentDescription="ia_endcard_video_overlay" />
+    <include android:id="@id/rwvn54y7svld16f8" android:visibility="gone" layout="@layout/ap6c0nbfwxzutxjf" />
+    <TextView android:id="@id/n6dq84697pfzsno5" style="@style/ia_tv_call_to_action_style" />
+    <ImageView android:id="@id/npns42pe1e4irotj" android:visibility="gone" style="@style/ia_expand_collapse_button_style" />
+    <TextView android:enabled="false" android:id="@id/ia_tv_skip" android:visibility="gone" android:text="@string/tr70uzk638aarnru" style="@style/ia_tv_skip_style" />
+    <com.fyber.inneractive.sdk.ui.IAsmoothProgressBar android:id="@id/de32vwz096ebmuz7" android:layoutDirection="ltr" style="@style/ia_video_progressbar_style" />
+    <include android:id="@id/rpqcunu0wv06sywk" android:visibility="gone" layout="@layout/a40m2nmjctvnno53" />
+    <FrameLayout android:id="@id/a08arxouhcllmhor" android:padding="@dimen/ia_video_text_padding" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="8.0dp" android:layout_marginBottom="8.0dp" android:layout_toRightOf="@id/vr8lch66mvapwha5" />
+</merge>

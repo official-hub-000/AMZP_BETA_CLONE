@@ -1,0 +1,7 @@
+.class public interface abstract Lcom/google/android/gms/internal/ads/zzbgc;
+.super Ljava/lang/Object;
+
+
+# virtual methods
+.method public abstract zza(Lcom/google/android/gms/internal/ads/zzbgj$zzt$zza;)V
+.end method

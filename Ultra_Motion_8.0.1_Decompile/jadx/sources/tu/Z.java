@@ -1,0 +1,422 @@
+package tu;
+
+import android.net.Uri;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: loaded from: classes7.dex */
+public final class Z {
+    private int HI;
+    private int Ik;
+    private String J2;
+    private String KN;
+
+    /* JADX INFO: renamed from: O, reason: collision with root package name */
+    private String f77724O;
+
+    /* JADX INFO: renamed from: S, reason: collision with root package name */
+    private long f77725S;
+    private String Uo;
+    private int ViF;
+    private long WPU;
+    private long XQ;
+
+    /* JADX INFO: renamed from: Z, reason: collision with root package name */
+    private int f77726Z;
+    private int aYN;
+    private String az;
+    private int ck;
+    private long fD;
+
+    /* JADX INFO: renamed from: g, reason: collision with root package name */
+    private int f77727g;
+    private String gh;
+    private String iF;
+    private String mUb;
+
+    /* JADX INFO: renamed from: n, reason: collision with root package name */
+    private Uri f77728n;
+    private int nY;
+    private String nr;
+
+    /* JADX INFO: renamed from: o, reason: collision with root package name */
+    private long f77729o;
+    private String qie;
+
+    /* JADX INFO: renamed from: r, reason: collision with root package name */
+    private long f77730r;
+    private Ew rl;
+
+    /* JADX INFO: renamed from: t, reason: collision with root package name */
+    private long f77731t;
+    private int te;
+    private String ty;
+    private long xMQ;
+
+    public Z(Uri uri, Ew type, long j2, String str, String str2, String str3, String str4, String str5, long j3, String str6, String str7, String str8, String str9, String str10, int i2, int i3, int i5, long j4, long j5, int i7, long j6, long j7, long j9, int i8, int i9, int i10, int i11, int i12, String str11, long j10) {
+        Intrinsics.checkNotNullParameter(uri, "uri");
+        Intrinsics.checkNotNullParameter(type, "type");
+        this.f77728n = uri;
+        this.rl = type;
+        this.f77731t = j2;
+        this.nr = str;
+        this.f77724O = str2;
+        this.J2 = str3;
+        this.Uo = str4;
+        this.KN = str5;
+        this.xMQ = j3;
+        this.mUb = str6;
+        this.gh = str7;
+        this.qie = str8;
+        this.az = str9;
+        this.ty = str10;
+        this.HI = i2;
+        this.ck = i3;
+        this.Ik = i5;
+        this.f77730r = j4;
+        this.f77729o = j5;
+        this.f77726Z = i7;
+        this.XQ = j6;
+        this.f77725S = j7;
+        this.WPU = j9;
+        this.aYN = i8;
+        this.ViF = i9;
+        this.nY = i10;
+        this.f77727g = i11;
+        this.te = i12;
+        this.iF = str11;
+        this.fD = j10;
+    }
+
+    public /* synthetic */ Z(Uri uri, Ew ew, long j2, String str, String str2, String str3, String str4, String str5, long j3, String str6, String str7, String str8, String str9, String str10, int i2, int i3, int i5, long j4, long j5, int i7, long j6, long j7, long j9, int i8, int i9, int i10, int i11, int i12, String str11, long j10, int i13, DefaultConstructorMarker defaultConstructorMarker) {
+        this((i13 & 1) != 0 ? Uri.EMPTY : uri, ew, (i13 & 4) != 0 ? 0L : j2, (i13 & 8) != 0 ? null : str, (i13 & 16) != 0 ? null : str2, (i13 & 32) != 0 ? null : str3, (i13 & 64) != 0 ? null : str4, (i13 & 128) != 0 ? null : str5, (i13 & 256) != 0 ? 0L : j3, (i13 & 512) != 0 ? null : str6, (i13 & 1024) != 0 ? null : str7, (i13 & 2048) != 0 ? null : str8, (i13 & 4096) != 0 ? null : str9, (i13 & 8192) != 0 ? null : str10, (i13 & 16384) != 0 ? 0 : i2, (i13 & 32768) != 0 ? 0 : i3, (i13 & 65536) != 0 ? 0 : i5, (i13 & 131072) != 0 ? 0L : j4, (i13 & 262144) != 0 ? 0L : j5, (i13 & 524288) != 0 ? 0 : i7, (i13 & 1048576) != 0 ? 0L : j6, (i13 & 2097152) != 0 ? 0L : j7, (i13 & 4194304) != 0 ? 0L : j9, (i13 & 8388608) != 0 ? 0 : i8, (i13 & 16777216) != 0 ? 0 : i9, (i13 & 33554432) != 0 ? 0 : i10, (i13 & androidx.media3.common.C.BUFFER_FLAG_NOT_DEPENDED_ON) != 0 ? 0 : i11, (i13 & 134217728) != 0 ? 0 : i12, (i13 & 268435456) != 0 ? null : str11, (i13 & 536870912) != 0 ? 0L : j10);
+    }
+
+    public static /* synthetic */ Z rl(Z z2, Uri uri, Ew ew, long j2, String str, String str2, String str3, String str4, String str5, long j3, String str6, String str7, String str8, String str9, String str10, int i2, int i3, int i5, long j4, long j5, int i7, long j6, long j7, long j9, int i8, int i9, int i10, int i11, int i12, String str11, long j10, int i13, Object obj) {
+        long j11;
+        String str12;
+        int i14;
+        Uri uri2 = (i13 & 1) != 0 ? z2.f77728n : uri;
+        Ew ew2 = (i13 & 2) != 0 ? z2.rl : ew;
+        long j12 = (i13 & 4) != 0 ? z2.f77731t : j2;
+        String str13 = (i13 & 8) != 0 ? z2.nr : str;
+        String str14 = (i13 & 16) != 0 ? z2.f77724O : str2;
+        String str15 = (i13 & 32) != 0 ? z2.J2 : str3;
+        String str16 = (i13 & 64) != 0 ? z2.Uo : str4;
+        String str17 = (i13 & 128) != 0 ? z2.KN : str5;
+        long j13 = (i13 & 256) != 0 ? z2.xMQ : j3;
+        String str18 = (i13 & 512) != 0 ? z2.mUb : str6;
+        String str19 = (i13 & 1024) != 0 ? z2.gh : str7;
+        String str20 = (i13 & 2048) != 0 ? z2.qie : str8;
+        Uri uri3 = uri2;
+        String str21 = (i13 & 4096) != 0 ? z2.az : str9;
+        String str22 = (i13 & 8192) != 0 ? z2.ty : str10;
+        int i15 = (i13 & 16384) != 0 ? z2.HI : i2;
+        int i16 = (i13 & 32768) != 0 ? z2.ck : i3;
+        int i17 = (i13 & 65536) != 0 ? z2.Ik : i5;
+        int i18 = i15;
+        long j14 = (i13 & 131072) != 0 ? z2.f77730r : j4;
+        long j15 = (i13 & 262144) != 0 ? z2.f77729o : j5;
+        int i19 = (i13 & 524288) != 0 ? z2.f77726Z : i7;
+        long j16 = (i13 & 1048576) != 0 ? z2.XQ : j6;
+        long j17 = (i13 & 2097152) != 0 ? z2.f77725S : j7;
+        long j18 = (i13 & 4194304) != 0 ? z2.WPU : j9;
+        int i20 = (i13 & 8388608) != 0 ? z2.aYN : i8;
+        int i21 = (i13 & 16777216) != 0 ? z2.ViF : i9;
+        int i22 = i20;
+        int i23 = (i13 & 33554432) != 0 ? z2.nY : i10;
+        int i24 = (i13 & androidx.media3.common.C.BUFFER_FLAG_NOT_DEPENDED_ON) != 0 ? z2.f77727g : i11;
+        int i25 = (i13 & 134217728) != 0 ? z2.te : i12;
+        String str23 = (i13 & 268435456) != 0 ? z2.iF : str11;
+        if ((i13 & 536870912) != 0) {
+            i14 = i21;
+            str12 = str23;
+            j11 = z2.fD;
+        } else {
+            j11 = j10;
+            str12 = str23;
+            i14 = i21;
+        }
+        return z2.n(uri3, ew2, j12, str13, str14, str15, str16, str17, j13, str18, str19, str20, str21, str22, i18, i16, i17, j14, j15, i19, j16, j17, j18, i22, i14, i23, i24, i25, str12, j11);
+    }
+
+    public final void B(int i2) {
+        this.ViF = i2;
+    }
+
+    public final void D(int i2) {
+        this.HI = i2;
+    }
+
+    public final void E(int i2) {
+        this.Ik = i2;
+    }
+
+    public final int E2() {
+        return this.f77727g;
+    }
+
+    public final void FX(String str) {
+        this.nr = str;
+    }
+
+    public final void GR(long j2) {
+        this.f77729o = j2;
+    }
+
+    public final String HI() {
+        return this.Uo;
+    }
+
+    public final void I(int i2) {
+        this.te = i2;
+    }
+
+    public final long Ik() {
+        return this.fD;
+    }
+
+    public final void J(int i2) {
+        this.nY = i2;
+    }
+
+    public final String J2() {
+        return this.gh;
+    }
+
+    public final String KN() {
+        return this.ty;
+    }
+
+    public final void M(long j2) {
+        this.f77731t = j2;
+    }
+
+    public final void M7(long j2) {
+        this.f77730r = j2;
+    }
+
+    public final void N(String str) {
+        this.mUb = str;
+    }
+
+    public final void Nxk(String str) {
+        this.f77724O = str;
+    }
+
+    public final long O() {
+        return this.xMQ;
+    }
+
+    public final void P5(String str) {
+        this.Uo = str;
+    }
+
+    public final int S() {
+        return this.HI;
+    }
+
+    public final void T(String str) {
+        this.KN = str;
+    }
+
+    public final void U(String str) {
+        this.J2 = str;
+    }
+
+    public final String Uo() {
+        return this.az;
+    }
+
+    public final Ew ViF() {
+        return this.rl;
+    }
+
+    public final long WPU() {
+        return this.f77729o;
+    }
+
+    public final void X(int i2) {
+        this.aYN = i2;
+    }
+
+    public final String XQ() {
+        return this.nr;
+    }
+
+    public final void Xw(long j2) {
+        this.WPU = j2;
+    }
+
+    public final void Y(Uri uri) {
+        Intrinsics.checkNotNullParameter(uri, "<set-?>");
+        this.f77728n = uri;
+    }
+
+    public final long Z() {
+        return this.f77731t;
+    }
+
+    public final void a(int i2) {
+        this.f77727g = i2;
+    }
+
+    public final String aYN() {
+        return this.f77724O;
+    }
+
+    public final long az() {
+        return this.XQ;
+    }
+
+    public final void bzg(long j2) {
+        this.f77725S = j2;
+    }
+
+    public final long ck() {
+        return this.f77730r;
+    }
+
+    public final int e() {
+        return this.te;
+    }
+
+    public final void eF(String str) {
+        this.iF = str;
+    }
+
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof Z)) {
+            return false;
+        }
+        Z z2 = (Z) obj;
+        return Intrinsics.areEqual(this.f77728n, z2.f77728n) && this.rl == z2.rl && this.f77731t == z2.f77731t && Intrinsics.areEqual(this.nr, z2.nr) && Intrinsics.areEqual(this.f77724O, z2.f77724O) && Intrinsics.areEqual(this.J2, z2.J2) && Intrinsics.areEqual(this.Uo, z2.Uo) && Intrinsics.areEqual(this.KN, z2.KN) && this.xMQ == z2.xMQ && Intrinsics.areEqual(this.mUb, z2.mUb) && Intrinsics.areEqual(this.gh, z2.gh) && Intrinsics.areEqual(this.qie, z2.qie) && Intrinsics.areEqual(this.az, z2.az) && Intrinsics.areEqual(this.ty, z2.ty) && this.HI == z2.HI && this.ck == z2.ck && this.Ik == z2.Ik && this.f77730r == z2.f77730r && this.f77729o == z2.f77729o && this.f77726Z == z2.f77726Z && this.XQ == z2.XQ && this.f77725S == z2.f77725S && this.WPU == z2.WPU && this.aYN == z2.aYN && this.ViF == z2.ViF && this.nY == z2.nY && this.f77727g == z2.f77727g && this.te == z2.te && Intrinsics.areEqual(this.iF, z2.iF) && this.fD == z2.fD;
+    }
+
+    public final int fD() {
+        return this.nY;
+    }
+
+    public final int g() {
+        return this.ck;
+    }
+
+    public final long gh() {
+        return this.f77725S;
+    }
+
+    public int hashCode() {
+        int iHashCode = ((((this.f77728n.hashCode() * 31) + this.rl.hashCode()) * 31) + Long.hashCode(this.f77731t)) * 31;
+        String str = this.nr;
+        int iHashCode2 = (iHashCode + (str == null ? 0 : str.hashCode())) * 31;
+        String str2 = this.f77724O;
+        int iHashCode3 = (iHashCode2 + (str2 == null ? 0 : str2.hashCode())) * 31;
+        String str3 = this.J2;
+        int iHashCode4 = (iHashCode3 + (str3 == null ? 0 : str3.hashCode())) * 31;
+        String str4 = this.Uo;
+        int iHashCode5 = (iHashCode4 + (str4 == null ? 0 : str4.hashCode())) * 31;
+        String str5 = this.KN;
+        int iHashCode6 = (((iHashCode5 + (str5 == null ? 0 : str5.hashCode())) * 31) + Long.hashCode(this.xMQ)) * 31;
+        String str6 = this.mUb;
+        int iHashCode7 = (iHashCode6 + (str6 == null ? 0 : str6.hashCode())) * 31;
+        String str7 = this.gh;
+        int iHashCode8 = (iHashCode7 + (str7 == null ? 0 : str7.hashCode())) * 31;
+        String str8 = this.qie;
+        int iHashCode9 = (iHashCode8 + (str8 == null ? 0 : str8.hashCode())) * 31;
+        String str9 = this.az;
+        int iHashCode10 = (iHashCode9 + (str9 == null ? 0 : str9.hashCode())) * 31;
+        String str10 = this.ty;
+        int iHashCode11 = (((((((((((((((((((((((((((((iHashCode10 + (str10 == null ? 0 : str10.hashCode())) * 31) + Integer.hashCode(this.HI)) * 31) + Integer.hashCode(this.ck)) * 31) + Integer.hashCode(this.Ik)) * 31) + Long.hashCode(this.f77730r)) * 31) + Long.hashCode(this.f77729o)) * 31) + Integer.hashCode(this.f77726Z)) * 31) + Long.hashCode(this.XQ)) * 31) + Long.hashCode(this.f77725S)) * 31) + Long.hashCode(this.WPU)) * 31) + Integer.hashCode(this.aYN)) * 31) + Integer.hashCode(this.ViF)) * 31) + Integer.hashCode(this.nY)) * 31) + Integer.hashCode(this.f77727g)) * 31) + Integer.hashCode(this.te)) * 31;
+        String str11 = this.iF;
+        return ((iHashCode11 + (str11 != null ? str11.hashCode() : 0)) * 31) + Long.hashCode(this.fD);
+    }
+
+    public final int iF() {
+        return this.ViF;
+    }
+
+    public final void jB(long j2) {
+        this.XQ = j2;
+    }
+
+    public final void k(int i2) {
+        this.ck = i2;
+    }
+
+    public final String mUb() {
+        return this.qie;
+    }
+
+    public final Z n(Uri uri, Ew type, long j2, String str, String str2, String str3, String str4, String str5, long j3, String str6, String str7, String str8, String str9, String str10, int i2, int i3, int i5, long j4, long j5, int i7, long j6, long j7, long j9, int i8, int i9, int i10, int i11, int i12, String str11, long j10) {
+        Intrinsics.checkNotNullParameter(uri, "uri");
+        Intrinsics.checkNotNullParameter(type, "type");
+        return new Z(uri, type, j2, str, str2, str3, str4, str5, j3, str6, str7, str8, str9, str10, i2, i3, i5, j4, j5, i7, j6, j7, j9, i8, i9, i10, i11, i12, str11, j10);
+    }
+
+    public final void nHg(long j2) {
+        this.xMQ = j2;
+    }
+
+    public final Uri nY() {
+        return this.f77728n;
+    }
+
+    public final String nr() {
+        return this.mUb;
+    }
+
+    public final int o() {
+        return this.Ik;
+    }
+
+    public final void p5(long j2) {
+        this.fD = j2;
+    }
+
+    public final long qie() {
+        return this.WPU;
+    }
+
+    public final String r() {
+        return this.iF;
+    }
+
+    public final void rV9(String str) {
+        this.qie = str;
+    }
+
+    public final void s7N(String str) {
+        this.gh = str;
+    }
+
+    public final String t() {
+        return this.KN;
+    }
+
+    public final int te() {
+        return this.aYN;
+    }
+
+    public String toString() {
+        return "MediaSummaryInfo(uri=" + this.f77728n + ", type=" + this.rl + ", id=" + this.f77731t + ", mime=" + this.nr + ", title=" + this.f77724O + ", description=" + this.J2 + ", displayName=" + this.Uo + ", album=" + this.KN + ", albumId=" + this.xMQ + ", albumArt=" + this.mUb + ", artist=" + this.gh + ", composer=" + this.qie + ", bucketDisplayName=" + this.az + ", bucketId=" + this.ty + ", orientation=" + this.HI + ", width=" + this.ck + ", height=" + this.Ik + ", duration=" + this.f77730r + ", size=" + this.f77729o + ", childCount=" + this.f77726Z + ", dateTaken=" + this.XQ + ", dateAdded=" + this.f77725S + ", dateModified=" + this.WPU + ", isAlarm=" + this.aYN + ", isMusic=" + this.ViF + ", isNotification=" + this.nY + ", isPodcast=" + this.f77727g + ", isRingtone=" + this.te + ", genreName=" + this.iF + ", genreId=" + this.fD + ")";
+    }
+
+    public final String ty() {
+        return this.J2;
+    }
+
+    public final void v(String str) {
+        this.ty = str;
+    }
+
+    public final void wTp(String str) {
+        this.az = str;
+    }
+
+    public final int xMQ() {
+        return this.f77726Z;
+    }
+}

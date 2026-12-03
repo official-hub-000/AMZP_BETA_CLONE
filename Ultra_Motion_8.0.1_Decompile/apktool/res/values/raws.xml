@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="raw" name="am_50_slide_1" format="string">res/raw/am_50_slide_1.mp4</item>
+    <item type="raw" name="am_50_slide_2" format="string">res/raw/am_50_slide_2.mp4</item>
+    <item type="raw" name="am_50_slide_3" format="string">res/raw/am_50_slide_3.mp4</item>
+    <item type="raw" name="am_50_slide_4" format="string">res/raw/am_50_slide_4.mp4</item>
+    <item type="raw" name="am_50_slide_5" format="string">res/raw/am_50_slide_5.mp4</item>
+    <item type="raw" name="new_camera_01" format="string">res/raw/new_camera_01.mp4</item>
+    <item type="raw" name="new_layer_parenting_02" format="string">res/raw/new_layer_parenting_02.mp4</item>
+    <item type="raw" name="new_view_options_03" format="string">res/raw/new_view_options_03.mp4</item>
+    <item type="raw" name="onboarding_effects_v01" format="string">res/raw/onboarding_effects_v01.mp4</item>
+    <item type="raw" name="onboarding_focus_v01" format="string">res/raw/onboarding_focus_v01.webm</item>
+    <item type="raw" name="onboarding_motion_v01" format="string">res/raw/onboarding_motion_v01.mp4</item>
+    <item type="raw" name="onboarding_transitions_v01" format="string">res/raw/onboarding_transitions_v01.mp4</item>
+    <item type="raw" name="onboarding_users_light_v01" format="string">res/raw/onboarding_users_light_v01.webm</item>
+    <item type="raw" name="t_add_720" format="string">res/raw/t_add_720.mp4</item>
+    <item type="raw" name="t_adjust_720" format="string">res/raw/t_adjust_720.mp4</item>
+    <item type="raw" name="t_animation_720" format="string">res/raw/t_animation_720.mp4</item>
+    <item type="raw" name="t_export_720" format="string">res/raw/t_export_720.mp4</item>
+    <item type="raw" name="t_next_blending_720" format="string">res/raw/t_next_blending_720.mp4</item>
+    <item type="raw" name="t_next_easingcurve_720_2" format="string">res/raw/t_next_easingcurve_720_2.mp4</item>
+    <item type="raw" name="t_next_effect_720_2" format="string">res/raw/t_next_effect_720_2.mp4</item>
+    <item type="raw" name="t_next_element_720" format="string">res/raw/t_next_element_720.mp4</item>
+    <item type="raw" name="t_next_masking_720" format="string">res/raw/t_next_masking_720.mp4</item>
+</resources>

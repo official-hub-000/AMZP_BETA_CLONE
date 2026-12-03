@@ -1,0 +1,89 @@
+package com.google.android.exoplayer2.mediacodec;
+
+import com.google.android.exoplayer2.decoder.DecoderInputBuffer;
+import com.google.android.exoplayer2.util.Assertions;
+import java.nio.ByteBuffer;
+
+/* JADX INFO: loaded from: classes3.dex */
+final class CN3 extends DecoderInputBuffer {
+
+    /* JADX INFO: renamed from: O, reason: collision with root package name */
+    private int f61751O;
+
+    /* JADX INFO: renamed from: n, reason: collision with root package name */
+    private long f61752n;
+
+    /* JADX INFO: renamed from: t, reason: collision with root package name */
+    private int f61753t;
+
+    public CN3() {
+        super(2);
+        this.f61751O = 32;
+    }
+
+    private boolean rl(DecoderInputBuffer decoderInputBuffer) {
+        ByteBuffer byteBuffer;
+        if (!Uo()) {
+            return true;
+        }
+        if (this.f61753t >= this.f61751O || decoderInputBuffer.isDecodeOnly() != isDecodeOnly()) {
+            return false;
+        }
+        ByteBuffer byteBuffer2 = decoderInputBuffer.data;
+        return byteBuffer2 == null || (byteBuffer = this.data) == null || byteBuffer.position() + byteBuffer2.remaining() <= 3072000;
+    }
+
+    public int J2() {
+        return this.f61753t;
+    }
+
+    public void KN(int i2) {
+        Assertions.checkArgument(i2 > 0);
+        this.f61751O = i2;
+    }
+
+    public boolean Uo() {
+        return this.f61753t > 0;
+    }
+
+    @Override // com.google.android.exoplayer2.decoder.DecoderInputBuffer, com.google.android.exoplayer2.decoder.Buffer
+    public void clear() {
+        super.clear();
+        this.f61753t = 0;
+    }
+
+    public boolean n(DecoderInputBuffer decoderInputBuffer) {
+        Assertions.checkArgument(!decoderInputBuffer.isEncrypted());
+        Assertions.checkArgument(!decoderInputBuffer.hasSupplementalData());
+        Assertions.checkArgument(!decoderInputBuffer.isEndOfStream());
+        if (!rl(decoderInputBuffer)) {
+            return false;
+        }
+        int i2 = this.f61753t;
+        this.f61753t = i2 + 1;
+        if (i2 == 0) {
+            this.timeUs = decoderInputBuffer.timeUs;
+            if (decoderInputBuffer.isKeyFrame()) {
+                setFlags(1);
+            }
+        }
+        if (decoderInputBuffer.isDecodeOnly()) {
+            setFlags(Integer.MIN_VALUE);
+        }
+        ByteBuffer byteBuffer = decoderInputBuffer.data;
+        if (byteBuffer != null) {
+            ensureSpaceForWrite(byteBuffer.remaining());
+            this.data.put(byteBuffer);
+        }
+        this.f61752n = decoderInputBuffer.timeUs;
+        return true;
+    }
+
+    public long nr() {
+        return this.f61752n;
+    }
+
+    public long t() {
+        return this.timeUs;
+    }
+}

@@ -1,0 +1,5 @@
+package androidx.compose.ui.contentcapture;
+
+/* JADX INFO: loaded from: classes7.dex */
+public abstract /* synthetic */ class n {
+}

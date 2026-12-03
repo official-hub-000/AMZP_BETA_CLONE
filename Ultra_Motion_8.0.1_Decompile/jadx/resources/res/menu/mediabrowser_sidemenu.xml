@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:icon="@drawable/hprfqu0v89vlr49m"
+        android:id="@+id/zp4pq2f2kvm43g0b"
+        android:title="@string/lu1pyh9rceu5z1c8"/>
+    <item
+        android:icon="@drawable/xflcm3jebctc8o9f"
+        android:id="@+id/e38rkawr1i7zxclz"
+        android:title="@string/vl7nybren8nfytdi"/>
+</menu>

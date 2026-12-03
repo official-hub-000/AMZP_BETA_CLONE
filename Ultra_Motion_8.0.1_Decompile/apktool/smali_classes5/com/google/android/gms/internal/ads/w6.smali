@@ -1,0 +1,14 @@
+.class public abstract synthetic Lcom/google/android/gms/internal/ads/w6;
+.super Ljava/lang/Object;
+
+
+# direct methods
+.method public static bridge synthetic n(Landroid/view/Choreographer$FrameData;)J
+    .locals 2
+
+    invoke-virtual {p0}, Landroid/view/Choreographer$FrameData;->getFrameTimeNanos()J
+
+    move-result-wide v0
+
+    return-wide v0
+.end method

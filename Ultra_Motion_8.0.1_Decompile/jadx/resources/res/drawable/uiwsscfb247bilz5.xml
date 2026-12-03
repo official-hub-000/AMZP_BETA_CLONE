@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:drawable="@drawable/e3c85dih5d3a2zsh">
+    <target
+        android:name="eye_mask"
+        android:animation="@drawable/wqoiqutatfvu712m"/>
+    <target
+        android:name="strike_through"
+        android:animation="@drawable/r9m8olf9ibp9jy45"/>
+</animated-vector>

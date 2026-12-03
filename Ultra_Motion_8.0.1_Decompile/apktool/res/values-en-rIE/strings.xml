@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="j8laeuph264y8m20">App logo</string>
+    <string name="kwkl7rwi3oxsnnev">Phone number automatically verified</string>
+    <string name="cw7y5gubqqnax4n7">Save</string>
+    <string name="gmig7ovsh5jp21ny">Send</string>
+    <string name="o7nn5xfjxlt8w8lh">Follow the instructions sent to %1$s to recover your password.</string>
+    <string name="m7pd4f6gljsuppzz">Continue</string>
+    <string name="wcrh7k9rak4w9dq3">Country</string>
+    <string name="i3l8q0z1bklopkx7">Email account registration unsuccessful</string>
+    <string name="padqhs4lyj90n9gl">Email</string>
+    <string name="hnwq3vxblmjr9w1z">Confirm email</string>
+    <string name="lhjclrohb0cgwr67">Confirm email to continue sign in</string>
+    <string name="m3bdwe0bipx0k3px">"You originally intended to connect %1$s to your email account, but have opened the link on a different device where you are not signed in.
+
+If you still want to connect your %1$s account, open the link on the same device on which you started sign-in. Otherwise, tap 'Continue' to sign in on this device."</string>
+    <string name="sso7es4mxqurctel">Session ended</string>
+    <string name="mz1f1mtc9l0cav10">The session associated with this sign-in request has either expired or was cleared.</string>
+    <string name="zanbdt06mk7ukek7">Dismiss</string>
+    <string name="viksyeicrlb1g0jh">A sign-in email with additional instructions was sent to %1$s. Check your email to complete sign-in.</string>
+    <string name="ivs9s5861mopnl3v">"Sign-in email sent
+"</string>
+    <string name="od1gu2cc8rkibql3">Unable to complete sign in</string>
+    <string name="tewapzhvg75ynzoe">The action code is invalid. This can happen if the code is malformed, expired or has already been used.</string>
+    <string name="zcriw4yc2mj2rnld">Resend</string>
+    <string name="bvvfde6k350hds7m">Trouble getting email?</string>
+    <string name="p8xg1949kgl9sfhw">"Try these common fixes:
+• Check if the email was marked as spam or filtered.
+• Check your Internet connection.
+• Check that you did not misspell your email.
+• Check that your inbox space is not running out or other inbox settings related issues.
+"</string>
+    <string name="w0ap42mn7hyxrtaw">New device or browser detected.</string>
+    <string name="mhkf3z3nlut2o0n6">Try opening the link using the same device or browser where you started the sign-in process.</string>
+    <string name="awyju8zk438f5e84">Enter the 6-digit code that we sent to</string>
+    <string name="pahs97vcptuy7126">"That email address doesn't match an existing account"</string>
+    <string name="yotxn9ua9mzvh7jf">Incorrect password.</string>
+    <string name="kzn29yhfkykex80c">There was a problem verifying your phone number</string>
+    <string name="rk29n523c1jigfpw">This code is no longer valid</string>
+    <string name="l22nkcm2hblle7lm">This phone number has been used too many times</string>
+    <string name="izltkj94ro4ukf2i">An unknown error occurred.</string>
+    <string name="ay299pokwe3m7552">Email</string>
+    <string name="sl7idlq9am2xc6kl">Facebook</string>
+    <string name="utuw3uby42d3lrjy">GitHub</string>
+    <string name="fui_idp_name_google">Google</string>
+    <string name="ca3ltkh7v1wjql60">Phone</string>
+    <string name="ao2p0fm6wkzzlx3o">Twitter</string>
+    <string name="jhlk40wja4moxge6">Wrong code. Try again.</string>
+    <string name="a3a3gc17cekfts5k">Incorrect email address</string>
+    <string name="r16kqfj6jf5y13xs">Enter a valid phone number</string>
+    <string name="l8nnhepgu6tbonaj">Enter your email address to continue</string>
+    <string name="xub0yn2xrxcgn51f">Please enter a first name and surname.</string>
+    <string name="jzt2xoito0qf77w8">First name &amp; surname</string>
+    <string name="n6ps4trdjea6r2pf">New password</string>
+    <string name="ymcjie0oe9g2ingl">Next</string>
+    <string name="uohx367o80418qgi">Network error, check your Internet connection.</string>
+    <string name="ksi83uwhqut1akl5">Password</string>
+    <string name="d8j5akm2kbku0nrs">Receive instructions to this email that explain how to reset your password.</string>
+    <string name="sv66e63jksaulkt9">Phone number</string>
+    <string name="r2zn6j7lrtwafb5u">Privacy Policy</string>
+    <string name="rsernqqbggo8n0l8">Checking for existing accounts…</string>
+    <string name="rbst7wvk179x6e5a">Loading…</string>
+    <string name="oyhibbl4l1ttacj4">Sending…</string>
+    <string name="d9rwog9g5f516wyj">Signing in…</string>
+    <string name="la61ao26oa01oqzh">Signing up…</string>
+    <string name="mef9xlbfoozpj6pb">"You can't leave this empty."</string>
+    <string name="jl4q7py8xde1jl5a">Resend code</string>
+    <string name="nbvqv2gqi026hnvy">Resend code in 0:%02d</string>
+    <string name="kg04os6jc3yo41dn">Continue as a guest</string>
+    <string name="krhymlvsdssimn4q">Sign in</string>
+    <string name="lfbmjsb9a4xc634j">Sign in with Apple</string>
+    <string name="oly5f6r6w9np40zk">Sign in with email</string>
+    <string name="mj8gmugyuhlkjm8u">Sign in with Facebook</string>
+    <string name="cmnf0huwxoko29ji">Sign in with GitHub</string>
+    <string name="fui_sign_in_with_google">Sign in with Google</string>
+    <string name="h14ijvgbmy1imkal">Sign in with Microsoft</string>
+    <string name="onmic0ft2g1lmfu7">Sign in with phone</string>
+    <string name="g8fyft5e1j4qmqg8">Sign in with phone number</string>
+    <string name="wmffjmmywmy67grm">Sign in with Twitter</string>
+    <string name="xee6i4srnqmt5o9o">Sign in with Yahoo</string>
+    <string name="ev5mve8xpoujyaqd">By tapping “%1$s”, an SMS may be sent. Message &amp; data rates may apply.</string>
+    <string name="vvhmd0oe9y3as4v9">By tapping “%1$s”, you are indicating that you accept our %2$s and %3$s. An SMS may be sent. Message &amp; data rates may apply.</string>
+    <string name="yd1fwefqt5j5traq">Terms of Service</string>
+    <string name="s3rnhgipotsmav4v">Check your email</string>
+    <string name="a85lxck9jxtfr49w">Recover password</string>
+    <string name="zpj0ud46i4xdlfoy">Sign up</string>
+    <string name="d032mmdnls5thkp7">By continuing, you are indicating that you accept our %1$s and %2$s.</string>
+    <string name="b8uxtpmc36ukl783">%1$s     %2$s</string>
+    <string name="tst6nn8crylpaijc">Trouble signing in?</string>
+    <string name="vgqb6py1swtzyklk">Verify Phone Number</string>
+    <string name="w7ma7sdckkln4kp0">Enter your phone number</string>
+    <string name="opp6uut6et2vrqjl">Verify your phone number</string>
+    <string name="i140eu1dvex9v357">Verifying…</string>
+    <string name="dqzvzc0am05z0i30">Welcome back!</string>
+    <string name="irouskxrb8598a1u">"You already have an account
+"</string>
+    <string name="hh6dnxwu1x0aljlw">"You've already used %1$s. You can connect your %2$s account with %1$s by signing in with the email link below.
+
+For this flow to successfully connect your %2$s account with this email, you have to open the link on the same device or browser."</string>
+    <string name="ere2adwnli26sdo9">You already have an account</string>
+    <string name="rapk9epb28cagrhx">"You've already used %1$s. Sign in with %2$s to continue."</string>
+    <string name="qbm32c9rya2196ho">"You've already used %1$s to sign in. Enter your password for that account."</string>
+</resources>

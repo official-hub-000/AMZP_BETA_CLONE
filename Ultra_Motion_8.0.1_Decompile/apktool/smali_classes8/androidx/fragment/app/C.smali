@@ -1,0 +1,33 @@
+.class public final synthetic Landroidx/fragment/app/C;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic n:Landroidx/fragment/app/Fragment;
+
+
+# direct methods
+.method public synthetic constructor <init>(Landroidx/fragment/app/Fragment;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Landroidx/fragment/app/C;->n:Landroidx/fragment/app/Fragment;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 1
+
+    iget-object v0, p0, Landroidx/fragment/app/C;->n:Landroidx/fragment/app/Fragment;
+
+    invoke-static {v0}, Landroidx/fragment/app/Fragment;->ty(Landroidx/fragment/app/Fragment;)V
+
+    return-void
+.end method
