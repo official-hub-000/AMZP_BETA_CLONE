@@ -294,9 +294,6 @@
     :try_start_0
     invoke-static {p0}, Lcom/nextmotion/kks;->upd(Landroid/app/Activity;)V
 
-    # [AMZP v54] never inject the mod-menu icon into the top bar (also skips gzw.install)
-    return-void
-
     const v0, 0x7f0a0891
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;

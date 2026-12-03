@@ -187,9 +187,9 @@
     # [AMZP v54] slot between + FAB and Tools = Download tab (was invisible spacer)
     new-instance v4, Lygp/cY;
 
-    const v9, 0x7f080402   # [v54] ic_download (vector) active
+    const v9, 0x7f0806c7   # [v56] amzp_tab_dl (24dp) active
 
-    const v10, 0x7f080402  # [v54] ic_download inactive
+    const v10, 0x7f0806c7  # [v56] amzp_tab_dl inactive
 
     const-string v5, "SPACER"
 

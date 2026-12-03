@@ -201,7 +201,7 @@
     move-result v0
     if-nez v0, :ret
 
-    # --- known ids ---
+    # --- known ids (XML-gone views, belt) ---
     invoke-virtual {p0}, Landroid/view/View;->getId()I
     move-result v0
     const v1, 0x7f0a021c    # buttonSideMenu (hamburger)
@@ -220,34 +220,6 @@
     if-ne v0, v1, :k4
     goto :kill
     :k4
-
-    # --- contentDescription keywords ---
-    invoke-virtual {p0}, Landroid/view/View;->getContentDescription()Ljava/lang/CharSequence;
-    move-result-object v0
-    if-eqz v0, :nodesc
-    invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
-    move-result-object v0
-    invoke-virtual {v0}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
-    move-result-object v0
-    const-string v1, "feedback"
-    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-    move-result v1
-    if-nez v1, :d1
-    goto :kill
-    :d1
-    const-string v1, "patcher"
-    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-    move-result v1
-    if-nez v1, :d2
-    goto :kill
-    :d2
-    const-string v1, "sid"
-    invoke-virtual {v0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-    move-result v0
-    if-nez v0, :d3
-    goto :kill
-    :d3
-    :nodesc
 
     # --- position ---
     const/4 v0, 0x2
@@ -270,47 +242,62 @@
     mul-int/lit8 v7, v6, 0x64
     mul-int/lit16 v0, p2, 0xd
     if-ge v7, v0, :badge
-    # top x bands: kill cx*1000 in (200W,300W)=feedback, (700W,78W..) etc.
-    mul-int/lit16 v7, v5, 0x3e8
-    mul-int/lit16 v0, p1, 0xc8    # 200
-    if-le v7, v0, :t2
-    mul-int/lit16 v0, p1, 0x12c   # 300
-    if-ge v7, v0, :t2
+
+    # KEEP-ZONE (0.04..0.23): theme toggle lives here - never kill
+    mul-int/lit16 v7, v5, 0x3e8      # cx*1000
+    mul-int/lit16 v0, p1, 0x28       # 40
+    if-le v7, v0, :band1
+    goto :recurse
+    :band1
+    mul-int/lit16 v0, p1, 0xe6       # 230
+    if-ge v7, v0, :band1b
+    goto :recurse
+    :band1b
+
+    # narrow exact bands (top region only):
+    # feedback icon ~0.246 -> (235,285)
+    mul-int/lit16 v0, p1, 0xeb       # 235
+    if-le v7, v0, :b2
+    mul-int/lit16 v0, p1, 0x11d      # 285
+    if-ge v7, v0, :b2
     goto :kill
-    :t2
-    mul-int/lit16 v0, p1, 0x2bc   # 700
-    if-le v7, v0, :t3
-    mul-int/lit16 v0, p1, 0x30c   # 780
-    if-ge v7, v0, :t3
+    :b2
+    # top download arrow ~0.742 -> (720,770)
+    mul-int/lit16 v0, p1, 0x2d0      # 720
+    if-le v7, v0, :b3
+    mul-int/lit16 v0, p1, 0x302      # 770
+    if-ge v7, v0, :b3
     goto :kill
-    :t3
-    mul-int/lit16 v0, p1, 0x320   # 800
-    if-le v7, v0, :t4
-    mul-int/lit16 v0, p1, 0x370   # 880
-    if-ge v7, v0, :t4
+    :b3
+    # patcher gear ~0.840 -> (820,860)
+    mul-int/lit16 v0, p1, 0x334      # 820
+    if-le v7, v0, :b4
+    mul-int/lit16 v0, p1, 0x35c      # 860
+    if-ge v7, v0, :b4
     goto :kill
-    :t4
-    mul-int/lit16 v0, p1, 0x384   # 900
+    :b4
+    # right-edge mod icon ~0.986 -> (930,1020)
+    mul-int/lit16 v0, p1, 0x3a2      # 930
     if-le v7, v0, :badge
-    mul-int/lit16 v0, p1, 0x3fc   # 1020
+    mul-int/lit16 v0, p1, 0x3fc      # 1020
     if-ge v7, v0, :badge
     goto :kill
 
     # --- SID badge band: mid-right, small view ---
     :badge
-    mul-int/lit8 v7, v5, 0x64     # cx*100
-    mul-int/lit16 v0, p1, 0x50    # 80
+    mul-int/lit8 v7, v5, 0x64        # cx*100
+    mul-int/lit16 v0, p1, 0x50       # 80
     if-le v7, v0, :recurse
-    mul-int/lit16 v0, p1, 0x66    # 102
+    mul-int/lit16 v0, p1, 0x66       # 102
     if-ge v7, v0, :recurse
-    mul-int/lit8 v7, v6, 0x64     # cy*100
-    mul-int/lit16 v0, p2, 0x2a    # 42
+    mul-int/lit8 v7, v6, 0x64        # cy*100
+    mul-int/lit16 v0, p2, 0x2a       # 42
     if-le v7, v0, :recurse
-    mul-int/lit16 v0, p2, 0x3c    # 60
+    mul-int/lit16 v0, p2, 0x3c       # 60
     if-ge v7, v0, :recurse
-    div-int/lit8 v0, p1, 0x5      # W/5
+    div-int/lit8 v0, p1, 0x5         # W/5
     if-ge v3, v0, :recurse
-    div-int/lit8 v0, p2, 0x8      # H/8
+    div-int/lit8 v0, p2, 0x8         # H/8
     if-ge v4, v0, :recurse
     goto :kill
 
@@ -336,6 +323,7 @@
     :ret
     return-void
 .end method
+
 
 .method private static scheduleSweep(Landroid/app/Activity;)V
     .locals 4

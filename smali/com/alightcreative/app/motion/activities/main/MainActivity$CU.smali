@@ -73,7 +73,7 @@
 .end method
 
 .method private static final F0(Lcom/alightcreative/app/motion/activities/main/MainActivity;Lygp/cY;Landroidx/activity/qfV;)Lkotlin/Unit;
-    .locals 6
+    .locals 8
 
     const-string v0, "it"
 
@@ -138,11 +138,80 @@
 
     :not_3dlabs
 
-    # [AMZP v54] Download slot (between + and Tools): same dispatch as top download btn
+    # [AMZP v56] Download slot: performClick on the real top download icon (x band 0.72-0.77)
     sget-object v0, Lygp/cY;->SPACER:Lygp/cY;
 
     if-ne p1, v0, :not_spacer
 
+    const v0, 0x7f0a0891
+
+    invoke-virtual {p0, v0}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    instance-of v1, v0, Landroid/view/ViewGroup;
+
+    if-eqz v1, :dl_fb
+
+    check-cast v0, Landroid/view/ViewGroup;
+
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getWidth()I
+
+    move-result v1
+
+    if-lez v1, :dl_fb
+
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v2
+
+    const/4 v3, 0x0
+
+    :dl_loop
+
+    if-ge v3, v2, :dl_fb
+
+    invoke-virtual {v0, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    if-eqz v4, :dl_next
+
+    invoke-virtual {v4}, Landroid/view/View;->getLeft()I
+
+    move-result v5
+
+    invoke-virtual {v4}, Landroid/view/View;->getRight()I
+
+    move-result v6
+
+    add-int v5, v5, v6
+
+    mul-int/lit16 v5, v5, 0x3e8    # t*1000
+
+    mul-int/lit16 v6, v1, 0x2d0    # W*720
+
+    if-le v5, v6, :dl_next
+
+    mul-int/lit16 v6, v1, 0x302    # W*770
+
+    if-ge v5, v6, :dl_next
+
+    invoke-virtual {v4}, Landroid/view/View;->performClick()Z
+
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object p0
+
+    :dl_next
+
+    add-int/lit8 v3, v3, 0x1
+
+    goto :dl_loop
+
+    :dl_fb
+
+    # fallback: original protected dispatch (icon not created yet)
     invoke-virtual {p0}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->getWindow()Landroid/view/Window;
 
     move-result-object v1

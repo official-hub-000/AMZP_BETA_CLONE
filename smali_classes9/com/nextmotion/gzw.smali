@@ -1805,9 +1805,6 @@
 .method public static install(Landroid/app/Activity;)V
     .locals 7
 
-    # [AMZP v54] never inject the top-bar download arrow (moved to bottom bar)
-    return-void
-
     const v0, 0x7f0a0891
 
     :try_start_0
