@@ -138,128 +138,30 @@
 
     :not_3dlabs
 
-    # [AMZP v58] Download: click real icon by content description (position free) - wrapped
+    # [AMZP v62] Download tab = the app's REAL download screen
+    # (ElementDownloadActivity loads https://alightcreative.com/elements
+    # - the official download-options feed). The old findAndClick /
+    # position-band performClick / protect.n(0x6d23) chain had no live
+    # handler in this build and is permanently removed.
     sget-object v0, Lygp/cY;->SPACER:Lygp/cY;
 
     if-ne p1, v0, :not_spacer
 
     :try_start_dl
 
-    invoke-virtual {p0}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->getWindow()Landroid/view/Window;
+    new-instance v0, Landroid/content/Intent;
 
-    move-result-object v1
+    const-class v1, Lcom/alightcreative/importer/projectpackage/ElementDownloadActivity;
 
-    invoke-virtual {v1}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    move-result-object v2
+    invoke-virtual {p0, v0}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->startActivity(Landroid/content/Intent;)V
 
-    const-string v3, "Import From Package Local"
+    const/4 v0, 0x0
 
-    invoke-static {v2, v3}, Lcom/amzp/home/HomeCardController;->findAndClick(Landroid/view/View;Ljava/lang/String;)Z
+    const/4 v1, 0x0
 
-    move-result v4
-
-    if-eqz v4, :dl_band
-
-    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
-
-    return-object p0
-
-    :dl_band
-
-    const v0, 0x7f0a0891
-
-    invoke-virtual {p0, v0}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object v0
-
-    instance-of v1, v0, Landroid/view/ViewGroup;
-
-    if-eqz v1, :dl_fb
-
-    check-cast v0, Landroid/view/ViewGroup;
-
-    invoke-virtual {v0}, Landroid/view/ViewGroup;->getWidth()I
-
-    move-result v1
-
-    if-lez v1, :dl_fb
-
-    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
-
-    move-result v2
-
-    const/4 v3, 0x0
-
-    :dl_loop
-
-    if-ge v3, v2, :dl_fb
-
-    invoke-virtual {v0, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v4
-
-    if-eqz v4, :dl_next
-
-    invoke-virtual {v4}, Landroid/view/View;->getLeft()I
-
-    move-result v5
-
-    invoke-virtual {v4}, Landroid/view/View;->getRight()I
-
-    move-result v6
-
-    add-int v5, v5, v6
-
-    mul-int/lit16 v5, v5, 0x3e8
-
-    mul-int/lit16 v6, v1, 0x320    # W*800
-
-    if-le v5, v6, :dl_next
-
-    mul-int/lit16 v6, v1, 0x384    # W*900
-
-    if-ge v5, v6, :dl_next
-
-    invoke-virtual {v4}, Landroid/view/View;->performClick()Z
-
-    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
-
-    return-object p0
-
-    :dl_next
-
-    add-int/lit8 v3, v3, 0x1
-
-    goto :dl_loop
-
-    :dl_fb
-
-    invoke-virtual {p0}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->getWindow()Landroid/view/Window;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/view/Window;->getDecorView()Landroid/view/View;
-
-    move-result-object v1
-
-    const/16 v2, 0x6d23
-
-    const/4 v3, 0x0
-
-    const/4 v4, 0x1
-
-    new-array v4, v4, [Ljava/lang/Object;
-
-    const/4 v5, 0x0
-
-    aput-object v1, v4, v5
-
-    invoke-static {v2, v3, v4}, Lnp/protect/۟ۧۥۣ;->n(ILjava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
-
-    return-object p0
+    invoke-virtual {p0, v0, v1}, Landroid/app/Activity;->overridePendingTransition(II)V
 
     :try_end_dl
     .catchall {:try_start_dl .. :try_end_dl} :dl_catch
@@ -267,6 +169,7 @@
     sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
 
     return-object p0
+
 
     :not_spacer
 

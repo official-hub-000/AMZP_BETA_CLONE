@@ -12,6 +12,8 @@
 # direct methods
 .field private static sSweep:Ljava/lang/Runnable;
 
+.field static sMain:Z    # [AMZP v62] id kills run on the main screen only
+
 .method public constructor <init>()V
     .locals 0
 
@@ -136,6 +138,14 @@
 .method private static attach(Landroid/app/Activity;)V
     .locals 4
 
+        # [AMZP v62] the SID floating badge follows the user across every
+    # screen, so the scrub (identity + signature kills only) must run for
+    # ALL activities. The main-only work (Projects sync, greeting, sun)
+    # stays gated below.
+    invoke-static {p0}, Lcom/amzp/home/HomeCardController;->sanitizeTopBar(Landroid/app/Activity;)V
+
+    invoke-static {p0}, Lcom/amzp/home/HomeCardController;->scheduleSweep(Landroid/app/Activity;)V
+
     instance-of v0, p0, Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
     if-nez v0, :cond_0
@@ -176,6 +186,11 @@
 .method static sanitizeTopBar(Landroid/app/Activity;)V
     .locals 6
 
+    # [AMZP v62] remember whether this is the main screen (id kills are
+    # main-only; desc/tag/signature kills are safe everywhere)
+    instance-of v3, p0, Lcom/alightcreative/app/motion/activities/main/MainActivity;
+    sput-boolean v3, Lcom/amzp/home/HomeCardController;->sMain:Z
+
     # [AMZP v58] full decor-tree scrub - wrapped: a sweep error must never crash the app
     :try_start_0
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
@@ -210,7 +225,9 @@
     move-result v0
     if-nez v0, :ret
 
-    # --- known ids (XML-gone views) ---
+    # --- known ids (XML-gone views) - main screen only [v62] ---
+    sget-boolean v7, Lcom/amzp/home/HomeCardController;->sMain:Z
+    if-eqz v7, :noids
     invoke-virtual {p0}, Landroid/view/View;->getId()I
     move-result v0
     const v1, 0x7f0a021c    # buttonSideMenu
@@ -229,6 +246,7 @@
     if-ne v0, v1, :k4
     goto :kill
     :k4
+    :noids
 
     # --- position ---
     const/4 v0, 0x2
@@ -246,6 +264,56 @@
     add-int v5, v1, v5       # cx
     shr-int/lit8 v6, v4, 1
     add-int v6, v2, v6       # cy
+
+    # [AMZP v62] SID floating-badge signature: near-circle whose width is
+    # 10-14% of the screen, centred right-middle (x 85-99%, y 50-80%),
+    # and NOT inside any scrollable ancestor (list/card content can never
+    # match). Identity kills stay the primary filter; this is the only
+    # geometric rule and it is intentionally tight - no position bands.
+    sub-int v0, v3, v4
+    invoke-static {v0}, Ljava/lang/Math;->abs(I)I
+    move-result v0
+    shl-int/lit8 v0, v0, 0x2          # |w-h|*4
+    if-ge v3, v4, :sig_m1
+    move v7, v4
+    goto :sig_m2
+    :sig_m1
+    move v7, v3                       # max(w,h)
+    :sig_m2
+    if-le v0, v7, :sig_sq
+    goto :sig_next
+    :sig_sq
+    mul-int/lit8 v0, v3, 0xa          # w*10 >= W  (w >= W/10)
+    if-ge v0, p1, :sig_w1
+    goto :sig_next
+    :sig_w1
+    mul-int/lit8 v0, v3, 0x7          # w*7 <= W   (w <= W/7)
+    if-le v0, p1, :sig_w2
+    goto :sig_next
+    :sig_w2
+    mul-int/lit8 v0, v5, 0x64         # cx*100
+    mul-int/lit8 v7, p1, 0x55         # 85%
+    if-gt v0, v7, :sig_cx1
+    goto :sig_next
+    :sig_cx1
+    mul-int/lit8 v7, p1, 0x63         # 99%
+    if-lt v0, v7, :sig_cx2
+    goto :sig_next
+    :sig_cx2
+    mul-int/lit8 v0, v6, 0x64         # cy*100
+    mul-int/lit8 v7, p2, 0x32         # 50%
+    if-gt v0, v7, :sig_cy1
+    goto :sig_next
+    :sig_cy1
+    mul-int/lit8 v7, p2, 0x50         # 80%
+    if-lt v0, v7, :sig_cy2
+    goto :sig_next
+    :sig_cy2
+    invoke-static {p0}, Lcom/amzp/home/HomeCardController;->inScroll(Landroid/view/View;)Z
+    move-result v0
+    if-nez v0, :sig_next              # inside a list/card: never the badge
+    goto :kill
+    :sig_next
 
     # --- KEEP-ZONE: top region AND cx in (0.04,0.23) - theme toggle lives here ---
     mul-int/lit8 v7, v6, 0x64
@@ -331,6 +399,57 @@
     goto :loop
     :ret
     return-void
+.end method
+
+# [AMZP v62] true when any ancestor's CLASS NAME looks like a scrollable
+# container. Name check only - no class loading, verifier-safe. The
+# signature kill never fires inside these, so list/card content cannot be
+# mistaken for the floating badge.
+.method private static inScroll(Landroid/view/View;)Z
+    .locals 3
+    if-eqz p0, :no
+    invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+    move-result-object v0
+    :loop
+    if-eqz v0, :no
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    move-result-object v1
+    invoke-virtual {v1}, Ljava/lang/Class;->getName()Ljava/lang/String;
+    move-result-object v1
+    const-string v2, "ScrollView"
+    invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move-result v2
+    if-nez v2, :c2
+    const/4 v0, 0x1
+    return v0
+    :c2
+    const-string v2, "RecyclerView"
+    invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move-result v2
+    if-nez v2, :c3
+    const/4 v0, 0x1
+    return v0
+    :c3
+    const-string v2, "ViewPager"
+    invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move-result v2
+    if-nez v2, :c4
+    const/4 v0, 0x1
+    return v0
+    :c4
+    const-string v2, "HorizontalScroll"
+    invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move-result v2
+    if-nez v2, :c5
+    const/4 v0, 0x1
+    return v0
+    :c5
+    invoke-interface {v0}, Landroid/view/ViewParent;->getParent()Landroid/view/ViewParent;
+    move-result-object v0
+    goto :loop
+    :no
+    const/4 v0, 0x0
+    return v0
 .end method
 
 .method public static findAndClick(Landroid/view/View;Ljava/lang/String;)Z
