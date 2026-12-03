@@ -13988,4 +13988,5 @@
     <public type="string" name="tab_bar_labs" id="0x7f140d4a" />
     <public type="string" name="amzp_tab_tools" id="0x7f140d4b" />
     <public type="string" name="amzp_tab_spacer" id="0x7f140d4c" />
+    <public type="string" name="amzp_tab_download" id="0x7f140d4d" />
 </resources>

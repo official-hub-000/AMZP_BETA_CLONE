@@ -184,12 +184,12 @@
 
     sput-object v4, Lygp/cY;->LAB3D:Lygp/cY;
 
-    # [AMZP v52] invisible spacer slot so the + FAB never covers a tab
+    # [AMZP v54] slot between + FAB and Tools = Download tab (was invisible spacer)
     new-instance v4, Lygp/cY;
 
-    const v9, 0x7f0806c6   # amzp_tab_spacer (transparent) active
+    const v9, 0x7f080402   # [v54] ic_download (vector) active
 
-    const v10, 0x7f0806c6  # transparent inactive
+    const v10, 0x7f080402  # [v54] ic_download inactive
 
     const-string v5, "SPACER"
 
@@ -197,7 +197,7 @@
 
     const-string v7, "spacer"
 
-    const v8, 0x7f140d4c   # " " (blank label)
+    const v8, 0x7f140d4d   # [v54] amzp_tab_download = "Download"
 
     invoke-direct/range {v4 .. v10}, Lygp/cY;-><init>(Ljava/lang/String;ILjava/lang/String;III)V
 

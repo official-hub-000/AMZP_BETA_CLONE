@@ -73,7 +73,7 @@
 .end method
 
 .method private static final F0(Lcom/alightcreative/app/motion/activities/main/MainActivity;Lygp/cY;Landroidx/activity/qfV;)Lkotlin/Unit;
-    .locals 2
+    .locals 6
 
     const-string v0, "it"
 
@@ -138,10 +138,32 @@
 
     :not_3dlabs
 
-    # [AMZP v52] spacer slot: click does nothing (it only reserves the FAB gap)
+    # [AMZP v54] Download slot (between + and Tools): same dispatch as top download btn
     sget-object v0, Lygp/cY;->SPACER:Lygp/cY;
 
     if-ne p1, v0, :not_spacer
+
+    invoke-virtual {p0}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->getWindow()Landroid/view/Window;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v1
+
+    const/16 v2, 0x6d23
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x1
+
+    new-array v4, v4, [Ljava/lang/Object;
+
+    const/4 v5, 0x0
+
+    aput-object v1, v4, v5
+
+    invoke-static {v2, v3, v4}, Lnp/protect/۟ۧۥۣ;->n(ILjava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
 

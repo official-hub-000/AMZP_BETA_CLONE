@@ -153,6 +153,8 @@
 
     invoke-static {p0}, Lcom/amzp/home/HomeCardController;->sanitizeTopBar(Landroid/app/Activity;)V
 
+    invoke-static {p0}, Lcom/amzp/home/HomeCardController;->scheduleSweep(Landroid/app/Activity;)V
+
     invoke-static {p0}, Lcom/amzp/home/HomeCardController;->contentOf(Landroid/app/Activity;)Landroid/view/ViewGroup;
 
     move-result-object v0
@@ -168,134 +170,188 @@
 .end method
 
 .method private static sanitizeTopBar(Landroid/app/Activity;)V
-    .locals 7
+    .locals 6
 
-    # [AMZP v52] hide hamburger/profile (re-assert) + injected feedback/patcher icons by x-band
-    const v0, 0x7f0a0891    # topBar
-
-    invoke-virtual {p0, v0}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
-
+    # [AMZP v54] full decor-tree scrub: ids + desc keywords + top x-bands + SID badge band
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
     move-result-object v0
-
     if-eqz v0, :done
-
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    move-result-object v0
+    if-eqz v0, :done
     instance-of v1, v0, Landroid/view/ViewGroup;
-
     if-eqz v1, :done
-
     check-cast v0, Landroid/view/ViewGroup;
-
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getWidth()I
-
     move-result v1
-
     if-lez v1, :done
-
-    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
-
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getHeight()I
     move-result v2
-
-    const/4 v3, 0x0
-
-    :loop
-
-    if-ge v3, v2, :done
-
-    invoke-virtual {v0, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v4
-
-    if-nez v4, :next
-
-    invoke-virtual {v4}, Landroid/view/View;->getId()I
-
-    move-result v5
-
-    const v6, 0x7f0a021c    # buttonSideMenu (hamburger)
-
-    if-ne v5, v6, :k1
-
-    goto :kill
-
-    :k1
-
-    const v6, 0x7f0a08e7    # userProfileImage (profile)
-
-    if-ne v5, v6, :k2
-
-    goto :kill
-
-    :k2
-
-    const v6, 0x7f0a01d1    # buttonAccount (profile tap target)
-
-    if-ne v5, v6, :k3
-
-    goto :kill
-
-    :k3
-
-    const v6, 0x7f0a022a    # buttonTutorial
-
-    if-ne v5, v6, :k4
-
-    goto :kill
-
-    :k4
-
-    # t=left+right (2*center). kill when t*1000 in (426W,566W) or (1614W,1746W)
-    invoke-virtual {v4}, Landroid/view/View;->getLeft()I
-
-    move-result v5
-
-    invoke-virtual {v4}, Landroid/view/View;->getRight()I
-
-    move-result v6
-
-    add-int v5, v5, v6    # t = left+right = 2*center
-
-    mul-int/lit16 v5, v5, 0x3e8        # t*1000
-
-    mul-int/lit16 v6, v1, 0x1aa        # W*426
-
-    if-le v5, v6, :b2
-
-    mul-int/lit16 v6, v1, 0x236        # W*566
-
-    if-ge v5, v6, :b2
-
-    goto :kill
-
-    :b2
-
-    mul-int/lit16 v6, v1, 0x64e        # W*1614
-
-    if-le v5, v6, :next
-
-    mul-int/lit16 v6, v1, 0x6ce        # W*1746
-
-    if-ge v5, v6, :next
-
-    goto :kill
-
-    :next
-
-    add-int/lit8 v3, v3, 0x1
-
-    goto :loop
-
-    :kill
-
-    const/16 v6, 0x8
-
-    invoke-virtual {v4, v6}, Landroid/view/View;->setVisibility(I)V
-
-    goto :next
-
+    if-lez v2, :done
+    invoke-static {v0, v1, v2}, Lcom/amzp/home/HomeCardController;->sweepView(Landroid/view/View;II)V
     :done
-
     return-void
 .end method
+
+.method private static sweepView(Landroid/view/View;II)V
+    .locals 8
+
+    if-eqz p0, :ret
+    invoke-virtual {p0}, Landroid/view/View;->getVisibility()I
+    move-result v0
+    if-nez v0, :ret
+
+    # --- known ids ---
+    invoke-virtual {p0}, Landroid/view/View;->getId()I
+    move-result v0
+    const v1, 0x7f0a021c    # buttonSideMenu (hamburger)
+    if-ne v0, v1, :k1
+    goto :kill
+    :k1
+    const v1, 0x7f0a08e7    # userProfileImage
+    if-ne v0, v1, :k2
+    goto :kill
+    :k2
+    const v1, 0x7f0a01d1    # buttonAccount
+    if-ne v0, v1, :k3
+    goto :kill
+    :k3
+    const v1, 0x7f0a022a    # buttonTutorial
+    if-ne v0, v1, :k4
+    goto :kill
+    :k4
+
+    # --- contentDescription keywords ---
+    invoke-virtual {p0}, Landroid/view/View;->getContentDescription()Ljava/lang/CharSequence;
+    move-result-object v0
+    if-eqz v0, :nodesc
+    invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+    move-result-object v0
+    invoke-virtual {v0}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
+    move-result-object v0
+    const-string v1, "feedback"
+    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move-result v1
+    if-nez v1, :d1
+    goto :kill
+    :d1
+    const-string v1, "patcher"
+    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move-result v1
+    if-nez v1, :d2
+    goto :kill
+    :d2
+    const-string v1, "sid"
+    invoke-virtual {v0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    move-result v0
+    if-nez v0, :d3
+    goto :kill
+    :d3
+    :nodesc
+
+    # --- position ---
+    const/4 v0, 0x2
+    new-array v0, v0, [I
+    invoke-virtual {p0, v0}, Landroid/view/View;->getLocationOnScreen([I)V
+    const/4 v1, 0x0
+    aget v1, v0, v1          # x
+    const/4 v2, 0x1
+    aget v2, v0, v2          # y
+    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
+    move-result v3
+    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
+    move-result v4
+    shr-int/lit8 v5, v3, 1
+    add-int v5, v1, v5       # cx
+    shr-int/lit8 v6, v4, 1
+    add-int v6, v2, v6       # cy
+
+    # top region? cy*100 < H*13
+    mul-int/lit8 v7, v6, 0x64
+    mul-int/lit16 v0, p2, 0xd
+    if-ge v7, v0, :badge
+    # top x bands: kill cx*1000 in (200W,300W)=feedback, (700W,78W..) etc.
+    mul-int/lit16 v7, v5, 0x3e8
+    mul-int/lit16 v0, p1, 0xc8    # 200
+    if-le v7, v0, :t2
+    mul-int/lit16 v0, p1, 0x12c   # 300
+    if-ge v7, v0, :t2
+    goto :kill
+    :t2
+    mul-int/lit16 v0, p1, 0x2bc   # 700
+    if-le v7, v0, :t3
+    mul-int/lit16 v0, p1, 0x30c   # 780
+    if-ge v7, v0, :t3
+    goto :kill
+    :t3
+    mul-int/lit16 v0, p1, 0x320   # 800
+    if-le v7, v0, :t4
+    mul-int/lit16 v0, p1, 0x370   # 880
+    if-ge v7, v0, :t4
+    goto :kill
+    :t4
+    mul-int/lit16 v0, p1, 0x384   # 900
+    if-le v7, v0, :badge
+    mul-int/lit16 v0, p1, 0x3fc   # 1020
+    if-ge v7, v0, :badge
+    goto :kill
+
+    # --- SID badge band: mid-right, small view ---
+    :badge
+    mul-int/lit8 v7, v5, 0x64     # cx*100
+    mul-int/lit16 v0, p1, 0x50    # 80
+    if-le v7, v0, :recurse
+    mul-int/lit16 v0, p1, 0x66    # 102
+    if-ge v7, v0, :recurse
+    mul-int/lit8 v7, v6, 0x64     # cy*100
+    mul-int/lit16 v0, p2, 0x2a    # 42
+    if-le v7, v0, :recurse
+    mul-int/lit16 v0, p2, 0x3c    # 60
+    if-ge v7, v0, :recurse
+    div-int/lit8 v0, p1, 0x5      # W/5
+    if-ge v3, v0, :recurse
+    div-int/lit8 v0, p2, 0x8      # H/8
+    if-ge v4, v0, :recurse
+    goto :kill
+
+    :kill
+    const/16 v0, 0x8
+    invoke-virtual {p0, v0}, Landroid/view/View;->setVisibility(I)V
+
+    # --- recurse children ---
+    :recurse
+    instance-of v0, p0, Landroid/view/ViewGroup;
+    if-eqz v0, :ret
+    check-cast p0, Landroid/view/ViewGroup;
+    invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
+    move-result v0
+    const/4 v1, 0x0
+    :loop
+    if-ge v1, v0, :ret
+    invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+    move-result-object v2
+    invoke-static {v2, p1, p2}, Lcom/amzp/home/HomeCardController;->sweepView(Landroid/view/View;II)V
+    add-int/lit8 v1, v1, 0x1
+    goto :loop
+    :ret
+    return-void
+.end method
+
+.method private static scheduleSweep(Landroid/app/Activity;)V
+    .locals 4
+
+    new-instance v0, Lcom/amzp/home/HomeCardController$9;
+    const/4 v1, 0x1
+    invoke-direct {v0, p0, v1}, Lcom/amzp/home/HomeCardController$9;-><init>(Landroid/app/Activity;I)V
+    new-instance v1, Landroid/os/Handler;
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+    move-result-object v2
+    invoke-direct {v1, v2}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+    const-wide/16 v2, 0x190
+    invoke-virtual {v1, v0, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+    return-void
+.end method
+
 
 .method static refreshGreeting(Landroid/app/Activity;)V
     .locals 9
