@@ -225,6 +225,12 @@
     move-result v0
     if-nez v0, :ret
 
+
+    # [AMZP v63] floating SID badge class - pure identity kill.
+    instance-of v0, p0, Lcom/nextmotion/newv;
+    if-eqz v0, :novid63
+    goto :kill
+    :novid63
     # --- known ids (XML-gone views) - main screen only [v62] ---
     sget-boolean v7, Lcom/amzp/home/HomeCardController;->sMain:Z
     if-eqz v7, :noids

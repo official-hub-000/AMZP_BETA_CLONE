@@ -138,11 +138,10 @@
 
     :not_3dlabs
 
-    # [AMZP v62] Download tab = the app's REAL download screen
-    # (ElementDownloadActivity loads https://alightcreative.com/elements
-    # - the official download-options feed). The old findAndClick /
-    # position-band performClick / protect.n(0x6d23) chain had no live
-    # handler in this build and is permanently removed.
+    # [AMZP v63] Download tab opens the AMZP Labs tools page
+# (com.nextmotion.AmzpToolsPage - 'After Motion Z Labs' features list),
+# same target as the Tools tab. ElementDownloadActivity (the
+# alightcreative.com/elements website) is rejected by user request.
     sget-object v0, Lygp/cY;->SPACER:Lygp/cY;
 
     if-ne p1, v0, :not_spacer
@@ -151,7 +150,7 @@
 
     new-instance v0, Landroid/content/Intent;
 
-    const-class v1, Lcom/alightcreative/importer/projectpackage/ElementDownloadActivity;
+    const-class v1, Lcom/nextmotion/AmzpToolsPage;
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 

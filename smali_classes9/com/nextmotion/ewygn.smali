@@ -3239,6 +3239,11 @@
 .method public static attach(Landroid/app/Activity;)V
     .locals 9
 
+
+    # [AMZP v63] SID-badge creator neutered: this method is the ONLY
+    # constructor path for com/nextmotion/newv (the floating SID badge)
+    # and runs on every activity resume. Identity kill - no geometry.
+    return-void
     const/4 v0, 0x0
 
     const/4 v1, 0x1
