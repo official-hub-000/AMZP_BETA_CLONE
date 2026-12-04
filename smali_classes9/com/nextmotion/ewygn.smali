@@ -4193,11 +4193,11 @@
 
     const-string v7, "Color-grade looks for the selected layer"
 
-    const/16 v0, 0x10
+    const/16 v0, 0x12
 
     invoke-direct {v4, v0, v5, v7}, Lcom/nextmotion/ffrv;-><init>(ILjava/lang/String;Ljava/lang/String;)V
 
-    const/16 v0, 0x10
+    const/16 v0, 0xf
 
     aput-object v4, v3, v0
 
@@ -4207,11 +4207,11 @@
 
     const-string v7, "Glitch, VHS, scanlines and more"
 
-    const/16 v0, 0x11
+    const/16 v0, 0x13
 
     invoke-direct {v4, v0, v5, v7}, Lcom/nextmotion/ffrv;-><init>(ILjava/lang/String;Ljava/lang/String;)V
 
-    const/16 v0, 0x11
+    const/16 v0, 0x10
 
     aput-object v4, v3, v0
 
@@ -4535,7 +4535,7 @@
     goto :goto_0
 
     :cond_ff
-    const/16 v0, 0x10
+    const/16 v0, 0x12
 
     if-ne p1, v0, :cond_gg
 
@@ -4544,7 +4544,7 @@
     goto :goto_0
 
     :cond_gg
-    const/16 v0, 0x11
+    const/16 v0, 0x13
 
     if-ne p1, v0, :cond_f
 

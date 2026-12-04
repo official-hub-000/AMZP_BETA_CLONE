@@ -3433,6 +3433,61 @@
     goto :goto_1
 
     :cond_2
+    # [AMZP v72] keep Filters/Video Effects tiles even when a saved order omits them
+    array-length v8, v5
+
+    move v9, v7
+
+    const/4 v10, 0x0
+
+    :amzp_in
+    if-ge v10, v8, :amzp_done
+
+    aget-object v11, p0, v10
+
+    iget v12, v11, Lcom/nextmotion/ffrv;->id:I
+
+    const/16 v13, 0x12
+
+    if-ne v12, v13, :amzp_c19
+
+    goto :amzp_try
+
+    :amzp_c19
+    const/16 v13, 0x13
+
+    if-ne v12, v13, :amzp_next
+
+    :amzp_try
+    const/4 v12, 0x0
+
+    :amzp_j
+    if-ge v12, v9, :amzp_append
+
+    aget-object v13, v5, v12
+
+    if-eq v13, v11, :amzp_next
+
+    add-int/lit8 v12, v12, 0x1
+
+    goto :amzp_j
+
+    :amzp_append
+    if-ge v9, v8, :amzp_room
+
+    goto :amzp_next
+
+    :amzp_room
+    aput-object v11, v5, v9
+
+    add-int/lit8 v9, v9, 0x1
+
+    :amzp_next
+    add-int/lit8 v10, v10, 0x1
+
+    goto :amzp_in
+
+    :amzp_done
     move-object p0, v5
 
     goto :goto_2
