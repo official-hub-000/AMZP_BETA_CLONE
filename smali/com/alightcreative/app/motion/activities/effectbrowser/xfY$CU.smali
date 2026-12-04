@@ -169,7 +169,7 @@
 .end method
 
 .method public l(Lcom/alightcreative/app/motion/activities/effectbrowser/xfY$CU$xfY;I)V
-    .locals 1
+    .locals 2
 
     const-string v0, "holder"
 
@@ -184,6 +184,16 @@
     check-cast v0, Lkotlin/Pair;
 
     invoke-virtual {p1, p2, v0}, Lcom/alightcreative/app/motion/activities/effectbrowser/xfY$CU$xfY;->H(ILkotlin/Pair;)V
+
+    iget-object v1, p1, Landroidx/recyclerview/widget/RecyclerView$VI;->itemView:Landroid/view/View;
+
+    invoke-virtual {v0}, Lkotlin/Pair;->getFirst()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;
+
+    invoke-static {v1, v0}, Lcom/goldmotion/custom/GmCustomSelection;->bind(Landroid/view/View;Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;)V
 
     return-void
 .end method

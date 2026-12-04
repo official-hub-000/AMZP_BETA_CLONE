@@ -298,7 +298,6 @@
         <activity android:name="com.alightcreative.app.motion.activities.effectbrowser.EffectBrowserActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustNothing"/>
         <activity android:name="com.alightcreative.app.motion.activities.FontBrowserActivity" android:screenOrientation="portrait"/>
         <activity android:name="com.alightcreative.importer.projectpackage.ElementDownloadActivity" android:screenOrientation="portrait"/>
-        <activity android:name="com.nextmotion.zp" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:exported="false" android:screenOrientation="portrait"/>
         <activity android:name="com.alightcreative.monetization.ui.PaywallActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize"/>
         <activity android:name="com.alightcreative.app.motion.activities.survey.SurveyActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize"/>
         <activity android:name="com.alightcreative.onboarding.ui.OnboardingActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize"/>
@@ -529,6 +528,7 @@
         <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:excludeFromRecents="true" android:name="com.fyber.inneractive.sdk.activities.InternalStoreWebpageActivity" android:screenOrientation="sensor" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
         <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:hardwareAccelerated="true" android:name="com.fyber.inneractive.sdk.activities.FyberReportAdActivity" android:screenOrientation="fullUser"/>
         <service android:exported="false" android:foregroundServiceType="dataSync" android:name="com.nextmotion.tro"/>
-    </application>
+            <activity android:name="com.goldmotion.custom.GmPickerHost" android:exported="false" android:excludeFromRecents="true" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+</application>
     <uses-permission android:name="com.android.vending.CHECK_LICENSE"/>
 </manifest>

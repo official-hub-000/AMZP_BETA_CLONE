@@ -7086,11 +7086,13 @@
 .end method
 
 .method public static final visualEffectById(Ljava/lang/String;)Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;
-    .locals 1
+    .locals 2
 
     const-string v0, "id"
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    move-object v1, p0
 
     sget-object v0, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->visualEffectsLoaded:Ljava/util/concurrent/CountDownLatch;
 
@@ -7104,6 +7106,13 @@
 
     check-cast p0, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;
 
+    if-nez p0, :gmcond
+
+    invoke-static {v1}, Lcom/goldmotion/custom/GmCustomRegistry;->legacy(Ljava/lang/String;)Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;
+
+    move-result-object p0
+
+    :gmcond
     return-object p0
 .end method
 
