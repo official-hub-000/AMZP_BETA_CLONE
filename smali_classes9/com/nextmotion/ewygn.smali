@@ -6106,6 +6106,19 @@
     const/4 v11, 0x0
 
     :goto_0
+
+    const-string v12, "panel-i="
+
+    invoke-static {v11}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v13
+
+    invoke-virtual {v12, v13}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v12
+
+    invoke-static {v12}, Lcom/nextmotion/CrashReport;->mark(Ljava/lang/String;)V
+
     if-ge v11, v7, :cond_1
 
     new-array v13, v4, [Ljava/lang/Object;
@@ -6143,6 +6156,19 @@
     goto :goto_0
 
     :cond_1
+
+    const-string v12, "panel-total="
+
+    invoke-static {v11}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v13
+
+    invoke-virtual {v12, v13}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v12
+
+    invoke-static {v12}, Lcom/nextmotion/CrashReport;->mark(Ljava/lang/String;)V
+
     new-instance v7, Landroid/widget/ScrollView;
 
     invoke-direct {v7, v0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V

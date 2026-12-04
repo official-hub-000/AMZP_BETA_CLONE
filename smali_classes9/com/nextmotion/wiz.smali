@@ -3221,8 +3221,6 @@
 
     move-result v4
 
-    if-nez v4, :cond_0
-
     goto/16 :goto_2
 
     :cond_0
@@ -3513,6 +3511,25 @@
 
     :cond_3
     :goto_2
+
+    if-eqz p0, :amzp_nm
+
+    array-length v0, p0
+
+    invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v0, "wiz-ret="
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/nextmotion/CrashReport;->mark(Ljava/lang/String;)V
+
+    :amzp_nm
+
     return-object p0
 .end method
 
