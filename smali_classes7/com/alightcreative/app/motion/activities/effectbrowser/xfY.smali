@@ -1869,6 +1869,12 @@
 
     invoke-interface {v0, p0}, Landroid/content/SharedPreferences;->registerOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
 
+    invoke-virtual {p0}, Lcom/alightcreative/app/motion/activities/effectbrowser/CU;->requireActivity()Landroidx/fragment/app/MY;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/goldmotion/custom/GmInstall;->watch(Landroid/app/Activity;)V
+
     return-void
 .end method
 

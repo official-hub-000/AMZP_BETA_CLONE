@@ -3739,7 +3739,7 @@
 
     new-array v1, v0, [Ljava/lang/Object;
 
-    const/16 v2, 0xf
+    const/16 v2, 0x11
 
     new-array v3, v2, [Lcom/nextmotion/ffrv;
 
@@ -4181,9 +4181,39 @@
 
     check-cast v0, Ljava/lang/String;
 
-    invoke-direct {v4, v2, v5, v0}, Lcom/nextmotion/ffrv;-><init>(ILjava/lang/String;Ljava/lang/String;)V
+    const/16 v10, 0xf
+
+    invoke-direct {v4, v10, v5, v0}, Lcom/nextmotion/ffrv;-><init>(ILjava/lang/String;Ljava/lang/String;)V
 
     aput-object v4, v3, v11
+
+    new-instance v4, Lcom/nextmotion/ffrv;
+
+    const-string v5, "Filters"
+
+    const-string v7, "Color-grade looks for the selected layer"
+
+    const/16 v0, 0x10
+
+    invoke-direct {v4, v0, v5, v7}, Lcom/nextmotion/ffrv;-><init>(ILjava/lang/String;Ljava/lang/String;)V
+
+    const/16 v0, 0x10
+
+    aput-object v4, v3, v0
+
+    new-instance v4, Lcom/nextmotion/ffrv;
+
+    const-string v5, "Video Effects"
+
+    const-string v7, "Glitch, VHS, scanlines and more"
+
+    const/16 v0, 0x11
+
+    invoke-direct {v4, v0, v5, v7}, Lcom/nextmotion/ffrv;-><init>(ILjava/lang/String;Ljava/lang/String;)V
+
+    const/16 v0, 0x11
+
+    aput-object v4, v3, v0
 
     aput-object v3, v1, v6
 
@@ -4492,7 +4522,7 @@
     :cond_e
     const/16 v0, 0xf
 
-    if-ne p1, v0, :cond_f
+    if-ne p1, v0, :cond_ff
 
     new-array p1, v4, [Ljava/lang/Object;
 
@@ -4501,6 +4531,24 @@
     const p0, 0x1645b
 
     invoke-static {p0, v5, p1}, Lnp/protect/ۥۡۦۢ;->n(ILjava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    goto :goto_0
+
+    :cond_ff
+    const/16 v0, 0x10
+
+    if-ne p1, v0, :cond_gg
+
+    invoke-static {p0}, Lcom/nextmotion/FxPack;->showFilters(Landroid/app/Activity;)V
+
+    goto :goto_0
+
+    :cond_gg
+    const/16 v0, 0x11
+
+    if-ne p1, v0, :cond_f
+
+    invoke-static {p0}, Lcom/nextmotion/FxPack;->showVideoFx(Landroid/app/Activity;)V
 
     :cond_f
     :goto_0

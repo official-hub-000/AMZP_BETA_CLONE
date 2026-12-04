@@ -1,0 +1,17 @@
+<effect id="amzp.vfx.pixelate" name="Pixelate" desc="Pixelate video effect" category="vfx" thumb="thumb/gm_custom_welcome.webp" tags="amzp,vfx">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Pixelate"/>
+<spinner id="strength" default="0.55" min="0" max="1" label="Strength" step="0.01"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ float px = mix(600.0, 18.0, strength);
+ vec2 uv2 = (floor(uv * px) + 0.5) / px;
+ vec4 src = sampleLayer(uv2);
+ gl_FragColor = src;
+}
+]]></shader>
+</effect>
