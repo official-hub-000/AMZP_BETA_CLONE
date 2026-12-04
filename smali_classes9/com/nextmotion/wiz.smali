@@ -3526,7 +3526,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/nextmotion/CrashReport;->mark(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
 
     :amzp_nm
 

@@ -6117,7 +6117,7 @@
 
     move-result-object v12
 
-    invoke-static {v12}, Lcom/nextmotion/CrashReport;->mark(Ljava/lang/String;)V
+    invoke-static {v12}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
 
     if-ge v11, v7, :cond_1
 
@@ -6167,7 +6167,7 @@
 
     move-result-object v12
 
-    invoke-static {v12}, Lcom/nextmotion/CrashReport;->mark(Ljava/lang/String;)V
+    invoke-static {v12}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
 
     new-instance v7, Landroid/widget/ScrollView;
 
@@ -10527,6 +10527,22 @@
     move-object/from16 v0, p0
 
     move-object/from16 v1, p2
+
+    move-object/from16 v6, p2
+
+    iget v6, v6, Lcom/nextmotion/ffrv;->id:I
+
+    const-string v7, "row-id="
+
+    invoke-static {v6}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v7, v6}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-static {v6}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
 
     new-instance v2, Landroid/widget/LinearLayout;
 

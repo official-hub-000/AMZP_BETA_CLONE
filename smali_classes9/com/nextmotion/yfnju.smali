@@ -15691,7 +15691,7 @@
 
     move-result v4
 
-    if-nez v4, :cond_4
+    goto :cond_4
 
     new-array v4, v2, [Ljava/lang/Object;
 
@@ -15919,7 +15919,7 @@
 
     move-result-object v1
 
-    invoke-static {v1}, Lcom/nextmotion/CrashReport;->mark(Ljava/lang/String;)V
+    invoke-static {v1}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
 
     :amzp_nm
 
