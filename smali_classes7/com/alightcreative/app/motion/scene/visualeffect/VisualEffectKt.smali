@@ -2453,8 +2453,24 @@
 
     invoke-static {v0, p3}, Lfx/Enc;->X(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
 
-    move-object v0, p2
+    :try_start_pre
 
+    new-instance v1, Lcom/alightcreative/app/motion/scene/visualeffect/GmPar;
+
+    const-string v2, "effects_custom"
+
+    const/4 p3, 0x4
+
+    invoke-direct {v1, p0, v2, p2, p3}, Lcom/alightcreative/app/motion/scene/visualeffect/GmPar;-><init>(Landroid/content/Context;Ljava/lang/String;LVbv/c;I)V
+
+    invoke-virtual {v1}, Lcom/alightcreative/app/motion/scene/visualeffect/GmPar;->run()V
+    :try_end_pre
+    .catch Ljava/lang/Throwable; {:try_start_pre .. :try_end_pre} :catch_pre
+
+    goto :pre_after
+
+    :catch_pre
+    :pre_after
     invoke-static {p0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
 
     invoke-static {p0, p1, p2}, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->loadVisualEffects(Landroid/content/Context;Ljava/lang/String;LVbv/c;)Ljava/util/List;
@@ -2490,16 +2506,6 @@
 
     :cond_1
     :try_start_gm
-    new-instance p2, Lcom/alightcreative/app/motion/scene/visualeffect/GmPar;
-
-    const-string v1, "effects_custom"
-
-    const/4 v2, 0x4
-
-    invoke-direct {p2, p0, v1, v0, v2}, Lcom/alightcreative/app/motion/scene/visualeffect/GmPar;-><init>(Landroid/content/Context;Ljava/lang/String;LVbv/c;I)V
-
-    invoke-virtual {p2}, Lcom/alightcreative/app/motion/scene/visualeffect/GmPar;->run()V
-
     sget-object p2, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->loadedVisualEffects:Ljava/util/Map;
 
     sget-object v1, Lcom/alightcreative/app/motion/scene/visualeffect/GmPar;->r4:Ljava/util/List;
