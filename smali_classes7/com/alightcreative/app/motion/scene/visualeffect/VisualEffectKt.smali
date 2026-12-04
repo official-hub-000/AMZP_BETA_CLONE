@@ -2375,6 +2375,16 @@
     return-object p0
 .end method
 
+.method public static final gmFixTags(Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;)Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;
+    .locals 0
+
+    invoke-static {p0}, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->loadVisualEffects$fixTags(Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;)Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
 .method public static final initVisualEffects(Landroid/content/Context;Ljava/lang/String;LVbv/c;)V
     .locals 9
 
@@ -2443,6 +2453,8 @@
 
     invoke-static {v0, p3}, Lfx/Enc;->X(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
 
+    move-object v0, p2
+
     invoke-static {p0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
 
     invoke-static {p0, p1, p2}, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->loadVisualEffects(Landroid/content/Context;Ljava/lang/String;LVbv/c;)Ljava/util/List;
@@ -2477,6 +2489,29 @@
     goto :goto_0
 
     :cond_1
+    :try_start_gm
+    new-instance p2, Lcom/alightcreative/app/motion/scene/visualeffect/GmPar;
+
+    const-string v1, "effects_custom"
+
+    const/4 v2, 0x4
+
+    invoke-direct {p2, p0, v1, v0, v2}, Lcom/alightcreative/app/motion/scene/visualeffect/GmPar;-><init>(Landroid/content/Context;Ljava/lang/String;LVbv/c;I)V
+
+    invoke-virtual {p2}, Lcom/alightcreative/app/motion/scene/visualeffect/GmPar;->run()V
+
+    sget-object p2, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->loadedVisualEffects:Ljava/util/Map;
+
+    sget-object v1, Lcom/alightcreative/app/motion/scene/visualeffect/GmPar;->r4:Ljava/util/List;
+
+    invoke-static {p2, v1}, Lcom/alightcreative/app/motion/scene/visualeffect/GmPar;->addAll(Ljava/util/Map;Ljava/util/List;)V
+    :try_end_gm
+    .catch Ljava/lang/Throwable; {:try_start_gm .. :try_end_gm} :catch_gm
+
+    goto :gm_after
+
+    :catch_gm
+    :gm_after
     sget-object p2, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->visualEffectsLoaded:Ljava/util/concurrent/CountDownLatch;
 
     invoke-virtual {p2}, Ljava/util/concurrent/CountDownLatch;->countDown()V
