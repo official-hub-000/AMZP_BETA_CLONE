@@ -27,6 +27,19 @@ FL, FP, FC = arr("FLABELS"), arr("FPATHS"), arr("FCOLORS")
 VL, VP, VC = arr("VLABELS"), arr("VPATHS"), arr("VCOLORS")
 
 err = []
+
+# Array descriptors in <clinit> MUST be 1-D. A doubled "[" yields String[][]
+# (or int[][]) and ART rejects the class with:
+#   VerifyError: register v0 has type String[][] but expected String[]
+# which crashes the app the first time FxPack is touched.
+clinit = re.search(r"\.method static constructor <clinit>\(\)V(.*?)\.end method",
+                   src, re.S).group(1)
+for line in clinit.split("\n"):
+    if "new-array" in line:
+        if "[[" in line:
+            err.append("2-D array descriptor (would VerifyError): " + line.strip())
+        if "[Ljava/lang/String;" not in line and "[I" not in line:
+            err.append("unexpected new-array type: " + line.strip())
 for name, (size, vals) in [("FL", FL), ("FP", FP), ("FC", FC),
                            ("VL", VL), ("VP", VP), ("VC", VC)]:
     idxs = [x[0] for x in vals]

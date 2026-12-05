@@ -936,7 +936,7 @@ def emit_array(field, typ, values):
     """typ: 's' for String, 'i' for int."""
     n = len(values)
     lines = ["    const/16 v0, %d" % n,
-             "    new-array v0, v0, [%s" % (("[Ljava/lang/String;" if typ == "s" else "[I"))]
+             "    new-array v0, v0, %s" % ("[Ljava/lang/String;" if typ == "s" else "[I")]
     for i, val in enumerate(values):
         lines.append("    const/16 v1, %d" % i)
         if typ == "s":

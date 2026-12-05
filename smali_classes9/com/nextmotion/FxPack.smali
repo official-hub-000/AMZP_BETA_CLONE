@@ -17,7 +17,7 @@
 .method static constructor <clinit>()V
     .locals 3
     const/16 v0, 100
-    new-array v0, v0, [[Ljava/lang/String;
+    new-array v0, v0, [Ljava/lang/String;
     const/16 v1, 0
     const-string v2, "Warm"
     aput-object v2, v0, v1
@@ -321,7 +321,7 @@
     sput-object v0, Lcom/nextmotion/FxPack;->FLABELS:[Ljava/lang/String;
 
     const/16 v0, 100
-    new-array v0, v0, [[Ljava/lang/String;
+    new-array v0, v0, [Ljava/lang/String;
     const/16 v1, 0
     const-string v2, "amzp_fx/f_warm.xml"
     aput-object v2, v0, v1
@@ -625,7 +625,7 @@
     sput-object v0, Lcom/nextmotion/FxPack;->FPATHS:[Ljava/lang/String;
 
     const/16 v0, 100
-    new-array v0, v0, [[I
+    new-array v0, v0, [I
     const/16 v1, 0
     const v2, 0xfff2d9b0
     aput v2, v0, v1
@@ -929,7 +929,7 @@
     sput-object v0, Lcom/nextmotion/FxPack;->FCOLORS:[I
 
     const/16 v0, 105
-    new-array v0, v0, [[Ljava/lang/String;
+    new-array v0, v0, [Ljava/lang/String;
     const/16 v1, 0
     const-string v2, "Glitch"
     aput-object v2, v0, v1
@@ -1248,7 +1248,7 @@
     sput-object v0, Lcom/nextmotion/FxPack;->VLABELS:[Ljava/lang/String;
 
     const/16 v0, 105
-    new-array v0, v0, [[Ljava/lang/String;
+    new-array v0, v0, [Ljava/lang/String;
     const/16 v1, 0
     const-string v2, "amzp_fx/v_glitch.xml"
     aput-object v2, v0, v1
@@ -1567,7 +1567,7 @@
     sput-object v0, Lcom/nextmotion/FxPack;->VPATHS:[Ljava/lang/String;
 
     const/16 v0, 105
-    new-array v0, v0, [[I
+    new-array v0, v0, [I
     const/16 v1, 0
     const v2, 0xffe53935
     aput v2, v0, v1
