@@ -4697,6 +4697,66 @@
 
     invoke-static {v6, v9, v10}, Lcom/nextmotion/ucmdk;->twe(Landroid/widget/LinearLayout;Landroid/view/View;Landroid/widget/TextView;)V
 
+    const-string v2, "Filters"
+
+    const/4 v14, 0x0
+
+    invoke-static {v0, v14}, Lcom/nextmotion/ihvbr;->icon(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v8
+
+    invoke-static {v0, v8, v2, v9, v10}, Lcom/nextmotion/crs;->tile(Landroid/content/Context;Landroid/graphics/drawable/Drawable;Ljava/lang/String;Landroid/view/View;Landroid/widget/TextView;)Landroid/widget/LinearLayout;
+
+    move-result-object v2
+
+    new-instance v8, Lcom/nextmotion/roj;
+
+    const/4 v14, 0x7
+
+    invoke-direct {v8, v14}, Lcom/nextmotion/roj;-><init>(I)V
+
+    invoke-virtual {v2, v8}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v8, v5, v11, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    iput v12, v8, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    iput v12, v8, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+
+    invoke-virtual {v6, v2, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    const-string v2, "Video Effects"
+
+    const/4 v14, 0x1
+
+    invoke-static {v0, v14}, Lcom/nextmotion/crs;->icon(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v8
+
+    invoke-static {v0, v8, v2, v9, v10}, Lcom/nextmotion/crs;->tile(Landroid/content/Context;Landroid/graphics/drawable/Drawable;Ljava/lang/String;Landroid/view/View;Landroid/widget/TextView;)Landroid/widget/LinearLayout;
+
+    move-result-object v2
+
+    new-instance v8, Lcom/nextmotion/roj;
+
+    const/16 v14, 0x8
+
+    invoke-direct {v8, v14}, Lcom/nextmotion/roj;-><init>(I)V
+
+    invoke-virtual {v2, v8}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v8, v5, v11, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    iput v12, v8, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    iput v12, v8, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+
+    invoke-virtual {v6, v2, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
     new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
 
     const/4 v8, -0x1

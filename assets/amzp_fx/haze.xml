@@ -1,0 +1,35 @@
+<effect id="amzp.filter.haze" name="Haze" desc="Haze filter" category="filter" thumb="thumb/gm_custom_welcome.webp" tags="amzp,filter">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Haze"/>
+<spinner id="radius" default="0.45" min="0" max="1" label="Radius" step="0.01"/>
+<spinner id="bloom" default="0.50" min="0" max="1" label="Bloom" step="0.01"/>
+<spinner id="brightness" default="0.05" min="-0.5" max="0.5" label="Brightness" step="0.01"/>
+<spinner id="vignette" default="0.25" min="0" max="1" label="Vignette" step="0.01"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ vec4 src = sampleLayer(uv);
+ float r = radius * 0.012;
+ vec3 blur = src.rgb;
+ blur += sampleLayer(uv + vec2(r, 0.0)).rgb;
+ blur += sampleLayer(uv - vec2(r, 0.0)).rgb;
+ blur += sampleLayer(uv + vec2(0.0, r)).rgb;
+ blur += sampleLayer(uv - vec2(0.0, r)).rgb;
+ blur += sampleLayer(uv + vec2(r, r)).rgb;
+ blur += sampleLayer(uv - vec2(r, r)).rgb;
+ blur += sampleLayer(uv + vec2(r, -r)).rgb;
+ blur += sampleLayer(uv - vec2(r, -r)).rgb;
+ blur /= 9.0;
+ float lum = dot(blur, vec3(0.299, 0.587, 0.114));
+ vec3 hi = blur * smoothstep(0.55, 1.0, lum);
+ vec3 c = mix(src.rgb, blur, radius * 0.7);
+ c += hi * bloom * 0.9;
+ c += brightness;
+ vec2 d = uv - vec2(0.5);
+ c *= 1.0 - vignette * smoothstep(0.25, 0.95, length(d) * 1.35);
+ gl_FragColor = vec4(clamp(c, 0.0, 1.0), src.a);
+}]]></shader>
+</effect>

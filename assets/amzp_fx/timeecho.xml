@@ -1,0 +1,18 @@
+<effect id="amzp.vfx.timeecho" name="Time Echo" desc="Time Echo video effect" category="vfx" thumb="thumb/gm_custom_welcome.webp" tags="amzp,vfx">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Time Echo"/>
+<spinner id="strength" default="0.70" min="0" max="1" label="Strength" step="0.01"/>
+<spinner id="speed" default="1.00" min="0.1" max="3" label="Speed" step="0.05"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ float t = acTime * speed;
+ vec4 a = sampleLayer(uv);
+ vec4 b = sampleLayer(uv + vec2(0.012 * strength, 0.006 * strength));
+ vec4 c = sampleLayer(uv + vec2(0.024 * strength, 0.012 * strength));
+ gl_FragColor = vec4((a.rgb + b.rgb * 0.6 + c.rgb * 0.35) / 1.95, a.a);
+}]]></shader>
+</effect>

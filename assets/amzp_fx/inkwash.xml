@@ -1,0 +1,17 @@
+<effect id="amzp.vfx.inkwash" name="Ink Wash" desc="Ink Wash video effect" category="vfx" thumb="thumb/gm_custom_welcome.webp" tags="amzp,vfx">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Ink Wash"/>
+<spinner id="strength" default="0.70" min="0" max="1" label="Strength" step="0.01"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ float l = dot(sampleLayer(uv).rgb, vec3(0.299, 0.587, 0.114));
+ vec3 c = mix(vec3(1.0), vec3(0.05), smoothstep(0.35, 0.75, l));
+ float n = fract(sin(dot(floor(uv * 500.0), vec2(12.9898, 78.233))) * 43758.5453);
+ c = mix(c, vec3(1.0), step(0.93, n) * 0.6);
+ gl_FragColor = vec4(mix(sampleLayer(uv).rgb, c, strength), 1.0);
+}]]></shader>
+</effect>

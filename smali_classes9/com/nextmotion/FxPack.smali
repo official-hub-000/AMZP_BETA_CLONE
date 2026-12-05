@@ -16,8 +16,8 @@
 
 .method static constructor <clinit>()V
     .locals 3
-    const/16 v0, 16
-    new-array v0, v0, [Ljava/lang/String;
+    const/16 v0, 100
+    new-array v0, v0, [[Ljava/lang/String;
     const/16 v1, 0
     const-string v2, "Warm"
     aput-object v2, v0, v1
@@ -66,10 +66,262 @@
     const/16 v1, 15
     const-string v2, "Teal"
     aput-object v2, v0, v1
+    const/16 v1, 16
+    const-string v2, "Ember"
+    aput-object v2, v0, v1
+    const/16 v1, 17
+    const-string v2, "Arctic"
+    aput-object v2, v0, v1
+    const/16 v1, 18
+    const-string v2, "Orchid"
+    aput-object v2, v0, v1
+    const/16 v1, 19
+    const-string v2, "Citrus"
+    aput-object v2, v0, v1
+    const/16 v1, 20
+    const-string v2, "Ocean"
+    aput-object v2, v0, v1
+    const/16 v1, 21
+    const-string v2, "Crimson"
+    aput-object v2, v0, v1
+    const/16 v1, 22
+    const-string v2, "Forest"
+    aput-object v2, v0, v1
+    const/16 v1, 23
+    const-string v2, "Amber"
+    aput-object v2, v0, v1
+    const/16 v1, 24
+    const-string v2, "Slate"
+    aput-object v2, v0, v1
+    const/16 v1, 25
+    const-string v2, "Ivory"
+    aput-object v2, v0, v1
+    const/16 v1, 26
+    const-string v2, "Coral"
+    aput-object v2, v0, v1
+    const/16 v1, 27
+    const-string v2, "Mint"
+    aput-object v2, v0, v1
+    const/16 v1, 28
+    const-string v2, "Plum"
+    aput-object v2, v0, v1
+    const/16 v1, 29
+    const-string v2, "Sand"
+    aput-object v2, v0, v1
+    const/16 v1, 30
+    const-string v2, "Indigo"
+    aput-object v2, v0, v1
+    const/16 v1, 31
+    const-string v2, "Gold"
+    aput-object v2, v0, v1
+    const/16 v1, 32
+    const-string v2, "Steel"
+    aput-object v2, v0, v1
+    const/16 v1, 33
+    const-string v2, "Rosewood"
+    aput-object v2, v0, v1
+    const/16 v1, 34
+    const-string v2, "Jade"
+    aput-object v2, v0, v1
+    const/16 v1, 35
+    const-string v2, "Sunbeam"
+    aput-object v2, v0, v1
+    const/16 v1, 36
+    const-string v2, "Midnight"
+    aput-object v2, v0, v1
+    const/16 v1, 37
+    const-string v2, "Blush"
+    aput-object v2, v0, v1
+    const/16 v1, 38
+    const-string v2, "Moss"
+    aput-object v2, v0, v1
+    const/16 v1, 39
+    const-string v2, "Copper"
+    aput-object v2, v0, v1
+    const/16 v1, 40
+    const-string v2, "Glacier"
+    aput-object v2, v0, v1
+    const/16 v1, 41
+    const-string v2, "Wine"
+    aput-object v2, v0, v1
+    const/16 v1, 42
+    const-string v2, "Lime"
+    aput-object v2, v0, v1
+    const/16 v1, 43
+    const-string v2, "Smoke"
+    aput-object v2, v0, v1
+    const/16 v1, 44
+    const-string v2, "Peach"
+    aput-object v2, v0, v1
+    const/16 v1, 45
+    const-string v2, "Cobalt"
+    aput-object v2, v0, v1
+    const/16 v1, 46
+    const-string v2, "Graphite"
+    aput-object v2, v0, v1
+    const/16 v1, 47
+    const-string v2, "Silver"
+    aput-object v2, v0, v1
+    const/16 v1, 48
+    const-string v2, "Charcoal"
+    aput-object v2, v0, v1
+    const/16 v1, 49
+    const-string v2, "Chalk"
+    aput-object v2, v0, v1
+    const/16 v1, 50
+    const-string v2, "Sepia"
+    aput-object v2, v0, v1
+    const/16 v1, 51
+    const-string v2, "Ink"
+    aput-object v2, v0, v1
+    const/16 v1, 52
+    const-string v2, "Frost"
+    aput-object v2, v0, v1
+    const/16 v1, 53
+    const-string v2, "Carbon"
+    aput-object v2, v0, v1
+    const/16 v1, 54
+    const-string v2, "Pearl"
+    aput-object v2, v0, v1
+    const/16 v1, 55
+    const-string v2, "Onyx"
+    aput-object v2, v0, v1
+    const/16 v1, 56
+    const-string v2, "Mist"
+    aput-object v2, v0, v1
+    const/16 v1, 57
+    const-string v2, "Iron"
+    aput-object v2, v0, v1
+    const/16 v1, 58
+    const-string v2, "Teal Orange"
+    aput-object v2, v0, v1
+    const/16 v1, 59
+    const-string v2, "Purple Gold"
+    aput-object v2, v0, v1
+    const/16 v1, 60
+    const-string v2, "Red Cyan"
+    aput-object v2, v0, v1
+    const/16 v1, 61
+    const-string v2, "Blue Pink"
+    aput-object v2, v0, v1
+    const/16 v1, 62
+    const-string v2, "Green Magenta"
+    aput-object v2, v0, v1
+    const/16 v1, 63
+    const-string v2, "Amber Navy"
+    aput-object v2, v0, v1
+    const/16 v1, 64
+    const-string v2, "Rose Slate"
+    aput-object v2, v0, v1
+    const/16 v1, 65
+    const-string v2, "Lime Violet"
+    aput-object v2, v0, v1
+    const/16 v1, 66
+    const-string v2, "Coral Indigo"
+    aput-object v2, v0, v1
+    const/16 v1, 67
+    const-string v2, "Mint Crimson"
+    aput-object v2, v0, v1
+    const/16 v1, 68
+    const-string v2, "Channel Swap"
+    aput-object v2, v0, v1
+    const/16 v1, 69
+    const-string v2, "Channel Rotate"
+    aput-object v2, v0, v1
+    const/16 v1, 70
+    const-string v2, "Channel Reverse"
+    aput-object v2, v0, v1
+    const/16 v1, 71
+    const-string v2, "Green Only"
+    aput-object v2, v0, v1
+    const/16 v1, 72
+    const-string v2, "Blue Only"
+    aput-object v2, v0, v1
+    const/16 v1, 73
+    const-string v2, "Red Only"
+    aput-object v2, v0, v1
+    const/16 v1, 74
+    const-string v2, "Luma Spread"
+    aput-object v2, v0, v1
+    const/16 v1, 75
+    const-string v2, "Channel Ghost"
+    aput-object v2, v0, v1
+    const/16 v1, 76
+    const-string v2, "Kodachrome"
+    aput-object v2, v0, v1
+    const/16 v1, 77
+    const-string v2, "Ektachrome"
+    aput-object v2, v0, v1
+    const/16 v1, 78
+    const-string v2, "Trix 400"
+    aput-object v2, v0, v1
+    const/16 v1, 79
+    const-string v2, "Polaroid"
+    aput-object v2, v0, v1
+    const/16 v1, 80
+    const-string v2, "Super 8"
+    aput-object v2, v0, v1
+    const/16 v1, 81
+    const-string v2, "CineStill"
+    aput-object v2, v0, v1
+    const/16 v1, 82
+    const-string v2, "Portra"
+    aput-object v2, v0, v1
+    const/16 v1, 83
+    const-string v2, "Velvia"
+    aput-object v2, v0, v1
+    const/16 v1, 84
+    const-string v2, "Ilford"
+    aput-object v2, v0, v1
+    const/16 v1, 85
+    const-string v2, "Gold 200"
+    aput-object v2, v0, v1
+    const/16 v1, 86
+    const-string v2, "Expired"
+    aput-object v2, v0, v1
+    const/16 v1, 87
+    const-string v2, "Noir Film"
+    aput-object v2, v0, v1
+    const/16 v1, 88
+    const-string v2, "Dreamy"
+    aput-object v2, v0, v1
+    const/16 v1, 89
+    const-string v2, "Bloom"
+    aput-object v2, v0, v1
+    const/16 v1, 90
+    const-string v2, "Halation"
+    aput-object v2, v0, v1
+    const/16 v1, 91
+    const-string v2, "Velvet"
+    aput-object v2, v0, v1
+    const/16 v1, 92
+    const-string v2, "Glow"
+    aput-object v2, v0, v1
+    const/16 v1, 93
+    const-string v2, "Haze"
+    aput-object v2, v0, v1
+    const/16 v1, 94
+    const-string v2, "Soft Focus"
+    aput-object v2, v0, v1
+    const/16 v1, 95
+    const-string v2, "Gauze"
+    aput-object v2, v0, v1
+    const/16 v1, 96
+    const-string v2, "Aura"
+    aput-object v2, v0, v1
+    const/16 v1, 97
+    const-string v2, "Luminous"
+    aput-object v2, v0, v1
+    const/16 v1, 98
+    const-string v2, "Silk"
+    aput-object v2, v0, v1
+    const/16 v1, 99
+    const-string v2, "Neon Soft"
+    aput-object v2, v0, v1
     sput-object v0, Lcom/nextmotion/FxPack;->FLABELS:[Ljava/lang/String;
 
-    const/16 v0, 16
-    new-array v0, v0, [Ljava/lang/String;
+    const/16 v0, 100
+    new-array v0, v0, [[Ljava/lang/String;
     const/16 v1, 0
     const-string v2, "amzp_fx/f_warm.xml"
     aput-object v2, v0, v1
@@ -118,10 +370,262 @@
     const/16 v1, 15
     const-string v2, "amzp_fx/f_teal.xml"
     aput-object v2, v0, v1
+    const/16 v1, 16
+    const-string v2, "amzp_fx/ember.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 17
+    const-string v2, "amzp_fx/arctic.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 18
+    const-string v2, "amzp_fx/orchid.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 19
+    const-string v2, "amzp_fx/citrus.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 20
+    const-string v2, "amzp_fx/ocean.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 21
+    const-string v2, "amzp_fx/crimson.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 22
+    const-string v2, "amzp_fx/forest.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 23
+    const-string v2, "amzp_fx/amber.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 24
+    const-string v2, "amzp_fx/slate.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 25
+    const-string v2, "amzp_fx/ivory.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 26
+    const-string v2, "amzp_fx/coral.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 27
+    const-string v2, "amzp_fx/mint.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 28
+    const-string v2, "amzp_fx/plum.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 29
+    const-string v2, "amzp_fx/sand.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 30
+    const-string v2, "amzp_fx/indigo.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 31
+    const-string v2, "amzp_fx/gold.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 32
+    const-string v2, "amzp_fx/steel.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 33
+    const-string v2, "amzp_fx/rosewood.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 34
+    const-string v2, "amzp_fx/jade.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 35
+    const-string v2, "amzp_fx/sunbeam.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 36
+    const-string v2, "amzp_fx/midnight.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 37
+    const-string v2, "amzp_fx/blush.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 38
+    const-string v2, "amzp_fx/moss.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 39
+    const-string v2, "amzp_fx/copper.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 40
+    const-string v2, "amzp_fx/glacier.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 41
+    const-string v2, "amzp_fx/wine.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 42
+    const-string v2, "amzp_fx/lime.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 43
+    const-string v2, "amzp_fx/smoke.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 44
+    const-string v2, "amzp_fx/peach.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 45
+    const-string v2, "amzp_fx/cobalt.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 46
+    const-string v2, "amzp_fx/graphite.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 47
+    const-string v2, "amzp_fx/silver.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 48
+    const-string v2, "amzp_fx/charcoal.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 49
+    const-string v2, "amzp_fx/chalk.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 50
+    const-string v2, "amzp_fx/sepia1.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 51
+    const-string v2, "amzp_fx/ink.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 52
+    const-string v2, "amzp_fx/frost.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 53
+    const-string v2, "amzp_fx/carbon.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 54
+    const-string v2, "amzp_fx/pearl.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 55
+    const-string v2, "amzp_fx/onyx.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 56
+    const-string v2, "amzp_fx/mist.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 57
+    const-string v2, "amzp_fx/iron.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 58
+    const-string v2, "amzp_fx/duotone_teal_orange.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 59
+    const-string v2, "amzp_fx/duotone_purple_gold.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 60
+    const-string v2, "amzp_fx/duotone_red_cyan.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 61
+    const-string v2, "amzp_fx/duotone_blue_pink.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 62
+    const-string v2, "amzp_fx/duotone_green_magenta.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 63
+    const-string v2, "amzp_fx/duotone_amber_navy.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 64
+    const-string v2, "amzp_fx/duotone_rose_slate.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 65
+    const-string v2, "amzp_fx/duotone_lime_violet.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 66
+    const-string v2, "amzp_fx/duotone_coral_indigo.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 67
+    const-string v2, "amzp_fx/duotone_mint_crimson.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 68
+    const-string v2, "amzp_fx/channel_swap.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 69
+    const-string v2, "amzp_fx/channel_rotate.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 70
+    const-string v2, "amzp_fx/channel_reverse.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 71
+    const-string v2, "amzp_fx/channel_green.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 72
+    const-string v2, "amzp_fx/channel_blue.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 73
+    const-string v2, "amzp_fx/channel_red.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 74
+    const-string v2, "amzp_fx/channel_luma.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 75
+    const-string v2, "amzp_fx/channel_ghost.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 76
+    const-string v2, "amzp_fx/kodachrome.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 77
+    const-string v2, "amzp_fx/ektachrome.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 78
+    const-string v2, "amzp_fx/trix.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 79
+    const-string v2, "amzp_fx/polaroid.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 80
+    const-string v2, "amzp_fx/super8.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 81
+    const-string v2, "amzp_fx/cinestill.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 82
+    const-string v2, "amzp_fx/portra.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 83
+    const-string v2, "amzp_fx/velvia.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 84
+    const-string v2, "amzp_fx/ilford.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 85
+    const-string v2, "amzp_fx/gold200.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 86
+    const-string v2, "amzp_fx/expired.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 87
+    const-string v2, "amzp_fx/noirfilm.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 88
+    const-string v2, "amzp_fx/dreamy.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 89
+    const-string v2, "amzp_fx/bloom.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 90
+    const-string v2, "amzp_fx/halation.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 91
+    const-string v2, "amzp_fx/velvet.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 92
+    const-string v2, "amzp_fx/glow.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 93
+    const-string v2, "amzp_fx/haze.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 94
+    const-string v2, "amzp_fx/softfocus.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 95
+    const-string v2, "amzp_fx/gauze.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 96
+    const-string v2, "amzp_fx/aura.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 97
+    const-string v2, "amzp_fx/luminous.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 98
+    const-string v2, "amzp_fx/silk.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 99
+    const-string v2, "amzp_fx/neonsoft.xml"
+    aput-object v2, v0, v1
     sput-object v0, Lcom/nextmotion/FxPack;->FPATHS:[Ljava/lang/String;
 
-    const/16 v0, 16
-    new-array v0, v0, [I
+    const/16 v0, 100
+    new-array v0, v0, [[I
     const/16 v1, 0
     const v2, 0xfff2d9b0
     aput v2, v0, v1
@@ -170,10 +674,262 @@
     const/16 v1, 15
     const v2, 0xff4db6ac
     aput v2, v0, v1
+    const/16 v1, 16
+    const v2, 0xffff7043
+    aput v2, v0, v1
+    const/16 v1, 17
+    const v2, 0xff80d8ff
+    aput v2, v0, v1
+    const/16 v1, 18
+    const v2, 0xffce93d8
+    aput v2, v0, v1
+    const/16 v1, 19
+    const v2, 0xffffd54f
+    aput v2, v0, v1
+    const/16 v1, 20
+    const v2, 0xff26c6da
+    aput v2, v0, v1
+    const/16 v1, 21
+    const v2, 0xffef5350
+    aput v2, v0, v1
+    const/16 v1, 22
+    const v2, 0xff66bb6a
+    aput v2, v0, v1
+    const/16 v1, 23
+    const v2, 0xffffb300
+    aput v2, v0, v1
+    const/16 v1, 24
+    const v2, 0xff78909c
+    aput v2, v0, v1
+    const/16 v1, 25
+    const v2, 0xfff5f5f5
+    aput v2, v0, v1
+    const/16 v1, 26
+    const v2, 0xffff8a65
+    aput v2, v0, v1
+    const/16 v1, 27
+    const v2, 0xff80cbc4
+    aput v2, v0, v1
+    const/16 v1, 28
+    const v2, 0xff8e24aa
+    aput v2, v0, v1
+    const/16 v1, 29
+    const v2, 0xffd7ccc8
+    aput v2, v0, v1
+    const/16 v1, 30
+    const v2, 0xff5c6bc0
+    aput v2, v0, v1
+    const/16 v1, 31
+    const v2, 0xffffd700
+    aput v2, v0, v1
+    const/16 v1, 32
+    const v2, 0xff90a4ae
+    aput v2, v0, v1
+    const/16 v1, 33
+    const v2, 0xffad1457
+    aput v2, v0, v1
+    const/16 v1, 34
+    const v2, 0xff26a69a
+    aput v2, v0, v1
+    const/16 v1, 35
+    const v2, 0xfffff176
+    aput v2, v0, v1
+    const/16 v1, 36
+    const v2, 0xff283593
+    aput v2, v0, v1
+    const/16 v1, 37
+    const v2, 0xfff8bbd0
+    aput v2, v0, v1
+    const/16 v1, 38
+    const v2, 0xff558b2f
+    aput v2, v0, v1
+    const/16 v1, 39
+    const v2, 0xffbf8700
+    aput v2, v0, v1
+    const/16 v1, 40
+    const v2, 0xffb3e5fc
+    aput v2, v0, v1
+    const/16 v1, 41
+    const v2, 0xff880e4f
+    aput v2, v0, v1
+    const/16 v1, 42
+    const v2, 0xffc6ff00
+    aput v2, v0, v1
+    const/16 v1, 43
+    const v2, 0xff616161
+    aput v2, v0, v1
+    const/16 v1, 44
+    const v2, 0xffffcc80
+    aput v2, v0, v1
+    const/16 v1, 45
+    const v2, 0xff1565c0
+    aput v2, v0, v1
+    const/16 v1, 46
+    const v2, 0xff455a64
+    aput v2, v0, v1
+    const/16 v1, 47
+    const v2, 0xffcfd8dc
+    aput v2, v0, v1
+    const/16 v1, 48
+    const v2, 0xff212121
+    aput v2, v0, v1
+    const/16 v1, 49
+    const v2, 0xffeeeeee
+    aput v2, v0, v1
+    const/16 v1, 50
+    const v2, 0xff8d6e63
+    aput v2, v0, v1
+    const/16 v1, 51
+    const v2, 0xff000000
+    aput v2, v0, v1
+    const/16 v1, 52
+    const v2, 0xffe0f7fa
+    aput v2, v0, v1
+    const/16 v1, 53
+    const v2, 0xff37474f
+    aput v2, v0, v1
+    const/16 v1, 54
+    const v2, 0xfffafafa
+    aput v2, v0, v1
+    const/16 v1, 55
+    const v2, 0xff1b1b1b
+    aput v2, v0, v1
+    const/16 v1, 56
+    const v2, 0xffb0bec5
+    aput v2, v0, v1
+    const/16 v1, 57
+    const v2, 0xff546e7a
+    aput v2, v0, v1
+    const/16 v1, 58
+    const v2, 0xff00acc1
+    aput v2, v0, v1
+    const/16 v1, 59
+    const v2, 0xff8e24aa
+    aput v2, v0, v1
+    const/16 v1, 60
+    const v2, 0xffe53935
+    aput v2, v0, v1
+    const/16 v1, 61
+    const v2, 0xff1e88e5
+    aput v2, v0, v1
+    const/16 v1, 62
+    const v2, 0xff43a047
+    aput v2, v0, v1
+    const/16 v1, 63
+    const v2, 0xffffb300
+    aput v2, v0, v1
+    const/16 v1, 64
+    const v2, 0xffec407a
+    aput v2, v0, v1
+    const/16 v1, 65
+    const v2, 0xffc6ff00
+    aput v2, v0, v1
+    const/16 v1, 66
+    const v2, 0xffff7043
+    aput v2, v0, v1
+    const/16 v1, 67
+    const v2, 0xff26a69a
+    aput v2, v0, v1
+    const/16 v1, 68
+    const v2, 0xff1e88e5
+    aput v2, v0, v1
+    const/16 v1, 69
+    const v2, 0xff43a047
+    aput v2, v0, v1
+    const/16 v1, 70
+    const v2, 0xffe53935
+    aput v2, v0, v1
+    const/16 v1, 71
+    const v2, 0xff00e676
+    aput v2, v0, v1
+    const/16 v1, 72
+    const v2, 0xff2979ff
+    aput v2, v0, v1
+    const/16 v1, 73
+    const v2, 0xffd50000
+    aput v2, v0, v1
+    const/16 v1, 74
+    const v2, 0xffffd600
+    aput v2, v0, v1
+    const/16 v1, 75
+    const v2, 0xff00b0ff
+    aput v2, v0, v1
+    const/16 v1, 76
+    const v2, 0xffd8c9a3
+    aput v2, v0, v1
+    const/16 v1, 77
+    const v2, 0xffcfe3f5
+    aput v2, v0, v1
+    const/16 v1, 78
+    const v2, 0xff9e9e9e
+    aput v2, v0, v1
+    const/16 v1, 79
+    const v2, 0xffe8e0d5
+    aput v2, v0, v1
+    const/16 v1, 80
+    const v2, 0xffc9a87c
+    aput v2, v0, v1
+    const/16 v1, 81
+    const v2, 0xffff6b6b
+    aput v2, v0, v1
+    const/16 v1, 82
+    const v2, 0xffffc1c8
+    aput v2, v0, v1
+    const/16 v1, 83
+    const v2, 0xff4db6ac
+    aput v2, v0, v1
+    const/16 v1, 84
+    const v2, 0xff37474f
+    aput v2, v0, v1
+    const/16 v1, 85
+    const v2, 0xffffe082
+    aput v2, v0, v1
+    const/16 v1, 86
+    const v2, 0xffe0bfa0
+    aput v2, v0, v1
+    const/16 v1, 87
+    const v2, 0xff5c6b8a
+    aput v2, v0, v1
+    const/16 v1, 88
+    const v2, 0xfff8bbd0
+    aput v2, v0, v1
+    const/16 v1, 89
+    const v2, 0xfffff9c4
+    aput v2, v0, v1
+    const/16 v1, 90
+    const v2, 0xffffab91
+    aput v2, v0, v1
+    const/16 v1, 91
+    const v2, 0xffce93d8
+    aput v2, v0, v1
+    const/16 v1, 92
+    const v2, 0xfffff176
+    aput v2, v0, v1
+    const/16 v1, 93
+    const v2, 0xffb0bec5
+    aput v2, v0, v1
+    const/16 v1, 94
+    const v2, 0xfffce4ec
+    aput v2, v0, v1
+    const/16 v1, 95
+    const v2, 0xfff5f5f5
+    aput v2, v0, v1
+    const/16 v1, 96
+    const v2, 0xffb388ff
+    aput v2, v0, v1
+    const/16 v1, 97
+    const v2, 0xff80d8ff
+    aput v2, v0, v1
+    const/16 v1, 98
+    const v2, 0xfff5f5dc
+    aput v2, v0, v1
+    const/16 v1, 99
+    const v2, 0xff18ffff
+    aput v2, v0, v1
     sput-object v0, Lcom/nextmotion/FxPack;->FCOLORS:[I
 
-    const/16 v0, 10
-    new-array v0, v0, [Ljava/lang/String;
+    const/16 v0, 105
+    new-array v0, v0, [[Ljava/lang/String;
     const/16 v1, 0
     const-string v2, "Glitch"
     aput-object v2, v0, v1
@@ -204,10 +960,295 @@
     const/16 v1, 9
     const-string v2, "Negative"
     aput-object v2, v0, v1
+    const/16 v1, 10
+    const-string v2, "Swirl"
+    aput-object v2, v0, v1
+    const/16 v1, 11
+    const-string v2, "Bulge"
+    aput-object v2, v0, v1
+    const/16 v1, 12
+    const-string v2, "Pinch"
+    aput-object v2, v0, v1
+    const/16 v1, 13
+    const-string v2, "Fisheye"
+    aput-object v2, v0, v1
+    const/16 v1, 14
+    const-string v2, "Ripple"
+    aput-object v2, v0, v1
+    const/16 v1, 15
+    const-string v2, "Deep Ripple"
+    aput-object v2, v0, v1
+    const/16 v1, 16
+    const-string v2, "Squeeze"
+    aput-object v2, v0, v1
+    const/16 v1, 17
+    const-string v2, "Wobble"
+    aput-object v2, v0, v1
+    const/16 v1, 18
+    const-string v2, "Twist"
+    aput-object v2, v0, v1
+    const/16 v1, 19
+    const-string v2, "Sphere"
+    aput-object v2, v0, v1
+    const/16 v1, 20
+    const-string v2, "Jelly"
+    aput-object v2, v0, v1
+    const/16 v1, 21
+    const-string v2, "Flag"
+    aput-object v2, v0, v1
+    const/16 v1, 22
+    const-string v2, "Melt"
+    aput-object v2, v0, v1
+    const/16 v1, 23
+    const-string v2, "Zoom Distort"
+    aput-object v2, v0, v1
+    const/16 v1, 24
+    const-string v2, "Horizontal Drift"
+    aput-object v2, v0, v1
+    const/16 v1, 25
+    const-string v2, "Vertical Roll"
+    aput-object v2, v0, v1
+    const/16 v1, 26
+    const-string v2, "Mosaic"
+    aput-object v2, v0, v1
+    const/16 v1, 27
+    const-string v2, "Blocky"
+    aput-object v2, v0, v1
+    const/16 v1, 28
+    const-string v2, "Coarse"
+    aput-object v2, v0, v1
+    const/16 v1, 29
+    const-string v2, "Dot Matrix"
+    aput-object v2, v0, v1
+    const/16 v1, 30
+    const-string v2, "Halftone"
+    aput-object v2, v0, v1
+    const/16 v1, 31
+    const-string v2, "Dither"
+    aput-object v2, v0, v1
+    const/16 v1, 32
+    const-string v2, "CRT"
+    aput-object v2, v0, v1
+    const/16 v1, 33
+    const-string v2, "Bricks"
+    aput-object v2, v0, v1
+    const/16 v1, 34
+    const-string v2, "Low Res"
+    aput-object v2, v0, v1
+    const/16 v1, 35
+    const-string v2, "Grid Cells"
+    aput-object v2, v0, v1
+    const/16 v1, 36
+    const-string v2, "Chunky"
+    aput-object v2, v0, v1
+    const/16 v1, 37
+    const-string v2, "Tear"
+    aput-object v2, v0, v1
+    const/16 v1, 38
+    const-string v2, "Datamosh"
+    aput-object v2, v0, v1
+    const/16 v1, 39
+    const-string v2, "Block Noise"
+    aput-object v2, v0, v1
+    const/16 v1, 40
+    const-string v2, "Channel Slip"
+    aput-object v2, v0, v1
+    const/16 v1, 41
+    const-string v2, "Horizontal Slip"
+    aput-object v2, v0, v1
+    const/16 v1, 42
+    const-string v2, "RGB Wave"
+    aput-object v2, v0, v1
+    const/16 v1, 43
+    const-string v2, "Scan Jump"
+    aput-object v2, v0, v1
+    const/16 v1, 44
+    const-string v2, "VHS Distort"
+    aput-object v2, v0, v1
+    const/16 v1, 45
+    const-string v2, "Slice"
+    aput-object v2, v0, v1
+    const/16 v1, 46
+    const-string v2, "Dropout"
+    aput-object v2, v0, v1
+    const/16 v1, 47
+    const-string v2, "Chroma Hold"
+    aput-object v2, v0, v1
+    const/16 v1, 48
+    const-string v2, "White Roll"
+    aput-object v2, v0, v1
+    const/16 v1, 49
+    const-string v2, "Glitch Bars"
+    aput-object v2, v0, v1
+    const/16 v1, 50
+    const-string v2, "Blinds"
+    aput-object v2, v0, v1
+    const/16 v1, 51
+    const-string v2, "Venetian"
+    aput-object v2, v0, v1
+    const/16 v1, 52
+    const-string v2, "Grid"
+    aput-object v2, v0, v1
+    const/16 v1, 53
+    const-string v2, "Interlace"
+    aput-object v2, v0, v1
+    const/16 v1, 54
+    const-string v2, "TV Lines"
+    aput-object v2, v0, v1
+    const/16 v1, 55
+    const-string v2, "Slats"
+    aput-object v2, v0, v1
+    const/16 v1, 56
+    const-string v2, "Rain"
+    aput-object v2, v0, v1
+    const/16 v1, 57
+    const-string v2, "Horizon Lines"
+    aput-object v2, v0, v1
+    const/16 v1, 58
+    const-string v2, "Scan Roll"
+    aput-object v2, v0, v1
+    const/16 v1, 59
+    const-string v2, "Shutter"
+    aput-object v2, v0, v1
+    const/16 v1, 60
+    const-string v2, "Gaussian"
+    aput-object v2, v0, v1
+    const/16 v1, 61
+    const-string v2, "Motion Blur"
+    aput-object v2, v0, v1
+    const/16 v1, 62
+    const-string v2, "Zoom Blur"
+    aput-object v2, v0, v1
+    const/16 v1, 63
+    const-string v2, "Radial Blur"
+    aput-object v2, v0, v1
+    const/16 v1, 64
+    const-string v2, "Frosted"
+    aput-object v2, v0, v1
+    const/16 v1, 65
+    const-string v2, "Glass"
+    aput-object v2, v0, v1
+    const/16 v1, 66
+    const-string v2, "Dream Blur"
+    aput-object v2, v0, v1
+    const/16 v1, 67
+    const-string v2, "Directional"
+    aput-object v2, v0, v1
+    const/16 v1, 68
+    const-string v2, "Hue Rotate"
+    aput-object v2, v0, v1
+    const/16 v1, 69
+    const-string v2, "X-Ray"
+    aput-object v2, v0, v1
+    const/16 v1, 70
+    const-string v2, "Thermal"
+    aput-object v2, v0, v1
+    const/16 v1, 71
+    const-string v2, "Night Vision"
+    aput-object v2, v0, v1
+    const/16 v1, 72
+    const-string v2, "Solarize"
+    aput-object v2, v0, v1
+    const/16 v1, 73
+    const-string v2, "Posterize FX"
+    aput-object v2, v0, v1
+    const/16 v1, 74
+    const-string v2, "Chroma Pulse"
+    aput-object v2, v0, v1
+    const/16 v1, 75
+    const-string v2, "Infrared"
+    aput-object v2, v0, v1
+    const/16 v1, 76
+    const-string v2, "Cross Process"
+    aput-object v2, v0, v1
+    const/16 v1, 77
+    const-string v2, "Bleach"
+    aput-object v2, v0, v1
+    const/16 v1, 78
+    const-string v2, "Color Echo"
+    aput-object v2, v0, v1
+    const/16 v1, 79
+    const-string v2, "Tone Map"
+    aput-object v2, v0, v1
+    const/16 v1, 80
+    const-string v2, "Saturation Pop"
+    aput-object v2, v0, v1
+    const/16 v1, 81
+    const-string v2, "Color Shift"
+    aput-object v2, v0, v1
+    const/16 v1, 82
+    const-string v2, "Invert"
+    aput-object v2, v0, v1
+    const/16 v1, 83
+    const-string v2, "Emboss"
+    aput-object v2, v0, v1
+    const/16 v1, 84
+    const-string v2, "Edge Detect"
+    aput-object v2, v0, v1
+    const/16 v1, 85
+    const-string v2, "Sketch"
+    aput-object v2, v0, v1
+    const/16 v1, 86
+    const-string v2, "Ink Wash"
+    aput-object v2, v0, v1
+    const/16 v1, 87
+    const-string v2, "Pixel Art"
+    aput-object v2, v0, v1
+    const/16 v1, 88
+    const-string v2, "Charcoal Draw"
+    aput-object v2, v0, v1
+    const/16 v1, 89
+    const-string v2, "Watercolor"
+    aput-object v2, v0, v1
+    const/16 v1, 90
+    const-string v2, "Stained Glass"
+    aput-object v2, v0, v1
+    const/16 v1, 91
+    const-string v2, "Poster Art"
+    aput-object v2, v0, v1
+    const/16 v1, 92
+    const-string v2, "Newsprint"
+    aput-object v2, v0, v1
+    const/16 v1, 93
+    const-string v2, "Strobe Fast"
+    aput-object v2, v0, v1
+    const/16 v1, 94
+    const-string v2, "Flicker"
+    aput-object v2, v0, v1
+    const/16 v1, 95
+    const-string v2, "Pulse"
+    aput-object v2, v0, v1
+    const/16 v1, 96
+    const-string v2, "Shake"
+    aput-object v2, v0, v1
+    const/16 v1, 97
+    const-string v2, "Blink"
+    aput-object v2, v0, v1
+    const/16 v1, 98
+    const-string v2, "Frame Skip"
+    aput-object v2, v0, v1
+    const/16 v1, 99
+    const-string v2, "Heartbeat"
+    aput-object v2, v0, v1
+    const/16 v1, 100
+    const-string v2, "Breathing"
+    aput-object v2, v0, v1
+    const/16 v1, 101
+    const-string v2, "Vibrating"
+    aput-object v2, v0, v1
+    const/16 v1, 102
+    const-string v2, "Time Echo"
+    aput-object v2, v0, v1
+    const/16 v1, 103
+    const-string v2, "Pendulum"
+    aput-object v2, v0, v1
+    const/16 v1, 104
+    const-string v2, "Spin"
+    aput-object v2, v0, v1
     sput-object v0, Lcom/nextmotion/FxPack;->VLABELS:[Ljava/lang/String;
 
-    const/16 v0, 10
-    new-array v0, v0, [Ljava/lang/String;
+    const/16 v0, 105
+    new-array v0, v0, [[Ljava/lang/String;
     const/16 v1, 0
     const-string v2, "amzp_fx/v_glitch.xml"
     aput-object v2, v0, v1
@@ -238,10 +1279,295 @@
     const/16 v1, 9
     const-string v2, "amzp_fx/v_negative.xml"
     aput-object v2, v0, v1
+    const/16 v1, 10
+    const-string v2, "amzp_fx/swirl.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 11
+    const-string v2, "amzp_fx/bulge.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 12
+    const-string v2, "amzp_fx/pinch.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 13
+    const-string v2, "amzp_fx/fisheye.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 14
+    const-string v2, "amzp_fx/ripple.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 15
+    const-string v2, "amzp_fx/ripple2.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 16
+    const-string v2, "amzp_fx/squeeze.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 17
+    const-string v2, "amzp_fx/wobble.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 18
+    const-string v2, "amzp_fx/twist.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 19
+    const-string v2, "amzp_fx/spherize.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 20
+    const-string v2, "amzp_fx/jelly.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 21
+    const-string v2, "amzp_fx/flag.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 22
+    const-string v2, "amzp_fx/melt.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 23
+    const-string v2, "amzp_fx/zoomwarp.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 24
+    const-string v2, "amzp_fx/horizontaldrift.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 25
+    const-string v2, "amzp_fx/verticalroll.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 26
+    const-string v2, "amzp_fx/mosaic.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 27
+    const-string v2, "amzp_fx/blocky.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 28
+    const-string v2, "amzp_fx/coarse.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 29
+    const-string v2, "amzp_fx/dotmatrix.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 30
+    const-string v2, "amzp_fx/halftone.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 31
+    const-string v2, "amzp_fx/dither.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 32
+    const-string v2, "amzp_fx/crt.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 33
+    const-string v2, "amzp_fx/lego.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 34
+    const-string v2, "amzp_fx/lowres.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 35
+    const-string v2, "amzp_fx/gridcells.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 36
+    const-string v2, "amzp_fx/chunky.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 37
+    const-string v2, "amzp_fx/tear.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 38
+    const-string v2, "amzp_fx/datamosh.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 39
+    const-string v2, "amzp_fx/blocknoise.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 40
+    const-string v2, "amzp_fx/channelslip.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 41
+    const-string v2, "amzp_fx/horizontalslip.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 42
+    const-string v2, "amzp_fx/rgbwave.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 43
+    const-string v2, "amzp_fx/scanjump.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 44
+    const-string v2, "amzp_fx/vhsdistort.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 45
+    const-string v2, "amzp_fx/slice.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 46
+    const-string v2, "amzp_fx/dropout.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 47
+    const-string v2, "amzp_fx/chromahold.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 48
+    const-string v2, "amzp_fx/whiteroll.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 49
+    const-string v2, "amzp_fx/glitchbars.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 50
+    const-string v2, "amzp_fx/blinds.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 51
+    const-string v2, "amzp_fx/venetian.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 52
+    const-string v2, "amzp_fx/grid.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 53
+    const-string v2, "amzp_fx/interlace.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 54
+    const-string v2, "amzp_fx/tvlines.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 55
+    const-string v2, "amzp_fx/slats.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 56
+    const-string v2, "amzp_fx/rain.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 57
+    const-string v2, "amzp_fx/hlines.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 58
+    const-string v2, "amzp_fx/scanroll.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 59
+    const-string v2, "amzp_fx/shutter.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 60
+    const-string v2, "amzp_fx/gaussian.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 61
+    const-string v2, "amzp_fx/motion.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 62
+    const-string v2, "amzp_fx/zoomblur.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 63
+    const-string v2, "amzp_fx/radial.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 64
+    const-string v2, "amzp_fx/frosted.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 65
+    const-string v2, "amzp_fx/glass.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 66
+    const-string v2, "amzp_fx/dreamblur.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 67
+    const-string v2, "amzp_fx/directional.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 68
+    const-string v2, "amzp_fx/hue_rotate.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 69
+    const-string v2, "amzp_fx/xray.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 70
+    const-string v2, "amzp_fx/thermal.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 71
+    const-string v2, "amzp_fx/nightvision.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 72
+    const-string v2, "amzp_fx/solarize.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 73
+    const-string v2, "amzp_fx/posterize_fx.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 74
+    const-string v2, "amzp_fx/chromapulse.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 75
+    const-string v2, "amzp_fx/infrared.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 76
+    const-string v2, "amzp_fx/crossproc.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 77
+    const-string v2, "amzp_fx/bleach.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 78
+    const-string v2, "amzp_fx/colorecho.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 79
+    const-string v2, "amzp_fx/duotone_fx.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 80
+    const-string v2, "amzp_fx/saturation_fx.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 81
+    const-string v2, "amzp_fx/colorshift.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 82
+    const-string v2, "amzp_fx/negative_fx.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 83
+    const-string v2, "amzp_fx/emboss.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 84
+    const-string v2, "amzp_fx/edge.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 85
+    const-string v2, "amzp_fx/sketch.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 86
+    const-string v2, "amzp_fx/inkwash.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 87
+    const-string v2, "amzp_fx/pixelart.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 88
+    const-string v2, "amzp_fx/charcoal_art.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 89
+    const-string v2, "amzp_fx/watercolor.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 90
+    const-string v2, "amzp_fx/mosaicart.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 91
+    const-string v2, "amzp_fx/posterize_art.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 92
+    const-string v2, "amzp_fx/halftone_art.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 93
+    const-string v2, "amzp_fx/strobe2.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 94
+    const-string v2, "amzp_fx/flicker.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 95
+    const-string v2, "amzp_fx/pulse.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 96
+    const-string v2, "amzp_fx/shake.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 97
+    const-string v2, "amzp_fx/blink.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 98
+    const-string v2, "amzp_fx/frameskip.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 99
+    const-string v2, "amzp_fx/heartbeat.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 100
+    const-string v2, "amzp_fx/breathing.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 101
+    const-string v2, "amzp_fx/vibrating.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 102
+    const-string v2, "amzp_fx/timeecho.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 103
+    const-string v2, "amzp_fx/pendulum.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 104
+    const-string v2, "amzp_fx/spin.xml"
+    aput-object v2, v0, v1
     sput-object v0, Lcom/nextmotion/FxPack;->VPATHS:[Ljava/lang/String;
 
-    const/16 v0, 10
-    new-array v0, v0, [I
+    const/16 v0, 105
+    new-array v0, v0, [[I
     const/16 v1, 0
     const v2, 0xffe53935
     aput v2, v0, v1
@@ -271,6 +1597,291 @@
     aput v2, v0, v1
     const/16 v1, 9
     const v2, 0xff757575
+    aput v2, v0, v1
+    const/16 v1, 10
+    const v2, 0xff8e24aa
+    aput v2, v0, v1
+    const/16 v1, 11
+    const v2, 0xff1e88e5
+    aput v2, v0, v1
+    const/16 v1, 12
+    const v2, 0xff00acc1
+    aput v2, v0, v1
+    const/16 v1, 13
+    const v2, 0xff43a047
+    aput v2, v0, v1
+    const/16 v1, 14
+    const v2, 0xff00bcd4
+    aput v2, v0, v1
+    const/16 v1, 15
+    const v2, 0xff26c6da
+    aput v2, v0, v1
+    const/16 v1, 16
+    const v2, 0xffec407a
+    aput v2, v0, v1
+    const/16 v1, 17
+    const v2, 0xffff7043
+    aput v2, v0, v1
+    const/16 v1, 18
+    const v2, 0xff7c4dff
+    aput v2, v0, v1
+    const/16 v1, 19
+    const v2, 0xff2979ff
+    aput v2, v0, v1
+    const/16 v1, 20
+    const v2, 0xffff4081
+    aput v2, v0, v1
+    const/16 v1, 21
+    const v2, 0xff00e676
+    aput v2, v0, v1
+    const/16 v1, 22
+    const v2, 0xffffd600
+    aput v2, v0, v1
+    const/16 v1, 23
+    const v2, 0xffff6e40
+    aput v2, v0, v1
+    const/16 v1, 24
+    const v2, 0xff18ffff
+    aput v2, v0, v1
+    const/16 v1, 25
+    const v2, 0xff64ffda
+    aput v2, v0, v1
+    const/16 v1, 26
+    const v2, 0xffffb300
+    aput v2, v0, v1
+    const/16 v1, 27
+    const v2, 0xffff5722
+    aput v2, v0, v1
+    const/16 v1, 28
+    const v2, 0xff8d6e63
+    aput v2, v0, v1
+    const/16 v1, 29
+    const v2, 0xff00bcd4
+    aput v2, v0, v1
+    const/16 v1, 30
+    const v2, 0xffff4081
+    aput v2, v0, v1
+    const/16 v1, 31
+    const v2, 0xff7c4dff
+    aput v2, v0, v1
+    const/16 v1, 32
+    const v2, 0xff00e5ff
+    aput v2, v0, v1
+    const/16 v1, 33
+    const v2, 0xffd50000
+    aput v2, v0, v1
+    const/16 v1, 34
+    const v2, 0xff607d8b
+    aput v2, v0, v1
+    const/16 v1, 35
+    const v2, 0xff76ff03
+    aput v2, v0, v1
+    const/16 v1, 36
+    const v2, 0xffff6f00
+    aput v2, v0, v1
+    const/16 v1, 37
+    const v2, 0xffff1744
+    aput v2, v0, v1
+    const/16 v1, 38
+    const v2, 0xff00b8d4
+    aput v2, v0, v1
+    const/16 v1, 39
+    const v2, 0xffd500f9
+    aput v2, v0, v1
+    const/16 v1, 40
+    const v2, 0xff00e676
+    aput v2, v0, v1
+    const/16 v1, 41
+    const v2, 0xffffea00
+    aput v2, v0, v1
+    const/16 v1, 42
+    const v2, 0xff2962ff
+    aput v2, v0, v1
+    const/16 v1, 43
+    const v2, 0xff1de9b6
+    aput v2, v0, v1
+    const/16 v1, 44
+    const v2, 0xffff6d00
+    aput v2, v0, v1
+    const/16 v1, 45
+    const v2, 0xffea80fc
+    aput v2, v0, v1
+    const/16 v1, 46
+    const v2, 0xffd50000
+    aput v2, v0, v1
+    const/16 v1, 47
+    const v2, 0xff00b0ff
+    aput v2, v0, v1
+    const/16 v1, 48
+    const v2, 0xfffafafa
+    aput v2, v0, v1
+    const/16 v1, 49
+    const v2, 0xff6200ea
+    aput v2, v0, v1
+    const/16 v1, 50
+    const v2, 0xff212121
+    aput v2, v0, v1
+    const/16 v1, 51
+    const v2, 0xff795548
+    aput v2, v0, v1
+    const/16 v1, 52
+    const v2, 0xff00bcd4
+    aput v2, v0, v1
+    const/16 v1, 53
+    const v2, 0xff37474f
+    aput v2, v0, v1
+    const/16 v1, 54
+    const v2, 0xff455a64
+    aput v2, v0, v1
+    const/16 v1, 55
+    const v2, 0xff546e7a
+    aput v2, v0, v1
+    const/16 v1, 56
+    const v2, 0xff40c4ff
+    aput v2, v0, v1
+    const/16 v1, 57
+    const v2, 0xff00e676
+    aput v2, v0, v1
+    const/16 v1, 58
+    const v2, 0xff18ffff
+    aput v2, v0, v1
+    const/16 v1, 59
+    const v2, 0xffeceff1
+    aput v2, v0, v1
+    const/16 v1, 60
+    const v2, 0xff90caf9
+    aput v2, v0, v1
+    const/16 v1, 61
+    const v2, 0xffb0bec5
+    aput v2, v0, v1
+    const/16 v1, 62
+    const v2, 0xff80deea
+    aput v2, v0, v1
+    const/16 v1, 63
+    const v2, 0xff80cbc4
+    aput v2, v0, v1
+    const/16 v1, 64
+    const v2, 0xffe1f5fe
+    aput v2, v0, v1
+    const/16 v1, 65
+    const v2, 0xffb2ebf2
+    aput v2, v0, v1
+    const/16 v1, 66
+    const v2, 0xfff3e5f5
+    aput v2, v0, v1
+    const/16 v1, 67
+    const v2, 0xffc5cae9
+    aput v2, v0, v1
+    const/16 v1, 68
+    const v2, 0xffff1744
+    aput v2, v0, v1
+    const/16 v1, 69
+    const v2, 0xffe0e0e0
+    aput v2, v0, v1
+    const/16 v1, 70
+    const v2, 0xffff6d00
+    aput v2, v0, v1
+    const/16 v1, 71
+    const v2, 0xff00ff66
+    aput v2, v0, v1
+    const/16 v1, 72
+    const v2, 0xffffab00
+    aput v2, v0, v1
+    const/16 v1, 73
+    const v2, 0xff6200ea
+    aput v2, v0, v1
+    const/16 v1, 74
+    const v2, 0xff00e5ff
+    aput v2, v0, v1
+    const/16 v1, 75
+    const v2, 0xffff80ab
+    aput v2, v0, v1
+    const/16 v1, 76
+    const v2, 0xff76ff03
+    aput v2, v0, v1
+    const/16 v1, 77
+    const v2, 0xffeceff1
+    aput v2, v0, v1
+    const/16 v1, 78
+    const v2, 0xffea80fc
+    aput v2, v0, v1
+    const/16 v1, 79
+    const v2, 0xff1e88e5
+    aput v2, v0, v1
+    const/16 v1, 80
+    const v2, 0xff00e676
+    aput v2, v0, v1
+    const/16 v1, 81
+    const v2, 0xffffd600
+    aput v2, v0, v1
+    const/16 v1, 82
+    const v2, 0xff212121
+    aput v2, v0, v1
+    const/16 v1, 83
+    const v2, 0xff90a4ae
+    aput v2, v0, v1
+    const/16 v1, 84
+    const v2, 0xff263238
+    aput v2, v0, v1
+    const/16 v1, 85
+    const v2, 0xfffafafa
+    aput v2, v0, v1
+    const/16 v1, 86
+    const v2, 0xff212121
+    aput v2, v0, v1
+    const/16 v1, 87
+    const v2, 0xffff6f00
+    aput v2, v0, v1
+    const/16 v1, 88
+    const v2, 0xff37474f
+    aput v2, v0, v1
+    const/16 v1, 89
+    const v2, 0xff81d4fa
+    aput v2, v0, v1
+    const/16 v1, 90
+    const v2, 0xff7b1fa2
+    aput v2, v0, v1
+    const/16 v1, 91
+    const v2, 0xffffeb3b
+    aput v2, v0, v1
+    const/16 v1, 92
+    const v2, 0xff424242
+    aput v2, v0, v1
+    const/16 v1, 93
+    const v2, 0xffffff00
+    aput v2, v0, v1
+    const/16 v1, 94
+    const v2, 0xfffff176
+    aput v2, v0, v1
+    const/16 v1, 95
+    const v2, 0xff40c4ff
+    aput v2, v0, v1
+    const/16 v1, 96
+    const v2, 0xffff5252
+    aput v2, v0, v1
+    const/16 v1, 97
+    const v2, 0xffff4081
+    aput v2, v0, v1
+    const/16 v1, 98
+    const v2, 0xff18ffff
+    aput v2, v0, v1
+    const/16 v1, 99
+    const v2, 0xffff1744
+    aput v2, v0, v1
+    const/16 v1, 100
+    const v2, 0xff80cbc4
+    aput v2, v0, v1
+    const/16 v1, 101
+    const v2, 0xffd500f9
+    aput v2, v0, v1
+    const/16 v1, 102
+    const v2, 0xff7c4dff
+    aput v2, v0, v1
+    const/16 v1, 103
+    const v2, 0xffffab40
+    aput v2, v0, v1
+    const/16 v1, 104
+    const v2, 0xff00bfa5
     aput v2, v0, v1
     sput-object v0, Lcom/nextmotion/FxPack;->VCOLORS:[I
 
@@ -562,7 +2173,7 @@
     const/4 v9, -2
     invoke-direct {v8, v9, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
     invoke-virtual {v5, v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-    add-int/lit8 v6, v6, 0x3
+    add-int/lit8 v6, v6, 0x1
     goto :loop_i
 :done
     new-instance v6, Landroid/widget/ScrollView;

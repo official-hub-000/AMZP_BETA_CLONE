@@ -1,0 +1,19 @@
+<effect id="amzp.vfx.lego" name="Bricks" desc="Bricks video effect" category="vfx" thumb="thumb/gm_custom_welcome.webp" tags="amzp,vfx">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Bricks"/>
+<spinner id="strength" default="0.70" min="0" max="1" label="Strength" step="0.01"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ float px = mix(300.0, 34.0, strength);
+ vec2 cell = floor(uv * px);
+ vec2 uv2 = (cell + 0.5) / px;
+ vec4 s = sampleLayer(uv2);
+ vec2 g = fract(uv * px) - 0.5;
+ float stud = 1.0 - step(0.28, length(g));
+ gl_FragColor = vec4(s.rgb * (0.8 + 0.35 * stud), s.a);
+}]]></shader>
+</effect>

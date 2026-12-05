@@ -608,9 +608,47 @@
     :cond_4
     const/4 v2, 0x6
 
-    if-ne v0, v2, :cond_5
+    if-ne v0, v2, :cond_7
 
     invoke-static {p1}, Lcom/nextmotion/srpi;->open(Landroid/view/View;)V
+
+    goto :goto_0
+
+    :cond_7
+    const/4 v2, 0x7
+
+    if-ne v0, v2, :cond_8
+
+    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v3
+
+    instance-of v2, v3, Landroid/app/Activity;
+
+    if-eqz v2, :goto_0
+
+    check-cast v3, Landroid/app/Activity;
+
+    invoke-static {v3}, Lcom/nextmotion/FxPack;->showFilters(Landroid/app/Activity;)V
+
+    goto :goto_0
+
+    :cond_8
+    const/16 v2, 0x8
+
+    if-ne v0, v2, :cond_5
+
+    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v3
+
+    instance-of v2, v3, Landroid/app/Activity;
+
+    if-eqz v2, :goto_0
+
+    check-cast v3, Landroid/app/Activity;
+
+    invoke-static {v3}, Lcom/nextmotion/FxPack;->showVideoFx(Landroid/app/Activity;)V
 
     goto :goto_0
 

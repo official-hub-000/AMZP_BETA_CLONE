@@ -1,0 +1,20 @@
+<effect id="amzp.vfx.radial" name="Radial Blur" desc="Radial Blur video effect" category="vfx" thumb="thumb/gm_custom_welcome.webp" tags="amzp,vfx">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Radial Blur"/>
+<spinner id="strength" default="0.70" min="0" max="1" label="Strength" step="0.01"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ vec2 d = uv - vec2(0.5);
+ vec3 acc = vec3(0.0);
+ for (int i = 0; i < 6; i++) {
+   float a = float(i) * 0.12 * strength;
+   float ca = cos(a), sa = sin(a);
+   acc += sampleLayer(vec2(0.5) + vec2(d.x * ca - d.y * sa, d.x * sa + d.y * ca)).rgb;
+ }
+ gl_FragColor = vec4(acc / 6.0, 1.0);
+}]]></shader>
+</effect>

@@ -1,0 +1,24 @@
+<effect id="amzp.filter.graphite" name="Graphite" desc="Graphite filter" category="filter" thumb="thumb/gm_custom_welcome.webp" tags="amzp,filter">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Graphite"/>
+<spinner id="contrast" default="0.20" min="-1" max="1" label="Contrast" step="0.01"/>
+<spinner id="brightness" default="0.00" min="-1" max="1" label="Brightness" step="0.01"/>
+<spinner id="grain" default="0.10" min="0" max="1" label="Grain" step="0.01"/>
+<spinner id="vignette" default="0.30" min="0" max="1" label="Vignette" step="0.01"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ vec4 src = sampleLayer(uv);
+ float g = dot(src.rgb, vec3(0.299, 0.587, 0.114));
+ g = (g - 0.5) * (1.0 + contrast * 0.35) + 0.5 + brightness;
+ float n = fract(sin(dot(floor(uv * 900.0), vec2(12.9898, 78.233))) * 43758.5453);
+ g += (n - 0.5) * grain * 0.1;
+ vec3 c = vec3(g);
+ vec2 d = uv - vec2(0.5);
+ c *= 1.0 - vignette * 0.45 * smoothstep(0.25, 0.95, length(d) * 1.35);
+ gl_FragColor = vec4(clamp(c, 0.0, 1.0), src.a);
+}]]></shader>
+</effect>
