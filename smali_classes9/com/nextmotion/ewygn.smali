@@ -4187,34 +4187,6 @@
 
     aput-object v4, v3, v11
 
-    new-instance v4, Lcom/nextmotion/ffrv;
-
-    const-string v5, "Filters"
-
-    const-string v7, "Color-grade looks for the selected layer"
-
-    const/16 v0, 0x12
-
-    invoke-direct {v4, v0, v5, v7}, Lcom/nextmotion/ffrv;-><init>(ILjava/lang/String;Ljava/lang/String;)V
-
-    const/16 v0, 0xf
-
-    aput-object v4, v3, v0
-
-    new-instance v4, Lcom/nextmotion/ffrv;
-
-    const-string v5, "Video Effects"
-
-    const-string v7, "Glitch, VHS, scanlines and more"
-
-    const/16 v0, 0x13
-
-    invoke-direct {v4, v0, v5, v7}, Lcom/nextmotion/ffrv;-><init>(ILjava/lang/String;Ljava/lang/String;)V
-
-    const/16 v0, 0x10
-
-    aput-object v4, v3, v0
-
     aput-object v3, v1, v6
 
     const/16 v0, 0x4fe
