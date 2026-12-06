@@ -34,6 +34,9 @@
 .method public static isEnabled(Landroid/content/Context;)Z
     .locals 3
 
+    :try_start_0
+    .catchall {:try_start_0 .. :try_end_0} :catch_0
+
     sget-boolean v0, Lcom/nextmotion/EhMotion;->loaded:Z
 
     if-nez v0, :have
@@ -65,6 +68,12 @@
     sput-boolean v0, Lcom/nextmotion/EhMotion;->loaded:Z
 
     :have
+    sget-boolean v0, Lcom/nextmotion/EhMotion;->enabled:Z
+
+    return v0
+
+    :try_end_0
+    :catch_0
     sget-boolean v0, Lcom/nextmotion/EhMotion;->enabled:Z
 
     return v0
@@ -109,6 +118,9 @@
 
 .method public static applyTree(Landroid/view/View;)V
     .locals 4
+
+    :try_start_0
+    .catchall {:try_start_0 .. :try_end_0} :catch_0
 
     if-eqz p0, :done
 
@@ -157,6 +169,10 @@
     goto :loop
 
     :done
+    return-void
+
+    :try_end_0
+    :catch_0
     return-void
 .end method
 
@@ -294,7 +310,7 @@
 
     const v8, 0xbd800000
 
-    invoke-direct/range {v0 .. v8}, Landroid/view/animation/TranslateAnimation;-><init>(IFFIFFIF)V
+    invoke-direct/range {v0 .. v8}, Landroid/view/animation/TranslateAnimation;-><init>(IFIFIFIF)V
 
     const-wide/16 v4, 0x28a
 
