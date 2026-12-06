@@ -2252,6 +2252,12 @@
     sput-object v6, Lcom/nextmotion/FxPack;->stage:Ljava/lang/String;
     invoke-static {v1, v2}, Lcom/nextmotion/ootd;->kr(Lcom/alightcreative/app/motion/scene/SceneElement;Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;)Lcom/alightcreative/app/motion/scene/SceneElement;
     move-result-object v1
+    # --- notify the scene: kr/kog mutates the element in place,
+    # --- but an element already in the scene needs SceneHolder.update
+    # --- or the renderer never repaints (bnhi.particles gets this via add).
+    if-eqz v0, :upd_done
+    invoke-interface {v0, v1}, Lcom/alightcreative/app/motion/scene/SceneHolder;->update(Lcom/alightcreative/app/motion/scene/SceneElement;)V
+    :upd_done
     new-instance v2, Ljava/lang/StringBuilder;
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
     const-string v3, "Added: "
