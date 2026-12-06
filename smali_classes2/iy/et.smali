@@ -10,7 +10,11 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 0
+    .locals 1
+
+    const/4 v0, 0x1
+
+    sput-boolean v0, Liy/et;->hUw:Z
 
     return-void
 .end method

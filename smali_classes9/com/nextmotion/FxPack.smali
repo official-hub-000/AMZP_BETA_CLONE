@@ -2254,10 +2254,10 @@
     const/4 v3, -0x1
     invoke-static {v1, v2}, Lcom/nextmotion/ootd;->kr(Lcom/alightcreative/app/motion/scene/SceneElement;Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;)Lcom/alightcreative/app/motion/scene/SceneElement;
     move-result-object v1
-    # --- kr -> ihvbr.kog -> SceneElement.copy$default: it returns a NEW
-    # --- element with the effects set. The scene still holds the old one,
-    # --- so update(old-copy) is a no-op. Replace it in place instead
-    # --- (bnhi.particles gets this right by add()ing the returned copy).
+    # --- kr -> ihvbr.kog -> SceneElement.copy$default returns a NEW element
+    # --- carrying the effects. SceneHolder.update(copy) is the app's own
+    # --- pattern: it matches by id, FKt/g.x replaces the list entry,
+    # --- Scene.copy$default + setScene publish it (EditActivity does this).
     if-eqz v0, :upd_done
     invoke-interface {v0}, Lcom/alightcreative/app/motion/scene/SceneHolder;->getScene()Lcom/alightcreative/app/motion/scene/Scene;
     move-result-object v2
@@ -2267,10 +2267,6 @@
     if-eqz v2, :upd_done
     invoke-interface {v2, v5}, Ljava/util/List;->indexOf(Ljava/lang/Object;)I
     move-result v3
-    if-ltz v3, :skip_replace
-    invoke-interface {v0, v5}, Lcom/alightcreative/app/motion/scene/SceneHolder;->remove(Lcom/alightcreative/app/motion/scene/SceneElement;)V
-    invoke-interface {v0, v1, v3}, Lcom/alightcreative/app/motion/scene/SceneHolder;->add(Lcom/alightcreative/app/motion/scene/SceneElement;I)Lcom/alightcreative/app/motion/scene/SceneElement;
-    :skip_replace
     invoke-interface {v0, v1}, Lcom/alightcreative/app/motion/scene/SceneHolder;->update(Lcom/alightcreative/app/motion/scene/SceneElement;)V
     :upd_done
     new-instance v2, Ljava/lang/StringBuilder;
