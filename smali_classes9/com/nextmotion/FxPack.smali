@@ -15,6 +15,12 @@
     return-void
 .end method
 
+# v100: effect-browser search (null query = no filter)
+.field static query:Ljava/lang/String;
+
+.field static dlg:Landroid/app/Dialog;
+
+
 .method static constructor <clinit>()V
     .locals 3
     const/16 v0, 113
@@ -2577,10 +2583,134 @@
     move-result v8
     iput v8, v7, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
     invoke-virtual {v5, v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    # ---- search bar (v100): failure here must never kill the dialog ----
+    :amzp_srch_s
+    .catchall {:amzp_srch_s .. :amzp_srch_e} :amzp_srch_c
+
+    new-instance v6, Landroid/widget/EditText;
+
+    invoke-direct {v6, p0}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
+
+    sget-object v7, Lcom/nextmotion/FxPack;->query:Ljava/lang/String;
+
+    if-eqz v7, :amzp_q_empty
+
+    invoke-virtual {v6, v7}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+
+    :amzp_q_empty
+
+    const-string v7, "Search effects..."
+
+    invoke-virtual {v6, v7}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
+
+    const v7, 0xffbbbbbb
+
+    invoke-virtual {v6, v7}, Landroid/widget/EditText;->setHintTextColor(I)V
+
+    const v7, 0xffffffff
+
+    invoke-virtual {v6, v7}, Landroid/widget/EditText;->setTextColor(I)V
+
+    const v7, 0xff2a2a2a
+
+    invoke-virtual {v6, v7}, Landroid/widget/EditText;->setBackgroundColor(I)V
+
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v8, -0x1
+
+    const/4 v9, -0x2
+
+    invoke-direct {v7, v8, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    const/high16 v8, 0x40a00000
+
+    invoke-static {p0, v8}, Lcom/nextmotion/FxPack;->dp(Landroid/content/Context;F)I
+
+    move-result v8
+
+    iput v8, v7, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    iput v8, v7, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    invoke-virtual {v5, v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    new-instance v7, Landroid/widget/TextView;
+
+    invoke-direct {v7, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    const-string v8, "SEARCH"
+
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const/4 v8, 0x2
+
+    const/high16 v9, 0x41700000
+
+    invoke-virtual {v7, v8, v9}, Landroid/widget/TextView;->setTextSize(IF)V
+
+    const v8, 0xff00ffa8
+
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setTextColor(I)V
+
+    sget-object v8, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
+
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    const/4 v8, 0x1
+
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setGravity(I)V
+
+    new-instance v8, Lcom/nextmotion/FxPack$Search;
+
+    invoke-direct {v8, p0, v6, p1}, Lcom/nextmotion/FxPack$Search;-><init>(Landroid/app/Activity;Landroid/widget/EditText;I)V
+
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v9, -0x1
+
+    const/4 v10, -0x2
+
+    invoke-direct {v8, v9, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    const/high16 v9, 0x40a00000
+
+    invoke-static {p0, v9}, Lcom/nextmotion/FxPack;->dp(Landroid/content/Context;F)I
+
+    move-result v9
+
+    iput v9, v8, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    invoke-virtual {v5, v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    :amzp_srch_e
+    goto :amzp_srch_d
+
+    :amzp_srch_c
+    move-exception v6
+
+    :amzp_srch_d
     const/4 v6, 0x0
 :loop_i
     if-ge v6, v3, :done
     # ---- category section header (CapCut-style grouping) ----
+    # ---- search mode: flat list, no category headers ----
+    sget-object v7, Lcom/nextmotion/FxPack;->query:Ljava/lang/String;
+
+    if-eqz v7, :amzp_hrok
+
+    invoke-virtual {v7}, Ljava/lang/String;->length()I
+
+    move-result v7
+
+    if-eqz v7, :amzp_hrok
+
+    goto :amzp_no_hdr
+
+    :amzp_hrok
     mul-int/lit8 v7, v6, 0x3
     invoke-static {v7, p1}, Lcom/nextmotion/FxPack;->sectionTitle(II)Ljava/lang/String;
     move-result-object v7
@@ -2621,6 +2751,35 @@
     add-int v9, v9, v8
     if-ge v9, v3, :row_done
     aget-object v10, v0, v9
+
+    # ---- search filter (v100): keep the card only if label contains query ----
+    sget-object v12, Lcom/nextmotion/FxPack;->query:Ljava/lang/String;
+
+    if-eqz v12, :amzp_fshow
+
+    invoke-virtual {v12}, Ljava/lang/String;->length()I
+
+    move-result v11
+
+    if-eqz v11, :amzp_fshow
+
+    invoke-virtual {v10}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
+
+    move-result-object v11
+
+    invoke-virtual {v12}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
+
+    move-result-object v12
+
+    invoke-virtual {v11, v12}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v11
+
+    if-nez v11, :amzp_fshow
+
+    goto :amzp_fskip
+
+    :amzp_fshow
     aget v11, v1, v9
     aget-object v13, v2, v9
     new-instance v12, Lcom/nextmotion/FxPack$1;
@@ -2635,6 +2794,7 @@
     const v9, 0x3f800000
     invoke-direct {v12, v10, v11, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
     invoke-virtual {v7, v13, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    :amzp_fskip
     add-int/lit8 v8, v8, 0x1
     goto :loop_j
 :row_done
@@ -2649,6 +2809,8 @@
     invoke-direct {v6, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
     invoke-virtual {v6, v5}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
     invoke-virtual {v4, v6}, Landroid/app/Dialog;->setContentView(Landroid/view/View;)V
+    sput-object v4, Lcom/nextmotion/FxPack;->dlg:Landroid/app/Dialog;
+
     invoke-virtual {v4}, Landroid/app/Dialog;->show()V
     return-void
 .end method

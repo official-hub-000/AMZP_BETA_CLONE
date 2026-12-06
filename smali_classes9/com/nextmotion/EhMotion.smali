@@ -116,8 +116,10 @@
     return-void
 .end method
 
+# v100: applyTree -> walk(); if nothing inside had an icon, drift the
+# container itself (tools rows have no ImageView at all).
 .method public static applyTree(Landroid/view/View;)V
-    .locals 4
+    .locals 3
 
     :try_start_0
     .catchall {:try_start_0 .. :try_end_0} :catch_0
@@ -134,18 +136,41 @@
 
     if-eqz v0, :done
 
+    invoke-static {p0}, Lcom/nextmotion/EhMotion;->walk(Landroid/view/View;)Z
+
+    move-result v0
+
+    if-nez v0, :done
+
+    invoke-static {p0}, Lcom/nextmotion/EhMotion;->applyGentle(Landroid/view/View;)V
+
+    :done
+    return-void
+
+    :try_end_0
+    :catch_0
+    return-void
+.end method
+
+.method private static walk(Landroid/view/View;)Z
+    .locals 4
+
+    if-eqz p0, :no
+
     instance-of v0, p0, Landroid/widget/ImageView;
 
     if-eqz v0, :not_iv
 
     invoke-static {p0}, Lcom/nextmotion/EhMotion;->applyOne(Landroid/view/View;)V
 
-    return-void
+    const/4 v0, 0x1
+
+    return v0
 
     :not_iv
     instance-of v0, p0, Landroid/view/ViewGroup;
 
-    if-eqz v0, :done
+    if-eqz v0, :no
 
     check-cast p0, Landroid/view/ViewGroup;
 
@@ -156,23 +181,85 @@
 
     move-result v2
 
-    if-ge v1, v2, :done
+    if-ge v1, v2, :no
 
     invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v3
 
-    invoke-static {v3}, Lcom/nextmotion/EhMotion;->applyTree(Landroid/view/View;)V
+    invoke-static {v3}, Lcom/nextmotion/EhMotion;->walk(Landroid/view/View;)Z
 
+    move-result v3
+
+    if-eqz v3, :next
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :next
     add-int/lit8 v1, v1, 0x1
 
     goto :loop
 
-    :done
-    return-void
+    :no
+    const/4 v0, 0x0
 
-    :try_end_0
-    :catch_0
+    return v0
+.end method
+
+.method private static applyGentle(Landroid/view/View;)V
+    .locals 9
+
+    if-eqz p0, :done
+
+    invoke-virtual {p0}, Landroid/view/View;->getAnimation()Landroid/view/animation/Animation;
+
+    move-result-object v0
+
+    if-nez v0, :done
+
+    new-instance v0, Landroid/view/animation/ScaleAnimation;
+
+    const v1, 0x3f800000
+
+    const v2, 0x3f83d70a
+
+    const v3, 0x3f800000
+
+    const v4, 0x3f83d70a
+
+    const/4 v5, 0x1
+
+    const v6, 0x3f000000
+
+    const/4 v7, 0x1
+
+    const v8, 0x3f000000
+
+    invoke-direct/range {v0 .. v8}, Landroid/view/animation/ScaleAnimation;-><init>(FFFFIFFF)V
+
+    const-wide/16 v2, 0x578
+
+    invoke-virtual {v0, v2, v3}, Landroid/view/animation/Animation;->setDuration(J)V
+
+    const/4 v1, -0x1
+
+    invoke-virtual {v0, v1}, Landroid/view/animation/Animation;->setRepeatCount(I)V
+
+    const/4 v1, 0x2
+
+    invoke-virtual {v0, v1}, Landroid/view/animation/Animation;->setRepeatMode(I)V
+
+    new-instance v1, Landroid/view/animation/LinearInterpolator;
+
+    invoke-direct {v1}, Landroid/view/animation/LinearInterpolator;-><init>()V
+
+    invoke-virtual {v0, v1}, Landroid/view/animation/Animation;->setInterpolator(Landroid/view/animation/Interpolator;)V
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->startAnimation(Landroid/view/animation/Animation;)V
+
+    :done
     return-void
 .end method
 
