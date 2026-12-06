@@ -2215,30 +2215,13 @@
     # ---- B: resolve through the window's decor view ----
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
     move-result-object v5
-    if-eqz v5, :sC
+    if-eqz v5, :no_holder
     invoke-virtual {v5}, Landroid/view/Window;->getDecorView()Landroid/view/View;
     move-result-object v5
-    if-eqz v5, :sC
+    if-eqz v5, :no_holder
     invoke-static {v5}, LR8f/Enc;->Z5u(Landroid/view/View;)Lcom/alightcreative/app/motion/scene/SceneHolder;
     move-result-object v0
     if-nez v0, :have_holder
-    # ---- C: walk the context wrapper chain looking for XSt ----
-    :sC
-    move-object v5, p0
-    :unwrap
-    instance-of v6, v5, Landroid/content/ContextWrapper;
-    if-eqz v6, :no_holder
-    instance-of v6, v5, LR8f/XSt;
-    if-eqz v6, :unwrap_next
-    check-cast v5, LR8f/XSt;
-    invoke-interface {v5}, LR8f/XSt;->q()Lcom/alightcreative/app/motion/scene/SceneHolder;
-    move-result-object v0
-    goto :have_holder
-    :unwrap_next
-    check-cast v5, Landroid/content/ContextWrapper;
-    invoke-virtual {v5}, Landroid/content/ContextWrapper;->getBaseContext()Landroid/content/Context;
-    move-result-object v5
-    goto :unwrap
     :have_holder
     if-eqz v0, :no_holder
     const-string v6, "sel"
