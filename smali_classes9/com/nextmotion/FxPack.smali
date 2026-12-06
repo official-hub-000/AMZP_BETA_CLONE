@@ -1979,7 +1979,7 @@
     return-object v0
 .end method
 
-.method private static apply(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
+.method public static apply(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
     .locals 7
     :try_start
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
@@ -2042,39 +2042,71 @@
 .end method
 
 .method private static card(Landroid/content/Context;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/view/View;
-    .locals 4
+    .locals 5
+
+    # ---- outer tile (vertical: thumbnail on top, label below) ----
     new-instance v0, Landroid/widget/LinearLayout;
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
     const/4 v1, 0x1
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
-    const/16 v1, 0x11
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
-    const/4 v1, 0x6
-    invoke-static {p0, v1}, Lcom/nextmotion/FxPack;->dp(Landroid/content/Context;I)I
-    move-result v1
-    invoke-virtual {v0, v1, v1, v1, v1}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    const/4 v1, 0x0
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setClipToPadding(Z)V
+
+    # dark rounded card background
     new-instance v1, Landroid/graphics/drawable/GradientDrawable;
     invoke-direct {v1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
     const/4 v2, 0x0
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
-    const/16 v2, 0xa
+    const/high16 v2, 0x41200000
+    invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+    const v2, 0xe614181f
+    invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    # ---- thumbnail block: the effect's colour as a large preview swatch ----
+    new-instance v1, Landroid/view/View;
+    invoke-direct {v1, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+    new-instance v2, Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v2}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    const/4 v3, 0x0
+    invoke-virtual {v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
+    const/high16 v3, 0x40a00000
+    invoke-virtual {v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+    invoke-virtual {v2, p2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    invoke-virtual {v1, v2}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    const/16 v2, 0x2c
     invoke-static {p0, v2}, Lcom/nextmotion/FxPack;->dp(Landroid/content/Context;I)I
     move-result v2
-    int-to-float v2, v2
-    invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
-    invoke-virtual {v1, p2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v4, -0x1
+    invoke-direct {v3, v4, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const/4 v4, 0x4
+    invoke-static {p0, v4}, Lcom/nextmotion/FxPack;->dp(Landroid/content/Context;I)I
+    move-result v4
+    iput v4, v3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    iput v4, v3, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+    iput v4, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    invoke-virtual {v0, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    # ---- label under the thumbnail ----
     new-instance v1, Landroid/widget/TextView;
     invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-virtual {v1, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
     const/4 v2, 0x2
     const/high16 v3, 0x41300000
     invoke-virtual {v1, v2, v3}, Landroid/widget/TextView;->setTextSize(IF)V
     const v2, 0xffffffff
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
-    const/16 v2, 0x11
+    const/4 v2, 0x1
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setGravity(I)V
-    invoke-virtual {v1, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const/4 v2, 0x4
+    invoke-static {p0, v2}, Lcom/nextmotion/FxPack;->dp(Landroid/content/Context;I)I
+    move-result v2
+    invoke-virtual {v1, v2, v2, v2, v2}, Landroid/widget/TextView;->setPadding(IIII)V
+    const/4 v2, 0x2
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setMaxLines(I)V
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
     invoke-virtual {v0, p3}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
     return-object v0
 .end method
@@ -2143,6 +2175,35 @@
     const/4 v6, 0x0
 :loop_i
     if-ge v6, v3, :done
+    # ---- category section header (CapCut-style grouping) ----
+    mul-int/lit8 v7, v6, 0x3
+    invoke-static {v7, p1}, Lcom/nextmotion/FxPack;->sectionTitle(II)Ljava/lang/String;
+    move-result-object v7
+    if-eqz v7, :amzp_no_hdr
+    new-instance v8, Landroid/widget/TextView;
+    invoke-direct {v8, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-virtual {v8, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const/4 v9, 0x2
+    const/high16 v10, 0x41600000
+    invoke-virtual {v8, v9, v10}, Landroid/widget/TextView;->setTextSize(IF)V
+    const v9, 0xff8a9bb0
+    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setTextColor(I)V
+    sget-object v9, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
+    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    const/4 v9, 0x3
+    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setGravity(I)V
+    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v10, -0x1
+    const/4 v11, -0x2
+    invoke-direct {v9, v10, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const/4 v10, 0x6
+    invoke-static {p0, v10}, Lcom/nextmotion/FxPack;->dp(Landroid/content/Context;I)I
+    move-result v10
+    iput v10, v9, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    iput v10, v9, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+    invoke-virtual {v5, v8, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    :amzp_no_hdr
+    # ---- row of 3 ----
     new-instance v7, Landroid/widget/LinearLayout;
     invoke-direct {v7, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
     const/4 v8, 0x0
@@ -2182,6 +2243,119 @@
     invoke-virtual {v4, v6}, Landroid/app/Dialog;->setContentView(Landroid/view/View;)V
     invoke-virtual {v4}, Landroid/app/Dialog;->show()V
     return-void
+.end method
+
+.method static sectionTitle(II)Ljava/lang/String;
+    .locals 1
+
+    if-nez p1, :vfx
+
+    # ---- filters ----
+    const/16 v0, 0x6
+    if-ge p0, v0, :f0
+    const-string v0, "Basic"
+    return-object v0
+    :f0
+    const/16 v0, 0xc
+    if-ge p0, v0, :f1
+    const-string v0, "Film"
+    return-object v0
+    :f1
+    const/16 v0, 0x12
+    if-ge p0, v0, :f2
+    const-string v0, "Classic"
+    return-object v0
+    :f2
+    const/16 v0, 0x21
+    if-ge p0, v0, :f3
+    const-string v0, "Colors"
+    return-object v0
+    :f3
+    const/16 v0, 0x30
+    if-ge p0, v0, :f4
+    const-string v0, "Nature"
+    return-object v0
+    :f4
+    const/16 v0, 0x39
+    if-ge p0, v0, :f5
+    const-string v0, "Mono"
+    return-object v0
+    :f5
+    const/16 v0, 0x42
+    if-ge p0, v0, :f6
+    const-string v0, "Duotone"
+    return-object v0
+    :f6
+    const/16 v0, 0x4b
+    if-ge p0, v0, :f7
+    const-string v0, "Channel"
+    return-object v0
+    :f7
+    const/16 v0, 0x57
+    if-ge p0, v0, :f8
+    const-string v0, "Film Stock"
+    return-object v0
+    :f8
+    const/16 v0, 0x64
+    if-ge p0, v0, :f9
+    const-string v0, "Glow"
+    return-object v0
+    :f9
+
+    const/4 v0, 0x0
+    return-object v0
+
+    :vfx
+
+    # ---- video effects ----
+    const/16 v0, 0x9
+    if-ge p0, v0, :v0
+    const-string v0, "Glitch"
+    return-object v0
+    :v0
+    const/16 v0, 0x18
+    if-ge p0, v0, :v1
+    const-string v0, "Distort"
+    return-object v0
+    :v1
+    const/16 v0, 0x27
+    if-ge p0, v0, :v2
+    const-string v0, "Pixelate"
+    return-object v0
+    :v2
+    const/16 v0, 0x33
+    if-ge p0, v0, :v3
+    const-string v0, "Glitch FX"
+    return-object v0
+    :v3
+    const/16 v0, 0x3c
+    if-ge p0, v0, :v4
+    const-string v0, "Lines"
+    return-object v0
+    :v4
+    const/16 v0, 0x45
+    if-ge p0, v0, :v5
+    const-string v0, "Blur"
+    return-object v0
+    :v5
+    const/16 v0, 0x54
+    if-ge p0, v0, :v6
+    const-string v0, "Color"
+    return-object v0
+    :v6
+    const/16 v0, 0x5d
+    if-ge p0, v0, :v7
+    const-string v0, "Artistic"
+    return-object v0
+    :v7
+    const/16 v0, 0x69
+    if-ge p0, v0, :v8
+    const-string v0, "Motion"
+    return-object v0
+    :v8
+
+    const/4 v0, 0x0
+    return-object v0
 .end method
 
 .method public static showFilters(Landroid/app/Activity;)V
