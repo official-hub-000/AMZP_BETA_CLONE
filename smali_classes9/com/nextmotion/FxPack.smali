@@ -16,7 +16,7 @@
 
 .method static constructor <clinit>()V
     .locals 3
-    const/16 v0, 100
+    const/16 v0, 113
     new-array v0, v0, [Ljava/lang/String;
     const/16 v1, 0
     const-string v2, "Warm"
@@ -318,9 +318,48 @@
     const/16 v1, 99
     const-string v2, "Neon Soft"
     aput-object v2, v0, v1
+    const/16 v1, 100
+    const-string v2, "Aura Gold"
+    aput-object v2, v0, v1
+    const/16 v1, 101
+    const-string v2, "Halo Soft"
+    aput-object v2, v0, v1
+    const/16 v1, 102
+    const-string v2, "RGB Split"
+    aput-object v2, v0, v1
+    const/16 v1, 103
+    const-string v2, "Neon Glow"
+    aput-object v2, v0, v1
+    const/16 v1, 104
+    const-string v2, "Text Wave"
+    aput-object v2, v0, v1
+    const/16 v1, 105
+    const-string v2, "Text Glitch"
+    aput-object v2, v0, v1
+    const/16 v1, 106
+    const-string v2, "Gradient Fill"
+    aput-object v2, v0, v1
+    const/16 v1, 107
+    const-string v2, "Shimmer"
+    aput-object v2, v0, v1
+    const/16 v1, 108
+    const-string v2, "Outline"
+    aput-object v2, v0, v1
+    const/16 v1, 109
+    const-string v2, "Pixel Text"
+    aput-object v2, v0, v1
+    const/16 v1, 110
+    const-string v2, "Drop Shadow"
+    aput-object v2, v0, v1
+    const/16 v1, 111
+    const-string v2, "Chroma Pulse"
+    aput-object v2, v0, v1
+    const/16 v1, 112
+    const-string v2, "Ice Bloom"
+    aput-object v2, v0, v1
     sput-object v0, Lcom/nextmotion/FxPack;->FLABELS:[Ljava/lang/String;
 
-    const/16 v0, 100
+    const/16 v0, 113
     new-array v0, v0, [Ljava/lang/String;
     const/16 v1, 0
     const-string v2, "amzp_fx/f_warm.xml"
@@ -622,9 +661,48 @@
     const/16 v1, 99
     const-string v2, "amzp_fx/neonsoft.xml"
     aput-object v2, v0, v1
+    const/16 v1, 100
+    const-string v2, "amzp_fx/aura_gold.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 101
+    const-string v2, "amzp_fx/halo_soft.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 102
+    const-string v2, "amzp_fx/t_rgbsplit.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 103
+    const-string v2, "amzp_fx/t_neon.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 104
+    const-string v2, "amzp_fx/t_wave.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 105
+    const-string v2, "amzp_fx/t_glitch.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 106
+    const-string v2, "amzp_fx/t_grad.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 107
+    const-string v2, "amzp_fx/t_shimmer.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 108
+    const-string v2, "amzp_fx/t_outline.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 109
+    const-string v2, "amzp_fx/t_pixel.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 110
+    const-string v2, "amzp_fx/t_shadow.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 111
+    const-string v2, "amzp_fx/t_chroma.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 112
+    const-string v2, "amzp_fx/t_frost.xml"
+    aput-object v2, v0, v1
     sput-object v0, Lcom/nextmotion/FxPack;->FPATHS:[Ljava/lang/String;
 
-    const/16 v0, 100
+    const/16 v0, 113
     new-array v0, v0, [I
     const/16 v1, 0
     const v2, 0xfff2d9b0
@@ -926,9 +1004,48 @@
     const/16 v1, 99
     const v2, 0xff18ffff
     aput v2, v0, v1
+    const/16 v1, 100
+    const v2, 0xffffd180
+    aput v2, v0, v1
+    const/16 v1, 101
+    const v2, 0xffc5e1a5
+    aput v2, v0, v1
+    const/16 v1, 102
+    const v2, 0xffff4d6d
+    aput v2, v0, v1
+    const/16 v1, 103
+    const v2, 0xff00e5ff
+    aput v2, v0, v1
+    const/16 v1, 104
+    const v2, 0xff7c4dff
+    aput v2, v0, v1
+    const/16 v1, 105
+    const v2, 0xffff1744
+    aput v2, v0, v1
+    const/16 v1, 106
+    const v2, 0xffff6ec7
+    aput v2, v0, v1
+    const/16 v1, 107
+    const v2, 0xfffff176
+    aput v2, v0, v1
+    const/16 v1, 108
+    const v2, 0xffeeff00
+    aput v2, v0, v1
+    const/16 v1, 109
+    const v2, 0xff00bfa5
+    aput v2, v0, v1
+    const/16 v1, 110
+    const v2, 0xff455a64
+    aput v2, v0, v1
+    const/16 v1, 111
+    const v2, 0xff76ff03
+    aput v2, v0, v1
+    const/16 v1, 112
+    const v2, 0xff80d8ff
+    aput v2, v0, v1
     sput-object v0, Lcom/nextmotion/FxPack;->FCOLORS:[I
 
-    const/16 v0, 105
+    const/16 v0, 117
     new-array v0, v0, [Ljava/lang/String;
     const/16 v1, 0
     const-string v2, "Glitch"
@@ -1245,9 +1362,45 @@
     const/16 v1, 104
     const-string v2, "Spin"
     aput-object v2, v0, v1
+    const/16 v1, 105
+    const-string v2, "Cam Shake"
+    aput-object v2, v0, v1
+    const/16 v1, 106
+    const-string v2, "Breathe"
+    aput-object v2, v0, v1
+    const/16 v1, 107
+    const-string v2, "Fade"
+    aput-object v2, v0, v1
+    const/16 v1, 108
+    const-string v2, "Slow Spin"
+    aput-object v2, v0, v1
+    const/16 v1, 109
+    const-string v2, "Swing"
+    aput-object v2, v0, v1
+    const/16 v1, 110
+    const-string v2, "Jelly Wobble"
+    aput-object v2, v0, v1
+    const/16 v1, 111
+    const-string v2, "Zoom Punch"
+    aput-object v2, v0, v1
+    const/16 v1, 112
+    const-string v2, "Drift"
+    aput-object v2, v0, v1
+    const/16 v1, 113
+    const-string v2, "Bounce"
+    aput-object v2, v0, v1
+    const/16 v1, 114
+    const-string v2, "Flash"
+    aput-object v2, v0, v1
+    const/16 v1, 115
+    const-string v2, "Jitter"
+    aput-object v2, v0, v1
+    const/16 v1, 116
+    const-string v2, "Double Beat"
+    aput-object v2, v0, v1
     sput-object v0, Lcom/nextmotion/FxPack;->VLABELS:[Ljava/lang/String;
 
-    const/16 v0, 105
+    const/16 v0, 117
     new-array v0, v0, [Ljava/lang/String;
     const/16 v1, 0
     const-string v2, "amzp_fx/v_glitch.xml"
@@ -1564,9 +1717,45 @@
     const/16 v1, 104
     const-string v2, "amzp_fx/spin.xml"
     aput-object v2, v0, v1
+    const/16 v1, 105
+    const-string v2, "amzp_fx/a_shake.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 106
+    const-string v2, "amzp_fx/a_pulse.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 107
+    const-string v2, "amzp_fx/a_fade.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 108
+    const-string v2, "amzp_fx/a_spin.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 109
+    const-string v2, "amzp_fx/a_swing.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 110
+    const-string v2, "amzp_fx/a_wobble.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 111
+    const-string v2, "amzp_fx/a_zoom.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 112
+    const-string v2, "amzp_fx/a_drift.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 113
+    const-string v2, "amzp_fx/a_bounce.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 114
+    const-string v2, "amzp_fx/a_flash.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 115
+    const-string v2, "amzp_fx/a_jitter.xml"
+    aput-object v2, v0, v1
+    const/16 v1, 116
+    const-string v2, "amzp_fx/a_heart.xml"
+    aput-object v2, v0, v1
     sput-object v0, Lcom/nextmotion/FxPack;->VPATHS:[Ljava/lang/String;
 
-    const/16 v0, 105
+    const/16 v0, 117
     new-array v0, v0, [I
     const/16 v1, 0
     const v2, 0xffe53935
@@ -1882,6 +2071,42 @@
     aput v2, v0, v1
     const/16 v1, 104
     const v2, 0xff00bfa5
+    aput v2, v0, v1
+    const/16 v1, 105
+    const v2, 0xffff5252
+    aput v2, v0, v1
+    const/16 v1, 106
+    const v2, 0xffe040fb
+    aput v2, v0, v1
+    const/16 v1, 107
+    const v2, 0xff90a4ae
+    aput v2, v0, v1
+    const/16 v1, 108
+    const v2, 0xff40c4ff
+    aput v2, v0, v1
+    const/16 v1, 109
+    const v2, 0xffffab40
+    aput v2, v0, v1
+    const/16 v1, 110
+    const v2, 0xff64ffda
+    aput v2, v0, v1
+    const/16 v1, 111
+    const v2, 0xff536dfe
+    aput v2, v0, v1
+    const/16 v1, 112
+    const v2, 0xff8c9eff
+    aput v2, v0, v1
+    const/16 v1, 113
+    const v2, 0xffff8a65
+    aput v2, v0, v1
+    const/16 v1, 114
+    const v2, 0xffffee58
+    aput v2, v0, v1
+    const/16 v1, 115
+    const v2, 0xff1c1c1c
+    aput v2, v0, v1
+    const/16 v1, 116
+    const v2, 0xffff4081
     aput v2, v0, v1
     sput-object v0, Lcom/nextmotion/FxPack;->VCOLORS:[I
 
@@ -2296,11 +2521,16 @@
     const-string v0, "Film Stock"
     return-object v0
     :f8
-    const/16 v0, 0x64
+    const/16 v0, 0x66
     if-ge p0, v0, :f9
     const-string v0, "Glow"
     return-object v0
     :f9
+    const/16 v0, 0x71
+    if-ge p0, v0, :f10
+    const-string v0, "Text FX"
+    return-object v0
+    :f10
 
     const/4 v0, 0x0
     return-object v0
@@ -2353,6 +2583,11 @@
     const-string v0, "Motion"
     return-object v0
     :v8
+    const/16 v0, 0x75
+    if-ge p0, v0, :v9
+    const-string v0, "Animation"
+    return-object v0
+    :v9
 
     const/4 v0, 0x0
     return-object v0

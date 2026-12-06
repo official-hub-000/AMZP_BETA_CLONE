@@ -44,7 +44,9 @@ def spin(sid, default, lo, hi, label, step="0.01"):
 
 
 def write_xml(slug, name, desc, category, params, glsl):
-    tags = "amzp,filter" if category == "filter" else "amzp,vfx"
+    kind = {"filter": "filter", "text": "text", "anim": "anim"}.get(category, "vfx")
+    tags = {"filter": "amzp,filter", "text": "amzp,text",
+            "anim": "amzp,anim"}.get(category, "amzp,vfx")
     body = (
         '<effect id="amzp.%s.%s" name="%s" desc="%s" category="%s" '
         'thumb="thumb/gm_custom_welcome.webp" tags="%s">\n'
@@ -59,7 +61,7 @@ def write_xml(slug, name, desc, category, params, glsl):
         '%s\n'
         '}]]></shader>\n'
         '</effect>\n'
-    ) % ("filter" if category == "filter" else "vfx", slug, name, desc, category,
+    ) % (kind, slug, name, desc, category,
          tags, name, "\n".join(params), glsl.rstrip("\n"))
     path = os.path.join(ASSETS, slug + ".xml")
     with open(path, "w") as fh:
@@ -927,6 +929,237 @@ def build_effects():
     return out
 
 
+# ================================================================ PHASE 3
+def fx2_params():
+    return [spin("strength", "0.60", "0", "1", "Strength"),
+            spin("speed", "1.00", "0.1", "3", "Speed", "0.05")]
+
+
+def fx2_static_params():
+    return [spin("strength", "0.60", "0", "1", "Strength")]
+
+
+# 2 extra glow filters so the filter count lands on 102 (multiple of 3) and the
+# Text FX section header aligns with a grid row.
+def build_extra_glow():
+    out = []
+    rows = [("aura_gold", "Aura Gold", "0xffffd180", 0.25, 0.10, 0.20, 0.10, 0.12, 0.10, 0.20,
+             " c += vec3(0.10, 0.07, 0.02) * (1.0 - length(uv - vec2(0.5)));\n"),
+            ("halo_soft", "Halo Soft", "0xffc5e1a5", -0.05, 0.15, 0.10, -0.05, 0.15, 0.25, 0.15,
+             " c += vec3(0.05, 0.08, 0.05) * smoothstep(0.6, 0.0, length(uv - vec2(0.5)));\n")]
+    for slug, name, col, tx, tn, sat, con, bri, fade, vig, extra in rows:
+        out.append((slug, name, col, grade_params(),
+                    grade_glsl(tx, tn, sat, con, bri, fade, vig, extra)))
+    return out
+
+
+# Text FX: written in our own shader dialect so they run on the proven pipeline.
+def build_textfx():
+    P = fx2_params()
+    S = fx2_static_params()
+    out = []
+
+    out.append(("t_rgbsplit", "RGB Split", "0xffff4d6d", S,
+                " vec2 uv = acScreenNorm;\n"
+                " vec4 src = sampleLayer(uv);\n"
+                " float o = 0.005 * strength;\n"
+                " float r = sampleLayer(uv + vec2(o, 0.0)).r;\n"
+                " float b = sampleLayer(uv - vec2(o, 0.0)).b;\n"
+                " gl_FragColor = vec4(r, src.g, b, src.a);\n"))
+
+    out.append(("t_neon", "Neon Glow", "0xff00e5ff", S,
+                " vec2 uv = acScreenNorm;\n"
+                " vec4 src = sampleLayer(uv);\n"
+                " vec2 px = 3.0 / acScreenSize;\n"
+                " vec3 g = sampleLayer(uv + vec2(px.x, 0.0)).rgb;\n"
+                " g += sampleLayer(uv - vec2(px.x, 0.0)).rgb;\n"
+                " g += sampleLayer(uv + vec2(0.0, px.y)).rgb;\n"
+                " g += sampleLayer(uv - vec2(0.0, px.y)).rgb;\n"
+                " g *= 0.25;\n"
+                " float lum = max(max(g.r, g.g), g.b);\n"
+                " vec3 c = src.rgb + g * lum * strength * 2.0;\n"
+                " gl_FragColor = vec4(c, src.a);\n"))
+
+    out.append(("t_wave", "Text Wave", "0xff7c4dff", P,
+                " vec2 uv = acScreenNorm;\n"
+                " float t = acTime * speed;\n"
+                " uv.x += sin(uv.y * 22.0 + t * 4.0) * 0.012 * strength;\n"
+                " gl_FragColor = sampleLayer(uv);\n"))
+
+    out.append(("t_glitch", "Text Glitch", "0xffff1744", P,
+                " vec2 uv = acScreenNorm;\n"
+                " float t = acTime * speed;\n"
+                " float row = floor(uv.y * 14.0 + t * 3.0);\n"
+                " float rnd = fract(sin(row * 12.9898) * 43758.5453);\n"
+                " float on = step(0.72, fract(t * 2.0 + rnd));\n"
+                " uv.x += (rnd - 0.5) * 0.10 * strength * on;\n"
+                " vec4 src = sampleLayer(uv);\n"
+                " float r = sampleLayer(uv + vec2(0.004 * strength, 0.0)).r;\n"
+                " gl_FragColor = vec4(r, src.g, src.b, src.a);\n"))
+
+    out.append(("t_grad", "Gradient Fill", "0xffff6ec7", S,
+                " vec2 uv = acScreenNorm;\n"
+                " vec4 src = sampleLayer(uv);\n"
+                " vec3 g = mix(vec3(1.0, 0.45, 0.75), vec3(0.35, 0.75, 1.0), uv.y);\n"
+                " gl_FragColor = vec4(mix(src.rgb, g, strength), src.a);\n"))
+
+    out.append(("t_shimmer", "Shimmer", "0xfffff176", P,
+                " vec2 uv = acScreenNorm;\n"
+                " float t = acTime * speed;\n"
+                " vec4 src = sampleLayer(uv);\n"
+                " float band = smoothstep(0.0, 0.35, fract(uv.x * 1.4 - t * 0.6));\n"
+                " vec3 c = src.rgb + vec3(0.65) * band * strength * step(0.05, src.a);\n"
+                " gl_FragColor = vec4(c, src.a);\n"))
+
+    out.append(("t_outline", "Outline", "0xffeeff00", S,
+                " vec2 uv = acScreenNorm;\n"
+                " vec2 px = 1.6 / acScreenSize;\n"
+                " vec4 src = sampleLayer(uv);\n"
+                " float n = sampleLayer(uv + vec2(px.x, 0.0)).a;\n"
+                " n += sampleLayer(uv - vec2(px.x, 0.0)).a;\n"
+                " n += sampleLayer(uv + vec2(0.0, px.y)).a;\n"
+                " n += sampleLayer(uv - vec2(0.0, px.y)).a;\n"
+                " n *= 0.25;\n"
+                " float edge = clamp(abs(src.a - n) * 5.0, 0.0, 1.0);\n"
+                " vec3 c = mix(src.rgb, vec3(1.0), edge * strength);\n"
+                " gl_FragColor = vec4(c, max(src.a, edge * strength));\n"))
+
+    out.append(("t_pixel", "Pixel Text", "0xff00bfa5", S,
+                " vec2 uv = acScreenNorm;\n"
+                " float n = mix(64.0, 10.0, strength);\n"
+                " uv = (floor(uv * n) + 0.5) / n;\n"
+                " gl_FragColor = sampleLayer(uv);\n"))
+
+    out.append(("t_shadow", "Drop Shadow", "0xff455a64", S,
+                " vec2 uv = acScreenNorm;\n"
+                " vec4 src = sampleLayer(uv);\n"
+                " float sa = sampleLayer(uv - vec2(0.010, -0.010) * strength).a;\n"
+                " float sh = sa * (1.0 - src.a);\n"
+                " vec3 c = mix(src.rgb, vec3(0.0), sh);\n"
+                " gl_FragColor = vec4(c, max(src.a, sh * 0.85));\n"))
+
+    out.append(("t_chroma", "Chroma Pulse", "0xff76ff03", P,
+                " vec2 uv = acScreenNorm;\n"
+                " float t = acTime * speed;\n"
+                " vec4 src = sampleLayer(uv);\n"
+                " float a = t * 1.5 * strength;\n"
+                " float ca = cos(a), sa = sin(a);\n"
+                " vec3 c = src.rgb;\n"
+                " c.rb = vec2(c.r * ca - c.b * sa, c.r * sa + c.b * ca);\n"
+                " gl_FragColor = vec4(c, src.a);\n"))
+
+    out.append(("t_frost", "Ice Bloom", "0xff80d8ff", S,
+                " vec2 uv = acScreenNorm;\n"
+                " vec4 src = sampleLayer(uv);\n"
+                " float n = fract(sin(dot(floor(uv * 90.0), vec2(12.9898, 78.233))) * 43758.5453);\n"
+                " vec3 c = mix(src.rgb, vec3(0.72, 0.87, 1.0), 0.30 * strength);\n"
+                " c += (n - 0.5) * 0.18 * strength;\n"
+                " gl_FragColor = vec4(c, src.a);\n"))
+
+    return out
+
+
+# Animations: simulate layer motion by warping UVs over acTime.
+def build_anims():
+    P = fx2_params()
+    out = []
+
+    out.append(("a_shake", "Cam Shake", "0xffff5252", P,
+                " vec2 uv = acScreenNorm;\n"
+                " float t = acTime * speed;\n"
+                " float ox = fract(sin(t * 12.9898) * 43758.5453) - 0.5;\n"
+                " float oy = fract(sin(t * 78.2330) * 43758.5453) - 0.5;\n"
+                " uv += vec2(ox, oy) * 0.035 * strength;\n"
+                " gl_FragColor = sampleLayer(uv);\n"))
+
+    out.append(("a_pulse", "Breathe", "0xffe040fb", P,
+                " vec2 uv = acScreenNorm;\n"
+                " float t = acTime * speed;\n"
+                " float s = 1.0 + 0.09 * strength * sin(t * 6.2831853);\n"
+                " uv = (uv - 0.5) / s + 0.5;\n"
+                " gl_FragColor = sampleLayer(uv);\n"))
+
+    out.append(("a_fade", "Fade", "0xff90a4ae", P,
+                " vec2 uv = acScreenNorm;\n"
+                " float t = acTime * speed;\n"
+                " vec4 src = sampleLayer(uv);\n"
+                " float f = 0.5 + 0.5 * sin(t * 6.2831853);\n"
+                " gl_FragColor = vec4(src.rgb, src.a * mix(1.0, f, strength));\n"))
+
+    out.append(("a_spin", "Slow Spin", "0xff40c4ff", P,
+                " vec2 uv = acScreenNorm;\n"
+                " float t = acTime * speed;\n"
+                " float a = t * 6.2831853 * strength;\n"
+                " float ca = cos(a), sa = sin(a);\n"
+                " uv = vec2(uv.x * ca - uv.y * sa, uv.x * sa + uv.y * ca) - vec2(0.5 * (ca - sa) - 0.5, 0.5 * (sa + ca) - 0.5);\n"
+                " gl_FragColor = sampleLayer(uv);\n"))
+
+    out.append(("a_swing", "Swing", "0xffffab40", P,
+                " vec2 uv = acScreenNorm;\n"
+                " float t = acTime * speed;\n"
+                " float a = 0.07 * strength * sin(t * 4.0);\n"
+                " float ca = cos(a), sa = sin(a);\n"
+                " vec2 p = uv - vec2(0.5, 1.0);\n"
+                " p = vec2(p.x * ca - p.y * sa, p.x * sa + p.y * ca);\n"
+                " uv = p + vec2(0.5, 1.0);\n"
+                " gl_FragColor = sampleLayer(uv);\n"))
+
+    out.append(("a_wobble", "Jelly Wobble", "0xff64ffda", P,
+                " vec2 uv = acScreenNorm;\n"
+                " float t = acTime * speed;\n"
+                " uv.x += sin(uv.y * 9.0 + t * 9.0) * 0.018 * strength;\n"
+                " uv.y += sin(uv.x * 9.0 + t * 7.0) * 0.018 * strength;\n"
+                " gl_FragColor = sampleLayer(uv);\n"))
+
+    out.append(("a_zoom", "Zoom Punch", "0xff536dfe", P,
+                " vec2 uv = acScreenNorm;\n"
+                " float t = acTime * speed;\n"
+                " float z = 1.0 + 0.16 * strength * abs(sin(t * 3.14159265));\n"
+                " uv = (uv - 0.5) / z + 0.5;\n"
+                " gl_FragColor = sampleLayer(uv);\n"))
+
+    out.append(("a_drift", "Drift", "0xff8c9eff", P,
+                " vec2 uv = acScreenNorm;\n"
+                " float t = acTime * speed;\n"
+                " uv += vec2(sin(t * 0.8), cos(t * 1.1)) * 0.02 * strength;\n"
+                " gl_FragColor = sampleLayer(uv);\n"))
+
+    out.append(("a_bounce", "Bounce", "0xffff8a65", P,
+                " vec2 uv = acScreenNorm;\n"
+                " float t = acTime * speed;\n"
+                " float b = abs(sin(t * 6.0));\n"
+                " uv.y += (1.0 - b) * 0.05 * strength;\n"
+                " gl_FragColor = sampleLayer(uv);\n"))
+
+    out.append(("a_flash", "Flash", "0xffffee58", P,
+                " vec2 uv = acScreenNorm;\n"
+                " float t = acTime * speed;\n"
+                " vec4 src = sampleLayer(uv);\n"
+                " float f = step(0.78, fract(t * 2.0));\n"
+                " vec3 c = mix(src.rgb, vec3(1.0), f * strength);\n"
+                " gl_FragColor = vec4(c, src.a);\n"))
+
+    out.append(("a_jitter", "Jitter", "0xff1c1c1c", P,
+                " vec2 uv = acScreenNorm;\n"
+                " float t = acTime * speed;\n"
+                " float k = floor(t * 9.0);\n"
+                " float g = step(0.75, fract(t * 9.0));\n"
+                " float r = fract(sin(k * 12.9898) * 43758.5453) - 0.5;\n"
+                " uv.x += r * 0.07 * strength * g;\n"
+                " gl_FragColor = sampleLayer(uv);\n"))
+
+    out.append(("a_heart", "Double Beat", "0xffff4081", P,
+                " vec2 uv = acScreenNorm;\n"
+                " float t = acTime * speed;\n"
+                " float p = fract(t * 1.3);\n"
+                " float beat = smoothstep(0.0, 0.10, p) * (1.0 - smoothstep(0.10, 0.38, p));\n"
+                " float s = 1.0 + 0.07 * strength * beat + 0.015 * strength * sin(t * 22.0);\n"
+                " uv = (uv - 0.5) / s + 0.5;\n"
+                " gl_FragColor = sampleLayer(uv);\n"))
+
+    return out
+
+
 # ================================================================ smali
 def q(s):
     return s.replace("\\", "\\\\").replace('"', '\\"')
@@ -983,11 +1216,30 @@ def main():
         f_paths.append("amzp_fx/%s.xml" % slug)
         f_colors.append(col)
 
+    # Phase 3: 2 glow filters (alignment) then Text FX -> Filter dialog
+    for slug, name, col, params, glsl in build_extra_glow():
+        write_xml(slug, name, "%s filter" % name, "filter", params, glsl)
+        f_labels.append(name)
+        f_paths.append("amzp_fx/%s.xml" % slug)
+        f_colors.append(col)
+    for slug, name, col, params, glsl in build_textfx():
+        write_xml(slug, name, "%s text effect" % name, "text", params, glsl)
+        f_labels.append(name)
+        f_paths.append("amzp_fx/%s.xml" % slug)
+        f_colors.append(col)
+
     v_labels = list(V_LABELS)
     v_paths = list(V_PATHS)
     v_colors = list(V_COLORS)
     for slug, name, col, params, glsl in effects:
         write_xml(slug, name, "%s video effect" % name, "vfx", params, glsl)
+        v_labels.append(name)
+        v_paths.append("amzp_fx/%s.xml" % slug)
+        v_colors.append(col)
+
+    # Phase 3: Animations -> Video Effects dialog
+    for slug, name, col, params, glsl in build_anims():
+        write_xml(slug, name, "%s animation" % name, "anim", params, glsl)
         v_labels.append(name)
         v_paths.append("amzp_fx/%s.xml" % slug)
         v_colors.append(col)
