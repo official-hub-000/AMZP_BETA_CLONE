@@ -2302,24 +2302,31 @@
 # Animated WebP via ImageDecoder (API 28+); static first frame below that.
 .method static loadThumb(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
     .locals 4
-    :try_start_0
+
+    # ---------- A: ImageDecoder on API 28+ (animated preview) ----------
+    :try_start_A
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
     const/16 v1, 0x1c
-    if-lt v0, v1, :static_load
+    if-lt v0, v1, :doB
     invoke-virtual {p0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
     move-result-object v0
     invoke-static {v0, p1}, Landroid/graphics/ImageDecoder;->createSource(Landroid/content/res/AssetManager;Ljava/lang/String;)Landroid/graphics/ImageDecoder$Source;
     move-result-object v0
     invoke-static {v0}, Landroid/graphics/ImageDecoder;->decodeDrawable(Landroid/graphics/ImageDecoder$Source;)Landroid/graphics/drawable/Drawable;
     move-result-object v0
+    if-eqz v0, :doB
     instance-of v1, v0, Landroid/graphics/drawable/AnimatedImageDrawable;
-    if-eqz v1, :set_it
-    move-object v1, v0
-    check-cast v1, Landroid/graphics/drawable/AnimatedImageDrawable;
-    invoke-virtual {v1}, Landroid/graphics/drawable/AnimatedImageDrawable;->start()V
-    :set_it
+    if-eqz v1, :retA
+    check-cast v0, Landroid/graphics/drawable/AnimatedImageDrawable;
+    invoke-virtual {v0}, Landroid/graphics/drawable/AnimatedImageDrawable;->start()V
+    :retA
     return-object v0
-    :static_load
+    :try_end_A
+    .catch Ljava/lang/Exception; {:try_start_A .. :try_end_A} :doB
+
+    # ---------- B: BitmapFactory - always yields a visible first frame ----------
+    :doB
+    :try_start_B
     invoke-virtual {p0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
     move-result-object v0
     invoke-virtual {v0, p1}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
@@ -2327,20 +2334,18 @@
     invoke-static {v0}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;)Landroid/graphics/Bitmap;
     move-result-object v1
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
-    if-eqz v1, :ret_null
+    if-eqz v1, :fail
     new-instance v0, Landroid/graphics/drawable/BitmapDrawable;
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
     move-result-object v2
     invoke-direct {v0, v2, v1}, Landroid/graphics/drawable/BitmapDrawable;-><init>(Landroid/content/res/Resources;Landroid/graphics/Bitmap;)V
-    return-object v0
-    :ret_null
+    goto :retB
+    :try_end_B
+    .catch Ljava/lang/Exception; {:try_start_B .. :try_end_B} :fail
+
+    :fail
     const/4 v0, 0x0
-    return-object v0
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_all
-    :catch_all
-    move-exception v0
-    const/4 v0, 0x0
+    :retB
     return-object v0
 .end method
 
@@ -2537,9 +2542,10 @@
     invoke-static {p0, v10, v11, v13, v12}, Lcom/nextmotion/FxPack;->card(Landroid/content/Context;Ljava/lang/String;ILjava/lang/String;Landroid/view/View$OnClickListener;)Landroid/view/View;
     move-result-object v13
     new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
-    const/4 v10, -2
-    const v11, 0x3f800000
-    invoke-direct {v12, v10, v10, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    const/4 v10, 0x0
+    const/4 v11, -2
+    const v9, 0x3f800000
+    invoke-direct {v12, v10, v11, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
     invoke-virtual {v7, v13, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
     add-int/lit8 v8, v8, 0x1
     goto :loop_j
@@ -2564,120 +2570,115 @@
 
     if-nez p1, :vfx
 
-    # ---- filters ----
-    const/16 v0, 0x6
-    if-ge p0, v0, :f0
+    # ---- filters: title ONLY at the exact category start ----
+    if-nez p0, :f_1
     const-string v0, "Basic"
     return-object v0
-    :f0
-    const/16 v0, 0xc
-    if-ge p0, v0, :f1
+    :f_1
+    const/16 v0, 0x6
+    if-ne p0, v0, :f_2
     const-string v0, "Film"
     return-object v0
-    :f1
-    const/16 v0, 0x12
-    if-ge p0, v0, :f2
+    :f_2
+    const/16 v0, 0xc
+    if-ne p0, v0, :f_3
     const-string v0, "Classic"
     return-object v0
-    :f2
-    const/16 v0, 0x21
-    if-ge p0, v0, :f3
+    :f_3
+    const/16 v0, 0x12
+    if-ne p0, v0, :f_4
     const-string v0, "Colors"
     return-object v0
-    :f3
-    const/16 v0, 0x30
-    if-ge p0, v0, :f4
+    :f_4
+    const/16 v0, 0x21
+    if-ne p0, v0, :f_5
     const-string v0, "Nature"
     return-object v0
-    :f4
-    const/16 v0, 0x39
-    if-ge p0, v0, :f5
+    :f_5
+    const/16 v0, 0x30
+    if-ne p0, v0, :f_6
     const-string v0, "Mono"
     return-object v0
-    :f5
-    const/16 v0, 0x42
-    if-ge p0, v0, :f6
+    :f_6
+    const/16 v0, 0x39
+    if-ne p0, v0, :f_7
     const-string v0, "Duotone"
     return-object v0
-    :f6
-    const/16 v0, 0x4b
-    if-ge p0, v0, :f7
+    :f_7
+    const/16 v0, 0x42
+    if-ne p0, v0, :f_8
     const-string v0, "Channel"
     return-object v0
-    :f7
-    const/16 v0, 0x57
-    if-ge p0, v0, :f8
+    :f_8
+    const/16 v0, 0x4b
+    if-ne p0, v0, :f_9
     const-string v0, "Film Stock"
     return-object v0
-    :f8
-    const/16 v0, 0x66
-    if-ge p0, v0, :f9
+    :f_9
+    const/16 v0, 0x57
+    if-ne p0, v0, :f_10
     const-string v0, "Glow"
     return-object v0
-    :f9
-    const/16 v0, 0x71
-    if-ge p0, v0, :f10
+    :f_10
+    const/16 v0, 0x66
+    if-ne p0, v0, :f_none
     const-string v0, "Text FX"
     return-object v0
-    :f10
-
+    :f_none
     const/4 v0, 0x0
     return-object v0
 
     :vfx
-
-    # ---- video effects ----
-    const/16 v0, 0x9
-    if-ge p0, v0, :v0
+    # ---- video effects: title ONLY at the exact category start ----
+    if-nez p0, :v_1
     const-string v0, "Glitch"
     return-object v0
-    :v0
-    const/16 v0, 0x18
-    if-ge p0, v0, :v1
+    :v_1
+    const/16 v0, 0x9
+    if-ne p0, v0, :v_2
     const-string v0, "Distort"
     return-object v0
-    :v1
-    const/16 v0, 0x27
-    if-ge p0, v0, :v2
+    :v_2
+    const/16 v0, 0x18
+    if-ne p0, v0, :v_3
     const-string v0, "Pixelate"
     return-object v0
-    :v2
-    const/16 v0, 0x33
-    if-ge p0, v0, :v3
+    :v_3
+    const/16 v0, 0x27
+    if-ne p0, v0, :v_4
     const-string v0, "Glitch FX"
     return-object v0
-    :v3
-    const/16 v0, 0x3c
-    if-ge p0, v0, :v4
+    :v_4
+    const/16 v0, 0x33
+    if-ne p0, v0, :v_5
     const-string v0, "Lines"
     return-object v0
-    :v4
-    const/16 v0, 0x45
-    if-ge p0, v0, :v5
+    :v_5
+    const/16 v0, 0x3c
+    if-ne p0, v0, :v_6
     const-string v0, "Blur"
     return-object v0
-    :v5
-    const/16 v0, 0x54
-    if-ge p0, v0, :v6
+    :v_6
+    const/16 v0, 0x45
+    if-ne p0, v0, :v_7
     const-string v0, "Color"
     return-object v0
-    :v6
-    const/16 v0, 0x5d
-    if-ge p0, v0, :v7
+    :v_7
+    const/16 v0, 0x54
+    if-ne p0, v0, :v_8
     const-string v0, "Artistic"
     return-object v0
-    :v7
-    const/16 v0, 0x69
-    if-ge p0, v0, :v8
+    :v_8
+    const/16 v0, 0x5d
+    if-ne p0, v0, :v_9
     const-string v0, "Motion"
     return-object v0
-    :v8
-    const/16 v0, 0x75
-    if-ge p0, v0, :v9
+    :v_9
+    const/16 v0, 0x69
+    if-ne p0, v0, :v_none
     const-string v0, "Animation"
     return-object v0
-    :v9
-
+    :v_none
     const/4 v0, 0x0
     return-object v0
 .end method
