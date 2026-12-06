@@ -346,60 +346,57 @@ def text_card(label):
 
 # ------------------------------------------------------------------ driver
 def build():
-    os.makedirs(OUT_DIR, exist_ok=True)
-    base = Image.open(BASE).convert("RGB").resize((SIZE, SIZE), Image.LANCZOS)
-    fcat, vcat = catalog()
-    written = 0
-    skipped = 0
+    """Render every effect's REAL shader into an 8-frame animated WebP."""
+    import glsl_render as GLSL
 
+    os.makedirs(OUT_DIR, exist_ok=True)
+    photo = Image.open(BASE).convert("RGB").resize((SIZE, SIZE), Image.LANCZOS)
+    photo_arr = np.asarray(photo)
+
+    fcat, vcat = catalog()
     jobs = []
     for i, (slug, label, col) in enumerate(fcat):
-        cat = cat_of(i, FCATS)
-        jobs.append((slug, label, col, cat, True))
+        jobs.append((slug, label, cat_of(i, FCATS)))
     for i, (slug, label, col) in enumerate(vcat):
-        cat = cat_of(i, VCATS)
-        jobs.append((slug, label, col, cat, False))
+        jobs.append((slug, label, cat_of(i, VCATS)))
 
-    for slug, label, col, cat, is_filter in jobs:
-        rgb = hex_rgb(col)
-        if cat == "Text FX":
-            sub = text_card(label)
-            fr = [frames_text(sub, rgb, t / FRAMES, slug, label)[0] for t in range(FRAMES)]
-        elif cat in ("Basic", "Film", "Classic", "Colors", "Nature",
-                     "Film Stock", "Glow", "Channel"):
-            fr = [frames_grade(base, rgb, t / FRAMES)[0] for t in range(FRAMES)]
-        elif cat == "Mono":
-            fr = [frames_mono(base, rgb, t / FRAMES)[0] for t in range(FRAMES)]
-        elif cat == "Duotone":
-            fr = [frames_duo(base, rgb, t / FRAMES)[0] for t in range(FRAMES)]
-        elif cat in ("Glitch", "Glitch FX"):
-            fr = [frames_glitch(base, rgb, t / FRAMES)[0] for t in range(FRAMES)]
-        elif cat == "Distort":
-            fr = [frames_distort(base, rgb, t / FRAMES)[0] for t in range(FRAMES)]
-        elif cat == "Pixelate":
-            fr = [frames_pixel(base, rgb, t / FRAMES)[0] for t in range(FRAMES)]
-        elif cat == "Lines":
-            fr = [frames_lines(base, rgb, t / FRAMES)[0] for t in range(FRAMES)]
-        elif cat == "Blur":
-            fr = [frames_blur(base, rgb, t / FRAMES)[0] for t in range(FRAMES)]
-        elif cat == "Color":
-            fr = [frames_color(base, rgb, t / FRAMES)[0] for t in range(FRAMES)]
-        elif cat == "Artistic":
-            fr = [frames_artistic(base, rgb, t / FRAMES)[0] for t in range(FRAMES)]
-        elif cat in ("Motion", "Animation"):
-            fr = [frames_motion(base, rgb, t / FRAMES, slug)[0] for t in range(FRAMES)]
+    written = 0
+    for slug, label, cat in jobs:
+        xml = os.path.join(ROOT, "assets", "amzp_fx", slug + ".xml")
+        if not os.path.exists(xml):
+            continue
+        # Text FX read against a text card; everything else against the photo
+        substrate = text_card(label) if cat == "Text FX" else photo
+        sub_arr = np.asarray(substrate)
+
+        # Render 8 timeline frames. If the shader output does not actually
+        # vary with time, fall back to a ping-pong reveal from the substrate
+        # to the true output so the tile still moves and the change shows.
+        time_frames = [Image.fromarray(GLSL.render(xml, sub_arr,
+                                                    (k + 0.5) / float(FRAMES), SIZE))
+                       for k in range(FRAMES)]
+        arrs = [np.asarray(f, dtype=np.int16) for f in time_frames]
+        if any(np.abs(arrs[0] - x).max() > 2 for x in arrs[1:]):
+            frames = time_frames
         else:
-            fr = [frames_grade(base, rgb, t / FRAMES)[0] for t in range(FRAMES)]
+            eff = np.asarray(time_frames[0])
+            frames = []
+            for k in range(FRAMES):
+                phase = k / float(FRAMES)
+                frac = 1.0 - abs(1.0 - 2.0 * phase)
+                x = int(round(frac * (SIZE - 1)))
+                blended = sub_arr.copy()
+                if x > 0:
+                    blended[:, :x] = eff[:, :x]
+                frames.append(Image.fromarray(blended))
 
         out = os.path.join(OUT_DIR, "amzp_%s.webp" % slug)
-        fr[0].save(out, save_all=True, append_images=fr[1:], duration=75,
-                   loop=0, quality=74, method=4)
+        frames[0].save(out, save_all=True, append_images=frames[1:],
+                       duration=75, loop=0, quality=74, method=4)
         if os.path.getsize(out) > 0:
             written += 1
-        else:
-            skipped += 1
 
-    print("thumbnails written: %d (skipped %d) -> %s" % (written, skipped, OUT_DIR))
+    print("shader-accurate thumbnails written: %d" % written)
     total = sum(os.path.getsize(os.path.join(OUT_DIR, f))
                 for f in os.listdir(OUT_DIR) if f.startswith("amzp_"))
     print("total bytes: %d (%.1f MB)" % (total, total / 1048576))
