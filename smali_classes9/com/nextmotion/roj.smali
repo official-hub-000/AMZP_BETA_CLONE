@@ -623,11 +623,15 @@
 
     move-result-object v3
 
-    instance-of v2, v3, Landroid/app/Activity;
+    invoke-static {v3}, Lcom/nextmotion/bbzg;->activity(Landroid/content/Context;)Landroid/app/Activity;
 
-    if-eqz v2, :goto_0
+    move-result-object v3
 
-    check-cast v3, Landroid/app/Activity;
+    if-eqz v3, :goto_0
+
+    const-string v2, "fx-open-filters"
+
+    invoke-static {v2}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
 
     invoke-static {v3}, Lcom/nextmotion/FxPack;->showFilters(Landroid/app/Activity;)V
 
@@ -642,11 +646,15 @@
 
     move-result-object v3
 
-    instance-of v2, v3, Landroid/app/Activity;
+    invoke-static {v3}, Lcom/nextmotion/bbzg;->activity(Landroid/content/Context;)Landroid/app/Activity;
 
-    if-eqz v2, :goto_0
+    move-result-object v3
 
-    check-cast v3, Landroid/app/Activity;
+    if-eqz v3, :goto_0
+
+    const-string v2, "fx-open-vfx"
+
+    invoke-static {v2}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
 
     invoke-static {v3}, Lcom/nextmotion/FxPack;->showVideoFx(Landroid/app/Activity;)V
 
