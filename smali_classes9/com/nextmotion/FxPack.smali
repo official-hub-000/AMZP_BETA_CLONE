@@ -7,6 +7,7 @@
 .field private static final VCOLORS:[I
 .field private static final VLABELS:[Ljava/lang/String;
 .field private static final VPATHS:[Ljava/lang/String;
+.field private static stage:Ljava/lang/String;
 
 .method public constructor <init>()V
     .locals 0
@@ -2206,8 +2207,9 @@
 
 .method public static apply(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
     .locals 7
-    :try_start
     const-string v6, "holder"
+    sput-object v6, Lcom/nextmotion/FxPack;->stage:Ljava/lang/String;
+    :try_start
     # ---- A: Activity directly implements XSt (no view indirection) ----
     invoke-static {p0}, LR8f/Enc;->nvG(Landroid/app/Activity;)Lcom/alightcreative/app/motion/scene/SceneHolder;
     move-result-object v0
@@ -2225,23 +2227,28 @@
     :have_holder
     if-eqz v0, :no_holder
     const-string v6, "sel"
+    sput-object v6, Lcom/nextmotion/FxPack;->stage:Ljava/lang/String;
     invoke-static {v0}, Lcom/nextmotion/FxPack;->selectedElement(Lcom/alightcreative/app/motion/scene/SceneHolder;)Lcom/alightcreative/app/motion/scene/SceneElement;
     move-result-object v1
     if-eqz v1, :no_sel
     const-string v6, "read"
+    sput-object v6, Lcom/nextmotion/FxPack;->stage:Ljava/lang/String;
     invoke-static {p0, p1}, Lcom/nextmotion/FxPack;->readAsset(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v2
     const-string v3, "file:///android_asset"
     invoke-static {v3}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
     move-result-object v3
     const-string v6, "iap"
+    sput-object v6, Lcom/nextmotion/FxPack;->stage:Ljava/lang/String;
     invoke-static {p0}, Lcom/goldmotion/custom/GmCustomRegistry;->iap(Landroid/content/Context;)LVbv/c;
     move-result-object v4
     const-string v6, "parse"
+    sput-object v6, Lcom/nextmotion/FxPack;->stage:Ljava/lang/String;
     invoke-static {v2, v3, v4}, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectParserKt;->visualEffectFromXml(Ljava/lang/String;Landroid/net/Uri;LVbv/c;)Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;
     move-result-object v2
     if-eqz v2, :parse_fail
     const-string v6, "apply"
+    sput-object v6, Lcom/nextmotion/FxPack;->stage:Ljava/lang/String;
     invoke-static {v1, v2}, Lcom/nextmotion/ootd;->kr(Lcom/alightcreative/app/motion/scene/SceneElement;Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;)Lcom/alightcreative/app/motion/scene/SceneElement;
     move-result-object v1
     new-instance v2, Ljava/lang/StringBuilder;
@@ -2291,6 +2298,7 @@
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
     const-string v2, "Couldn't apply["
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    sget-object v6, Lcom/nextmotion/FxPack;->stage:Ljava/lang/String;
     invoke-virtual {v1, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     const-string v2, "]: "
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
