@@ -6258,7 +6258,7 @@
     invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(I)V
 
     .line 1510
-    const-string v3, "# Exported by AfterMotionZ 3D Labs\n"
+    const-string v3, "# Exported by EditorsHub 3D Labs\n"
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

@@ -175,7 +175,7 @@
 
     if-eqz v5, :cond_end
 
-    const-string v1, "AMZP diag active\n"
+    const-string v1, "EditorsHub diag active\n"
 
     invoke-virtual {v1}, Ljava/lang/String;->getBytes()[B
 

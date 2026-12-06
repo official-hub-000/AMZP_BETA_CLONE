@@ -3,7 +3,7 @@
 .implements Landroid/view/View$OnClickListener;
 
 
-# [AMZP v40] Full-screen "After Motion Z Labs" features PAGE replacing the
+# [AMZP v40] Full-screen "EditorsHub tools" features PAGE replacing the
 # ewygn.panel dialog popup (user: "pop up is spamming" + "I want a new page
 # instead of the pop up"). Lives in com.nextmotion ON PURPOSE: ewygn.items(),
 # ewygn.row() and ewygn.text() are package-private, so this class MUST share
@@ -112,7 +112,7 @@
     invoke-virtual {v1, v3, v4, v3, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     # ---- title ----
-    const-string v4, "After Motion Z Labs"
+    const-string v4, "EditorsHub tools"
 
     const/high16 v5, 0x41b00000    # 22.0f
 
@@ -281,7 +281,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setBackgroundColor(I)V
 
-    const-string v1, "After Motion Z Labs"
+    const-string v1, "EditorsHub tools"
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 

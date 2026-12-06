@@ -153,7 +153,7 @@
 
     const v10, 0x7f080243    # baseline_settings_24 (gear icon) for inactive
 
-    const-string v5, "Tools"    # label "Tools"
+    const-string v5, "EditorsHub tools"    # label
 
     const/4 v6, 0x5          # ordinal 5 (REPLACES LABS=5)
 
