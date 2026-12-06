@@ -1,0 +1,18 @@
+<effect id="amzp.vfx.halftone_art" name="Newsprint" desc="Newsprint video effect" category="vfx" thumb="thumb/gm_custom_welcome.webp" tags="amzp,vfx">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Newsprint"/>
+<spinner id="strength" default="0.70" min="0" max="1" label="Strength" step="0.01"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ float px = mix(420.0, 70.0, strength);
+ vec2 g = fract(uv * px) - 0.5;
+ vec2 cell = (floor(uv * px) + 0.5) / px;
+ float l = dot(sampleLayer(cell).rgb, vec3(0.299, 0.587, 0.114));
+ float m = 1.0 - step(l * 0.7, length(g));
+ gl_FragColor = vec4(vec3(m), 1.0);
+}]]></shader>
+</effect>

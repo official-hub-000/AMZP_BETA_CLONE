@@ -178,12 +178,14 @@
 .method private final R6(Lcom/bendingspoons/secretmenu/ui/overlay/view/xfY;)V
     .locals 3
 
+    # [AMZP v52] SID floating badge: NEVER create the ImageButton
+    return-void
+
     instance-of v0, p1, Lcom/bendingspoons/secretmenu/ui/overlay/view/xfY$A;
 
     if-eqz v0, :cond_2
 
-    iget-object v0, p0, Lcom/bendingspoons/secretmenu/ui/overlay/view/InvisibleOverlayView;->cD:Landroid/view/View;
-
+    # SID floating icon removed - do not create ImageButton
     if-eqz v0, :cond_0
 
     return-void

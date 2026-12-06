@@ -15691,7 +15691,7 @@
 
     move-result v4
 
-    if-nez v4, :cond_4
+    goto :cond_4
 
     new-array v4, v2, [Ljava/lang/Object;
 
@@ -15904,6 +15904,25 @@
 
     :cond_4
     :goto_2
+
+    if-eqz p0, :amzp_nm
+
+    array-length v0, p0
+
+    invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "yfnju-ret="
+
+    invoke-virtual {v2, v1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
+
+    :amzp_nm
+
     return-object p0
 .end method
 

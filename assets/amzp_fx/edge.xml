@@ -1,0 +1,19 @@
+<effect id="amzp.vfx.edge" name="Edge Detect" desc="Edge Detect video effect" category="vfx" thumb="thumb/gm_custom_welcome.webp" tags="amzp,vfx">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Edge Detect"/>
+<spinner id="strength" default="0.70" min="0" max="1" label="Strength" step="0.01"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ vec2 px = vec2(1.0 / 900.0, 1.0 / 900.0);
+ float c = dot(sampleLayer(uv).rgb, vec3(0.33));
+ float r = dot(sampleLayer(uv + vec2(px.x, 0.0)).rgb, vec3(0.33));
+ float d = dot(sampleLayer(uv + vec2(0.0, px.y)).rgb, vec3(0.33));
+ float e = step(0.12, abs(c - r) + abs(c - d));
+ vec3 col = mix(sampleLayer(uv).rgb, vec3(e), strength);
+ gl_FragColor = vec4(col, 1.0);
+}]]></shader>
+</effect>

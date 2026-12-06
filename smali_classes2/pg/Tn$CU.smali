@@ -1322,7 +1322,10 @@
 
     const v11, 0x7f140140
 
-    if-nez v0, :cond_2d
+        # [AMZP v65] membership paywall bypass: treat every link as
+    # download="allowed" at the original decision point, so the
+    # sub-required-size / entitlement dialogs are never reached.
+    goto/16 :cond_2d
 
     invoke-virtual/range {v18 .. v18}, Lcom/alightcreative/importer/projectpackage/AlightLinkMetadataResponse;->getDownload()Ljava/lang/String;
 
@@ -2983,7 +2986,8 @@
 
     const v6, 0xfb141
 
-    move/from16 v7, p11
+    # [AMZP v66] always send liteVersion=true: official no-membership import path
+    const/4 v7, 0x1
 
     move-object v3, v11
 
@@ -3215,6 +3219,74 @@
     goto :goto_3
 
     :cond_1
+    # [AMZP v67] requestProjectDownload failed/denied (server entitlement gate
+    # returns INTERNAL for free accounts) -> fetch the package directly from
+    # Firebase Storage: share/u/{uid}/p/{pid}/projectfiles.zip (public bucket,
+    # same path independent downloaders use). p8=uid, p5=pid.
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "share/u/"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-object/from16 v2, p8
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "/p/"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, p5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "/projectfiles.zip"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    move-object p0, v0
+
+    new-instance v0, Lpg/go;
+
+    invoke-direct {v0, p4, p5}, Lpg/go;-><init>(LTV/n;Ljava/lang/String;)V
+
+    new-instance v1, Lpg/Xo;
+
+    move-object v3, p4
+
+    move-object v5, p5
+
+    move-object v2, p6
+
+    move-object v4, p7
+
+    move-object/from16 v6, p8
+
+    move-object/from16 v7, p9
+
+    invoke-direct/range {v1 .. v7}, Lpg/Xo;-><init>(LQdR/d;LTV/n;Lkotlin/jvm/functions/Function2;Ljava/lang/String;Ljava/lang/String;Lcom/alightcreative/export/projectpackage/SharedProjectPackageInfo;)V
+
+    move-object p6, p0
+
+    move-object p4, p1
+
+    move-object p5, p2
+
+    move p7, p3
+
+    move-object/from16 p8, v0
+
+    move-object/from16 p9, v1
+
+    invoke-static/range {p4 .. p9}, Lpg/Tn;->F0(Landroid/app/Activity;Lcom/google/firebase/storage/XSt;Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
+
+    goto :goto_3
+
     invoke-virtual/range {p10 .. p10}, Lkotlin/Result;->unbox-impl()Ljava/lang/Object;
 
     move-result-object p2

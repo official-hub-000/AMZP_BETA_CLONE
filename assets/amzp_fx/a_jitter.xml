@@ -1,0 +1,19 @@
+<effect id="amzp.anim.a_jitter" name="Jitter" desc="Jitter animation" category="anim" thumb="thumb/gm_custom_welcome.webp" tags="amzp,anim">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Jitter"/>
+<spinner id="strength" default="0.60" min="0" max="1" label="Strength" step="0.01"/>
+<spinner id="speed" default="1.00" min="0.1" max="3" label="Speed" step="0.05"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ float t = acTime * speed;
+ float k = floor(t * 9.0);
+ float g = step(0.75, fract(t * 9.0));
+ float r = fract(sin(k * 12.9898) * 43758.5453) - 0.5;
+ uv.x += r * 0.07 * strength * g;
+ gl_FragColor = sampleLayer(uv);
+}]]></shader>
+</effect>

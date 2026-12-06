@@ -565,7 +565,9 @@
 
     invoke-direct {p0}, Lcom/alightcreative/app/motion/activities/main/XSt;-><init>()V
 
-    sget-object v0, Lygp/cY;->H:Lygp/cY;
+    # [DEFAULT TAB] Home tab removed - the observable tab state starts on
+    # Projects so the first composition already highlights Projects.
+    sget-object v0, Lygp/cY;->db:Lygp/cY;
 
     const/4 v1, 0x0
 

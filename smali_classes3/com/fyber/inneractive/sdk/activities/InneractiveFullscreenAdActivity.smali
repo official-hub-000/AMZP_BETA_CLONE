@@ -522,6 +522,11 @@
 
     invoke-super {p0, p1}, Lcom/fyber/inneractive/sdk/activities/InneractiveBaseActivity;->onCreate(Landroid/os/Bundle;)V
 
+    # [AMZP v48] fullscreen ad: close immediately (black-screen/crash source)
+    invoke-virtual {p0}, Landroid/app/Activity;->finish()V
+
+    return-void
+
     invoke-static {p0}, Lcom/fyber/inneractive/sdk/util/IAlog;->a(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p1

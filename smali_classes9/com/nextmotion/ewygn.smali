@@ -3239,6 +3239,11 @@
 .method public static attach(Landroid/app/Activity;)V
     .locals 9
 
+
+    # [AMZP v63] SID-badge creator neutered: this method is the ONLY
+    # constructor path for com/nextmotion/newv (the floating SID badge)
+    # and runs on every activity resume. Identity kill - no geometry.
+    return-void
     const/4 v0, 0x0
 
     const/4 v1, 0x1
@@ -3734,7 +3739,7 @@
 
     new-array v1, v0, [Ljava/lang/Object;
 
-    const/16 v2, 0xf
+    const/16 v2, 0x11
 
     new-array v3, v2, [Lcom/nextmotion/ffrv;
 
@@ -4176,7 +4181,9 @@
 
     check-cast v0, Ljava/lang/String;
 
-    invoke-direct {v4, v2, v5, v0}, Lcom/nextmotion/ffrv;-><init>(ILjava/lang/String;Ljava/lang/String;)V
+    const/16 v10, 0xf
+
+    invoke-direct {v4, v10, v5, v0}, Lcom/nextmotion/ffrv;-><init>(ILjava/lang/String;Ljava/lang/String;)V
 
     aput-object v4, v3, v11
 
@@ -4487,7 +4494,7 @@
     :cond_e
     const/16 v0, 0xf
 
-    if-ne p1, v0, :cond_f
+    if-ne p1, v0, :cond_ff
 
     new-array p1, v4, [Ljava/lang/Object;
 
@@ -4496,6 +4503,24 @@
     const p0, 0x1645b
 
     invoke-static {p0, v5, p1}, Lnp/protect/ۥۡۦۢ;->n(ILjava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    goto :goto_0
+
+    :cond_ff
+    const/16 v0, 0x12
+
+    if-ne p1, v0, :cond_gg
+
+    invoke-static {p0}, Lcom/nextmotion/FxPack;->showFilters(Landroid/app/Activity;)V
+
+    goto :goto_0
+
+    :cond_gg
+    const/16 v0, 0x13
+
+    if-ne p1, v0, :cond_f
+
+    invoke-static {p0}, Lcom/nextmotion/FxPack;->showVideoFx(Landroid/app/Activity;)V
 
     :cond_f
     :goto_0
@@ -6053,6 +6078,19 @@
     const/4 v11, 0x0
 
     :goto_0
+
+    const-string v12, "panel-i="
+
+    invoke-static {v11}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v13
+
+    invoke-virtual {v12, v13}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v12
+
+    invoke-static {v12}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
+
     if-ge v11, v7, :cond_1
 
     new-array v13, v4, [Ljava/lang/Object;
@@ -6090,6 +6128,19 @@
     goto :goto_0
 
     :cond_1
+
+    const-string v12, "panel-total="
+
+    invoke-static {v11}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v13
+
+    invoke-virtual {v12, v13}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v12
+
+    invoke-static {v12}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
+
     new-instance v7, Landroid/widget/ScrollView;
 
     invoke-direct {v7, v0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
@@ -10448,6 +10499,22 @@
     move-object/from16 v0, p0
 
     move-object/from16 v1, p2
+
+    move-object/from16 v6, p2
+
+    iget v6, v6, Lcom/nextmotion/ffrv;->id:I
+
+    const-string v7, "row-id="
+
+    invoke-static {v6}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v7, v6}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-static {v6}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
 
     new-instance v2, Landroid/widget/LinearLayout;
 

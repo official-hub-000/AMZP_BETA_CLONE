@@ -1,0 +1,25 @@
+<effect id="amzp.vfx.old_tv" name="Old TV" desc="Old TV video effect" category="vfx" thumb="thumb/gm_custom_welcome.webp" tags="amzp,vfx">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Old TV"/>
+<spinner id="strength" default="0.65" min="0" max="1" label="Strength" step="0.01"/>
+<spinner id="speed" default="1.00" min="0.1" max="3" label="Speed" step="0.05"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ float t = acTime * speed;
+ vec2 d = uv - vec2(0.5);
+ vec2 uv2 = uv + d * dot(d, d) * (0.35 * strength);
+ vec4 src = sampleLayer(uv2);
+ float noise = fract(sin(dot(uv * (80.0 + floor(t * 24.0)), vec2(12.9898, 78.233))) * 43758.5453);
+ float scan = sin(uv.y * 500.0) * 0.5 + 0.5;
+ vec3 c = src.rgb;
+ c *= 0.9 + 0.2 * noise * strength;
+ c *= 1.0 - 0.35 * strength * scan;
+ c *= 1.0 - strength * 0.7 * smoothstep(0.35, 1.0, length(d) * 1.4);
+ gl_FragColor = vec4(clamp(c, 0.0, 1.0), src.a);
+}
+]]></shader>
+</effect>

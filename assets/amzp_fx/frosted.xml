@@ -1,0 +1,19 @@
+<effect id="amzp.vfx.frosted" name="Frosted" desc="Frosted video effect" category="vfx" thumb="thumb/gm_custom_welcome.webp" tags="amzp,vfx">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Frosted"/>
+<spinner id="strength" default="0.70" min="0" max="1" label="Strength" step="0.01"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ float r = 0.01 + strength * 0.02;
+ vec3 acc = vec3(0.0);
+ for (int i = 0; i < 8; i++) {
+   float a = float(i) * 0.785;
+   acc += sampleLayer(uv + vec2(cos(a), sin(a)) * r).rgb;
+ }
+ gl_FragColor = vec4(acc / 8.0, 1.0);
+}]]></shader>
+</effect>

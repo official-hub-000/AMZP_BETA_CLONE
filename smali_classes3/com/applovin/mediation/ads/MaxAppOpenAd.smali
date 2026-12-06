@@ -144,17 +144,7 @@
 .end method
 
 .method public loadAd()V
-    .locals 2
-
-    iget-object v0, p0, Lcom/applovin/mediation/ads/MaxAppOpenAd;->a:Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;
-
-    const-string v1, "loadAd()"
-
-    invoke-virtual {v0, v1}, Lcom/applovin/impl/mediation/ads/a;->logApiCall(Ljava/lang/String;)V
-
-    iget-object v0, p0, Lcom/applovin/mediation/ads/MaxAppOpenAd;->a:Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;
-
-    invoke-virtual {v0}, Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd()V
+    .locals 0
 
     return-void
 .end method
@@ -364,65 +354,19 @@
 .end method
 
 .method public showAd()V
-    .locals 1
-
-    const/4 v0, 0x0
-
-    invoke-virtual {p0, v0}, Lcom/applovin/mediation/ads/MaxAppOpenAd;->showAd(Ljava/lang/String;)V
+    .locals 0
 
     return-void
 .end method
 
 .method public showAd(Ljava/lang/String;)V
-    .locals 1
-
-    const/4 v0, 0x0
-
-    invoke-virtual {p0, p1, v0}, Lcom/applovin/mediation/ads/MaxAppOpenAd;->showAd(Ljava/lang/String;Ljava/lang/String;)V
+    .locals 0
 
     return-void
 .end method
 
 .method public showAd(Ljava/lang/String;Ljava/lang/String;)V
-    .locals 3
-
-    iget-object v0, p0, Lcom/applovin/mediation/ads/MaxAppOpenAd;->a:Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "showAd(placement="
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v2, ", customData="
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v2, ")"
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Lcom/applovin/impl/mediation/ads/a;->logApiCall(Ljava/lang/String;)V
-
-    const-string v0, "MaxAppOpenAd"
-
-    invoke-static {p2, v0}, Lcom/applovin/impl/sdk/utils/v;->a(Ljava/lang/String;Ljava/lang/String;)V
-
-    iget-object v0, p0, Lcom/applovin/mediation/ads/MaxAppOpenAd;->a:Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;
-
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, p1, p2, v1}, Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->showAd(Ljava/lang/String;Ljava/lang/String;Landroid/app/Activity;)V
+    .locals 0
 
     return-void
 .end method

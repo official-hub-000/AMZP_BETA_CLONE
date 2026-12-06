@@ -1,0 +1,17 @@
+<effect id="amzp.anim.a_wobble" name="Jelly Wobble" desc="Jelly Wobble animation" category="anim" thumb="thumb/gm_custom_welcome.webp" tags="amzp,anim">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Jelly Wobble"/>
+<spinner id="strength" default="0.60" min="0" max="1" label="Strength" step="0.01"/>
+<spinner id="speed" default="1.00" min="0.1" max="3" label="Speed" step="0.05"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ float t = acTime * speed;
+ uv.x += sin(uv.y * 9.0 + t * 9.0) * 0.018 * strength;
+ uv.y += sin(uv.x * 9.0 + t * 7.0) * 0.018 * strength;
+ gl_FragColor = sampleLayer(uv);
+}]]></shader>
+</effect>

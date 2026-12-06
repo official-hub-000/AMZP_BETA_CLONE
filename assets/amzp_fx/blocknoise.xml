@@ -1,0 +1,20 @@
+<effect id="amzp.vfx.blocknoise" name="Block Noise" desc="Block Noise video effect" category="vfx" thumb="thumb/gm_custom_welcome.webp" tags="amzp,vfx">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Block Noise"/>
+<spinner id="strength" default="0.70" min="0" max="1" label="Strength" step="0.01"/>
+<spinner id="speed" default="1.00" min="0.1" max="3" label="Speed" step="0.05"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ float t = acTime * speed;
+ float bx = floor(uv.x * 26.0);
+ float by = floor(uv.y * 26.0);
+ float n = fract(sin(bx * 12.9898 + by * 78.233 + floor(t * 8.0)) * 43758.5453);
+ vec2 uv2 = uv;
+ if (n > 1.0 - 0.25 * strength) { uv2 = (vec2(bx, by) + fract(vec2(n * 13.0, n * 7.0))) / 26.0; }
+ gl_FragColor = sampleLayer(uv2);
+}]]></shader>
+</effect>

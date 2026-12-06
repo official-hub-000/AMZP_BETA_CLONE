@@ -1,0 +1,17 @@
+<effect id="amzp.text.t_shadow" name="Drop Shadow" desc="Drop Shadow text effect" category="text" thumb="thumb/gm_custom_welcome.webp" tags="amzp,text">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Drop Shadow"/>
+<spinner id="strength" default="0.60" min="0" max="1" label="Strength" step="0.01"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ vec4 src = sampleLayer(uv);
+ float sa = sampleLayer(uv - vec2(0.010, -0.010) * strength).a;
+ float sh = sa * (1.0 - src.a);
+ vec3 c = mix(src.rgb, vec3(0.0), sh);
+ gl_FragColor = vec4(c, max(src.a, sh * 0.85));
+}]]></shader>
+</effect>

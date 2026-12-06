@@ -608,9 +608,55 @@
     :cond_4
     const/4 v2, 0x6
 
-    if-ne v0, v2, :cond_5
+    if-ne v0, v2, :cond_7
 
     invoke-static {p1}, Lcom/nextmotion/srpi;->open(Landroid/view/View;)V
+
+    goto :goto_0
+
+    :cond_7
+    const/4 v2, 0x7
+
+    if-ne v0, v2, :cond_8
+
+    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v3
+
+    invoke-static {v3}, Lcom/nextmotion/bbzg;->activity(Landroid/content/Context;)Landroid/app/Activity;
+
+    move-result-object v3
+
+    if-eqz v3, :goto_0
+
+    const-string v2, "fx-open-filters"
+
+    invoke-static {v2}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
+
+    invoke-static {v3}, Lcom/nextmotion/FxPack;->showFilters(Landroid/app/Activity;)V
+
+    goto :goto_0
+
+    :cond_8
+    const/16 v2, 0x8
+
+    if-ne v0, v2, :cond_5
+
+    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v3
+
+    invoke-static {v3}, Lcom/nextmotion/bbzg;->activity(Landroid/content/Context;)Landroid/app/Activity;
+
+    move-result-object v3
+
+    if-eqz v3, :goto_0
+
+    const-string v2, "fx-open-vfx"
+
+    invoke-static {v2}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
+
+    invoke-static {v3}, Lcom/nextmotion/FxPack;->showVideoFx(Landroid/app/Activity;)V
 
     goto :goto_0
 

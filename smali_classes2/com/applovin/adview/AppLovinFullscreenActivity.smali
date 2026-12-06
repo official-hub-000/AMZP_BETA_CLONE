@@ -166,6 +166,11 @@
 
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
+    # [AMZP v48] fullscreen ad: close immediately (black-screen/crash source)
+    invoke-virtual {p0}, Landroid/app/Activity;->finish()V
+
+    return-void
+
     const/4 v1, 0x0
 
     const-string v2, "AppLovinFullscreenActivity"

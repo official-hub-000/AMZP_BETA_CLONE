@@ -334,7 +334,9 @@
 
     iput-object p1, p0, Lns/xfY;->n:Ljava/lang/String;
 
-    move/from16 p1, p46
+    # [UPLOAD XML + TEMPLATE OPTIONS] Force the config flag that gates the
+    # Upload-XML card and the template scene options in the Projects tab.
+    const/4 p1, 0x1
 
     iput-boolean p1, p0, Lns/xfY;->w0:Z
 

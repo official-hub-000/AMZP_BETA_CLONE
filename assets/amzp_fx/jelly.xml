@@ -1,0 +1,18 @@
+<effect id="amzp.vfx.jelly" name="Jelly" desc="Jelly video effect" category="vfx" thumb="thumb/gm_custom_welcome.webp" tags="amzp,vfx">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Jelly"/>
+<spinner id="strength" default="0.70" min="0" max="1" label="Strength" step="0.01"/>
+<spinner id="speed" default="1.00" min="0.1" max="3" label="Speed" step="0.05"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ float t = acTime * speed;
+ vec2 uv2 = uv;
+ uv2.x += sin(uv.y * 8.0 + t * 6.0) * 0.03 * strength;
+ uv2.y += sin(uv.x * 9.0 + t * 5.5) * 0.03 * strength;
+ gl_FragColor = sampleLayer(uv2);
+}]]></shader>
+</effect>

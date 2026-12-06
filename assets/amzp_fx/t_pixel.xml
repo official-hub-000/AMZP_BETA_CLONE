@@ -1,0 +1,15 @@
+<effect id="amzp.text.t_pixel" name="Pixel Text" desc="Pixel Text text effect" category="text" thumb="thumb/gm_custom_welcome.webp" tags="amzp,text">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Pixel Text"/>
+<spinner id="strength" default="0.60" min="0" max="1" label="Strength" step="0.01"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ float n = mix(64.0, 10.0, strength);
+ uv = (floor(uv * n) + 0.5) / n;
+ gl_FragColor = sampleLayer(uv);
+}]]></shader>
+</effect>

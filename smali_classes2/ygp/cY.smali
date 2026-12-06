@@ -17,6 +17,12 @@
 
 .field public static final enum w:Lygp/cY;
 
+.field public static final enum LABS:Lygp/cY;
+
+.field public static final enum LAB3D:Lygp/cY;
+
+.field public static final enum SPACER:Lygp/cY;
+
 
 # instance fields
 .field private final cD:I
@@ -122,6 +128,81 @@
 
     sput-object v4, Lygp/cY;->w:Lygp/cY;
 
+    new-instance v4, Lygp/cY;
+
+    const v9, 0x7f0806c5    # gm_nav_ic_cube_on (cube icon) for active
+
+    const v10, 0x7f0806c4    # gm_nav_ic_cube (cube icon) for inactive
+
+    const-string v5, "3D Labs"    # label back to "3D Labs"
+
+    const/4 v6, 0x5
+
+    const-string v7, "labs"    # tag back to "labs"
+
+    const v8, 0x7f140d4a
+
+    invoke-direct/range {v4 .. v10}, Lygp/cY;-><init>(Ljava/lang/String;ILjava/lang/String;III)V
+
+    sput-object v4, Lygp/cY;->LABS:Lygp/cY;
+
+    # AMZP Tools tab REPLACES Labs tab (gear icon -> AmzpToolsPage)
+    new-instance v4, Lygp/cY;
+
+    const v9, 0x7f080243    # baseline_settings_24 (gear icon) for active
+
+    const v10, 0x7f080243    # baseline_settings_24 (gear icon) for inactive
+
+    const-string v5, "Tools"    # label "Tools"
+
+    const/4 v6, 0x5          # ordinal 5 (REPLACES LABS=5)
+
+    const-string v7, "tools"  # tag "tools"
+
+    const v8, 0x7f140d4b    # [v52] amzp_tab_tools = "Tools" (was 0x7f140d4a = 3D Labs!)
+
+    invoke-direct/range {v4 .. v10}, Lygp/cY;-><init>(Ljava/lang/String;ILjava/lang/String;III)V
+
+    sput-object v4, Lygp/cY;->LABS:Lygp/cY;
+
+    # [AMZP v51] 3D Labs tab restored BESIDE Projects (cube icons, label 3D Labs)
+    new-instance v4, Lygp/cY;
+
+    const v9, 0x7f0806c5    # gm_nav_ic_cube_on (active)
+
+    const v10, 0x7f0806c4   # gm_nav_ic_cube (inactive)
+
+    const-string v5, "LAB3D"    # enum name
+
+    const/4 v6, 0x6         # ordinal 6
+
+    const-string v7, "labs"  # tag (same as original Labs tab)
+
+    const v8, 0x7f140d4a    # tab_bar_labs = "3D Labs"
+
+    invoke-direct/range {v4 .. v10}, Lygp/cY;-><init>(Ljava/lang/String;ILjava/lang/String;III)V
+
+    sput-object v4, Lygp/cY;->LAB3D:Lygp/cY;
+
+    # [AMZP v54] slot between + FAB and Tools = Download tab (was invisible spacer)
+    new-instance v4, Lygp/cY;
+
+    const v9, 0x7f0806c7   # [v56] amzp_tab_dl (24dp) active
+
+    const v10, 0x7f0806c7  # [v56] amzp_tab_dl inactive
+
+    const-string v5, "SPACER"
+
+    const/4 v6, 0x7        # ordinal 7
+
+    const-string v7, "spacer"
+
+    const v8, 0x7f140d4d   # [v54] amzp_tab_download = "Download"
+
+    invoke-direct/range {v4 .. v10}, Lygp/cY;-><init>(Ljava/lang/String;ILjava/lang/String;III)V
+
+    sput-object v4, Lygp/cY;->SPACER:Lygp/cY;
+
     invoke-static {}, Lygp/cY;->hUw()[Lygp/cY;
 
     move-result-object v0
@@ -154,7 +235,7 @@
 .end method
 
 .method private static final synthetic hUw()[Lygp/cY;
-    .locals 5
+    .locals 8
 
     sget-object v0, Lygp/cY;->H:Lygp/cY;
 
@@ -166,7 +247,13 @@
 
     sget-object v4, Lygp/cY;->w:Lygp/cY;
 
-    filled-new-array {v0, v1, v2, v3, v4}, [Lygp/cY;
+    sget-object v5, Lygp/cY;->LABS:Lygp/cY;
+
+    sget-object v6, Lygp/cY;->LAB3D:Lygp/cY;
+
+    sget-object v7, Lygp/cY;->SPACER:Lygp/cY;
+
+    filled-new-array/range {v0 .. v7}, [Lygp/cY;
 
     move-result-object v0
 

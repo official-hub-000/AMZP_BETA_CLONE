@@ -138,6 +138,9 @@
 
     invoke-virtual {v0, v1, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
+    # add Tools tab beside Projects (gear icon -> AmzpToolsPage features page)
+    invoke-static {p1}, Lcom/amzp/tools/PosLock;->ensureSidTab(Landroid/app/Activity;)V
+
     :ret
     return-void
 .end method

@@ -1280,7 +1280,7 @@
     .line 293
     const-string v2, "relative_path"
 
-    const-string v3, "Movies/GoldMotion"
+    const-string v3, "Movies/AfterMotionZ"
 
     invoke-virtual {v1, v2, v3}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -1347,7 +1347,7 @@
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "Saved to Movies/GoldMotion/"
+    const-string v1, "Saved to Movies/AfterMotionZ/"
 
     invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

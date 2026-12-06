@@ -3357,7 +3357,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "{\"asset\":{\"version\":\"2.0\",\"generator\":\"Gold Motion 3D Labs\"},\"buffers\":[{\"byteLength\":"
+    const-string v3, "{\"asset\":{\"version\":\"2.0\",\"generator\":\"AfterMotionZ 3D Labs\"},\"buffers\":[{\"byteLength\":"
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3419,7 +3419,7 @@
 
     invoke-virtual {v1, v10}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
 
-    const-string v0, "]}],\"meshes\":[{\"name\":\"Gold Motion Scene\",\"primitives\":[{\"attributes\":{\"POSITION\":0},\"mode\":4}]}],\"nodes\":[{\"mesh\":0,\"name\":\"Gold Motion Scene\"}],\"scenes\":[{\"nodes\":[0]}],\"scene\":0}"
+    const-string v0, "]}],\"meshes\":[{\"name\":\"AfterMotionZ Scene\",\"primitives\":[{\"attributes\":{\"POSITION\":0},\"mode\":4}]}],\"nodes\":[{\"mesh\":0,\"name\":\"AfterMotionZ Scene\"}],\"scenes\":[{\"nodes\":[0]}],\"scene\":0}"
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -6258,7 +6258,7 @@
     invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(I)V
 
     .line 1510
-    const-string v3, "# Exported by Gold Motion 3D Labs\n"
+    const-string v3, "# Exported by AfterMotionZ 3D Labs\n"
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

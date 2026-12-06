@@ -1,0 +1,19 @@
+<effect id="amzp.vfx.scanroll" name="Scan Roll" desc="Scan Roll video effect" category="vfx" thumb="thumb/gm_custom_welcome.webp" tags="amzp,vfx">
+<params>
+<texture id="inputImg" srcType="content"/>
+<section text="Scan Roll"/>
+<spinner id="strength" default="0.70" min="0" max="1" label="Strength" step="0.01"/>
+<spinner id="speed" default="1.00" min="0.1" max="3" label="Speed" step="0.05"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 sampleLayer(vec2 uv){ return texture2DCv(inputImg.texture, uv); }
+void main(){
+ vec2 uv = acScreenNorm;
+ float t = acTime * speed;
+ float pos = fract(t * 0.5 * speed);
+ float band = 1.0 - smoothstep(0.0, 0.05, abs(uv.y - pos));
+ vec4 s = sampleLayer(uv);
+ s.rgb += band * strength * vec3(0.25, 0.9, 1.0);
+ gl_FragColor = s;
+}]]></shader>
+</effect>
