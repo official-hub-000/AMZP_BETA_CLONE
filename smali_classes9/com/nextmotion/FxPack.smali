@@ -2248,6 +2248,9 @@
     invoke-static {v2, v3, v4}, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectParserKt;->visualEffectFromXml(Ljava/lang/String;Landroid/net/Uri;LVbv/c;)Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;
     move-result-object v2
     if-eqz v2, :parse_fail
+    # --- register so VisualEffectKt.visualEffectById(id) resolves during render;
+    # --- the renderer skips any effect whose id is not in loadedVisualEffects.
+    invoke-static {v2}, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->amzpRegister(Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;)V
     const-string v6, "apply"
     sput-object v6, Lcom/nextmotion/FxPack;->stage:Ljava/lang/String;
     move-object v5, v1

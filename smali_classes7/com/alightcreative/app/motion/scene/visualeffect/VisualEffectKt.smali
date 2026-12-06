@@ -7126,6 +7126,29 @@
     return-object v0
 .end method
 
+.method public static final amzpRegister(Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;)V
+    .locals 2
+
+    if-eqz p0, :done
+
+    sget-object v0, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->visualEffectsLoaded:Ljava/util/concurrent/CountDownLatch;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/CountDownLatch;->await()V
+
+    invoke-virtual {p0}, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;->getId()Ljava/lang/String;
+
+    move-result-object v1
+
+    if-eqz v1, :done
+
+    sget-object v0, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->loadedVisualEffects:Ljava/util/Map;
+
+    invoke-interface {v0, v1, p0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :done
+    return-void
+.end method
+
 .method public static final visualEffectById(Ljava/lang/String;)Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;
     .locals 2
 
