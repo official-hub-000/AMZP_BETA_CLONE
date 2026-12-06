@@ -2207,12 +2207,38 @@
 .method public static apply(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
     .locals 7
     :try_start
+    # ---- A: Activity directly implements XSt (no view indirection) ----
+    invoke-static {p0}, LR8f/Enc;->nvG(Landroid/app/Activity;)Lcom/alightcreative/app/motion/scene/SceneHolder;
+    move-result-object v0
+    if-nez v0, :have_holder
+    # ---- B: resolve through the window's decor view ----
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+    move-result-object v5
+    if-eqz v5, :sC
+    invoke-virtual {v5}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    move-result-object v5
+    if-eqz v5, :sC
+    invoke-static {v5}, LR8f/Enc;->Z5u(Landroid/view/View;)Lcom/alightcreative/app/motion/scene/SceneHolder;
     move-result-object v0
-    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    if-nez v0, :have_holder
+    # ---- C: walk the context wrapper chain looking for XSt ----
+    :sC
+    move-object v5, p0
+    :unwrap
+    instance-of v6, v5, Landroid/content/ContextWrapper;
+    if-eqz v6, :no_holder
+    instance-of v6, v5, LR8f/XSt;
+    if-eqz v6, :unwrap_next
+    check-cast v5, LR8f/XSt;
+    invoke-interface {v5}, LR8f/XSt;->q()Lcom/alightcreative/app/motion/scene/SceneHolder;
     move-result-object v0
-    invoke-static {v0}, LR8f/Enc;->Z5u(Landroid/view/View;)Lcom/alightcreative/app/motion/scene/SceneHolder;
-    move-result-object v0
+    goto :have_holder
+    :unwrap_next
+    check-cast v5, Landroid/content/ContextWrapper;
+    invoke-virtual {v5}, Landroid/content/ContextWrapper;->getBaseContext()Landroid/content/Context;
+    move-result-object v5
+    goto :unwrap
+    :have_holder
     if-eqz v0, :no_holder
     invoke-static {v0}, Lcom/nextmotion/FxPack;->selectedElement(Lcom/alightcreative/app/motion/scene/SceneHolder;)Lcom/alightcreative/app/motion/scene/SceneElement;
     move-result-object v1
@@ -2248,7 +2274,19 @@
     invoke-static {p0, v1}, Lcom/nextmotion/ihvbr;->toast(Landroid/content/Context;Ljava/lang/String;)V
     goto :finish
     :no_holder
-    const-string v1, "Open a project first"
+    new-instance v1, Ljava/lang/StringBuilder;
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v2, "Open a project first ["
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    move-result-object v2
+    invoke-virtual {v2}, Ljava/lang/Class;->getName()Ljava/lang/String;
+    move-result-object v2
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v2, "]"
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v1
     invoke-static {p0, v1}, Lcom/nextmotion/ihvbr;->toast(Landroid/content/Context;Ljava/lang/String;)V
     goto :finish
     :catch
