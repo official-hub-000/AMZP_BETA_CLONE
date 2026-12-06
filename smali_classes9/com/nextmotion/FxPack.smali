@@ -2266,8 +2266,86 @@
     .catch Ljava/lang/Throwable; {:try_start .. :try_end} :catch
 .end method
 
-.method private static card(Landroid/content/Context;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/view/View;
-    .locals 5
+# "amzp_fx/<slug>.xml" -> "effects/thumb/amzp_<slug>.webp"
+.method static thumbPath(Ljava/lang/String;)Ljava/lang/String;
+    .locals 3
+    const-string v0, "amzp_fx/"
+    invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    move-result v1
+    if-eqz v1, :base_done
+    const/16 v1, 0x8
+    invoke-virtual {p0, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+    move-result-object p0
+    :base_done
+    const-string v0, ".xml"
+    invoke-virtual {p0, v0}, Ljava/lang/String;->lastIndexOf(Ljava/lang/String;)I
+    move-result v1
+    if-gez v1, :xml_done
+    invoke-virtual {p0, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+    move-result-object v2
+    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v2
+    if-eqz v2, :xml_done
+    const/4 v2, 0x0
+    invoke-virtual {p0, v2, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+    move-result-object p0
+    :xml_done
+    const-string v0, "effects/thumb/amzp_"
+    invoke-virtual {v0, p0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object p0
+    const-string v0, ".webp"
+    invoke-virtual {p0, v0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object p0
+    return-object p0
+.end method
+
+# Animated WebP via ImageDecoder (API 28+); static first frame below that.
+.method static loadThumb(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
+    .locals 4
+    :try_start_0
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v1, 0x1c
+    if-lt v0, v1, :static_load
+    invoke-virtual {p0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
+    move-result-object v0
+    invoke-static {v0, p1}, Landroid/graphics/ImageDecoder;->createSource(Landroid/content/res/AssetManager;Ljava/lang/String;)Landroid/graphics/ImageDecoder$Source;
+    move-result-object v0
+    invoke-static {v0}, Landroid/graphics/ImageDecoder;->decodeDrawable(Landroid/graphics/ImageDecoder$Source;)Landroid/graphics/drawable/Drawable;
+    move-result-object v0
+    instance-of v1, v0, Landroid/graphics/drawable/AnimatedImageDrawable;
+    if-eqz v1, :set_it
+    move-object v1, v0
+    check-cast v1, Landroid/graphics/drawable/AnimatedImageDrawable;
+    invoke-virtual {v1}, Landroid/graphics/drawable/AnimatedImageDrawable;->start()V
+    :set_it
+    return-object v0
+    :static_load
+    invoke-virtual {p0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
+    move-result-object v0
+    invoke-virtual {v0, p1}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
+    move-result-object v0
+    invoke-static {v0}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;)Landroid/graphics/Bitmap;
+    move-result-object v1
+    invoke-virtual {v0}, Ljava/io/InputStream;->close()V
+    if-eqz v1, :ret_null
+    new-instance v0, Landroid/graphics/drawable/BitmapDrawable;
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+    move-result-object v2
+    invoke-direct {v0, v2, v1}, Landroid/graphics/drawable/BitmapDrawable;-><init>(Landroid/content/res/Resources;Landroid/graphics/Bitmap;)V
+    return-object v0
+    :ret_null
+    const/4 v0, 0x0
+    return-object v0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_all
+    :catch_all
+    move-exception v0
+    const/4 v0, 0x0
+    return-object v0
+.end method
+
+.method private static card(Landroid/content/Context;Ljava/lang/String;ILjava/lang/String;Landroid/view/View$OnClickListener;)Landroid/view/View;
+    .locals 6
 
     # ---- outer tile (vertical: thumbnail on top, label below) ----
     new-instance v0, Landroid/widget/LinearLayout;
@@ -2288,9 +2366,17 @@
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    # ---- thumbnail block: the effect's colour as a large preview swatch ----
-    new-instance v1, Landroid/view/View;
-    invoke-direct {v1, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+    # ---- thumbnail: animated preview image ----
+    new-instance v1, Landroid/widget/ImageView;
+    invoke-direct {v1, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+    sget-object v2, Landroid/widget/ImageView$ScaleType;->CENTER_CROP:Landroid/widget/ImageView$ScaleType;
+    invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+    invoke-static {p0, p3}, Lcom/nextmotion/FxPack;->loadThumb(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
+    move-result-object v2
+    if-eqz v2, :no_thumb
+    invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+    goto :thumb_done
+    :no_thumb
     new-instance v2, Landroid/graphics/drawable/GradientDrawable;
     invoke-direct {v2}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
     const/4 v3, 0x0
@@ -2298,7 +2384,8 @@
     const/high16 v3, 0x40a00000
     invoke-virtual {v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
     invoke-virtual {v2, p2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-    invoke-virtual {v1, v2}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    :thumb_done
     const/16 v2, 0x2c
     invoke-static {p0, v2}, Lcom/nextmotion/FxPack;->dp(Landroid/content/Context;I)I
     move-result v2
@@ -2332,7 +2419,7 @@
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setMaxLines(I)V
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    invoke-virtual {v0, p3}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v0, p4}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
     return-object v0
 .end method
 
@@ -2445,7 +2532,9 @@
     aget-object v13, v2, v9
     new-instance v12, Lcom/nextmotion/FxPack$1;
     invoke-direct {v12, p0, v13, v10}, Lcom/nextmotion/FxPack$1;-><init>(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
-    invoke-static {p0, v10, v11, v12}, Lcom/nextmotion/FxPack;->card(Landroid/content/Context;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/view/View;
+    invoke-static {v13}, Lcom/nextmotion/FxPack;->thumbPath(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v13
+    invoke-static {p0, v10, v11, v13, v12}, Lcom/nextmotion/FxPack;->card(Landroid/content/Context;Ljava/lang/String;ILjava/lang/String;Landroid/view/View$OnClickListener;)Landroid/view/View;
     move-result-object v13
     new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v10, -2
