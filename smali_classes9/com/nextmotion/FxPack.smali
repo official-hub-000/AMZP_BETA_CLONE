@@ -2143,7 +2143,8 @@
     invoke-virtual {v0, v2}, Ljava/io/InputStream;->read([B)I
     move-result v3
     if-lez v3, :done
-    invoke-virtual {v1, v2, v3}, Ljava/io/ByteArrayOutputStream;->write([BI)V
+    const/4 v4, 0x0
+    invoke-virtual {v1, v2, v4, v3}, Ljava/io/ByteArrayOutputStream;->write([BII)V
     goto :loop
 :done
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
