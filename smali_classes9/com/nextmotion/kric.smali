@@ -407,6 +407,8 @@
 
     invoke-virtual {v0, v1, v3}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
 
+    invoke-static {v3}, Lcom/nextmotion/EhMotion;->applyTree(Landroid/view/View;)V
+
     :cond_2
     :goto_1
     return-void

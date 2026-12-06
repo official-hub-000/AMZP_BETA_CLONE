@@ -198,6 +198,8 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
+    invoke-static {v1}, Lcom/nextmotion/EhMotion;->applyTree(Landroid/view/View;)V
+
     goto :cond_4
 
     # path2: no ImageView found -> cover the button with our own tools icon;
@@ -258,6 +260,8 @@
     invoke-virtual {v0, v1, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->bringChildToFront(Landroid/view/View;)V
+
+    invoke-static {v1}, Lcom/nextmotion/EhMotion;->applyTree(Landroid/view/View;)V
 
     :cond_4
     # re-dress ONCE after first layout (covers content attached late);

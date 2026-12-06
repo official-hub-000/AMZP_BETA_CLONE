@@ -624,6 +624,7 @@
     iput v3, v1, Landroidx/constraintlayout/widget/ConstraintLayout$A;->ojl:I
     iput v3, v1, Landroidx/constraintlayout/widget/ConstraintLayout$A;->db:I
     invoke-virtual {v0, v2, v1}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+        invoke-static {v2}, Lcom/nextmotion/EhMotion;->applyTree(Landroid/view/View;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :cs
     :cs

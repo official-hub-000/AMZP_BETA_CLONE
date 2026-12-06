@@ -176,12 +176,16 @@
 
     const/4 v1, 0x0
 
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
     :loop
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
-    move-result v2
+    move-result v3
 
-    if-ge v1, v2, :no
+    if-ge v1, v3, :done
 
     invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
@@ -193,14 +197,17 @@
 
     if-eqz v3, :next
 
-    const/4 v0, 0x1
-
-    return v0
+    const/4 v2, 0x1
 
     :next
     add-int/lit8 v1, v1, 0x1
 
     goto :loop
+
+    :done
+    move v0, v2
+
+    return v0
 
     :no
     const/4 v0, 0x0

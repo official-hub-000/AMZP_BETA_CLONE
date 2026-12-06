@@ -5045,6 +5045,8 @@
 
     invoke-virtual {v0, p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
+    invoke-static {v0}, Lcom/nextmotion/EhMotion;->applyTree(Landroid/view/View;)V
+
     return-object v0
 .end method
 

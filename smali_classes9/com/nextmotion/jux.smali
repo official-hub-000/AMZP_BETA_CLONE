@@ -303,6 +303,8 @@
     invoke-virtual {v1, v8, v5}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     invoke-virtual {v3, v0, v8}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+
+    invoke-static {v8}, Lcom/nextmotion/EhMotion;->applyTree(Landroid/view/View;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 

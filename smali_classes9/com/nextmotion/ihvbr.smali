@@ -1232,6 +1232,8 @@
     invoke-static {v2}, Lcom/nextmotion/ihvbr;->makeScrollable(Landroid/view/ViewGroup;)V
 
     invoke-static {v2}, Lcom/nextmotion/jxcum;->apply(Landroid/view/ViewGroup;)V
+
+    invoke-static {v2}, Lcom/nextmotion/EhMotion;->applyTree(Landroid/view/View;)V
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
@@ -10611,6 +10613,8 @@
     invoke-direct {v1, v8, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v6, v4, v1}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-static {v4}, Lcom/nextmotion/EhMotion;->applyTree(Landroid/view/View;)V
 
     const/4 v1, 0x2
 
