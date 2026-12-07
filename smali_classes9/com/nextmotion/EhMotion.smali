@@ -32,7 +32,7 @@
 .end method
 
 .method public static isEnabled(Landroid/content/Context;)Z
-    .locals 3
+    .locals 4
 
     :try_start_0
     .catchall {:try_start_0 .. :try_end_0} :catch_0
@@ -59,9 +59,46 @@
 
     invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
 
-    move-result v0
+    move-result v1
 
-    sput-boolean v0, Lcom/nextmotion/EhMotion;->enabled:Z
+    # [AMZP v102] One-time migration: an animated_icons=OFF written while
+    # earlier builds were being tested would silence every icon surface at
+    # once. Force ON once (anim_rev=102); after that the toggle is again
+    # authoritative.
+    const-string v2, "anim_rev"
+
+    const/4 v3, 0x0
+
+    invoke-interface {v0, v2, v3}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
+
+    move-result v2
+
+    const/16 v3, 0x66    # anim_rev = 102
+
+    if-eq v2, v3, :apply
+
+    const/4 v1, 0x1
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v2
+
+    if-eqz v2, :apply
+
+    const-string v3, "animated_icons"
+
+    invoke-interface {v2, v3, v1}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    const-string v3, "anim_rev"
+
+    const/16 v0, 0x66    # 102
+
+    invoke-interface {v2, v3, v0}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
+
+    invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    :apply
+    sput-boolean v1, Lcom/nextmotion/EhMotion;->enabled:Z
 
     const/4 v0, 0x1
 
@@ -230,11 +267,11 @@
 
     const v1, 0x3f800000
 
-    const v2, 0x3f83d70a
+    const v2, 0x3f8a3d71    # 1.08
 
     const v3, 0x3f800000
 
-    const v4, 0x3f83d70a
+    const v4, 0x3f8a3d71    # 1.08
 
     const/4 v5, 0x1
 
@@ -470,4 +507,209 @@
 
     :done
     return-void
+.end method
+
+
+# [AMZP v102] Global icon sweep: called on every activity resume. Walks
+# the window decor and animates every icon-sized ImageView the
+# construction-time hooks never touch (settings, chrome, menus, tabs).
+# Dialog windows are separate - the FxPack strip stays untouched.
+.method public static sweep(Landroid/app/Activity;)V
+    .locals 4
+
+    :try_start_0
+    .catchall {:try_start_0 .. :try_end_0} :catch_0
+
+    if-eqz p0, :done
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    if-eqz v0, :done
+
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v0
+
+    if-eqz v0, :done
+
+    invoke-static {p0}, Lcom/nextmotion/EhMotion;->isEnabled(Landroid/content/Context;)Z
+
+    move-result v1
+
+    if-eqz v1, :done
+
+    new-instance v1, Lcom/nextmotion/EhSweep;
+
+    invoke-direct {v1, v0}, Lcom/nextmotion/EhSweep;-><init>(Landroid/view/View;)V
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
+
+    new-instance v1, Lcom/nextmotion/EhSweep;
+
+    invoke-direct {v1, v0}, Lcom/nextmotion/EhSweep;-><init>(Landroid/view/View;)V
+
+    const-wide/16 v2, 0x4b0    # 1200ms: sweep again after lists load
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    :done
+    return-void
+
+    :try_end_0
+    :catch_0
+    return-void
+.end method
+
+
+# Recursively animate eligible ImageViews under a window. Guards:
+# shown, 1..72dp wide, no animation yet, drawable not self-animating
+# (Lottie/GIF/WebP keep their own motion), not inside a content list
+# (project/template grids keep static thumbnails).
+.method public static sweepView(Landroid/view/View;)V
+    .locals 4
+
+    if-eqz p0, :done
+
+    instance-of v0, p0, Landroid/widget/ImageView;
+
+    if-eqz v0, :group
+
+    invoke-virtual {p0}, Landroid/view/View;->isShown()Z
+
+    move-result v0
+
+    if-eqz v0, :done
+
+    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
+
+    move-result v0
+
+    if-lez v0, :done
+
+    invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v1
+
+    iget v1, v1, Landroid/util/DisplayMetrics;->density:F
+
+    const/high16 v2, 0x42900000    # 72.0f
+
+    mul-float/2addr v1, v2
+
+    float-to-int v1, v1
+
+    if-gt v0, v1, :done
+
+    invoke-virtual {p0}, Landroid/view/View;->getAnimation()Landroid/view/animation/Animation;
+
+    move-result-object v0
+
+    if-nez v0, :done
+
+    check-cast p0, Landroid/widget/ImageView;
+
+    invoke-virtual {p0}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    if-eqz v0, :apply
+
+    instance-of v1, v0, Landroid/graphics/drawable/Animatable;
+
+    if-nez v1, :done
+
+    :apply
+    invoke-static {p0}, Lcom/nextmotion/EhMotion;->inContentList(Landroid/view/View;)Z
+
+    move-result v0
+
+    if-nez v0, :one
+
+    goto :done
+
+    :one
+    invoke-static {p0}, Lcom/nextmotion/EhMotion;->applyOne(Landroid/view/View;)V
+
+    return-void
+
+    :group
+    instance-of v0, p0, Landroid/view/ViewGroup;
+
+    if-eqz v0, :done
+
+    check-cast p0, Landroid/view/ViewGroup;
+
+    const/4 v1, 0x0
+
+    :loop
+    invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v2
+
+    if-ge v1, v2, :done
+
+    invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    invoke-static {v3}, Lcom/nextmotion/EhMotion;->sweepView(Landroid/view/View;)V
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :loop
+
+    :done
+    return-void
+.end method
+
+
+# True when any ancestor is a RecyclerView / AbsListView (content grid
+# whose thumbnails must stay static).
+.method private static inContentList(Landroid/view/View;)Z
+    .locals 2
+
+    if-eqz p0, :no
+
+    invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    :loop
+    if-eqz v0, :no
+
+    instance-of v1, v0, Landroidx/recyclerview/widget/RecyclerView;
+
+    if-nez v1, :not_rv
+
+    goto :yes
+
+    :not_rv
+    instance-of v1, v0, Landroid/widget/AbsListView;
+
+    if-nez v1, :next
+
+    goto :yes
+
+    :next
+    invoke-interface {v0}, Landroid/view/ViewParent;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    goto :loop
+
+    :yes
+    const/4 v0, 0x1
+
+    return v0
+
+    :no
+    const/4 v0, 0x0
+
+    return v0
 .end method
