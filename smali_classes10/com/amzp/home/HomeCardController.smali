@@ -1303,10 +1303,23 @@
 .method public onActivityResumed(Landroid/app/Activity;)V
     .locals 0
 
+    # [AMZP v103] attach() touches top bar / greeting / sun and must
+    # never be able to skip the sweep: a throw here used to kill motion
+    # silently. Each call gets its own catch-all.
+    :try_start_0
+    .catchall {:try_start_0 .. :try_end_0} :catch_0
+
     invoke-static {p1}, Lcom/amzp/home/HomeCardController;->attach(Landroid/app/Activity;)V
+
+    :try_end_0
+    :catch_0
+    :try_start_1
+    .catchall {:try_start_1 .. :try_end_1} :catch_1
 
     invoke-static {p1}, Lcom/nextmotion/EhMotion;->sweep(Landroid/app/Activity;)V
 
+    :try_end_1
+    :catch_1
     return-void
 .end method
 

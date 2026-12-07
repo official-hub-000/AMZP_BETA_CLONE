@@ -16179,6 +16179,10 @@
 .method static lel(Landroid/content/Context;Landroid/net/Uri;)V
     .locals 18
 
+    # [AMZP v103] Belt-and-braces: even if a future caller reaches lel,
+    # the JSON update dialog must never be built.
+    return-void
+
     move-object/from16 v1, p0
 
     const/4 v2, 0x2
@@ -32989,6 +32993,12 @@
 
 .method static read(Landroid/content/Context;Landroid/net/Uri;)V
     .locals 3
+
+    # [AMZP v103] Update-popup chain cut at the source: read() only
+    # builds the tsi loader for kobxf's result Uri, which ends in
+    # yfnju.lel's 4-button "Update Available" dialog (CANCEL / UPDATE
+    # NOW / DIRECT LINK / SKIP THIS VERSION). All text was remote JSON.
+    return-void
 
     const/4 v0, 0x3
 
