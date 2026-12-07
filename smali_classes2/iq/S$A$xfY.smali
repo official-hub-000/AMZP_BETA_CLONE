@@ -638,13 +638,15 @@
     goto :goto_4
 
     :goto_5
-    move/from16 v15, v2
+    move/from16 v17, v2
 
     invoke-static {v2, v14, v8}, LEC/h;->cD(ILS1F/Enc;I)LNp/h;
 
     move-result-object v2
 
-    invoke-static {v2, v15}, Lcom/nextmotion/EhRotPainter;->wrap(LNp/h;I)LNp/h;
+    move-object/from16 v16, v2
+
+    invoke-static/range {v16 .. v17}, Lcom/nextmotion/EhRotPainter;->wrap(LNp/h;I)LNp/h;
 
     move-result-object v2
 
