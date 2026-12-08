@@ -134,9 +134,9 @@
     const/high16 v7, 0x3f800000
     invoke-direct {v6, v7}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v6
-    invoke-interface{v6, v0}, LC/I;->setArgb(I)V
+    invoke-static{v6, v0}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     const/4 v7, 0x0
-    invoke-interface{v6, v7}, LC/I;->W0(I)V
+    invoke-static{v6, v7}, Lcom/nextmotion/EhRotPainter;->setStyleI(LC/I;I)V
     # dot radius = r/7.5
     const v7, 0x3e124925
     mul-float v7, p2, v7
@@ -230,17 +230,21 @@
     const/high16 v4, 0x3f800000
     invoke-direct {v3, v4}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v3
-    invoke-interface{v3, v0}, LC/I;->setArgb(I)V
+    invoke-static{v3, v0}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     const v4, 0x3daaaaab
     mul-float v4, p2, v4
-    invoke-interface{v3, v4}, LC/I;->u0(F)V
+    invoke-static{v3, v4}, Lcom/nextmotion/EhRotPainter;->setStrokeW(LC/I;F)V
     const/4 v4, 0x1
-    invoke-interface{v3, v4}, LC/I;->W0(I)V
-    invoke-interface{v3, v4}, LC/I;->W1(I)V
+    invoke-static{v3, v4}, Lcom/nextmotion/EhRotPainter;->setStyleI(LC/I;I)V
+    invoke-static{v3, v4}, Lcom/nextmotion/EhRotPainter;->setCapI(LC/I;I)V
     # line v5,v6 -> v7,v8
     move-object/from16 v4, p1
     move-object v9, v3
-    invoke-interface/range{v4 .. v9}, LC/nAU;->j(FFFFLC/I;)V
+    invoke-static {v5, v6}, Lcom/nextmotion/EhRotPainter;->packXY(FF)J
+    move-result-wide v5
+    invoke-static {v7, v8}, Lcom/nextmotion/EhRotPainter;->packXY(FF)J
+    move-result-wide v7
+    invoke-interface/range{v4 .. v9}, LC/nAU;->w(JJLC/I;)V
     add-int/lit8 v2, v2, 0x1
     goto :sloop
     :sdone
@@ -307,9 +311,9 @@
     const/high16 v4, 0x3f800000
     invoke-direct {v3, v4}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v3
-    invoke-interface{v3, v0}, LC/I;->setArgb(I)V
+    invoke-static{v3, v0}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     const/4 v4, 0x0
-    invoke-interface{v3, v4}, LC/I;->W0(I)V
+    invoke-static{v3, v4}, Lcom/nextmotion/EhRotPainter;->setStyleI(LC/I;I)V
     const v4, 0x3e083127
     mul-float v4, p2, v4
     move-object/from16 v7, p1
@@ -387,13 +391,13 @@
     const/high16 v8, 0x3f800000
     invoke-direct {v7, v8}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v7
-    invoke-interface{v7, v5}, LC/I;->setArgb(I)V
+    invoke-static{v7, v5}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     const v5, 0x3d4ccccd
     mul-float v5, p2, v5
-    invoke-interface{v7, v5}, LC/I;->u0(F)V
+    invoke-static{v7, v5}, Lcom/nextmotion/EhRotPainter;->setStrokeW(LC/I;F)V
     const/4 v5, 0x1
-    invoke-interface{v7, v5}, LC/I;->W0(I)V
-    invoke-interface{v7, v5}, LC/I;->W1(I)V
+    invoke-static{v7, v5}, Lcom/nextmotion/EhRotPainter;->setStyleI(LC/I;I)V
+    invoke-static{v7, v5}, Lcom/nextmotion/EhRotPainter;->setCapI(LC/I;I)V
     move/from16 v5, p3
     sub-float v8, v5, v6
     sub-float v9, p4, v6
@@ -447,20 +451,24 @@
     const/high16 v6, 0x3f800000
     invoke-direct {v3, v6}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v3
-    invoke-interface{v3, v4}, LC/I;->setArgb(I)V
+    invoke-static{v3, v4}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     const v6, 0x3dcccccd
     mul-float v6, p2, v6
-    invoke-interface{v3, v6}, LC/I;->u0(F)V
+    invoke-static{v3, v6}, Lcom/nextmotion/EhRotPainter;->setStrokeW(LC/I;F)V
     const/4 v6, 0x1
-    invoke-interface{v3, v6}, LC/I;->W0(I)V
-    invoke-interface{v3, v6}, LC/I;->W1(I)V
+    invoke-static{v3, v6}, Lcom/nextmotion/EhRotPainter;->setStyleI(LC/I;I)V
+    invoke-static{v3, v6}, Lcom/nextmotion/EhRotPainter;->setCapI(LC/I;I)V
     move-object/from16 v6, p1
     move v7, v10
     move v8, v11
     move v9, v12
     move v10, v13
     move-object v11, v3
-    invoke-interface/range{v6 .. v11}, LC/nAU;->j(FFFFLC/I;)V
+    invoke-static {v7, v8}, Lcom/nextmotion/EhRotPainter;->packXY(FF)J
+    move-result-wide v7
+    invoke-static {v9, v10}, Lcom/nextmotion/EhRotPainter;->packXY(FF)J
+    move-result-wide v9
+    invoke-interface/range{v6 .. v11}, LC/nAU;->w(JJLC/I;)V
     add-int/lit8 v5, v5, 0x1
     goto :bsp
     :bdone

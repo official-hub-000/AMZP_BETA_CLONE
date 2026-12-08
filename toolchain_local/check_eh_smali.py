@@ -21,8 +21,8 @@ FILES = [f for f in FILES if __import__('os').path.exists(f)]
 
 
 def build_interface_set():
-    """Classes declared `.class ... interface ...` anywhere in the decoded tree."""
-    ifaces = set()
+    """Map descriptor -> file for classes declared `.class ... interface ...`."""
+    ifaces = {}
     for f in glob.glob('smali*/**/*.smali', recursive=True):
         try:
             first = open(f, errors='ignore').readline()
@@ -32,14 +32,59 @@ def build_interface_set():
             continue
         toks = first.split()
         if len(toks) >= 3 and 'interface' in toks[:-1]:
-            ifaces.add(toks[-1])
+            ifaces[toks[-1]] = f
     return ifaces
+
+
+_iface_methods_cache = {}
+
+
+def interface_methods(desc, ifaces, seen=None):
+    """Set of 'name(proto)Return' declared by interface desc (walking superinterfaces)."""
+    if desc in _iface_methods_cache:
+        return _iface_methods_cache[desc]
+    if seen is None:
+        seen = set()
+    if desc in seen or desc not in ifaces:
+        return set()
+    seen.add(desc)
+    f = ifaces[desc]
+    meths = set()
+    sup = None
+    for line in open(f, errors='ignore'):
+        if line.startswith('.method'):
+            m = re.match(r'\.method\s+(?:[^ ]*\s+)*?(\S+\([^)]*\)\S+)', line)
+            if m:
+                meths.add(m.group(1))
+        elif line.startswith('.super'):
+            sup = line.split()[-1]
+    if sup and sup in ifaces:
+        meths |= interface_methods(sup, ifaces, seen)
+    _iface_methods_cache[desc] = meths
+    return meths
+
+
+def check_interface_methods(path, ifaces):
+    """NoSuchMethodError class: invoked method must be declared on the interface."""
+    errs = []
+    inv = re.compile(r'^\s*invoke-\w+(?:/range)?\s*\{[^}]*\},\s*(L[^;]+;)->(\S+)')
+    for i, line in enumerate(open(path, errors='ignore'), 1):
+        m = inv.match(line)
+        if not m:
+            continue
+        cls, sig = m.groups()
+        if cls not in ifaces:
+            continue
+        if sig not in interface_methods(cls, ifaces):
+            errs.append((path + ':' + str(i), line.strip()[:80],
+                         'NSM: %s not declared on %s' % (sig, cls)))
+    return errs
 
 
 def check_interface_invokes(path, ifaces):
     """IncompatibleClassChangeError class: invoke kind must match class-vs-interface."""
     errs = []
-    inv = re.compile(r'^\s*(invoke-\w+(?:/range)?)\s+\{[^}]*\},\s*(L[^;]+;)->(\S+)')
+    inv = re.compile(r'^\s*(invoke-\w+(?:/range)?)\s*\{[^}]*\},\s*(L[^;]+;)->(\S+)')
     newi = re.compile(r'^\s*new-instance\s+v\d+,\s*(L[^;]+;)')
     for i, line in enumerate(open(path, errors='ignore'), 1):
         m = inv.match(line)
@@ -225,7 +270,7 @@ ifaces = build_interface_set()
 for f in FILES:
     errs = check_interface_invokes(f, ifaces)
     if f in TYPE_FILES:
-        errs += check(f)
+        errs += check_interface_methods(f, ifaces) + check(f)
     seen_k = set(); u = []
     for e in errs:
         k = (e[1], e[2])

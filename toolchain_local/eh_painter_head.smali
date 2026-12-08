@@ -100,7 +100,7 @@
     invoke-static {}, LC/mW;->hUw()LC/I;
     move-result-object v0
     const/4 v1, 0x7
-    invoke-interface {v0, v1}, LC/I;->setArgb(I)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     iput-object v0, p0, Lcom/nextmotion/EhRotPainter;->paint:LC/I;
     :Lnp
     iget-object v0, p0, Lcom/nextmotion/EhRotPainter;->paint:LC/I;
@@ -930,14 +930,12 @@
     move v3, v12
     invoke-interface{v1, v2, v3}, LC/nAU;->cD(FF)V
     iget v2, v13, Lcom/nextmotion/EhRotPainter;->mRot:F
-    const-wide/16 v4, 0x0
     move-object v1, v6
-    invoke-interface{v1, v2, v4, v5}, LC/nAU;->H(FJ)V
+    invoke-interface{v1, v2}, LC/nAU;->cLW(F)V
     iget v2, v13, Lcom/nextmotion/EhRotPainter;->mSx:F
     iget v3, v13, Lcom/nextmotion/EhRotPainter;->mSy:F
-    const-wide/16 v4, 0x0
     move-object v1, v6
-    invoke-interface{v1, v2, v3, v4, v5}, LC/nAU;->q(FFJ)V
+    invoke-interface{v1, v2, v3}, LC/nAU;->q(FF)V
     iget v2, v13, Lcom/nextmotion/EhRotPainter;->mTx:F
     iget v3, v13, Lcom/nextmotion/EhRotPainter;->mTy:F
     move-object v1, v6
@@ -1012,4 +1010,55 @@
         :k34
         :k35
     .end packed-switch
+.end method
+
+.method private static setArgb(LC/I;I)V
+    .locals 1
+
+    invoke-interface {p0}, LC/I;->f()Landroid/graphics/Paint;
+    move-result-object v0
+    invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColor(I)V
+    return-void
+.end method
+
+.method private static setStrokeW(LC/I;F)V
+    .locals 1
+
+    invoke-interface {p0}, LC/I;->f()Landroid/graphics/Paint;
+    move-result-object v0
+    invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+    return-void
+.end method
+
+.method private static setStyleI(LC/I;I)V
+    .locals 1
+
+    invoke-interface {p0}, LC/I;->f()Landroid/graphics/Paint;
+    move-result-object v0
+    invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setStyle(I)V
+    return-void
+.end method
+
+.method private static setCapI(LC/I;I)V
+    .locals 1
+
+    invoke-interface {p0}, LC/I;->f()Landroid/graphics/Paint;
+    move-result-object v0
+    invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setStrokeCap(I)V
+    return-void
+.end method
+
+.method private static packXY(FF)J
+    .locals 6
+
+    float-to-int v0, p0
+    float-to-int v1, p1
+    int-to-long v2, v1
+    const-wide v4, 0xffffffffL
+    and-long v2, v2, v4
+    int-to-long v4, v0
+    const-wide/16 v0, 0x20
+    shl-long/2addr v4, v0
+    or-long/2addr v4, v2
+    return-wide v4
 .end method

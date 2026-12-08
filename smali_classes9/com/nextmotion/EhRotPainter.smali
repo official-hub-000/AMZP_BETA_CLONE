@@ -100,7 +100,7 @@
     invoke-static {}, LC/mW;->hUw()LC/I;
     move-result-object v0
     const/4 v1, 0x7
-    invoke-interface {v0, v1}, LC/I;->setArgb(I)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     iput-object v0, p0, Lcom/nextmotion/EhRotPainter;->paint:LC/I;
     :Lnp
     iget-object v0, p0, Lcom/nextmotion/EhRotPainter;->paint:LC/I;
@@ -930,14 +930,12 @@
     move v3, v12
     invoke-interface{v1, v2, v3}, LC/nAU;->cD(FF)V
     iget v2, v13, Lcom/nextmotion/EhRotPainter;->mRot:F
-    const-wide/16 v4, 0x0
     move-object v1, v6
-    invoke-interface{v1, v2, v4, v5}, LC/nAU;->H(FJ)V
+    invoke-interface{v1, v2}, LC/nAU;->cLW(F)V
     iget v2, v13, Lcom/nextmotion/EhRotPainter;->mSx:F
     iget v3, v13, Lcom/nextmotion/EhRotPainter;->mSy:F
-    const-wide/16 v4, 0x0
     move-object v1, v6
-    invoke-interface{v1, v2, v3, v4, v5}, LC/nAU;->q(FFJ)V
+    invoke-interface{v1, v2, v3}, LC/nAU;->q(FF)V
     iget v2, v13, Lcom/nextmotion/EhRotPainter;->mTx:F
     iget v3, v13, Lcom/nextmotion/EhRotPainter;->mTy:F
     move-object v1, v6
@@ -1022,7 +1020,7 @@
     move-object/from16 v1, p0
     invoke-direct {v1, p1}, Lcom/nextmotion/EhRotPainter;->applyTint(F)I
     move-result v1
-    invoke-interface{v0, v1}, LC/I;->setArgb(I)V
+    invoke-static{v0, v1}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     return-object v0
 .end method
 
@@ -1210,10 +1208,10 @@
     move-result-object v3
     const v4, 0x3daaaaab
     mul-float v4, p2, v4
-    invoke-interface{v3, v4}, LC/I;->u0(F)V
+    invoke-static{v3, v4}, Lcom/nextmotion/EhRotPainter;->setStrokeW(LC/I;F)V
     const/4 v4, 0x1
-    invoke-interface{v3, v4}, LC/I;->W0(I)V
-    invoke-interface{v3, v4}, LC/I;->W1(I)V
+    invoke-static{v3, v4}, Lcom/nextmotion/EhRotPainter;->setStyleI(LC/I;I)V
+    invoke-static{v3, v4}, Lcom/nextmotion/EhRotPainter;->setCapI(LC/I;I)V
     move/from16 v0, p3
     sub-float v4, v0, v1
     add-float v6, v0, v1
@@ -1369,9 +1367,9 @@
     const/high16 v7, 0x3f800000
     invoke-direct {v6, v7}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v6
-    invoke-interface{v6, v0}, LC/I;->setArgb(I)V
+    invoke-static{v6, v0}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     const/4 v7, 0x0
-    invoke-interface{v6, v7}, LC/I;->W0(I)V
+    invoke-static{v6, v7}, Lcom/nextmotion/EhRotPainter;->setStyleI(LC/I;I)V
     # dot radius = r/7.5
     const v7, 0x3e124925
     mul-float v7, p2, v7
@@ -1465,17 +1463,21 @@
     const/high16 v4, 0x3f800000
     invoke-direct {v3, v4}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v3
-    invoke-interface{v3, v0}, LC/I;->setArgb(I)V
+    invoke-static{v3, v0}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     const v4, 0x3daaaaab
     mul-float v4, p2, v4
-    invoke-interface{v3, v4}, LC/I;->u0(F)V
+    invoke-static{v3, v4}, Lcom/nextmotion/EhRotPainter;->setStrokeW(LC/I;F)V
     const/4 v4, 0x1
-    invoke-interface{v3, v4}, LC/I;->W0(I)V
-    invoke-interface{v3, v4}, LC/I;->W1(I)V
+    invoke-static{v3, v4}, Lcom/nextmotion/EhRotPainter;->setStyleI(LC/I;I)V
+    invoke-static{v3, v4}, Lcom/nextmotion/EhRotPainter;->setCapI(LC/I;I)V
     # line v5,v6 -> v7,v8
     move-object/from16 v4, p1
     move-object v9, v3
-    invoke-interface/range{v4 .. v9}, LC/nAU;->j(FFFFLC/I;)V
+    invoke-static {v5, v6}, Lcom/nextmotion/EhRotPainter;->packXY(FF)J
+    move-result-wide v5
+    invoke-static {v7, v8}, Lcom/nextmotion/EhRotPainter;->packXY(FF)J
+    move-result-wide v7
+    invoke-interface/range{v4 .. v9}, LC/nAU;->w(JJLC/I;)V
     add-int/lit8 v2, v2, 0x1
     goto :sloop
     :sdone
@@ -1542,9 +1544,9 @@
     const/high16 v4, 0x3f800000
     invoke-direct {v3, v4}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v3
-    invoke-interface{v3, v0}, LC/I;->setArgb(I)V
+    invoke-static{v3, v0}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     const/4 v4, 0x0
-    invoke-interface{v3, v4}, LC/I;->W0(I)V
+    invoke-static{v3, v4}, Lcom/nextmotion/EhRotPainter;->setStyleI(LC/I;I)V
     const v4, 0x3e083127
     mul-float v4, p2, v4
     move-object/from16 v7, p1
@@ -1622,13 +1624,13 @@
     const/high16 v8, 0x3f800000
     invoke-direct {v7, v8}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v7
-    invoke-interface{v7, v5}, LC/I;->setArgb(I)V
+    invoke-static{v7, v5}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     const v5, 0x3d4ccccd
     mul-float v5, p2, v5
-    invoke-interface{v7, v5}, LC/I;->u0(F)V
+    invoke-static{v7, v5}, Lcom/nextmotion/EhRotPainter;->setStrokeW(LC/I;F)V
     const/4 v5, 0x1
-    invoke-interface{v7, v5}, LC/I;->W0(I)V
-    invoke-interface{v7, v5}, LC/I;->W1(I)V
+    invoke-static{v7, v5}, Lcom/nextmotion/EhRotPainter;->setStyleI(LC/I;I)V
+    invoke-static{v7, v5}, Lcom/nextmotion/EhRotPainter;->setCapI(LC/I;I)V
     move/from16 v5, p3
     sub-float v8, v5, v6
     sub-float v9, p4, v6
@@ -1682,20 +1684,24 @@
     const/high16 v6, 0x3f800000
     invoke-direct {v3, v6}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v3
-    invoke-interface{v3, v4}, LC/I;->setArgb(I)V
+    invoke-static{v3, v4}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     const v6, 0x3dcccccd
     mul-float v6, p2, v6
-    invoke-interface{v3, v6}, LC/I;->u0(F)V
+    invoke-static{v3, v6}, Lcom/nextmotion/EhRotPainter;->setStrokeW(LC/I;F)V
     const/4 v6, 0x1
-    invoke-interface{v3, v6}, LC/I;->W0(I)V
-    invoke-interface{v3, v6}, LC/I;->W1(I)V
+    invoke-static{v3, v6}, Lcom/nextmotion/EhRotPainter;->setStyleI(LC/I;I)V
+    invoke-static{v3, v6}, Lcom/nextmotion/EhRotPainter;->setCapI(LC/I;I)V
     move-object/from16 v6, p1
     move v7, v10
     move v8, v11
     move v9, v12
     move v10, v13
     move-object v11, v3
-    invoke-interface/range{v6 .. v11}, LC/nAU;->j(FFFFLC/I;)V
+    invoke-static {v7, v8}, Lcom/nextmotion/EhRotPainter;->packXY(FF)J
+    move-result-wide v7
+    invoke-static {v9, v10}, Lcom/nextmotion/EhRotPainter;->packXY(FF)J
+    move-result-wide v9
+    invoke-interface/range{v6 .. v11}, LC/nAU;->w(JJLC/I;)V
     add-int/lit8 v5, v5, 0x1
     goto :bsp
     :bdone
@@ -1777,9 +1783,9 @@
     const/high16 v6, 0x3f800000
     invoke-direct {v5, v6}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v5
-    invoke-interface{v5, v1}, LC/I;->setArgb(I)V
+    invoke-static{v5, v1}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     const/4 v1, 0x0
-    invoke-interface{v5, v1}, LC/I;->W0(I)V
+    invoke-static{v5, v1}, Lcom/nextmotion/EhRotPainter;->setStyleI(LC/I;I)V
     move-object/from16 v6, p1
     invoke-static {v3, v4}, Lh/F;->hUw(FF)J
     move-result-wide v7
@@ -1866,20 +1872,24 @@
     const/high16 v8, 0x3f800000
     invoke-direct {v6, v8}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v6
-    invoke-interface{v6, v2}, LC/I;->setArgb(I)V
+    invoke-static{v6, v2}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     const v8, 0x3dcccccd
     mul-float v8, p2, v8
-    invoke-interface{v6, v8}, LC/I;->u0(F)V
+    invoke-static{v6, v8}, Lcom/nextmotion/EhRotPainter;->setStrokeW(LC/I;F)V
     const/4 v8, 0x1
-    invoke-interface{v6, v8}, LC/I;->W0(I)V
-    invoke-interface{v6, v8}, LC/I;->W1(I)V
+    invoke-static{v6, v8}, Lcom/nextmotion/EhRotPainter;->setStyleI(LC/I;I)V
+    invoke-static{v6, v8}, Lcom/nextmotion/EhRotPainter;->setCapI(LC/I;I)V
     move-object/from16 v8, p1
     move v9, v4
     move v10, v5
     move v11, v7
     move v12, v5
     move-object v13, v6
-    invoke-interface/range{v8 .. v13}, LC/nAU;->j(FFFFLC/I;)V
+    invoke-static {v9, v10}, Lcom/nextmotion/EhRotPainter;->packXY(FF)J
+    move-result-wide v9
+    invoke-static {v11, v12}, Lcom/nextmotion/EhRotPainter;->packXY(FF)J
+    move-result-wide v11
+    invoke-interface/range{v8 .. v13}, LC/nAU;->w(JJLC/I;)V
     add-int/lit8 v3, v3, 0x1
     goto :lnloop
     :lnR
@@ -1905,20 +1915,24 @@
     const/high16 v8, 0x3f800000
     invoke-direct {v6, v8}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v6
-    invoke-interface{v6, v2}, LC/I;->setArgb(I)V
+    invoke-static{v6, v2}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     const v8, 0x3dcccccd
     mul-float v8, p2, v8
-    invoke-interface{v6, v8}, LC/I;->u0(F)V
+    invoke-static{v6, v8}, Lcom/nextmotion/EhRotPainter;->setStrokeW(LC/I;F)V
     const/4 v8, 0x1
-    invoke-interface{v6, v8}, LC/I;->W0(I)V
-    invoke-interface{v6, v8}, LC/I;->W1(I)V
+    invoke-static{v6, v8}, Lcom/nextmotion/EhRotPainter;->setStyleI(LC/I;I)V
+    invoke-static{v6, v8}, Lcom/nextmotion/EhRotPainter;->setCapI(LC/I;I)V
     move-object/from16 v8, p1
     move v9, v4
     move v10, v5
     move v11, v7
     move v12, v5
     move-object v13, v6
-    invoke-interface/range{v8 .. v13}, LC/nAU;->j(FFFFLC/I;)V
+    invoke-static {v9, v10}, Lcom/nextmotion/EhRotPainter;->packXY(FF)J
+    move-result-wide v9
+    invoke-static {v11, v12}, Lcom/nextmotion/EhRotPainter;->packXY(FF)J
+    move-result-wide v11
+    invoke-interface/range{v8 .. v13}, LC/nAU;->w(JJLC/I;)V
     add-int/lit8 v3, v3, 0x1
     goto :lnloop2
     :lnD
@@ -1944,20 +1958,24 @@
     const/high16 v8, 0x3f800000
     invoke-direct {v6, v8}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v6
-    invoke-interface{v6, v2}, LC/I;->setArgb(I)V
+    invoke-static{v6, v2}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     const v8, 0x3dcccccd
     mul-float v8, p2, v8
-    invoke-interface{v6, v8}, LC/I;->u0(F)V
+    invoke-static{v6, v8}, Lcom/nextmotion/EhRotPainter;->setStrokeW(LC/I;F)V
     const/4 v8, 0x1
-    invoke-interface{v6, v8}, LC/I;->W0(I)V
-    invoke-interface{v6, v8}, LC/I;->W1(I)V
+    invoke-static{v6, v8}, Lcom/nextmotion/EhRotPainter;->setStyleI(LC/I;I)V
+    invoke-static{v6, v8}, Lcom/nextmotion/EhRotPainter;->setCapI(LC/I;I)V
     move-object/from16 v8, p1
     move v9, v4
     move v10, v5
     move v11, v7
     move v12, v5
     move-object v13, v6
-    invoke-interface/range{v8 .. v13}, LC/nAU;->j(FFFFLC/I;)V
+    invoke-static {v9, v10}, Lcom/nextmotion/EhRotPainter;->packXY(FF)J
+    move-result-wide v9
+    invoke-static {v11, v12}, Lcom/nextmotion/EhRotPainter;->packXY(FF)J
+    move-result-wide v11
+    invoke-interface/range{v8 .. v13}, LC/nAU;->w(JJLC/I;)V
     add-int/lit8 v3, v3, 0x1
     goto :lnloop3
     :lndone
@@ -2022,13 +2040,13 @@
     const/high16 v4, 0x3f800000
     invoke-direct {v2, v4}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v2
-    invoke-interface{v2, v1}, LC/I;->setArgb(I)V
+    invoke-static{v2, v1}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     const v4, 0x3d4ccccd
     mul-float v4, p2, v4
-    invoke-interface{v2, v4}, LC/I;->u0(F)V
+    invoke-static{v2, v4}, Lcom/nextmotion/EhRotPainter;->setStrokeW(LC/I;F)V
     const/4 v4, 0x1
-    invoke-interface{v2, v4}, LC/I;->W0(I)V
-    invoke-interface{v2, v4}, LC/I;->W1(I)V
+    invoke-static{v2, v4}, Lcom/nextmotion/EhRotPainter;->setStyleI(LC/I;I)V
+    invoke-static{v2, v4}, Lcom/nextmotion/EhRotPainter;->setCapI(LC/I;I)V
     move-object/from16 v4, p1
     move v4, v5
     move/from16 v5, p4
@@ -2042,7 +2060,11 @@
     move v10, v4
     move v11, v5
     move-object v12, v6
-    invoke-interface/range{v7 .. v12}, LC/nAU;->j(FFFFLC/I;)V
+    invoke-static {v8, v9}, Lcom/nextmotion/EhRotPainter;->packXY(FF)J
+    move-result-wide v8
+    invoke-static {v10, v11}, Lcom/nextmotion/EhRotPainter;->packXY(FF)J
+    move-result-wide v10
+    invoke-interface/range{v7 .. v12}, LC/nAU;->w(JJLC/I;)V
     add-int/lit8 v0, v0, 0x1
     goto :vbloop
     :vbdone
@@ -2100,13 +2122,13 @@
     const/high16 v0, 0x3f800000
     invoke-direct {v2, v0}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v2
-    invoke-interface{v2, v1}, LC/I;->setArgb(I)V
+    invoke-static{v2, v1}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     const v0, 0x3d4ccccd
     mul-float v0, p2, v0
-    invoke-interface{v2, v0}, LC/I;->u0(F)V
+    invoke-static{v2, v0}, Lcom/nextmotion/EhRotPainter;->setStrokeW(LC/I;F)V
     const/4 v0, 0x1
-    invoke-interface{v2, v0}, LC/I;->W0(I)V
-    invoke-interface{v2, v0}, LC/I;->W1(I)V
+    invoke-static{v2, v0}, Lcom/nextmotion/EhRotPainter;->setStyleI(LC/I;I)V
+    invoke-static{v2, v0}, Lcom/nextmotion/EhRotPainter;->setCapI(LC/I;I)V
     move-object/from16 v0, p1
     move-object v8, v2
     move v1, v5
@@ -2114,7 +2136,11 @@
     move v3, v5
     move v4, v7
     move-object v5, v8
-    invoke-interface/range{v0 .. v5}, LC/nAU;->j(FFFFLC/I;)V
+    invoke-static {v1, v2}, Lcom/nextmotion/EhRotPainter;->packXY(FF)J
+    move-result-wide v1
+    invoke-static {v3, v4}, Lcom/nextmotion/EhRotPainter;->packXY(FF)J
+    move-result-wide v3
+    invoke-interface/range{v0 .. v5}, LC/nAU;->w(JJLC/I;)V
     :cdone
     return-void
 .end method
@@ -2176,9 +2202,9 @@
     const/high16 v6, 0x3f800000
     invoke-direct {v5, v6}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v5
-    invoke-interface{v5, v2}, LC/I;->setArgb(I)V
+    invoke-static{v5, v2}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     const/4 v2, 0x0
-    invoke-interface{v5, v2}, LC/I;->W0(I)V
+    invoke-static{v5, v2}, Lcom/nextmotion/EhRotPainter;->setStyleI(LC/I;I)V
     move-object/from16 v6, p1
     move/from16 v7, p4
     invoke-static {v4, v7}, Lh/F;->hUw(FF)J
@@ -2241,13 +2267,13 @@
     invoke-direct {v6, v7}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v14
     move-object/from16 v6, v14
-    invoke-interface{v6, v1}, LC/I;->setArgb(I)V
+    invoke-static{v6, v1}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     const v7, 0x3d4ccccd
     mul-float v7, p2, v7
-    invoke-interface{v6, v7}, LC/I;->u0(F)V
+    invoke-static{v6, v7}, Lcom/nextmotion/EhRotPainter;->setStrokeW(LC/I;F)V
     const/4 v7, 0x1
-    invoke-interface{v6, v7}, LC/I;->W0(I)V
-    invoke-interface{v6, v7}, LC/I;->W1(I)V
+    invoke-static{v6, v7}, Lcom/nextmotion/EhRotPainter;->setStyleI(LC/I;I)V
+    invoke-static{v6, v7}, Lcom/nextmotion/EhRotPainter;->setCapI(LC/I;I)V
     const v5, 0x41f00000
     sub-float/2addr v3, v5
     move-object/from16 v5, p1
@@ -2315,13 +2341,13 @@
     invoke-direct {v6, v7}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v14
     move-object v6, v14
-    invoke-interface{v6, v1}, LC/I;->setArgb(I)V
+    invoke-static{v6, v1}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     const v7, 0x3d4ccccd
     mul-float v7, p2, v7
-    invoke-interface{v6, v7}, LC/I;->u0(F)V
+    invoke-static{v6, v7}, Lcom/nextmotion/EhRotPainter;->setStrokeW(LC/I;F)V
     const/4 v7, 0x1
-    invoke-interface{v6, v7}, LC/I;->W0(I)V
-    invoke-interface{v6, v7}, LC/I;->W1(I)V
+    invoke-static{v6, v7}, Lcom/nextmotion/EhRotPainter;->setStyleI(LC/I;I)V
+    invoke-static{v6, v7}, Lcom/nextmotion/EhRotPainter;->setCapI(LC/I;I)V
     move-object/from16 v5, p1
     sub-float v6, p3, v4
     sub-float v7, p4, v4
@@ -2375,9 +2401,9 @@
     const/high16 v5, 0x3f800000
     invoke-direct {v3, v5}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v3
-    invoke-interface{v3, v1}, LC/I;->setArgb(I)V
+    invoke-static{v3, v1}, Lcom/nextmotion/EhRotPainter;->setArgb(LC/I;I)V
     const/4 v1, 0x0
-    invoke-interface{v3, v1}, LC/I;->W0(I)V
+    invoke-static{v3, v1}, Lcom/nextmotion/EhRotPainter;->setStyleI(LC/I;I)V
     move-object/from16 v5, p1
     move/from16 v6, p3
     move v7, v4
@@ -3875,4 +3901,55 @@
     move/from16 v0, v17   # p
     move/from16 v1, v18   # px
     return-void
+.end method
+
+.method private static setArgb(LC/I;I)V
+    .locals 1
+
+    invoke-interface {p0}, LC/I;->f()Landroid/graphics/Paint;
+    move-result-object v0
+    invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColor(I)V
+    return-void
+.end method
+
+.method private static setStrokeW(LC/I;F)V
+    .locals 1
+
+    invoke-interface {p0}, LC/I;->f()Landroid/graphics/Paint;
+    move-result-object v0
+    invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+    return-void
+.end method
+
+.method private static setStyleI(LC/I;I)V
+    .locals 1
+
+    invoke-interface {p0}, LC/I;->f()Landroid/graphics/Paint;
+    move-result-object v0
+    invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setStyle(I)V
+    return-void
+.end method
+
+.method private static setCapI(LC/I;I)V
+    .locals 1
+
+    invoke-interface {p0}, LC/I;->f()Landroid/graphics/Paint;
+    move-result-object v0
+    invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setStrokeCap(I)V
+    return-void
+.end method
+
+.method private static packXY(FF)J
+    .locals 6
+
+    float-to-int v0, p0
+    float-to-int v1, p1
+    int-to-long v2, v1
+    const-wide v4, 0xffffffffL
+    and-long v2, v2, v4
+    int-to-long v4, v0
+    const-wide/16 v0, 0x20
+    shl-long/2addr v4, v0
+    or-long/2addr v4, v2
+    return-wide v4
 .end method
