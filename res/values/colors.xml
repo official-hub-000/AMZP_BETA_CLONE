@@ -693,7 +693,7 @@
     <color name="m3_sys_color_secondary_fixed_dim">@color/m3_ref_palette_secondary80</color>
     <color name="m3_sys_color_tertiary_fixed">@color/m3_ref_palette_tertiary90</color>
     <color name="m3_sys_color_tertiary_fixed_dim">@color/m3_ref_palette_tertiary80</color>
-    <color name="main_background">#F9F9FB</color>
+    <color name="main_background">#07080A</color>
     <color name="main_bottom_navigation_bar_background">#43486b</color>
     <color name="material_blue_grey_800">#37474f</color>
     <color name="material_blue_grey_900">#263238</color>

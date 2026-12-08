@@ -209,7 +209,7 @@
     </style>
     <style name="AppTheme" parent="@style/Theme.AppCompat.Light">
         <item name="android:splitMotionEvents">false</item>
-        <item name="android:navigationBarColor">#0c0d13</item>
+        <item name="android:navigationBarColor">#07080A</item>
         <item name="A1">@color/A1</item>
         <item name="A10">@color/A10</item>
         <item name="A11">@color/A11</item>
@@ -370,7 +370,7 @@
     <style name="AppTheme.MainScreen" parent="@style/AppTheme">
         <item name="android:windowActionBarOverlay">true</item>
         <item name="android:windowTranslucentNavigation">true</item>
-        <item name="android:statusBarColor">@color/W1</item>
+        <item name="android:statusBarColor">#07080A</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="windowActionBar">false</item>
         <item name="windowActionBarOverlay">true</item>
@@ -386,13 +386,13 @@
         <item name="android:windowTranslucentNavigation">true</item>
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">#0c0d13</item>
+        <item name="android:navigationBarColor">#07080A</item>
         <item name="windowActionBar">false</item>
         <item name="windowActionBarOverlay">true</item>
         <item name="windowNoTitle">true</item>
     </style>
     <style name="AppThemeSubtle" parent="@style/Theme.AppCompat.Light">
-        <item name="android:navigationBarColor">#0c0d13</item>
+        <item name="android:navigationBarColor">#07080A</item>
         <item name="A1">@color/desat_A1</item>
         <item name="A10">@color/desat_A10</item>
         <item name="A11">@color/desat_A11</item>

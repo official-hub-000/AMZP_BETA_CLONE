@@ -47,7 +47,7 @@
 
     invoke-direct {v0, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
-    const v1, 0xff1e2239
+    const v1, 0xff121315
 
     invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->setBackgroundColor(I)V
 
@@ -116,7 +116,7 @@
 
     const/high16 v5, 0x41b00000    # 22.0f
 
-    const v6, 0xff00ffa8
+    const v6, 0xfffb7184
 
     invoke-static {p0, v4, v5, v6}, Lcom/nextmotion/ewygn;->text(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/TextView;
 
@@ -240,7 +240,7 @@
 
     const/high16 v5, 0x41700000
 
-    const v6, 0xff00ffa8
+    const v6, 0xfffb7184
 
     invoke-static {p0, v4, v5, v6}, Lcom/nextmotion/ewygn;->text(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/TextView;
 
@@ -279,7 +279,7 @@
 
     const/high16 v5, 0x41700000    # 15.0f
 
-    const v6, 0xff00ffa8
+    const v6, 0xfffb7184
 
     invoke-static {p0, v4, v5, v6}, Lcom/nextmotion/ewygn;->text(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/TextView;
 
@@ -332,7 +332,7 @@
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    const v1, 0xff1e2239
+    const v1, 0xff121315
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setBackgroundColor(I)V
 
@@ -340,7 +340,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    const v1, 0xff00ffa8
+    const v1, 0xfffb7184
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
