@@ -1057,7 +1057,7 @@
     const-wide v4, 0xffffffffL
     and-long v2, v2, v4
     int-to-long v4, v0
-    const-wide/16 v0, 0x20
+    const/16 v0, 0x20
     shl-long/2addr v4, v0
     or-long/2addr v4, v2
     return-wide v4

@@ -262,6 +262,14 @@ def check(path):
             for r in reads:
                 if r in seen or r in all_written: continue
                 errs.append((head[:46], t, 'NEVER-WRITTEN: ' + r))
+            # long-shift amounts must be narrow Integer — ART rejects
+            # "Low-half Constant" (e.g. const-wide) where Integer is expected.
+            # amount = last register token in both /2addr and 3-op forms.
+            if op in ('shl-long/2addr', 'shr-long/2addr', 'ushr-long/2addr',
+                      'shl-long', 'shr-long', 'ushr-long'):
+                regs = re.findall(r'\b(v\d+|p\d+)\b', t)
+                if regs and regs[-1] in wides:
+                    errs.append((head[:46], t, 'SHIFT-AMOUNT-WIDE: ' + regs[-1]))
             for d in dests(t): seen.add(d)
     return errs
 
