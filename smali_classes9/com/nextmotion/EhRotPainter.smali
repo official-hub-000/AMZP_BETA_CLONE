@@ -627,8 +627,8 @@
     sub-long/2addr v8, v10
     iget v12, v13, Lcom/nextmotion/EhRotPainter;->period:I
     int-to-long v10, v12
-    const-wide/16 v12, 0x0
-    cmp-long v12, v10, v12
+    const-wide/16 v4, 0x0
+    cmp-long v12, v10, v4
     if-gtz v12, :pnz
     const-wide/16 v10, 0x1
     :pnz
@@ -1188,7 +1188,9 @@
 
 # ------------------------------------------------------- ring (pulse family)
 .method private eRing(LC/nAU;FFFF)V
-    .locals 12
+    .locals 16
+
+    move-object/from16 v13, p0   # this mirror
 
     iget v0, v13, Lcom/nextmotion/EhRotPainter;->mPh:F
     const v1, 0x3f000000
@@ -1683,7 +1685,7 @@
     invoke-virtual {v3, v6}, LC/I;->W0(I)V
     invoke-virtual {v3, v6}, LC/I;->W1(I)V
     move-object/from16 v6, p1
-    move-object v7, v10
+    move v7, v10
     move v8, v11
     move v9, v12
     move v10, v13
@@ -2023,7 +2025,6 @@
     invoke-virtual {v2, v4}, LC/I;->W0(I)V
     invoke-virtual {v2, v4}, LC/I;->W1(I)V
     move-object/from16 v4, p1
-    move v7, v4
     move v4, v5
     move/from16 v5, p4
     add-float v7, v4, v6

@@ -455,7 +455,7 @@
     invoke-virtual {v3, v6}, LC/I;->W0(I)V
     invoke-virtual {v3, v6}, LC/I;->W1(I)V
     move-object/from16 v6, p1
-    move-object v7, v10
+    move v7, v10
     move v8, v11
     move v9, v12
     move v10, v13

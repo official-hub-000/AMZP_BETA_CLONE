@@ -627,8 +627,8 @@
     sub-long/2addr v8, v10
     iget v12, v13, Lcom/nextmotion/EhRotPainter;->period:I
     int-to-long v10, v12
-    const-wide/16 v12, 0x0
-    cmp-long v12, v10, v12
+    const-wide/16 v4, 0x0
+    cmp-long v12, v10, v4
     if-gtz v12, :pnz
     const-wide/16 v10, 0x1
     :pnz

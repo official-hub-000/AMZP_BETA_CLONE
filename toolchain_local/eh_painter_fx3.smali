@@ -327,7 +327,6 @@
     invoke-virtual {v2, v4}, LC/I;->W0(I)V
     invoke-virtual {v2, v4}, LC/I;->W1(I)V
     move-object/from16 v4, p1
-    move v7, v4
     move v4, v5
     move/from16 v5, p4
     add-float v7, v4, v6

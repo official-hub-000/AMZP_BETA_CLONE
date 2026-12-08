@@ -174,7 +174,9 @@
 
 # ------------------------------------------------------- ring (pulse family)
 .method private eRing(LC/nAU;FFFF)V
-    .locals 12
+    .locals 16
+
+    move-object/from16 v13, p0   # this mirror
 
     iget v0, v13, Lcom/nextmotion/EhRotPainter;->mPh:F
     const v1, 0x3f000000
