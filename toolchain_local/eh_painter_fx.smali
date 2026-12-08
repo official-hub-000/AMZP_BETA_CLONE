@@ -7,7 +7,7 @@
     move-object/from16 v1, p0
     invoke-direct {v1, p1}, Lcom/nextmotion/EhRotPainter;->applyTint(F)I
     move-result v1
-    invoke-virtual {v0, v1}, LC/I;->setArgb(I)V
+    invoke-interface{v0, v1}, LC/I;->setArgb(I)V
     return-object v0
 .end method
 
@@ -195,10 +195,10 @@
     move-result-object v3
     const v4, 0x3daaaaab
     mul-float v4, p2, v4
-    invoke-virtual {v3, v4}, LC/I;->u0(F)V
+    invoke-interface{v3, v4}, LC/I;->u0(F)V
     const/4 v4, 0x1
-    invoke-virtual {v3, v4}, LC/I;->W0(I)V
-    invoke-virtual {v3, v4}, LC/I;->W1(I)V
+    invoke-interface{v3, v4}, LC/I;->W0(I)V
+    invoke-interface{v3, v4}, LC/I;->W1(I)V
     move/from16 v0, p3
     sub-float v4, v0, v1
     add-float v6, v0, v1
@@ -215,6 +215,6 @@
     move v9, v10
     move v10, v11
     move-object v11, v0
-    invoke-virtual/range {v3 .. v11}, LC/nAU;->jE(FFFFFFZLC/I;)V
+    invoke-interface/range{v3 .. v11}, LC/nAU;->jE(FFFFFFZLC/I;)V
     return-void
 .end method

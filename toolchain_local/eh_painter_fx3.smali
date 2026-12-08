@@ -74,14 +74,14 @@
     const/high16 v6, 0x3f800000
     invoke-direct {v5, v6}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v5
-    invoke-virtual {v5, v1}, LC/I;->setArgb(I)V
+    invoke-interface{v5, v1}, LC/I;->setArgb(I)V
     const/4 v1, 0x0
-    invoke-virtual {v5, v1}, LC/I;->W0(I)V
+    invoke-interface{v5, v1}, LC/I;->W0(I)V
     move-object/from16 v6, p1
     invoke-static {v3, v4}, Lh/F;->hUw(FF)J
     move-result-wide v7
     move-object/from16 v6, p1
-    invoke-virtual {v6, v7, v8, v2, v5}, LC/nAU;->ojl(JFLC/I;)V
+    invoke-interface{v6, v7, v8, v2, v5}, LC/nAU;->ojl(JFLC/I;)V
     :smdone
     return-void
 .end method
@@ -163,20 +163,20 @@
     const/high16 v8, 0x3f800000
     invoke-direct {v6, v8}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v6
-    invoke-virtual {v6, v2}, LC/I;->setArgb(I)V
+    invoke-interface{v6, v2}, LC/I;->setArgb(I)V
     const v8, 0x3dcccccd
     mul-float v8, p2, v8
-    invoke-virtual {v6, v8}, LC/I;->u0(F)V
+    invoke-interface{v6, v8}, LC/I;->u0(F)V
     const/4 v8, 0x1
-    invoke-virtual {v6, v8}, LC/I;->W0(I)V
-    invoke-virtual {v6, v8}, LC/I;->W1(I)V
+    invoke-interface{v6, v8}, LC/I;->W0(I)V
+    invoke-interface{v6, v8}, LC/I;->W1(I)V
     move-object/from16 v8, p1
     move v9, v4
     move v10, v5
     move v11, v7
     move v12, v5
     move-object v13, v6
-    invoke-virtual/range {v8 .. v13}, LC/nAU;->j(FFFFLC/I;)V
+    invoke-interface/range{v8 .. v13}, LC/nAU;->j(FFFFLC/I;)V
     add-int/lit8 v3, v3, 0x1
     goto :lnloop
     :lnR
@@ -202,20 +202,20 @@
     const/high16 v8, 0x3f800000
     invoke-direct {v6, v8}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v6
-    invoke-virtual {v6, v2}, LC/I;->setArgb(I)V
+    invoke-interface{v6, v2}, LC/I;->setArgb(I)V
     const v8, 0x3dcccccd
     mul-float v8, p2, v8
-    invoke-virtual {v6, v8}, LC/I;->u0(F)V
+    invoke-interface{v6, v8}, LC/I;->u0(F)V
     const/4 v8, 0x1
-    invoke-virtual {v6, v8}, LC/I;->W0(I)V
-    invoke-virtual {v6, v8}, LC/I;->W1(I)V
+    invoke-interface{v6, v8}, LC/I;->W0(I)V
+    invoke-interface{v6, v8}, LC/I;->W1(I)V
     move-object/from16 v8, p1
     move v9, v4
     move v10, v5
     move v11, v7
     move v12, v5
     move-object v13, v6
-    invoke-virtual/range {v8 .. v13}, LC/nAU;->j(FFFFLC/I;)V
+    invoke-interface/range{v8 .. v13}, LC/nAU;->j(FFFFLC/I;)V
     add-int/lit8 v3, v3, 0x1
     goto :lnloop2
     :lnD
@@ -241,20 +241,20 @@
     const/high16 v8, 0x3f800000
     invoke-direct {v6, v8}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v6
-    invoke-virtual {v6, v2}, LC/I;->setArgb(I)V
+    invoke-interface{v6, v2}, LC/I;->setArgb(I)V
     const v8, 0x3dcccccd
     mul-float v8, p2, v8
-    invoke-virtual {v6, v8}, LC/I;->u0(F)V
+    invoke-interface{v6, v8}, LC/I;->u0(F)V
     const/4 v8, 0x1
-    invoke-virtual {v6, v8}, LC/I;->W0(I)V
-    invoke-virtual {v6, v8}, LC/I;->W1(I)V
+    invoke-interface{v6, v8}, LC/I;->W0(I)V
+    invoke-interface{v6, v8}, LC/I;->W1(I)V
     move-object/from16 v8, p1
     move v9, v4
     move v10, v5
     move v11, v7
     move v12, v5
     move-object v13, v6
-    invoke-virtual/range {v8 .. v13}, LC/nAU;->j(FFFFLC/I;)V
+    invoke-interface/range{v8 .. v13}, LC/nAU;->j(FFFFLC/I;)V
     add-int/lit8 v3, v3, 0x1
     goto :lnloop3
     :lndone
@@ -319,13 +319,13 @@
     const/high16 v4, 0x3f800000
     invoke-direct {v2, v4}, Lcom/nextmotion/EhRotPainter;->fxPaint(F)LC/I;
     move-result-object v2
-    invoke-virtual {v2, v1}, LC/I;->setArgb(I)V
+    invoke-interface{v2, v1}, LC/I;->setArgb(I)V
     const v4, 0x3d4ccccd
     mul-float v4, p2, v4
-    invoke-virtual {v2, v4}, LC/I;->u0(F)V
+    invoke-interface{v2, v4}, LC/I;->u0(F)V
     const/4 v4, 0x1
-    invoke-virtual {v2, v4}, LC/I;->W0(I)V
-    invoke-virtual {v2, v4}, LC/I;->W1(I)V
+    invoke-interface{v2, v4}, LC/I;->W0(I)V
+    invoke-interface{v2, v4}, LC/I;->W1(I)V
     move-object/from16 v4, p1
     move v4, v5
     move/from16 v5, p4
@@ -339,7 +339,7 @@
     move v10, v4
     move v11, v5
     move-object v12, v6
-    invoke-virtual/range {v7 .. v12}, LC/nAU;->j(FFFFLC/I;)V
+    invoke-interface/range{v7 .. v12}, LC/nAU;->j(FFFFLC/I;)V
     add-int/lit8 v0, v0, 0x1
     goto :vbloop
     :vbdone

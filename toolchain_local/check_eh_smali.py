@@ -2,11 +2,63 @@
 """Type-flow + never-written linter for the Eh animation smali (catches ART VerifyError classes offline)."""
 import re, glob, sys
 
-FILES = sorted(glob.glob('toolchain_local/eh_painter_*.smali')) + [
-    'toolchain_local/eh_view_head.smali',
-    'smali_classes9/com/nextmotion/EhRotPainter.smali',
-    'smali_classes9/com/nextmotion/EhViewAnim.smali',
-]
+# type-flow + never-written: only our authored animation files (validated scope)
+TYPE_FILES = (sorted(glob.glob('toolchain_local/eh_painter_*.smali'))
+              + ['toolchain_local/eh_view_head.smali',
+                 'smali_classes9/com/nextmotion/EhRotPainter.smali',
+                 'smali_classes9/com/nextmotion/EhViewAnim.smali',
+                 'smali_classes9/com/nextmotion/EhMotion.smali',
+                 'smali_classes9/com/nextmotion/EhRepeat.smali',
+                 'smali_classes9/com/nextmotion/EhNavTick.smali',
+                 'smali_classes9/com/nextmotion/EhSweep.smali'])
+TYPE_FILES = [f for f in TYPE_FILES if __import__('os').path.exists(f)]
+# interface/opcode consistency: every file we authored or patched
+FILES = sorted(set(TYPE_FILES
+                   + glob.glob('smali_classes9/com/nextmotion/*.smali')
+                   + ['smali/iq/S$A$xfY.smali', 'smali/iq/S$xfY.smali', 'smali/iq/PN.smali',
+                      'smali_classes6/C/gs.smali']))
+FILES = [f for f in FILES if __import__('os').path.exists(f)]
+
+
+def build_interface_set():
+    """Classes declared `.class ... interface ...` anywhere in the decoded tree."""
+    ifaces = set()
+    for f in glob.glob('smali*/**/*.smali', recursive=True):
+        try:
+            first = open(f, errors='ignore').readline()
+        except Exception:
+            continue
+        if not first.startswith('.class'):
+            continue
+        toks = first.split()
+        if len(toks) >= 3 and 'interface' in toks[:-1]:
+            ifaces.add(toks[-1])
+    return ifaces
+
+
+def check_interface_invokes(path, ifaces):
+    """IncompatibleClassChangeError class: invoke kind must match class-vs-interface."""
+    errs = []
+    inv = re.compile(r'^\s*(invoke-\w+(?:/range)?)\s+\{[^}]*\},\s*(L[^;]+;)->(\S+)')
+    newi = re.compile(r'^\s*new-instance\s+v\d+,\s*(L[^;]+;)')
+    for i, line in enumerate(open(path, errors='ignore'), 1):
+        m = inv.match(line)
+        if m:
+            op, cls, name = m.groups()
+            if cls in ifaces and op.startswith(('invoke-virtual', 'invoke-direct', 'invoke-super')):
+                errs.append((path + ':' + str(i), line.strip()[:80],
+                             'ICC: %s on interface %s->%s' % (op, cls, name)))
+            elif cls not in ifaces and op.startswith('invoke-interface'):
+                # only if the target class is present in the tree (framework = skip)
+                base = cls[1:-1] + '.smali'
+                if glob.glob('smali*/' + base):
+                    errs.append((path + ':' + str(i), line.strip()[:80],
+                                 'ICC: invoke-interface on class %s->%s' % (cls, name)))
+        m2 = newi.match(line)
+        if m2 and m2.group(1) in ifaces:
+            errs.append((path + ':' + str(i), line.strip()[:80],
+                         'ICC: new-instance of interface %s' % m2.group(1)))
+    return errs
 
 def wide_dest(op):
     if op.startswith('iput'): return False
@@ -144,7 +196,7 @@ def check(path):
                 m = re.search(r'\{([^}]*)\}', t)
                 if m: reads = expands(m.group(1).split(','))
             elif op.startswith('if-'):
-                reads = re.findall(r'\b(v\d+|p\d+)\b', t)
+                reads = re.findall(r'(?<!:)\b(v\d+|p\d+)\b', t)
             elif op.startswith('cmp'):
                 reads = re.findall(r'\b(v\d+|p\d+)\b', t)[1:]
             elif op.startswith(('goto', 'return', 'throw', 'packed', 'sparse', 'check', 'monitor', 'fill')):
@@ -169,8 +221,11 @@ def check(path):
     return errs
 
 total = 0
+ifaces = build_interface_set()
 for f in FILES:
-    errs = check(f)
+    errs = check_interface_invokes(f, ifaces)
+    if f in TYPE_FILES:
+        errs += check(f)
     seen_k = set(); u = []
     for e in errs:
         k = (e[1], e[2])

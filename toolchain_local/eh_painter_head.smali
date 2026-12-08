@@ -97,9 +97,10 @@
 
     iget-object v0, p0, Lcom/nextmotion/EhRotPainter;->paint:LC/I;
     if-nez v0, :Lnp
-    new-instance v0, LC/I;
+    invoke-static {}, LC/mW;->hUw()LC/I;
+    move-result-object v0
     const/4 v1, 0x7
-    invoke-direct {v0, v1}, LC/I;-><init>(I)V
+    invoke-interface {v0, v1}, LC/I;->setArgb(I)V
     iput-object v0, p0, Lcom/nextmotion/EhRotPainter;->paint:LC/I;
     :Lnp
     iget-object v0, p0, Lcom/nextmotion/EhRotPainter;->paint:LC/I;
@@ -923,24 +924,24 @@
     iput v1, v13, Lcom/nextmotion/EhRotPainter;->mRf:F
 
     move-object v1, v6
-    invoke-virtual {v1}, LC/nAU;->R6()V
+    invoke-interface{v1}, LC/nAU;->R6()V
     move-object v1, v6
     move v2, v11
     move v3, v12
-    invoke-virtual {v1, v2, v3}, LC/nAU;->cD(FF)V
+    invoke-interface{v1, v2, v3}, LC/nAU;->cD(FF)V
     iget v2, v13, Lcom/nextmotion/EhRotPainter;->mRot:F
     const-wide/16 v4, 0x0
     move-object v1, v6
-    invoke-virtual {v1, v2, v4, v5}, LC/nAU;->H(FJ)V
+    invoke-interface{v1, v2, v4, v5}, LC/nAU;->H(FJ)V
     iget v2, v13, Lcom/nextmotion/EhRotPainter;->mSx:F
     iget v3, v13, Lcom/nextmotion/EhRotPainter;->mSy:F
     const-wide/16 v4, 0x0
     move-object v1, v6
-    invoke-virtual {v1, v2, v3, v4, v5}, LC/nAU;->q(FFJ)V
+    invoke-interface{v1, v2, v3, v4, v5}, LC/nAU;->q(FFJ)V
     iget v2, v13, Lcom/nextmotion/EhRotPainter;->mTx:F
     iget v3, v13, Lcom/nextmotion/EhRotPainter;->mTy:F
     move-object v1, v6
-    invoke-virtual {v1, v2, v3}, LC/nAU;->cD(FF)V
+    invoke-interface{v1, v2, v3}, LC/nAU;->cD(FF)V
 
     # content draw: uKP(scope, sizeJ, alpha, cf)
     iget-object v0, v13, Lcom/nextmotion/EhRotPainter;->lp:LNp/h;
@@ -951,7 +952,7 @@
     invoke-virtual/range {v0 .. v5}, LNp/h;->uKP(LAt/V;JFLC/MfS;)V
 
     move-object v1, v6
-    invoke-virtual {v1}, LC/nAU;->hUw()V
+    invoke-interface{v1}, LC/nAU;->hUw()V
 
     move-object/from16 v0, v30
     move-object v1, v6
