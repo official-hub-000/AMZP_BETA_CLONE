@@ -205,6 +205,10 @@
     move/from16 v0, p4
     sub-float v5, v0, v1
     add-float v7, v0, v1
+    move-object/from16 v8, p1
+    const/4 v9, 0x0
+    const/high16 v10, 0x43b40000
+    const/4 v11, 0x0
     move-object v0, v3
     move-object v3, v8
     move v8, v9

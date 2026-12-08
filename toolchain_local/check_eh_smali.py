@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Type-flow + never-written linter for the Eh animation smali (catches ART VerifyError classes offline)."""
+import re, glob, sys
+
+FILES = sorted(glob.glob('toolchain_local/eh_painter_*.smali')) + [
+    'toolchain_local/eh_view_head.smali',
+    'smali_classes9/com/nextmotion/EhRotPainter.smali',
+    'smali_classes9/com/nextmotion/EhViewAnim.smali',
+]
+
+def wide_dest(op):
+    if op.startswith('iput'): return False
+    if 'wide' in op: return True
+    if op.endswith('-to-long') or op.endswith('-to-double'): return True
+    if re.match(r'^(add|sub|mul|div|rem|and|or|xor|shl|shr|ushr|neg)-long', op): return True
+    return False
+
+def parse_params(head):
+    sig = re.search(r'\(([^)]*)\)(\S+)', head)
+    refs, floats, wides, others = set(), set(), set(), set()
+    static = bool(re.search(r'\bstatic\b', head))
+    pn = 0 if static else 1
+    if not static: refs.add('p0')
+    if sig:
+        args = sig.group(1); i = 0
+        while i < len(args):
+            c = args[i]
+            if c == 'L':
+                refs.add('p%d' % pn); pn += 1; i = args.index(';', i) + 1
+            elif c == '[':
+                while args[i] == '[': i += 1
+                i = args.index(';', i) + 1 if args[i] == 'L' else i + 1
+                refs.add('p%d' % pn); pn += 1
+            elif c == 'F':
+                floats.add('p%d' % pn); pn += 1; i += 1
+            elif c in 'JD':
+                wides.add('p%d' % pn); pn += 2; i += 1
+            else:
+                others.add('p%d' % pn); pn += 1; i += 1
+    return refs, floats, wides, others, pn - (0 if static else 1), static
+
+def check(path):
+    txt = open(path).read(); errs = []
+    for meth in re.split(r'(?m)^(?=\.method )', txt):
+        if not meth.startswith('.method'): continue
+        head = meth.split('\n', 1)[0]
+        refs, floats, wides, others, n_args, static = parse_params(head)
+        np = n_args if static else n_args + 1
+        nloc_m = re.search(r'\.locals (\d+)', meth)
+        nloc = int(nloc_m.group(1)) if nloc_m else 0
+        seen = set('p%d' % i for i in range(np)) | set('v%d' % (nloc + i) for i in range(np))
+        all_written = set(seen)
+        body = [l.strip() for l in meth.split('\n') if l.strip() and l.strip()[0] not in '#.:']
+
+        def settype(r, k):
+            for s in (refs, floats, wides, others): s.discard(r)
+            {'ref': refs, 'float': floats, 'wide': wides, 'other': others}[k].add(r)
+
+        def dests(t):
+            op = t.split()[0]; out = []
+            if op.startswith(('move-result', 'const', 'new-instance', 'new-array')):
+                out.append(t.split()[1].split(',')[0])
+            elif op.startswith('move') or op.startswith('iget') or op.startswith('cmp'):
+                m = re.match(r'\S+\s+(v\d+|p\d+)', t)
+                if m: out.append(m.group(1))
+            elif op.startswith(('iput', 'invoke', 'if', 'goto', 'return', 'throw', 'packed', 'sparse', 'check', 'monitor', 'fill')):
+                pass
+            else:
+                m = re.match(r'[a-z0-9/\-]+\s+(v\d+|p\d+),', t)
+                if m: out.append(m.group(1))
+            if out and wide_dest(op) and out[0].startswith('v'):
+                out.append('v%d' % (int(out[0][1:]) + 1))
+            return out
+
+        def two(t):
+            m = re.match(r'\S+\s+(v\d+|p\d+)\s*,\s*(v\d+|p\d+)', t)
+            return (m.group(1), m.group(2)) if m else (None, None)
+
+        def expands(rl):
+            out = []
+            for r in rl:
+                r = r.strip()
+                m = re.match(r'([vp]\d+)\s*\.\.\s*([vp]\d+)$', r)
+                if m:
+                    p = m.group(1)[0]; a = int(m.group(1)[1:]); b = int(m.group(2)[1:])
+                    out += [p + str(i) for i in range(a, b + 1)]
+                elif r: out.append(r)
+            return out
+
+        for t in body:
+            for d in dests(t): all_written.add(d)
+
+        for t in body:
+            op = t.split()[0]
+            reads = []
+            # --- type-flow checks ---
+            if op.startswith('move-result-object'):
+                settype(t.split()[1], 'ref')
+            elif op.startswith('move-result'):
+                settype(t.split()[1], 'wide' if 'wide' in op else 'float')
+            elif op.startswith('move-object'):
+                a, b = two(t)
+                if b in floats: errs.append((head[:46], t, 'move-object FROM float'))
+                if b in wides: errs.append((head[:46], t, 'move-object FROM wide'))
+                if a: settype(a, 'ref')
+            elif op in ('move', 'move/from16', 'move/16'):
+                a, b = two(t)
+                if b in refs: errs.append((head[:46], t, 'primitive move FROM ref'))
+                if b in wides: errs.append((head[:46], t, 'primitive move FROM wide'))
+                if a and b:
+                    if b in floats: settype(a, 'float')
+                    elif b in refs: settype(a, 'ref')
+                    elif b in wides: settype(a, 'wide')
+                    elif b in others: settype(a, 'other')
+            elif op.startswith('move-wide'):
+                a, b = two(t)
+                if b in refs: errs.append((head[:46], t, 'move-wide FROM ref'))
+                if a: settype(a, 'wide')
+            elif op == 'new-instance':
+                settype(t.split()[1].split(',')[0], 'ref')
+            elif op.startswith('iget'):
+                a = t.split()[1].split(',')[0]
+                m = re.search(r'->\w+:(\w)', t); ft = m.group(1) if m else '?'
+                settype(a, {'L': 'ref', 'F': 'float', 'J': 'wide', 'D': 'wide', 'I': 'other', 'Z': 'other', 'B': 'other', 'S': 'other'}.get(ft, 'other'))
+            elif op.startswith(('const-wide',)): settype(t.split()[1].split(',')[0], 'wide')
+            elif op.startswith(('const-string',)): settype(t.split()[1].split(',')[0], 'ref')
+            elif op.startswith('const'): settype(t.split()[1].split(',')[0], 'other')
+            elif op.startswith('cmp'):
+                m = re.match(r'cmp\w*\s+(v\d+),\s*(v\d+),\s*(v\d+)', t)
+                if m:
+                    for s in (m.group(2), m.group(3)):
+                        if s in refs: errs.append((head[:46], t, 'cmp FROM ref'))
+                    settype(m.group(1), 'other')
+            # --- undefined-use reads ---
+            if op.startswith(('move-result', 'const', 'new-')):
+                pass
+            elif op.startswith('move') or op.startswith('iget'):
+                a, b = two(t)
+                if b: reads = [b]
+            elif op.startswith('iput'):
+                a, b = two(t)
+                reads = [x for x in (a, b) if x]
+            elif op.startswith('invoke'):
+                m = re.search(r'\{([^}]*)\}', t)
+                if m: reads = expands(m.group(1).split(','))
+            elif op.startswith('if-'):
+                reads = re.findall(r'\b(v\d+|p\d+)\b', t)
+            elif op.startswith('cmp'):
+                reads = re.findall(r'\b(v\d+|p\d+)\b', t)[1:]
+            elif op.startswith(('goto', 'return', 'throw', 'packed', 'sparse', 'check', 'monitor', 'fill')):
+                pass
+            else:
+                m = re.match(r'[a-z0-9/\-]+\s+(.+)', t)
+                if m:
+                    operands = [x.strip() for x in m.group(1).split(',')]
+                    reads = [o for o in operands[1:] if re.match(r'^(v\d+|p\d+)$', o)]
+                    if '/2addr' in op: reads.append(operands[0])
+                    if re.match(r'^(add|sub|mul|div|rem|and|or|xor|shl|shr|ushr|neg|not|int-to|long-to|float-to|double-to)', op):
+                        d0 = operands[0]
+                        for s in reads:
+                            if s in refs: errs.append((head[:46], t, op + ' FROM ref ' + s))
+                        if 'float' in op: settype(d0, 'float')
+                        elif 'long' in op or 'double' in op: settype(d0, 'wide')
+                        else: settype(d0, 'other')
+            for r in reads:
+                if r in seen or r in all_written: continue
+                errs.append((head[:46], t, 'NEVER-WRITTEN: ' + r))
+            for d in dests(t): seen.add(d)
+    return errs
+
+total = 0
+for f in FILES:
+    errs = check(f)
+    seen_k = set(); u = []
+    for e in errs:
+        k = (e[1], e[2])
+        if k in seen_k: continue
+        seen_k.add(k); u.append(e)
+    if u:
+        print('==', f)
+        for e in u[:15]: print('   ', e[2], '|', e[1], '|', e[0])
+        total += len(u)
+print('EH-SMALI LINT TOTAL:', total)
+sys.exit(1 if total else 0)
