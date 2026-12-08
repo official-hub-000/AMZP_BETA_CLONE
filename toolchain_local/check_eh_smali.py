@@ -136,6 +136,77 @@ def parse_params(head):
                 others.add('p%d' % pn); pn += 1; i += 1
     return refs, floats, wides, others, pn - (0 if static else 1), static
 
+# verified framework signatures allowed in EH smali (audited 2026-11-27)
+FW_ALLOW = {
+    'Landroid/graphics/Paint;->setColor(I)V',
+    'Landroid/graphics/Paint;->setStrokeWidth(F)V',
+    'Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V',
+    'Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V',
+    'Landroid/graphics/Matrix;->setValues([F)V',
+    'Landroid/os/SystemClock;->uptimeMillis()J',
+    'Landroid/view/animation/Animation;-><init>()V',
+    'Landroid/view/animation/Animation;->initialize(IIII)V',
+    'Landroid/view/animation/Animation;->setDuration(J)V',
+    'Landroid/view/animation/Animation;->setInterpolator(Landroid/view/animation/Interpolator;)V',
+    'Landroid/view/animation/Animation;->setRepeatCount(I)V',
+    'Landroid/view/animation/Animation;->setRepeatMode(I)V',
+    'Landroid/view/animation/LinearInterpolator;-><init>()V',
+    'Landroid/view/animation/Transformation;->getMatrix()Landroid/graphics/Matrix;',
+    'Landroid/view/animation/Transformation;->setAlpha(F)V',
+    'Ljava/lang/Math;->cos(D)D',
+    'Ljava/lang/Math;->sin(D)D',
+    'Landroid/app/Activity;->getWindow()Landroid/view/Window;',
+    'Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;',
+    'Landroid/content/res/Resources;->getResourceEntryName(I)Ljava/lang/String;',
+    'Landroid/view/View;->getContentDescription()Ljava/lang/CharSequence;',
+    'Landroid/view/View;->getHeight()I',
+    'Landroid/view/View;->getId()I',
+    'Landroid/view/View;->getParent()Landroid/view/ViewParent;',
+    'Landroid/view/View;->getResources()Landroid/content/res/Resources;',
+    'Landroid/view/View;->getWidth()I',
+    'Landroid/view/View;->post(Ljava/lang/Runnable;)Z',
+    'Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z',
+    'Landroid/view/ViewParent;->getParent()Landroid/view/ViewParent;',
+    'Landroid/view/Window;->getDecorView()Landroid/view/View;',
+    'Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;',
+    'Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;',
+    'Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;)Ljava/lang/StringBuilder;',
+    'Ljava/lang/StringBuilder;->length()I',
+    'Ljava/lang/StringBuilder;->toString()Ljava/lang/String;',
+    'Ljava/lang/String;->equals(Ljava/lang/Object;)Z',
+    'Ljava/lang/String;->toLowerCase()Ljava/lang/String;',
+    'Ljava/lang/String;->startsWith(Ljava/lang/String;)Z',
+    'Ljava/lang/String;->endsWith(Ljava/lang/String;)Z',
+    'Ljava/lang/String;->length()I',
+    'Ljava/lang/String;->substring(I)Ljava/lang/String;',
+    'Ljava/lang/String;->substring(II)Ljava/lang/String;',
+    'Ljava/lang/String;->hashCode()I',
+    'Landroid/view/View;->hashCode()I',
+    'Landroid/content/Context;->getResources()Landroid/content/res/Resources;',
+    'Ljava/lang/Math;->abs(F)F',
+    'Landroid/content/Context;->getApplicationContext()Landroid/content/Context;',
+    'Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;',
+    'Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z',
+    'Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I',
+    'Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;',
+    'Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;',
+    'Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;',
+    'Landroid/content/SharedPreferences$Editor;->apply()V',
+    'Landroid/view/View;->getContext()Landroid/content/Context;',
+    'Landroid/view/View;->getAnimation()Landroid/view/animation/Animation;',
+    'Landroid/view/View;->startAnimation(Landroid/view/animation/Animation;)V',
+    'Landroid/view/View;->getWindowVisibility()I',
+    'Landroid/view/View;->isShown()Z',
+    'Landroid/view/View;->invalidate()V',
+    'Landroid/view/ViewGroup;->getChildCount()I',
+    'Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;',
+    'Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z',
+    'Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V',
+    'Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z',
+    'Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;',
+    'Landroid/view/animation/Transformation;->getMatrix()Landroid/graphics/Matrix;',
+}
+
 def check(path):
     txt = open(path).read(); errs = []
     for meth in re.split(r'(?m)^(?=\.method )', txt):
@@ -265,6 +336,11 @@ def check(path):
             # long-shift amounts must be narrow Integer — ART rejects
             # "Low-half Constant" (e.g. const-wide) where Integer is expected.
             # amount = last register token in both /2addr and 3-op forms.
+            # framework (android/java) invocations must match verified signatures —
+            # enum-taking Paint setters are the classic trap (setStyle(I) does NOT exist)
+            for m in re.findall(r'\bL(?:android|java)/[\w/$]+;->[\w$]+\([^)]*\)[\w/$;]+', t):
+                if m not in FW_ALLOW:
+                    errs.append((head[:46], t, 'FRAMEWORK-SIG: ' + m))
             if op in ('shl-long/2addr', 'shr-long/2addr', 'ushr-long/2addr',
                       'shl-long', 'shr-long', 'ushr-long'):
                 regs = re.findall(r'\b(v\d+|p\d+)\b', t)

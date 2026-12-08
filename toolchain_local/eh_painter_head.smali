@@ -1031,20 +1031,36 @@
 .end method
 
 .method private static setStyleI(LC/I;I)V
-    .locals 1
+    .locals 2
 
     invoke-interface {p0}, LC/I;->f()Landroid/graphics/Paint;
     move-result-object v0
-    invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setStyle(I)V
+    if-nez p1, :stroke
+    sget-object v1, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
+    goto :apply
+    :stroke
+    sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
+    :apply
+    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
     return-void
 .end method
 
 .method private static setCapI(LC/I;I)V
-    .locals 1
+    .locals 3
 
     invoke-interface {p0}, LC/I;->f()Landroid/graphics/Paint;
     move-result-object v0
-    invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setStrokeCap(I)V
+    sget-object v1, Landroid/graphics/Paint$Cap;->BUTT:Landroid/graphics/Paint$Cap;
+    const/4 v2, 0x1
+    if-ne p1, v2, :c2
+    sget-object v1, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
+    goto :apply
+    :c2
+    const/4 v2, 0x2
+    if-ne p1, v2, :apply
+    sget-object v1, Landroid/graphics/Paint$Cap;->SQUARE:Landroid/graphics/Paint$Cap;
+    :apply
+    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
     return-void
 .end method
 
