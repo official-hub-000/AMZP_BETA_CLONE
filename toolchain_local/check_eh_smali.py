@@ -153,6 +153,7 @@ FW_ALLOW = {
     'Landroid/view/animation/LinearInterpolator;-><init>()V',
     'Landroid/view/animation/Transformation;->getMatrix()Landroid/graphics/Matrix;',
     'Landroid/view/animation/Transformation;->setAlpha(F)V',
+    'Ljava/lang/Float;->intBitsToFloat(I)F',
     'Ljava/lang/Math;->cos(D)D',
     'Ljava/lang/Math;->sin(D)D',
     'Landroid/app/Activity;->getWindow()Landroid/view/Window;',
@@ -258,7 +259,7 @@ def check(path):
         for t in body:
             for d in dests(t): all_written.add(d)
 
-        for t in body:
+        for i, t in enumerate(body):
             op = t.split()[0]
             reads = []
             # --- type-flow checks ---
@@ -333,6 +334,24 @@ def check(path):
             for r in reads:
                 if r in seen or r in all_written: continue
                 errs.append((head[:46], t, 'NEVER-WRITTEN: ' + r))
+            # packed-J misuse: int-to-float reading a reg last written by
+            # long-to-int — cD()/lka()/T() longs pack FLOAT BITS (Np/h.uKP
+            # ground truth uses Float.intBitsToFloat), never numeric ints
+            if op == 'int-to-float':
+                regs = re.findall(r'\b(v\d+|p\d+)\b', t)
+                if regs:
+                    sreg = regs[-1]
+                    for back in range(1, 7):
+                        if i - back < 0: break
+                        prev = body[i - back]
+                        m2 = re.match(r'long-to-int\s+(v\d+|p\d+),', prev)
+                        if m2 and m2.group(1) == sreg:
+                            errs.append((head[:46], t, 'PACKED-J-AS-INT: ' + sreg))
+                            break
+                        pdest = prev.split(',')[0]
+                        if re.match(r'(const|iget|move|invoke|long-to-float|float-to|int-to)', prev) \
+                           and re.search(r'\b' + sreg + r'\b', pdest):
+                            break
             # long-shift amounts must be narrow Integer — ART rejects
             # "Low-half Constant" (e.g. const-wide) where Integer is expected.
             # amount = last register token in both /2addr and 3-op forms.

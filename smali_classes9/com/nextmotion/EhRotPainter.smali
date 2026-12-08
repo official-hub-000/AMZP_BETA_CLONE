@@ -892,11 +892,12 @@
     invoke-direct/range {v20 .. v22}, Lcom/nextmotion/EhRotPainter;->mk35(FF)V
 
     :applied
-    # W float from saved size (v26/v27)
+    # W float from saved size (v26/v27) — packed as FLOAT BITS (ground truth: Np/h.uKP)
     const/16 v1, 0x20
     ushr-long v14, v26, v1
     long-to-int v1, v14
-    int-to-float v1, v1             # W
+    invoke-static {v1}, Ljava/lang/Float;->intBitsToFloat(I)F
+    move-result v1                  # W
     iget v9, v13, Lcom/nextmotion/EhRotPainter;->mCus:I
     if-eqz v9, :centre
     const/high16 v9, 0x40000000
@@ -915,8 +916,10 @@
     ushr-long v14, v9, v2
     long-to-int v11, v14
     long-to-int v12, v9
-    int-to-float v11, v11
-    int-to-float v12, v12
+    invoke-static {v11}, Ljava/lang/Float;->intBitsToFloat(I)F
+    move-result v11
+    invoke-static {v12}, Ljava/lang/Float;->intBitsToFloat(I)F
+    move-result v12
     :join
     iput v11, v13, Lcom/nextmotion/EhRotPainter;->mOx:F
     iput v12, v13, Lcom/nextmotion/EhRotPainter;->mOy:F
@@ -936,6 +939,10 @@
     iget v3, v13, Lcom/nextmotion/EhRotPainter;->mSy:F
     move-object v1, v6
     invoke-interface{v1, v2, v3}, LC/nAU;->q(FF)V
+    neg-float v2, v11
+    neg-float v3, v12
+    move-object v1, v6
+    invoke-interface{v1, v2, v3}, LC/nAU;->cD(FF)V
     iget v2, v13, Lcom/nextmotion/EhRotPainter;->mTx:F
     iget v3, v13, Lcom/nextmotion/EhRotPainter;->mTy:F
     move-object v1, v6
