@@ -281,7 +281,7 @@
     <color name="cardview_light_background">#ffffff</color>
     <color name="cardview_shadow_end_color">#03000000</color>
     <color name="cardview_shadow_start_color">#37000000</color>
-    <color name="colorAccent">#ce602d</color>
+    <color name="colorAccent">#DB133B</color>
     <color name="colorAccentDark">#8a4f34</color>
     <color name="colorAlternate">#365b48</color>
     <color name="colorAlternateDark">#1f4833</color>
@@ -291,8 +291,8 @@
     <color name="colorFillTabActive">#b3141624</color>
     <color name="colorFillTabDisable">#bdbdbd</color>
     <color name="colorFillTabNormal">#4dffffff</color>
-    <color name="colorPrimary">#2f4c4f</color>
-    <color name="colorPrimaryDark">#1f2e30</color>
+    <color name="colorPrimary">#0B0C10</color>
+    <color name="colorPrimaryDark">#07080A</color>
     <color name="colorPrimaryDarkIndicator">#394648</color>
     <color name="colorPrimaryExtraDark">#121a1b</color>
     <color name="colorPrimaryExtraLight">#4f7276</color>

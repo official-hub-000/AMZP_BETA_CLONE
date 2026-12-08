@@ -3,7 +3,7 @@
     <style name="AlertDialog.AppCompat" parent="@style/Base.AlertDialog.AppCompat" />
     <style name="AlertDialog.AppCompat.Light" parent="@style/Base.AlertDialog.AppCompat.Light" />
     <style name="AlightAlertDialog" parent="@style/Theme.AppCompat.Light.Dialog.Alert">
-        <item name="android:windowBackground">@drawable/round_rect15dp_w5</item>
+        <item name="android:windowBackground">#07080A</item>
         <item name="android:state_active">@color/Y1</item>
     </style>
     <style name="AlightSliderDefaultStyle">
