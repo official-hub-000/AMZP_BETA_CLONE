@@ -3908,7 +3908,7 @@
 
     move-result v12
 
-    const v13, 0x6600ffa8
+    const v13, 0x66fb7184
 
     filled-new-array {v13, v12}, [I
 

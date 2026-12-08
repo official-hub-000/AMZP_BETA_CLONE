@@ -371,7 +371,7 @@
         <item name="android:windowActionBarOverlay">true</item>
         <item name="android:windowTranslucentNavigation">true</item>
         <item name="android:statusBarColor">#07080A</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightStatusBar">false</item>
         <item name="windowActionBar">false</item>
         <item name="windowActionBarOverlay">true</item>
         <item name="windowNoTitle">true</item>
@@ -4804,7 +4804,7 @@
     <style name="Theme.App.Starting" parent="@style/Theme.SplashScreen">
         <item name="postSplashScreenTheme">@style/AppTheme.MainScreen</item>
         <item name="windowSplashScreenAnimatedIcon">@android:color/transparent</item>
-        <item name="windowSplashScreenBackground">#1e2239</item>
+        <item name="windowSplashScreenBackground">#07080A</item>
     </style>
     <style name="Theme.AppCompat" parent="@style/Base.Theme.AppCompat" />
     <style name="Theme.AppCompat.CompactMenu" parent="@style/Base.Theme.AppCompat.CompactMenu" />

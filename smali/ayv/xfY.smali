@@ -724,7 +724,7 @@
 
     if-eqz v8, :cond_2
 
-    const-wide v8, 0xfff6f7f8L
+    const-wide v8, 0xff000000L
 
     invoke-static {v8, v9}, LC/i2;->x(J)J
 
@@ -860,7 +860,7 @@
 
     if-eqz v4, :cond_a
 
-    const-wide v4, 0xff1b1c21L
+    const-wide v4, 0xff494c5aL
 
     invoke-static {v4, v5}, LC/i2;->x(J)J
 
@@ -878,7 +878,7 @@
 
     if-eqz v4, :cond_b
 
-    const-wide v4, 0xff25262bL
+    const-wide v4, 0xff53565eL
 
     invoke-static {v4, v5}, LC/i2;->x(J)J
 
@@ -1222,7 +1222,7 @@
 
     if-eqz v57, :cond_1e
 
-    const-wide v57, 0xff25262bL
+    const-wide v57, 0xff535766L
 
     invoke-static/range {v57 .. v58}, LC/i2;->x(J)J
 
@@ -1610,7 +1610,7 @@
 
     if-eqz v0, :cond_36
 
-    const-wide v105, 0xff1a1b21L
+    const-wide v105, 0xff4c5278L
 
     invoke-static/range {v105 .. v106}, LC/i2;->x(J)J
 
@@ -1628,7 +1628,7 @@
 
     if-eqz v0, :cond_37
 
-    const-wide v107, 0xff1b1c21L
+    const-wide v107, 0xff3f4361L
 
     invoke-static/range {v107 .. v108}, LC/i2;->x(J)J
 
@@ -1684,7 +1684,7 @@
 
     if-eqz v0, :cond_3a
 
-    const-wide v113, 0xff1a1b21L
+    const-wide v113, 0xff393f51L
 
     invoke-static/range {v113 .. v114}, LC/i2;->x(J)J
 
@@ -1702,7 +1702,7 @@
 
     if-eqz v0, :cond_3b
 
-    const-wide v115, 0xff1a1b21L
+    const-wide v115, 0xff3b3f54L
 
     invoke-static/range {v115 .. v116}, LC/i2;->x(J)J
 
@@ -2236,7 +2236,7 @@
 
     if-eqz v23, :cond_5a
 
-    const-wide v159, 0xff121315L
+    const-wide v159, 0xff474d70L
 
     invoke-static/range {v159 .. v160}, LC/i2;->x(J)J
 
@@ -2254,7 +2254,7 @@
 
     if-eqz v23, :cond_5b
 
-    const-wide v161, 0xff1a1b21L
+    const-wide v161, 0xff3d4260L
 
     invoke-static/range {v161 .. v162}, LC/i2;->x(J)J
 
@@ -2554,7 +2554,7 @@
 
     if-eqz v2, :cond_6d
 
-    const-wide v197, 0xff1a1b21L
+    const-wide v197, 0xff393b4aL
 
     invoke-static/range {v197 .. v198}, LC/i2;->x(J)J
 
@@ -2586,7 +2586,7 @@
 
     if-eqz v2, :cond_6f
 
-    const-wide v2, 0xff1a1b21L
+    const-wide v2, 0xff30344bL
 
     invoke-static {v2, v3}, LC/i2;->x(J)J
 

@@ -973,7 +973,7 @@
 
     move-result v6
 
-    const v7, 0x3300ffa8
+    const v7, 0x33fb7184
 
     const v9, 0x15710
 

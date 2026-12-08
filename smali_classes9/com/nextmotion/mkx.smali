@@ -1809,7 +1809,7 @@
 
     move-result v1
 
-    const v2, 0x6600ffa8
+    const v2, 0x66fb7184
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
