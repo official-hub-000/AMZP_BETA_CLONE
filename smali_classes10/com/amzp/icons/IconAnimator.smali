@@ -30,13 +30,21 @@
 
 .method public onActivityResumed(Landroid/app/Activity;)V
     .locals 0
+    :try_start_0
+    .catchall {:try_start_0 .. :try_end_0} :catch_0
     invoke-static {p1}, Lcom/amzp/icons/IconAnimator;->resumed(Landroid/app/Activity;)V
+    :try_end_0
+    :catch_0
     return-void
 .end method
 
 .method public onActivityPaused(Landroid/app/Activity;)V
     .locals 0
+    :try_start_0
+    .catchall {:try_start_0 .. :try_end_0} :catch_0
     invoke-static {p1}, Lcom/amzp/icons/IconAnimator;->stopped(Landroid/app/Activity;)V
+    :try_end_0
+    :catch_0
     return-void
 .end method
 
