@@ -65,8 +65,24 @@
 .method private static resumed(Landroid/app/Activity;)V
     .locals 0
     if-eqz p0, :done
+
+    # [v121] each call gets its own catch-all (HomeCardController pattern):
+    # a throw — or a VerifyError at invocation — inside an attach must never
+    # reach the activity and kill the app.
+    :try_start_0
+    .catchall {:try_start_0 .. :try_end_0} :catch_0
+
     invoke-static {p0}, Lcom/amzp/icons/IconAnimator;->attachMain(Landroid/app/Activity;)V
+
+    :try_end_0
+    :catch_0
+    :try_start_1
+    .catchall {:try_start_1 .. :try_end_1} :catch_1
+
     invoke-static {p0}, Lcom/amzp/icons/IconAnimator;->attachEdit(Landroid/app/Activity;)V
+
+    :try_end_1
+    :catch_1
     :done
     return-void
 .end method
@@ -74,7 +90,14 @@
 .method private static stopped(Landroid/app/Activity;)V
     .locals 0
     if-eqz p0, :done
+
+    :try_start_0
+    .catchall {:try_start_0 .. :try_end_0} :catch_0
+
     invoke-static {p0}, Lcom/amzp/icons/IconAnimator;->detach(Landroid/app/Activity;)V
+
+    :try_end_0
+    :catch_0
     :done
     return-void
 .end method
@@ -244,7 +267,7 @@
     if-eqz p0, :done
     invoke-virtual {p0}, Landroid/view/View;->getAnimation()Landroid/view/animation/Animation;
     move-result-object v0
-    if-nez v0, :go
+    if-eqz v0, :go
     return-void
     :go
     new-instance v0, Landroid/view/animation/RotateAnimation;
@@ -271,7 +294,7 @@
     if-eqz p0, :done
     invoke-virtual {p0}, Landroid/view/View;->getAnimation()Landroid/view/animation/Animation;
     move-result-object v0
-    if-nez v0, :go
+    if-eqz v0, :go
     return-void
     :go
     new-instance v0, Landroid/view/animation/RotateAnimation;
@@ -298,7 +321,7 @@
     if-eqz p0, :done
     invoke-virtual {p0}, Landroid/view/View;->getAnimation()Landroid/view/animation/Animation;
     move-result-object v0
-    if-nez v0, :go
+    if-eqz v0, :go
     return-void
     :go
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
@@ -327,7 +350,7 @@
     if-eqz p0, :done
     invoke-virtual {p0}, Landroid/view/View;->getAnimation()Landroid/view/animation/Animation;
     move-result-object v0
-    if-nez v0, :go
+    if-eqz v0, :go
     return-void
     :go
     new-instance v0, Landroid/view/animation/ScaleAnimation;
