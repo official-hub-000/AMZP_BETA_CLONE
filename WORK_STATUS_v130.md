@@ -13,7 +13,7 @@ The user asked: "Build the app and send me the download link here." This authori
 - Version 10.0.1.1-v130 / code 9999999.
 - deliverables/AMZP_3dlabs_v130.apk: 104,744,877 bytes.
 - SHA256 4a864f3a4db7016a9d798cdb801749b7c8769809822bee50452dd80bc74516e6.
-- Build only via UTF-8 build_signed.sh. APK is excluded from new Git changes and distributed as a release asset, rather than adding another ~100 MiB binary to source history.
+- Build only via UTF-8 build_signed.sh. GitHub release-asset upload failed with an EOF on uploads.github.com. Fallback: follow the repository’s established tracked-APK convention, publish this APK under deliverables, and provide a tag-pinned GitHub raw download link. The file is below GitHub’s 100 MiB file limit. No empty release-asset link is to be presented.
 - Release notes describe a PREVIEW, not completed EditorsHub features.
 
 ## Recovery and durability

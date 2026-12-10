@@ -36,6 +36,7 @@
 - Install over your existing app without uninstalling or clearing app data. Back up important projects before trying a preview.
 - File: `AMZP_3dlabs_v130.apk` — 104,744,877 bytes.
 - SHA-256: `4a864f3a4db7016a9d798cdb801749b7c8769809822bee50452dd80bc74516e6`.
+- [Download the APK](https://github.com/official-hub-000/AMZP_BETA_CLONE/raw/amzp-v130-preview/deliverables/AMZP_3dlabs_v130.apk). Release-asset uploads were unavailable, so the APK uses the repository’s established tracked-deliverable fallback.
 - Distributed as a GitHub **prerelease**; v129 remains the last approved complete release. No claim that the newly requested feature set is complete.
 
 Build-version check: Settings should show `10.0.1.1-v130`; versionCode remains `9999999`.
