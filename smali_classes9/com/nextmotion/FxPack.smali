@@ -2135,7 +2135,7 @@
     return v0
 .end method
 
-.method private static readAsset(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+.method static readAsset(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
     .locals 5
     invoke-virtual {p0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
     move-result-object v0
@@ -2524,13 +2524,15 @@
 
 .method private static show(Landroid/app/Activity;I)V
     .locals 14
+    and-int/lit8 v10, p1, 0x1
+    if-nez v10, :t_vfx
     const-string v10, "Filters"
-    if-nez p1, :t_vfx
     goto :t_done
 :t_vfx
     const-string v10, "Video Effects"
 :t_done
-    if-eqz p1, :arr_f
+    and-int/lit8 v0, p1, 0x1
+    if-eqz v0, :arr_f
     sget-object v0, Lcom/nextmotion/FxPack;->VLABELS:[Ljava/lang/String;
     sget-object v1, Lcom/nextmotion/FxPack;->VCOLORS:[I
     sget-object v2, Lcom/nextmotion/FxPack;->VPATHS:[Ljava/lang/String;
@@ -2573,7 +2575,13 @@
     invoke-virtual {v6, v7, v8}, Landroid/widget/TextView;->setTextSize(IF)V
     const v7, 0xFFB3B3B3
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTextColor(I)V
+    and-int/lit8 v7, p1, 0x2
+    if-eqz v7, :scope_selected
+    const-string v7, "All layers - adds a full-composition adjustment layer"
+    goto :scope_ready
+:scope_selected
     const-string v7, "Tap to apply to the selected layer"
+:scope_ready
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
     new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v8, -2
@@ -2783,7 +2791,7 @@
     aget v11, v1, v9
     aget-object v13, v2, v9
     new-instance v12, Lcom/nextmotion/FxPack$1;
-    invoke-direct {v12, p0, v13, v10}, Lcom/nextmotion/FxPack$1;-><init>(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {v12, p0, v13, v10, p1}, Lcom/nextmotion/FxPack$1;-><init>(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;I)V
     invoke-static {v13}, Lcom/nextmotion/FxPack;->thumbPath(Ljava/lang/String;)Ljava/lang/String;
     move-result-object v13
     invoke-static {p0, v10, v11, v13, v12}, Lcom/nextmotion/FxPack;->card(Landroid/content/Context;Ljava/lang/String;ILjava/lang/String;Landroid/view/View$OnClickListener;)Landroid/view/View;
@@ -2817,6 +2825,7 @@
 
 .method static sectionTitle(II)Ljava/lang/String;
     .locals 1
+    and-int/lit8 p1, p1, 0x1
 
     if-nez p1, :vfx
 
@@ -2947,3 +2956,10 @@
     return-void
 .end method
 
+
+# Immutable mode: bit 0 = catalog, bit 1 = whole composition. Search preserves both.
+.method static showMode(Landroid/app/Activity;I)V
+    .locals 0
+    invoke-static {p0, p1}, Lcom/nextmotion/FxPack;->show(Landroid/app/Activity;I)V
+    return-void
+.end method

@@ -58,19 +58,8 @@
 
     :reopen
     iget v0, p0, Lcom/nextmotion/FxPack$Search;->mode:I
-
-    if-nez v0, :do_vfx
-
-    iget-object v0, p0, Lcom/nextmotion/FxPack$Search;->activity:Landroid/app/Activity;
-
-    invoke-static {v0}, Lcom/nextmotion/FxPack;->showFilters(Landroid/app/Activity;)V
-
-    goto :try_end_0
-
-    :do_vfx
-    iget-object v0, p0, Lcom/nextmotion/FxPack$Search;->activity:Landroid/app/Activity;
-
-    invoke-static {v0}, Lcom/nextmotion/FxPack;->showVideoFx(Landroid/app/Activity;)V
+    iget-object v1, p0, Lcom/nextmotion/FxPack$Search;->activity:Landroid/app/Activity;
+    invoke-static {v1, v0}, Lcom/nextmotion/FxPack;->showMode(Landroid/app/Activity;I)V
 
     :try_end_0
     return-void
