@@ -208,6 +208,10 @@
         <item name="android:text">·</item>
     </style>
     <style name="AppTheme" parent="@style/Theme.AppCompat.Light">
+        <item name="android:windowBackground">#07080A</item>
+        <item name="android:statusBarColor">#07080A</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
         <item name="android:splitMotionEvents">false</item>
         <item name="android:navigationBarColor">#07080A</item>
         <item name="A1">@color/A1</item>
