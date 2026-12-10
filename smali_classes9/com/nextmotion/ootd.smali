@@ -635,8 +635,6 @@
     :cond_6
     invoke-virtual {v8, v10, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-static {v10}, Lcom/nextmotion/EhMotion;->applyTree(Landroid/view/View;)V
-
     new-instance v6, Landroid/widget/TextView;
 
     invoke-direct {v6, v4}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V

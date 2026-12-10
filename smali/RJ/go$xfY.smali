@@ -345,9 +345,7 @@
 
     move-result-object v1
 
-    const-wide v3, 0xfff6f7f8L
-
-    invoke-static/range {v3 .. v4}, LC/i2;->x(J)J
+    invoke-static {}, LIRH/CU;->Z0()J
 
     move-result-wide v3
 

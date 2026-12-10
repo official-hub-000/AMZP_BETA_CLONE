@@ -151,8 +151,6 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setTag(Ljava/lang/Object;)V
 
-    invoke-static {v0}, Lcom/nextmotion/EhMotion;->applyTree(Landroid/view/View;)V
-
     return-object v0
 
     :fail

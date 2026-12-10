@@ -692,7 +692,7 @@
 
     if-eqz v4, :cond_0
 
-    const-wide v4, 0xfff3f4f6L
+    const-wide v4, 0xffe9e9e9L
 
     invoke-static {v4, v5}, LC/i2;->x(J)J
 
@@ -708,7 +708,7 @@
 
     if-eqz v6, :cond_1
 
-    const-wide v6, 0xffe5e7ebL
+    const-wide v6, 0xffd8d8d8L
 
     invoke-static {v6, v7}, LC/i2;->x(J)J
 
@@ -756,7 +756,7 @@
 
     if-eqz v12, :cond_4
 
-    const-wide v12, 0xfffb7184L
+    const-wide v12, 0xff69fc97L
 
     invoke-static {v12, v13}, LC/i2;->x(J)J
 
@@ -788,7 +788,7 @@
 
     if-eqz v16, :cond_6
 
-    const-wide v16, 0xff121315L
+    const-wide v16, 0xff262a3cL
 
     invoke-static/range {v16 .. v17}, LC/i2;->x(J)J
 
@@ -806,7 +806,7 @@
 
     if-eqz v4, :cond_7
 
-    const-wide v4, 0xff07080aL
+    const-wide v4, 0xff0c0d13L
 
     invoke-static {v4, v5}, LC/i2;->x(J)J
 
@@ -860,7 +860,7 @@
 
     if-eqz v4, :cond_a
 
-    const-wide v4, 0xff9ba0a8L
+    const-wide v4, 0xff494c5aL
 
     invoke-static {v4, v5}, LC/i2;->x(J)J
 
@@ -878,7 +878,7 @@
 
     if-eqz v4, :cond_b
 
-    const-wide v4, 0xff9ba0a8L
+    const-wide v4, 0xff53565eL
 
     invoke-static {v4, v5}, LC/i2;->x(J)J
 
@@ -914,7 +914,7 @@
 
     if-eqz v4, :cond_d
 
-    const-wide v4, 0xff121315L
+    const-wide v4, 0xff1e2239L
 
     invoke-static {v4, v5}, LC/i2;->x(J)J
 
@@ -932,7 +932,7 @@
 
     if-eqz v4, :cond_e
 
-    const-wide v4, 0xff1a1b21L
+    const-wide v4, 0xff242636L
 
     invoke-static {v4, v5}, LC/i2;->x(J)J
 
@@ -970,7 +970,7 @@
 
     if-eqz v24, :cond_10
 
-    const-wide v24, 0xffd6d3d1L
+    const-wide v24, 0xffc4c5cbL
 
     invoke-static/range {v24 .. v25}, LC/i2;->x(J)J
 
@@ -988,7 +988,7 @@
 
     if-eqz v27, :cond_11
 
-    const-wide v27, 0xff121315L
+    const-wide v27, 0xff202b36L
 
     invoke-static/range {v27 .. v28}, LC/i2;->x(J)J
 
@@ -1006,7 +1006,7 @@
 
     if-eqz v30, :cond_12
 
-    const-wide v30, 0xff0b0c10L
+    const-wide v30, 0xff202332L
 
     invoke-static/range {v30 .. v31}, LC/i2;->x(J)J
 
@@ -1024,7 +1024,7 @@
 
     if-eqz v33, :cond_13
 
-    const v33, 0x7f0b0c10
+    const v33, 0x7f202332
 
     invoke-static/range {v33 .. v33}, LC/i2;->j(I)J
 
@@ -1042,7 +1042,7 @@
 
     if-eqz v36, :cond_14
 
-    const-wide v36, 0xfffb7184L
+    const-wide v36, 0xff29e59cL
 
     invoke-static/range {v36 .. v37}, LC/i2;->x(J)J
 
@@ -1060,7 +1060,7 @@
 
     if-eqz v39, :cond_15
 
-    const-wide v39, 0xff9ba0a8L
+    const-wide v39, 0xff626575L
 
     invoke-static/range {v39 .. v40}, LC/i2;->x(J)J
 
@@ -1078,7 +1078,7 @@
 
     if-eqz v41, :cond_16
 
-    const-wide v41, 0xff9ba0a8L
+    const-wide v41, 0xff767a88L
 
     invoke-static/range {v41 .. v42}, LC/i2;->x(J)J
 
@@ -1114,7 +1114,7 @@
 
     if-eqz v45, :cond_18
 
-    const-wide v45, 0xff1b1c21L
+    const-wide v45, 0xff2a2f36L
 
     invoke-static/range {v45 .. v46}, LC/i2;->x(J)J
 
@@ -1132,7 +1132,7 @@
 
     if-eqz v47, :cond_19
 
-    const-wide v47, 0xff25262bL
+    const-wide v47, 0xff2b2f39L
 
     invoke-static/range {v47 .. v48}, LC/i2;->x(J)J
 
@@ -1150,7 +1150,7 @@
 
     if-eqz v49, :cond_1a
 
-    const-wide v49, 0xff121315L
+    const-wide v49, 0xff1b202aL
 
     invoke-static/range {v49 .. v50}, LC/i2;->x(J)J
 
@@ -1168,7 +1168,7 @@
 
     if-eqz v51, :cond_1b
 
-    const-wide v51, 0xff07080aL
+    const-wide v51, 0xff0f1418L
 
     invoke-static/range {v51 .. v52}, LC/i2;->x(J)J
 
@@ -1186,7 +1186,7 @@
 
     if-eqz v53, :cond_1c
 
-    const-wide v53, 0xffdb133bL
+    const-wide v53, 0xfff16586L
 
     invoke-static/range {v53 .. v54}, LC/i2;->x(J)J
 
@@ -1222,7 +1222,7 @@
 
     if-eqz v57, :cond_1e
 
-    const-wide v57, 0xff9ba0a8L
+    const-wide v57, 0xff535766L
 
     invoke-static/range {v57 .. v58}, LC/i2;->x(J)J
 
@@ -1240,7 +1240,7 @@
 
     if-eqz v0, :cond_1f
 
-    const-wide v59, 0xff9ba0a8L
+    const-wide v59, 0xff9d9fa5L
 
     invoke-static/range {v59 .. v60}, LC/i2;->x(J)J
 
@@ -1272,7 +1272,7 @@
 
     if-eqz v0, :cond_21
 
-    const-wide v63, 0xff1b1c21L
+    const-wide v63, 0xff333750L
 
     invoke-static/range {v63 .. v64}, LC/i2;->x(J)J
 
@@ -1288,7 +1288,7 @@
 
     if-eqz v0, :cond_22
 
-    const-wide v65, 0xff1a1b21L
+    const-wide v65, 0xff292d40L
 
     invoke-static/range {v65 .. v66}, LC/i2;->x(J)J
 
@@ -1368,7 +1368,7 @@
 
     if-eqz v0, :cond_27
 
-    const-wide v75, 0xff9ba0a8L
+    const-wide v75, 0xff9aa1afL
 
     invoke-static/range {v75 .. v76}, LC/i2;->x(J)J
 
@@ -1432,7 +1432,7 @@
 
     if-eqz v0, :cond_2b
 
-    const-wide v83, 0xffd6d3d1L
+    const-wide v83, 0xffbdbdbdL
 
     invoke-static/range {v83 .. v84}, LC/i2;->x(J)J
 
@@ -1464,7 +1464,7 @@
 
     if-eqz v0, :cond_2d
 
-    const-wide v87, 0xffe11d48L
+    const-wide v87, 0xffd53128L
 
     invoke-static/range {v87 .. v88}, LC/i2;->x(J)J
 
@@ -1480,7 +1480,7 @@
 
     if-eqz v0, :cond_2e
 
-    const-wide v89, 0xffe11d48L
+    const-wide v89, 0xffe01445L
 
     invoke-static/range {v89 .. v90}, LC/i2;->x(J)J
 
@@ -1496,7 +1496,7 @@
 
     if-eqz v0, :cond_2f
 
-    const-wide v91, 0xfffb7184L
+    const-wide v91, 0xff00ffa8L
 
     invoke-static/range {v91 .. v92}, LC/i2;->x(J)J
 
@@ -1512,7 +1512,7 @@
 
     if-eqz v0, :cond_30
 
-    const-wide v93, 0x80fb7184L
+    const-wide v93, 0x8000ffa8L
 
     invoke-static/range {v93 .. v94}, LC/i2;->x(J)J
 
@@ -1528,7 +1528,7 @@
 
     if-eqz v0, :cond_31
 
-    const-wide v95, 0xffa8a29eL
+    const-wide v95, 0xffa9abb4L
 
     invoke-static/range {v95 .. v96}, LC/i2;->x(J)J
 
@@ -1544,7 +1544,7 @@
 
     if-eqz v0, :cond_32
 
-    const-wide v97, 0xffd6d3d1L
+    const-wide v97, 0xffbfc0c3L
 
     invoke-static/range {v97 .. v98}, LC/i2;->x(J)J
 
@@ -1560,7 +1560,7 @@
 
     if-eqz v0, :cond_33
 
-    const-wide v99, 0xfff3f4f6L
+    const-wide v99, 0xffedeef0L
 
     invoke-static/range {v99 .. v100}, LC/i2;->x(J)J
 
@@ -1576,7 +1576,7 @@
 
     if-eqz v0, :cond_34
 
-    const-wide v101, 0xffa50f2fL
+    const-wide v101, 0xff138366L
 
     invoke-static/range {v101 .. v102}, LC/i2;->x(J)J
 
@@ -1738,7 +1738,7 @@
 
     if-eqz v0, :cond_3d
 
-    const-wide v119, 0xff0b0c10L
+    const-wide v119, 0xff191c25L
 
     invoke-static/range {v119 .. v120}, LC/i2;->x(J)J
 
@@ -1756,7 +1756,7 @@
 
     if-eqz v0, :cond_3e
 
-    const-wide v121, 0xfffb7184L
+    const-wide v121, 0xff66f9a8L
 
     invoke-static/range {v121 .. v122}, LC/i2;->x(J)J
 
@@ -1774,7 +1774,7 @@
 
     if-eqz v0, :cond_3f
 
-    const-wide v0, 0xfffb7184L
+    const-wide v0, 0xff29e59cL
 
     invoke-static {v0, v1}, LC/i2;->x(J)J
 
@@ -1790,7 +1790,7 @@
 
     if-eqz v123, :cond_40
 
-    const-wide v123, 0xffa50f2fL
+    const-wide v123, 0xff52cc91L
 
     invoke-static/range {v123 .. v124}, LC/i2;->x(J)J
 
@@ -1806,7 +1806,7 @@
 
     if-eqz v125, :cond_41
 
-    const-wide v125, 0xff07080aL
+    const-wide v125, 0xff141620L
 
     invoke-static/range {v125 .. v126}, LC/i2;->x(J)J
 
@@ -1822,7 +1822,7 @@
 
     if-eqz v127, :cond_42
 
-    const-wide v127, 0xff0b0c10L
+    const-wide v127, 0xff191b27L
 
     invoke-static/range {v127 .. v128}, LC/i2;->x(J)J
 
@@ -1854,7 +1854,7 @@
 
     if-eqz v131, :cond_44
 
-    const-wide v131, 0xfff9f9fbL
+    const-wide v131, 0xfffafafaL
 
     invoke-static/range {v131 .. v132}, LC/i2;->x(J)J
 
@@ -1870,7 +1870,7 @@
 
     if-eqz v133, :cond_45
 
-    const-wide v133, 0xffe5e7ebL
+    const-wide v133, 0xffeaeaecL
 
     invoke-static/range {v133 .. v134}, LC/i2;->x(J)J
 
@@ -1978,7 +1978,7 @@
 
     if-eqz v0, :cond_4b
 
-    const-wide v0, 0xffa8a29eL
+    const-wide v0, 0xff979797L
 
     invoke-static {v0, v1}, LC/i2;->x(J)J
 
@@ -1998,7 +1998,7 @@
 
     const v0, 0x77739997
 
-    const v0, 0x73a8a29e
+    const v0, 0x73979797
 
     invoke-static {v0}, LC/i2;->j(I)J
 
@@ -2016,7 +2016,7 @@
 
     if-eqz v0, :cond_4d
 
-    const-wide v0, 0xffec4899L
+    const-wide v0, 0xff63f2c6L
 
     invoke-static {v0, v1}, LC/i2;->x(J)J
 
@@ -2050,7 +2050,7 @@
 
     if-eqz v137, :cond_4f
 
-    const-wide v137, 0xffdb133bL
+    const-wide v137, 0xfff16586L
 
     invoke-static/range {v137 .. v138}, LC/i2;->x(J)J
 
@@ -2066,7 +2066,7 @@
 
     if-eqz v23, :cond_50
 
-    const-wide v139, 0xff121315L
+    const-wide v139, 0xff1e2239L
 
     invoke-static/range {v139 .. v140}, LC/i2;->x(J)J
 
@@ -2082,7 +2082,7 @@
 
     if-eqz v23, :cond_51
 
-    const-wide v141, 0xff9ba0a8L
+    const-wide v141, 0xff828a93L
 
     invoke-static/range {v141 .. v142}, LC/i2;->x(J)J
 
@@ -2098,7 +2098,7 @@
 
     if-eqz v23, :cond_52
 
-    const-wide v143, 0xff0b0c10L
+    const-wide v143, 0xff191c29L
 
     invoke-static/range {v143 .. v144}, LC/i2;->x(J)J
 
@@ -2130,7 +2130,7 @@
 
     if-eqz v23, :cond_54
 
-    const-wide v147, 0xff9ba0a8L
+    const-wide v147, 0xff9395a1L
 
     invoke-static/range {v147 .. v148}, LC/i2;->x(J)J
 
@@ -2146,7 +2146,7 @@
 
     if-eqz v23, :cond_55
 
-    const-wide v149, 0xff9ba0a8L
+    const-wide v149, 0xff8c8e93L
 
     invoke-static/range {v149 .. v150}, LC/i2;->x(J)J
 
@@ -2164,7 +2164,7 @@
 
     if-eqz v23, :cond_56
 
-    const-wide v151, 0x9978716cL
+    const-wide v151, 0x998c8e93L
 
     invoke-static/range {v151 .. v152}, LC/i2;->x(J)J
 
@@ -2182,7 +2182,7 @@
 
     if-eqz v23, :cond_57
 
-    const-wide v153, 0xfff9f9fbL
+    const-wide v153, 0xfff5f5f8L
 
     invoke-static/range {v153 .. v154}, LC/i2;->x(J)J
 
@@ -2200,7 +2200,7 @@
 
     if-eqz v23, :cond_58
 
-    const-wide v155, 0xfff9f9fbL
+    const-wide v155, 0xfff2f3f5L
 
     invoke-static/range {v155 .. v156}, LC/i2;->x(J)J
 
@@ -2218,7 +2218,7 @@
 
     if-eqz v23, :cond_59
 
-    const-wide v157, 0xffffffffL
+    const-wide v157, 0xfffbfbfcL
 
     invoke-static/range {v157 .. v158}, LC/i2;->x(J)J
 
@@ -2236,7 +2236,7 @@
 
     if-eqz v23, :cond_5a
 
-    const-wide v159, 0xff9ba0a8L
+    const-wide v159, 0xff474d70L
 
     invoke-static/range {v159 .. v160}, LC/i2;->x(J)J
 
@@ -2254,7 +2254,7 @@
 
     if-eqz v23, :cond_5b
 
-    const-wide v161, 0xff9ba0a8L
+    const-wide v161, 0xff3d4260L
 
     invoke-static/range {v161 .. v162}, LC/i2;->x(J)J
 
@@ -2272,7 +2272,7 @@
 
     if-eqz v23, :cond_5c
 
-    const-wide v163, 0xff9ba0a8L
+    const-wide v163, 0xff818390L
 
     invoke-static/range {v163 .. v164}, LC/i2;->x(J)J
 
@@ -2406,7 +2406,7 @@
 
     if-eqz v2, :cond_64
 
-    const-wide v179, 0xff25262bL
+    const-wide v179, 0xff363942L
 
     invoke-static/range {v179 .. v180}, LC/i2;->x(J)J
 
@@ -2422,7 +2422,7 @@
 
     if-eqz v2, :cond_65
 
-    const-wide v181, 0xff1a1b21L
+    const-wide v181, 0xff2c3046L
 
     invoke-static/range {v181 .. v182}, LC/i2;->x(J)J
 
@@ -2456,7 +2456,7 @@
 
     if-eqz v2, :cond_67
 
-    const v2, 0x4d1a1b21
+    const v2, 0x4d3d4260
 
     invoke-static {v2}, LC/i2;->j(I)J
 
@@ -2472,7 +2472,7 @@
 
     if-eqz v2, :cond_68
 
-    const v2, 0x4d1a1b21    # 1.7739469E8f
+    const v2, 0x4d292d40    # 1.7739469E8f
 
     invoke-static {v2}, LC/i2;->j(I)J
 
@@ -2488,7 +2488,7 @@
 
     if-eqz v2, :cond_69
 
-    const v2, 0x6607080a
+    const v2, 0x66141620
 
     invoke-static {v2}, LC/i2;->j(I)J
 
@@ -2504,7 +2504,7 @@
 
     if-eqz v2, :cond_6a
 
-    const-wide v191, 0xcc07080aL
+    const-wide v191, 0xcc141620L
 
     invoke-static/range {v191 .. v192}, LC/i2;->x(J)J
 
@@ -2520,7 +2520,7 @@
 
     if-eqz v2, :cond_6b
 
-    const-wide v193, 0xff121315L
+    const-wide v193, 0xff2b2e3cL
 
     invoke-static/range {v193 .. v194}, LC/i2;->x(J)J
 
@@ -2554,7 +2554,7 @@
 
     if-eqz v2, :cond_6d
 
-    const-wide v197, 0xff9ba0a8L
+    const-wide v197, 0xff393b4aL
 
     invoke-static/range {v197 .. v198}, LC/i2;->x(J)J
 
@@ -2570,7 +2570,7 @@
 
     if-eqz v2, :cond_6e
 
-    const-wide v199, 0xff121315L    # 2.1149099904E-314
+    const-wide v199, 0xff252944L    # 2.1149099904E-314
 
     invoke-static/range {v199 .. v200}, LC/i2;->x(J)J
 
@@ -2586,7 +2586,7 @@
 
     if-eqz v2, :cond_6f
 
-    const-wide v2, 0xff9ba0a8L
+    const-wide v2, 0xff30344bL
 
     invoke-static {v2, v3}, LC/i2;->x(J)J
 

@@ -423,7 +423,7 @@
 
     new-array v4, v1, [Ljava/lang/Object;
 
-    const v6, 0x22fb7184
+    const v6, 0x2200ffa8
 
     invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 

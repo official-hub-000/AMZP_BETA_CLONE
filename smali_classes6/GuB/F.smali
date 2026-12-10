@@ -70,7 +70,7 @@
 
     if-eqz v5, :cond_2
 
-    const-wide v5, 0xfffb7184L
+    const-wide v5, 0xff00ffa8L
 
     invoke-static {v5, v6}, LC/i2;->x(J)J
 
@@ -684,7 +684,7 @@
 
     if-eqz v5, :cond_2
 
-    const-wide v5, 0xfffb7184L
+    const-wide v5, 0xff00ffa8L
 
     invoke-static {v5, v6}, LC/i2;->x(J)J
 

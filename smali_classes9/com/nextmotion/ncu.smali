@@ -807,8 +807,6 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/ImageView;->setTranslationX(F)V
 
-    invoke-static {v2}, Lcom/nextmotion/EhMotion;->applyTree(Landroid/view/View;)V
-
     const v0, 0x7f0a01bd
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;

@@ -26209,7 +26209,7 @@
 
     move-result v2
 
-    const v4, 0x66fb7184
+    const v4, 0x6600ffa8
 
     filled-new-array {v4, v2}, [I
 

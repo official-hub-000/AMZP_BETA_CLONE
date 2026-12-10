@@ -1095,10 +1095,6 @@
 
     move-result-object v0
 
-    invoke-static {v0, v2}, Lcom/nextmotion/EhRotPainter;->wrap(LNp/h;I)LNp/h;
-
-    move-result-object v0
-
     const/16 v14, 0x30
 
     const/16 v15, 0x7c

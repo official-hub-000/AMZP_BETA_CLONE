@@ -4542,8 +4542,6 @@
 
     invoke-virtual {v6, v13, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-static {v13}, Lcom/nextmotion/EhMotion;->applyTree(Landroid/view/View;)V
-
     # [AMZP v79] Video Effects - front of strip so it is always on page 1
     const-string v13, "Video Effects"
 
@@ -4577,8 +4575,6 @@
 
     invoke-virtual {v6, v13, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-static {v13}, Lcom/nextmotion/EhMotion;->applyTree(Landroid/view/View;)V
-
     invoke-static {v0, v4}, Lcom/nextmotion/crs;->icon(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
 
     move-result-object v13
@@ -4609,8 +4605,6 @@
 
     invoke-virtual {v6, v13, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-static {v13}, Lcom/nextmotion/EhMotion;->applyTree(Landroid/view/View;)V
-
     invoke-static {v0, v4}, Lcom/nextmotion/ihvbr;->icon(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
 
     move-result-object v13
@@ -4638,8 +4632,6 @@
     iput v12, v14, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
     invoke-virtual {v6, v13, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    invoke-static {v13}, Lcom/nextmotion/EhMotion;->applyTree(Landroid/view/View;)V
 
     const/4 v13, 0x2
 
@@ -5044,8 +5036,6 @@
     invoke-direct {p2, p0, p3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v0, p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    invoke-static {v0}, Lcom/nextmotion/EhMotion;->applyTree(Landroid/view/View;)V
 
     return-object v0
 .end method

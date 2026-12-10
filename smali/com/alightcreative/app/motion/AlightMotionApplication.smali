@@ -163,18 +163,6 @@
 
     invoke-virtual {p0, v0}, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
 
-    :try_start_anim
-    .catchall {:try_start_anim .. :try_end_anim} :catch_anim
-
-    new-instance v0, Lcom/amzp/icons/IconAnimator;
-
-    invoke-direct {v0}, Lcom/amzp/icons/IconAnimator;-><init>()V
-
-    invoke-virtual {p0, v0}, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
-
-    :try_end_anim
-    :catch_anim
-
     # LabsTabBar DISABLED: using native LABS tab as Tools tab instead of pill overlay.
     # PosLock disabled: its enforce()/pinWalk() loop was hiding AmzpToolsPage
     # content (setVisibility INVISIBLE + setAlpha 0 on views), causing black screen.

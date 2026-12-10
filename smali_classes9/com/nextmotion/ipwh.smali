@@ -1626,7 +1626,7 @@
 
     if-ne v0, p2, :cond_0
 
-    const v2, 0x33fb7184
+    const v2, 0x3300ffa8
 
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 

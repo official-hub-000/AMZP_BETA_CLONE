@@ -638,15 +638,7 @@
     goto :goto_4
 
     :goto_5
-    move/from16 v17, v2
-
     invoke-static {v2, v14, v8}, LEC/h;->cD(ILS1F/Enc;I)LNp/h;
-
-    move-result-object v2
-
-    move-object/from16 v16, v2
-
-    invoke-static/range {v16 .. v17}, Lcom/nextmotion/EhRotPainter;->wrap(LNp/h;I)LNp/h;
 
     move-result-object v2
 
@@ -654,7 +646,7 @@
 
     const/16 v8, 0x30
 
-    const/16 v9, 0x4
+    const/16 v9, 0xc
 
     const/4 v3, 0x0
 
@@ -666,11 +658,7 @@
 
     move-object/from16 v23, v6
 
-    const-wide v5, 0xfff6f7f8L
-
-    invoke-static/range {v5 .. v6}, LC/i2;->x(J)J
-
-    move-result-wide v5
+    const-wide/16 v5, 0x0
 
     move/from16 p1, v17
 
@@ -750,9 +738,7 @@
 
     move-result-object v24
 
-    const-wide v25, 0xffdb133bL
-
-    invoke-static/range {v25 .. v26}, LC/i2;->x(J)J
+    invoke-static {}, LIRH/CU;->sw()J
 
     move-result-wide v25
 
@@ -921,9 +907,7 @@
 
     move-object/from16 v16, v6
 
-    const-wide v5, 0xfff6f7f8L
-
-    invoke-static/range {v5 .. v6}, LC/i2;->x(J)J
+    invoke-static {}, LIRH/CU;->LV()J
 
     move-result-wide v5
 
@@ -1119,9 +1103,7 @@
 
     move-result-object v3
 
-    const-wide v5, 0xfff6f7f8L
-
-    invoke-static/range {v5 .. v6}, LC/i2;->x(J)J
+    invoke-static {}, LIRH/CU;->LV()J
 
     move-result-wide v5
 

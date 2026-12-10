@@ -80,10 +80,6 @@
 
     move-result-object v1
 
-    invoke-static {v1, p2}, Lcom/nextmotion/EhRotPainter;->wrap(LNp/h;I)LNp/h;
-
-    move-result-object v1
-
     sget-object p2, LnH/c;->hUw:LnH/c$xfY;
 
     invoke-virtual {p2}, LnH/c$xfY;->R6()LnH/c;

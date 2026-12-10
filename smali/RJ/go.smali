@@ -250,19 +250,11 @@
 
     const/high16 v13, 0x1b0000
 
-    const/16 v14, 0x10
+    const/16 v14, 0x1c
 
-    const-wide v5, 0xff121315L
+    const-wide/16 v5, 0x0
 
-    invoke-static/range {v5 .. v6}, LC/i2;->x(J)J
-
-    move-result-wide v5
-
-    const-wide v7, 0xfff6f7f8L
-
-    invoke-static/range {v7 .. v8}, LC/i2;->x(J)J
-
-    move-result-wide v7
+    const-wide/16 v7, 0x0
 
     const/4 v9, 0x0
 
