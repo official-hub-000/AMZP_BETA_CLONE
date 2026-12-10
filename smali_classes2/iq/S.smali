@@ -320,11 +320,19 @@
 
     const v17, 0x180030
 
-    const/16 v18, 0x3c
+    const/16 v18, 0x30
 
-    const-wide/16 v9, 0x0
+    const-wide v9, 0xff0b0c10L
 
-    const-wide/16 v11, 0x0
+    invoke-static/range {v9 .. v10}, LC/i2;->x(J)J
+
+    move-result-wide v9
+
+    const-wide v11, 0xfff6f7f8L
+
+    invoke-static/range {v11 .. v12}, LC/i2;->x(J)J
+
+    move-result-wide v11
 
     const/4 v13, 0x0
 
@@ -1113,13 +1121,21 @@
 
     const/high16 v21, 0x180000
 
-    const/16 v22, 0x3c
+    const/16 v22, 0x30
 
     move-object v4, v13
 
-    const-wide/16 v13, 0x0
+    const-wide v13, 0xff07080aL
 
-    const-wide/16 v15, 0x0
+    invoke-static/range {v13 .. v14}, LC/i2;->x(J)J
+
+    move-result-wide v13
+
+    const-wide v15, 0xfff6f7f8L
+
+    invoke-static/range {v15 .. v16}, LC/i2;->x(J)J
+
+    move-result-wide v15
 
     const/16 v17, 0x0
 

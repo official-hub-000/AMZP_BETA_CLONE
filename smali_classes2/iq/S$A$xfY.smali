@@ -654,7 +654,7 @@
 
     const/16 v8, 0x30
 
-    const/16 v9, 0xc
+    const/16 v9, 0x4
 
     const/4 v3, 0x0
 
@@ -666,7 +666,11 @@
 
     move-object/from16 v23, v6
 
-    const-wide/16 v5, 0x0
+    const-wide v5, 0xfff6f7f8L
+
+    invoke-static/range {v5 .. v6}, LC/i2;->x(J)J
+
+    move-result-wide v5
 
     move/from16 p1, v17
 
@@ -746,7 +750,9 @@
 
     move-result-object v24
 
-    invoke-static {}, LIRH/CU;->sw()J
+    const-wide v25, 0xffdb133bL
+
+    invoke-static/range {v25 .. v26}, LC/i2;->x(J)J
 
     move-result-wide v25
 
@@ -915,7 +921,9 @@
 
     move-object/from16 v16, v6
 
-    invoke-static {}, LIRH/CU;->LV()J
+    const-wide v5, 0xfff6f7f8L
+
+    invoke-static/range {v5 .. v6}, LC/i2;->x(J)J
 
     move-result-wide v5
 
@@ -1111,7 +1119,9 @@
 
     move-result-object v3
 
-    invoke-static {}, LIRH/CU;->LV()J
+    const-wide v5, 0xfff6f7f8L
+
+    invoke-static/range {v5 .. v6}, LC/i2;->x(J)J
 
     move-result-wide v5
 
