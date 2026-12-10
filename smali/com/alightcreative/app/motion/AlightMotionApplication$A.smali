@@ -77,6 +77,14 @@
 
     invoke-direct {p0, p1}, Lcom/alightcreative/app/motion/AlightMotionApplication$A;->hUw(Landroid/app/Activity;)V
 
+    :icon_start
+    invoke-static {p1}, Lcom/nextmotion/IconLoop;->stop(Landroid/app/Activity;)V
+    :icon_end
+    .catch Ljava/lang/RuntimeException; {:icon_start .. :icon_end} :icon_failed
+    goto :icon_done
+    :icon_failed
+    move-exception v0
+    :icon_done
     return-void
 .end method
 
@@ -89,6 +97,14 @@
 
     invoke-direct {p0, p1}, Lcom/alightcreative/app/motion/AlightMotionApplication$A;->hUw(Landroid/app/Activity;)V
 
+    :icon_start
+    invoke-static {p1}, Lcom/nextmotion/IconLoop;->stop(Landroid/app/Activity;)V
+    :icon_end
+    .catch Ljava/lang/RuntimeException; {:icon_start .. :icon_end} :icon_failed
+    goto :icon_done
+    :icon_failed
+    move-exception v0
+    :icon_done
     return-void
 .end method
 
@@ -103,6 +119,14 @@
 
     invoke-static {v0, p1}, Lcom/alightcreative/app/motion/AlightMotionApplication;->cD(Lcom/alightcreative/app/motion/AlightMotionApplication;Landroid/app/Activity;)V
 
+    :icon_start
+    invoke-static {p1}, Lcom/nextmotion/IconLoop;->start(Landroid/app/Activity;)V
+    :icon_end
+    .catch Ljava/lang/RuntimeException; {:icon_start .. :icon_end} :icon_failed
+    goto :icon_done
+    :icon_failed
+    move-exception v0
+    :icon_done
     return-void
 .end method
 

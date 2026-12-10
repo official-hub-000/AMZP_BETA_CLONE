@@ -7482,7 +7482,7 @@
 
     iget-object v7, v7, LnVu/f8r;->X9x:Landroid/widget/ImageView;
 
-    invoke-virtual {v7, v2}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {v7, v2}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     :goto_5
     invoke-virtual {p1}, Lcom/alightcreative/app/motion/scene/SceneElement;->getStroke()Lcom/alightcreative/app/motion/scene/KeyableEdgeDecoration;
@@ -7558,7 +7558,7 @@
 
     iget-object v3, v3, LnVu/f8r;->l:Landroid/widget/ImageView;
 
-    invoke-virtual {v3, v2}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {v3, v2}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     :goto_6
     iget-object v2, p0, Ljq8/IF;->Zq:Ljava/util/Map;

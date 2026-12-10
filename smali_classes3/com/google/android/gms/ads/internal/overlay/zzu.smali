@@ -290,7 +290,7 @@
 
     iget-object v0, p0, Lcom/google/android/gms/ads/internal/overlay/zzu;->zza:Landroid/widget/ImageButton;
 
-    invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {v0, v2}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     return-void
 
@@ -310,7 +310,7 @@
     :cond_4
     iget-object v0, p0, Lcom/google/android/gms/ads/internal/overlay/zzu;->zza:Landroid/widget/ImageButton;
 
-    invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {v0, v2}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     return-void
 
@@ -318,7 +318,7 @@
     :goto_1
     iget-object v0, p0, Lcom/google/android/gms/ads/internal/overlay/zzu;->zza:Landroid/widget/ImageButton;
 
-    invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {v0, v2}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     return-void
 .end method

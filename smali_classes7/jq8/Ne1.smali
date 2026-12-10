@@ -471,7 +471,7 @@
     const p1, 0x7f08015c
 
     :goto_1
-    invoke-virtual {p0, p1}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {p0, p1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     return-void
 .end method
@@ -1886,7 +1886,7 @@
     const v2, 0x7f08015c
 
     :goto_0
-    invoke-virtual {p1, v2}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {p1, v2}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     invoke-direct {p0}, Ljq8/Ne1;->h()LnVu/eEN;
 

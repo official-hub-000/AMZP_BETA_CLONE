@@ -589,7 +589,7 @@
 
     move-result v5
 
-    invoke-virtual {v4, v5}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {v4, v5}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     goto/16 :goto_1
 

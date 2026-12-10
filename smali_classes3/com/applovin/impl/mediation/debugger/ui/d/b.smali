@@ -145,7 +145,7 @@
 
     move-result v3
 
-    invoke-virtual {v0, v3}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {v0, v3}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     iget-object v0, p0, Lcom/applovin/impl/mediation/debugger/ui/d/b;->c:Landroid/widget/ImageView;
 
@@ -184,7 +184,7 @@
 
     move-result v1
 
-    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {v0, v1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     iget-object v0, p0, Lcom/applovin/impl/mediation/debugger/ui/d/b;->d:Landroid/widget/ImageView;
 

@@ -840,7 +840,7 @@
 
     move-result p2
 
-    invoke-virtual {v0, p2}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {v0, p2}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     iget-object p2, v2, LnVu/N;->cD:Landroid/widget/LinearLayout;
 
@@ -1941,7 +1941,7 @@
     const v1, 0x7f080116
 
     :goto_3
-    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {v0, v1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     invoke-virtual {p0}, Ljq8/ueL;->cak()Landroid/widget/ListView;
 
@@ -2686,7 +2686,7 @@
     const v1, 0x7f080116
 
     :goto_3
-    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {v0, v1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     invoke-direct {p0}, Ljq8/ueL;->YU()V
 

@@ -307,7 +307,7 @@
 
     move-result v1
 
-    invoke-virtual {p1, v1}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {p1, v1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     invoke-virtual {v0}, Ljq8/He7$xfY;->q()I
 
@@ -397,7 +397,7 @@
 
     move-result p3
 
-    invoke-virtual {p2, p3}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {p2, p3}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     invoke-virtual {p1}, Ljq8/He7$xfY;->j()I
 
@@ -432,7 +432,7 @@
 
     move-result p3
 
-    invoke-virtual {p2, p3}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {p2, p3}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     invoke-virtual {p1}, Ljq8/He7$xfY;->q()I
 
@@ -529,7 +529,7 @@
     move-result v0
 
     :goto_1
-    invoke-virtual {v1, v0}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {v1, v0}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     goto :goto_2
 
@@ -548,7 +548,7 @@
 
     move-result v0
 
-    invoke-virtual {v1, v0}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {v1, v0}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     :cond_5
     :goto_2
@@ -806,7 +806,7 @@
 
     move-result v1
 
-    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {v0, v1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     move v0, v2
 
@@ -984,7 +984,7 @@
 
     const v1, 0x7f080116
 
-    invoke-virtual {p2, v1}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {p2, v1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     iget-object p2, p1, LnVu/a;->w:Landroid/widget/ImageButton;
 
@@ -1195,7 +1195,7 @@
     move-result v6
 
     :goto_4
-    invoke-virtual {v5, v6}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {v5, v6}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     invoke-virtual {v3}, Ljq8/He7$xfY;->cD()Z
 

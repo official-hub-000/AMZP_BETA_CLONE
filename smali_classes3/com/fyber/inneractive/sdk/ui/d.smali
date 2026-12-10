@@ -38,7 +38,7 @@
 
     sget v0, Lcom/fyber/inneractive/sdk/R$drawable;->ia_fyber_info_button:I
 
-    invoke-virtual {p1, v0}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {p1, v0}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     iget-object p1, p0, Lcom/fyber/inneractive/sdk/ui/d;->b:Lcom/fyber/inneractive/sdk/ui/FyberAdIdentifierLocal;
 
@@ -66,7 +66,7 @@
 
     sget v0, Lcom/fyber/inneractive/sdk/R$drawable;->ia_digital_turbine_logo:I
 
-    invoke-virtual {p1, v0}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {p1, v0}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     :goto_0
     iget-object p1, p0, Lcom/fyber/inneractive/sdk/ui/d;->b:Lcom/fyber/inneractive/sdk/ui/FyberAdIdentifierLocal;

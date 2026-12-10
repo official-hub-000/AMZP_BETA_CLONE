@@ -277,7 +277,7 @@
 
     const v10, 0x7f080577
 
-    invoke-virtual {v8, v10}, Landroid/widget/ImageView;->setImageResource(I)V
+    invoke-static {v8, v10}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     sget-object v10, Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;
 

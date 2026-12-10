@@ -338,7 +338,7 @@
 
     const v0, 0x7f080527
 
-    invoke-virtual {v5, v0}, Landroid/widget/ImageButton;->setImageResource(I)V
+    invoke-static {v5, v0}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     invoke-static {}, Lcom/nextmotion/lhld;->q8()Ljava/lang/String;
 
@@ -472,7 +472,7 @@
 
     const v1, 0x7f080527
 
-    invoke-virtual {v0, v1}, Landroid/widget/ImageButton;->setImageResource(I)V
+    invoke-static {v0, v1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     iget-object v0, p1, Lcom/nextmotion/lcl;->pending:Ljava/lang/Runnable;
 
@@ -958,7 +958,7 @@
 
     const v2, 0x7f0803cd
 
-    invoke-virtual {v1, v2}, Landroid/widget/ImageButton;->setImageResource(I)V
+    invoke-static {v1, v2}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
 
     iget-object v1, p0, Lcom/nextmotion/lcl;->field:Landroid/widget/EditText;
 

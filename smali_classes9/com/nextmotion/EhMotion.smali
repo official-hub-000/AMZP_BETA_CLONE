@@ -45,93 +45,26 @@
 
 .method public static isEnabled(Landroid/content/Context;)Z
     .locals 4
-
-    :try_start_0
-    .catchall {:try_start_0 .. :try_end_0} :catch_0
-
-    sget-boolean v0, Lcom/nextmotion/EhMotion;->loaded:Z
-
-    if-nez v0, :have
-
-    if-eqz p0, :have
-
-    # [AMZP v103] remember the app context for job-based kind lookups
-    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
-
-    move-result-object v0
-
-    sput-object v0, Lcom/nextmotion/EhMotion;->sCtx:Landroid/content/Context;
-
-    const-string v0, "editors_hub"
-
-    const/4 v1, 0x0
-
-    invoke-virtual {p0, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
-
-    move-result-object v0
-
-    if-eqz v0, :have
-
-    const-string v1, "animated_icons"
-
-    const/4 v2, 0x1
-
-    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-
-    move-result v1
-
-    # [AMZP v103] One-time migration: an animated_icons=OFF written while
-    # earlier builds were being tested would silence every icon surface at
-    # once. Force ON once (anim_rev=103); after that the toggle is again
-    # authoritative.
-    const-string v2, "anim_rev"
-
-    const/4 v3, 0x0
-
-    invoke-interface {v0, v2, v3}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
-
-    move-result v2
-
-    const/16 v3, 0x67    # anim_rev = 103
-
-    if-eq v2, v3, :apply
-
-    const/4 v1, 0x1
-
-    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
-
-    move-result-object v2
-
-    if-eqz v2, :apply
-
-    const-string v3, "animated_icons"
-
-    invoke-interface {v2, v3, v1}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
-
-    const-string v3, "anim_rev"
-
-    const/16 v0, 0x67    # 103
-
-    invoke-interface {v2, v3, v0}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
-
-    invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->apply()V
-
-    :apply
-    sput-boolean v1, Lcom/nextmotion/EhMotion;->enabled:Z
-
     const/4 v0, 0x1
-
-    sput-boolean v0, Lcom/nextmotion/EhMotion;->loaded:Z
-
-    :have
-    sget-boolean v0, Lcom/nextmotion/EhMotion;->enabled:Z
-
-    return v0
-
-    :try_end_0
-    :catch_0
-    sget-boolean v0, Lcom/nextmotion/EhMotion;->enabled:Z
-
+    if-eqz p0, :done
+    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+    move-result-object v1
+    sput-object v1, Lcom/nextmotion/EhMotion;->sCtx:Landroid/content/Context;
+    :try_start
+    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+    move-result-object v1
+    const-string v2, "animator_duration_scale"
+    const/high16 v3, 0x3f800000
+    invoke-static {v1, v2, v3}, Landroid/provider/Settings$Global;->getFloat(Landroid/content/ContentResolver;Ljava/lang/String;F)F
+    move-result v1
+    const/4 v2, 0x0
+    cmpl-float v1, v1, v2
+    if-gtz v1, :try_end
+    const/4 v0, 0x0
+    :try_end
+    .catch Ljava/lang/SecurityException; {:try_start .. :try_end} :done
+    :done
+    sput-boolean v0, Lcom/nextmotion/EhMotion;->enabled:Z
     return v0
 .end method
 
@@ -605,7 +538,7 @@
     return v0
 .end method
 
-.method private static kindFor(Landroid/view/View;)I
+.method public static kindFor(Landroid/view/View;)I
     .locals 5
 
     if-eqz p0, :fb_null
@@ -688,32 +621,10 @@
     return v4
 
     :fb_id
-    invoke-virtual {p0}, Landroid/view/View;->getId()I
-
-    move-result v4
-
-    const/4 v1, -0x1
-
-    if-ne v4, v1, :fb_hash
-
-    invoke-virtual {p0}, Landroid/view/View;->hashCode()I
-
-    move-result v4
-
-    :fb_hash
-    const v1, 0x7fffffff
-
-    and-int/2addr v4, v1
-
-    const/4 v1, 0x5
-
-    rem-int/2addr v4, v1
-
+    const/16 v4, 0x1a    # neutral BREATHE; never hash-random movement
     return v4
-
     :fb_null
-    const/4 v4, 0x0
-
+    const/16 v4, 0x1a
     return v4
 .end method
 
