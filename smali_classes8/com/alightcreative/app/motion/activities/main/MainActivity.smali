@@ -553,7 +553,7 @@
 
     invoke-static {v1}, LX0/hidden/Hidden0;->special_clinit_1_00(Ljava/lang/Class;)V
 
-    const-string v0, "build: 10.0.1.1-v127 code=9999999; global and selected-layer FX scopes\nstage: main-clinit (VM program) done\n"
+    const-string v0, "build: 10.0.1.1-v128 code=9999999; global and selected-layer FX scopes\nstage: main-clinit (VM program) done\n"
 
     invoke-static {v0}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
 
