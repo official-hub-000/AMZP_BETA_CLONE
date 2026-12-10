@@ -10,6 +10,7 @@ from androguard.core.dex import DEX
 from check_v127_scope import run
 from import_ultra_effects import decode
 apk=Path(sys.argv[1]) if len(sys.argv)>1 else Path('deliverables/AMZP_3dlabs_v129.apk')
+version=sys.argv[2] if len(sys.argv)>2 else 'v129'
 config=json.loads(Path('toolchain_local/reports/ultra_v129_categories.json').read_text())
 source=json.loads(Path('toolchain_local/reports/ultra_v128_inventory.json').read_text())
 assert len(config['categories'])==20
@@ -32,9 +33,9 @@ with zipfile.ZipFile(apk) as z:
  assert 'v0 ... v14, [LxT/EsR;' in init_code
  assert len([i for i in methods['append'].get_instructions() if 'LxT/EsR;-><init>' in i.get_output()])==20
  assert any('->members' in i.get_output() and i.get_name()=='iput-object' for i in methods['<init>'].get_instructions())
- assert '10.0.1.1-v129'.encode('utf-16le') in z.read('AndroidManifest.xml')
+ assert f'10.0.1.1-{version}'.encode('utf-16le') in z.read('AndroidManifest.xml')
  assert struct.pack('<I',9999999) in z.read('AndroidManifest.xml')
- assert b'10.0.1.1-v129' in z.read('classes8.dex')
+ assert f'10.0.1.1-{version}'.encode() in z.read('classes8.dex')
 
 def call(ref,a):
  if 'ArrayList;-><init>' in ref:a[0]['items']=list(a[1]);return None
@@ -80,4 +81,4 @@ assert public_imports<=covered,public_imports-covered
 print(f'PASS final DEX: 20 separate nonempty cards; 15 legacy entries preserved; {positives} selectable memberships')
 print(f'PASS coverage: all 811 source definitions present; all {len(public_imports)} public imports reachable; existing definitions reused')
 print('PASS negative controls: ID boundaries and internal/deprecated visibility; no aggregate folder')
-print('PASS build-version check: 10.0.1.1-v129 / versionCode 9999999')
+print(f'PASS build-version check: 10.0.1.1-{version} / versionCode 9999999')

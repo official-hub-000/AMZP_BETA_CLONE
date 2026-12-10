@@ -184,6 +184,8 @@ FW_ALLOW = {
     'Ljava/lang/String;->hashCode()I',
     'Landroid/view/View;->hashCode()I',
     'Landroid/content/Context;->getResources()Landroid/content/res/Resources;',
+    'Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;',
+    'Landroid/provider/Settings$Global;->getFloat(Landroid/content/ContentResolver;Ljava/lang/String;F)F',
     'Ljava/lang/Math;->abs(F)F',
     'Landroid/content/Context;->getApplicationContext()Landroid/content/Context;',
     'Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;',
