@@ -3643,4 +3643,5 @@ You should use this option with caution, and only with the guidance of Alight Cr
     <string name="zoom_in">Zoom In</string>
     <string name="zoom_out">Zoom Out</string>
     <string name="z_shape">Renders a complex parallax starfield that can be animated in two dimensions.</string>
+    <string name="ultra_motion_effects">Ultra Motion</string>
 </resources>

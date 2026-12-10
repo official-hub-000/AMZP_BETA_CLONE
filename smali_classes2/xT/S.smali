@@ -290,7 +290,16 @@
 
     invoke-direct/range {v14 .. v18}, LxT/EsR;-><init>(ILkotlin/jvm/functions/Function3;ILjava/lang/Integer;)V
 
-    filled-new-array/range {v0 .. v14}, [LxT/EsR;
+    new-instance v15, LxT/EsR;
+    const/16 v16, 0xea
+    sget-object v17, LBf/gmcUltra;->h:LBf/gmcUltra;
+    const v18, 0x7f140d4e
+    const v19, 0x7f080423
+    invoke-static/range {v19 .. v19}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object v19
+    invoke-direct/range {v15 .. v19}, LxT/EsR;-><init>(ILkotlin/jvm/functions/Function3;ILjava/lang/Integer;)V
+
+    filled-new-array/range {v0 .. v15}, [LxT/EsR;
 
     move-result-object v0
 
