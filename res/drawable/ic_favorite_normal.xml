@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector android:height="15.0dp" android:width="15.0dp" android:viewportWidth="63.0" android:viewportHeight="60.0"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <path android:fillColor="#d8d8d8" android:pathData="M31.3849,49.5l-19.3969,10.1976l3.7045,-21.5988l-15.6924,-15.2963l21.6864,-3.1512l9.6985,-19.6512l9.6985,19.6512l21.6864,3.1512l-15.6924,15.2963l3.7045,21.5988z" android:strokeColor="#00000000" android:strokeWidth="1.0" android:strokeAlpha="0.64" android:fillAlpha="0.64" android:fillType="nonZero" />
+<!-- Rounded-outline adaptation of Lucide star; see toolchain_local/icon_motion/LUCIDE_LICENSE. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="15.0dp" android:width="15.0dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#00000000" android:strokeColor="#d8d8d8" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />
 </vector>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector android:height="12.0dp" android:width="12.0dp" android:viewportWidth="12.0" android:viewportHeight="12.0"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <path android:fillColor="#00000000" android:pathData="M0.758,11.243L6.001,6M11.244,0.757L6,6M6,6L0.758,0.757M6.001,6L11.244,11.243" android:strokeColor="#1f2238" android:strokeWidth="1.5" android:strokeLineCap="round" android:strokeLineJoin="round" />
+<!-- Rounded-outline adaptation of Lucide x; see toolchain_local/icon_motion/LUCIDE_LICENSE. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="12.0dp" android:width="12.0dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#00000000" android:strokeColor="#1f2238" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M18 6 6 18" />
+    <path android:fillColor="#00000000" android:strokeColor="#1f2238" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="m6 6 12 12" />
 </vector>

@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector android:height="8.0dp" android:width="8.0dp" android:viewportWidth="8.0" android:viewportHeight="8.0"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <path android:fillColor="#1f2238" android:pathData="M1.6,0C0.7163,0 0,0.7163 0,1.6V2.6H8V1.6C8,0.7163 7.2837,0 6.4,0H1.6Z" />
-    <path android:fillColor="#1f2238" android:pathData="M8,3.2H3L3,8H6.4C7.2837,8 8,7.2837 8,6.4V3.2Z" />
-    <path android:fillColor="#1f2238" android:pathData="M2.4,8L2.4,3.2H0V6.4C0,7.2837 0.7163,8 1.6,8H2.4Z" />
+<!-- Rounded-outline adaptation of Lucide file-text; see toolchain_local/icon_motion/LUCIDE_LICENSE. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="8.0dp" android:width="8.0dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#00000000" android:strokeColor="#1f2238" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path android:fillColor="#00000000" android:strokeColor="#1f2238" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M14 2v5a1 1 0 0 0 1 1h5" />
+    <path android:fillColor="#00000000" android:strokeColor="#1f2238" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M10 9H8" />
+    <path android:fillColor="#00000000" android:strokeColor="#1f2238" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M16 13H8" />
+    <path android:fillColor="#00000000" android:strokeColor="#1f2238" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M16 17H8" />
 </vector>
