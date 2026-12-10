@@ -13992,4 +13992,30 @@
     <public type="string" name="amzp_tab_spacer" id="0x7f140d4c" />
     <public type="string" name="amzp_tab_download" id="0x7f140d4d" />
     <public type="string" name="ultra_motion_effects" id="0x7f140d4e" />
+    <public type="string" name="ultra_category_nature" id="0x7f140d4f" />
+    <public type="string" name="ultra_category_space" id="0x7f140d50" />
+    <public type="string" name="ultra_category_flares" id="0x7f140d51" />
+    <public type="string" name="ultra_category_glow" id="0x7f140d52" />
+    <public type="string" name="ultra_category_grids" id="0x7f140d53" />
+    <public type="string" name="ultra_category_textures" id="0x7f140d54" />
+    <public type="string" name="ultra_category_glitch" id="0x7f140d55" />
+    <public type="string" name="ultra_category_retro" id="0x7f140d56" />
+    <public type="string" name="ultra_category_warp" id="0x7f140d57" />
+    <public type="string" name="ultra_category_water" id="0x7f140d58" />
+    <public type="string" name="ultra_category_depth" id="0x7f140d59" />
+    <public type="string" name="ultra_category_solids" id="0x7f140d5a" />
+    <public type="string" name="ultra_category_props" id="0x7f140d5b" />
+    <public type="string" name="ultra_category_blur" id="0x7f140d5c" />
+    <public type="string" name="ultra_category_grade" id="0x7f140d5d" />
+    <public type="string" name="ultra_category_looks" id="0x7f140d5e" />
+    <public type="string" name="ultra_category_ink" id="0x7f140d5f" />
+    <public type="string" name="ultra_category_strokes" id="0x7f140d60" />
+    <public type="string" name="ultra_category_wipes" id="0x7f140d61" />
+    <public type="string" name="ultra_category_transform" id="0x7f140d62" />
+    <public type="drawable" name="ultra_cat_nature" id="0x7f0806c9" />
+    <public type="drawable" name="ultra_cat_space" id="0x7f0806ca" />
+    <public type="drawable" name="ultra_cat_flares" id="0x7f0806cb" />
+    <public type="drawable" name="ultra_cat_glow" id="0x7f0806cc" />
+    <public type="drawable" name="ultra_cat_textures" id="0x7f0806cd" />
+    <public type="drawable" name="ultra_cat_glitch" id="0x7f0806ce" />
 </resources>

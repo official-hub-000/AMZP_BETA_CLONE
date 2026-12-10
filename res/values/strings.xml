@@ -3644,4 +3644,24 @@ You should use this option with caution, and only with the guidance of Alight Cr
     <string name="zoom_out">Zoom Out</string>
     <string name="z_shape">Renders a complex parallax starfield that can be animated in two dimensions.</string>
     <string name="ultra_motion_effects">Ultra Motion</string>
+    <string name="ultra_category_nature">Nature &amp; Weather</string>
+    <string name="ultra_category_space">Space &amp; Cosmic</string>
+    <string name="ultra_category_flares">Flares, Rays &amp; Energy</string>
+    <string name="ultra_category_glow">Glow &amp; Gradients</string>
+    <string name="ultra_category_grids">Grids &amp; Tunnels</string>
+    <string name="ultra_category_textures">Backgrounds &amp; Textures</string>
+    <string name="ultra_category_glitch">Glitch &amp; Digital Damage</string>
+    <string name="ultra_category_retro">Retro TV, VHS &amp; Film</string>
+    <string name="ultra_category_warp">Warp &amp; Lens</string>
+    <string name="ultra_category_water">Water, Glass &amp; Refraction</string>
+    <string name="ultra_category_depth">3D Layer &amp; Depth</string>
+    <string name="ultra_category_solids">3D Shapes &amp; Solids</string>
+    <string name="ultra_category_props">3D Props &amp; Objects</string>
+    <string name="ultra_category_blur">Blur, Focus &amp; Sharpen</string>
+    <string name="ultra_category_grade">Color Grading</string>
+    <string name="ultra_category_looks">Color Looks &amp; Tone Maps</string>
+    <string name="ultra_category_ink">Ink, Paint &amp; Halftone</string>
+    <string name="ultra_category_strokes">Strokes, Bevels &amp; Shadows</string>
+    <string name="ultra_category_wipes">Wipes, Keys &amp; Shatter</string>
+    <string name="ultra_category_transform">Shake &amp; Transform</string>
 </resources>
