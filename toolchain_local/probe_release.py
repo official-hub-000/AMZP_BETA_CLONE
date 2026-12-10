@@ -59,7 +59,7 @@ def probe(path, version, baseline=None):
         assert len(np_classes) == 371, f'np class count: {len(np_classes)}'
         assert any(c.endswith('/IconAnimator;') for c in classes), 'IconAnimator absent'
         assert 'Lcom/amzp/labs/LabsHostActivity;' in classes, 'Labs host absent'
-        assert f'10.0.1.1-{version}'.encode('utf-16-le') in apk.read('AndroidManifest.xml'), 'manifest versionName mismatch'
+        assert (f'10.0.1.1-{version}'.encode('utf-16-le') + b'\0\0') in apk.read('AndroidManifest.xml'), 'manifest versionName mismatch'
         assert not any(n.startswith('lib/armeabi') for n in apk.namelist()), 'unexpected 32-bit native libraries'
         print(f'PASS: classes7={len(dex["classes7.dex"])} classes9={len(dex["classes9.dex"])} np={len(np_classes)}')
         print(f'PASS: IconAnimator, Labs host, manifest version 10.0.1.1-{version}, arm64-only')
