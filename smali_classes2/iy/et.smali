@@ -34,6 +34,12 @@
 .method private static final E(Landroid/content/Context;Lzh/XSt;LPG/V;LTV/n;LVbv/c;JLcom/google/android/gms/tasks/Task;)Lkotlin/Unit;
     .locals 17
 
+    # [AMZP v124] User-requested update-notice suppression.
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+
+
     move-object/from16 v1, p0
 
     move-object/from16 v5, p3
@@ -1079,6 +1085,10 @@
 
 .method public static final l(Landroid/content/Context;LVbv/c;Lzh/XSt;LPG/V;LTV/n;)V
     .locals 35
+
+    # [AMZP v124] User-requested update-notice suppression.
+    return-void
+
 
     move-object/from16 v1, p0
 

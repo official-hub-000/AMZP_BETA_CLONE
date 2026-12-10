@@ -319,6 +319,12 @@
 .method public hUw(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
     .locals 5
 
+    # [AMZP v124] User-requested update-notice suppression.
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+
+
     instance-of v0, p1, Lcom/bendingspoons/forceupdater/internal/CU$CU;
 
     if-eqz v0, :cond_0
