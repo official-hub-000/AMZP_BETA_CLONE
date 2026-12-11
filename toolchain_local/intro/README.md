@@ -112,7 +112,7 @@ vector path draws and video geometry. It does not run Android or native engines.
 See `release_notes_v146.md` for scope and pending device checks.
 
 
-## v147 sliding rows / white vectors (current)
+## v147 sliding rows / white vectors (historical; phone failure)
 
 The v146 vertical grid was rejected. `EditorsHubTools.ToolPager` now presents
 horizontal sliding pages with four columns, height-responsive original rows,
@@ -140,3 +140,41 @@ v146 test, replacing its vertical-layout assertions. It executes current Java;
 it is not Android instrumentation. Older version-specific checkers above are
 historical, not current layout acceptance. See `release_notes_v147.md` for
 results and the remaining phone-testing caveat.
+
+
+## v148 actual v127 pager restoration (current)
+
+The phone screenshot showed v147's replacement pager blank. Its nested,
+full-height/weighted-row hierarchy bypassed the original paging setup and did
+not match the native late formatting pipeline. The custom `ToolPager` is now
+removed, including its generated inner classes and numeric counter footer.
+
+`qpgz.install` again executes the actual v127 renderer without an early return.
+`EditorsHubTools.prepare` captures the complete inventory and constructs new
+entries without moving originals. `EditorsHubTools.complete` runs only at the
+common exit of native `qbte.tss`, after native Speed/Audio migration and tools
+formatting. It appends missing originals and registry entries to the existing
+native horizontal page rail. Existing native pages/rows/cell layout parameters
+are untouched. Extra rows have positive 72dp heights and wrap-content parents,
+never height=0 weights or onSizeChanged tree reconstruction. All page widths
+are updated in a deferred layout pass. Page count/dots extend without a cap;
+the actual native `ylxh` listener is reused rather than another gesture rewrite.
+New-option icons remain white scaled 36dp vectors. Intro is unchanged.
+
+```sh
+.venv/bin/python toolchain_local/intro/check_tools_v148.py
+PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/intro/compile.sh
+PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/build_signed.sh v148
+.venv/bin/python toolchain_local/intro/check_v148.py deliverables/AMZP_3dlabs_v148.apk deliverables/AMZP_3dlabs_v147.apk
+.venv/bin/python toolchain_local/probe_release.py deliverables/AMZP_3dlabs_v148.apk v148
+.venv/bin/python toolchain_local/check_v127_scope.py deliverables/AMZP_3dlabs_v148.apk
+```
+
+The v148 JVM test models the capture/native-format/append lifecycle and checks
+native layout preservation, positive row/page heights, zero-width attachment,
+resizing and inventory preservation. It does not run Android and uses a
+signature fake for native gestures. The final APK checker confirms unchanged
+native gesture/sizing/Speed/Audio implementations and canonical renderer /
+formatter control-flow parity except the two lifecycle seams. v127 source
+parity was also checked directly. Prior tests did not establish on-phone visual
+correctness; Android acceptance remains pending. See `release_notes_v148.md`.

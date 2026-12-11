@@ -17,106 +17,129 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
-import android.view.MotionEvent;
-import android.view.Gravity;
 import android.widget.TextView;
 import android.widget.Toast;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
 
-/** Horizontally sliding, uncapped AMZP Tools surface. Reuses original View instances and
- * listeners, and original EditorsHub registry actions. No other menu hooks. */
+/** Extends the actual v127 tools pager AFTER its native formatting pass.
+ * Never replaces the native pager, first pages, row heights or tool actions. */
 public final class EditorsHubTools {
     private static final int ID_BASE=0x0e0b2000;
-    private static final int SCROLL_KEY=0x0e0b2f00;
+    private static final int PENDING_KEY=0x0e0b2f01;
     private EditorsHubTools(){}
-    private static int dp(Context context,int value){return Math.round(value*context.getResources().getDisplayMetrics().density);}
-
-    /** Called after all original utility factories and mcl, before the old
-     * two/three-page capacity cap. False means use the untouched legacy path. */
-    public static boolean render(Context context,ArrayList<View> utilities,View style,TextView textStyle,LinearLayout firstPage){
-        if(firstPage!=null&&firstPage.getTag(SCROLL_KEY) instanceof View)return true;
-        if(firstPage==null||!(firstPage.getParent() instanceof FrameLayout))return false;
+    private static int dp(Context c,int n){return Math.round(n*c.getResources().getDisplayMetrics().density);}
+    private static final class Pending {
+        final ArrayList<View> originals=new ArrayList<View>();
+        final ArrayList<View> additions=new ArrayList<View>();
+        boolean complete;
+    }
+    /** Capture before legacy overflow can truncate the inventory. No reparenting,
+     * replacement, early return from qpgz, or native-control migration here. */
+    public static void prepare(Context context,ArrayList<View> utilities,View style,TextView textStyle,LinearLayout firstPage){
+        if(firstPage==null||!(firstPage.getParent() instanceof FrameLayout))return;
         FrameLayout root=(FrameLayout)firstPage.getParent();
-        if(root.getTag(SCROLL_KEY)!=null)return true;
-        ArrayList<View> originals=new ArrayList<View>();
-        IdentityHashMap<View,Boolean> seen=new IdentityHashMap<View,Boolean>();
-        for(int r=0;r<firstPage.getChildCount();r++){
-            View row=firstPage.getChildAt(r);
-            if(row instanceof LinearLayout){ViewGroup cells=(ViewGroup)row;for(int c=0;c<cells.getChildCount();c++)remember(cells.getChildAt(c),originals,seen);}
-            else remember(row,originals,seen);
-        }
-        for(View utility:utilities)remember(utility,originals,seen);
-        if(originals.isEmpty())return false;
-        // Capture *all* original cells, including non-clickable wrappers and
-        // controls. Never gate preservation on isClickable(), title, ID or page.
-        ArrayList<Placement> saved=new ArrayList<Placement>();
-        for(View original:originals)saved.add(new Placement(original));
-        final int oldIndex=root.indexOfChild(firstPage);
-        ViewGroup.LayoutParams oldParams=firstPage.getLayoutParams();
-        FrameLayout scroll=null;
+        if(root.getTag(PENDING_KEY)!=null)return;
         try{
-            ArrayList<View> all=new ArrayList<View>(originals);
-            // These two context-sensitive native controls were migrated by the
-            // old late jec formatter. Bridge their real actions/art without
-            // moving/replacing controls outside the AMZP Tools overlay.
-            nativeControl(context,all,style,textStyle,root,0x7f0a0222,0x0e0b1131,0x7f080156,"Speed");
-            nativeControl(context,all,style,textStyle,root,0x7f0a01d9,0x0e0b1132,0x7f08011b,"Audio");
-            HashSet<Integer> ids=new HashSet<Integer>();for(View view:originals)ids.add(Integer.valueOf(view.getId()));
+            Pending pending=new Pending();IdentityHashMap<View,Boolean> seen=new IdentityHashMap<View,Boolean>();
+            for(int r=0;r<firstPage.getChildCount();r++){
+                View row=firstPage.getChildAt(r);
+                if(row instanceof ViewGroup){ViewGroup group=(ViewGroup)row;for(int i=0;i<group.getChildCount();i++)remember(group.getChildAt(i),pending.originals,seen);}
+                else remember(row,pending.originals,seen);
+            }
+            if(utilities!=null)for(View view:utilities)remember(view,pending.originals,seen);
+            HashSet<Integer> ids=new HashSet<Integer>();for(View view:pending.originals)ids.add(Integer.valueOf(view.getId()));
             ffrv[] registry=ewygn.items();
             if(registry!=null)for(ffrv tool:registry){
                 if(tool==null||tool.title==null||tool.title.length()==0||!ids.add(Integer.valueOf(ID_BASE+tool.id)))continue;
                 LinearLayout tile=crs.tile(context,new Badge(tool.id),tool.title,style,textStyle);
                 tile.setId(ID_BASE+tool.id);tile.setTag("editorshub-tool-"+tool.id);
                 tile.setContentDescription(tool.title+(tool.desc==null?"":". "+tool.desc));
-                tile.setOnClickListener(new Launch(tool.id));labels(tile);all.add(tile);
+                tile.setOnClickListener(new Launch(tool.id));labels(tile);pending.additions.add(tile);
             }
-            // Restore horizontal sliding rows. Page count derives from the
-            // complete inventory; it is never capped at two/three pages.
-            scroll=new FrameLayout(context);
-            TextView position=new TextView(context);position.setTextColor(0x99ffffff);position.setTextSize(10);position.setGravity(Gravity.CENTER);
-            ToolPager pager=new ToolPager(context,all,position,Math.max(1,firstPage.getChildCount()));
-            FrameLayout.LayoutParams pagerParams=new FrameLayout.LayoutParams(-1,-1);pagerParams.bottomMargin=dp(context,18);
-            scroll.addView(pager,pagerParams);
-            FrameLayout.LayoutParams labelParams=new FrameLayout.LayoutParams(-1,dp(context,18),Gravity.BOTTOM);scroll.addView(position,labelParams);
-            scroll.setTag("editorshub-sliding-tools");
-            // Replace only the old AMZP Tools grid, not the editor/root content.
-            root.removeView(firstPage);root.addView(scroll,oldIndex,new FrameLayout.LayoutParams(-1,-1));root.setTag(SCROLL_KEY,scroll);firstPage.setTag(SCROLL_KEY,scroll);
-            return true;
-        }catch(RuntimeException error){
-            rollback(root,firstPage,oldIndex,oldParams,scroll,saved);Log.e("EditorsHubTools","Keeping original tools after layout failure",error);return false;
-        }catch(LinkageError error){
-            rollback(root,firstPage,oldIndex,oldParams,scroll,saved);Log.e("EditorsHubTools","Keeping original tools after dependency failure",error);return false;
-        }
+            root.setTag(PENDING_KEY,pending);
+        }catch(RuntimeException error){Log.e("EditorsHubTools","Keeping native tools after preparation failure",error);}
+        catch(LinkageError error){Log.e("EditorsHubTools","Keeping native tools after dependency failure",error);}
     }
-    private static View findNativeSource(View style,int id){
-        // Search the current fragment before considering broader ancestors.
-        // Other cached/hidden fragments may use the same Android resource IDs.
-        View scope=style;
-        while(scope!=null){View source=scope.findViewById(id);if(source!=null)return source;scope=scope.getParent() instanceof View?(View)scope.getParent():null;}
-        return null;
-    }
-    private static void nativeControl(Context context,ArrayList<View> all,View style,TextView textStyle,final FrameLayout root,int sourceId,int proxyId,int drawableId,String title){
-        if(style==null)return;
-        final View source=findNativeSource(style,sourceId);
-        if(source==null||source.getVisibility()!=View.VISIBLE)return;
-        for(View view:all)if(view==source||view.getId()==sourceId||view.getId()==proxyId)return;
-        Drawable icon=context.getResources().getDrawable(drawableId,context.getTheme());
-        LinearLayout tile=crs.tile(context,icon,title,style,textStyle);tile.setId(proxyId);tile.setContentDescription(title);tile.setEnabled(source.isEnabled());
-        tile.setOnClickListener(new View.OnClickListener(){public void onClick(View view){if(source.isEnabled()){root.setVisibility(View.GONE);source.performClick();}}});all.add(tile);
-    }
-    private static void remember(View view,ArrayList<View> originals,IdentityHashMap<View,Boolean> seen){if(view!=null&&!seen.containsKey(view)){seen.put(view,Boolean.TRUE);originals.add(view);}}
-    private static void detach(View view){if(view.getParent() instanceof ViewGroup)((ViewGroup)view.getParent()).removeView(view);}
-    private static void rollback(FrameLayout root,LinearLayout firstPage,int index,ViewGroup.LayoutParams params,View scroll,ArrayList<Placement> saved){
-        if(scroll!=null)detach(scroll);
-        for(Placement place:saved)detach(place.view);
-        for(Placement place:saved)if(place.parent!=null)place.parent.addView(place.view,Math.min(place.index,place.parent.getChildCount()),place.params);
-        if(firstPage.getParent()!=root){detach(firstPage);root.addView(firstPage,Math.min(index,root.getChildCount()),params);}
-    }
-    private static final class Placement{
+    private static void remember(View v,ArrayList<View> list,IdentityHashMap<View,Boolean> seen){if(v!=null&&!seen.containsKey(v)){seen.put(v,Boolean.TRUE);list.add(v);}}
+    private static void detach(View v){if(v.getParent() instanceof ViewGroup)((ViewGroup)v.getParent()).removeView(v);}
+    private static boolean inside(View view,View ancestor){View current=view;while(current!=null){if(current==ancestor)return true;current=current.getParent() instanceof View?(View)current.getParent():null;}return false;}
+    private static final class Placement {
         final View view;final ViewGroup parent;final int index;final ViewGroup.LayoutParams params;
-        Placement(View value){view=value;parent=value.getParent() instanceof ViewGroup?(ViewGroup)value.getParent():null;index=parent==null?0:parent.indexOfChild(value);params=value.getLayoutParams();}
+        Placement(View v){view=v;parent=v.getParent() instanceof ViewGroup?(ViewGroup)v.getParent():null;index=parent==null?0:parent.indexOfChild(v);params=v.getLayoutParams();}
+    }
+    /** Called at the common exit of native qbte.tss, after jec Speed/Audio and
+     * qbte's final native reordering. Only append pages to its existing rail. */
+    public static void complete(FrameLayout root){
+        Object tag=root.getTag(PENDING_KEY);if(!(tag instanceof Pending))return;
+        Pending pending=(Pending)tag;if(pending.complete)return;
+        HorizontalScrollView scroll=null;LinearLayout dots=null;
+        for(int i=0;i<root.getChildCount();i++){
+            View child=root.getChildAt(i);
+            if(child instanceof HorizontalScrollView)scroll=(HorizontalScrollView)child;
+            else if(child instanceof LinearLayout&&((LinearLayout)child).getOrientation()==LinearLayout.HORIZONTAL)dots=(LinearLayout)child;
+        }
+        if(scroll==null||scroll.getChildCount()!=1||!(scroll.getChildAt(0) instanceof LinearLayout))return;
+        LinearLayout rail=(LinearLayout)scroll.getChildAt(0);
+        if(rail.getOrientation()!=LinearLayout.HORIZONTAL||rail.getChildCount()==0||!(rail.getChildAt(0) instanceof LinearLayout))return;
+        LinearLayout template=(LinearLayout)rail.getChildAt(0);
+        if(template.getChildCount()==0||!(template.getChildAt(0) instanceof ViewGroup))return;
+        ViewGroup firstRow=(ViewGroup)template.getChildAt(0);int columns=firstRow.getChildCount();if(columns<1)return;
+        ArrayList<View> missing=new ArrayList<View>();
+        for(View original:pending.originals)if(!inside(original,rail))missing.add(original);
+        for(View addition:pending.additions)if(root.findViewById(addition.getId())==null)missing.add(addition);
+        if(missing.isEmpty()){pending.complete=true;return;}
+        ArrayList<Placement> saved=new ArrayList<Placement>();for(View view:missing)saved.add(new Placement(view));
+        ArrayList<View> appended=new ArrayList<View>();int oldPages=qbte.tyi;
+        try{
+            Context context=root.getContext();int rowHeight=dp(context,72),nativeHeight=0;
+            for(int r=0;r<template.getChildCount();r++){
+                View row=template.getChildAt(r);int height=dp(context,55);
+                if(row instanceof ViewGroup&&((ViewGroup)row).getChildCount()>0){ViewGroup.LayoutParams p=((ViewGroup)row).getChildAt(0).getLayoutParams();if(p!=null&&p.height>0)height=p.height;}
+                nativeHeight+=height;if(r>0)nativeHeight+=dp(context,8);
+            }
+            int rows=Math.max(1,Math.min(template.getChildCount(),nativeHeight/rowHeight));int capacity=rows*columns;
+            for(int offset=0;offset<missing.size();offset+=capacity){
+                LinearLayout page=new LinearLayout(context);page.setOrientation(LinearLayout.VERTICAL);
+                page.setPaddingRelative(template.getPaddingStart(),template.getPaddingTop(),template.getPaddingEnd(),template.getPaddingBottom());
+                for(int r=0;r<rows;r++){
+                    LinearLayout row=new LinearLayout(context);row.setOrientation(LinearLayout.HORIZONTAL);
+                    for(int c=0;c<columns;c++){
+                        int index=offset+r*columns+c;View cell=index<missing.size()?missing.get(index):new View(context);detach(cell);
+                        // Fixed positive height, as in v127. No height=0 weighted
+                        // rows in a scroll view and no child-tree mutation in onSizeChanged.
+                        LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,rowHeight,1f);
+                        if(c>0)p.leftMargin=dp(context,6);if(c<columns-1)p.rightMargin=dp(context,6);row.addView(cell,p);
+                    }
+                    LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);if(r>0)p.topMargin=dp(context,8);page.addView(row,p);
+                }
+                appended.add(page);rail.addView(page,new LinearLayout.LayoutParams(Math.max(1,scroll.getWidth()),-2));
+            }
+            // Preserve native indicators and 12%-swipe behavior, extending their
+            // arrays/count to the real rail, not a hard-coded two/three pages.
+            View[] indicators=new View[rail.getChildCount()];
+            if(dots!=null){
+                dots.setVisibility(View.VISIBLE);
+                while(dots.getChildCount()<indicators.length){View dot=new View(context);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(dp(context,4),dp(context,4));p.leftMargin=dp(context,3);dots.addView(dot,p);}
+                for(int i=0;i<indicators.length;i++){indicators[i]=dots.getChildAt(i);indicators[i].setVisibility(View.VISIBLE);}
+            }else for(int i=0;i<indicators.length;i++)indicators[i]=new View(context);
+            qbte.tyi=rail.getChildCount();int[] selected={0};
+            scroll.setOnTouchListener(new ylxh(new float[2],scroll,selected,indicators));qpgz.paint(indicators,0);
+            NativeWidths widths=new NativeWidths(scroll,rail,selected);scroll.addOnLayoutChangeListener(widths);widths.schedule();
+            pending.complete=true;
+        }catch(RuntimeException error){restore(rail,appended,saved,oldPages);Log.e("EditorsHubTools","Keeping native tools after append failure",error);}
+        catch(LinkageError error){restore(rail,appended,saved,oldPages);Log.e("EditorsHubTools","Keeping native tools after append dependency failure",error);}
+    }
+    private static void restore(LinearLayout rail,ArrayList<View> pages,ArrayList<Placement> saved,int oldPages){for(View page:pages)detach(page);for(Placement p:saved)detach(p.view);for(Placement p:saved)if(p.parent!=null)p.parent.addView(p.view,Math.min(p.index,p.parent.getChildCount()),p.params);qbte.tyi=oldPages;}
+    /** Native qkwi continues sizing the original two pages. This companion sizes
+     * every page only AFTER layout, retaining native wrap-content measurement. */
+    private static final class NativeWidths implements View.OnLayoutChangeListener,Runnable {
+        final HorizontalScrollView scroll;final LinearLayout rail;final int[] selected;
+        NativeWidths(HorizontalScrollView s,LinearLayout r,int[] p){scroll=s;rail=r;selected=p;}
+        void schedule(){scroll.post(this);}
+        public void onLayoutChange(View view,int l,int t,int r,int b,int ol,int ot,int or,int ob){if(r-l!=or-ol)schedule();}
+        public void run(){int width=scroll.getWidth();if(width<1)return;for(int i=0;i<rail.getChildCount();i++){View page=rail.getChildAt(i);ViewGroup.LayoutParams p=page.getLayoutParams();if(p.width!=width){p.width=width;page.setLayoutParams(p);}}scroll.scrollTo(Math.min(selected[0],rail.getChildCount()-1)*width,0);}
     }
     private static void labels(LinearLayout tile){
         for(int i=0;i<tile.getChildCount();i++){
@@ -124,51 +147,6 @@ public final class EditorsHubTools {
             if(child instanceof TextView){TextView label=(TextView)child;label.setSingleLine(false);label.setMaxLines(2);label.setEllipsize(TextUtils.TruncateAt.END);}
             if(child instanceof ImageView){ViewGroup.LayoutParams params=child.getLayoutParams();params.width=dp(tile.getContext(),36);params.height=dp(tile.getContext(),36);child.setLayoutParams(params);((ImageView)child).setScaleType(ImageView.ScaleType.FIT_CENTER);}
         }
-    }
-    /** A horizontally swiped row pager, with as many pages as the inventory
-     * needs. Reflow only moves the same original Views; actions do not change. */
-    private static final class ToolPager extends HorizontalScrollView {
-        private final ArrayList<View> cells;
-        private final LinearLayout pages;
-        private final TextView position;
-        private final int preferredRows;
-        private int pageWidth,pageCount,lastHeight;
-        private boolean flung;
-        ToolPager(Context context,ArrayList<View> values,TextView label,int rows){
-            super(context);cells=values;position=label;preferredRows=rows;
-            setHorizontalScrollBarEnabled(false);setFillViewport(true);setOverScrollMode(View.OVER_SCROLL_NEVER);
-            pages=new LinearLayout(context);pages.setOrientation(LinearLayout.HORIZONTAL);addView(pages,new HorizontalScrollView.LayoutParams(-2,-1));
-            reflow(Math.max(1,context.getResources().getDisplayMetrics().widthPixels),dp(context,160));
-        }
-        protected void onSizeChanged(int w,int h,int oldW,int oldH){super.onSizeChanged(w,h,oldW,oldH);if(w>0&&h>0)reflow(w,h);}
-        private void reflow(int width,int height){
-            if(width==pageWidth&&height==lastHeight)return;
-            int selected=pageWidth>0?Math.round((float)getScrollX()/pageWidth):0;
-            pageWidth=width;lastHeight=height;
-            int rows=Math.min(preferredRows,Math.max(1,(height-dp(getContext(),12))/dp(getContext(),72)));
-            int capacity=rows*4;pageCount=Math.max(1,(cells.size()+capacity-1)/capacity);
-            for(View cell:cells)detach(cell);pages.removeAllViews();
-            for(int page=0;page<pageCount;page++){
-                LinearLayout column=new LinearLayout(getContext());column.setOrientation(LinearLayout.VERTICAL);column.setPadding(dp(getContext(),16),dp(getContext(),6),dp(getContext(),16),dp(getContext(),6));
-                for(int r=0;r<rows;r++){
-                    LinearLayout row=new LinearLayout(getContext());row.setOrientation(LinearLayout.HORIZONTAL);
-                    for(int c=0;c<4;c++){
-                        int index=page*capacity+r*4+c;View cell=index<cells.size()?cells.get(index):new View(getContext());
-                        LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(0,-1,1f);params.leftMargin=dp(getContext(),4);params.rightMargin=dp(getContext(),4);row.addView(cell,params);
-                    }
-                    column.addView(row,new LinearLayout.LayoutParams(-1,0,1f));
-                }
-                pages.addView(column,new LinearLayout.LayoutParams(width,height));
-            }
-            final int destination=Math.min(selected,pageCount-1)*pageWidth;
-            post(new Runnable(){public void run(){scrollTo(destination,0);updatePosition();}});updatePosition();
-        }
-        private void updatePosition(){int selected=pageWidth>0?Math.min(pageCount-1,Math.max(0,Math.round((float)getScrollX()/pageWidth))):0;position.setText((selected+1)+" / "+pageCount);position.setContentDescription("Tools page "+(selected+1)+" of "+pageCount);}
-        private void snap(int page){smoothScrollTo(Math.min(pageCount-1,Math.max(0,page))*pageWidth,0);}
-        public void fling(int velocityX){flung=true;int page=velocityX>0?getScrollX()/Math.max(1,pageWidth)+1:(int)Math.ceil((double)getScrollX()/Math.max(1,pageWidth))-1;snap(page);}
-        public boolean onInterceptTouchEvent(MotionEvent event){if(event.getActionMasked()==MotionEvent.ACTION_DOWN)flung=false;return super.onInterceptTouchEvent(event);}
-        public boolean onTouchEvent(MotionEvent event){if(event.getActionMasked()==MotionEvent.ACTION_DOWN)flung=false;boolean result=super.onTouchEvent(event);if((event.getActionMasked()==MotionEvent.ACTION_UP||event.getActionMasked()==MotionEvent.ACTION_CANCEL)&&!flung)snap(Math.round((float)getScrollX()/Math.max(1,pageWidth)));return result;}
-        protected void onScrollChanged(int l,int t,int oldL,int oldT){super.onScrollChanged(l,t,oldL,oldT);if(position!=null)updatePosition();}
     }
     private static final class Launch implements View.OnClickListener{
         private final int id;

@@ -17,4 +17,7 @@ mkdir -p "$DEST/classes" "$DEST/stubs" "$DEST/runner" "$DEST/smali"
 "$JAVA" -jar .local/java_tools/ecj.jar -source 1.7 -target 1.7 -proc:none -bootclasspath .local/java_tools/android.jar \
   -classpath toolchain_local/apktool.jar -d "$DEST/runner" toolchain_local/intro/Disassemble.java
 "$JAVA" -cp "toolchain_local/apktool.jar:$DEST/runner" Disassemble "$DEST/intro.dex" "$DEST/smali"
+# Remove retired generated tools inner classes before copying the new family.
+# Intro classes are intentionally left in place and byte-checked by release tests.
+rm -f smali_classes9/com/nextmotion/EditorsHubTools*.smali
 cp "$DEST"/smali/com/nextmotion/EditorsHub*.smali "$DEST"/smali/com/nextmotion/IntroAspect.smali smali_classes9/com/nextmotion/

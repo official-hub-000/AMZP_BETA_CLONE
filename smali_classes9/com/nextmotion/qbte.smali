@@ -3188,5 +3188,8 @@
 
     :cond_1f
     :goto_17
+    # v148: append only after the native v127 formatter has finished.
+    invoke-static/range {p0 .. p0}, Lcom/nextmotion/EditorsHubTools;->complete(Landroid/widget/FrameLayout;)V
+
     return-void
 .end method
