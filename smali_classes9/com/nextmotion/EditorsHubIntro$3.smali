@@ -3,7 +3,7 @@
 .source "EditorsHubIntro.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Landroid/view/View$OnLayoutChangeListener;
 
 
 # annotations
@@ -29,7 +29,7 @@
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubIntro$3;->this$0:Lcom/nextmotion/EditorsHubIntro;
 
-    .line 77
+    .line 73
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -37,14 +37,14 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .registers 3
+.method public onLayoutChange(Landroid/view/View;IIIIIIII)V
+    .registers 11
 
     .prologue
-    .line 77
+    .line 73
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro$3;->this$0:Lcom/nextmotion/EditorsHubIntro;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubIntro;->access$0(Lcom/nextmotion/EditorsHubIntro;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubIntro;->access$1(Lcom/nextmotion/EditorsHubIntro;)Z
 
     return-void
 .end method

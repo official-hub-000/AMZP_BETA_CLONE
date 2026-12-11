@@ -76,3 +76,37 @@ PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/build_signed.sh v145
 The older `check_scope.py` and media hashes above describe v144, not this
 intentional dark-only/audio/tools update. Use `check_v145.py` for the current
 APK and see `release_notes_v145.md` for device-test limitations.
+
+## v146 restoration / aspect correction (current)
+
+The historical v145 append-to-overflow approach exceeded the old pager's fixed
+capacity. `EditorsHubTools.render` now collects every original first-grid and
+utility View by identity before that cap, retains those original actions first,
+and renders all originals + EditorsHub entries in one uncapped vertical scroll
+grid inside the same AMZP Tools overlay. A transactional rollback restores the
+original view parents/indices/layout params and uses the old layout on failure.
+Native Speed/Audio bridges use their real controls and existing drawable IDs;
+this also covers the late `jec` migration that the uncapped layout bypasses.
+No source controls outside the tools overlay are moved or replaced.
+
+Only new registry entries use the `Badge` vector drawable's work-specific path
+data; despite the historical class name, it no longer draws numbered badges.
+The mapping is keyed by the existing registry IDs (1–15 and 18/19).
+
+`IntroAspect.fit` is pure integer-pixel geometry. The intro uses its centered,
+aspect-fit TextureView size instead of crop/transform matrices. Letterboxing
+is intentional; the video/sound assets and all cleanup/skip behavior are kept.
+
+```sh
+PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/intro/compile.sh
+PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/build_signed.sh v146
+.venv/bin/python toolchain_local/intro/check_tools_v146.py
+.venv/bin/python toolchain_local/intro/check_v146.py deliverables/AMZP_3dlabs_v146.apk deliverables/AMZP_3dlabs_v145.apk
+```
+
+The v145/v144 checkers above are historical contracts, not tests of the new
+uncapped renderer. `check_tools_v146.py` reuses only the small framework-fake
+source dictionary from the old JVM test and exercises the actual current Java
+helper, including large lists, non-clickable wrappers, rollback, native bridges,
+vector path draws and video geometry. It does not run Android or native engines.
+See `release_notes_v146.md` for scope and pending device checks.

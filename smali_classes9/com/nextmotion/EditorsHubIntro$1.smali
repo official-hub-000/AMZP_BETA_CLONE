@@ -29,7 +29,7 @@
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubIntro$1;->this$0:Lcom/nextmotion/EditorsHubIntro;
 
-    .line 47
+    .line 46
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,7 +41,7 @@
     .registers 3
 
     .prologue
-    .line 48
+    .line 47
     if-gez p1, :cond_7
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro$1;->this$0:Lcom/nextmotion/EditorsHubIntro;

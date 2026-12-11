@@ -12,9 +12,9 @@ mkdir -p "$DEST/classes" "$DEST/stubs" "$DEST/runner" "$DEST/smali"
 "$JAVA" -jar .local/java_tools/ecj.jar -source 1.7 -target 1.7 \
   -bootclasspath .local/java_tools/android.jar -d "$DEST/stubs" toolchain_local/intro/stubs/com/nextmotion/ToolSignatures.java
 "$JAVA" -jar .local/java_tools/ecj.jar -source 1.7 -target 1.7 \
-  -bootclasspath .local/java_tools/android.jar -classpath "$DEST/stubs" -d "$DEST/classes" toolchain_local/intro/EditorsHubIntro.java toolchain_local/intro/EditorsHubTools.java
+  -bootclasspath .local/java_tools/android.jar -classpath "$DEST/stubs" -d "$DEST/classes" toolchain_local/intro/EditorsHubIntro.java toolchain_local/intro/EditorsHubTools.java toolchain_local/intro/IntroAspect.java
 "$JAVA" -cp .local/java_tools/dx.jar com.android.dx.command.Main --dex --output="$DEST/intro.dex" "$DEST/classes"
 "$JAVA" -jar .local/java_tools/ecj.jar -source 1.7 -target 1.7 -proc:none -bootclasspath .local/java_tools/android.jar \
   -classpath toolchain_local/apktool.jar -d "$DEST/runner" toolchain_local/intro/Disassemble.java
 "$JAVA" -cp "toolchain_local/apktool.jar:$DEST/runner" Disassemble "$DEST/intro.dex" "$DEST/smali"
-cp "$DEST"/smali/com/nextmotion/EditorsHub*.smali smali_classes9/com/nextmotion/
+cp "$DEST"/smali/com/nextmotion/EditorsHub*.smali "$DEST"/smali/com/nextmotion/IntroAspect.smali smali_classes9/com/nextmotion/

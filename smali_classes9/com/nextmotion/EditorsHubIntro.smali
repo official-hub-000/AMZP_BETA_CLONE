@@ -57,14 +57,14 @@
     .registers 1
 
     .prologue
-    .line 35
+    .line 34
     new-instance v0, Ljava/util/WeakHashMap;
 
     invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
 
     sput-object v0, Lcom/nextmotion/EditorsHubIntro;->SEEN:Ljava/util/WeakHashMap;
 
-    .line 34
+    .line 33
     return-void
 .end method
 
@@ -72,10 +72,10 @@
     .registers 4
 
     .prologue
-    .line 53
+    .line 52
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 38
+    .line 37
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -86,14 +86,14 @@
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->handler:Landroid/os/Handler;
 
-    .line 47
+    .line 46
     new-instance v0, Lcom/nextmotion/EditorsHubIntro$1;
 
     invoke-direct {v0, p0}, Lcom/nextmotion/EditorsHubIntro$1;-><init>(Lcom/nextmotion/EditorsHubIntro;)V
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->focusListener:Landroid/media/AudioManager$OnAudioFocusChangeListener;
 
-    .line 53
+    .line 52
     iput-object p1, p0, Lcom/nextmotion/EditorsHubIntro;->owner:Landroid/app/Activity;
 
     const/4 v0, 0x1
@@ -107,7 +107,7 @@
     .registers 1
 
     .prologue
-    .line 111
+    .line 121
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubIntro;->close()V
 
     return-void
@@ -117,8 +117,10 @@
     .registers 2
 
     .prologue
-    .line 51
-    iget-boolean v0, p0, Lcom/nextmotion/EditorsHubIntro;->closed:Z
+    .line 92
+    invoke-direct {p0}, Lcom/nextmotion/EditorsHubIntro;->fitVideo()Z
+
+    move-result v0
 
     return v0
 .end method
@@ -127,7 +129,7 @@
     .registers 2
 
     .prologue
-    .line 46
+    .line 45
     iput-boolean p1, p0, Lcom/nextmotion/EditorsHubIntro;->audioFocused:Z
 
     return-void
@@ -137,7 +139,7 @@
     .registers 2
 
     .prologue
-    .line 46
+    .line 45
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubIntro;->audioFocused:Z
 
     return v0
@@ -147,48 +149,48 @@
     .registers 1
 
     .prologue
-    .line 106
+    .line 116
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubIntro;->failed()V
 
     return-void
 .end method
 
-.method static synthetic access$2(Lcom/nextmotion/EditorsHubIntro;)Landroid/media/MediaPlayer;
-    .registers 2
-
-    .prologue
-    .line 43
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->player:Landroid/media/MediaPlayer;
-
-    return-object v0
-.end method
-
-.method static synthetic access$3(Lcom/nextmotion/EditorsHubIntro;I)V
+.method static synthetic access$2(Lcom/nextmotion/EditorsHubIntro;)Z
     .registers 2
 
     .prologue
     .line 50
-    iput p1, p0, Lcom/nextmotion/EditorsHubIntro;->videoWidth:I
+    iget-boolean v0, p0, Lcom/nextmotion/EditorsHubIntro;->closed:Z
 
-    return-void
+    return v0
+.end method
+
+.method static synthetic access$3(Lcom/nextmotion/EditorsHubIntro;)Landroid/media/MediaPlayer;
+    .registers 2
+
+    .prologue
+    .line 42
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->player:Landroid/media/MediaPlayer;
+
+    return-object v0
 .end method
 
 .method static synthetic access$4(Lcom/nextmotion/EditorsHubIntro;I)V
     .registers 2
 
     .prologue
-    .line 50
-    iput p1, p0, Lcom/nextmotion/EditorsHubIntro;->videoHeight:I
+    .line 49
+    iput p1, p0, Lcom/nextmotion/EditorsHubIntro;->videoWidth:I
 
     return-void
 .end method
 
-.method static synthetic access$5(Lcom/nextmotion/EditorsHubIntro;)V
-    .registers 1
+.method static synthetic access$5(Lcom/nextmotion/EditorsHubIntro;I)V
+    .registers 2
 
     .prologue
-    .line 92
-    invoke-direct {p0}, Lcom/nextmotion/EditorsHubIntro;->crop()V
+    .line 49
+    iput p1, p0, Lcom/nextmotion/EditorsHubIntro;->videoHeight:I
 
     return-void
 .end method
@@ -197,7 +199,7 @@
     .registers 2
 
     .prologue
-    .line 37
+    .line 36
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->owner:Landroid/app/Activity;
 
     return-object v0
@@ -207,7 +209,7 @@
     .registers 2
 
     .prologue
-    .line 45
+    .line 44
     iput-object p1, p0, Lcom/nextmotion/EditorsHubIntro;->audio:Landroid/media/AudioManager;
 
     return-void
@@ -217,7 +219,7 @@
     .registers 2
 
     .prologue
-    .line 45
+    .line 44
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->audio:Landroid/media/AudioManager;
 
     return-object v0
@@ -227,7 +229,7 @@
     .registers 2
 
     .prologue
-    .line 47
+    .line 46
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->focusListener:Landroid/media/AudioManager$OnAudioFocusChangeListener;
 
     return-object v0
@@ -239,7 +241,7 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 111
+    .line 121
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubIntro;->closed:Z
 
     if-eqz v0, :cond_6
@@ -292,134 +294,11 @@
     goto :goto_20
 .end method
 
-.method private crop()V
-    .registers 8
-
-    .prologue
-    const/high16 v6, 0x40000000    # 2.0f
-
-    .line 92
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->texture:Landroid/view/TextureView;
-
-    if-eqz v0, :cond_1e
-
-    iget v0, p0, Lcom/nextmotion/EditorsHubIntro;->videoWidth:I
-
-    if-lez v0, :cond_1e
-
-    iget v0, p0, Lcom/nextmotion/EditorsHubIntro;->videoHeight:I
-
-    if-lez v0, :cond_1e
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->texture:Landroid/view/TextureView;
-
-    invoke-virtual {v0}, Landroid/view/TextureView;->getWidth()I
-
-    move-result v0
-
-    if-lez v0, :cond_1e
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->texture:Landroid/view/TextureView;
-
-    invoke-virtual {v0}, Landroid/view/TextureView;->getHeight()I
-
-    move-result v0
-
-    if-gtz v0, :cond_1f
-
-    :cond_1e
-    :goto_1e
-    return-void
-
-    :cond_1f
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->texture:Landroid/view/TextureView;
-
-    invoke-virtual {v0}, Landroid/view/TextureView;->getWidth()I
-
-    move-result v0
-
-    int-to-float v0, v0
-
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubIntro;->texture:Landroid/view/TextureView;
-
-    invoke-virtual {v1}, Landroid/view/TextureView;->getHeight()I
-
-    move-result v1
-
-    int-to-float v1, v1
-
-    iget v2, p0, Lcom/nextmotion/EditorsHubIntro;->videoWidth:I
-
-    int-to-float v2, v2
-
-    div-float v2, v0, v2
-
-    iget v3, p0, Lcom/nextmotion/EditorsHubIntro;->videoHeight:I
-
-    int-to-float v3, v3
-
-    div-float v3, v1, v3
-
-    invoke-static {v2, v3}, Ljava/lang/Math;->max(FF)F
-
-    move-result v2
-
-    new-instance v3, Landroid/graphics/Matrix;
-
-    invoke-direct {v3}, Landroid/graphics/Matrix;-><init>()V
-
-    iget v4, p0, Lcom/nextmotion/EditorsHubIntro;->videoWidth:I
-
-    int-to-float v4, v4
-
-    mul-float/2addr v4, v2
-
-    div-float/2addr v4, v0
-
-    iget v5, p0, Lcom/nextmotion/EditorsHubIntro;->videoHeight:I
-
-    int-to-float v5, v5
-
-    mul-float/2addr v5, v2
-
-    div-float/2addr v5, v1
-
-    invoke-virtual {v3, v4, v5}, Landroid/graphics/Matrix;->setScale(FF)V
-
-    iget v4, p0, Lcom/nextmotion/EditorsHubIntro;->videoWidth:I
-
-    int-to-float v4, v4
-
-    mul-float/2addr v4, v2
-
-    sub-float/2addr v0, v4
-
-    div-float/2addr v0, v6
-
-    iget v4, p0, Lcom/nextmotion/EditorsHubIntro;->videoHeight:I
-
-    int-to-float v4, v4
-
-    mul-float/2addr v2, v4
-
-    sub-float/2addr v1, v2
-
-    div-float/2addr v1, v6
-
-    invoke-virtual {v3, v0, v1}, Landroid/graphics/Matrix;->postTranslate(FF)Z
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->texture:Landroid/view/TextureView;
-
-    invoke-virtual {v0, v3}, Landroid/view/TextureView;->setTransform(Landroid/graphics/Matrix;)V
-
-    goto :goto_1e
-.end method
-
 .method private dp(I)I
     .registers 4
 
     .prologue
-    .line 62
+    .line 61
     int-to-float v0, p1
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubIntro;->owner:Landroid/app/Activity;
@@ -447,7 +326,7 @@
     .registers 5
 
     .prologue
-    .line 106
+    .line 116
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubIntro;->releasePlayer()V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->texture:Landroid/view/TextureView;
@@ -474,15 +353,169 @@
     :cond_17
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->handler:Landroid/os/Handler;
 
-    new-instance v1, Lcom/nextmotion/EditorsHubIntro$10;
+    new-instance v1, Lcom/nextmotion/EditorsHubIntro$11;
 
-    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubIntro$10;-><init>(Lcom/nextmotion/EditorsHubIntro;)V
+    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubIntro$11;-><init>(Lcom/nextmotion/EditorsHubIntro;)V
 
     const-wide/16 v2, 0x5dc
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
     return-void
+.end method
+
+.method private fitVideo()Z
+    .registers 8
+
+    .prologue
+    const/16 v6, 0x11
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x0
+
+    .line 93
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->texture:Landroid/view/TextureView;
+
+    if-eqz v0, :cond_12
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->texture:Landroid/view/TextureView;
+
+    invoke-virtual {v0}, Landroid/view/TextureView;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    instance-of v0, v0, Landroid/view/View;
+
+    if-nez v0, :cond_14
+
+    :cond_12
+    move v0, v2
+
+    .line 101
+    :goto_13
+    return v0
+
+    .line 94
+    :cond_14
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->texture:Landroid/view/TextureView;
+
+    invoke-virtual {v0}, Landroid/view/TextureView;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/View;
+
+    .line 95
+    invoke-virtual {v0}, Landroid/view/View;->getWidth()I
+
+    move-result v3
+
+    invoke-virtual {v0}, Landroid/view/View;->getHeight()I
+
+    move-result v0
+
+    iget v4, p0, Lcom/nextmotion/EditorsHubIntro;->videoWidth:I
+
+    iget v5, p0, Lcom/nextmotion/EditorsHubIntro;->videoHeight:I
+
+    invoke-static {v3, v0, v4, v5}, Lcom/nextmotion/IntroAspect;->fit(IIII)[I
+
+    move-result-object v3
+
+    .line 96
+    aget v0, v3, v2
+
+    if-eqz v0, :cond_34
+
+    aget v0, v3, v1
+
+    if-nez v0, :cond_36
+
+    :cond_34
+    move v0, v2
+
+    goto :goto_13
+
+    .line 97
+    :cond_36
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->texture:Landroid/view/TextureView;
+
+    invoke-virtual {v0}, Landroid/view/TextureView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/FrameLayout$LayoutParams;
+
+    .line 98
+    iget v4, v0, Landroid/widget/FrameLayout$LayoutParams;->width:I
+
+    aget v5, v3, v2
+
+    if-ne v4, v5, :cond_4e
+
+    iget v4, v0, Landroid/widget/FrameLayout$LayoutParams;->height:I
+
+    aget v5, v3, v1
+
+    if-ne v4, v5, :cond_4e
+
+    iget v4, v0, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
+
+    if-eq v4, v6, :cond_63
+
+    .line 99
+    :cond_4e
+    iget-object v4, p0, Lcom/nextmotion/EditorsHubIntro;->texture:Landroid/view/TextureView;
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v4, v5}, Landroid/view/TextureView;->setAlpha(F)V
+
+    aget v4, v3, v2
+
+    iput v4, v0, Landroid/widget/FrameLayout$LayoutParams;->width:I
+
+    aget v4, v3, v1
+
+    iput v4, v0, Landroid/widget/FrameLayout$LayoutParams;->height:I
+
+    iput v6, v0, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
+
+    iget-object v4, p0, Lcom/nextmotion/EditorsHubIntro;->texture:Landroid/view/TextureView;
+
+    invoke-virtual {v4, v0}, Landroid/view/TextureView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 101
+    :cond_63
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->texture:Landroid/view/TextureView;
+
+    invoke-virtual {v0}, Landroid/view/TextureView;->getWidth()I
+
+    move-result v0
+
+    aget v4, v3, v2
+
+    if-ne v0, v4, :cond_79
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->texture:Landroid/view/TextureView;
+
+    invoke-virtual {v0}, Landroid/view/TextureView;->getHeight()I
+
+    move-result v0
+
+    aget v3, v3, v1
+
+    if-ne v0, v3, :cond_79
+
+    move v0, v1
+
+    goto :goto_13
+
+    :cond_79
+    move v0, v2
+
+    goto :goto_13
 .end method
 
 .method private open()V
@@ -499,7 +532,7 @@
 
     const/4 v2, -0x1
 
-    .line 64
+    .line 63
     new-instance v0, Landroid/app/Dialog;
 
     iget-object v3, p0, Lcom/nextmotion/EditorsHubIntro;->owner:Landroid/app/Activity;
@@ -510,12 +543,12 @@
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->dialog:Landroid/app/Dialog;
 
-    .line 65
+    .line 64
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->dialog:Landroid/app/Dialog;
 
     invoke-virtual {v0, v8}, Landroid/app/Dialog;->requestWindowFeature(I)Z
 
-    .line 66
+    .line 65
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->dialog:Landroid/app/Dialog;
 
     invoke-virtual {v0, v8}, Landroid/app/Dialog;->setCancelable(Z)V
@@ -524,7 +557,7 @@
 
     invoke-virtual {v0, v7}, Landroid/app/Dialog;->setCanceledOnTouchOutside(Z)V
 
-    .line 67
+    .line 66
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->dialog:Landroid/app/Dialog;
 
     new-instance v3, Lcom/nextmotion/EditorsHubIntro$2;
@@ -533,7 +566,7 @@
 
     invoke-virtual {v0, v3}, Landroid/app/Dialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    .line 68
+    .line 67
     new-instance v3, Landroid/widget/FrameLayout;
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->owner:Landroid/app/Activity;
@@ -542,14 +575,14 @@
 
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubIntro;->dark:Z
 
-    if-eqz v0, :cond_11f
+    if-eqz v0, :cond_12f
 
     move v0, v1
 
     :goto_38
     invoke-virtual {v3, v0}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
 
-    .line 69
+    .line 68
     new-instance v0, Landroid/widget/ImageView;
 
     iget-object v4, p0, Lcom/nextmotion/EditorsHubIntro;->owner:Landroid/app/Activity;
@@ -578,7 +611,7 @@
 
     move-result v0
 
-    .line 70
+    .line 69
     if-eqz v0, :cond_5f
 
     iget-object v4, p0, Lcom/nextmotion/EditorsHubIntro;->poster:Landroid/widget/ImageView;
@@ -588,11 +621,11 @@
     :cond_5f
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->poster:Landroid/widget/ImageView;
 
-    sget-object v4, Landroid/widget/ImageView$ScaleType;->CENTER_CROP:Landroid/widget/ImageView$ScaleType;
+    sget-object v4, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {v0, v4}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    .line 71
+    .line 70
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->poster:Landroid/widget/ImageView;
 
     new-instance v4, Landroid/widget/FrameLayout$LayoutParams;
@@ -601,7 +634,7 @@
 
     invoke-virtual {v3, v0, v4}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 72
+    .line 71
     new-instance v0, Landroid/view/TextureView;
 
     iget-object v4, p0, Lcom/nextmotion/EditorsHubIntro;->owner:Landroid/app/Activity;
@@ -612,20 +645,35 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->texture:Landroid/view/TextureView;
 
+    const/4 v4, 0x0
+
+    invoke-virtual {v0, v4}, Landroid/view/TextureView;->setAlpha(F)V
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->texture:Landroid/view/TextureView;
+
     invoke-virtual {v0, v7}, Landroid/view/TextureView;->setOpaque(Z)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->texture:Landroid/view/TextureView;
 
     invoke-virtual {v0, p0}, Landroid/view/TextureView;->setSurfaceTextureListener(Landroid/view/TextureView$SurfaceTextureListener;)V
 
-    .line 73
+    .line 72
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->texture:Landroid/view/TextureView;
 
     new-instance v4, Landroid/widget/FrameLayout$LayoutParams;
 
-    invoke-direct {v4, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    const/16 v5, 0x11
+
+    invoke-direct {v4, v2, v2, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
     invoke-virtual {v3, v0, v4}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 73
+    new-instance v0, Lcom/nextmotion/EditorsHubIntro$3;
+
+    invoke-direct {v0, p0}, Lcom/nextmotion/EditorsHubIntro$3;-><init>(Lcom/nextmotion/EditorsHubIntro;)V
+
+    invoke-virtual {v3, v0}, Landroid/widget/FrameLayout;->addOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
     .line 74
     new-instance v4, Landroid/widget/TextView;
@@ -727,9 +775,9 @@
     invoke-virtual {v3, v4, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 77
-    new-instance v0, Lcom/nextmotion/EditorsHubIntro$3;
+    new-instance v0, Lcom/nextmotion/EditorsHubIntro$4;
 
-    invoke-direct {v0, p0}, Lcom/nextmotion/EditorsHubIntro$3;-><init>(Lcom/nextmotion/EditorsHubIntro;)V
+    invoke-direct {v0, p0}, Lcom/nextmotion/EditorsHubIntro$4;-><init>(Lcom/nextmotion/EditorsHubIntro;)V
 
     .line 78
     invoke-virtual {v3, v0}, Landroid/widget/FrameLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
@@ -751,7 +799,7 @@
 
     move-result-object v3
 
-    if-nez v3, :cond_122
+    if-nez v3, :cond_132
 
     new-instance v0, Ljava/lang/IllegalStateException;
 
@@ -761,14 +809,14 @@
 
     throw v0
 
-    :cond_11f
+    :cond_12f
     move v0, v2
 
-    .line 68
+    .line 67
     goto/16 :goto_38
 
     .line 80
-    :cond_122
+    :cond_132
     const v0, 0x106000d
 
     invoke-virtual {v3, v0}, Landroid/view/Window;->setBackgroundDrawableResource(I)V
@@ -785,18 +833,18 @@
     .line 82
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubIntro;->dark:Z
 
-    if-eqz v0, :cond_191
+    if-eqz v0, :cond_1a1
 
     move v0, v1
 
-    :goto_137
+    :goto_147
     invoke-virtual {v3, v0}, Landroid/view/Window;->setStatusBarColor(I)V
 
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubIntro;->dark:Z
 
-    if-eqz v0, :cond_193
+    if-eqz v0, :cond_1a3
 
-    :goto_13e
+    :goto_14e
     invoke-virtual {v3, v1}, Landroid/view/Window;->setNavigationBarColor(I)V
 
     .line 83
@@ -804,7 +852,7 @@
 
     const/16 v1, 0x1c
 
-    if-lt v0, v1, :cond_150
+    if-lt v0, v1, :cond_160
 
     invoke-virtual {v3}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
 
@@ -815,7 +863,7 @@
     invoke-virtual {v3, v0}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
 
     .line 84
-    :cond_150
+    :cond_160
     const/16 v0, 0x400
 
     invoke-virtual {v3, v0}, Landroid/view/Window;->addFlags(I)V
@@ -825,26 +873,26 @@
 
     iget-boolean v1, p0, Lcom/nextmotion/EditorsHubIntro;->dark:Z
 
-    if-nez v1, :cond_15d
+    if-nez v1, :cond_16d
 
     const/16 v0, 0x3706
 
     .line 86
-    :cond_15d
+    :cond_16d
     iget-boolean v1, p0, Lcom/nextmotion/EditorsHubIntro;->dark:Z
 
-    if-nez v1, :cond_169
+    if-nez v1, :cond_179
 
     sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v5, 0x1a
 
-    if-lt v1, v5, :cond_169
+    if-lt v1, v5, :cond_179
 
     or-int/lit8 v0, v0, 0x10
 
     .line 87
-    :cond_169
+    :cond_179
     invoke-virtual {v3}, Landroid/view/Window;->getDecorView()Landroid/view/View;
 
     move-result-object v1
@@ -861,9 +909,9 @@
     .line 89
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->handler:Landroid/os/Handler;
 
-    new-instance v1, Lcom/nextmotion/EditorsHubIntro$4;
+    new-instance v1, Lcom/nextmotion/EditorsHubIntro$5;
 
-    invoke-direct {v1, p0, v4}, Lcom/nextmotion/EditorsHubIntro$4;-><init>(Lcom/nextmotion/EditorsHubIntro;Landroid/widget/TextView;)V
+    invoke-direct {v1, p0, v4}, Lcom/nextmotion/EditorsHubIntro$5;-><init>(Lcom/nextmotion/EditorsHubIntro;Landroid/widget/TextView;)V
 
     const-wide/16 v2, 0x320
 
@@ -872,9 +920,9 @@
     .line 90
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->handler:Landroid/os/Handler;
 
-    new-instance v1, Lcom/nextmotion/EditorsHubIntro$5;
+    new-instance v1, Lcom/nextmotion/EditorsHubIntro$6;
 
-    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubIntro$5;-><init>(Lcom/nextmotion/EditorsHubIntro;)V
+    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubIntro$6;-><init>(Lcom/nextmotion/EditorsHubIntro;)V
 
     const-wide/16 v2, 0x2ee0
 
@@ -883,23 +931,23 @@
     .line 91
     return-void
 
-    :cond_191
+    :cond_1a1
     move v0, v2
 
     .line 82
-    goto :goto_137
+    goto :goto_147
 
-    :cond_193
+    :cond_1a3
     move v1, v2
 
-    goto :goto_13e
+    goto :goto_14e
 .end method
 
 .method public static pause(Landroid/app/Activity;)V
     .registers 2
 
     .prologue
-    .line 61
+    .line 60
     sget-object v0, Lcom/nextmotion/EditorsHubIntro;->active:Lcom/nextmotion/EditorsHubIntro;
 
     if-eqz v0, :cond_f
@@ -924,7 +972,7 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 110
+    .line 120
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->audio:Landroid/media/AudioManager;
 
     if-eqz v0, :cond_13
@@ -991,7 +1039,7 @@
     .registers 3
 
     .prologue
-    .line 55
+    .line 54
     const-string v0, "com.alightcreative.app.motion.activities.main.MainActivity"
 
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -1028,12 +1076,12 @@
 
     if-eqz v0, :cond_25
 
-    .line 60
+    .line 59
     :cond_24
     :goto_24
     return-void
 
-    .line 56
+    .line 55
     :cond_25
     sget-object v0, Lcom/nextmotion/EditorsHubIntro;->SEEN:Ljava/util/WeakHashMap;
 
@@ -1041,7 +1089,7 @@
 
     invoke-virtual {v0, p0, v1}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 57
+    .line 56
     :try_start_2c
     sget-object v0, Lcom/nextmotion/EditorsHubIntro;->active:Lcom/nextmotion/EditorsHubIntro;
 
@@ -1067,7 +1115,7 @@
 
     goto :goto_24
 
-    .line 58
+    .line 57
     :catch_42
     move-exception v0
 
@@ -1081,7 +1129,7 @@
 
     goto :goto_24
 
-    .line 59
+    .line 58
     :catch_4d
     move-exception v0
 
@@ -1102,16 +1150,16 @@
     .registers 11
 
     .prologue
-    .line 94
+    .line 104
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubIntro;->closed:Z
 
     if-eqz v0, :cond_5
 
-    .line 105
+    .line 115
     :goto_4
     return-void
 
-    .line 95
+    .line 105
     :cond_5
     :try_start_5
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubIntro;->releasePlayer()V
@@ -1128,7 +1176,7 @@
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->player:Landroid/media/MediaPlayer;
 
-    .line 96
+    .line 106
     iget-object v1, p0, Lcom/nextmotion/EditorsHubIntro;->owner:Landroid/app/Activity;
 
     invoke-virtual {v1}, Landroid/app/Activity;->getAssets()Landroid/content/res/AssetManager;
@@ -1163,7 +1211,7 @@
     :try_start_31
     invoke-virtual {v6}, Landroid/content/res/AssetFileDescriptor;->close()V
 
-    .line 97
+    .line 107
     iget-object v1, p0, Lcom/nextmotion/EditorsHubIntro;->surface:Landroid/view/Surface;
 
     invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setSurface(Landroid/view/Surface;)V
@@ -1172,7 +1220,7 @@
 
     invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setLooping(Z)V
 
-    .line 98
+    .line 108
     new-instance v1, Landroid/media/AudioAttributes$Builder;
 
     invoke-direct {v1}, Landroid/media/AudioAttributes$Builder;-><init>()V
@@ -1195,42 +1243,42 @@
 
     invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setAudioAttributes(Landroid/media/AudioAttributes;)V
 
-    .line 99
-    new-instance v1, Lcom/nextmotion/EditorsHubIntro$6;
-
-    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubIntro$6;-><init>(Lcom/nextmotion/EditorsHubIntro;)V
-
-    invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setOnCompletionListener(Landroid/media/MediaPlayer$OnCompletionListener;)V
-
-    .line 100
+    .line 109
     new-instance v1, Lcom/nextmotion/EditorsHubIntro$7;
 
     invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubIntro$7;-><init>(Lcom/nextmotion/EditorsHubIntro;)V
 
-    invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setOnVideoSizeChangedListener(Landroid/media/MediaPlayer$OnVideoSizeChangedListener;)V
+    invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setOnCompletionListener(Landroid/media/MediaPlayer$OnCompletionListener;)V
 
-    .line 101
+    .line 110
     new-instance v1, Lcom/nextmotion/EditorsHubIntro$8;
 
     invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubIntro$8;-><init>(Lcom/nextmotion/EditorsHubIntro;)V
 
-    invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setOnPreparedListener(Landroid/media/MediaPlayer$OnPreparedListener;)V
+    invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setOnVideoSizeChangedListener(Landroid/media/MediaPlayer$OnVideoSizeChangedListener;)V
 
-    .line 102
+    .line 111
     new-instance v1, Lcom/nextmotion/EditorsHubIntro$9;
 
     invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubIntro$9;-><init>(Lcom/nextmotion/EditorsHubIntro;)V
 
+    invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setOnPreparedListener(Landroid/media/MediaPlayer$OnPreparedListener;)V
+
+    .line 112
+    new-instance v1, Lcom/nextmotion/EditorsHubIntro$10;
+
+    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubIntro$10;-><init>(Lcom/nextmotion/EditorsHubIntro;)V
+
     invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setOnErrorListener(Landroid/media/MediaPlayer$OnErrorListener;)V
 
-    .line 103
+    .line 113
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->prepareAsync()V
     :try_end_76
     .catch Ljava/lang/Exception; {:try_start_31 .. :try_end_76} :catch_77
 
     goto :goto_4
 
-    .line 104
+    .line 114
     :catch_77
     move-exception v0
 
@@ -1238,7 +1286,7 @@
 
     goto :goto_4
 
-    .line 96
+    .line 106
     :catchall_7c
     move-exception v0
 
@@ -1254,7 +1302,7 @@
     .registers 3
 
     .prologue
-    .line 108
+    .line 118
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubIntro;->releasePlayer()V
 
     const/4 v0, 0x1
@@ -1266,8 +1314,8 @@
     .registers 4
 
     .prologue
-    .line 107
-    invoke-direct {p0}, Lcom/nextmotion/EditorsHubIntro;->crop()V
+    .line 117
+    invoke-direct {p0}, Lcom/nextmotion/EditorsHubIntro;->fitVideo()Z
 
     return-void
 .end method
@@ -1276,10 +1324,22 @@
     .registers 4
 
     .prologue
-    .line 109
+    .line 119
+    invoke-direct {p0}, Lcom/nextmotion/EditorsHubIntro;->fitVideo()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_17
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->texture:Landroid/view/TextureView;
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    invoke-virtual {v0, v1}, Landroid/view/TextureView;->setAlpha(F)V
+
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->poster:Landroid/widget/ImageView;
 
-    if-eqz v0, :cond_a
+    if-eqz v0, :cond_17
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro;->poster:Landroid/widget/ImageView;
 
@@ -1287,6 +1347,6 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setVisibility(I)V
 
-    :cond_a
+    :cond_17
     return-void
 .end method

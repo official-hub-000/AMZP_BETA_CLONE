@@ -8,7 +8,6 @@ import android.content.Context;
 import android.media.AudioManager;
 import android.media.AudioAttributes;
 import android.graphics.Color;
-import android.graphics.Matrix;
 import android.graphics.SurfaceTexture;
 import android.graphics.drawable.GradientDrawable;
 import android.media.MediaPlayer;
@@ -67,10 +66,11 @@ public final class EditorsHubIntro implements TextureView.SurfaceTextureListener
         dialog.setOnDismissListener(new DialogInterface.OnDismissListener(){public void onDismiss(DialogInterface ignored){close();}});
         final FrameLayout root=new FrameLayout(owner);root.setBackgroundColor(dark?0xff090909:Color.WHITE);
         poster=new ImageView(owner);int image=owner.getResources().getIdentifier("editorshub_intro_poster","drawable",owner.getPackageName());
-        if(image!=0)poster.setImageResource(image);poster.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        if(image!=0)poster.setImageResource(image);poster.setScaleType(ImageView.ScaleType.FIT_CENTER);
         root.addView(poster,new FrameLayout.LayoutParams(-1,-1));
-        texture=new TextureView(owner);texture.setOpaque(false);texture.setSurfaceTextureListener(this);
-        root.addView(texture,new FrameLayout.LayoutParams(-1,-1));
+        texture=new TextureView(owner);texture.setAlpha(0);texture.setOpaque(false);texture.setSurfaceTextureListener(this);
+        root.addView(texture,new FrameLayout.LayoutParams(-1,-1,Gravity.CENTER));
+        root.addOnLayoutChangeListener(new View.OnLayoutChangeListener(){public void onLayoutChange(View view,int l,int t,int r,int b,int oldL,int oldT,int oldR,int oldB){fitVideo();}});
         final TextView skip=new TextView(owner);skip.setText("TAP TO SKIP");skip.setTextColor(0xaaffffff);skip.setTextSize(10);skip.setLetterSpacing(.2f);skip.setGravity(Gravity.CENTER);skip.setPadding(dp(14),dp(7),dp(14),dp(7));
         GradientDrawable pill=new GradientDrawable();pill.setColor(0x66000000);pill.setCornerRadius(dp(50));skip.setBackground(pill);skip.setVisibility(View.INVISIBLE);skip.setContentDescription("Skip EditorsHub intro");
         FrameLayout.LayoutParams label=new FrameLayout.LayoutParams(-2,-2,Gravity.BOTTOM|Gravity.CENTER_HORIZONTAL);label.bottomMargin=dp(64);root.addView(skip,label);
@@ -89,7 +89,17 @@ public final class EditorsHubIntro implements TextureView.SurfaceTextureListener
         handler.postDelayed(new Runnable(){public void run(){if(!closed){skip.setVisibility(View.VISIBLE);skip.setAlpha(0);skip.animate().alpha(1).setDuration(180).start();}}},800);
         handler.postDelayed(new Runnable(){public void run(){close();}},12000);
     }
-    private void crop(){if(texture==null||videoWidth<=0||videoHeight<=0||texture.getWidth()<=0||texture.getHeight()<=0)return;float w=texture.getWidth(),h=texture.getHeight(),scale=Math.max(w/videoWidth,h/videoHeight);Matrix matrix=new Matrix();matrix.setScale(videoWidth*scale/w,videoHeight*scale/h);matrix.postTranslate((w-videoWidth*scale)/2,(h-videoHeight*scale)/2);texture.setTransform(matrix);}
+    private boolean fitVideo(){
+        if(texture==null||!(texture.getParent() instanceof View))return false;
+        View viewport=(View)texture.getParent();
+        int[] size=IntroAspect.fit(viewport.getWidth(),viewport.getHeight(),videoWidth,videoHeight);
+        if(size[0]==0||size[1]==0)return false;
+        FrameLayout.LayoutParams params=(FrameLayout.LayoutParams)texture.getLayoutParams();
+        if(params.width!=size[0]||params.height!=size[1]||params.gravity!=Gravity.CENTER){
+            texture.setAlpha(0);params.width=size[0];params.height=size[1];params.gravity=Gravity.CENTER;texture.setLayoutParams(params);
+        }
+        return texture.getWidth()==size[0]&&texture.getHeight()==size[1];
+    }
     public void onSurfaceTextureAvailable(SurfaceTexture st,int width,int height){
         if(closed)return;
         try{releasePlayer();surface=new Surface(st);final MediaPlayer mp=new MediaPlayer();player=mp;
@@ -97,16 +107,16 @@ public final class EditorsHubIntro implements TextureView.SurfaceTextureListener
             mp.setSurface(surface);mp.setLooping(false);
             mp.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
             mp.setOnCompletionListener(new MediaPlayer.OnCompletionListener(){public void onCompletion(MediaPlayer p){if(p==player)close();}});
-            mp.setOnVideoSizeChangedListener(new MediaPlayer.OnVideoSizeChangedListener(){public void onVideoSizeChanged(MediaPlayer p,int w,int h){if(p==player){videoWidth=w;videoHeight=h;crop();}}});
-            mp.setOnPreparedListener(new MediaPlayer.OnPreparedListener(){public void onPrepared(MediaPlayer p){if(closed||p!=player)return;videoWidth=p.getVideoWidth();videoHeight=p.getVideoHeight();crop();try{audio=(AudioManager)owner.getSystemService(Context.AUDIO_SERVICE);audioFocused=audio!=null&&audio.requestAudioFocus(focusListener,AudioManager.STREAM_MUSIC,AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)==AudioManager.AUDIOFOCUS_REQUEST_GRANTED;p.setVolume(audioFocused?1f:0f,audioFocused?1f:0f);p.start();}catch(RuntimeException error){failed();}}});
+            mp.setOnVideoSizeChangedListener(new MediaPlayer.OnVideoSizeChangedListener(){public void onVideoSizeChanged(MediaPlayer p,int w,int h){if(p==player){videoWidth=w;videoHeight=h;fitVideo();}}});
+            mp.setOnPreparedListener(new MediaPlayer.OnPreparedListener(){public void onPrepared(MediaPlayer p){if(closed||p!=player)return;videoWidth=p.getVideoWidth();videoHeight=p.getVideoHeight();fitVideo();try{audio=(AudioManager)owner.getSystemService(Context.AUDIO_SERVICE);audioFocused=audio!=null&&audio.requestAudioFocus(focusListener,AudioManager.STREAM_MUSIC,AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)==AudioManager.AUDIOFOCUS_REQUEST_GRANTED;p.setVolume(audioFocused?1f:0f,audioFocused?1f:0f);p.start();}catch(RuntimeException error){failed();}}});
             mp.setOnErrorListener(new MediaPlayer.OnErrorListener(){public boolean onError(MediaPlayer p,int what,int extra){if(p==player)failed();return true;}});
             mp.prepareAsync();
         }catch(Exception error){failed();}
     }
     private void failed(){releasePlayer();if(texture!=null)texture.setVisibility(View.INVISIBLE);if(poster!=null)poster.setVisibility(View.VISIBLE);handler.postDelayed(new Runnable(){public void run(){close();}},1500);}
-    public void onSurfaceTextureSizeChanged(SurfaceTexture st,int width,int height){crop();}
+    public void onSurfaceTextureSizeChanged(SurfaceTexture st,int width,int height){fitVideo();}
     public boolean onSurfaceTextureDestroyed(SurfaceTexture st){releasePlayer();return true;}
-    public void onSurfaceTextureUpdated(SurfaceTexture st){if(poster!=null)poster.setVisibility(View.INVISIBLE);}
+    public void onSurfaceTextureUpdated(SurfaceTexture st){if(fitVideo()){texture.setAlpha(1);if(poster!=null)poster.setVisibility(View.INVISIBLE);}}
     private void releasePlayer(){if(audio!=null&&audioFocused){audioFocused=false;audio.abandonAudioFocus(focusListener);}audio=null;MediaPlayer old=player;player=null;if(old!=null){try{old.reset();}catch(RuntimeException ignored){}try{old.release();}catch(RuntimeException ignored){}}Surface oldSurface=surface;surface=null;if(oldSurface!=null)oldSurface.release();}
     private void close(){if(closed)return;closed=true;handler.removeCallbacksAndMessages(null);releasePlayer();Dialog old=dialog;dialog=null;if(old!=null&&old.isShowing())try{old.dismiss();}catch(RuntimeException ignored){}if(active==this)active=null;}
 }
