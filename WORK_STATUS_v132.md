@@ -1,5 +1,7 @@
 # v132 WIP — scoped replacement foundation, not completed EditorsHub integration
 
+> Continued in WORK_STATUS_v133.md: Photo Tools is now implemented/connected (runtime acceptance pending), plus additional icon adapters. The 15 scoped EditorsHub tools remain unconnected.
+
 ## Active request and confirmed result policy
 Complete the remaining icon work and all 15 EditorsHub tools at both selected-layer and full-composition entry points. Preserve existing Filters/Video Effects, the approved layout, projects and original media.
 

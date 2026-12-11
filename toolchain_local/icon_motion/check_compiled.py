@@ -73,6 +73,7 @@ for method,key in [('resource','drawables'),('view','unambiguous_views')]:
 print('PASS final-DEX roles:',len(config['drawables']),'drawables;',len(config['unambiguous_views']),'XML views; unknown IDs rejected')
 
 def call(ref,a):
+ if 'IconExtras;->scan' in ref:return None # Separate v133 adapter checks; not a vector scan.
  if LOOP+'->scan' in ref:return vm(methods[LOOP,'scan'],a,call)
  if ROLE+'->' in ref:return vm(methods[ROLE,ref.split('->')[1].split('(')[0]],a,call)
  if 'Integer;->valueOf' in ref or 'Integer;->intValue' in ref:return a[0]

@@ -1,0 +1,16 @@
+# v133 — Photo Tools and expanded icon surfaces (WIP)
+
+## Added
+- Separate Photo Tools still-image editor, accessible from Projects/home and the Tools page.
+- Crop, rotate/mirror, exposure, contrast, saturation, warmth, looks, drawing, caption, comparison, reset and bounded undo/redo.
+- Background image loading/PNG-copy saving, EXIF orientation and private recipe restoration. Originals are not intentionally overwritten. Exports above the disclosed maximum-4096-side working size require confirmation.
+- Glyph-only compound drawable animations and explicitly reviewed bitmap/custom toolbar icons using the existing function-specific motion engine. Unknown thumbnails are excluded; labels and hit targets remain stationary.
+- Reproducible readable Java sources, pinned verified compiler inputs and generated smali; compile-only stubs are not packaged.
+
+## Validation
+UTF-8 signed/aligned build, APK integrity and baseline class/assets/native/resource retention checks passed. Targeted compiled adapter/scope/icon tests, photo-recipe JVM tests, source/lint/regeneration checks and v127/v129 regressions passed.
+
+## Not complete
+All 15 EditorsHub tools still need their actual editor-scope render/process/import connections and individual buttons. Universal icon coverage is still not proven. Android UI/render/EXIF/document save/Undo/Redo/performance/accessibility tests have not run. Photo Tools is a basic native editor, not a complete PicsArt/Lightroom port. This is not a completed full release, and no v133 release has been published.
+
+Build-version check: 10.0.1.1-v133 / versionCode 9999999 (local WIP only).
