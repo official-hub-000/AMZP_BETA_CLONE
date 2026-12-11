@@ -1,5 +1,7 @@
 # v130 preview handoff
 
+> Current continuation: see WORK_STATUS_v132.md. The user has now selected visual replacement with originals retained hidden; older unanswered-policy notes below are historical.
+
 ## Historical v130 delivery instruction (superseded)
 
 The active instruction is now to complete the remaining work. See WORK_STATUS_v131.md. The following records the older v130 preview delivery, not a restriction on current development.

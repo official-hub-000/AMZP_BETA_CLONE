@@ -1,5 +1,7 @@
 # v131 work in progress — not a completed release
 
+> Current continuation: see WORK_STATUS_v132.md. The user has now selected visual replacement with originals retained hidden; older unanswered-policy notes below are historical.
+
 ## Active instruction
 Complete the remaining work after v130. The historical preview-only instruction in WORK_STATUS_v130.md is superseded. Keep the approved layout, Filters/Video Effects, projects, originals and existing tools. Do not represent standalone file-picker launches as selected-layer or composition-wide processing.
 
