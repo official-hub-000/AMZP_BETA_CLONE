@@ -142,7 +142,7 @@ historical, not current layout acceptance. See `release_notes_v147.md` for
 results and the remaining phone-testing caveat.
 
 
-## v148 actual v127 pager restoration (current)
+## v148 actual v127 pager restoration (historical; unsafe completion hook)
 
 The phone screenshot showed v147's replacement pager blank. Its nested,
 full-height/weighted-row hierarchy bypassed the original paging setup and did
@@ -178,3 +178,34 @@ native gesture/sizing/Speed/Audio implementations and canonical renderer /
 formatter control-flow parity except the two lifecycle seams. v127 source
 parity was also checked directly. Prior tests did not establish on-phone visual
 correctness; Android acceptance remains pending. See `release_notes_v148.md`.
+
+
+## v149 stable completion hook (current)
+
+v148's helper-only JVM tests missed a smali integration defect: `qbte.tss`
+reuses its parameter register (`p0`) as temporary storage. Its injected exit
+call incorrectly treated that register as a stable FrameLayout. v149 restores
+`qbte.smali` byte-for-byte to v127 and moves completion to its `ypea.run`
+caller. The caller reloads the actual panel through `this$0 -> utv`, casts it,
+and completes after the native attempt on both the normal and caught-error
+paths. The tools helper/layout/icons/actions and intro are unchanged.
+
+```sh
+# The test must detect the actual prior shipped regression:
+.venv/bin/python toolchain_local/intro/check_hook_v149.py deliverables/AMZP_3dlabs_v148.apk --expect-unsafe
+# The helper's implementation is unchanged; retain its geometry/inventory model:
+.venv/bin/python toolchain_local/intro/check_tools_v148.py
+PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/intro/compile.sh
+PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/build_signed.sh v149
+.venv/bin/python toolchain_local/intro/check_hook_v149.py deliverables/AMZP_3dlabs_v149.apk
+.venv/bin/python toolchain_local/intro/check_v149.py deliverables/AMZP_3dlabs_v149.apk deliverables/AMZP_3dlabs_v148.apk
+.venv/bin/python toolchain_local/probe_release.py deliverables/AMZP_3dlabs_v149.apk v149
+.venv/bin/python toolchain_local/check_v127_scope.py deliverables/AMZP_3dlabs_v149.apk
+```
+
+The new hook test executes shipped callback DEX with mocked external native
+calls, including its exception table, stable field-chain reference and cast.
+It is a narrow regression guard, not a general Android verifier. Scope checks
+enforce exactly the formatter restoration/caller-hook relocation while
+retaining all other method instructions, media/resources and other DEX files.
+Device acceptance remains pending; see `release_notes_v149.md`.

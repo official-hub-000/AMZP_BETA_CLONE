@@ -69,8 +69,8 @@ public final class EditorsHubTools {
         final View view;final ViewGroup parent;final int index;final ViewGroup.LayoutParams params;
         Placement(View v){view=v;parent=v.getParent() instanceof ViewGroup?(ViewGroup)v.getParent():null;index=parent==null?0:parent.indexOfChild(v);params=v.getLayoutParams();}
     }
-    /** Called at the common exit of native qbte.tss, after jec Speed/Audio and
-     * qbte's final native reordering. Only append pages to its existing rail. */
+    /** Called from the stable ypea Runnable after the native formatter returns
+     * (or throws). Never read qbte.tss's repurposed parameter register. */
     public static void complete(FrameLayout root){
         Object tag=root.getTag(PENDING_KEY);if(!(tag instanceof Pending))return;
         Pending pending=(Pending)tag;if(pending.complete)return;

@@ -239,5 +239,12 @@
     check-cast v0, Ljava/lang/String;
 
     :goto_0
+    # v149: read a stable, typed panel reference AFTER native formatting.
+    # qbte.tss reuses its p0 register internally; never hook that register.
+    iget-object v0, p0, Lcom/nextmotion/ypea;->this$0:Lcom/nextmotion/vlph;
+    iget-object v0, v0, Lcom/nextmotion/vlph;->utv:Landroid/view/View;
+    check-cast v0, Landroid/widget/FrameLayout;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubTools;->complete(Landroid/widget/FrameLayout;)V
+
     return-void
 .end method
