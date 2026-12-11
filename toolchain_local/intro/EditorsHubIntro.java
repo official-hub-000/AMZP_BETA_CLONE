@@ -4,7 +4,9 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.DialogInterface;
 import android.content.res.AssetFileDescriptor;
-import android.content.res.Configuration;
+import android.content.Context;
+import android.media.AudioManager;
+import android.media.AudioAttributes;
 import android.graphics.Color;
 import android.graphics.Matrix;
 import android.graphics.SurfaceTexture;
@@ -40,10 +42,15 @@ public final class EditorsHubIntro implements TextureView.SurfaceTextureListener
     private ImageView poster;
     private MediaPlayer player;
     private Surface surface;
+    private AudioManager audio;
+    private boolean audioFocused;
+    private final AudioManager.OnAudioFocusChangeListener focusListener=new AudioManager.OnAudioFocusChangeListener(){
+        public void onAudioFocusChange(int change){if(change<0)close();}
+    };
     private int videoWidth,videoHeight;
     private boolean closed;
 
-    private EditorsHubIntro(Activity activity){owner=activity;dark=(activity.getResources().getConfiguration().uiMode&Configuration.UI_MODE_NIGHT_MASK)==Configuration.UI_MODE_NIGHT_YES;}
+    private EditorsHubIntro(Activity activity){owner=activity;dark=true;}
     public static void show(Activity activity){
         if(!"com.alightcreative.app.motion.activities.main.MainActivity".equals(activity.getClass().getName())||activity.isFinishing()||activity.isDestroyed()||SEEN.containsKey(activity))return;
         SEEN.put(activity,Boolean.TRUE);
@@ -86,11 +93,12 @@ public final class EditorsHubIntro implements TextureView.SurfaceTextureListener
     public void onSurfaceTextureAvailable(SurfaceTexture st,int width,int height){
         if(closed)return;
         try{releasePlayer();surface=new Surface(st);final MediaPlayer mp=new MediaPlayer();player=mp;
-            AssetFileDescriptor file=owner.getAssets().openFd(dark?"branding/intro_dark.mp4":"branding/intro_light.mp4");try{mp.setDataSource(file.getFileDescriptor(),file.getStartOffset(),file.getLength());}finally{file.close();}
+            AssetFileDescriptor file=owner.getAssets().openFd("branding/intro_dark.mp4");try{mp.setDataSource(file.getFileDescriptor(),file.getStartOffset(),file.getLength());}finally{file.close();}
             mp.setSurface(surface);mp.setLooping(false);
+            mp.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
             mp.setOnCompletionListener(new MediaPlayer.OnCompletionListener(){public void onCompletion(MediaPlayer p){if(p==player)close();}});
             mp.setOnVideoSizeChangedListener(new MediaPlayer.OnVideoSizeChangedListener(){public void onVideoSizeChanged(MediaPlayer p,int w,int h){if(p==player){videoWidth=w;videoHeight=h;crop();}}});
-            mp.setOnPreparedListener(new MediaPlayer.OnPreparedListener(){public void onPrepared(MediaPlayer p){if(closed||p!=player)return;videoWidth=p.getVideoWidth();videoHeight=p.getVideoHeight();crop();p.start();}});
+            mp.setOnPreparedListener(new MediaPlayer.OnPreparedListener(){public void onPrepared(MediaPlayer p){if(closed||p!=player)return;videoWidth=p.getVideoWidth();videoHeight=p.getVideoHeight();crop();try{audio=(AudioManager)owner.getSystemService(Context.AUDIO_SERVICE);audioFocused=audio!=null&&audio.requestAudioFocus(focusListener,AudioManager.STREAM_MUSIC,AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)==AudioManager.AUDIOFOCUS_REQUEST_GRANTED;p.setVolume(audioFocused?1f:0f,audioFocused?1f:0f);p.start();}catch(RuntimeException error){failed();}}});
             mp.setOnErrorListener(new MediaPlayer.OnErrorListener(){public boolean onError(MediaPlayer p,int what,int extra){if(p==player)failed();return true;}});
             mp.prepareAsync();
         }catch(Exception error){failed();}
@@ -99,6 +107,6 @@ public final class EditorsHubIntro implements TextureView.SurfaceTextureListener
     public void onSurfaceTextureSizeChanged(SurfaceTexture st,int width,int height){crop();}
     public boolean onSurfaceTextureDestroyed(SurfaceTexture st){releasePlayer();return true;}
     public void onSurfaceTextureUpdated(SurfaceTexture st){if(poster!=null)poster.setVisibility(View.INVISIBLE);}
-    private void releasePlayer(){MediaPlayer old=player;player=null;if(old!=null){try{old.reset();}catch(RuntimeException ignored){}try{old.release();}catch(RuntimeException ignored){}}Surface oldSurface=surface;surface=null;if(oldSurface!=null)oldSurface.release();}
+    private void releasePlayer(){if(audio!=null&&audioFocused){audioFocused=false;audio.abandonAudioFocus(focusListener);}audio=null;MediaPlayer old=player;player=null;if(old!=null){try{old.reset();}catch(RuntimeException ignored){}try{old.release();}catch(RuntimeException ignored){}}Surface oldSurface=surface;surface=null;if(oldSurface!=null)oldSurface.release();}
     private void close(){if(closed)return;closed=true;handler.removeCallbacksAndMessages(null);releasePlayer();Dialog old=dialog;dialog=null;if(old!=null&&old.isShowing())try{old.dismiss();}catch(RuntimeException ignored){}if(active==this)active=null;}
 }

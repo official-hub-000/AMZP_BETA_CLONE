@@ -3,12 +3,12 @@
 .source "EditorsHubIntro.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/media/MediaPlayer$OnErrorListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubIntro;->failed()V
+    value = Lcom/nextmotion/EditorsHubIntro;->onSurfaceTextureAvailable(Landroid/graphics/SurfaceTexture;II)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -29,7 +29,7 @@
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubIntro$9;->this$0:Lcom/nextmotion/EditorsHubIntro;
 
-    .line 98
+    .line 102
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -37,14 +37,25 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 2
+.method public onError(Landroid/media/MediaPlayer;II)Z
+    .registers 5
 
     .prologue
-    .line 98
+    .line 102
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro$9;->this$0:Lcom/nextmotion/EditorsHubIntro;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubIntro;->access$0(Lcom/nextmotion/EditorsHubIntro;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubIntro;->access$2(Lcom/nextmotion/EditorsHubIntro;)Landroid/media/MediaPlayer;
 
-    return-void
+    move-result-object v0
+
+    if-ne p1, v0, :cond_d
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro$9;->this$0:Lcom/nextmotion/EditorsHubIntro;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubIntro;->access$12(Lcom/nextmotion/EditorsHubIntro;)V
+
+    :cond_d
+    const/4 v0, 0x1
+
+    return v0
 .end method

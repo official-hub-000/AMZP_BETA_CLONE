@@ -3,7 +3,7 @@
 .source "EditorsHubIntro.java"
 
 # interfaces
-.implements Landroid/media/MediaPlayer$OnPreparedListener;
+.implements Landroid/media/MediaPlayer$OnVideoSizeChangedListener;
 
 
 # annotations
@@ -29,7 +29,7 @@
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubIntro$7;->this$0:Lcom/nextmotion/EditorsHubIntro;
 
-    .line 93
+    .line 100
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -37,53 +37,31 @@
 
 
 # virtual methods
-.method public onPrepared(Landroid/media/MediaPlayer;)V
-    .registers 4
+.method public onVideoSizeChanged(Landroid/media/MediaPlayer;II)V
+    .registers 5
 
     .prologue
-    .line 93
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro$7;->this$0:Lcom/nextmotion/EditorsHubIntro;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubIntro;->access$1(Lcom/nextmotion/EditorsHubIntro;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_10
-
+    .line 100
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro$7;->this$0:Lcom/nextmotion/EditorsHubIntro;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubIntro;->access$2(Lcom/nextmotion/EditorsHubIntro;)Landroid/media/MediaPlayer;
 
     move-result-object v0
 
-    if-eq p1, v0, :cond_11
-
-    :cond_10
-    :goto_10
-    return-void
-
-    :cond_11
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro$7;->this$0:Lcom/nextmotion/EditorsHubIntro;
-
-    invoke-virtual {p1}, Landroid/media/MediaPlayer;->getVideoWidth()I
-
-    move-result v1
-
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubIntro;->access$3(Lcom/nextmotion/EditorsHubIntro;I)V
+    if-ne p1, v0, :cond_17
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro$7;->this$0:Lcom/nextmotion/EditorsHubIntro;
 
-    invoke-virtual {p1}, Landroid/media/MediaPlayer;->getVideoHeight()I
+    invoke-static {v0, p2}, Lcom/nextmotion/EditorsHubIntro;->access$3(Lcom/nextmotion/EditorsHubIntro;I)V
 
-    move-result v1
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro$7;->this$0:Lcom/nextmotion/EditorsHubIntro;
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubIntro;->access$4(Lcom/nextmotion/EditorsHubIntro;I)V
+    invoke-static {v0, p3}, Lcom/nextmotion/EditorsHubIntro;->access$4(Lcom/nextmotion/EditorsHubIntro;I)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro$7;->this$0:Lcom/nextmotion/EditorsHubIntro;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubIntro;->access$5(Lcom/nextmotion/EditorsHubIntro;)V
 
-    invoke-virtual {p1}, Landroid/media/MediaPlayer;->start()V
-
-    goto :goto_10
+    :cond_17
+    return-void
 .end method

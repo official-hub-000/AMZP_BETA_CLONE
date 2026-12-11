@@ -3,7 +3,7 @@
 .source "EditorsHubIntro.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Landroid/content/DialogInterface$OnDismissListener;
 
 
 # annotations
@@ -29,7 +29,7 @@
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubIntro$2;->this$0:Lcom/nextmotion/EditorsHubIntro;
 
-    .line 70
+    .line 67
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -37,11 +37,11 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
+.method public onDismiss(Landroid/content/DialogInterface;)V
     .registers 3
 
     .prologue
-    .line 70
+    .line 67
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro$2;->this$0:Lcom/nextmotion/EditorsHubIntro;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubIntro;->access$0(Lcom/nextmotion/EditorsHubIntro;)V

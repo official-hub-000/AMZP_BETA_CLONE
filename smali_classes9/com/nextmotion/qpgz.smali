@@ -728,6 +728,9 @@
     :cond_8
     invoke-static {v6, v14}, Lcom/nextmotion/ucmdk;->mcl(Ljava/util/ArrayList;Landroid/widget/LinearLayout;)V
 
+    # v145: only AMZP Tools' existing paged utility list, no other placement.
+    invoke-static {v4, v6, v1, v2, v14}, Lcom/nextmotion/EditorsHubTools;->append(Landroid/content/Context;Ljava/util/ArrayList;Landroid/view/View;Landroid/widget/TextView;Landroid/widget/LinearLayout;)V
+
     const/4 v1, 0x0
 
     :try_start_7

@@ -20,16 +20,20 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubIntro;
 
+.field private final synthetic val$skip:Landroid/widget/TextView;
+
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubIntro;)V
-    .registers 2
+.method constructor <init>(Lcom/nextmotion/EditorsHubIntro;Landroid/widget/TextView;)V
+    .registers 3
 
     .prologue
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubIntro$4;->this$0:Lcom/nextmotion/EditorsHubIntro;
 
-    .line 83
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubIntro$4;->val$skip:Landroid/widget/TextView;
+
+    .line 89
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -38,13 +42,50 @@
 
 # virtual methods
 .method public run()V
-    .registers 2
+    .registers 5
 
     .prologue
-    .line 83
+    .line 89
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro$4;->this$0:Lcom/nextmotion/EditorsHubIntro;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubIntro;->access$0(Lcom/nextmotion/EditorsHubIntro;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubIntro;->access$1(Lcom/nextmotion/EditorsHubIntro;)Z
 
+    move-result v0
+
+    if-nez v0, :cond_29
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro$4;->val$skip:Landroid/widget/TextView;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro$4;->val$skip:Landroid/widget/TextView;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setAlpha(F)V
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro$4;->val$skip:Landroid/widget/TextView;
+
+    invoke-virtual {v0}, Landroid/widget/TextView;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    const-wide/16 v2, 0xb4
+
+    invoke-virtual {v0, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    :cond_29
     return-void
 .end method

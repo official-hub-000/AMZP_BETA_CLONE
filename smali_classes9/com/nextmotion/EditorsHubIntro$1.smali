@@ -3,12 +3,12 @@
 .source "EditorsHubIntro.java"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnDismissListener;
+.implements Landroid/media/AudioManager$OnAudioFocusChangeListener;
 
 
 # annotations
-.annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubIntro;->open()V
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/nextmotion/EditorsHubIntro;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -29,7 +29,7 @@
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubIntro$1;->this$0:Lcom/nextmotion/EditorsHubIntro;
 
-    .line 60
+    .line 47
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -37,14 +37,17 @@
 
 
 # virtual methods
-.method public onDismiss(Landroid/content/DialogInterface;)V
+.method public onAudioFocusChange(I)V
     .registers 3
 
     .prologue
-    .line 60
+    .line 48
+    if-gez p1, :cond_7
+
     iget-object v0, p0, Lcom/nextmotion/EditorsHubIntro$1;->this$0:Lcom/nextmotion/EditorsHubIntro;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubIntro;->access$0(Lcom/nextmotion/EditorsHubIntro;)V
 
+    :cond_7
     return-void
 .end method
