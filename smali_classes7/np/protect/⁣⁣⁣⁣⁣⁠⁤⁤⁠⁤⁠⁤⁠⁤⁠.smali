@@ -124,7 +124,7 @@
 
     check-cast p2, [Ljava/lang/Object;
 
-    invoke-virtual {p0, p1, p2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-static {p0, p1, p2}, Lcom/nextmotion/IconReflection;->invoke(Ljava/lang/reflect/Method;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v0
 

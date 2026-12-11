@@ -24,5 +24,6 @@
   "smali_classes10/com/amzp/photo/PhotoToolsActivity.smali",
   "smali_classes10/com/nextmotion/IconExtras.smali",
   "smali_classes10/com/nextmotion/IconGlyph$Frame.smali",
-  "smali_classes10/com/nextmotion/IconGlyph.smali"
+  "smali_classes10/com/nextmotion/IconGlyph.smali",
+  "smali_classes10/com/nextmotion/IconReflection.smali"
 ]

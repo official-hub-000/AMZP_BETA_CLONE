@@ -26,6 +26,7 @@ def vm(m,args):
   if op.startswith('invoke-'):result=call(ops[-1][2],[regs[x] for x in r])
   elif op.startswith('move-result'):regs[r[0]]=result
   elif op.startswith('move'):regs[r[0]]=regs[r[1]]
+  elif op.startswith('const-string'):regs[r[0]]=ops[-1][2]
   elif op.startswith('const'):regs[r[0]]=ops[-1][1]
   elif op.startswith('return'):return None if op=='return-void' else regs[r[0]]
   elif op=='check-cast':pass
@@ -64,7 +65,12 @@ def call(ref,a):
  if name=='getLocalVisibleRect':return a[0].get('visible',True)
  if name=='getCompoundDrawablesRelative':return list(a[0]['icons'])
  if name=='setCompoundDrawablesRelative':a[0]['icons']=list(a[1:]);a[0]['compound_sets']=a[0].get('compound_sets',0)+1;return None
- if name=='getDrawable':return a[0]['drawable']
+ if name=='getClass':return {'name':a[0]['type'][1:-1].replace('/','.')}
+ if name=='getName':return a[0]['name']
+ if name=='equals':return a[0]==a[1]
+ if name=='getCurrent':return a[0].get('current',a[0])
+ if name=='getNumberOfLayers':return len(a[0]['layers'])
+ if name=='getDrawable':return a[0]['layers'][a[1]] if len(a)>1 else a[0]['drawable']
  if name=='setImageDrawable':a[0]['drawable']=a[1];return None
  if name=='getBounds':return a[0].get('bounds',{'w':24,'h':24})
  if name in ('width','height'):return a[0]['w' if name=='width' else 'h']
@@ -106,7 +112,8 @@ assert text['label']=='Undo'
 print('PASS compiled compound adapter: all four directions; glyph-only motion; labels/listeners untouched; wrapper reuse/rebind/unknown-role cleanup')
 # Static final-DEX linkage checks supplement, not replace, Canvas runtime tests.
 refs='\n'.join(i.get_output() for i in method(GLYPH,'draw').get_instructions())
-assert 'Canvas;->concat' in refs and 'Canvas;->saveLayerAlpha' in refs
+assert 'Canvas;->concat' in refs and 'Canvas;->saveLayerAlpha' not in refs
+assert 'Drawable;->draw' in refs
 frame=method('Lcom/nextmotion/IconGlyph$Frame;','sample');assert any('EhViewAnim;->applyTransformation' in i.get_output() for i in frame.get_instructions())
 A='{http://schemas.android.com/apk/res/android}';manifest=ET.parse(ROOT/'AndroidManifest.xml').getroot()
 activity=next(a for a in manifest.find('application').findall('activity') if a.get(A+'name')=='com.amzp.photo.PhotoToolsActivity')
@@ -126,3 +133,13 @@ for rid,role in compound_roles.items():
  assert text['icons'][0]['role']==role and text['icons'][0]['running']
  media=view(IV,id=int(rid,16),drawable=bitmap);scan(media);assert media['drawable'] is bitmap
 print('PASS compiled compound/menu-ID coverage:',len(compound_roles),'IDs; no media bitmap authorization')
+
+# Reviewed non-bitmap wrapper sources now animate without authorizing media.
+vector={'type':'Landroid/graphics/drawable/VectorDrawable;'}
+compat={'type':'Landroidx/vectordrawable/graphics/drawable/VectorDrawableCompat;'}
+for source in (compat,{'type':'Landroid/graphics/drawable/StateListDrawable;','current':vector},{'type':'Landroid/graphics/drawable/InsetDrawable;','drawable':vector},{'type':'Landroid/graphics/drawable/LayerDrawable;','layers':[vector,compat]}):
+ v=view(IV,{0xe0b1301:box(3)},drawable=source);scan(v);assert v['drawable']['type']==GLYPH and v['drawable']['running']
+ scan(v,False);assert not v['drawable']['running']
+for source in (dict(bitmap),{'type':'Landroid/graphics/drawable/StateListDrawable;','current':bitmap},{'type':'Landroid/graphics/drawable/LayerDrawable;','layers':[vector,bitmap]}):
+ v=view(IV,{0xe0b1301:box(3)},drawable=source);scan(v);assert v['drawable'] is source
+print('PASS vector-wrapper coverage: reviewed compat/state/layer/inset glyphs animate; bitmap leaves remain excluded')

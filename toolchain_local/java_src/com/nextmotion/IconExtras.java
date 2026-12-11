@@ -12,9 +12,24 @@ public final class IconExtras {
     public static void mark(View view){mark(view,IconRole.kind(view));}
     public static void mark(View view,int role){view.setTag(0x0e0b1332,Integer.valueOf(role));}
     private static int role(View v){Object tag=v.getTag(0x0e0b1301);return tag instanceof Integer?((Integer)tag).intValue():(v instanceof TextView?IconRole.compound(v.getId()):IconRole.view(v.getId()));}
+    // Safe vector-backed wrappers were previously skipped (including AppCompat
+    // vectors). A reviewed source ID is still required; never authorize photos.
+    private static boolean vectorGlyph(Drawable d,int depth){
+        if(d==null||depth>8||d instanceof Animatable||d instanceof BitmapDrawable)return false;
+        if(d instanceof VectorDrawable)return true;
+        if("androidx.vectordrawable.graphics.drawable.VectorDrawableCompat".equals(d.getClass().getName()))return true;
+        if(d instanceof StateListDrawable){Drawable current=d.getCurrent();return current!=d&&vectorGlyph(current,depth+1);}
+        if(d instanceof InsetDrawable)return vectorGlyph(((InsetDrawable)d).getDrawable(),depth+1);
+        if(d instanceof LayerDrawable){LayerDrawable layers=(LayerDrawable)d;int n=layers.getNumberOfLayers();if(n==0)return false;for(int i=0;i<n;i++)if(!vectorGlyph(layers.getDrawable(i),depth+1))return false;return true;}
+        return false;
+    }
     public static void scan(View view,boolean enabled,Rect visible){
         int role=role(view);
-        if(view instanceof ImageView){Object mark=view.getTag(0x0e0b1332);role=mark instanceof Integer?((Integer)mark).intValue():-1;}
+        if(view instanceof ImageView){
+            Object mark=view.getTag(0x0e0b1332);Drawable source=((ImageView)view).getDrawable();
+            if(source instanceof IconGlyph)source=((IconGlyph)source).original();
+            role=mark instanceof Integer?((Integer)mark).intValue():(vectorGlyph(source,0)?role:-1);
+        }
         boolean shown=enabled&&view.isAttachedToWindow()&&view.isShown()&&view.getWindowVisibility()==View.VISIBLE&&view.getLocalVisibleRect(visible);
         if(view instanceof TextView){
             TextView text=(TextView)view;
