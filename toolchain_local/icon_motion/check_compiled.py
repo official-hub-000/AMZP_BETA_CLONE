@@ -137,6 +137,6 @@ for kind in range(36):
  for step in range(129):
   now=step*period//128;transform={};vm(anim,[obj,float(step/128),transform],math_call);values=[asfloat(v) for v in transform['matrix']]
   assert len(values)==9 and values[6:]==[0.,0.,1.] and all(math.isfinite(v) for v in values),(kind,step,values)
-  assert math.isfinite(transform['alpha']) and 0.399<=transform['alpha']<=1.001,(kind,step,transform['alpha'])
-print('PASS actual compiled motion math: 36 kinds x 129 time samples; finite matrices; alpha 0.4–1')
+  assert math.isfinite(transform['alpha']) and transform['alpha']==1.,(kind,step,transform['alpha'])
+print('PASS actual compiled motion math: 36 kinds x 129 time samples; finite matrices; alpha exactly 1 (no fade)')
 print('NOTE: no Android UI/render/undo/export/performance verification; remaining icon coverage and scoped EditorsHub still pending')

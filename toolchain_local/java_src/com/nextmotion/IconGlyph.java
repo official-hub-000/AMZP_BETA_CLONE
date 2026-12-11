@@ -51,8 +51,8 @@ public final class IconGlyph extends Drawable implements Drawable.Callback, Runn
         Rect b=getBounds();int save=canvas.save();canvas.translate(b.left,b.top);
         if(running&&visible()&&enabled()){
             frame.sample(transform);canvas.concat(transform.getMatrix());
-            int alpha=canvas.saveLayerAlpha(0,0,b.width(),b.height(),Math.round(255*transform.getAlpha()),Canvas.ALL_SAVE_FLAG);
-            child.draw(canvas);canvas.restoreToCount(alpha);enqueue();
+            // Preserve authored tint/opacity. No fading or offscreen alpha layer.
+            child.draw(canvas);enqueue();
         }else child.draw(canvas);
         canvas.restoreToCount(save);
     }

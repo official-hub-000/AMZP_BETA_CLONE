@@ -292,9 +292,7 @@
 .end method
 
 .method public draw(Landroid/graphics/Canvas;)V
-    .locals 8
-
-    const/4 v1, 0x0
+    .locals 3
 
     invoke-virtual {p0}, Lcom/nextmotion/IconGlyph;->getBounds()Landroid/graphics/Rect;
 
@@ -302,103 +300,65 @@
 
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    move-result v7
+    move-result v1
 
     iget v2, v0, Landroid/graphics/Rect;->left:I
 
     int-to-float v2, v2
 
-    iget v3, v0, Landroid/graphics/Rect;->top:I
+    iget v0, v0, Landroid/graphics/Rect;->top:I
 
-    int-to-float v3, v3
+    int-to-float v0, v0
 
-    invoke-virtual {p1, v2, v3}, Landroid/graphics/Canvas;->translate(FF)V
+    invoke-virtual {p1, v2, v0}, Landroid/graphics/Canvas;->translate(FF)V
 
-    iget-boolean v2, p0, Lcom/nextmotion/IconGlyph;->running:Z
+    iget-boolean v0, p0, Lcom/nextmotion/IconGlyph;->running:Z
 
-    if-eqz v2, :cond_60
+    if-eqz v0, :cond_3d
 
     invoke-direct {p0}, Lcom/nextmotion/IconGlyph;->visible()Z
 
-    move-result v2
+    move-result v0
 
-    if-eqz v2, :cond_60
+    if-eqz v0, :cond_3d
 
     invoke-direct {p0}, Lcom/nextmotion/IconGlyph;->enabled()Z
 
-    move-result v2
+    move-result v0
 
-    if-eqz v2, :cond_60
+    if-eqz v0, :cond_3d
 
-    iget-object v2, p0, Lcom/nextmotion/IconGlyph;->frame:Lcom/nextmotion/IconGlyph$Frame;
-
-    iget-object v3, p0, Lcom/nextmotion/IconGlyph;->transform:Landroid/view/animation/Transformation;
-
-    invoke-virtual {v2, v3}, Lcom/nextmotion/IconGlyph$Frame;->sample(Landroid/view/animation/Transformation;)V
+    iget-object v0, p0, Lcom/nextmotion/IconGlyph;->frame:Lcom/nextmotion/IconGlyph$Frame;
 
     iget-object v2, p0, Lcom/nextmotion/IconGlyph;->transform:Landroid/view/animation/Transformation;
 
-    invoke-virtual {v2}, Landroid/view/animation/Transformation;->getMatrix()Landroid/graphics/Matrix;
+    invoke-virtual {v0, v2}, Lcom/nextmotion/IconGlyph$Frame;->sample(Landroid/view/animation/Transformation;)V
 
-    move-result-object v2
+    iget-object v0, p0, Lcom/nextmotion/IconGlyph;->transform:Landroid/view/animation/Transformation;
 
-    invoke-virtual {p1, v2}, Landroid/graphics/Canvas;->concat(Landroid/graphics/Matrix;)V
+    invoke-virtual {v0}, Landroid/view/animation/Transformation;->getMatrix()Landroid/graphics/Matrix;
 
-    invoke-virtual {v0}, Landroid/graphics/Rect;->width()I
+    move-result-object v0
 
-    move-result v2
+    invoke-virtual {p1, v0}, Landroid/graphics/Canvas;->concat(Landroid/graphics/Matrix;)V
 
-    int-to-float v3, v2
-
-    invoke-virtual {v0}, Landroid/graphics/Rect;->height()I
-
-    move-result v0
-
-    int-to-float v4, v0
-
-    const/high16 v0, 0x437f0000    # 255.0f
-
-    iget-object v2, p0, Lcom/nextmotion/IconGlyph;->transform:Landroid/view/animation/Transformation;
-
-    invoke-virtual {v2}, Landroid/view/animation/Transformation;->getAlpha()F
-
-    move-result v2
-
-    mul-float/2addr v0, v2
-
-    invoke-static {v0}, Ljava/lang/Math;->round(F)I
-
-    move-result v5
-
-    const/16 v6, 0x1f
-
-    move-object v0, p1
-
-    move v2, v1
-
-    invoke-virtual/range {v0 .. v6}, Landroid/graphics/Canvas;->saveLayerAlpha(FFFFII)I
-
-    move-result v0
-
-    iget-object v1, p0, Lcom/nextmotion/IconGlyph;->child:Landroid/graphics/drawable/Drawable;
-
-    invoke-virtual {v1, p1}, Landroid/graphics/drawable/Drawable;->draw(Landroid/graphics/Canvas;)V
-
-    invoke-virtual {p1, v0}, Landroid/graphics/Canvas;->restoreToCount(I)V
-
-    invoke-direct {p0}, Lcom/nextmotion/IconGlyph;->enqueue()V
-
-    :goto_5c
-    invoke-virtual {p1, v7}, Landroid/graphics/Canvas;->restoreToCount(I)V
-
-    return-void
-
-    :cond_60
     iget-object v0, p0, Lcom/nextmotion/IconGlyph;->child:Landroid/graphics/drawable/Drawable;
 
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/Drawable;->draw(Landroid/graphics/Canvas;)V
 
-    goto :goto_5c
+    invoke-direct {p0}, Lcom/nextmotion/IconGlyph;->enqueue()V
+
+    :goto_39
+    invoke-virtual {p1, v1}, Landroid/graphics/Canvas;->restoreToCount(I)V
+
+    return-void
+
+    :cond_3d
+    iget-object v0, p0, Lcom/nextmotion/IconGlyph;->child:Landroid/graphics/drawable/Drawable;
+
+    invoke-virtual {v0, p1}, Landroid/graphics/drawable/Drawable;->draw(Landroid/graphics/Canvas;)V
+
+    goto :goto_39
 .end method
 
 .method public getAlpha()I
