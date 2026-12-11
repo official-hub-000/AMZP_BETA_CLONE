@@ -17,21 +17,11 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 8
+    .locals 4
 
-    const/16 v7, 0xe
+    const/16 v3, 0xf
 
-    const/16 v6, 0xa
-
-    const/16 v5, 0x9
-
-    const/4 v4, 0x7
-
-    const/4 v3, 0x2
-
-    const/16 v0, 0xf
-
-    new-array v0, v0, [Ljava/lang/String;
+    new-array v0, v3, [Ljava/lang/String;
 
     const/4 v1, 0x0
 
@@ -45,9 +35,11 @@
 
     aput-object v2, v0, v1
 
-    const-string v1, "ac_ic_scale"
+    const/4 v1, 0x2
 
-    aput-object v1, v0, v3
+    const-string v2, "ac_ic_scale"
+
+    aput-object v2, v0, v1
 
     const/4 v1, 0x3
 
@@ -73,9 +65,11 @@
 
     aput-object v2, v0, v1
 
-    const-string v1, "ic_align_centerhorizontally_screen"
+    const/4 v1, 0x7
 
-    aput-object v1, v0, v4
+    const-string v2, "ic_align_centerhorizontally_screen"
+
+    aput-object v2, v0, v1
 
     const/16 v1, 0x8
 
@@ -83,13 +77,17 @@
 
     aput-object v2, v0, v1
 
-    const-string v1, "ac_ic_audio"
+    const/16 v1, 0x9
 
-    aput-object v1, v0, v5
+    const-string v2, "ac_ic_audio"
 
-    const-string v1, "ac_ic_speed_slow"
+    aput-object v2, v0, v1
 
-    aput-object v1, v0, v6
+    const/16 v1, 0xa
+
+    const-string v2, "ac_ic_speed_slow"
+
+    aput-object v2, v0, v1
 
     const/16 v1, 0xb
 
@@ -109,81 +107,40 @@
 
     aput-object v2, v0, v1
 
-    const-string v1, "ic_export_package"
+    const/16 v1, 0xe
 
-    aput-object v1, v0, v7
+    const-string v2, "ic_export_package"
+
+    aput-object v2, v0, v1
 
     sput-object v0, Lcom/nextmotion/ScopedMenu;->ART:[Ljava/lang/String;
 
-    const/16 v0, 0xf
+    new-array v0, v3, [I
 
-    new-array v0, v0, [I
-
-    const/4 v1, 0x0
-
-    const/16 v2, 0x10
-
-    aput v2, v0, v1
-
-    const/4 v1, 0x1
-
-    const/16 v2, 0x18
-
-    aput v2, v0, v1
-
-    aput v6, v0, v3
-
-    const/4 v1, 0x3
-
-    aput v7, v0, v1
-
-    const/4 v1, 0x4
-
-    const/16 v2, 0x1d
-
-    aput v2, v0, v1
-
-    const/4 v1, 0x5
-
-    aput v3, v0, v1
-
-    const/4 v1, 0x6
-
-    aput v5, v0, v1
-
-    const/16 v1, 0x16
-
-    aput v1, v0, v4
-
-    const/16 v1, 0x8
-
-    const/16 v2, 0x19
-
-    aput v2, v0, v1
-
-    const/16 v1, 0x1c
-
-    aput v1, v0, v5
-
-    const/16 v1, 0x17
-
-    aput v1, v0, v6
-
-    const/16 v1, 0xb
-
-    aput v4, v0, v1
-
-    const/16 v1, 0xd
-
-    aput v3, v0, v1
-
-    const/16 v1, 0xf
-
-    aput v1, v0, v7
+    fill-array-data v0, :array_60
 
     sput-object v0, Lcom/nextmotion/ScopedMenu;->MOTION:[I
 
     return-void
+
+    :array_60
+    .array-data 4
+        0x23
+        0x17
+        0x16
+        0x18
+        0x19
+        0xc
+        0x14
+        0x1b
+        0xf
+        0x11
+        0x1c
+        0x11
+        0x8
+        0x2
+        0xf
+    .end array-data
 .end method
 
 .method private constructor <init>()V
@@ -677,6 +634,214 @@
     goto :goto_54
 .end method
 
+.method static normalize(Landroid/view/View;)V
+    .locals 6
+
+    const/16 v5, 0x8
+
+    const/4 v3, 0x5
+
+    const/4 v4, 0x0
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    const/16 v1, 0x68
+
+    invoke-static {v0, v1}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+
+    move-result v1
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->setMinimumHeight(I)V
+
+    invoke-static {v0, v3}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+
+    move-result v1
+
+    invoke-static {v0, v5}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+
+    move-result v2
+
+    invoke-static {v0, v3}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+
+    move-result v3
+
+    invoke-static {v0, v5}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+
+    move-result v0
+
+    invoke-virtual {p0, v1, v2, v3, v0}, Landroid/view/View;->setPadding(IIII)V
+
+    instance-of v0, p0, Landroid/widget/LinearLayout;
+
+    if-eqz v0, :cond_3a
+
+    move-object v0, p0
+
+    check-cast v0, Landroid/widget/LinearLayout;
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    const/16 v1, 0x31
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setClipChildren(Z)V
+
+    invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setClipToPadding(Z)V
+
+    :cond_3a
+    invoke-static {p0}, Lcom/nextmotion/ScopedMenu;->normalizeChildren(Landroid/view/View;)V
+
+    return-void
+.end method
+
+.method private static normalizeChildren(Landroid/view/View;)V
+    .locals 5
+
+    const/16 v3, 0x24
+
+    const/4 v4, 0x1
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    instance-of v2, p0, Landroid/widget/ImageView;
+
+    if-eqz v2, :cond_3b
+
+    check-cast p0, Landroid/widget/ImageView;
+
+    invoke-virtual {p0, v0}, Landroid/widget/ImageView;->setMinimumHeight(I)V
+
+    invoke-virtual {p0, v0, v0, v0, v0}, Landroid/widget/ImageView;->setPadding(IIII)V
+
+    sget-object v0, Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;
+
+    invoke-virtual {p0, v0}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+
+    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-static {v1, v3}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+
+    move-result v2
+
+    invoke-static {v1, v3}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+
+    move-result v3
+
+    invoke-direct {v0, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    iput v4, v0, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
+
+    const/4 v2, 0x6
+
+    invoke-static {v1, v2}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+
+    move-result v1
+
+    iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    invoke-virtual {p0}, Landroid/widget/ImageView;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v1
+
+    instance-of v1, v1, Landroid/widget/LinearLayout;
+
+    if-eqz v1, :cond_3a
+
+    invoke-virtual {p0, v0}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_3a
+    :goto_3a
+    return-void
+
+    :cond_3b
+    instance-of v1, p0, Landroid/widget/TextView;
+
+    if-eqz v1, :cond_77
+
+    check-cast p0, Landroid/widget/TextView;
+
+    invoke-virtual {p0, v0}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    const/4 v1, 0x3
+
+    invoke-virtual {p0, v1}, Landroid/widget/TextView;->setMaxLines(I)V
+
+    const v1, -0x110e05
+
+    invoke-virtual {p0, v1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/4 v1, 0x2
+
+    const/high16 v2, 0x41300000    # 11.0f
+
+    invoke-virtual {p0, v1, v2}, Landroid/widget/TextView;->setTextSize(IF)V
+
+    const/16 v1, 0x31
+
+    invoke-virtual {p0, v1}, Landroid/widget/TextView;->setGravity(I)V
+
+    invoke-virtual {p0, v4}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+
+    sget-object v1, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {p0, v1}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    invoke-virtual {p0, v0}, Landroid/widget/TextView;->setMinimumHeight(I)V
+
+    invoke-virtual {p0}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    instance-of v0, v0, Landroid/widget/LinearLayout;
+
+    if-eqz v0, :cond_3a
+
+    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v1, -0x1
+
+    const/4 v2, -0x2
+
+    invoke-direct {v0, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {p0, v0}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    goto :goto_3a
+
+    :cond_77
+    instance-of v1, p0, Landroid/view/ViewGroup;
+
+    if-eqz v1, :cond_3a
+
+    check-cast p0, Landroid/view/ViewGroup;
+
+    :goto_7d
+    invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v1
+
+    if-ge v0, v1, :cond_3a
+
+    invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lcom/nextmotion/ScopedMenu;->normalizeChildren(Landroid/view/View;)V
+
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_7d
+.end method
+
 .method public static owns(Landroid/view/View;)Z
     .locals 2
 
@@ -708,7 +873,7 @@
 .end method
 
 .method public static scroll(Landroid/view/View;)V
-    .locals 12
+    .locals 13
 
     instance-of v0, p0, Landroid/widget/FrameLayout;
 
@@ -741,11 +906,11 @@
 
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
-    move-result-object v5
+    move-result-object v6
 
-    new-instance v6, Ljava/util/ArrayList;
+    new-instance v7, Ljava/util/ArrayList;
 
-    invoke-direct {v6}, Ljava/util/ArrayList;-><init>()V
+    invoke-direct {v7}, Ljava/util/ArrayList;-><init>()V
 
     new-instance v1, Ljava/util/IdentityHashMap;
 
@@ -773,78 +938,130 @@
 
     move-result v1
 
-    if-nez v1, :cond_16c
+    if-nez v1, :cond_1dc
 
-    invoke-static {p0, v6, v3}, Lcom/nextmotion/ScopedMenu;->collect(Landroid/view/View;Ljava/util/List;Ljava/util/Set;)V
+    invoke-static {p0, v7, v3}, Lcom/nextmotion/ScopedMenu;->collect(Landroid/view/View;Ljava/util/List;Ljava/util/Set;)V
 
-    invoke-interface {v6}, Ljava/util/List;->isEmpty()Z
+    invoke-interface {v7}, Ljava/util/List;->isEmpty()Z
 
     move-result v1
 
     if-nez v1, :cond_15
 
-    new-instance v7, Landroid/widget/LinearLayout;
+    invoke-static {v6, v7}, Lcom/nextmotion/ToolCatalog;->append(Landroid/content/Context;Ljava/util/List;)V
 
-    invoke-direct {v7, v5}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    new-instance v8, Landroid/widget/LinearLayout;
+
+    invoke-direct {v8, v6}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     const/4 v1, 0x1
 
-    invoke-virtual {v7, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v8, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     const/16 v1, 0xc
 
-    invoke-static {v5, v1}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+    invoke-static {v6, v1}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
 
     move-result v1
 
     const/4 v2, 0x4
 
-    invoke-static {v5, v2}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+    invoke-static {v6, v2}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
 
     move-result v2
 
     const/16 v3, 0xc
 
-    invoke-static {v5, v3}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+    invoke-static {v6, v3}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
 
     move-result v3
 
     const/16 v4, 0xc
 
-    invoke-static {v5, v4}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+    invoke-static {v6, v4}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
 
     move-result v4
 
-    invoke-virtual {v7, v1, v2, v3, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v8, v1, v2, v3, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
+    invoke-virtual {v6}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object v1
+
+    iget v1, v1, Landroid/content/res/Configuration;->fontScale:F
+
+    invoke-virtual {v6}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v2
+
+    iget v2, v2, Landroid/util/DisplayMetrics;->widthPixels:I
+
+    int-to-float v2, v2
+
+    invoke-virtual {v6}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v3
+
+    iget v3, v3, Landroid/util/DisplayMetrics;->density:F
+
+    div-float/2addr v2, v3
+
+    const/high16 v3, 0x43be0000    # 380.0f
+
+    cmpg-float v2, v2, v3
+
+    if-ltz v2, :cond_9a
+
+    const v2, 0x3f933333    # 1.15f
+
+    cmpl-float v1, v1, v2
+
+    if-lez v1, :cond_1f4
+
+    :cond_9a
+    const/4 v1, 0x3
+
+    move v3, v1
+
+    :goto_9c
     const/4 v1, 0x0
 
     const/4 v2, 0x0
 
-    move v4, v2
+    move v5, v2
 
-    :goto_6d
-    invoke-interface {v6}, Ljava/util/List;->size()I
+    :goto_9f
+    invoke-interface {v7}, Ljava/util/List;->size()I
 
     move-result v2
 
-    if-lt v4, v2, :cond_184
+    if-lt v5, v2, :cond_1f8
 
-    if-eqz v1, :cond_7c
+    if-eqz v1, :cond_ad
 
-    :goto_75
+    :goto_a7
     invoke-virtual {v1}, Landroid/widget/LinearLayout;->getChildCount()I
 
     move-result v2
 
-    const/4 v3, 0x4
+    if-lt v2, v3, :cond_257
 
-    if-lt v2, v3, :cond_1f4
-
-    :cond_7c
+    :cond_ad
     new-instance v1, Landroid/widget/ScrollView;
 
-    invoke-direct {v1, v5}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v1, v6}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
     const/4 v2, 0x0
 
@@ -862,11 +1079,11 @@
 
     invoke-direct {v2, v3, v4}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v1, v7, v2}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v8, v2}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     new-instance v2, Landroid/widget/LinearLayout;
 
-    invoke-direct {v2, v5}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v2, v6}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     const/4 v3, 0x0
 
@@ -878,64 +1095,64 @@
 
     new-instance v3, Landroid/widget/ImageButton;
 
-    invoke-direct {v3, v5}, Landroid/widget/ImageButton;-><init>(Landroid/content/Context;)V
+    invoke-direct {v3, v6}, Landroid/widget/ImageButton;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v5}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+    invoke-virtual {v6}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v4
 
-    const-string v7, "ac_ic_back"
+    const-string v5, "ac_ic_back"
 
     const-string v8, "drawable"
 
-    invoke-virtual {v5}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+    invoke-virtual {v6}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object v9
 
-    invoke-virtual {v4, v7, v8, v9}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    invoke-virtual {v4, v5, v8, v9}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v4
 
-    if-eqz v4, :cond_bb
+    if-eqz v4, :cond_ec
 
     invoke-virtual {v3, v4}, Landroid/widget/ImageButton;->setImageResource(I)V
 
-    :cond_bb
+    :cond_ec
     const/4 v4, 0x0
 
     invoke-virtual {v3, v4}, Landroid/widget/ImageButton;->setBackgroundColor(I)V
 
     const/16 v4, 0xa
 
-    invoke-static {v5, v4}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+    invoke-static {v6, v4}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
 
     move-result v4
 
-    const/16 v7, 0xa
+    const/16 v5, 0xa
 
-    invoke-static {v5, v7}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+    invoke-static {v6, v5}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
 
-    move-result v7
+    move-result v5
 
     const/16 v8, 0xa
 
-    invoke-static {v5, v8}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+    invoke-static {v6, v8}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
 
     move-result v8
 
     const/16 v9, 0xa
 
-    invoke-static {v5, v9}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+    invoke-static {v6, v9}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
 
     move-result v9
 
-    invoke-virtual {v3, v4, v7, v8, v9}, Landroid/widget/ImageButton;->setPadding(IIII)V
+    invoke-virtual {v3, v4, v5, v8, v9}, Landroid/widget/ImageButton;->setPadding(IIII)V
 
     const-string v4, "Back from AMZP Tools"
 
     invoke-virtual {v3, v4}, Landroid/widget/ImageButton;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    const/16 v4, 0x21
+    const/4 v4, 0x4
 
     invoke-static {v3, v4}, Lcom/nextmotion/IconExtras;->mark(Landroid/view/View;I)V
 
@@ -947,43 +1164,37 @@
 
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/16 v7, 0x2c
+    const/16 v5, 0x24
 
-    invoke-static {v5, v7}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+    invoke-static {v6, v5}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
 
-    move-result v7
+    move-result v5
 
-    const/16 v8, 0x2c
+    const/16 v8, 0x24
 
-    invoke-static {v5, v8}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+    invoke-static {v6, v8}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
 
     move-result v8
 
-    invoke-direct {v4, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v4, v5, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v2, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     new-instance v3, Landroid/widget/TextView;
 
-    invoke-direct {v3, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v3, v6}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     new-instance v4, Ljava/lang/StringBuilder;
 
-    const-string v7, "AMZP Tools \u00b7 "
+    const-string v5, "AMZP Tools \u00b7 "
 
-    invoke-direct {v4, v7}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-direct {v4, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-interface {v6}, Ljava/util/List;->size()I
+    invoke-interface {v7}, Ljava/util/List;->size()I
 
-    move-result v7
+    move-result v5
 
-    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    const-string v7, " actions \u00b7 scroll for more"
-
-    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v4
 
@@ -1001,15 +1212,77 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
+    const/4 v4, 0x1
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setSingleLine(Z)V
+
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v7, 0x0
+    const/4 v5, 0x0
 
     const/4 v8, -0x2
 
     const/high16 v9, 0x3f800000    # 1.0f
 
-    invoke-direct {v4, v7, v8, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v4, v5, v8, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v2, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    new-instance v3, Landroid/widget/TextView;
+
+    invoke-direct {v3, v6}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    const-string v4, "Checklist"
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const v4, -0xa21a3c
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/high16 v4, 0x41400000    # 12.0f
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextSize(F)V
+
+    const/16 v4, 0x8
+
+    invoke-static {v6, v4}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+
+    move-result v4
+
+    const/16 v5, 0xa
+
+    invoke-static {v6, v5}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+
+    move-result v5
+
+    const/16 v8, 0x8
+
+    invoke-static {v6, v8}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+
+    move-result v8
+
+    const/16 v9, 0xa
+
+    invoke-static {v6, v9}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+
+    move-result v9
+
+    invoke-virtual {v3, v4, v5, v8, v9}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    new-instance v4, Lcom/nextmotion/ScopedMenu$3;
+
+    invoke-direct {v4}, Lcom/nextmotion/ScopedMenu$3;-><init>()V
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v5, -0x2
+
+    const/4 v8, -0x2
+
+    invoke-direct {v4, v5, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v2, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -1019,13 +1292,13 @@
 
     const/4 v4, -0x1
 
-    const/4 v7, -0x1
+    const/4 v5, -0x1
 
-    invoke-direct {v3, v4, v7}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v3, v4, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
-    const/16 v4, 0x2c
+    const/16 v4, 0x24
 
-    invoke-static {v5, v4}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+    invoke-static {v6, v4}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
 
     move-result v4
 
@@ -1037,9 +1310,9 @@
 
     const/4 v3, -0x1
 
-    const/16 v4, 0x2c
+    const/16 v4, 0x24
 
-    invoke-static {v5, v4}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+    invoke-static {v6, v4}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
 
     move-result v4
 
@@ -1051,7 +1324,7 @@
 
     const v0, 0xe0b13a0
 
-    invoke-virtual {p0, v0, v6}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+    invoke-virtual {p0, v0, v7}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
 
     const v0, 0xe0b13a1
 
@@ -1061,7 +1334,7 @@
 
     goto/16 :goto_15
 
-    :cond_16c
+    :cond_1dc
     invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v2
@@ -1082,18 +1355,25 @@
 
     check-cast v2, Landroid/view/View;
 
-    invoke-interface {v6, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v7, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto/16 :goto_38
 
-    :cond_184
-    rem-int/lit8 v2, v4, 0x4
+    :cond_1f4
+    const/4 v1, 0x4
 
-    if-nez v2, :cond_19b
+    move v3, v1
+
+    goto/16 :goto_9c
+
+    :cond_1f8
+    rem-int v2, v5, v3
+
+    if-nez v2, :cond_20f
 
     new-instance v1, Landroid/widget/LinearLayout;
 
-    invoke-direct {v1, v5}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v1, v6}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     const/4 v2, 0x0
 
@@ -1101,18 +1381,18 @@
 
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v3, -0x1
+    const/4 v4, -0x1
 
-    const/4 v8, -0x2
+    const/4 v9, -0x2
 
-    invoke-direct {v2, v3, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v2, v4, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v7, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v8, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    :cond_19b
-    move-object v3, v1
+    :cond_20f
+    move-object v4, v1
 
-    invoke-interface {v6, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    invoke-interface {v7, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v1
 
@@ -1124,7 +1404,7 @@
 
     instance-of v2, v2, Landroid/view/ViewGroup;
 
-    if-eqz v2, :cond_1b3
+    if-eqz v2, :cond_227
 
     invoke-virtual {v1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -1134,98 +1414,77 @@
 
     invoke-virtual {v2, v1}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
-    :cond_1b3
+    :cond_227
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-static {v1}, Lcom/nextmotion/ScopedMenu;->findText(Landroid/view/View;)Landroid/widget/TextView;
+    invoke-static {v1}, Lcom/nextmotion/ScopedMenu;->normalize(Landroid/view/View;)V
 
-    move-result-object v2
-
-    if-eqz v2, :cond_1c6
-
-    const/4 v8, 0x2
-
-    invoke-virtual {v2, v8}, Landroid/widget/TextView;->setMaxLines(I)V
-
-    sget-object v8, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
-
-    invoke-virtual {v2, v8}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
-
-    :cond_1c6
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v8, 0x0
+    const/4 v9, 0x0
 
-    const/16 v9, 0x4c
+    const/4 v10, -0x2
 
-    invoke-static {v5, v9}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+    const/high16 v11, 0x3f800000    # 1.0f
 
-    move-result v9
-
-    const/high16 v10, 0x3f800000    # 1.0f
-
-    invoke-direct {v2, v8, v9, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    const/4 v8, 0x3
-
-    invoke-static {v5, v8}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
-
-    move-result v8
+    invoke-direct {v2, v9, v10, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     const/4 v9, 0x3
 
-    invoke-static {v5, v9}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+    invoke-static {v6, v9}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
 
     move-result v9
 
     const/4 v10, 0x3
 
-    invoke-static {v5, v10}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+    invoke-static {v6, v10}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
 
     move-result v10
 
     const/4 v11, 0x3
 
-    invoke-static {v5, v11}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+    invoke-static {v6, v11}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
 
     move-result v11
 
-    invoke-virtual {v2, v8, v9, v10, v11}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
+    const/4 v12, 0x3
 
-    invoke-virtual {v3, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-static {v6, v12}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
 
-    add-int/lit8 v2, v4, 0x1
+    move-result v12
 
-    move v4, v2
+    invoke-virtual {v2, v9, v10, v11, v12}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    move-object v1, v3
+    invoke-virtual {v4, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    goto/16 :goto_6d
+    add-int/lit8 v2, v5, 0x1
 
-    :cond_1f4
+    move v5, v2
+
+    move-object v1, v4
+
+    goto/16 :goto_9f
+
+    :cond_257
     new-instance v2, Landroid/view/View;
 
-    invoke-direct {v2, v5}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+    invoke-direct {v2, v6}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v4, 0x0
+    const/4 v5, 0x0
 
-    const/16 v8, 0x4c
+    const/4 v9, -0x2
 
-    invoke-static {v5, v8}, Lcom/nextmotion/ScopedMenu;->dp(Landroid/content/Context;I)I
+    const/high16 v10, 0x3f800000    # 1.0f
 
-    move-result v8
+    invoke-direct {v4, v5, v9, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    const/high16 v9, 0x3f800000    # 1.0f
+    invoke-virtual {v1, v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-direct {v3, v4, v8, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    goto/16 :goto_75
+    goto/16 :goto_a7
 .end method
 
 .method static tile(Landroid/content/Context;Landroid/view/View;Landroid/widget/TextView;IZ)Landroid/view/View;

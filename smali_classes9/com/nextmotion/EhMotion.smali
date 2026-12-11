@@ -205,81 +205,29 @@
 .end method
 
 .method private static applyGentle(Landroid/view/View;)V
-    .locals 4
-
+    .locals 3
     if-eqz p0, :done
-
-    invoke-virtual {p0}, Landroid/view/View;->getAnimation()Landroid/view/animation/Animation;
-
-    move-result-object v0
-
-    if-nez v0, :done
-
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
-
     move-result-object v0
-
     invoke-static {v0}, Lcom/nextmotion/EhMotion;->isEnabled(Landroid/content/Context;)Z
-
     move-result v0
-
-    if-eqz v0, :done
-
-    # [AMZP v105] Ai-s-Hub IconMotion: the icon's role decides its move.
-    invoke-static {p0}, Lcom/nextmotion/EhMotion;->kindFor(Landroid/view/View;)I
-
-    move-result v1
-
-    invoke-static {p0}, Lcom/nextmotion/EhMotion;->seedFor(Landroid/view/View;)I
-
-    move-result v2
-
-    new-instance v0, Lcom/nextmotion/EhViewAnim;
-
-    invoke-direct {v0, v1, v2}, Lcom/nextmotion/EhViewAnim;-><init>(II)V
-
-    invoke-virtual {p0, v0}, Landroid/view/View;->startAnimation(Landroid/view/animation/Animation;)V
-
+    new-instance v1, Landroid/graphics/Rect;
+    invoke-direct {v1}, Landroid/graphics/Rect;-><init>()V
+    invoke-static {p0, v0, v1}, Lcom/nextmotion/IconExtras;->scan(Landroid/view/View;ZLandroid/graphics/Rect;)V
     :done
     return-void
 .end method
 
 .method private static applyOne(Landroid/view/View;)V
-    .locals 4
-
+    .locals 3
     if-eqz p0, :done
-
-    invoke-virtual {p0}, Landroid/view/View;->getAnimation()Landroid/view/animation/Animation;
-
-    move-result-object v0
-
-    if-nez v0, :done
-
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
-
     move-result-object v0
-
     invoke-static {v0}, Lcom/nextmotion/EhMotion;->isEnabled(Landroid/content/Context;)Z
-
     move-result v0
-
-    if-eqz v0, :done
-
-    # [AMZP v105] Ai-s-Hub IconMotion: the icon's role decides its move.
-    invoke-static {p0}, Lcom/nextmotion/EhMotion;->kindFor(Landroid/view/View;)I
-
-    move-result v1
-
-    invoke-static {p0}, Lcom/nextmotion/EhMotion;->seedFor(Landroid/view/View;)I
-
-    move-result v2
-
-    new-instance v0, Lcom/nextmotion/EhViewAnim;
-
-    invoke-direct {v0, v1, v2}, Lcom/nextmotion/EhViewAnim;-><init>(II)V
-
-    invoke-virtual {p0, v0}, Landroid/view/View;->startAnimation(Landroid/view/animation/Animation;)V
-
+    new-instance v1, Landroid/graphics/Rect;
+    invoke-direct {v1}, Landroid/graphics/Rect;-><init>()V
+    invoke-static {p0, v0, v1}, Lcom/nextmotion/IconExtras;->scan(Landroid/view/View;ZLandroid/graphics/Rect;)V
     :done
     return-void
 .end method
@@ -539,139 +487,17 @@
 .end method
 
 .method public static kindFor(Landroid/view/View;)I
-    .locals 5
-
-    if-eqz p0, :fb_null
-
-    :try_start_0
-    .catch Landroid/content/res/Resources$NotFoundException; {:try_start_0 .. :try_end_0} :nf
-
-    invoke-virtual {p0}, Landroid/view/View;->getId()I
-
-    move-result v1
-
-    const/4 v2, -0x1
-
-    if-eq v1, v2, :no_name
-
-    invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v2
-
-    invoke-virtual {v2, v1}, Landroid/content/res/Resources;->getResourceEntryName(I)Ljava/lang/String;
-
-    move-result-object v1
-
-    goto :got_name
-
-    :no_name
-    const/4 v1, 0x0
-
-    :try_end_0
-
-    goto :got_name
-
-    :nf
-    const/4 v1, 0x0
-
-    :got_name
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
-    if-eqz v1, :desc
-
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    :desc
-    invoke-virtual {p0}, Landroid/view/View;->getContentDescription()Ljava/lang/CharSequence;
-
-    move-result-object v2
-
-    if-eqz v2, :desc_done
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->length()I
-
-    move-result v4
-
-    if-lez v4, :desc_append
-
-    const-string v4, " "
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    :desc_append
-    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;)Ljava/lang/StringBuilder;
-
-    :desc_done
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->length()I
-
-    move-result v4
-
-    if-lez v4, :fb_id
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-static {v4}, Lcom/nextmotion/EhMotion;->kindForStr(Ljava/lang/String;)I
-
-    move-result v4
-
-    return v4
-
-    :fb_id
-    const/16 v4, 0x1a    # neutral BREATHE; never hash-random movement
-    return v4
-    :fb_null
-    const/16 v4, 0x1a
-    return v4
+    .locals 1
+    invoke-static {p0}, Lcom/nextmotion/IconSemantics;->role(Landroid/view/View;)I
+    move-result v0
+    return v0
 .end method
 
 .method public static kindForRes(I)I
-    .locals 3
-
-    sget-object v0, Lcom/nextmotion/EhMotion;->sCtx:Landroid/content/Context;
-
-    if-eqz v0, :fb
-
-    :try_start_0
-    .catch Landroid/content/res/Resources$NotFoundException; {:try_start_0 .. :try_end_0} :nf
-
-    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v1
-
-    invoke-virtual {v1, p0}, Landroid/content/res/Resources;->getResourceEntryName(I)Ljava/lang/String;
-
-    move-result-object v1
-
-    :try_end_0
-
-    goto :got
-
-    :nf
-    const/4 v1, 0x0
-
-    :got
-    if-eqz v1, :fb
-
-    invoke-static {v1}, Lcom/nextmotion/EhMotion;->kindForStr(Ljava/lang/String;)I
-
-    move-result v2
-
-    return v2
-
-    :fb
-    move v2, p0
-
-    const v1, 0x7fffffff
-
-    and-int/2addr v2, v1
-
-    const/16 v2, 0x1a   # BREATHE
-
-    return v2
+    .locals 1
+    invoke-static {p0}, Lcom/nextmotion/IconRole;->resource(I)I
+    move-result v0
+    return v0
 .end method
 
 .method private static kindForStr(Ljava/lang/String;)I

@@ -4795,7 +4795,7 @@
 
     invoke-virtual {v2, v6}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    const/4 v6, 0x7
+    const/4 v6, 0x4
     invoke-static {v2, v6}, Lcom/nextmotion/IconExtras;->mark(Landroid/view/View;I)V
 
     sget-object v6, Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;

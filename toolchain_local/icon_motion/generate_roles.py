@@ -20,6 +20,12 @@ for kind,names in json.loads((HERE/'retained_roles.json').read_text())['groups']
   if rid in resources:assert resources[rid]==int(kind),name
   resources[rid]=int(kind)
 
+# v141 reviewed action semantics override the retired decorative family table.
+semantic=json.loads((HERE/'semantic_roles_v141.json').read_text())
+for row in semantic['resources']:
+ assert ids['drawable',row['name']]==int(row['id'],16)
+ resources[int(row['id'],16)]=row['role']
+
 # State-list/layer/inset wrappers are eligible only when EVERY drawable leaf
 # resolves to the same reviewed semantic family. No bitmap/unknown fallback.
 xml_by_name=defaultdict(list)
@@ -109,7 +115,7 @@ src='''.class public final Lcom/nextmotion/IconRole;
     invoke-static {v0}, Lcom/nextmotion/IconRole;->view(I)I
     move-result v0
     if-gez v0, :done
-    invoke-static {p0}, Lcom/nextmotion/EhMotion;->kindFor(Landroid/view/View;)I
+    invoke-static {p0}, Lcom/nextmotion/IconSemantics;->role(Landroid/view/View;)I
     move-result v0
     :done
     return v0

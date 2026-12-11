@@ -3,6 +3,7 @@ package com.nextmotion;
 import android.app.Activity;
 import android.content.Context;
 import android.graphics.drawable.Drawable;
+import android.util.TypedValue;
 import android.view.*;
 import android.widget.*;
 import java.util.*;
@@ -13,7 +14,7 @@ import java.util.*;
 public final class ScopedMenu {
     static final int BASE=0x0e0b1370;
     static final String[] ART={"ic_category_thumbnail_3d","ic_category_thumbnail_mask","ac_ic_scale","ic_export_xml","ic_add_vectordrawing","ic_delete_ctrl_point","ic_category_thumbnail_blur","ic_align_centerhorizontally_screen","ic_export_video","ac_ic_audio","ac_ic_speed_slow","ac_ic_audiolevel","ic_export_gif","ic_exportpreview_prev","ic_export_package"};
-    static final int[] MOTION={16,24,10,14,29,2,9,22,25,28,23,7,0,2,15};
+    static final int[] MOTION={35,23,22,24,25,12,20,27,15,17,28,17,8,2,15};
     private ScopedMenu(){}
     static int dp(Context c,int n){return Math.round(n*c.getResources().getDisplayMetrics().density);}
     static View tile(Context c,View template,TextView label,final int id,final boolean global)throws Exception {
@@ -55,22 +56,44 @@ public final class ScopedMenu {
         // older two-row pager has already detached or hidden.
         for(Object value:(List<?>)root.getTag(SNAPSHOT))if(value instanceof View&&seen.add((View)value))actions.add((View)value);
         collect(root,actions,seen);if(actions.isEmpty())return;
+        // File tools use the original EditorsHub controllers/settings. They
+        // are explicitly labelled, never masquerading as captured-scope work.
+        ToolCatalog.append(context,actions);
         LinearLayout content=new LinearLayout(context);content.setOrientation(LinearLayout.VERTICAL);content.setPadding(dp(context,12),dp(context,4),dp(context,12),dp(context,12));
+        float scale=context.getResources().getConfiguration().fontScale;
+        float width=context.getResources().getDisplayMetrics().widthPixels/context.getResources().getDisplayMetrics().density;
+        int columns=width<380||scale>1.15f?3:4;
         LinearLayout row=null;
         for(int i=0;i<actions.size();i++){
-            if(i%4==0){row=new LinearLayout(context);row.setOrientation(LinearLayout.HORIZONTAL);content.addView(row,new LinearLayout.LayoutParams(-1,-2));}
+            if(i%columns==0){row=new LinearLayout(context);row.setOrientation(LinearLayout.HORIZONTAL);content.addView(row,new LinearLayout.LayoutParams(-1,-2));}
             View action=actions.get(i);if(action.getParent() instanceof ViewGroup)((ViewGroup)action.getParent()).removeView(action);
-            action.setVisibility(View.VISIBLE);TextView label=findText(action);if(label!=null){label.setMaxLines(2);label.setEllipsize(android.text.TextUtils.TruncateAt.END);}
-            LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(0,dp(context,76),1f);params.setMargins(dp(context,3),dp(context,3),dp(context,3),dp(context,3));row.addView(action,params);
+            action.setVisibility(View.VISIBLE);normalize(action);
+            LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(0,-2,1f);params.setMargins(dp(context,3),dp(context,3),dp(context,3),dp(context,3));row.addView(action,params);
         }
-        if(row!=null)while(row.getChildCount()<4)row.addView(new View(context),new LinearLayout.LayoutParams(0,dp(context,76),1f));
+        if(row!=null)while(row.getChildCount()<columns)row.addView(new View(context),new LinearLayout.LayoutParams(0,-2,1f));
         ScrollView scroll=new ScrollView(context);scroll.setFillViewport(false);scroll.setClipToPadding(false);scroll.addView(content,new ScrollView.LayoutParams(-1,-2));
         LinearLayout heading=new LinearLayout(context);heading.setOrientation(LinearLayout.HORIZONTAL);heading.setGravity(Gravity.CENTER_VERTICAL);
-        ImageButton back=new ImageButton(context);int icon=context.getResources().getIdentifier("ac_ic_back","drawable",context.getPackageName());if(icon!=0)back.setImageResource(icon);back.setBackgroundColor(android.graphics.Color.TRANSPARENT);back.setPadding(dp(context,10),dp(context,10),dp(context,10),dp(context,10));back.setContentDescription("Back from AMZP Tools");IconExtras.mark(back,33);
+        ImageButton back=new ImageButton(context);int icon=context.getResources().getIdentifier("ac_ic_back","drawable",context.getPackageName());if(icon!=0)back.setImageResource(icon);back.setBackgroundColor(android.graphics.Color.TRANSPARENT);back.setPadding(dp(context,10),dp(context,10),dp(context,10),dp(context,10));back.setContentDescription("Back from AMZP Tools");IconExtras.mark(back,4);
         back.setOnClickListener(new View.OnClickListener(){public void onClick(View view){try{ScopedNative.invoke("com.nextmotion.aqc",null,"out","android.view.View",root);}catch(Exception error){root.setVisibility(View.GONE);}}});
-        heading.addView(back,new LinearLayout.LayoutParams(dp(context,44),dp(context,44)));TextView title=new TextView(context);title.setText("AMZP Tools · "+actions.size()+" actions · scroll for more");title.setTextColor(android.graphics.Color.WHITE);title.setTextSize(12);heading.addView(title,new LinearLayout.LayoutParams(0,-2,1f));
-        parent.removeAllViews();FrameLayout.LayoutParams body=new FrameLayout.LayoutParams(-1,-1);body.topMargin=dp(context,44);parent.addView(scroll,body);parent.addView(heading,new FrameLayout.LayoutParams(-1,dp(context,44),Gravity.TOP));
+        heading.addView(back,new LinearLayout.LayoutParams(dp(context,36),dp(context,36)));
+        TextView title=new TextView(context);title.setText("AMZP Tools · "+actions.size());title.setTextColor(android.graphics.Color.WHITE);title.setTextSize(12);title.setSingleLine(true);heading.addView(title,new LinearLayout.LayoutParams(0,-2,1f));
+        TextView checklist=new TextView(context);checklist.setText("Checklist");checklist.setTextColor(0xff5de5c4);checklist.setTextSize(12);checklist.setPadding(dp(context,8),dp(context,10),dp(context,8),dp(context,10));checklist.setOnClickListener(new View.OnClickListener(){public void onClick(View v){ToolCatalog.checklist(v.getContext());}});heading.addView(checklist,new LinearLayout.LayoutParams(-2,-2));
+        parent.removeAllViews();FrameLayout.LayoutParams body=new FrameLayout.LayoutParams(-1,-1);body.topMargin=dp(context,36);parent.addView(scroll,body);parent.addView(heading,new FrameLayout.LayoutParams(-1,dp(context,36),Gravity.TOP));
         root.setTag(SNAPSHOT,actions);root.setTag(INSTALLED,Boolean.TRUE);
+    }
+    /** Legacy reflow changes child weights/heights. Reset these, not just the
+     * outer tile: a weighted icon otherwise collapses under a two-line label. */
+    static void normalize(View action){
+        Context c=action.getContext();action.setMinimumHeight(dp(c,104));action.setPadding(dp(c,5),dp(c,8),dp(c,5),dp(c,8));
+        if(action instanceof LinearLayout){LinearLayout box=(LinearLayout)action;box.setOrientation(LinearLayout.VERTICAL);box.setGravity(Gravity.TOP|Gravity.CENTER_HORIZONTAL);box.setClipChildren(false);box.setClipToPadding(false);}
+        normalizeChildren(action);
+    }
+    private static void normalizeChildren(View view){
+        Context c=view.getContext();
+        if(view instanceof ImageView){ImageView icon=(ImageView)view;icon.setMinimumHeight(0);icon.setPadding(0,0,0,0);icon.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+            LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(c,36),dp(c,36));lp.gravity=Gravity.CENTER_HORIZONTAL;lp.bottomMargin=dp(c,6);if(icon.getParent() instanceof LinearLayout)icon.setLayoutParams(lp);
+        }else if(view instanceof TextView){TextView label=(TextView)view;label.setSingleLine(false);label.setMaxLines(3);label.setTextColor(0xffeef1fb);label.setTextSize(TypedValue.COMPLEX_UNIT_SP,11);label.setGravity(Gravity.TOP|Gravity.CENTER_HORIZONTAL);label.setIncludeFontPadding(true);label.setEllipsize(android.text.TextUtils.TruncateAt.END);label.setMinimumHeight(0);if(label.getParent() instanceof LinearLayout)label.setLayoutParams(new LinearLayout.LayoutParams(-1,-2));
+        }else if(view instanceof ViewGroup){ViewGroup group=(ViewGroup)view;for(int i=0;i<group.getChildCount();i++)normalizeChildren(group.getChildAt(i));}
     }
     static TextView findText(View view){if(view instanceof TextView)return (TextView)view;if(view instanceof ViewGroup){ViewGroup group=(ViewGroup)view;for(int i=group.getChildCount()-1;i>=0;i--){TextView text=findText(group.getChildAt(i));if(text!=null)return text;}}return null;}
 }

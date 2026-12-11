@@ -1,3 +1,5 @@
+> **v141 status:** See `EDITORSHUB_CHECKLIST.md` and `WORK_STATUS_v141.md` at the repository root. Original file-controller access is now available separately in the AMZP panel; it is **not** full captured-scope feature parity. Menu measurement and semantic icon motion changed after the implementation notes below. Android acceptance and the detailed unchecked gaps remain open.
+
 # Editor-scoped processing — v139 implementation, Android acceptance pending
 
 ## Current implementation

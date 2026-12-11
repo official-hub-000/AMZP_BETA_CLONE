@@ -26,6 +26,7 @@
   "smali_classes10/com/nextmotion/IconGlyph$Frame.smali",
   "smali_classes10/com/nextmotion/IconGlyph.smali",
   "smali_classes10/com/nextmotion/IconReflection.smali",
+  "smali_classes10/com/nextmotion/IconSemantics.smali",
   "smali_classes10/com/nextmotion/IconSource.smali",
   "smali_classes10/com/nextmotion/ScopedAlpha$Cache.smali",
   "smali_classes10/com/nextmotion/ScopedAlpha.smali",
@@ -54,6 +55,7 @@
   "smali_classes10/com/nextmotion/ScopedMedia.smali",
   "smali_classes10/com/nextmotion/ScopedMenu$1.smali",
   "smali_classes10/com/nextmotion/ScopedMenu$2.smali",
+  "smali_classes10/com/nextmotion/ScopedMenu$3.smali",
   "smali_classes10/com/nextmotion/ScopedMenu.smali",
   "smali_classes10/com/nextmotion/ScopedModels.smali",
   "smali_classes10/com/nextmotion/ScopedNative.smali",
@@ -66,5 +68,8 @@
   "smali_classes10/com/nextmotion/ScopedTimeline.smali",
   "smali_classes10/com/nextmotion/ScopedTools.smali",
   "smali_classes10/com/nextmotion/ScopedWebp$1.smali",
-  "smali_classes10/com/nextmotion/ScopedWebp.smali"
+  "smali_classes10/com/nextmotion/ScopedWebp.smali",
+  "smali_classes10/com/nextmotion/ToolCatalog$1.smali",
+  "smali_classes10/com/nextmotion/ToolCatalog$2.smali",
+  "smali_classes10/com/nextmotion/ToolCatalog.smali"
 ]

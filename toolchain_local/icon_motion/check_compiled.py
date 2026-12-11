@@ -81,7 +81,7 @@ def call(ref,a):
  if 'View;->setTag' in ref:a[0].setdefault('tags',{})[a[1]]=a[2];return None
  if 'View;->getTag' in ref:return a[0].get('tags',{}).get(a[1],0)
  if 'View;->getId' in ref:return a[0].get('id',-1)
- if 'EhMotion;->kindFor' in ref:return 26
+ if 'EhMotion;->kindFor' in ref or 'IconSemantics;->role' in ref:return -1
  if 'View;->getAnimation' in ref:return a[0].get('animation',0)
  if 'View;->isShown' in ref:return a[0].get('shown',True)
  if 'View;->getLocalVisibleRect' in ref:return a[0].get('visible',True)
@@ -99,7 +99,7 @@ def call(ref,a):
  raise AssertionError(ref)
 v={'type':'Landroid/widget/ImageView;'};rid=int(next(iter(config['drawables'])),16)
 vm(methods[ROLE,'setResource'],[v,rid],call);assert v['resource']==rid and vm(methods[ROLE,'kind'],[v],call)==config['drawables'][hex(rid)]
-vm(methods[ROLE,'setResource'],[v,0x7f123456],call);assert v['tags'][0xe0b1301]==0 and vm(methods[ROLE,'kind'],[v],call)==26
+vm(methods[ROLE,'setResource'],[v,0x7f123456],call);assert v['tags'][0xe0b1301]==0 and vm(methods[ROLE,'kind'],[v],call)==-1
 print('PASS loading adapters: actual resource load retained; recycling clears role; unknown is neutral')
 scan_refs='\n'.join(i.get_output() for i in methods[LOOP,'scan'].get_instructions())
 if 'IconExtras;->tree' in scan_refs:

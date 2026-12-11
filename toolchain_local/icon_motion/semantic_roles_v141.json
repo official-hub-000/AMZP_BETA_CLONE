@@ -1,0 +1,5136 @@
+{
+  "profiles": [
+    "rotate",
+    "settings-detent",
+    "undo-left",
+    "redo-right",
+    "back-left",
+    "forward-right",
+    "down",
+    "up",
+    "play-forward",
+    "pause-hold",
+    "stop-settle",
+    "add-expand",
+    "delete-contract",
+    "duplicate-offset",
+    "paste-settle",
+    "export-out",
+    "import-in",
+    "audio-level",
+    "keyframe",
+    "curve-ease",
+    "horizontal-adjust",
+    "vertical-adjust",
+    "scale",
+    "mask",
+    "text-baseline",
+    "draw-diagonal",
+    "color",
+    "camera-focus",
+    "speed-forward",
+    "time",
+    "lock",
+    "link",
+    "visibility",
+    "menu",
+    "search",
+    "layer-stack"
+  ],
+  "resources": [
+    {
+      "name": "abc_ic_ab_back_material",
+      "id": "0x7f0800be",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "abc_ic_arrow_drop_right_black_24dp",
+      "id": "0x7f0800bf",
+      "role": 5,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "abc_ic_clear_material",
+      "id": "0x7f0800c0",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "abc_ic_go_search_api_material",
+      "id": "0x7f0800c2",
+      "role": 34,
+      "reason": "action rule: (search|spoid|picker)"
+    },
+    {
+      "name": "abc_ic_menu_copy_mtrl_am_alpha",
+      "id": "0x7f0800c3",
+      "role": 13,
+      "reason": "action rule: (copy|duplicate)"
+    },
+    {
+      "name": "abc_ic_menu_cut_mtrl_alpha",
+      "id": "0x7f0800c4",
+      "role": 23,
+      "reason": "action rule: (mask|clipping|opacity|blend|alpha)"
+    },
+    {
+      "name": "abc_ic_menu_overflow_material",
+      "id": "0x7f0800c5",
+      "role": 33,
+      "reason": "action rule: (hamburger|overflow|more|opts|options)"
+    },
+    {
+      "name": "abc_ic_menu_paste_mtrl_am_alpha",
+      "id": "0x7f0800c6",
+      "role": 14,
+      "reason": "action rule: paste"
+    },
+    {
+      "name": "abc_ic_menu_share_mtrl_alpha",
+      "id": "0x7f0800c8",
+      "role": 15,
+      "reason": "action rule: (export|share|upload)"
+    },
+    {
+      "name": "abc_ic_search_api_material",
+      "id": "0x7f0800c9",
+      "role": 34,
+      "reason": "action rule: (search|spoid|picker)"
+    },
+    {
+      "name": "ac_add_comp",
+      "id": "0x7f0800f9",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ac_add_drawing",
+      "id": "0x7f0800fa",
+      "role": 25,
+      "reason": "action rule: (pen|draw|editpoint|edit_points|brush|eraser|rename)"
+    },
+    {
+      "name": "ac_add_media",
+      "id": "0x7f0800fb",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ac_add_shape",
+      "id": "0x7f0800fe",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ac_add_text",
+      "id": "0x7f0800ff",
+      "role": 24,
+      "reason": "action rule: (text|keyboard|format_bold|format_italic|format_size|underlined|subtitle|xml|code)"
+    },
+    {
+      "name": "ac_dropdown_indicator",
+      "id": "0x7f08010b",
+      "role": 6,
+      "reason": "action rule: (dropdown|expandable|arrow_down)"
+    },
+    {
+      "name": "ac_dropdown_indicator_solid",
+      "id": "0x7f08010c",
+      "role": 6,
+      "reason": "action rule: (dropdown|expandable|arrow_down)"
+    },
+    {
+      "name": "ac_dropdown_indicator_solid_up",
+      "id": "0x7f08010d",
+      "role": 7,
+      "reason": "action rule: (dropdown_expanded|solid_up|expanded|arrow_up)"
+    },
+    {
+      "name": "ac_dropdown_indicator_white",
+      "id": "0x7f08010e",
+      "role": 6,
+      "reason": "action rule: (dropdown|expandable|arrow_down)"
+    },
+    {
+      "name": "ac_edit_text",
+      "id": "0x7f08010f",
+      "role": 24,
+      "reason": "action rule: (text|keyboard|format_bold|format_italic|format_size|underlined|subtitle|xml|code)"
+    },
+    {
+      "name": "ac_fav_off",
+      "id": "0x7f080111",
+      "role": 18,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ac_fav_on",
+      "id": "0x7f080112",
+      "role": 18,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ac_ic_about",
+      "id": "0x7f080114",
+      "role": 9,
+      "reason": "restrained information/communication"
+    },
+    {
+      "name": "ac_ic_add_element",
+      "id": "0x7f080115",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ac_ic_appbar_info",
+      "id": "0x7f08011a",
+      "role": 9,
+      "reason": "restrained information/communication"
+    },
+    {
+      "name": "ac_ic_audio",
+      "id": "0x7f08011b",
+      "role": 17,
+      "reason": "action rule: (audio|voice|volume|eq|mute)"
+    },
+    {
+      "name": "ac_ic_audio_mute",
+      "id": "0x7f08011c",
+      "role": 17,
+      "reason": "action rule: (audio|voice|volume|eq|mute)"
+    },
+    {
+      "name": "ac_ic_audio_none",
+      "id": "0x7f08011d",
+      "role": 17,
+      "reason": "action rule: (audio|voice|volume|eq|mute)"
+    },
+    {
+      "name": "ac_ic_audiolevel",
+      "id": "0x7f08011e",
+      "role": 17,
+      "reason": "action rule: (audio|voice|volume|eq|mute)"
+    },
+    {
+      "name": "ac_ic_auto_anim",
+      "id": "0x7f08011f",
+      "role": 18,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ac_ic_back",
+      "id": "0x7f080120",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "ac_ic_blendop",
+      "id": "0x7f080121",
+      "role": 23,
+      "reason": "action rule: (mask|clipping|opacity|blend|alpha)"
+    },
+    {
+      "name": "ac_ic_cancel",
+      "id": "0x7f080126",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ac_ic_clearfield",
+      "id": "0x7f080127",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ac_ic_colorfill",
+      "id": "0x7f080129",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ac_ic_custom_aspect",
+      "id": "0x7f08012b",
+      "role": 22,
+      "reason": "action rule: (scale|aspect|project_list_res|resolution|size)"
+    },
+    {
+      "name": "ac_ic_custom_aspect_icononly",
+      "id": "0x7f08012c",
+      "role": 22,
+      "reason": "action rule: (scale|aspect|project_list_res|resolution|size)"
+    },
+    {
+      "name": "ac_ic_delete",
+      "id": "0x7f08012d",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ac_ic_edit_freedraw",
+      "id": "0x7f080130",
+      "role": 25,
+      "reason": "action rule: (pen|draw|editpoint|edit_points|brush|eraser|rename)"
+    },
+    {
+      "name": "ac_ic_editcomp",
+      "id": "0x7f080131",
+      "role": 35,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ac_ic_editpoint",
+      "id": "0x7f080132",
+      "role": 25,
+      "reason": "action rule: (pen|draw|editpoint|edit_points|brush|eraser|rename)"
+    },
+    {
+      "name": "ac_ic_effects",
+      "id": "0x7f080133",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ac_ic_emailsupport",
+      "id": "0x7f080134",
+      "role": 27,
+      "reason": "restrained media"
+    },
+    {
+      "name": "ac_ic_exit_subcomp",
+      "id": "0x7f080135",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "ac_ic_expandable",
+      "id": "0x7f080136",
+      "role": 6,
+      "reason": "action rule: (dropdown|expandable|arrow_down)"
+    },
+    {
+      "name": "ac_ic_expanded",
+      "id": "0x7f080137",
+      "role": 7,
+      "reason": "action rule: (dropdown_expanded|solid_up|expanded|arrow_up)"
+    },
+    {
+      "name": "ac_ic_groupelements",
+      "id": "0x7f080138",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ac_ic_hamburger_menu",
+      "id": "0x7f080139",
+      "role": 33,
+      "reason": "action rule: (hamburger|overflow|more|opts|options)"
+    },
+    {
+      "name": "ac_ic_invite_friend",
+      "id": "0x7f08013b",
+      "role": 9,
+      "reason": "restrained information/communication"
+    },
+    {
+      "name": "ac_ic_mediabrowser_albums",
+      "id": "0x7f08013f",
+      "role": 27,
+      "reason": "action rule: (image|photo|media|visual)"
+    },
+    {
+      "name": "ac_ic_mediapreview_add",
+      "id": "0x7f080141",
+      "role": 11,
+      "reason": "add previewed media"
+    },
+    {
+      "name": "ac_ic_move",
+      "id": "0x7f080143",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ac_ic_move_pivot",
+      "id": "0x7f080144",
+      "role": 21,
+      "reason": "action rule: (align.*(?:top|bottom|vert)|vertical|move_pivot)"
+    },
+    {
+      "name": "ac_ic_movetransform",
+      "id": "0x7f080145",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ac_ic_my_account",
+      "id": "0x7f080146",
+      "role": 9,
+      "reason": "identity control; restrained hold, no spinning"
+    },
+    {
+      "name": "ac_ic_ok_accept_checkmark",
+      "id": "0x7f080147",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ac_ic_opacity",
+      "id": "0x7f080148",
+      "role": 23,
+      "reason": "action rule: (mask|clipping|opacity|blend|alpha)"
+    },
+    {
+      "name": "ac_ic_overflow_horiz",
+      "id": "0x7f080149",
+      "role": 33,
+      "reason": "action rule: (hamburger|overflow|more|opts|options)"
+    },
+    {
+      "name": "ac_ic_play",
+      "id": "0x7f08014c",
+      "role": 8,
+      "reason": "action rule: (play|video|gif)"
+    },
+    {
+      "name": "ac_ic_play_repeat",
+      "id": "0x7f08014d",
+      "role": 0,
+      "reason": "action rule: (rotate|reset|repeat|sync)"
+    },
+    {
+      "name": "ac_ic_rotate",
+      "id": "0x7f080150",
+      "role": 0,
+      "reason": "action rule: (rotate|reset|repeat|sync)"
+    },
+    {
+      "name": "ac_ic_scale",
+      "id": "0x7f080151",
+      "role": 22,
+      "reason": "action rule: (scale|aspect|project_list_res|resolution|size)"
+    },
+    {
+      "name": "ac_ic_settings",
+      "id": "0x7f080152",
+      "role": 1,
+      "reason": "action rule: (settings|experimental)"
+    },
+    {
+      "name": "ac_ic_share",
+      "id": "0x7f080154",
+      "role": 15,
+      "reason": "action rule: (export|share|upload)"
+    },
+    {
+      "name": "ac_ic_speed",
+      "id": "0x7f080156",
+      "role": 28,
+      "reason": "playback speed"
+    },
+    {
+      "name": "ac_ic_speed_fast",
+      "id": "0x7f080157",
+      "role": 28,
+      "reason": "playback speed"
+    },
+    {
+      "name": "ac_ic_speed_slow",
+      "id": "0x7f080158",
+      "role": 28,
+      "reason": "playback speed"
+    },
+    {
+      "name": "ac_ic_split",
+      "id": "0x7f080159",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ac_ic_textalign_center",
+      "id": "0x7f08015b",
+      "role": 24,
+      "reason": "action rule: (text|keyboard|format_bold|format_italic|format_size|underlined|subtitle|xml|code)"
+    },
+    {
+      "name": "ac_ic_textalign_left",
+      "id": "0x7f08015c",
+      "role": 24,
+      "reason": "action rule: (text|keyboard|format_bold|format_italic|format_size|underlined|subtitle|xml|code)"
+    },
+    {
+      "name": "ac_ic_textalign_right",
+      "id": "0x7f08015d",
+      "role": 24,
+      "reason": "action rule: (text|keyboard|format_bold|format_italic|format_size|underlined|subtitle|xml|code)"
+    },
+    {
+      "name": "ac_ic_track_music",
+      "id": "0x7f08015e",
+      "role": 17,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ac_ic_watermark_delete",
+      "id": "0x7f080163",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ac_media_addpopup_audio",
+      "id": "0x7f080166",
+      "role": 17,
+      "reason": "action rule: (audio|voice|volume|eq|mute)"
+    },
+    {
+      "name": "ac_media_addpopup_camera",
+      "id": "0x7f080167",
+      "role": 27,
+      "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    },
+    {
+      "name": "ac_media_addpopup_discover",
+      "id": "0x7f080168",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ac_media_addpopup_visual",
+      "id": "0x7f08016a",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ac_projectlist_elements",
+      "id": "0x7f08018d",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ac_projectlist_home",
+      "id": "0x7f08018e",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ac_projectlist_projects",
+      "id": "0x7f08018f",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "amzp_tab_dl",
+      "id": "0x7f0806c7",
+      "role": 6,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "baseline_settings_24",
+      "id": "0x7f080243",
+      "role": 1,
+      "reason": "action rule: (settings|experimental)"
+    },
+    {
+      "name": "gm_nav_ic_cube",
+      "id": "0x7f0806c4",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "gm_nav_ic_cube_on",
+      "id": "0x7f0806c5",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_ac_add_mini",
+      "id": "0x7f080343",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_ac_ic_duplicate",
+      "id": "0x7f080345",
+      "role": 13,
+      "reason": "action rule: (copy|duplicate)"
+    },
+    {
+      "name": "ic_ac_projsize_link",
+      "id": "0x7f080349",
+      "role": 31,
+      "reason": "action rule: (link|projsize)"
+    },
+    {
+      "name": "ic_ac_projsize_unlink",
+      "id": "0x7f08034a",
+      "role": 31,
+      "reason": "action rule: (link|projsize)"
+    },
+    {
+      "name": "ic_account_nologin_profile",
+      "id": "0x7f08034d",
+      "role": 9,
+      "reason": "identity control; restrained hold, no spinning"
+    },
+    {
+      "name": "ic_add_audio",
+      "id": "0x7f08034f",
+      "role": 17,
+      "reason": "action rule: (audio|voice|volume|eq|mute)"
+    },
+    {
+      "name": "ic_add_color",
+      "id": "0x7f080351",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_add_elements",
+      "id": "0x7f080354",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_add_freehanddrawing",
+      "id": "0x7f080355",
+      "role": 25,
+      "reason": "action rule: (pen|draw|editpoint|edit_points|brush|eraser|rename)"
+    },
+    {
+      "name": "ic_add_group",
+      "id": "0x7f080356",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_add_imagevideo",
+      "id": "0x7f080357",
+      "role": 8,
+      "reason": "action rule: (play|video|gif)"
+    },
+    {
+      "name": "ic_add_object",
+      "id": "0x7f080358",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_add_object_element",
+      "id": "0x7f080359",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_add_project_plus",
+      "id": "0x7f08035c",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_add_templates",
+      "id": "0x7f080360",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_add_text",
+      "id": "0x7f080361",
+      "role": 24,
+      "reason": "action rule: (text|keyboard|format_bold|format_italic|format_size|underlined|subtitle|xml|code)"
+    },
+    {
+      "name": "ic_add_vectordrawing",
+      "id": "0x7f080363",
+      "role": 25,
+      "reason": "action rule: (pen|draw|editpoint|edit_points|brush|eraser|rename)"
+    },
+    {
+      "name": "ic_add_white_24dp",
+      "id": "0x7f080364",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_adddraw_freehand",
+      "id": "0x7f080365",
+      "role": 25,
+      "reason": "action rule: (pen|draw|editpoint|edit_points|brush|eraser|rename)"
+    },
+    {
+      "name": "ic_adddraw_pen",
+      "id": "0x7f080366",
+      "role": 25,
+      "reason": "action rule: (pen|draw|editpoint|edit_points|brush|eraser|rename)"
+    },
+    {
+      "name": "ic_alpha",
+      "id": "0x7f080379",
+      "role": 23,
+      "reason": "action rule: (mask|clipping|opacity|blend|alpha)"
+    },
+    {
+      "name": "ic_animate",
+      "id": "0x7f08037a",
+      "role": 18,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_animate_opts",
+      "id": "0x7f08037c",
+      "role": 33,
+      "reason": "action rule: (hamburger|overflow|more|opts|options)"
+    },
+    {
+      "name": "ic_arrow_back",
+      "id": "0x7f08037d",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "ic_arrow_back_black_24",
+      "id": "0x7f08037e",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "ic_arrow_back_black_24dp",
+      "id": "0x7f08037f",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "ic_arrow_back_white_24dp",
+      "id": "0x7f080380",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "ic_arrow_down",
+      "id": "0x7f080381",
+      "role": 6,
+      "reason": "action rule: (dropdown|expandable|arrow_down)"
+    },
+    {
+      "name": "ic_arrow_down_24dp",
+      "id": "0x7f080382",
+      "role": 6,
+      "reason": "action rule: (dropdown|expandable|arrow_down)"
+    },
+    {
+      "name": "ic_arrow_right",
+      "id": "0x7f080383",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "ic_arrow_up",
+      "id": "0x7f080384",
+      "role": 7,
+      "reason": "action rule: (dropdown_expanded|solid_up|expanded|arrow_up)"
+    },
+    {
+      "name": "ic_audiogroup_albums",
+      "id": "0x7f080386",
+      "role": 17,
+      "reason": "action rule: (audio|voice|volume|eq|mute)"
+    },
+    {
+      "name": "ic_audiogroup_artists",
+      "id": "0x7f080387",
+      "role": 17,
+      "reason": "action rule: (audio|voice|volume|eq|mute)"
+    },
+    {
+      "name": "ic_audiogroup_genres",
+      "id": "0x7f080388",
+      "role": 17,
+      "reason": "action rule: (audio|voice|volume|eq|mute)"
+    },
+    {
+      "name": "ic_audiogroup_songs",
+      "id": "0x7f080389",
+      "role": 17,
+      "reason": "action rule: (audio|voice|volume|eq|mute)"
+    },
+    {
+      "name": "ic_autoreplay_pause",
+      "id": "0x7f08038a",
+      "role": 2,
+      "reason": "action rule: (undo|rewind|reverse|replay)"
+    },
+    {
+      "name": "ic_back",
+      "id": "0x7f08038b",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "ic_back_button_white",
+      "id": "0x7f08038c",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "ic_bookmark_add",
+      "id": "0x7f080394",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_bookmark_delete",
+      "id": "0x7f080395",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_bookmark_filled",
+      "id": "0x7f080396",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_bookmark_outline",
+      "id": "0x7f080397",
+      "role": 35,
+      "reason": "restrained project/template"
+    },
+    {
+      "name": "ic_bookmark_white_24dp",
+      "id": "0x7f080398",
+      "role": 35,
+      "reason": "restrained project/template"
+    },
+    {
+      "name": "ic_brightness",
+      "id": "0x7f08039a",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_brush",
+      "id": "0x7f08039b",
+      "role": 25,
+      "reason": "action rule: (pen|draw|editpoint|edit_points|brush|eraser|rename)"
+    },
+    {
+      "name": "ic_btn_close",
+      "id": "0x7f08039c",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_button_close_add",
+      "id": "0x7f08039d",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_camera",
+      "id": "0x7f0803a4",
+      "role": 27,
+      "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    },
+    {
+      "name": "ic_camera_options",
+      "id": "0x7f0803a5",
+      "role": 27,
+      "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    },
+    {
+      "name": "ic_camera_outline",
+      "id": "0x7f0803a6",
+      "role": 27,
+      "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    },
+    {
+      "name": "ic_camera_outline_sm",
+      "id": "0x7f0803a7",
+      "role": 27,
+      "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    },
+    {
+      "name": "ic_check_black_24dp",
+      "id": "0x7f0803bb",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_check_circle_white_24dp",
+      "id": "0x7f0803bc",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_check_d",
+      "id": "0x7f0803bd",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_check_s",
+      "id": "0x7f0803be",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_chevron_dark",
+      "id": "0x7f0803bf",
+      "role": 5,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_chevron_left_white_24dp",
+      "id": "0x7f0803c0",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "ic_chevron_right",
+      "id": "0x7f0803c1",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "ic_chevron_right_white_24dp",
+      "id": "0x7f0803c2",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "ic_chip_close",
+      "id": "0x7f0803c3",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_clear_black_24",
+      "id": "0x7f0803c4",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_clear_black_24dp",
+      "id": "0x7f0803c5",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_clock_black_24dp",
+      "id": "0x7f0803c6",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "ic_close_black_24dp",
+      "id": "0x7f0803c7",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_close_circle_fill",
+      "id": "0x7f0803c8",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_close_main_editor_bottom_sheet",
+      "id": "0x7f0803c9",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_close_menu",
+      "id": "0x7f0803ca",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_close_simple",
+      "id": "0x7f0803cc",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_close_thin",
+      "id": "0x7f0803cd",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_close_type_row",
+      "id": "0x7f0803ce",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_cloud_download",
+      "id": "0x7f0803d0",
+      "role": 16,
+      "reason": "action rule: (import|download|save)"
+    },
+    {
+      "name": "ic_cloud_upload",
+      "id": "0x7f0803d3",
+      "role": 15,
+      "reason": "action rule: (export|share|upload)"
+    },
+    {
+      "name": "ic_code_red_24dp",
+      "id": "0x7f0803d4",
+      "role": 24,
+      "reason": "action rule: (text|keyboard|format_bold|format_italic|format_size|underlined|subtitle|xml|code)"
+    },
+    {
+      "name": "ic_color",
+      "id": "0x7f0803d6",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_color_delete_normal",
+      "id": "0x7f0803d8",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_color_palette",
+      "id": "0x7f0803d9",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_color_sliders",
+      "id": "0x7f0803da",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_color_wheel",
+      "id": "0x7f0803dc",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_colorpicker",
+      "id": "0x7f0803dd",
+      "role": 34,
+      "reason": "action rule: (search|spoid|picker)"
+    },
+    {
+      "name": "ic_colorpicker_slider",
+      "id": "0x7f0803de",
+      "role": 34,
+      "reason": "action rule: (search|spoid|picker)"
+    },
+    {
+      "name": "ic_colorpicker_slider_select",
+      "id": "0x7f0803df",
+      "role": 34,
+      "reason": "action rule: (search|spoid|picker)"
+    },
+    {
+      "name": "ic_copy_for_share",
+      "id": "0x7f0803e5",
+      "role": 13,
+      "reason": "action rule: (copy|duplicate)"
+    },
+    {
+      "name": "ic_copy_layer",
+      "id": "0x7f0803e6",
+      "role": 13,
+      "reason": "action rule: (copy|duplicate)"
+    },
+    {
+      "name": "ic_copy_style_layer",
+      "id": "0x7f0803e7",
+      "role": 13,
+      "reason": "action rule: (copy|duplicate)"
+    },
+    {
+      "name": "ic_create_project_big",
+      "id": "0x7f0803e8",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_default_reset",
+      "id": "0x7f0803fa",
+      "role": 0,
+      "reason": "action rule: (rotate|reset|repeat|sync)"
+    },
+    {
+      "name": "ic_delete_preset",
+      "id": "0x7f0803fc",
+      "role": 0,
+      "reason": "action rule: (rotate|reset|repeat|sync)"
+    },
+    {
+      "name": "ic_delete_white_24dp",
+      "id": "0x7f0803fd",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_done2",
+      "id": "0x7f080401",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_download",
+      "id": "0x7f080402",
+      "role": 16,
+      "reason": "action rule: (import|download|save)"
+    },
+    {
+      "name": "ic_download_dark",
+      "id": "0x7f080403",
+      "role": 16,
+      "reason": "action rule: (import|download|save)"
+    },
+    {
+      "name": "ic_download_for_share",
+      "id": "0x7f080404",
+      "role": 15,
+      "reason": "action rule: (export|share|upload)"
+    },
+    {
+      "name": "ic_download_grey",
+      "id": "0x7f080405",
+      "role": 16,
+      "reason": "action rule: (import|download|save)"
+    },
+    {
+      "name": "ic_download_white",
+      "id": "0x7f080406",
+      "role": 16,
+      "reason": "action rule: (import|download|save)"
+    },
+    {
+      "name": "ic_dropdown",
+      "id": "0x7f080408",
+      "role": 6,
+      "reason": "action rule: (dropdown|expandable|arrow_down)"
+    },
+    {
+      "name": "ic_dropdown_collapsed",
+      "id": "0x7f080409",
+      "role": 6,
+      "reason": "action rule: (dropdown|expandable|arrow_down)"
+    },
+    {
+      "name": "ic_dropdown_expanded",
+      "id": "0x7f08040a",
+      "role": 7,
+      "reason": "action rule: (dropdown_expanded|solid_up|expanded|arrow_up)"
+    },
+    {
+      "name": "ic_duplicate",
+      "id": "0x7f08040b",
+      "role": 13,
+      "reason": "action rule: (copy|duplicate)"
+    },
+    {
+      "name": "ic_duration",
+      "id": "0x7f08040c",
+      "role": 29,
+      "reason": "action rule: (clock|duration|time|calendar|fps)"
+    },
+    {
+      "name": "ic_edit",
+      "id": "0x7f08041c",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_edit_nextframe",
+      "id": "0x7f08041d",
+      "role": 5,
+      "reason": "next timeline item"
+    },
+    {
+      "name": "ic_edit_points",
+      "id": "0x7f08041e",
+      "role": 25,
+      "reason": "action rule: (pen|draw|editpoint|edit_points|brush|eraser|rename)"
+    },
+    {
+      "name": "ic_edit_prevframe",
+      "id": "0x7f08041f",
+      "role": 4,
+      "reason": "previous timeline item"
+    },
+    {
+      "name": "ic_edit_redo",
+      "id": "0x7f080420",
+      "role": 3,
+      "reason": "action rule: redo"
+    },
+    {
+      "name": "ic_edit_undo",
+      "id": "0x7f080421",
+      "role": 2,
+      "reason": "action rule: (undo|rewind|reverse|replay)"
+    },
+    {
+      "name": "ic_effect",
+      "id": "0x7f080422",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ic_effect_favorite_add",
+      "id": "0x7f080424",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_effectbrowser_search",
+      "id": "0x7f080425",
+      "role": 34,
+      "reason": "action rule: (search|spoid|picker)"
+    },
+    {
+      "name": "ic_effectbrowser_search_delete",
+      "id": "0x7f080426",
+      "role": 34,
+      "reason": "action rule: (search|spoid|picker)"
+    },
+    {
+      "name": "ic_element_page_download",
+      "id": "0x7f08042a",
+      "role": 16,
+      "reason": "action rule: (import|download|save)"
+    },
+    {
+      "name": "ic_elements_lg",
+      "id": "0x7f08042d",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_elements_off",
+      "id": "0x7f08042e",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_elements_on",
+      "id": "0x7f08042f",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_email",
+      "id": "0x7f080430",
+      "role": 27,
+      "reason": "restrained media"
+    },
+    {
+      "name": "ic_empty_group",
+      "id": "0x7f080431",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_end_time",
+      "id": "0x7f080433",
+      "role": 29,
+      "reason": "action rule: (clock|duration|time|calendar|fps)"
+    },
+    {
+      "name": "ic_eq",
+      "id": "0x7f080435",
+      "role": 17,
+      "reason": "action rule: (audio|voice|volume|eq|mute)"
+    },
+    {
+      "name": "ic_eraser",
+      "id": "0x7f080436",
+      "role": 25,
+      "reason": "action rule: (pen|draw|editpoint|edit_points|brush|eraser|rename)"
+    },
+    {
+      "name": "ic_error",
+      "id": "0x7f080437",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_error_outline",
+      "id": "0x7f080438",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_exitproject",
+      "id": "0x7f08043c",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "ic_experimental",
+      "id": "0x7f08043d",
+      "role": 1,
+      "reason": "action rule: (settings|experimental)"
+    },
+    {
+      "name": "ic_export_arrow_right",
+      "id": "0x7f08043e",
+      "role": 15,
+      "reason": "export output action (not playback)"
+    },
+    {
+      "name": "ic_export_cloud_backup",
+      "id": "0x7f08043f",
+      "role": 15,
+      "reason": "export output action (not playback)"
+    },
+    {
+      "name": "ic_export_currentframe",
+      "id": "0x7f080440",
+      "role": 15,
+      "reason": "export output action (not playback)"
+    },
+    {
+      "name": "ic_export_imagesequence",
+      "id": "0x7f080442",
+      "role": 15,
+      "reason": "export output action (not playback)"
+    },
+    {
+      "name": "ic_export_package",
+      "id": "0x7f080444",
+      "role": 15,
+      "reason": "export output action (not playback)"
+    },
+    {
+      "name": "ic_export_template",
+      "id": "0x7f080445",
+      "role": 15,
+      "reason": "export output action (not playback)"
+    },
+    {
+      "name": "ic_export_video",
+      "id": "0x7f080446",
+      "role": 15,
+      "reason": "export output action (not playback)"
+    },
+    {
+      "name": "ic_export_xml",
+      "id": "0x7f080447",
+      "role": 15,
+      "reason": "export output action (not playback)"
+    },
+    {
+      "name": "ic_exportpreview_next",
+      "id": "0x7f080448",
+      "role": 5,
+      "reason": "next preview frame"
+    },
+    {
+      "name": "ic_exportpreview_prev",
+      "id": "0x7f080449",
+      "role": 4,
+      "reason": "previous preview frame"
+    },
+    {
+      "name": "ic_favorite_active",
+      "id": "0x7f08044c",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ic_favorite_normal",
+      "id": "0x7f08044d",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ic_favorite_select",
+      "id": "0x7f08044e",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ic_file_download_black_24dp",
+      "id": "0x7f08044f",
+      "role": 16,
+      "reason": "action rule: (import|download|save)"
+    },
+    {
+      "name": "ic_fill",
+      "id": "0x7f080450",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_format_align_center_black_24dp",
+      "id": "0x7f080452",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ic_format_align_left_black_24dp",
+      "id": "0x7f080453",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ic_format_align_right_black_24dp",
+      "id": "0x7f080454",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ic_format_bold_black_24dp",
+      "id": "0x7f080455",
+      "role": 24,
+      "reason": "action rule: (text|keyboard|format_bold|format_italic|format_size|underlined|subtitle|xml|code)"
+    },
+    {
+      "name": "ic_format_italic_black_24dp",
+      "id": "0x7f080456",
+      "role": 24,
+      "reason": "action rule: (text|keyboard|format_bold|format_italic|format_size|underlined|subtitle|xml|code)"
+    },
+    {
+      "name": "ic_format_size_black_24dp",
+      "id": "0x7f080457",
+      "role": 24,
+      "reason": "action rule: (text|keyboard|format_bold|format_italic|format_size|underlined|subtitle|xml|code)"
+    },
+    {
+      "name": "ic_format_underlined_black_24dp",
+      "id": "0x7f080458",
+      "role": 24,
+      "reason": "action rule: (text|keyboard|format_bold|format_italic|format_size|underlined|subtitle|xml|code)"
+    },
+    {
+      "name": "ic_gray_check_s",
+      "id": "0x7f08045b",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_group_settings_",
+      "id": "0x7f08045c",
+      "role": 1,
+      "reason": "action rule: (settings|experimental)"
+    },
+    {
+      "name": "ic_help_troubleshooting",
+      "id": "0x7f08045e",
+      "role": 9,
+      "reason": "restrained information/communication"
+    },
+    {
+      "name": "ic_home_normal",
+      "id": "0x7f080460",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_home_off",
+      "id": "0x7f080461",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_home_on",
+      "id": "0x7f080462",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_home_selected",
+      "id": "0x7f080463",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_icon_palette",
+      "id": "0x7f08046b",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_icon_spoid",
+      "id": "0x7f08046c",
+      "role": 34,
+      "reason": "action rule: (search|spoid|picker)"
+    },
+    {
+      "name": "ic_image_duration_link",
+      "id": "0x7f08046d",
+      "role": 31,
+      "reason": "action rule: (link|projsize)"
+    },
+    {
+      "name": "ic_image_duration_unlink",
+      "id": "0x7f08046e",
+      "role": 31,
+      "reason": "action rule: (link|projsize)"
+    },
+    {
+      "name": "ic_image_white_24dp",
+      "id": "0x7f08046f",
+      "role": 27,
+      "reason": "action rule: (image|photo|media|visual)"
+    },
+    {
+      "name": "ic_keyboard_black_24dp",
+      "id": "0x7f08047a",
+      "role": 24,
+      "reason": "action rule: (text|keyboard|format_bold|format_italic|format_size|underlined|subtitle|xml|code)"
+    },
+    {
+      "name": "ic_layer_parent",
+      "id": "0x7f08048a",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_link_move",
+      "id": "0x7f080494",
+      "role": 31,
+      "reason": "action rule: (link|projsize)"
+    },
+    {
+      "name": "ic_m3_chip_check",
+      "id": "0x7f080499",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_m3_chip_checked_circle",
+      "id": "0x7f08049a",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_m3_chip_close",
+      "id": "0x7f08049b",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_media_list_image",
+      "id": "0x7f08049e",
+      "role": 27,
+      "reason": "action rule: (image|photo|media|visual)"
+    },
+    {
+      "name": "ic_media_list_video",
+      "id": "0x7f0804a0",
+      "role": 8,
+      "reason": "action rule: (play|video|gif)"
+    },
+    {
+      "name": "ic_mediabrowser_image_duration_unlink",
+      "id": "0x7f0804a3",
+      "role": 31,
+      "reason": "action rule: (link|projsize)"
+    },
+    {
+      "name": "ic_mediabrowser_video_trim",
+      "id": "0x7f0804a5",
+      "role": 8,
+      "reason": "action rule: (play|video|gif)"
+    },
+    {
+      "name": "ic_members_small",
+      "id": "0x7f0804a6",
+      "role": 30,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_memberslock_small",
+      "id": "0x7f0804a7",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "ic_minipicker",
+      "id": "0x7f0804a9",
+      "role": 34,
+      "reason": "action rule: (search|spoid|picker)"
+    },
+    {
+      "name": "ic_more",
+      "id": "0x7f0804aa",
+      "role": 33,
+      "reason": "action rule: (hamburger|overflow|more|opts|options)"
+    },
+    {
+      "name": "ic_more_horiz_white_24dp",
+      "id": "0x7f0804ab",
+      "role": 33,
+      "reason": "action rule: (hamburger|overflow|more|opts|options)"
+    },
+    {
+      "name": "ic_more_vert_white_24dp",
+      "id": "0x7f0804ac",
+      "role": 33,
+      "reason": "action rule: (hamburger|overflow|more|opts|options)"
+    },
+    {
+      "name": "ic_move",
+      "id": "0x7f0804ad",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ic_move2",
+      "id": "0x7f0804ae",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ic_mtrl_checked_circle",
+      "id": "0x7f0804b1",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_mtrl_chip_checked_black",
+      "id": "0x7f0804b2",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_mtrl_chip_checked_circle",
+      "id": "0x7f0804b3",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_mtrl_chip_close_circle",
+      "id": "0x7f0804b4",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_next_ctrl_point",
+      "id": "0x7f0804b8",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "ic_next_element",
+      "id": "0x7f0804b9",
+      "role": 5,
+      "reason": "next timeline item"
+    },
+    {
+      "name": "ic_no_audio",
+      "id": "0x7f0804ba",
+      "role": 17,
+      "reason": "action rule: (audio|voice|volume|eq|mute)"
+    },
+    {
+      "name": "ic_no_network",
+      "id": "0x7f0804bb",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_opacity_blending",
+      "id": "0x7f0804c2",
+      "role": 23,
+      "reason": "action rule: (mask|clipping|opacity|blend|alpha)"
+    },
+    {
+      "name": "ic_parent_of_layer",
+      "id": "0x7f0804c9",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_paste",
+      "id": "0x7f0804cc",
+      "role": 14,
+      "reason": "action rule: paste"
+    },
+    {
+      "name": "ic_paste_layer",
+      "id": "0x7f0804cd",
+      "role": 14,
+      "reason": "action rule: paste"
+    },
+    {
+      "name": "ic_paste_style",
+      "id": "0x7f0804ce",
+      "role": 14,
+      "reason": "action rule: paste"
+    },
+    {
+      "name": "ic_pause_onthumbnail",
+      "id": "0x7f0804cf",
+      "role": 9,
+      "reason": "action rule: (pause|stop)"
+    },
+    {
+      "name": "ic_pause_white_24dp",
+      "id": "0x7f0804d0",
+      "role": 9,
+      "reason": "action rule: (pause|stop)"
+    },
+    {
+      "name": "ic_paywall_check",
+      "id": "0x7f0804d1",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_paywall_checkbox_checked",
+      "id": "0x7f0804d2",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_paywall_checked_circle",
+      "id": "0x7f0804d4",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_paywall_right_arrow",
+      "id": "0x7f0804d5",
+      "role": 5,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_pen",
+      "id": "0x7f0804da",
+      "role": 25,
+      "reason": "action rule: (pen|draw|editpoint|edit_points|brush|eraser|rename)"
+    },
+    {
+      "name": "ic_person",
+      "id": "0x7f0804db",
+      "role": 9,
+      "reason": "identity control; restrained hold, no spinning"
+    },
+    {
+      "name": "ic_play",
+      "id": "0x7f0804dc",
+      "role": 8,
+      "reason": "action rule: (play|video|gif)"
+    },
+    {
+      "name": "ic_play_arrow_white_24dp",
+      "id": "0x7f0804dd",
+      "role": 8,
+      "reason": "action rule: (play|video|gif)"
+    },
+    {
+      "name": "ic_play_onthumbnail",
+      "id": "0x7f0804de",
+      "role": 8,
+      "reason": "action rule: (play|video|gif)"
+    },
+    {
+      "name": "ic_pointhandle_anglelock_normal",
+      "id": "0x7f0804e3",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "ic_pointhandle_anglelock_select",
+      "id": "0x7f0804e4",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "ic_pointhandle_distancelock_normal",
+      "id": "0x7f0804e6",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "ic_pointhandle_distancelock_select",
+      "id": "0x7f0804e7",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "ic_premade_download",
+      "id": "0x7f0804e9",
+      "role": 16,
+      "reason": "action rule: (import|download|save)"
+    },
+    {
+      "name": "ic_premade_template",
+      "id": "0x7f0804eb",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_preset_preview_back",
+      "id": "0x7f0804ec",
+      "role": 0,
+      "reason": "action rule: (rotate|reset|repeat|sync)"
+    },
+    {
+      "name": "ic_prev_ctrl_point",
+      "id": "0x7f0804ed",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "ic_prev_element",
+      "id": "0x7f0804ee",
+      "role": 4,
+      "reason": "previous timeline item"
+    },
+    {
+      "name": "ic_preview_mode",
+      "id": "0x7f0804ef",
+      "role": 32,
+      "reason": "preview/visibility action, not previous navigation"
+    },
+    {
+      "name": "ic_preview_mode_grid_off",
+      "id": "0x7f0804f4",
+      "role": 27,
+      "reason": "preview/visibility action, not previous navigation"
+    },
+    {
+      "name": "ic_preview_mode_on",
+      "id": "0x7f0804f5",
+      "role": 32,
+      "reason": "preview/visibility action, not previous navigation"
+    },
+    {
+      "name": "ic_project_delete",
+      "id": "0x7f0804fb",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_project_duplicate",
+      "id": "0x7f0804fc",
+      "role": 13,
+      "reason": "action rule: (copy|duplicate)"
+    },
+    {
+      "name": "ic_project_export",
+      "id": "0x7f0804fd",
+      "role": 15,
+      "reason": "action rule: (export|share|upload)"
+    },
+    {
+      "name": "ic_project_lg",
+      "id": "0x7f0804fe",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_project_list_fps",
+      "id": "0x7f080500",
+      "role": 28,
+      "reason": "playback speed"
+    },
+    {
+      "name": "ic_project_list_menu_delete",
+      "id": "0x7f080501",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_project_list_menu_duplicate",
+      "id": "0x7f080502",
+      "role": 13,
+      "reason": "action rule: (copy|duplicate)"
+    },
+    {
+      "name": "ic_project_list_menu_export",
+      "id": "0x7f080503",
+      "role": 15,
+      "reason": "action rule: (export|share|upload)"
+    },
+    {
+      "name": "ic_project_list_menu_rename",
+      "id": "0x7f080504",
+      "role": 25,
+      "reason": "action rule: (pen|draw|editpoint|edit_points|brush|eraser|rename)"
+    },
+    {
+      "name": "ic_project_list_res",
+      "id": "0x7f080507",
+      "role": 22,
+      "reason": "action rule: (scale|aspect|project_list_res|resolution|size)"
+    },
+    {
+      "name": "ic_project_normal",
+      "id": "0x7f08050a",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_project_selected",
+      "id": "0x7f08050b",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_projects_off",
+      "id": "0x7f08050c",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_projects_on",
+      "id": "0x7f08050d",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_projectsetup_link",
+      "id": "0x7f08050e",
+      "role": 31,
+      "reason": "action rule: (link|projsize)"
+    },
+    {
+      "name": "ic_projectsetup_unlink",
+      "id": "0x7f08050f",
+      "role": 31,
+      "reason": "action rule: (link|projsize)"
+    },
+    {
+      "name": "ic_question_mark",
+      "id": "0x7f080510",
+      "role": 9,
+      "reason": "restrained information/communication"
+    },
+    {
+      "name": "ic_ranking_off",
+      "id": "0x7f080511",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ic_ranking_on",
+      "id": "0x7f080512",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ic_recommend",
+      "id": "0x7f080514",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ic_redo_white_24dp",
+      "id": "0x7f080515",
+      "role": 3,
+      "reason": "action rule: redo"
+    },
+    {
+      "name": "ic_rename_preset",
+      "id": "0x7f080516",
+      "role": 0,
+      "reason": "action rule: (rotate|reset|repeat|sync)"
+    },
+    {
+      "name": "ic_reverse",
+      "id": "0x7f080517",
+      "role": 2,
+      "reason": "action rule: (undo|rewind|reverse|replay)"
+    },
+    {
+      "name": "ic_rotate",
+      "id": "0x7f08051a",
+      "role": 0,
+      "reason": "action rule: (rotate|reset|repeat|sync)"
+    },
+    {
+      "name": "ic_rotate2",
+      "id": "0x7f08051b",
+      "role": 0,
+      "reason": "action rule: (rotate|reset|repeat|sync)"
+    },
+    {
+      "name": "ic_saturation",
+      "id": "0x7f08051c",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_save_preset",
+      "id": "0x7f08051d",
+      "role": 0,
+      "reason": "action rule: (rotate|reset|repeat|sync)"
+    },
+    {
+      "name": "ic_save_preset_disabled",
+      "id": "0x7f08051e",
+      "role": 0,
+      "reason": "action rule: (rotate|reset|repeat|sync)"
+    },
+    {
+      "name": "ic_save_preset_style",
+      "id": "0x7f08051f",
+      "role": 0,
+      "reason": "action rule: (rotate|reset|repeat|sync)"
+    },
+    {
+      "name": "ic_scale",
+      "id": "0x7f080520",
+      "role": 22,
+      "reason": "action rule: (scale|aspect|project_list_res|resolution|size)"
+    },
+    {
+      "name": "ic_scale2",
+      "id": "0x7f080521",
+      "role": 22,
+      "reason": "action rule: (scale|aspect|project_list_res|resolution|size)"
+    },
+    {
+      "name": "ic_scale3",
+      "id": "0x7f080522",
+      "role": 22,
+      "reason": "action rule: (scale|aspect|project_list_res|resolution|size)"
+    },
+    {
+      "name": "ic_screen_lock",
+      "id": "0x7f080523",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "ic_screen_lock_disable",
+      "id": "0x7f080524",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "ic_screen_unlock",
+      "id": "0x7f080525",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "ic_screen_unlock_disable",
+      "id": "0x7f080526",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "ic_search_black_24",
+      "id": "0x7f080527",
+      "role": 34,
+      "reason": "action rule: (search|spoid|picker)"
+    },
+    {
+      "name": "ic_search_white_24dp",
+      "id": "0x7f080528",
+      "role": 34,
+      "reason": "action rule: (search|spoid|picker)"
+    },
+    {
+      "name": "ic_selected_layer_checkmark",
+      "id": "0x7f08052a",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_settings_white_24dp",
+      "id": "0x7f08052b",
+      "role": 1,
+      "reason": "action rule: (settings|experimental)"
+    },
+    {
+      "name": "ic_share",
+      "id": "0x7f080532",
+      "role": 15,
+      "reason": "action rule: (export|share|upload)"
+    },
+    {
+      "name": "ic_share_download_wh",
+      "id": "0x7f080533",
+      "role": 15,
+      "reason": "action rule: (export|share|upload)"
+    },
+    {
+      "name": "ic_share_white_24dp",
+      "id": "0x7f080534",
+      "role": 15,
+      "reason": "action rule: (export|share|upload)"
+    },
+    {
+      "name": "ic_size_link",
+      "id": "0x7f080535",
+      "role": 31,
+      "reason": "action rule: (link|projsize)"
+    },
+    {
+      "name": "ic_size_unlink",
+      "id": "0x7f080536",
+      "role": 31,
+      "reason": "action rule: (link|projsize)"
+    },
+    {
+      "name": "ic_sparkles",
+      "id": "0x7f080539",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ic_spoid",
+      "id": "0x7f08053a",
+      "role": 34,
+      "reason": "action rule: (search|spoid|picker)"
+    },
+    {
+      "name": "ic_spoid_done",
+      "id": "0x7f08053b",
+      "role": 34,
+      "reason": "action rule: (search|spoid|picker)"
+    },
+    {
+      "name": "ic_stacked_paywall_checkmark_checked",
+      "id": "0x7f08053e",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_start_time",
+      "id": "0x7f080540",
+      "role": 29,
+      "reason": "action rule: (clock|duration|time|calendar|fps)"
+    },
+    {
+      "name": "ic_tab_fill",
+      "id": "0x7f08055e",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_tab_gradation",
+      "id": "0x7f08055f",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_tab_media",
+      "id": "0x7f080560",
+      "role": 27,
+      "reason": "action rule: (image|photo|media|visual)"
+    },
+    {
+      "name": "ic_template_import_back",
+      "id": "0x7f080561",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "ic_template_import_close",
+      "id": "0x7f080562",
+      "role": 16,
+      "reason": "action rule: (import|download|save)"
+    },
+    {
+      "name": "ic_template_import_edit",
+      "id": "0x7f080563",
+      "role": 16,
+      "reason": "action rule: (import|download|save)"
+    },
+    {
+      "name": "ic_template_import_save",
+      "id": "0x7f080564",
+      "role": 16,
+      "reason": "action rule: (import|download|save)"
+    },
+    {
+      "name": "ic_templates_off",
+      "id": "0x7f080565",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_templates_on",
+      "id": "0x7f080566",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_toast_checkmark",
+      "id": "0x7f08056c",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_transform",
+      "id": "0x7f08056e",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ic_trim_split",
+      "id": "0x7f080573",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ic_tutorial_button",
+      "id": "0x7f080576",
+      "role": 35,
+      "reason": "restrained project/template"
+    },
+    {
+      "name": "ic_tutorial_normal",
+      "id": "0x7f080579",
+      "role": 35,
+      "reason": "restrained project/template"
+    },
+    {
+      "name": "ic_tutorial_play",
+      "id": "0x7f08057a",
+      "role": 8,
+      "reason": "action rule: (play|video|gif)"
+    },
+    {
+      "name": "ic_tutorial_selected",
+      "id": "0x7f08057b",
+      "role": 35,
+      "reason": "restrained project/template"
+    },
+    {
+      "name": "ic_tutorials_off",
+      "id": "0x7f08057c",
+      "role": 35,
+      "reason": "restrained project/template"
+    },
+    {
+      "name": "ic_tutorials_on",
+      "id": "0x7f08057d",
+      "role": 35,
+      "reason": "restrained project/template"
+    },
+    {
+      "name": "ic_undo_white_24dp",
+      "id": "0x7f08057e",
+      "role": 2,
+      "reason": "action rule: (undo|rewind|reverse|replay)"
+    },
+    {
+      "name": "ic_upload_project_big",
+      "id": "0x7f08057f",
+      "role": 15,
+      "reason": "action rule: (export|share|upload)"
+    },
+    {
+      "name": "ic_userguide",
+      "id": "0x7f080580",
+      "role": 9,
+      "reason": "restrained information/communication"
+    },
+    {
+      "name": "ic_videocam_white_24dp",
+      "id": "0x7f080581",
+      "role": 8,
+      "reason": "action rule: (play|video|gif)"
+    },
+    {
+      "name": "ic_view_all_arrow",
+      "id": "0x7f080585",
+      "role": 5,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_viewmode_pixel_preview_off",
+      "id": "0x7f08058c",
+      "role": 27,
+      "reason": "preview/visibility action, not previous navigation"
+    },
+    {
+      "name": "ic_viewmode_pixel_preview_on",
+      "id": "0x7f08058d",
+      "role": 27,
+      "reason": "preview/visibility action, not previous navigation"
+    },
+    {
+      "name": "ic_visibility",
+      "id": "0x7f080590",
+      "role": 32,
+      "reason": "action rule: (visibility|preview_mode_solo)"
+    },
+    {
+      "name": "ic_visibility_black_24dp",
+      "id": "0x7f080591",
+      "role": 32,
+      "reason": "action rule: (visibility|preview_mode_solo)"
+    },
+    {
+      "name": "ic_volume_up_white_24dp",
+      "id": "0x7f080594",
+      "role": 17,
+      "reason": "action rule: (audio|voice|volume|eq|mute)"
+    },
+    {
+      "name": "ic_warning",
+      "id": "0x7f080595",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_warning_black_24dp",
+      "id": "0x7f080596",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_xml_upload",
+      "id": "0x7f080598",
+      "role": 15,
+      "reason": "action rule: (export|share|upload)"
+    },
+    {
+      "name": "import_pause",
+      "id": "0x7f0805a4",
+      "role": 9,
+      "reason": "action rule: (pause|stop)"
+    },
+    {
+      "name": "import_play",
+      "id": "0x7f0805a5",
+      "role": 8,
+      "reason": "action rule: (play|video|gif)"
+    },
+    {
+      "name": "material_ic_clear_black_24dp",
+      "id": "0x7f0805c1",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "material_ic_edit_black_24dp",
+      "id": "0x7f0805c2",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "material_ic_keyboard_arrow_left_black_24dp",
+      "id": "0x7f0805c3",
+      "role": 24,
+      "reason": "action rule: (text|keyboard|format_bold|format_italic|format_size|underlined|subtitle|xml|code)"
+    },
+    {
+      "name": "material_ic_keyboard_arrow_right_black_24dp",
+      "id": "0x7f0805c6",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "material_ic_menu_arrow_down_black_24dp",
+      "id": "0x7f0805c7",
+      "role": 6,
+      "reason": "action rule: (dropdown|expandable|arrow_down)"
+    },
+    {
+      "name": "material_ic_menu_arrow_up_black_24dp",
+      "id": "0x7f0805c8",
+      "role": 7,
+      "reason": "action rule: (dropdown_expanded|solid_up|expanded|arrow_up)"
+    },
+    {
+      "name": "mtrl_ic_arrow_drop_down",
+      "id": "0x7f0805e0",
+      "role": 6,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "mtrl_ic_arrow_drop_up",
+      "id": "0x7f0805e1",
+      "role": 7,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "mtrl_ic_cancel",
+      "id": "0x7f0805e2",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "mtrl_ic_check_mark",
+      "id": "0x7f0805e3",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "mtrl_ic_error",
+      "id": "0x7f0805e6",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_preview_mode_solo_on",
+      "id": "0x7f0804f9",
+      "role": 32,
+      "reason": "preview/visibility action, not previous navigation"
+    },
+    {
+      "name": "ic_preview_mode_solo_off",
+      "id": "0x7f0804f6",
+      "role": 32,
+      "reason": "preview/visibility action, not previous navigation"
+    },
+    {
+      "name": "ic_preview_mode_solo_off_50",
+      "id": "0x7f0804f7",
+      "role": 32,
+      "reason": "preview/visibility action, not previous navigation"
+    },
+    {
+      "name": "ic_preview_mode_solo_off_disabled",
+      "id": "0x7f0804f8",
+      "role": 32,
+      "reason": "preview/visibility action, not previous navigation"
+    },
+    {
+      "name": "ic_visibility_off",
+      "id": "0x7f080592",
+      "role": 32,
+      "reason": "action rule: (visibility|preview_mode_solo)"
+    },
+    {
+      "name": "ic_visibility_off_black_24dp",
+      "id": "0x7f080593",
+      "role": 32,
+      "reason": "action rule: (visibility|preview_mode_solo)"
+    },
+    {
+      "name": "design_ic_visibility",
+      "id": "0x7f0802ac",
+      "role": 32,
+      "reason": "action rule: (visibility|preview_mode_solo)"
+    },
+    {
+      "name": "design_ic_visibility_off",
+      "id": "0x7f0802ad",
+      "role": 32,
+      "reason": "action rule: (visibility|preview_mode_solo)"
+    },
+    {
+      "name": "avd_hide_password__0",
+      "id": "0x7f08001a",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "avd_show_password__0",
+      "id": "0x7f08001d",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "m3_avd_hide_password__0",
+      "id": "0x7f080085",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "m3_avd_show_password__0",
+      "id": "0x7f080088",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "ac_ic_border_center",
+      "id": "0x7f080122",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ac_ic_border_inside",
+      "id": "0x7f080123",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ac_ic_border_outline",
+      "id": "0x7f080124",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ac_ic_bordersh",
+      "id": "0x7f080125",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ac_ic_skew",
+      "id": "0x7f080155",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ic_skew",
+      "id": "0x7f080537",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ic_align_bottom_screen",
+      "id": "0x7f080368",
+      "role": 21,
+      "reason": "action rule: (align.*(?:top|bottom|vert)|vertical|move_pivot)"
+    },
+    {
+      "name": "ic_align_bottom_screen_bl",
+      "id": "0x7f080369",
+      "role": 21,
+      "reason": "action rule: (align.*(?:top|bottom|vert)|vertical|move_pivot)"
+    },
+    {
+      "name": "ic_align_centerhorizontally_screen",
+      "id": "0x7f08036a",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ic_align_centerhorizontally_screen_bl",
+      "id": "0x7f08036b",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ic_align_centervertically_screen",
+      "id": "0x7f08036c",
+      "role": 21,
+      "reason": "action rule: (align.*(?:top|bottom|vert)|vertical|move_pivot)"
+    },
+    {
+      "name": "ic_align_centervertically_screen_bl",
+      "id": "0x7f08036d",
+      "role": 21,
+      "reason": "action rule: (align.*(?:top|bottom|vert)|vertical|move_pivot)"
+    },
+    {
+      "name": "ic_align_distribute_horizontally_screen_bl",
+      "id": "0x7f08036e",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ic_align_distribute_timeline",
+      "id": "0x7f08036f",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ic_align_distribute_vertically_screen_bl",
+      "id": "0x7f080370",
+      "role": 21,
+      "reason": "action rule: (align.*(?:top|bottom|vert)|vertical|move_pivot)"
+    },
+    {
+      "name": "ic_align_left_screen",
+      "id": "0x7f080371",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ic_align_left_screen_bl",
+      "id": "0x7f080372",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ic_align_left_timeline",
+      "id": "0x7f080373",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ic_align_right_screen",
+      "id": "0x7f080374",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ic_align_right_screen_bl",
+      "id": "0x7f080375",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ic_align_right_timeline",
+      "id": "0x7f080376",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ic_align_top_screen",
+      "id": "0x7f080377",
+      "role": 21,
+      "reason": "action rule: (align.*(?:top|bottom|vert)|vertical|move_pivot)"
+    },
+    {
+      "name": "ic_align_top_screen_bl",
+      "id": "0x7f080378",
+      "role": 21,
+      "reason": "action rule: (align.*(?:top|bottom|vert)|vertical|move_pivot)"
+    },
+    {
+      "name": "ic_distribute_horizontally_screen",
+      "id": "0x7f0803fe",
+      "role": 20,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_distribute_timeline",
+      "id": "0x7f0803ff",
+      "role": 29,
+      "reason": "action rule: (clock|duration|time|calendar|fps)"
+    },
+    {
+      "name": "ic_distribute_vertically_screen",
+      "id": "0x7f080400",
+      "role": 21,
+      "reason": "action rule: (align.*(?:top|bottom|vert)|vertical|move_pivot)"
+    },
+    {
+      "name": "ic_layer_allmultiselect",
+      "id": "0x7f080487",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_layer_clearselection",
+      "id": "0x7f080488",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_layer_copy_paste_menu",
+      "id": "0x7f080489",
+      "role": 13,
+      "reason": "action rule: (copy|duplicate)"
+    },
+    {
+      "name": "ic_project_list_menu_select",
+      "id": "0x7f080505",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_project_list_sort_menu",
+      "id": "0x7f080509",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_media_multiadd_order",
+      "id": "0x7f0804a1",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_media_multiadd_start",
+      "id": "0x7f0804a2",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_mediabrowser_multiselect",
+      "id": "0x7f0804a4",
+      "role": 27,
+      "reason": "action rule: (image|photo|media|visual)"
+    },
+    {
+      "name": "ic_texture_fill_mode_fill",
+      "id": "0x7f080567",
+      "role": 24,
+      "reason": "action rule: (text|keyboard|format_bold|format_italic|format_size|underlined|subtitle|xml|code)"
+    },
+    {
+      "name": "ic_texture_fill_mode_fit",
+      "id": "0x7f080568",
+      "role": 24,
+      "reason": "action rule: (text|keyboard|format_bold|format_italic|format_size|underlined|subtitle|xml|code)"
+    },
+    {
+      "name": "ic_texture_fill_mode_stretch",
+      "id": "0x7f080569",
+      "role": 24,
+      "reason": "action rule: (text|keyboard|format_bold|format_italic|format_size|underlined|subtitle|xml|code)"
+    },
+    {
+      "name": "abc_ic_menu_selectall_mtrl_alpha",
+      "id": "0x7f0800c7",
+      "role": 23,
+      "reason": "action rule: (mask|clipping|opacity|blend|alpha)"
+    },
+    {
+      "name": "ac_cue_collapse",
+      "id": "0x7f080109",
+      "role": 20,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ac_cue_expand",
+      "id": "0x7f08010a",
+      "role": 20,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ac_ic_current_sel",
+      "id": "0x7f08012a",
+      "role": 20,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ac_speedgrip_left",
+      "id": "0x7f080191",
+      "role": 28,
+      "reason": "playback speed"
+    },
+    {
+      "name": "ac_speedgrip_right",
+      "id": "0x7f080192",
+      "role": 28,
+      "reason": "playback speed"
+    },
+    {
+      "name": "ac_swipe_guide",
+      "id": "0x7f080193",
+      "role": 20,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ac_trackgrip",
+      "id": "0x7f080197",
+      "role": 20,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ac_trimgrip_left",
+      "id": "0x7f080198",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "ac_trimgrip_right",
+      "id": "0x7f080199",
+      "role": 20,
+      "reason": "action rule: (align|move|transform|skew|sliders|split|trim)"
+    },
+    {
+      "name": "btn_createproject_size_linked",
+      "id": "0x7f080261",
+      "role": 31,
+      "reason": "action rule: (link|projsize)"
+    },
+    {
+      "name": "btn_createproject_size_unlinked",
+      "id": "0x7f080262",
+      "role": 31,
+      "reason": "action rule: (link|projsize)"
+    },
+    {
+      "name": "ic_ac_trackheader_sel",
+      "id": "0x7f08034b",
+      "role": 20,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_drag_handle_24dp",
+      "id": "0x7f080407",
+      "role": 20,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_element_normal",
+      "id": "0x7f080429",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_element_selected",
+      "id": "0x7f08042c",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_multiselect_cue",
+      "id": "0x7f0804b5",
+      "role": 20,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_swipe",
+      "id": "0x7f08055c",
+      "role": 20,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_titlearrow",
+      "id": "0x7f08056a",
+      "role": 20,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_titlearrow_two",
+      "id": "0x7f08056b",
+      "role": 20,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_videotrim_grip_left",
+      "id": "0x7f080582",
+      "role": 8,
+      "reason": "action rule: (play|video|gif)"
+    },
+    {
+      "name": "ic_videotrim_grip_right",
+      "id": "0x7f080583",
+      "role": 8,
+      "reason": "action rule: (play|video|gif)"
+    },
+    {
+      "name": "ic_videotrim_seekgrip",
+      "id": "0x7f080584",
+      "role": 8,
+      "reason": "action rule: (play|video|gif)"
+    },
+    {
+      "name": "icon_link",
+      "id": "0x7f08059b",
+      "role": 31,
+      "reason": "action rule: (link|projsize)"
+    },
+    {
+      "name": "ac_grip",
+      "id": "0x7f080113",
+      "role": 20,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ac_ic_add_point_filled",
+      "id": "0x7f080117",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ac_ic_add_point_outline",
+      "id": "0x7f080118",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ac_ic_delete_point_filled",
+      "id": "0x7f08012f",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_ac_ic_delete_point_outline",
+      "id": "0x7f080344",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ac_ic_close_path",
+      "id": "0x7f080128",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ac_ic_path_close",
+      "id": "0x7f08014a",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ac_ic_path_open",
+      "id": "0x7f08014b",
+      "role": 25,
+      "reason": "action rule: (pen|draw|editpoint|edit_points|brush|eraser|rename)"
+    },
+    {
+      "name": "ac_ic_vertex_curved",
+      "id": "0x7f080161",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ac_ic_vertex_sharp",
+      "id": "0x7f080162",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_add_ctrl_point",
+      "id": "0x7f080353",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_delete_ctrl_point",
+      "id": "0x7f0803fb",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_main_ctrl_point",
+      "id": "0x7f08049c",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_point_add",
+      "id": "0x7f0804e0",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_point_del",
+      "id": "0x7f0804e1",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_contour",
+      "id": "0x7f0803e3",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_contour_menu",
+      "id": "0x7f0803e4",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_add_contour",
+      "id": "0x7f080352",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_colorpicker_wheel",
+      "id": "0x7f0803e0",
+      "role": 34,
+      "reason": "action rule: (search|spoid|picker)"
+    },
+    {
+      "name": "ic_colorpicker_wheel_select",
+      "id": "0x7f0803e1",
+      "role": 34,
+      "reason": "action rule: (search|spoid|picker)"
+    },
+    {
+      "name": "ic_color_unabled",
+      "id": "0x7f0803db",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_offset_amount",
+      "id": "0x7f0804c1",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_handdrawing_size",
+      "id": "0x7f08045d",
+      "role": 25,
+      "reason": "action rule: (pen|draw|editpoint|edit_points|brush|eraser|rename)"
+    },
+    {
+      "name": "cap_but",
+      "id": "0x7f08026a",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "cap_butt_select",
+      "id": "0x7f08026b",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "cap_round",
+      "id": "0x7f08026d",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "cap_round_select",
+      "id": "0x7f08026e",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "cap_square",
+      "id": "0x7f080270",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "cap_square_select",
+      "id": "0x7f080271",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "join_bevel",
+      "id": "0x7f0805a7",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "join_bevel_select",
+      "id": "0x7f0805a8",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "join_miter",
+      "id": "0x7f0805aa",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "join_miter_select",
+      "id": "0x7f0805ab",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "join_round",
+      "id": "0x7f0805ad",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "join_round_select",
+      "id": "0x7f0805ae",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "mini_cur_color",
+      "id": "0x7f0805ce",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_spoid_preview",
+      "id": "0x7f08053c",
+      "role": 34,
+      "reason": "eyedropper sampling preview"
+    },
+    {
+      "name": "ic_startend_arrow",
+      "id": "0x7f080541",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ic_startend_diamond",
+      "id": "0x7f080542",
+      "role": 18,
+      "reason": "action rule: (keyframe|diamond)"
+    },
+    {
+      "name": "ic_startend_fillarrow",
+      "id": "0x7f080543",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_startend_fillcircle",
+      "id": "0x7f080544",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_startend_filldiamond",
+      "id": "0x7f080545",
+      "role": 18,
+      "reason": "action rule: (keyframe|diamond)"
+    },
+    {
+      "name": "ic_startend_fillsquare",
+      "id": "0x7f080546",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_startend_fillteardrop",
+      "id": "0x7f080547",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_startend_hollowarrow",
+      "id": "0x7f080548",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ic_startend_hollowcircle",
+      "id": "0x7f080549",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ic_startend_hollowteardrop",
+      "id": "0x7f08054a",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ic_startend_long_arrow",
+      "id": "0x7f08054b",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ic_startend_long_circle",
+      "id": "0x7f08054c",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ic_startend_long_diamond",
+      "id": "0x7f08054d",
+      "role": 18,
+      "reason": "action rule: (keyframe|diamond)"
+    },
+    {
+      "name": "ic_startend_long_fillarrow",
+      "id": "0x7f08054e",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_startend_long_fillcircle",
+      "id": "0x7f08054f",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_startend_long_filldia",
+      "id": "0x7f080550",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_startend_long_fillsquare",
+      "id": "0x7f080551",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_startend_long_fillteardrop",
+      "id": "0x7f080552",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_startend_long_holarrow",
+      "id": "0x7f080553",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ic_startend_long_holteardrop",
+      "id": "0x7f080554",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ic_startend_long_square",
+      "id": "0x7f080555",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ic_startend_long_tline",
+      "id": "0x7f080556",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ic_startend_square",
+      "id": "0x7f080557",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ic_startend_tline",
+      "id": "0x7f080558",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ac_ic_add_keyframe",
+      "id": "0x7f080116",
+      "role": 18,
+      "reason": "action rule: (keyframe|diamond)"
+    },
+    {
+      "name": "ac_ic_delete_keyframe",
+      "id": "0x7f08012e",
+      "role": 12,
+      "reason": "remove keyframe"
+    },
+    {
+      "name": "ic_keyframe",
+      "id": "0x7f08047b",
+      "role": 18,
+      "reason": "action rule: (keyframe|diamond)"
+    },
+    {
+      "name": "ic_keyframe_add",
+      "id": "0x7f08047c",
+      "role": 18,
+      "reason": "action rule: (keyframe|diamond)"
+    },
+    {
+      "name": "ic_keyframe_add_big",
+      "id": "0x7f08047d",
+      "role": 18,
+      "reason": "action rule: (keyframe|diamond)"
+    },
+    {
+      "name": "ic_keyframe_add_hollow",
+      "id": "0x7f08047e",
+      "role": 18,
+      "reason": "action rule: (keyframe|diamond)"
+    },
+    {
+      "name": "ic_keyframe_delete",
+      "id": "0x7f08047f",
+      "role": 12,
+      "reason": "remove keyframe"
+    },
+    {
+      "name": "ic_keyframe_delete_big",
+      "id": "0x7f080480",
+      "role": 12,
+      "reason": "remove keyframe"
+    },
+    {
+      "name": "ic_keyframe_edit",
+      "id": "0x7f080481",
+      "role": 18,
+      "reason": "action rule: (keyframe|diamond)"
+    },
+    {
+      "name": "ic_keyframe_opts_big",
+      "id": "0x7f080482",
+      "role": 18,
+      "reason": "action rule: (keyframe|diamond)"
+    },
+    {
+      "name": "ic_keyframe_pos",
+      "id": "0x7f080483",
+      "role": 18,
+      "reason": "action rule: (keyframe|diamond)"
+    },
+    {
+      "name": "ic_keyframe_sign",
+      "id": "0x7f080484",
+      "role": 18,
+      "reason": "action rule: (keyframe|diamond)"
+    },
+    {
+      "name": "ac_ic_keyframe_hollow",
+      "id": "0x7f08013d",
+      "role": 18,
+      "reason": "action rule: (keyframe|diamond)"
+    },
+    {
+      "name": "ac_ic_keyframe_filled_tiny",
+      "id": "0x7f08013c",
+      "role": 18,
+      "reason": "action rule: (keyframe|diamond)"
+    },
+    {
+      "name": "ac_ic_keyframe_hollow_tiny",
+      "id": "0x7f08013e",
+      "role": 18,
+      "reason": "action rule: (keyframe|diamond)"
+    },
+    {
+      "name": "abc_star_black_48dp",
+      "id": "0x7f0800e8",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "abc_star_half_black_48dp",
+      "id": "0x7f0800e9",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "creator_program_tokens",
+      "id": "0x7f0802a8",
+      "role": 18,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "creator_ranking_podium",
+      "id": "0x7f0802aa",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "diamond",
+      "id": "0x7f0802b0",
+      "role": 18,
+      "reason": "action rule: (keyframe|diamond)"
+    },
+    {
+      "name": "ic_element_recommend_loading",
+      "id": "0x7f08042b",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_iap_cue",
+      "id": "0x7f08046a",
+      "role": 18,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_new",
+      "id": "0x7f0804b6",
+      "role": 18,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_premade_preset",
+      "id": "0x7f0804ea",
+      "role": 0,
+      "reason": "action rule: (rotate|reset|repeat|sync)"
+    },
+    {
+      "name": "ic_status_tokens",
+      "id": "0x7f08055a",
+      "role": 18,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ranking_badge",
+      "id": "0x7f080628",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ranking_badge_medal",
+      "id": "0x7f080629",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "applovin_ic_baseline_add_circle_outline",
+      "id": "0x7f08020a",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_advanced_easingcurve",
+      "id": "0x7f080367",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_animate_curve",
+      "id": "0x7f08037b",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ac_ic_anim_curve",
+      "id": "0x7f080119",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_curve_asymmetric",
+      "id": "0x7f0803ec",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_curve_ease_in",
+      "id": "0x7f0803ed",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_curve_ease_in_out",
+      "id": "0x7f0803ee",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_curve_ease_out",
+      "id": "0x7f0803ef",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_curve_in_ctrl_point",
+      "id": "0x7f0803f0",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_curve_in_ctrl_point_add",
+      "id": "0x7f0803f1",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_curve_in_ctrl_point_delete",
+      "id": "0x7f0803f2",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_curve_linear",
+      "id": "0x7f0803f3",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_curve_mirror",
+      "id": "0x7f0803f4",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_curve_out_ctrl_point",
+      "id": "0x7f0803f5",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_curve_out_ctrl_point_add",
+      "id": "0x7f0803f6",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_curve_out_ctrl_point_delete",
+      "id": "0x7f0803f7",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_curve_separate",
+      "id": "0x7f0803f8",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_curve_straight",
+      "id": "0x7f0803f9",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_easing_bezier_easein",
+      "id": "0x7f08040d",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_easing_bezier_easeinout",
+      "id": "0x7f08040e",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_easing_bezier_easeout",
+      "id": "0x7f08040f",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_easing_bouncein",
+      "id": "0x7f080410",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_easing_bounceout",
+      "id": "0x7f080411",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_easing_custom",
+      "id": "0x7f080412",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_easing_elastic_in",
+      "id": "0x7f080413",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_easing_elastic_out",
+      "id": "0x7f080414",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_easing_jitter",
+      "id": "0x7f080415",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_easing_linear",
+      "id": "0x7f080416",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_easing_oscillate",
+      "id": "0x7f080417",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_easing_random",
+      "id": "0x7f080418",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_easing_repeat",
+      "id": "0x7f080419",
+      "role": 0,
+      "reason": "action rule: (rotate|reset|repeat|sync)"
+    },
+    {
+      "name": "ic_easing_stairbounce",
+      "id": "0x7f08041a",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_easing_stairstep",
+      "id": "0x7f08041b",
+      "role": 19,
+      "reason": "action rule: (easing|curve|speed)"
+    },
+    {
+      "name": "ic_key_ease_to_ease",
+      "id": "0x7f080470",
+      "role": 19,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_key_ease_to_hold",
+      "id": "0x7f080471",
+      "role": 19,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_key_ease_to_linear",
+      "id": "0x7f080472",
+      "role": 19,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_key_flex",
+      "id": "0x7f080473",
+      "role": 19,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_key_hold_to_ease",
+      "id": "0x7f080474",
+      "role": 19,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_key_hold_to_hold",
+      "id": "0x7f080475",
+      "role": 19,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_key_hold_to_linear",
+      "id": "0x7f080476",
+      "role": 19,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_key_linear_to_ease",
+      "id": "0x7f080477",
+      "role": 19,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_key_linear_to_hold",
+      "id": "0x7f080478",
+      "role": 19,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_key_linear_to_linear",
+      "id": "0x7f080479",
+      "role": 19,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "applovin_exo_ic_speed",
+      "id": "0x7f0801f6",
+      "role": 28,
+      "reason": "playback speed"
+    },
+    {
+      "name": "exo_ic_speed",
+      "id": "0x7f0802cc",
+      "role": 28,
+      "reason": "playback speed"
+    },
+    {
+      "name": "ic_add_arrow",
+      "id": "0x7f08034e",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_add_circle",
+      "id": "0x7f080350",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_add_pie",
+      "id": "0x7f08035a",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_add_polygon",
+      "id": "0x7f08035b",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_add_roundrect",
+      "id": "0x7f08035d",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_add_square",
+      "id": "0x7f08035e",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_add_star",
+      "id": "0x7f08035f",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_add_triangle",
+      "id": "0x7f080362",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_combine_shape",
+      "id": "0x7f0803e2",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_emptyshape",
+      "id": "0x7f080432",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_fillshape",
+      "id": "0x7f080451",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_exclude_group_bl",
+      "id": "0x7f08043b",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_masking_group_bl",
+      "id": "0x7f08049d",
+      "role": 23,
+      "reason": "action rule: (mask|clipping|opacity|blend|alpha)"
+    },
+    {
+      "name": "ic_border",
+      "id": "0x7f080399",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_ac_ic_stroke",
+      "id": "0x7f080348",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ac_ic_stroke_tab",
+      "id": "0x7f08015a",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ac_ic_shadow",
+      "id": "0x7f080153",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "ic_stroke_none",
+      "id": "0x7f08055b",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "applovin_exo_icon_shuffle_off",
+      "id": "0x7f080205",
+      "role": 35,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "applovin_exo_icon_shuffle_on",
+      "id": "0x7f080206",
+      "role": 35,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "exo_icon_shuffle_off",
+      "id": "0x7f0802db",
+      "role": 35,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "exo_icon_shuffle_on",
+      "id": "0x7f0802dc",
+      "role": 35,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_camera_parallel",
+      "id": "0x7f0803a8",
+      "role": 27,
+      "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    },
+    {
+      "name": "ic_camera_perspective",
+      "id": "0x7f0803a9",
+      "role": 27,
+      "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    },
+    {
+      "name": "ic_cameraoption_focusblur",
+      "id": "0x7f0803ab",
+      "role": 27,
+      "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    },
+    {
+      "name": "ic_cameraoption_fog",
+      "id": "0x7f0803ac",
+      "role": 27,
+      "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    },
+    {
+      "name": "ic_cameraoption_parallel_select",
+      "id": "0x7f0803ad",
+      "role": 27,
+      "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    },
+    {
+      "name": "ic_cameraoption_perspective",
+      "id": "0x7f0803ae",
+      "role": 27,
+      "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    },
+    {
+      "name": "ic_cameraoption_perspective_select",
+      "id": "0x7f0803af",
+      "role": 27,
+      "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    },
+    {
+      "name": "ic_preview_mode_camera_off",
+      "id": "0x7f0804f0",
+      "role": 27,
+      "reason": "preview/visibility action, not previous navigation"
+    },
+    {
+      "name": "ic_preview_mode_camera_on",
+      "id": "0x7f0804f1",
+      "role": 27,
+      "reason": "preview/visibility action, not previous navigation"
+    },
+    {
+      "name": "ic_preview_mode_canvas_off",
+      "id": "0x7f0804f2",
+      "role": 27,
+      "reason": "preview/visibility action, not previous navigation"
+    },
+    {
+      "name": "ic_preview_mode_canvas_on",
+      "id": "0x7f0804f3",
+      "role": 27,
+      "reason": "preview/visibility action, not previous navigation"
+    },
+    {
+      "name": "ic_viewmode_canvas_zoom_off",
+      "id": "0x7f080587",
+      "role": 27,
+      "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    },
+    {
+      "name": "ic_viewmode_canvas_zoom_on",
+      "id": "0x7f080588",
+      "role": 27,
+      "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    },
+    {
+      "name": "ic_viewmode_panel_close",
+      "id": "0x7f080589",
+      "role": 27,
+      "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    },
+    {
+      "name": "ic_viewmode_panel_close_camera",
+      "id": "0x7f08058a",
+      "role": 27,
+      "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    },
+    {
+      "name": "ic_viewmode_panel_open",
+      "id": "0x7f08058b",
+      "role": 27,
+      "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    },
+    {
+      "name": "ic_viewmode_zoom_in",
+      "id": "0x7f08058e",
+      "role": 27,
+      "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    },
+    {
+      "name": "ic_viewmode_zoom_out",
+      "id": "0x7f08058f",
+      "role": 27,
+      "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    },
+    {
+      "name": "ic_project_list_ratio",
+      "id": "0x7f080506",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_crop_landscape_white_24dp",
+      "id": "0x7f0803e9",
+      "role": 27,
+      "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    },
+    {
+      "name": "ic_shape_oneway",
+      "id": "0x7f08052d",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_shape_oneway_disable",
+      "id": "0x7f08052e",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_shape_twoway",
+      "id": "0x7f080530",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_shape_twoway_disable",
+      "id": "0x7f080531",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_snap2",
+      "id": "0x7f080538",
+      "role": 27,
+      "reason": "restrained selection/view"
+    },
+    {
+      "name": "ic_plus_minus",
+      "id": "0x7f0804df",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "btn_checkbox_checked_mtrl",
+      "id": "0x7f08025c",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "btn_checkbox_unchecked_mtrl",
+      "id": "0x7f08025e",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "btn_radio_off_mtrl",
+      "id": "0x7f080264",
+      "role": 27,
+      "reason": "restrained selection/view"
+    },
+    {
+      "name": "btn_radio_on_mtrl",
+      "id": "0x7f080266",
+      "role": 27,
+      "reason": "restrained selection/view"
+    },
+    {
+      "name": "checkbox_checked",
+      "id": "0x7f080276",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "checkbox_disabled",
+      "id": "0x7f080277",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "checkbox_unchecked",
+      "id": "0x7f080279",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_paywall_checkbox_unchecked",
+      "id": "0x7f0804d3",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_paywall_unchecked_circle",
+      "id": "0x7f0804d9",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_stacked_paywall_checkmark_unchecked",
+      "id": "0x7f08053f",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "indeterminate_static",
+      "id": "0x7f0805a6",
+      "role": 27,
+      "reason": "restrained selection/view"
+    },
+    {
+      "name": "mtrl_ic_checkbox_checked",
+      "id": "0x7f0805e4",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "mtrl_ic_checkbox_unchecked",
+      "id": "0x7f0805e5",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "mtrl_ic_indeterminate",
+      "id": "0x7f0805e7",
+      "role": 27,
+      "reason": "restrained selection/view"
+    },
+    {
+      "name": "applovin_exo_ic_check",
+      "id": "0x7f0801e9",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "exo_ic_check",
+      "id": "0x7f0802bf",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "applovin_exo_ic_pause_circle_filled",
+      "id": "0x7f0801f0",
+      "role": 9,
+      "reason": "action rule: (pause|stop)"
+    },
+    {
+      "name": "applovin_exo_ic_play_circle_filled",
+      "id": "0x7f0801f1",
+      "role": 8,
+      "reason": "action rule: (play|video|gif)"
+    },
+    {
+      "name": "applovin_exo_icon_pause",
+      "id": "0x7f0801fe",
+      "role": 9,
+      "reason": "action rule: (pause|stop)"
+    },
+    {
+      "name": "applovin_exo_icon_play",
+      "id": "0x7f0801ff",
+      "role": 8,
+      "reason": "action rule: (play|video|gif)"
+    },
+    {
+      "name": "applovin_exo_icon_stop",
+      "id": "0x7f080207",
+      "role": 9,
+      "reason": "action rule: (pause|stop)"
+    },
+    {
+      "name": "exo_ic_pause_circle_filled",
+      "id": "0x7f0802c6",
+      "role": 9,
+      "reason": "action rule: (pause|stop)"
+    },
+    {
+      "name": "exo_ic_play_circle_filled",
+      "id": "0x7f0802c7",
+      "role": 8,
+      "reason": "action rule: (play|video|gif)"
+    },
+    {
+      "name": "exo_icon_pause",
+      "id": "0x7f0802d4",
+      "role": 9,
+      "reason": "action rule: (pause|stop)"
+    },
+    {
+      "name": "exo_icon_play",
+      "id": "0x7f0802d5",
+      "role": 8,
+      "reason": "action rule: (play|video|gif)"
+    },
+    {
+      "name": "exo_icon_stop",
+      "id": "0x7f0802dd",
+      "role": 9,
+      "reason": "action rule: (pause|stop)"
+    },
+    {
+      "name": "applovin_ic_pause_icon",
+      "id": "0x7f08022c",
+      "role": 9,
+      "reason": "action rule: (pause|stop)"
+    },
+    {
+      "name": "applovin_ic_play_icon",
+      "id": "0x7f08022d",
+      "role": 8,
+      "reason": "action rule: (play|video|gif)"
+    },
+    {
+      "name": "applovin_exo_ic_fullscreen_enter",
+      "id": "0x7f0801ee",
+      "role": 27,
+      "reason": "restrained selection/view"
+    },
+    {
+      "name": "applovin_exo_ic_fullscreen_exit",
+      "id": "0x7f0801ef",
+      "role": 27,
+      "reason": "exit fullscreen viewport"
+    },
+    {
+      "name": "applovin_exo_icon_fullscreen_enter",
+      "id": "0x7f0801fb",
+      "role": 27,
+      "reason": "restrained selection/view"
+    },
+    {
+      "name": "applovin_exo_icon_fullscreen_exit",
+      "id": "0x7f0801fc",
+      "role": 27,
+      "reason": "exit fullscreen viewport"
+    },
+    {
+      "name": "exo_ic_fullscreen_enter",
+      "id": "0x7f0802c4",
+      "role": 27,
+      "reason": "restrained selection/view"
+    },
+    {
+      "name": "exo_ic_fullscreen_exit",
+      "id": "0x7f0802c5",
+      "role": 27,
+      "reason": "exit fullscreen viewport"
+    },
+    {
+      "name": "exo_icon_fullscreen_enter",
+      "id": "0x7f0802d1",
+      "role": 27,
+      "reason": "restrained selection/view"
+    },
+    {
+      "name": "exo_icon_fullscreen_exit",
+      "id": "0x7f0802d2",
+      "role": 27,
+      "reason": "exit fullscreen viewport"
+    },
+    {
+      "name": "applovin_ic_check_mark_bordered",
+      "id": "0x7f08020b",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "applovin_ic_check_mark_borderless",
+      "id": "0x7f08020c",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "fui_ic_check_circle_black_128dp",
+      "id": "0x7f080315",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ac_ic_trimleft",
+      "id": "0x7f08015f",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "ac_ic_trimright",
+      "id": "0x7f080160",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "ac_ic_retime_extend_start",
+      "id": "0x7f08014e",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "ac_ic_retime_reduce_start",
+      "id": "0x7f08014f",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "ic_ac_ic_retime_extend_end",
+      "id": "0x7f080346",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "ic_ac_ic_retime_reduce_end",
+      "id": "0x7f080347",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "ic_left_expand",
+      "id": "0x7f08048b",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "ic_left_move",
+      "id": "0x7f08048c",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "ic_right_expand",
+      "id": "0x7f080518",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "ic_right_move",
+      "id": "0x7f080519",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "ic_lh_expand_l",
+      "id": "0x7f08048e",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "ic_lh_expand_l_disable",
+      "id": "0x7f08048f",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "ic_lh_expand_l_select",
+      "id": "0x7f080490",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "ic_lh_expand_r",
+      "id": "0x7f080491",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "ic_lh_expand_r_disable",
+      "id": "0x7f080492",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "ic_lh_expand_r_select",
+      "id": "0x7f080493",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "ac_ic_import",
+      "id": "0x7f08013a",
+      "role": 16,
+      "reason": "action rule: (import|download|save)"
+    },
+    {
+      "name": "ic_status_downloads",
+      "id": "0x7f080559",
+      "role": 16,
+      "reason": "action rule: (import|download|save)"
+    },
+    {
+      "name": "ic_media_list_replace",
+      "id": "0x7f08049f",
+      "role": 27,
+      "reason": "action rule: (image|photo|media|visual)"
+    },
+    {
+      "name": "ic_arrow_white_45",
+      "id": "0x7f080385",
+      "role": 6,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_minibrowser_cue",
+      "id": "0x7f0804a8",
+      "role": 6,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_popover_cue",
+      "id": "0x7f0804e8",
+      "role": 6,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_syncing_project",
+      "id": "0x7f08055d",
+      "role": 0,
+      "reason": "action rule: (rotate|reset|repeat|sync)"
+    },
+    {
+      "name": "ic_cloud_and_local_project",
+      "id": "0x7f0803cf",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_cloud_only_project",
+      "id": "0x7f0803d1",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_cloud_out_of_sync",
+      "id": "0x7f0803d2",
+      "role": 0,
+      "reason": "action rule: (rotate|reset|repeat|sync)"
+    },
+    {
+      "name": "ic_local_only_project",
+      "id": "0x7f080495",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "applovin_exo_icon_repeat_all",
+      "id": "0x7f080201",
+      "role": 0,
+      "reason": "action rule: (rotate|reset|repeat|sync)"
+    },
+    {
+      "name": "applovin_exo_icon_repeat_off",
+      "id": "0x7f080202",
+      "role": 0,
+      "reason": "action rule: (rotate|reset|repeat|sync)"
+    },
+    {
+      "name": "applovin_exo_icon_repeat_one",
+      "id": "0x7f080203",
+      "role": 0,
+      "reason": "action rule: (rotate|reset|repeat|sync)"
+    },
+    {
+      "name": "exo_icon_repeat_all",
+      "id": "0x7f0802d7",
+      "role": 0,
+      "reason": "action rule: (rotate|reset|repeat|sync)"
+    },
+    {
+      "name": "exo_icon_repeat_off",
+      "id": "0x7f0802d8",
+      "role": 0,
+      "reason": "action rule: (rotate|reset|repeat|sync)"
+    },
+    {
+      "name": "exo_icon_repeat_one",
+      "id": "0x7f0802d9",
+      "role": 0,
+      "reason": "action rule: (rotate|reset|repeat|sync)"
+    },
+    {
+      "name": "applovin_exo_ic_settings",
+      "id": "0x7f0801f3",
+      "role": 1,
+      "reason": "action rule: (settings|experimental)"
+    },
+    {
+      "name": "exo_ic_settings",
+      "id": "0x7f0802c9",
+      "role": 1,
+      "reason": "action rule: (settings|experimental)"
+    },
+    {
+      "name": "material_ic_calendar_black_24dp",
+      "id": "0x7f0805c0",
+      "role": 29,
+      "reason": "action rule: (clock|duration|time|calendar|fps)"
+    },
+    {
+      "name": "ic_export_gif",
+      "id": "0x7f080441",
+      "role": 15,
+      "reason": "export output action (not playback)"
+    },
+    {
+      "name": "ic_element_noimage",
+      "id": "0x7f080428",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_noimage",
+      "id": "0x7f0804bc",
+      "role": 27,
+      "reason": "action rule: (image|photo|media|visual)"
+    },
+    {
+      "name": "fui_ic_mail_white_24dp",
+      "id": "0x7f080319",
+      "role": 27,
+      "reason": "restrained media"
+    },
+    {
+      "name": "ic_none",
+      "id": "0x7f0804bd",
+      "role": 12,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_none_circle",
+      "id": "0x7f0804be",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_opt_out",
+      "id": "0x7f0804c3",
+      "role": 12,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_backspace",
+      "id": "0x7f08038d",
+      "role": 12,
+      "reason": "delete preceding character"
+    },
+    {
+      "name": "admob_close_button_black_circle_white_cross",
+      "id": "0x7f0801a4",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "admob_close_button_white_circle_black_cross",
+      "id": "0x7f0801a5",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "admob_close_button_white_cross",
+      "id": "0x7f0801a6",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_color_delete_dragover",
+      "id": "0x7f0803d7",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "applovin_ic_warning",
+      "id": "0x7f080233",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "applovin_ic_warning_outline",
+      "id": "0x7f080234",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "applovin_ic_x_mark",
+      "id": "0x7f080236",
+      "role": 12,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_close_paywall_with_ad",
+      "id": "0x7f0803cb",
+      "role": 12,
+      "reason": "action rule: (delete|cancel|close|clear|error|warning|no_network|none_circle|backspace)"
+    },
+    {
+      "name": "ic_paywall_timeline_free_trial",
+      "id": "0x7f0804d6",
+      "role": 29,
+      "reason": "action rule: (clock|duration|time|calendar|fps)"
+    },
+    {
+      "name": "ic_paywall_timeline_intro_offer",
+      "id": "0x7f0804d7",
+      "role": 29,
+      "reason": "action rule: (clock|duration|time|calendar|fps)"
+    },
+    {
+      "name": "ic_paywall_timeline_premium",
+      "id": "0x7f0804d8",
+      "role": 29,
+      "reason": "action rule: (clock|duration|time|calendar|fps)"
+    },
+    {
+      "name": "ic_watermarkremovalticket",
+      "id": "0x7f080597",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ic_giftbox",
+      "id": "0x7f080459",
+      "role": 8,
+      "reason": "action rule: (play|video|gif)"
+    },
+    {
+      "name": "ic_export_lock_anim__0",
+      "id": "0x7f080049",
+      "role": 15,
+      "reason": "action rule: (export|share|upload)"
+    },
+    {
+      "name": "ac_ic_mediabrowser_timeline",
+      "id": "0x7f080140",
+      "role": 29,
+      "reason": "action rule: (clock|duration|time|calendar|fps)"
+    },
+    {
+      "name": "ic_project_list_size",
+      "id": "0x7f080508",
+      "role": 22,
+      "reason": "action rule: (scale|aspect|project_list_res|resolution|size)"
+    },
+    {
+      "name": "ic_project_list_empty_state",
+      "id": "0x7f0804ff",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ac_media_addpopup_view_all",
+      "id": "0x7f080169",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "applovin_ic_share",
+      "id": "0x7f080231",
+      "role": 15,
+      "reason": "action rule: (export|share|upload)"
+    },
+    {
+      "name": "abc_ic_voice_search_api_material",
+      "id": "0x7f0800ca",
+      "role": 17,
+      "reason": "action rule: (audio|voice|volume|eq|mute)"
+    },
+    {
+      "name": "ac_audio_cue_normal",
+      "id": "0x7f080105",
+      "role": 17,
+      "reason": "action rule: (audio|voice|volume|eq|mute)"
+    },
+    {
+      "name": "ac_audio_cue_press",
+      "id": "0x7f080106",
+      "role": 17,
+      "reason": "action rule: (audio|voice|volume|eq|mute)"
+    },
+    {
+      "name": "applovin_ic_mute_to_unmute__0",
+      "id": "0x7f080010",
+      "role": 17,
+      "reason": "action rule: (audio|voice|volume|eq|mute)"
+    },
+    {
+      "name": "applovin_ic_unmute_to_mute__0",
+      "id": "0x7f080015",
+      "role": 17,
+      "reason": "action rule: (audio|voice|volume|eq|mute)"
+    },
+    {
+      "name": "applovin_exo_ic_audiotrack",
+      "id": "0x7f0801e8",
+      "role": 17,
+      "reason": "action rule: (audio|voice|volume|eq|mute)"
+    },
+    {
+      "name": "exo_ic_audiotrack",
+      "id": "0x7f0802be",
+      "role": 17,
+      "reason": "action rule: (audio|voice|volume|eq|mute)"
+    },
+    {
+      "name": "clipping_mask",
+      "id": "0x7f08027c",
+      "role": 23,
+      "reason": "action rule: (mask|clipping|opacity|blend|alpha)"
+    },
+    {
+      "name": "ic_bi_bg_none",
+      "id": "0x7f080391",
+      "role": 23,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_lh_clippingmask_16",
+      "id": "0x7f08048d",
+      "role": 23,
+      "reason": "action rule: (mask|clipping|opacity|blend|alpha)"
+    },
+    {
+      "name": "com_facebook_button_icon",
+      "id": "0x7f080281",
+      "role": 9,
+      "reason": "restrained identity/social"
+    },
+    {
+      "name": "com_facebook_favicon_blue",
+      "id": "0x7f080285",
+      "role": 9,
+      "reason": "restrained identity/social"
+    },
+    {
+      "name": "fui_ic_anonymous_white_24dp",
+      "id": "0x7f080313",
+      "role": 9,
+      "reason": "restrained identity/social"
+    },
+    {
+      "name": "fui_ic_apple_white_24dp",
+      "id": "0x7f080314",
+      "role": 9,
+      "reason": "restrained identity/social"
+    },
+    {
+      "name": "fui_ic_facebook_white_22dp",
+      "id": "0x7f080316",
+      "role": 9,
+      "reason": "restrained identity/social"
+    },
+    {
+      "name": "fui_ic_github_white_24dp",
+      "id": "0x7f080317",
+      "role": 9,
+      "reason": "restrained identity/social"
+    },
+    {
+      "name": "fui_ic_googleg_color_24dp",
+      "id": "0x7f080318",
+      "role": 26,
+      "reason": "action rule: (color|fill|palette|saturation|brightness|gradation|shadow|stroke|border)"
+    },
+    {
+      "name": "fui_ic_microsoft_24dp",
+      "id": "0x7f08031a",
+      "role": 9,
+      "reason": "restrained identity/social"
+    },
+    {
+      "name": "fui_ic_twitter_bird_white_24dp",
+      "id": "0x7f08031c",
+      "role": 9,
+      "reason": "restrained identity/social"
+    },
+    {
+      "name": "fui_ic_yahoo_24dp",
+      "id": "0x7f08031d",
+      "role": 9,
+      "reason": "restrained identity/social"
+    },
+    {
+      "name": "ic_account_applesignin_profile_large",
+      "id": "0x7f08034c",
+      "role": 9,
+      "reason": "restrained identity/social"
+    },
+    {
+      "name": "ic_facebook",
+      "id": "0x7f08044a",
+      "role": 9,
+      "reason": "restrained identity/social"
+    },
+    {
+      "name": "ic_google",
+      "id": "0x7f08045a",
+      "role": 9,
+      "reason": "restrained identity/social"
+    },
+    {
+      "name": "ic_homefeed_sns_insta",
+      "id": "0x7f080464",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_homefeed_sns_tiktok",
+      "id": "0x7f080465",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_homefeed_sns_twitter",
+      "id": "0x7f080466",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_homefeed_sns_youtube",
+      "id": "0x7f080467",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_logo_instagram",
+      "id": "0x7f080496",
+      "role": 9,
+      "reason": "restrained identity/social"
+    },
+    {
+      "name": "ic_logo_tiktok",
+      "id": "0x7f080497",
+      "role": 9,
+      "reason": "restrained identity/social"
+    },
+    {
+      "name": "ic_logo_youtube",
+      "id": "0x7f080498",
+      "role": 9,
+      "reason": "restrained identity/social"
+    },
+    {
+      "name": "ic_other_sign_in",
+      "id": "0x7f0804c4",
+      "role": 9,
+      "reason": "restrained identity/social"
+    },
+    {
+      "name": "fui_ic_phone_white_24dp",
+      "id": "0x7f08031b",
+      "role": 9,
+      "reason": "restrained information/communication"
+    },
+    {
+      "name": "ic_call_answer",
+      "id": "0x7f08039e",
+      "role": 9,
+      "reason": "restrained information/communication"
+    },
+    {
+      "name": "ic_call_answer_low",
+      "id": "0x7f08039f",
+      "role": 9,
+      "reason": "restrained information/communication"
+    },
+    {
+      "name": "ic_call_answer_video",
+      "id": "0x7f0803a0",
+      "role": 8,
+      "reason": "action rule: (play|video|gif)"
+    },
+    {
+      "name": "ic_call_answer_video_low",
+      "id": "0x7f0803a1",
+      "role": 8,
+      "reason": "action rule: (play|video|gif)"
+    },
+    {
+      "name": "ic_call_decline",
+      "id": "0x7f0803a2",
+      "role": 9,
+      "reason": "restrained information/communication"
+    },
+    {
+      "name": "ic_call_decline_low",
+      "id": "0x7f0803a3",
+      "role": 9,
+      "reason": "restrained information/communication"
+    },
+    {
+      "name": "offline_dialog_default_icon_42dp",
+      "id": "0x7f080609",
+      "role": 9,
+      "reason": "restrained information/communication"
+    },
+    {
+      "name": "ac_privacy_icon1",
+      "id": "0x7f080187",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "ac_privacy_icon2",
+      "id": "0x7f080188",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "ac_privacy_icon3",
+      "id": "0x7f080189",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "ac_privacy_icon4",
+      "id": "0x7f08018a",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "ac_privacy_icon5",
+      "id": "0x7f08018b",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "ac_privacy_icon6",
+      "id": "0x7f08018c",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "ic_passkey",
+      "id": "0x7f0804ca",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "ic_password",
+      "id": "0x7f0804cb",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "applovin_exo_ic_chevron_left",
+      "id": "0x7f0801ea",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "applovin_exo_ic_chevron_right",
+      "id": "0x7f0801eb",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "applovin_exo_ic_forward",
+      "id": "0x7f0801ed",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "applovin_exo_ic_skip_next",
+      "id": "0x7f0801f4",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "applovin_exo_ic_skip_previous",
+      "id": "0x7f0801f5",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "applovin_exo_icon_fastforward",
+      "id": "0x7f0801fa",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "applovin_exo_icon_next",
+      "id": "0x7f0801fd",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "applovin_exo_icon_previous",
+      "id": "0x7f080200",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "exo_ic_chevron_left",
+      "id": "0x7f0802c0",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "exo_ic_chevron_right",
+      "id": "0x7f0802c1",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "exo_ic_forward",
+      "id": "0x7f0802c3",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "exo_ic_skip_next",
+      "id": "0x7f0802ca",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "exo_ic_skip_previous",
+      "id": "0x7f0802cb",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "exo_icon_fastforward",
+      "id": "0x7f0802d0",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "exo_icon_next",
+      "id": "0x7f0802d3",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "exo_icon_previous",
+      "id": "0x7f0802d6",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "applovin_ic_disclosure_arrow",
+      "id": "0x7f08020d",
+      "role": 5,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "ic_tutorial_cue",
+      "id": "0x7f080577",
+      "role": 5,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "applovin_exo_ic_rewind",
+      "id": "0x7f0801f2",
+      "role": 2,
+      "reason": "action rule: (undo|rewind|reverse|replay)"
+    },
+    {
+      "name": "applovin_exo_icon_rewind",
+      "id": "0x7f080204",
+      "role": 2,
+      "reason": "action rule: (undo|rewind|reverse|replay)"
+    },
+    {
+      "name": "exo_ic_rewind",
+      "id": "0x7f0802c8",
+      "role": 2,
+      "reason": "action rule: (undo|rewind|reverse|replay)"
+    },
+    {
+      "name": "exo_icon_rewind",
+      "id": "0x7f0802da",
+      "role": 2,
+      "reason": "action rule: (undo|rewind|reverse|replay)"
+    },
+    {
+      "name": "applovin_ic_replay_icon",
+      "id": "0x7f080230",
+      "role": 2,
+      "reason": "action rule: (undo|rewind|reverse|replay)"
+    },
+    {
+      "name": "applovin_exo_ic_subtitle_off",
+      "id": "0x7f0801f7",
+      "role": 24,
+      "reason": "action rule: (text|keyboard|format_bold|format_italic|format_size|underlined|subtitle|xml|code)"
+    },
+    {
+      "name": "applovin_exo_ic_subtitle_on",
+      "id": "0x7f0801f8",
+      "role": 24,
+      "reason": "action rule: (text|keyboard|format_bold|format_italic|format_size|underlined|subtitle|xml|code)"
+    },
+    {
+      "name": "exo_ic_subtitle_off",
+      "id": "0x7f0802cd",
+      "role": 24,
+      "reason": "action rule: (text|keyboard|format_bold|format_italic|format_size|underlined|subtitle|xml|code)"
+    },
+    {
+      "name": "exo_ic_subtitle_on",
+      "id": "0x7f0802ce",
+      "role": 24,
+      "reason": "action rule: (text|keyboard|format_bold|format_italic|format_size|underlined|subtitle|xml|code)"
+    },
+    {
+      "name": "ac_fav",
+      "id": "0x7f080110",
+      "role": 18,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "btn_createproject_size_link",
+      "id": "0x7f080260",
+      "role": 31,
+      "reason": "action rule: (link|projsize)"
+    },
+    {
+      "name": "btn_projectsetup_size_link",
+      "id": "0x7f080263",
+      "role": 31,
+      "reason": "action rule: (link|projsize)"
+    },
+    {
+      "name": "button_canvas_preview_mode",
+      "id": "0x7f080268",
+      "role": 27,
+      "reason": "preview/visibility action, not previous navigation"
+    },
+    {
+      "name": "cap_butt_selector",
+      "id": "0x7f08026c",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "cap_round_selector",
+      "id": "0x7f08026f",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "cap_square_selector",
+      "id": "0x7f080272",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "checkbox_light",
+      "id": "0x7f080278",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "ic_element",
+      "id": "0x7f080427",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_favorite",
+      "id": "0x7f08044b",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "ic_home",
+      "id": "0x7f08045f",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_pointhandle_anglelock",
+      "id": "0x7f0804e2",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "ic_pointhandle_distancelock",
+      "id": "0x7f0804e5",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "ic_project",
+      "id": "0x7f0804fa",
+      "role": 35,
+      "reason": "action rule: (shape|group|element|layer|object|cube|package|project|home|template|folder|grid)"
+    },
+    {
+      "name": "ic_shape_aspect_lock",
+      "id": "0x7f08052c",
+      "role": 30,
+      "reason": "action rule: (lock|passkey|password|privacy)"
+    },
+    {
+      "name": "ic_shape_size_from_center",
+      "id": "0x7f08052f",
+      "role": 22,
+      "reason": "action rule: (scale|aspect|project_list_res|resolution|size)"
+    },
+    {
+      "name": "ic_tutorial",
+      "id": "0x7f080574",
+      "role": 35,
+      "reason": "restrained project/template"
+    },
+    {
+      "name": "join_bevel_selector",
+      "id": "0x7f0805a9",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "join_miter_selector",
+      "id": "0x7f0805ac",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "join_round_selector",
+      "id": "0x7f0805af",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "minibrowser_cue_selector",
+      "id": "0x7f0805d2",
+      "role": 20,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "selector_effect_favorite",
+      "id": "0x7f080671",
+      "role": 18,
+      "reason": "action rule: (effect|star|favorite|spark|premade|ranking|gift|watermark|ticket|recommend)"
+    },
+    {
+      "name": "selector_ic_check",
+      "id": "0x7f080672",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "selector_ic_gray_check",
+      "id": "0x7f080673",
+      "role": 11,
+      "reason": "action rule: (add|create|plus|check|done|accept)"
+    },
+    {
+      "name": "selector_next_easingcurve",
+      "id": "0x7f080674",
+      "role": 5,
+      "reason": "action rule: (next|forward|chevron_right|arrow_right|right_move|right_expand|expand_r|trimright|extend_end|reduce_end|exportpreview_next)"
+    },
+    {
+      "name": "selector_prev_easingcurve",
+      "id": "0x7f08067a",
+      "role": 4,
+      "reason": "action rule: (back|chevron_left|prev|left_move|left_expand|expand_l|trimleft|extend_start|reduce_start|exit)"
+    },
+    {
+      "name": "selector_tab_rgba",
+      "id": "0x7f08067c",
+      "role": 20,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "selector_tab_wheel",
+      "id": "0x7f08067d",
+      "role": 25,
+      "reason": "restrained reviewed source category"
+    },
+    {
+      "name": "spoid_selector",
+      "id": "0x7f080683",
+      "role": 34,
+      "reason": "action rule: (search|spoid|picker)"
+    },
+    {
+      "name": "viewmode_camera_selector",
+      "id": "0x7f08069f",
+      "role": 27,
+      "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    },
+    {
+      "name": "viewmode_pixel_selector",
+      "id": "0x7f0806a0",
+      "role": 27,
+      "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    }
+  ]
+}
