@@ -333,7 +333,27 @@
     :cond_ce
     const/4 v0, 0x6
 
-    if-ne p0, v0, :cond_fb
+    if-ne p0, v0, :cond_110
+
+    const-string v2, "xvgq"
+
+    const-string v3, "fps"
+
+    const-string v4, "Output FPS"
+
+    const/16 v5, 0x49
+
+    const-wide/high16 v6, 0x3ff0000000000000L    # 1.0
+
+    const-wide/high16 v8, 0x405e000000000000L    # 120.0
+
+    const/16 v0, 0x1e
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v10
+
+    invoke-static/range {v1 .. v10}, Lcom/nextmotion/ScopedSettings;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;CDDLjava/lang/Object;)V
 
     const-string v2, "xvgq"
 
@@ -375,10 +395,10 @@
 
     invoke-static/range {v1 .. v10}, Lcom/nextmotion/ScopedSettings;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;CDDLjava/lang/Object;)V
 
-    :cond_fb
+    :cond_110
     const/4 v0, 0x7
 
-    if-ne p0, v0, :cond_18d
+    if-ne p0, v0, :cond_1a2
 
     const-string v2, "opdj"
 
@@ -520,10 +540,10 @@
 
     invoke-static/range {v1 .. v10}, Lcom/nextmotion/ScopedSettings;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;CDDLjava/lang/Object;)V
 
-    :cond_18d
+    :cond_1a2
     const/16 v0, 0x8
 
-    if-ne p0, v0, :cond_1e2
+    if-ne p0, v0, :cond_20f
 
     const-string v2, "giis"
 
@@ -605,10 +625,30 @@
 
     invoke-static/range {v1 .. v10}, Lcom/nextmotion/ScopedSettings;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;CDDLjava/lang/Object;)V
 
-    :cond_1e2
+    const-string v2, "giis"
+
+    const-string v3, "us"
+
+    const-string v4, "Maximum crop zoom percent"
+
+    const/16 v5, 0x49
+
+    const-wide/high16 v6, 0x4059000000000000L    # 100.0
+
+    const-wide v8, 0x4072c00000000000L    # 300.0
+
+    const/16 v0, 0x82
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v10
+
+    invoke-static/range {v1 .. v10}, Lcom/nextmotion/ScopedSettings;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;CDDLjava/lang/Object;)V
+
+    :cond_20f
     const/16 v0, 0x9
 
-    if-ne p0, v0, :cond_22b
+    if-ne p0, v0, :cond_258
 
     const-string v2, "metadata"
 
@@ -670,10 +710,110 @@
 
     invoke-static/range {v1 .. v10}, Lcom/nextmotion/ScopedSettings;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;CDDLjava/lang/Object;)V
 
-    :cond_22b
+    :cond_258
     const/16 v0, 0xa
 
-    if-ne p0, v0, :cond_290
+    if-ne p0, v0, :cond_32e
+
+    const-string v2, "audio"
+
+    const-string v3, "startMs"
+
+    const-string v4, "Trim start ms"
+
+    const/16 v5, 0x49
+
+    const-wide/16 v6, 0x0
+
+    const-wide v8, 0x41dfffffffc00000L    # 2.147483647E9
+
+    const/4 v0, 0x0
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v10
+
+    invoke-static/range {v1 .. v10}, Lcom/nextmotion/ScopedSettings;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;CDDLjava/lang/Object;)V
+
+    const-string v2, "audio"
+
+    const-string v3, "endMs"
+
+    const-string v4, "Trim end ms (0 = end)"
+
+    const/16 v5, 0x49
+
+    const-wide/16 v6, 0x0
+
+    const-wide v8, 0x41dfffffffc00000L    # 2.147483647E9
+
+    const/4 v0, 0x0
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v10
+
+    invoke-static/range {v1 .. v10}, Lcom/nextmotion/ScopedSettings;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;CDDLjava/lang/Object;)V
+
+    const-string v2, "audio"
+
+    const-string v3, "gain"
+
+    const-string v4, "Audio gain"
+
+    const/16 v5, 0x46
+
+    const-wide/16 v6, 0x0
+
+    const-wide/high16 v8, 0x4020000000000000L    # 8.0
+
+    const/high16 v0, 0x3f800000    # 1.0f
+
+    invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object v10
+
+    invoke-static/range {v1 .. v10}, Lcom/nextmotion/ScopedSettings;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;CDDLjava/lang/Object;)V
+
+    const-string v2, "audio"
+
+    const-string v3, "fadeInMs"
+
+    const-string v4, "Fade-in ms"
+
+    const/16 v5, 0x49
+
+    const-wide/16 v6, 0x0
+
+    const-wide v8, 0x41dfffffffc00000L    # 2.147483647E9
+
+    const/4 v0, 0x0
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v10
+
+    invoke-static/range {v1 .. v10}, Lcom/nextmotion/ScopedSettings;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;CDDLjava/lang/Object;)V
+
+    const-string v2, "audio"
+
+    const-string v3, "fadeOutMs"
+
+    const-string v4, "Fade-out ms"
+
+    const/16 v5, 0x49
+
+    const-wide/16 v6, 0x0
+
+    const-wide v8, 0x41dfffffffc00000L    # 2.147483647E9
+
+    const/4 v0, 0x0
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v10
+
+    invoke-static/range {v1 .. v10}, Lcom/nextmotion/ScopedSettings;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;CDDLjava/lang/Object;)V
 
     const-string v2, "xccz"
 
@@ -755,10 +895,10 @@
 
     invoke-static/range {v1 .. v10}, Lcom/nextmotion/ScopedSettings;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;CDDLjava/lang/Object;)V
 
-    :cond_290
+    :cond_32e
     const/16 v0, 0xb
 
-    if-ne p0, v0, :cond_2d0
+    if-ne p0, v0, :cond_36e
 
     const-string v2, "dnap"
 
@@ -820,10 +960,10 @@
 
     invoke-static/range {v1 .. v10}, Lcom/nextmotion/ScopedSettings;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;CDDLjava/lang/Object;)V
 
-    :cond_2d0
+    :cond_36e
     const/16 v0, 0xc
 
-    if-ne p0, v0, :cond_2e9
+    if-ne p0, v0, :cond_387
 
     const-string v2, "denoise"
 
@@ -845,10 +985,10 @@
 
     invoke-static/range {v1 .. v10}, Lcom/nextmotion/ScopedSettings;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;CDDLjava/lang/Object;)V
 
-    :cond_2e9
+    :cond_387
     const/16 v0, 0xd
 
-    if-ne p0, v0, :cond_32c
+    if-ne p0, v0, :cond_3ca
 
     const-string v2, "tykct"
 
@@ -910,16 +1050,16 @@
 
     invoke-static/range {v1 .. v10}, Lcom/nextmotion/ScopedSettings;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;CDDLjava/lang/Object;)V
 
-    :cond_32c
+    :cond_3ca
     const/16 v0, 0xe
 
-    if-eq p0, v0, :cond_334
+    if-eq p0, v0, :cond_3d2
 
     const/16 v0, 0xf
 
-    if-ne p0, v0, :cond_387
+    if-ne p0, v0, :cond_425
 
-    :cond_334
+    :cond_3d2
     const-string v2, "wqv"
 
     const-string v3, "res"
@@ -1000,7 +1140,37 @@
 
     invoke-static/range {v1 .. v10}, Lcom/nextmotion/ScopedSettings;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;CDDLjava/lang/Object;)V
 
-    :cond_387
+    :cond_425
+    const/16 v0, 0xd
+
+    if-eq p0, v0, :cond_42d
+
+    const/16 v0, 0xf
+
+    if-ne p0, v0, :cond_441
+
+    :cond_42d
+    const-string v2, "webp"
+
+    const-string v3, "lossless"
+
+    const-string v4, "Lossless WebP"
+
+    const/16 v5, 0x5a
+
+    const-wide/16 v6, 0x0
+
+    const-wide/high16 v8, 0x3ff0000000000000L    # 1.0
+
+    const/4 v0, 0x1
+
+    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v10
+
+    invoke-static/range {v1 .. v10}, Lcom/nextmotion/ScopedSettings;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;CDDLjava/lang/Object;)V
+
+    :cond_441
     invoke-static {v1}, Ljava/util/Collections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;
 
     move-result-object v0
@@ -1283,6 +1453,43 @@
 
     const/4 v3, 0x1
 
+    const/4 v2, 0x0
+
+    const/16 v0, 0xa
+
+    if-ne p2, v0, :cond_24
+
+    const-string v0, "audio.endMs"
+
+    invoke-virtual {p0, v0, v2}, Lcom/nextmotion/ScopedSettings;->integer(Ljava/lang/String;I)I
+
+    move-result v0
+
+    if-eqz v0, :cond_24
+
+    const-string v0, "audio.endMs"
+
+    invoke-virtual {p0, v0, v2}, Lcom/nextmotion/ScopedSettings;->integer(Ljava/lang/String;I)I
+
+    move-result v0
+
+    const-string v1, "audio.startMs"
+
+    invoke-virtual {p0, v1, v2}, Lcom/nextmotion/ScopedSettings;->integer(Ljava/lang/String;I)I
+
+    move-result v1
+
+    if-gt v0, v1, :cond_24
+
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    const-string v1, "Audio trim end must follow start"
+
+    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :cond_24
     iget-object v0, p0, Lcom/nextmotion/ScopedSettings;->values:Ljava/util/Map;
 
     invoke-interface {v0}, Ljava/util/Map;->keySet()Ljava/util/Set;
@@ -1293,16 +1500,16 @@
 
     move-result-object v1
 
-    :cond_b
+    :cond_2e
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-nez v0, :cond_12
+    if-nez v0, :cond_35
 
     return-void
 
-    :cond_12
+    :cond_35
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v0
@@ -1311,9 +1518,9 @@
 
     const/4 v2, 0x4
 
-    if-ne p2, v2, :cond_25
+    if-ne p2, v2, :cond_48
 
-    if-ne p3, v3, :cond_25
+    if-ne p3, v3, :cond_48
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -1323,107 +1530,57 @@
 
     throw v0
 
-    :cond_25
-    if-eqz p1, :cond_33
+    :cond_48
+    if-eqz p1, :cond_5e
 
     const/16 v2, 0xe
 
-    if-ne p2, v2, :cond_33
+    if-ne p2, v2, :cond_5e
+
+    const-string v2, "wqv.q"
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_5e
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Local reverse preserves source canvas, frame timing and RGBA audio; native movie settings require composition scope."
+    const-string v1, "Local reverse uses lossless RGBA PNG frames; video quality applies only to encoded composition output."
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
     throw v0
 
-    :cond_33
-    if-eqz p1, :cond_70
-
-    const/4 v2, 0x7
-
-    if-ne p2, v2, :cond_48
-
-    const-string v2, "opdj."
-
-    invoke-virtual {v0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_48
-
-    const-string v2, "opdj.amount"
+    :cond_5e
+    const-string v2, "webp.lossless"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_68
-
-    :cond_48
-    const/16 v2, 0x8
-
-    if-ne p2, v2, :cond_5c
-
-    const-string v2, "giis."
-
-    invoke-virtual {v0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_5c
-
-    const-string v2, "giis.smooth"
-
-    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_68
-
-    :cond_5c
-    const/16 v2, 0xb
-
-    if-ne p2, v2, :cond_70
-
-    const-string v2, "dnap."
-
-    invoke-virtual {v0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_70
+    if-eqz v0, :cond_2e
 
-    :cond_68
-    new-instance v0, Ljava/lang/IllegalArgumentException;
-
-    const-string v1, "This setting requires the native opaque movie path; it cannot be applied to the local RGBA algorithm."
-
-    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw v0
-
-    :cond_70
     const/16 v0, 0xd
 
-    if-ne p2, v0, :cond_76
+    if-ne p2, v0, :cond_6c
 
-    if-eq p3, v3, :cond_7d
+    if-eq p3, v3, :cond_2e
 
-    :cond_76
+    :cond_6c
     const/16 v0, 0xf
 
-    if-ne p2, v0, :cond_b
+    if-ne p2, v0, :cond_73
 
     const/4 v0, 0x2
 
-    if-ne p3, v0, :cond_b
+    if-eq p3, v0, :cond_2e
 
-    :cond_7d
+    :cond_73
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "The RGBA WebP path keeps canvas size and source timing; advanced movie settings are not applicable."
+    const-string v1, "Lossless WebP applies only to the WebP output option."
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 

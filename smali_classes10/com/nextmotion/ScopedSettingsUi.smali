@@ -55,7 +55,7 @@
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "Applies only to the scope captured when this tool opened. Leave a field empty to use the chosen preset. Local transparent blur/stabilizer/interpolation and RGBA WebP do not support every native movie setting; unsupported combinations are rejected, not ignored."
+    const-string v1, "Applies only to the scope captured when this tool opened. Leave a field empty to use the chosen preset. Transparent temporal tools use alpha-aware motion estimation. WebP supports dimensions, FPS, quality and lossless output; audio is silent. Output-specific unsupported combinations are rejected, not ignored."
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 

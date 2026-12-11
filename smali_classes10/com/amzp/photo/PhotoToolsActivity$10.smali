@@ -57,13 +57,13 @@
 .method public run()V
     .locals 13
 
-    const/4 v4, 0x0
+    const/4 v6, 0x0
 
     const/16 v12, 0x600
 
     const/4 v1, 0x0
 
-    const/4 v6, 0x1
+    const/4 v7, 0x1
 
     iget-object v0, p0, Lcom/amzp/photo/PhotoToolsActivity$10;->this$0:Lcom/amzp/photo/PhotoToolsActivity;
 
@@ -100,9 +100,9 @@
 
     invoke-virtual {v0, v2}, Landroid/content/ContentResolver;->openInputStream(Landroid/net/Uri;)Ljava/io/InputStream;
 
-    move-result-object v7
+    move-result-object v4
 
-    if-nez v7, :cond_4d
+    if-nez v4, :cond_4d
 
     new-instance v0, Ljava/io/IOException;
 
@@ -118,16 +118,16 @@
     :catch_33
     move-exception v0
 
+    move v9, v1
+
     move v8, v1
 
-    move v7, v1
-
-    move-object v3, v4
+    move-object v3, v6
 
     :goto_37
     invoke-virtual {v0}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v6
 
     :goto_3b
     iget-object v11, p0, Lcom/amzp/photo/PhotoToolsActivity$10;->this$0:Lcom/amzp/photo/PhotoToolsActivity;
@@ -136,13 +136,13 @@
 
     iget v2, p0, Lcom/amzp/photo/PhotoToolsActivity$10;->val$ticket:I
 
-    iget-boolean v9, p0, Lcom/amzp/photo/PhotoToolsActivity$10;->val$fresh:Z
+    iget-boolean v4, p0, Lcom/amzp/photo/PhotoToolsActivity$10;->val$fresh:Z
 
     iget-object v10, p0, Lcom/amzp/photo/PhotoToolsActivity$10;->val$uri:Landroid/net/Uri;
 
     move-object v1, p0
 
-    invoke-direct/range {v0 .. v10}, Lcom/amzp/photo/PhotoToolsActivity$10$1;-><init>(Lcom/amzp/photo/PhotoToolsActivity$10;ILandroid/graphics/Bitmap;Ljava/lang/String;Ljava/io/File;IIIZLandroid/net/Uri;)V
+    invoke-direct/range {v0 .. v10}, Lcom/amzp/photo/PhotoToolsActivity$10$1;-><init>(Lcom/amzp/photo/PhotoToolsActivity$10;ILandroid/graphics/Bitmap;ZLjava/io/File;Ljava/lang/String;IIILandroid/net/Uri;)V
 
     invoke-virtual {v11, v0}, Lcom/amzp/photo/PhotoToolsActivity;->runOnUiThread(Ljava/lang/Runnable;)V
 
@@ -164,7 +164,7 @@
     const-wide/16 v2, 0x0
 
     :goto_59
-    invoke-virtual {v7, v0}, Ljava/io/InputStream;->read([B)I
+    invoke-virtual {v4, v0}, Ljava/io/InputStream;->read([B)I
     :try_end_5c
     .catchall {:try_start_55 .. :try_end_5c} :catchall_99
 
@@ -180,7 +180,7 @@
     .catchall {:try_start_60 .. :try_end_63} :catchall_9e
 
     :try_start_63
-    invoke-virtual {v7}, Ljava/io/InputStream;->close()V
+    invoke-virtual {v4}, Ljava/io/InputStream;->close()V
 
     :cond_66
     new-instance v0, Landroid/graphics/BitmapFactory$Options;
@@ -197,20 +197,20 @@
 
     invoke-static {v2, v0}, Landroid/graphics/BitmapFactory;->decodeFile(Ljava/lang/String;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
 
-    iget v7, v0, Landroid/graphics/BitmapFactory$Options;->outWidth:I
+    iget v8, v0, Landroid/graphics/BitmapFactory$Options;->outWidth:I
     :try_end_77
     .catch Ljava/lang/Exception; {:try_start_63 .. :try_end_77} :catch_33
     .catch Ljava/lang/OutOfMemoryError; {:try_start_63 .. :try_end_77} :catch_a3
 
     :try_start_77
-    iget v8, v0, Landroid/graphics/BitmapFactory$Options;->outHeight:I
+    iget v9, v0, Landroid/graphics/BitmapFactory$Options;->outHeight:I
     :try_end_79
     .catch Ljava/lang/Exception; {:try_start_77 .. :try_end_79} :catch_110
     .catch Ljava/lang/OutOfMemoryError; {:try_start_77 .. :try_end_79} :catch_10a
 
-    if-lez v7, :cond_7d
+    if-lez v8, :cond_7d
 
-    if-gtz v8, :cond_c1
+    if-gtz v9, :cond_c1
 
     :cond_7d
     :try_start_7d
@@ -228,7 +228,7 @@
     :catch_85
     move-exception v0
 
-    move-object v3, v4
+    move-object v3, v6
 
     goto :goto_37
 
@@ -268,7 +268,7 @@
     move-exception v0
 
     :try_start_9f
-    invoke-virtual {v7}, Ljava/io/InputStream;->close()V
+    invoke-virtual {v4}, Ljava/io/InputStream;->close()V
 
     throw v0
     :try_end_a3
@@ -278,14 +278,14 @@
     :catch_a3
     move-exception v0
 
+    move v9, v1
+
     move v8, v1
 
-    move v7, v1
-
-    move-object v3, v4
+    move-object v3, v6
 
     :goto_a7
-    const-string v4, "Not enough memory to open this photo"
+    const-string v6, "Not enough memory to open this photo"
 
     goto :goto_3b
 
@@ -338,7 +338,7 @@
     .catch Ljava/lang/Exception; {:try_start_c1 .. :try_end_d0} :catch_85
     .catch Ljava/lang/OutOfMemoryError; {:try_start_c1 .. :try_end_d0} :catch_101
 
-    move-result v6
+    move-result v7
 
     :goto_d1
     :try_start_d1
@@ -353,13 +353,13 @@
     :goto_d9
     iget v1, v0, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
 
-    div-int v1, v7, v1
+    div-int v1, v8, v1
 
     if-gt v1, v12, :cond_fa
 
     iget v1, v0, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
 
-    div-int v1, v8, v1
+    div-int v1, v9, v1
 
     if-gt v1, v12, :cond_fa
 
@@ -409,13 +409,13 @@
     :catch_101
     move-exception v0
 
-    move-object v3, v4
+    move-object v3, v6
 
     goto :goto_a7
 
     :cond_104
     :try_start_104
-    invoke-static {v3, v6}, Lcom/amzp/photo/PhotoToolsActivity;->access$21(Landroid/graphics/Bitmap;I)Landroid/graphics/Bitmap;
+    invoke-static {v3, v7}, Lcom/amzp/photo/PhotoToolsActivity;->access$21(Landroid/graphics/Bitmap;I)Landroid/graphics/Bitmap;
     :try_end_107
     .catch Ljava/lang/Exception; {:try_start_104 .. :try_end_107} :catch_f7
     .catch Ljava/lang/OutOfMemoryError; {:try_start_104 .. :try_end_107} :catch_10e
@@ -427,9 +427,9 @@
     :catch_10a
     move-exception v0
 
-    move v8, v1
+    move v9, v1
 
-    move-object v3, v4
+    move-object v3, v6
 
     goto :goto_a7
 
@@ -441,9 +441,9 @@
     :catch_110
     move-exception v0
 
-    move v8, v1
+    move v9, v1
 
-    move-object v3, v4
+    move-object v3, v6
 
     goto/16 :goto_37
 

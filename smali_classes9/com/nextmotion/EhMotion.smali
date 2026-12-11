@@ -44,13 +44,21 @@
 .end method
 
 .method public static isEnabled(Landroid/content/Context;)Z
-    .locals 4
+    .locals 5
     const/4 v0, 0x1
     if-eqz p0, :done
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
     move-result-object v1
     sput-object v1, Lcom/nextmotion/EhMotion;->sCtx:Landroid/content/Context;
     :try_start
+    const-string v1, "editors_hub"
+    const/4 v2, 0x0
+    invoke-virtual {p0, v1, v2}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+    move-result-object v1
+    const-string v2, "animated_icons"
+    invoke-interface {v1, v2, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v0
+    if-eqz v0, :try_end
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
     move-result-object v1
     const-string v2, "animator_duration_scale"
@@ -62,9 +70,11 @@
     if-gtz v1, :try_end
     const/4 v0, 0x0
     :try_end
-    .catch Ljava/lang/SecurityException; {:try_start .. :try_end} :done
+    .catch Ljava/lang/RuntimeException; {:try_start .. :try_end} :done
     :done
     sput-boolean v0, Lcom/nextmotion/EhMotion;->enabled:Z
+    const/4 v1, 0x1
+    sput-boolean v1, Lcom/nextmotion/EhMotion;->loaded:Z
     return v0
 .end method
 

@@ -161,19 +161,19 @@
 
     const/4 v1, 0x5
 
-    const-string v2, "Preset or advanced similarity threshold and blending."
+    const-string v2, "Native duplicate repair; local alpha-aware repeated-interval repair with flow/blend and output FPS."
 
     aput-object v2, v0, v1
 
     const/4 v1, 0x6
 
-    const-string v2, "Three amounts. Local RGBA path is neighboring-frame blur, NOT optical flow."
+    const-string v2, "Native composition flow; local alpha-aware pyramidal flow and vector blur controls."
 
     aput-object v2, v0, v1
 
     const/4 v1, 0x7
 
-    const-string v2, "Three smoothing levels. Local RGBA path is translation-only, NOT full camera stabilization."
+    const-string v2, "Native composition stabilization; local robust translation/rotation/scale, scanline correction and fixed crop."
 
     aput-object v2, v0, v1
 
@@ -185,13 +185,13 @@
 
     const/16 v1, 0x9
 
-    const-string v2, "WAV/AAC/FLAC plus advanced sample-rate, bitrate, channels and PCM depth."
+    const-string v2, "WAV/AAC/FLAC, rate/bitrate/channels/depth plus streaming trim/gain/fades."
 
     aput-object v2, v0, v1
 
     const/16 v1, 0xa
 
-    const-string v2, "30/60 FPS. Local RGBA path is frame blending, NOT optical flow slow motion."
+    const-string v2, "30/60 FPS; local motion-compensated, blend or nearest interpolation with quality controls."
 
     aput-object v2, v0, v1
 
@@ -203,7 +203,7 @@
 
     const/16 v1, 0xc
 
-    const-string v2, "GIF/WebP presets; not batch/ZIP creation. Silent output."
+    const-string v2, "GIF settings; transparent WebP dimensions/FPS/quality/lossless controls. Silent output."
 
     aput-object v2, v0, v1
 

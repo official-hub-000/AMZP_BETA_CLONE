@@ -1,0 +1,38 @@
+package com.nextmotion;
+
+/** Bounded CPU pyramidal block flow. Analysis uses premultiplied luma AND alpha,
+ * so a transparent moving silhouette is observable even when its RGB is black.
+ * Grid vectors live in full-canvas pixels. No Android/native/global state. */
+public final class ScopedFlow {
+    private ScopedFlow(){}
+    public static final class Field {
+        public final int width,height,columns,rows;public final float[] dx,dy,confidence;
+        Field(int w,int h,int c,int r){width=w;height=h;columns=c;rows=r;dx=new float[c*r];dy=new float[c*r];confidence=new float[c*r];}
+        public float x(float x,float y){return grid(dx,x,y);}public float y(float x,float y){return grid(dy,x,y);}
+        private float grid(float[] data,float x,float y){float gx=clamp(x/(width-1f)*(columns-1),0,columns-1),gy=clamp(y/(height-1f)*(rows-1),0,rows-1);int a=(int)gx,b=(int)gy,c=Math.min(a+1,columns-1),d=Math.min(b+1,rows-1);float u=gx-a,v=gy-b;return (data[b*columns+a]*(1-u)+data[b*columns+c]*u)*(1-v)+(data[d*columns+a]*(1-u)+data[d*columns+c]*u)*v;}
+    }
+    static final class Plane {final int w,h;final float[] l,a;Plane(int w,int h){this.w=w;this.h=h;l=new float[w*h];a=new float[w*h];}}
+    static float clamp(float x,float a,float b){return Math.max(a,Math.min(b,x));}
+    static void valid(int[] p,int w,int h){if(w<2||h<2||p.length!=(long)w*h)throw new IllegalArgumentException("Invalid flow dimensions");}
+    static Plane plane(int[] p,int w,int h,int cap){int nw=Math.max(2,Math.min(w,Math.round(w*Math.min(1f,cap/(float)Math.max(w,h))))),nh=Math.max(2,Math.min(h,Math.round(h*Math.min(1f,cap/(float)Math.max(w,h)))));Plane out=new Plane(nw,nh);
+        for(int y=0;y<nh;y++){ScopedCancellation.check();for(int x=0;x<nw;x++){int pixel=p[Math.min(h-1,(int)((y+.5)*h/nh))*w+Math.min(w-1,(int)((x+.5)*w/nw))];float a=(pixel>>>24)/255f;out.a[y*nw+x]=255*a;out.l[y*nw+x]=(((pixel>>16)&255)*.299f+((pixel>>8)&255)*.587f+(pixel&255)*.114f)*a;}}return out;}
+    static Plane half(Plane in){Plane out=new Plane(Math.max(2,in.w/2),Math.max(2,in.h/2));for(int y=0;y<out.h;y++)for(int x=0;x<out.w;x++){float a=0,l=0;for(int yy=0;yy<2;yy++)for(int xx=0;xx<2;xx++){int i=Math.min(in.h-1,y*2+yy)*in.w+Math.min(in.w-1,x*2+xx);a+=in.a[i];l+=in.l[i];}out.a[y*out.w+x]=a*.25f;out.l[y*out.w+x]=l*.25f;}return out;}
+    static double cost(Plane a,Plane b,int x,int y,int dx,int dy){double error=0;int count=0;for(int yy=-3;yy<=3;yy++)for(int xx=-3;xx<=3;xx++){int ax=x+xx,ay=y+yy,bx=ax+dx,by=ay+dy;if(ax<0||ay<0||bx<0||by<0||ax>=a.w||ay>=a.h||bx>=b.w||by>=b.h)continue;int i=ay*a.w+ax,j=by*b.w+bx;error+=Math.abs(a.l[i]-b.l[j])+Math.abs(a.a[i]-b.a[j]);count++;}return count<12?Double.MAX_VALUE:error/count;}
+    public static Field estimate(int[] first,int[] second,int width,int height,boolean high,int smooth,int sensitivity){valid(first,width,height);valid(second,width,height);Plane[] a=new Plane[4],b=new Plane[4];a[0]=plane(first,width,height,high?192:128);b[0]=plane(second,width,height,high?192:128);int levels=1;while(levels<4&&Math.min(a[levels-1].w,a[levels-1].h)>=24){a[levels]=half(a[levels-1]);b[levels]=half(b[levels-1]);levels++;}
+        int columns=Math.max(2,(a[0].w+7)/8),rows=Math.max(2,(a[0].h+7)/8);Field out=new Field(width,height,columns,rows);
+        for(int gy=0;gy<rows;gy++){ScopedCancellation.check();for(int gx=0;gx<columns;gx++){int vx=0,vy=0;double best=0;for(int level=levels-1;level>=0;level--){if(level<levels-1){vx*=2;vy*=2;}Plane p=a[level],q=b[level];int x=Math.round(gx*(p.w-1f)/(columns-1)),y=Math.round(gy*(p.h-1f)/(rows-1));int radius=level==levels-1?4:2,bx=vx,by=vy;best=cost(p,q,x,y,vx,vy);for(int yy=vy-radius;yy<=vy+radius;yy++)for(int xx=vx-radius;xx<=vx+radius;xx++){double c=cost(p,q,x,y,xx,yy);if(c<best-1e-5||Math.abs(c-best)<1e-5&&xx*xx+yy*yy<bx*bx+by*by){best=c;bx=xx;by=yy;}}vx=bx;vy=by;}
+            int i=gy*columns+gx;out.dx[i]=vx*width/(float)a[0].w;out.dy[i]=vy*height/(float)a[0].h;int px=Math.round(gx*(a[0].w-1f)/(columns-1)),py=Math.round(gy*(a[0].h-1f)/(rows-1));float texture=0;for(int yy=Math.max(0,py-3);yy<=Math.min(a[0].h-2,py+3);yy++)for(int xx=Math.max(0,px-3);xx<=Math.min(a[0].w-2,px+3);xx++){int k=yy*a[0].w+xx;texture+=Math.abs(a[0].l[k]-a[0].l[k+1])+Math.abs(a[0].a[k]-a[0].a[k+1])+Math.abs(a[0].l[k]-a[0].l[k+a[0].w])+Math.abs(a[0].a[k]-a[0].a[k+a[0].w]);}out.confidence[i]=Double.isInfinite(best)||best==Double.MAX_VALUE?0:(float)(Math.min(1,texture/200)/(1+best/(4+sensitivity*.2)));}}
+        // Median rejects isolated matching outliers without averaging opposite
+        // moving objects into a single global translation.
+        int passes=Math.min(3,Math.max(0,smooth));for(int pass=0;pass<passes;pass++){float[] x=out.dx.clone(),y=out.dy.clone();float[] xs=new float[9],ys=new float[9];for(int gy=0;gy<rows;gy++){ScopedCancellation.check();for(int gx=0;gx<columns;gx++){int n=0;for(int yy=Math.max(0,gy-1);yy<=Math.min(rows-1,gy+1);yy++)for(int xx=Math.max(0,gx-1);xx<=Math.min(columns-1,gx+1);xx++){xs[n]=x[yy*columns+xx];ys[n++]=y[yy*columns+xx];}java.util.Arrays.sort(xs,0,n);java.util.Arrays.sort(ys,0,n);out.dx[gy*columns+gx]=xs[n/2];out.dy[gy*columns+gx]=ys[n/2];}}}return out;
+    }
+    /** Bilinear sampling in premultiplied space; outside is transparent. */
+    public static int sample(int[] p,int w,int h,float x,float y){if(x<0||y<0||x>w-1||y>h-1)return 0;int ix=(int)x,iy=(int)y,jx=Math.min(w-1,ix+1),jy=Math.min(h-1,iy+1);int wx=Math.round((x-ix)*65536),wy=Math.round((y-iy)*65536);return ScopedRgba.mix(ScopedRgba.mix(p[iy*w+ix],p[iy*w+jx],wx),ScopedRgba.mix(p[jy*w+ix],p[jy*w+jx],wx),wy);}
+    public static void interpolate(int[] a,int[] b,int[] out,Field forward,Field backward,float time){valid(a,forward.width,forward.height);valid(b,forward.width,forward.height);if(out==a||out==b||out.length!=a.length||time<0||time>1)throw new IllegalArgumentException("Invalid flow output");int w=forward.width,h=forward.height;if(time==0){System.arraycopy(a,0,out,0,a.length);return;}if(time==1){System.arraycopy(b,0,out,0,b.length);return;}
+        for(int y=0;y<h;y++){ScopedCancellation.check();for(int x=0;x<w;x++){float ax=x,ay=y,bx=x,by=y;for(int n=0;n<2;n++){float u=x-time*forward.x(ax,ay),v=y-time*forward.y(ax,ay);ax=u;ay=v;u=x-(1-time)*backward.x(bx,by);v=y-(1-time)*backward.y(bx,by);bx=u;by=v;}out[y*w+x]=ScopedRgba.mix(sample(a,w,h,ax,ay),sample(b,w,h,bx,by),Math.round(time*65536));}}
+    }
+    public static void blur(int[] current,int[] out,Field previous,Field next,float amount,float maxBlur,boolean invert,boolean debug){int w=next.width,h=next.height;valid(current,w,h);if(out==current||out.length!=current.length)throw new IllegalArgumentException("Invalid blur output");for(int y=0;y<h;y++){ScopedCancellation.check();for(int x=0;x<w;x++){float dx=(next.x(x,y)-previous.x(x,y))*.5f,dy=(next.y(x,y)-previous.y(x,y))*.5f,length=(float)Math.sqrt(dx*dx+dy*dy);if(length>maxBlur){dx*=maxBlur/length;dy*=maxBlur/length;}float scale=invert?Math.max(0,1-length/Math.max(1,maxBlur)):1;dx*=amount*scale;dy*=amount*scale;
+            if(debug){out[y*w+x]=(current[y*w+x]&0xff000000)|((int)clamp(128+dx*8,0,255)<<16)|((int)clamp(128+dy*8,0,255)<<8);continue;}
+            int steps=Math.max(1,Math.min(17,(int)Math.ceil(Math.sqrt(dx*dx+dy*dy))+1));long alpha=0,r=0,g=0,b=0;for(int n=0;n<steps;n++){float t=steps==1?0:n/(float)(steps-1)-.5f;int pixel=sample(current,w,h,x+dx*t,y+dy*t),a=pixel>>>24;alpha+=a;r+=((pixel>>16)&255)*a;g+=((pixel>>8)&255)*a;b+=(pixel&255)*a;}out[y*w+x]=alpha==0?0:((int)((alpha+steps/2)/steps)<<24)|((int)((r+alpha/2)/alpha)<<16)|((int)((g+alpha/2)/alpha)<<8)|(int)((b+alpha/2)/alpha);}}
+    }
+}

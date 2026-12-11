@@ -12,9 +12,9 @@ public final class ScopedEntry {
         try{ScopedTools.check(id);final Object scope=ScopedScene.capture(activity,global);final int[] option={0};final ScopedSettings[] settings={ScopedSettings.empty(id)};
             String message=(global?"Full root composition":"Captured selected layer")+" • "+ScopedScene.value(scope,"start")+"–"+ScopedScene.value(scope,"end")+" ms\nReplace visually; keep original hidden and restorable.";
             if(ScopedTools.movie(id)){if(!global&&ScopedAlpha.supports(id))message+="\nTransparent layer path: timed RGBA PNG frames (not an opaque MP4).";else message+="\nH.264/H.265 movie encoding is opaque. Masks/backdrop blends are rejected when alpha cannot be kept.";}
-            if(!global&&id==7)message+="\nRGBA mode uses premultiplied neighboring-frame motion blur.";
-            if(!global&&id==8)message+="\nRGBA mode stabilizes translation; it does not correct rotation or perspective.";
-            if(!global&&id==11)message+="\nRGBA mode uses premultiplied frame blending, not optical flow.";
+            if(!global&&id==7)message+="\nRGBA mode uses alpha-aware pyramidal motion estimation and motion-vector blur.";
+            if(!global&&id==8)message+="\nRGBA mode estimates camera translation, rotation and scale; rolling-shutter correction and crop are configurable.";
+            if(!global&&id==11)message+="\nRGBA mode supports motion-compensated interpolation, blend and nearest-frame methods.";
             if(id==13||id==15)message+="\nWebP preserves alpha (lossless RGB on Android 11+); MP4/GIF paths are opaque. WebP is silent.";
             if(id==13)message+="\nGIF/WebP is silent; decoded animation frames are imported, not a static poster.";
             if(id==4)message+="\nTrace rendered colour parts to editable shape layers, or choose native XML to keep vector animation.";

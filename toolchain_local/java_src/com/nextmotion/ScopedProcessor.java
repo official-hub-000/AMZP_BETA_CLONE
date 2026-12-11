@@ -63,6 +63,12 @@ public final class ScopedProcessor {
         Object info=ScopedNative.invoke(NM+"njmz",null,"probe","android.content.Context,android.net.Uri",context,Uri.fromFile(input));Object worker;
         int format=id==10&&option==2?flacFormat():audioFormat(id==10&&option==1);
         if(id==10){Object options=make("xccz");put(options,"fmt",format);put(options,"sr",48000);put(options,"ch",0);put(options,"br",256000);put(options,"bi",16);
+            ScopedSettings cfg=config();if(cfg.integer("audio.startMs",0)!=0||cfg.integer("audio.endMs",0)!=0||cfg.decimal("audio.gain",1)!=1||cfg.integer("audio.fadeInMs",0)!=0||cfg.integer("audio.fadeOutMs",0)!=0){
+                File wav=new File(output.getParentFile(),"audio-pcm-source.wav"),edited=new File(output.getParentFile(),"audio-pcm-edited.wav");put(options,"fmt",audioFormat(false));Object decoder=ScopedNative.create(NM+"mcwpo","android.net.Uri,"+NM+"fhlk,"+NM+"xccz",Uri.fromFile(input),info,options);run(decoder,context,progress,cancel,wav);
+                ScopedPcm.process(wav,edited,cfg.integer("audio.startMs",0),cfg.integer("audio.endMs",0),cfg.decimal("audio.gain",1),cfg.integer("audio.fadeInMs",0),cfg.integer("audio.fadeOutMs",0));check(cancel);
+                if(format==audioFormat(false)){if(!edited.renameTo(output))throw new IOException("Cannot stage edited PCM audio");return output;}
+                input=edited;info=ScopedNative.invoke(NM+"njmz",null,"probe","android.content.Context,android.net.Uri",context,Uri.fromFile(input));put(options,"fmt",format);
+            }
             worker=ScopedNative.create(NM+"mcwpo","android.net.Uri,"+NM+"fhlk,"+NM+"xccz",Uri.fromFile(input),info,options);
         }else if(id==12){worker=ScopedNative.create(NM+"uto","android.net.Uri,"+NM+"fhlk,boolean,int,int",Uri.fromFile(input),info,false,format,config().integer("denoise.strength",new int[]{25,50,80}[option]));}
         else throw new IllegalArgumentException("Not an audio processor");

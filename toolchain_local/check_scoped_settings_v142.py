@@ -8,7 +8,7 @@ for n in ('ecj.jar','android.jar'):assert hashlib.sha256((tools/n).read_bytes())
 w=R/'.local/settings_v142'/str(uuid.uuid4());w.mkdir(parents=True);classes=w/'classes';classes.mkdir()
 settings=(J/'ScopedSettings.java').read_text();fields={}
 for model,key,typ in re.findall(r'add\(f,"([^"]+)","([^"]+)","[^"]+",\'([IZF])\'',settings):
- if model in ('metadata','denoise'):continue
+ if model in ('metadata','denoise','audio','webp'):continue
  source=(R/f'smali_classes9/com/nextmotion/{model}.smali').read_text();assert re.search(r'^\.field .*\b'+key+':'+typ+r'$',source,re.M),(model,key,typ)
  fields.setdefault(model,{})[key]=typ
 sources={
@@ -26,8 +26,8 @@ public class SettingsTest {
   int count=0;for(int id=1;id<=15;id++){Map<String,String> edits=new LinkedHashMap<String,String>();for(ScopedSettings.Field f:ScopedSettings.fields(id)){edits.put(f.id(),String.valueOf(f.value));count++;}ScopedSettings cfg=ScopedSettings.parse(id,edits);ok(cfg.id==id);edits.clear();ok(cfg.values.size()==ScopedSettings.fields(id).size());}
   reject(7,"opdj.amount","NaN");reject(7,"opdj.amount","Infinity");reject(7,"opdj.amount","2");reject(7,"opdj.smooth","1.5");reject(7,"opdj.high","yes");reject(10,"xccz.bi","17");reject(7,"evil.extra","1");
   ScopedSettings cfg=ScopedSettings.parse(7,one("opdj.amount","0.75"));ScopedProcessor.configure(cfg);opdj a=(opdj)ScopedProcessor.make("opdj");ok(a.amount==.75f);ScopedProcessor.put(a,"amount",.25f);ok(a.amount==.75f);cfg.validatePath(true,7,0);
-  cfg=ScopedSettings.parse(7,one("opdj.mqz","100"));cfg.validatePath(false,7,0);try{cfg.validatePath(true,7,0);throw new AssertionError();}catch(IllegalArgumentException expected){}
-  cfg=ScopedSettings.parse(13,one("tykct.fps","12"));try{cfg.validatePath(false,13,1);throw new AssertionError();}catch(IllegalArgumentException expected){}
+  cfg=ScopedSettings.parse(7,one("opdj.mqz","100"));cfg.validatePath(false,7,0);cfg.validatePath(true,7,0);
+  cfg=ScopedSettings.parse(13,one("tykct.fps","12"));cfg.validatePath(false,13,1);cfg=ScopedSettings.parse(4,one("ozyeo.colors","32"));try{cfg.validatePath(false,4,1);throw new AssertionError();}catch(IllegalArgumentException expected){}
   final Throwable[] failures=new Throwable[2];Thread[] threads=new Thread[2];for(int i=0;i<2;i++){final int slot=i;threads[i]=new Thread(new Runnable(){public void run(){try{float expected=slot==0?.2f:.8f;ScopedProcessor.configure(ScopedSettings.parse(7,one("opdj.amount",String.valueOf(expected))));for(int n=0;n<200;n++){opdj model=(opdj)ScopedProcessor.make("opdj");ScopedProcessor.put(model,"amount",.5f);ok(model.amount==expected);}ScopedProcessor.configure(null);ok(ScopedProcessor.config().values.isEmpty());}catch(Throwable e){failures[slot]=e;}}});threads[i].start();}for(Thread t:threads)t.join();ok(failures[0]==null&&failures[1]==null);
   ScopedProcessor.configure(null);ok(ScopedProcessor.config().values.isEmpty());ok(ScopedProcessor.flacFormat()==2);ok(ScopedTools.frames(4)&&ScopedTools.choices(4).length==2&&ScopedTools.choices(10).length==3);
   System.out.println("PASS actual Java: "+count+" validated fields; exact native field ABI; immutable snapshots; fresh native option application; preset override; 400 concurrent isolated adapters; cleanup; invalid/unsupported input rejection; FLAC lookup; colour-parts mode");
@@ -37,7 +37,7 @@ public class SettingsTest {
 for model,props in fields.items():sources[f'com/nextmotion/{model}.java']='package com.nextmotion;public class '+model+' {'+''.join('public '+{'I':'int','F':'float','Z':'boolean'}[typ]+' '+key+';' for key,typ in props.items())+'}'
 paths=[]
 for n,text in sources.items():p=w/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text);paths.append(str(p))
-java=str(Path(jdk4py.JAVA_HOME)/'bin/java');subprocess.run([java,'-cp',str(tools/'ecj.jar'),'org.eclipse.jdt.internal.compiler.batch.Main','-1.6','-encoding','UTF-8','-g','-nowarn','-proc:none','-bootclasspath',str(tools/'android.jar'),'-d',str(classes),*paths,*[str(J/f'{n}.java') for n in ('ScopedSettings','ScopedTools','ScopedNative','ScopedProcessor')]],check=True)
+java=str(Path(jdk4py.JAVA_HOME)/'bin/java');subprocess.run([java,'-cp',str(tools/'ecj.jar'),'org.eclipse.jdt.internal.compiler.batch.Main','-1.6','-encoding','UTF-8','-g','-nowarn','-proc:none','-bootclasspath',str(tools/'android.jar'),'-d',str(classes),*paths,*[str(J/f'{n}.java') for n in ('ScopedSettings','ScopedTools','ScopedNative','ScopedProcessor','ScopedPcm')]],check=True)
 subprocess.run([java,'-cp',str(classes),'com.nextmotion.SettingsTest'],check=True)
 menu=(J/'ScopedMenu.java').read_text();job=(J/'ScopedJob.java').read_text();entry=(J/'ScopedEntry.java').read_text()
 assert 'ToolCatalog.append(' not in menu and 'ewygn' not in menu

@@ -1,4 +1,4 @@
-> **v142 status:** See `EDITORSHUB_CHECKLIST.md`, `WORK_STATUS_v142.md` and `INSTALL_TEST_v142.md` at the repository root. The rejected Files shortcuts are removed from the editor panel. Both captured scopes retain individual processors; request-owned advanced settings, rendered colour-parts tracing, FLAC and scrollable global layout are packaged. Full original settings/algorithm parity and all Android acceptance remain incomplete. Historical notes below are not a completion claim.
+> **v143 status:** See `EDITORSHUB_CHECKLIST.md`, `WORK_STATUS_v143.md` and `INSTALL_TEST_v143.md`. Both scoped menus remain picker-free. The alpha path now has block optical-flow interpolation/blur, robust similarity-camera stabilization and duplicate repair; WebP settings and audio PCM trim/gain/fades are connected. These close important v142 gaps, but do not establish complete original feature/quality parity or Android acceptance. Historical notes below describe older implementations.
 
 # Editor-scoped processing — v139 implementation, Android acceptance pending
 

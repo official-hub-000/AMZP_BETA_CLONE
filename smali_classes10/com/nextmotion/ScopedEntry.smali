@@ -375,7 +375,7 @@
 
     invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    const-string v0, "\nRGBA mode uses premultiplied neighboring-frame motion blur."
+    const-string v0, "\nRGBA mode uses alpha-aware pyramidal motion estimation and motion-vector blur."
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -400,7 +400,7 @@
 
     invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    const-string v0, "\nRGBA mode stabilizes translation; it does not correct rotation or perspective."
+    const-string v0, "\nRGBA mode estimates camera translation, rotation and scale; rolling-shutter correction and crop are configurable."
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -425,7 +425,7 @@
 
     invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    const-string v0, "\nRGBA mode uses premultiplied frame blending, not optical flow."
+    const-string v0, "\nRGBA mode supports motion-compensated interpolation, blend and nearest-frame methods."
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

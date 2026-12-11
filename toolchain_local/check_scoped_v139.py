@@ -15,6 +15,7 @@ sources={
  public static class Config {public static final Config ARGB_8888=new Config();}
  public int[] pixels;int w,h;public Bitmap(int[] p,int w,int h){this.w=w;this.h=h;pixels=p.clone();}
  public int getWidth(){return w;}public int getHeight(){return h;}public void recycle(){}
+ public static Bitmap createScaledBitmap(Bitmap b,int w,int h,boolean filter){int[] p=new int[w*h];for(int y=0;y<h;y++)for(int x=0;x<w;x++)p[y*w+x]=b.pixels[(y*b.h/h)*b.w+x*b.w/w];return new Bitmap(p,w,h);}
  public static Bitmap createBitmap(int[] p,int w,int h,Config c){return new Bitmap(p,w,h);}
  public void getPixels(int[] dst,int off,int stride,int x,int y,int width,int height){for(int i=0;i<height;i++)System.arraycopy(pixels,(y+i)*w+x,dst,off+i*stride,width);}
 }''',
@@ -42,7 +43,7 @@ sources={
  public static class Animation {public List<File> frames=new ArrayList<File>();public List<Integer> ends=new ArrayList<Integer>();public int duration;}public static Animation animation(File f,boolean webp,File dir,AtomicBoolean token){return null;}
  public static void demux(File a,File b,AtomicBoolean token)throws Exception {new FileOutputStream(b).close();}public static Object probe(File f,boolean v,boolean a){return null;}
 }''',
-'com/nextmotion/ScopedProcessor.java':r'''package com.nextmotion;import java.io.*;import android.content.*;public class ScopedProcessor {public static ScopedSettings config(){return ScopedSettings.empty(1);}public static void configure(ScopedSettings s){}public static File movie(int id,int opt,Context c,Object p,File i,File o,boolean[] cancel,int fps,int w,int h){return o;}}''',
+'com/nextmotion/ScopedProcessor.java':r'''package com.nextmotion;import java.io.*;import android.content.*;public class ScopedProcessor {static ScopedSettings cfg=ScopedSettings.empty(1);public static ScopedSettings config(){return cfg;}public static void configure(ScopedSettings s){cfg=s==null?ScopedSettings.empty(1):s;}public static File movie(int id,int opt,Context c,Object p,File i,File o,boolean[] cancel,int fps,int w,int h){return o;}}''',
 'com/nextmotion/kfpg.java':r'''package com.nextmotion;import java.io.*;public class kfpg {public static int builds,closes;public kfpg(File f){builds++;}public void close(){if(!ScopedModels.deferClose(this))closes++;}}''',
 'com/nextmotion/qdlm.java':r'''package com.nextmotion;import java.io.*;public class qdlm {public static int builds,closes;public qdlm(File f){builds++;}public void close(){if(!ScopedModels.deferClose(this))closes++;}}''',
 'com/nextmotion/kaciv.java':r'''package com.nextmotion;import android.content.*;public class kaciv {public static int builds,closes;public kaciv(Context c,int mode){builds++;}public void close(){if(!ScopedModels.deferClose(this))closes++;}}''',
@@ -67,10 +68,11 @@ public class ScopedV139Test {
   final AtomicBoolean token=new AtomicBoolean();final CountDownLatch ready=new CountDownLatch(1),go=new CountDownLatch(1),done=new CountDownLatch(1),after=new CountDownLatch(1);final Throwable[] error={null};
   ScopedCancellation.enter(token,new boolean[1]);Thread child=new Thread(new Runnable(){public void run(){try{ready.countDown();go.await();try{ScopedCancellation.check();throw new AssertionError();}catch(CancellationException expected){}done.countDown();after.await();ScopedCancellation.check();ok(!ScopedCancellation.cancelled(false));}catch(Throwable e){error[0]=e;}}});child.start();ok(ready.await(3,TimeUnit.SECONDS));ScopedCancellation.signal(token);go.countDown();ok(done.await(3,TimeUnit.SECONDS));ScopedCancellation.leave();after.countDown();child.join(3000);ok(!child.isAlive()&&error[0]==null);
   // Actual alpha orchestrator; native scenes/Bitmap decoder are test doubles.
-  for(int id:new int[]{7,8,11,14}){ScopedJob job=new ScopedJob();job.id=id;job.dir=new File(dir,"tool-"+id);ok(job.dir.mkdir());job.zip=new File(dir,"input-"+id+".zip");int[] colors=id==8?new int[]{0x80ff0000,0x80ff0000,0x80ff0000}:new int[]{0xffff0000,0x000000ff,0xff00ff00};archive(job.zip,colors);
+  for(int id:new int[]{6,7,8,11,14}){ScopedJob job=new ScopedJob();job.id=id;job.dir=new File(dir,"tool-"+id);ok(job.dir.mkdir());job.zip=new File(dir,"input-"+id+".zip");int[] colors=id==8?new int[]{0x80ff0000,0x80ff0000,0x80ff0000}:new int[]{0xffff0000,0x000000ff,0xff00ff00};archive(job.zip,colors);
    List<Object> layers=(List<Object>)ScopedAlpha.process(job,new Object(),null);ok(!layers.isEmpty());int end=0;for(Object item:layers){Object[] layer=(Object[])item;eq(((Integer)layer[1]).intValue(),end);end=((Integer)layer[2]).intValue();ok(end>((Integer)layer[1]).intValue());File png=(File)layer[0];ok(job.pinned.contains(png));Bitmap image=BitmapFactory.decodeFile(png.getPath());ok(image!=null);if(id==8)eq(image.pixels[0],0x80ff0000);}
    eq(end,125);if(id==14){Object[] first=(Object[])layers.get(0);eq(((Integer)first[2]).intValue(),25);eq(BitmapFactory.decodeFile(((File)first[0]).getPath()).pixels[0],0xff00ff00);}if(id==11)eq(layers.size(),4);
   }
+  {ScopedJob job=new ScopedJob();job.id=14;job.dir=new File(dir,"reverse-resampled");ok(job.dir.mkdir());job.zip=new File(dir,"reverse-resampled.zip");archive(job.zip,new int[]{0xffff0000,0xff0000ff,0xff00ff00});Map<String,String> edit=new HashMap<String,String>();edit.put("wqv.fps","60");edit.put("wqv.res","64");ScopedProcessor.configure(ScopedSettings.parse(14,edit));List<Object> layers=(List<Object>)ScopedAlpha.process(job,new Object(),null);eq(layers.size(),8);eq(((Integer)((Object[])layers.get(7))[2]).intValue(),125);ScopedProcessor.configure(null);}
   System.out.println("PASS actual Java: 2000-frame model reuse/deferred exact-once cleanup; premultiplied alpha fixtures + 20000 pixel cases; translation motion/smoothing; inherited cancellation lifetime; reverse/blur/stabilize/interpolate orchestration and fractional final-frame timing (Android and scene mocks)");
  }
 }'''
@@ -79,7 +81,7 @@ paths=[]
 for name,text in sources.items():
  p=work/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text);paths.append(str(p))
 java=str(Path(jdk4py.JAVA_HOME)/'bin/java')
-actual=[R/'toolchain_local/java_src/com/nextmotion'/f'{n}.java' for n in ('ScopedNative','ScopedCancellation','ScopedModels','ScopedRgba','ScopedAlpha','ScopedFrames','ScopedTimeline','ScopedTools','ScopedWebp','ScopedSettings')]
+actual=[R/'toolchain_local/java_src/com/nextmotion'/f'{n}.java' for n in ('ScopedNative','ScopedCancellation','ScopedModels','ScopedRgba','ScopedAlpha','ScopedFrames','ScopedTimeline','ScopedTools','ScopedWebp','ScopedSettings','ScopedFlow','ScopedCamera')]
 subprocess.run([java,'-cp',str(tools/'ecj.jar'),'org.eclipse.jdt.internal.compiler.batch.Main','-1.6','-encoding','UTF-8','-g','-nowarn','-proc:none','-bootclasspath',str(tools/'android.jar'),'-d',str(classes),*paths,*map(str,actual)],check=True)
 subprocess.run([java,'-cp',str(classes),'ScopedV139Test',str(work/'data')],check=True,timeout=30)
 for row in json.loads((R/'toolchain_local/native_cancellation_v139.json').read_text()):

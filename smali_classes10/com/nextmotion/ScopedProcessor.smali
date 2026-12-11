@@ -40,253 +40,512 @@
 .end method
 
 .method public static audio(IILandroid/content/Context;Ljava/lang/Object;Ljava/io/File;Ljava/io/File;[Z)Ljava/io/File;
-    .locals 7
+    .locals 15
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
         }
     .end annotation
 
-    const-string v0, "com.nextmotion.njmz"
+    const-string v4, "com.nextmotion.njmz"
 
-    const/4 v1, 0x0
+    const/4 v5, 0x0
 
-    const-string v2, "probe"
+    const-string v6, "probe"
 
-    const-string v3, "android.content.Context,android.net.Uri"
+    const-string v7, "android.content.Context,android.net.Uri"
+
+    const/4 v8, 0x2
+
+    new-array v8, v8, [Ljava/lang/Object;
+
+    const/4 v9, 0x0
+
+    aput-object p2, v8, v9
+
+    const/4 v9, 0x1
+
+    invoke-static/range {p4 .. p4}, Landroid/net/Uri;->fromFile(Ljava/io/File;)Landroid/net/Uri;
+
+    move-result-object v10
+
+    aput-object v10, v8, v9
+
+    invoke-static {v4, v5, v6, v7, v8}, Lcom/nextmotion/ScopedNative;->invoke(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v6
+
+    const/16 v4, 0xa
+
+    if-ne p0, v4, :cond_122
 
     const/4 v4, 0x2
 
-    new-array v4, v4, [Ljava/lang/Object;
+    move/from16 v0, p1
 
-    const/4 v5, 0x0
-
-    aput-object p2, v4, v5
-
-    const/4 v5, 0x1
-
-    invoke-static {p4}, Landroid/net/Uri;->fromFile(Ljava/io/File;)Landroid/net/Uri;
-
-    move-result-object v6
-
-    aput-object v6, v4, v5
-
-    invoke-static {v0, v1, v2, v3, v4}, Lcom/nextmotion/ScopedNative;->invoke(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v1
-
-    const/16 v0, 0xa
-
-    if-ne p0, v0, :cond_7f
-
-    const/4 v0, 0x2
-
-    if-ne p1, v0, :cond_7f
+    if-ne v0, v4, :cond_122
 
     invoke-static {}, Lcom/nextmotion/ScopedProcessor;->flacFormat()I
 
-    move-result v0
+    move-result v4
 
-    :goto_23
-    const/16 v2, 0xa
+    move v11, v4
 
-    if-ne p0, v2, :cond_8e
+    :goto_26
+    const/16 v4, 0xa
 
-    const-string v2, "xccz"
+    if-ne p0, v4, :cond_17c
 
-    invoke-static {v2}, Lcom/nextmotion/ScopedProcessor;->make(Ljava/lang/String;)Ljava/lang/Object;
+    const-string v4, "xccz"
 
-    move-result-object v2
+    invoke-static {v4}, Lcom/nextmotion/ScopedProcessor;->make(Ljava/lang/String;)Ljava/lang/Object;
 
-    const-string v3, "fmt"
+    move-result-object v12
 
-    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    const-string v4, "fmt"
 
-    move-result-object v0
-
-    invoke-static {v2, v3, v0}, Lcom/nextmotion/ScopedProcessor;->put(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
-
-    const-string v0, "sr"
-
-    const v3, 0xbb80
-
-    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v3
-
-    invoke-static {v2, v0, v3}, Lcom/nextmotion/ScopedProcessor;->put(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
-
-    const-string v0, "ch"
-
-    const/4 v3, 0x0
-
-    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v3
-
-    invoke-static {v2, v0, v3}, Lcom/nextmotion/ScopedProcessor;->put(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
-
-    const-string v0, "br"
-
-    const v3, 0x3e800
-
-    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v3
-
-    invoke-static {v2, v0, v3}, Lcom/nextmotion/ScopedProcessor;->put(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
-
-    const-string v0, "bi"
-
-    const/16 v3, 0x10
-
-    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v3
-
-    invoke-static {v2, v0, v3}, Lcom/nextmotion/ScopedProcessor;->put(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
-
-    const-string v0, "com.nextmotion.mcwpo"
-
-    const-string v3, "android.net.Uri,com.nextmotion.fhlk,com.nextmotion.xccz"
-
-    const/4 v4, 0x3
-
-    new-array v4, v4, [Ljava/lang/Object;
-
-    const/4 v5, 0x0
-
-    invoke-static {p4}, Landroid/net/Uri;->fromFile(Ljava/io/File;)Landroid/net/Uri;
-
-    move-result-object v6
-
-    aput-object v6, v4, v5
-
-    const/4 v5, 0x1
-
-    aput-object v1, v4, v5
-
-    const/4 v1, 0x2
-
-    aput-object v2, v4, v1
-
-    invoke-static {v0, v3, v4}, Lcom/nextmotion/ScopedNative;->create(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    :goto_7b
-    invoke-static {v0, p2, p3, p6, p5}, Lcom/nextmotion/ScopedProcessor;->run(Ljava/lang/Object;Landroid/content/Context;Ljava/lang/Object;[ZLjava/io/File;)V
-
-    return-object p5
-
-    :cond_7f
-    const/16 v0, 0xa
-
-    if-ne p0, v0, :cond_8c
-
-    const/4 v0, 0x1
-
-    if-ne p1, v0, :cond_8c
-
-    const/4 v0, 0x1
-
-    :goto_87
-    invoke-static {v0}, Lcom/nextmotion/ScopedProcessor;->audioFormat(Z)I
-
-    move-result v0
-
-    goto :goto_23
-
-    :cond_8c
-    const/4 v0, 0x0
-
-    goto :goto_87
-
-    :cond_8e
-    const/16 v2, 0xc
-
-    if-ne p0, v2, :cond_d0
-
-    const-string v2, "com.nextmotion.uto"
-
-    const-string v3, "android.net.Uri,com.nextmotion.fhlk,boolean,int,int"
-
-    const/4 v4, 0x5
-
-    new-array v4, v4, [Ljava/lang/Object;
-
-    const/4 v5, 0x0
-
-    invoke-static {p4}, Landroid/net/Uri;->fromFile(Ljava/io/File;)Landroid/net/Uri;
-
-    move-result-object v6
-
-    aput-object v6, v4, v5
-
-    const/4 v5, 0x1
-
-    aput-object v1, v4, v5
-
-    const/4 v1, 0x2
-
-    const/4 v5, 0x0
-
-    invoke-static {v5}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    invoke-static {v11}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v5
 
-    aput-object v5, v4, v1
+    invoke-static {v12, v4, v5}, Lcom/nextmotion/ScopedProcessor;->put(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
 
-    const/4 v1, 0x3
+    const-string v4, "sr"
 
-    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    const v5, 0xbb80
 
-    move-result-object v0
+    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    aput-object v0, v4, v1
+    move-result-object v5
 
-    const/4 v0, 0x4
+    invoke-static {v12, v4, v5}, Lcom/nextmotion/ScopedProcessor;->put(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+
+    const-string v4, "ch"
+
+    const/4 v5, 0x0
+
+    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v5
+
+    invoke-static {v12, v4, v5}, Lcom/nextmotion/ScopedProcessor;->put(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+
+    const-string v4, "br"
+
+    const v5, 0x3e800
+
+    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v5
+
+    invoke-static {v12, v4, v5}, Lcom/nextmotion/ScopedProcessor;->put(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+
+    const-string v4, "bi"
+
+    const/16 v5, 0x10
+
+    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v5
+
+    invoke-static {v12, v4, v5}, Lcom/nextmotion/ScopedProcessor;->put(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
 
     invoke-static {}, Lcom/nextmotion/ScopedProcessor;->config()Lcom/nextmotion/ScopedSettings;
 
-    move-result-object v1
+    move-result-object v10
 
-    const-string v5, "denoise.strength"
+    const-string v4, "audio.startMs"
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v10, v4, v5}, Lcom/nextmotion/ScopedSettings;->integer(Ljava/lang/String;I)I
+
+    move-result v4
+
+    if-nez v4, :cond_9c
+
+    const-string v4, "audio.endMs"
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v10, v4, v5}, Lcom/nextmotion/ScopedSettings;->integer(Ljava/lang/String;I)I
+
+    move-result v4
+
+    if-nez v4, :cond_9c
+
+    const-string v4, "audio.gain"
+
+    const/high16 v5, 0x3f800000    # 1.0f
+
+    invoke-virtual {v10, v4, v5}, Lcom/nextmotion/ScopedSettings;->decimal(Ljava/lang/String;F)F
+
+    move-result v4
+
+    const/high16 v5, 0x3f800000    # 1.0f
+
+    cmpl-float v4, v4, v5
+
+    if-nez v4, :cond_9c
+
+    const-string v4, "audio.fadeInMs"
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v10, v4, v5}, Lcom/nextmotion/ScopedSettings;->integer(Ljava/lang/String;I)I
+
+    move-result v4
+
+    if-nez v4, :cond_9c
+
+    const-string v4, "audio.fadeOutMs"
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v10, v4, v5}, Lcom/nextmotion/ScopedSettings;->integer(Ljava/lang/String;I)I
+
+    move-result v4
+
+    if-eqz v4, :cond_1c6
+
+    :cond_9c
+    new-instance v4, Ljava/io/File;
+
+    invoke-virtual/range {p5 .. p5}, Ljava/io/File;->getParentFile()Ljava/io/File;
+
+    move-result-object v5
+
+    const-string v7, "audio-pcm-source.wav"
+
+    invoke-direct {v4, v5, v7}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    new-instance v5, Ljava/io/File;
+
+    invoke-virtual/range {p5 .. p5}, Ljava/io/File;->getParentFile()Ljava/io/File;
+
+    move-result-object v7
+
+    const-string v8, "audio-pcm-edited.wav"
+
+    invoke-direct {v5, v7, v8}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    const-string v7, "fmt"
+
+    const/4 v8, 0x0
+
+    invoke-static {v8}, Lcom/nextmotion/ScopedProcessor;->audioFormat(Z)I
+
+    move-result v8
+
+    invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v8
+
+    invoke-static {v12, v7, v8}, Lcom/nextmotion/ScopedProcessor;->put(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+
+    const-string v7, "com.nextmotion.mcwpo"
+
+    const-string v8, "android.net.Uri,com.nextmotion.fhlk,com.nextmotion.xccz"
+
+    const/4 v9, 0x3
+
+    new-array v9, v9, [Ljava/lang/Object;
+
+    const/4 v13, 0x0
+
+    invoke-static/range {p4 .. p4}, Landroid/net/Uri;->fromFile(Ljava/io/File;)Landroid/net/Uri;
+
+    move-result-object v14
+
+    aput-object v14, v9, v13
+
+    const/4 v13, 0x1
+
+    aput-object v6, v9, v13
+
+    const/4 v6, 0x2
+
+    aput-object v12, v9, v6
+
+    invoke-static {v7, v8, v9}, Lcom/nextmotion/ScopedNative;->create(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v6
+
+    move-object/from16 v0, p2
+
+    move-object/from16 v1, p3
+
+    move-object/from16 v2, p6
+
+    invoke-static {v6, v0, v1, v2, v4}, Lcom/nextmotion/ScopedProcessor;->run(Ljava/lang/Object;Landroid/content/Context;Ljava/lang/Object;[ZLjava/io/File;)V
+
+    const-string v6, "audio.startMs"
+
+    const/4 v7, 0x0
+
+    invoke-virtual {v10, v6, v7}, Lcom/nextmotion/ScopedSettings;->integer(Ljava/lang/String;I)I
+
+    move-result v6
+
+    const-string v7, "audio.endMs"
+
+    const/4 v8, 0x0
+
+    invoke-virtual {v10, v7, v8}, Lcom/nextmotion/ScopedSettings;->integer(Ljava/lang/String;I)I
+
+    move-result v7
+
+    const-string v8, "audio.gain"
+
+    const/high16 v9, 0x3f800000    # 1.0f
+
+    invoke-virtual {v10, v8, v9}, Lcom/nextmotion/ScopedSettings;->decimal(Ljava/lang/String;F)F
+
+    move-result v8
+
+    const-string v9, "audio.fadeInMs"
+
+    const/4 v13, 0x0
+
+    invoke-virtual {v10, v9, v13}, Lcom/nextmotion/ScopedSettings;->integer(Ljava/lang/String;I)I
+
+    move-result v9
+
+    const-string v13, "audio.fadeOutMs"
+
+    const/4 v14, 0x0
+
+    invoke-virtual {v10, v13, v14}, Lcom/nextmotion/ScopedSettings;->integer(Ljava/lang/String;I)I
+
+    move-result v10
+
+    invoke-static/range {v4 .. v10}, Lcom/nextmotion/ScopedPcm;->process(Ljava/io/File;Ljava/io/File;IIFII)V
+
+    invoke-static/range {p6 .. p6}, Lcom/nextmotion/ScopedProcessor;->check([Z)V
+
+    const/4 v4, 0x0
+
+    invoke-static {v4}, Lcom/nextmotion/ScopedProcessor;->audioFormat(Z)I
+
+    move-result v4
+
+    if-ne v11, v4, :cond_135
+
+    move-object/from16 v0, p5
+
+    invoke-virtual {v5, v0}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_17b
+
+    new-instance v4, Ljava/io/IOException;
+
+    const-string v5, "Cannot stage edited PCM audio"
+
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v4
+
+    :cond_122
+    const/16 v4, 0xa
+
+    if-ne p0, v4, :cond_133
+
+    const/4 v4, 0x1
+
+    move/from16 v0, p1
+
+    if-ne v0, v4, :cond_133
+
+    const/4 v4, 0x1
+
+    :goto_12c
+    invoke-static {v4}, Lcom/nextmotion/ScopedProcessor;->audioFormat(Z)I
+
+    move-result v4
+
+    move v11, v4
+
+    goto/16 :goto_26
+
+    :cond_133
+    const/4 v4, 0x0
+
+    goto :goto_12c
+
+    :cond_135
+    const-string v4, "com.nextmotion.njmz"
+
+    const/4 v6, 0x0
+
+    const-string v7, "probe"
+
+    const-string v8, "android.content.Context,android.net.Uri"
+
+    const/4 v9, 0x2
+
+    new-array v9, v9, [Ljava/lang/Object;
+
+    const/4 v10, 0x0
+
+    aput-object p2, v9, v10
+
+    const/4 v10, 0x1
+
+    invoke-static {v5}, Landroid/net/Uri;->fromFile(Ljava/io/File;)Landroid/net/Uri;
+
+    move-result-object v13
+
+    aput-object v13, v9, v10
+
+    invoke-static {v4, v6, v7, v8, v9}, Lcom/nextmotion/ScopedNative;->invoke(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    const-string v6, "fmt"
+
+    invoke-static {v11}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v7
+
+    invoke-static {v12, v6, v7}, Lcom/nextmotion/ScopedProcessor;->put(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+
+    move-object/from16 p4, v5
+
+    :goto_158
+    const-string v5, "com.nextmotion.mcwpo"
+
+    const-string v6, "android.net.Uri,com.nextmotion.fhlk,com.nextmotion.xccz"
+
+    const/4 v7, 0x3
+
+    new-array v7, v7, [Ljava/lang/Object;
+
+    const/4 v8, 0x0
+
+    invoke-static/range {p4 .. p4}, Landroid/net/Uri;->fromFile(Ljava/io/File;)Landroid/net/Uri;
+
+    move-result-object v9
+
+    aput-object v9, v7, v8
+
+    const/4 v8, 0x1
+
+    aput-object v4, v7, v8
+
+    const/4 v4, 0x2
+
+    aput-object v12, v7, v4
+
+    invoke-static {v5, v6, v7}, Lcom/nextmotion/ScopedNative;->create(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    :goto_170
+    move-object/from16 v0, p2
+
+    move-object/from16 v1, p3
+
+    move-object/from16 v2, p6
+
+    move-object/from16 v3, p5
+
+    invoke-static {v4, v0, v1, v2, v3}, Lcom/nextmotion/ScopedProcessor;->run(Ljava/lang/Object;Landroid/content/Context;Ljava/lang/Object;[ZLjava/io/File;)V
+
+    :cond_17b
+    return-object p5
+
+    :cond_17c
+    const/16 v4, 0xc
+
+    if-ne p0, v4, :cond_1be
+
+    const-string v4, "com.nextmotion.uto"
+
+    const-string v5, "android.net.Uri,com.nextmotion.fhlk,boolean,int,int"
+
+    const/4 v7, 0x5
+
+    new-array v7, v7, [Ljava/lang/Object;
+
+    const/4 v8, 0x0
+
+    invoke-static/range {p4 .. p4}, Landroid/net/Uri;->fromFile(Ljava/io/File;)Landroid/net/Uri;
+
+    move-result-object v9
+
+    aput-object v9, v7, v8
+
+    const/4 v8, 0x1
+
+    aput-object v6, v7, v8
+
+    const/4 v6, 0x2
+
+    const/4 v8, 0x0
+
+    invoke-static {v8}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v8
+
+    aput-object v8, v7, v6
 
     const/4 v6, 0x3
 
-    new-array v6, v6, [I
+    invoke-static {v11}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    fill-array-data v6, :array_d8
+    move-result-object v8
 
-    aget v6, v6, p1
+    aput-object v8, v7, v6
 
-    invoke-virtual {v1, v5, v6}, Lcom/nextmotion/ScopedSettings;->integer(Ljava/lang/String;I)I
+    const/4 v6, 0x4
 
-    move-result v1
+    invoke-static {}, Lcom/nextmotion/ScopedProcessor;->config()Lcom/nextmotion/ScopedSettings;
 
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object v8
 
-    move-result-object v1
+    const-string v9, "denoise.strength"
 
-    aput-object v1, v4, v0
+    const/4 v10, 0x3
 
-    invoke-static {v2, v3, v4}, Lcom/nextmotion/ScopedNative;->create(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+    new-array v10, v10, [I
 
-    move-result-object v0
+    fill-array-data v10, :array_1c8
 
-    goto :goto_7b
+    aget v10, v10, p1
 
-    :cond_d0
-    new-instance v0, Ljava/lang/IllegalArgumentException;
+    invoke-virtual {v8, v9, v10}, Lcom/nextmotion/ScopedSettings;->integer(Ljava/lang/String;I)I
 
-    const-string v1, "Not an audio processor"
+    move-result v8
 
-    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    throw v0
+    move-result-object v8
 
-    :array_d8
+    aput-object v8, v7, v6
+
+    invoke-static {v4, v5, v7}, Lcom/nextmotion/ScopedNative;->create(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    goto :goto_170
+
+    :cond_1be
+    new-instance v4, Ljava/lang/IllegalArgumentException;
+
+    const-string v5, "Not an audio processor"
+
+    invoke-direct {v4, v5}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v4
+
+    :cond_1c6
+    move-object v4, v6
+
+    goto :goto_158
+
+    :array_1c8
     .array-data 4
         0x19
         0x32
