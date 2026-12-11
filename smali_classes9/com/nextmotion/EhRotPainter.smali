@@ -2,6 +2,8 @@
 .super LNp/h;
 
 # instance fields
+.field public final frame:LS1F/nAU;
+.field private final clock:Lcom/nextmotion/IconPainterClock;
 .field private lp:LNp/h;
 .field private cf:LC/MfS;
 .field private kind:I
@@ -29,6 +31,13 @@
     .locals 6
 
     invoke-direct {p0}, LNp/h;-><init>()V
+    const/4 v0, 0x0
+    invoke-static {v0}, Landroidx/compose/runtime/xfY;->hUw(F)LS1F/nAU;
+    move-result-object v0
+    iput-object v0, p0, Lcom/nextmotion/EhRotPainter;->frame:LS1F/nAU;
+    new-instance v0, Lcom/nextmotion/IconPainterClock;
+    invoke-direct {v0, p0}, Lcom/nextmotion/IconPainterClock;-><init>(Lcom/nextmotion/EhRotPainter;)V
+    iput-object v0, p0, Lcom/nextmotion/EhRotPainter;->clock:Lcom/nextmotion/IconPainterClock;
     iput-object p1, p0, Lcom/nextmotion/EhRotPainter;->lp:LNp/h;
     iput p2, p0, Lcom/nextmotion/EhRotPainter;->kind:I
     iput p3, p0, Lcom/nextmotion/EhRotPainter;->seed:I
@@ -601,6 +610,10 @@
     .locals 30
 
     move-object/from16 v13, v30   # this mirror
+    iget-object v0, v13, Lcom/nextmotion/EhRotPainter;->frame:LS1F/nAU;
+    invoke-interface {v0}, LS1F/nAU;->hUw()F
+    iget-object v0, v13, Lcom/nextmotion/EhRotPainter;->clock:Lcom/nextmotion/IconPainterClock;
+    invoke-virtual {v0}, Lcom/nextmotion/IconPainterClock;->touch()V
 
     iget-object v0, v13, Lcom/nextmotion/EhRotPainter;->lp:LNp/h;
     if-nez v0, :have
@@ -965,7 +978,7 @@
     move v3, v11
     move v4, v12
     iget v5, v13, Lcom/nextmotion/EhRotPainter;->a:F
-    invoke-direct/range {v0 .. v5}, Lcom/nextmotion/EhRotPainter;->fx(LC/nAU;FFFF)V
+    # No legacy redesign ornament overlay for action icons.
 
     return-void
 
