@@ -88,16 +88,20 @@
     if-eqz v0, :done
     invoke-virtual {v0}, Landroid/view/View;->isAttachedToWindow()Z
     move-result v1
-    if-eqz v1, :stop
+    if-eqz v1, :retry
     invoke-virtual {v0}, Landroid/view/View;->getWindowVisibility()I
     move-result v1
-    if-nez v1, :stop
+    if-nez v1, :retry
     invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
     move-result-object v1
     invoke-static {v1}, Lcom/nextmotion/EhMotion;->isEnabled(Landroid/content/Context;)Z
     move-result v1
     iget-object v2, p0, Lcom/nextmotion/IconLoop;->rect:Landroid/graphics/Rect;
     invoke-static {v0, v1, v2}, Lcom/nextmotion/IconLoop;->scan(Landroid/view/View;ZLandroid/graphics/Rect;)V
+    const-wide/16 v4, 0x2bc
+    invoke-virtual {v0, p0, v4, v5}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
+    return-void
+    :retry
     const-wide/16 v4, 0x2bc
     invoke-virtual {v0, p0, v4, v5}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
     return-void
@@ -109,80 +113,7 @@
 
 # No arbitrary media thumbnails, label/container motion or replacement of app animations.
 .method public static scan(Landroid/view/View;ZLandroid/graphics/Rect;)V
-    .locals 7
-    if-nez p1, :enabled_scan
-    # Pause/destroy stops glyph-owned callbacks even if a translucent window
-    # leaves the Activity decor technically visible for another frame.
-    invoke-static {p0, p1, p2}, Lcom/nextmotion/IconExtras;->scan(Landroid/view/View;ZLandroid/graphics/Rect;)V
-    :enabled_scan
-    instance-of v0, p0, Landroid/widget/ImageView;
-    if-eqz v0, :group
-    invoke-virtual {p0}, Landroid/view/View;->getAnimation()Landroid/view/animation/Animation;
-    move-result-object v0
-    if-eqz p1, :clear
-    invoke-virtual {p0}, Landroid/view/View;->isShown()Z
-    move-result v1
-    if-eqz v1, :clear
-    invoke-virtual {p0, p2}, Landroid/view/View;->getLocalVisibleRect(Landroid/graphics/Rect;)Z
-    move-result v1
-    if-eqz v1, :clear
-    move-object v1, p0
-    check-cast v1, Landroid/widget/ImageView;
-    invoke-virtual {v1}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
-    move-result-object v1
-    instance-of v2, v1, Landroid/graphics/drawable/VectorDrawable;
-    if-eqz v2, :extra_glyph
-    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
-    move-result v1
-    if-lez v1, :clear
-    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
-    move-result v2
-    if-lez v2, :clear
-    invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
-    move-result-object v3
-    invoke-virtual {v3}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
-    move-result-object v3
-    iget v3, v3, Landroid/util/DisplayMetrics;->density:F
-    const/high16 v4, 0x42600000
-    mul-float/2addr v3, v4
-    float-to-int v3, v3
-    if-gt v1, v3, :clear
-    if-gt v2, v3, :clear
-    if-nez v0, :done
-    invoke-static {p0}, Lcom/nextmotion/IconRole;->kind(Landroid/view/View;)I
-    move-result v1
-    invoke-static {p0}, Lcom/nextmotion/EhMotion;->seedFor(Landroid/view/View;)I
-    move-result v2
-    new-instance v0, Lcom/nextmotion/EhViewAnim;
-    invoke-direct {v0, v1, v2}, Lcom/nextmotion/EhViewAnim;-><init>(II)V
-    invoke-virtual {p0, v0}, Landroid/view/View;->startAnimation(Landroid/view/animation/Animation;)V
-    return-void
-    :clear
-    instance-of v1, v0, Lcom/nextmotion/EhViewAnim;
-    if-eqz v1, :done
-    invoke-virtual {p0}, Landroid/view/View;->clearAnimation()V
-    return-void
-    :extra_glyph
-    # Bitmap/custom glyphs require an exact reviewed role; unknown media stays
-    # untouched. This path runs only when no platform vector animation applies.
-    invoke-static {p0, p1, p2}, Lcom/nextmotion/IconExtras;->scan(Landroid/view/View;ZLandroid/graphics/Rect;)V
-    goto :clear
-    :group
-    # Compound drawables animate independently of their labels/tap targets.
-    invoke-static {p0, p1, p2}, Lcom/nextmotion/IconExtras;->scan(Landroid/view/View;ZLandroid/graphics/Rect;)V
-    instance-of v0, p0, Landroid/view/ViewGroup;
-    if-eqz v0, :done
-    check-cast p0, Landroid/view/ViewGroup;
-    const/4 v0, 0x0
-    :loop
-    invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
-    move-result v1
-    if-ge v0, v1, :done
-    invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-    move-result-object v1
-    invoke-static {v1, p1, p2}, Lcom/nextmotion/IconLoop;->scan(Landroid/view/View;ZLandroid/graphics/Rect;)V
-    add-int/lit8 v0, v0, 0x1
-    goto :loop
-    :done
+    .locals 0
+    invoke-static {p0, p1, p2}, Lcom/nextmotion/IconExtras;->tree(Landroid/view/View;ZLandroid/graphics/Rect;)V
     return-void
 .end method

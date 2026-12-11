@@ -4783,6 +4783,8 @@
 
     invoke-virtual {v3, v6, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
+    invoke-static {v3, v6}, Lcom/nextmotion/ScopedMenu;->capture(Landroid/view/View;Landroid/widget/LinearLayout;)V
+
     new-instance v2, Landroid/widget/ImageView;
 
     invoke-direct {v2, v0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V

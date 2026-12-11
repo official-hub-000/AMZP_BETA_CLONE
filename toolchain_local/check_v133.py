@@ -34,9 +34,11 @@ def vm(m,args):
   elif op=='instance-of':regs[r[0]]=isinstance(regs[r[1]],dict) and ops[-1][2] in regs[r[1]].get('types',{regs[r[1]].get('type')})
   elif op=='iget':regs[r[0]]=regs[r[1]][ops[-1][2].split('->')[1].split()[0]]
   elif op=='int-to-float':regs[r[0]]=float(regs[r[1]])
+  elif op=='mul-float':regs[r[0]]=f(regs[r[1]])*f(regs[r[2]])
   elif op=='mul-float/2addr':regs[r[0]]=f(regs[r[0]])*f(regs[r[1]])
   elif op=='cmpl-float':a,b=f(regs[r[1]]),f(regs[r[2]]);regs[r[0]]=(a>b)-(a<b)
   elif op=='array-length':regs[r[0]]=len(regs[r[1]])
+  elif op=='aget':regs[r[0]]=regs[r[1]][regs[r[2]]]
   elif op=='aget-object':regs[r[0]]=regs[r[1]][regs[r[2]]]
   elif op=='aput-object':regs[r[1]][regs[r[2]]]=regs[r[0]]
   elif op=='add-int/lit8':regs[r[0]]=regs[r[1]]+ops[-1][1]
@@ -55,7 +57,11 @@ role_config=json.loads((ROOT/'toolchain_local/icon_motion/roles.json').read_text
 roles=role_config['unambiguous_views'];compound_roles=role_config.get('compound_views',{})
 def call(ref,a):
  cls,name=ref.split('->');name=name.split('(')[0]
+ if cls=='Ljava/lang/Math;' and name=='min':return min(a)
  if cls==EXTRA:return vm(methods[cls,name,ref.split('->')[1][len(name):].replace(' ','')],a)
+ if cls=='Lcom/nextmotion/IconSource;':
+  if name=='read':return a[0].get('xml',0)
+  if name=='originalBitmap':return bool(a[0].get('original_bitmap',False))
  if cls=='Lcom/nextmotion/IconRole;':return (compound_roles if name=='compound' else roles).get(hex(a[0]),-1)
  if cls=='Ljava/lang/Integer;':return {'type':cls,'value':a[0]} if name=='valueOf' else a[0]['value']
  if name=='getTag':return a[0]['tags'].get(a[1],0)
@@ -74,6 +80,7 @@ def call(ref,a):
  if name=='setImageDrawable':a[0]['drawable']=a[1];return None
  if name=='getBounds':return a[0].get('bounds',{'w':24,'h':24})
  if name in ('width','height'):return a[0]['w' if name=='width' else 'h']
+ if name in ('getIntrinsicWidth','getIntrinsicHeight'):return a[0].get('w' if name=='getIntrinsicWidth' else 'h',24)
  if name in ('getWidth','getHeight'):return a[0].get('w' if name=='getWidth' else 'h',24)
  if name=='getResources':return 'resources'
  if name=='getDisplayMetrics':return {'density':1.0}
@@ -95,11 +102,14 @@ marked=view(IV,{0xe0b1332:box(3)},drawable=bitmap);scan(marked);glyph=marked['dr
 scan(marked,False);assert not glyph['running'];scan(marked);assert glyph['running']
 for key,value in [('visible',False),('isShown',False),('isAttachedToWindow',False),('getWindowVisibility',8)]:
  marked[key]=value;scan(marked);assert not glyph['running'];del marked[key]
-for drawable in ({'type':'Landroid/graphics/drawable/VectorDrawable;'}, {'types':{'Landroid/graphics/drawable/Animatable;'},'type':'animated'}):
+for drawable in ({'types':{'Landroid/graphics/drawable/Animatable;'},'type':'animated'},):
  v=view(IV,{0xe0b1332:box(3)},drawable=drawable);scan(v);assert v['drawable'] is drawable
-for extra in ({'w':100},{'h':100},{'animation':object()}):
- v=view(IV,{0xe0b1332:box(3)},drawable=bitmap,**extra);scan(v);assert v['drawable'] is bitmap
-print('PASS compiled bitmap/custom adapter: explicit factory authorization required; placeholder tags/view IDs alone never authorize media; offscreen/pause/large/animated/transition guards')
+for extra in ({'w':100},{'h':100}):
+ v=view(IV,{0xe0b1332:box(3)},drawable=dict(bitmap),**extra);scan(v);assert v['drawable']['type']==GLYPH
+for source in (dict(bitmap,w=100),dict(bitmap,h=100)):
+ v=view(IV,{0xe0b1332:box(3)},drawable=source,w=100,h=100);scan(v);assert v['drawable'] is source
+v=view(IV,{0xe0b1332:box(3)},drawable=bitmap,animation=object());scan(v);assert v['drawable'] is bitmap
+print('PASS compiled bitmap/custom adapter: explicit factory authorization required; placeholder tags/view IDs alone never authorize media; offscreen/pause/oversized-glyph/animated/transition guards; large tap targets supported')
 # Four compound directions, callback reuse, rebind and neutral unknown labels.
 icons=[dict(bitmap) for _ in range(4)];text=view(TV,{0xe0b1301:box(2)},icons=icons,label='Undo');scan(text)
 assert all(d['type']==GLYPH and d['running'] for d in text['icons']) and text['compound_sets']==1
@@ -143,3 +153,14 @@ for source in (compat,{'type':'Landroid/graphics/drawable/StateListDrawable;','c
 for source in (dict(bitmap),{'type':'Landroid/graphics/drawable/StateListDrawable;','current':bitmap},{'type':'Landroid/graphics/drawable/LayerDrawable;','layers':[vector,bitmap]}):
  v=view(IV,{0xe0b1301:box(3)},drawable=source);scan(v);assert v['drawable'] is source
 print('PASS vector-wrapper coverage: reviewed compat/state/layer/inset glyphs animate; bitmap leaves remain excluded')
+
+# v140 unifies platform/compat vector glyphs and source-authorized anonymous XML.
+for target in ({'w':96},{'h':240},{'w':120,'h':80}):
+ source={'type':'Landroid/graphics/drawable/VectorDrawable;'}
+ v=view(IV,drawable=source,xml=[3,123],**target);scan(v);assert v['drawable']['type']==GLYPH
+ glyph=v['drawable'];scan(v);assert v['drawable'] is glyph
+ scan(v,False);assert not glyph['running']
+for original in (False,True):
+ source=dict(bitmap);v=view(IV,drawable=source,xml=[3,123],original_bitmap=original);scan(v)
+ assert (v['drawable']['type']==GLYPH)==original
+print('PASS compiled v140 adapter: anonymous XML vector/source-authorized bitmap; large toolbar hit targets; wrapper reuse; recycled bitmap rejection')

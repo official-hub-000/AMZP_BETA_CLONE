@@ -101,17 +101,24 @@ v={'type':'Landroid/widget/ImageView;'};rid=int(next(iter(config['drawables'])),
 vm(methods[ROLE,'setResource'],[v,rid],call);assert v['resource']==rid and vm(methods[ROLE,'kind'],[v],call)==config['drawables'][hex(rid)]
 vm(methods[ROLE,'setResource'],[v,0x7f123456],call);assert v['tags'][0xe0b1301]==0 and vm(methods[ROLE,'kind'],[v],call)==26
 print('PASS loading adapters: actual resource load retained; recycling clears role; unknown is neutral')
-scan=methods[LOOP,'scan'];vector={'type':'Landroid/graphics/drawable/VectorDrawable;'};bitmap={'type':'Landroid/graphics/drawable/BitmapDrawable;'}
-icon=lambda **kw:dict(type='Landroid/widget/ImageView;',drawable=vector,**kw)
-v=icon();vm(scan,[v,True,{}],call);previous=v['animation'];assert previous['type']==ANIM;vm(scan,[v,True,{}],call);assert v['animation'] is previous
-for kw in ({'shown':False},{'visible':False},{'width':120},{'height':0}):
- v=icon(**kw);vm(scan,[v,True,{}],call);assert not v.get('animation')
-v=icon();v['drawable']=bitmap;vm(scan,[v,True,{}],call);assert not v.get('animation')
-v=icon(animation={'type':'Landroid/view/animation/AlphaAnimation;'});vm(scan,[v,True,{}],call);assert v['animation']['type']=='Landroid/view/animation/AlphaAnimation;'
-v=icon();vm(scan,[v,True,{}],call);vm(scan,[v,False,{}],call);assert not v['animation']
-v=icon();vm(scan,[v,True,{}],call);v['drawable']=bitmap;vm(scan,[v,True,{}],call);assert not v['animation']
-v=icon();tree={'type':'Landroid/view/ViewGroup;','children':[v]};vm(scan,[tree,True,{}],call);assert v.get('animation');vm(scan,[tree,False,{}],call);assert not v['animation']
-print('PASS compiled scan: visible vector loops; hidden/offscreen/large/bitmap excluded; app animations preserved; owned motion cleared on stop/recycling')
+scan_refs='\n'.join(i.get_output() for i in methods[LOOP,'scan'].get_instructions())
+if 'IconExtras;->tree' in scan_refs:
+ # v140 moved platform vectors to the same drawable-only scanner as compat
+ # vectors. Execute that adapter in check_v133.py, not the obsolete View anim.
+ assert 'EhViewAnim;-><init>' not in scan_refs
+ print('PASS compiled scan delegates to unified drawable-only tree; behavioral adapter tests: check_v133.py')
+else:
+ scan=methods[LOOP,'scan'];vector={'type':'Landroid/graphics/drawable/VectorDrawable;'};bitmap={'type':'Landroid/graphics/drawable/BitmapDrawable;'}
+ icon=lambda **kw:dict(type='Landroid/widget/ImageView;',drawable=vector,**kw)
+ v=icon();vm(scan,[v,True,{}],call);previous=v['animation'];assert previous['type']==ANIM;vm(scan,[v,True,{}],call);assert v['animation'] is previous
+ for kw in ({'shown':False},{'visible':False},{'width':120},{'height':0}):
+  v=icon(**kw);vm(scan,[v,True,{}],call);assert not v.get('animation')
+ v=icon();v['drawable']=bitmap;vm(scan,[v,True,{}],call);assert not v.get('animation')
+ v=icon(animation={'type':'Landroid/view/animation/AlphaAnimation;'});vm(scan,[v,True,{}],call);assert v['animation']['type']=='Landroid/view/animation/AlphaAnimation;'
+ v=icon();vm(scan,[v,True,{}],call);vm(scan,[v,False,{}],call);assert not v['animation']
+ v=icon();vm(scan,[v,True,{}],call);v['drawable']=bitmap;vm(scan,[v,True,{}],call);assert not v['animation']
+ v=icon();tree={'type':'Landroid/view/ViewGroup;','children':[v]};vm(scan,[tree,True,{}],call);assert v.get('animation');vm(scan,[tree,False,{}],call);assert not v['animation']
+ print('PASS compiled scan: visible vector loops; hidden/offscreen/large/bitmap excluded; app animations preserved; owned motion cleared on stop/recycling')
 anim=methods[ANIM,'applyTransformation'];assert anim.get_descriptor().replace(' ','')=='(FLandroid/view/animation/Transformation;)V'
 assert 'public' in methods[ANIM,'initialize'].get_access_flags_string()
 assert not any(i.get_name()=='new-array' for i in anim.get_instructions())

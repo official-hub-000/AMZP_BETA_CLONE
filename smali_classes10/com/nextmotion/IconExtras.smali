@@ -98,11 +98,22 @@
 
     invoke-static {p0}, Lcom/nextmotion/IconExtras;->role(Landroid/view/View;)I
 
-    move-result v2
+    move-result v0
 
+    invoke-static {p0}, Lcom/nextmotion/IconSource;->read(Landroid/view/View;)[I
+
+    move-result-object v5
+
+    if-eqz v5, :cond_19f
+
+    aget v0, v5, v4
+
+    move v2, v0
+
+    :goto_11
     instance-of v0, p0, Landroid/widget/ImageView;
 
-    if-eqz v0, :cond_165
+    if-eqz v0, :cond_19c
 
     const v0, 0xe0b1332
 
@@ -118,9 +129,9 @@
 
     move-result-object v0
 
-    instance-of v5, v0, Lcom/nextmotion/IconGlyph;
+    instance-of v6, v0, Lcom/nextmotion/IconGlyph;
 
-    if-eqz v5, :cond_24
+    if-eqz v6, :cond_2d
 
     check-cast v0, Lcom/nextmotion/IconGlyph;
 
@@ -128,10 +139,10 @@
 
     move-result-object v0
 
-    :cond_24
-    instance-of v5, v1, Ljava/lang/Integer;
+    :cond_2d
+    instance-of v6, v1, Ljava/lang/Integer;
 
-    if-eqz v5, :cond_6e
+    if-eqz v6, :cond_77
 
     move-object v0, v1
 
@@ -139,44 +150,45 @@
 
     invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
 
-    move-result v0
+    move-result v2
 
-    :goto_2f
-    move v8, v0
+    :cond_38
+    :goto_38
+    move v8, v2
 
-    :goto_30
-    if-eqz p1, :cond_78
+    :goto_39
+    if-eqz p1, :cond_89
 
     invoke-virtual {p0}, Landroid/view/View;->isAttachedToWindow()Z
 
     move-result v0
 
-    if-eqz v0, :cond_78
+    if-eqz v0, :cond_89
 
     invoke-virtual {p0}, Landroid/view/View;->isShown()Z
 
     move-result v0
 
-    if-eqz v0, :cond_78
+    if-eqz v0, :cond_89
 
     invoke-virtual {p0}, Landroid/view/View;->getWindowVisibility()I
 
     move-result v0
 
-    if-nez v0, :cond_78
+    if-nez v0, :cond_89
 
     invoke-virtual {p0, p2}, Landroid/view/View;->getLocalVisibleRect(Landroid/graphics/Rect;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_78
+    if-eqz v0, :cond_89
 
     move v2, v3
 
-    :goto_4b
+    :goto_54
     instance-of v0, p0, Landroid/widget/TextView;
 
-    if-eqz v0, :cond_ef
+    if-eqz v0, :cond_100
 
     move-object v0, p0
 
@@ -190,12 +202,12 @@
 
     move v6, v4
 
-    :goto_58
+    :goto_61
     array-length v1, v9
 
-    if-lt v5, v1, :cond_7a
+    if-lt v5, v1, :cond_8b
 
-    if-eqz v6, :cond_6a
+    if-eqz v6, :cond_73
 
     aget-object v1, v9, v4
 
@@ -211,43 +223,49 @@
 
     invoke-virtual {v0, v1, v3, v5, v6}, Landroid/widget/TextView;->setCompoundDrawablesRelative(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
 
-    :cond_6a
+    :cond_73
     array-length v1, v9
 
-    :goto_6b
-    if-lt v4, v1, :cond_e0
+    :goto_74
+    if-lt v4, v1, :cond_f1
 
-    :cond_6d
-    :goto_6d
+    :cond_76
+    :goto_76
     return-void
 
-    :cond_6e
+    :cond_77
     invoke-static {v0, v4}, Lcom/nextmotion/IconExtras;->vectorGlyph(Landroid/graphics/drawable/Drawable;I)Z
+
+    move-result v1
+
+    if-nez v1, :cond_38
+
+    if-eqz v5, :cond_87
+
+    aget v1, v5, v3
+
+    invoke-static {p0, v0, v1}, Lcom/nextmotion/IconSource;->originalBitmap(Landroid/view/View;Landroid/graphics/drawable/Drawable;I)Z
 
     move-result v0
 
-    if-eqz v0, :cond_76
+    if-nez v0, :cond_38
 
-    move v0, v2
+    :cond_87
+    const/4 v2, -0x1
 
-    goto :goto_2f
+    goto :goto_38
 
-    :cond_76
-    const/4 v0, -0x1
-
-    goto :goto_2f
-
-    :cond_78
+    :cond_89
     move v2, v4
 
-    goto :goto_4b
+    goto :goto_54
 
-    :cond_7a
+    :cond_8b
     aget-object v1, v9, v5
 
     instance-of v7, v1, Lcom/nextmotion/IconGlyph;
 
-    if-eqz v7, :cond_a0
+    if-eqz v7, :cond_b1
 
     check-cast v1, Lcom/nextmotion/IconGlyph;
 
@@ -255,31 +273,31 @@
 
     move-result v7
 
-    if-eqz v7, :cond_96
+    if-eqz v7, :cond_a7
 
-    if-eqz v2, :cond_94
+    if-eqz v2, :cond_a5
 
-    if-ltz v8, :cond_94
+    if-ltz v8, :cond_a5
 
     move v7, v3
 
-    :goto_8d
+    :goto_9e
     invoke-virtual {v1, v7}, Lcom/nextmotion/IconGlyph;->active(Z)V
 
-    :cond_90
-    :goto_90
+    :cond_a1
+    :goto_a1
     add-int/lit8 v1, v5, 0x1
 
     move v5, v1
 
-    goto :goto_58
+    goto :goto_61
 
-    :cond_94
+    :cond_a5
     move v7, v4
 
-    goto :goto_8d
+    goto :goto_9e
 
-    :cond_96
+    :cond_a7
     invoke-virtual {v1, v4}, Lcom/nextmotion/IconGlyph;->active(Z)V
 
     invoke-virtual {v1}, Lcom/nextmotion/IconGlyph;->original()Landroid/graphics/drawable/Drawable;
@@ -290,16 +308,16 @@
 
     move v6, v3
 
-    :cond_a0
-    if-ltz v8, :cond_90
+    :cond_b1
+    if-ltz v8, :cond_a1
 
-    if-eqz v2, :cond_90
+    if-eqz v2, :cond_a1
 
-    if-eqz v1, :cond_90
+    if-eqz v1, :cond_a1
 
     instance-of v7, v1, Landroid/graphics/drawable/Animatable;
 
-    if-nez v7, :cond_90
+    if-nez v7, :cond_a1
 
     invoke-virtual {v1}, Landroid/graphics/drawable/Drawable;->getBounds()Landroid/graphics/Rect;
 
@@ -321,13 +339,13 @@
 
     move-result v11
 
-    if-lez v11, :cond_90
+    if-lez v11, :cond_a1
 
     invoke-virtual {v7}, Landroid/graphics/Rect;->height()I
 
     move-result v11
 
-    if-lez v11, :cond_90
+    if-lez v11, :cond_a1
 
     invoke-virtual {v7}, Landroid/graphics/Rect;->width()I
 
@@ -337,7 +355,7 @@
 
     cmpl-float v11, v11, v10
 
-    if-gtz v11, :cond_90
+    if-gtz v11, :cond_a1
 
     invoke-virtual {v7}, Landroid/graphics/Rect;->height()I
 
@@ -347,7 +365,7 @@
 
     cmpl-float v7, v7, v10
 
-    if-gtz v7, :cond_90
+    if-gtz v7, :cond_a1
 
     new-instance v6, Lcom/nextmotion/IconGlyph;
 
@@ -357,28 +375,28 @@
 
     move v6, v3
 
-    goto :goto_90
+    goto :goto_a1
 
-    :cond_e0
+    :cond_f1
     aget-object v0, v9, v4
 
     instance-of v3, v0, Lcom/nextmotion/IconGlyph;
 
-    if-eqz v3, :cond_eb
+    if-eqz v3, :cond_fc
 
     check-cast v0, Lcom/nextmotion/IconGlyph;
 
     invoke-virtual {v0, v2}, Lcom/nextmotion/IconGlyph;->active(Z)V
 
-    :cond_eb
+    :cond_fc
     add-int/lit8 v4, v4, 0x1
 
-    goto/16 :goto_6b
+    goto/16 :goto_74
 
-    :cond_ef
+    :cond_100
     instance-of v0, p0, Landroid/widget/ImageView;
 
-    if-eqz v0, :cond_6d
+    if-eqz v0, :cond_76
 
     move-object v0, p0
 
@@ -390,7 +408,7 @@
 
     instance-of v5, v1, Lcom/nextmotion/IconGlyph;
 
-    if-eqz v5, :cond_11b
+    if-eqz v5, :cond_12c
 
     check-cast v1, Lcom/nextmotion/IconGlyph;
 
@@ -398,23 +416,23 @@
 
     move-result v5
 
-    if-eqz v5, :cond_111
+    if-eqz v5, :cond_122
 
-    if-eqz v2, :cond_10f
+    if-eqz v2, :cond_120
 
-    if-ltz v8, :cond_10f
+    if-ltz v8, :cond_120
 
-    :goto_10a
+    :goto_11b
     invoke-virtual {v1, v3}, Lcom/nextmotion/IconGlyph;->active(Z)V
 
-    goto/16 :goto_6d
+    goto/16 :goto_76
 
-    :cond_10f
+    :cond_120
     move v3, v4
 
-    goto :goto_10a
+    goto :goto_11b
 
-    :cond_111
+    :cond_122
     invoke-virtual {v1, v4}, Lcom/nextmotion/IconGlyph;->active(Z)V
 
     invoke-virtual {v1}, Lcom/nextmotion/IconGlyph;->original()Landroid/graphics/drawable/Drawable;
@@ -423,85 +441,176 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    :cond_11b
-    if-ltz v8, :cond_6d
+    :cond_12c
+    move-object v4, v1
 
-    if-eqz v2, :cond_6d
+    if-ltz v8, :cond_76
 
-    if-eqz v1, :cond_6d
+    if-eqz v2, :cond_76
 
-    instance-of v2, v1, Landroid/graphics/drawable/VectorDrawable;
+    if-eqz v4, :cond_76
 
-    if-nez v2, :cond_6d
+    instance-of v1, v4, Landroid/graphics/drawable/Animatable;
 
-    instance-of v2, v1, Landroid/graphics/drawable/Animatable;
-
-    if-nez v2, :cond_6d
+    if-nez v1, :cond_76
 
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
-    move-result-object v2
+    move-result-object v1
 
-    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+    invoke-virtual {v1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
 
-    move-result-object v2
+    move-result-object v1
 
-    iget v2, v2, Landroid/util/DisplayMetrics;->density:F
+    iget v1, v1, Landroid/util/DisplayMetrics;->density:F
 
-    mul-float/2addr v2, v12
-
-    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
-
-    move-result v4
-
-    if-lez v4, :cond_6d
-
-    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
-
-    move-result v4
-
-    if-lez v4, :cond_6d
+    mul-float v5, v12, v1
 
     invoke-virtual {p0}, Landroid/view/View;->getWidth()I
 
-    move-result v4
+    move-result v1
 
-    int-to-float v4, v4
-
-    cmpl-float v4, v4, v2
-
-    if-gtz v4, :cond_6d
+    if-lez v1, :cond_76
 
     invoke-virtual {p0}, Landroid/view/View;->getHeight()I
 
-    move-result v4
+    move-result v1
 
-    int-to-float v4, v4
+    if-lez v1, :cond_76
 
-    cmpl-float v2, v4, v2
+    invoke-virtual {v4}, Landroid/graphics/drawable/Drawable;->getIntrinsicWidth()I
 
-    if-gtz v2, :cond_6d
+    move-result v2
+
+    invoke-virtual {v4}, Landroid/graphics/drawable/Drawable;->getIntrinsicHeight()I
+
+    move-result v1
+
+    if-gtz v2, :cond_161
+
+    invoke-virtual {v4}, Landroid/graphics/drawable/Drawable;->getBounds()Landroid/graphics/Rect;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/graphics/Rect;->width()I
+
+    move-result v2
+
+    :cond_161
+    if-gtz v1, :cond_16b
+
+    invoke-virtual {v4}, Landroid/graphics/drawable/Drawable;->getBounds()Landroid/graphics/Rect;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/graphics/Rect;->height()I
+
+    move-result v1
+
+    :cond_16b
+    if-lez v2, :cond_76
+
+    if-lez v1, :cond_76
+
+    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
+
+    move-result v6
+
+    invoke-static {v2, v6}, Ljava/lang/Math;->min(II)I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    cmpl-float v2, v2, v5
+
+    if-gtz v2, :cond_76
+
+    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
+
+    move-result v2
+
+    invoke-static {v1, v2}, Ljava/lang/Math;->min(II)I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    cmpl-float v1, v1, v5
+
+    if-gtz v1, :cond_76
 
     invoke-virtual {p0}, Landroid/view/View;->getAnimation()Landroid/view/animation/Animation;
 
-    move-result-object v2
+    move-result-object v1
 
-    if-nez v2, :cond_6d
+    if-nez v1, :cond_76
 
-    new-instance v2, Lcom/nextmotion/IconGlyph;
+    new-instance v1, Lcom/nextmotion/IconGlyph;
 
-    invoke-direct {v2, v1, p0, v8}, Lcom/nextmotion/IconGlyph;-><init>(Landroid/graphics/drawable/Drawable;Landroid/view/View;I)V
+    invoke-direct {v1, v4, p0, v8}, Lcom/nextmotion/IconGlyph;-><init>(Landroid/graphics/drawable/Drawable;Landroid/view/View;I)V
 
-    invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    invoke-virtual {v2, v3}, Lcom/nextmotion/IconGlyph;->active(Z)V
+    invoke-virtual {v1, v3}, Lcom/nextmotion/IconGlyph;->active(Z)V
 
-    goto/16 :goto_6d
+    goto/16 :goto_76
 
-    :cond_165
+    :cond_19c
     move v8, v2
 
-    goto/16 :goto_30
+    goto/16 :goto_39
+
+    :cond_19f
+    move v2, v0
+
+    goto/16 :goto_11
+.end method
+
+.method public static tree(Landroid/view/View;ZLandroid/graphics/Rect;)V
+    .locals 2
+
+    invoke-virtual {p0}, Landroid/view/View;->getAnimation()Landroid/view/animation/Animation;
+
+    move-result-object v0
+
+    instance-of v0, v0, Lcom/nextmotion/EhViewAnim;
+
+    if-eqz v0, :cond_b
+
+    invoke-virtual {p0}, Landroid/view/View;->clearAnimation()V
+
+    :cond_b
+    invoke-static {p0, p1, p2}, Lcom/nextmotion/IconExtras;->scan(Landroid/view/View;ZLandroid/graphics/Rect;)V
+
+    instance-of v0, p0, Landroid/view/ViewGroup;
+
+    if-eqz v0, :cond_1b
+
+    check-cast p0, Landroid/view/ViewGroup;
+
+    const/4 v0, 0x0
+
+    :goto_15
+    invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v1
+
+    if-lt v0, v1, :cond_1c
+
+    :cond_1b
+    return-void
+
+    :cond_1c
+    invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-static {v1, p1, p2}, Lcom/nextmotion/IconExtras;->tree(Landroid/view/View;ZLandroid/graphics/Rect;)V
+
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_15
 .end method
 
 .method private static vectorGlyph(Landroid/graphics/drawable/Drawable;I)Z

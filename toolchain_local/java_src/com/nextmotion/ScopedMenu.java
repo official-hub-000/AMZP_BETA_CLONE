@@ -34,20 +34,43 @@ public final class ScopedMenu {
     }
     public static void local(LinearLayout row,View template,TextView label){
         if(row.findViewById(BASE+1)!=null)return;List<View> added=new ArrayList<View>();
-        try{for(int id=1;id<=15;id++){View view=tile(row.getContext(),template,label,id,false);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(row.getContext(),57),1f);lp.leftMargin=dp(row.getContext(),6);lp.rightMargin=dp(row.getContext(),6);row.addView(view,Math.min(id+1,row.getChildCount()),lp);added.add(view);}}
+        try{for(int id=1;id<=15;id++){View view=tile(row.getContext(),template,label,id,false);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(row.getContext(),57),1f);lp.leftMargin=dp(row.getContext(),6);lp.rightMargin=dp(row.getContext(),6);row.addView(view,lp);added.add(view);}}
         catch(Throwable error){for(View view:added)row.removeView(view);android.util.Log.e("ScopedTools","Layer menu installation failed",error);}
     }
-    public static void scroll(View root){
-        if(!(root instanceof ViewGroup)||root.findViewById(BASE+1)==null)return;
-        ViewGroup parent=(ViewGroup)root;
-        for(int i=0;i<parent.getChildCount();i++){View grid=parent.getChildAt(i);
-            if(grid instanceof ScrollView)return;
-            if(grid instanceof LinearLayout&&((LinearLayout)grid).getOrientation()==LinearLayout.VERTICAL&&grid.findViewById(BASE+1)!=null){
-                ViewGroup.LayoutParams original=grid.getLayoutParams();ScrollView scroll=new ScrollView(root.getContext());scroll.setFillViewport(false);scroll.setClipToPadding(false);
-                parent.removeViewAt(i);scroll.addView(grid,new ScrollView.LayoutParams(-1,-2));parent.addView(scroll,i,original);return;
-            }
-            if(grid.findViewById(BASE+1)!=null){scroll(grid);return;}
+    private static final int SNAPSHOT=0x0e0b13a0,INSTALLED=0x0e0b13a1;
+    /** Called before any old pagination/reordering can detach original actions. */
+    public static void capture(View root,LinearLayout row){
+        ArrayList<View> actions=new ArrayList<View>();for(int i=0;i<row.getChildCount();i++)actions.add(row.getChildAt(i));root.setTag(SNAPSHOT,actions);
+    }
+    public static boolean owns(View root){return root!=null&&Boolean.TRUE.equals(root.getTag(INSTALLED));}
+    private static void collect(View root,List<View> actions,Set<View> seen){
+        if(root instanceof LinearLayout&&root.hasOnClickListeners()&&findText(root)!=null){if(seen.add(root))actions.add(root);return;}
+        if(root instanceof ViewGroup){ViewGroup group=(ViewGroup)root;for(int i=0;i<group.getChildCount();i++)collect(group.getChildAt(i),actions,seen);}
+    }
+    public static void scroll(final View root){
+        if(!(root instanceof FrameLayout)||owns(root)||!(root.getTag(SNAPSHOT) instanceof List))return;
+        final FrameLayout parent=(FrameLayout)root;Context context=root.getContext();
+        List<View> actions=new ArrayList<View>();Set<View> seen=Collections.newSetFromMap(new IdentityHashMap<View,Boolean>());
+        // Original references and listeners are retained, including actions an
+        // older two-row pager has already detached or hidden.
+        for(Object value:(List<?>)root.getTag(SNAPSHOT))if(value instanceof View&&seen.add((View)value))actions.add((View)value);
+        collect(root,actions,seen);if(actions.isEmpty())return;
+        LinearLayout content=new LinearLayout(context);content.setOrientation(LinearLayout.VERTICAL);content.setPadding(dp(context,12),dp(context,4),dp(context,12),dp(context,12));
+        LinearLayout row=null;
+        for(int i=0;i<actions.size();i++){
+            if(i%4==0){row=new LinearLayout(context);row.setOrientation(LinearLayout.HORIZONTAL);content.addView(row,new LinearLayout.LayoutParams(-1,-2));}
+            View action=actions.get(i);if(action.getParent() instanceof ViewGroup)((ViewGroup)action.getParent()).removeView(action);
+            action.setVisibility(View.VISIBLE);TextView label=findText(action);if(label!=null){label.setMaxLines(2);label.setEllipsize(android.text.TextUtils.TruncateAt.END);}
+            LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(0,dp(context,76),1f);params.setMargins(dp(context,3),dp(context,3),dp(context,3),dp(context,3));row.addView(action,params);
         }
+        if(row!=null)while(row.getChildCount()<4)row.addView(new View(context),new LinearLayout.LayoutParams(0,dp(context,76),1f));
+        ScrollView scroll=new ScrollView(context);scroll.setFillViewport(false);scroll.setClipToPadding(false);scroll.addView(content,new ScrollView.LayoutParams(-1,-2));
+        LinearLayout heading=new LinearLayout(context);heading.setOrientation(LinearLayout.HORIZONTAL);heading.setGravity(Gravity.CENTER_VERTICAL);
+        ImageButton back=new ImageButton(context);int icon=context.getResources().getIdentifier("ac_ic_back","drawable",context.getPackageName());if(icon!=0)back.setImageResource(icon);back.setBackgroundColor(android.graphics.Color.TRANSPARENT);back.setPadding(dp(context,10),dp(context,10),dp(context,10),dp(context,10));back.setContentDescription("Back from AMZP Tools");IconExtras.mark(back,33);
+        back.setOnClickListener(new View.OnClickListener(){public void onClick(View view){try{ScopedNative.invoke("com.nextmotion.aqc",null,"out","android.view.View",root);}catch(Exception error){root.setVisibility(View.GONE);}}});
+        heading.addView(back,new LinearLayout.LayoutParams(dp(context,44),dp(context,44)));TextView title=new TextView(context);title.setText("AMZP Tools · "+actions.size()+" actions · scroll for more");title.setTextColor(android.graphics.Color.WHITE);title.setTextSize(12);heading.addView(title,new LinearLayout.LayoutParams(0,-2,1f));
+        parent.removeAllViews();FrameLayout.LayoutParams body=new FrameLayout.LayoutParams(-1,-1);body.topMargin=dp(context,44);parent.addView(scroll,body);parent.addView(heading,new FrameLayout.LayoutParams(-1,dp(context,44),Gravity.TOP));
+        root.setTag(SNAPSHOT,actions);root.setTag(INSTALLED,Boolean.TRUE);
     }
     static TextView findText(View view){if(view instanceof TextView)return (TextView)view;if(view instanceof ViewGroup){ViewGroup group=(ViewGroup)view;for(int i=group.getChildCount()-1;i>=0;i--){TextView text=findText(group.getChildAt(i));if(text!=null)return text;}}return null;}
 }

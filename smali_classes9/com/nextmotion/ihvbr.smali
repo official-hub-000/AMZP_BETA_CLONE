@@ -9002,6 +9002,12 @@
 .method public static relayoutTools(Landroid/view/View;)V
     .locals 18
 
+    invoke-static/range {p0 .. p0}, Lcom/nextmotion/ScopedMenu;->owns(Landroid/view/View;)Z
+    move-result v0
+    if-eqz v0, :legacy_menu_layout
+    return-void
+    :legacy_menu_layout
+
     move-object/from16 v0, p0
 
     :try_start_0
