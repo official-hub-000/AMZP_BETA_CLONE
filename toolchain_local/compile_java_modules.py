@@ -40,7 +40,7 @@ invoke('-cp',str(runner)+os.pathsep+str(ROOT/'toolchain_local/apktool.jar'),'Dis
 files=[]
 for file in sorted((work/'smali').rglob('*.smali')):
  rel=file.relative_to(work/'smali')
- assert str(rel).startswith(('com/amzp/photo/','com/nextmotion/IconGlyph','com/nextmotion/IconExtras','com/nextmotion/IconReflection')),f'unexpected generated class {rel}'
+ assert str(rel).startswith(('com/amzp/photo/','com/nextmotion/IconGlyph','com/nextmotion/IconExtras','com/nextmotion/IconReflection','com/nextmotion/Scoped')),f'unexpected generated class {rel}'
  target=ROOT/'smali_classes10'/rel
  # Repository linters understand .locals; normalize only the declaration,
  # retaining the exact total register count and every emitted instruction.
