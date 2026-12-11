@@ -54,7 +54,10 @@ a standalone picker, source-file processing, or a success message.
 signature/configuration exploration, **not a usable adapter**. Known errors:
 `glkc(Uri, flags, res, br, si)` versus guessed bitrate-as-resolution; `uto` expects
 format then strength; `xccz.ch`, `dnap.cyy/sqw` are UI indexes, not physical values;
-AI inference arrays require actual initialized model wrappers, not null entries.
+AI model availability needs verification. Inspection of yutfq.run and xzi.run
+confirms that a one-element initially-null wrapper array is intentionally
+initialized by the worker itself; null slot initialization is NOT, on its own,
+a defect. Do not confuse that with an empty zero-length array.
 Do not move it to java_src or wire it without individually resolving these.
 
 Validation: `check_scoped_export.py`, `check_scoped_abi.py`, compiled

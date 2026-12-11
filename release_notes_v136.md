@@ -1,17 +1,24 @@
-# v136 — UNPUBLISHED local validation build
+# v136 — INCOMPLETE preview, not the requested fifteen-tool release
 
-Request is not complete. All fifteen editor-scoped integrations and full icon
-coverage/Android verification remain unfinished. This is not a completed feature
-release and no GitHub release is being published at this checkpoint.
+**All fifteen local/global editor processing integrations remain unfinished and
+unwired. Do not install this expecting those tools to be complete.**
+Full icon coverage and Android/device acceptance also remain pending.
 
-- Retains original approved icons (no iOS replacements).
-- Adapts function-specific geometry/easing from the user's Ai-s-Hub source;
-  fixes inverted active/rest easing and removes fades/collapsing transforms.
-- Adds isolated, unwired native scoped-export/import groundwork and regression
-  tests. No buttons are presented as working tools without real integration.
-- Preserves existing layout, Filters/Video Effects and v129 category definitions.
+This preview contains the previously developed changes:
+- Original approved icon artwork retained; iOS replacements removed.
+- Function-specific geometry/easing adapted from the user's Ai-s-Hub source,
+  with active/rest easing corrections and no fade/collapse behavior.
+- Isolated native scoped-export/import groundwork and safety tests. These
+  helpers are deliberately not exposed as working tools.
+- Existing layout, Filters/Video Effects, v129 categories, assets and native
+  libraries preserved by source/DEX regression checks.
 
-No Android acceptance test was performed. See WORK_STATUS_v136.md for outstanding
-work and the local test artifact hash. Artifact remains ignored/not published.
+No Android render, Undo/Redo, performance or fifteen-tool acceptance was performed.
+The release remains a prerelease; it does not replace the stable/latest release.
+
+[Download signed v136 preview APK](https://github.com/official-hub-000/AMZP_BETA_CLONE/raw/amzp-v136-icon-motion-preview/deliverables/AMZP_3dlabs_v136.apk)
+
+Size: 104,830,918 bytes. SHA256:
+`0462086c2d413476acaa57f61af74dd56cf3e15d0782d41977b89ed33035d0aa`.
 
 Build-version check: 10.0.1.1-v136 / versionCode 9999999.

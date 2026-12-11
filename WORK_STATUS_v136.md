@@ -1,4 +1,4 @@
-# v136 local validation checkpoint — request NOT complete
+# v136 incomplete preview — request NOT complete
 
 ## Still incomplete
 
@@ -44,11 +44,18 @@ Passed on final local signed APK:
 
 These are source/JVM/DEX tests, not Android render or user acceptance.
 
-## Local artifact only
+## Signed preview artifact
 
-Built only with UTF-8 toolchain_local/build_signed.sh v136.
+Fresh UTF-8 build: toolchain_local/build_signed.sh v136.
 10.0.1.1-v136 / versionCode9999999; 104,830,918 bytes.
-SHA256: 82e1b6db481f248ed71114ea9a0929d9d488d5bdfbb3a51ea198e1a9eb9afed4.
-`deliverables/AMZP_3dlabs_v136.apk` is ignored local validation output, **not a
-published complete release**. No GitHub release has been created for v136.
-v135 remains the last published partial build. No recovery stashes were applied.
+SHA256: 0462086c2d413476acaa57f61af74dd56cf3e15d0782d41977b89ed33035d0aa.
+Tracked APK: `deliverables/AMZP_3dlabs_v136.apk`.
+Planned prerelease tag: `amzp-v136-icon-motion-preview`.
+This is explicitly an **incomplete preview**, not the requested complete
+fifteen-tool release. No new editor buttons/processing integration was completed
+in the publication pass. All outstanding gates above remain outstanding.
+
+Download after tag publication:
+https://github.com/official-hub-000/AMZP_BETA_CLONE/raw/amzp-v136-icon-motion-preview/deliverables/AMZP_3dlabs_v136.apk
+
+No recovery stashes were applied. The request is not marked complete.
