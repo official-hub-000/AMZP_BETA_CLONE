@@ -75,5 +75,10 @@ More implementation details and limitations: toolchain_local/editor_scope/README
 File: deliverables/AMZP_3dlabs_v137.apk
 Size: 104,847,300 bytes.
 SHA256: 30de4e10a31247a471df6cdeefef51211509ef8463210d664fb7e378d66a4900.
-Release tag planned: amzp-v137-scoped-tools-test.
-Publication verification will be recorded after the release operation succeeds.
+Published prerelease: https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/amzp-v137-scoped-tools-test
+Tag target: 4bf30758191a08fc22b6be108adc0261de83ba72.
+Verified GitHub contents API: size 104847300; blob c0eeb9547ed1358038fb86ba6b1af7edfb4e0e16 matches local git hash-object.
+Local SHA256 rechecked after publication; release is nondraft/prerelease;
+stable/latest release unchanged.
+
+Download: https://github.com/official-hub-000/AMZP_BETA_CLONE/raw/amzp-v137-scoped-tools-test/deliverables/AMZP_3dlabs_v137.apk
