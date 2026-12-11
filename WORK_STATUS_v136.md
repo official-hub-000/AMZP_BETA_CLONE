@@ -50,12 +50,15 @@ Fresh UTF-8 build: toolchain_local/build_signed.sh v136.
 10.0.1.1-v136 / versionCode9999999; 104,830,918 bytes.
 SHA256: 0462086c2d413476acaa57f61af74dd56cf3e15d0782d41977b89ed33035d0aa.
 Tracked APK: `deliverables/AMZP_3dlabs_v136.apk`.
-Planned prerelease tag: `amzp-v136-icon-motion-preview`.
+Published prerelease tag: `amzp-v136-icon-motion-preview`.
 This is explicitly an **incomplete preview**, not the requested complete
 fifteen-tool release. No new editor buttons/processing integration was completed
 in the publication pass. All outstanding gates above remain outstanding.
 
-Download after tag publication:
+Verified tagged download (remote Git blob matches local APK; size 104,830,918):
 https://github.com/official-hub-000/AMZP_BETA_CLONE/raw/amzp-v136-icon-motion-preview/deliverables/AMZP_3dlabs_v136.apk
 
 No recovery stashes were applied. The request is not marked complete.
+
+Published prerelease: https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/amzp-v136-icon-motion-preview
+Release target: 8e2c72c6a4be345b9d4dfffa44bd988ddbd29cc0. Stable/latest release unchanged.
