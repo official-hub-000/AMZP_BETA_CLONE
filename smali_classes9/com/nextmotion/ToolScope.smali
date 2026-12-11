@@ -99,6 +99,58 @@
     throw v0
 .end method
 
+# Shared entry capture for the forthcoming fifteen scoped launchers. Unlike
+# bwpb.target this accepts text, shapes and groups, never a media-only fallback.
+# Global capture deliberately does not even read the current selection.
+.method public static capture(Lcom/alightcreative/app/motion/scene/SceneHolder;Z)Lcom/nextmotion/ToolScope;
+    .locals 7
+    invoke-static {}, Lcom/nextmotion/ToolScope;->mainThread()V
+    if-eqz p0, :capture_bad
+    const/4 v0, 0x0
+    if-nez p1, :capture_ready
+    invoke-interface {p0}, Lcom/alightcreative/app/motion/scene/SceneHolder;->getSelection()Lcom/alightcreative/app/motion/scene/SceneSelection;
+    move-result-object v1
+    if-eqz v1, :capture_bad
+    invoke-virtual {v1}, Lcom/alightcreative/app/motion/scene/SceneSelection;->getSelectedElements()Ljava/util/Set;
+    move-result-object v1
+    if-eqz v1, :capture_bad
+    invoke-interface {v1}, Ljava/util/Set;->size()I
+    move-result v2
+    const/4 v3, 0x1
+    if-ne v2, v3, :capture_bad
+    invoke-interface {p0}, Lcom/alightcreative/app/motion/scene/SceneHolder;->getScene()Lcom/alightcreative/app/motion/scene/Scene;
+    move-result-object v2
+    if-eqz v2, :capture_bad
+    invoke-virtual {v2}, Lcom/alightcreative/app/motion/scene/Scene;->getElements()Ljava/util/List;
+    move-result-object v2
+    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    move-result-object v2
+    :capture_find
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+    move-result v3
+    if-eqz v3, :capture_bad
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object v3
+    check-cast v3, Lcom/alightcreative/app/motion/scene/SceneElement;
+    invoke-virtual {v3}, Lcom/alightcreative/app/motion/scene/SceneElement;->getId()J
+    move-result-wide v4
+    invoke-static {v4, v5}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+    move-result-object v6
+    invoke-interface {v1, v6}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+    move-result v6
+    if-eqz v6, :capture_find
+    move-object v0, v3
+    :capture_ready
+    new-instance v1, Lcom/nextmotion/ToolScope;
+    invoke-direct {v1, p0, v0, p1}, Lcom/nextmotion/ToolScope;-><init>(Lcom/alightcreative/app/motion/scene/SceneHolder;Lcom/alightcreative/app/motion/scene/SceneElement;Z)V
+    return-object v1
+    :capture_bad
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+    const-string v1, "Select exactly one current layer for a layer tool"
+    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    throw v0
+.end method
+
 .method public cancel()V
     .locals 2
     iget-object v0, p0, Lcom/nextmotion/ToolScope;->cancelled:Ljava/util/concurrent/atomic/AtomicBoolean;

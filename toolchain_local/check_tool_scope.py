@@ -119,6 +119,11 @@ def call(ref,a,op):
    if setter_error:raise VMError('injected setter failure')
    writes.append((ref,a));key=name[3:4].lower()+name[4:];a[0][key]=a[1];return None
   key=name[3:4].lower()+name[4:];return a[0][key]
+ if cls=='Lcom/alightcreative/app/motion/scene/SceneSelection;':return a[0]['selectedElements']
+ if cls=='Ljava/util/Set;':
+  if name=='size':return len(a[0])
+  if name=='contains':return a[1] in a[0]
+ if cls=='Ljava/lang/Long;' and name=='valueOf':return a[0]
  if cls=='Landroid/app/Activity;':return a[0].get(name,False)
  if cls=='LR8f/Enc;' and name=='nvG':return a[0].get('holder')
  if cls=='LR8f/XSt;' and name=='ah':
@@ -264,3 +269,20 @@ for action in ('cancel','edit','disabled','setter'):
  begin_hook=None;active_batch=True;setter_error=False
 print('PASS compiled commit failures: mismatched/destroyed owner rejected; cancelled/stale/disabled-undo/throwing-setter paths close batch exactly once')
 print('PENDING: renderer/exporter, processor/media-import adapters and all 15 editor buttons; native Undo/Redo needs Android testing; helpers are not wired tools')
+
+# Entry factory must resolve exactly one ID from the current scene, including
+# non-media elements, and must never inspect selection in composition mode.
+publishing=False;writes.clear()
+for el in (a,b):
+ hh=holder(root);hh['selection']={'selectedElements':{el['id']}}
+ ss=run(methods[SCOPE,'capture'],[hh,False]);assert ss['target'] is el
+ hh['selection']={'selectedElements':{16}};assert ss['target'] is el
+for selection in (None,{'selectedElements':set()},{'selectedElements':{8,13}},{'selectedElements':{999}}):
+ hh=holder(root);hh['selection']=selection
+ fail(lambda:run(methods[SCOPE,'capture'],[hh,False]))
+hh=holder(root,nested,[8]);del hh['selection']
+ss=run(methods[SCOPE,'capture'],[hh,True]);assert ss['root'] is root and ss['target']==0 and ss['end']==2000
+fail(lambda:run(methods[SCOPE,'capture'],[None,False]))
+current=object();fail(lambda:run(methods[SCOPE,'capture'],[holder(root),True]));current=main
+assert not writes
+print('PASS compiled entry capture: exact one current ID, no media-only filter or first-selected fallback; global reads root without reading selection; wrong-thread rejected')
