@@ -44,23 +44,30 @@ source-level wiring, **not proof that all 30 tool/scope combinations work on And
    output setting, render, typed import and the 30 local/global cases need actual
    execution, visual comparison, saved-project reopen and Undo/Redo testing.
    Source/ABI/JVM/DEX checks cannot substitute for that acceptance.
-2. Local hidden layers, selected clipping masks and non-NORMAL backdrop blends
-   currently fail safely before rendering. Their dependency-correct replacement
-   is **not implemented**. Parented/text/shape/group/retimed inputs need runtime
-   verification; this is not a claim of universal selected-layer support.
+2. Local hidden layers still fail safely. For frame-based tools, v138 neutralizes
+   only the captured element's blend/clipping fields during intrinsic transparent
+   rendering, then restores those exact compositor fields on the replacement.
+   Other scene definitions and IDs remain untouched. This path is experimental,
+   not Android-accepted. Movie tools still reject selected masks/non-NORMAL blends
+   because they do not preserve the required alpha. Full selected-layer support
+   is therefore **not complete**. Parent/text/group/retiming still need devices.
 3. Frame timing is now based on inspected half-open composer code, but actual
    ZIP frame counts, audio sync and imported nesting/retiming still need device
    verification, particularly fractional frame rates and changed durations.
-4. Cancellation prevents publication and drains export ownership. Some native
-   synchronous stages (notably reverse/convert and duplicate analysis) finish
-   their current call before returning; responsive in-flight cancellation is
-   not complete. Models are currently reopened per AI frame: performance work
-   and long-project memory/storage testing remain.
+4. v138 binds a request-local token to the worker thread, signals active model
+   cancellation off the main looper and polls duplicate-analysis/reverse/convert
+   loops inside existing native cleanup paths. Unbound standalone tools retain
+   their original cancellation behavior. Subthreads and opaque native calls are
+   not proven responsive; native latency needs device measurements. Models are
+   still reopened per AI frame; long-project performance is not complete.
 5. Movie processing is opaque; GIF/WebP outputs are silent, disclosed in the
    configuration dialog. Alpha-preserving movie replacement is not implemented.
-6. Private staging retains intermediates alongside successful result files.
-   Dependency-aware garbage collection/streaming is not implemented; never
-   delete media still referenced by a scene or Undo/Redo history.
+6. v138 extracts sequence inputs on demand and deletes consumed AI/vector input
+   frames; final raster sequence output frames are retained. A validated dependency
+   allowlist prunes this request's scratch files before commit. Earlier request
+   directories are never garbage-collected because projects/Undo may reference
+   them. The native renderer still stages a whole ZIP. This is not full streaming
+   or project-reference-aware cross-request garbage collection.
 7. Full in-app icon coverage, Photo Tools acceptance and broader regression
    acceptance remain pending. No icon artwork was replaced in this wiring pass.
 
@@ -71,6 +78,9 @@ source-level wiring, **not proof that all 30 tool/scope combinations work on And
 - check_scoped_export.py: actual Java with JVM engine/Android mocks, suspend
   ownership, errors/cancel drain, lock/wakelock, frame arithmetic, ZIP safeguards,
   per-identity renderer/range ownership and post-export alias cleanup.
+- check_scoped_resources.py: actual JVM tests for independent cancellation tokens,
+  blocked-native-cancel UI dispatch, 2,000 on-demand frames, corrupt/invalid ZIP
+  rejection and output-only cleanup preserving prior Undo media.
 - check_scoped_wiring.py: source contracts for both menus and all request stages.
 - check_tool_scope.py APK: final-DEX capture/copy/stage/commit behavior on mocks.
 

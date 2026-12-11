@@ -12735,6 +12735,8 @@
     move-object v13, v3
 
     :goto_0
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
+
     new-array v14, v9, [Ljava/lang/Object;
 
     const v15, 0x14193
@@ -12880,6 +12882,8 @@
     const/4 v8, 0x0
 
     :goto_1
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
+
     array-length v10, v2
 
     if-ge v3, v10, :cond_0

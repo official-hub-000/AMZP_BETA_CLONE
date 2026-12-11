@@ -17,11 +17,12 @@ public final class ScopedProcessor {
     static Object make(String name)throws Exception{return ScopedNative.create(NM+name,"");}
     static void put(Object object,String key,Object value)throws Exception{ScopedNative.set(object,key,value);}
     public static void run(Object worker,Context context,Object progress,boolean[] cancel,File output)throws Exception {
+        ScopedCancellation.check();ScopedCancellation.bind(worker);
         try{ScopedNative.invoke(worker.getClass().getName(),worker,"run","android.content.Context,"+NM+"dfnd,[Z,java.io.File",context,progress,cancel,output);}
-        finally{ScopedNative.invoke(worker.getClass().getName(),worker,"cancel","");}
+        finally{ScopedCancellation.bind(null);ScopedNative.invoke(worker.getClass().getName(),worker,"cancel","");}
         check(cancel);nonempty(output);
     }
-    static void check(boolean[] cancel){if(cancel[0])throw new java.util.concurrent.CancellationException();}
+    static void check(boolean[] cancel){ScopedCancellation.check();if(cancel[0])throw new java.util.concurrent.CancellationException();}
     static void nonempty(File f)throws IOException{if(!f.isFile()||f.length()==0)throw new IOException("Processor produced no output");}
     public static File image(int id,int option,Context context,Object progress,File input,File output,boolean[] cancel)throws Exception {
         check(cancel);Object source=make("xwpl");put(source,"uri",Uri.fromFile(input));put(source,"video",false);put(source,"name","Captured frame");

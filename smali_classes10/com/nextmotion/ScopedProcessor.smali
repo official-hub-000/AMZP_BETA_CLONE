@@ -328,11 +328,13 @@
 .method static check([Z)V
     .locals 1
 
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
+
     const/4 v0, 0x0
 
     aget-boolean v0, p0, v0
 
-    if-eqz v0, :cond_b
+    if-eqz v0, :cond_e
 
     new-instance v0, Ljava/util/concurrent/CancellationException;
 
@@ -340,7 +342,7 @@
 
     throw v0
 
-    :cond_b
+    :cond_e
     return-void
 .end method
 
@@ -1683,16 +1685,22 @@
 .end method
 
 .method public static run(Ljava/lang/Object;Landroid/content/Context;Ljava/lang/Object;[ZLjava/io/File;)V
-    .locals 6
+    .locals 7
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
         }
     .end annotation
 
+    const/4 v6, 0x0
+
     const/4 v5, 0x0
 
-    :try_start_1
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
+
+    invoke-static {p0}, Lcom/nextmotion/ScopedCancellation;->bind(Ljava/lang/Object;)V
+
+    :try_start_8
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -1726,8 +1734,10 @@
     aput-object p4, v3, v4
 
     invoke-static {v0, p0, v1, v2, v3}, Lcom/nextmotion/ScopedNative;->invoke(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
-    :try_end_1f
-    .catchall {:try_start_1 .. :try_end_1f} :catchall_37
+    :try_end_26
+    .catchall {:try_start_8 .. :try_end_26} :catchall_41
+
+    invoke-static {v6}, Lcom/nextmotion/ScopedCancellation;->bind(Ljava/lang/Object;)V
 
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1751,8 +1761,10 @@
 
     return-void
 
-    :catchall_37
+    :catchall_41
     move-exception v0
+
+    invoke-static {v6}, Lcom/nextmotion/ScopedCancellation;->bind(Ljava/lang/Object;)V
 
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 

@@ -37,6 +37,17 @@
 
 .field final main:Landroid/os/Handler;
 
+.field final media:Ljava/util/Set;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Set",
+            "<",
+            "Ljava/io/File;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 .field final nativeCancel:[Z
 
 .field final option:I
@@ -121,6 +132,12 @@
     invoke-direct {v0, v2}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
     iput-object v0, p0, Lcom/nextmotion/ScopedJob;->main:Landroid/os/Handler;
+
+    new-instance v0, Ljava/util/HashSet;
+
+    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+
+    iput-object v0, p0, Lcom/nextmotion/ScopedJob;->media:Ljava/util/Set;
 
     new-instance v0, Lcom/nextmotion/ScopedJob$1;
 
@@ -220,11 +237,11 @@
 
     move-result-object v0
 
-    if-nez v0, :cond_c5
+    if-nez v0, :cond_cc
 
     move-object v0, v1
 
-    :goto_84
+    :goto_8b
     iput-object v0, p0, Lcom/nextmotion/ScopedJob;->target:Ljava/lang/Long;
 
     const-string v0, "b6s"
@@ -291,7 +308,7 @@
 
     return-void
 
-    :cond_c5
+    :cond_cc
     const-string v2, "getId"
 
     invoke-static {v0, v2}, Lcom/nextmotion/ScopedNative;->get(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -300,7 +317,7 @@
 
     check-cast v0, Ljava/lang/Long;
 
-    goto :goto_84
+    goto :goto_8b
 .end method
 
 .method public static start(Landroid/app/Activity;Ljava/lang/Object;II)V
@@ -328,6 +345,27 @@
     throw v0
 
     :cond_f
+    invoke-static {p2}, Lcom/nextmotion/ScopedTools;->movie(I)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_23
+
+    invoke-static {p1}, Lcom/nextmotion/ScopedScene;->composited(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_23
+
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    const-string v1, "This movie processor does not preserve the alpha needed for a clipping mask or backdrop blend. Use a frame-based tool; original unchanged."
+
+    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :cond_23
     sget-object v0, Lcom/nextmotion/ScopedJob;->ACTIVE:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v1, 0x1
@@ -336,7 +374,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_20
+    if-nez v0, :cond_34
 
     new-instance v0, Ljava/lang/IllegalStateException;
 
@@ -346,10 +384,10 @@
 
     throw v0
 
-    :cond_20
+    :cond_34
     const/4 v7, 0x0
 
-    :try_start_21
+    :try_start_35
     invoke-static {p1}, Lcom/nextmotion/ScopedScene;->renderScene(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v3
@@ -369,10 +407,10 @@
     move v6, p3
 
     invoke-direct/range {v0 .. v6}, Lcom/nextmotion/ScopedJob;-><init>(Landroid/app/Activity;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;II)V
-    :try_end_32
-    .catch Ljava/lang/Throwable; {:try_start_21 .. :try_end_32} :catch_51
+    :try_end_46
+    .catch Ljava/lang/Throwable; {:try_start_35 .. :try_end_46} :catch_65
 
-    :try_start_32
+    :try_start_46
     iget-object v1, v0, Lcom/nextmotion/ScopedJob;->main:Landroid/os/Handler;
 
     iget-object v2, v0, Lcom/nextmotion/ScopedJob;->watch:Ljava/lang/Runnable;
@@ -398,39 +436,39 @@
     invoke-direct {v1, v0, v2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
     invoke-virtual {v1}, Ljava/lang/Thread;->start()V
-    :try_end_50
-    .catch Ljava/lang/Throwable; {:try_start_32 .. :try_end_50} :catch_62
+    :try_end_64
+    .catch Ljava/lang/Throwable; {:try_start_46 .. :try_end_64} :catch_76
 
-    :goto_50
+    :goto_64
     return-void
 
-    :catch_51
+    :catch_65
     move-exception v0
 
     move-object v1, v0
 
     move-object v2, v7
 
-    :goto_54
+    :goto_68
     sget-object v0, Lcom/nextmotion/ScopedJob;->ACTIVE:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {v0, v8}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
 
-    if-eqz v2, :cond_5e
+    if-eqz v2, :cond_72
 
     invoke-virtual {v2}, Lcom/nextmotion/ScopedJob;->dismiss()V
 
-    :cond_5e
+    :cond_72
     invoke-static {v1}, Lcom/nextmotion/ScopedNative;->throwCause(Ljava/lang/Throwable;)V
 
-    goto :goto_50
+    goto :goto_64
 
-    :catch_62
+    :catch_76
     move-exception v1
 
     move-object v2, v0
 
-    goto :goto_54
+    goto :goto_68
 .end method
 
 .method static write(Ljava/io/File;Ljava/lang/String;)V
@@ -473,15 +511,15 @@
 .method cancel()V
     .locals 3
 
-    const/4 v2, 0x1
-
     iget-object v0, p0, Lcom/nextmotion/ScopedJob;->cancelled:Ljava/util/concurrent/atomic/AtomicBoolean;
 
-    invoke-virtual {v0, v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
+    invoke-static {v0}, Lcom/nextmotion/ScopedCancellation;->request(Ljava/util/concurrent/atomic/AtomicBoolean;)V
 
     iget-object v0, p0, Lcom/nextmotion/ScopedJob;->nativeCancel:[Z
 
     const/4 v1, 0x0
+
+    const/4 v2, 0x1
 
     aput-boolean v2, v0, v1
 
@@ -770,108 +808,23 @@
     goto/16 :goto_3d
 .end method
 
+.method pin(Ljava/io/File;)Ljava/io/File;
+    .locals 1
+
+    iget-object v0, p0, Lcom/nextmotion/ScopedJob;->media:Ljava/util/Set;
+
+    invoke-interface {v0, p1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    return-object p1
+.end method
+
 .method process()Ljava/lang/Object;
-    .locals 24
+    .locals 27
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
         }
     .end annotation
-
-    move-object/from16 v0, p0
-
-    iget v2, v0, Lcom/nextmotion/ScopedJob;->end:I
-
-    move-object/from16 v0, p0
-
-    iget v3, v0, Lcom/nextmotion/ScopedJob;->start:I
-
-    sub-int v13, v2, v3
-
-    move-object/from16 v0, p0
-
-    iget v2, v0, Lcom/nextmotion/ScopedJob;->id:I
-
-    invoke-static {v2}, Lcom/nextmotion/ScopedTools;->title(I)Ljava/lang/String;
-
-    move-result-object v14
-
-    move-object/from16 v0, p0
-
-    iget v2, v0, Lcom/nextmotion/ScopedJob;->width:I
-
-    move-object/from16 v0, p0
-
-    iget v3, v0, Lcom/nextmotion/ScopedJob;->height:I
-
-    invoke-static {v2, v3, v13, v14}, Lcom/nextmotion/ScopedScene;->template(IIILjava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v15
-
-    move-object/from16 v0, p0
-
-    iget v2, v0, Lcom/nextmotion/ScopedJob;->id:I
-
-    const/4 v3, 0x4
-
-    if-ne v2, v3, :cond_7d
-
-    const/16 v2, 0x14
-
-    const-string v3, "Serializing captured vector scene"
-
-    move-object/from16 v0, p0
-
-    invoke-virtual {v0, v2, v3}, Lcom/nextmotion/ScopedJob;->status(ILjava/lang/String;)V
-
-    move-object/from16 v0, p0
-
-    iget-object v2, v0, Lcom/nextmotion/ScopedJob;->target:Ljava/lang/Long;
-
-    if-nez v2, :cond_70
-
-    move-object/from16 v0, p0
-
-    iget-object v2, v0, Lcom/nextmotion/ScopedJob;->scene:Ljava/lang/Object;
-
-    :goto_38
-    invoke-static {v2}, Lcom/nextmotion/ScopedScene;->xml(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v2
-
-    const-string v3, "vector.xml"
-
-    move-object/from16 v0, p0
-
-    invoke-virtual {v0, v3}, Lcom/nextmotion/ScopedJob;->file(Ljava/lang/String;)Ljava/io/File;
-
-    move-result-object v3
-
-    invoke-static {v3, v2}, Lcom/nextmotion/ScopedJob;->write(Ljava/io/File;Ljava/lang/String;)V
-
-    invoke-static {v2}, Lcom/nextmotion/ScopedScene;->parse(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v2
-
-    move-object/from16 v0, p0
-
-    iget v3, v0, Lcom/nextmotion/ScopedJob;->start:I
-
-    move-object/from16 v0, p0
-
-    iget v4, v0, Lcom/nextmotion/ScopedJob;->end:I
-
-    move-object/from16 v0, p0
-
-    iget v5, v0, Lcom/nextmotion/ScopedJob;->end:I
-
-    invoke-static {v15, v2, v3, v4, v5}, Lcom/nextmotion/ScopedScene;->group(Ljava/lang/Object;Ljava/lang/Object;III)Ljava/lang/Object;
-
-    move-result-object v2
-
-    move-object/from16 v0, p0
-
-    iget v3, v0, Lcom/nextmotion/ScopedJob;->start:I
 
     move-object/from16 v0, p0
 
@@ -881,932 +834,1155 @@
 
     iget v5, v0, Lcom/nextmotion/ScopedJob;->start:I
 
+    sub-int v15, v4, v5
+
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lcom/nextmotion/ScopedJob;->id:I
+
+    invoke-static {v4}, Lcom/nextmotion/ScopedTools;->title(I)Ljava/lang/String;
+
+    move-result-object v18
+
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lcom/nextmotion/ScopedJob;->width:I
+
+    move-object/from16 v0, p0
+
+    iget v5, v0, Lcom/nextmotion/ScopedJob;->height:I
+
+    move-object/from16 v0, v18
+
+    invoke-static {v4, v5, v15, v0}, Lcom/nextmotion/ScopedScene;->template(IIILjava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v19
+
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lcom/nextmotion/ScopedJob;->id:I
+
+    const/4 v5, 0x4
+
+    if-ne v4, v5, :cond_89
+
+    const/16 v4, 0x14
+
+    const-string v5, "Serializing captured vector scene"
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v4, v5}, Lcom/nextmotion/ScopedJob;->status(ILjava/lang/String;)V
+
+    move-object/from16 v0, p0
+
+    iget-object v4, v0, Lcom/nextmotion/ScopedJob;->target:Ljava/lang/Long;
+
+    if-nez v4, :cond_74
+
+    move-object/from16 v0, p0
+
+    iget-object v4, v0, Lcom/nextmotion/ScopedJob;->scene:Ljava/lang/Object;
+
+    :goto_3a
+    invoke-static {v4}, Lcom/nextmotion/ScopedScene;->xml(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v4
+
+    const-string v5, "vector.xml"
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v5}, Lcom/nextmotion/ScopedJob;->file(Ljava/lang/String;)Ljava/io/File;
+
+    move-result-object v5
+
+    invoke-static {v5, v4}, Lcom/nextmotion/ScopedJob;->write(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-static {v4}, Lcom/nextmotion/ScopedScene;->parse(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    move-object/from16 v0, p0
+
+    iget v5, v0, Lcom/nextmotion/ScopedJob;->start:I
+
     move-object/from16 v0, p0
 
     iget v6, v0, Lcom/nextmotion/ScopedJob;->end:I
 
-    invoke-static {v2, v3, v4, v5, v6}, Lcom/nextmotion/ScopedScene;->range(Ljava/lang/Object;IIII)Ljava/lang/Object;
-
-    move-result-object v2
-
-    :goto_6f
-    return-object v2
-
-    :cond_70
     move-object/from16 v0, p0
 
-    iget-object v2, v0, Lcom/nextmotion/ScopedJob;->scope:Ljava/lang/Object;
+    iget v7, v0, Lcom/nextmotion/ScopedJob;->end:I
 
-    invoke-static {v2}, Lcom/nextmotion/ScopedScene;->audioScene(Ljava/lang/Object;)Ljava/lang/Object;
+    move-object/from16 v0, v19
 
-    move-result-object v2
-
-    invoke-static {v2}, Lcom/nextmotion/ScopedScene;->background(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v2
-
-    goto :goto_38
-
-    :cond_7d
-    const/4 v2, 0x0
-
-    sget-object v3, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
-
-    const-string v4, "com.alightcreative.app.motion.scene.SceneKt"
-
-    const/4 v5, 0x0
-
-    const-string v6, "hasAnyAudio"
-
-    const-string v7, "com.alightcreative.app.motion.scene.Scene"
-
-    const/4 v8, 0x1
-
-    new-array v8, v8, [Ljava/lang/Object;
-
-    const/4 v9, 0x0
-
-    move-object/from16 v0, p0
-
-    iget-object v10, v0, Lcom/nextmotion/ScopedJob;->audioScene:Ljava/lang/Object;
-
-    aput-object v10, v8, v9
-
-    invoke-static {v4, v5, v6, v7, v8}, Lcom/nextmotion/ScopedNative;->invoke(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-static {v0, v4, v5, v6, v7}, Lcom/nextmotion/ScopedScene;->group(Ljava/lang/Object;Ljava/lang/Object;III)Ljava/lang/Object;
 
     move-result-object v4
 
-    invoke-virtual {v3, v4}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+    move-object/from16 v0, p0
 
-    move-result v3
-
-    if-eqz v3, :cond_3b8
+    iget v5, v0, Lcom/nextmotion/ScopedJob;->start:I
 
     move-object/from16 v0, p0
 
-    iget-object v2, v0, Lcom/nextmotion/ScopedJob;->audioScene:Ljava/lang/Object;
-
-    const-string v3, "AUDIO_CAPTURE"
-
-    const-string v4, "rendered-audio-scope.mp4"
-
-    const/4 v5, 0x0
+    iget v6, v0, Lcom/nextmotion/ScopedJob;->end:I
 
     move-object/from16 v0, p0
 
-    invoke-virtual {v0, v2, v3, v4, v5}, Lcom/nextmotion/ScopedJob;->render(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;)Ljava/io/File;
-
-    move-result-object v3
-
-    const-string v2, "rendered-audio.m4a"
+    iget v7, v0, Lcom/nextmotion/ScopedJob;->start:I
 
     move-object/from16 v0, p0
 
-    invoke-virtual {v0, v2}, Lcom/nextmotion/ScopedJob;->file(Ljava/lang/String;)Ljava/io/File;
+    iget v8, v0, Lcom/nextmotion/ScopedJob;->end:I
 
-    move-result-object v2
+    invoke-static {v4, v5, v6, v7, v8}, Lcom/nextmotion/ScopedScene;->range(Ljava/lang/Object;IIII)Ljava/lang/Object;
+
+    move-result-object v4
+
+    :goto_73
+    return-object v4
+
+    :cond_74
+    move-object/from16 v0, p0
+
+    iget-object v4, v0, Lcom/nextmotion/ScopedJob;->scope:Ljava/lang/Object;
 
     move-object/from16 v0, p0
 
-    iget-object v4, v0, Lcom/nextmotion/ScopedJob;->cancelled:Ljava/util/concurrent/atomic/AtomicBoolean;
+    iget-object v5, v0, Lcom/nextmotion/ScopedJob;->scope:Ljava/lang/Object;
 
-    invoke-static {v3, v2, v4}, Lcom/nextmotion/ScopedMedia;->demux(Ljava/io/File;Ljava/io/File;Ljava/util/concurrent/atomic/AtomicBoolean;)V
+    invoke-static {v5}, Lcom/nextmotion/ScopedScene;->audioScene(Ljava/lang/Object;)Ljava/lang/Object;
 
-    const/4 v3, 0x0
+    move-result-object v5
 
-    const/4 v4, 0x1
+    invoke-static {v4, v5}, Lcom/nextmotion/ScopedScene;->neutralCompositing(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-static {v2, v3, v4}, Lcom/nextmotion/ScopedMedia;->probe(Ljava/io/File;ZZ)Lcom/nextmotion/ScopedMedia$Info;
+    move-result-object v4
 
-    move-object v12, v2
+    invoke-static {v4}, Lcom/nextmotion/ScopedScene;->background(Ljava/lang/Object;)Ljava/lang/Object;
 
-    :goto_bf
-    move-object/from16 v0, p0
+    move-result-object v4
 
-    iget v2, v0, Lcom/nextmotion/ScopedJob;->id:I
+    goto :goto_3a
 
-    const/16 v3, 0xa
-
-    if-eq v2, v3, :cond_cf
-
-    move-object/from16 v0, p0
-
-    iget v2, v0, Lcom/nextmotion/ScopedJob;->id:I
-
-    const/16 v3, 0xc
-
-    if-ne v2, v3, :cond_d9
-
-    :cond_cf
-    if-nez v12, :cond_d9
-
-    new-instance v2, Ljava/io/IOException;
-
-    const-string v3, "The captured scope has no audio to process"
-
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
-
-    throw v2
-
-    :cond_d9
-    new-instance v16, Ljava/util/ArrayList;
-
-    invoke-direct/range {v16 .. v16}, Ljava/util/ArrayList;-><init>()V
-
-    move-object/from16 v0, p0
-
-    iget v2, v0, Lcom/nextmotion/ScopedJob;->width:I
-
-    move-object/from16 v0, p0
-
-    iget v3, v0, Lcom/nextmotion/ScopedJob;->height:I
-
-    move-object/from16 v0, p0
-
-    iget v4, v0, Lcom/nextmotion/ScopedJob;->fphs:I
-
-    invoke-static {v2, v3, v4, v13, v14}, Lcom/nextmotion/ScopedScene;->empty(IIIILjava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v17
-
-    move-object/from16 v0, p0
-
-    iget v2, v0, Lcom/nextmotion/ScopedJob;->id:I
-
-    invoke-static {v2}, Lcom/nextmotion/ScopedTools;->frames(I)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_294
-
-    move-object/from16 v0, p0
-
-    iget-object v2, v0, Lcom/nextmotion/ScopedJob;->scene:Ljava/lang/Object;
-
-    const-string v3, "PNG_ZIP"
-
-    const-string v4, "rendered-frames.zip"
-
-    move-object/from16 v0, p0
-
-    iget-object v5, v0, Lcom/nextmotion/ScopedJob;->target:Ljava/lang/Long;
-
-    move-object/from16 v0, p0
-
-    invoke-virtual {v0, v2, v3, v4, v5}, Lcom/nextmotion/ScopedJob;->render(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;)Ljava/io/File;
-
-    move-result-object v2
-
-    const-string v3, "rendered"
-
-    move-object/from16 v0, p0
-
-    invoke-virtual {v0, v3}, Lcom/nextmotion/ScopedJob;->file(Ljava/lang/String;)Ljava/io/File;
-
-    move-result-object v3
-
-    move-object/from16 v0, p0
-
-    iget-object v4, v0, Lcom/nextmotion/ScopedJob;->time:Lcom/nextmotion/ScopedTimeline;
-
-    iget v4, v4, Lcom/nextmotion/ScopedTimeline;->count:I
-
-    move-object/from16 v0, p0
-
-    iget v5, v0, Lcom/nextmotion/ScopedJob;->width:I
-
-    move-object/from16 v0, p0
-
-    iget v6, v0, Lcom/nextmotion/ScopedJob;->height:I
-
-    move-object/from16 v0, p0
-
-    iget-object v7, v0, Lcom/nextmotion/ScopedJob;->cancelled:Ljava/util/concurrent/atomic/AtomicBoolean;
-
-    invoke-static/range {v2 .. v7}, Lcom/nextmotion/ScopedFrames;->extract(Ljava/io/File;Ljava/io/File;IIILjava/util/concurrent/atomic/AtomicBoolean;)Ljava/util/List;
-
-    move-result-object v18
-
-    const-wide/16 v4, 0x1
-
-    const/4 v2, 0x0
-
-    move v9, v2
-
-    move-wide v10, v4
-
-    :goto_12d
-    invoke-interface/range {v18 .. v18}, Ljava/util/List;->size()I
-
-    move-result v2
-
-    if-lt v9, v2, :cond_141
-
-    invoke-interface/range {v16 .. v16}, Ljava/util/List;->isEmpty()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_223
-
-    new-instance v2, Ljava/io/IOException;
-
-    const-string v3, "No nonempty rendered frames"
-
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
-
-    throw v2
-
-    :cond_141
-    const-wide/16 v2, 0x64
-
-    int-to-long v4, v9
-
-    mul-long/2addr v2, v4
-
-    invoke-interface/range {v18 .. v18}, Ljava/util/List;->size()I
-
-    move-result v4
-
-    int-to-long v4, v4
-
-    div-long/2addr v2, v4
-
-    long-to-int v2, v2
-
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    const-string v4, "Processing frame "
-
-    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    add-int/lit8 v4, v9, 0x1
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    const-string v4, " / "
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    invoke-interface/range {v18 .. v18}, Ljava/util/List;->size()I
-
-    move-result v4
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v3
-
-    move-object/from16 v0, p0
-
-    invoke-virtual {v0, v2, v3}, Lcom/nextmotion/ScopedJob;->status(ILjava/lang/String;)V
-
-    move-object/from16 v0, p0
-
-    iget-object v2, v0, Lcom/nextmotion/ScopedJob;->time:Lcom/nextmotion/ScopedTimeline;
-
-    invoke-virtual {v2, v9}, Lcom/nextmotion/ScopedTimeline;->boundary(I)I
-
-    move-result v2
-
-    move-object/from16 v0, p0
-
-    iget v3, v0, Lcom/nextmotion/ScopedJob;->start:I
-
-    sub-int v19, v2, v3
-
-    move-object/from16 v0, p0
-
-    iget-object v2, v0, Lcom/nextmotion/ScopedJob;->time:Lcom/nextmotion/ScopedTimeline;
-
-    add-int/lit8 v3, v9, 0x1
-
-    invoke-virtual {v2, v3}, Lcom/nextmotion/ScopedTimeline;->boundary(I)I
-
-    move-result v2
-
-    move-object/from16 v0, p0
-
-    iget v3, v0, Lcom/nextmotion/ScopedJob;->start:I
-
-    sub-int v20, v2, v3
-
-    move/from16 v0, v20
-
-    move/from16 v1, v19
-
-    if-gt v0, v1, :cond_19a
-
-    move-wide v4, v10
-
-    :goto_195
-    add-int/lit8 v2, v9, 0x1
-
-    move v9, v2
-
-    move-wide v10, v4
-
-    goto :goto_12d
-
-    :cond_19a
-    move-object/from16 v0, v18
-
-    invoke-interface {v0, v9}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v6
-
-    check-cast v6, Ljava/io/File;
-
-    move-object/from16 v0, p0
-
-    iget v2, v0, Lcom/nextmotion/ScopedJob;->id:I
-
-    const/4 v3, 0x3
-
-    if-gt v2, v3, :cond_1fb
-
-    move-object/from16 v0, p0
-
-    iget v2, v0, Lcom/nextmotion/ScopedJob;->id:I
-
-    move-object/from16 v0, p0
-
-    iget v3, v0, Lcom/nextmotion/ScopedJob;->option:I
-
-    move-object/from16 v0, p0
-
-    iget-object v4, v0, Lcom/nextmotion/ScopedJob;->context:Landroid/content/Context;
-
-    move-object/from16 v0, p0
-
-    iget-object v5, v0, Lcom/nextmotion/ScopedJob;->progress:Ljava/lang/Object;
-
-    sget-object v7, Ljava/util/Locale;->US:Ljava/util/Locale;
-
-    const-string v8, "processed-%08d.png"
-
-    const/16 v21, 0x1
-
-    move/from16 v0, v21
-
-    new-array v0, v0, [Ljava/lang/Object;
-
-    move-object/from16 v21, v0
-
-    const/16 v22, 0x0
-
-    invoke-static {v9}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v23
-
-    aput-object v23, v21, v22
-
-    move-object/from16 v0, v21
-
-    invoke-static {v7, v8, v0}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v7
-
-    move-object/from16 v0, p0
-
-    invoke-virtual {v0, v7}, Lcom/nextmotion/ScopedJob;->file(Ljava/lang/String;)Ljava/io/File;
-
-    move-result-object v7
-
-    move-object/from16 v0, p0
-
-    iget-object v8, v0, Lcom/nextmotion/ScopedJob;->nativeCancel:[Z
-
-    invoke-static/range {v2 .. v8}, Lcom/nextmotion/ScopedProcessor;->image(IILandroid/content/Context;Ljava/lang/Object;Ljava/io/File;Ljava/io/File;[Z)Ljava/io/File;
-
-    move-result-object v2
-
-    invoke-static {v2}, Lcom/nextmotion/ScopedMedia;->png(Ljava/io/File;)[I
-
-    move/from16 v0, v19
-
-    move/from16 v1, v20
-
-    invoke-static {v15, v2, v0, v1}, Lcom/nextmotion/ScopedScene;->png(Ljava/lang/Object;Ljava/io/File;II)Ljava/lang/Object;
-
-    move-result-object v2
-
-    :goto_1ec
-    const-wide/16 v4, 0x1
-
-    add-long/2addr v4, v10
-
-    move-object/from16 v0, v17
-
-    invoke-static {v0, v2, v10, v11}, Lcom/nextmotion/ScopedScene;->fresh(Ljava/lang/Object;Ljava/lang/Object;J)Ljava/lang/Object;
-
-    move-result-object v2
-
-    move-object/from16 v0, v16
-
-    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    goto :goto_195
-
-    :cond_1fb
-    move-object/from16 v0, p0
-
-    iget v2, v0, Lcom/nextmotion/ScopedJob;->id:I
-
-    const/4 v3, 0x5
-
-    if-ne v2, v3, :cond_217
-
-    move-object/from16 v0, p0
-
-    iget v2, v0, Lcom/nextmotion/ScopedJob;->option:I
-
-    sub-int v3, v20, v19
-
-    invoke-static {v6, v2, v3, v14}, Lcom/nextmotion/ScopedProcessor;->vector(Ljava/io/File;IILjava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v2
-
-    sub-int v3, v20, v19
-
-    move/from16 v0, v19
-
-    move/from16 v1, v20
-
-    invoke-static {v15, v2, v0, v1, v3}, Lcom/nextmotion/ScopedScene;->group(Ljava/lang/Object;Ljava/lang/Object;III)Ljava/lang/Object;
-
-    move-result-object v2
-
-    goto :goto_1ec
-
-    :cond_217
-    invoke-static {v6}, Lcom/nextmotion/ScopedMedia;->png(Ljava/io/File;)[I
-
-    move/from16 v0, v19
-
-    move/from16 v1, v20
-
-    invoke-static {v15, v6, v0, v1}, Lcom/nextmotion/ScopedScene;->png(Ljava/lang/Object;Ljava/io/File;II)Ljava/lang/Object;
-
-    move-result-object v2
-
-    goto :goto_1ec
-
-    :cond_223
-    if-eqz v12, :cond_27b
-
-    move-object/from16 v0, p0
-
-    iget v2, v0, Lcom/nextmotion/ScopedJob;->id:I
-
-    const/16 v3, 0xa
-
-    if-eq v2, v3, :cond_235
-
-    move-object/from16 v0, p0
-
-    iget v2, v0, Lcom/nextmotion/ScopedJob;->id:I
-
-    const/16 v3, 0xc
-
-    if-ne v2, v3, :cond_272
-
-    :cond_235
-    const/4 v2, 0x0
-
-    const-string v3, "Processing captured audio"
-
-    move-object/from16 v0, p0
-
-    invoke-virtual {v0, v2, v3}, Lcom/nextmotion/ScopedJob;->status(ILjava/lang/String;)V
-
-    move-object/from16 v0, p0
-
-    iget v2, v0, Lcom/nextmotion/ScopedJob;->id:I
-
-    const/16 v3, 0xa
-
-    if-ne v2, v3, :cond_291
-
-    move-object/from16 v0, p0
-
-    iget v2, v0, Lcom/nextmotion/ScopedJob;->option:I
-
-    const/4 v3, 0x1
-
-    if-ne v2, v3, :cond_291
-
-    const-string v2, "processed-audio.m4a"
-
-    :goto_24e
-    move-object/from16 v0, p0
-
-    invoke-virtual {v0, v2}, Lcom/nextmotion/ScopedJob;->file(Ljava/lang/String;)Ljava/io/File;
-
-    move-result-object v7
-
-    move-object/from16 v0, p0
-
-    iget v2, v0, Lcom/nextmotion/ScopedJob;->id:I
-
-    move-object/from16 v0, p0
-
-    iget v3, v0, Lcom/nextmotion/ScopedJob;->option:I
-
-    move-object/from16 v0, p0
-
-    iget-object v4, v0, Lcom/nextmotion/ScopedJob;->context:Landroid/content/Context;
-
-    move-object/from16 v0, p0
-
-    iget-object v5, v0, Lcom/nextmotion/ScopedJob;->progress:Ljava/lang/Object;
-
-    move-object/from16 v0, p0
-
-    iget-object v8, v0, Lcom/nextmotion/ScopedJob;->nativeCancel:[Z
-
-    move-object v6, v12
-
-    invoke-static/range {v2 .. v8}, Lcom/nextmotion/ScopedProcessor;->audio(IILandroid/content/Context;Ljava/lang/Object;Ljava/io/File;Ljava/io/File;[Z)Ljava/io/File;
-
-    move-result-object v12
-
-    const/4 v2, 0x0
-
-    const/4 v3, 0x1
-
-    invoke-static {v12, v2, v3}, Lcom/nextmotion/ScopedMedia;->probe(Ljava/io/File;ZZ)Lcom/nextmotion/ScopedMedia$Info;
-
-    :cond_272
-    invoke-static {v12, v13, v10, v11}, Lcom/nextmotion/ScopedScene;->audio(Ljava/io/File;IJ)Ljava/lang/Object;
-
-    move-result-object v2
-
-    move-object/from16 v0, v16
-
-    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    :cond_27b
-    move-object/from16 v0, v17
-
-    move-object/from16 v1, v16
-
-    invoke-static {v0, v1}, Lcom/nextmotion/ScopedScene;->elements(Ljava/lang/Object;Ljava/util/List;)Ljava/lang/Object;
-
-    move-result-object v2
-
-    move-object/from16 v0, p0
-
-    iget v3, v0, Lcom/nextmotion/ScopedJob;->start:I
-
-    move-object/from16 v0, p0
-
-    iget v4, v0, Lcom/nextmotion/ScopedJob;->end:I
-
-    invoke-static {v15, v2, v3, v4, v13}, Lcom/nextmotion/ScopedScene;->group(Ljava/lang/Object;Ljava/lang/Object;III)Ljava/lang/Object;
-
-    move-result-object v2
-
-    goto/16 :goto_6f
-
-    :cond_291
-    const-string v2, "processed-audio.wav"
-
-    goto :goto_24e
-
-    :cond_294
-    move-object/from16 v0, p0
-
-    iget-object v2, v0, Lcom/nextmotion/ScopedJob;->scene:Ljava/lang/Object;
-
-    const-string v3, "VIDEO_MPEG4"
-
-    const-string v4, "rendered-video.mp4"
-
-    move-object/from16 v0, p0
-
-    iget-object v5, v0, Lcom/nextmotion/ScopedJob;->target:Ljava/lang/Long;
-
-    move-object/from16 v0, p0
-
-    invoke-virtual {v0, v2, v3, v4, v5}, Lcom/nextmotion/ScopedJob;->render(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;)Ljava/io/File;
-
-    move-result-object v2
-
-    const/4 v3, 0x1
-
+    :cond_89
     const/4 v4, 0x0
 
-    invoke-static {v2, v3, v4}, Lcom/nextmotion/ScopedMedia;->probe(Ljava/io/File;ZZ)Lcom/nextmotion/ScopedMedia$Info;
+    sget-object v5, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
-    if-eqz v12, :cond_3b5
+    const-string v6, "com.alightcreative.app.motion.scene.SceneKt"
 
-    const-string v3, "rendered-scope.mp4"
+    const/4 v7, 0x0
+
+    const-string v8, "hasAnyAudio"
+
+    const-string v9, "com.alightcreative.app.motion.scene.Scene"
+
+    const/4 v10, 0x1
+
+    new-array v10, v10, [Ljava/lang/Object;
+
+    const/4 v11, 0x0
 
     move-object/from16 v0, p0
 
-    invoke-virtual {v0, v3}, Lcom/nextmotion/ScopedJob;->file(Ljava/lang/String;)Ljava/io/File;
+    iget-object v12, v0, Lcom/nextmotion/ScopedJob;->audioScene:Ljava/lang/Object;
+
+    aput-object v12, v10, v11
+
+    invoke-static {v6, v7, v8, v9, v10}, Lcom/nextmotion/ScopedNative;->invoke(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v6
 
-    move-object/from16 v0, p0
-
-    iget-object v3, v0, Lcom/nextmotion/ScopedJob;->cancelled:Ljava/util/concurrent/atomic/AtomicBoolean;
-
-    invoke-static {v2, v12, v6, v3}, Lcom/nextmotion/ScopedMedia;->mux(Ljava/io/File;Ljava/io/File;Ljava/io/File;Ljava/util/concurrent/atomic/AtomicBoolean;)V
-
-    const/4 v2, 0x1
-
-    const/4 v3, 0x1
-
-    invoke-static {v6, v2, v3}, Lcom/nextmotion/ScopedMedia;->probe(Ljava/io/File;ZZ)Lcom/nextmotion/ScopedMedia$Info;
-
-    :goto_2c1
-    const/4 v2, 0x0
-
-    const-string v3, "Processing captured movie"
-
-    move-object/from16 v0, p0
-
-    invoke-virtual {v0, v2, v3}, Lcom/nextmotion/ScopedJob;->status(ILjava/lang/String;)V
-
-    move-object/from16 v0, p0
-
-    iget v2, v0, Lcom/nextmotion/ScopedJob;->id:I
-
-    const/16 v3, 0xd
-
-    if-ne v2, v3, :cond_351
-
-    move-object/from16 v0, p0
-
-    iget v2, v0, Lcom/nextmotion/ScopedJob;->option:I
-
-    if-nez v2, :cond_34e
-
-    const-string v2, "processed.gif"
-
-    :goto_2d9
-    move-object/from16 v0, p0
-
-    invoke-virtual {v0, v2}, Lcom/nextmotion/ScopedJob;->file(Ljava/lang/String;)Ljava/io/File;
-
-    move-result-object v7
-
-    move-object/from16 v0, p0
-
-    iget v2, v0, Lcom/nextmotion/ScopedJob;->id:I
-
-    move-object/from16 v0, p0
-
-    iget v3, v0, Lcom/nextmotion/ScopedJob;->option:I
-
-    move-object/from16 v0, p0
-
-    iget-object v4, v0, Lcom/nextmotion/ScopedJob;->context:Landroid/content/Context;
-
-    move-object/from16 v0, p0
-
-    iget-object v5, v0, Lcom/nextmotion/ScopedJob;->progress:Ljava/lang/Object;
-
-    move-object/from16 v0, p0
-
-    iget-object v8, v0, Lcom/nextmotion/ScopedJob;->nativeCancel:[Z
-
-    move-object/from16 v0, p0
-
-    iget v9, v0, Lcom/nextmotion/ScopedJob;->fphs:I
-
-    move-object/from16 v0, p0
-
-    iget v10, v0, Lcom/nextmotion/ScopedJob;->width:I
-
-    move-object/from16 v0, p0
-
-    iget v11, v0, Lcom/nextmotion/ScopedJob;->height:I
-
-    invoke-static/range {v2 .. v11}, Lcom/nextmotion/ScopedProcessor;->movie(IILandroid/content/Context;Ljava/lang/Object;Ljava/io/File;Ljava/io/File;[ZIII)Ljava/io/File;
-
-    move-object/from16 v0, p0
-
-    iget v2, v0, Lcom/nextmotion/ScopedJob;->id:I
-
-    const/16 v3, 0xd
-
-    if-ne v2, v3, :cond_382
-
-    const/16 v2, 0x5a
-
-    const-string v3, "Decoding verified animation result"
-
-    move-object/from16 v0, p0
-
-    invoke-virtual {v0, v2, v3}, Lcom/nextmotion/ScopedJob;->status(ILjava/lang/String;)V
-
-    move-object/from16 v0, p0
-
-    iget v2, v0, Lcom/nextmotion/ScopedJob;->option:I
-
-    const/4 v3, 0x1
-
-    if-ne v2, v3, :cond_354
-
-    const/4 v2, 0x1
-
-    :goto_31b
-    const-string v3, "animation"
-
-    move-object/from16 v0, p0
-
-    invoke-virtual {v0, v3}, Lcom/nextmotion/ScopedJob;->file(Ljava/lang/String;)Ljava/io/File;
-
-    move-result-object v3
-
-    move-object/from16 v0, p0
-
-    iget-object v4, v0, Lcom/nextmotion/ScopedJob;->cancelled:Ljava/util/concurrent/atomic/AtomicBoolean;
-
-    invoke-static {v7, v2, v3, v4}, Lcom/nextmotion/ScopedMedia;->animation(Ljava/io/File;ZLjava/io/File;Ljava/util/concurrent/atomic/AtomicBoolean;)Lcom/nextmotion/ScopedMedia$Animation;
-
-    move-result-object v6
-
-    const/4 v4, 0x0
-
-    const/4 v2, 0x0
-
-    move v3, v2
-
-    :goto_32e
-    iget-object v2, v6, Lcom/nextmotion/ScopedMedia$Animation;->frames:Ljava/util/List;
-
-    invoke-interface {v2}, Ljava/util/List;->size()I
-
-    move-result v2
-
-    if-lt v3, v2, :cond_356
-
-    move-object/from16 v0, v17
-
-    move-object/from16 v1, v16
-
-    invoke-static {v0, v1}, Lcom/nextmotion/ScopedScene;->elements(Ljava/lang/Object;Ljava/util/List;)Ljava/lang/Object;
-
-    move-result-object v2
-
-    move-object/from16 v0, p0
-
-    iget v3, v0, Lcom/nextmotion/ScopedJob;->start:I
-
-    move-object/from16 v0, p0
-
-    iget v4, v0, Lcom/nextmotion/ScopedJob;->end:I
-
-    iget v5, v6, Lcom/nextmotion/ScopedMedia$Animation;->duration:I
-
-    invoke-static {v15, v2, v3, v4, v5}, Lcom/nextmotion/ScopedScene;->group(Ljava/lang/Object;Ljava/lang/Object;III)Ljava/lang/Object;
-
-    move-result-object v2
-
-    goto/16 :goto_6f
-
-    :cond_34e
-    const-string v2, "processed.webp"
-
-    goto :goto_2d9
-
-    :cond_351
-    const-string v2, "processed.mp4"
-
-    goto :goto_2d9
-
-    :cond_354
-    const/4 v2, 0x0
-
-    goto :goto_31b
-
-    :cond_356
-    iget-object v2, v6, Lcom/nextmotion/ScopedMedia$Animation;->ends:Ljava/util/List;
-
-    invoke-interface {v2, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Ljava/lang/Integer;
-
-    invoke-virtual {v2}, Ljava/lang/Integer;->intValue()I
+    invoke-virtual {v5, v6}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    iget-object v2, v6, Lcom/nextmotion/ScopedMedia$Animation;->frames:Ljava/util/List;
+    if-eqz v5, :cond_42d
 
-    invoke-interface {v2, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    move-object/from16 v0, p0
 
-    move-result-object v2
+    iget-object v4, v0, Lcom/nextmotion/ScopedJob;->audioScene:Ljava/lang/Object;
 
-    check-cast v2, Ljava/io/File;
+    const-string v5, "AUDIO_CAPTURE"
 
-    invoke-static {v15, v2, v4, v5}, Lcom/nextmotion/ScopedScene;->png(Ljava/lang/Object;Ljava/io/File;II)Ljava/lang/Object;
+    const-string v6, "rendered-audio-scope.mp4"
 
-    move-result-object v2
+    const/4 v7, 0x0
 
-    int-to-long v8, v3
+    move-object/from16 v0, p0
 
-    const-wide/16 v10, 0x1
+    invoke-virtual {v0, v4, v5, v6, v7}, Lcom/nextmotion/ScopedJob;->render(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;)Ljava/io/File;
 
-    add-long/2addr v8, v10
+    move-result-object v5
 
-    move-object/from16 v0, v17
+    const-string v4, "rendered-audio.m4a"
 
-    invoke-static {v0, v2, v8, v9}, Lcom/nextmotion/ScopedScene;->fresh(Ljava/lang/Object;Ljava/lang/Object;J)Ljava/lang/Object;
+    move-object/from16 v0, p0
 
-    move-result-object v2
+    invoke-virtual {v0, v4}, Lcom/nextmotion/ScopedJob;->file(Ljava/lang/String;)Ljava/io/File;
 
-    move-object/from16 v0, v16
+    move-result-object v4
 
-    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    move-object/from16 v0, p0
 
-    add-int/lit8 v2, v3, 0x1
+    iget-object v6, v0, Lcom/nextmotion/ScopedJob;->cancelled:Ljava/util/concurrent/atomic/AtomicBoolean;
 
-    move v3, v2
+    invoke-static {v5, v4, v6}, Lcom/nextmotion/ScopedMedia;->demux(Ljava/io/File;Ljava/io/File;Ljava/util/concurrent/atomic/AtomicBoolean;)V
 
-    move v4, v5
+    const/4 v5, 0x0
 
-    goto :goto_32e
+    const/4 v6, 0x1
 
-    :cond_382
-    const/4 v3, 0x1
+    invoke-static {v4, v5, v6}, Lcom/nextmotion/ScopedMedia;->probe(Ljava/io/File;ZZ)Lcom/nextmotion/ScopedMedia$Info;
 
-    if-eqz v12, :cond_3b3
+    move-object v14, v4
 
-    const/4 v2, 0x1
+    :goto_cb
+    move-object/from16 v0, p0
 
-    :goto_386
-    invoke-static {v7, v3, v2}, Lcom/nextmotion/ScopedMedia;->probe(Ljava/io/File;ZZ)Lcom/nextmotion/ScopedMedia$Info;
+    iget v4, v0, Lcom/nextmotion/ScopedJob;->id:I
 
-    move-result-object v2
+    const/16 v5, 0xa
 
-    iget v3, v2, Lcom/nextmotion/ScopedMedia$Info;->duration:I
+    if-eq v4, v5, :cond_db
+
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lcom/nextmotion/ScopedJob;->id:I
+
+    const/16 v5, 0xc
+
+    if-ne v4, v5, :cond_e5
+
+    :cond_db
+    if-nez v14, :cond_e5
+
+    new-instance v4, Ljava/io/IOException;
+
+    const-string v5, "The captured scope has no audio to process"
+
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v4
+
+    :cond_e5
+    new-instance v20, Ljava/util/ArrayList;
+
+    invoke-direct/range {v20 .. v20}, Ljava/util/ArrayList;-><init>()V
+
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lcom/nextmotion/ScopedJob;->width:I
+
+    move-object/from16 v0, p0
+
+    iget v5, v0, Lcom/nextmotion/ScopedJob;->height:I
+
+    move-object/from16 v0, p0
+
+    iget v6, v0, Lcom/nextmotion/ScopedJob;->fphs:I
+
+    move-object/from16 v0, v18
+
+    invoke-static {v4, v5, v6, v15, v0}, Lcom/nextmotion/ScopedScene;->empty(IIIILjava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v21
+
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lcom/nextmotion/ScopedJob;->id:I
+
+    invoke-static {v4}, Lcom/nextmotion/ScopedTools;->frames(I)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_2f5
+
+    move-object/from16 v0, p0
+
+    iget-object v4, v0, Lcom/nextmotion/ScopedJob;->scene:Ljava/lang/Object;
+
+    const-string v5, "PNG_ZIP"
+
+    const-string v6, "rendered-frames.zip"
+
+    move-object/from16 v0, p0
+
+    iget-object v7, v0, Lcom/nextmotion/ScopedJob;->target:Ljava/lang/Long;
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v4, v5, v6, v7}, Lcom/nextmotion/ScopedJob;->render(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;)Ljava/io/File;
+
+    move-result-object v5
+
+    new-instance v4, Lcom/nextmotion/ScopedFrames$Sequence;
+
+    const-string v6, "rendered"
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v6}, Lcom/nextmotion/ScopedJob;->file(Ljava/lang/String;)Ljava/io/File;
+
+    move-result-object v6
+
+    move-object/from16 v0, p0
+
+    iget-object v7, v0, Lcom/nextmotion/ScopedJob;->time:Lcom/nextmotion/ScopedTimeline;
+
+    iget v7, v7, Lcom/nextmotion/ScopedTimeline;->count:I
+
+    move-object/from16 v0, p0
+
+    iget v8, v0, Lcom/nextmotion/ScopedJob;->width:I
+
+    move-object/from16 v0, p0
+
+    iget v9, v0, Lcom/nextmotion/ScopedJob;->height:I
+
+    move-object/from16 v0, p0
+
+    iget-object v10, v0, Lcom/nextmotion/ScopedJob;->cancelled:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-direct/range {v4 .. v10}, Lcom/nextmotion/ScopedFrames$Sequence;-><init>(Ljava/io/File;Ljava/io/File;IIILjava/util/concurrent/atomic/AtomicBoolean;)V
+
+    const-wide/16 v16, 0x1
+
+    const/4 v6, 0x0
+
+    move v13, v6
+
+    :goto_13b
+    :try_start_13b
+    invoke-virtual {v4}, Lcom/nextmotion/ScopedFrames$Sequence;->size()I
+    :try_end_13e
+    .catchall {:try_start_13b .. :try_end_13e} :catchall_231
+
+    move-result v6
+
+    if-lt v13, v6, :cond_152
+
+    invoke-virtual {v4}, Lcom/nextmotion/ScopedFrames$Sequence;->close()V
+
+    invoke-virtual {v5}, Ljava/io/File;->delete()Z
+
+    move-result v4
+
+    if-nez v4, :cond_26c
+
+    new-instance v4, Ljava/io/IOException;
+
+    const-string v5, "Cannot discard consumed sequence archive"
+
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v4
+
+    :cond_152
+    const-wide/16 v6, 0x64
+
+    int-to-long v8, v13
+
+    mul-long/2addr v6, v8
+
+    :try_start_156
+    invoke-virtual {v4}, Lcom/nextmotion/ScopedFrames$Sequence;->size()I
+
+    move-result v8
+
+    int-to-long v8, v8
+
+    div-long/2addr v6, v8
+
+    long-to-int v6, v6
+
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    const-string v8, "Processing frame "
+
+    invoke-direct {v7, v8}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    add-int/lit8 v8, v13, 0x1
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    const-string v8, " / "
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v4}, Lcom/nextmotion/ScopedFrames$Sequence;->size()I
+
+    move-result v8
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v7
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v6, v7}, Lcom/nextmotion/ScopedJob;->status(ILjava/lang/String;)V
+
+    move-object/from16 v0, p0
+
+    iget-object v6, v0, Lcom/nextmotion/ScopedJob;->time:Lcom/nextmotion/ScopedTimeline;
+
+    invoke-virtual {v6, v13}, Lcom/nextmotion/ScopedTimeline;->boundary(I)I
+
+    move-result v6
+
+    move-object/from16 v0, p0
+
+    iget v7, v0, Lcom/nextmotion/ScopedJob;->start:I
+
+    sub-int v22, v6, v7
+
+    move-object/from16 v0, p0
+
+    iget-object v6, v0, Lcom/nextmotion/ScopedJob;->time:Lcom/nextmotion/ScopedTimeline;
+
+    add-int/lit8 v7, v13, 0x1
+
+    invoke-virtual {v6, v7}, Lcom/nextmotion/ScopedTimeline;->boundary(I)I
+
+    move-result v6
+
+    move-object/from16 v0, p0
+
+    iget v7, v0, Lcom/nextmotion/ScopedJob;->start:I
+
+    sub-int v23, v6, v7
+
+    move/from16 v0, v23
+
+    move/from16 v1, v22
+
+    if-gt v0, v1, :cond_1ad
+
+    move-wide/from16 v6, v16
+
+    :cond_1a7
+    add-int/lit8 v8, v13, 0x1
+
+    move v13, v8
+
+    move-wide/from16 v16, v6
+
+    goto :goto_13b
+
+    :cond_1ad
+    invoke-virtual {v4, v13}, Lcom/nextmotion/ScopedFrames$Sequence;->frame(I)Ljava/io/File;
+
+    move-result-object v10
+
+    move-object/from16 v0, p0
+
+    iget v6, v0, Lcom/nextmotion/ScopedJob;->id:I
+
+    const/4 v7, 0x3
+
+    if-gt v6, v7, :cond_236
+
+    move-object/from16 v0, p0
+
+    iget v6, v0, Lcom/nextmotion/ScopedJob;->id:I
+
+    move-object/from16 v0, p0
+
+    iget v7, v0, Lcom/nextmotion/ScopedJob;->option:I
+
+    move-object/from16 v0, p0
+
+    iget-object v8, v0, Lcom/nextmotion/ScopedJob;->context:Landroid/content/Context;
+
+    move-object/from16 v0, p0
+
+    iget-object v9, v0, Lcom/nextmotion/ScopedJob;->progress:Ljava/lang/Object;
+
+    sget-object v11, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    const-string v12, "processed-%08d.png"
+
+    const/16 v24, 0x1
+
+    move/from16 v0, v24
+
+    new-array v0, v0, [Ljava/lang/Object;
+
+    move-object/from16 v24, v0
+
+    const/16 v25, 0x0
+
+    invoke-static {v13}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v26
+
+    aput-object v26, v24, v25
+
+    move-object/from16 v0, v24
+
+    invoke-static {v11, v12, v0}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v11
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v11}, Lcom/nextmotion/ScopedJob;->file(Ljava/lang/String;)Ljava/io/File;
+
+    move-result-object v11
+
+    move-object/from16 v0, p0
+
+    iget-object v12, v0, Lcom/nextmotion/ScopedJob;->nativeCancel:[Z
+
+    invoke-static/range {v6 .. v12}, Lcom/nextmotion/ScopedProcessor;->image(IILandroid/content/Context;Ljava/lang/Object;Ljava/io/File;Ljava/io/File;[Z)Ljava/io/File;
+
+    move-result-object v6
+
+    invoke-static {v6}, Lcom/nextmotion/ScopedMedia;->png(Ljava/io/File;)[I
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v6}, Lcom/nextmotion/ScopedJob;->pin(Ljava/io/File;)Ljava/io/File;
+
+    move-result-object v6
+
+    move-object/from16 v0, v19
+
+    move/from16 v1, v22
+
+    move/from16 v2, v23
+
+    invoke-static {v0, v6, v1, v2}, Lcom/nextmotion/ScopedScene;->png(Ljava/lang/Object;Ljava/io/File;II)Ljava/lang/Object;
+
+    move-result-object v6
+
+    move-object v8, v6
+
+    :goto_204
+    const-wide/16 v6, 0x1
+
+    add-long v6, v6, v16
+
+    move-object/from16 v0, v21
+
+    move-wide/from16 v1, v16
+
+    invoke-static {v0, v8, v1, v2}, Lcom/nextmotion/ScopedScene;->fresh(Ljava/lang/Object;Ljava/lang/Object;J)Ljava/lang/Object;
+
+    move-result-object v8
+
+    move-object/from16 v0, v20
+
+    invoke-interface {v0, v8}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    move-object/from16 v0, p0
+
+    iget v8, v0, Lcom/nextmotion/ScopedJob;->id:I
+
+    const/4 v9, 0x3
+
+    if-le v8, v9, :cond_223
+
+    move-object/from16 v0, p0
+
+    iget v8, v0, Lcom/nextmotion/ScopedJob;->id:I
+
+    const/4 v9, 0x5
+
+    if-ne v8, v9, :cond_1a7
+
+    :cond_223
+    invoke-virtual {v10}, Ljava/io/File;->delete()Z
+
+    move-result v8
+
+    if-nez v8, :cond_1a7
+
+    new-instance v5, Ljava/io/IOException;
+
+    const-string v6, "Cannot discard consumed frame"
+
+    invoke-direct {v5, v6}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v5
+    :try_end_231
+    .catchall {:try_start_156 .. :try_end_231} :catchall_231
+
+    :catchall_231
+    move-exception v5
+
+    invoke-virtual {v4}, Lcom/nextmotion/ScopedFrames$Sequence;->close()V
+
+    throw v5
+
+    :cond_236
+    :try_start_236
+    move-object/from16 v0, p0
+
+    iget v6, v0, Lcom/nextmotion/ScopedJob;->id:I
+
+    const/4 v7, 0x5
+
+    if-ne v6, v7, :cond_257
+
+    move-object/from16 v0, p0
+
+    iget v6, v0, Lcom/nextmotion/ScopedJob;->option:I
+
+    sub-int v7, v23, v22
+
+    move-object/from16 v0, v18
+
+    invoke-static {v10, v6, v7, v0}, Lcom/nextmotion/ScopedProcessor;->vector(Ljava/io/File;IILjava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v6
+
+    sub-int v7, v23, v22
+
+    move-object/from16 v0, v19
+
+    move/from16 v1, v22
+
+    move/from16 v2, v23
+
+    invoke-static {v0, v6, v1, v2, v7}, Lcom/nextmotion/ScopedScene;->group(Ljava/lang/Object;Ljava/lang/Object;III)Ljava/lang/Object;
+
+    move-result-object v6
+
+    move-object v8, v6
+
+    goto :goto_204
+
+    :cond_257
+    invoke-static {v10}, Lcom/nextmotion/ScopedMedia;->png(Ljava/io/File;)[I
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v10}, Lcom/nextmotion/ScopedJob;->pin(Ljava/io/File;)Ljava/io/File;
+
+    move-result-object v6
+
+    move-object/from16 v0, v19
+
+    move/from16 v1, v22
+
+    move/from16 v2, v23
+
+    invoke-static {v0, v6, v1, v2}, Lcom/nextmotion/ScopedScene;->png(Ljava/lang/Object;Ljava/io/File;II)Ljava/lang/Object;
+    :try_end_269
+    .catchall {:try_start_236 .. :try_end_269} :catchall_231
+
+    move-result-object v6
+
+    move-object v8, v6
+
+    goto :goto_204
+
+    :cond_26c
+    invoke-interface/range {v20 .. v20}, Ljava/util/List;->isEmpty()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_27a
+
+    new-instance v4, Ljava/io/IOException;
+
+    const-string v5, "No nonempty rendered frames"
+
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v4
+
+    :cond_27a
+    if-eqz v14, :cond_2da
+
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lcom/nextmotion/ScopedJob;->id:I
+
+    const/16 v5, 0xa
+
+    if-eq v4, v5, :cond_28c
+
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lcom/nextmotion/ScopedJob;->id:I
+
+    const/16 v5, 0xc
+
+    if-ne v4, v5, :cond_2c9
+
+    :cond_28c
+    const/4 v4, 0x0
+
+    const-string v5, "Processing captured audio"
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v4, v5}, Lcom/nextmotion/ScopedJob;->status(ILjava/lang/String;)V
+
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lcom/nextmotion/ScopedJob;->id:I
+
+    const/16 v5, 0xa
+
+    if-ne v4, v5, :cond_2f2
+
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lcom/nextmotion/ScopedJob;->option:I
+
+    const/4 v5, 0x1
+
+    if-ne v4, v5, :cond_2f2
+
+    const-string v4, "processed-audio.m4a"
+
+    :goto_2a5
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v4}, Lcom/nextmotion/ScopedJob;->file(Ljava/lang/String;)Ljava/io/File;
+
+    move-result-object v9
+
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lcom/nextmotion/ScopedJob;->id:I
+
+    move-object/from16 v0, p0
+
+    iget v5, v0, Lcom/nextmotion/ScopedJob;->option:I
+
+    move-object/from16 v0, p0
+
+    iget-object v6, v0, Lcom/nextmotion/ScopedJob;->context:Landroid/content/Context;
+
+    move-object/from16 v0, p0
+
+    iget-object v7, v0, Lcom/nextmotion/ScopedJob;->progress:Ljava/lang/Object;
+
+    move-object/from16 v0, p0
+
+    iget-object v10, v0, Lcom/nextmotion/ScopedJob;->nativeCancel:[Z
+
+    move-object v8, v14
+
+    invoke-static/range {v4 .. v10}, Lcom/nextmotion/ScopedProcessor;->audio(IILandroid/content/Context;Ljava/lang/Object;Ljava/io/File;Ljava/io/File;[Z)Ljava/io/File;
+
+    move-result-object v14
 
     const/4 v4, 0x0
 
-    invoke-static {v15, v7, v3, v4}, Lcom/nextmotion/ScopedScene;->video(Ljava/lang/Object;Ljava/io/File;IZ)Ljava/lang/Object;
+    const/4 v5, 0x1
 
-    move-result-object v3
+    invoke-static {v14, v4, v5}, Lcom/nextmotion/ScopedMedia;->probe(Ljava/io/File;ZZ)Lcom/nextmotion/ScopedMedia$Info;
 
-    const-wide/16 v4, 0x1
+    :cond_2c9
+    move-object/from16 v0, p0
 
-    move-object/from16 v0, v17
+    invoke-virtual {v0, v14}, Lcom/nextmotion/ScopedJob;->pin(Ljava/io/File;)Ljava/io/File;
 
-    invoke-static {v0, v3, v4, v5}, Lcom/nextmotion/ScopedScene;->fresh(Ljava/lang/Object;Ljava/lang/Object;J)Ljava/lang/Object;
+    move-result-object v4
 
-    move-result-object v3
+    move-wide/from16 v0, v16
 
-    invoke-static {v3}, Ljava/util/Collections;->singletonList(Ljava/lang/Object;)Ljava/util/List;
+    invoke-static {v4, v15, v0, v1}, Lcom/nextmotion/ScopedScene;->audio(Ljava/io/File;IJ)Ljava/lang/Object;
 
-    move-result-object v3
+    move-result-object v4
 
-    move-object/from16 v0, v17
+    move-object/from16 v0, v20
 
-    invoke-static {v0, v3}, Lcom/nextmotion/ScopedScene;->elements(Ljava/lang/Object;Ljava/util/List;)Ljava/lang/Object;
+    invoke-interface {v0, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    move-result-object v3
+    :cond_2da
+    move-object/from16 v0, v21
+
+    move-object/from16 v1, v20
+
+    invoke-static {v0, v1}, Lcom/nextmotion/ScopedScene;->elements(Ljava/lang/Object;Ljava/util/List;)Ljava/lang/Object;
+
+    move-result-object v4
 
     move-object/from16 v0, p0
 
-    iget v4, v0, Lcom/nextmotion/ScopedJob;->start:I
+    iget v5, v0, Lcom/nextmotion/ScopedJob;->start:I
 
     move-object/from16 v0, p0
 
-    iget v5, v0, Lcom/nextmotion/ScopedJob;->end:I
+    iget v6, v0, Lcom/nextmotion/ScopedJob;->end:I
 
-    iget v2, v2, Lcom/nextmotion/ScopedMedia$Info;->duration:I
+    move-object/from16 v0, v19
 
-    invoke-static {v15, v3, v4, v5, v2}, Lcom/nextmotion/ScopedScene;->group(Ljava/lang/Object;Ljava/lang/Object;III)Ljava/lang/Object;
+    invoke-static {v0, v4, v5, v6, v15}, Lcom/nextmotion/ScopedScene;->group(Ljava/lang/Object;Ljava/lang/Object;III)Ljava/lang/Object;
 
-    move-result-object v2
+    move-result-object v4
 
-    goto/16 :goto_6f
+    goto/16 :goto_73
 
-    :cond_3b3
-    const/4 v2, 0x0
+    :cond_2f2
+    const-string v4, "processed-audio.wav"
 
-    goto :goto_386
+    goto :goto_2a5
 
-    :cond_3b5
-    move-object v6, v2
+    :cond_2f5
+    move-object/from16 v0, p0
 
-    goto/16 :goto_2c1
+    iget-object v4, v0, Lcom/nextmotion/ScopedJob;->scene:Ljava/lang/Object;
 
-    :cond_3b8
-    move-object v12, v2
+    const-string v5, "VIDEO_MPEG4"
 
-    goto/16 :goto_bf
+    const-string v6, "rendered-video.mp4"
+
+    move-object/from16 v0, p0
+
+    iget-object v7, v0, Lcom/nextmotion/ScopedJob;->target:Ljava/lang/Long;
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v4, v5, v6, v7}, Lcom/nextmotion/ScopedJob;->render(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;)Ljava/io/File;
+
+    move-result-object v4
+
+    const/4 v5, 0x1
+
+    const/4 v6, 0x0
+
+    invoke-static {v4, v5, v6}, Lcom/nextmotion/ScopedMedia;->probe(Ljava/io/File;ZZ)Lcom/nextmotion/ScopedMedia$Info;
+
+    if-eqz v14, :cond_42a
+
+    const-string v5, "rendered-scope.mp4"
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v5}, Lcom/nextmotion/ScopedJob;->file(Ljava/lang/String;)Ljava/io/File;
+
+    move-result-object v8
+
+    move-object/from16 v0, p0
+
+    iget-object v5, v0, Lcom/nextmotion/ScopedJob;->cancelled:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-static {v4, v14, v8, v5}, Lcom/nextmotion/ScopedMedia;->mux(Ljava/io/File;Ljava/io/File;Ljava/io/File;Ljava/util/concurrent/atomic/AtomicBoolean;)V
+
+    const/4 v4, 0x1
+
+    const/4 v5, 0x1
+
+    invoke-static {v8, v4, v5}, Lcom/nextmotion/ScopedMedia;->probe(Ljava/io/File;ZZ)Lcom/nextmotion/ScopedMedia$Info;
+
+    :goto_322
+    const/4 v4, 0x0
+
+    const-string v5, "Processing captured movie"
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v4, v5}, Lcom/nextmotion/ScopedJob;->status(ILjava/lang/String;)V
+
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lcom/nextmotion/ScopedJob;->id:I
+
+    const/16 v5, 0xd
+
+    if-ne v4, v5, :cond_3b4
+
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lcom/nextmotion/ScopedJob;->option:I
+
+    if-nez v4, :cond_3b1
+
+    const-string v4, "processed.gif"
+
+    :goto_33a
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v4}, Lcom/nextmotion/ScopedJob;->file(Ljava/lang/String;)Ljava/io/File;
+
+    move-result-object v9
+
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lcom/nextmotion/ScopedJob;->id:I
+
+    move-object/from16 v0, p0
+
+    iget v5, v0, Lcom/nextmotion/ScopedJob;->option:I
+
+    move-object/from16 v0, p0
+
+    iget-object v6, v0, Lcom/nextmotion/ScopedJob;->context:Landroid/content/Context;
+
+    move-object/from16 v0, p0
+
+    iget-object v7, v0, Lcom/nextmotion/ScopedJob;->progress:Ljava/lang/Object;
+
+    move-object/from16 v0, p0
+
+    iget-object v10, v0, Lcom/nextmotion/ScopedJob;->nativeCancel:[Z
+
+    move-object/from16 v0, p0
+
+    iget v11, v0, Lcom/nextmotion/ScopedJob;->fphs:I
+
+    move-object/from16 v0, p0
+
+    iget v12, v0, Lcom/nextmotion/ScopedJob;->width:I
+
+    move-object/from16 v0, p0
+
+    iget v13, v0, Lcom/nextmotion/ScopedJob;->height:I
+
+    invoke-static/range {v4 .. v13}, Lcom/nextmotion/ScopedProcessor;->movie(IILandroid/content/Context;Ljava/lang/Object;Ljava/io/File;Ljava/io/File;[ZIII)Ljava/io/File;
+
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lcom/nextmotion/ScopedJob;->id:I
+
+    const/16 v5, 0xd
+
+    if-ne v4, v5, :cond_3ed
+
+    const/16 v4, 0x5a
+
+    const-string v5, "Decoding verified animation result"
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v4, v5}, Lcom/nextmotion/ScopedJob;->status(ILjava/lang/String;)V
+
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lcom/nextmotion/ScopedJob;->option:I
+
+    const/4 v5, 0x1
+
+    if-ne v4, v5, :cond_3b7
+
+    const/4 v4, 0x1
+
+    :goto_37c
+    const-string v5, "animation"
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v5}, Lcom/nextmotion/ScopedJob;->file(Ljava/lang/String;)Ljava/io/File;
+
+    move-result-object v5
+
+    move-object/from16 v0, p0
+
+    iget-object v6, v0, Lcom/nextmotion/ScopedJob;->cancelled:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-static {v9, v4, v5, v6}, Lcom/nextmotion/ScopedMedia;->animation(Ljava/io/File;ZLjava/io/File;Ljava/util/concurrent/atomic/AtomicBoolean;)Lcom/nextmotion/ScopedMedia$Animation;
+
+    move-result-object v8
+
+    const/4 v6, 0x0
+
+    const/4 v4, 0x0
+
+    move v5, v4
+
+    :goto_38f
+    iget-object v4, v8, Lcom/nextmotion/ScopedMedia$Animation;->frames:Ljava/util/List;
+
+    invoke-interface {v4}, Ljava/util/List;->size()I
+
+    move-result v4
+
+    if-lt v5, v4, :cond_3b9
+
+    move-object/from16 v0, v21
+
+    move-object/from16 v1, v20
+
+    invoke-static {v0, v1}, Lcom/nextmotion/ScopedScene;->elements(Ljava/lang/Object;Ljava/util/List;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    move-object/from16 v0, p0
+
+    iget v5, v0, Lcom/nextmotion/ScopedJob;->start:I
+
+    move-object/from16 v0, p0
+
+    iget v6, v0, Lcom/nextmotion/ScopedJob;->end:I
+
+    iget v7, v8, Lcom/nextmotion/ScopedMedia$Animation;->duration:I
+
+    move-object/from16 v0, v19
+
+    invoke-static {v0, v4, v5, v6, v7}, Lcom/nextmotion/ScopedScene;->group(Ljava/lang/Object;Ljava/lang/Object;III)Ljava/lang/Object;
+
+    move-result-object v4
+
+    goto/16 :goto_73
+
+    :cond_3b1
+    const-string v4, "processed.webp"
+
+    goto :goto_33a
+
+    :cond_3b4
+    const-string v4, "processed.mp4"
+
+    goto :goto_33a
+
+    :cond_3b7
+    const/4 v4, 0x0
+
+    goto :goto_37c
+
+    :cond_3b9
+    iget-object v4, v8, Lcom/nextmotion/ScopedMedia$Animation;->ends:Ljava/util/List;
+
+    invoke-interface {v4, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/lang/Integer;
+
+    invoke-virtual {v4}, Ljava/lang/Integer;->intValue()I
+
+    move-result v7
+
+    iget-object v4, v8, Lcom/nextmotion/ScopedMedia$Animation;->frames:Ljava/util/List;
+
+    invoke-interface {v4, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/io/File;
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v4}, Lcom/nextmotion/ScopedJob;->pin(Ljava/io/File;)Ljava/io/File;
+
+    move-result-object v4
+
+    move-object/from16 v0, v19
+
+    invoke-static {v0, v4, v6, v7}, Lcom/nextmotion/ScopedScene;->png(Ljava/lang/Object;Ljava/io/File;II)Ljava/lang/Object;
+
+    move-result-object v4
+
+    int-to-long v10, v5
+
+    const-wide/16 v12, 0x1
+
+    add-long/2addr v10, v12
+
+    move-object/from16 v0, v21
+
+    invoke-static {v0, v4, v10, v11}, Lcom/nextmotion/ScopedScene;->fresh(Ljava/lang/Object;Ljava/lang/Object;J)Ljava/lang/Object;
+
+    move-result-object v4
+
+    move-object/from16 v0, v20
+
+    invoke-interface {v0, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    add-int/lit8 v4, v5, 0x1
+
+    move v5, v4
+
+    move v6, v7
+
+    goto :goto_38f
+
+    :cond_3ed
+    const/4 v5, 0x1
+
+    if-eqz v14, :cond_428
+
+    const/4 v4, 0x1
+
+    :goto_3f1
+    invoke-static {v9, v5, v4}, Lcom/nextmotion/ScopedMedia;->probe(Ljava/io/File;ZZ)Lcom/nextmotion/ScopedMedia$Info;
+
+    move-result-object v4
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v9}, Lcom/nextmotion/ScopedJob;->pin(Ljava/io/File;)Ljava/io/File;
+
+    move-result-object v5
+
+    iget v6, v4, Lcom/nextmotion/ScopedMedia$Info;->duration:I
+
+    const/4 v7, 0x0
+
+    move-object/from16 v0, v19
+
+    invoke-static {v0, v5, v6, v7}, Lcom/nextmotion/ScopedScene;->video(Ljava/lang/Object;Ljava/io/File;IZ)Ljava/lang/Object;
+
+    move-result-object v5
+
+    const-wide/16 v6, 0x1
+
+    move-object/from16 v0, v21
+
+    invoke-static {v0, v5, v6, v7}, Lcom/nextmotion/ScopedScene;->fresh(Ljava/lang/Object;Ljava/lang/Object;J)Ljava/lang/Object;
+
+    move-result-object v5
+
+    invoke-static {v5}, Ljava/util/Collections;->singletonList(Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v5
+
+    move-object/from16 v0, v21
+
+    invoke-static {v0, v5}, Lcom/nextmotion/ScopedScene;->elements(Ljava/lang/Object;Ljava/util/List;)Ljava/lang/Object;
+
+    move-result-object v5
+
+    move-object/from16 v0, p0
+
+    iget v6, v0, Lcom/nextmotion/ScopedJob;->start:I
+
+    move-object/from16 v0, p0
+
+    iget v7, v0, Lcom/nextmotion/ScopedJob;->end:I
+
+    iget v4, v4, Lcom/nextmotion/ScopedMedia$Info;->duration:I
+
+    move-object/from16 v0, v19
+
+    invoke-static {v0, v5, v6, v7, v4}, Lcom/nextmotion/ScopedScene;->group(Ljava/lang/Object;Ljava/lang/Object;III)Ljava/lang/Object;
+
+    move-result-object v4
+
+    goto/16 :goto_73
+
+    :cond_428
+    const/4 v4, 0x0
+
+    goto :goto_3f1
+
+    :cond_42a
+    move-object v8, v4
+
+    goto/16 :goto_322
+
+    :cond_42d
+    move-object v14, v4
+
+    goto/16 :goto_cb
 .end method
 
 .method render(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;)Ljava/io/File;
@@ -1926,7 +2102,15 @@
 
     const/4 v0, 0x0
 
-    :try_start_1
+    iget-object v1, p0, Lcom/nextmotion/ScopedJob;->cancelled:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    iget-object v2, p0, Lcom/nextmotion/ScopedJob;->nativeCancel:[Z
+
+    invoke-static {v1, v2}, Lcom/nextmotion/ScopedCancellation;->enter(Ljava/util/concurrent/atomic/AtomicBoolean;[Z)V
+
+    :try_start_8
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
+
     new-instance v1, Ljava/io/File;
 
     iget-object v2, p0, Lcom/nextmotion/ScopedJob;->context:Landroid/content/Context;
@@ -1943,13 +2127,13 @@
 
     move-result v2
 
-    if-nez v2, :cond_30
+    if-nez v2, :cond_3d
 
     invoke-virtual {v1}, Ljava/io/File;->mkdirs()Z
 
     move-result v2
 
-    if-nez v2, :cond_30
+    if-nez v2, :cond_3d
 
     new-instance v1, Ljava/io/IOException;
 
@@ -1958,18 +2142,21 @@
     invoke-direct {v1, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw v1
-    :try_end_22
-    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_22} :catch_22
+    :try_end_2c
+    .catch Ljava/lang/Throwable; {:try_start_8 .. :try_end_2c} :catch_2c
+    .catchall {:try_start_8 .. :try_end_2c} :catchall_5c
 
-    :catch_22
+    :catch_2c
     move-exception v1
 
     move-object v2, v0
 
-    :goto_24
+    :goto_2e
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->leave()V
+
     move-object v0, v1
 
-    :goto_25
+    :goto_32
     iget-object v1, p0, Lcom/nextmotion/ScopedJob;->main:Landroid/os/Handler;
 
     new-instance v3, Lcom/nextmotion/ScopedJob$4;
@@ -1980,8 +2167,8 @@
 
     return-void
 
-    :cond_30
-    :try_start_30
+    :cond_3d
+    :try_start_3d
     new-instance v2, Ljava/io/File;
 
     invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
@@ -2002,7 +2189,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_4f
+    if-nez v1, :cond_61
 
     new-instance v1, Ljava/io/IOException;
 
@@ -2011,15 +2198,33 @@
     invoke-direct {v1, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw v1
+    :try_end_5c
+    .catch Ljava/lang/Throwable; {:try_start_3d .. :try_end_5c} :catch_2c
+    .catchall {:try_start_3d .. :try_end_5c} :catchall_5c
 
-    :cond_4f
+    :catchall_5c
+    move-exception v0
+
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->leave()V
+
+    throw v0
+
+    :cond_61
+    :try_start_61
+    iget-object v1, p0, Lcom/nextmotion/ScopedJob;->scope:Ljava/lang/Object;
+
     invoke-virtual {p0}, Lcom/nextmotion/ScopedJob;->process()Ljava/lang/Object;
-    :try_end_52
-    .catch Ljava/lang/Throwable; {:try_start_30 .. :try_end_52} :catch_22
 
     move-result-object v2
 
-    :try_start_53
+    invoke-static {v1, v2}, Lcom/nextmotion/ScopedScene;->restoreCompositing(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_6a
+    .catch Ljava/lang/Throwable; {:try_start_61 .. :try_end_6a} :catch_2c
+    .catchall {:try_start_61 .. :try_end_6a} :catchall_5c
+
+    move-result-object v2
+
+    :try_start_6b
     iget-object v1, p0, Lcom/nextmotion/ScopedJob;->cancelled:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-static {v1}, Lcom/nextmotion/ScopedFrames;->check(Ljava/util/concurrent/atomic/AtomicBoolean;)V
@@ -2073,19 +2278,30 @@
     const/4 v3, 0x0
 
     invoke-interface {v1, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
-    :try_end_8a
-    .catch Ljava/lang/Throwable; {:try_start_53 .. :try_end_8a} :catch_8d
 
-    move-result-object v1
+    move-result-object v2
 
-    move-object v2, v1
+    iget-object v1, p0, Lcom/nextmotion/ScopedJob;->cancelled:Ljava/util/concurrent/atomic/AtomicBoolean;
 
-    goto :goto_25
+    invoke-static {v1}, Lcom/nextmotion/ScopedFrames;->check(Ljava/util/concurrent/atomic/AtomicBoolean;)V
 
-    :catch_8d
+    iget-object v1, p0, Lcom/nextmotion/ScopedJob;->directory:Ljava/io/File;
+
+    iget-object v3, p0, Lcom/nextmotion/ScopedJob;->media:Ljava/util/Set;
+
+    invoke-static {v1, v3}, Lcom/nextmotion/ScopedStorage;->prune(Ljava/io/File;Ljava/util/Collection;)V
+    :try_end_af
+    .catch Ljava/lang/Throwable; {:try_start_6b .. :try_end_af} :catch_b3
+    .catchall {:try_start_6b .. :try_end_af} :catchall_5c
+
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->leave()V
+
+    goto :goto_32
+
+    :catch_b3
     move-exception v1
 
-    goto :goto_24
+    goto/16 :goto_2e
 .end method
 
 .method status(ILjava/lang/String;)V

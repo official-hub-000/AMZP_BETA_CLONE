@@ -101,6 +101,6 @@ paths=[]
 for name,text in sources.items():
  p=work/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text);paths.append(str(p))
 java=str(Path(jdk4py.JAVA_HOME)/'bin/java');classes=work/'classes';classes.mkdir()
-actual=[ROOT/'toolchain_local/java_src/com/nextmotion'/f'{name}.java' for name in ('ScopedNative','ScopedTimeline','ScopedExport','ScopedFrames','ScopedTools','ScopedTargets')]
+actual=[ROOT/'toolchain_local/java_src/com/nextmotion'/f'{name}.java' for name in ('ScopedNative','ScopedTimeline','ScopedExport','ScopedFrames','ScopedTools','ScopedTargets','ScopedCancellation')]
 subprocess.run([java,'-cp',str(TOOLS/'ecj.jar'),'org.eclipse.jdt.internal.compiler.batch.Main','-1.6','-encoding','UTF-8','-g','-nowarn','-proc:none','-bootclasspath',str(TOOLS/'android.jar'),'-d',str(classes),*paths,*map(str,actual)],check=True)
 subprocess.run([java,'-cp',str(classes),'ScopedExportTest',str(work/'testfiles')],check=True,timeout=30)

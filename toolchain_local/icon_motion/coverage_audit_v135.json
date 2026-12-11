@@ -1,27 +1,11 @@
 {
   "complete": false,
-  "warning": "Static resource audit only. Unknown includes branding, engine guides, state primitives and SDK resources as well as potentially missing icons. Custom-drawn/native/protected/Compose runtime surfaces and Android acceptance are not proven by this map. Fifteen scoped processing integrations/buttons remain missing.",
-  "mapped_drawable_ids": 616,
-  "mapped_xml_image_ids": 229,
-  "mapped_compound_menu_ids": 40,
-  "covered_vector_variants": 596,
+  "warning": "Static resource audit only. Unknown includes branding, engine guides, state primitives and SDK resources as well as potentially missing icons. Custom-drawn/native/protected/Compose runtime surfaces and Android acceptance are not proven by this map. Fifteen scoped tool routes are wired; Android icon-surface and processor acceptance remains pending.",
+  "mapped_drawable_ids": 805,
+  "mapped_xml_image_ids": 259,
+  "mapped_compound_menu_ids": 41,
+  "covered_vector_variants": 777,
   "unreviewed_vector_variants": [
-    {
-      "path": "res/drawable/abc_ic_menu_selectall_mtrl_alpha.xml",
-      "id": "0x7f0800c7"
-    },
-    {
-      "path": "res/drawable/abc_ic_voice_search_api_material.xml",
-      "id": "0x7f0800ca"
-    },
-    {
-      "path": "res/drawable/abc_star_black_48dp.xml",
-      "id": "0x7f0800e8"
-    },
-    {
-      "path": "res/drawable/abc_star_half_black_48dp.xml",
-      "id": "0x7f0800e9"
-    },
     {
       "path": "res/drawable/abc_vector_test.xml",
       "id": "0x7f0800f7"
@@ -39,28 +23,8 @@
       "id": "0x7f080104"
     },
     {
-      "path": "res/drawable/ac_audio_cue_normal.xml",
-      "id": "0x7f080105"
-    },
-    {
-      "path": "res/drawable/ac_audio_cue_press.xml",
-      "id": "0x7f080106"
-    },
-    {
-      "path": "res/drawable/ac_cue_collapse.xml",
-      "id": "0x7f080109"
-    },
-    {
-      "path": "res/drawable/ac_cue_expand.xml",
-      "id": "0x7f08010a"
-    },
-    {
       "path": "res/drawable/ac_grip.xml",
       "id": "0x7f080113"
-    },
-    {
-      "path": "res/drawable/ac_ic_current_sel.xml",
-      "id": "0x7f08012a"
     },
     {
       "path": "res/drawable/ac_logo_white.xml",
@@ -91,124 +55,12 @@
       "id": "0x7f08018c"
     },
     {
-      "path": "res/drawable/ac_speedgrip_left.xml",
-      "id": "0x7f080191"
-    },
-    {
-      "path": "res/drawable/ac_speedgrip_right.xml",
-      "id": "0x7f080192"
-    },
-    {
-      "path": "res/drawable/ac_swipe_guide.xml",
-      "id": "0x7f080193"
-    },
-    {
-      "path": "res/drawable/ac_trackgrip.xml",
-      "id": "0x7f080197"
-    },
-    {
-      "path": "res/drawable/ac_trimgrip_left.xml",
-      "id": "0x7f080198"
-    },
-    {
-      "path": "res/drawable/ac_trimgrip_right.xml",
-      "id": "0x7f080199"
-    },
-    {
-      "path": "res/drawable/admob_close_button_black_circle_white_cross.xml",
-      "id": "0x7f0801a4"
-    },
-    {
-      "path": "res/drawable/admob_close_button_white_circle_black_cross.xml",
-      "id": "0x7f0801a5"
-    },
-    {
-      "path": "res/drawable/admob_close_button_white_cross.xml",
-      "id": "0x7f0801a6"
-    },
-    {
       "path": "res/drawable/amzp_tab_spacer.xml",
       "id": "0x7f0806c6"
     },
     {
-      "path": "res/drawable/applovin_ic_mute_to_unmute__0.xml",
-      "id": "0x7f080010"
-    },
-    {
-      "path": "res/drawable/applovin_ic_unmute_to_mute__0.xml",
-      "id": "0x7f080015"
-    },
-    {
-      "path": "res/drawable/avd_hide_password__0.xml",
-      "id": "0x7f08001a"
-    },
-    {
-      "path": "res/drawable/avd_show_password__0.xml",
-      "id": "0x7f08001d"
-    },
-    {
       "path": "res/drawable/bi_alightmotion_dark.xml",
       "id": "0x7f080245"
-    },
-    {
-      "path": "res/drawable/btn_checkbox_checked_mtrl.xml",
-      "id": "0x7f08025c"
-    },
-    {
-      "path": "res/drawable/btn_checkbox_unchecked_mtrl.xml",
-      "id": "0x7f08025e"
-    },
-    {
-      "path": "res/drawable/btn_createproject_size_linked.xml",
-      "id": "0x7f080261"
-    },
-    {
-      "path": "res/drawable/btn_createproject_size_unlinked.xml",
-      "id": "0x7f080262"
-    },
-    {
-      "path": "res/drawable/btn_radio_off_mtrl.xml",
-      "id": "0x7f080264"
-    },
-    {
-      "path": "res/drawable/btn_radio_on_mtrl.xml",
-      "id": "0x7f080266"
-    },
-    {
-      "path": "res/drawable/cap_but.xml",
-      "id": "0x7f08026a"
-    },
-    {
-      "path": "res/drawable/cap_butt_select.xml",
-      "id": "0x7f08026b"
-    },
-    {
-      "path": "res/drawable/cap_round.xml",
-      "id": "0x7f08026d"
-    },
-    {
-      "path": "res/drawable/cap_round_select.xml",
-      "id": "0x7f08026e"
-    },
-    {
-      "path": "res/drawable/cap_square.xml",
-      "id": "0x7f080270"
-    },
-    {
-      "path": "res/drawable/cap_square_select.xml",
-      "id": "0x7f080271"
-    },
-    {
-      "path": "res/drawable/checkbox_checked.xml",
-      "id": "0x7f080276"
-    },
-    {
-      "path": "res/drawable/checkbox_disabled.xml",
-      "id": "0x7f080277"
-    },
-    {
-      "path": "res/drawable/checkbox_unchecked.xml",
-      "id": "0x7f080279"
     },
     {
       "path": "res/drawable/cineka_logo_simple.xml",
@@ -217,38 +69,6 @@
     {
       "path": "res/drawable/cineka_logo_white.xml",
       "id": "0x7f08027b"
-    },
-    {
-      "path": "res/drawable/clipping_mask.xml",
-      "id": "0x7f08027c"
-    },
-    {
-      "path": "res/drawable/com_facebook_button_icon.xml",
-      "id": "0x7f080281"
-    },
-    {
-      "path": "res/drawable/com_facebook_favicon_blue.xml",
-      "id": "0x7f080285"
-    },
-    {
-      "path": "res/drawable/creator_program_tokens.xml",
-      "id": "0x7f0802a8"
-    },
-    {
-      "path": "res/drawable/creator_ranking_podium.xml",
-      "id": "0x7f0802aa"
-    },
-    {
-      "path": "res/drawable/design_ic_visibility.xml",
-      "id": "0x7f0802ac"
-    },
-    {
-      "path": "res/drawable/design_ic_visibility_off.xml",
-      "id": "0x7f0802ad"
-    },
-    {
-      "path": "res/drawable/diamond.xml",
-      "id": "0x7f0802b0"
     },
     {
       "path": "res/drawable/doodle_cool_feature.xml",
@@ -283,60 +103,8 @@
       "id": "0x7f0802b8"
     },
     {
-      "path": "res/drawable/fui_ic_anonymous_white_24dp.xml",
-      "id": "0x7f080313"
-    },
-    {
-      "path": "res/drawable/fui_ic_apple_white_24dp.xml",
-      "id": "0x7f080314"
-    },
-    {
       "path": "res/drawable/fui_ic_check_circle_black_128dp.xml",
       "id": "0x7f080315"
-    },
-    {
-      "path": "res/drawable/fui_ic_facebook_white_22dp.xml",
-      "id": "0x7f080316"
-    },
-    {
-      "path": "res/drawable/fui_ic_github_white_24dp.xml",
-      "id": "0x7f080317"
-    },
-    {
-      "path": "res/drawable/fui_ic_googleg_color_24dp.xml",
-      "id": "0x7f080318"
-    },
-    {
-      "path": "res/drawable/fui_ic_mail_white_24dp.xml",
-      "id": "0x7f080319"
-    },
-    {
-      "path": "res/drawable/fui_ic_microsoft_24dp.xml",
-      "id": "0x7f08031a"
-    },
-    {
-      "path": "res/drawable/fui_ic_phone_white_24dp.xml",
-      "id": "0x7f08031b"
-    },
-    {
-      "path": "res/drawable/fui_ic_twitter_bird_white_24dp.xml",
-      "id": "0x7f08031c"
-    },
-    {
-      "path": "res/drawable/fui_ic_yahoo_24dp.xml",
-      "id": "0x7f08031d"
-    },
-    {
-      "path": "res/drawable/ic_ac_trackheader_sel.xml",
-      "id": "0x7f08034b"
-    },
-    {
-      "path": "res/drawable/ic_account_applesignin_profile_large.xml",
-      "id": "0x7f08034c"
-    },
-    {
-      "path": "res/drawable/ic_arrow_white_45.xml",
-      "id": "0x7f080385"
     },
     {
       "path": "res/drawable/ic_bi.xml",
@@ -351,10 +119,6 @@
       "id": "0x7f080390"
     },
     {
-      "path": "res/drawable/ic_bi_bg_none.xml",
-      "id": "0x7f080391"
-    },
-    {
       "path": "res/drawable/ic_bi_splash.xml",
       "id": "0x7f080392"
     },
@@ -363,36 +127,8 @@
       "id": "0x7f080393"
     },
     {
-      "path": "res/drawable/ic_call_answer.xml",
-      "id": "0x7f08039e"
-    },
-    {
-      "path": "res/drawable/ic_call_answer_low.xml",
-      "id": "0x7f08039f"
-    },
-    {
-      "path": "res/drawable/ic_call_answer_video.xml",
-      "id": "0x7f0803a0"
-    },
-    {
-      "path": "res/drawable/ic_call_answer_video_low.xml",
-      "id": "0x7f0803a1"
-    },
-    {
-      "path": "res/drawable/ic_call_decline.xml",
-      "id": "0x7f0803a2"
-    },
-    {
-      "path": "res/drawable/ic_call_decline_low.xml",
-      "id": "0x7f0803a3"
-    },
-    {
       "path": "res/drawable/ic_colon.xml",
       "id": "0x7f0803d5"
-    },
-    {
-      "path": "res/drawable/ic_color_delete_dragover.xml",
-      "id": "0x7f0803d7"
     },
     {
       "path": "res/drawable/ic_current_time_bg.xml",
@@ -401,22 +137,6 @@
     {
       "path": "res/drawable/ic_current_time_bg_select.xml",
       "id": "0x7f0803eb"
-    },
-    {
-      "path": "res/drawable/ic_drag_handle_24dp.xml",
-      "id": "0x7f080407"
-    },
-    {
-      "path": "res/drawable/ic_element_normal.xml",
-      "id": "0x7f080429"
-    },
-    {
-      "path": "res/drawable/ic_element_recommend_loading.xml",
-      "id": "0x7f08042b"
-    },
-    {
-      "path": "res/drawable/ic_element_selected.xml",
-      "id": "0x7f08042c"
     },
     {
       "path": "res/drawable/ic_enmote_logo.xml",
@@ -431,58 +151,6 @@
       "id": "0x7f08043a"
     },
     {
-      "path": "res/drawable/ic_export_lock_anim__0.xml",
-      "id": "0x7f080049"
-    },
-    {
-      "path": "res/drawable/ic_facebook.xml",
-      "id": "0x7f08044a"
-    },
-    {
-      "path": "res/drawable/ic_google.xml",
-      "id": "0x7f08045a"
-    },
-    {
-      "path": "res/drawable/ic_homefeed_sns_insta.xml",
-      "id": "0x7f080464"
-    },
-    {
-      "path": "res/drawable/ic_homefeed_sns_tiktok.xml",
-      "id": "0x7f080465"
-    },
-    {
-      "path": "res/drawable/ic_homefeed_sns_twitter.xml",
-      "id": "0x7f080466"
-    },
-    {
-      "path": "res/drawable/ic_homefeed_sns_youtube.xml",
-      "id": "0x7f080467"
-    },
-    {
-      "path": "res/drawable/ic_iap_cue.xml",
-      "id": "0x7f08046a"
-    },
-    {
-      "path": "res/drawable/ic_lh_clippingmask_16.xml",
-      "id": "0x7f08048d"
-    },
-    {
-      "path": "res/drawable/ic_logo_instagram.xml",
-      "id": "0x7f080496"
-    },
-    {
-      "path": "res/drawable/ic_logo_tiktok.xml",
-      "id": "0x7f080497"
-    },
-    {
-      "path": "res/drawable/ic_logo_youtube.xml",
-      "id": "0x7f080498"
-    },
-    {
-      "path": "res/drawable/ic_minibrowser_cue.xml",
-      "id": "0x7f0804a8"
-    },
-    {
       "path": "res/drawable/ic_movetransform_z_guide_down.xml",
       "id": "0x7f0804af"
     },
@@ -491,44 +159,12 @@
       "id": "0x7f0804b0"
     },
     {
-      "path": "res/drawable/ic_multiselect_cue.xml",
-      "id": "0x7f0804b5"
-    },
-    {
-      "path": "res/drawable/ic_new.xml",
-      "id": "0x7f0804b6"
-    },
-    {
       "path": "res/drawable/ic_null.xml",
       "id": "0x7f0804bf"
     },
     {
       "path": "res/drawable/ic_null_sm.xml",
       "id": "0x7f0804c0"
-    },
-    {
-      "path": "res/drawable/ic_paywall_checkbox_unchecked.xml",
-      "id": "0x7f0804d3"
-    },
-    {
-      "path": "res/drawable/ic_paywall_unchecked_circle.xml",
-      "id": "0x7f0804d9"
-    },
-    {
-      "path": "res/drawable/ic_popover_cue.xml",
-      "id": "0x7f0804e8"
-    },
-    {
-      "path": "res/drawable/ic_premade_preset.xml",
-      "id": "0x7f0804ea"
-    },
-    {
-      "path": "res/drawable/ic_spoid_preview.xml",
-      "id": "0x7f08053c"
-    },
-    {
-      "path": "res/drawable/ic_stacked_paywall_checkmark_unchecked.xml",
-      "id": "0x7f08053f"
     },
     {
       "path": "res/drawable/ic_startend_arrow.xml",
@@ -627,22 +263,6 @@
       "id": "0x7f080558"
     },
     {
-      "path": "res/drawable/ic_status_tokens.xml",
-      "id": "0x7f08055a"
-    },
-    {
-      "path": "res/drawable/ic_swipe.xml",
-      "id": "0x7f08055c"
-    },
-    {
-      "path": "res/drawable/ic_titlearrow.xml",
-      "id": "0x7f08056a"
-    },
-    {
-      "path": "res/drawable/ic_titlearrow_two.xml",
-      "id": "0x7f08056b"
-    },
-    {
       "path": "res/drawable/ic_totorial_gettingstartedbg.xml",
       "id": "0x7f08056d"
     },
@@ -671,80 +291,12 @@
       "id": "0x7f080577"
     },
     {
-      "path": "res/drawable/ic_videotrim_grip_left.xml",
-      "id": "0x7f080582"
-    },
-    {
-      "path": "res/drawable/ic_videotrim_grip_right.xml",
-      "id": "0x7f080583"
-    },
-    {
-      "path": "res/drawable/ic_videotrim_seekgrip.xml",
-      "id": "0x7f080584"
-    },
-    {
       "path": "res/drawable/ic_viewmode_canvas_zoom_guide.xml",
       "id": "0x7f080586"
     },
     {
-      "path": "res/drawable/icon_link.xml",
-      "id": "0x7f08059b"
-    },
-    {
-      "path": "res/drawable/indeterminate_static.xml",
-      "id": "0x7f0805a6"
-    },
-    {
-      "path": "res/drawable/join_bevel.xml",
-      "id": "0x7f0805a7"
-    },
-    {
-      "path": "res/drawable/join_bevel_select.xml",
-      "id": "0x7f0805a8"
-    },
-    {
-      "path": "res/drawable/join_miter.xml",
-      "id": "0x7f0805aa"
-    },
-    {
-      "path": "res/drawable/join_miter_select.xml",
-      "id": "0x7f0805ab"
-    },
-    {
-      "path": "res/drawable/join_round.xml",
-      "id": "0x7f0805ad"
-    },
-    {
-      "path": "res/drawable/join_round_select.xml",
-      "id": "0x7f0805ae"
-    },
-    {
-      "path": "res/drawable/m3_avd_hide_password__0.xml",
-      "id": "0x7f080085"
-    },
-    {
-      "path": "res/drawable/m3_avd_show_password__0.xml",
-      "id": "0x7f080088"
-    },
-    {
       "path": "res/drawable/material_ic_calendar_black_24dp.xml",
       "id": "0x7f0805c0"
-    },
-    {
-      "path": "res/drawable/mini_cur_color.xml",
-      "id": "0x7f0805ce"
-    },
-    {
-      "path": "res/drawable/mtrl_ic_checkbox_checked.xml",
-      "id": "0x7f0805e4"
-    },
-    {
-      "path": "res/drawable/mtrl_ic_checkbox_unchecked.xml",
-      "id": "0x7f0805e5"
-    },
-    {
-      "path": "res/drawable/mtrl_ic_indeterminate.xml",
-      "id": "0x7f0805e7"
     },
     {
       "path": "res/drawable/mtrl_switch_thumb_checked.xml",
@@ -765,10 +317,6 @@
     {
       "path": "res/drawable/mtrl_switch_track_decoration.xml",
       "id": "0x7f0805f6"
-    },
-    {
-      "path": "res/drawable/offline_dialog_default_icon_42dp.xml",
-      "id": "0x7f080609"
     },
     {
       "path": "res/drawable/premade_content_item_placeholder.xml",
@@ -799,14 +347,6 @@
       "id": "0x7f080627"
     },
     {
-      "path": "res/drawable/ranking_badge.xml",
-      "id": "0x7f080628"
-    },
-    {
-      "path": "res/drawable/ranking_badge_medal.xml",
-      "id": "0x7f080629"
-    },
-    {
       "path": "res/drawable/tooltip_rounded_triangle.xml",
       "id": "0x7f080690"
     },
@@ -815,28 +355,8 @@
       "id": "0x7f0801e7"
     },
     {
-      "path": "res/drawable-anydpi/applovin_exo_ic_audiotrack.xml",
-      "id": "0x7f0801e8"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_ic_check.xml",
-      "id": "0x7f0801e9"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_ic_chevron_left.xml",
-      "id": "0x7f0801ea"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_ic_chevron_right.xml",
-      "id": "0x7f0801eb"
-    },
-    {
       "path": "res/drawable-anydpi/applovin_exo_ic_default_album_image.xml",
       "id": "0x7f0801ec"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_ic_forward.xml",
-      "id": "0x7f0801ed"
     },
     {
       "path": "res/drawable-anydpi/applovin_exo_ic_fullscreen_enter.xml",
@@ -847,46 +367,6 @@
       "id": "0x7f0801ef"
     },
     {
-      "path": "res/drawable-anydpi/applovin_exo_ic_pause_circle_filled.xml",
-      "id": "0x7f0801f0"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_ic_play_circle_filled.xml",
-      "id": "0x7f0801f1"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_ic_rewind.xml",
-      "id": "0x7f0801f2"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_ic_settings.xml",
-      "id": "0x7f0801f3"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_ic_skip_next.xml",
-      "id": "0x7f0801f4"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_ic_skip_previous.xml",
-      "id": "0x7f0801f5"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_ic_speed.xml",
-      "id": "0x7f0801f6"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_ic_subtitle_off.xml",
-      "id": "0x7f0801f7"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_ic_subtitle_on.xml",
-      "id": "0x7f0801f8"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_icon_fastforward.xml",
-      "id": "0x7f0801fa"
-    },
-    {
       "path": "res/drawable-anydpi/applovin_exo_icon_fullscreen_enter.xml",
       "id": "0x7f0801fb"
     },
@@ -895,64 +375,12 @@
       "id": "0x7f0801fc"
     },
     {
-      "path": "res/drawable-anydpi/applovin_exo_icon_next.xml",
-      "id": "0x7f0801fd"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_icon_pause.xml",
-      "id": "0x7f0801fe"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_icon_play.xml",
-      "id": "0x7f0801ff"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_icon_previous.xml",
-      "id": "0x7f080200"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_icon_repeat_all.xml",
-      "id": "0x7f080201"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_icon_repeat_off.xml",
-      "id": "0x7f080202"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_icon_repeat_one.xml",
-      "id": "0x7f080203"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_icon_rewind.xml",
-      "id": "0x7f080204"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_icon_shuffle_off.xml",
-      "id": "0x7f080205"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_icon_shuffle_on.xml",
-      "id": "0x7f080206"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_exo_icon_stop.xml",
-      "id": "0x7f080207"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_ic_baseline_add_circle_outline.xml",
-      "id": "0x7f08020a"
-    },
-    {
       "path": "res/drawable-anydpi/applovin_ic_check_mark_bordered.xml",
       "id": "0x7f08020b"
     },
     {
       "path": "res/drawable-anydpi/applovin_ic_check_mark_borderless.xml",
       "id": "0x7f08020c"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_ic_disclosure_arrow.xml",
-      "id": "0x7f08020d"
     },
     {
       "path": "res/drawable-anydpi/applovin_ic_mediation_adcolony.xml",
@@ -1067,34 +495,6 @@
       "id": "0x7f08022a"
     },
     {
-      "path": "res/drawable-anydpi/applovin_ic_pause_icon.xml",
-      "id": "0x7f08022c"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_ic_play_icon.xml",
-      "id": "0x7f08022d"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_ic_replay_icon.xml",
-      "id": "0x7f080230"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_ic_share.xml",
-      "id": "0x7f080231"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_ic_warning.xml",
-      "id": "0x7f080233"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_ic_warning_outline.xml",
-      "id": "0x7f080234"
-    },
-    {
-      "path": "res/drawable-anydpi/applovin_ic_x_mark.xml",
-      "id": "0x7f080236"
-    },
-    {
       "path": "res/drawable-anydpi/arrow_balloon_library_skydoves.xml",
       "id": "0x7f08023a"
     },
@@ -1103,28 +503,8 @@
       "id": "0x7f0802bd"
     },
     {
-      "path": "res/drawable-anydpi/exo_ic_audiotrack.xml",
-      "id": "0x7f0802be"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_ic_check.xml",
-      "id": "0x7f0802bf"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_ic_chevron_left.xml",
-      "id": "0x7f0802c0"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_ic_chevron_right.xml",
-      "id": "0x7f0802c1"
-    },
-    {
       "path": "res/drawable-anydpi/exo_ic_default_album_image.xml",
       "id": "0x7f0802c2"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_ic_forward.xml",
-      "id": "0x7f0802c3"
     },
     {
       "path": "res/drawable-anydpi/exo_ic_fullscreen_enter.xml",
@@ -1135,116 +515,12 @@
       "id": "0x7f0802c5"
     },
     {
-      "path": "res/drawable-anydpi/exo_ic_pause_circle_filled.xml",
-      "id": "0x7f0802c6"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_ic_play_circle_filled.xml",
-      "id": "0x7f0802c7"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_ic_rewind.xml",
-      "id": "0x7f0802c8"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_ic_settings.xml",
-      "id": "0x7f0802c9"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_ic_skip_next.xml",
-      "id": "0x7f0802ca"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_ic_skip_previous.xml",
-      "id": "0x7f0802cb"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_ic_speed.xml",
-      "id": "0x7f0802cc"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_ic_subtitle_off.xml",
-      "id": "0x7f0802cd"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_ic_subtitle_on.xml",
-      "id": "0x7f0802ce"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_icon_fastforward.xml",
-      "id": "0x7f0802d0"
-    },
-    {
       "path": "res/drawable-anydpi/exo_icon_fullscreen_enter.xml",
       "id": "0x7f0802d1"
     },
     {
       "path": "res/drawable-anydpi/exo_icon_fullscreen_exit.xml",
       "id": "0x7f0802d2"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_icon_next.xml",
-      "id": "0x7f0802d3"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_icon_pause.xml",
-      "id": "0x7f0802d4"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_icon_play.xml",
-      "id": "0x7f0802d5"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_icon_previous.xml",
-      "id": "0x7f0802d6"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_icon_repeat_all.xml",
-      "id": "0x7f0802d7"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_icon_repeat_off.xml",
-      "id": "0x7f0802d8"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_icon_repeat_one.xml",
-      "id": "0x7f0802d9"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_icon_rewind.xml",
-      "id": "0x7f0802da"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_icon_shuffle_off.xml",
-      "id": "0x7f0802db"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_icon_shuffle_on.xml",
-      "id": "0x7f0802dc"
-    },
-    {
-      "path": "res/drawable-anydpi/exo_icon_stop.xml",
-      "id": "0x7f0802dd"
-    },
-    {
-      "path": "res/drawable-anydpi/ic_other_sign_in.xml",
-      "id": "0x7f0804c4"
-    },
-    {
-      "path": "res/drawable-anydpi/ic_passkey.xml",
-      "id": "0x7f0804ca"
-    },
-    {
-      "path": "res/drawable-anydpi/ic_password.xml",
-      "id": "0x7f0804cb"
-    },
-    {
-      "path": "res/drawable-night-anydpi/applovin_ic_baseline_add_circle_outline.xml",
-      "id": "0x7f08020a"
-    },
-    {
-      "path": "res/drawable-night-anydpi/applovin_ic_warning_outline.xml",
-      "id": "0x7f080234"
     }
   ]
 }

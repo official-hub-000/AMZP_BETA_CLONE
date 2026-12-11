@@ -70,6 +70,6 @@ for name,inputs in [('getWidth',''),('getHeight',''),('cD',''),('x',''),('R6',''
 method('REI.h','hUw','')
 method('ZX.V$xfY','hUw','long,long')
 method('xPp.cY','cD','xPp.cY,java.util.Set,ZX.V,int,java.lang.Object')
-for name,inputs in [('frameRate',SC+'Scene,int'),('video',SC+'SceneElement,android.net.Uri,'+SC+'FillType'),('gain',SC+'SceneElement,'+SC+'Keyable')]:method(NM+'ToolSceneCopy',name,inputs)
+for name,inputs in [('compositing',SC+'SceneElement,'+SC+'BlendingMode,boolean'),('frameRate',SC+'Scene,int'),('video',SC+'SceneElement,android.net.Uri,'+SC+'FillType'),('gain',SC+'SceneElement,'+SC+'Keyable')]:method(NM+'ToolSceneCopy',name,inputs)
 print('PASS exact native export/capture/copy/import and processor ABI; generated copy masks')
 print('PENDING: Android render/decode/import/Undo acceptance, processor semantics/performance and edge scopes')

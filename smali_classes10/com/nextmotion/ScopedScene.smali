@@ -364,6 +364,66 @@
     return-object v0
 .end method
 
+.method public static composited(Ljava/lang/Object;)Z
+    .locals 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    const-string v0, "target"
+
+    invoke-static {p0, v0}, Lcom/nextmotion/ScopedScene;->value(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_29
+
+    sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    const-string v2, "getClippingMask"
+
+    invoke-static {v0, v2}, Lcom/nextmotion/ScopedNative;->get(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_27
+
+    const-string v1, "getBlendingMode"
+
+    invoke-static {v0, v1}, Lcom/nextmotion/ScopedNative;->get(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    const-string v1, "com.alightcreative.app.motion.scene.BlendingMode"
+
+    const/4 v2, 0x0
+
+    const-string v3, "NORMAL"
+
+    invoke-static {v1, v2, v3}, Lcom/nextmotion/ScopedNative;->field(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    if-eq v0, v1, :cond_29
+
+    :cond_27
+    const/4 v0, 0x1
+
+    :goto_28
+    return v0
+
+    :cond_29
+    const/4 v0, 0x0
+
+    goto :goto_28
+.end method
+
 .method public static elements(Ljava/lang/Object;Ljava/util/List;)Ljava/lang/Object;
     .locals 6
     .annotation system Ldalvik/annotation/Signature;
@@ -747,6 +807,135 @@
     return-object v0
 .end method
 
+.method public static neutralCompositing(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 13
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    const/4 v12, 0x0
+
+    const/4 v11, 0x0
+
+    const-string v0, "target"
+
+    invoke-static {p0, v0}, Lcom/nextmotion/ScopedScene;->value(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    if-nez v0, :cond_b
+
+    :goto_a
+    return-object p1
+
+    :cond_b
+    const-string v1, "getId"
+
+    invoke-static {v0, v1}, Lcom/nextmotion/ScopedNative;->get(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Number;
+
+    invoke-virtual {v0}, Ljava/lang/Number;->longValue()J
+
+    move-result-wide v2
+
+    new-instance v4, Ljava/util/ArrayList;
+
+    invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
+
+    invoke-static {p1}, Lcom/nextmotion/ScopedScene;->list(Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v5
+
+    :goto_24
+    invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-nez v0, :cond_2f
+
+    invoke-static {p1, v4}, Lcom/nextmotion/ScopedScene;->elements(Ljava/lang/Object;Ljava/util/List;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    goto :goto_a
+
+    :cond_2f
+    invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    const-string v0, "getId"
+
+    invoke-static {v1, v0}, Lcom/nextmotion/ScopedNative;->get(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Number;
+
+    invoke-virtual {v0}, Ljava/lang/Number;->longValue()J
+
+    move-result-wide v6
+
+    cmp-long v0, v6, v2
+
+    if-nez v0, :cond_68
+
+    const-string v0, "com.nextmotion.ToolSceneCopy"
+
+    const-string v6, "compositing"
+
+    const-string v7, "com.alightcreative.app.motion.scene.SceneElement,com.alightcreative.app.motion.scene.BlendingMode,boolean"
+
+    const/4 v8, 0x3
+
+    new-array v8, v8, [Ljava/lang/Object;
+
+    aput-object v1, v8, v11
+
+    const/4 v1, 0x1
+
+    const-string v9, "com.alightcreative.app.motion.scene.BlendingMode"
+
+    const-string v10, "NORMAL"
+
+    invoke-static {v9, v12, v10}, Lcom/nextmotion/ScopedNative;->field(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v9
+
+    aput-object v9, v8, v1
+
+    const/4 v1, 0x2
+
+    invoke-static {v11}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v9
+
+    aput-object v9, v8, v1
+
+    invoke-static {v0, v12, v6, v7, v8}, Lcom/nextmotion/ScopedNative;->invoke(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    :goto_64
+    invoke-interface {v4, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    goto :goto_24
+
+    :cond_68
+    move-object v0, v1
+
+    goto :goto_64
+.end method
+
 .method public static parse(Ljava/lang/String;)Ljava/lang/Object;
     .locals 8
     .annotation system Ldalvik/annotation/Throws;
@@ -959,7 +1148,7 @@
 .end method
 
 .method public static renderScene(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 5
+    .locals 4
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -1023,13 +1212,13 @@
 
     invoke-static {v1, v3}, Lcom/nextmotion/ScopedNative;->get(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
-    move-result-object v3
+    move-result-object v1
 
-    invoke-virtual {v2, v3}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v2, v1}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
 
-    move-result v2
+    move-result v1
 
-    if-eqz v2, :cond_45
+    if-eqz v1, :cond_45
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -1040,61 +1229,78 @@
     throw v0
 
     :cond_45
-    sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+    invoke-static {p0, v0}, Lcom/nextmotion/ScopedScene;->neutralCompositing(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v3, "getClippingMask"
+    move-result-object v0
 
-    invoke-static {v1, v3}, Lcom/nextmotion/ScopedNative;->get(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v3
-
-    invoke-virtual {v2, v3}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_5b
-
-    new-instance v0, Ljava/lang/IllegalArgumentException;
-
-    const-string v1, "Selected clipping masks need a scoped dependency renderer"
-
-    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw v0
-
-    :cond_5b
-    const-string v2, "getBlendingMode"
-
-    invoke-static {v1, v2}, Lcom/nextmotion/ScopedNative;->get(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v1
-
-    const-string v2, "com.alightcreative.app.motion.scene.BlendingMode"
-
-    const/4 v3, 0x0
-
-    const-string v4, "NORMAL"
-
-    invoke-static {v2, v3, v4}, Lcom/nextmotion/ScopedNative;->field(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v2
-
-    if-eq v1, v2, :cond_74
-
-    new-instance v0, Ljava/lang/IllegalArgumentException;
-
-    const-string v1, "Backdrop-dependent blends need a scoped dependency renderer"
-
-    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw v0
-
-    :cond_74
     invoke-static {v0}, Lcom/nextmotion/ScopedScene;->background(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v0
 
     goto :goto_22
+.end method
+
+.method public static restoreCompositing(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 8
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    const-string v0, "target"
+
+    invoke-static {p0, v0}, Lcom/nextmotion/ScopedScene;->value(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    if-nez v0, :cond_9
+
+    :goto_8
+    return-object p1
+
+    :cond_9
+    const-string v1, "com.nextmotion.ToolSceneCopy"
+
+    const/4 v2, 0x0
+
+    const-string v3, "compositing"
+
+    const-string v4, "com.alightcreative.app.motion.scene.SceneElement,com.alightcreative.app.motion.scene.BlendingMode,boolean"
+
+    const/4 v5, 0x3
+
+    new-array v5, v5, [Ljava/lang/Object;
+
+    const/4 v6, 0x0
+
+    aput-object p1, v5, v6
+
+    const/4 v6, 0x1
+
+    const-string v7, "getBlendingMode"
+
+    invoke-static {v0, v7}, Lcom/nextmotion/ScopedNative;->get(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v7
+
+    aput-object v7, v5, v6
+
+    const/4 v6, 0x2
+
+    const-string v7, "getClippingMask"
+
+    invoke-static {v0, v7}, Lcom/nextmotion/ScopedNative;->get(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    aput-object v0, v5, v6
+
+    invoke-static {v1, v2, v3, v4, v5}, Lcom/nextmotion/ScopedNative;->invoke(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    goto :goto_8
 .end method
 
 .method public static template(IIILjava/lang/String;)Ljava/lang/Object;

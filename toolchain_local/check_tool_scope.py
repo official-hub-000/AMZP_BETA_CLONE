@@ -292,6 +292,7 @@ for helper,arguments,changes in (
  ('image',[a,'png-uri','MEDIA'],{'fillImage':'png-uri','fillVideo':0,'fillType':'MEDIA'}),
  ('video',[a,'mp4-uri','MEDIA'],{'fillImage':0,'fillVideo':'mp4-uri','fillType':'MEDIA'}),
  ('gain',[a,'unit-gain'],{'gain':'unit-gain'}),
+ ('compositing',[a,'MULTIPLY',True],{'blendingMode':'MULTIPLY','clippingMask':True}),
  ('range',[a,10,20,0,10],{'startTime':10,'endTime':20,'inTime':0,'outTime':10}),
 ):
  copied=run(methods[COPY,helper],arguments)
@@ -300,4 +301,4 @@ for helper,arguments,changes in (
 rate=run(methods[COPY,'frameRate'],[root,2997]);assert rate['framesPerHundredSeconds']==2997
 for key in properties[SC]:
  if key!='framesPerHundredSeconds':assert equal(rate[key],root[key]),key
-print('PASS final DEX typed copy masks: PNG/video URI exclusivity + MEDIA fill, isolated gain/range, exact fractional scene frame rate; no unintended property changes')
+print('PASS final DEX typed copy masks: PNG/video URI exclusivity + MEDIA fill, isolated gain/range/compositing, exact fractional scene frame rate; no unintended property changes')

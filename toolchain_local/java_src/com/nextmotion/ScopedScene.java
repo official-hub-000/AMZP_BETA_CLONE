@@ -29,14 +29,26 @@ public final class ScopedScene {
         if(Boolean.TRUE.equals(value(scope,"global")))return value(scope,"root");
         Object scene=value(scope,"scene"),target=value(scope,"target");
         if(Boolean.TRUE.equals(ScopedNative.get(target,"getHidden")))throw new IllegalArgumentException("Unhide the selected layer before rendering it");
-        // Retain every original element ID, media definition and parent transform
-        // for reference resolution, but don't render unrelated visible siblings.
-        // Clipping/backdrop blends require a dedicated dependency pass, not silent
-        // flattening of somebody else's pixels into the selected target.
-        if(Boolean.TRUE.equals(ScopedNative.get(target,"getClippingMask")))throw new IllegalArgumentException("Selected clipping masks need a scoped dependency renderer");
-        if(ScopedNative.get(target,"getBlendingMode")!=ScopedNative.field(SC+"BlendingMode",null,"NORMAL"))throw new IllegalArgumentException("Backdrop-dependent blends need a scoped dependency renderer");
-        // Native elementId rendering retains parent/camera/effect definitions.
-        return background(scene);
+        // Process the target's intrinsic RGBA, not a baked copy of siblings.
+        // Keep its compositor operator live on the final neutral replacement.
+        // Parent/camera/effect definitions and every original ID remain present.
+        return background(neutralCompositing(scope,scene));
+    }
+    public static boolean composited(Object scope)throws Exception {
+        Object target=value(scope,"target");return target!=null&&(Boolean.TRUE.equals(ScopedNative.get(target,"getClippingMask"))||ScopedNative.get(target,"getBlendingMode")!=ScopedNative.field(SC+"BlendingMode",null,"NORMAL"));
+    }
+    public static Object neutralCompositing(Object scope,Object scene)throws Exception {
+        Object target=value(scope,"target");if(target==null)return scene;
+        long id=((Number)ScopedNative.get(target,"getId")).longValue();List<Object> layers=new ArrayList<Object>();
+        for(Object layer:list(scene)){
+            if(((Number)ScopedNative.get(layer,"getId")).longValue()==id)layer=ScopedNative.invoke(NM+"ToolSceneCopy",null,"compositing",SC+"SceneElement,"+SC+"BlendingMode,boolean",layer,ScopedNative.field(SC+"BlendingMode",null,"NORMAL"),false);
+            layers.add(layer);
+        }
+        return elements(scene,layers);
+    }
+    public static Object restoreCompositing(Object scope,Object result)throws Exception {
+        Object target=value(scope,"target");if(target==null)return result;
+        return ScopedNative.invoke(NM+"ToolSceneCopy",null,"compositing",SC+"SceneElement,"+SC+"BlendingMode,boolean",result,ScopedNative.get(target,"getBlendingMode"),ScopedNative.get(target,"getClippingMask"));
     }
     public static Object audioScene(Object scope)throws Exception {
         if(Boolean.TRUE.equals(value(scope,"global")))return value(scope,"root");

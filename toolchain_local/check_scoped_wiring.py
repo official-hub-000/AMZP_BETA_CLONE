@@ -15,7 +15,7 @@ assert 'download' in entry and '"ensure"' in entry
 assert 'new Thread(job,' in job and 'main.post(new Runnable(){public void run(){finish(output,error);}})' in job
 assert 'ScopedTargets.begin(snapshot,targetId,start,end)' in job and 'finally{seen=ScopedTargets.end(snapshot);}' in job
 assert 'targetId!=null&&seen==0' in job
-assert 'ScopedFrames.extract' in job and 'ScopedMedia.png' in job
+assert 'ScopedFrames.Sequence' in job and 'ScopedMedia.png' in job
 assert all(('ScopedProcessor.'+n) in job for n in ('image','vector','audio','movie'))
 assert 'if(id==4)' in job and 'ScopedScene.xml(captured)' in job
 assert 'ScopedMedia.animation' in job and 'ScopedMedia.probe(processed,true,audio!=null)' in job

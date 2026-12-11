@@ -54,6 +54,7 @@ def generate():
  method('range',f'({EL}IIII){EL}',EL,element,{0:'p0',2:'p1',3:'p2',18:'p3',19:'p4',40:~((1<<1)|(1<<2)|(1<<17)|(1<<18)),41:0xff}),
  method('image',f'({EL}Landroid/net/Uri;Lcom/alightcreative/app/motion/scene/FillType;){EL}',EL,element,{0:'p0',9:'p1',10:0,12:'p2',40:~((1<<8)|(1<<9)|(1<<11)),41:0xff}),
  method('video',f'({EL}Landroid/net/Uri;Lcom/alightcreative/app/motion/scene/FillType;){EL}',EL,element,{0:'p0',9:0,10:'p1',12:'p2',40:~((1<<8)|(1<<9)|(1<<11)),41:0xff}),
+ method('compositing',f'({EL}Lcom/alightcreative/app/motion/scene/BlendingMode;Z){EL}',EL,element,{0:'p0',23:'p1',37:'p2',40:~(1<<22),41:0xef}),
  method('gain',f'({EL}Lcom/alightcreative/app/motion/scene/Keyable;){EL}',EL,element,{0:'p0',21:'p1',40:~(1<<20),41:0xff}),
  method('group',f'({EL}{SC}Lcom/alightcreative/app/motion/scene/SceneElementType;Lcom/alightcreative/app/motion/scene/FillType;){EL}',EL,element,{0:'p0',1:'p2',9:0,10:0,12:'p3',24:'p1',40:~((1<<0)|(1<<8)|(1<<9)|(1<<11)|(1<<23)),41:0xff})]
  # A negative mask of -9 clears ONLY property 4's bit (1 << 3).
