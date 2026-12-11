@@ -1,65 +1,78 @@
-# Editor-scoped processing — unfinished
+# Editor-scoped processing — wired, Android acceptance pending
 
-These bridges are deliberately **not called by menus**. Fifteen labels/specs do
-not constitute fifteen working editor tools. Do not replace a real action with
-a standalone picker, source-file processing, or a success message.
+## Current implementation
 
-## Implemented groundwork
+All 15 individual tool IDs are installed in both editor locations alongside
+existing Filters / Video Effects through ScopedMenu. Each captures ToolScope
+before configuration, rather than invoking a standalone media picker. This is
+source-level wiring, **not proof that all 30 tool/scope combinations work on Android**.
 
-- Strict captured-scope staging/one-shot native undo publication remains in
-  ToolScope. Originals only become hidden in the proposed immutable result;
-  nothing is published before import validation and final scope revalidation.
-- ScopedNative resolves exact reflection signatures, unwraps invocation errors.
-- ScopedExport owns the native export lock/wakelock across coroutine suspension,
-  including interruption/cancellation drain. It rejects UI-thread blocking,
-  existing destinations, empty outputs, and competing exports.
-- ScopedFrames stages numerically ordered, contiguous PNG ZIP entries in a new
-  private directory, checks CRC/header dimensions, budgets storage, and cleans
-  incomplete/corrupt/cancelled extraction. Header checking is NOT full PNG decode.
-- Scene copy helpers use the checked-in Kotlin copy ABI, preserving unspecified
-  fields. ScopedScene starts immutable selected-layer isolation and neutral import.
-- JVM tests execute actual Java against isolated mock engine classes. Static ABI
-  checks inspect actual checked-in smali. Neither is Android acceptance.
+- ScopedJob runs request-owned native scene export, processing, typed result
+  validation, XML round-trip, scope revalidation and one ToolScope.commit.
+- Originals become hidden only in the proposed immutable scene, after staged
+  result validation. Commit uses one native undo batch and rejects stale scenes,
+  wrong owners, cancellation and duplicate completion. Successful result files
+  remain in app-private scoped_results for project references and Undo/Redo.
+- Local frame rendering uses the native renderer's elementId argument, retaining
+  scene definitions, parent transforms, effects and camera context. Global
+  rendering uses a new identity copy of the root scene regardless of nested
+  editing/selection. It never registers the live root as an override identity.
+- SceneExporterSuspendKt runs dsdo.forExport, which can return a different scene.
+  ScopedTargets propagates request ownership to that identity and removes every
+  alias only after terminal export completion. Ordinary exports have no entry:
+  no target, no range override, original render mask retained.
+- Both ZIP and AV composers use the compiled scene range, not reliably the
+  ExportParams start/end fields. Request-only hooks supply the exact half-open
+  captured millisecond range. Source inspection: TAJ/xfY.q maps start + i/fps;
+  TAJ/xfY$V stops strictly before the end. Frame count is ceil(duration*fps).
+- The shipped native exporter rejects M4A as a format. Audio capture therefore
+  renders an owned AV container and demuxes its rendered AAC track; it never
+  extracts unprocessed source-media audio. The movie pipeline muxes that rendered
+  audio into its own rendered video before processing.
+- AI tools 1–3 process rendered PNG frames using owned model slots and checked
+  model provisioning. Raster/vector uses native tracing. Vector/XML retains the
+  captured native scene animation. Native movie and audio workers do not call
+  shared picker/import callbacks. GIF/WebP is decoded into timed PNG children,
+  not a static poster. WAV/AAC/movie/PNG outputs are probed/decoded before commit.
+- Local menu additions use existing tile construction/artwork and animation
+  engines; existing layout/reflow helpers are retained, with vertical scrolling
+  for added rows. Menu reachability/layout has not been observed on a device.
 
-## Blockers before wiring any tool
+## Still incomplete / limitations
 
-1. Verify export frame-end semantics in the actual engine loop. Native image ZIP
-   defaults subtract one from frameNumberFromTime(total); Wh/A.uKP converts start
-   and end frame numbers into a ZX/V range. This alone is not a verified count.
-   Current ScopedTimeline models inclusive end. Its millisecond boundaries can
-   coincide for tiny off-grid ranges: skip zero-duration output frames on import,
-   rather than inventing time. Tests check nondecreasing, exact outer boundaries.
-2. Local render currently rejects hidden, parented, clipping-mask or non-NORMAL
-   targets. It is not a complete dependency renderer. Verify text/shapes/groups,
-   animation/effects, transparent edges, cameras, masks, retiming, and audio.
-3. Finish/validate typed PNG-sequence, movie, audio, XML/vector, GIF and WebP
-   imports: dimensions, alpha, timing/audio duration, neutral transforms, nested
-   IDs/media ownership. `template/png/group` are groundwork, not tested imports.
-4. Map each processor's real settings/model/resource initialization, cancellation,
-   callbacks and output types. Do not use shared mxnl pending/current state or
-   standalone picker callbacks. See drafts warning below.
-5. Build request-owned render → configure/process → probe/decode → staged import
-   → final scope check → single native undo publication orchestration. Never hide
-   originals or claim success on an export/process/import failure.
-6. Add all fifteen individual buttons in both editor locations beside existing
-   Filters/Video Effects without a submenu or layout redesign; each must call its
-   real pipeline, preserve selection independence/global root scope.
-7. Android checks: every tool local/global, text/shapes/groups/nested scopes,
-   cancel/navigation/project edits, visual replacement + restore, Undo/Redo,
-   rendering/export, lifecycle, memory/performance and regressions.
+1. No Android/emulator is available in this workspace. Every native processor,
+   output setting, render, typed import and the 30 local/global cases need actual
+   execution, visual comparison, saved-project reopen and Undo/Redo testing.
+   Source/ABI/JVM/DEX checks cannot substitute for that acceptance.
+2. Local hidden layers, selected clipping masks and non-NORMAL backdrop blends
+   currently fail safely before rendering. Their dependency-correct replacement
+   is **not implemented**. Parented/text/shape/group/retimed inputs need runtime
+   verification; this is not a claim of universal selected-layer support.
+3. Frame timing is now based on inspected half-open composer code, but actual
+   ZIP frame counts, audio sync and imported nesting/retiming still need device
+   verification, particularly fractional frame rates and changed durations.
+4. Cancellation prevents publication and drains export ownership. Some native
+   synchronous stages (notably reverse/convert and duplicate analysis) finish
+   their current call before returning; responsive in-flight cancellation is
+   not complete. Models are currently reopened per AI frame: performance work
+   and long-project memory/storage testing remain.
+5. Movie processing is opaque; GIF/WebP outputs are silent, disclosed in the
+   configuration dialog. Alpha-preserving movie replacement is not implemented.
+6. Private staging retains intermediates alongside successful result files.
+   Dependency-aware garbage collection/streaming is not implemented; never
+   delete media still referenced by a scene or Undo/Redo history.
+7. Full in-app icon coverage, Photo Tools acceptance and broader regression
+   acceptance remain pending. No icon artwork was replaced in this wiring pass.
 
-## Draft warning
+## Checks
 
-`drafts/ScopedProcessor.java` is excluded from the Java compiler and APK. It was a
-signature/configuration exploration, **not a usable adapter**. Known errors:
-`glkc(Uri, flags, res, br, si)` versus guessed bitrate-as-resolution; `uto` expects
-format then strength; `xccz.ch`, `dnap.cyy/sqw` are UI indexes, not physical values;
-AI model availability needs verification. Inspection of yutfq.run and xzi.run
-confirms that a one-element initially-null wrapper array is intentionally
-initialized by the worker itself; null slot initialization is NOT, on its own,
-a defect. Do not confuse that with an empty zero-length array.
-Do not move it to java_src or wire it without individually resolving these.
+- compile_java_modules.py --check: pinned compiler inputs; no shipped stubs.
+- check_scoped_abi.py: exact checked-in native signatures and copy masks.
+- check_scoped_export.py: actual Java with JVM engine/Android mocks, suspend
+  ownership, errors/cancel drain, lock/wakelock, frame arithmetic, ZIP safeguards,
+  per-identity renderer/range ownership and post-export alias cleanup.
+- check_scoped_wiring.py: source contracts for both menus and all request stages.
+- check_tool_scope.py APK: final-DEX capture/copy/stage/commit behavior on mocks.
 
-Validation: `check_scoped_export.py`, `check_scoped_abi.py`, compiled
-`check_tool_scope.py APK`, and `compile_java_modules.py --check`. Menu integration
-and device validation remain absent; the approved existing tools stay unchanged.
+The excluded drafts/ScopedProcessor.java is an obsolete signature exploration;
+only java_src/com/nextmotion/ScopedProcessor.java is compiled and used.

@@ -65,7 +65,9 @@
 
     iput v0, p0, Lcom/nextmotion/ScopedTimeline;->first:I
 
-    int-to-long v0, p2
+    sub-int v0, p2, p1
+
+    int-to-long v0, v0
 
     int-to-long v2, p3
 
@@ -79,19 +81,17 @@
 
     long-to-int v0, v0
 
+    iput v0, p0, Lcom/nextmotion/ScopedTimeline;->count:I
+
+    iget v0, p0, Lcom/nextmotion/ScopedTimeline;->first:I
+
+    iget v1, p0, Lcom/nextmotion/ScopedTimeline;->count:I
+
+    add-int/2addr v0, v1
+
     add-int/lit8 v0, v0, -0x1
 
     iput v0, p0, Lcom/nextmotion/ScopedTimeline;->last:I
-
-    iget v0, p0, Lcom/nextmotion/ScopedTimeline;->last:I
-
-    iget v1, p0, Lcom/nextmotion/ScopedTimeline;->first:I
-
-    sub-int/2addr v0, v1
-
-    add-int/lit8 v0, v0, 0x1
-
-    iput v0, p0, Lcom/nextmotion/ScopedTimeline;->count:I
 
     iget v0, p0, Lcom/nextmotion/ScopedTimeline;->count:I
 
@@ -112,7 +112,7 @@
 
 # virtual methods
 .method public boundary(I)I
-    .locals 8
+    .locals 10
 
     if-ltz p1, :cond_6
 
@@ -155,31 +155,33 @@
 
     int-to-long v2, v2
 
-    iget v4, p0, Lcom/nextmotion/ScopedTimeline;->first:I
-
-    add-int/2addr v4, p1
+    iget v4, p0, Lcom/nextmotion/ScopedTimeline;->start:I
 
     int-to-long v4, v4
 
-    const-wide/32 v6, 0x186a0
+    int-to-long v6, p1
 
-    mul-long/2addr v4, v6
+    const-wide/32 v8, 0x186a0
 
-    iget v6, p0, Lcom/nextmotion/ScopedTimeline;->fphs:I
+    mul-long/2addr v6, v8
 
-    int-to-long v6, v6
+    iget v8, p0, Lcom/nextmotion/ScopedTimeline;->fphs:I
+
+    int-to-long v8, v8
+
+    add-long/2addr v6, v8
+
+    const-wide/16 v8, 0x1
+
+    sub-long/2addr v6, v8
+
+    iget v8, p0, Lcom/nextmotion/ScopedTimeline;->fphs:I
+
+    int-to-long v8, v8
+
+    div-long/2addr v6, v8
 
     add-long/2addr v4, v6
-
-    const-wide/16 v6, 0x1
-
-    sub-long/2addr v4, v6
-
-    iget v6, p0, Lcom/nextmotion/ScopedTimeline;->fphs:I
-
-    int-to-long v6, v6
-
-    div-long/2addr v4, v6
 
     invoke-static {v2, v3, v4, v5}, Ljava/lang/Math;->max(JJ)J
 

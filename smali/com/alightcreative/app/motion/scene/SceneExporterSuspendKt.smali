@@ -51,7 +51,7 @@
 
 # direct methods
 .method public static final exportScene(Landroid/content/Context;LTV/n;Lcom/alightcreative/app/motion/scene/Scene;Ljava/io/File;Lcom/alightcreative/app/motion/scene/ExportParams;Lg7/xfY;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-    .locals 0
+    .locals 1
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -79,9 +79,13 @@
         }
     .end annotation
 
+    move-object v0, p2
+
     invoke-static {p2}, Lcom/nextmotion/dsdo;->forExport(Lcom/alightcreative/app/motion/scene/Scene;)Lcom/alightcreative/app/motion/scene/Scene;
 
     move-result-object p2
+
+    invoke-static {v0, p2}, Lcom/nextmotion/ScopedTargets;->prepared(Ljava/lang/Object;Ljava/lang/Object;)V
 
     invoke-static/range {p0 .. p7}, LWh/V;->hUw(Landroid/content/Context;LTV/n;Lcom/alightcreative/app/motion/scene/Scene;Ljava/io/File;Lcom/alightcreative/app/motion/scene/ExportParams;Lg7/xfY;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 

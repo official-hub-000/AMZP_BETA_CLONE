@@ -30,9 +30,46 @@ for cls,field in [('FillType','MEDIA'),('FillType','INTRINSIC'),('SceneElementTy
 for name in ('global','root','scene','target'):assert re.search(r'^\.field .* '+name+':',source(NM+'ToolScope'),re.M),name
 for name,inputs in [('elements',SC+'Scene,java.util.List'),('background',SC+'Scene,'+SC+'SolidColor'),('range',SC+'SceneElement,int,int,int,int'),('image',SC+'SceneElement,android.net.Uri,'+SC+'FillType'),('group',SC+'SceneElement,'+SC+'Scene,'+SC+'SceneElementType,'+SC+'FillType'),('hidden',SC+'SceneElement'),('result',SC+'SceneElement,long')]:method(NM+'ToolSceneCopy',name,inputs)
 subprocess.run(['python3',str(ROOT/'toolchain_local/gen_tool_scene_copy.py'),'--check'],check=True)
-# No entry hook calls these unfinished helpers or the draft processor.
-for cls in ('ScopedScene','ScopedTools','ScopedExport'):
- refs=[p for p in paths.values() if ('Lcom/nextmotion/'+cls+';->') in p.read_text() and not p.name.startswith('Scoped')]
- assert not refs,('Unexpected menu wiring of incomplete bridge',refs)
-print('PASS reviewed native export/capture/copy/import ABI; generated copy masks; unfinished bridge remains isolated/unwired')
-print('PENDING: inclusive-end loop contract, actual PNG decode, dependency rendering, typed native import, processors/configs, and all 15 editor actions')
+# Exact native adapters used by the request-owned orchestration.
+for cls,inputs in [
+ ('yutfq',NM+'rwsl,'+NM+'xwpl,[Lcom.nextmotion.kfpg;'),
+ ('dbmga',NM+'ciji,'+NM+'xwpl,[Lcom.nextmotion.kaciv;,'+NM+'osmd'),
+ ('xzi','[Lcom.nextmotion.qdlm;,'+NM+'ipuju,'+NM+'xwpl'),
+ ('glkc','android.net.Uri,int,int,int,int'),
+ ('mcwpo','android.net.Uri,'+NM+'fhlk,'+NM+'xccz'),
+ ('ndb','android.net.Uri,'+NM+'fhlk,'+NM+'dnap'),
+ ('uto','android.net.Uri,'+NM+'fhlk,boolean,int,int')]:
+ method(NM+cls,'<init>',inputs)
+ method(NM+cls,'run','android.content.Context,'+NM+'dfnd,[Z,java.io.File')
+ method(NM+cls,'cancel','')
+for owner,name,inputs in [
+ (NM+'clr','info','android.content.Context,android.net.Uri,java.lang.String'),
+ (NM+'clr','scan','android.content.Context,'+NM+'jml'),
+ (NM+'clr','export','android.content.Context,'+NM+'jml,'+NM+'xvgq,java.io.File,'+NM+'dfnd,[Z'),
+ (NM+'fnlp','export','android.content.Context,'+NM+'jml,android.net.Uri,'+NM+'opdj,int,java.io.File,'+NM+'dfnd,[Z'),
+ (NM+'zyam','export','android.content.Context,'+NM+'jml,'+NM+'giis,java.io.File,'+NM+'dfnd,[Z'),
+ (NM+'xckd','video','android.content.Context,android.net.Uri,java.io.File,'+NM+'tykct,[Z,'+NM+'dfnd,int,int,java.lang.String'),
+ (NM+'njmz','probe','android.content.Context,android.net.Uri'),
+ (NM+'riyj','work',''),(NM+'goolb','iq','[I,int,int,'+NM+'ozyeo'),
+ (NM+'mxnl','azp','android.content.Context'),
+ (NM+'mxnl','download','android.app.Activity,java.lang.Runnable'),
+ (NM+'usn','ensure','android.app.Activity,'+NM+'vvcr,java.lang.Runnable'),
+ (SC+'KeyableKt','keyable','float'),
+ (SC+'AudioElementKt','AudioElement','int,int,int,int,long,boolean,java.lang.String,'+SC+'Keyable,android.net.Uri'),
+ (SC+'serializer.SceneSerializerKt','serializeScene',SC+'Scene,boolean,java.util.Map,boolean,boolean,java.lang.String'),
+ (NM+'ToolScope','commit','android.app.Activity,'+SC+'SceneElement'),
+ ('g7.xfY','hUw',''),('com.alightcreative.app.motion.activities.EditActivity','b6s',''),
+ (NM+'crs','tile','android.content.Context,android.graphics.drawable.Drawable,java.lang.String,android.view.View,android.widget.TextView'),
+ (NM+'IconExtras','mark','android.view.View,int'),(NM+'bbzg','activity','android.content.Context')]:method(owner,name,inputs)
+for cls in ('dmez','qnx'):method(NM+cls,'model','int')
+for cls in ('WebPImage','GifImage'):
+ owner='com.facebook.animated.'+('webp.' if cls=='WebPImage' else 'gif.')+cls
+ for name,inputs in [('uKP','java.nio.ByteBuffer,REI.h'),('getWidth',''),('getHeight',''),('hUw',''),('X',''),('nativeDispose','')]:method(owner,name,inputs)
+for name,inputs in [('db','int')]:method('com.facebook.animated.webp.WebPImage',name,inputs)
+for name,inputs in [('getWidth',''),('getHeight',''),('cD',''),('x',''),('R6',''),('q',''),('hUw',''),('j','int,int,android.graphics.Bitmap')]:method('com.facebook.animated.webp.WebPFrame',name,inputs)
+method('REI.h','hUw','')
+method('ZX.V$xfY','hUw','long,long')
+method('xPp.cY','cD','xPp.cY,java.util.Set,ZX.V,int,java.lang.Object')
+for name,inputs in [('frameRate',SC+'Scene,int'),('video',SC+'SceneElement,android.net.Uri,'+SC+'FillType'),('gain',SC+'SceneElement,'+SC+'Keyable')]:method(NM+'ToolSceneCopy',name,inputs)
+print('PASS exact native export/capture/copy/import and processor ABI; generated copy masks')
+print('PENDING: Android render/decode/import/Undo acceptance, processor semantics/performance and edge scopes')

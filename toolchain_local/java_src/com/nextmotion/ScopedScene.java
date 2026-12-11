@@ -35,10 +35,14 @@ public final class ScopedScene {
         // flattening of somebody else's pixels into the selected target.
         if(Boolean.TRUE.equals(ScopedNative.get(target,"getClippingMask")))throw new IllegalArgumentException("Selected clipping masks need a scoped dependency renderer");
         if(ScopedNative.get(target,"getBlendingMode")!=ScopedNative.field(SC+"BlendingMode",null,"NORMAL"))throw new IllegalArgumentException("Backdrop-dependent blends need a scoped dependency renderer");
-        if(ScopedNative.get(target,"getParent")!=null)throw new IllegalArgumentException("Parented layers need a scoped dependency renderer");
-        List<Object> isolated=new ArrayList<Object>();
+        // Native elementId rendering retains parent/camera/effect definitions.
+        return background(scene);
+    }
+    public static Object audioScene(Object scope)throws Exception {
+        if(Boolean.TRUE.equals(value(scope,"global")))return value(scope,"root");
+        Object scene=value(scope,"scene"),target=value(scope,"target");List<Object> isolated=new ArrayList<Object>();
         for(Object element:list(scene))isolated.add(element==target?element:ScopedNative.invoke(NM+"ToolSceneCopy",null,"hidden",SC+"SceneElement",element));
-        return background(elements(scene,isolated));
+        return elements(scene,isolated);
     }
     public static Object range(Object element,int start,int end,int in,int out)throws Exception {
         if(end<=start||out<=in)throw new IllegalArgumentException("Empty imported result");
@@ -62,6 +66,30 @@ public final class ScopedScene {
         Object type=ScopedNative.field(SC+"FillType",null,"MEDIA");
         Object image=ScopedNative.invoke(NM+"ToolSceneCopy",null,"image",SC+"SceneElement,android.net.Uri,"+SC+"FillType",template,Uri.fromFile(png),type);
         return range(image,start,end,0,end-start);
+    }
+    public static Object video(Object template,File video,int duration,boolean mute)throws Exception {
+        Object type=ScopedNative.field(SC+"FillType",null,"MEDIA");
+        Object result=ScopedNative.invoke(NM+"ToolSceneCopy",null,"video",SC+"SceneElement,android.net.Uri,"+SC+"FillType",template,Uri.fromFile(video),type);
+        if(mute){Object zero=ScopedNative.invoke(SC+"KeyableKt",null,"keyable","float",0f);result=ScopedNative.invoke(NM+"ToolSceneCopy",null,"gain",SC+"SceneElement,"+SC+"Keyable",result,zero);}
+        return range(result,0,duration,0,duration);
+    }
+    public static Object audio(File file,int duration,long id)throws Exception {
+        Object one=ScopedNative.invoke(SC+"KeyableKt",null,"keyable","float",1f);
+        return ScopedNative.invoke(SC+"AudioElementKt",null,"AudioElement","int,int,int,int,long,boolean,java.lang.String,"+SC+"Keyable,android.net.Uri",0,duration,0,duration,id,false,"Processed audio",one,Uri.fromFile(file));
+    }
+    public static Object empty(int width,int height,int fphs,int duration,String label)throws Exception {
+        // Factory-produced scene, not a captured scene's retiming/bookmarks.
+        Object scene;
+        // Use XML from the neutral rectangle's original factory with explicit FPS.
+        String svg="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 "+width+" "+height+"\"><rect width=\""+width+"\" height=\""+height+"\"/></svg>";
+        Object vector=ScopedNative.invoke(NM+"goolb",null,"svg","java.lang.String",svg),options=ScopedNative.create(NM+"hde","");
+        ScopedNative.set(options,"odr",width);ScopedNative.set(options,"xkk",height);ScopedNative.set(options,"margin",1f);ScopedNative.set(options,"fel",duration);ScopedNative.set(options,"fps",Math.max(1,Math.round(fphs/100f)));ScopedNative.set(options,"title",label);
+        scene=parse((String)ScopedNative.invoke(NM+"goolb",null,"scene",NM+"alms,"+NM+"hde",vector,options));
+        scene=ScopedNative.invoke(NM+"ToolSceneCopy",null,"frameRate",SC+"Scene,int",scene,fphs);
+        return background(elements(scene,new ArrayList<Object>()));
+    }
+    public static String xml(Object scene)throws Exception {
+        return (String)ScopedNative.invoke(SC+"serializer.SceneSerializerKt",null,"serializeScene",SC+"Scene,boolean,java.util.Map,boolean,boolean,java.lang.String",scene,false,new HashMap<Object,Object>(),false,false,"");
     }
     public static Object group(Object template,Object scene,int start,int end,int sourceDuration)throws Exception {
         Object type=ScopedNative.field(SC+"SceneElementType",null,"Scene");

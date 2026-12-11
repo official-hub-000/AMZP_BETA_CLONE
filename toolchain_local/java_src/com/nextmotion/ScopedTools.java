@@ -20,7 +20,7 @@ public final class ScopedTools {
         case 5:return new String[]{"16 colours","32 colours","64 colours"};case 6:return new String[]{"Conservative","Balanced","Strong"};
         case 7:return new String[]{"25%","50%","75%"};case 8:return new String[]{"Low","Medium","High"};
         case 9:return new String[]{"12 Mbps","20 Mbps","30 Mbps"};case 10:return new String[]{"WAV","AAC / M4A"};
-        case 11:return new String[]{"2× interpolated frames","4× interpolated frames"};case 12:return new String[]{"Low","Medium","High"};
+        case 11:return new String[]{"30 fps interpolation","60 fps interpolation"};case 12:return new String[]{"Low","Medium","High"};
         case 13:return new String[]{"GIF","WebP"};case 14:return new String[]{"Video and audio"};
         case 15:return new String[]{"H.264 / MP4","H.265 / MP4"};default:throw new AssertionError();}}
 }

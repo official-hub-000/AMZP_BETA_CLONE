@@ -112,14 +112,14 @@
 .end method
 
 .method public static params(Ljava/lang/Object;Lcom/nextmotion/ScopedTimeline;Ljava/lang/String;)Ljava/lang/Object;
-    .locals 11
+    .locals 10
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
         }
     .end annotation
 
-    const/4 v10, 0x2
+    const/4 v9, 0x2
 
     const/4 v2, 0x1
 
@@ -157,7 +157,7 @@
 
     move-result v5
 
-    const-string v0, "M4A"
+    const-string v0, "AUDIO_CAPTURE"
 
     invoke-virtual {p2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -198,29 +198,40 @@
 
     const/4 v7, 0x0
 
-    invoke-static {v6, v7, p2}, Lcom/nextmotion/ScopedNative;->field(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+    const-string v0, "AUDIO_CAPTURE"
 
-    move-result-object v6
+    invoke-virtual {p2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    const-string v7, "com.alightcreative.app.motion.scene.ExportParams"
+    move-result v0
 
-    const-string v8, "int,int,int,int,int,int,com.alightcreative.app.motion.scene.ExportFormat,boolean,boolean,int,int,java.lang.String,java.lang.String,int,int,int,int,int,boolean"
+    if-eqz v0, :cond_fd
 
-    const/16 v9, 0x13
+    const-string v0, "VIDEO_MPEG4"
 
-    new-array v9, v9, [Ljava/lang/Object;
+    :goto_4d
+    invoke-static {v6, v7, v0}, Lcom/nextmotion/ScopedNative;->field(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    const-string v6, "com.alightcreative.app.motion.scene.ExportParams"
+
+    const-string v7, "int,int,int,int,int,int,com.alightcreative.app.motion.scene.ExportFormat,boolean,boolean,int,int,java.lang.String,java.lang.String,int,int,int,int,int,boolean"
+
+    const/16 v8, 0x13
+
+    new-array v8, v8, [Ljava/lang/Object;
 
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v3
 
-    aput-object v3, v9, v1
+    aput-object v3, v8, v1
 
     invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v3
 
-    aput-object v3, v9, v2
+    aput-object v3, v8, v2
 
     const v3, 0x3e800
 
@@ -228,7 +239,7 @@
 
     move-result-object v3
 
-    aput-object v3, v9, v10
+    aput-object v3, v8, v9
 
     const/4 v3, 0x3
 
@@ -238,7 +249,7 @@
 
     move-result-object v4
 
-    aput-object v4, v9, v3
+    aput-object v4, v8, v3
 
     const/4 v3, 0x4
 
@@ -246,7 +257,7 @@
 
     move-result-object v4
 
-    aput-object v4, v9, v3
+    aput-object v4, v8, v3
 
     const/4 v3, 0x5
 
@@ -256,38 +267,33 @@
 
     move-result-object v4
 
-    aput-object v4, v9, v3
+    aput-object v4, v8, v3
 
     const/4 v3, 0x6
 
-    aput-object v6, v9, v3
+    aput-object v0, v8, v3
 
-    const/4 v3, 0x7
+    const/4 v0, 0x7
 
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    const-string v3, "AUDIO_CAPTURE"
 
-    move-result-object v0
+    invoke-virtual {p2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    aput-object v0, v9, v3
+    move-result v3
 
-    const/16 v3, 0x8
+    invoke-static {v3}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
-    const-string v0, "M4A"
+    move-result-object v3
 
-    invoke-virtual {p2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    aput-object v3, v8, v0
 
-    move-result v0
+    const/16 v0, 0x8
 
-    if-eqz v0, :cond_f5
+    invoke-static {v2}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
-    move v0, v1
+    move-result-object v3
 
-    :goto_93
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    aput-object v0, v9, v3
+    aput-object v3, v8, v0
 
     const/16 v0, 0x9
 
@@ -297,7 +303,7 @@
 
     move-result-object v3
 
-    aput-object v3, v9, v0
+    aput-object v3, v8, v0
 
     const/16 v0, 0xa
 
@@ -307,19 +313,19 @@
 
     move-result-object v3
 
-    aput-object v3, v9, v0
+    aput-object v3, v8, v0
 
     const/16 v0, 0xb
 
     const-string v3, "video/avc"
 
-    aput-object v3, v9, v0
+    aput-object v3, v8, v0
 
     const/16 v0, 0xc
 
     const-string v3, "audio/mp4a-latm"
 
-    aput-object v3, v9, v0
+    aput-object v3, v8, v0
 
     const/16 v0, 0xd
 
@@ -329,15 +335,15 @@
 
     move-result-object v3
 
-    aput-object v3, v9, v0
+    aput-object v3, v8, v0
 
     const/16 v0, 0xe
 
-    invoke-static {v10}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static {v9}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v3
 
-    aput-object v3, v9, v0
+    aput-object v3, v8, v0
 
     const/16 v0, 0xf
 
@@ -345,7 +351,7 @@
 
     move-result-object v3
 
-    aput-object v3, v9, v0
+    aput-object v3, v8, v0
 
     const/16 v0, 0x10
 
@@ -353,7 +359,7 @@
 
     move-result-object v3
 
-    aput-object v3, v9, v0
+    aput-object v3, v8, v0
 
     const/16 v0, 0x11
 
@@ -363,34 +369,36 @@
 
     move-result-object v3
 
-    aput-object v3, v9, v0
+    aput-object v3, v8, v0
 
-    const/16 v0, 0x12
+    const/16 v3, 0x12
 
-    if-eqz v5, :cond_f7
+    if-eqz v5, :cond_100
 
-    :goto_ea
-    invoke-static {v1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    move v0, v1
 
-    move-result-object v1
+    :goto_f2
+    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
-    aput-object v1, v9, v0
+    move-result-object v0
 
-    invoke-static {v7, v8, v9}, Lcom/nextmotion/ScopedNative;->create(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+    aput-object v0, v8, v3
+
+    invoke-static {v6, v7, v8}, Lcom/nextmotion/ScopedNative;->create(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v0
 
     return-object v0
 
-    :cond_f5
+    :cond_fd
+    move-object v0, p2
+
+    goto/16 :goto_4d
+
+    :cond_100
     move v0, v2
 
-    goto :goto_93
-
-    :cond_f7
-    move v1, v2
-
-    goto :goto_ea
+    goto :goto_f2
 .end method
 
 .method public static render(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/io/File;Ljava/util/concurrent/atomic/AtomicBoolean;Lcom/nextmotion/ScopedExport$Progress;)V

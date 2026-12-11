@@ -22,11 +22,13 @@ public final class ScopedExport {
         int width=ScopedNative.number(scene,"getWidth"),height=ScopedNative.number(scene,"getHeight");
         if(width<=0||height<=0)throw new IllegalArgumentException("Empty composition");
         boolean images=format.equals("PNG_ZIP");
-        boolean audio=format.equals("M4A")||format.equals("VIDEO_MPEG4");
+        boolean audio=format.equals("AUDIO_CAPTURE")||format.equals("VIDEO_MPEG4");
         if(!images&&!audio)throw new IllegalArgumentException("Unsupported scope render format");
-        Object fmt=ScopedNative.field(SC+"ExportFormat",null,format);
+        // Shipped Wh/A rejects M4A as an export format. Capture a native AV
+        // container and demux its rendered AAC track instead; never source audio.
+        Object fmt=ScopedNative.field(SC+"ExportFormat",null,format.equals("AUDIO_CAPTURE")?"VIDEO_MPEG4":format);
         return ScopedNative.create(SC+"ExportParams","int,int,int,int,int,int,"+SC+"ExportFormat,boolean,boolean,int,int,java.lang.String,java.lang.String,int,int,int,int,int,boolean",
-            width,height,256000,20000000,1,time.fphs,fmt,audio,!format.equals("M4A"),time.first,time.last,"video/avc","audio/mp4a-latm",48000,2,0,0,100,!images);
+            width,height,256000,20000000,1,time.fphs,fmt,format.equals("AUDIO_CAPTURE"),true,time.first,time.last,"video/avc","audio/mp4a-latm",48000,2,0,0,100,!images);
     }
     public static void render(Context context,Object logger,Object scene,Object watermark,Object params,File destination,final AtomicBoolean cancelled,final Progress progress)throws Exception {
         if(Looper.myLooper()==Looper.getMainLooper())throw new IllegalStateException("Native export must not block main thread");

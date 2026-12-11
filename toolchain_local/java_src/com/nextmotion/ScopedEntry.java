@@ -1,0 +1,31 @@
+package com.nextmotion;
+import android.app.*;
+import android.content.DialogInterface;
+import android.widget.Toast;
+import java.io.File;
+import java.util.concurrent.CancellationException;
+
+/** Captures before opening configuration; never rereads a picker/selection. */
+public final class ScopedEntry {
+    private ScopedEntry(){}
+    public static void open(final Activity activity,final int id,boolean global){
+        try{ScopedTools.check(id);final Object scope=ScopedScene.capture(activity,global);final int[] option={0};
+            String message=(global?"Full root composition":"Captured selected layer")+" • "+ScopedScene.value(scope,"start")+"–"+ScopedScene.value(scope,"end")+" ms\nReplace visually; keep original hidden and restorable.";
+            if(ScopedTools.movie(id))message+="\nMovie processing flattens transparency. Original remains available.";
+            if(id==13)message+="\nGIF/WebP is silent; decoded animation frames are imported, not a static poster.";
+            if(id==4)message+="\nNative vector XML preserves animation rather than rasterizing it.";
+            AlertDialog dialog=new AlertDialog.Builder(activity).setTitle(ScopedTools.title(id)).setSingleChoiceItems(ScopedTools.choices(id),0,new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int which){option[0]=which;}})
+                .setPositiveButton("Process captured scope",new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int which){try{ensure(activity,scope,id,option[0]);}catch(Throwable e){error(activity,e);}}}).setNegativeButton("Cancel",null).create();
+            // A separate message view preserves the single-choice list on old Android.
+            android.widget.TextView note=new android.widget.TextView(activity);int pad=(int)(16*activity.getResources().getDisplayMetrics().density);note.setPadding(pad,pad,pad,pad);note.setText(ScopedTools.title(id)+"\n\n"+message);dialog.setCustomTitle(note);dialog.show();
+        }catch(Throwable e){error(activity,e);}
+    }
+    static void ensure(final Activity activity,final Object scope,final int id,final int option)throws Exception {
+        if(!ScopedScene.valid(scope))throw new IllegalStateException("Captured editor changed");
+        Runnable start=new Runnable(){public void run(){try{ScopedJob.start(activity,scope,id,option);}catch(Throwable e){error(activity,e);}}};
+        if(id==1){File model=(File)ScopedNative.invoke("com.nextmotion.mxnl",null,"azp","android.content.Context",activity);if(!model.isFile()||model.length()==0){ScopedNative.invoke("com.nextmotion.mxnl",null,"download","android.app.Activity,java.lang.Runnable",activity,start);return;}}
+        if(id==2||id==3){Object model=ScopedNative.invoke(id==2?"com.nextmotion.dmez":"com.nextmotion.qnx",null,"model","int",0);ScopedNative.invoke("com.nextmotion.usn",null,"ensure","android.app.Activity,com.nextmotion.vvcr,java.lang.Runnable",activity,model,start);return;}
+        start.run();
+    }
+    public static void error(Activity activity,Throwable error){String message=error instanceof CancellationException?"Cancelled; original unchanged.":"Tool not applied: "+(error.getMessage()==null?error.getClass().getSimpleName():error.getMessage());Toast.makeText(activity,message,Toast.LENGTH_LONG).show();}
+}

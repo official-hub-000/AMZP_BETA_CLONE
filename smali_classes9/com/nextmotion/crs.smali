@@ -4771,6 +4771,8 @@
 
     invoke-static {v6, v9, v10}, Lcom/nextmotion/ucmdk;->twe(Landroid/widget/LinearLayout;Landroid/view/View;Landroid/widget/TextView;)V
 
+    invoke-static {v6, v9, v10}, Lcom/nextmotion/ScopedMenu;->local(Landroid/widget/LinearLayout;Landroid/view/View;Landroid/widget/TextView;)V
+
     new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
 
     const/4 v8, -0x1
@@ -4893,6 +4895,8 @@
     invoke-static {v1, v3}, Lcom/nextmotion/jec;->apply(Landroid/view/ViewGroup;Landroid/view/View;)V
 
     invoke-static {v3}, Lcom/nextmotion/qbte;->apply(Landroid/view/View;)V
+
+    invoke-static {v3}, Lcom/nextmotion/ScopedMenu;->scroll(Landroid/view/View;)V
 
     invoke-virtual {v1, v2, v3}, Landroid/view/ViewGroup;->setTag(ILjava/lang/Object;)V
     :try_end_0

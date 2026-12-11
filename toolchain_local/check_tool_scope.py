@@ -268,7 +268,7 @@ for action in ('cancel','edit','disabled','setter'):
  assert events.count('endBatch')==1
  begin_hook=None;active_batch=True;setter_error=False
 print('PASS compiled commit failures: mismatched/destroyed owner rejected; cancelled/stale/disabled-undo/throwing-setter paths close batch exactly once')
-print('PENDING: renderer/exporter, processor/media-import adapters and all 15 editor buttons; native Undo/Redo needs Android testing; helpers are not wired tools')
+print('PENDING: Android acceptance for scoped renderer, processors, typed imports, menus, native Undo/Redo; this test covers capture/copy/commit only')
 
 # Entry factory must resolve exactly one ID from the current scene, including
 # non-media elements, and must never inspect selection in composition mode.

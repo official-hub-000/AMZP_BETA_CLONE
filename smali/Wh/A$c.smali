@@ -433,6 +433,13 @@
     :goto_3
     check-cast p1, LxPp/cY;
 
+    # Keep the captured half-open range in the movie/audio composition too.
+    invoke-virtual {v8}, LWh/cY;->R6()Lcom/alightcreative/app/motion/scene/Scene;
+    move-result-object v4
+    invoke-static {v4, p1}, Lcom/nextmotion/ScopedTargets;->crop(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    move-result-object p1
+    check-cast p1, LxPp/cY;
+
     iget-object v4, p0, LWh/A$c;->H:LWh/cY;
 
     invoke-virtual {v4}, LWh/cY;->R6()Lcom/alightcreative/app/motion/scene/Scene;

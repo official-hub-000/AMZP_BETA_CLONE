@@ -47,6 +47,9 @@ public class SceneExporterSuspendKt {
  }
  public static void write(File file)throws Exception{OutputStream out=new FileOutputStream(file);out.write(17);out.close();}
 }''',
+'ZX/V.java':'''package ZX;public class V {public static final V$xfY x=new V$xfY();public long start,end;public V(long s,long e){start=s;end=e;}public static class Factory {public V hUw(long s,long e){return new V(s,e);}}}''',
+'ZX/V$xfY.java':'''package ZX;public class V$xfY {public V hUw(long s,long e){return new V(s,e);}}''',
+'xPp/cY.java':'''package xPp;public class cY {public Object elements;public ZX.V range;public static cY cD(cY original,java.util.Set unused,ZX.V range,int mask,Object marker){if(mask!=1||unused!=null||marker!=null)throw new AssertionError();cY result=new cY();result.elements=original.elements;result.range=range;return result;}}''',
 'ScopedExportTest.java':r'''import java.io.*;import java.util.*;import java.util.zip.*;import java.util.concurrent.*;import java.util.concurrent.atomic.*;
 import com.nextmotion.*;import com.alightcreative.app.motion.scene.*;
 public class ScopedExportTest {
@@ -60,11 +63,11 @@ public class ScopedExportTest {
  public static void main(String[] args)throws Exception{
   dir=new File(args[0]);ok(dir.mkdir());
   for(int fps:new int[]{2398,2400,2500,2997,3000,5994,6000,12000,24000})for(int start:new int[]{0,1,17,500,12345,2147000000})for(int duration:new int[]{1,12,33,1000,30000}){
-   if((long)start+duration>Integer.MAX_VALUE)continue;ScopedTimeline timeline=new ScopedTimeline(start,start+duration,fps);ok(timeline.first==(long)start*fps/100000);ok(timeline.last==((long)(start+duration)*fps+99999)/100000-1);ok(timeline.boundary(0)==start&&timeline.boundary(timeline.count)==start+duration);
+   if((long)start+duration>Integer.MAX_VALUE)continue;ScopedTimeline timeline=new ScopedTimeline(start,start+duration,fps);ok(timeline.first==(long)start*fps/100000);ok(timeline.count==((long)duration*fps+99999)/100000);ok(timeline.last==timeline.first+timeline.count-1);ok(timeline.boundary(0)==start&&timeline.boundary(timeline.count)==start+duration);
    int last=start;for(int i=1;i<=timeline.count;i++){int b=timeline.boundary(i);ok(b>=last);last=b;}
   }
   ScopedTimeline range=new ScopedTimeline(501,1501,2997);
-  for(String fmt:new String[]{"PNG_ZIP","M4A","VIDEO_MPEG4"}){ExportParams p=(ExportParams)ScopedExport.params(new Scene(),range,fmt);ok(p.width==1920&&p.height==1080&&p.start==range.first&&p.end==range.last&&p.fphs==2997);ok(p.opaque!=fmt.equals("PNG_ZIP"));ok(p.audio!=fmt.equals("PNG_ZIP"));ok(p.video!=fmt.equals("M4A"));}
+  for(String fmt:new String[]{"PNG_ZIP","AUDIO_CAPTURE","VIDEO_MPEG4"}){ExportParams p=(ExportParams)ScopedExport.params(new Scene(),range,fmt);ok(p.width==1920&&p.height==1080&&p.start==range.first&&p.end==range.last&&p.fphs==2997);ok(p.opaque!=fmt.equals("PNG_ZIP"));ok(p.audio==fmt.equals("AUDIO_CAPTURE"));ok(p.video);}
   try{call(out());throw new AssertionError();}catch(IllegalStateException expected){ok(SceneExporterSuspendKt.calls==0);}
   for(int mode:new int[]{0,2,3,4,5,6}){cancel.set(false);SceneExporterSuspendKt.mode=mode;File dest=out();done(worker(dest));ok((failure==null)==(mode==0||mode==6));ok((failure==null)==dest.exists());ok(!SceneExporterKt.locked()&&android.os.PowerManager.held==0&&SceneExporterKt.locks==SceneExporterKt.unlocks);}
   cancel.set(false);SceneExporterSuspendKt.mode=1;SceneExporterSuspendKt.entered=new CountDownLatch(1);File dest=out();Thread t=worker(dest);ok(SceneExporterSuspendKt.entered.await(3,TimeUnit.SECONDS));ok(SceneExporterKt.locked()&&android.os.PowerManager.held==1&&t.isAlive());
@@ -76,6 +79,18 @@ public class ScopedExportTest {
   for(int bad=0;bad<4;bad++){File f=out();zip(f,new String[]{bad==0?"../frame_1.png":bad==1?"frame.png":"frame_1.png"},32,24);File staged=new File(dir,"bad"+bad);if(bad==3)cancel.set(true);try{ScopedFrames.extract(f,staged,bad==2?2:1,bad==2?31:32,24,cancel);throw new AssertionError();}catch(Exception expected){ok(!staged.exists());}cancel.set(false);}
   File corrupt=out();new FileOutputStream(corrupt).close();File rejected=new File(dir,"corrupt");try{ScopedFrames.extract(corrupt,rejected,1,32,24,cancel);throw new AssertionError();}catch(IOException expected){ok(!rejected.exists());}
   File missing=out();zip(missing,new String[]{"frame_1.png","frame_3.png"},32,24);rejected=new File(dir,"missing");try{ScopedFrames.extract(missing,rejected,2,32,24,cancel);throw new AssertionError();}catch(IOException expected){ok(!rejected.exists());}
+  Object s1=new Object(),s2=new Object();
+  ok(ScopedTargets.resolve(s1)==null);ScopedTargets.begin(s1,Long.valueOf(42));ScopedTargets.begin(s2,Long.valueOf(7));
+  ok(ScopedTargets.resolve(s1).longValue()==42&&ScopedTargets.resolve(s2).longValue()==7);
+  try{ScopedTargets.begin(s1,Long.valueOf(99));throw new AssertionError();}catch(IllegalStateException expected){}
+  Object prepared=new Object();ScopedTargets.prepared(s1,prepared);ok(ScopedTargets.resolve(prepared).longValue()==42);
+  ok(ScopedTargets.end(s1)==2&&ScopedTargets.resolve(s1)==null&&ScopedTargets.resolve(prepared)==null&&ScopedTargets.end(s1)==0);
+  ok(ScopedTargets.resolve(s2).longValue()==7&&ScopedTargets.end(s2)==2);
+  ScopedTargets.begin(s1,null);ok(ScopedTargets.resolve(s1)==null&&ScopedTargets.resolve(prepared)==null&&ScopedTargets.end(s1)==1);
+  xPp.cY compiled=new xPp.cY();compiled.elements=new Object();ok(ScopedTargets.crop(s1,compiled)==compiled);
+  ScopedTargets.begin(s1,null,501,1501);ScopedTargets.prepared(s1,prepared);
+  xPp.cY cropped=(xPp.cY)ScopedTargets.crop(prepared,compiled);ok(cropped!=compiled&&cropped.elements==compiled.elements&&cropped.range.start==501&&cropped.range.end==1501);
+  ScopedTargets.end(s1);ok(ScopedTargets.crop(prepared,compiled)==compiled);
   ok(ticks>3);System.out.println("PASS actual Java: 15 tool specs; integer/fractional/long frame ranges; synchronous/suspended/reentrant completion; main-thread rejection; lock and wakelock across suspension; native errors; competing exports; cancellation/interrupt drain; ZIP staging guards");
  }
 }'''
@@ -86,6 +101,6 @@ paths=[]
 for name,text in sources.items():
  p=work/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text);paths.append(str(p))
 java=str(Path(jdk4py.JAVA_HOME)/'bin/java');classes=work/'classes';classes.mkdir()
-actual=[ROOT/'toolchain_local/java_src/com/nextmotion'/f'{name}.java' for name in ('ScopedNative','ScopedTimeline','ScopedExport','ScopedFrames','ScopedTools')]
+actual=[ROOT/'toolchain_local/java_src/com/nextmotion'/f'{name}.java' for name in ('ScopedNative','ScopedTimeline','ScopedExport','ScopedFrames','ScopedTools','ScopedTargets')]
 subprocess.run([java,'-cp',str(TOOLS/'ecj.jar'),'org.eclipse.jdt.internal.compiler.batch.Main','-1.6','-encoding','UTF-8','-g','-nowarn','-proc:none','-bootclasspath',str(TOOLS/'android.jar'),'-d',str(classes),*paths,*map(str,actual)],check=True)
 subprocess.run([java,'-cp',str(classes),'ScopedExportTest',str(work/'testfiles')],check=True,timeout=30)

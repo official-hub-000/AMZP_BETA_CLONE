@@ -1673,6 +1673,8 @@
     move-object/from16 v2, p0
     invoke-static {v2, v0, v5}, Lcom/nextmotion/FxGlobalMenu;->install(Landroid/content/Context;Landroid/view/ViewGroup;[Landroid/view/View;)[Landroid/view/View;
     move-result-object v5
+    invoke-static {v2, v0, v5}, Lcom/nextmotion/ScopedMenu;->global(Landroid/content/Context;Landroid/view/ViewGroup;[Landroid/view/View;)[Landroid/view/View;
+    move-result-object v5
     new-array v2, v7, [Ljava/lang/Object;
 
     aput-object p0, v2, v1

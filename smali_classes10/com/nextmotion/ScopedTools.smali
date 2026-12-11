@@ -345,11 +345,11 @@
     :pswitch_8e
     new-array v0, v4, [Ljava/lang/String;
 
-    const-string v1, "2\u00d7 interpolated frames"
+    const-string v1, "30 fps interpolation"
 
     aput-object v1, v0, v2
 
-    const-string v1, "4\u00d7 interpolated frames"
+    const-string v1, "60 fps interpolation"
 
     aput-object v1, v0, v3
 
