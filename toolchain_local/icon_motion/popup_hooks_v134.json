@@ -1,0 +1,20 @@
+[
+  {
+    "path": "smali_classes9/com/nextmotion/xuo.smali",
+    "method": "showAsDropDown",
+    "wrapper": "dropdown",
+    "count": 1
+  },
+  {
+    "path": "smali_classes9/com/nextmotion/scl.smali",
+    "method": "showAsDropDown",
+    "wrapper": "dropdown",
+    "count": 1
+  },
+  {
+    "path": "smali_classes9/com/nextmotion/kric.smali",
+    "method": "showAtLocation",
+    "wrapper": "at",
+    "count": 1
+  }
+]

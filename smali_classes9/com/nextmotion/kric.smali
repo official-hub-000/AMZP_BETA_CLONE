@@ -1328,7 +1328,7 @@
 
     const/4 v0, 0x0
 
-    invoke-virtual {v5, v3, v0, v1, v2}, Landroid/widget/PopupWindow;->showAtLocation(Landroid/view/View;III)V
+    invoke-static {v5, v3, v0, v1, v2}, Lcom/nextmotion/IconWindows;->at(Landroid/widget/PopupWindow;Landroid/view/View;III)V
 
     return-void
 .end method

@@ -3,6 +3,50 @@
   "style": "iOS-inspired rounded outline; not Apple SF Symbols",
   "resources": [
     {
+      "path": "res/drawable/abc_ic_ab_back_material.xml",
+      "glyph": "chevron-left"
+    },
+    {
+      "path": "res/drawable/abc_ic_arrow_drop_right_black_24dp.xml",
+      "glyph": "chevron-right"
+    },
+    {
+      "path": "res/drawable/abc_ic_clear_material.xml",
+      "glyph": "x"
+    },
+    {
+      "path": "res/drawable/abc_ic_go_search_api_material.xml",
+      "glyph": "chevron-right"
+    },
+    {
+      "path": "res/drawable/abc_ic_menu_copy_mtrl_am_alpha.xml",
+      "glyph": "copy"
+    },
+    {
+      "path": "res/drawable/abc_ic_menu_cut_mtrl_alpha.xml",
+      "glyph": "scissors"
+    },
+    {
+      "path": "res/drawable/abc_ic_menu_overflow_material.xml",
+      "glyph": "ellipsis-vertical"
+    },
+    {
+      "path": "res/drawable/abc_ic_menu_paste_mtrl_am_alpha.xml",
+      "glyph": "clipboard-paste"
+    },
+    {
+      "path": "res/drawable/abc_ic_menu_share_mtrl_alpha.xml",
+      "glyph": "share"
+    },
+    {
+      "path": "res/drawable/abc_ic_search_api_material.xml",
+      "glyph": "search"
+    },
+    {
+      "path": "res/drawable/ac_add_comp.xml",
+      "glyph": "layers"
+    },
+    {
       "path": "res/drawable/ac_add_drawing.xml",
       "glyph": "pencil"
     },
@@ -11,7 +55,31 @@
       "glyph": "image"
     },
     {
+      "path": "res/drawable/ac_add_shape.xml",
+      "glyph": "shapes"
+    },
+    {
       "path": "res/drawable/ac_add_text.xml",
+      "glyph": "type"
+    },
+    {
+      "path": "res/drawable/ac_dropdown_indicator.xml",
+      "glyph": "chevron-down"
+    },
+    {
+      "path": "res/drawable/ac_dropdown_indicator_solid.xml",
+      "glyph": "chevron-down"
+    },
+    {
+      "path": "res/drawable/ac_dropdown_indicator_solid_up.xml",
+      "glyph": "chevron-up"
+    },
+    {
+      "path": "res/drawable/ac_dropdown_indicator_white.xml",
+      "glyph": "chevron-down"
+    },
+    {
+      "path": "res/drawable/ac_edit_text.xml",
       "glyph": "type"
     },
     {
@@ -43,8 +111,16 @@
       "glyph": "volume-x"
     },
     {
+      "path": "res/drawable/ac_ic_audio_none.xml",
+      "glyph": "volume-x"
+    },
+    {
       "path": "res/drawable/ac_ic_audiolevel.xml",
       "glyph": "audio-lines"
+    },
+    {
+      "path": "res/drawable/ac_ic_auto_anim.xml",
+      "glyph": "sparkles"
     },
     {
       "path": "res/drawable/ac_ic_back.xml",
@@ -67,12 +143,24 @@
       "glyph": "palette"
     },
     {
+      "path": "res/drawable/ac_ic_custom_aspect.xml",
+      "glyph": "maximize-2"
+    },
+    {
+      "path": "res/drawable/ac_ic_custom_aspect_icononly.xml",
+      "glyph": "maximize-2"
+    },
+    {
       "path": "res/drawable/ac_ic_delete.xml",
       "glyph": "trash"
     },
     {
       "path": "res/drawable/ac_ic_edit_freedraw.xml",
       "glyph": "pencil"
+    },
+    {
+      "path": "res/drawable/ac_ic_editcomp.xml",
+      "glyph": "layers"
     },
     {
       "path": "res/drawable/ac_ic_editpoint.xml",
@@ -111,11 +199,19 @@
       "glyph": "users-round"
     },
     {
+      "path": "res/drawable/ac_ic_mediabrowser_albums.xml",
+      "glyph": "folder-open"
+    },
+    {
       "path": "res/drawable/ac_ic_mediapreview_add.xml",
       "glyph": "plus"
     },
     {
       "path": "res/drawable/ac_ic_move.xml",
+      "glyph": "move"
+    },
+    {
+      "path": "res/drawable/ac_ic_move_pivot.xml",
       "glyph": "move"
     },
     {
@@ -199,6 +295,34 @@
       "glyph": "trash"
     },
     {
+      "path": "res/drawable/ac_media_addpopup_audio.xml",
+      "glyph": "eighth-notes"
+    },
+    {
+      "path": "res/drawable/ac_media_addpopup_camera.xml",
+      "glyph": "camera"
+    },
+    {
+      "path": "res/drawable/ac_media_addpopup_discover.xml",
+      "glyph": "video"
+    },
+    {
+      "path": "res/drawable/ac_media_addpopup_visual.xml",
+      "glyph": "image"
+    },
+    {
+      "path": "res/drawable/ac_projectlist_elements.xml",
+      "glyph": "layers"
+    },
+    {
+      "path": "res/drawable/ac_projectlist_home.xml",
+      "glyph": "house"
+    },
+    {
+      "path": "res/drawable/ac_projectlist_projects.xml",
+      "glyph": "folder-open"
+    },
+    {
       "path": "res/drawable/amzp_tab_dl.xml",
       "glyph": "download"
     },
@@ -237,6 +361,10 @@
     {
       "path": "res/drawable/ic_add_audio.xml",
       "glyph": "eighth-notes"
+    },
+    {
+      "path": "res/drawable/ic_add_color.xml",
+      "glyph": "plus"
     },
     {
       "path": "res/drawable/ic_add_elements.xml",
@@ -299,6 +427,10 @@
       "glyph": "sparkles"
     },
     {
+      "path": "res/drawable/ic_animate_opts.xml",
+      "glyph": "sliders-horizontal"
+    },
+    {
       "path": "res/drawable/ic_arrow_back.xml",
       "glyph": "chevron-left"
     },
@@ -331,8 +463,16 @@
       "glyph": "chevron-up"
     },
     {
+      "path": "res/drawable/ic_audiogroup_albums.xml",
+      "glyph": "folder-open"
+    },
+    {
       "path": "res/drawable/ic_audiogroup_artists.xml",
       "glyph": "users-round"
+    },
+    {
+      "path": "res/drawable/ic_audiogroup_genres.xml",
+      "glyph": "eighth-notes"
     },
     {
       "path": "res/drawable/ic_audiogroup_songs.xml",
@@ -419,6 +559,10 @@
       "glyph": "check"
     },
     {
+      "path": "res/drawable/ic_chevron_dark.xml",
+      "glyph": "chevron-left"
+    },
+    {
       "path": "res/drawable/ic_chevron_left_white_24dp.xml",
       "glyph": "chevron-left"
     },
@@ -429,6 +573,10 @@
     {
       "path": "res/drawable/ic_chevron_right_white_24dp.xml",
       "glyph": "chevron-right"
+    },
+    {
+      "path": "res/drawable/ic_chip_close.xml",
+      "glyph": "x"
     },
     {
       "path": "res/drawable/ic_clear_black_24.xml",
@@ -487,6 +635,10 @@
       "glyph": "palette"
     },
     {
+      "path": "res/drawable/ic_color_delete_normal.xml",
+      "glyph": "trash"
+    },
+    {
       "path": "res/drawable/ic_color_palette.xml",
       "glyph": "palette"
     },
@@ -495,8 +647,20 @@
       "glyph": "sliders-horizontal"
     },
     {
+      "path": "res/drawable/ic_color_wheel.xml",
+      "glyph": "palette"
+    },
+    {
       "path": "res/drawable/ic_colorpicker.xml",
       "glyph": "pipette"
+    },
+    {
+      "path": "res/drawable/ic_colorpicker_slider.xml",
+      "glyph": "sliders-horizontal"
+    },
+    {
+      "path": "res/drawable/ic_colorpicker_slider_select.xml",
+      "glyph": "sliders-horizontal"
     },
     {
       "path": "res/drawable/ic_copy_for_share.xml",
@@ -507,8 +671,16 @@
       "glyph": "copy"
     },
     {
+      "path": "res/drawable/ic_copy_style_layer.xml",
+      "glyph": "copy"
+    },
+    {
       "path": "res/drawable/ic_create_project_big.xml",
       "glyph": "plus"
+    },
+    {
+      "path": "res/drawable/ic_default_reset.xml",
+      "glyph": "rotate-cw"
     },
     {
       "path": "res/drawable/ic_delete_preset.xml",
@@ -591,8 +763,16 @@
       "glyph": "sparkles"
     },
     {
+      "path": "res/drawable/ic_effect_favorite_add.xml",
+      "glyph": "star"
+    },
+    {
       "path": "res/drawable/ic_effectbrowser_search.xml",
       "glyph": "search"
+    },
+    {
+      "path": "res/drawable/ic_effectbrowser_search_delete.xml",
+      "glyph": "x"
     },
     {
       "path": "res/drawable/ic_element_page_download.xml",
@@ -613,6 +793,14 @@
     {
       "path": "res/drawable/ic_email.xml",
       "glyph": "mail"
+    },
+    {
+      "path": "res/drawable/ic_empty_group.xml",
+      "glyph": "layers"
+    },
+    {
+      "path": "res/drawable/ic_end_time.xml",
+      "glyph": "clock"
     },
     {
       "path": "res/drawable/ic_eq.xml",
@@ -731,6 +919,10 @@
       "glyph": "check"
     },
     {
+      "path": "res/drawable/ic_group_settings_.xml",
+      "glyph": "settings"
+    },
+    {
       "path": "res/drawable/ic_help_troubleshooting.xml",
       "glyph": "circle-question-mark"
     },
@@ -783,6 +975,18 @@
       "glyph": "link"
     },
     {
+      "path": "res/drawable/ic_m3_chip_check.xml",
+      "glyph": "check"
+    },
+    {
+      "path": "res/drawable/ic_m3_chip_checked_circle.xml",
+      "glyph": "circle-check"
+    },
+    {
+      "path": "res/drawable/ic_m3_chip_close.xml",
+      "glyph": "x"
+    },
+    {
       "path": "res/drawable/ic_media_list_image.xml",
       "glyph": "image"
     },
@@ -797,6 +1001,18 @@
     {
       "path": "res/drawable/ic_mediabrowser_video_trim.xml",
       "glyph": "scissors"
+    },
+    {
+      "path": "res/drawable/ic_members_small.xml",
+      "glyph": "lock-keyhole"
+    },
+    {
+      "path": "res/drawable/ic_memberslock_small.xml",
+      "glyph": "lock-keyhole"
+    },
+    {
+      "path": "res/drawable/ic_minipicker.xml",
+      "glyph": "pipette"
     },
     {
       "path": "res/drawable/ic_more.xml",
@@ -819,12 +1035,36 @@
       "glyph": "move"
     },
     {
+      "path": "res/drawable/ic_mtrl_checked_circle.xml",
+      "glyph": "circle-check"
+    },
+    {
+      "path": "res/drawable/ic_mtrl_chip_checked_black.xml",
+      "glyph": "check"
+    },
+    {
+      "path": "res/drawable/ic_mtrl_chip_checked_circle.xml",
+      "glyph": "circle-check"
+    },
+    {
+      "path": "res/drawable/ic_mtrl_chip_close_circle.xml",
+      "glyph": "x"
+    },
+    {
+      "path": "res/drawable/ic_next_ctrl_point.xml",
+      "glyph": "chevron-right"
+    },
+    {
       "path": "res/drawable/ic_next_element.xml",
       "glyph": "skip-forward"
     },
     {
       "path": "res/drawable/ic_no_audio.xml",
       "glyph": "volume-x"
+    },
+    {
+      "path": "res/drawable/ic_no_network.xml",
+      "glyph": "triangle-exclamation-point"
     },
     {
       "path": "res/drawable/ic_opacity_blending.xml",
@@ -859,6 +1099,18 @@
       "glyph": "check"
     },
     {
+      "path": "res/drawable/ic_paywall_checkbox_checked.xml",
+      "glyph": "check"
+    },
+    {
+      "path": "res/drawable/ic_paywall_checked_circle.xml",
+      "glyph": "circle-check"
+    },
+    {
+      "path": "res/drawable/ic_paywall_right_arrow.xml",
+      "glyph": "chevron-right"
+    },
+    {
       "path": "res/drawable/ic_pen.xml",
       "glyph": "pen-tool"
     },
@@ -879,6 +1131,22 @@
       "glyph": "play"
     },
     {
+      "path": "res/drawable/ic_pointhandle_anglelock_normal.xml",
+      "glyph": "lock-keyhole"
+    },
+    {
+      "path": "res/drawable/ic_pointhandle_anglelock_select.xml",
+      "glyph": "lock-keyhole"
+    },
+    {
+      "path": "res/drawable/ic_pointhandle_distancelock_normal.xml",
+      "glyph": "lock-keyhole"
+    },
+    {
+      "path": "res/drawable/ic_pointhandle_distancelock_select.xml",
+      "glyph": "lock-keyhole"
+    },
+    {
       "path": "res/drawable/ic_premade_download.xml",
       "glyph": "download"
     },
@@ -888,6 +1156,10 @@
     },
     {
       "path": "res/drawable/ic_preset_preview_back.xml",
+      "glyph": "chevron-left"
+    },
+    {
+      "path": "res/drawable/ic_prev_ctrl_point.xml",
       "glyph": "chevron-left"
     },
     {
@@ -923,6 +1195,10 @@
       "glyph": "folder-open"
     },
     {
+      "path": "res/drawable/ic_project_list_fps.xml",
+      "glyph": "gauge"
+    },
+    {
       "path": "res/drawable/ic_project_list_menu_delete.xml",
       "glyph": "trash"
     },
@@ -937,6 +1213,10 @@
     {
       "path": "res/drawable/ic_project_list_menu_rename.xml",
       "glyph": "pencil"
+    },
+    {
+      "path": "res/drawable/ic_project_list_res.xml",
+      "glyph": "maximize-2"
     },
     {
       "path": "res/drawable/ic_project_normal.xml",
@@ -975,6 +1255,10 @@
       "glyph": "chart-no-axes-column-increasing"
     },
     {
+      "path": "res/drawable/ic_recommend.xml",
+      "glyph": "star"
+    },
+    {
       "path": "res/drawable/ic_redo_white_24dp.xml",
       "glyph": "redo-2"
     },
@@ -993,6 +1277,10 @@
     {
       "path": "res/drawable/ic_rotate2.xml",
       "glyph": "rotate-cw"
+    },
+    {
+      "path": "res/drawable/ic_saturation.xml",
+      "glyph": "sun"
     },
     {
       "path": "res/drawable/ic_save_preset.xml",
@@ -1055,6 +1343,10 @@
       "glyph": "share"
     },
     {
+      "path": "res/drawable/ic_share_download_wh.xml",
+      "glyph": "cloud-download"
+    },
+    {
       "path": "res/drawable/ic_share_white_24dp.xml",
       "glyph": "share"
     },
@@ -1075,7 +1367,23 @@
       "glyph": "pipette"
     },
     {
+      "path": "res/drawable/ic_spoid_done.xml",
+      "glyph": "pipette"
+    },
+    {
+      "path": "res/drawable/ic_stacked_paywall_checkmark_checked.xml",
+      "glyph": "check"
+    },
+    {
+      "path": "res/drawable/ic_start_time.xml",
+      "glyph": "clock"
+    },
+    {
       "path": "res/drawable/ic_tab_fill.xml",
+      "glyph": "palette"
+    },
+    {
+      "path": "res/drawable/ic_tab_gradation.xml",
       "glyph": "palette"
     },
     {
@@ -1119,6 +1427,22 @@
       "glyph": "scissors"
     },
     {
+      "path": "res/drawable/ic_tutorial_button.xml",
+      "glyph": "graduation-cap"
+    },
+    {
+      "path": "res/drawable/ic_tutorial_normal.xml",
+      "glyph": "graduation-cap"
+    },
+    {
+      "path": "res/drawable/ic_tutorial_play.xml",
+      "glyph": "play"
+    },
+    {
+      "path": "res/drawable/ic_tutorial_selected.xml",
+      "glyph": "graduation-cap"
+    },
+    {
       "path": "res/drawable/ic_tutorials_off.xml",
       "glyph": "graduation-cap"
     },
@@ -1129,6 +1453,106 @@
     {
       "path": "res/drawable/ic_undo_white_24dp.xml",
       "glyph": "undo-2"
+    },
+    {
+      "path": "res/drawable/ic_upload_project_big.xml",
+      "glyph": "cloud-upload"
+    },
+    {
+      "path": "res/drawable/ic_userguide.xml",
+      "glyph": "circle-question-mark"
+    },
+    {
+      "path": "res/drawable/ic_videocam_white_24dp.xml",
+      "glyph": "video"
+    },
+    {
+      "path": "res/drawable/ic_view_all_arrow.xml",
+      "glyph": "chevron-right"
+    },
+    {
+      "path": "res/drawable/ic_viewmode_pixel_preview_off.xml",
+      "glyph": "grid-2x2"
+    },
+    {
+      "path": "res/drawable/ic_viewmode_pixel_preview_on.xml",
+      "glyph": "grid-2x2"
+    },
+    {
+      "path": "res/drawable/ic_visibility.xml",
+      "glyph": "eye"
+    },
+    {
+      "path": "res/drawable/ic_visibility_black_24dp.xml",
+      "glyph": "eye"
+    },
+    {
+      "path": "res/drawable/ic_volume_up_white_24dp.xml",
+      "glyph": "audio-lines"
+    },
+    {
+      "path": "res/drawable/ic_warning.xml",
+      "glyph": "triangle-exclamation-point"
+    },
+    {
+      "path": "res/drawable/ic_warning_black_24dp.xml",
+      "glyph": "triangle-exclamation-point"
+    },
+    {
+      "path": "res/drawable/ic_xml_upload.xml",
+      "glyph": "code-xml"
+    },
+    {
+      "path": "res/drawable/import_pause.xml",
+      "glyph": "pause"
+    },
+    {
+      "path": "res/drawable/import_play.xml",
+      "glyph": "play"
+    },
+    {
+      "path": "res/drawable/material_ic_clear_black_24dp.xml",
+      "glyph": "x"
+    },
+    {
+      "path": "res/drawable/material_ic_edit_black_24dp.xml",
+      "glyph": "pencil"
+    },
+    {
+      "path": "res/drawable/material_ic_keyboard_arrow_left_black_24dp.xml",
+      "glyph": "chevron-left"
+    },
+    {
+      "path": "res/drawable/material_ic_keyboard_arrow_right_black_24dp.xml",
+      "glyph": "chevron-right"
+    },
+    {
+      "path": "res/drawable/material_ic_menu_arrow_down_black_24dp.xml",
+      "glyph": "chevron-down"
+    },
+    {
+      "path": "res/drawable/material_ic_menu_arrow_up_black_24dp.xml",
+      "glyph": "chevron-up"
+    },
+    {
+      "path": "res/drawable/mtrl_ic_arrow_drop_down.xml",
+      "glyph": "chevron-down"
+    },
+    {
+      "path": "res/drawable/mtrl_ic_arrow_drop_up.xml",
+      "glyph": "chevron-up"
+    },
+    {
+      "path": "res/drawable/mtrl_ic_cancel.xml",
+      "glyph": "x"
+    },
+    {
+      "path": "res/drawable/mtrl_ic_check_mark.xml",
+      "glyph": "check"
+    },
+    {
+      "path": "res/drawable/mtrl_ic_error.xml",
+      "glyph": "triangle-exclamation-point"
     },
     {
       "path": "res/drawable-anydpi/ic_arrow_back.xml",

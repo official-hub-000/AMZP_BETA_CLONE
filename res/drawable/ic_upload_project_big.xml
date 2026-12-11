@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector android:height="56.0dp" android:width="56.0dp" android:viewportWidth="56.0" android:viewportHeight="56.0"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <path android:fillColor="#01ffa8" android:pathData="M28,0L28,0A28,28 0,0 1,56 28L56,28A28,28 0,0 1,28 56L28,56A28,28 0,0 1,0 28L0,28A28,28 0,0 1,28 0z" />
-    <path android:fillColor="#00000000" android:pathData="M28,43V29.5M28,29.5L33.25,34.75M28,29.5L22.75,34.75M40,36.41C42.24,35.53 44.5,33.53 44.5,29.5C44.5,23.5 39.5,22 37,22C37,19 37,13 28,13C19,13 19,19 19,22C16.5,22 11.5,23.5 11.5,29.5C11.5,33.53 13.76,35.53 16,36.41" android:strokeColor="#000000" android:strokeWidth="2.25" android:strokeLineCap="round" android:strokeLineJoin="round" />
+<!-- Rounded-outline adaptation of Lucide cloud-upload; see toolchain_local/icon_motion/LUCIDE_LICENSE. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="56.0dp" android:width="56.0dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#00000000" android:strokeColor="#000000" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M12 13v8" />
+    <path android:fillColor="#00000000" android:strokeColor="#000000" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M5 16.75A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742" />
+    <path android:fillColor="#00000000" android:strokeColor="#000000" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="m9 16 3-3 3 3" />
 </vector>

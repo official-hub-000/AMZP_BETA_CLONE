@@ -4453,7 +4453,7 @@
     const/4 v1, 0x0
 
     :goto_0
-    invoke-virtual {p0, p1, v1, v0}, Landroid/widget/PopupWindow;->showAsDropDown(Landroid/view/View;II)V
+    invoke-static {p0, p1, v1, v0}, Lcom/nextmotion/IconWindows;->dropdown(Landroid/widget/PopupWindow;Landroid/view/View;II)V
 
     return-void
 .end method

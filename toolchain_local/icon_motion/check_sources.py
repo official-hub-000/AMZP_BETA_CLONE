@@ -5,14 +5,17 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];HERE=Path(__file__).resolve().parent
 BASE='0ddb13ab1527094ecea991ccead808241723265e';A='{http://schemas.android.com/apk/res/android}'
-rows=json.loads((HERE/'coverage.json').read_text())['resources'];assert len(rows)==283
+rows=json.loads((HERE/'coverage.json').read_text())['resources']
+old_rows=json.loads(subprocess.check_output(['git','show','578f0c08e:toolchain_local/icon_motion/coverage.json'],cwd=ROOT))['resources']
+assert {r['path'] for r in old_rows}<={r['path'] for r in rows}
+assert len(rows)==389
 for row in rows:
  current=ET.parse(ROOT/row['path']).getroot();old=ET.fromstring(subprocess.check_output(['git','show',f'{BASE}:{row["path"]}'],cwd=ROOT))
  assert current.tag==old.tag=='vector'
  for k in ('width','height','alpha','tint','tintMode','autoMirrored'):assert current.get(A+k)==old.get(A+k),(row['path'],k)
  assert current.get(A+'viewportWidth')==current.get(A+'viewportHeight')=='24'
  for node in current.iter('path'):assert node.get(A+'strokeLineCap')==node.get(A+'strokeLineJoin')=='round' and node.get(A+'strokeWidth')=='1.7' and node.get(A+'pathData')
-print('PASS all 283 rounded-outline resources retain intrinsic size/root tint/opacity/mirroring')
+print('PASS all 389 rounded-outline resources retain intrinsic size/root tint/opacity/mirroring')
 rows=json.loads((HERE/'resource_hooks.json').read_text());assert len(rows)==37 and sum(r['sites'] for r in rows)==94
 dialog_paths={r['path'] for r in json.loads((HERE/'dialog_hooks_v131.json').read_text())}
 for row in rows:

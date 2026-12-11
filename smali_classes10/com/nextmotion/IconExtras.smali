@@ -61,6 +61,21 @@
     return v0
 
     :cond_12
+    instance-of v0, p0, Landroid/widget/TextView;
+
+    if-eqz v0, :cond_1f
+
+    invoke-virtual {p0}, Landroid/view/View;->getId()I
+
+    move-result v0
+
+    invoke-static {v0}, Lcom/nextmotion/IconRole;->compound(I)I
+
+    move-result v0
+
+    goto :goto_11
+
+    :cond_1f
     invoke-virtual {p0}, Landroid/view/View;->getId()I
 
     move-result v0

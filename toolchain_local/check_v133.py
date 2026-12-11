@@ -41,6 +41,8 @@ def vm(m,args):
   elif op=='add-int/lit8':regs[r[0]]=regs[r[1]]+ops[-1][1]
   elif op.startswith('if-'):
    cond=op[3:];a=regs[r[0]];b=regs[r[1]] if len(r)>1 else 0
+   if a is None:a=0
+   if b is None:b=0
    if cond.endswith('z'):cond=cond[:-1]
    equal=(a is b) if isinstance(a,(dict,list)) or isinstance(b,(dict,list)) else a==b
    if {'eq':lambda:equal,'ne':lambda:not equal,'lt':lambda:a<b,'gt':lambda:a>b,'le':lambda:a<=b,'ge':lambda:a>=b}[cond]():nxt=pc+ops[-1][1]*2
@@ -48,11 +50,12 @@ def vm(m,args):
   else:raise AssertionError((op,ins.get_output()))
   pc=nxt
  raise AssertionError('instruction budget exceeded')
-roles=json.loads((ROOT/'toolchain_local/icon_motion/roles.json').read_text())['unambiguous_views']
+role_config=json.loads((ROOT/'toolchain_local/icon_motion/roles.json').read_text())
+roles=role_config['unambiguous_views'];compound_roles=role_config.get('compound_views',{})
 def call(ref,a):
  cls,name=ref.split('->');name=name.split('(')[0]
  if cls==EXTRA:return vm(methods[cls,name,ref.split('->')[1][len(name):].replace(' ','')],a)
- if cls=='Lcom/nextmotion/IconRole;':return roles.get(hex(a[0]),-1)
+ if cls=='Lcom/nextmotion/IconRole;':return (compound_roles if name=='compound' else roles).get(hex(a[0]),-1)
  if cls=='Ljava/lang/Integer;':return {'type':cls,'value':a[0]} if name=='valueOf' else a[0]['value']
  if name=='getTag':return a[0]['tags'].get(a[1],0)
  if name=='getId':return a[0].get('id',-1)
@@ -116,3 +119,10 @@ assert 'image/*' in photo and 'image/png' in photo and 'android.intent.action.CR
 assert not any(c in ('Lcom/nextmotion/EhMotion;','Lcom/nextmotion/EhViewAnim;','Lcom/nextmotion/IconRole;') for c,_,_ in methods)
 print('PASS final-DEX photo editor: still-image-only, separate non-exported Activity, home/Tools entry, original binding root retained, no video/project wiring or compile stubs shipped')
 print('PENDING: Android render/document-save/EXIF/ink/accessibility/performance testing; universal icon coverage and 15 scoped EditorsHub processing bridges')
+
+# v134 adds separate compound/menu-ID lookup, not bitmap authorization.
+for rid,role in compound_roles.items():
+ text=view(TV,id=int(rid,16),icons=[dict(bitmap),None,None,None]);scan(text)
+ assert text['icons'][0]['role']==role and text['icons'][0]['running']
+ media=view(IV,id=int(rid,16),drawable=bitmap);scan(media);assert media['drawable'] is bitmap
+print('PASS compiled compound/menu-ID coverage:',len(compound_roles),'IDs; no media bitmap authorization')

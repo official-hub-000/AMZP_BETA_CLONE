@@ -12,15 +12,61 @@ ids={(e.get('type'),e.get('name')):int(e.get('id'),16) for e in ET.parse(ROOT/'r
 resources={}
 for row in json.loads((HERE/'coverage.json').read_text())['resources']:
  resources[ids['drawable',Path(row['path']).stem]]=FAMILIES[row['glyph']][0]
-views=defaultdict(set)
+# Preserve specialized geometry while giving it an explicit motion family.
+for kind,names in json.loads((HERE/'retained_roles.json').read_text())['groups'].items():
+ for name in names.split():
+  rid=ids.get(('drawable',name))
+  assert rid is not None, name
+  if rid in resources:assert resources[rid]==int(kind),name
+  resources[rid]=int(kind)
+
+# State-list/layer/inset wrappers are eligible only when EVERY drawable leaf
+# resolves to the same reviewed semantic family. No bitmap/unknown fallback.
+xml_by_name=defaultdict(list)
+for file in (ROOT/'res').glob('drawable*/*.xml'):xml_by_name[file.stem].append(file)
+name_roles={name:resources[rid] for (typ,name),rid in ids.items() if typ=='drawable' and rid in resources}
+def resolve(name,trail=()):
+ if name in name_roles:return name_roles[name]
+ if name in trail:return -1
+ kinds=set()
+ for file in xml_by_name.get(name,[]):
+  el=ET.parse(file).getroot()
+  if el.tag not in ('selector','layer-list','inset'):return -1
+  refs=[n.get(A+'drawable') for n in el.iter() if n.get(A+'drawable')]
+  if not refs or any(not r.startswith('@drawable/') for r in refs):return -1
+  # Inline geometry/color/bitmap leaves cannot be reviewed from a reference.
+  if any(n.tag in ('bitmap','shape','vector','animated-vector','color') for n in el.iter()):return -1
+  kinds.update(resolve(r.split('/')[-1],trail+(name,)) for r in refs)
+ if len(kinds)!=1 or -1 in kinds:return -1
+ return next(iter(kinds))
+selectors={}
+for name in xml_by_name:
+ if name in name_roles:continue
+ role=resolve(name)
+ if role>=0 and ('drawable',name) in ids:selectors[ids['drawable',name]]=role
+resources.update(selectors)
+
+def ref_role(ref):
+ return resources.get(ids.get(('drawable',ref.split('/')[-1])),-1) if ref.startswith('@drawable/') else -1
+views=defaultdict(set);compounds=defaultdict(set)
 for file in (ROOT/'res').glob('layout*/*.xml'):
  for node in ET.parse(file).getroot().iter():
-  if node.tag not in ('ImageView','ImageButton','androidx.appcompat.widget.AppCompatImageView','androidx.appcompat.widget.AppCompatImageButton'):continue
   name=node.get(A+'id','').split('/')[-1]
   if not name:continue
-  src=node.get(A+'src',node.get('{http://schemas.android.com/apk/res-auto}srcCompat',''))
-  rid=ids.get(('drawable',src.split('/')[-1]));views[name].add(resources.get(rid,-1))
-view_roles={ids['id',name]:next(iter(kinds)) for name,kinds in views.items() if len(kinds)==1 and -1 not in kinds and ('id',name) in ids}
+  if node.tag in ('ImageView','ImageButton','androidx.appcompat.widget.AppCompatImageView','androidx.appcompat.widget.AppCompatImageButton'):
+   src=node.get(A+'src',node.get('{http://schemas.android.com/apk/res-auto}srcCompat',''))
+   views[name].add(ref_role(src))
+  refs=[node.get(A+attr) for attr in ('drawableStart','drawableEnd','drawableLeft','drawableRight','drawableTop','drawableBottom') if node.get(A+attr)]
+  # A shared ID with no compound in another layout is neutral: no drawable
+  # will be wrapped there. Mixed/unknown compound families are rejected.
+  compounds[name].update(ref_role(ref) for ref in refs)
+for file in (ROOT/'res').glob('menu*/*.xml'):
+ for node in ET.parse(file).getroot().iter('item'):
+  name=node.get(A+'id','').split('/')[-1]
+  if name:compounds[name].add(ref_role(node.get(A+'icon','')))
+def unambiguous(table):
+ return {ids['id',name]:next(iter(kinds)) for name,kinds in table.items() if len(kinds)==1 and -1 not in kinds and ('id',name) in ids}
+view_roles=unambiguous(views);compound_roles=unambiguous(compounds)
 def lookup(name,table):
  lines=[f'.method public static {name}(I)I','    .locals 1','    sparse-switch p0, :table','    const/4 v0, -0x1','    return v0']
  for i,(rid,kind) in enumerate(sorted(table.items())):lines += [f'    :r{i}',f'    const/16 v0, {hex(kind)}','    return v0']
@@ -69,7 +115,7 @@ src='''.class public final Lcom/nextmotion/IconRole;
     return v0
 .end method
 
-'''+lookup('resource',resources)+'\n'+lookup('view',view_roles)
+'''+lookup('resource',resources)+'\n'+lookup('view',view_roles)+'\n'+lookup('compound',compound_roles)
 (ROOT/'smali_classes9/com/nextmotion/IconRole.smali').write_text(src)
-(HERE/'roles.json').write_text(json.dumps({'drawables':{hex(k):v for k,v in resources.items()},'unambiguous_views':{hex(k):v for k,v in view_roles.items()}},indent=2)+'\n')
-print(f'Generated {len(resources)} drawable roles and {len(view_roles)} unambiguous XML view roles.')
+(HERE/'roles.json').write_text(json.dumps({'drawables':{hex(k):v for k,v in resources.items()},'unambiguous_views':{hex(k):v for k,v in view_roles.items()},'compound_views':{hex(k):v for k,v in compound_roles.items()},'state_wrappers':{hex(k):v for k,v in selectors.items()}},indent=2)+'\n')
+print(f'Generated {len(resources)} drawable roles and {len(view_roles)} unambiguous XML view roles; {len(compound_roles)} compound/menu IDs; {len(selectors)} state wrappers.')

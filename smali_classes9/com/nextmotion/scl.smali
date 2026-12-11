@@ -3509,7 +3509,7 @@
 
     neg-int v1, v1
 
-    invoke-virtual {v8, v0, v15, v1}, Landroid/widget/PopupWindow;->showAsDropDown(Landroid/view/View;II)V
+    invoke-static {v8, v0, v15, v1}, Lcom/nextmotion/IconWindows;->dropdown(Landroid/widget/PopupWindow;Landroid/view/View;II)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 

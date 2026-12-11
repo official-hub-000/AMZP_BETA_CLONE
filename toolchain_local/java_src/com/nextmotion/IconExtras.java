@@ -11,7 +11,7 @@ public final class IconExtras {
     // media thumbnail must not inherit animation from an old placeholder icon.
     public static void mark(View view){mark(view,IconRole.kind(view));}
     public static void mark(View view,int role){view.setTag(0x0e0b1332,Integer.valueOf(role));}
-    private static int role(View v){Object tag=v.getTag(0x0e0b1301);return tag instanceof Integer?((Integer)tag).intValue():IconRole.view(v.getId());}
+    private static int role(View v){Object tag=v.getTag(0x0e0b1301);return tag instanceof Integer?((Integer)tag).intValue():(v instanceof TextView?IconRole.compound(v.getId()):IconRole.view(v.getId()));}
     public static void scan(View view,boolean enabled,Rect visible){
         int role=role(view);
         if(view instanceof ImageView){Object mark=view.getTag(0x0e0b1332);role=mark instanceof Integer?((Integer)mark).intValue():-1;}
