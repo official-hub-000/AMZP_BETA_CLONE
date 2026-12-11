@@ -1,4 +1,4 @@
-# v133 — Photo Tools and expanded icon surfaces (WIP)
+# v133 — Photo Tools and expanded icon surfaces (incomplete preview)
 
 ## Added
 - Separate Photo Tools still-image editor, accessible from Projects/home and the Tools page.
@@ -11,6 +11,6 @@
 UTF-8 signed/aligned build, APK integrity and baseline class/assets/native/resource retention checks passed. Targeted compiled adapter/scope/icon tests, photo-recipe JVM tests, source/lint/regeneration checks and v127/v129 regressions passed.
 
 ## Not complete
-All 15 EditorsHub tools still need their actual editor-scope render/process/import connections and individual buttons. Universal icon coverage is still not proven. Android UI/render/EXIF/document save/Undo/Redo/performance/accessibility tests have not run. Photo Tools is a basic native editor, not a complete PicsArt/Lightroom port. This is not a completed full release, and no v133 release has been published.
+All 15 EditorsHub tools still need their actual editor-scope render/process/import connections and individual buttons. Universal icon coverage is still not proven. Android UI/render/EXIF/document save/Undo/Redo/performance/accessibility tests have not run. Photo Tools is a basic native editor, not a complete PicsArt/Lightroom port. This is an incomplete preview, not a completed full release. Existing standalone tools remain; their requested editor-scope integrations are not implemented.
 
-Build-version check: 10.0.1.1-v133 / versionCode 9999999 (local WIP only).
+Build-version check: 10.0.1.1-v133 / versionCode 9999999 (incomplete preview).
