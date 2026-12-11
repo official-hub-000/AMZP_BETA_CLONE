@@ -1209,7 +1209,7 @@
 
     invoke-virtual {v0, v10}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    invoke-virtual {v0}, Landroid/app/AlertDialog;->show()V
+    invoke-static {v0}, Lcom/nextmotion/IconWindows;->show(Landroid/app/Dialog;)V
 
     return-void
 

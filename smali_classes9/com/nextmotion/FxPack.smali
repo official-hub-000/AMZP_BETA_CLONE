@@ -2819,7 +2819,7 @@
     invoke-virtual {v4, v6}, Landroid/app/Dialog;->setContentView(Landroid/view/View;)V
     sput-object v4, Lcom/nextmotion/FxPack;->dlg:Landroid/app/Dialog;
 
-    invoke-virtual {v4}, Landroid/app/Dialog;->show()V
+    invoke-static {v4}, Lcom/nextmotion/IconWindows;->show(Landroid/app/Dialog;)V
     return-void
 .end method
 

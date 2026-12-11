@@ -2610,6 +2610,13 @@
 .method public static icon(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
     .locals 1
 
+    if-nez p1, :legacy_icon
+    const v0, 0x7f0803da    # rounded color sliders = Filters
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+    move-result-object v0
+    return-object v0
+    :legacy_icon
+
     const/high16 v0, 0x41e00000    # 28.0f
 
     invoke-static {p0, p1, v0}, Lcom/nextmotion/ihvbr;->icon(Landroid/content/Context;IF)Landroid/graphics/drawable/Drawable;

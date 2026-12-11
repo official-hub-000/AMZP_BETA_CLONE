@@ -716,7 +716,7 @@
     move-result-object p0
 
     .line 102
-    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-static {p0}, Lcom/nextmotion/IconWindows;->alert(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
 
     return-void
 .end method
@@ -1194,7 +1194,7 @@
     invoke-virtual {v1, v2}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
     .line 66
-    invoke-virtual {v1}, Landroid/app/AlertDialog;->show()V
+    invoke-static {v1}, Lcom/nextmotion/IconWindows;->show(Landroid/app/Dialog;)V
 
     invoke-virtual {v1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
 

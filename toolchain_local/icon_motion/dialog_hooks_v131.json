@@ -1,0 +1,52 @@
+[
+  {
+    "path": "smali_classes7/com/goldmotion/custom/GmCustomManager.smali",
+    "dialog": 1,
+    "builder": 1
+  },
+  {
+    "path": "smali_classes7/com/goldmotion/custom/GmPlusBox.smali",
+    "dialog": 0,
+    "builder": 3
+  },
+  {
+    "path": "smali_classes9/com/nextmotion/cxy.smali",
+    "dialog": 1,
+    "builder": 0
+  },
+  {
+    "path": "smali_classes9/com/nextmotion/dxek.smali",
+    "dialog": 1,
+    "builder": 0
+  },
+  {
+    "path": "smali_classes9/com/nextmotion/fcgk.smali",
+    "dialog": 1,
+    "builder": 0
+  },
+  {
+    "path": "smali_classes9/com/nextmotion/jrul.smali",
+    "dialog": 0,
+    "builder": 1
+  },
+  {
+    "path": "smali_classes9/com/nextmotion/FxPack.smali",
+    "dialog": 1,
+    "builder": 0
+  },
+  {
+    "path": "smali_classes10/com/amzp/home/DlPick.smali",
+    "dialog": 0,
+    "builder": 1
+  },
+  {
+    "path": "smali_classes10/com/amzp/home/HomeCardController.smali",
+    "dialog": 1,
+    "builder": 0
+  },
+  {
+    "path": "smali_classes10/com/goldmotion/labs/GmLabsPage.smali",
+    "dialog": 0,
+    "builder": 13
+  }
+]
