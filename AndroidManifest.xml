@@ -65,6 +65,7 @@
     <permission android:name="com.alightcreative.motioo.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
     <uses-permission android:name="com.alightcreative.motioo.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
     <application android:allowBackup="true" android:appCategory="game" android:extractNativeLibs="true" android:hardwareAccelerated="true" android:icon="@mipmap/ic_launcher" android:isGame="true" android:label="@string/app_name" android:largeHeap="true" android:name="com.pairip.application.Application" android:supportsRtl="true" android:theme="@style/AppTheme.NoActionBar">
+        <activity android:name="com.amzp.photo.PhotoToolsActivity" android:label="Photo Tools" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" android:theme="@android:style/Theme.Material.NoActionBar" />
         <activity android:excludeFromRecents="true" android:exported="false" android:name="com.strxid.zza.zzw$CopyActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
         <activity android:name="com.alightcreative.app.motion.activities.DeviceMismatchNoticeActivity"/>
         <activity android:exported="false" android:name="com.bendingspoons.uicomponent.opensource.OpenSourceLibrariesActivity" android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"/>
