@@ -19,6 +19,7 @@ import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.view.Gravity;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
@@ -62,7 +63,6 @@ public final class EditorsHubTools {
     }
     private static void remember(View v,ArrayList<View> list,IdentityHashMap<View,Boolean> seen){if(v!=null&&!seen.containsKey(v)){seen.put(v,Boolean.TRUE);list.add(v);}}
     private static void detach(View v){if(v.getParent() instanceof ViewGroup)((ViewGroup)v.getParent()).removeView(v);}
-    private static boolean inside(View view,View ancestor){View current=view;while(current!=null){if(current==ancestor)return true;current=current.getParent() instanceof View?(View)current.getParent():null;}return false;}
     private static final class Placement {
         final View view;final ViewGroup parent;final int index;final ViewGroup.LayoutParams params;
         Placement(View v){view=v;parent=v.getParent() instanceof ViewGroup?(ViewGroup)v.getParent():null;index=parent==null?0:parent.indexOfChild(v);params=v.getLayoutParams();}
@@ -81,92 +81,73 @@ public final class EditorsHubTools {
         if(scroll==null||scroll.getChildCount()!=1||!(scroll.getChildAt(0) instanceof LinearLayout))return;
         LinearLayout rail=(LinearLayout)scroll.getChildAt(0);
         if(rail.getOrientation()!=LinearLayout.HORIZONTAL||rail.getChildCount()==0||!(rail.getChildAt(0) instanceof LinearLayout))return;
-        ArrayList<LinearLayout> allRows=new ArrayList<LinearLayout>();
-        LinearLayout anchor=null,templatePage=null;int anchorCell=-1;
-        for(int page=0;page<rail.getChildCount();page++){
-            View view=rail.getChildAt(page);if(!(view instanceof LinearLayout))continue;
-            LinearLayout grid=(LinearLayout)view;
-            for(int r=0;r<grid.getChildCount();r++){
-                View candidate=grid.getChildAt(r);if(!(candidate instanceof LinearLayout))continue;
-                LinearLayout row=(LinearLayout)candidate;if(row.getOrientation()!=LinearLayout.HORIZONTAL)continue;
-                allRows.add(row);
-                if(anchor==null)for(int c=0;c<row.getChildCount();c++)if(isEffects(key(row.getChildAt(c)))){anchor=row;anchorCell=c;templatePage=grid;break;}
-            }
-        }
-        // Never guess a different insertion point if the native Effects entry
-        // is absent. Leave the already-working native tools untouched.
-        if(anchor==null||anchor.getChildCount()==0)return;
-        int columns=anchor.getChildCount();Context context=root.getContext();
-        ArrayList<LinearLayout> rows=new ArrayList<LinearLayout>();boolean afterAnchor=false;
-        for(LinearLayout row:allRows){if(row==anchor)afterAnchor=true;if(afterAnchor&&row.getChildCount()<=columns&&hasLabel(row))rows.add(row);}
-        if(rows.isEmpty()||rows.get(0)!=anchor)return;
-        HashSet<String> nativeKeys=new HashSet<String>();
-        for(LinearLayout row:allRows)for(int c=0;c<row.getChildCount();c++){String k=key(row.getChildAt(c));if(k.length()>0)nativeKeys.add(k);}
         ArrayList<View> inventory=new ArrayList<View>();
-        // Preserve the exact cells before/including Effects on its native page.
-        for(int c=0;c<=anchorCell;c++)inventory.add(anchor.getChildAt(c));
-        for(View addition:pending.additions){
-            int id=addition.getId()-ID_BASE;
-            // Filters/Effects already have their native, authoritative entries.
-            if((id==18&&nativeKeys.contains("filters"))||id==19)continue;
-            inventory.add(addition);
-        }
-        // Shift the native trailing tools behind the new entries; don't move
-        // the toolbar or duplicate the native first-page Presets/Back sources.
-        for(int r=0;r<rows.size();r++){
-            LinearLayout row=rows.get(r);for(int c=r==0?anchorCell+1:0;c<row.getChildCount();c++){
-                View cell=row.getChildAt(c);if(isTool(cell))inventory.add(cell);
+        ArrayList<LinearLayout> pages=new ArrayList<LinearLayout>();
+        ArrayList<Placement> pageChildren=new ArrayList<Placement>();
+        IdentityHashMap<View,Boolean> seen=new IdentityHashMap<View,Boolean>();
+        HashSet<String> nativeKeys=new HashSet<String>();int anchor=-1;
+        for(int p=0;p<rail.getChildCount();p++){
+            if(!(rail.getChildAt(p) instanceof LinearLayout))return;
+            LinearLayout page=(LinearLayout)rail.getChildAt(p);pages.add(page);
+            for(int r=0;r<page.getChildCount();r++){
+                View candidate=page.getChildAt(r);pageChildren.add(new Placement(candidate));
+                if(!(candidate instanceof ViewGroup))continue;ViewGroup row=(ViewGroup)candidate;
+                for(int c=0;c<row.getChildCount();c++){
+                    View cell=row.getChildAt(c);if(!isTool(cell)||seen.containsKey(cell))continue;
+                    String k=key(cell);nativeKeys.add(k);seen.put(cell,Boolean.TRUE);inventory.add(cell);
+                    if(anchor<0&&isEffects(k))anchor=inventory.size()-1;
+                }
             }
         }
-        for(View original:pending.originals){
-            if(inside(original,rail))continue;String k=key(original);
-            // The legacy normalizer intentionally replaces these two controls.
-            // Keep its actual toolbar controls, not their abandoned source tiles.
-            if(k.length()==0||"presets".equals(k)||"back".equals(k)||!nativeKeys.add(k))continue;
-            inventory.add(original);
-        }
-        ArrayList<Placement> saved=new ArrayList<Placement>();IdentityHashMap<View,Boolean> savedViews=new IdentityHashMap<View,Boolean>();
-        for(LinearLayout row:rows)for(int c=0;c<row.getChildCount();c++){View cell=row.getChildAt(c);saved.add(new Placement(cell));savedViews.put(cell,Boolean.TRUE);}
-        for(View cell:inventory)if(!savedViews.containsKey(cell)){saved.add(new Placement(cell));savedViews.put(cell,Boolean.TRUE);}
-        LinearLayout.LayoutParams[] cellParams=new LinearLayout.LayoutParams[columns];
-        for(int c=0;c<columns;c++){
-            ViewGroup.LayoutParams old=anchor.getChildAt(c).getLayoutParams();
-            cellParams[c]=old instanceof LinearLayout.LayoutParams?new LinearLayout.LayoutParams((LinearLayout.LayoutParams)old):new LinearLayout.LayoutParams(0,dp(context,57),1f);
-            if(cellParams[c].height<=0)cellParams[c].height=dp(context,57);
-        }
-        int rowsPerPage=0;for(int r=0;r<templatePage.getChildCount();r++){View row=templatePage.getChildAt(r);if(row instanceof LinearLayout&&((LinearLayout)row).getOrientation()==LinearLayout.HORIZONTAL&&((LinearLayout)row).getChildCount()<=columns&&hasLabel((LinearLayout)row))rowsPerPage++;}
-        rowsPerPage=Math.max(1,rowsPerPage);
-        ArrayList<View> appended=new ArrayList<View>();int oldPages=qbte.tyi;
+        if(anchor<0)return;
+        int insert=anchor+1;
+        for(View addition:pending.additions){int id=addition.getId()-ID_BASE;if((id==18&&nativeKeys.contains("filters"))||id==19)continue;inventory.add(insert++,addition);}
+        for(View original:pending.originals){String k=key(original);if(seen.containsKey(original)||k.length()==0||"presets".equals(k)||"back".equals(k)||!nativeKeys.add(k))continue;inventory.add(original);seen.put(original,Boolean.TRUE);}
+        ArrayList<Placement> saved=new ArrayList<Placement>();for(View cell:inventory)saved.add(new Placement(cell));
+        int oldPages=qbte.tyi;int originalCount=rail.getChildCount();
         try{
+            Context context=root.getContext();
             for(View cell:inventory)detach(cell);
-            for(LinearLayout row:rows)row.removeAllViews();
+            // Keep the native page objects referenced by qkwi, but replace their
+            // inconsistent row counts with exactly TWO rows of FOUR slots.
+            for(LinearLayout page:pages)page.removeAllViews();
+            int pageCount=Math.max(1,(inventory.size()+7)/8);
+            // Retain native page objects even for a short inventory. Their empty
+            // slots are inert, never fake buttons or duplicated controls.
+            pageCount=Math.max(pageCount,pages.size());
+            while(pages.size()<pageCount){LinearLayout page=new LinearLayout(context);page.setOrientation(LinearLayout.VERTICAL);rail.addView(page,new LinearLayout.LayoutParams(Math.max(1,scroll.getWidth()),-2));pages.add(page);}
             int slot=0;
-            for(LinearLayout row:rows)slot=fill(row,inventory,slot,cellParams);
-            while(slot<inventory.size()){
-                LinearLayout page=new LinearLayout(context);page.setOrientation(LinearLayout.VERTICAL);
-                page.setPaddingRelative(templatePage.getPaddingStart(),templatePage.getPaddingTop(),templatePage.getPaddingEnd(),templatePage.getPaddingBottom());
-                for(int r=0;r<rowsPerPage;r++){
+            for(LinearLayout page:pages){
+                page.setPaddingRelative(dp(context,16),dp(context,4),dp(context,16),dp(context,4));
+                for(int r=0;r<2;r++){
                     LinearLayout row=new LinearLayout(context);row.setOrientation(LinearLayout.HORIZONTAL);
-                    slot=fill(row,inventory,slot,cellParams);
+                    for(int c=0;c<4;c++){
+                        View cell=slot<inventory.size()?inventory.get(slot++):new View(context);
+                        LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(0,dp(context,68),1f);cp.leftMargin=dp(context,4);cp.rightMargin=dp(context,4);row.addView(cell,cp);
+                    }
                     LinearLayout.LayoutParams rp=new LinearLayout.LayoutParams(-1,-2);if(r>0)rp.topMargin=dp(context,8);page.addView(row,rp);
                 }
-                appended.add(page);rail.addView(page,new LinearLayout.LayoutParams(Math.max(1,scroll.getWidth()),-2));
             }
             View[] indicators=new View[rail.getChildCount()];
             if(dots!=null){
                 dots.setVisibility(View.VISIBLE);
-                while(dots.getChildCount()<indicators.length){View dot=new View(context);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(dp(context,4),dp(context,4));p.leftMargin=dp(context,3);dots.addView(dot,p);}
-                for(int i=0;i<indicators.length;i++){indicators[i]=dots.getChildAt(i);indicators[i].setVisibility(View.VISIBLE);}
+                while(dots.getChildCount()<indicators.length){View dot=new View(context);LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(dp(context,4),dp(context,4));cp.leftMargin=dp(context,3);dots.addView(dot,cp);}
+                for(int i=0;i<dots.getChildCount();i++)dots.getChildAt(i).setVisibility(i<indicators.length?View.VISIBLE:View.GONE);
+                for(int i=0;i<indicators.length;i++)indicators[i]=dots.getChildAt(i);
             }else for(int i=0;i<indicators.length;i++)indicators[i]=new View(context);
             qbte.tyi=rail.getChildCount();int[] selected={0};
             scroll.setOnTouchListener(new ylxh(new float[2],scroll,selected,indicators));qpgz.paint(indicators,0);
-            NativeWidths widths=new NativeWidths(scroll,rail,selected);scroll.addOnLayoutChangeListener(widths);widths.schedule();
             pending.complete=true;
-        }catch(RuntimeException error){restore(rows,appended,saved,oldPages);Log.e("EditorsHubTools","Keeping native tools after packing failure",error);}
-        catch(LinkageError error){restore(rows,appended,saved,oldPages);Log.e("EditorsHubTools","Keeping native tools after packing dependency failure",error);}
+            NativeWidths sizing=new NativeWidths(root,scroll,rail,dots,selected);scroll.addOnLayoutChangeListener(sizing);root.addOnLayoutChangeListener(sizing);sizing.schedule();
+        }catch(RuntimeException error){pending.complete=false;restorePages(rail,pages,pageChildren,saved,originalCount,oldPages);Log.e("EditorsHubTools","Keeping native tools after grid failure",error);}
+        catch(LinkageError error){pending.complete=false;restorePages(rail,pages,pageChildren,saved,originalCount,oldPages);Log.e("EditorsHubTools","Keeping native tools after grid dependency failure",error);}
     }
-    private static int fill(LinearLayout row,ArrayList<View> cells,int offset,LinearLayout.LayoutParams[] params){
-        for(int c=0;c<params.length;c++){View cell=offset<cells.size()?cells.get(offset++):new View(row.getContext());detach(cell);row.addView(cell,new LinearLayout.LayoutParams(params[c]));}return offset;
+    public static boolean managed(FrameLayout root){Object tag=root.getTag(PENDING_KEY);return tag instanceof Pending&&((Pending)tag).complete;}
+    private static void restorePages(LinearLayout rail,ArrayList<LinearLayout> pages,ArrayList<Placement> children,ArrayList<Placement> cells,int oldCount,int oldPages){
+        for(LinearLayout page:pages)page.removeAllViews();for(Placement cell:cells)detach(cell.view);
+        for(Placement cell:cells)if(cell.parent!=null)cell.parent.addView(cell.view,Math.min(cell.index,cell.parent.getChildCount()),cell.params);
+        for(Placement child:children)child.parent.addView(child.view,Math.min(child.index,child.parent.getChildCount()),child.params);
+        while(rail.getChildCount()>oldCount)rail.removeViewAt(rail.getChildCount()-1);qbte.tyi=oldPages;
     }
     private static CharSequence label(View view){
         if(view instanceof TextView)return ((TextView)view).getText();
@@ -175,18 +156,59 @@ public final class EditorsHubTools {
     }
     private static String key(View view){CharSequence text=label(view);if(text==null||text.length()==0)text=view.getContentDescription();return text==null?"":text.toString().toLowerCase(Locale.US).replace(" ","").trim();}
     private static boolean isEffects(String key){return "videoeffects".equals(key)||"effects".equals(key)||"videofx".equals(key);}
-    private static boolean hasLabel(LinearLayout row){for(int c=0;c<row.getChildCount();c++)if(label(row.getChildAt(c))!=null)return true;return false;}
     private static boolean isTool(View cell){return label(cell)!=null||cell.isClickable()||cell.getContentDescription()!=null;}
-    private static void restore(ArrayList<LinearLayout> rows,ArrayList<View> pages,ArrayList<Placement> saved,int oldPages){for(View page:pages)detach(page);for(LinearLayout row:rows)row.removeAllViews();for(Placement p:saved)detach(p.view);for(Placement p:saved)if(p.parent!=null)p.parent.addView(p.view,Math.min(p.index,p.parent.getChildCount()),p.params);qbte.tyi=oldPages;}
-    /** Native qkwi continues sizing the original two pages. This companion sizes
-     * every page only AFTER layout, retaining native wrap-content measurement. */
+    /** Size from natural child measurements, never from shrunken native cells.
+     * The native ytw shrink pass is disabled ONLY after this layout is managed. */
     private static final class NativeWidths implements View.OnLayoutChangeListener,Runnable {
-        final HorizontalScrollView scroll;final LinearLayout rail;final int[] selected;
-        NativeWidths(HorizontalScrollView s,LinearLayout r,int[] p){scroll=s;rail=r;selected=p;}
+        final FrameLayout root;final HorizontalScrollView scroll;final LinearLayout rail;final LinearLayout dots;final int[] selected;
+        NativeWidths(FrameLayout owner,HorizontalScrollView s,LinearLayout r,LinearLayout d,int[] p){root=owner;scroll=s;rail=r;dots=d;selected=p;}
         void schedule(){scroll.post(this);}
-        public void onLayoutChange(View view,int l,int t,int r,int b,int ol,int ot,int or,int ob){if(r-l!=or-ol)schedule();}
-        public void run(){int width=scroll.getWidth();if(width<1)return;for(int i=0;i<rail.getChildCount();i++){View page=rail.getChildAt(i);ViewGroup.LayoutParams p=page.getLayoutParams();if(p.width!=width){p.width=width;page.setLayoutParams(p);}}scroll.scrollTo(Math.min(selected[0],rail.getChildCount()-1)*width,0);}
+        public void onLayoutChange(View view,int l,int t,int r,int b,int ol,int ot,int or,int ob){if(r-l!=or-ol||b-t!=ob-ot)schedule();}
+        public void run(){
+            int width=scroll.getWidth();if(width<1)return;Context context=root.getContext();int cellWidth=Math.max(1,(width-dp(context,64))/4),height=dp(context,68);
+            for(int p=0;p<rail.getChildCount();p++){
+                LinearLayout page=(LinearLayout)rail.getChildAt(p);
+                for(int r=0;r<2;r++){ViewGroup row=(ViewGroup)page.getChildAt(r);for(int c=0;c<4;c++){
+                    View cell=row.getChildAt(c);cell.measure(View.MeasureSpec.makeMeasureSpec(cellWidth,View.MeasureSpec.EXACTLY),View.MeasureSpec.makeMeasureSpec(0,View.MeasureSpec.UNSPECIFIED));height=Math.max(height,cell.getMeasuredHeight()+dp(context,8));
+                }}
+            }
+            for(int p=0;p<rail.getChildCount();p++){
+                LinearLayout page=(LinearLayout)rail.getChildAt(p);ViewGroup.LayoutParams pp=page.getLayoutParams();if(pp.width!=width){pp.width=width;page.setLayoutParams(pp);}
+                for(int r=0;r<2;r++){ViewGroup row=(ViewGroup)page.getChildAt(r);for(int c=0;c<4;c++){View cell=row.getChildAt(c);ViewGroup.LayoutParams cp=cell.getLayoutParams();if(cp.height!=height){cp.height=height;cell.setLayoutParams(cp);}}}
+            }
+            int content=height*2+dp(context,16);ViewGroup.LayoutParams sp=scroll.getLayoutParams();
+            if(sp.height!=content){sp.height=content;scroll.setLayoutParams(sp);}
+            // This is the existing bottom tools panel, not the editor canvas.
+            // Anchor both the pager and its dots without the legacy row-shrinker.
+            if(sp instanceof FrameLayout.LayoutParams){FrameLayout.LayoutParams fp=(FrameLayout.LayoutParams)sp;if(fp.topMargin!=dp(context,4)){fp.topMargin=dp(context,4);scroll.setLayoutParams(fp);}}
+            if(dots!=null&&dots.getLayoutParams() instanceof FrameLayout.LayoutParams){FrameLayout.LayoutParams lp=(FrameLayout.LayoutParams)dots.getLayoutParams();int top=content+dp(context,8);if(lp.topMargin!=top||lp.gravity!=(Gravity.TOP|Gravity.CENTER_HORIZONTAL)){lp.topMargin=top;lp.gravity=Gravity.TOP|Gravity.CENTER_HORIZONTAL;dots.setLayoutParams(lp);}}
+            root.setMinimumHeight(content+dp(context,24));scroll.scrollTo(Math.min(selected[0],rail.getChildCount()-1)*width,0);
+        }
     }
+    /** Extend the existing Object/Element vertical ScrollView's tile array.
+     * Existing object buttons/global FX copies retain their instances/actions. */
+    public static View[] objectTools(Context context,ViewGroup parent,View[] originals){
+        if(parent==null||originals==null||originals.length==0)return originals;
+        ArrayList<View> created=new ArrayList<View>();
+        try{
+            ArrayList<View> all=new ArrayList<View>();HashSet<Integer> ids=new HashSet<Integer>();for(View v:originals){all.add(v);if(v!=null)ids.add(Integer.valueOf(v.getId()));}
+            View style=originals[0];TextView text=findText(style);ffrv[] registry=ewygn.items();
+            if(registry!=null)for(ffrv tool:registry){
+                if(tool==null||tool.id==18||tool.id==19||tool.title==null||tool.title.length()==0)continue;
+                int id=ID_BASE+0x1000+tool.id;if(!ids.add(Integer.valueOf(id)))continue;
+                View tile=parent.findViewById(id);
+                if(tile==null){
+                    LinearLayout button=crs.tile(context,new Badge(tool.id),tool.title,style,text);labels(button);button.setId(id);button.setContentDescription(tool.title+(tool.desc==null?"":". "+tool.desc));button.setOnClickListener(new Launch(tool.id));button.setMinimumHeight(dp(context,72));
+                    ViewGroup.LayoutParams base=style.getLayoutParams();ViewGroup.LayoutParams params=(ViewGroup.LayoutParams)base.getClass().getConstructor(Integer.TYPE,Integer.TYPE).newInstance(Integer.valueOf(dp(context,64)),Integer.valueOf(-2));
+                    parent.addView(button,params);created.add(button);tile=button;
+                }
+                all.add(tile);
+            }
+            return all.toArray(new View[all.size()]);
+        }catch(Exception error){for(View tile:created)detach(tile);Log.e("EditorsHubTools","Keeping original object menu",error);return originals;}
+        catch(LinkageError error){for(View tile:created)detach(tile);Log.e("EditorsHubTools","Keeping original object menu dependencies",error);return originals;}
+    }
+    private static TextView findText(View view){if(view instanceof TextView)return (TextView)view;if(view instanceof ViewGroup){ViewGroup g=(ViewGroup)view;for(int i=0;i<g.getChildCount();i++){TextView text=findText(g.getChildAt(i));if(text!=null)return text;}}return null;}
     private static void labels(LinearLayout tile){
         for(int i=0;i<tile.getChildCount();i++){
             View child=tile.getChildAt(i);

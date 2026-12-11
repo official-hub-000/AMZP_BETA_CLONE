@@ -56,7 +56,15 @@
 
 # virtual methods
 .method public onLayoutChange(Landroid/view/View;IIIIIIII)V
-    .locals 0
+    .locals 1
+
+    # v151: managed 2x4 pages size from natural content; do not shrink their rows.
+    iget-object v0, p0, Lcom/nextmotion/ytw;->mag:Landroid/widget/FrameLayout;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubTools;->managed(Landroid/widget/FrameLayout;)Z
+    move-result v0
+    if-eqz v0, :native_layout
+    return-void
+    :native_layout
 
     iget-object p1, p0, Lcom/nextmotion/ytw;->mag:Landroid/widget/FrameLayout;
 

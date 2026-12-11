@@ -26,14 +26,26 @@
     .registers 1
 
     .prologue
-    .line 32
+    .line 33
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
+.method static synthetic access$0(Landroid/content/Context;I)I
+    .registers 3
+
+    .prologue
+    .line 34
+    invoke-static {p0, p1}, Lcom/nextmotion/EditorsHubTools;->dp(Landroid/content/Context;I)I
+
+    move-result v0
+
+    return v0
+.end method
+
 .method public static complete(Landroid/widget/FrameLayout;)V
-    .registers 24
+    .registers 26
 
     .prologue
     .line 73
@@ -49,1363 +61,1108 @@
 
     if-nez v4, :cond_e
 
-    .line 167
+    .line 144
     :cond_d
     :goto_d
     return-void
 
-    .line 74
     :cond_e
-    check-cast v3, Lcom/nextmotion/EditorsHubTools$Pending;
+    move-object v12, v3
 
-    iget-boolean v4, v3, Lcom/nextmotion/EditorsHubTools$Pending;->complete:Z
+    .line 74
+    check-cast v12, Lcom/nextmotion/EditorsHubTools$Pending;
 
-    if-nez v4, :cond_d
+    iget-boolean v3, v12, Lcom/nextmotion/EditorsHubTools$Pending;->complete:Z
+
+    if-nez v3, :cond_d
 
     .line 75
-    const/4 v8, 0x0
+    const/4 v5, 0x0
 
     const/4 v7, 0x0
 
     .line 76
-    const/4 v4, 0x0
+    const/4 v3, 0x0
 
-    move v9, v4
+    move v6, v3
 
-    :goto_18
+    :goto_19
     invoke-virtual/range {p0 .. p0}, Landroid/widget/FrameLayout;->getChildCount()I
 
-    move-result v4
+    move-result v3
 
-    if-lt v9, v4, :cond_175
+    if-lt v6, v3, :cond_141
 
     .line 81
-    if-eqz v8, :cond_d
+    if-eqz v5, :cond_d
 
-    invoke-virtual {v8}, Landroid/widget/HorizontalScrollView;->getChildCount()I
+    invoke-virtual {v5}, Landroid/widget/HorizontalScrollView;->getChildCount()I
 
-    move-result v4
+    move-result v3
 
-    const/4 v5, 0x1
+    const/4 v4, 0x1
 
-    if-ne v4, v5, :cond_d
+    if-ne v3, v4, :cond_d
 
-    const/4 v4, 0x0
+    const/4 v3, 0x0
 
-    invoke-virtual {v8, v4}, Landroid/widget/HorizontalScrollView;->getChildAt(I)Landroid/view/View;
+    invoke-virtual {v5, v3}, Landroid/widget/HorizontalScrollView;->getChildAt(I)Landroid/view/View;
 
-    move-result-object v4
+    move-result-object v3
 
-    instance-of v4, v4, Landroid/widget/LinearLayout;
+    instance-of v3, v3, Landroid/widget/LinearLayout;
 
-    if-eqz v4, :cond_d
+    if-eqz v3, :cond_d
 
     .line 82
-    const/4 v4, 0x0
+    const/4 v3, 0x0
 
-    invoke-virtual {v8, v4}, Landroid/widget/HorizontalScrollView;->getChildAt(I)Landroid/view/View;
+    invoke-virtual {v5, v3}, Landroid/widget/HorizontalScrollView;->getChildAt(I)Landroid/view/View;
 
-    move-result-object v4
+    move-result-object v6
 
-    check-cast v4, Landroid/widget/LinearLayout;
+    check-cast v6, Landroid/widget/LinearLayout;
 
     .line 83
-    invoke-virtual {v4}, Landroid/widget/LinearLayout;->getOrientation()I
+    invoke-virtual {v6}, Landroid/widget/LinearLayout;->getOrientation()I
 
-    move-result v5
+    move-result v3
 
-    if-nez v5, :cond_d
+    if-nez v3, :cond_d
 
-    invoke-virtual {v4}, Landroid/widget/LinearLayout;->getChildCount()I
+    invoke-virtual {v6}, Landroid/widget/LinearLayout;->getChildCount()I
 
-    move-result v5
+    move-result v3
 
-    if-eqz v5, :cond_d
+    if-eqz v3, :cond_d
 
-    const/4 v5, 0x0
+    const/4 v3, 0x0
 
-    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+    invoke-virtual {v6, v3}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
-    move-result-object v5
+    move-result-object v3
 
-    instance-of v5, v5, Landroid/widget/LinearLayout;
+    instance-of v3, v3, Landroid/widget/LinearLayout;
 
-    if-eqz v5, :cond_d
+    if-eqz v3, :cond_d
 
     .line 84
-    new-instance v15, Ljava/util/ArrayList;
-
-    invoke-direct {v15}, Ljava/util/ArrayList;-><init>()V
-
-    .line 85
-    const/4 v12, 0x0
-
-    const/4 v11, 0x0
-
-    const/4 v9, -0x1
-
-    .line 86
-    const/4 v5, 0x0
-
-    move v14, v5
-
-    :goto_56
-    invoke-virtual {v4}, Landroid/widget/LinearLayout;->getChildCount()I
-
-    move-result v5
-
-    if-lt v14, v5, :cond_19c
-
-    .line 98
-    if-eqz v12, :cond_d
-
-    invoke-virtual {v12}, Landroid/widget/LinearLayout;->getChildCount()I
-
-    move-result v5
-
-    if-eqz v5, :cond_d
-
-    .line 99
-    invoke-virtual {v12}, Landroid/widget/LinearLayout;->getChildCount()I
-
-    move-result v13
-
-    invoke-virtual/range {p0 .. p0}, Landroid/widget/FrameLayout;->getContext()Landroid/content/Context;
-
-    move-result-object v14
-
-    .line 100
     new-instance v16, Ljava/util/ArrayList;
 
     invoke-direct/range {v16 .. v16}, Ljava/util/ArrayList;-><init>()V
 
-    const/4 v5, 0x0
-
-    .line 101
-    invoke-virtual {v15}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
-
-    move-result-object v10
-
-    move v6, v5
-
-    :cond_77
-    :goto_77
-    invoke-interface {v10}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v5
-
-    if-nez v5, :cond_1f0
-
-    .line 102
-    invoke-virtual/range {v16 .. v16}, Ljava/util/ArrayList;->isEmpty()Z
-
-    move-result v5
-
-    if-nez v5, :cond_d
-
-    const/4 v5, 0x0
-
-    move-object/from16 v0, v16
-
-    invoke-virtual {v0, v5}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object v5
-
-    if-ne v5, v12, :cond_d
-
-    .line 103
-    new-instance v17, Ljava/util/HashSet;
-
-    invoke-direct/range {v17 .. v17}, Ljava/util/HashSet;-><init>()V
-
-    .line 104
-    invoke-virtual {v15}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
-
-    move-result-object v10
-
-    :cond_95
-    invoke-interface {v10}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v5
-
-    if-nez v5, :cond_210
-
-    .line 105
-    new-instance v15, Ljava/util/ArrayList;
-
-    invoke-direct {v15}, Ljava/util/ArrayList;-><init>()V
-
-    .line 107
-    const/4 v5, 0x0
-
-    :goto_a1
-    if-le v5, v9, :cond_233
-
-    .line 108
-    iget-object v5, v3, Lcom/nextmotion/EditorsHubTools$Pending;->additions:Ljava/util/ArrayList;
-
-    invoke-virtual {v5}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
-
-    move-result-object v6
-
-    :cond_a9
-    :goto_a9
-    invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v5
-
-    if-nez v5, :cond_23e
-
-    .line 116
-    const/4 v5, 0x0
-
-    move v10, v5
-
-    :goto_b1
-    invoke-virtual/range {v16 .. v16}, Ljava/util/ArrayList;->size()I
-
-    move-result v5
-
-    if-lt v10, v5, :cond_266
-
-    .line 121
-    iget-object v5, v3, Lcom/nextmotion/EditorsHubTools$Pending;->originals:Ljava/util/ArrayList;
-
-    invoke-virtual {v5}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
-
-    move-result-object v6
-
-    :cond_bd
-    :goto_bd
-    invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v5
-
-    if-nez v5, :cond_293
-
-    .line 128
+    .line 85
     new-instance v17, Ljava/util/ArrayList;
 
     invoke-direct/range {v17 .. v17}, Ljava/util/ArrayList;-><init>()V
 
-    new-instance v9, Ljava/util/IdentityHashMap;
+    .line 86
+    new-instance v18, Ljava/util/ArrayList;
 
-    invoke-direct {v9}, Ljava/util/IdentityHashMap;-><init>()V
+    invoke-direct/range {v18 .. v18}, Ljava/util/ArrayList;-><init>()V
 
-    .line 129
+    .line 87
+    new-instance v14, Ljava/util/IdentityHashMap;
+
+    invoke-direct {v14}, Ljava/util/IdentityHashMap;-><init>()V
+
+    .line 88
+    new-instance v15, Ljava/util/HashSet;
+
+    invoke-direct {v15}, Ljava/util/HashSet;-><init>()V
+
+    const/4 v4, -0x1
+
+    .line 89
+    const/4 v3, 0x0
+
+    move v8, v3
+
+    :goto_69
+    invoke-virtual {v6}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v3
+
+    if-lt v8, v3, :cond_164
+
+    .line 102
+    if-ltz v4, :cond_d
+
+    .line 103
+    add-int/lit8 v3, v4, 0x1
+
+    .line 104
+    iget-object v4, v12, Lcom/nextmotion/EditorsHubTools$Pending;->additions:Ljava/util/ArrayList;
+
+    invoke-virtual {v4}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v9
+
+    move v4, v3
+
+    :cond_7a
+    :goto_7a
+    invoke-interface {v9}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-nez v3, :cond_1df
+
+    .line 105
+    iget-object v3, v12, Lcom/nextmotion/EditorsHubTools$Pending;->originals:Ljava/util/ArrayList;
+
+    invoke-virtual {v3}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v4
+
+    :cond_86
+    :goto_86
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-nez v3, :cond_207
+
+    .line 106
+    new-instance v9, Ljava/util/ArrayList;
+
+    invoke-direct {v9}, Ljava/util/ArrayList;-><init>()V
+
     invoke-virtual/range {v16 .. v16}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
-    move-result-object v10
+    move-result-object v4
 
-    :cond_d1
-    invoke-interface {v10}, Ljava/util/Iterator;->hasNext()Z
+    :goto_95
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
 
-    move-result v5
+    move-result v3
 
-    if-nez v5, :cond_2c6
+    if-nez v3, :cond_23f
 
-    .line 130
-    invoke-virtual {v15}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+    .line 107
+    sget v11, Lcom/nextmotion/qbte;->tyi:I
 
-    move-result-object v6
+    invoke-virtual {v6}, Landroid/widget/LinearLayout;->getChildCount()I
 
-    :cond_db
-    :goto_db
-    invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
+    move-result v10
 
-    move-result v5
+    .line 109
+    :try_start_a1
+    invoke-virtual/range {p0 .. p0}, Landroid/widget/FrameLayout;->getContext()Landroid/content/Context;
 
-    if-nez v5, :cond_2f5
+    move-result-object v19
+
+    .line 110
+    invoke-virtual/range {v16 .. v16}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v4
+
+    :goto_a9
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-nez v3, :cond_24f
+
+    .line 113
+    invoke-virtual/range {v17 .. v17}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v4
+
+    :goto_b3
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-nez v3, :cond_26e
+
+    .line 114
+    const/4 v3, 0x1
+
+    invoke-virtual/range {v16 .. v16}, Ljava/util/ArrayList;->size()I
+
+    move-result v4
+
+    add-int/lit8 v4, v4, 0x7
+
+    div-int/lit8 v4, v4, 0x8
+
+    invoke-static {v3, v4}, Ljava/lang/Math;->max(II)I
+
+    move-result v3
+
+    .line 117
+    invoke-virtual/range {v17 .. v17}, Ljava/util/ArrayList;->size()I
+
+    move-result v4
+
+    invoke-static {v3, v4}, Ljava/lang/Math;->max(II)I
+
+    move-result v3
+
+    .line 118
+    :goto_ce
+    invoke-virtual/range {v17 .. v17}, Ljava/util/ArrayList;->size()I
+
+    move-result v4
+
+    if-lt v4, v3, :cond_279
+
+    .line 119
+    const/4 v13, 0x0
+
+    .line 120
+    invoke-virtual/range {v17 .. v17}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v20
+
+    :cond_d9
+    invoke-interface/range {v20 .. v20}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-nez v3, :cond_29d
 
     .line 131
-    new-array v0, v13, [Landroid/widget/LinearLayout$LayoutParams;
+    invoke-virtual {v6}, Landroid/widget/LinearLayout;->getChildCount()I
 
-    move-object/from16 v18, v0
+    move-result v3
+
+    new-array v13, v3, [Landroid/view/View;
 
     .line 132
-    const/4 v5, 0x0
+    if-eqz v7, :cond_396
 
-    move v9, v5
+    .line 133
+    const/4 v3, 0x0
 
-    :goto_e7
-    if-lt v9, v13, :cond_312
+    invoke-virtual {v7, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 137
-    const/4 v6, 0x0
-
-    const/4 v5, 0x0
-
-    move v9, v5
-
-    move v10, v6
-
-    :goto_ed
-    invoke-virtual {v11}, Landroid/widget/LinearLayout;->getChildCount()I
-
-    move-result v5
-
-    if-lt v9, v5, :cond_34e
-
-    .line 138
-    const/4 v5, 0x1
-
-    invoke-static {v5, v10}, Ljava/lang/Math;->max(II)I
-
-    move-result v9
-
-    .line 139
-    new-instance v10, Ljava/util/ArrayList;
-
-    invoke-direct {v10}, Ljava/util/ArrayList;-><init>()V
-
-    sget v12, Lcom/nextmotion/qbte;->tyi:I
-
-    .line 141
-    :try_start_ff
-    invoke-virtual {v15}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
-
-    move-result-object v6
-
-    :goto_103
-    invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v5
-
-    if-nez v5, :cond_379
-
-    .line 142
-    invoke-virtual/range {v16 .. v16}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
-
-    move-result-object v6
-
-    :goto_10d
-    invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v5
-
-    if-nez v5, :cond_395
-
-    .line 143
-    const/4 v6, 0x0
-
-    .line 144
-    invoke-virtual/range {v16 .. v16}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
-
-    move-result-object v13
-
-    :goto_118
-    invoke-interface {v13}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v5
-
-    if-nez v5, :cond_3a0
-
-    move v5, v6
-
-    .line 145
-    :goto_11f
-    invoke-virtual {v15}, Ljava/util/ArrayList;->size()I
-
-    move-result v6
-
-    if-lt v5, v6, :cond_3ae
-
-    .line 155
-    invoke-virtual {v4}, Landroid/widget/LinearLayout;->getChildCount()I
-
-    move-result v5
-
-    new-array v6, v5, [Landroid/view/View;
-
-    .line 156
-    if-eqz v7, :cond_457
-
-    .line 157
-    const/4 v5, 0x0
-
-    invoke-virtual {v7, v5}, Landroid/widget/LinearLayout;->setVisibility(I)V
-
-    .line 158
-    :goto_131
+    .line 134
+    :goto_eb
     invoke-virtual {v7}, Landroid/widget/LinearLayout;->getChildCount()I
 
-    move-result v5
+    move-result v3
 
-    array-length v9, v6
+    array-length v4, v13
 
-    if-lt v5, v9, :cond_427
+    if-lt v3, v4, :cond_351
 
-    .line 159
-    const/4 v5, 0x0
+    .line 135
+    const/4 v3, 0x0
 
-    :goto_139
-    array-length v9, v6
+    move v4, v3
 
-    if-lt v5, v9, :cond_447
+    :goto_f4
+    invoke-virtual {v7}, Landroid/widget/LinearLayout;->getChildCount()I
 
-    .line 161
-    :cond_13c
-    invoke-virtual {v4}, Landroid/widget/LinearLayout;->getChildCount()I
+    move-result v3
 
-    move-result v5
+    if-lt v4, v3, :cond_379
 
-    sput v5, Lcom/nextmotion/qbte;->tyi:I
+    .line 136
+    const/4 v3, 0x0
 
-    const/4 v5, 0x1
+    :goto_fb
+    array-length v4, v13
 
-    new-array v5, v5, [I
+    if-lt v3, v4, :cond_38c
 
-    .line 162
-    new-instance v7, Lcom/nextmotion/ylxh;
+    .line 138
+    :cond_fe
+    invoke-virtual {v6}, Landroid/widget/LinearLayout;->getChildCount()I
 
-    const/4 v9, 0x2
+    move-result v3
 
-    new-array v9, v9, [F
+    sput v3, Lcom/nextmotion/qbte;->tyi:I
 
-    invoke-direct {v7, v9, v8, v5, v6}, Lcom/nextmotion/ylxh;-><init>([FLandroid/widget/HorizontalScrollView;[I[Landroid/view/View;)V
+    const/4 v3, 0x1
 
-    invoke-virtual {v8, v7}, Landroid/widget/HorizontalScrollView;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+    new-array v8, v3, [I
 
-    const/4 v7, 0x0
+    .line 139
+    new-instance v3, Lcom/nextmotion/ylxh;
 
-    invoke-static {v6, v7}, Lcom/nextmotion/qpgz;->paint([Landroid/view/View;I)V
+    const/4 v4, 0x2
 
-    .line 163
-    new-instance v6, Lcom/nextmotion/EditorsHubTools$NativeWidths;
+    new-array v4, v4, [F
 
-    invoke-direct {v6, v8, v4, v5}, Lcom/nextmotion/EditorsHubTools$NativeWidths;-><init>(Landroid/widget/HorizontalScrollView;Landroid/widget/LinearLayout;[I)V
+    invoke-direct {v3, v4, v5, v8, v13}, Lcom/nextmotion/ylxh;-><init>([FLandroid/widget/HorizontalScrollView;[I[Landroid/view/View;)V
 
-    invoke-virtual {v8, v6}, Landroid/widget/HorizontalScrollView;->addOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
+    invoke-virtual {v5, v3}, Landroid/widget/HorizontalScrollView;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
-    invoke-virtual {v6}, Lcom/nextmotion/EditorsHubTools$NativeWidths;->schedule()V
+    const/4 v3, 0x0
 
-    .line 164
-    const/4 v4, 0x1
+    invoke-static {v13, v3}, Lcom/nextmotion/qpgz;->paint([Landroid/view/View;I)V
 
-    iput-boolean v4, v3, Lcom/nextmotion/EditorsHubTools$Pending;->complete:Z
-    :try_end_162
-    .catch Ljava/lang/RuntimeException; {:try_start_ff .. :try_end_162} :catch_164
-    .catch Ljava/lang/LinkageError; {:try_start_ff .. :try_end_162} :catch_384
+    .line 140
+    const/4 v3, 0x1
+
+    iput-boolean v3, v12, Lcom/nextmotion/EditorsHubTools$Pending;->complete:Z
+
+    .line 141
+    new-instance v3, Lcom/nextmotion/EditorsHubTools$NativeWidths;
+
+    move-object/from16 v4, p0
+
+    invoke-direct/range {v3 .. v8}, Lcom/nextmotion/EditorsHubTools$NativeWidths;-><init>(Landroid/widget/FrameLayout;Landroid/widget/HorizontalScrollView;Landroid/widget/LinearLayout;Landroid/widget/LinearLayout;[I)V
+
+    invoke-virtual {v5, v3}, Landroid/widget/HorizontalScrollView;->addOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v3}, Landroid/widget/FrameLayout;->addOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
+
+    invoke-virtual {v3}, Lcom/nextmotion/EditorsHubTools$NativeWidths;->schedule()V
+    :try_end_12b
+    .catch Ljava/lang/RuntimeException; {:try_start_a1 .. :try_end_12b} :catch_12d
+    .catch Ljava/lang/LinkageError; {:try_start_a1 .. :try_end_12b} :catch_25a
 
     goto/16 :goto_d
 
-    .line 165
-    :catch_164
+    .line 142
+    :catch_12d
     move-exception v3
 
-    move-object/from16 v0, v16
+    const/4 v4, 0x0
 
-    move-object/from16 v1, v17
+    iput-boolean v4, v12, Lcom/nextmotion/EditorsHubTools$Pending;->complete:Z
 
-    invoke-static {v0, v10, v1, v12}, Lcom/nextmotion/EditorsHubTools;->restore(Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/util/ArrayList;I)V
+    move-object/from16 v7, v17
+
+    move-object/from16 v8, v18
+
+    invoke-static/range {v6 .. v11}, Lcom/nextmotion/EditorsHubTools;->restorePages(Landroid/widget/LinearLayout;Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/util/ArrayList;II)V
 
     const-string v4, "EditorsHubTools"
 
-    const-string v5, "Keeping native tools after packing failure"
+    const-string v5, "Keeping native tools after grid failure"
 
     invoke-static {v4, v5, v3}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     goto/16 :goto_d
 
     .line 77
-    :cond_175
+    :cond_141
     move-object/from16 v0, p0
 
-    invoke-virtual {v0, v9}, Landroid/widget/FrameLayout;->getChildAt(I)Landroid/view/View;
+    invoke-virtual {v0, v6}, Landroid/widget/FrameLayout;->getChildAt(I)Landroid/view/View;
 
-    move-result-object v4
+    move-result-object v3
 
     .line 78
-    instance-of v5, v4, Landroid/widget/HorizontalScrollView;
+    instance-of v4, v3, Landroid/widget/HorizontalScrollView;
 
-    if-eqz v5, :cond_18a
+    if-eqz v4, :cond_153
 
-    check-cast v4, Landroid/widget/HorizontalScrollView;
+    check-cast v3, Landroid/widget/HorizontalScrollView;
 
-    move-object v5, v7
-
-    move-object v6, v4
+    move-object v5, v3
 
     .line 76
-    :goto_183
-    add-int/lit8 v4, v9, 0x1
+    :cond_14e
+    :goto_14e
+    add-int/lit8 v3, v6, 0x1
 
-    move v9, v4
+    move v6, v3
 
-    move-object v7, v5
-
-    move-object v8, v6
-
-    goto/16 :goto_18
+    goto/16 :goto_19
 
     .line 79
-    :cond_18a
-    instance-of v5, v4, Landroid/widget/LinearLayout;
+    :cond_153
+    instance-of v4, v3, Landroid/widget/LinearLayout;
 
-    if-eqz v5, :cond_468
+    if-eqz v4, :cond_14e
 
-    move-object v5, v4
-
-    check-cast v5, Landroid/widget/LinearLayout;
-
-    invoke-virtual {v5}, Landroid/widget/LinearLayout;->getOrientation()I
-
-    move-result v5
-
-    if-nez v5, :cond_468
+    move-object v4, v3
 
     check-cast v4, Landroid/widget/LinearLayout;
 
-    move-object v5, v4
+    invoke-virtual {v4}, Landroid/widget/LinearLayout;->getOrientation()I
 
-    move-object v6, v8
+    move-result v4
 
-    goto :goto_183
+    if-nez v4, :cond_14e
 
-    .line 87
-    :cond_19c
-    invoke-virtual {v4, v14}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+    check-cast v3, Landroid/widget/LinearLayout;
 
-    move-result-object v5
+    move-object v7, v3
 
-    instance-of v6, v5, Landroid/widget/LinearLayout;
-
-    if-nez v6, :cond_1a9
-
-    .line 86
-    :cond_1a4
-    add-int/lit8 v5, v14, 0x1
-
-    move v14, v5
-
-    goto/16 :goto_56
-
-    :cond_1a9
-    move-object v6, v5
-
-    .line 88
-    check-cast v6, Landroid/widget/LinearLayout;
-
-    .line 89
-    const/4 v5, 0x0
-
-    move v13, v5
-
-    :goto_1ae
-    invoke-virtual {v6}, Landroid/widget/LinearLayout;->getChildCount()I
-
-    move-result v5
-
-    if-ge v13, v5, :cond_1a4
+    goto :goto_14e
 
     .line 90
-    invoke-virtual {v6, v13}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+    :cond_164
+    invoke-virtual {v6, v8}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
-    move-result-object v5
+    move-result-object v3
 
-    instance-of v10, v5, Landroid/widget/LinearLayout;
+    instance-of v3, v3, Landroid/widget/LinearLayout;
 
-    if-nez v10, :cond_1c2
-
-    move-object v5, v12
-
-    .line 89
-    :goto_1bd
-    add-int/lit8 v10, v13, 0x1
-
-    move v13, v10
-
-    move-object v12, v5
-
-    goto :goto_1ae
+    if-eqz v3, :cond_d
 
     .line 91
-    :cond_1c2
-    check-cast v5, Landroid/widget/LinearLayout;
+    invoke-virtual {v6, v8}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
-    invoke-virtual {v5}, Landroid/widget/LinearLayout;->getOrientation()I
+    move-result-object v3
 
-    move-result v10
-
-    if-eqz v10, :cond_1cc
-
-    move-object v5, v12
-
-    goto :goto_1bd
-
-    .line 92
-    :cond_1cc
-    invoke-virtual {v15, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    .line 93
-    if-nez v12, :cond_1da
-
-    const/4 v10, 0x0
-
-    :goto_1d2
-    invoke-virtual {v5}, Landroid/widget/LinearLayout;->getChildCount()I
-
-    move-result v16
-
-    move/from16 v0, v16
-
-    if-lt v10, v0, :cond_1dc
-
-    :cond_1da
-    move-object v5, v12
-
-    goto :goto_1bd
-
-    :cond_1dc
-    invoke-virtual {v5, v10}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v16
-
-    invoke-static/range {v16 .. v16}, Lcom/nextmotion/EditorsHubTools;->key(Landroid/view/View;)Ljava/lang/String;
-
-    move-result-object v16
-
-    invoke-static/range {v16 .. v16}, Lcom/nextmotion/EditorsHubTools;->isEffects(Ljava/lang/String;)Z
-
-    move-result v16
-
-    if-eqz v16, :cond_1ed
-
-    move v9, v10
-
-    move-object v11, v6
-
-    goto :goto_1bd
-
-    :cond_1ed
-    add-int/lit8 v10, v10, 0x1
-
-    goto :goto_1d2
-
-    .line 101
-    :cond_1f0
-    invoke-interface {v10}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v5
-
-    check-cast v5, Landroid/widget/LinearLayout;
-
-    if-ne v5, v12, :cond_1f9
-
-    const/4 v6, 0x1
-
-    :cond_1f9
-    if-eqz v6, :cond_77
-
-    invoke-virtual {v5}, Landroid/widget/LinearLayout;->getChildCount()I
-
-    move-result v17
-
-    move/from16 v0, v17
-
-    if-gt v0, v13, :cond_77
-
-    invoke-static {v5}, Lcom/nextmotion/EditorsHubTools;->hasLabel(Landroid/widget/LinearLayout;)Z
-
-    move-result v17
-
-    if-eqz v17, :cond_77
-
-    move-object/from16 v0, v16
-
-    invoke-virtual {v0, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    goto/16 :goto_77
-
-    .line 104
-    :cond_210
-    invoke-interface {v10}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v5
-
-    check-cast v5, Landroid/widget/LinearLayout;
-
-    const/4 v6, 0x0
-
-    :goto_217
-    invoke-virtual {v5}, Landroid/widget/LinearLayout;->getChildCount()I
-
-    move-result v15
-
-    if-ge v6, v15, :cond_95
-
-    invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v15
-
-    invoke-static {v15}, Lcom/nextmotion/EditorsHubTools;->key(Landroid/view/View;)Ljava/lang/String;
-
-    move-result-object v15
-
-    invoke-virtual {v15}, Ljava/lang/String;->length()I
-
-    move-result v18
-
-    if-lez v18, :cond_230
+    check-cast v3, Landroid/widget/LinearLayout;
 
     move-object/from16 v0, v17
 
-    invoke-virtual {v0, v15}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v0, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    :cond_230
-    add-int/lit8 v6, v6, 0x1
+    .line 92
+    const/4 v10, 0x0
 
-    goto :goto_217
+    move v9, v4
 
-    .line 107
-    :cond_233
-    invoke-virtual {v12, v5}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+    :goto_179
+    invoke-virtual {v3}, Landroid/widget/LinearLayout;->getChildCount()I
 
-    move-result-object v6
+    move-result v4
 
-    invoke-virtual {v15, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    if-lt v10, v4, :cond_185
 
-    add-int/lit8 v5, v5, 0x1
+    .line 89
+    add-int/lit8 v3, v8, 0x1
 
-    goto/16 :goto_a1
+    move v8, v3
 
-    .line 108
-    :cond_23e
-    invoke-interface {v6}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move v4, v9
 
-    move-result-object v5
+    goto/16 :goto_69
 
-    check-cast v5, Landroid/view/View;
+    .line 93
+    :cond_185
+    invoke-virtual {v3, v10}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
-    .line 109
-    invoke-virtual {v5}, Landroid/view/View;->getId()I
+    move-result-object v4
 
-    move-result v10
+    new-instance v11, Lcom/nextmotion/EditorsHubTools$Placement;
 
-    const v18, 0xe0b2000
-
-    sub-int v10, v10, v18
-
-    .line 111
-    const/16 v18, 0x12
-
-    move/from16 v0, v18
-
-    if-ne v10, v0, :cond_25b
-
-    const-string v18, "filters"
-
-    invoke-virtual/range {v17 .. v18}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
-
-    move-result v18
-
-    if-nez v18, :cond_a9
-
-    :cond_25b
-    const/16 v18, 0x13
-
-    move/from16 v0, v18
-
-    if-eq v10, v0, :cond_a9
-
-    .line 112
-    invoke-virtual {v15, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    goto/16 :goto_a9
-
-    .line 117
-    :cond_266
-    move-object/from16 v0, v16
-
-    invoke-virtual {v0, v10}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object v5
-
-    check-cast v5, Landroid/widget/LinearLayout;
-
-    if-nez v10, :cond_27f
-
-    add-int/lit8 v6, v9, 0x1
-
-    :goto_272
-    invoke-virtual {v5}, Landroid/widget/LinearLayout;->getChildCount()I
-
-    move-result v18
-
-    move/from16 v0, v18
-
-    if-lt v6, v0, :cond_281
-
-    .line 116
-    add-int/lit8 v5, v10, 0x1
-
-    move v10, v5
-
-    goto/16 :goto_b1
-
-    .line 117
-    :cond_27f
-    const/4 v6, 0x0
-
-    goto :goto_272
-
-    .line 118
-    :cond_281
-    invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v18
-
-    invoke-static/range {v18 .. v18}, Lcom/nextmotion/EditorsHubTools;->isTool(Landroid/view/View;)Z
-
-    move-result v19
-
-    if-eqz v19, :cond_290
+    invoke-direct {v11, v4}, Lcom/nextmotion/EditorsHubTools$Placement;-><init>(Landroid/view/View;)V
 
     move-object/from16 v0, v18
 
-    invoke-virtual {v15, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v0, v11}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 117
-    :cond_290
-    add-int/lit8 v6, v6, 0x1
+    .line 94
+    instance-of v11, v4, Landroid/view/ViewGroup;
 
-    goto :goto_272
+    if-nez v11, :cond_19b
 
-    .line 121
-    :cond_293
-    invoke-interface {v6}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    .line 92
+    :goto_197
+    add-int/lit8 v4, v10, 0x1
 
-    move-result-object v5
+    move v10, v4
 
-    check-cast v5, Landroid/view/View;
+    goto :goto_179
 
-    .line 122
-    invoke-static {v5, v4}, Lcom/nextmotion/EditorsHubTools;->inside(Landroid/view/View;Landroid/view/View;)Z
+    .line 94
+    :cond_19b
+    check-cast v4, Landroid/view/ViewGroup;
+
+    .line 95
+    const/4 v11, 0x0
+
+    move v13, v9
+
+    :goto_19f
+    invoke-virtual {v4}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v9
 
-    if-nez v9, :cond_bd
+    if-lt v11, v9, :cond_1a7
 
-    invoke-static {v5}, Lcom/nextmotion/EditorsHubTools;->key(Landroid/view/View;)Ljava/lang/String;
+    move v9, v13
+
+    goto :goto_197
+
+    .line 96
+    :cond_1a7
+    invoke-virtual {v4, v11}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v9
 
-    .line 125
-    invoke-virtual {v9}, Ljava/lang/String;->length()I
+    invoke-static {v9}, Lcom/nextmotion/EditorsHubTools;->isTool(Landroid/view/View;)Z
 
-    move-result v10
+    move-result v19
 
-    if-eqz v10, :cond_bd
+    if-eqz v19, :cond_1b7
 
-    const-string v10, "presets"
+    invoke-virtual {v14, v9}, Ljava/util/IdentityHashMap;->containsKey(Ljava/lang/Object;)Z
 
-    invoke-virtual {v10, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v19
 
-    move-result v10
+    if-eqz v19, :cond_1bb
 
-    if-nez v10, :cond_bd
+    .line 95
+    :cond_1b7
+    :goto_1b7
+    add-int/lit8 v9, v11, 0x1
 
-    const-string v10, "back"
+    move v11, v9
 
-    invoke-virtual {v10, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    goto :goto_19f
 
-    move-result v10
+    .line 97
+    :cond_1bb
+    invoke-static {v9}, Lcom/nextmotion/EditorsHubTools;->key(Landroid/view/View;)Ljava/lang/String;
 
-    if-nez v10, :cond_bd
-
-    move-object/from16 v0, v17
-
-    invoke-virtual {v0, v9}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
-
-    move-result v9
-
-    if-eqz v9, :cond_bd
-
-    .line 126
-    invoke-virtual {v15, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    goto/16 :goto_bd
-
-    .line 129
-    :cond_2c6
-    invoke-interface {v10}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v5
-
-    check-cast v5, Landroid/widget/LinearLayout;
-
-    const/4 v6, 0x0
-
-    :goto_2cd
-    invoke-virtual {v5}, Landroid/widget/LinearLayout;->getChildCount()I
-
-    move-result v18
-
-    move/from16 v0, v18
-
-    if-ge v6, v0, :cond_d1
-
-    invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v18
-
-    new-instance v19, Lcom/nextmotion/EditorsHubTools$Placement;
+    move-result-object v19
 
     move-object/from16 v0, v19
 
-    move-object/from16 v1, v18
+    invoke-virtual {v15, v0}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
 
-    invoke-direct {v0, v1}, Lcom/nextmotion/EditorsHubTools$Placement;-><init>(Landroid/view/View;)V
+    sget-object v20, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
-    move-object/from16 v0, v17
+    move-object/from16 v0, v20
 
-    move-object/from16 v1, v19
-
-    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    sget-object v19, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
-
-    move-object/from16 v0, v18
-
-    move-object/from16 v1, v19
-
-    invoke-virtual {v9, v0, v1}, Ljava/util/IdentityHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    add-int/lit8 v6, v6, 0x1
-
-    goto :goto_2cd
-
-    .line 130
-    :cond_2f5
-    invoke-interface {v6}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v5
-
-    check-cast v5, Landroid/view/View;
-
-    invoke-virtual {v9, v5}, Ljava/util/IdentityHashMap;->containsKey(Ljava/lang/Object;)Z
-
-    move-result v10
-
-    if-nez v10, :cond_db
-
-    new-instance v10, Lcom/nextmotion/EditorsHubTools$Placement;
-
-    invoke-direct {v10, v5}, Lcom/nextmotion/EditorsHubTools$Placement;-><init>(Landroid/view/View;)V
-
-    move-object/from16 v0, v17
-
-    invoke-virtual {v0, v10}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    sget-object v10, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
-
-    invoke-virtual {v9, v5, v10}, Ljava/util/IdentityHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    goto/16 :goto_db
-
-    .line 133
-    :cond_312
-    invoke-virtual {v12, v9}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v5
-
-    invoke-virtual {v5}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v5
-
-    .line 134
-    instance-of v6, v5, Landroid/widget/LinearLayout$LayoutParams;
-
-    if-eqz v6, :cond_33d
-
-    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
-
-    check-cast v5, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v6, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(Landroid/widget/LinearLayout$LayoutParams;)V
-
-    move-object v5, v6
-
-    :goto_326
-    aput-object v5, v18, v9
-
-    .line 135
-    aget-object v5, v18, v9
-
-    iget v5, v5, Landroid/widget/LinearLayout$LayoutParams;->height:I
-
-    if-gtz v5, :cond_338
-
-    aget-object v5, v18, v9
-
-    const/16 v6, 0x39
-
-    invoke-static {v14, v6}, Lcom/nextmotion/EditorsHubTools;->dp(Landroid/content/Context;I)I
-
-    move-result v6
-
-    iput v6, v5, Landroid/widget/LinearLayout$LayoutParams;->height:I
-
-    .line 132
-    :cond_338
-    add-int/lit8 v5, v9, 0x1
-
-    move v9, v5
-
-    goto/16 :goto_e7
-
-    .line 134
-    :cond_33d
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v6, 0x0
-
-    const/16 v10, 0x39
-
-    invoke-static {v14, v10}, Lcom/nextmotion/EditorsHubTools;->dp(Landroid/content/Context;I)I
-
-    move-result v10
-
-    const/high16 v19, 0x3f800000    # 1.0f
-
-    move/from16 v0, v19
-
-    invoke-direct {v5, v6, v10, v0}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    goto :goto_326
-
-    .line 137
-    :cond_34e
-    invoke-virtual {v11, v9}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v6
-
-    instance-of v5, v6, Landroid/widget/LinearLayout;
-
-    if-eqz v5, :cond_465
-
-    move-object v5, v6
-
-    check-cast v5, Landroid/widget/LinearLayout;
-
-    invoke-virtual {v5}, Landroid/widget/LinearLayout;->getOrientation()I
-
-    move-result v5
-
-    if-nez v5, :cond_465
-
-    move-object v5, v6
-
-    check-cast v5, Landroid/widget/LinearLayout;
-
-    invoke-virtual {v5}, Landroid/widget/LinearLayout;->getChildCount()I
-
-    move-result v5
-
-    if-gt v5, v13, :cond_465
-
-    check-cast v6, Landroid/widget/LinearLayout;
-
-    invoke-static {v6}, Lcom/nextmotion/EditorsHubTools;->hasLabel(Landroid/widget/LinearLayout;)Z
-
-    move-result v5
-
-    if-eqz v5, :cond_465
-
-    add-int/lit8 v10, v10, 0x1
-
-    move v6, v10
-
-    :goto_373
-    add-int/lit8 v5, v9, 0x1
-
-    move v9, v5
-
-    move v10, v6
-
-    goto/16 :goto_ed
-
-    .line 141
-    :cond_379
-    :try_start_379
-    invoke-interface {v6}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v5
-
-    check-cast v5, Landroid/view/View;
-
-    invoke-static {v5}, Lcom/nextmotion/EditorsHubTools;->detach(Landroid/view/View;)V
-    :try_end_382
-    .catch Ljava/lang/RuntimeException; {:try_start_379 .. :try_end_382} :catch_164
-    .catch Ljava/lang/LinkageError; {:try_start_379 .. :try_end_382} :catch_384
-
-    goto/16 :goto_103
-
-    .line 166
-    :catch_384
-    move-exception v3
+    invoke-virtual {v14, v9, v0}, Ljava/util/IdentityHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     move-object/from16 v0, v16
 
-    move-object/from16 v1, v17
+    invoke-virtual {v0, v9}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    invoke-static {v0, v10, v1, v12}, Lcom/nextmotion/EditorsHubTools;->restore(Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/util/ArrayList;I)V
+    .line 98
+    if-gez v13, :cond_1b7
+
+    invoke-static/range {v19 .. v19}, Lcom/nextmotion/EditorsHubTools;->isEffects(Ljava/lang/String;)Z
+
+    move-result v9
+
+    if-eqz v9, :cond_1b7
+
+    invoke-virtual/range {v16 .. v16}, Ljava/util/ArrayList;->size()I
+
+    move-result v9
+
+    add-int/lit8 v13, v9, -0x1
+
+    goto :goto_1b7
+
+    .line 104
+    :cond_1df
+    invoke-interface {v9}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Landroid/view/View;
+
+    invoke-virtual {v3}, Landroid/view/View;->getId()I
+
+    move-result v8
+
+    const v10, 0xe0b2000
+
+    sub-int/2addr v8, v10
+
+    const/16 v10, 0x12
+
+    if-ne v8, v10, :cond_1f9
+
+    const-string v10, "filters"
+
+    invoke-virtual {v15, v10}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
+
+    move-result v10
+
+    if-nez v10, :cond_7a
+
+    :cond_1f9
+    const/16 v10, 0x13
+
+    if-eq v8, v10, :cond_7a
+
+    add-int/lit8 v8, v4, 0x1
+
+    move-object/from16 v0, v16
+
+    invoke-virtual {v0, v4, v3}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
+
+    move v4, v8
+
+    goto/16 :goto_7a
+
+    .line 105
+    :cond_207
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Landroid/view/View;
+
+    invoke-static {v3}, Lcom/nextmotion/EditorsHubTools;->key(Landroid/view/View;)Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-virtual {v14, v3}, Ljava/util/IdentityHashMap;->containsKey(Ljava/lang/Object;)Z
+
+    move-result v9
+
+    if-nez v9, :cond_86
+
+    invoke-virtual {v8}, Ljava/lang/String;->length()I
+
+    move-result v9
+
+    if-eqz v9, :cond_86
+
+    const-string v9, "presets"
+
+    invoke-virtual {v9, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v9
+
+    if-nez v9, :cond_86
+
+    const-string v9, "back"
+
+    invoke-virtual {v9, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v9
+
+    if-nez v9, :cond_86
+
+    invoke-virtual {v15, v8}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_86
+
+    move-object/from16 v0, v16
+
+    invoke-virtual {v0, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    sget-object v8, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    invoke-virtual {v14, v3, v8}, Ljava/util/IdentityHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    goto/16 :goto_86
+
+    .line 106
+    :cond_23f
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Landroid/view/View;
+
+    new-instance v8, Lcom/nextmotion/EditorsHubTools$Placement;
+
+    invoke-direct {v8, v3}, Lcom/nextmotion/EditorsHubTools$Placement;-><init>(Landroid/view/View;)V
+
+    invoke-virtual {v9, v8}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    goto/16 :goto_95
+
+    .line 110
+    :cond_24f
+    :try_start_24f
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Landroid/view/View;
+
+    invoke-static {v3}, Lcom/nextmotion/EditorsHubTools;->detach(Landroid/view/View;)V
+    :try_end_258
+    .catch Ljava/lang/RuntimeException; {:try_start_24f .. :try_end_258} :catch_12d
+    .catch Ljava/lang/LinkageError; {:try_start_24f .. :try_end_258} :catch_25a
+
+    goto/16 :goto_a9
+
+    .line 143
+    :catch_25a
+    move-exception v3
+
+    const/4 v4, 0x0
+
+    iput-boolean v4, v12, Lcom/nextmotion/EditorsHubTools$Pending;->complete:Z
+
+    move-object/from16 v7, v17
+
+    move-object/from16 v8, v18
+
+    invoke-static/range {v6 .. v11}, Lcom/nextmotion/EditorsHubTools;->restorePages(Landroid/widget/LinearLayout;Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/util/ArrayList;II)V
 
     const-string v4, "EditorsHubTools"
 
-    const-string v5, "Keeping native tools after packing dependency failure"
+    const-string v5, "Keeping native tools after grid dependency failure"
 
     invoke-static {v4, v5, v3}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     goto/16 :goto_d
 
-    .line 142
-    :cond_395
-    :try_start_395
-    invoke-interface {v6}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    .line 113
+    :cond_26e
+    :try_start_26e
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    move-result-object v5
+    move-result-object v3
 
-    check-cast v5, Landroid/widget/LinearLayout;
+    check-cast v3, Landroid/widget/LinearLayout;
 
-    invoke-virtual {v5}, Landroid/widget/LinearLayout;->removeAllViews()V
+    invoke-virtual {v3}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    goto/16 :goto_10d
+    goto/16 :goto_b3
 
-    .line 144
-    :cond_3a0
-    invoke-interface {v13}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v5
-
-    check-cast v5, Landroid/widget/LinearLayout;
-
-    move-object/from16 v0, v18
-
-    invoke-static {v5, v15, v6, v0}, Lcom/nextmotion/EditorsHubTools;->fill(Landroid/widget/LinearLayout;Ljava/util/ArrayList;I[Landroid/widget/LinearLayout$LayoutParams;)I
-
-    move-result v6
-
-    goto/16 :goto_118
-
-    .line 146
-    :cond_3ae
-    new-instance v13, Landroid/widget/LinearLayout;
-
-    invoke-direct {v13, v14}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    const/4 v6, 0x1
-
-    invoke-virtual {v13, v6}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 147
-    invoke-virtual {v11}, Landroid/widget/LinearLayout;->getPaddingStart()I
-
-    move-result v6
-
-    invoke-virtual {v11}, Landroid/widget/LinearLayout;->getPaddingTop()I
-
-    move-result v19
-
-    invoke-virtual {v11}, Landroid/widget/LinearLayout;->getPaddingEnd()I
-
-    move-result v20
-
-    invoke-virtual {v11}, Landroid/widget/LinearLayout;->getPaddingBottom()I
-
-    move-result v21
-
-    move/from16 v0, v19
-
-    move/from16 v1, v20
-
-    move/from16 v2, v21
-
-    invoke-virtual {v13, v6, v0, v1, v2}, Landroid/widget/LinearLayout;->setPaddingRelative(IIII)V
-
-    .line 148
-    const/4 v6, 0x0
-
-    :goto_3d1
-    if-lt v6, v9, :cond_3f0
-
-    .line 153
-    invoke-virtual {v10, v13}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/16 v19, 0x1
-
-    invoke-virtual {v8}, Landroid/widget/HorizontalScrollView;->getWidth()I
-
-    move-result v20
-
-    invoke-static/range {v19 .. v20}, Ljava/lang/Math;->max(II)I
-
-    move-result v19
-
-    const/16 v20, -0x2
-
-    move/from16 v0, v19
-
-    move/from16 v1, v20
-
-    invoke-direct {v6, v0, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v4, v13, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    goto/16 :goto_11f
-
-    .line 149
-    :cond_3f0
-    new-instance v19, Landroid/widget/LinearLayout;
+    .line 118
+    :cond_279
+    new-instance v4, Landroid/widget/LinearLayout;
 
     move-object/from16 v0, v19
 
-    invoke-direct {v0, v14}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v4, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    const/16 v20, 0x0
+    const/4 v8, 0x1
 
-    invoke-virtual/range {v19 .. v20}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v4, v8}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 150
-    move-object/from16 v0, v19
+    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
 
-    move-object/from16 v1, v18
+    const/4 v13, 0x1
 
-    invoke-static {v0, v15, v5, v1}, Lcom/nextmotion/EditorsHubTools;->fill(Landroid/widget/LinearLayout;Ljava/util/ArrayList;I[Landroid/widget/LinearLayout$LayoutParams;)I
+    invoke-virtual {v5}, Landroid/widget/HorizontalScrollView;->getWidth()I
 
-    move-result v5
+    move-result v14
 
-    .line 151
-    new-instance v20, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/16 v21, -0x1
-
-    const/16 v22, -0x2
-
-    invoke-direct/range {v20 .. v22}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    if-lez v6, :cond_41d
-
-    const/16 v21, 0x8
-
-    move/from16 v0, v21
-
-    invoke-static {v14, v0}, Lcom/nextmotion/EditorsHubTools;->dp(Landroid/content/Context;I)I
-
-    move-result v21
-
-    move/from16 v0, v21
-
-    move-object/from16 v1, v20
-
-    iput v0, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
-
-    :cond_41d
-    move-object/from16 v0, v19
-
-    move-object/from16 v1, v20
-
-    invoke-virtual {v13, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 148
-    add-int/lit8 v6, v6, 0x1
-
-    goto :goto_3d1
-
-    .line 158
-    :cond_427
-    new-instance v5, Landroid/view/View;
-
-    invoke-direct {v5, v14}, Landroid/view/View;-><init>(Landroid/content/Context;)V
-
-    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v11, 0x4
-
-    invoke-static {v14, v11}, Lcom/nextmotion/EditorsHubTools;->dp(Landroid/content/Context;I)I
-
-    move-result v11
-
-    const/4 v13, 0x4
-
-    invoke-static {v14, v13}, Lcom/nextmotion/EditorsHubTools;->dp(Landroid/content/Context;I)I
+    invoke-static {v13, v14}, Ljava/lang/Math;->max(II)I
 
     move-result v13
 
-    invoke-direct {v9, v11, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const/4 v14, -0x2
 
-    const/4 v11, 0x3
+    invoke-direct {v8, v13, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-static {v14, v11}, Lcom/nextmotion/EditorsHubTools;->dp(Landroid/content/Context;I)I
+    invoke-virtual {v6, v4, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    move-result v11
+    move-object/from16 v0, v17
 
-    iput v11, v9, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    invoke-virtual {v0, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    invoke-virtual {v7, v5, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    goto/16 :goto_ce
 
-    goto/16 :goto_131
+    .line 120
+    :cond_29d
+    invoke-interface/range {v20 .. v20}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    .line 159
-    :cond_447
-    invoke-virtual {v7, v5}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+    move-result-object v3
 
-    move-result-object v9
+    check-cast v3, Landroid/widget/LinearLayout;
 
-    aput-object v9, v6, v5
+    .line 121
+    const/16 v4, 0x10
 
-    aget-object v9, v6, v5
+    move-object/from16 v0, v19
 
-    const/4 v11, 0x0
+    invoke-static {v0, v4}, Lcom/nextmotion/EditorsHubTools;->dp(Landroid/content/Context;I)I
 
-    invoke-virtual {v9, v11}, Landroid/view/View;->setVisibility(I)V
+    move-result v4
 
-    add-int/lit8 v5, v5, 0x1
+    const/4 v8, 0x4
 
-    goto/16 :goto_139
+    move-object/from16 v0, v19
 
-    .line 160
-    :cond_457
-    const/4 v5, 0x0
+    invoke-static {v0, v8}, Lcom/nextmotion/EditorsHubTools;->dp(Landroid/content/Context;I)I
 
-    :goto_458
-    array-length v7, v6
+    move-result v8
 
-    if-ge v5, v7, :cond_13c
+    const/16 v14, 0x10
 
-    new-instance v7, Landroid/view/View;
+    move-object/from16 v0, v19
 
-    invoke-direct {v7, v14}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+    invoke-static {v0, v14}, Lcom/nextmotion/EditorsHubTools;->dp(Landroid/content/Context;I)I
 
-    aput-object v7, v6, v5
-    :try_end_462
-    .catch Ljava/lang/RuntimeException; {:try_start_395 .. :try_end_462} :catch_164
-    .catch Ljava/lang/LinkageError; {:try_start_395 .. :try_end_462} :catch_384
+    move-result v14
 
-    add-int/lit8 v5, v5, 0x1
+    const/4 v15, 0x4
 
-    goto :goto_458
+    move-object/from16 v0, v19
 
-    :cond_465
-    move v6, v10
+    invoke-static {v0, v15}, Lcom/nextmotion/EditorsHubTools;->dp(Landroid/content/Context;I)I
 
-    goto/16 :goto_373
+    move-result v15
 
-    :cond_468
-    move-object v5, v7
+    invoke-virtual {v3, v4, v8, v14, v15}, Landroid/widget/LinearLayout;->setPaddingRelative(IIII)V
 
-    move-object v6, v8
+    .line 122
+    const/4 v4, 0x0
 
-    goto/16 :goto_183
+    move v15, v4
+
+    :goto_2c6
+    const/4 v4, 0x2
+
+    if-ge v15, v4, :cond_d9
+
+    .line 123
+    new-instance v21, Landroid/widget/LinearLayout;
+
+    move-object/from16 v0, v21
+
+    move-object/from16 v1, v19
+
+    invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v4, 0x0
+
+    move-object/from16 v0, v21
+
+    invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 124
+    const/4 v4, 0x0
+
+    move v14, v4
+
+    :goto_2da
+    const/4 v4, 0x4
+
+    if-lt v14, v4, :cond_2f9
+
+    .line 128
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v8, -0x1
+
+    const/4 v14, -0x2
+
+    invoke-direct {v4, v8, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    if-lez v15, :cond_2f0
+
+    const/16 v8, 0x8
+
+    move-object/from16 v0, v19
+
+    invoke-static {v0, v8}, Lcom/nextmotion/EditorsHubTools;->dp(Landroid/content/Context;I)I
+
+    move-result v8
+
+    iput v8, v4, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    :cond_2f0
+    move-object/from16 v0, v21
+
+    invoke-virtual {v3, v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 122
+    add-int/lit8 v4, v15, 0x1
+
+    move v15, v4
+
+    goto :goto_2c6
+
+    .line 125
+    :cond_2f9
+    invoke-virtual/range {v16 .. v16}, Ljava/util/ArrayList;->size()I
+
+    move-result v4
+
+    if-ge v13, v4, :cond_348
+
+    add-int/lit8 v8, v13, 0x1
+
+    move-object/from16 v0, v16
+
+    invoke-virtual {v0, v13}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Landroid/view/View;
+
+    .line 126
+    :goto_309
+    new-instance v13, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/16 v22, 0x0
+
+    const/16 v23, 0x44
+
+    move-object/from16 v0, v19
+
+    move/from16 v1, v23
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubTools;->dp(Landroid/content/Context;I)I
+
+    move-result v23
+
+    const/high16 v24, 0x3f800000    # 1.0f
+
+    move/from16 v0, v22
+
+    move/from16 v1, v23
+
+    move/from16 v2, v24
+
+    invoke-direct {v13, v0, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    const/16 v22, 0x4
+
+    move-object/from16 v0, v19
+
+    move/from16 v1, v22
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubTools;->dp(Landroid/content/Context;I)I
+
+    move-result v22
+
+    move/from16 v0, v22
+
+    iput v0, v13, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    const/16 v22, 0x4
+
+    move-object/from16 v0, v19
+
+    move/from16 v1, v22
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubTools;->dp(Landroid/content/Context;I)I
+
+    move-result v22
+
+    move/from16 v0, v22
+
+    iput v0, v13, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+
+    move-object/from16 v0, v21
+
+    invoke-virtual {v0, v4, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 124
+    add-int/lit8 v4, v14, 0x1
+
+    move v14, v4
+
+    move v13, v8
+
+    goto :goto_2da
+
+    .line 125
+    :cond_348
+    new-instance v4, Landroid/view/View;
+
+    move-object/from16 v0, v19
+
+    invoke-direct {v4, v0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    move v8, v13
+
+    goto :goto_309
+
+    .line 134
+    :cond_351
+    new-instance v3, Landroid/view/View;
+
+    move-object/from16 v0, v19
+
+    invoke-direct {v3, v0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v8, 0x4
+
+    move-object/from16 v0, v19
+
+    invoke-static {v0, v8}, Lcom/nextmotion/EditorsHubTools;->dp(Landroid/content/Context;I)I
+
+    move-result v8
+
+    const/4 v14, 0x4
+
+    move-object/from16 v0, v19
+
+    invoke-static {v0, v14}, Lcom/nextmotion/EditorsHubTools;->dp(Landroid/content/Context;I)I
+
+    move-result v14
+
+    invoke-direct {v4, v8, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    const/4 v8, 0x3
+
+    move-object/from16 v0, v19
+
+    invoke-static {v0, v8}, Lcom/nextmotion/EditorsHubTools;->dp(Landroid/content/Context;I)I
+
+    move-result v8
+
+    iput v8, v4, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    invoke-virtual {v7, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    goto/16 :goto_eb
+
+    .line 135
+    :cond_379
+    invoke-virtual {v7, v4}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v8
+
+    array-length v3, v13
+
+    if-ge v4, v3, :cond_389
+
+    const/4 v3, 0x0
+
+    :goto_381
+    invoke-virtual {v8, v3}, Landroid/view/View;->setVisibility(I)V
+
+    add-int/lit8 v3, v4, 0x1
+
+    move v4, v3
+
+    goto/16 :goto_f4
+
+    :cond_389
+    const/16 v3, 0x8
+
+    goto :goto_381
+
+    .line 136
+    :cond_38c
+    invoke-virtual {v7, v3}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    aput-object v4, v13, v3
+
+    add-int/lit8 v3, v3, 0x1
+
+    goto/16 :goto_fb
+
+    .line 137
+    :cond_396
+    const/4 v3, 0x0
+
+    :goto_397
+    array-length v4, v13
+
+    if-ge v3, v4, :cond_fe
+
+    new-instance v4, Landroid/view/View;
+
+    move-object/from16 v0, v19
+
+    invoke-direct {v4, v0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    aput-object v4, v13, v3
+    :try_end_3a3
+    .catch Ljava/lang/RuntimeException; {:try_start_26e .. :try_end_3a3} :catch_12d
+    .catch Ljava/lang/LinkageError; {:try_start_26e .. :try_end_3a3} :catch_25a
+
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_397
 .end method
 
 .method private static detach(Landroid/view/View;)V
     .registers 2
 
     .prologue
-    .line 64
+    .line 65
     invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v0
@@ -1430,7 +1187,7 @@
     .registers 4
 
     .prologue
-    .line 33
+    .line 34
     int-to-float v0, p1
 
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -1452,237 +1209,179 @@
     return v0
 .end method
 
-.method private static fill(Landroid/widget/LinearLayout;Ljava/util/ArrayList;I[Landroid/widget/LinearLayout$LayoutParams;)I
-    .registers 8
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Landroid/widget/LinearLayout;",
-            "Ljava/util/ArrayList",
-            "<",
-            "Landroid/view/View;",
-            ">;I[",
-            "Landroid/widget/LinearLayout$LayoutParams;",
-            ")I"
-        }
-    .end annotation
+.method private static findText(Landroid/view/View;)Landroid/widget/TextView;
+    .registers 3
 
     .prologue
-    .line 169
+    .line 211
+    instance-of v0, p0, Landroid/widget/TextView;
+
+    if-eqz v0, :cond_7
+
+    check-cast p0, Landroid/widget/TextView;
+
+    :goto_6
+    return-object p0
+
+    :cond_7
+    instance-of v0, p0, Landroid/view/ViewGroup;
+
+    if-eqz v0, :cond_14
+
+    check-cast p0, Landroid/view/ViewGroup;
+
     const/4 v0, 0x0
 
-    move v1, v0
+    :goto_e
+    invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
-    :goto_2
-    array-length v0, p3
+    move-result v1
 
-    if-lt v1, v0, :cond_6
+    if-lt v0, v1, :cond_16
 
-    return p2
+    :cond_14
+    const/4 p0, 0x0
 
-    :cond_6
-    invoke-virtual {p1}, Ljava/util/ArrayList;->size()I
+    goto :goto_6
 
-    move-result v0
+    :cond_16
+    invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
-    if-ge p2, v0, :cond_26
+    move-result-object v1
 
-    add-int/lit8 v2, p2, 0x1
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubTools;->findText(Landroid/view/View;)Landroid/widget/TextView;
 
-    invoke-virtual {p1, p2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    move-result-object v1
 
-    move-result-object v0
+    if-eqz v1, :cond_22
 
-    check-cast v0, Landroid/view/View;
+    move-object p0, v1
 
-    move p2, v2
+    goto :goto_6
 
-    :goto_15
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubTools;->detach(Landroid/view/View;)V
-
-    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
-
-    aget-object v3, p3, v1
-
-    invoke-direct {v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(Landroid/widget/LinearLayout$LayoutParams;)V
-
-    invoke-virtual {p0, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    add-int/lit8 v0, v1, 0x1
-
-    move v1, v0
-
-    goto :goto_2
-
-    :cond_26
-    new-instance v0, Landroid/view/View;
-
-    invoke-virtual {p0}, Landroid/widget/LinearLayout;->getContext()Landroid/content/Context;
-
-    move-result-object v2
-
-    invoke-direct {v0, v2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
-
-    goto :goto_15
-.end method
-
-.method private static hasLabel(Landroid/widget/LinearLayout;)Z
-    .registers 4
-
-    .prologue
-    const/4 v1, 0x0
-
-    .line 178
-    move v0, v1
-
-    :goto_2
-    invoke-virtual {p0}, Landroid/widget/LinearLayout;->getChildCount()I
-
-    move-result v2
-
-    if-lt v0, v2, :cond_9
-
-    :goto_8
-    return v1
-
-    :cond_9
-    invoke-virtual {p0, v0}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v2
-
-    invoke-static {v2}, Lcom/nextmotion/EditorsHubTools;->label(Landroid/view/View;)Ljava/lang/CharSequence;
-
-    move-result-object v2
-
-    if-eqz v2, :cond_15
-
-    const/4 v1, 0x1
-
-    goto :goto_8
-
-    :cond_15
+    :cond_22
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_2
+    goto :goto_e
 .end method
 
 .method static iconPaths(I)Ljava/lang/String;
     .registers 2
 
     .prologue
-    .line 242
+    .line 264
     packed-switch p0, :pswitch_data_3a
 
-    .line 260
+    .line 282
     :pswitch_3
     const-string v0, "M 14 3 Q 20 1 21 7 L 17 6 L 15 9 L 18 12 Q 13 16 10 12 L 4 20 L 2 18 L 10 10 Q 7 5 11 3 L 11 7 L 14 8 L 16 5 Z"
 
     :goto_5
     return-object v0
 
-    .line 243
+    .line 265
     :pswitch_6
     const-string v0, "M 3 8 L 12 3 L 21 8 L 12 13 Z | M 3 12 L 12 17 L 21 12 | M 3 16 L 12 21 L 21 16"
 
     goto :goto_5
 
-    .line 244
+    .line 266
     :pswitch_9
     const-string v0, "O 9 7 3 | M 3 20 L 3 17 Q 3 12 9 12 Q 12 12 14 14 | M 13 19 L 18 14 L 22 18 L 18 22 L 15 22 Z M 16 16 L 20 20"
 
     goto :goto_5
 
-    .line 245
+    .line 267
     :pswitch_c
     const-string v0, "M 3 9 L 3 3 L 9 3 M 3 3 L 8 8 M 15 3 L 21 3 L 21 9 M 21 3 L 16 8 M 3 15 L 3 21 L 9 21 M 3 21 L 8 16 M 15 21 L 21 21 L 21 15 M 21 21 L 16 16 | M 9 13 L 12 8 L 15 13 M 10 12 L 14 12"
 
     goto :goto_5
 
-    .line 246
+    .line 268
     :pswitch_f
     const-string v0, "M 7 6 L 2 12 L 7 18 M 17 6 L 22 12 L 17 18 M 14 4 L 10 20"
 
     goto :goto_5
 
-    .line 247
+    .line 269
     :pswitch_12
     const-string v0, "M 2 3 L 8 3 L 8 9 L 2 9 Z M 2 12 L 6 12 L 6 16 L 2 16 Z | M 10 15 Q 13 4 20 8 | O 10 15 2 O 20 8 2 | M 11 20 L 20 20 L 20 13 M 18 15 L 20 13 L 22 15"
 
     goto :goto_5
 
-    .line 248
+    .line 270
     :pswitch_15
     const-string v0, "M 3 4 L 21 4 L 21 20 L 3 20 Z M 7 4 L 7 20 M 17 4 L 17 20 M 3 8 L 7 8 M 3 16 L 7 16 M 17 8 L 21 8 M 17 16 L 21 16 | M 10 12 L 14 12"
 
     goto :goto_5
 
-    .line 249
+    .line 271
     :pswitch_18
     const-string v0, "O 16 12 6 | M 2 7 L 9 7 M 4 12 L 8 12 M 2 17 L 9 17 M 1 10 L 3 10 M 1 14 L 3 14"
 
     goto :goto_5
 
-    .line 250
+    .line 272
     :pswitch_1b
     const-string v0, "M 5 3 L 3 3 L 3 8 M 19 3 L 21 3 L 21 8 M 3 16 L 3 21 L 8 21 M 16 21 L 21 21 L 21 16 | O 12 12 5 | M 12 5 L 12 9 M 12 15 L 12 19 M 5 12 L 9 12 M 15 12 L 19 12"
 
     goto :goto_5
 
-    .line 251
+    .line 273
     :pswitch_1e
     const-string v0, "M 12 2 L 21 6 L 20 14 Q 18 20 12 22 Q 6 20 4 14 L 3 6 Z | M 9 8 L 16 12 L 9 16 Z"
 
     goto :goto_5
 
-    .line 252
+    .line 274
     :pswitch_21
     const-string v0, "M 9 15 L 9 5 L 17 3 L 17 13 | O 6 16 3 O 14 14 3 | M 2 6 Q 3 2 7 2 M 2 6 L 2 3 M 2 6 L 5 6 M 22 17 Q 21 22 17 22 M 22 17 L 22 20 M 22 17 L 19 17"
 
     goto :goto_5
 
-    .line 253
+    .line 275
     :pswitch_24
     const-string v0, "O 12 12 8 | M 12 7 L 12 12 L 16 14 | M 2 5 L 6 5 L 6 1 M 22 19 L 18 19 L 18 23"
 
     goto :goto_5
 
-    .line 254
+    .line 276
     :pswitch_27
     const-string v0, "M 3 10 L 3 14 M 6 7 L 6 17 M 9 4 L 9 20 M 12 7 L 12 17 M 15 10 L 15 14 | M 18 4 L 22 8 M 22 4 L 18 8 | M 18 17 L 20 19 L 23 14"
 
     goto :goto_5
 
-    .line 255
+    .line 277
     :pswitch_2a
     const-string v0, "M 3 7 L 19 7 L 19 21 L 3 21 Z M 7 3 L 23 3 L 23 17 | M 9 11 L 15 14 L 9 18 Z"
 
     goto :goto_5
 
-    .line 256
+    .line 278
     :pswitch_2d
     const-string v0, "M 12 7 L 5 12 L 12 17 Z M 20 7 L 13 12 L 20 17 Z | M 3 5 L 3 19"
 
     goto :goto_5
 
-    .line 257
+    .line 279
     :pswitch_30
     const-string v0, "M 5 7 L 17 7 L 17 17 L 5 17 Z M 9 10 L 13 12 L 9 14 Z | M 3 4 L 20 4 L 17 1 M 21 20 L 4 20 L 7 23"
 
     goto :goto_5
 
-    .line 258
+    .line 280
     :pswitch_33
     const-string v0, "M 4 3 L 4 21 M 12 3 L 12 21 M 20 3 L 20 21 | M 1 8 L 7 8 M 9 16 L 15 16 M 17 9 L 23 9"
 
     goto :goto_5
 
-    .line 259
+    .line 281
     :pswitch_36
     const-string v0, "M 3 4 L 21 4 L 21 20 L 3 20 Z | M 12 7 L 13 10 L 17 11 L 14 13 L 15 17 L 12 15 L 9 17 L 10 13 L 7 11 L 11 10 Z"
 
     goto :goto_5
 
-    .line 242
+    .line 264
     nop
 
     :pswitch_data_3a
@@ -1709,57 +1408,11 @@
     .end packed-switch
 .end method
 
-.method private static inside(Landroid/view/View;Landroid/view/View;)Z
-    .registers 3
-
-    .prologue
-    .line 65
-    :goto_0
-    if-nez p0, :cond_4
-
-    const/4 v0, 0x0
-
-    :goto_3
-    return v0
-
-    :cond_4
-    if-ne p0, p1, :cond_8
-
-    const/4 v0, 0x1
-
-    goto :goto_3
-
-    :cond_8
-    invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v0
-
-    instance-of v0, v0, Landroid/view/View;
-
-    if-eqz v0, :cond_18
-
-    invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/view/View;
-
-    :goto_16
-    move-object p0, v0
-
-    goto :goto_0
-
-    :cond_18
-    const/4 v0, 0x0
-
-    goto :goto_16
-.end method
-
 .method private static isEffects(Ljava/lang/String;)Z
     .registers 2
 
     .prologue
-    .line 177
+    .line 158
     const-string v0, "videoeffects"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1799,7 +1452,7 @@
     .registers 2
 
     .prologue
-    .line 179
+    .line 159
     invoke-static {p0}, Lcom/nextmotion/EditorsHubTools;->label(Landroid/view/View;)Ljava/lang/CharSequence;
 
     move-result-object v0
@@ -1833,7 +1486,7 @@
     .registers 4
 
     .prologue
-    .line 176
+    .line 157
     invoke-static {p0}, Lcom/nextmotion/EditorsHubTools;->label(Landroid/view/View;)Ljava/lang/CharSequence;
 
     move-result-object v0
@@ -1889,7 +1542,7 @@
     .registers 4
 
     .prologue
-    .line 172
+    .line 153
     instance-of v0, p0, Landroid/widget/TextView;
 
     if-eqz v0, :cond_b
@@ -1900,11 +1553,11 @@
 
     move-result-object v0
 
-    .line 174
+    .line 155
     :goto_a
     return-object v0
 
-    .line 173
+    .line 154
     :cond_b
     instance-of v0, p0, Landroid/view/ViewGroup;
 
@@ -1921,13 +1574,13 @@
 
     if-lt v0, v1, :cond_1a
 
-    .line 174
+    .line 155
     :cond_18
     const/4 v0, 0x0
 
     goto :goto_a
 
-    .line 173
+    .line 154
     :cond_1a
     invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
@@ -1961,7 +1614,7 @@
     .prologue
     const/4 v3, 0x0
 
-    .line 191
+    .line 213
     move v2, v3
 
     :goto_2
@@ -1971,16 +1624,16 @@
 
     if-lt v2, v0, :cond_9
 
-    .line 196
+    .line 218
     return-void
 
-    .line 192
+    .line 214
     :cond_9
     invoke-virtual {p0, v2}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object v1
 
-    .line 193
+    .line 215
     instance-of v0, v1, Landroid/widget/TextView;
 
     if-eqz v0, :cond_28
@@ -2005,7 +1658,7 @@
 
     invoke-virtual {v0, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 194
+    .line 216
     :cond_28
     instance-of v0, v1, Landroid/widget/ImageView;
 
@@ -2047,13 +1700,455 @@
 
     invoke-virtual {v1, v0}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    .line 191
+    .line 213
     :cond_52
     add-int/lit8 v0, v2, 0x1
 
     move v2, v0
 
     goto :goto_2
+.end method
+
+.method public static managed(Landroid/widget/FrameLayout;)Z
+    .registers 3
+
+    .prologue
+    .line 145
+    const v0, 0xe0b2f01
+
+    invoke-virtual {p0, v0}, Landroid/widget/FrameLayout;->getTag(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    instance-of v1, v0, Lcom/nextmotion/EditorsHubTools$Pending;
+
+    if-eqz v1, :cond_13
+
+    check-cast v0, Lcom/nextmotion/EditorsHubTools$Pending;
+
+    iget-boolean v0, v0, Lcom/nextmotion/EditorsHubTools$Pending;->complete:Z
+
+    if-eqz v0, :cond_13
+
+    const/4 v0, 0x1
+
+    :goto_12
+    return v0
+
+    :cond_13
+    const/4 v0, 0x0
+
+    goto :goto_12
+.end method
+
+.method public static objectTools(Landroid/content/Context;Landroid/view/ViewGroup;[Landroid/view/View;)[Landroid/view/View;
+    .registers 16
+
+    .prologue
+    const/4 v0, 0x0
+
+    .line 191
+    if-eqz p1, :cond_8
+
+    if-eqz p2, :cond_8
+
+    array-length v1, p2
+
+    if-nez v1, :cond_9
+
+    .line 209
+    :cond_8
+    :goto_8
+    return-object p2
+
+    .line 192
+    :cond_9
+    new-instance v3, Ljava/util/ArrayList;
+
+    invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
+
+    .line 194
+    :try_start_e
+    new-instance v4, Ljava/util/ArrayList;
+
+    invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
+
+    new-instance v5, Ljava/util/HashSet;
+
+    invoke-direct {v5}, Ljava/util/HashSet;-><init>()V
+
+    array-length v2, p2
+
+    move v1, v0
+
+    :goto_1a
+    if-lt v1, v2, :cond_3b
+
+    .line 195
+    const/4 v1, 0x0
+
+    aget-object v6, p2, v1
+
+    invoke-static {v6}, Lcom/nextmotion/EditorsHubTools;->findText(Landroid/view/View;)Landroid/widget/TextView;
+
+    move-result-object v7
+
+    invoke-static {}, Lcom/nextmotion/ewygn;->items()[Lcom/nextmotion/ffrv;
+
+    move-result-object v8
+
+    .line 196
+    if-eqz v8, :cond_2d
+
+    array-length v9, v8
+
+    move v1, v0
+
+    :goto_2b
+    if-lt v1, v9, :cond_50
+
+    .line 207
+    :cond_2d
+    invoke-virtual {v4}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    new-array v0, v0, [Landroid/view/View;
+
+    invoke-virtual {v4, v0}, Ljava/util/ArrayList;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, [Landroid/view/View;
+
+    move-object p2, v0
+
+    goto :goto_8
+
+    .line 194
+    :cond_3b
+    aget-object v6, p2, v1
+
+    invoke-virtual {v4, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    if-eqz v6, :cond_4d
+
+    invoke-virtual {v6}, Landroid/view/View;->getId()I
+
+    move-result v6
+
+    invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v6
+
+    invoke-virtual {v5, v6}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    :cond_4d
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_1a
+
+    .line 196
+    :cond_50
+    aget-object v10, v8, v1
+
+    .line 197
+    if-eqz v10, :cond_6c
+
+    iget v0, v10, Lcom/nextmotion/ffrv;->id:I
+
+    const/16 v2, 0x12
+
+    if-eq v0, v2, :cond_6c
+
+    iget v0, v10, Lcom/nextmotion/ffrv;->id:I
+
+    const/16 v2, 0x13
+
+    if-eq v0, v2, :cond_6c
+
+    iget-object v0, v10, Lcom/nextmotion/ffrv;->title:Ljava/lang/String;
+
+    if-eqz v0, :cond_6c
+
+    iget-object v0, v10, Lcom/nextmotion/ffrv;->title:Ljava/lang/String;
+
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    if-nez v0, :cond_70
+
+    .line 196
+    :cond_6c
+    :goto_6c
+    add-int/lit8 v0, v1, 0x1
+
+    move v1, v0
+
+    goto :goto_2b
+
+    .line 198
+    :cond_70
+    const v0, 0xe0b3000
+
+    iget v2, v10, Lcom/nextmotion/ffrv;->id:I
+
+    add-int v11, v0, v2
+
+    invoke-static {v11}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    invoke-virtual {v5, v0}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_6c
+
+    .line 199
+    invoke-virtual {p1, v11}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    .line 200
+    if-nez v0, :cond_107
+
+    .line 201
+    new-instance v0, Lcom/nextmotion/EditorsHubTools$Badge;
+
+    iget v2, v10, Lcom/nextmotion/ffrv;->id:I
+
+    invoke-direct {v0, v2}, Lcom/nextmotion/EditorsHubTools$Badge;-><init>(I)V
+
+    iget-object v2, v10, Lcom/nextmotion/ffrv;->title:Ljava/lang/String;
+
+    invoke-static {p0, v0, v2, v6, v7}, Lcom/nextmotion/crs;->tile(Landroid/content/Context;Landroid/graphics/drawable/Drawable;Ljava/lang/String;Landroid/view/View;Landroid/widget/TextView;)Landroid/widget/LinearLayout;
+
+    move-result-object v2
+
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubTools;->labels(Landroid/widget/LinearLayout;)V
+
+    invoke-virtual {v2, v11}, Landroid/widget/LinearLayout;->setId(I)V
+
+    new-instance v11, Ljava/lang/StringBuilder;
+
+    iget-object v0, v10, Lcom/nextmotion/ffrv;->title:Ljava/lang/String;
+
+    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {v11, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v0, v10, Lcom/nextmotion/ffrv;->desc:Ljava/lang/String;
+
+    if-nez v0, :cond_121
+
+    const-string v0, ""
+
+    :goto_ab
+    invoke-virtual {v11, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
+
+    new-instance v0, Lcom/nextmotion/EditorsHubTools$Launch;
+
+    iget v10, v10, Lcom/nextmotion/ffrv;->id:I
+
+    invoke-direct {v0, v10}, Lcom/nextmotion/EditorsHubTools$Launch;-><init>(I)V
+
+    invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    const/16 v0, 0x48
+
+    invoke-static {p0, v0}, Lcom/nextmotion/EditorsHubTools;->dp(Landroid/content/Context;I)I
+
+    move-result v0
+
+    invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
+
+    .line 202
+    invoke-virtual {v6}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v0
+
+    const/4 v10, 0x2
+
+    new-array v10, v10, [Ljava/lang/Class;
+
+    const/4 v11, 0x0
+
+    sget-object v12, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+
+    aput-object v12, v10, v11
+
+    const/4 v11, 0x1
+
+    sget-object v12, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+
+    aput-object v12, v10, v11
+
+    invoke-virtual {v0, v10}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+
+    move-result-object v0
+
+    const/4 v10, 0x2
+
+    new-array v10, v10, [Ljava/lang/Object;
+
+    const/4 v11, 0x0
+
+    const/16 v12, 0x40
+
+    invoke-static {p0, v12}, Lcom/nextmotion/EditorsHubTools;->dp(Landroid/content/Context;I)I
+
+    move-result v12
+
+    invoke-static {v12}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v12
+
+    aput-object v12, v10, v11
+
+    const/4 v11, 0x1
+
+    const/4 v12, -0x2
+
+    invoke-static {v12}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v12
+
+    aput-object v12, v10, v11
+
+    invoke-virtual {v0, v10}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/ViewGroup$LayoutParams;
+
+    .line 203
+    invoke-virtual {p1, v2, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-virtual {v3, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    move-object v0, v2
+
+    .line 205
+    :cond_107
+    invoke-virtual {v4, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    :try_end_10a
+    .catch Ljava/lang/Exception; {:try_start_e .. :try_end_10a} :catch_10c
+    .catch Ljava/lang/LinkageError; {:try_start_e .. :try_end_10a} :catch_13e
+
+    goto/16 :goto_6c
+
+    .line 208
+    :catch_10c
+    move-exception v0
+
+    move-object v1, v0
+
+    invoke-virtual {v3}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    :goto_112
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-nez v0, :cond_134
+
+    const-string v0, "EditorsHubTools"
+
+    const-string v2, "Keeping original object menu"
+
+    invoke-static {v0, v2, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    goto/16 :goto_8
+
+    .line 201
+    :cond_121
+    :try_start_121
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v12, ". "
+
+    invoke-direct {v0, v12}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v12, v10, Lcom/nextmotion/ffrv;->desc:Ljava/lang/String;
+
+    invoke-virtual {v0, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    :try_end_131
+    .catch Ljava/lang/Exception; {:try_start_121 .. :try_end_131} :catch_10c
+    .catch Ljava/lang/LinkageError; {:try_start_121 .. :try_end_131} :catch_13e
+
+    move-result-object v0
+
+    goto/16 :goto_ab
+
+    .line 208
+    :cond_134
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/View;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubTools;->detach(Landroid/view/View;)V
+
+    goto :goto_112
+
+    .line 209
+    :catch_13e
+    move-exception v0
+
+    move-object v1, v0
+
+    invoke-virtual {v3}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    :goto_144
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-nez v0, :cond_153
+
+    const-string v0, "EditorsHubTools"
+
+    const-string v2, "Keeping original object menu dependencies"
+
+    invoke-static {v0, v2, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    goto/16 :goto_8
+
+    :cond_153
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/View;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubTools;->detach(Landroid/view/View;)V
+
+    goto :goto_144
 .end method
 
 .method public static prepare(Landroid/content/Context;Ljava/util/ArrayList;Landroid/view/View;Landroid/widget/TextView;Landroid/widget/LinearLayout;)V
@@ -2074,7 +2169,7 @@
     .end annotation
 
     .prologue
-    .line 42
+    .line 43
     if-eqz p4, :cond_a
 
     invoke-virtual {p4}, Landroid/widget/LinearLayout;->getParent()Landroid/view/ViewParent;
@@ -2085,12 +2180,12 @@
 
     if-nez v0, :cond_b
 
-    .line 62
+    .line 63
     :cond_a
     :goto_a
     return-void
 
-    .line 43
+    .line 44
     :cond_b
     invoke-virtual {p4}, Landroid/widget/LinearLayout;->getParent()Landroid/view/ViewParent;
 
@@ -2098,7 +2193,7 @@
 
     check-cast v0, Landroid/widget/FrameLayout;
 
-    .line 44
+    .line 45
     const v1, 0xe0b2f01
 
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->getTag(I)Ljava/lang/Object;
@@ -2107,7 +2202,7 @@
 
     if-nez v1, :cond_a
 
-    .line 46
+    .line 47
     :try_start_1a
     new-instance v3, Lcom/nextmotion/EditorsHubTools$Pending;
 
@@ -2119,7 +2214,7 @@
 
     invoke-direct {v2}, Ljava/util/IdentityHashMap;-><init>()V
 
-    .line 49
+    .line 50
     if-eqz p1, :cond_31
 
     invoke-virtual {p1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
@@ -2133,7 +2228,7 @@
 
     if-nez v1, :cond_5c
 
-    .line 50
+    .line 51
     :cond_31
     new-instance v4, Ljava/util/HashSet;
 
@@ -2152,12 +2247,12 @@
 
     if-nez v1, :cond_71
 
-    .line 51
+    .line 52
     invoke-static {}, Lcom/nextmotion/ewygn;->items()[Lcom/nextmotion/ffrv;
 
     move-result-object v5
 
-    .line 52
+    .line 53
     if-eqz v5, :cond_4c
 
     array-length v6, v5
@@ -2167,7 +2262,7 @@
     :goto_4a
     if-lt v1, v6, :cond_83
 
-    .line 59
+    .line 60
     :cond_4c
     const v1, 0xe0b2f01
 
@@ -2178,7 +2273,7 @@
 
     goto :goto_a
 
-    .line 60
+    .line 61
     :catch_53
     move-exception v0
 
@@ -2190,7 +2285,7 @@
 
     goto :goto_a
 
-    .line 49
+    .line 50
     :cond_5c
     :try_start_5c
     invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
@@ -2208,7 +2303,7 @@
 
     goto :goto_2b
 
-    .line 61
+    .line 62
     :catch_68
     move-exception v0
 
@@ -2220,7 +2315,7 @@
 
     goto :goto_a
 
-    .line 50
+    .line 51
     :cond_71
     :try_start_71
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
@@ -2241,11 +2336,11 @@
 
     goto :goto_3c
 
-    .line 52
+    .line 53
     :cond_83
     aget-object v7, v5, v1
 
-    .line 53
+    .line 54
     if-eqz v7, :cond_a3
 
     iget-object v2, v7, Lcom/nextmotion/ffrv;->title:Ljava/lang/String;
@@ -2276,14 +2371,14 @@
 
     if-nez v2, :cond_a6
 
-    .line 52
+    .line 53
     :cond_a3
     :goto_a3
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_4a
 
-    .line 54
+    .line 55
     :cond_a6
     new-instance v2, Lcom/nextmotion/EditorsHubTools$Badge;
 
@@ -2297,7 +2392,7 @@
 
     move-result-object v8
 
-    .line 55
+    .line 56
     const v2, 0xe0b2000
 
     iget v9, v7, Lcom/nextmotion/ffrv;->id:I
@@ -2324,7 +2419,7 @@
 
     invoke-virtual {v8, v2}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
 
-    .line 56
+    .line 57
     new-instance v9, Ljava/lang/StringBuilder;
 
     iget-object v2, v7, Lcom/nextmotion/ffrv;->title:Ljava/lang/String;
@@ -2352,7 +2447,7 @@
 
     invoke-virtual {v8, v2}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 57
+    .line 58
     new-instance v2, Lcom/nextmotion/EditorsHubTools$Launch;
 
     iget v7, v7, Lcom/nextmotion/ffrv;->id:I
@@ -2369,7 +2464,7 @@
 
     goto :goto_a3
 
-    .line 56
+    .line 57
     :cond_ff
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -2412,7 +2507,7 @@
     .end annotation
 
     .prologue
-    .line 63
+    .line 64
     if-eqz p0, :cond_10
 
     invoke-virtual {p2, p0}, Ljava/util/IdentityHashMap;->containsKey(Ljava/lang/Object;)Z
@@ -2431,28 +2526,29 @@
     return-void
 .end method
 
-.method private static restore(Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/util/ArrayList;I)V
-    .registers 10
+.method private static restorePages(Landroid/widget/LinearLayout;Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/util/ArrayList;II)V
+    .registers 12
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
+            "Landroid/widget/LinearLayout;",
             "Ljava/util/ArrayList",
             "<",
             "Landroid/widget/LinearLayout;",
             ">;",
             "Ljava/util/ArrayList",
             "<",
-            "Landroid/view/View;",
+            "Lcom/nextmotion/EditorsHubTools$Placement;",
             ">;",
             "Ljava/util/ArrayList",
             "<",
             "Lcom/nextmotion/EditorsHubTools$Placement;",
-            ">;I)V"
+            ">;II)V"
         }
     .end annotation
 
     .prologue
-    .line 180
+    .line 147
     invoke-virtual {p1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v1
@@ -2462,9 +2558,9 @@
 
     move-result v0
 
-    if-nez v0, :cond_2b
+    if-nez v0, :cond_31
 
-    invoke-virtual {p0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+    invoke-virtual {p3}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v1
 
@@ -2473,47 +2569,48 @@
 
     move-result v0
 
-    if-nez v0, :cond_35
+    if-nez v0, :cond_3b
 
-    invoke-virtual {p2}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+    .line 148
+    invoke-virtual {p3}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v1
 
+    :cond_18
     :goto_18
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-nez v0, :cond_3f
+    if-nez v0, :cond_47
 
+    .line 149
     invoke-virtual {p2}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v1
 
-    :cond_22
     :goto_22
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-nez v0, :cond_4b
+    if-nez v0, :cond_67
 
-    sput p3, Lcom/nextmotion/qbte;->tyi:I
+    .line 150
+    :goto_28
+    invoke-virtual {p0}, Landroid/widget/LinearLayout;->getChildCount()I
 
+    move-result v0
+
+    if-gt v0, p4, :cond_83
+
+    sput p5, Lcom/nextmotion/qbte;->tyi:I
+
+    .line 151
     return-void
 
-    :cond_2b
-    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/view/View;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubTools;->detach(Landroid/view/View;)V
-
-    goto :goto_4
-
-    :cond_35
+    .line 147
+    :cond_31
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v0
@@ -2522,9 +2619,9 @@
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    goto :goto_e
+    goto :goto_4
 
-    :cond_3f
+    :cond_3b
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v0
@@ -2535,9 +2632,10 @@
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubTools;->detach(Landroid/view/View;)V
 
-    goto :goto_18
+    goto :goto_e
 
-    :cond_4b
+    .line 148
+    :cond_47
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v0
@@ -2546,7 +2644,37 @@
 
     iget-object v2, v0, Lcom/nextmotion/EditorsHubTools$Placement;->parent:Landroid/view/ViewGroup;
 
-    if-eqz v2, :cond_22
+    if-eqz v2, :cond_18
+
+    iget-object v2, v0, Lcom/nextmotion/EditorsHubTools$Placement;->parent:Landroid/view/ViewGroup;
+
+    iget-object v3, v0, Lcom/nextmotion/EditorsHubTools$Placement;->view:Landroid/view/View;
+
+    iget v4, v0, Lcom/nextmotion/EditorsHubTools$Placement;->index:I
+
+    iget-object v5, v0, Lcom/nextmotion/EditorsHubTools$Placement;->parent:Landroid/view/ViewGroup;
+
+    invoke-virtual {v5}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v5
+
+    invoke-static {v4, v5}, Ljava/lang/Math;->min(II)I
+
+    move-result v4
+
+    iget-object v0, v0, Lcom/nextmotion/EditorsHubTools$Placement;->params:Landroid/view/ViewGroup$LayoutParams;
+
+    invoke-virtual {v2, v3, v4, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+
+    goto :goto_18
+
+    .line 149
+    :cond_67
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/nextmotion/EditorsHubTools$Placement;
 
     iget-object v2, v0, Lcom/nextmotion/EditorsHubTools$Placement;->parent:Landroid/view/ViewGroup;
 
@@ -2569,4 +2697,16 @@
     invoke-virtual {v2, v3, v4, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
     goto :goto_22
+
+    .line 150
+    :cond_83
+    invoke-virtual {p0}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v0
+
+    add-int/lit8 v0, v0, -0x1
+
+    invoke-virtual {p0, v0}, Landroid/widget/LinearLayout;->removeViewAt(I)V
+
+    goto :goto_28
 .end method

@@ -211,7 +211,7 @@ retaining all other method instructions, media/resources and other DEX files.
 Device acceptance remains pending; see `release_notes_v149.md`.
 
 
-## v150 native-size icons / beside-Effects packing (current)
+## v150 native-size icons / beside-Effects packing (historical)
 
 Retains the stable v149 completion callback and native v127 paging pipeline.
 The helper now finds the native Video Effects cell and packs added registry
@@ -245,3 +245,43 @@ smaller icons/cells, native action retention, overflow, resizing and rollback.
 It is not Android display/touch instrumentation. Older append-only and 36dp
 checks are historical contracts. See `release_notes_v150.md` for results and
 remaining on-phone acceptance limitations.
+
+
+## v151 measured 2x4 slides + Object/Element tools (current)
+
+The user reported clipped button content and requested eight buttons per slide,
+plus access from the Object/Element panel by swiping upward. This explicitly
+extends the earlier AMZP-only placement scope.
+
+AMZP Tools reuses native pager/page objects and gestures, but now creates exactly
+two rows of four slots per page. New entries stay immediately after Effects in
+inventory order. Cell heights start at 68dp and are expanded from each button's
+natural measured icon/text height at the actual column width. The pager has
+room for both rows and the existing dots have a separate footer. The native
+`ytw` shrink pass is guarded only when the helper has successfully taken over
+sizing; unmanaged/fallback layouts retain the original behavior. This prevents
+later native callbacks from shrinking the rows back into clipped buttons.
+
+`EditorsHubTools.objectTools` extends the existing `ezfmv.oo` tile array after
+`FxGlobalMenu.install`, preserving its ten original/native-scoped entries and
+adding independent Views for registry IDs 1-15. It uses the Object tab's
+existing vertical ScrollView and four-column layout, so an upward swipe reveals
+more tool rows. There is no duplicate Filters/Effects pair or home-menu hook.
+Creation is idempotent and partial additions are removed on failure. All tool
+launch IDs and vector paths, the stable v149 callback, and intro are unchanged.
+
+```sh
+.venv/bin/python toolchain_local/intro/check_tools_v151.py
+PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/intro/compile.sh
+PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/build_signed.sh v151
+.venv/bin/python toolchain_local/intro/check_v151.py deliverables/AMZP_3dlabs_v151.apk deliverables/AMZP_3dlabs_v150.apk
+.venv/bin/python toolchain_local/intro/check_hook_v149.py deliverables/AMZP_3dlabs_v151.apk
+.venv/bin/python toolchain_local/probe_release.py deliverables/AMZP_3dlabs_v151.apk v151
+.venv/bin/python toolchain_local/check_v127_scope.py deliverables/AMZP_3dlabs_v151.apk
+```
+
+Tests use JVM hierarchy/measurement fakes (including simulated font scaling),
+mocked DEX callback execution and final APK scope contracts. They are not an
+Android display/touch test. See `release_notes_v151.md` for results and pending
+real-device acceptance. Older version-specific row-height/preservation checks
+are historical, not current 2x4 layout acceptance.
