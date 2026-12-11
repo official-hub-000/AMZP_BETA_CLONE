@@ -180,7 +180,7 @@ parity was also checked directly. Prior tests did not establish on-phone visual
 correctness; Android acceptance remains pending. See `release_notes_v148.md`.
 
 
-## v149 stable completion hook (current)
+## v149 stable completion hook (historical)
 
 v148's helper-only JVM tests missed a smali integration defect: `qbte.tss`
 reuses its parameter register (`p0`) as temporary storage. Its injected exit
@@ -209,3 +209,39 @@ It is a narrow regression guard, not a general Android verifier. Scope checks
 enforce exactly the formatter restoration/caller-hook relocation while
 retaining all other method instructions, media/resources and other DEX files.
 Device acceptance remains pending; see `release_notes_v149.md`.
+
+
+## v150 native-size icons / beside-Effects packing (current)
+
+Retains the stable v149 completion callback and native v127 paging pipeline.
+The helper now finds the native Video Effects cell and packs added registry
+tools immediately after it, filling its row's next free slot before flowing
+across later rows/pages. Existing native row/page containers and original tool
+View actions are reused. New pages are created only after existing slots fill.
+New icon boxes are native 28x27dp (not 36dp), and new cells copy native heights /
+margins rather than using oversized 72dp rows. White paths/scaling are retained.
+
+Native formatting replaces some source controls. The helper must NOT restore
+abandoned first-page Presets/Back sources as extra tools. It captures utilities
+only and recovers genuinely missing named tools with duplicate protection;
+native Presets/Back controls remain. Native Filters/Effects entries are reused
+rather than adding the corresponding registry duplicates. The anchor guard and
+transactional row/page restoration prevent guessing a new layout on failure.
+
+```sh
+.venv/bin/python toolchain_local/intro/check_tools_v150.py
+PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/intro/compile.sh
+PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/build_signed.sh v150
+.venv/bin/python toolchain_local/intro/check_v150.py deliverables/AMZP_3dlabs_v150.apk deliverables/AMZP_3dlabs_v149.apk
+.venv/bin/python toolchain_local/intro/check_hook_v149.py deliverables/AMZP_3dlabs_v150.apk
+.venv/bin/python toolchain_local/probe_release.py deliverables/AMZP_3dlabs_v150.apk v150
+.venv/bin/python toolchain_local/check_v127_scope.py deliverables/AMZP_3dlabs_v150.apk
+```
+
+The new JVM test explicitly models the reported Effects row with one open slot,
+abandoned Presets/Back sources, a same-title native utility clone and genuinely
+missing tools. It checks same-row adjacency, continuous inventory order,
+smaller icons/cells, native action retention, overflow, resizing and rollback.
+It is not Android display/touch instrumentation. Older append-only and 36dp
+checks are historical contracts. See `release_notes_v150.md` for results and
+remaining on-phone acceptance limitations.

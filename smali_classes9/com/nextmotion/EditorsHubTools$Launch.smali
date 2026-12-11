@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 153
+    .line 199
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput p1, p0, Lcom/nextmotion/EditorsHubTools$Launch;->id:I
@@ -42,7 +42,7 @@
     .prologue
     const/4 v5, 0x0
 
-    .line 155
+    .line 201
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -51,7 +51,7 @@
 
     move-result-object v1
 
-    .line 156
+    .line 202
     if-eqz v1, :cond_17
 
     invoke-virtual {v1}, Landroid/app/Activity;->isFinishing()Z
@@ -66,12 +66,12 @@
 
     if-eqz v0, :cond_18
 
-    .line 160
+    .line 206
     :cond_17
     :goto_17
     return-void
 
-    .line 157
+    .line 203
     :cond_18
     :try_start_18
     iget v0, p0, Lcom/nextmotion/EditorsHubTools$Launch;->id:I
@@ -83,7 +83,7 @@
 
     goto :goto_17
 
-    .line 158
+    .line 204
     :catch_1e
     move-exception v0
 
@@ -117,7 +117,7 @@
 
     goto :goto_17
 
-    .line 159
+    .line 205
     :catch_3f
     move-exception v0
 

@@ -31,7 +31,7 @@
     .registers 4
 
     .prologue
-    .line 139
+    .line 185
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, Lcom/nextmotion/EditorsHubTools$NativeWidths;->scroll:Landroid/widget/HorizontalScrollView;
@@ -49,7 +49,7 @@
     .registers 12
 
     .prologue
-    .line 141
+    .line 187
     sub-int v0, p4, p2
 
     sub-int v1, p8, p6
@@ -68,7 +68,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 142
+    .line 188
     iget-object v0, p0, Lcom/nextmotion/EditorsHubTools$NativeWidths;->scroll:Landroid/widget/HorizontalScrollView;
 
     invoke-virtual {v0}, Landroid/widget/HorizontalScrollView;->getWidth()I
@@ -147,7 +147,7 @@
     .registers 2
 
     .prologue
-    .line 140
+    .line 186
     iget-object v0, p0, Lcom/nextmotion/EditorsHubTools$NativeWidths;->scroll:Landroid/widget/HorizontalScrollView;
 
     invoke-virtual {v0, p0}, Landroid/widget/HorizontalScrollView;->post(Ljava/lang/Runnable;)Z
