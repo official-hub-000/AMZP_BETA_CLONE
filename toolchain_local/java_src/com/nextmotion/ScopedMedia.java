@@ -15,13 +15,13 @@ public final class ScopedMedia {
     public static final class Info {public int width,height,duration;public boolean video,audio;}
     public static Info probe(File file,boolean wantVideo,boolean wantAudio)throws Exception {
         ScopedProcessor.nonempty(file);MediaExtractor ex=new MediaExtractor();Info info=new Info();
-        try{ex.setDataSource(file.getPath());
+        try{ex.setDataSource(file.getPath());ByteBuffer sample=null;
             for(int i=0;i<ex.getTrackCount();i++){MediaFormat f=ex.getTrackFormat(i);String mime=f.getString(MediaFormat.KEY_MIME);if(mime==null)continue;
                 boolean video=mime.startsWith("video/"),audio=mime.startsWith("audio/");if(!video&&!audio)continue;
                 info.video|=video;info.audio|=audio;
                 if(video){info.width=f.getInteger(MediaFormat.KEY_WIDTH);info.height=f.getInteger(MediaFormat.KEY_HEIGHT);}
                 if(f.containsKey(MediaFormat.KEY_DURATION))info.duration=Math.max(info.duration,(int)Math.min(Integer.MAX_VALUE,f.getLong(MediaFormat.KEY_DURATION)/1000L));
-                ex.selectTrack(i);ByteBuffer sample=ByteBuffer.allocate(4*1024*1024);if(ex.readSampleData(sample,0)<0)throw new IOException("Empty encoded media track");ex.unselectTrack(i);
+                ex.selectTrack(i);int capacity=f.containsKey(MediaFormat.KEY_MAX_INPUT_SIZE)?Math.max(65536,f.getInteger(MediaFormat.KEY_MAX_INPUT_SIZE)):4*1024*1024;if(capacity>64*1024*1024)throw new IOException("Encoded sample exceeds validation budget");if(sample==null||sample.capacity()<capacity)sample=ByteBuffer.allocateDirect(capacity);sample.clear();ScopedCancellation.check();if(ex.readSampleData(sample,0)<0)throw new IOException("Empty encoded media track");ex.unselectTrack(i);
             }
         }finally{ex.release();}
         if(wantVideo&&!info.video||wantAudio&&!info.audio)throw new IOException("Processor returned the wrong media type");
@@ -44,20 +44,20 @@ public final class ScopedMedia {
         try{v.setDataSource(video.getPath());a.setDataSource(audio.getPath());mux=new MediaMuxer(output.getPath(),MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4);
             int vi=track(v,"video/"),ai=track(a,"audio/");if(vi<0||ai<0)throw new IOException("Missing rendered mux tracks");
             int vo=mux.addTrack(v.getTrackFormat(vi)),ao=mux.addTrack(a.getTrackFormat(ai));mux.start();started=true;
-            copy(v,vi,mux,vo,cancel);copy(a,ai,mux,ao,cancel);success=true;
+            v.selectTrack(vi);a.selectTrack(ai);long origin=Math.min(v.getSampleTime(),a.getSampleTime());if(origin<0)throw new IOException("Missing rendered mux timestamps");copy(v,vi,mux,vo,cancel,origin);copy(a,ai,mux,ao,cancel,origin);success=true;
         }finally{try{if(mux!=null){try{if(started)mux.stop();}finally{mux.release();}}}finally{v.release();a.release();if(!success)output.delete();}}
     }
     public static void demux(File capture,File output,AtomicBoolean cancel)throws Exception {
         MediaExtractor ex=new MediaExtractor();MediaMuxer mux=null;boolean started=false,success=false;
         try{ex.setDataSource(capture.getPath());int source=track(ex,"audio/");if(source<0)throw new IOException("Native scope export has no audio track");
-            mux=new MediaMuxer(output.getPath(),MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4);int target=mux.addTrack(ex.getTrackFormat(source));mux.start();started=true;copy(ex,source,mux,target,cancel);success=true;
+            mux=new MediaMuxer(output.getPath(),MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4);int target=mux.addTrack(ex.getTrackFormat(source));mux.start();started=true;copy(ex,source,mux,target,cancel,0);success=true;
         }finally{try{if(mux!=null){try{if(started)mux.stop();}finally{mux.release();}}}finally{ex.release();if(!success)output.delete();}}
     }
     private static int track(MediaExtractor e,String prefix){for(int i=0;i<e.getTrackCount();i++)if(e.getTrackFormat(i).getString(MediaFormat.KEY_MIME).startsWith(prefix))return i;return -1;}
-    private static void copy(MediaExtractor ex,int source,MediaMuxer mux,int target,AtomicBoolean cancel)throws Exception {
+    private static void copy(MediaExtractor ex,int source,MediaMuxer mux,int target,AtomicBoolean cancel,long origin)throws Exception {
         ex.selectTrack(source);int capacity=4*1024*1024;MediaFormat format=ex.getTrackFormat(source);if(format.containsKey(MediaFormat.KEY_MAX_INPUT_SIZE))capacity=Math.max(capacity,format.getInteger(MediaFormat.KEY_MAX_INPUT_SIZE));
         if(capacity>64*1024*1024)throw new IOException("Encoded sample exceeds staging budget");ByteBuffer buffer=ByteBuffer.allocateDirect(capacity);MediaCodec.BufferInfo info=new MediaCodec.BufferInfo();long first=-1,last=-1;
-        for(;;){ScopedFrames.check(cancel);buffer.clear();int n=ex.readSampleData(buffer,0);if(n<0)break;if(n>=capacity)throw new IOException("Encoded sample exceeds buffer");long pts=ex.getSampleTime();if(first<0)first=pts;pts-=first;if(pts<last)throw new IOException("Non-monotonic exported media");last=pts;info.set(0,n,pts,ex.getSampleFlags());mux.writeSampleData(target,buffer,info);ex.advance();}
+        for(;;){ScopedFrames.check(cancel);buffer.clear();int n=ex.readSampleData(buffer,0);if(n<0)break;if(n>=capacity)throw new IOException("Encoded sample exceeds buffer");long pts=ex.getSampleTime();if(first<0)first=pts;pts-=origin;if(pts<0||pts<last)throw new IOException("Non-monotonic exported media");last=pts;info.set(0,n,pts,ex.getSampleFlags());mux.writeSampleData(target,buffer,info);ex.advance();}
         if(first<0)throw new IOException("No exported media samples");
     }
     public static final class Animation {public final List<File> frames=new ArrayList<File>();public final List<Integer> ends=new ArrayList<Integer>();public int width,height,duration;}

@@ -220,7 +220,9 @@
 .method public static open(Landroid/app/Activity;IZ)V
     .locals 7
 
-    :try_start_0
+    const/16 v4, 0xd
+
+    :try_start_2
     invoke-static {p1}, Lcom/nextmotion/ScopedTools;->check(I)V
 
     invoke-static {p0, p2}, Lcom/nextmotion/ScopedScene;->capture(Landroid/app/Activity;Z)Ljava/lang/Object;
@@ -233,11 +235,11 @@
 
     new-instance v3, Ljava/lang/StringBuilder;
 
-    if-eqz p2, :cond_f3
+    if-eqz p2, :cond_15e
 
     const-string v0, "Full root composition"
 
-    :goto_10
+    :goto_12
     invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
@@ -290,7 +292,15 @@
 
     move-result v3
 
-    if-eqz v3, :cond_5a
+    if-eqz v3, :cond_64
+
+    if-nez p2, :cond_162
+
+    invoke-static {p1}, Lcom/nextmotion/ScopedAlpha;->supports(I)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_162
 
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -300,7 +310,7 @@
 
     invoke-direct {v3, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    const-string v0, "\nMovie processing flattens transparency. Original remains available."
+    const-string v0, "\nTransparent layer path: timed RGBA PNG frames (not an opaque MP4)."
 
     invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -310,10 +320,110 @@
 
     move-result-object v0
 
-    :cond_5a
-    const/16 v3, 0xd
+    :cond_64
+    :goto_64
+    if-nez p2, :cond_7c
 
-    if-ne p1, v3, :cond_71
+    const/4 v3, 0x7
+
+    if-ne p1, v3, :cond_7c
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {v3, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    const-string v0, "\nRGBA mode uses premultiplied neighboring-frame motion blur."
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    :cond_7c
+    if-nez p2, :cond_95
+
+    const/16 v3, 0x8
+
+    if-ne p1, v3, :cond_95
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {v3, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    const-string v0, "\nRGBA mode stabilizes translation; it does not correct rotation or perspective."
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    :cond_95
+    if-nez p2, :cond_ae
+
+    const/16 v3, 0xb
+
+    if-ne p1, v3, :cond_ae
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {v3, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    const-string v0, "\nRGBA mode uses premultiplied frame blending, not optical flow."
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    :cond_ae
+    if-eq p1, v4, :cond_b4
+
+    const/16 v3, 0xf
+
+    if-ne p1, v3, :cond_c7
+
+    :cond_b4
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {v3, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    const-string v0, "\nWebP preserves alpha (lossless RGB on Android 11+); MP4/GIF paths are opaque. WebP is silent."
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    :cond_c7
+    if-ne p1, v4, :cond_dc
 
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -333,10 +443,10 @@
 
     move-result-object v0
 
-    :cond_71
+    :cond_dc
     const/4 v3, 0x4
 
-    if-ne p1, v3, :cond_87
+    if-ne p1, v3, :cond_f2
 
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -356,7 +466,7 @@
 
     move-result-object v0
 
-    :cond_87
+    :cond_f2
     new-instance v3, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v3, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -459,20 +569,41 @@
 
     invoke-virtual {v1}, Landroid/app/AlertDialog;->show()V
 
-    :goto_f2
+    :goto_15d
     return-void
 
-    :cond_f3
+    :cond_15e
     const-string v0, "Captured selected layer"
-    :try_end_f5
-    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_f5} :catch_f7
 
-    goto/16 :goto_10
+    goto/16 :goto_12
 
-    :catch_f7
+    :cond_162
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {v3, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    const-string v0, "\nH.264/H.265 movie encoding is opaque. Masks/backdrop blends are rejected when alpha cannot be kept."
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    :try_end_174
+    .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_174} :catch_177
+
+    move-result-object v0
+
+    goto/16 :goto_64
+
+    :catch_177
     move-exception v0
 
     invoke-static {p0, v0}, Lcom/nextmotion/ScopedEntry;->error(Landroid/app/Activity;Ljava/lang/Throwable;)V
 
-    goto :goto_f2
+    goto :goto_15d
 .end method

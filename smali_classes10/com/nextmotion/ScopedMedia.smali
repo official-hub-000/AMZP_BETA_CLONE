@@ -879,8 +879,8 @@
     goto/16 :goto_126
 .end method
 
-.method private static copy(Landroid/media/MediaExtractor;ILandroid/media/MediaMuxer;ILjava/util/concurrent/atomic/AtomicBoolean;)V
-    .locals 16
+.method private static copy(Landroid/media/MediaExtractor;ILandroid/media/MediaMuxer;ILjava/util/concurrent/atomic/AtomicBoolean;J)V
+    .locals 17
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -962,7 +962,7 @@
 
     cmp-long v2, v10, v2
 
-    if-gez v2, :cond_89
+    if-gez v2, :cond_90
 
     new-instance v2, Ljava/io/IOException;
 
@@ -997,12 +997,19 @@
     move-wide v10, v6
 
     :cond_68
-    sub-long/2addr v6, v10
+    sub-long v6, v6, p5
+
+    const-wide/16 v14, 0x0
+
+    cmp-long v4, v6, v14
+
+    if-ltz v4, :cond_74
 
     cmp-long v4, v6, v8
 
-    if-gez v4, :cond_75
+    if-gez v4, :cond_7c
 
+    :cond_74
     new-instance v2, Ljava/io/IOException;
 
     const-string v3, "Non-monotonic exported media"
@@ -1011,7 +1018,7 @@
 
     throw v2
 
-    :cond_75
+    :cond_7c
     const/4 v4, 0x0
 
     invoke-virtual/range {p0 .. p0}, Landroid/media/MediaExtractor;->getSampleFlags()I
@@ -1032,46 +1039,46 @@
 
     goto :goto_36
 
-    :cond_89
+    :cond_90
     return-void
 .end method
 
 .method public static demux(Ljava/io/File;Ljava/io/File;Ljava/util/concurrent/atomic/AtomicBoolean;)V
-    .locals 7
+    .locals 9
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
         }
     .end annotation
 
-    const/4 v1, 0x0
+    const/4 v5, 0x0
 
-    new-instance v4, Landroid/media/MediaExtractor;
+    new-instance v1, Landroid/media/MediaExtractor;
 
-    invoke-direct {v4}, Landroid/media/MediaExtractor;-><init>()V
+    invoke-direct {v1}, Landroid/media/MediaExtractor;-><init>()V
 
-    const/4 v2, 0x0
+    const/4 v4, 0x0
 
     :try_start_7
     invoke-virtual {p0}, Ljava/io/File;->getPath()Ljava/lang/String;
 
     move-result-object v0
 
-    invoke-virtual {v4, v0}, Landroid/media/MediaExtractor;->setDataSource(Ljava/lang/String;)V
+    invoke-virtual {v1, v0}, Landroid/media/MediaExtractor;->setDataSource(Ljava/lang/String;)V
 
     const-string v0, "audio/"
 
-    invoke-static {v4, v0}, Lcom/nextmotion/ScopedMedia;->track(Landroid/media/MediaExtractor;Ljava/lang/String;)I
+    invoke-static {v1, v0}, Lcom/nextmotion/ScopedMedia;->track(Landroid/media/MediaExtractor;Ljava/lang/String;)I
 
-    move-result v0
+    move-result v2
 
-    if-gez v0, :cond_30
+    if-gez v2, :cond_32
 
     new-instance v0, Ljava/io/IOException;
 
-    const-string v3, "Native scope export has no audio track"
+    const-string v2, "Native scope export has no audio track"
 
-    invoke-direct {v0, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+    invoke-direct {v0, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw v0
     :try_end_1e
@@ -1080,189 +1087,207 @@
     :catchall_1e
     move-exception v0
 
-    :goto_1f
-    if-eqz v2, :cond_29
+    move v2, v5
 
-    if-eqz v1, :cond_26
+    move-object v3, v4
 
-    :try_start_23
-    invoke-virtual {v2}, Landroid/media/MediaMuxer;->stop()V
-    :try_end_26
-    .catchall {:try_start_23 .. :try_end_26} :catchall_55
+    :goto_21
+    if-eqz v3, :cond_2b
 
-    :cond_26
-    :try_start_26
-    invoke-virtual {v2}, Landroid/media/MediaMuxer;->release()V
-    :try_end_29
-    .catchall {:try_start_26 .. :try_end_29} :catchall_5a
+    if-eqz v2, :cond_28
 
-    :cond_29
-    invoke-virtual {v4}, Landroid/media/MediaExtractor;->release()V
+    :try_start_25
+    invoke-virtual {v3}, Landroid/media/MediaMuxer;->stop()V
+    :try_end_28
+    .catchall {:try_start_25 .. :try_end_28} :catchall_5a
+
+    :cond_28
+    :try_start_28
+    invoke-virtual {v3}, Landroid/media/MediaMuxer;->release()V
+    :try_end_2b
+    .catchall {:try_start_28 .. :try_end_2b} :catchall_5f
+
+    :cond_2b
+    invoke-virtual {v1}, Landroid/media/MediaExtractor;->release()V
 
     invoke-virtual {p1}, Ljava/io/File;->delete()Z
 
     throw v0
 
-    :cond_30
-    :try_start_30
+    :cond_32
+    :try_start_32
     new-instance v3, Landroid/media/MediaMuxer;
 
     invoke-virtual {p1}, Ljava/io/File;->getPath()Ljava/lang/String;
 
-    move-result-object v5
+    move-result-object v0
 
     const/4 v6, 0x0
 
-    invoke-direct {v3, v5, v6}, Landroid/media/MediaMuxer;-><init>(Ljava/lang/String;I)V
-    :try_end_3a
-    .catchall {:try_start_30 .. :try_end_3a} :catchall_1e
+    invoke-direct {v3, v0, v6}, Landroid/media/MediaMuxer;-><init>(Ljava/lang/String;I)V
+    :try_end_3c
+    .catchall {:try_start_32 .. :try_end_3c} :catchall_1e
 
-    :try_start_3a
-    invoke-virtual {v4, v0}, Landroid/media/MediaExtractor;->getTrackFormat(I)Landroid/media/MediaFormat;
+    :try_start_3c
+    invoke-virtual {v1, v2}, Landroid/media/MediaExtractor;->getTrackFormat(I)Landroid/media/MediaFormat;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v3, v2}, Landroid/media/MediaMuxer;->addTrack(Landroid/media/MediaFormat;)I
+    invoke-virtual {v3, v0}, Landroid/media/MediaMuxer;->addTrack(Landroid/media/MediaFormat;)I
 
-    move-result v2
+    move-result v4
 
     invoke-virtual {v3}, Landroid/media/MediaMuxer;->start()V
+    :try_end_47
+    .catchall {:try_start_3c .. :try_end_47} :catchall_71
 
-    const/4 v1, 0x1
+    const/4 v8, 0x1
 
-    invoke-static {v4, v0, v3, v2, p2}, Lcom/nextmotion/ScopedMedia;->copy(Landroid/media/MediaExtractor;ILandroid/media/MediaMuxer;ILjava/util/concurrent/atomic/AtomicBoolean;)V
-    :try_end_49
-    .catchall {:try_start_3a .. :try_end_49} :catchall_6c
+    const-wide/16 v6, 0x0
 
-    if-eqz v3, :cond_51
+    move-object v5, p2
 
     :try_start_4b
-    invoke-virtual {v3}, Landroid/media/MediaMuxer;->stop()V
+    invoke-static/range {v1 .. v7}, Lcom/nextmotion/ScopedMedia;->copy(Landroid/media/MediaExtractor;ILandroid/media/MediaMuxer;ILjava/util/concurrent/atomic/AtomicBoolean;J)V
     :try_end_4e
-    .catchall {:try_start_4b .. :try_end_4e} :catchall_62
+    .catchall {:try_start_4b .. :try_end_4e} :catchall_74
 
-    :try_start_4e
+    if-eqz v3, :cond_56
+
+    :try_start_50
+    invoke-virtual {v3}, Landroid/media/MediaMuxer;->stop()V
+    :try_end_53
+    .catchall {:try_start_50 .. :try_end_53} :catchall_67
+
+    :try_start_53
     invoke-virtual {v3}, Landroid/media/MediaMuxer;->release()V
-    :try_end_51
-    .catchall {:try_start_4e .. :try_end_51} :catchall_67
+    :try_end_56
+    .catchall {:try_start_53 .. :try_end_56} :catchall_6c
 
-    :cond_51
-    invoke-virtual {v4}, Landroid/media/MediaExtractor;->release()V
+    :cond_56
+    invoke-virtual {v1}, Landroid/media/MediaExtractor;->release()V
 
     return-void
-
-    :catchall_55
-    move-exception v0
-
-    :try_start_56
-    invoke-virtual {v2}, Landroid/media/MediaMuxer;->release()V
-
-    throw v0
-    :try_end_5a
-    .catchall {:try_start_56 .. :try_end_5a} :catchall_5a
 
     :catchall_5a
     move-exception v0
 
-    invoke-virtual {v4}, Landroid/media/MediaExtractor;->release()V
+    :try_start_5b
+    invoke-virtual {v3}, Landroid/media/MediaMuxer;->release()V
+
+    throw v0
+    :try_end_5f
+    .catchall {:try_start_5b .. :try_end_5f} :catchall_5f
+
+    :catchall_5f
+    move-exception v0
+
+    invoke-virtual {v1}, Landroid/media/MediaExtractor;->release()V
 
     invoke-virtual {p1}, Ljava/io/File;->delete()Z
 
     throw v0
 
-    :catchall_62
-    move-exception v0
-
-    :try_start_63
-    invoke-virtual {v3}, Landroid/media/MediaMuxer;->release()V
-
-    throw v0
-    :try_end_67
-    .catchall {:try_start_63 .. :try_end_67} :catchall_67
-
     :catchall_67
     move-exception v0
 
-    invoke-virtual {v4}, Landroid/media/MediaExtractor;->release()V
+    :try_start_68
+    invoke-virtual {v3}, Landroid/media/MediaMuxer;->release()V
 
     throw v0
+    :try_end_6c
+    .catchall {:try_start_68 .. :try_end_6c} :catchall_6c
 
     :catchall_6c
     move-exception v0
 
-    move-object v2, v3
+    invoke-virtual {v1}, Landroid/media/MediaExtractor;->release()V
 
-    goto :goto_1f
+    throw v0
+
+    :catchall_71
+    move-exception v0
+
+    move v2, v5
+
+    goto :goto_21
+
+    :catchall_74
+    move-exception v0
+
+    move v2, v8
+
+    goto :goto_21
 .end method
 
 .method public static mux(Ljava/io/File;Ljava/io/File;Ljava/io/File;Ljava/util/concurrent/atomic/AtomicBoolean;)V
-    .locals 8
+    .locals 16
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
         }
     .end annotation
 
-    const/4 v1, 0x0
+    new-instance v1, Landroid/media/MediaExtractor;
 
-    new-instance v4, Landroid/media/MediaExtractor;
+    invoke-direct {v1}, Landroid/media/MediaExtractor;-><init>()V
 
-    invoke-direct {v4}, Landroid/media/MediaExtractor;-><init>()V
+    new-instance v9, Landroid/media/MediaExtractor;
 
-    new-instance v5, Landroid/media/MediaExtractor;
+    invoke-direct {v9}, Landroid/media/MediaExtractor;-><init>()V
 
-    invoke-direct {v5}, Landroid/media/MediaExtractor;-><init>()V
+    const/4 v4, 0x0
 
-    const/4 v3, 0x0
+    const/4 v5, 0x0
 
     :try_start_c
-    invoke-virtual {p0}, Ljava/io/File;->getPath()Ljava/lang/String;
+    invoke-virtual/range {p0 .. p0}, Ljava/io/File;->getPath()Ljava/lang/String;
 
     move-result-object v0
 
-    invoke-virtual {v4, v0}, Landroid/media/MediaExtractor;->setDataSource(Ljava/lang/String;)V
+    invoke-virtual {v1, v0}, Landroid/media/MediaExtractor;->setDataSource(Ljava/lang/String;)V
 
-    invoke-virtual {p1}, Ljava/io/File;->getPath()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v5, v0}, Landroid/media/MediaExtractor;->setDataSource(Ljava/lang/String;)V
-
-    new-instance v2, Landroid/media/MediaMuxer;
-
-    invoke-virtual {p2}, Ljava/io/File;->getPath()Ljava/lang/String;
+    invoke-virtual/range {p1 .. p1}, Ljava/io/File;->getPath()Ljava/lang/String;
 
     move-result-object v0
 
-    const/4 v6, 0x0
+    invoke-virtual {v9, v0}, Landroid/media/MediaExtractor;->setDataSource(Ljava/lang/String;)V
 
-    invoke-direct {v2, v0, v6}, Landroid/media/MediaMuxer;-><init>(Ljava/lang/String;I)V
+    new-instance v3, Landroid/media/MediaMuxer;
+
+    invoke-virtual/range {p2 .. p2}, Ljava/io/File;->getPath()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v2, 0x0
+
+    invoke-direct {v3, v0, v2}, Landroid/media/MediaMuxer;-><init>(Ljava/lang/String;I)V
     :try_end_24
-    .catchall {:try_start_c .. :try_end_24} :catchall_97
+    .catchall {:try_start_c .. :try_end_24} :catchall_c1
 
     :try_start_24
     const-string v0, "video/"
 
-    invoke-static {v4, v0}, Lcom/nextmotion/ScopedMedia;->track(Landroid/media/MediaExtractor;Ljava/lang/String;)I
+    invoke-static {v1, v0}, Lcom/nextmotion/ScopedMedia;->track(Landroid/media/MediaExtractor;Ljava/lang/String;)I
 
-    move-result v0
+    move-result v2
 
-    const-string v3, "audio/"
+    const-string v0, "audio/"
 
-    invoke-static {v5, v3}, Lcom/nextmotion/ScopedMedia;->track(Landroid/media/MediaExtractor;Ljava/lang/String;)I
+    invoke-static {v9, v0}, Lcom/nextmotion/ScopedMedia;->track(Landroid/media/MediaExtractor;Ljava/lang/String;)I
 
-    move-result v3
+    move-result v10
 
-    if-ltz v0, :cond_34
+    if-ltz v2, :cond_34
 
-    if-gez v3, :cond_51
+    if-gez v10, :cond_52
 
     :cond_34
     new-instance v0, Ljava/io/IOException;
 
-    const-string v3, "Missing rendered mux tracks"
+    const-string v2, "Missing rendered mux tracks"
 
-    invoke-direct {v0, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+    invoke-direct {v0, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw v0
     :try_end_3c
@@ -1271,124 +1296,177 @@
     :catchall_3c
     move-exception v0
 
-    :goto_3d
-    if-eqz v2, :cond_47
+    move v2, v5
 
-    if-eqz v1, :cond_44
+    :goto_3e
+    if-eqz v3, :cond_48
 
-    :try_start_41
-    invoke-virtual {v2}, Landroid/media/MediaMuxer;->stop()V
-    :try_end_44
-    .catchall {:try_start_41 .. :try_end_44} :catchall_7a
+    if-eqz v2, :cond_45
 
-    :cond_44
-    :try_start_44
-    invoke-virtual {v2}, Landroid/media/MediaMuxer;->release()V
-    :try_end_47
-    .catchall {:try_start_44 .. :try_end_47} :catchall_7f
+    :try_start_42
+    invoke-virtual {v3}, Landroid/media/MediaMuxer;->stop()V
+    :try_end_45
+    .catchall {:try_start_42 .. :try_end_45} :catchall_a4
 
-    :cond_47
-    invoke-virtual {v4}, Landroid/media/MediaExtractor;->release()V
+    :cond_45
+    :try_start_45
+    invoke-virtual {v3}, Landroid/media/MediaMuxer;->release()V
+    :try_end_48
+    .catchall {:try_start_45 .. :try_end_48} :catchall_a9
 
-    invoke-virtual {v5}, Landroid/media/MediaExtractor;->release()V
+    :cond_48
+    invoke-virtual {v1}, Landroid/media/MediaExtractor;->release()V
 
-    invoke-virtual {p2}, Ljava/io/File;->delete()Z
+    invoke-virtual {v9}, Landroid/media/MediaExtractor;->release()V
+
+    invoke-virtual/range {p2 .. p2}, Ljava/io/File;->delete()Z
 
     throw v0
 
-    :cond_51
-    :try_start_51
-    invoke-virtual {v4, v0}, Landroid/media/MediaExtractor;->getTrackFormat(I)Landroid/media/MediaFormat;
+    :cond_52
+    :try_start_52
+    invoke-virtual {v1, v2}, Landroid/media/MediaExtractor;->getTrackFormat(I)Landroid/media/MediaFormat;
 
-    move-result-object v6
+    move-result-object v0
 
-    invoke-virtual {v2, v6}, Landroid/media/MediaMuxer;->addTrack(Landroid/media/MediaFormat;)I
+    invoke-virtual {v3, v0}, Landroid/media/MediaMuxer;->addTrack(Landroid/media/MediaFormat;)I
 
-    move-result v6
+    move-result v4
 
-    invoke-virtual {v5, v3}, Landroid/media/MediaExtractor;->getTrackFormat(I)Landroid/media/MediaFormat;
+    invoke-virtual {v9, v10}, Landroid/media/MediaExtractor;->getTrackFormat(I)Landroid/media/MediaFormat;
 
-    move-result-object v7
+    move-result-object v0
 
-    invoke-virtual {v2, v7}, Landroid/media/MediaMuxer;->addTrack(Landroid/media/MediaFormat;)I
+    invoke-virtual {v3, v0}, Landroid/media/MediaMuxer;->addTrack(Landroid/media/MediaFormat;)I
 
-    move-result v7
+    move-result v12
 
-    invoke-virtual {v2}, Landroid/media/MediaMuxer;->start()V
+    invoke-virtual {v3}, Landroid/media/MediaMuxer;->start()V
+    :try_end_65
+    .catchall {:try_start_52 .. :try_end_65} :catchall_3c
 
-    const/4 v1, 0x1
+    const/4 v8, 0x1
 
-    invoke-static {v4, v0, v2, v6, p3}, Lcom/nextmotion/ScopedMedia;->copy(Landroid/media/MediaExtractor;ILandroid/media/MediaMuxer;ILjava/util/concurrent/atomic/AtomicBoolean;)V
+    :try_start_66
+    invoke-virtual {v1, v2}, Landroid/media/MediaExtractor;->selectTrack(I)V
 
-    invoke-static {v5, v3, v2, v7, p3}, Lcom/nextmotion/ScopedMedia;->copy(Landroid/media/MediaExtractor;ILandroid/media/MediaMuxer;ILjava/util/concurrent/atomic/AtomicBoolean;)V
-    :try_end_6b
-    .catchall {:try_start_51 .. :try_end_6b} :catchall_3c
+    invoke-virtual {v9, v10}, Landroid/media/MediaExtractor;->selectTrack(I)V
 
-    if-eqz v2, :cond_73
+    invoke-virtual {v1}, Landroid/media/MediaExtractor;->getSampleTime()J
 
-    :try_start_6d
-    invoke-virtual {v2}, Landroid/media/MediaMuxer;->stop()V
-    :try_end_70
-    .catchall {:try_start_6d .. :try_end_70} :catchall_8a
+    move-result-wide v6
 
-    :try_start_70
-    invoke-virtual {v2}, Landroid/media/MediaMuxer;->release()V
-    :try_end_73
-    .catchall {:try_start_70 .. :try_end_73} :catchall_8f
+    invoke-virtual {v9}, Landroid/media/MediaExtractor;->getSampleTime()J
 
-    :cond_73
-    invoke-virtual {v4}, Landroid/media/MediaExtractor;->release()V
+    move-result-wide v14
 
-    invoke-virtual {v5}, Landroid/media/MediaExtractor;->release()V
+    invoke-static {v6, v7, v14, v15}, Ljava/lang/Math;->min(JJ)J
+
+    move-result-wide v6
+
+    const-wide/16 v14, 0x0
+
+    cmp-long v0, v6, v14
+
+    if-gez v0, :cond_89
+
+    new-instance v0, Ljava/io/IOException;
+
+    const-string v2, "Missing rendered mux timestamps"
+
+    invoke-direct {v0, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :catchall_86
+    move-exception v0
+
+    move v2, v8
+
+    goto :goto_3e
+
+    :cond_89
+    move-object/from16 v5, p3
+
+    invoke-static/range {v1 .. v7}, Lcom/nextmotion/ScopedMedia;->copy(Landroid/media/MediaExtractor;ILandroid/media/MediaMuxer;ILjava/util/concurrent/atomic/AtomicBoolean;J)V
+
+    move-object v11, v3
+
+    move-object/from16 v13, p3
+
+    move-wide v14, v6
+
+    invoke-static/range {v9 .. v15}, Lcom/nextmotion/ScopedMedia;->copy(Landroid/media/MediaExtractor;ILandroid/media/MediaMuxer;ILjava/util/concurrent/atomic/AtomicBoolean;J)V
+    :try_end_95
+    .catchall {:try_start_66 .. :try_end_95} :catchall_86
+
+    if-eqz v3, :cond_9d
+
+    :try_start_97
+    invoke-virtual {v3}, Landroid/media/MediaMuxer;->stop()V
+    :try_end_9a
+    .catchall {:try_start_97 .. :try_end_9a} :catchall_b4
+
+    :try_start_9a
+    invoke-virtual {v3}, Landroid/media/MediaMuxer;->release()V
+    :try_end_9d
+    .catchall {:try_start_9a .. :try_end_9d} :catchall_b9
+
+    :cond_9d
+    invoke-virtual {v1}, Landroid/media/MediaExtractor;->release()V
+
+    invoke-virtual {v9}, Landroid/media/MediaExtractor;->release()V
 
     return-void
 
-    :catchall_7a
+    :catchall_a4
     move-exception v0
 
-    :try_start_7b
-    invoke-virtual {v2}, Landroid/media/MediaMuxer;->release()V
+    :try_start_a5
+    invoke-virtual {v3}, Landroid/media/MediaMuxer;->release()V
 
     throw v0
-    :try_end_7f
-    .catchall {:try_start_7b .. :try_end_7f} :catchall_7f
+    :try_end_a9
+    .catchall {:try_start_a5 .. :try_end_a9} :catchall_a9
 
-    :catchall_7f
+    :catchall_a9
     move-exception v0
 
-    invoke-virtual {v4}, Landroid/media/MediaExtractor;->release()V
+    invoke-virtual {v1}, Landroid/media/MediaExtractor;->release()V
 
-    invoke-virtual {v5}, Landroid/media/MediaExtractor;->release()V
+    invoke-virtual {v9}, Landroid/media/MediaExtractor;->release()V
 
-    invoke-virtual {p2}, Ljava/io/File;->delete()Z
-
-    throw v0
-
-    :catchall_8a
-    move-exception v0
-
-    :try_start_8b
-    invoke-virtual {v2}, Landroid/media/MediaMuxer;->release()V
-
-    throw v0
-    :try_end_8f
-    .catchall {:try_start_8b .. :try_end_8f} :catchall_8f
-
-    :catchall_8f
-    move-exception v0
-
-    invoke-virtual {v4}, Landroid/media/MediaExtractor;->release()V
-
-    invoke-virtual {v5}, Landroid/media/MediaExtractor;->release()V
+    invoke-virtual/range {p2 .. p2}, Ljava/io/File;->delete()Z
 
     throw v0
 
-    :catchall_97
+    :catchall_b4
     move-exception v0
 
-    move-object v2, v3
+    :try_start_b5
+    invoke-virtual {v3}, Landroid/media/MediaMuxer;->release()V
 
-    goto :goto_3d
+    throw v0
+    :try_end_b9
+    .catchall {:try_start_b5 .. :try_end_b9} :catchall_b9
+
+    :catchall_b9
+    move-exception v0
+
+    invoke-virtual {v1}, Landroid/media/MediaExtractor;->release()V
+
+    invoke-virtual {v9}, Landroid/media/MediaExtractor;->release()V
+
+    throw v0
+
+    :catchall_c1
+    move-exception v0
+
+    move v2, v5
+
+    move-object v3, v4
+
+    goto/16 :goto_3e
 .end method
 
 .method public static png(Ljava/io/File;)[I
@@ -1486,50 +1564,54 @@
         }
     .end annotation
 
-    const/4 v0, 0x0
+    const/4 v1, 0x0
 
     invoke-static {p0}, Lcom/nextmotion/ScopedProcessor;->nonempty(Ljava/io/File;)V
 
-    new-instance v1, Landroid/media/MediaExtractor;
+    new-instance v3, Landroid/media/MediaExtractor;
 
-    invoke-direct {v1}, Landroid/media/MediaExtractor;-><init>()V
+    invoke-direct {v3}, Landroid/media/MediaExtractor;-><init>()V
 
-    new-instance v2, Lcom/nextmotion/ScopedMedia$Info;
+    new-instance v4, Lcom/nextmotion/ScopedMedia$Info;
 
-    invoke-direct {v2}, Lcom/nextmotion/ScopedMedia$Info;-><init>()V
+    invoke-direct {v4}, Lcom/nextmotion/ScopedMedia$Info;-><init>()V
 
     :try_start_e
     invoke-virtual {p0}, Ljava/io/File;->getPath()Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v0
 
-    invoke-virtual {v1, v3}, Landroid/media/MediaExtractor;->setDataSource(Ljava/lang/String;)V
+    invoke-virtual {v3, v0}, Landroid/media/MediaExtractor;->setDataSource(Ljava/lang/String;)V
 
-    :goto_15
-    invoke-virtual {v1}, Landroid/media/MediaExtractor;->getTrackCount()I
-    :try_end_18
-    .catchall {:try_start_e .. :try_end_18} :catchall_a6
+    const/4 v0, 0x0
 
-    move-result v3
+    move v2, v1
 
-    if-lt v0, v3, :cond_32
+    :goto_17
+    invoke-virtual {v3}, Landroid/media/MediaExtractor;->getTrackCount()I
+    :try_end_1a
+    .catchall {:try_start_e .. :try_end_1a} :catchall_b4
 
-    invoke-virtual {v1}, Landroid/media/MediaExtractor;->release()V
+    move-result v1
 
-    if-eqz p1, :cond_24
+    if-lt v2, v1, :cond_34
 
-    iget-boolean v0, v2, Lcom/nextmotion/ScopedMedia$Info;->video:Z
+    invoke-virtual {v3}, Landroid/media/MediaExtractor;->release()V
 
-    if-eqz v0, :cond_2a
+    if-eqz p1, :cond_26
 
-    :cond_24
-    if-eqz p2, :cond_af
+    iget-boolean v0, v4, Lcom/nextmotion/ScopedMedia$Info;->video:Z
 
-    iget-boolean v0, v2, Lcom/nextmotion/ScopedMedia$Info;->audio:Z
+    if-eqz v0, :cond_2c
 
-    if-nez v0, :cond_af
+    :cond_26
+    if-eqz p2, :cond_e2
 
-    :cond_2a
+    iget-boolean v0, v4, Lcom/nextmotion/ScopedMedia$Info;->audio:Z
+
+    if-nez v0, :cond_e2
+
+    :cond_2c
     new-instance v0, Ljava/io/IOException;
 
     const-string v1, "Processor returned the wrong media type"
@@ -1538,90 +1620,92 @@
 
     throw v0
 
-    :cond_32
-    :try_start_32
-    invoke-virtual {v1, v0}, Landroid/media/MediaExtractor;->getTrackFormat(I)Landroid/media/MediaFormat;
+    :cond_34
+    :try_start_34
+    invoke-virtual {v3, v2}, Landroid/media/MediaExtractor;->getTrackFormat(I)Landroid/media/MediaFormat;
 
-    move-result-object v3
+    move-result-object v1
 
-    const-string v4, "mime"
+    const-string v5, "mime"
 
-    invoke-virtual {v3, v4}, Landroid/media/MediaFormat;->getString(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v1, v5}, Landroid/media/MediaFormat;->getString(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v5
 
-    if-nez v4, :cond_41
+    if-nez v5, :cond_44
 
-    :cond_3e
-    :goto_3e
-    add-int/lit8 v0, v0, 0x1
+    :cond_40
+    :goto_40
+    add-int/lit8 v1, v2, 0x1
 
-    goto :goto_15
+    move v2, v1
 
-    :cond_41
-    const-string v5, "video/"
+    goto :goto_17
 
-    invoke-virtual {v4, v5}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    :cond_44
+    const-string v6, "video/"
+
+    invoke-virtual {v5, v6}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v6
+
+    const-string v7, "audio/"
+
+    invoke-virtual {v5, v7}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v5
 
-    const-string v6, "audio/"
+    if-nez v6, :cond_54
 
-    invoke-virtual {v4, v6}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    if-eqz v5, :cond_40
 
-    move-result v4
+    :cond_54
+    iget-boolean v7, v4, Lcom/nextmotion/ScopedMedia$Info;->video:Z
 
-    if-nez v5, :cond_51
+    or-int/2addr v7, v6
 
-    if-eqz v4, :cond_3e
+    iput-boolean v7, v4, Lcom/nextmotion/ScopedMedia$Info;->video:Z
 
-    :cond_51
-    iget-boolean v6, v2, Lcom/nextmotion/ScopedMedia$Info;->video:Z
+    iget-boolean v7, v4, Lcom/nextmotion/ScopedMedia$Info;->audio:Z
 
-    or-int/2addr v6, v5
+    or-int/2addr v5, v7
 
-    iput-boolean v6, v2, Lcom/nextmotion/ScopedMedia$Info;->video:Z
+    iput-boolean v5, v4, Lcom/nextmotion/ScopedMedia$Info;->audio:Z
 
-    iget-boolean v6, v2, Lcom/nextmotion/ScopedMedia$Info;->audio:Z
+    if-eqz v6, :cond_70
 
-    or-int/2addr v4, v6
+    const-string v5, "width"
 
-    iput-boolean v4, v2, Lcom/nextmotion/ScopedMedia$Info;->audio:Z
+    invoke-virtual {v1, v5}, Landroid/media/MediaFormat;->getInteger(Ljava/lang/String;)I
 
-    if-eqz v5, :cond_6d
+    move-result v5
 
-    const-string v4, "width"
+    iput v5, v4, Lcom/nextmotion/ScopedMedia$Info;->width:I
 
-    invoke-virtual {v3, v4}, Landroid/media/MediaFormat;->getInteger(Ljava/lang/String;)I
+    const-string v5, "height"
 
-    move-result v4
+    invoke-virtual {v1, v5}, Landroid/media/MediaFormat;->getInteger(Ljava/lang/String;)I
 
-    iput v4, v2, Lcom/nextmotion/ScopedMedia$Info;->width:I
+    move-result v5
 
-    const-string v4, "height"
+    iput v5, v4, Lcom/nextmotion/ScopedMedia$Info;->height:I
 
-    invoke-virtual {v3, v4}, Landroid/media/MediaFormat;->getInteger(Ljava/lang/String;)I
+    :cond_70
+    const-string v5, "durationUs"
 
-    move-result v4
+    invoke-virtual {v1, v5}, Landroid/media/MediaFormat;->containsKey(Ljava/lang/String;)Z
 
-    iput v4, v2, Lcom/nextmotion/ScopedMedia$Info;->height:I
+    move-result v5
 
-    :cond_6d
-    const-string v4, "durationUs"
+    if-eqz v5, :cond_91
 
-    invoke-virtual {v3, v4}, Landroid/media/MediaFormat;->containsKey(Ljava/lang/String;)Z
-
-    move-result v4
-
-    if-eqz v4, :cond_8e
-
-    iget v4, v2, Lcom/nextmotion/ScopedMedia$Info;->duration:I
+    iget v5, v4, Lcom/nextmotion/ScopedMedia$Info;->duration:I
 
     const-wide/32 v6, 0x7fffffff
 
-    const-string v5, "durationUs"
+    const-string v8, "durationUs"
 
-    invoke-virtual {v3, v5}, Landroid/media/MediaFormat;->getLong(Ljava/lang/String;)J
+    invoke-virtual {v1, v8}, Landroid/media/MediaFormat;->getLong(Ljava/lang/String;)J
 
     move-result-wide v8
 
@@ -1633,62 +1717,113 @@
 
     move-result-wide v6
 
-    long-to-int v3, v6
+    long-to-int v6, v6
 
-    invoke-static {v4, v3}, Ljava/lang/Math;->max(II)I
+    invoke-static {v5, v6}, Ljava/lang/Math;->max(II)I
 
-    move-result v3
+    move-result v5
 
-    iput v3, v2, Lcom/nextmotion/ScopedMedia$Info;->duration:I
+    iput v5, v4, Lcom/nextmotion/ScopedMedia$Info;->duration:I
 
-    :cond_8e
-    invoke-virtual {v1, v0}, Landroid/media/MediaExtractor;->selectTrack(I)V
+    :cond_91
+    invoke-virtual {v3, v2}, Landroid/media/MediaExtractor;->selectTrack(I)V
 
-    const/high16 v3, 0x400000
+    const-string v5, "max-input-size"
 
-    invoke-static {v3}, Ljava/nio/ByteBuffer;->allocate(I)Ljava/nio/ByteBuffer;
+    invoke-virtual {v1, v5}, Landroid/media/MediaFormat;->containsKey(Ljava/lang/String;)Z
 
-    move-result-object v3
+    move-result v5
 
-    const/4 v4, 0x0
+    if-eqz v5, :cond_b9
 
-    invoke-virtual {v1, v3, v4}, Landroid/media/MediaExtractor;->readSampleData(Ljava/nio/ByteBuffer;I)I
+    const/high16 v5, 0x10000
 
-    move-result v3
+    const-string v6, "max-input-size"
 
-    if-gez v3, :cond_ab
+    invoke-virtual {v1, v6}, Landroid/media/MediaFormat;->getInteger(Ljava/lang/String;)I
+
+    move-result v1
+
+    invoke-static {v5, v1}, Ljava/lang/Math;->max(II)I
+
+    move-result v1
+
+    :goto_a8
+    const/high16 v5, 0x4000000
+
+    if-le v1, v5, :cond_bc
 
     new-instance v0, Ljava/io/IOException;
 
-    const-string v2, "Empty encoded media track"
+    const-string v1, "Encoded sample exceeds validation budget"
 
-    invoke-direct {v0, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw v0
-    :try_end_a6
-    .catchall {:try_start_32 .. :try_end_a6} :catchall_a6
+    :try_end_b4
+    .catchall {:try_start_34 .. :try_end_b4} :catchall_b4
 
-    :catchall_a6
+    :catchall_b4
     move-exception v0
 
-    invoke-virtual {v1}, Landroid/media/MediaExtractor;->release()V
+    invoke-virtual {v3}, Landroid/media/MediaExtractor;->release()V
 
     throw v0
 
-    :cond_ab
-    :try_start_ab
-    invoke-virtual {v1, v0}, Landroid/media/MediaExtractor;->unselectTrack(I)V
-    :try_end_ae
-    .catchall {:try_start_ab .. :try_end_ae} :catchall_a6
+    :cond_b9
+    const/high16 v1, 0x400000
 
-    goto :goto_3e
+    goto :goto_a8
 
-    :cond_af
+    :cond_bc
+    if-eqz v0, :cond_c4
+
+    :try_start_be
+    invoke-virtual {v0}, Ljava/nio/ByteBuffer;->capacity()I
+
+    move-result v5
+
+    if-ge v5, v1, :cond_c8
+
+    :cond_c4
+    invoke-static {v1}, Ljava/nio/ByteBuffer;->allocateDirect(I)Ljava/nio/ByteBuffer;
+
+    move-result-object v0
+
+    :cond_c8
+    invoke-virtual {v0}, Ljava/nio/ByteBuffer;->clear()Ljava/nio/Buffer;
+
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v3, v0, v1}, Landroid/media/MediaExtractor;->readSampleData(Ljava/nio/ByteBuffer;I)I
+
+    move-result v1
+
+    if-gez v1, :cond_dd
+
+    new-instance v0, Ljava/io/IOException;
+
+    const-string v1, "Empty encoded media track"
+
+    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :cond_dd
+    invoke-virtual {v3, v2}, Landroid/media/MediaExtractor;->unselectTrack(I)V
+    :try_end_e0
+    .catchall {:try_start_be .. :try_end_e0} :catchall_b4
+
+    goto/16 :goto_40
+
+    :cond_e2
     new-instance v1, Landroid/media/MediaMetadataRetriever;
 
     invoke-direct {v1}, Landroid/media/MediaMetadataRetriever;-><init>()V
 
-    :try_start_b4
+    :try_start_e7
     invoke-virtual {p0}, Ljava/io/File;->getPath()Ljava/lang/String;
 
     move-result-object v0
@@ -1701,32 +1836,32 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_cf
+    if-eqz v0, :cond_102
 
-    iget v3, v2, Lcom/nextmotion/ScopedMedia$Info;->duration:I
+    iget v2, v4, Lcom/nextmotion/ScopedMedia$Info;->duration:I
 
     invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result v0
 
-    invoke-static {v3, v0}, Ljava/lang/Math;->max(II)I
+    invoke-static {v2, v0}, Ljava/lang/Math;->max(II)I
 
     move-result v0
 
-    iput v0, v2, Lcom/nextmotion/ScopedMedia$Info;->duration:I
+    iput v0, v4, Lcom/nextmotion/ScopedMedia$Info;->duration:I
 
-    :cond_cf
-    if-eqz p1, :cond_103
+    :cond_102
+    if-eqz p1, :cond_136
 
-    const-wide/16 v4, 0x0
+    const-wide/16 v2, 0x0
 
     const/4 v0, 0x2
 
-    invoke-virtual {v1, v4, v5, v0}, Landroid/media/MediaMetadataRetriever;->getFrameAtTime(JI)Landroid/graphics/Bitmap;
+    invoke-virtual {v1, v2, v3, v0}, Landroid/media/MediaMetadataRetriever;->getFrameAtTime(JI)Landroid/graphics/Bitmap;
 
-    move-result-object v3
+    move-result-object v2
 
-    if-nez v3, :cond_e7
+    if-nez v2, :cond_11a
 
     new-instance v0, Ljava/io/IOException;
 
@@ -1735,72 +1870,72 @@
     invoke-direct {v0, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw v0
-    :try_end_e2
-    .catchall {:try_start_b4 .. :try_end_e2} :catchall_e2
+    :try_end_115
+    .catchall {:try_start_e7 .. :try_end_115} :catchall_115
 
-    :catchall_e2
+    :catchall_115
     move-exception v0
 
     invoke-virtual {v1}, Landroid/media/MediaMetadataRetriever;->release()V
 
     throw v0
 
-    :cond_e7
-    :try_start_e7
-    invoke-virtual {v3}, Landroid/graphics/Bitmap;->getWidth()I
+    :cond_11a
+    :try_start_11a
+    invoke-virtual {v2}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v0
 
-    if-lez v0, :cond_f3
+    if-lez v0, :cond_126
 
-    invoke-virtual {v3}, Landroid/graphics/Bitmap;->getHeight()I
+    invoke-virtual {v2}, Landroid/graphics/Bitmap;->getHeight()I
 
     move-result v0
 
-    if-gtz v0, :cond_100
+    if-gtz v0, :cond_133
 
-    :cond_f3
+    :cond_126
     new-instance v0, Ljava/io/IOException;
 
-    const-string v2, "Invalid decoded video"
+    const-string v3, "Invalid decoded video"
 
-    invoke-direct {v0, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+    invoke-direct {v0, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw v0
-    :try_end_fb
-    .catchall {:try_start_e7 .. :try_end_fb} :catchall_fb
+    :try_end_12e
+    .catchall {:try_start_11a .. :try_end_12e} :catchall_12e
 
-    :catchall_fb
+    :catchall_12e
     move-exception v0
 
-    :try_start_fc
-    invoke-virtual {v3}, Landroid/graphics/Bitmap;->recycle()V
+    :try_start_12f
+    invoke-virtual {v2}, Landroid/graphics/Bitmap;->recycle()V
 
     throw v0
 
-    :cond_100
-    invoke-virtual {v3}, Landroid/graphics/Bitmap;->recycle()V
-    :try_end_103
-    .catchall {:try_start_fc .. :try_end_103} :catchall_e2
+    :cond_133
+    invoke-virtual {v2}, Landroid/graphics/Bitmap;->recycle()V
+    :try_end_136
+    .catchall {:try_start_12f .. :try_end_136} :catchall_115
 
-    :cond_103
+    :cond_136
     invoke-virtual {v1}, Landroid/media/MediaMetadataRetriever;->release()V
 
-    iget v0, v2, Lcom/nextmotion/ScopedMedia$Info;->duration:I
+    iget v0, v4, Lcom/nextmotion/ScopedMedia$Info;->duration:I
 
-    if-lez v0, :cond_114
+    if-lez v0, :cond_147
 
-    if-eqz p1, :cond_11c
+    if-eqz p1, :cond_14f
 
-    iget v0, v2, Lcom/nextmotion/ScopedMedia$Info;->width:I
+    iget v0, v4, Lcom/nextmotion/ScopedMedia$Info;->width:I
 
-    if-lez v0, :cond_114
+    if-lez v0, :cond_147
 
-    iget v0, v2, Lcom/nextmotion/ScopedMedia$Info;->height:I
+    iget v0, v4, Lcom/nextmotion/ScopedMedia$Info;->height:I
 
-    if-gtz v0, :cond_11c
+    if-gtz v0, :cond_14f
 
-    :cond_114
+    :cond_147
     new-instance v0, Ljava/io/IOException;
 
     const-string v1, "Invalid processed media duration/dimensions"
@@ -1809,8 +1944,8 @@
 
     throw v0
 
-    :cond_11c
-    return-object v2
+    :cond_14f
+    return-object v4
 .end method
 
 .method private static track(Landroid/media/MediaExtractor;Ljava/lang/String;)I

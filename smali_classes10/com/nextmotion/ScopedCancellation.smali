@@ -40,9 +40,9 @@
 .method static constructor <clinit>()V
     .locals 1
 
-    new-instance v0, Ljava/lang/ThreadLocal;
+    new-instance v0, Ljava/lang/InheritableThreadLocal;
 
-    invoke-direct {v0}, Ljava/lang/ThreadLocal;-><init>()V
+    invoke-direct {v0}, Ljava/lang/InheritableThreadLocal;-><init>()V
 
     sput-object v0, Lcom/nextmotion/ScopedCancellation;->CURRENT:Ljava/lang/ThreadLocal;
 
@@ -66,25 +66,21 @@
 .method public static bind(Ljava/lang/Object;)V
     .locals 2
 
-    sget-object v0, Lcom/nextmotion/ScopedCancellation;->CURRENT:Ljava/lang/ThreadLocal;
-
-    invoke-virtual {v0}, Ljava/lang/ThreadLocal;->get()Ljava/lang/Object;
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->current()Lcom/nextmotion/ScopedCancellation$State;
 
     move-result-object v0
 
-    check-cast v0, Lcom/nextmotion/ScopedCancellation$State;
+    if-nez v0, :cond_7
 
-    if-nez v0, :cond_b
-
-    :goto_a
+    :goto_6
     return-void
 
-    :cond_b
+    :cond_7
     sget-object v1, Lcom/nextmotion/ScopedCancellation;->LIVE:Ljava/util/IdentityHashMap;
 
     monitor-enter v1
 
-    :try_start_e
+    :try_start_a
     iput-object p0, v0, Lcom/nextmotion/ScopedCancellation$State;->worker:Ljava/lang/Object;
 
     iget-object v0, v0, Lcom/nextmotion/ScopedCancellation$State;->token:Ljava/util/concurrent/atomic/AtomicBoolean;
@@ -93,21 +89,21 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1b
+    if-eqz v0, :cond_17
 
     invoke-static {p0}, Lcom/nextmotion/ScopedCancellation;->cancel(Ljava/lang/Object;)V
 
-    :cond_1b
+    :cond_17
     monitor-exit v1
 
-    goto :goto_a
+    goto :goto_6
 
-    :catchall_1d
+    :catchall_19
     move-exception v0
 
     monitor-exit v1
-    :try_end_1f
-    .catchall {:try_start_e .. :try_end_1f} :catchall_1d
+    :try_end_1b
+    .catchall {:try_start_a .. :try_end_1b} :catchall_19
 
     throw v0
 .end method
@@ -151,41 +147,33 @@
 .method public static cancelled(Z)Z
     .locals 1
 
-    sget-object v0, Lcom/nextmotion/ScopedCancellation;->CURRENT:Ljava/lang/ThreadLocal;
-
-    invoke-virtual {v0}, Ljava/lang/ThreadLocal;->get()Ljava/lang/Object;
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->current()Lcom/nextmotion/ScopedCancellation$State;
 
     move-result-object v0
 
-    check-cast v0, Lcom/nextmotion/ScopedCancellation$State;
+    if-nez v0, :cond_7
 
-    if-nez v0, :cond_b
-
-    :goto_a
+    :goto_6
     return p0
 
-    :cond_b
+    :cond_7
     iget-object v0, v0, Lcom/nextmotion/ScopedCancellation$State;->token:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
 
     move-result p0
 
-    goto :goto_a
+    goto :goto_6
 .end method
 
 .method public static check()V
     .locals 3
 
-    sget-object v0, Lcom/nextmotion/ScopedCancellation;->CURRENT:Ljava/lang/ThreadLocal;
-
-    invoke-virtual {v0}, Ljava/lang/ThreadLocal;->get()Ljava/lang/Object;
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->current()Lcom/nextmotion/ScopedCancellation$State;
 
     move-result-object v0
 
-    check-cast v0, Lcom/nextmotion/ScopedCancellation$State;
-
-    if-eqz v0, :cond_20
+    if-eqz v0, :cond_1c
 
     iget-object v1, v0, Lcom/nextmotion/ScopedCancellation$State;->token:Ljava/util/concurrent/atomic/AtomicBoolean;
 
@@ -193,7 +181,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_20
+    if-eqz v1, :cond_1c
 
     iget-object v0, v0, Lcom/nextmotion/ScopedCancellation$State;->legacy:[Z
 
@@ -211,12 +199,12 @@
 
     throw v0
 
-    :cond_20
+    :cond_1c
     return-void
 .end method
 
-.method public static enter(Ljava/util/concurrent/atomic/AtomicBoolean;[Z)V
-    .locals 3
+.method private static current()Lcom/nextmotion/ScopedCancellation$State;
+    .locals 2
 
     sget-object v0, Lcom/nextmotion/ScopedCancellation;->CURRENT:Ljava/lang/ThreadLocal;
 
@@ -224,7 +212,32 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_10
+    check-cast v0, Lcom/nextmotion/ScopedCancellation$State;
+
+    if-eqz v0, :cond_14
+
+    iget-boolean v1, v0, Lcom/nextmotion/ScopedCancellation$State;->active:Z
+
+    if-nez v1, :cond_14
+
+    sget-object v0, Lcom/nextmotion/ScopedCancellation;->CURRENT:Ljava/lang/ThreadLocal;
+
+    invoke-virtual {v0}, Ljava/lang/ThreadLocal;->remove()V
+
+    const/4 v0, 0x0
+
+    :cond_14
+    return-object v0
+.end method
+
+.method public static enter(Ljava/util/concurrent/atomic/AtomicBoolean;[Z)V
+    .locals 3
+
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->current()Lcom/nextmotion/ScopedCancellation$State;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_e
 
     new-instance v0, Ljava/lang/IllegalStateException;
 
@@ -234,7 +247,7 @@
 
     throw v0
 
-    :cond_10
+    :cond_e
     new-instance v0, Lcom/nextmotion/ScopedCancellation$State;
 
     invoke-direct {v0, p0, p1}, Lcom/nextmotion/ScopedCancellation$State;-><init>(Ljava/util/concurrent/atomic/AtomicBoolean;[Z)V
@@ -243,14 +256,14 @@
 
     monitor-enter v1
 
-    :try_start_18
+    :try_start_16
     sget-object v2, Lcom/nextmotion/ScopedCancellation;->LIVE:Ljava/util/IdentityHashMap;
 
     invoke-virtual {v2, p0}, Ljava/util/IdentityHashMap;->containsKey(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_2b
+    if-eqz v2, :cond_29
 
     new-instance v0, Ljava/lang/IllegalStateException;
 
@@ -260,24 +273,24 @@
 
     throw v0
 
-    :catchall_28
+    :catchall_26
     move-exception v0
 
     monitor-exit v1
-    :try_end_2a
-    .catchall {:try_start_18 .. :try_end_2a} :catchall_28
+    :try_end_28
+    .catchall {:try_start_16 .. :try_end_28} :catchall_26
 
     throw v0
 
-    :cond_2b
-    :try_start_2b
+    :cond_29
+    :try_start_29
     sget-object v2, Lcom/nextmotion/ScopedCancellation;->LIVE:Ljava/util/IdentityHashMap;
 
     invoke-virtual {v2, p0, v0}, Ljava/util/IdentityHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     monitor-exit v1
-    :try_end_31
-    .catchall {:try_start_2b .. :try_end_31} :catchall_28
+    :try_end_2f
+    .catchall {:try_start_29 .. :try_end_2f} :catchall_26
 
     sget-object v1, Lcom/nextmotion/ScopedCancellation;->CURRENT:Ljava/lang/ThreadLocal;
 
@@ -289,21 +302,17 @@
 .method public static leave()V
     .locals 4
 
-    sget-object v0, Lcom/nextmotion/ScopedCancellation;->CURRENT:Ljava/lang/ThreadLocal;
-
-    invoke-virtual {v0}, Ljava/lang/ThreadLocal;->get()Ljava/lang/Object;
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->current()Lcom/nextmotion/ScopedCancellation$State;
 
     move-result-object v0
 
-    check-cast v0, Lcom/nextmotion/ScopedCancellation$State;
-
-    if-eqz v0, :cond_1d
+    if-eqz v0, :cond_1c
 
     sget-object v1, Lcom/nextmotion/ScopedCancellation;->LIVE:Ljava/util/IdentityHashMap;
 
     monitor-enter v1
 
-    :try_start_d
+    :try_start_9
     sget-object v2, Lcom/nextmotion/ScopedCancellation;->LIVE:Ljava/util/IdentityHashMap;
 
     iget-object v3, v0, Lcom/nextmotion/ScopedCancellation$State;->token:Ljava/util/concurrent/atomic/AtomicBoolean;
@@ -314,24 +323,28 @@
 
     iput-object v2, v0, Lcom/nextmotion/ScopedCancellation$State;->worker:Ljava/lang/Object;
 
+    const/4 v2, 0x0
+
+    iput-boolean v2, v0, Lcom/nextmotion/ScopedCancellation$State;->active:Z
+
     monitor-exit v1
-    :try_end_18
-    .catchall {:try_start_d .. :try_end_18} :catchall_1e
+    :try_end_17
+    .catchall {:try_start_9 .. :try_end_17} :catchall_1d
 
     sget-object v0, Lcom/nextmotion/ScopedCancellation;->CURRENT:Ljava/lang/ThreadLocal;
 
     invoke-virtual {v0}, Ljava/lang/ThreadLocal;->remove()V
 
-    :cond_1d
+    :cond_1c
     return-void
 
-    :catchall_1e
+    :catchall_1d
     move-exception v0
 
-    :try_start_1f
+    :try_start_1e
     monitor-exit v1
-    :try_end_20
-    .catchall {:try_start_1f .. :try_end_20} :catchall_1e
+    :try_end_1f
+    .catchall {:try_start_1e .. :try_end_1f} :catchall_1d
 
     throw v0
 .end method

@@ -11775,6 +11775,8 @@
     check-cast v5, Ljava/lang/Long;
 
     :goto_3
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
+
     invoke-virtual {v5}, Ljava/lang/Long;->longValue()J
 
     move-result-wide v13
@@ -13104,6 +13106,8 @@
     const/4 v6, 0x0
 
     :goto_0
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
+
     new-array v7, v1, [Ljava/lang/Object;
 
     const v8, 0x8f56
@@ -13647,6 +13651,8 @@
     check-cast p0, Ljava/util/Iterator;
 
     :goto_0
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
+
     new-array v3, v2, [Ljava/lang/Object;
 
     const v4, 0xdad7

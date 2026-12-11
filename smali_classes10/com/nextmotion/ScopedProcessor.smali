@@ -1685,14 +1685,12 @@
 .end method
 
 .method public static run(Ljava/lang/Object;Landroid/content/Context;Ljava/lang/Object;[ZLjava/io/File;)V
-    .locals 7
+    .locals 6
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
         }
     .end annotation
-
-    const/4 v6, 0x0
 
     const/4 v5, 0x0
 
@@ -1700,7 +1698,7 @@
 
     invoke-static {p0}, Lcom/nextmotion/ScopedCancellation;->bind(Ljava/lang/Object;)V
 
-    :try_start_8
+    :try_start_7
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -1734,26 +1732,10 @@
     aput-object p4, v3, v4
 
     invoke-static {v0, p0, v1, v2, v3}, Lcom/nextmotion/ScopedNative;->invoke(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
-    :try_end_26
-    .catchall {:try_start_8 .. :try_end_26} :catchall_41
+    :try_end_25
+    .catchall {:try_start_7 .. :try_end_25} :catchall_2f
 
-    invoke-static {v6}, Lcom/nextmotion/ScopedCancellation;->bind(Ljava/lang/Object;)V
-
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/Class;->getName()Ljava/lang/String;
-
-    move-result-object v0
-
-    const-string v1, "cancel"
-
-    const-string v2, ""
-
-    new-array v3, v5, [Ljava/lang/Object;
-
-    invoke-static {v0, p0, v1, v2, v3}, Lcom/nextmotion/ScopedNative;->invoke(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-static {v5}, Lcom/nextmotion/ScopedCancellation;->bind(Ljava/lang/Object;)V
 
     invoke-static {p3}, Lcom/nextmotion/ScopedProcessor;->check([Z)V
 
@@ -1761,26 +1743,10 @@
 
     return-void
 
-    :catchall_41
+    :catchall_2f
     move-exception v0
 
-    invoke-static {v6}, Lcom/nextmotion/ScopedCancellation;->bind(Ljava/lang/Object;)V
-
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/Class;->getName()Ljava/lang/String;
-
-    move-result-object v1
-
-    const-string v2, "cancel"
-
-    const-string v3, ""
-
-    new-array v4, v5, [Ljava/lang/Object;
-
-    invoke-static {v1, p0, v2, v3, v4}, Lcom/nextmotion/ScopedNative;->invoke(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-static {v5}, Lcom/nextmotion/ScopedCancellation;->bind(Ljava/lang/Object;)V
 
     throw v0
 .end method

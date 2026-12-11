@@ -33,7 +33,7 @@ public final class ScopedJob implements Runnable {
     }
     public static void start(Activity activity,Object scope,int id,int option)throws Exception {
         if(!ScopedScene.valid(scope))throw new IllegalStateException("Captured editor changed before processing");
-        if(ScopedTools.movie(id)&&ScopedScene.composited(scope))throw new IllegalArgumentException("This movie processor does not preserve the alpha needed for a clipping mask or backdrop blend. Use a frame-based tool; original unchanged.");
+        if(ScopedTools.movie(id)&&!ScopedAlpha.supports(id)&&!ScopedAlpha.encoded(id,option)&&ScopedScene.composited(scope))throw new IllegalArgumentException("This movie processor does not preserve the alpha needed for a clipping mask or backdrop blend. Use a frame-based tool; original unchanged.");
         if(!ACTIVE.compareAndSet(false,true))throw new IllegalStateException("Another editor tool is still processing or cancelling");
         ScopedJob job=null;
         try{Object scene=ScopedScene.renderScene(scope),audio=ScopedScene.audioScene(scope);job=new ScopedJob(activity,scope,scene,audio,id,option);job.main.post(job.watch);new Thread(job,"AMZP-scoped-tool-"+id).start();}
@@ -56,14 +56,14 @@ public final class ScopedJob implements Runnable {
     }
     public void run(){Object result=null;Throwable failure=null;
         ScopedCancellation.enter(cancelled,nativeCancel);
-        try{ScopedCancellation.check();File parent=new File(context.getFilesDir(),"scoped_results");if(!parent.isDirectory()&&!parent.mkdirs())throw new IOException("Cannot create result storage");directory=new File(parent,UUID.randomUUID().toString());if(!directory.mkdir())throw new IOException("Cannot create request storage");
+        try{ScopedModels.enter();ScopedCancellation.check();File parent=new File(context.getFilesDir(),"scoped_results");if(!parent.isDirectory()&&!parent.mkdirs())throw new IOException("Cannot create result storage");directory=new File(parent,UUID.randomUUID().toString());if(!directory.mkdir())throw new IOException("Cannot create request storage");
             result=ScopedScene.restoreCompositing(scope,process());ScopedFrames.check(cancelled);
             // Native XML round-trip verifies that the typed graph and all timed
             // children are accepted before the captured original can be hidden.
             String xml=ScopedScene.xml(ScopedScene.elements(ScopedScene.empty(width,height,fphs,end-start,"Verified result"),Collections.singletonList(result)));
             write(file("result.xml"),xml);result=ScopedScene.list(ScopedScene.parse(xml)).get(0);
             ScopedFrames.check(cancelled);ScopedStorage.prune(directory,media);
-        }catch(Throwable e){failure=e;}finally{ScopedCancellation.leave();}
+        }catch(Throwable e){failure=e;}finally{try{ScopedModels.leave();}catch(Throwable cleanup){if(failure==null)failure=cleanup;}finally{ScopedCancellation.leave();}}
         final Object output=result;final Throwable error=failure;main.post(new Runnable(){public void run(){finish(output,error);}});
     }
     Object process()throws Exception {
@@ -73,9 +73,11 @@ public final class ScopedJob implements Runnable {
             String xml=ScopedScene.xml(captured);write(file("vector.xml"),xml);Object parsed=ScopedScene.parse(xml);
             Object group=ScopedScene.group(template,parsed,start,end,end);return ScopedScene.range(group,start,end,start,end);
         }
+        if(ScopedAlpha.encoded(id,option))return ScopedAlpha.webp(this,template);
         File audio=null;boolean hasAudio=Boolean.TRUE.equals(ScopedNative.invoke(SC+"SceneKt",null,"hasAnyAudio",SC+"Scene",audioScene));
-        if(hasAudio){File capture=render(audioScene,"AUDIO_CAPTURE","rendered-audio-scope.mp4",null);audio=file("rendered-audio.m4a");ScopedMedia.demux(capture,audio,cancelled);ScopedMedia.probe(audio,false,true);}
+        if(hasAudio&&id!=13){File capture=render(audioScene,"AUDIO_CAPTURE","rendered-audio-scope.mp4",null);audio=file("rendered-audio.m4a");ScopedMedia.demux(capture,audio,cancelled);ScopedMedia.probe(audio,false,true);}
         if((id==10||id==12)&&audio==null)throw new IOException("The captured scope has no audio to process");
+        if(target!=null&&ScopedAlpha.supports(id))return ScopedAlpha.process(this,template,audio);
         List<Object> layers=new ArrayList<Object>();Object body=ScopedScene.empty(width,height,fphs,duration,title);
         if(ScopedTools.frames(id)){
             File zip=render(scene,"PNG_ZIP","rendered-frames.zip",target);ScopedFrames.Sequence frames=new ScopedFrames.Sequence(zip,file("rendered"),time.count,width,height,cancelled);long number=1;

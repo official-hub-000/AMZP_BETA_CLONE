@@ -1,0 +1,649 @@
+{
+  "android_acceptance": false,
+  "added_glyph_names": [
+    "ac_grip",
+    "applovin_exo_ic_fullscreen_enter",
+    "applovin_exo_ic_fullscreen_exit",
+    "applovin_exo_icon_fullscreen_enter",
+    "applovin_exo_icon_fullscreen_exit",
+    "applovin_ic_check_mark_bordered",
+    "applovin_ic_check_mark_borderless",
+    "exo_ic_fullscreen_enter",
+    "exo_ic_fullscreen_exit",
+    "exo_icon_fullscreen_enter",
+    "exo_icon_fullscreen_exit",
+    "fui_ic_check_circle_black_128dp",
+    "material_ic_calendar_black_24dp",
+    "ic_tutorial_cue",
+    "ac_privacy_icon1",
+    "ac_privacy_icon2",
+    "ac_privacy_icon3",
+    "ac_privacy_icon4",
+    "ac_privacy_icon5",
+    "ac_privacy_icon6",
+    "ic_startend_arrow",
+    "ic_startend_diamond",
+    "ic_startend_fillarrow",
+    "ic_startend_fillcircle",
+    "ic_startend_filldiamond",
+    "ic_startend_fillsquare",
+    "ic_startend_fillteardrop",
+    "ic_startend_hollowarrow",
+    "ic_startend_hollowcircle",
+    "ic_startend_hollowteardrop",
+    "ic_startend_long_arrow",
+    "ic_startend_long_circle",
+    "ic_startend_long_diamond",
+    "ic_startend_long_fillarrow",
+    "ic_startend_long_fillcircle",
+    "ic_startend_long_filldia",
+    "ic_startend_long_fillsquare",
+    "ic_startend_long_fillteardrop",
+    "ic_startend_long_holarrow",
+    "ic_startend_long_holteardrop",
+    "ic_startend_long_square",
+    "ic_startend_long_tline",
+    "ic_startend_square",
+    "ic_startend_tline"
+  ],
+  "excluded_names": {
+    "about_bi": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "ac_alightmotion_logo_navy": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "ac_alightmotion_logo_white": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "ac_logo_white": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_exo_edit_mode_logo": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "bi_alightmotion_dark": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "cineka_logo_simple": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "cineka_logo_white": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "exo_edit_mode_logo": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "ic_bi": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "ic_bi_a11": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "ic_bi_agree": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "ic_bi_splash": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "ic_enmote_logo": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "ic_event_version_app_name_01": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "ic_event_version_app_name_02": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_adcolony": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_admob": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_amazon_marketplace": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_applovin": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_bidmachine": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_chartboost": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_criteo": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_facebook": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_fyber": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_google_ad_manager": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_hyprmx": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_inmobi": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_ironsource": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_line": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_maio": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_mintegral": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_mobilefuse": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_mytarget": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_nend": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_ogury_presage": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_pangle": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_smaato": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_tapjoy": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_tiktok": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_unity": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_verve": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_vungle": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_ic_mediation_yandex": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+    "applovin_exo_ic_default_album_image": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+    "exo_ic_default_album_image": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+    "doodle_cool_feature": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+    "doodle_error": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+    "doodle_explore": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+    "doodle_learning_things": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+    "doodle_lot_of_things": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+    "doodle_movement": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+    "doodle_pro_feature": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+    "doodle_support": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+    "ic_totorial_gettingstartedbg": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+    "ic_tutorial_advancedbg": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+    "premade_content_item_placeholder": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+    "preset_list_empty_state": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+    "privacy_banner_header": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+    "qr_code_attachment_16_9": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+    "qr_code_attachment_1_1": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+    "qr_code_attachment_4_3": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+    "qr_code_attachment_9_16": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+    "abc_vector_test": "Empty/test/spacer primitive, not a visible semantic icon.",
+    "amzp_tab_spacer": "Empty/test/spacer primitive, not a visible semantic icon.",
+    "ic_blank": "Empty/test/spacer primitive, not a visible semantic icon.",
+    "ic_null": "Empty/test/spacer primitive, not a visible semantic icon.",
+    "ic_null_sm": "Empty/test/spacer primitive, not a visible semantic icon.",
+    "arrow_balloon_library_skydoves": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+    "ic_colon": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+    "ic_current_time_bg": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+    "ic_current_time_bg_select": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+    "ic_movetransform_z_guide_down": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+    "ic_movetransform_z_guide_up": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+    "ic_transform_guide_bottomleft": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+    "ic_transform_guide_bottomright": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+    "ic_transform_guide_topleft": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+    "ic_transform_guide_topright": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+    "ic_viewmode_canvas_zoom_guide": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+    "tooltip_rounded_triangle": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+    "mtrl_switch_thumb_checked": "Framework switch thumb/track. Keep native checked/pressed/accessibility state transitions and hit geometry.",
+    "mtrl_switch_thumb_pressed": "Framework switch thumb/track. Keep native checked/pressed/accessibility state transitions and hit geometry.",
+    "mtrl_switch_thumb_unchecked": "Framework switch thumb/track. Keep native checked/pressed/accessibility state transitions and hit geometry.",
+    "mtrl_switch_track": "Framework switch thumb/track. Keep native checked/pressed/accessibility state transitions and hit geometry.",
+    "mtrl_switch_track_decoration": "Framework switch thumb/track. Keep native checked/pressed/accessibility state transitions and hit geometry."
+  },
+  "excluded_vector_variants": [
+    {
+      "path": "res/drawable/abc_vector_test.xml",
+      "name": "abc_vector_test",
+      "reason": "Empty/test/spacer primitive, not a visible semantic icon.",
+      "sha256": "a6b16eaa5fe173f5cd9feb66738fd13d48cddf34b4dd9e8c677c36ca5e1632fc"
+    },
+    {
+      "path": "res/drawable/about_bi.xml",
+      "name": "about_bi",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "c50d1f7d2f2be77501d7d3f13e8c890f09545ba59a07a6a1293ead9e2e37bbea"
+    },
+    {
+      "path": "res/drawable/ac_alightmotion_logo_navy.xml",
+      "name": "ac_alightmotion_logo_navy",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "9241dad8028f23f884b1130a32e27470f0506c870a9d60945419b8a626d23805"
+    },
+    {
+      "path": "res/drawable/ac_alightmotion_logo_white.xml",
+      "name": "ac_alightmotion_logo_white",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "7b4f0f4c2cdc74b903b290142373042d0484dcb36d61bcc41b5b5e9c5368f0ca"
+    },
+    {
+      "path": "res/drawable/ac_logo_white.xml",
+      "name": "ac_logo_white",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "b8b5174f2133468c072cc7bf400c65038cbb74f31a36624f825775ad473e57cb"
+    },
+    {
+      "path": "res/drawable/amzp_tab_spacer.xml",
+      "name": "amzp_tab_spacer",
+      "reason": "Empty/test/spacer primitive, not a visible semantic icon.",
+      "sha256": "6a0e82a719ff9392781b73681aa135b4ac3c35a6344bb688d0806d713acfd781"
+    },
+    {
+      "path": "res/drawable/bi_alightmotion_dark.xml",
+      "name": "bi_alightmotion_dark",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "88c29e5aebe7a273324af300318b2e1263143a79df93249db5f9ad3cffe956e3"
+    },
+    {
+      "path": "res/drawable/cineka_logo_simple.xml",
+      "name": "cineka_logo_simple",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "7cc33c61a0c489cb3f7101413ae4014563d04c69f22f5dffbae291bc137d700a"
+    },
+    {
+      "path": "res/drawable/cineka_logo_white.xml",
+      "name": "cineka_logo_white",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "48dc049d90725381dda17c6911ad406a97c79ca3e1cdfa901f2ae5648cb5a58b"
+    },
+    {
+      "path": "res/drawable/doodle_cool_feature.xml",
+      "name": "doodle_cool_feature",
+      "reason": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+      "sha256": "39f093fd4512f1fcb2ce3212e5b1e31c4b80e22fbe401abdfbed52397d308641"
+    },
+    {
+      "path": "res/drawable/doodle_error.xml",
+      "name": "doodle_error",
+      "reason": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+      "sha256": "0d27de9433c0c04687ef89ca10905c5b19ebe9e2a3e1b4ac99e7a7d29e3eea5b"
+    },
+    {
+      "path": "res/drawable/doodle_explore.xml",
+      "name": "doodle_explore",
+      "reason": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+      "sha256": "23077ca1ef0f7bd4fe14b4e46a92b064ecc963755110ec6b168f0461f1bcbc24"
+    },
+    {
+      "path": "res/drawable/doodle_learning_things.xml",
+      "name": "doodle_learning_things",
+      "reason": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+      "sha256": "261521b1168b84f0fbbffef73ef041187406980dfe5861d0f90f86d6f2bb20fd"
+    },
+    {
+      "path": "res/drawable/doodle_lot_of_things.xml",
+      "name": "doodle_lot_of_things",
+      "reason": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+      "sha256": "ff59cdf97b870a1abd1530f586c5faecf07484afd99a7472bb27ef1b442f9d73"
+    },
+    {
+      "path": "res/drawable/doodle_movement.xml",
+      "name": "doodle_movement",
+      "reason": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+      "sha256": "17aa9bd89c3a87f20a61e40406dacc41e8a886340c8fb265e5c20b5cf18bad59"
+    },
+    {
+      "path": "res/drawable/doodle_pro_feature.xml",
+      "name": "doodle_pro_feature",
+      "reason": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+      "sha256": "00735532d682a9b903db229b2a02105e032f01d1232fe8314215065ba11cb417"
+    },
+    {
+      "path": "res/drawable/doodle_support.xml",
+      "name": "doodle_support",
+      "reason": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+      "sha256": "05e2dae6265d803b1a8a6ef61c1a9298862ce319745812201f8b5569fc808b4b"
+    },
+    {
+      "path": "res/drawable/ic_bi.xml",
+      "name": "ic_bi",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "a0912370d62e719f99a2c6b8a936fe7f08f8f9b3dd0511f8a475dfdea88ed9e3"
+    },
+    {
+      "path": "res/drawable/ic_bi_a11.xml",
+      "name": "ic_bi_a11",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "dad3ebbaca58bd8282ba27b0e63c907a4684af343cb35b7680018da98c16a9bb"
+    },
+    {
+      "path": "res/drawable/ic_bi_agree.xml",
+      "name": "ic_bi_agree",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "080818fe4fc6a106efb7694c403365bb38a31035e22284ee0bc09359556d8390"
+    },
+    {
+      "path": "res/drawable/ic_bi_splash.xml",
+      "name": "ic_bi_splash",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "3b5735615a4a3b32133d284761d3a939cdc3626f5ca73ba1b011b13a39a78fcc"
+    },
+    {
+      "path": "res/drawable/ic_blank.xml",
+      "name": "ic_blank",
+      "reason": "Empty/test/spacer primitive, not a visible semantic icon.",
+      "sha256": "745a854e9c38138cb2fee6df1cedb70ea798044c8e281e5b050a1e1e386d8a59"
+    },
+    {
+      "path": "res/drawable/ic_colon.xml",
+      "name": "ic_colon",
+      "reason": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+      "sha256": "7e80674686e2a7f3ee41f07d2b0005e5279fdd7acc0c6f18575debba0284b10c"
+    },
+    {
+      "path": "res/drawable/ic_current_time_bg.xml",
+      "name": "ic_current_time_bg",
+      "reason": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+      "sha256": "f2c277864d0e5c74a65a3d148389f38ee2105e5fbc0c42c8cb387ebfb3b17b61"
+    },
+    {
+      "path": "res/drawable/ic_current_time_bg_select.xml",
+      "name": "ic_current_time_bg_select",
+      "reason": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+      "sha256": "c04c8bedf98bc6adaf3d9535863b1a087d10cfc6544a9f33aeedfbe924b0af55"
+    },
+    {
+      "path": "res/drawable/ic_enmote_logo.xml",
+      "name": "ic_enmote_logo",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "cf865bf0cf060614f10422ff9753bbbc62360a66dc1088eeb68f82c6fa987bb4"
+    },
+    {
+      "path": "res/drawable/ic_event_version_app_name_01.xml",
+      "name": "ic_event_version_app_name_01",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "76674dc9e717760343314376bb916a8b762ff6942b56f0c0e8ce63c5d9258426"
+    },
+    {
+      "path": "res/drawable/ic_event_version_app_name_02.xml",
+      "name": "ic_event_version_app_name_02",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "7dbd42aa9db2202cc1f432911cf0364712c07c61ae0ddc292954f06001bc5617"
+    },
+    {
+      "path": "res/drawable/ic_movetransform_z_guide_down.xml",
+      "name": "ic_movetransform_z_guide_down",
+      "reason": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+      "sha256": "88410f263568fecaca7a8e307248d35ba2fe7351ea23bedd20fbb7d094bdc8a8"
+    },
+    {
+      "path": "res/drawable/ic_movetransform_z_guide_up.xml",
+      "name": "ic_movetransform_z_guide_up",
+      "reason": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+      "sha256": "97c33ad6e0bf3c46d5000e7b643381b90fcd32d87cbe120764e74a77a222f07f"
+    },
+    {
+      "path": "res/drawable/ic_null.xml",
+      "name": "ic_null",
+      "reason": "Empty/test/spacer primitive, not a visible semantic icon.",
+      "sha256": "852afb99a582430312d46e6840322f57ae233fcefc90e29a6ed1c908cc678a89"
+    },
+    {
+      "path": "res/drawable/ic_null_sm.xml",
+      "name": "ic_null_sm",
+      "reason": "Empty/test/spacer primitive, not a visible semantic icon.",
+      "sha256": "77de1c1c4c2cad025745aace6bffb1b75088b23912597fbe9a0f52d09e657954"
+    },
+    {
+      "path": "res/drawable/ic_totorial_gettingstartedbg.xml",
+      "name": "ic_totorial_gettingstartedbg",
+      "reason": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+      "sha256": "ddc1544e8d42228cb62df1b18934d71914ac1b89c6e89a2895f03f6262a169cc"
+    },
+    {
+      "path": "res/drawable/ic_transform_guide_bottomleft.xml",
+      "name": "ic_transform_guide_bottomleft",
+      "reason": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+      "sha256": "2c46ce0b2edfd49547046ca20d4f165bb59ebf27f7fd9ccc620ee313bce68151"
+    },
+    {
+      "path": "res/drawable/ic_transform_guide_bottomright.xml",
+      "name": "ic_transform_guide_bottomright",
+      "reason": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+      "sha256": "91fdd60bf5f31a618412d4779c1fbe6a25415dd14f175442198118348ec22cff"
+    },
+    {
+      "path": "res/drawable/ic_transform_guide_topleft.xml",
+      "name": "ic_transform_guide_topleft",
+      "reason": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+      "sha256": "de2629106ceca01508e9fc9795a72776ffa438325d36cd6ff0b32320f65df2a6"
+    },
+    {
+      "path": "res/drawable/ic_transform_guide_topright.xml",
+      "name": "ic_transform_guide_topright",
+      "reason": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+      "sha256": "254ee7cd48c0e6fe659fdc90d5e443d39836bdc8f06d21241b04b2b17d5485d2"
+    },
+    {
+      "path": "res/drawable/ic_tutorial_advancedbg.xml",
+      "name": "ic_tutorial_advancedbg",
+      "reason": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+      "sha256": "471de0561719fd73f36cd64046c4c69fdbff9cf7d59ec62aa3cc4afab8e15398"
+    },
+    {
+      "path": "res/drawable/ic_viewmode_canvas_zoom_guide.xml",
+      "name": "ic_viewmode_canvas_zoom_guide",
+      "reason": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+      "sha256": "f77a9612c887f806682cb1af80ab592d778b37a37d03d202551e3395d06e132f"
+    },
+    {
+      "path": "res/drawable/mtrl_switch_thumb_checked.xml",
+      "name": "mtrl_switch_thumb_checked",
+      "reason": "Framework switch thumb/track. Keep native checked/pressed/accessibility state transitions and hit geometry.",
+      "sha256": "48f58a12ab3454a77fbf26ccca19432298d7cc6dc692e862426866a49423d36e"
+    },
+    {
+      "path": "res/drawable/mtrl_switch_thumb_pressed.xml",
+      "name": "mtrl_switch_thumb_pressed",
+      "reason": "Framework switch thumb/track. Keep native checked/pressed/accessibility state transitions and hit geometry.",
+      "sha256": "bf12797fd8528110acae9fcb0b79478134a4c936884547a7a87b0b3c3952ce7e"
+    },
+    {
+      "path": "res/drawable/mtrl_switch_thumb_unchecked.xml",
+      "name": "mtrl_switch_thumb_unchecked",
+      "reason": "Framework switch thumb/track. Keep native checked/pressed/accessibility state transitions and hit geometry.",
+      "sha256": "bfc83de69679e9ee905e68bafbe2338c2982cb09e0a129db18024f6dcca00823"
+    },
+    {
+      "path": "res/drawable/mtrl_switch_track.xml",
+      "name": "mtrl_switch_track",
+      "reason": "Framework switch thumb/track. Keep native checked/pressed/accessibility state transitions and hit geometry.",
+      "sha256": "8f7a264dbb11ed9eea6c662f8f678f0c6f3e2f2be832836bfbd1ce6565fdcc5d"
+    },
+    {
+      "path": "res/drawable/mtrl_switch_track_decoration.xml",
+      "name": "mtrl_switch_track_decoration",
+      "reason": "Framework switch thumb/track. Keep native checked/pressed/accessibility state transitions and hit geometry.",
+      "sha256": "4a57430feb919e9b800a22db0b798423cce64d68e8e063382eb3aa91c5a7460b"
+    },
+    {
+      "path": "res/drawable/premade_content_item_placeholder.xml",
+      "name": "premade_content_item_placeholder",
+      "reason": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+      "sha256": "72cae4acee926789fd361e128162dfa6414306adad31b449e221bf3a6493905a"
+    },
+    {
+      "path": "res/drawable/preset_list_empty_state.xml",
+      "name": "preset_list_empty_state",
+      "reason": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+      "sha256": "2988deeffb29c6913853572a1cb41c9837019fa1234bc0286b13bd0778a11544"
+    },
+    {
+      "path": "res/drawable/privacy_banner_header.xml",
+      "name": "privacy_banner_header",
+      "reason": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+      "sha256": "d379fb3c3447ab56f8b2bf31c871a3e8c070269297985bbc0842c0655dc16908"
+    },
+    {
+      "path": "res/drawable/qr_code_attachment_16_9.xml",
+      "name": "qr_code_attachment_16_9",
+      "reason": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+      "sha256": "4e2f23ca99e01d0cd5554965dc36be70bc6663c718d8d5adbc30f7f1fb6ed428"
+    },
+    {
+      "path": "res/drawable/qr_code_attachment_1_1.xml",
+      "name": "qr_code_attachment_1_1",
+      "reason": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+      "sha256": "282ab79369c387d279a961d713728c45b77d9f6f29e3af9c900efa481be08b59"
+    },
+    {
+      "path": "res/drawable/qr_code_attachment_4_3.xml",
+      "name": "qr_code_attachment_4_3",
+      "reason": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+      "sha256": "0e6b582debb23cb390215dea8022140e2bb3739009c43d019c6552bad5dd587d"
+    },
+    {
+      "path": "res/drawable/qr_code_attachment_9_16.xml",
+      "name": "qr_code_attachment_9_16",
+      "reason": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+      "sha256": "1c645954ec71561233539b86b72c7ed17a6a713ad3c3348de5cd5ddb6a87f80e"
+    },
+    {
+      "path": "res/drawable/tooltip_rounded_triangle.xml",
+      "name": "tooltip_rounded_triangle",
+      "reason": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+      "sha256": "f829a397b7768be8c860b90c7092f117431b79eb096021ced6eec4cdf2fe6540"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_exo_edit_mode_logo.xml",
+      "name": "applovin_exo_edit_mode_logo",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "a8d4e112fd92e47cc1d836b74de91c8842638d7cf8e2f398eec4e0a9a5e53243"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_exo_ic_default_album_image.xml",
+      "name": "applovin_exo_ic_default_album_image",
+      "reason": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+      "sha256": "b88cd94841279849f5571f81fb4054bb5b0b5ba31de278a6db0cdd5ab84c7dc9"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_adcolony.xml",
+      "name": "applovin_ic_mediation_adcolony",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "7676b4cda6d0497516edcd776e4cffb52d76768daa65b04237eb054fb62136bf"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_admob.xml",
+      "name": "applovin_ic_mediation_admob",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "4454caa29beb5f24be2c58ac9415d753a82752f445879f935ef7b079c0d48ca4"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_amazon_marketplace.xml",
+      "name": "applovin_ic_mediation_amazon_marketplace",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "850086b8709e38d9e512afb0327bfddb89d0f0b687bb6bba7060e749e1bb18f7"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_applovin.xml",
+      "name": "applovin_ic_mediation_applovin",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "5a507b3343e829c21e38b924d2fbe08f508fcd16dd2a51fc333de6e4a6d099da"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_bidmachine.xml",
+      "name": "applovin_ic_mediation_bidmachine",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "bbb34f4fc845bb6f781e8a09b8f6b51995259e2ea4e2ffd5dcbb45f564fd39be"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_chartboost.xml",
+      "name": "applovin_ic_mediation_chartboost",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "24505f30b090c1137a496ee204a6d9a997a5d158fddf95d9189017c86002666c"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_criteo.xml",
+      "name": "applovin_ic_mediation_criteo",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "4adb629d62c409d7bd1ce720de7e6e959ba1e63eb58e2e27cd2d43b34605cbf8"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_facebook.xml",
+      "name": "applovin_ic_mediation_facebook",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "d42cc0131a3e7db56219ea9f0553155df0da25996ec8e3871a042c8449b3fae7"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_fyber.xml",
+      "name": "applovin_ic_mediation_fyber",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "c4370c1046660b734d2206861729efdcdeb85104bf4fa10856d9efced2aab170"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_google_ad_manager.xml",
+      "name": "applovin_ic_mediation_google_ad_manager",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "38a58df23693d6585eb4484ff893111d5601c037a612a2b59ac1197170e2ec43"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_hyprmx.xml",
+      "name": "applovin_ic_mediation_hyprmx",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "3d2a9dd974533a31c4e8e7a836261a68245d251388fa6e6c1dbf82b1afa4f8d4"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_inmobi.xml",
+      "name": "applovin_ic_mediation_inmobi",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "93d6157f0dd29c9f7d1073181de81653ebb1ca2a9e5c444813bc16fa1290ba46"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_ironsource.xml",
+      "name": "applovin_ic_mediation_ironsource",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "bc004ccd94c886f2a48338d23e9bd877056bef2f95d76d2fe9a853d0e2170146"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_line.xml",
+      "name": "applovin_ic_mediation_line",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "3b6f606dd095bf473115da46aed2a41f07f0d06941cebbf70748ef84fe0e6761"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_maio.xml",
+      "name": "applovin_ic_mediation_maio",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "a86a3d8cfe2d23845eb6b4a10c24916ac7df292bc99cc8e53490db8dd8b10036"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_mintegral.xml",
+      "name": "applovin_ic_mediation_mintegral",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "8ce3a41e3800e94e3d78c17be1e0ced4b4e96c4f59fcba97985c233aeb6e4baa"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_mobilefuse.xml",
+      "name": "applovin_ic_mediation_mobilefuse",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "f383c135f011bffaaf5647dc757045e0b8d8f46f14b2711d6ace773fb16adcfa"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_mytarget.xml",
+      "name": "applovin_ic_mediation_mytarget",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "8b0c70b58e51ab63567d15eb641ea546bc004b1f58cbae5dbebc8334c280fd0c"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_nend.xml",
+      "name": "applovin_ic_mediation_nend",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "a58dbf3d540722182f661dd4a3b80b082e5b4ba78bc0f283bc6aca012acf979f"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_ogury_presage.xml",
+      "name": "applovin_ic_mediation_ogury_presage",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "a7d5ae96cd501a949892f8aff19194fb06d1ebb8b613e4470aba30621af1e281"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_pangle.xml",
+      "name": "applovin_ic_mediation_pangle",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "ac15e9ca04623cd0bea743832cfacf4bcd80d409687dfb26f21319031099056f"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_smaato.xml",
+      "name": "applovin_ic_mediation_smaato",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "8a67c48f0593f819a94593a6271452ff8c07de1d910b7b0cb9c9e12be0a9cf56"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_tapjoy.xml",
+      "name": "applovin_ic_mediation_tapjoy",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "63669d853490fa68a0718368abaae08e61d63257682a397d1c81e7165e15563f"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_tiktok.xml",
+      "name": "applovin_ic_mediation_tiktok",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "82a887b21f29358d00d6e41f61d08f20c53be21c557563ac18fb35f7a31db6b0"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_unity.xml",
+      "name": "applovin_ic_mediation_unity",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "8130e8a3d36dbf101c7d0abb92afbc7fc181fe9b61198d2006c867d6324522be"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_verve.xml",
+      "name": "applovin_ic_mediation_verve",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "e5ce06ce891d97efbd60e16cd4ebf6db65accf6481611c88e78abfcc08944b48"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_vungle.xml",
+      "name": "applovin_ic_mediation_vungle",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "f45398003bb594387c50f0dde6f6ef3b8d34045e4a78ab1fee986501c87522dd"
+    },
+    {
+      "path": "res/drawable-anydpi/applovin_ic_mediation_yandex.xml",
+      "name": "applovin_ic_mediation_yandex",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "2ce561d5566244b836c82bbcc01dc0c1d4175bf1a6e0f341ffa1a777cbf92546"
+    },
+    {
+      "path": "res/drawable-anydpi/arrow_balloon_library_skydoves.xml",
+      "name": "arrow_balloon_library_skydoves",
+      "reason": "Engine/positioning guide or tooltip pointer. Moving it would misrepresent its precise position.",
+      "sha256": "97d8723811710074d24329d697276742bf631ceb5bcb3040dd2524cf1018bbe8"
+    },
+    {
+      "path": "res/drawable-anydpi/exo_edit_mode_logo.xml",
+      "name": "exo_edit_mode_logo",
+      "reason": "Brand artwork/wordmark, not a control glyph. Preserve authored geometry and identity.",
+      "sha256": "a8d4e112fd92e47cc1d836b74de91c8842638d7cf8e2f398eec4e0a9a5e53243"
+    },
+    {
+      "path": "res/drawable-anydpi/exo_ic_default_album_image.xml",
+      "name": "exo_ic_default_album_image",
+      "reason": "Illustration/background/placeholder or export artwork, not an actionable icon. Never animate media content.",
+      "sha256": "b88cd94841279849f5571f81fb4054bb5b0b5ba31de278a6db0cdd5ab84c7dc9"
+    }
+  ],
+  "note": "Complete classification of the previously unreviewed vector resource inventory, not proof of coverage on custom/native/protected runtime surfaces. All excluded artwork stays byte-identical."
+}

@@ -15,6 +15,8 @@
 
 
 # instance fields
+.field volatile active:Z
+
 .field final legacy:[Z
 
 .field final token:Ljava/util/concurrent/atomic/AtomicBoolean;
@@ -24,9 +26,13 @@
 
 # direct methods
 .method constructor <init>(Ljava/util/concurrent/atomic/AtomicBoolean;[Z)V
-    .locals 0
+    .locals 1
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/nextmotion/ScopedCancellation$State;->active:Z
 
     iput-object p1, p0, Lcom/nextmotion/ScopedCancellation$State;->token:Ljava/util/concurrent/atomic/AtomicBoolean;
 

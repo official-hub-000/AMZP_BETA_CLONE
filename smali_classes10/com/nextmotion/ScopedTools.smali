@@ -187,7 +187,7 @@
 
     invoke-static {p0}, Lcom/nextmotion/ScopedTools;->check(I)V
 
-    packed-switch p0, :pswitch_data_ca
+    packed-switch p0, :pswitch_data_ce
 
     new-instance v0, Ljava/lang/AssertionError;
 
@@ -395,21 +395,25 @@
     goto/16 :goto_1a
 
     :pswitch_bd
-    new-array v0, v4, [Ljava/lang/String;
+    new-array v0, v0, [Ljava/lang/String;
 
-    const-string v1, "H.264 / MP4"
+    const-string v1, "H.264 / MP4 (opaque)"
 
     aput-object v1, v0, v2
 
-    const-string v1, "H.265 / MP4"
+    const-string v1, "H.265 / MP4 (opaque)"
 
     aput-object v1, v0, v3
+
+    const-string v1, "Animated WebP (RGBA, silent)"
+
+    aput-object v1, v0, v4
 
     goto/16 :goto_1a
 
     nop
 
-    :pswitch_data_ca
+    :pswitch_data_ce
     .packed-switch 0x1
         :pswitch_10
         :pswitch_1b

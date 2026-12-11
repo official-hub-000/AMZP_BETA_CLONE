@@ -2153,6 +2153,8 @@
     const/4 v6, 0x0
 
     :goto_8
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
+
     const/4 v7, 0x0
 
     new-array v13, v7, [Ljava/lang/Object;
@@ -3495,6 +3497,8 @@
     invoke-static {v11, v5, v10}, Lnp/protect/۟ۢۨۨ۠;->n(ILjava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     :goto_1b
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
+
     const/4 v12, 0x1
 
     const/16 v14, 0x1f16
@@ -3701,6 +3705,8 @@
     invoke-static {v6, v13, v12}, Lnp/protect/۟ۢۨۨ۠;->n(ILjava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     :goto_1e
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
+
     const/4 v12, 0x1
 
     :goto_1f

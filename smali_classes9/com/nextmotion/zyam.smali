@@ -3696,6 +3696,8 @@
     const/4 v14, 0x0
 
     :goto_1
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
+
     new-array v5, v13, [Ljava/lang/Object;
 
     const v13, 0xe89e
@@ -4486,6 +4488,8 @@
     const/4 v2, 0x0
 
     :goto_5
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
+
     const/4 v11, 0x1
 
     new-array v13, v11, [Ljava/lang/Object;

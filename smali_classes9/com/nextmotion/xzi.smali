@@ -616,7 +616,7 @@
 
     check-cast v6, [Lcom/nextmotion/qdlm;
 
-    new-instance v10, Lcom/nextmotion/qdlm;
+    # ScopedModels owns construction; ordinary callers still get a fresh model.
 
     new-array v11, v4, [Ljava/lang/Object;
 
@@ -668,7 +668,8 @@
 
     check-cast v11, Ljava/io/File;
 
-    invoke-direct {v10, v11}, Lcom/nextmotion/qdlm;-><init>(Ljava/io/File;)V
+    invoke-static {v11}, Lcom/nextmotion/ScopedModelFactory;->qdlm(Ljava/io/File;)Lcom/nextmotion/qdlm;
+    move-result-object v10
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 

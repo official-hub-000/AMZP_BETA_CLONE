@@ -10,22 +10,23 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public final class ScopedCancellation {
     private ScopedCancellation(){}
-    private static final ThreadLocal<State> CURRENT=new ThreadLocal<State>();
+    private static final ThreadLocal<State> CURRENT=new InheritableThreadLocal<State>();
     private static final IdentityHashMap<AtomicBoolean,State> LIVE=new IdentityHashMap<AtomicBoolean,State>();
     private static final class State {
-        final AtomicBoolean token;final boolean[] legacy;Object worker;
+        final AtomicBoolean token;final boolean[] legacy;Object worker;volatile boolean active=true;
         State(AtomicBoolean token,boolean[] legacy){this.token=token;this.legacy=legacy;}
     }
+    private static State current(){State state=CURRENT.get();if(state!=null&&!state.active){CURRENT.remove();return null;}return state;}
     public static void enter(AtomicBoolean token,boolean[] legacy){
-        if(CURRENT.get()!=null)throw new IllegalStateException("Nested scoped worker");
+        if(current()!=null)throw new IllegalStateException("Nested scoped worker");
         State state=new State(token,legacy);
         synchronized(LIVE){if(LIVE.containsKey(token))throw new IllegalStateException("Request already running");LIVE.put(token,state);}
         CURRENT.set(state);
     }
-    public static void leave(){State state=CURRENT.get();if(state!=null){synchronized(LIVE){LIVE.remove(state.token);state.worker=null;}CURRENT.remove();}}
-    public static boolean cancelled(boolean ordinary){State state=CURRENT.get();return state==null?ordinary:state.token.get();}
-    public static void check(){State state=CURRENT.get();if(state!=null&&state.token.get()){state.legacy[0]=true;throw new CancellationException("Scoped tool cancelled");}}
-    public static void bind(Object worker){State state=CURRENT.get();if(state==null)return;synchronized(LIVE){state.worker=worker;if(state.token.get())cancel(worker);}}
+    public static void leave(){State state=current();if(state!=null){synchronized(LIVE){LIVE.remove(state.token);state.worker=null;state.active=false;}CURRENT.remove();}}
+    public static boolean cancelled(boolean ordinary){State state=current();return state==null?ordinary:state.token.get();}
+    public static void check(){State state=current();if(state!=null&&state.token.get()){state.legacy[0]=true;throw new CancellationException("Scoped tool cancelled");}}
+    public static void bind(Object worker){State state=current();if(state==null)return;synchronized(LIVE){state.worker=worker;if(state.token.get())cancel(worker);}}
     /** A native cancel must never stall the editor/main looper. */
     public static void request(final AtomicBoolean token){
         if(token.getAndSet(true))return;

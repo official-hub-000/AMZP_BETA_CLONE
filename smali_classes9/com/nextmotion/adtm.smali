@@ -904,6 +904,8 @@
     new-array p1, p1, [B
 
     :goto_0
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
+
     const/4 v4, 0x1
 
     new-array v5, v4, [Ljava/lang/Object;
@@ -2255,6 +2257,8 @@
     move-object v11, v9
 
     :goto_c
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
+
     move/from16 v6, v35
 
     move/from16 v9, v36
@@ -3072,6 +3076,8 @@
     const/4 v5, 0x0
 
     :goto_0
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
+
     new-array v8, v7, [Ljava/lang/Object;
 
     const v15, 0xfd57
@@ -3827,6 +3833,8 @@
     const/16 v38, 0x0
 
     :goto_2
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
+
     if-nez v28, :cond_19
 
     if-nez v30, :cond_7
@@ -4235,6 +4243,8 @@
     if-gtz v0, :cond_9
 
     :goto_6
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
+
     const/4 v0, 0x3
 
     const/4 v6, 0x2
@@ -4499,6 +4509,8 @@
     const/4 v9, 0x4
 
     :goto_9
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
+
     const v10, 0x11a3a
 
     goto :goto_a
@@ -11308,6 +11320,8 @@
     const/4 v14, 0x0
 
     :goto_0
+    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
+
     new-array v15, v8, [Ljava/lang/Object;
 
     const v7, 0xfd57

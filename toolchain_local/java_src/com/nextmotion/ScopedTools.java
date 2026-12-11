@@ -22,5 +22,5 @@ public final class ScopedTools {
         case 9:return new String[]{"12 Mbps","20 Mbps","30 Mbps"};case 10:return new String[]{"WAV","AAC / M4A"};
         case 11:return new String[]{"30 fps interpolation","60 fps interpolation"};case 12:return new String[]{"Low","Medium","High"};
         case 13:return new String[]{"GIF","WebP"};case 14:return new String[]{"Video and audio"};
-        case 15:return new String[]{"H.264 / MP4","H.265 / MP4"};default:throw new AssertionError();}}
+        case 15:return new String[]{"H.264 / MP4 (opaque)","H.265 / MP4 (opaque)","Animated WebP (RGBA, silent)"};default:throw new AssertionError();}}
 }

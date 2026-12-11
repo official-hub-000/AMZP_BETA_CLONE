@@ -11,7 +11,11 @@ public final class ScopedEntry {
     public static void open(final Activity activity,final int id,boolean global){
         try{ScopedTools.check(id);final Object scope=ScopedScene.capture(activity,global);final int[] option={0};
             String message=(global?"Full root composition":"Captured selected layer")+" • "+ScopedScene.value(scope,"start")+"–"+ScopedScene.value(scope,"end")+" ms\nReplace visually; keep original hidden and restorable.";
-            if(ScopedTools.movie(id))message+="\nMovie processing flattens transparency. Original remains available.";
+            if(ScopedTools.movie(id)){if(!global&&ScopedAlpha.supports(id))message+="\nTransparent layer path: timed RGBA PNG frames (not an opaque MP4).";else message+="\nH.264/H.265 movie encoding is opaque. Masks/backdrop blends are rejected when alpha cannot be kept.";}
+            if(!global&&id==7)message+="\nRGBA mode uses premultiplied neighboring-frame motion blur.";
+            if(!global&&id==8)message+="\nRGBA mode stabilizes translation; it does not correct rotation or perspective.";
+            if(!global&&id==11)message+="\nRGBA mode uses premultiplied frame blending, not optical flow.";
+            if(id==13||id==15)message+="\nWebP preserves alpha (lossless RGB on Android 11+); MP4/GIF paths are opaque. WebP is silent.";
             if(id==13)message+="\nGIF/WebP is silent; decoded animation frames are imported, not a static poster.";
             if(id==4)message+="\nNative vector XML preserves animation rather than rasterizing it.";
             AlertDialog dialog=new AlertDialog.Builder(activity).setTitle(ScopedTools.title(id)).setSingleChoiceItems(ScopedTools.choices(id),0,new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int which){option[0]=which;}})

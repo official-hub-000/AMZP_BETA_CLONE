@@ -19,7 +19,7 @@ public final class ScopedProcessor {
     public static void run(Object worker,Context context,Object progress,boolean[] cancel,File output)throws Exception {
         ScopedCancellation.check();ScopedCancellation.bind(worker);
         try{ScopedNative.invoke(worker.getClass().getName(),worker,"run","android.content.Context,"+NM+"dfnd,[Z,java.io.File",context,progress,cancel,output);}
-        finally{ScopedCancellation.bind(null);ScopedNative.invoke(worker.getClass().getName(),worker,"cancel","");}
+        finally{ScopedCancellation.bind(null);}
         check(cancel);nonempty(output);
     }
     static void check(boolean[] cancel){ScopedCancellation.check();if(cancel[0])throw new java.util.concurrent.CancellationException();}

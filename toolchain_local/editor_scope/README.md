@@ -1,4 +1,4 @@
-# Editor-scoped processing — wired, Android acceptance pending
+# Editor-scoped processing — v139 implementation, Android acceptance pending
 
 ## Current implementation
 
@@ -38,6 +38,26 @@ source-level wiring, **not proof that all 30 tool/scope combinations work on And
   engines; existing layout/reflow helpers are retained, with vertical scrolling
   for added rows. Menu reachability/layout has not been observed on a device.
 
+## v139 follow-up
+
+- ScopedModels caches request-owned depth/background/upscale models across frames.
+  Worker factories forward ordinary calls to fresh models; native close is
+  deferred only for cached objects, and request finalization closes the cache.
+- Cancellation now propagates to newly spawned Java worker threads, expires when
+  the owning request exits, and polls more decoder/audio/encode/metadata loops.
+  `native_cancellation_v139.json` records the exact reviewed hooks. Opaque native
+  calls/existing shared pools still need actual cancellation-latency measurements.
+- Selected-layer reverse/blur/interpolation/translation stabilization have a
+  timed-RGBA frame path. Their explicit algorithm differences are disclosed in
+  configuration; this is not an optical-flow or rotation-stabilization claim.
+- WebP conversion renders transparent PNGs directly, writes a streaming animated
+  container, and decodes that encoded artifact before import. Convert Video adds
+  an Animated WebP (RGBA, silent) option. MP4 does not gain an alpha channel.
+- Mux tracks share one timestamp origin instead of independently discarding each
+  first-sample offset; demux preserves the captured track's scope-relative offset.
+- All vector-resource names are now explicitly classified as glyph roles or
+  reviewed neutral exclusions. This does not prove custom/native UI coverage.
+
 ## Still incomplete / limitations
 
 1. No Android/emulator is available in this workspace. Every native processor,
@@ -48,8 +68,8 @@ source-level wiring, **not proof that all 30 tool/scope combinations work on And
    only the captured element's blend/clipping fields during intrinsic transparent
    rendering, then restores those exact compositor fields on the replacement.
    Other scene definitions and IDs remain untouched. This path is experimental,
-   not Android-accepted. Movie tools still reject selected masks/non-NORMAL blends
-   because they do not preserve the required alpha. Full selected-layer support
+   not Android-accepted. Opaque movie paths still reject selected masks/non-NORMAL blends
+   where they do not preserve required alpha; the v139 paths above are exceptions. Full selected-layer support
    is therefore **not complete**. Parent/text/group/retiming still need devices.
 3. Frame timing is now based on inspected half-open composer code, but actual
    ZIP frame counts, audio sync and imported nesting/retiming still need device
@@ -58,10 +78,10 @@ source-level wiring, **not proof that all 30 tool/scope combinations work on And
    cancellation off the main looper and polls duplicate-analysis/reverse/convert
    loops inside existing native cleanup paths. Unbound standalone tools retain
    their original cancellation behavior. Subthreads and opaque native calls are
-   not proven responsive; native latency needs device measurements. Models are
-   still reopened per AI frame; long-project performance is not complete.
-5. Movie processing is opaque; GIF/WebP outputs are silent, disclosed in the
-   configuration dialog. Alpha-preserving movie replacement is not implemented.
+   not proven responsive; native latency needs device measurements. v139 reuses request-owned AI models; long-project performance still needs
+   device measurements and cannot be called universally complete.
+5. H.264/H.265/GIF movie paths remain opaque; WebP outputs are silent. The
+   v139 transparent alternatives do not remove these codec/path limitations.
 6. v138 extracts sequence inputs on demand and deletes consumed AI/vector input
    frames; final raster sequence output frames are retained. A validated dependency
    allowlist prunes this request's scratch files before commit. Earlier request
@@ -81,6 +101,13 @@ source-level wiring, **not proof that all 30 tool/scope combinations work on And
 - check_scoped_resources.py: actual JVM tests for independent cancellation tokens,
   blocked-native-cancel UI dispatch, 2,000 on-demand frames, corrupt/invalid ZIP
   rejection and output-only cleanup preserving prior Undo media.
+- check_scoped_v139.py [APK]: model-cache/pixel math/alpha orchestration on JVM
+  mocks, inherited cancellation lifetime, resource classifications and optional
+  final-DEX factory/cleanup/polling linkage.
+- check_scoped_webp.py: actual Java animated-WebP container with independent
+  desktop libwebp decode/pixel/timing validation; not Android codec acceptance.
+- check_scoped_media_timing.py: actual mux/demux Java with media mocks, including
+  audio-leading and video-leading timestamp offsets and resource cleanup.
 - check_scoped_wiring.py: source contracts for both menus and all request stages.
 - check_tool_scope.py APK: final-DEX capture/copy/stage/commit behavior on mocks.
 

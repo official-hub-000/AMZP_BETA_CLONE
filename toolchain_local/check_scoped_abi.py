@@ -67,6 +67,7 @@ for cls in ('WebPImage','GifImage'):
  for name,inputs in [('uKP','java.nio.ByteBuffer,REI.h'),('getWidth',''),('getHeight',''),('hUw',''),('X',''),('nativeDispose','')]:method(owner,name,inputs)
 for name,inputs in [('db','int')]:method('com.facebook.animated.webp.WebPImage',name,inputs)
 for name,inputs in [('getWidth',''),('getHeight',''),('cD',''),('x',''),('R6',''),('q',''),('hUw',''),('j','int,int,android.graphics.Bitmap')]:method('com.facebook.animated.webp.WebPFrame',name,inputs)
+method(NM+'xckd','webp','android.graphics.Bitmap,boolean,int')
 method('REI.h','hUw','')
 method('ZX.V$xfY','hUw','long,long')
 method('xPp.cY','cD','xPp.cY,java.util.Set,ZX.V,int,java.lang.Object')
