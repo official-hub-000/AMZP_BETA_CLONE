@@ -5131,6 +5131,12 @@
       "id": "0x7f0806a0",
       "role": 27,
       "reason": "action rule: (camera|viewmode|zoom|crop|focus)"
+    },
+    {
+      "name": "add_layer_button",
+      "id": "0x7f0801a0",
+      "role": 11,
+      "reason": "original 73dp bitmap Add layer glyph; exact source comparison, not media authorization"
     }
   ]
 }

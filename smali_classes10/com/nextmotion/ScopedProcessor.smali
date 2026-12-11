@@ -4,10 +4,33 @@
 
 
 # static fields
+.field private static final CONFIG:Ljava/lang/ThreadLocal;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/lang/ThreadLocal",
+            "<",
+            "Lcom/nextmotion/ScopedSettings;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 .field static final NM:Ljava/lang/String; = "com.nextmotion."
 
 
 # direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Ljava/lang/ThreadLocal;
+
+    invoke-direct {v0}, Ljava/lang/ThreadLocal;-><init>()V
+
+    sput-object v0, Lcom/nextmotion/ScopedProcessor;->CONFIG:Ljava/lang/ThreadLocal;
+
+    return-void
+.end method
+
 .method private constructor <init>()V
     .locals 0
 
@@ -54,22 +77,20 @@
 
     const/16 v0, 0xa
 
-    if-ne p0, v0, :cond_80
+    if-ne p0, v0, :cond_7f
 
-    const/4 v0, 0x1
+    const/4 v0, 0x2
 
-    if-ne p1, v0, :cond_80
+    if-ne p1, v0, :cond_7f
 
-    const/4 v0, 0x1
-
-    :goto_20
-    invoke-static {v0}, Lcom/nextmotion/ScopedProcessor;->audioFormat(Z)I
+    invoke-static {}, Lcom/nextmotion/ScopedProcessor;->flacFormat()I
 
     move-result v0
 
+    :goto_23
     const/16 v2, 0xa
 
-    if-ne p0, v2, :cond_82
+    if-ne p0, v2, :cond_8e
 
     const-string v2, "xccz"
 
@@ -153,20 +174,38 @@
 
     move-result-object v0
 
-    :goto_7c
+    :goto_7b
     invoke-static {v0, p2, p3, p6, p5}, Lcom/nextmotion/ScopedProcessor;->run(Ljava/lang/Object;Landroid/content/Context;Ljava/lang/Object;[ZLjava/io/File;)V
 
     return-object p5
 
-    :cond_80
+    :cond_7f
+    const/16 v0, 0xa
+
+    if-ne p0, v0, :cond_8c
+
+    const/4 v0, 0x1
+
+    if-ne p1, v0, :cond_8c
+
+    const/4 v0, 0x1
+
+    :goto_87
+    invoke-static {v0}, Lcom/nextmotion/ScopedProcessor;->audioFormat(Z)I
+
+    move-result v0
+
+    goto :goto_23
+
+    :cond_8c
     const/4 v0, 0x0
 
-    goto :goto_20
+    goto :goto_87
 
-    :cond_82
+    :cond_8e
     const/16 v2, 0xc
 
-    if-ne p0, v2, :cond_ba
+    if-ne p0, v2, :cond_d0
 
     const-string v2, "com.nextmotion.uto"
 
@@ -208,13 +247,23 @@
 
     const/4 v0, 0x4
 
-    const/4 v1, 0x3
+    invoke-static {}, Lcom/nextmotion/ScopedProcessor;->config()Lcom/nextmotion/ScopedSettings;
 
-    new-array v1, v1, [I
+    move-result-object v1
 
-    fill-array-data v1, :array_c2
+    const-string v5, "denoise.strength"
 
-    aget v1, v1, p1
+    const/4 v6, 0x3
+
+    new-array v6, v6, [I
+
+    fill-array-data v6, :array_d8
+
+    aget v6, v6, p1
+
+    invoke-virtual {v1, v5, v6}, Lcom/nextmotion/ScopedSettings;->integer(Ljava/lang/String;I)I
+
+    move-result v1
 
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -226,9 +275,9 @@
 
     move-result-object v0
 
-    goto :goto_7c
+    goto :goto_7b
 
-    :cond_ba
+    :cond_d0
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "Not an audio processor"
@@ -237,7 +286,7 @@
 
     throw v0
 
-    :array_c2
+    :array_d8
     .array-data 4
         0x19
         0x32
@@ -344,6 +393,109 @@
 
     :cond_e
     return-void
+.end method
+
+.method static config()Lcom/nextmotion/ScopedSettings;
+    .locals 1
+
+    sget-object v0, Lcom/nextmotion/ScopedProcessor;->CONFIG:Ljava/lang/ThreadLocal;
+
+    invoke-virtual {v0}, Ljava/lang/ThreadLocal;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/nextmotion/ScopedSettings;
+
+    if-nez v0, :cond_f
+
+    const/4 v0, 0x1
+
+    invoke-static {v0}, Lcom/nextmotion/ScopedSettings;->empty(I)Lcom/nextmotion/ScopedSettings;
+
+    move-result-object v0
+
+    :cond_f
+    return-object v0
+.end method
+
+.method public static configure(Lcom/nextmotion/ScopedSettings;)V
+    .locals 1
+
+    if-nez p0, :cond_8
+
+    sget-object v0, Lcom/nextmotion/ScopedProcessor;->CONFIG:Ljava/lang/ThreadLocal;
+
+    invoke-virtual {v0}, Ljava/lang/ThreadLocal;->remove()V
+
+    :goto_7
+    return-void
+
+    :cond_8
+    sget-object v0, Lcom/nextmotion/ScopedProcessor;->CONFIG:Ljava/lang/ThreadLocal;
+
+    invoke-virtual {v0, p0}, Ljava/lang/ThreadLocal;->set(Ljava/lang/Object;)V
+
+    goto :goto_7
+.end method
+
+.method static flacFormat()I
+    .locals 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    const-string v0, "com.nextmotion.wln"
+
+    const/4 v1, 0x0
+
+    const-string v2, "iyf"
+
+    invoke-static {v0, v1, v2}, Lcom/nextmotion/ScopedNative;->field(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, [Ljava/lang/String;
+
+    const/4 v1, 0x0
+
+    :goto_c
+    array-length v2, v0
+
+    if-lt v1, v2, :cond_17
+
+    new-instance v0, Ljava/io/IOException;
+
+    const-string v1, "FLAC encoder unavailable"
+
+    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :cond_17
+    aget-object v2, v0, v1
+
+    sget-object v3, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "flac"
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_28
+
+    return v1
+
+    :cond_28
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_c
 .end method
 
 .method public static image(IILandroid/content/Context;Ljava/lang/Object;Ljava/io/File;Ljava/io/File;[Z)Ljava/io/File;
@@ -719,6 +871,12 @@
 
     move-result-object v0
 
+    invoke-static {}, Lcom/nextmotion/ScopedProcessor;->config()Lcom/nextmotion/ScopedSettings;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v0}, Lcom/nextmotion/ScopedSettings;->apply(Ljava/lang/Object;)V
+
     return-object v0
 .end method
 
@@ -864,7 +1022,7 @@
 
     new-array v7, v7, [F
 
-    fill-array-data v7, :array_31e
+    fill-array-data v7, :array_33c
 
     aget v7, v7, p1
 
@@ -955,7 +1113,7 @@
 
     new-array v7, v7, [F
 
-    fill-array-data v7, :array_328
+    fill-array-data v7, :array_346
 
     aget v7, v7, p1
 
@@ -1034,7 +1192,7 @@
 
     new-array v6, v6, [I
 
-    fill-array-data v6, :array_332
+    fill-array-data v6, :array_350
 
     aget v6, v6, p1
 
@@ -1089,7 +1247,7 @@
     :cond_13b
     const/16 v2, 0x9
 
-    if-ne p0, v2, :cond_17a
+    if-ne p0, v2, :cond_198
 
     const-string v2, "com.nextmotion.glkc"
 
@@ -1105,7 +1263,17 @@
 
     const/4 v4, 0x1
 
-    const/16 v6, 0x1f
+    invoke-static {}, Lcom/nextmotion/ScopedProcessor;->config()Lcom/nextmotion/ScopedSettings;
+
+    move-result-object v6
+
+    const-string v7, "metadata.flags"
+
+    const/16 v8, 0x1f
+
+    invoke-virtual {v6, v7, v8}, Lcom/nextmotion/ScopedSettings;->integer(Ljava/lang/String;I)I
+
+    move-result v6
 
     invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -1127,13 +1295,23 @@
 
     const/4 v4, 0x3
 
-    const/4 v6, 0x3
+    invoke-static {}, Lcom/nextmotion/ScopedProcessor;->config()Lcom/nextmotion/ScopedSettings;
 
-    new-array v6, v6, [I
+    move-result-object v6
 
-    fill-array-data v6, :array_33c
+    const-string v7, "metadata.bitrate"
 
-    aget v6, v6, p1
+    const/4 v8, 0x3
+
+    new-array v8, v8, [I
+
+    fill-array-data v8, :array_35a
+
+    aget v8, v8, p1
+
+    invoke-virtual {v6, v7, v8}, Lcom/nextmotion/ScopedSettings;->integer(Ljava/lang/String;I)I
+
+    move-result v6
 
     invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -1143,7 +1321,17 @@
 
     const/4 v4, 0x4
 
-    const/4 v6, 0x1
+    invoke-static {}, Lcom/nextmotion/ScopedProcessor;->config()Lcom/nextmotion/ScopedSettings;
+
+    move-result-object v6
+
+    const-string v7, "metadata.interval"
+
+    const/4 v8, 0x1
+
+    invoke-virtual {v6, v7, v8}, Lcom/nextmotion/ScopedSettings;->integer(Ljava/lang/String;I)I
+
+    move-result v6
 
     invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -1157,10 +1345,10 @@
 
     goto/16 :goto_ab
 
-    :cond_17a
+    :cond_198
     const/16 v2, 0xb
 
-    if-ne p0, v2, :cond_1e4
+    if-ne p0, v2, :cond_202
 
     const-string v2, "com.nextmotion.njmz"
 
@@ -1204,11 +1392,11 @@
 
     const-string v6, "cyy"
 
-    if-nez p1, :cond_1e2
+    if-nez p1, :cond_200
 
     const/4 v2, 0x2
 
-    :goto_1a7
+    :goto_1c5
     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v2
@@ -1271,15 +1459,15 @@
 
     goto/16 :goto_ab
 
-    :cond_1e2
+    :cond_200
     const/4 v2, 0x3
 
-    goto :goto_1a7
+    goto :goto_1c5
 
-    :cond_1e4
+    :cond_202
     const/16 v2, 0xd
 
-    if-ne p0, v2, :cond_257
+    if-ne p0, v2, :cond_275
 
     const-string v2, "tykct"
 
@@ -1399,16 +1587,16 @@
 
     goto/16 :goto_ab
 
-    :cond_257
+    :cond_275
     const/16 v2, 0xe
 
-    if-eq p0, v2, :cond_25f
+    if-eq p0, v2, :cond_27d
 
     const/16 v2, 0xf
 
-    if-ne p0, v2, :cond_312
+    if-ne p0, v2, :cond_330
 
-    :cond_25f
+    :cond_27d
     const-string v2, "wqv"
 
     invoke-static {v2}, Lcom/nextmotion/ScopedProcessor;->make(Ljava/lang/String;)Ljava/lang/Object;
@@ -1425,11 +1613,11 @@
 
     const/16 v2, 0xe
 
-    if-ne p0, v2, :cond_30d
+    if-ne p0, v2, :cond_32b
 
     const/4 v2, 0x0
 
-    :goto_272
+    :goto_290
     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v2
@@ -1510,15 +1698,15 @@
 
     const/16 v2, 0xf
 
-    if-ne p0, v2, :cond_310
+    if-ne p0, v2, :cond_32e
 
     const/4 v2, 0x1
 
-    if-ne p1, v2, :cond_310
+    if-ne p1, v2, :cond_32e
 
     const/4 v2, 0x1
 
-    :goto_2cc
+    :goto_2ea
     invoke-static {v2}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
     move-result-object v2
@@ -1569,7 +1757,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_31a
+    if-nez v2, :cond_338
 
     new-instance v2, Ljava/io/IOException;
 
@@ -1579,17 +1767,17 @@
 
     throw v2
 
-    :cond_30d
+    :cond_32b
     const/4 v2, 0x1
 
-    goto/16 :goto_272
+    goto/16 :goto_290
 
-    :cond_310
+    :cond_32e
     const/4 v2, 0x0
 
-    goto :goto_2cc
+    goto :goto_2ea
 
-    :cond_312
+    :cond_330
     new-instance v2, Ljava/lang/IllegalArgumentException;
 
     const-string v3, "Not a movie processor"
@@ -1598,35 +1786,35 @@
 
     throw v2
 
-    :cond_31a
+    :cond_338
     move-object v2, v3
 
     goto/16 :goto_ab
 
     nop
 
-    :array_31e
+    :array_33c
     .array-data 4
         0x3f7ae148    # 0.98f
         0x3f733333    # 0.95f
         0x3f666666    # 0.9f
     .end array-data
 
-    :array_328
+    :array_346
     .array-data 4
         0x3e800000    # 0.25f
         0x3f000000    # 0.5f
         0x3f400000    # 0.75f
     .end array-data
 
-    :array_332
+    :array_350
     .array-data 4
         0x14
         0x32
         0x50
     .end array-data
 
-    :array_33c
+    :array_35a
     .array-data 4
         0xb71b00
         0x1312d00
@@ -1672,13 +1860,68 @@
 .end method
 
 .method static put(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
-    .locals 0
+    .locals 3
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
         }
     .end annotation
 
+    sget-object v0, Lcom/nextmotion/ScopedProcessor;->CONFIG:Ljava/lang/ThreadLocal;
+
+    invoke-virtual {v0}, Ljava/lang/ThreadLocal;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/nextmotion/ScopedSettings;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v2}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    const-string v2, "."
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    if-eqz v0, :cond_37
+
+    iget-object v2, v0, Lcom/nextmotion/ScopedSettings;->values:Ljava/util/Map;
+
+    invoke-interface {v2, v1}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_37
+
+    iget-object v0, v0, Lcom/nextmotion/ScopedSettings;->values:Ljava/util/Map;
+
+    invoke-interface {v0, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p2
+
+    :cond_37
     invoke-static {p0, p1, p2}, Lcom/nextmotion/ScopedNative;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
 
     return-void

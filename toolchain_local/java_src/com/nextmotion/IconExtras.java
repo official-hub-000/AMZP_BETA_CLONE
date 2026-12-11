@@ -56,7 +56,7 @@ public final class IconExtras {
             ImageView image=(ImageView)view;Drawable d=image.getDrawable();
             if(d instanceof IconGlyph){IconGlyph old=(IconGlyph)d;if(old.matches(view,role)){old.active(shown&&role>=0);return;}old.active(false);d=old.original();image.setImageDrawable(d);}
             if(role<0||!shown||d==null||d instanceof Animatable)return;
-            float max=56*view.getResources().getDisplayMetrics().density;
+            float max=(xml!=null?96:56)*view.getResources().getDisplayMetrics().density;
             if(view.getWidth()<=0||view.getHeight()<=0)return;
             // Inspect the glyph, not the entire toolbar/side-rail tap target.
             int width=d.getIntrinsicWidth(),height=d.getIntrinsicHeight();

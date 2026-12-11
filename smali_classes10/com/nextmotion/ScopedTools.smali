@@ -123,31 +123,27 @@
 
     invoke-static {p0}, Lcom/nextmotion/ScopedTools;->check(I)V
 
-    const/4 v0, 0x3
-
-    if-le p0, v0, :cond_13
-
     const/4 v0, 0x5
 
-    if-eq p0, v0, :cond_13
+    if-le p0, v0, :cond_10
 
     const/16 v0, 0xa
 
-    if-eq p0, v0, :cond_13
+    if-eq p0, v0, :cond_10
 
     const/16 v0, 0xc
 
-    if-eq p0, v0, :cond_13
+    if-eq p0, v0, :cond_10
 
     const/4 v0, 0x0
 
-    :goto_12
+    :goto_f
     return v0
 
-    :cond_13
+    :cond_10
     const/4 v0, 0x1
 
-    goto :goto_12
+    goto :goto_f
 .end method
 
 .method public static check(I)V
@@ -187,7 +183,7 @@
 
     invoke-static {p0}, Lcom/nextmotion/ScopedTools;->check(I)V
 
-    packed-switch p0, :pswitch_data_ce
+    packed-switch p0, :pswitch_data_d6
 
     new-instance v0, Ljava/lang/AssertionError;
 
@@ -236,15 +232,19 @@
     goto :goto_1a
 
     :pswitch_31
-    new-array v0, v3, [Ljava/lang/String;
+    new-array v0, v4, [Ljava/lang/String;
 
-    const-string v1, "Native scene XML (all animation retained)"
+    const-string v1, "Trace rendered colour parts to shape layers"
 
     aput-object v1, v0, v2
 
+    const-string v1, "Keep native vector animation as XML"
+
+    aput-object v1, v0, v3
+
     goto :goto_1a
 
-    :pswitch_38
+    :pswitch_3c
     new-array v0, v0, [Ljava/lang/String;
 
     const-string v1, "16 colours"
@@ -261,7 +261,7 @@
 
     goto :goto_1a
 
-    :pswitch_47
+    :pswitch_4b
     new-array v0, v0, [Ljava/lang/String;
 
     const-string v1, "Conservative"
@@ -278,7 +278,7 @@
 
     goto :goto_1a
 
-    :pswitch_56
+    :pswitch_5a
     new-array v0, v0, [Ljava/lang/String;
 
     const-string v1, "25%"
@@ -295,7 +295,7 @@
 
     goto :goto_1a
 
-    :pswitch_65
+    :pswitch_69
     new-array v0, v0, [Ljava/lang/String;
 
     const-string v1, "Low"
@@ -312,7 +312,7 @@
 
     goto :goto_1a
 
-    :pswitch_74
+    :pswitch_78
     new-array v0, v0, [Ljava/lang/String;
 
     const-string v1, "12 Mbps"
@@ -329,8 +329,8 @@
 
     goto :goto_1a
 
-    :pswitch_83
-    new-array v0, v4, [Ljava/lang/String;
+    :pswitch_87
+    new-array v0, v0, [Ljava/lang/String;
 
     const-string v1, "WAV"
 
@@ -340,9 +340,13 @@
 
     aput-object v1, v0, v3
 
+    const-string v1, "FLAC"
+
+    aput-object v1, v0, v4
+
     goto :goto_1a
 
-    :pswitch_8e
+    :pswitch_96
     new-array v0, v4, [Ljava/lang/String;
 
     const-string v1, "30 fps interpolation"
@@ -353,9 +357,9 @@
 
     aput-object v1, v0, v3
 
-    goto :goto_1a
+    goto/16 :goto_1a
 
-    :pswitch_99
+    :pswitch_a2
     new-array v0, v0, [Ljava/lang/String;
 
     const-string v1, "Low"
@@ -372,7 +376,7 @@
 
     goto/16 :goto_1a
 
-    :pswitch_a9
+    :pswitch_b2
     new-array v0, v4, [Ljava/lang/String;
 
     const-string v1, "GIF"
@@ -385,7 +389,7 @@
 
     goto/16 :goto_1a
 
-    :pswitch_b5
+    :pswitch_be
     new-array v0, v3, [Ljava/lang/String;
 
     const-string v1, "Video and audio"
@@ -394,7 +398,7 @@
 
     goto/16 :goto_1a
 
-    :pswitch_bd
+    :pswitch_c6
     new-array v0, v0, [Ljava/lang/String;
 
     const-string v1, "H.264 / MP4 (opaque)"
@@ -411,25 +415,23 @@
 
     goto/16 :goto_1a
 
-    nop
-
-    :pswitch_data_ce
+    :pswitch_data_d6
     .packed-switch 0x1
         :pswitch_10
         :pswitch_1b
         :pswitch_26
         :pswitch_31
-        :pswitch_38
-        :pswitch_47
-        :pswitch_56
-        :pswitch_65
-        :pswitch_74
-        :pswitch_83
-        :pswitch_8e
-        :pswitch_99
-        :pswitch_a9
-        :pswitch_b5
-        :pswitch_bd
+        :pswitch_3c
+        :pswitch_4b
+        :pswitch_5a
+        :pswitch_69
+        :pswitch_78
+        :pswitch_87
+        :pswitch_96
+        :pswitch_a2
+        :pswitch_b2
+        :pswitch_be
+        :pswitch_c6
     .end packed-switch
 .end method
 
@@ -438,31 +440,27 @@
 
     invoke-static {p0}, Lcom/nextmotion/ScopedTools;->check(I)V
 
-    const/4 v0, 0x3
-
-    if-le p0, v0, :cond_13
-
     const/4 v0, 0x5
 
-    if-eq p0, v0, :cond_13
+    if-le p0, v0, :cond_10
 
     const/16 v0, 0xa
 
-    if-eq p0, v0, :cond_13
+    if-eq p0, v0, :cond_10
 
     const/16 v0, 0xc
 
-    if-eq p0, v0, :cond_13
+    if-eq p0, v0, :cond_10
 
     const/4 v0, 0x0
 
-    :goto_12
+    :goto_f
     return v0
 
-    :cond_13
+    :cond_10
     const/4 v0, 0x1
 
-    goto :goto_12
+    goto :goto_f
 .end method
 
 .method public static movie(I)Z

@@ -21,9 +21,9 @@
         }
     .end annotation
 
-    const/4 v1, 0x0
-
     const/4 v3, 0x0
+
+    const/4 v1, 0x0
 
     invoke-virtual {p0, p1, p2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -169,11 +169,11 @@
 
     move-result v5
 
-    if-eqz v5, :cond_ad
+    if-eqz v5, :cond_b0
 
     const/4 v5, 0x1
 
-    if-ne v1, v5, :cond_ad
+    if-ne v1, v5, :cond_b0
 
     const/4 v1, 0x0
 
@@ -181,7 +181,7 @@
 
     instance-of v1, v1, Ljava/lang/Integer;
 
-    if-eqz v1, :cond_ad
+    if-eqz v1, :cond_b0
 
     const/4 v1, 0x0
 
@@ -193,17 +193,19 @@
 
     move-result v1
 
+    invoke-static {p1, v1}, Lcom/nextmotion/IconSource;->bind(Landroid/view/View;I)V
+
     invoke-static {v1}, Lcom/nextmotion/IconRole;->resource(I)I
 
     move-result v1
 
     const v4, 0xe0b1301
 
-    if-gez v1, :cond_a8
+    if-gez v1, :cond_ab
 
     move-object v1, v3
 
-    :goto_9c
+    :goto_9f
     invoke-virtual {p1, v4, v1}, Landroid/widget/ImageView;->setTag(ILjava/lang/Object;)V
 
     const v1, 0xe0b1332
@@ -214,21 +216,21 @@
 
     goto/16 :goto_16
 
-    :cond_a8
+    :cond_ab
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v1
 
-    goto :goto_9c
+    goto :goto_9f
 
-    :cond_ad
+    :cond_b0
     const-string v1, "setImageDrawable"
 
     invoke-virtual {v1, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-nez v1, :cond_c5
+    if-nez v1, :cond_c8
 
     const-string v1, "setImageBitmap"
 
@@ -236,7 +238,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_c5
+    if-nez v1, :cond_c8
 
     const-string v1, "setImageURI"
 
@@ -246,7 +248,7 @@
 
     if-eqz v1, :cond_16
 
-    :cond_c5
+    :cond_c8
     const v1, 0xe0b1301
 
     const/4 v3, 0x0
@@ -258,9 +260,13 @@
     const/4 v3, 0x0
 
     invoke-virtual {p1, v1, v3}, Landroid/widget/ImageView;->setTag(ILjava/lang/Object;)V
-    :try_end_d3
-    .catch Ljava/lang/RuntimeException; {:try_start_17 .. :try_end_d3} :catch_3b
-    .catch Ljava/lang/LinkageError; {:try_start_17 .. :try_end_d3} :catch_55
+
+    const/4 v1, 0x0
+
+    invoke-static {p1, v1}, Lcom/nextmotion/IconSource;->bind(Landroid/view/View;I)V
+    :try_end_da
+    .catch Ljava/lang/RuntimeException; {:try_start_17 .. :try_end_da} :catch_3b
+    .catch Ljava/lang/LinkageError; {:try_start_17 .. :try_end_da} :catch_55
 
     goto/16 :goto_16
 .end method

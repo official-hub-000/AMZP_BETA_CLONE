@@ -17,7 +17,7 @@ assert 'ScopedTargets.begin(snapshot,targetId,start,end)' in job and 'finally{se
 assert 'targetId!=null&&seen==0' in job
 assert 'ScopedFrames.Sequence' in job and 'ScopedMedia.png' in job
 assert all(('ScopedProcessor.'+n) in job for n in ('image','vector','audio','movie'))
-assert 'if(id==4)' in job and 'ScopedScene.xml(captured)' in job
+assert 'if(id==4&&option==1)' in job and 'ScopedScene.xml(captured)' in job
 assert 'ScopedMedia.animation' in job and 'ScopedMedia.probe(processed,true,audio!=null)' in job
 assert job.index('write(file("result.xml")')<job.index('void finish(')<job.index('"commit"')
 assert 'completed=true;main.removeCallbacks(watch)' in job

@@ -14,6 +14,7 @@ sources={
 'android/app/Dialog.java':'''package android.app; public class Dialog {public int shows; public void show(){shows++;} }''',
 'android/widget/PopupWindow.java':'''package android.widget; public class PopupWindow {public int shows; public void showAtLocation(Object anchor,int a,int b,int c){shows++;} }''',
 'android/widget/ImageView.java':'''package android.widget; import java.util.HashMap; public class ImageView {public int loads; public HashMap<Integer,Object> tags=new HashMap<Integer,Object>(); public void setImageResource(int id){loads++;} public void setImageBitmap(Object bitmap){loads++;} public void setTag(int key,Object value){tags.put(Integer.valueOf(key),value);} }''',
+'com/nextmotion/IconSource.java':'package com.nextmotion;public class IconSource {public static void bind(android.widget.ImageView v,int id){v.setTag(0x0e0b1303,Integer.valueOf(id));v.setTag(0x0e0b1332,null);}}',
 'com/nextmotion/IconRole.java':'''package com.nextmotion; public class IconRole { public static int resource(int id){return id==123?3:-1;} }''',
 'com/nextmotion/IconWindows.java':'''package com.nextmotion; public class IconWindows { public static int dialogs,popups; public static boolean fail; public static void attach(android.app.Dialog d){dialogs++;if(fail)throw new IllegalStateException();} public static void popup(android.widget.PopupWindow p){popups++;} }''',
 'IconReflectionTest.java':'''import java.lang.reflect.*; import android.app.Dialog; import android.widget.*; import android.os.Looper; import com.nextmotion.*;

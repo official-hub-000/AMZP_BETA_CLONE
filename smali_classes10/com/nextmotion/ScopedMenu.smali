@@ -938,7 +938,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_1dc
+    if-nez v1, :cond_1df
 
     invoke-static {p0, v7, v3}, Lcom/nextmotion/ScopedMenu;->collect(Landroid/view/View;Ljava/util/List;Ljava/util/Set;)V
 
@@ -947,8 +947,6 @@
     move-result v1
 
     if-nez v1, :cond_15
-
-    invoke-static {v6, v7}, Lcom/nextmotion/ToolCatalog;->append(Landroid/content/Context;Ljava/util/List;)V
 
     new-instance v8, Landroid/widget/LinearLayout;
 
@@ -1022,43 +1020,43 @@
 
     cmpg-float v2, v2, v3
 
-    if-ltz v2, :cond_9a
+    if-ltz v2, :cond_97
 
     const v2, 0x3f933333    # 1.15f
 
     cmpl-float v1, v1, v2
 
-    if-lez v1, :cond_1f4
+    if-lez v1, :cond_1f7
 
-    :cond_9a
+    :cond_97
     const/4 v1, 0x3
 
     move v3, v1
 
-    :goto_9c
+    :goto_99
     const/4 v1, 0x0
 
     const/4 v2, 0x0
 
     move v5, v2
 
-    :goto_9f
+    :goto_9c
     invoke-interface {v7}, Ljava/util/List;->size()I
 
     move-result v2
 
-    if-lt v5, v2, :cond_1f8
+    if-lt v5, v2, :cond_1fb
 
-    if-eqz v1, :cond_ad
+    if-eqz v1, :cond_aa
 
-    :goto_a7
+    :goto_a4
     invoke-virtual {v1}, Landroid/widget/LinearLayout;->getChildCount()I
 
     move-result v2
 
-    if-lt v2, v3, :cond_257
+    if-lt v2, v3, :cond_25a
 
-    :cond_ad
+    :cond_aa
     new-instance v1, Landroid/widget/ScrollView;
 
     invoke-direct {v1, v6}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
@@ -1113,11 +1111,11 @@
 
     move-result v4
 
-    if-eqz v4, :cond_ec
+    if-eqz v4, :cond_e9
 
     invoke-virtual {v3, v4}, Landroid/widget/ImageButton;->setImageResource(I)V
 
-    :cond_ec
+    :cond_e9
     const/4 v4, 0x0
 
     invoke-virtual {v3, v4}, Landroid/widget/ImageButton;->setBackgroundColor(I)V
@@ -1186,7 +1184,7 @@
 
     new-instance v4, Ljava/lang/StringBuilder;
 
-    const-string v5, "AMZP Tools \u00b7 "
+    const-string v5, "Selected layer \u00b7 "
 
     invoke-direct {v4, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -1195,6 +1193,12 @@
     move-result v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v5, " actions"
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v4
 
@@ -1334,7 +1338,7 @@
 
     goto/16 :goto_15
 
-    :cond_1dc
+    :cond_1df
     invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v2
@@ -1359,17 +1363,17 @@
 
     goto/16 :goto_38
 
-    :cond_1f4
+    :cond_1f7
     const/4 v1, 0x4
 
     move v3, v1
 
-    goto/16 :goto_9c
+    goto/16 :goto_99
 
-    :cond_1f8
+    :cond_1fb
     rem-int v2, v5, v3
 
-    if-nez v2, :cond_20f
+    if-nez v2, :cond_212
 
     new-instance v1, Landroid/widget/LinearLayout;
 
@@ -1389,7 +1393,7 @@
 
     invoke-virtual {v8, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    :cond_20f
+    :cond_212
     move-object v4, v1
 
     invoke-interface {v7, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -1404,7 +1408,7 @@
 
     instance-of v2, v2, Landroid/view/ViewGroup;
 
-    if-eqz v2, :cond_227
+    if-eqz v2, :cond_22a
 
     invoke-virtual {v1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -1414,7 +1418,7 @@
 
     invoke-virtual {v2, v1}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
-    :cond_227
+    :cond_22a
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
@@ -1465,9 +1469,9 @@
 
     move-object v1, v4
 
-    goto/16 :goto_9f
+    goto/16 :goto_9c
 
-    :cond_257
+    :cond_25a
     new-instance v2, Landroid/view/View;
 
     invoke-direct {v2, v6}, Landroid/view/View;-><init>(Landroid/content/Context;)V
@@ -1484,7 +1488,7 @@
 
     invoke-virtual {v1, v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    goto/16 :goto_a7
+    goto/16 :goto_a4
 .end method
 
 .method static tile(Landroid/content/Context;Landroid/view/View;Landroid/widget/TextView;IZ)Landroid/view/View;

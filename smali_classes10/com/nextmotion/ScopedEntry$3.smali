@@ -3,12 +3,12 @@
 .super Ljava/lang/Object;
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/content/DialogInterface$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/ScopedEntry;->ensure(Landroid/app/Activity;Ljava/lang/Object;II)V
+    value = Lcom/nextmotion/ScopedEntry;->open(Landroid/app/Activity;IZ)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -22,13 +22,13 @@
 
 .field private final synthetic val$id:I
 
-.field private final synthetic val$option:I
+.field private final synthetic val$option:[I
 
 .field private final synthetic val$scope:Ljava/lang/Object;
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;Ljava/lang/Object;II)V
+.method constructor <init>(Landroid/app/Activity;Ljava/lang/Object;I[I)V
     .locals 0
 
     iput-object p1, p0, Lcom/nextmotion/ScopedEntry$3;->val$activity:Landroid/app/Activity;
@@ -37,7 +37,7 @@
 
     iput p3, p0, Lcom/nextmotion/ScopedEntry$3;->val$id:I
 
-    iput p4, p0, Lcom/nextmotion/ScopedEntry$3;->val$option:I
+    iput-object p4, p0, Lcom/nextmotion/ScopedEntry$3;->val$option:[I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -46,31 +46,22 @@
 
 
 # virtual methods
-.method public run()V
-    .locals 4
+.method public onClick(Landroid/content/DialogInterface;I)V
+    .locals 5
 
-    :try_start_0
     iget-object v0, p0, Lcom/nextmotion/ScopedEntry$3;->val$activity:Landroid/app/Activity;
 
     iget-object v1, p0, Lcom/nextmotion/ScopedEntry$3;->val$scope:Ljava/lang/Object;
 
     iget v2, p0, Lcom/nextmotion/ScopedEntry$3;->val$id:I
 
-    iget v3, p0, Lcom/nextmotion/ScopedEntry$3;->val$option:I
+    iget-object v3, p0, Lcom/nextmotion/ScopedEntry$3;->val$option:[I
 
-    invoke-static {v0, v1, v2, v3}, Lcom/nextmotion/ScopedJob;->start(Landroid/app/Activity;Ljava/lang/Object;II)V
-    :try_end_b
-    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_b} :catch_c
+    const/4 v4, 0x0
 
-    :goto_b
+    aget v3, v3, v4
+
+    invoke-static {v0, v1, v2, v3}, Lcom/nextmotion/ScopedSettingsUi;->open(Landroid/app/Activity;Ljava/lang/Object;II)V
+
     return-void
-
-    :catch_c
-    move-exception v0
-
-    iget-object v1, p0, Lcom/nextmotion/ScopedEntry$3;->val$activity:Landroid/app/Activity;
-
-    invoke-static {v1, v0}, Lcom/nextmotion/ScopedEntry;->error(Landroid/app/Activity;Ljava/lang/Throwable;)V
-
-    goto :goto_b
 .end method

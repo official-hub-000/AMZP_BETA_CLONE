@@ -54,7 +54,7 @@ public final class ScopedAlpha {
                 for(int i=0;i<timing.count;i++){job.status((int)(100L*i/timing.count),"Processing RGBA frame "+(i+1)+" / "+timing.count);int a=timing.boundary(i),b=timing.boundary(i+1);if(b<=a)continue;
                     int source=job.id==11?(int)Math.min(sequence.size()-1,(long)a*job.fphs/100000L):i;
                     if(job.id==11){int next=Math.min(source+1,sequence.size()-1);long position=(long)a*job.fphs;int weight=(int)((position%100000L)*65536L/100000L);ScopedRgba.blend(cache.get(source),cache.get(next),output,weight);}
-                    else if(job.id==7){int[] current=cache.get(source),previous=cache.get(Math.max(0,source-1)),next=cache.get(Math.min(sequence.size()-1,source+1));int amount=new int[]{16384,32768,49152}[job.option];ScopedRgba.blend(previous,next,output,32768);ScopedRgba.blend(current,output,output,amount);}
+                    else if(job.id==7){int[] current=cache.get(source),previous=cache.get(Math.max(0,source-1)),next=cache.get(Math.min(sequence.size()-1,source+1));int amount=Math.round(ScopedProcessor.config().decimal("opdj.amount",new float[]{.25f,.5f,.75f}[job.option])*65536);ScopedRgba.blend(previous,next,output,32768);ScopedRgba.blend(current,output,output,amount);}
                     else ScopedRgba.translate(cache.get(source),output,job.width,job.height,(int)Math.round(shiftX[i]),(int)Math.round(shiftY[i]));
                     File png=job.file(String.format(Locale.US,"alpha-%08d.png",i));Bitmap image=Bitmap.createBitmap(output,job.width,job.height,Bitmap.Config.ARGB_8888);try{ScopedMedia.writePng(image,png);}finally{image.recycle();}
                     layers.add(ScopedScene.fresh(body,ScopedScene.png(template,job.pin(png),a,b),layers.size()+1L));
@@ -72,7 +72,7 @@ public final class ScopedAlpha {
             if(previous!=null){int[] motion=ScopedRgba.motion(previous,current,width,height,8);x[i]=x[i-1]+motion[0]*(double)job.width/width;y[i]=y[i-1]+motion[1]*(double)job.height/height;}previous=current;
             if(!f.delete())throw new IOException("Cannot discard analysis input");
         }
-        int radius=new int[]{10,25,40}[job.option];return new double[][]{ScopedRgba.correction(x,radius),ScopedRgba.correction(y,radius)};
+        int radius=Math.max(1,ScopedProcessor.config().integer("giis.smooth",new int[]{20,50,80}[job.option])/2);return new double[][]{ScopedRgba.correction(x,radius),ScopedRgba.correction(y,radius)};
     }
     /** Three-frame bounded decoded cache; consumed inputs are deleted on eviction. */
     private static final class Cache {

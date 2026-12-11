@@ -26,9 +26,11 @@
 
 .field private final synthetic val$scope:Ljava/lang/Object;
 
+.field private final synthetic val$settings:[Lcom/nextmotion/ScopedSettings;
+
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;Ljava/lang/Object;I[I)V
+.method constructor <init>(Landroid/app/Activity;Ljava/lang/Object;I[I[Lcom/nextmotion/ScopedSettings;)V
     .locals 0
 
     iput-object p1, p0, Lcom/nextmotion/ScopedEntry$2;->val$activity:Landroid/app/Activity;
@@ -39,6 +41,8 @@
 
     iput-object p4, p0, Lcom/nextmotion/ScopedEntry$2;->val$option:[I
 
+    iput-object p5, p0, Lcom/nextmotion/ScopedEntry$2;->val$settings:[Lcom/nextmotion/ScopedSettings;
+
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -47,7 +51,7 @@
 
 # virtual methods
 .method public onClick(Landroid/content/DialogInterface;I)V
-    .locals 5
+    .locals 6
 
     :try_start_0
     iget-object v0, p0, Lcom/nextmotion/ScopedEntry$2;->val$activity:Landroid/app/Activity;
@@ -62,19 +66,25 @@
 
     aget v3, v3, v4
 
-    invoke-static {v0, v1, v2, v3}, Lcom/nextmotion/ScopedEntry;->ensure(Landroid/app/Activity;Ljava/lang/Object;II)V
-    :try_end_e
-    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_e} :catch_f
+    iget-object v4, p0, Lcom/nextmotion/ScopedEntry$2;->val$settings:[Lcom/nextmotion/ScopedSettings;
 
-    :goto_e
+    const/4 v5, 0x0
+
+    aget-object v4, v4, v5
+
+    invoke-static {v0, v1, v2, v3, v4}, Lcom/nextmotion/ScopedEntry;->ensure(Landroid/app/Activity;Ljava/lang/Object;IILcom/nextmotion/ScopedSettings;)V
+    :try_end_13
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_13} :catch_14
+
+    :goto_13
     return-void
 
-    :catch_f
+    :catch_14
     move-exception v0
 
     iget-object v1, p0, Lcom/nextmotion/ScopedEntry$2;->val$activity:Landroid/app/Activity;
 
     invoke-static {v1, v0}, Lcom/nextmotion/ScopedEntry;->error(Landroid/app/Activity;Ljava/lang/Throwable;)V
 
-    goto :goto_e
+    goto :goto_13
 .end method

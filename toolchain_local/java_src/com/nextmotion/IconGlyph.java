@@ -34,7 +34,7 @@ public final class IconGlyph extends Drawable implements Drawable.Callback, Runn
     public void active(boolean enabled){
         if(running==enabled){if(enabled)enqueue();return;}
         running=enabled;
-        if(!enabled){unscheduleSelf(this);queued=false;}
+        if(!enabled){View view=owner.get();if(view!=null)view.removeCallbacks(this);unscheduleSelf(this);queued=false;}
         invalidateSelf();if(enabled)enqueue();
     }
     private boolean visible(){View v=owner.get();return v!=null&&v.isAttachedToWindow()&&v.getWindowVisibility()==View.VISIBLE&&v.isShown()&&v.getLocalVisibleRect(visible);}
@@ -44,8 +44,8 @@ public final class IconGlyph extends Drawable implements Drawable.Callback, Runn
         if(now>=nextSettingsCheck){motion=EhMotion.isEnabled(v.getContext());nextSettingsCheck=now+700;}
         return motion;
     }
-    private void enqueue(){if(!queued&&running&&visible()&&enabled()){queued=true;scheduleSelf(this,SystemClock.uptimeMillis()+33);}}
-    public void run(){queued=false;if(!running||!visible()||!enabled()){active(false);return;}invalidateSelf();enqueue();}
+    private void enqueue(){View view=owner.get();if(!queued&&view!=null&&running&&visible()&&enabled()){queued=view.postDelayed(this,33);}}
+    public void run(){queued=false;if(!running||!visible()||!enabled()){active(false);return;}invalidateSelf();View view=owner.get();if(view!=null)view.postInvalidateOnAnimation();enqueue();}
     protected void onBoundsChange(Rect b){child.setBounds(0,0,b.width(),b.height());frame.initialize(b.width(),b.height(),b.width(),b.height());}
     public void draw(Canvas canvas){
         Rect b=getBounds();int save=canvas.save();canvas.translate(b.left,b.top);

@@ -29,11 +29,11 @@ public final class IconReflection {
             }else if(receiver instanceof ImageView){
                 ImageView image=(ImageView)receiver;
                 if("setImageResource".equals(name)&&count==1&&args[0] instanceof Integer){
-                    int role=IconRole.resource(((Integer)args[0]).intValue());
+                    int source=((Integer)args[0]).intValue();IconSource.bind(image,source);int role=IconRole.resource(source);
                     image.setTag(0x0e0b1301,role<0?null:Integer.valueOf(role));
                     image.setTag(0x0e0b1332,null); // Rebinding never inherits bitmap authorization.
                 }else if("setImageDrawable".equals(name)||"setImageBitmap".equals(name)||"setImageURI".equals(name)){
-                    image.setTag(0x0e0b1301,null);image.setTag(0x0e0b1332,null);
+                    image.setTag(0x0e0b1301,null);image.setTag(0x0e0b1332,null);IconSource.bind(image,0);
                 }
             }
         }catch(RuntimeException ignored){

@@ -1,4 +1,4 @@
-> **v141 status:** See `EDITORSHUB_CHECKLIST.md` and `WORK_STATUS_v141.md` at the repository root. Original file-controller access is now available separately in the AMZP panel; it is **not** full captured-scope feature parity. Menu measurement and semantic icon motion changed after the implementation notes below. Android acceptance and the detailed unchecked gaps remain open.
+> **v142 status:** See `EDITORSHUB_CHECKLIST.md`, `WORK_STATUS_v142.md` and `INSTALL_TEST_v142.md` at the repository root. The rejected Files shortcuts are removed from the editor panel. Both captured scopes retain individual processors; request-owned advanced settings, rendered colour-parts tracing, FLAC and scrollable global layout are packaged. Full original settings/algorithm parity and all Android acceptance remain incomplete. Historical notes below are not a completion claim.
 
 # Editor-scoped processing — v139 implementation, Android acceptance pending
 

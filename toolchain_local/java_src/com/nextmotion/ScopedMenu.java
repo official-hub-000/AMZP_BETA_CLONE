@@ -56,9 +56,7 @@ public final class ScopedMenu {
         // older two-row pager has already detached or hidden.
         for(Object value:(List<?>)root.getTag(SNAPSHOT))if(value instanceof View&&seen.add((View)value))actions.add((View)value);
         collect(root,actions,seen);if(actions.isEmpty())return;
-        // File tools use the original EditorsHub controllers/settings. They
-        // are explicitly labelled, never masquerading as captured-scope work.
-        ToolCatalog.append(context,actions);
+        // No standalone file/picker shortcuts in a captured-scope menu.
         LinearLayout content=new LinearLayout(context);content.setOrientation(LinearLayout.VERTICAL);content.setPadding(dp(context,12),dp(context,4),dp(context,12),dp(context,12));
         float scale=context.getResources().getConfiguration().fontScale;
         float width=context.getResources().getDisplayMetrics().widthPixels/context.getResources().getDisplayMetrics().density;
@@ -76,7 +74,7 @@ public final class ScopedMenu {
         ImageButton back=new ImageButton(context);int icon=context.getResources().getIdentifier("ac_ic_back","drawable",context.getPackageName());if(icon!=0)back.setImageResource(icon);back.setBackgroundColor(android.graphics.Color.TRANSPARENT);back.setPadding(dp(context,10),dp(context,10),dp(context,10),dp(context,10));back.setContentDescription("Back from AMZP Tools");IconExtras.mark(back,4);
         back.setOnClickListener(new View.OnClickListener(){public void onClick(View view){try{ScopedNative.invoke("com.nextmotion.aqc",null,"out","android.view.View",root);}catch(Exception error){root.setVisibility(View.GONE);}}});
         heading.addView(back,new LinearLayout.LayoutParams(dp(context,36),dp(context,36)));
-        TextView title=new TextView(context);title.setText("AMZP Tools · "+actions.size());title.setTextColor(android.graphics.Color.WHITE);title.setTextSize(12);title.setSingleLine(true);heading.addView(title,new LinearLayout.LayoutParams(0,-2,1f));
+        TextView title=new TextView(context);title.setText("Selected layer · "+actions.size()+" actions");title.setTextColor(android.graphics.Color.WHITE);title.setTextSize(12);title.setSingleLine(true);heading.addView(title,new LinearLayout.LayoutParams(0,-2,1f));
         TextView checklist=new TextView(context);checklist.setText("Checklist");checklist.setTextColor(0xff5de5c4);checklist.setTextSize(12);checklist.setPadding(dp(context,8),dp(context,10),dp(context,8),dp(context,10));checklist.setOnClickListener(new View.OnClickListener(){public void onClick(View v){ToolCatalog.checklist(v.getContext());}});heading.addView(checklist,new LinearLayout.LayoutParams(-2,-2));
         parent.removeAllViews();FrameLayout.LayoutParams body=new FrameLayout.LayoutParams(-1,-1);body.topMargin=dp(context,36);parent.addView(scroll,body);parent.addView(heading,new FrameLayout.LayoutParams(-1,dp(context,36),Gravity.TOP));
         root.setTag(SNAPSHOT,actions);root.setTag(INSTALLED,Boolean.TRUE);

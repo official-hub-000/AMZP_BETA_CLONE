@@ -369,6 +369,10 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/ImageButton;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
+    # Exact AUTO factory bind: preserve authored bitmap; keyframe motion.
+    const/16 v4, 0x1d
+    invoke-static {v3, v4}, Lcom/nextmotion/IconExtras;->mark(Landroid/view/View;I)V
+
     new-instance v4, Lcom/nextmotion/zgsu;
 
     invoke-direct {v4, p0, v3}, Lcom/nextmotion/zgsu;-><init>(Lcom/alightcreative/app/motion/activities/EditActivity;Landroid/widget/ImageButton;)V
@@ -2515,6 +2519,10 @@
     move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/widget/ImageButton;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    # Exact AUTO factory bind: preserve authored bitmap; keyframe motion.
+    const/16 v0, 0x1d
+    invoke-static {p1, v0}, Lcom/nextmotion/IconExtras;->mark(Landroid/view/View;I)V
 
     sget-object p1, Lcom/nextmotion/kric;->wlg:Ljava/lang/ref/WeakReference;
 

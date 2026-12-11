@@ -14,8 +14,11 @@ import java.util.*;
 public final class ScopedProcessor {
     static final String NM="com.nextmotion.";
     private ScopedProcessor(){}
-    static Object make(String name)throws Exception{return ScopedNative.create(NM+name,"");}
-    static void put(Object object,String key,Object value)throws Exception{ScopedNative.set(object,key,value);}
+    private static final ThreadLocal<ScopedSettings> CONFIG=new ThreadLocal<ScopedSettings>();
+    public static void configure(ScopedSettings settings){if(settings==null)CONFIG.remove();else CONFIG.set(settings);}
+    static ScopedSettings config(){ScopedSettings settings=CONFIG.get();return settings==null?ScopedSettings.empty(1):settings;}
+    static Object make(String name)throws Exception{Object options=ScopedNative.create(NM+name,"");config().apply(options);return options;}
+    static void put(Object object,String key,Object value)throws Exception{ScopedSettings cfg=CONFIG.get();String full=object.getClass().getSimpleName()+"."+key;ScopedNative.set(object,key,cfg!=null&&cfg.values.containsKey(full)?cfg.values.get(full):value);}
     public static void run(Object worker,Context context,Object progress,boolean[] cancel,File output)throws Exception {
         ScopedCancellation.check();ScopedCancellation.bind(worker);
         try{ScopedNative.invoke(worker.getClass().getName(),worker,"run","android.content.Context,"+NM+"dfnd,[Z,java.io.File",context,progress,cancel,output);}
@@ -55,12 +58,13 @@ public final class ScopedProcessor {
         for(int i=0;i<names.length;i++){String n=names[i].toLowerCase(Locale.US);if(aac?(n.contains("m4a")||n.equals("aac")):n.contains("wav"))return i;}
         throw new IOException("Requested audio encoder is not installed");
     }
+    static int flacFormat()throws Exception{String[] names=(String[])ScopedNative.field(NM+"wln",null,"iyf");for(int i=0;i<names.length;i++)if(names[i].toLowerCase(Locale.US).contains("flac"))return i;throw new IOException("FLAC encoder unavailable");}
     public static File audio(int id,int option,Context context,Object progress,File input,File output,boolean[] cancel)throws Exception {
         Object info=ScopedNative.invoke(NM+"njmz",null,"probe","android.content.Context,android.net.Uri",context,Uri.fromFile(input));Object worker;
-        int format=audioFormat(id==10&&option==1);
+        int format=id==10&&option==2?flacFormat():audioFormat(id==10&&option==1);
         if(id==10){Object options=make("xccz");put(options,"fmt",format);put(options,"sr",48000);put(options,"ch",0);put(options,"br",256000);put(options,"bi",16);
             worker=ScopedNative.create(NM+"mcwpo","android.net.Uri,"+NM+"fhlk,"+NM+"xccz",Uri.fromFile(input),info,options);
-        }else if(id==12){worker=ScopedNative.create(NM+"uto","android.net.Uri,"+NM+"fhlk,boolean,int,int",Uri.fromFile(input),info,false,format,new int[]{25,50,80}[option]);}
+        }else if(id==12){worker=ScopedNative.create(NM+"uto","android.net.Uri,"+NM+"fhlk,boolean,int,int",Uri.fromFile(input),info,false,format,config().integer("denoise.strength",new int[]{25,50,80}[option]));}
         else throw new IllegalArgumentException("Not an audio processor");
         run(worker,context,progress,cancel,output);return output;
     }
@@ -79,7 +83,7 @@ public final class ScopedProcessor {
                 ScopedNative.invoke(NM+"zyam",null,"export","android.content.Context,"+NM+"jml,"+NM+"giis,java.io.File,"+NM+"dfnd,[Z",context,info,options,output,progress,cancel);}
         }else if(id==9){
             // Metadata rewrite, not an encoder: flags/res/bitrate/sample interval.
-            worker=ScopedNative.create(NM+"glkc","android.net.Uri,int,int,int,int",uri,31,Math.max(width,height),new int[]{12000000,20000000,30000000}[option],1);
+            worker=ScopedNative.create(NM+"glkc","android.net.Uri,int,int,int,int",uri,config().integer("metadata.flags",31),Math.max(width,height),config().integer("metadata.bitrate",new int[]{12000000,20000000,30000000}[option]),config().integer("metadata.interval",1));
         }else if(id==11){
             Object info=ScopedNative.invoke(NM+"njmz",null,"probe","android.content.Context,android.net.Uri",context,uri),options=make("dnap");
             put(options,"mode",1);put(options,"cyy",option==0?2:3);put(options,"method",0);put(options,"quality",1);put(options,"audio",0);

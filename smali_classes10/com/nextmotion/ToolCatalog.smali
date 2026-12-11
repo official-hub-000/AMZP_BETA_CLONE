@@ -151,17 +151,17 @@
 
     aput-object v1, v0, v5
 
-    const-string v1, "Captured native scene XML; animation retained."
+    const-string v1, "Rendered colour-part tracing, or native XML preserving vector animation."
 
     aput-object v1, v0, v6
 
-    const-string v1, "16/32/64-colour tracing."
+    const-string v1, "Palette, detail, smoothing, corners, merge and tiny-region controls."
 
     aput-object v1, v0, v7
 
     const/4 v1, 0x5
 
-    const-string v2, "Three duplicate thresholds."
+    const-string v2, "Preset or advanced similarity threshold and blending."
 
     aput-object v2, v0, v1
 
@@ -185,7 +185,7 @@
 
     const/16 v1, 0x9
 
-    const-string v2, "WAV/AAC at fixed encoder defaults; not full conversion settings."
+    const-string v2, "WAV/AAC/FLAC plus advanced sample-rate, bitrate, channels and PCM depth."
 
     aput-object v2, v0, v1
 
@@ -551,7 +551,7 @@
 
     invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    const-string v6, "17 original EditorsHub entries\nFiles tiles open the full ORIGINAL setup/picker. Captured-layer and full-composition actions stay separate.\n\nWired is not device-tested. Scoped settings and algorithms below are subsets, not full parity.\n"
+    const-string v6, "17 EditorsHub tools\nAMZP Tools applies each processor to the selected layer. Object/Elements applies it to the full root composition. No file picker or Files shortcuts are used by these actions.\n\nAdvanced options are request-owned; supported settings are validated before processing. Remaining algorithm and device limits are shown below.\n"
 
     invoke-virtual {v1, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -651,21 +651,7 @@
 
     move-result-object v0
 
-    const-string v7, "\n\u2713 Original Files entry wired\n"
-
-    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    sget-object v7, Lcom/nextmotion/ToolCatalog;->DETAILS:[Ljava/lang/String;
-
-    aget-object v7, v7, v1
-
-    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v7, "\n\n"
+    const-string v7, "\n"
 
     invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -673,11 +659,11 @@
 
     const/16 v0, 0xf
 
-    if-ge v1, v0, :cond_d5
+    if-ge v1, v0, :cond_c7
 
-    const-string v0, "\u2713 Layer + composition entries wired\nScoped subset: "
+    const-string v0, "\u2713 Selected layer + full composition entry\nCurrent processing: "
 
-    :goto_a3
+    :goto_95
     invoke-virtual {v7, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -726,12 +712,12 @@
 
     goto/16 :goto_31
 
-    :cond_d5
-    const-string v0, "Existing editor action: "
-    :try_end_d7
-    .catch Ljava/lang/Throwable; {:try_start_6b .. :try_end_d7} :catch_4f
+    :cond_c7
+    const-string v0, "Existing scoped editor action: "
+    :try_end_c9
+    .catch Ljava/lang/Throwable; {:try_start_6b .. :try_end_c9} :catch_4f
 
-    goto :goto_a3
+    goto :goto_95
 .end method
 
 .method static launch(Landroid/content/Context;I)V

@@ -57,7 +57,7 @@
     move-result-wide v1
     iget-wide v3, p0, Lcom/nextmotion/IconPainterClock;->lastDraw:J
     sub-long v3, v1, v3
-    const-wide/16 v5, 0xc8
+    const-wide/16 v5, 0x5dc
     cmp-long v3, v3, v5
     if-gtz v3, :done
     iget-object v0, v0, Lcom/nextmotion/EhRotPainter;->frame:LS1F/nAU;

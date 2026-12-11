@@ -16,6 +16,26 @@
     return-void
 .end method
 
+.method public static bind(Landroid/view/View;I)V
+    .locals 2
+
+    const v0, 0xe0b1303
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-virtual {p0, v0, v1}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+
+    const v0, 0xe0b1332
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+
+    return-void
+.end method
+
 .method public static originalBitmap(Landroid/view/View;Landroid/graphics/drawable/Drawable;I)Z
     .locals 5
 
@@ -161,10 +181,57 @@
 .end method
 
 .method public static read(Landroid/view/View;)[I
-    .locals 5
+    .locals 7
+
+    const/4 v6, 0x0
+
+    const/4 v5, 0x2
+
+    const/4 v4, 0x1
 
     const/4 v1, 0x0
 
+    const v0, 0xe0b1303
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    instance-of v2, v0, Ljava/lang/Integer;
+
+    if-eqz v2, :cond_25
+
+    check-cast v0, Ljava/lang/Integer;
+
+    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
+
+    move-result v2
+
+    invoke-static {v2}, Lcom/nextmotion/IconRole;->resource(I)I
+
+    move-result v3
+
+    if-gez v3, :cond_1e
+
+    move-object v0, v1
+
+    :goto_1c
+    move-object v1, v0
+
+    :cond_1d
+    :goto_1d
+    return-object v1
+
+    :cond_1e
+    new-array v0, v5, [I
+
+    aput v3, v0, v6
+
+    aput v2, v0, v4
+
+    goto :goto_1c
+
+    :cond_25
     const v0, 0x7f0a093d
 
     invoke-virtual {p0, v0}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
@@ -173,14 +240,8 @@
 
     instance-of v2, v0, Ljava/lang/String;
 
-    if-nez v2, :cond_e
+    if-eqz v2, :cond_1d
 
-    move-object v0, v1
-
-    :goto_d
-    return-object v0
-
-    :cond_e
     check-cast v0, Ljava/lang/String;
 
     const-string v2, "amzp-icon-v140:"
@@ -189,14 +250,9 @@
 
     move-result v2
 
-    if-nez v2, :cond_1a
+    if-eqz v2, :cond_1d
 
-    move-object v0, v1
-
-    goto :goto_d
-
-    :cond_1a
-    :try_start_1a
+    :try_start_3a
     const-string v2, ":"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
@@ -207,13 +263,8 @@
 
     const/4 v3, 0x3
 
-    if-eq v2, v3, :cond_26
+    if-ne v2, v3, :cond_1d
 
-    move-object v0, v1
-
-    goto :goto_d
-
-    :cond_26
     const/4 v2, 0x1
 
     aget-object v2, v0, v2
@@ -230,24 +281,18 @@
 
     move-result v3
 
-    if-ltz v2, :cond_40
+    if-ltz v2, :cond_1d
 
     const/16 v0, 0x24
 
-    if-ge v2, v0, :cond_40
+    if-ge v2, v0, :cond_1d
 
     invoke-static {v3}, Lcom/nextmotion/IconRole;->resource(I)I
 
     move-result v0
 
-    if-eq v0, v2, :cond_42
+    if-ne v0, v2, :cond_1d
 
-    :cond_40
-    move-object v0, v1
-
-    goto :goto_d
-
-    :cond_42
     const/4 v0, 0x2
 
     new-array v0, v0, [I
@@ -259,15 +304,15 @@
     const/4 v2, 0x1
 
     aput v3, v0, v2
-    :try_end_4b
-    .catch Ljava/lang/NumberFormatException; {:try_start_1a .. :try_end_4b} :catch_4c
+    :try_end_67
+    .catch Ljava/lang/NumberFormatException; {:try_start_3a .. :try_end_67} :catch_69
 
-    goto :goto_d
+    move-object v1, v0
 
-    :catch_4c
+    goto :goto_1d
+
+    :catch_69
     move-exception v0
 
-    move-object v0, v1
-
-    goto :goto_d
+    goto :goto_1d
 .end method

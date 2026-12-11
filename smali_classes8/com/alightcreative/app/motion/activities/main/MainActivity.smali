@@ -553,7 +553,7 @@
 
     invoke-static {v1}, LX0/hidden/Hidden0;->special_clinit_1_00(Ljava/lang/Class;)V
 
-    const-string v0, "build: 10.0.1.1-v141 code=9999999; semantic icon motion; original file tools catalogue; scoped settings parity NOT COMPLETE\nstage: main-clinit (VM program) done\n"
+    const-string v0, "build: 10.0.1.1-v142 code=9999999; selected-layer/root-composition scoped tools; request-owned advanced settings; full parity incomplete; Android acceptance pending\nstage: main-clinit (VM program) done\n"
 
     invoke-static {v0}, Lcom/strxid/zza/CrashReport;->mark(Ljava/lang/String;)V
 

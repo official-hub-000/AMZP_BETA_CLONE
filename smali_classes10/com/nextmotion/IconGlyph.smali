@@ -165,41 +165,45 @@
 .method private enqueue()V
     .locals 4
 
-    iget-boolean v0, p0, Lcom/nextmotion/IconGlyph;->queued:Z
+    iget-object v0, p0, Lcom/nextmotion/IconGlyph;->owner:Ljava/lang/ref/WeakReference;
 
-    if-nez v0, :cond_21
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
 
-    iget-boolean v0, p0, Lcom/nextmotion/IconGlyph;->running:Z
+    move-result-object v0
 
-    if-eqz v0, :cond_21
+    check-cast v0, Landroid/view/View;
+
+    iget-boolean v1, p0, Lcom/nextmotion/IconGlyph;->queued:Z
+
+    if-nez v1, :cond_26
+
+    if-eqz v0, :cond_26
+
+    iget-boolean v1, p0, Lcom/nextmotion/IconGlyph;->running:Z
+
+    if-eqz v1, :cond_26
 
     invoke-direct {p0}, Lcom/nextmotion/IconGlyph;->visible()Z
 
-    move-result v0
+    move-result v1
 
-    if-eqz v0, :cond_21
+    if-eqz v1, :cond_26
 
     invoke-direct {p0}, Lcom/nextmotion/IconGlyph;->enabled()Z
 
-    move-result v0
+    move-result v1
 
-    if-eqz v0, :cond_21
-
-    const/4 v0, 0x1
-
-    iput-boolean v0, p0, Lcom/nextmotion/IconGlyph;->queued:Z
-
-    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
-
-    move-result-wide v0
+    if-eqz v1, :cond_26
 
     const-wide/16 v2, 0x21
 
-    add-long/2addr v0, v2
+    invoke-virtual {v0, p0, v2, v3}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    invoke-virtual {p0, p0, v0, v1}, Lcom/nextmotion/IconGlyph;->scheduleSelf(Ljava/lang/Runnable;J)V
+    move-result v0
 
-    :cond_21
+    iput-boolean v0, p0, Lcom/nextmotion/IconGlyph;->queued:Z
+
+    :cond_26
     return-void
 .end method
 
@@ -273,15 +277,28 @@
     :cond_a
     iput-boolean p1, p0, Lcom/nextmotion/IconGlyph;->running:Z
 
-    if-nez p1, :cond_14
+    if-nez p1, :cond_21
 
+    iget-object v0, p0, Lcom/nextmotion/IconGlyph;->owner:Ljava/lang/ref/WeakReference;
+
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/View;
+
+    if-eqz v0, :cond_1b
+
+    invoke-virtual {v0, p0}, Landroid/view/View;->removeCallbacks(Ljava/lang/Runnable;)Z
+
+    :cond_1b
     invoke-virtual {p0, p0}, Lcom/nextmotion/IconGlyph;->unscheduleSelf(Ljava/lang/Runnable;)V
 
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/nextmotion/IconGlyph;->queued:Z
 
-    :cond_14
+    :cond_21
     invoke-virtual {p0}, Lcom/nextmotion/IconGlyph;->invalidateSelf()V
 
     if-eqz p1, :cond_9
@@ -633,6 +650,19 @@
     :cond_17
     invoke-virtual {p0}, Lcom/nextmotion/IconGlyph;->invalidateSelf()V
 
+    iget-object v0, p0, Lcom/nextmotion/IconGlyph;->owner:Ljava/lang/ref/WeakReference;
+
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/View;
+
+    if-eqz v0, :cond_27
+
+    invoke-virtual {v0}, Landroid/view/View;->postInvalidateOnAnimation()V
+
+    :cond_27
     invoke-direct {p0}, Lcom/nextmotion/IconGlyph;->enqueue()V
 
     goto :goto_16

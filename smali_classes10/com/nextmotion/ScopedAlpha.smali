@@ -300,7 +300,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_37b
+    if-eqz v4, :cond_395
 
     new-instance v4, Ljava/io/IOException;
 
@@ -535,7 +535,7 @@
 
     const/16 v10, 0x8
 
-    if-ne v7, v10, :cond_38e
+    if-ne v7, v10, :cond_3a8
 
     move-object/from16 v0, p0
 
@@ -852,7 +852,7 @@
     :try_start_2df
     invoke-static {v7, v5}, Lcom/nextmotion/ScopedMedia;->writePng(Landroid/graphics/Bitmap;Ljava/io/File;)V
     :try_end_2e2
-    .catchall {:try_start_2df .. :try_end_2e2} :catchall_376
+    .catchall {:try_start_2df .. :try_end_2e2} :catchall_390
 
     :try_start_2e2
     invoke-virtual {v7}, Landroid/graphics/Bitmap;->recycle()V
@@ -907,7 +907,7 @@
 
     const/4 v8, 0x7
 
-    if-ne v7, v8, :cond_351
+    if-ne v7, v8, :cond_36b
 
     move-object/from16 v0, v18
 
@@ -947,17 +947,43 @@
 
     move-result-object v5
 
-    const/4 v9, 0x3
+    invoke-static {}, Lcom/nextmotion/ScopedProcessor;->config()Lcom/nextmotion/ScopedSettings;
 
-    new-array v9, v9, [I
+    move-result-object v9
 
-    fill-array-data v9, :array_392
+    const-string v10, "opdj.amount"
+
+    const/16 v21, 0x3
+
+    move/from16 v0, v21
+
+    new-array v0, v0, [F
+
+    move-object/from16 v21, v0
+
+    fill-array-data v21, :array_3ac
 
     move-object/from16 v0, p0
 
-    iget v10, v0, Lcom/nextmotion/ScopedJob;->option:I
+    iget v0, v0, Lcom/nextmotion/ScopedJob;->option:I
 
-    aget v9, v9, v10
+    move/from16 v22, v0
+
+    aget v21, v21, v22
+
+    move/from16 v0, v21
+
+    invoke-virtual {v9, v10, v0}, Lcom/nextmotion/ScopedSettings;->decimal(Ljava/lang/String;F)F
+
+    move-result v9
+
+    const/high16 v10, 0x47800000    # 65536.0f
+
+    mul-float/2addr v9, v10
+
+    invoke-static {v9}, Ljava/lang/Math;->round(F)I
+
+    move-result v9
 
     const v10, 0x8000
 
@@ -967,7 +993,7 @@
 
     goto/16 :goto_2b9
 
-    :cond_351
+    :cond_36b
     move-object/from16 v0, v18
 
     invoke-virtual {v0, v5}, Lcom/nextmotion/ScopedAlpha$Cache;->get(I)[I
@@ -1006,16 +1032,16 @@
 
     goto/16 :goto_2b9
 
-    :catchall_376
+    :catchall_390
     move-exception v5
 
     invoke-virtual {v7}, Landroid/graphics/Bitmap;->recycle()V
 
     throw v5
-    :try_end_37b
-    .catchall {:try_start_2e2 .. :try_end_37b} :catchall_1af
+    :try_end_395
+    .catchall {:try_start_2e2 .. :try_end_395} :catchall_1af
 
-    :cond_37b
+    :cond_395
     invoke-static/range {v16 .. v17}, Lcom/nextmotion/ScopedScene;->elements(Ljava/lang/Object;Ljava/util/List;)Ljava/lang/Object;
 
     move-result-object v4
@@ -1036,18 +1062,18 @@
 
     return-object v4
 
-    :cond_38e
+    :cond_3a8
     move-object v13, v6
 
     move-object v14, v5
 
     goto/16 :goto_1d0
 
-    :array_392
+    :array_3ac
     .array-data 4
-        0x4000
-        0x8000
-        0xc000
+        0x3e800000    # 0.25f
+        0x3f000000    # 0.5f
+        0x3f400000    # 0.75f
     .end array-data
 .end method
 
@@ -1086,19 +1112,37 @@
 
     move-result v2
 
-    if-lt v10, v2, :cond_36
+    if-lt v10, v2, :cond_47
 
-    const/4 v2, 0x3
+    const/4 v2, 0x1
 
-    new-array v2, v2, [I
+    invoke-static {}, Lcom/nextmotion/ScopedProcessor;->config()Lcom/nextmotion/ScopedSettings;
 
-    fill-array-data v2, :array_108
+    move-result-object v3
+
+    const-string v4, "giis.smooth"
+
+    const/4 v5, 0x3
+
+    new-array v5, v5, [I
+
+    fill-array-data v5, :array_11a
 
     move-object/from16 v0, p0
 
-    iget v3, v0, Lcom/nextmotion/ScopedJob;->option:I
+    iget v6, v0, Lcom/nextmotion/ScopedJob;->option:I
 
-    aget v2, v2, v3
+    aget v5, v5, v6
+
+    invoke-virtual {v3, v4, v5}, Lcom/nextmotion/ScopedSettings;->integer(Ljava/lang/String;I)I
+
+    move-result v3
+
+    div-int/lit8 v3, v3, 0x2
+
+    invoke-static {v2, v3}, Ljava/lang/Math;->max(II)I
+
+    move-result v2
 
     const/4 v3, 0x2
 
@@ -1122,7 +1166,7 @@
 
     return-object v3
 
-    :cond_36
+    :cond_47
     const-wide/16 v2, 0x64
 
     int-to-long v4, v10
@@ -1187,7 +1231,7 @@
 
     iput v3, v2, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
 
-    :goto_73
+    :goto_84
     move-object/from16 v0, p0
 
     iget v3, v0, Lcom/nextmotion/ScopedJob;->width:I
@@ -1198,7 +1242,7 @@
 
     const/16 v4, 0x60
 
-    if-gt v3, v4, :cond_9b
+    if-gt v3, v4, :cond_ac
 
     move-object/from16 v0, p0
 
@@ -1210,7 +1254,7 @@
 
     const/16 v4, 0x60
 
-    if-gt v3, v4, :cond_9b
+    if-gt v3, v4, :cond_ac
 
     invoke-virtual {v14}, Ljava/io/File;->getPath()Ljava/lang/String;
 
@@ -1220,7 +1264,7 @@
 
     move-result-object v2
 
-    if-nez v2, :cond_a2
+    if-nez v2, :cond_b3
 
     new-instance v2, Ljava/io/IOException;
 
@@ -1230,17 +1274,17 @@
 
     throw v2
 
-    :cond_9b
+    :cond_ac
     iget v3, v2, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
 
     mul-int/lit8 v3, v3, 0x2
 
     iput v3, v2, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
 
-    goto :goto_73
+    goto :goto_84
 
-    :cond_a2
-    :try_start_a2
+    :cond_b3
+    :try_start_b3
     invoke-virtual {v2}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v5
@@ -1262,12 +1306,12 @@
     move v8, v5
 
     invoke-virtual/range {v2 .. v9}, Landroid/graphics/Bitmap;->getPixels([IIIIIII)V
-    :try_end_b5
-    .catchall {:try_start_a2 .. :try_end_b5} :catchall_fd
+    :try_end_c6
+    .catchall {:try_start_b3 .. :try_end_c6} :catchall_10e
 
     invoke-virtual {v2}, Landroid/graphics/Bitmap;->recycle()V
 
-    if-eqz v11, :cond_ef
+    if-eqz v11, :cond_100
 
     const/16 v2, 0x8
 
@@ -1333,12 +1377,12 @@
 
     aput-wide v4, v13, v10
 
-    :cond_ef
+    :cond_100
     invoke-virtual {v14}, Ljava/io/File;->delete()Z
 
     move-result v2
 
-    if-nez v2, :cond_102
+    if-nez v2, :cond_113
 
     new-instance v2, Ljava/io/IOException;
 
@@ -1348,14 +1392,14 @@
 
     throw v2
 
-    :catchall_fd
+    :catchall_10e
     move-exception v3
 
     invoke-virtual {v2}, Landroid/graphics/Bitmap;->recycle()V
 
     throw v3
 
-    :cond_102
+    :cond_113
     add-int/lit8 v2, v10, 0x1
 
     move v10, v2
@@ -1364,11 +1408,13 @@
 
     goto/16 :goto_12
 
-    :array_108
+    nop
+
+    :array_11a
     .array-data 4
-        0xa
-        0x19
-        0x28
+        0x14
+        0x32
+        0x50
     .end array-data
 .end method
 

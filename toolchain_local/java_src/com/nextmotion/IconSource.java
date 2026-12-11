@@ -9,7 +9,9 @@ import android.graphics.drawable.*;
 public final class IconSource {
     public static final int KEY=0x7f0a093d;
     private IconSource(){}
+    public static void bind(View view,int resource){view.setTag(0x0e0b1303,Integer.valueOf(resource));view.setTag(0x0e0b1332,null);}
     public static int[] read(View view){
+        Object runtime=view.getTag(0x0e0b1303);if(runtime instanceof Integer){int resource=((Integer)runtime).intValue(),role=IconRole.resource(resource);return role<0?null:new int[]{role,resource};}
         Object value=view.getTag(KEY);if(!(value instanceof String))return null;
         String text=(String)value;if(!text.startsWith("amzp-icon-v140:"))return null;
         try{String[] pieces=text.split(":");if(pieces.length!=3)return null;int role=Integer.parseInt(pieces[1]),source=Integer.parseInt(pieces[2]);if(role<0||role>=36||IconRole.resource(source)!=role)return null;return new int[]{role,source};}catch(NumberFormatException bad){return null;}

@@ -151,6 +151,14 @@
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
+    :icon_extra_start
+    invoke-static {p1}, Lcom/nextmotion/IconLoop;->start(Landroid/app/Activity;)V
+    :icon_extra_end
+    .catch Ljava/lang/RuntimeException; {:icon_extra_start .. :icon_extra_end} :icon_extra_failed
+    goto :icon_extra_done
+    :icon_extra_failed
+    move-exception v0
+    :icon_extra_done
     return-void
 .end method
 
@@ -163,5 +171,13 @@
 
     invoke-direct {p0, p1}, Lcom/alightcreative/app/motion/AlightMotionApplication$A;->hUw(Landroid/app/Activity;)V
 
+    :icon_extra_start
+    invoke-static {p1}, Lcom/nextmotion/IconLoop;->stop(Landroid/app/Activity;)V
+    :icon_extra_end
+    .catch Ljava/lang/RuntimeException; {:icon_extra_start .. :icon_extra_end} :icon_extra_failed
+    goto :icon_extra_done
+    :icon_extra_failed
+    move-exception v0
+    :icon_extra_done
     return-void
 .end method

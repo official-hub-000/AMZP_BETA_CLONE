@@ -95,6 +95,7 @@ src='''.class public final Lcom/nextmotion/IconRole;
     :tag
     const v1, 0xe0b1301
     invoke-virtual {p0, v1, v0}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+    invoke-static {p0, p1}, Lcom/nextmotion/IconSource;->bind(Landroid/view/View;I)V
     return-void
 .end method
 

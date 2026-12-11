@@ -42,7 +42,7 @@ sources={
  public static class Animation {public List<File> frames=new ArrayList<File>();public List<Integer> ends=new ArrayList<Integer>();public int duration;}public static Animation animation(File f,boolean webp,File dir,AtomicBoolean token){return null;}
  public static void demux(File a,File b,AtomicBoolean token)throws Exception {new FileOutputStream(b).close();}public static Object probe(File f,boolean v,boolean a){return null;}
 }''',
-'com/nextmotion/ScopedProcessor.java':r'''package com.nextmotion;import java.io.*;import android.content.*;public class ScopedProcessor {public static File movie(int id,int opt,Context c,Object p,File i,File o,boolean[] cancel,int fps,int w,int h){return o;}}''',
+'com/nextmotion/ScopedProcessor.java':r'''package com.nextmotion;import java.io.*;import android.content.*;public class ScopedProcessor {public static ScopedSettings config(){return ScopedSettings.empty(1);}public static void configure(ScopedSettings s){}public static File movie(int id,int opt,Context c,Object p,File i,File o,boolean[] cancel,int fps,int w,int h){return o;}}''',
 'com/nextmotion/kfpg.java':r'''package com.nextmotion;import java.io.*;public class kfpg {public static int builds,closes;public kfpg(File f){builds++;}public void close(){if(!ScopedModels.deferClose(this))closes++;}}''',
 'com/nextmotion/qdlm.java':r'''package com.nextmotion;import java.io.*;public class qdlm {public static int builds,closes;public qdlm(File f){builds++;}public void close(){if(!ScopedModels.deferClose(this))closes++;}}''',
 'com/nextmotion/kaciv.java':r'''package com.nextmotion;import android.content.*;public class kaciv {public static int builds,closes;public kaciv(Context c,int mode){builds++;}public void close(){if(!ScopedModels.deferClose(this))closes++;}}''',
@@ -79,7 +79,7 @@ paths=[]
 for name,text in sources.items():
  p=work/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text);paths.append(str(p))
 java=str(Path(jdk4py.JAVA_HOME)/'bin/java')
-actual=[R/'toolchain_local/java_src/com/nextmotion'/f'{n}.java' for n in ('ScopedNative','ScopedCancellation','ScopedModels','ScopedRgba','ScopedAlpha','ScopedFrames','ScopedTimeline','ScopedTools','ScopedWebp')]
+actual=[R/'toolchain_local/java_src/com/nextmotion'/f'{n}.java' for n in ('ScopedNative','ScopedCancellation','ScopedModels','ScopedRgba','ScopedAlpha','ScopedFrames','ScopedTimeline','ScopedTools','ScopedWebp','ScopedSettings')]
 subprocess.run([java,'-cp',str(tools/'ecj.jar'),'org.eclipse.jdt.internal.compiler.batch.Main','-1.6','-encoding','UTF-8','-g','-nowarn','-proc:none','-bootclasspath',str(tools/'android.jar'),'-d',str(classes),*paths,*map(str,actual)],check=True)
 subprocess.run([java,'-cp',str(classes),'ScopedV139Test',str(work/'data')],check=True,timeout=30)
 for row in json.loads((R/'toolchain_local/native_cancellation_v139.json').read_text()):
