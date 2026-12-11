@@ -116,18 +116,14 @@ public class ApsAsyncUtil {
     }
 
     public synchronized <T> void runAsyncAndCallback(ApsReturnRunnable<T> apsReturnRunnable, ApsExecutionListener<T> apsExecutionListener) {
+        int i = 0;
+        APSSharedUtil.checkNullAndThrowException(apsReturnRunnable);
         try {
-            int i = 0;
-            APSSharedUtil.checkNullAndThrowException(apsReturnRunnable);
-            try {
-                if (!this.shutdownInProgress) {
-                    this.executorService.execute(new a(apsReturnRunnable, apsExecutionListener, i));
-                }
-            } catch (RuntimeException e) {
-                Log.e(TAG, "Error running the thread", e);
+            if (!this.shutdownInProgress) {
+                this.executorService.execute(new a(apsReturnRunnable, apsExecutionListener, i));
             }
-        } catch (Throwable th) {
-            throw th;
+        } catch (RuntimeException e) {
+            Log.e(TAG, "Error running the thread", e);
         }
     }
 

@@ -8,14 +8,18 @@ public class zzkb {
     private final zzkt zzb(zzkt zzktVar) {
         if (this.zza == null) {
             synchronized (this) {
-                if (this.zza == null) {
-                    try {
-                        this.zza = zzktVar;
-                        this.zzb = zzia.zza;
-                    } catch (zzjs unused) {
-                        this.zza = zzktVar;
-                        this.zzb = zzia.zza;
+                try {
+                    if (this.zza == null) {
+                        try {
+                            this.zza = zzktVar;
+                            this.zzb = zzia.zza;
+                        } catch (zzjs unused) {
+                            this.zza = zzktVar;
+                            this.zzb = zzia.zza;
+                        }
                     }
+                } catch (Throwable th) {
+                    throw th;
                 }
             }
         }
