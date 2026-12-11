@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="om_audio_count">
+        <item quantity="other">%1$d 音频</item>
+    </plurals>
+    <plurals name="om_cp_copy">
+        <item quantity="other">复制 %d 层</item>
+    </plurals>
+    <plurals name="om_cp_duplicate">
+        <item quantity="other">重复 %d 层</item>
+    </plurals>
+    <plurals name="om_cp_paste">
+        <item quantity="other">粘贴 %d 层</item>
+    </plurals>
+    <plurals name="om_exp_eta_minutes">
+        <item quantity="other">剩余 %1$d 分钟</item>
+    </plurals>
+    <plurals name="om_layers_selected">
+        <item quantity="other">选择 %d 层</item>
+    </plurals>
+    <plurals name="om_media_selected">
+        <item quantity="other">选中 %1$d</item>
+    </plurals>
+    <plurals name="pn_caption_transcript">
+        <item quantity="other">%1$d 字转录</item>
+    </plurals>
+    <plurals name="pn_caption_transcript_source">
+        <item quantity="other">%1$s = %2$d 字数</item>
+    </plurals>
+    <plurals name="pn_mask_points_so_far">
+        <item quantity="other">%1$d 点</item>
+    </plurals>
+</resources>

@@ -1,0 +1,30 @@
+package defpackage;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+
+/* JADX INFO: loaded from: classes.dex */
+public final class z63 extends w0 implements uk4 {
+    public static final Parcelable.Creator<z63> CREATOR = new bd6(21);
+    public final Status a;
+    public final a73 b;
+
+    public z63(Status status, a73 a73Var) {
+        this.a = status;
+        this.b = a73Var;
+    }
+
+    @Override // defpackage.uk4
+    public final Status getStatus() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int iD0 = im3.d0(20293, parcel);
+        im3.X(parcel, 1, this.a, i, false);
+        im3.X(parcel, 2, this.b, i, false);
+        im3.e0(iD0, parcel);
+    }
+}

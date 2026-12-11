@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="om_audio_count">
+        <item quantity="zero">لا مقاطع صوتية (%1$d)</item>
+        <item quantity="one">مقطع صوتي واحد (%1$d)</item>
+        <item quantity="two">مقطعان صوتيان (%1$d)</item>
+        <item quantity="few">%1$d مقاطع صوتية</item>
+        <item quantity="many">%1$d مقطعًا صوتيًا</item>
+        <item quantity="other">%1$d مقطع صوتي</item>
+    </plurals>
+    <plurals name="om_cp_copy">
+        <item quantity="zero">نسخ %d طبقة</item>
+        <item quantity="one">نسخ الطبقة</item>
+        <item quantity="two">نسخ طبقتين</item>
+        <item quantity="few">نسخ %d طبقات</item>
+        <item quantity="many">نسخ %d طبقة</item>
+        <item quantity="other">نسخ %d طبقة</item>
+    </plurals>
+    <plurals name="om_cp_duplicate">
+        <item quantity="zero">تكرار %d طبقة</item>
+        <item quantity="one">تكرار الطبقة</item>
+        <item quantity="two">تكرار طبقتين</item>
+        <item quantity="few">تكرار %d طبقات</item>
+        <item quantity="many">تكرار %d طبقة</item>
+        <item quantity="other">تكرار %d طبقة</item>
+    </plurals>
+    <plurals name="om_cp_paste">
+        <item quantity="zero">لصق %d طبقة</item>
+        <item quantity="one">لصق الطبقة</item>
+        <item quantity="two">لصق طبقتين</item>
+        <item quantity="few">لصق %d طبقات</item>
+        <item quantity="many">لصق %d طبقة</item>
+        <item quantity="other">لصق %d طبقة</item>
+    </plurals>
+    <plurals name="om_exp_eta_minutes">
+        <item quantity="zero">بقيت %1$d دقيقة</item>
+        <item quantity="one">بقيت دقيقة واحدة (%1$d)</item>
+        <item quantity="two">بقيت دقيقتان (%1$d)</item>
+        <item quantity="few">بقيت %1$d دقائق</item>
+        <item quantity="many">بقيت %1$d دقيقة</item>
+        <item quantity="other">بقيت %1$d دقيقة</item>
+    </plurals>
+    <plurals name="om_layers_selected">
+        <item quantity="zero">%d طبقة محددة</item>
+        <item quantity="one">طبقة واحدة محددة</item>
+        <item quantity="two">طبقتان محددتان</item>
+        <item quantity="few">%d طبقات محددة</item>
+        <item quantity="many">%d طبقة محددة</item>
+        <item quantity="other">%d طبقة محددة</item>
+    </plurals>
+    <plurals name="om_media_selected">
+        <item quantity="zero">لم يُحدَّد شيء (%1$d)</item>
+        <item quantity="one">عنصر واحد محدد (%1$d)</item>
+        <item quantity="two">عنصران محددان (%1$d)</item>
+        <item quantity="few">%1$d عناصر محددة</item>
+        <item quantity="many">%1$d عنصرًا محددًا</item>
+        <item quantity="other">%1$d عنصر محدد</item>
+    </plurals>
+    <plurals name="pn_caption_transcript">
+        <item quantity="zero">%1$d كلمة مُفرَّغة</item>
+        <item quantity="one">كلمة واحدة مُفرَّغة</item>
+        <item quantity="two">كلمتان مُفرَّغتان</item>
+        <item quantity="few">%1$d كلمات مُفرَّغة</item>
+        <item quantity="many">%1$d كلمةً مُفرَّغةً</item>
+        <item quantity="other">%1$d كلمة مُفرَّغة</item>
+    </plurals>
+    <plurals name="pn_caption_transcript_source">
+        <item quantity="zero">%1$s · عدد الكلمات: %2$d</item>
+        <item quantity="one">%1$s · عدد الكلمات: %2$d</item>
+        <item quantity="two">%1$s · عدد الكلمات: %2$d</item>
+        <item quantity="few">%1$s · عدد الكلمات: %2$d</item>
+        <item quantity="many">%1$s · عدد الكلمات: %2$d</item>
+        <item quantity="other">%1$s · عدد الكلمات: %2$d</item>
+    </plurals>
+    <plurals name="pn_mask_points_so_far">
+        <item quantity="zero">%1$d نقطة</item>
+        <item quantity="one">نقطة واحدة</item>
+        <item quantity="two">نقطتان</item>
+        <item quantity="few">%1$d نقاط</item>
+        <item quantity="many">%1$d نقطةً</item>
+        <item quantity="other">%1$d نقطة</item>
+    </plurals>
+</resources>

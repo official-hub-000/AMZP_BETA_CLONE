@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="om_audio_count">
+        <item quantity="one">%1$d audio</item>
+        <item quantity="other">%1$d audios</item>
+    </plurals>
+    <plurals name="om_cp_copy">
+        <item quantity="one">Copy layer</item>
+        <item quantity="other">Copy %d layers</item>
+    </plurals>
+    <plurals name="om_cp_duplicate">
+        <item quantity="one">Duplicate layer</item>
+        <item quantity="other">Duplicate %d layers</item>
+    </plurals>
+    <plurals name="om_cp_paste">
+        <item quantity="one">Paste layer</item>
+        <item quantity="other">Paste %d layers</item>
+    </plurals>
+    <plurals name="om_exp_eta_minutes">
+        <item quantity="one">%1$d minute left</item>
+        <item quantity="other">%1$d minutes left</item>
+    </plurals>
+    <plurals name="om_layers_selected">
+        <item quantity="one">%d layer selected</item>
+        <item quantity="other">%d layers selected</item>
+    </plurals>
+    <plurals name="om_media_selected">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <plurals name="pn_caption_transcript">
+        <item quantity="one">%1$d word transcribed</item>
+        <item quantity="other">%1$d words transcribed</item>
+    </plurals>
+    <plurals name="pn_caption_transcript_source">
+        <item quantity="one">%1$s · %2$d word</item>
+        <item quantity="other">%1$s · %2$d words</item>
+    </plurals>
+    <plurals name="pn_mask_points_so_far">
+        <item quantity="one">%1$d point</item>
+        <item quantity="other">%1$d points</item>
+    </plurals>
+</resources>

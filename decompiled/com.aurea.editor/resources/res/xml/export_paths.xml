@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <external-files-path
+        name="exported_video"
+        path="Movies/Aurea/"/>
+    <external-files-path
+        name="exported_images"
+        path="Pictures/Aurea/"/>
+    <external-files-path
+        name="exported_sequences"
+        path="Download/Aurea/"/>
+    <cache-path
+        name="hyper_capture"
+        path="hyper-capture/"/>
+    <cache-path
+        name="mocap_capture"
+        path="mocap-capture/"/>
+    <files-path
+        name="rescued_exports"
+        path="exports/"/>
+    <external-path
+        name="public_video"
+        path="Movies/Aurea/"/>
+    <external-path
+        name="public_images"
+        path="Pictures/Aurea/"/>
+    <external-path
+        name="public_sequences"
+        path="Download/Aurea/"/>
+</paths>

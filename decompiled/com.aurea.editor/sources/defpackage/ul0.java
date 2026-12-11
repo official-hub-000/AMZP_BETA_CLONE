@@ -1,0 +1,80 @@
+package defpackage;
+
+/* JADX INFO: loaded from: classes.dex */
+public abstract class ul0 {
+    public static final long A;
+    public static final long B;
+    public static final long C;
+    public static final long D;
+    public static final long E;
+    public static final long F;
+    public static final long G;
+    public static final long H;
+    public static final long I;
+    public static final long a;
+    public static final long b;
+    public static final long c;
+    public static final long d;
+    public static final long e;
+    public static final long f;
+    public static final long g;
+    public static final long h;
+    public static final long i;
+    public static final long j;
+    public static final long k;
+    public static final long l;
+    public static final long m;
+    public static final long n;
+    public static final long o;
+    public static final long p;
+    public static final long q;
+    public static final long r;
+    public static final long s;
+    public static final long t;
+    public static final long u;
+    public static final long v;
+    public static final long w;
+    public static final long x;
+    public static final long y;
+    public static final long z;
+
+    static {
+        long j2 = ax3.x;
+        a = j2;
+        b = ax3.e;
+        c = ax3.g;
+        d = ax3.v;
+        e = ax3.I;
+        f = ax3.m;
+        long j3 = ax3.i;
+        g = j3;
+        h = ax3.b;
+        i = ax3.a;
+        j = ax3.E;
+        k = ax3.D;
+        l = ax3.L;
+        m = ax3.K;
+        n = j3;
+        o = ax3.y;
+        p = ax3.S;
+        q = ax3.R;
+        r = ax3.z;
+        s = ax3.B;
+        t = ax3.H;
+        u = ax3.J;
+        v = ax3.h;
+        w = ax3.O;
+        x = ax3.Q;
+        y = j2;
+        z = j2;
+        A = ax3.u;
+        B = ax3.t;
+        C = ax3.s;
+        D = ax3.w;
+        E = ax3.j;
+        F = ax3.r;
+        G = ax3.C;
+        H = ax3.V;
+        I = ax3.X;
+    }
+}

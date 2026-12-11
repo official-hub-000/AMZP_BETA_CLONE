@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="om_audio_count">
+        <item quantity="one">%1$d audio</item>
+        <item quantity="many">%1$d audios</item>
+        <item quantity="other">%1$d audios</item>
+    </plurals>
+    <plurals name="om_cp_copy">
+        <item quantity="one">Copiar capa</item>
+        <item quantity="other">Copiar %d capas</item>
+    </plurals>
+    <plurals name="om_cp_duplicate">
+        <item quantity="one">Duplicar capa</item>
+        <item quantity="other">Duplicar %d capas</item>
+    </plurals>
+    <plurals name="om_cp_paste">
+        <item quantity="one">Pegar capa</item>
+        <item quantity="other">Pegar %d capas</item>
+    </plurals>
+    <plurals name="om_exp_eta_minutes">
+        <item quantity="one">Falta %1$d minuto</item>
+        <item quantity="many">Faltan %1$d minutos</item>
+        <item quantity="other">Faltan %1$d minutos</item>
+    </plurals>
+    <plurals name="om_layers_selected">
+        <item quantity="one">%d capa seleccionada</item>
+        <item quantity="other">%d capas seleccionadas</item>
+    </plurals>
+    <plurals name="om_media_selected">
+        <item quantity="one">%1$d seleccionado</item>
+        <item quantity="many">%1$d seleccionados</item>
+        <item quantity="other">%1$d seleccionados</item>
+    </plurals>
+    <plurals name="pn_caption_transcript">
+        <item quantity="one">%1$d palabra transcrita</item>
+        <item quantity="many">%1$d palabras transcritas</item>
+        <item quantity="other">%1$d palabras transcritas</item>
+    </plurals>
+    <plurals name="pn_caption_transcript_source">
+        <item quantity="one">%1$s · %2$d palabra</item>
+        <item quantity="many">%1$s · %2$d palabras</item>
+        <item quantity="other">%1$s · %2$d palabras</item>
+    </plurals>
+    <plurals name="pn_mask_points_so_far">
+        <item quantity="one">%1$d punto</item>
+        <item quantity="many">%1$d puntos</item>
+        <item quantity="other">%1$d puntos</item>
+    </plurals>
+</resources>

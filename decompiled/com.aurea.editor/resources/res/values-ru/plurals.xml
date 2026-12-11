@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="om_audio_count">
+        <item quantity="one">%1$d аудиофайл</item>
+        <item quantity="few">%1$d аудиофайла</item>
+        <item quantity="many">%1$d аудиофайлов</item>
+        <item quantity="other">%1$d аудиофайла</item>
+    </plurals>
+    <plurals name="om_cp_copy">
+        <item quantity="one">Копировать %d слой</item>
+        <item quantity="few">Копировать %d слоя</item>
+        <item quantity="many">Копировать %d слоёв</item>
+        <item quantity="other">Копировать %d слоя</item>
+    </plurals>
+    <plurals name="om_cp_duplicate">
+        <item quantity="one">Дублировать %d слой</item>
+        <item quantity="few">Дублировать %d слоя</item>
+        <item quantity="many">Дублировать %d слоёв</item>
+        <item quantity="other">Дублировать %d слоя</item>
+    </plurals>
+    <plurals name="om_cp_paste">
+        <item quantity="one">Вставить слой</item>
+        <item quantity="few">Вставить %d слоя</item>
+        <item quantity="many">Вставить %d слоёв</item>
+        <item quantity="other">Вставить %d слоя</item>
+    </plurals>
+    <plurals name="om_exp_eta_minutes">
+        <item quantity="one">Осталась %1$d минута</item>
+        <item quantity="few">Осталось %1$d минуты</item>
+        <item quantity="many">Осталось %1$d минут</item>
+        <item quantity="other">Осталось %1$d минуты</item>
+    </plurals>
+    <plurals name="om_layers_selected">
+        <item quantity="one">Выбран %d слой</item>
+        <item quantity="few">Выбрано %d слоя</item>
+        <item quantity="many">Выбрано %d слоёв</item>
+        <item quantity="other">Выбрано %d слоя</item>
+    </plurals>
+    <plurals name="om_media_selected">
+        <item quantity="one">Выбран %1$d</item>
+        <item quantity="few">Выбрано %1$d</item>
+        <item quantity="many">Выбрано %1$d</item>
+        <item quantity="other">Выбрано %1$d</item>
+    </plurals>
+    <plurals name="pn_caption_transcript">
+        <item quantity="one">%1$d слово расшифровано</item>
+        <item quantity="few">%1$d слова расшифровано</item>
+        <item quantity="many">%1$d слов расшифровано</item>
+        <item quantity="other">%1$d слова расшифровано</item>
+    </plurals>
+    <plurals name="pn_caption_transcript_source">
+        <item quantity="one">%1$s · %2$d слово</item>
+        <item quantity="few">%1$s · %2$d слова</item>
+        <item quantity="many">%1$s · %2$d слов</item>
+        <item quantity="other">%1$s · %2$d слова</item>
+    </plurals>
+    <plurals name="pn_mask_points_so_far">
+        <item quantity="one">%1$d точка</item>
+        <item quantity="few">%1$d точки</item>
+        <item quantity="many">%1$d точек</item>
+        <item quantity="other">%1$d точки</item>
+    </plurals>
+</resources>

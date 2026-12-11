@@ -1,0 +1,32 @@
+AUREA Rotobrush click selection model
+
+EfficientTAM-Ti 512, Yunyang Xiong and contributors (Meta).
+Source: https://github.com/yformer/EfficientTAM
+Commit: abcd061ebd3cc6e7527d152d75b890126aaa53f6
+License: Apache-2.0, included as LICENSE-EfficientTAM.txt.
+Paper: Efficient Track Anything.
+
+Modified for AUREA: the image encoder and the mask decoder of the published
+checkpoint efficienttam_ti_512x512.pt were rewritten for export (attention as
+plain matrix products, shape-only tables as constants) and converted to ncnn
+with pnnx, weights in fp16. The recipe is in tools/efficienttam/.
+Training weights were not changed. The optional temporal mode also uses the
+published memory encoder and memory attention, converted by the same recipe.
+The memory tables contain float32 spatial, temporal and rotary encodings.
+Inference uses the Android Vulkan device when admitted and CPU otherwise.
+
+efficienttam-ti-memory-encoder.bin SHA256 72d5b091159261ef09306f11c18a0912ab3f4bdb40c11b5a78cc4a7dbbe63eaa
+efficienttam-ti-memory-encoder.param SHA256 9eeff8e34c850dd6773735861cfddfb27942dcec65a5b8ee4ec7c4430b2e9c06
+efficienttam-ti-memory-attention.bin SHA256 042fde658135e2c030dc27a03479fac1ee8896d6b7bf23650232227df2aa8225
+efficienttam-ti-memory-attention.param SHA256 2663e7ef0a959d5310496e39f2cdefd16499b3a1b92618b9553b8b592b39b542
+efficienttam-ti-memory-tables.bin SHA256 65894d4dd68de1667f7ada889cd2acd617fc2698ffa65901b1200e8c674c42a7
+
+efficienttam-ti-prompt.bin holds, as little-endian float32, the prompt encoder
+Gaussian matrix (2x128, scaled by 2 pi), its label table (5x256), the "no mask"
+embedding (256) and the "no memory" embedding (256).
+
+efficienttam-ti-encoder.param SHA256 c179523c8ff40809f72dd5405cd812abedd3571da4e094f14e9253de855fd612
+efficienttam-ti-encoder.bin SHA256 07e704bcd45f7eb8e5a33936b7c3a1211b1fdaaa245f1b17d1e4f8c73af69519
+efficienttam-ti-decoder.param SHA256 cc3f375506610c421c72b604bf3ff4a404710ac3033e2cf39f0b51a55bf2b54e
+efficienttam-ti-decoder.bin SHA256 79b399c8410d27570ea73088cf9aebabc3f8432e01f109b9e1d2ec621f05eeec
+efficienttam-ti-prompt.bin SHA256 e8bf9793c72c1001506b83a9656ad558de0d9c017761e8e3a11e68915bf53f11

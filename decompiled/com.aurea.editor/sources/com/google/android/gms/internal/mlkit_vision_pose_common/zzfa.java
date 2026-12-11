@@ -1,0 +1,27 @@
+package com.google.android.gms.internal.mlkit_vision_pose_common;
+
+/* JADX INFO: loaded from: classes.dex */
+public final class zzfa {
+    private zzpo zza;
+    private Boolean zzb;
+    private zzsk zzc;
+
+    public final zzfa zza(zzsk zzskVar) {
+        this.zzc = zzskVar;
+        return this;
+    }
+
+    public final zzfa zzb(zzpo zzpoVar) {
+        this.zza = zzpoVar;
+        return this;
+    }
+
+    public final zzfa zzc(Boolean bool) {
+        this.zzb = bool;
+        return this;
+    }
+
+    public final zzfc zzd() {
+        return new zzfc(this, null);
+    }
+}

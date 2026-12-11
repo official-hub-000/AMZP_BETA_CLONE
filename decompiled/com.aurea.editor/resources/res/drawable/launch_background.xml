@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/aurea_background"/>
+    <item
+        android:gravity="center"
+        android:height="288dp"
+        android:width="288dp"
+        android:drawable="0x7f070088"/>
+</layer-list>

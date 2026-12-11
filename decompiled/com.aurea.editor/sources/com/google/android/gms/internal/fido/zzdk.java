@@ -1,0 +1,42 @@
+package com.google.android.gms.internal.fido;
+
+import defpackage.u42;
+
+/* JADX INFO: loaded from: classes.dex */
+public class zzdk {
+    private final String zza;
+    private final Class zzb;
+    private final boolean zzc;
+
+    private zzdk(String str, Class cls, boolean z, boolean z2) {
+        zzfk.zzb(str);
+        this.zza = str;
+        this.zzb = cls;
+        this.zzc = z;
+        System.identityHashCode(this);
+        for (int i = 0; i < 5; i++) {
+        }
+    }
+
+    public static zzdk zza(String str, Class cls) {
+        return new zzdk(str, cls, false, false);
+    }
+
+    public final String toString() {
+        Class cls = this.zzb;
+        String name = getClass().getName();
+        String name2 = cls.getName();
+        StringBuilder sb = new StringBuilder();
+        sb.append(name);
+        sb.append("/");
+        return u42.p(sb, this.zza, "[", name2, "]");
+    }
+
+    public final boolean zzb() {
+        return this.zzc;
+    }
+
+    public zzdk(String str, Class cls, boolean z) {
+        this(str, cls, z, true);
+    }
+}

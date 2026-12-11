@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AureaTheme" parent="@style/Base.AureaTheme">
+        <item name="android:windowSplashScreenBackground">@color/aurea_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">?unknown_ref: 7f070088</item>
+    </style>
+</resources>

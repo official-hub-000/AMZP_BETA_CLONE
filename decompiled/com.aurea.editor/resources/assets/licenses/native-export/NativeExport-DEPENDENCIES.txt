@@ -1,0 +1,41 @@
+AUREA native export dependencies
+
+FFmpeg 9.0.2: LGPL-2.1-or-later
+OpenH264 2.6.0: BSD-2-Clause
+Kvazaar 2.3.2: BSD-3-Clause
+
+Full license texts are included beside this notice.
+
+Corresponding checksum-pinned upstream source archives:
+https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz
+SHA-256: 8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e
+
+https://github.com/cisco/openh264/archive/refs/tags/v2.6.0.tar.gz
+SHA-256: 558544ad358283a7ab2930d69a9ceddf913f4a51ee9bf1bfb9e377322af81a69
+
+https://github.com/ultravideo/kvazaar/releases/download/v2.3.2/kvazaar-2.3.2.tar.gz
+SHA-256: b95d2e20f2b0d8d7ed320055740be2e7a730abe28b153b5a788cfca371cc38b2
+
+Native build recipe from the AUREA source repository:
+python3 tools/build_ffmpeg.py --platform android --arch arm64-v8a --ndk <Android-NDK> --api 26
+Build integration: tools/build_ffmpeg.py and engine/cmake/AureaFFmpeg.cmake.
+Libraries are built statically with position-independent code. FFmpeg uses
+libavcodec, libavformat, libswscale and libswresample; OpenH264 supplies AVC
+software encoding and Kvazaar supplies HEVC software encoding. Native hardware
+encoding uses Android MediaCodec or Apple VideoToolbox with software fallback.
+Default source builds do not enable GPL FFmpeg components.
+
+Kvazaar source adaptation: debug-file cleanup releases mutexes only for
+actually opened RD training files, preserving successive export sessions.
+The exact patch is in fix_kvazaar_debug_file_lifetime in tools/build_ffmpeg.py.
+Patched src/rdo.c SHA-256: c211bd2eba9571ca031d5e15c048aa298ad2c16c3cb1e3dbcdb3261ebded5db2
+FFmpeg MediaCodec source adaptation (LGPL-2.1-or-later): validate input/output
+buffer bounds, propagate queue errors, preserve/release final packets with EOS,
+initialize coded padding, and restart the encoder after the header probe
+by retiring the probe instance and creating a fresh one with the same
+codec/format instead of undefined encoder flush.
+The exact versioned patch is included here.
+MediaCodec patch SHA-256: 03e23da9642919c3f7f705f93e8b53b54043de60d4b348c0bce766989043879c
+Patched mediacodecenc.c SHA-256: 36b1887bb54b63b9981b43bbc9f2c35fa3348b2a14ed22c2bf05afaaa353e8d0
+OpenH264 and other FFmpeg codec sources are unmodified. Optional x265
+builds adapt obsolete CMake policy settings; codec algorithms remain intact.

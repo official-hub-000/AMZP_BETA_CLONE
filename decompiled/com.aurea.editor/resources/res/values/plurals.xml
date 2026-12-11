@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="om_audio_count">
+        <item quantity="one">%1$d áudio</item>
+        <item quantity="other">%1$d áudios</item>
+    </plurals>
+    <plurals name="om_cp_copy">
+        <item quantity="one">Copiar camada</item>
+        <item quantity="other">Copiar %d camadas</item>
+    </plurals>
+    <plurals name="om_cp_duplicate">
+        <item quantity="one">Duplicar camada</item>
+        <item quantity="other">Duplicar %d camadas</item>
+    </plurals>
+    <plurals name="om_cp_paste">
+        <item quantity="one">Colar camada</item>
+        <item quantity="other">Colar %d camadas</item>
+    </plurals>
+    <plurals name="om_exp_eta_minutes">
+        <item quantity="one">Falta %1$d minuto</item>
+        <item quantity="other">Faltam %1$d minutos</item>
+    </plurals>
+    <plurals name="om_layers_selected">
+        <item quantity="one">%d camada selecionada</item>
+        <item quantity="other">%d camadas selecionadas</item>
+    </plurals>
+    <plurals name="om_media_selected">
+        <item quantity="one">%1$d selecionado</item>
+        <item quantity="other">%1$d selecionados</item>
+    </plurals>
+    <plurals name="pn_caption_transcript">
+        <item quantity="one">%1$d palavra transcrita</item>
+        <item quantity="other">%1$d palavras transcritas</item>
+    </plurals>
+    <plurals name="pn_caption_transcript_source">
+        <item quantity="one">%1$s · %2$d palavra</item>
+        <item quantity="other">%1$s · %2$d palavras</item>
+    </plurals>
+    <plurals name="pn_mask_points_so_far">
+        <item quantity="one">%1$d ponto</item>
+        <item quantity="other">%1$d pontos</item>
+    </plurals>
+</resources>
