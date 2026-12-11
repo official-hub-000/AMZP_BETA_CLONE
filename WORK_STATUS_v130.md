@@ -1,6 +1,9 @@
 # v130 preview handoff
 
-## Latest instruction and scope
+## Historical v130 delivery instruction (superseded)
+
+The active instruction is now to complete the remaining work. See WORK_STATUS_v131.md. The following records the older v130 preview delivery, not a restriction on current development.
+
 The user asked: "Build the app and send me the download link here." This authorizes delivery of the current partial preview, not claims that unfinished EditorsHub integration is complete. Do not implement further features or choose a processed-result policy without a subsequent instruction.
 
 - Chosen UI: separate button for every EditorsHub tool at both editor entry points; continuously looping function-specific icons while visible.

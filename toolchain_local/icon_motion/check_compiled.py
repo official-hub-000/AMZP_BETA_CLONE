@@ -25,6 +25,7 @@ def vm(m,args,call):
   elif name.startswith('move'):regs[r[0]]=regs[r[1]]
   elif name.startswith('const'):regs[r[0]]=ops[-1][1]
   elif name.startswith('return'):return None if name=='return-void' else regs[r[0]]
+  elif name=='sget-object':regs[r[0]]=call('sget:'+ops[-1][2],[])
   elif name=='check-cast':pass
   elif name=='new-instance':regs[r[0]]={'type':ops[-1][2]}
   elif name=='new-array':regs[r[0]]=[0]*regs[r[1]]
@@ -53,6 +54,9 @@ def vm(m,args,call):
   elif name in ('sub-long/2addr','rem-long/2addr','rem-int/2addr'):
    a,b=regs[r[0]],regs[r[1]];regs[r[0]]=a-b if name.startswith('sub') else a%b
   elif name=='and-int/lit16':regs[r[0]]=regs[r[1]] & ops[-1][1]
+  elif name=='or-int/2addr':regs[r[0]] |= regs[r[1]]
+  elif name=='sub-long':regs[r[0]]=regs[r[1]]-regs[r[2]]
+  elif name=='add-float/2addr':regs[r[0]]=asfloat(regs[r[0]])+asfloat(regs[r[1]])
   elif any(name.startswith(op+'-float') for op in ('add','sub','mul','div')):
    a,b=(regs[r[0]],regs[r[1]]) if name.endswith('/2addr') else (regs[r[1]],regs[r[2]])
    a,b=asfloat(a),asfloat(b);regs[r[0]]={'add':lambda:a+b,'sub':lambda:a-b,'mul':lambda:a*b,'div':lambda:a/b}[name.split('-')[0]]()
