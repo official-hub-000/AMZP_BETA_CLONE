@@ -962,6 +962,8 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/ImageButton;->setContentDescription(Ljava/lang/CharSequence;)V
 
+    invoke-static {v3}, Lcom/nextmotion/IconExtras;->mark(Landroid/view/View;)V
+
     new-instance v4, Lcom/nextmotion/roj;
 
     invoke-direct {v4, v0}, Lcom/nextmotion/roj;-><init>(I)V
@@ -1032,6 +1034,8 @@
 
     invoke-virtual {v1, v5}, Landroid/widget/ImageButton;->setContentDescription(Ljava/lang/CharSequence;)V
 
+    invoke-static {v1}, Lcom/nextmotion/IconExtras;->mark(Landroid/view/View;)V
+
     new-instance v5, Lcom/nextmotion/roj;
 
     const/4 v8, 0x3
@@ -1077,6 +1081,8 @@
     move-result-object v8
 
     invoke-virtual {v5, v8}, Landroid/widget/ImageButton;->setContentDescription(Ljava/lang/CharSequence;)V
+
+    invoke-static {v5}, Lcom/nextmotion/IconExtras;->mark(Landroid/view/View;)V
 
     new-instance v8, Lcom/nextmotion/usnrc;
 
@@ -1163,6 +1169,8 @@
 
     invoke-virtual {v3, v5}, Landroid/widget/ImageButton;->setContentDescription(Ljava/lang/CharSequence;)V
 
+    invoke-static {v3}, Lcom/nextmotion/IconExtras;->mark(Landroid/view/View;)V
+
     new-instance v5, Lcom/nextmotion/vsy;
 
     invoke-direct {v5}, Lcom/nextmotion/vsy;-><init>()V
@@ -1194,6 +1202,8 @@
     move-result-object p0
 
     invoke-virtual {v5, p0}, Landroid/widget/ImageButton;->setContentDescription(Ljava/lang/CharSequence;)V
+
+    invoke-static {v5}, Lcom/nextmotion/IconExtras;->mark(Landroid/view/View;)V
 
     new-instance p0, Lcom/nextmotion/nyqd;
 
@@ -10590,6 +10600,8 @@
     move-result-object v1
 
     invoke-virtual {v4, v1}, Landroid/widget/ImageButton;->setContentDescription(Ljava/lang/CharSequence;)V
+
+    invoke-static {v4}, Lcom/nextmotion/IconExtras;->mark(Landroid/view/View;)V
 
     const/16 v1, 0x8
 

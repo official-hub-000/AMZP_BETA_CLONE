@@ -107,9 +107,14 @@
     return-void
 .end method
 
-# No bitmap/media thumbnails, labels, containers or pre-existing animations.
+# No arbitrary media thumbnails, label/container motion or replacement of app animations.
 .method public static scan(Landroid/view/View;ZLandroid/graphics/Rect;)V
     .locals 7
+    if-nez p1, :enabled_scan
+    # Pause/destroy stops glyph-owned callbacks even if a translucent window
+    # leaves the Activity decor technically visible for another frame.
+    invoke-static {p0, p1, p2}, Lcom/nextmotion/IconExtras;->scan(Landroid/view/View;ZLandroid/graphics/Rect;)V
+    :enabled_scan
     instance-of v0, p0, Landroid/widget/ImageView;
     if-eqz v0, :group
     invoke-virtual {p0}, Landroid/view/View;->getAnimation()Landroid/view/animation/Animation;
@@ -126,7 +131,7 @@
     invoke-virtual {v1}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
     move-result-object v1
     instance-of v2, v1, Landroid/graphics/drawable/VectorDrawable;
-    if-eqz v2, :clear
+    if-eqz v2, :extra_glyph
     invoke-virtual {p0}, Landroid/view/View;->getWidth()I
     move-result v1
     if-lez v1, :clear
@@ -157,7 +162,14 @@
     if-eqz v1, :done
     invoke-virtual {p0}, Landroid/view/View;->clearAnimation()V
     return-void
+    :extra_glyph
+    # Bitmap/custom glyphs require an exact reviewed role; unknown media stays
+    # untouched. This path runs only when no platform vector animation applies.
+    invoke-static {p0, p1, p2}, Lcom/nextmotion/IconExtras;->scan(Landroid/view/View;ZLandroid/graphics/Rect;)V
+    goto :clear
     :group
+    # Compound drawables animate independently of their labels/tap targets.
+    invoke-static {p0, p1, p2}, Lcom/nextmotion/IconExtras;->scan(Landroid/view/View;ZLandroid/graphics/Rect;)V
     instance-of v0, p0, Landroid/view/ViewGroup;
     if-eqz v0, :done
     check-cast p0, Landroid/view/ViewGroup;
