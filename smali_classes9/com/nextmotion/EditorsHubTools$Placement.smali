@@ -29,7 +29,7 @@
     .registers 3
 
     .prologue
-    .line 122
+    .line 119
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, Lcom/nextmotion/EditorsHubTools$Placement;->view:Landroid/view/View;

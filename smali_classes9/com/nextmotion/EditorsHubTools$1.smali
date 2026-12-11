@@ -33,7 +33,7 @@
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubTools$1;->val$root:Landroid/widget/FrameLayout;
 
-    .line 110
+    .line 107
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -45,7 +45,7 @@
     .registers 4
 
     .prologue
-    .line 110
+    .line 107
     iget-object v0, p0, Lcom/nextmotion/EditorsHubTools$1;->val$source:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->isEnabled()Z

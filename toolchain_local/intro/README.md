@@ -77,7 +77,7 @@ The older `check_scope.py` and media hashes above describe v144, not this
 intentional dark-only/audio/tools update. Use `check_v145.py` for the current
 APK and see `release_notes_v145.md` for device-test limitations.
 
-## v146 restoration / aspect correction (current)
+## v146 restoration / aspect correction (historical)
 
 The historical v145 append-to-overflow approach exceeded the old pager's fixed
 capacity. `EditorsHubTools.render` now collects every original first-grid and
@@ -110,3 +110,33 @@ source dictionary from the old JVM test and exercises the actual current Java
 helper, including large lists, non-clickable wrappers, rollback, native bridges,
 vector path draws and video geometry. It does not run Android or native engines.
 See `release_notes_v146.md` for scope and pending device checks.
+
+
+## v147 sliding rows / white vectors (current)
+
+The v146 vertical grid was rejected. `EditorsHubTools.ToolPager` now presents
+horizontal sliding pages with four columns, height-responsive original rows,
+snap/fling handling and a page-position label. Page count derives from the
+complete inventory and has no fixed cap. It preserves original View identities,
+actions, artwork, native bridges and rollback. Only new registry icons are
+changed: white rounded vector paths in 36dp `FIT_CENTER` ImageViews. This scaling
+mode is important: `CENTER_INSIDE` would leave the custom drawable at its small
+raw-pixel intrinsic size on high-density screens.
+
+Intro source/geometry/media and all non-tools helper methods remain unchanged
+from v146. The final APK checker enforces that scope, including intro methods.
+
+```sh
+PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/intro/compile.sh
+.venv/bin/python toolchain_local/intro/check_tools_v147.py
+PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/build_signed.sh v147
+.venv/bin/python toolchain_local/intro/check_v147.py deliverables/AMZP_3dlabs_v147.apk deliverables/AMZP_3dlabs_v146.apk
+.venv/bin/python toolchain_local/probe_release.py deliverables/AMZP_3dlabs_v147.apk v147
+.venv/bin/python toolchain_local/check_v127_scope.py deliverables/AMZP_3dlabs_v147.apk
+```
+
+`check_tools_v147.py` reuses only the framework-fake setup from the historical
+v146 test, replacing its vertical-layout assertions. It executes current Java;
+it is not Android instrumentation. Older version-specific checkers above are
+historical, not current layout acceptance. See `release_notes_v147.md` for
+results and the remaining phone-testing caveat.
