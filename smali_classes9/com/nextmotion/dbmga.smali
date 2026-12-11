@@ -965,7 +965,7 @@
 
     check-cast v7, [Lcom/nextmotion/kaciv;
 
-    # ScopedModels owns construction; ordinary callers still get a fresh model.
+    new-instance v5, Lcom/nextmotion/kaciv;
 
     invoke-static {v4, v1}, Lnp/protect/۠۟;->n(ILjava/lang/Object;)Ljava/lang/Object;
 
@@ -985,9 +985,7 @@
 
     move-result v4
 
-    invoke-static {v0, v4}, Lcom/nextmotion/ScopedModels;->background(Landroid/content/Context;I)Ljava/lang/Object;
-    move-result-object v5
-    check-cast v5, Lcom/nextmotion/kaciv;
+    invoke-direct {v5, v0, v4}, Lcom/nextmotion/kaciv;-><init>(Landroid/content/Context;I)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -1303,7 +1301,7 @@
 
     check-cast v7, [Lcom/nextmotion/kaciv;
 
-    # ScopedModels owns construction; ordinary callers still get a fresh model.
+    new-instance v5, Lcom/nextmotion/kaciv;
 
     invoke-static {v4, v1}, Lnp/protect/۠۟;->n(ILjava/lang/Object;)Ljava/lang/Object;
 
@@ -1323,9 +1321,7 @@
 
     move-result v9
 
-    invoke-static {v0, v9}, Lcom/nextmotion/ScopedModels;->background(Landroid/content/Context;I)Ljava/lang/Object;
-    move-result-object v5
-    check-cast v5, Lcom/nextmotion/kaciv;
+    invoke-direct {v5, v0, v9}, Lcom/nextmotion/kaciv;-><init>(Landroid/content/Context;I)V
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 

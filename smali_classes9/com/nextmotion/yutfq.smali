@@ -859,7 +859,7 @@
 
     check-cast v7, [Lcom/nextmotion/kfpg;
 
-    # ScopedModels owns construction; ordinary callers still get a fresh model.
+    new-instance v9, Lcom/nextmotion/kfpg;
 
     new-array v10, v2, [Ljava/lang/Object;
 
@@ -873,8 +873,7 @@
 
     check-cast v10, Ljava/io/File;
 
-    invoke-static {v10}, Lcom/nextmotion/ScopedModelFactory;->kfpg(Ljava/io/File;)Lcom/nextmotion/kfpg;
-    move-result-object v9
+    invoke-direct {v9, v10}, Lcom/nextmotion/kfpg;-><init>(Ljava/io/File;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -1182,7 +1181,7 @@
 
     check-cast v6, [Lcom/nextmotion/kfpg;
 
-    # ScopedModels owns construction; ordinary callers still get a fresh model.
+    new-instance v9, Lcom/nextmotion/kfpg;
 
     new-array v10, v2, [Ljava/lang/Object;
 
@@ -1196,8 +1195,7 @@
 
     check-cast v10, Ljava/io/File;
 
-    invoke-static {v10}, Lcom/nextmotion/ScopedModelFactory;->kfpg(Ljava/io/File;)Lcom/nextmotion/kfpg;
-    move-result-object v9
+    invoke-direct {v9, v10}, Lcom/nextmotion/kfpg;-><init>(Ljava/io/File;)V
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 

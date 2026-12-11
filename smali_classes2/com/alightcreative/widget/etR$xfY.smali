@@ -629,7 +629,7 @@
 
     const v2, 0x7f0804bd
 
-    invoke-static {v0, v2}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setImageResource(I)V
 
     sget-object v2, Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;
 
@@ -648,7 +648,7 @@
 
     const v2, 0x7f08015e
 
-    invoke-static {v0, v2}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setImageResource(I)V
 
     sget-object v2, Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;
 
@@ -667,7 +667,7 @@
 
     const v2, 0x7f0804c0
 
-    invoke-static {v0, v2}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setImageResource(I)V
 
     sget-object v2, Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;
 
@@ -686,7 +686,7 @@
 
     const v2, 0x7f0803a7
 
-    invoke-static {v0, v2}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setImageResource(I)V
 
     sget-object v2, Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;
 

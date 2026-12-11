@@ -2,9 +2,9 @@
 <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
     <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/infoBarIconMode" android:layout_width="match_parent" android:layout_height="match_parent">
-        <ImageView android:id="@id/infoModeIcon" android:background="@android:color/transparent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="-15.0dp" app:srcCompat="@drawable/ic_keyframe_pos" ><tag android:id="@id/amzp_reviewed_icon_source" android:value="amzp-icon-v140:18:2131231875" /></ImageView>
+        <ImageView android:id="@id/infoModeIcon" android:background="@android:color/transparent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="-15.0dp" app:srcCompat="@drawable/ic_keyframe_pos" />
         <TextView android:textColor="#fff" android:id="@id/infoProjectTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="25.0dp" />
-        <ImageView android:id="@id/infoOffsetIcon" android:background="@android:color/transparent" android:layout_width="wrap_content" android:layout_height="wrap_content" app:srcCompat="@drawable/ic_offset_amount" ><tag android:id="@id/amzp_reviewed_icon_source" android:value="amzp-icon-v140:25:2131231937" /></ImageView>
+        <ImageView android:id="@id/infoOffsetIcon" android:background="@android:color/transparent" android:layout_width="wrap_content" android:layout_height="wrap_content" app:srcCompat="@drawable/ic_offset_amount" />
         <TextView android:textColor="#fff" android:id="@id/infoOffsetTime" android:layout_width="wrap_content" android:layout_height="wrap_content" />
     </LinearLayout>
     <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/infoBarTextMode" android:layout_width="match_parent" android:layout_height="match_parent">

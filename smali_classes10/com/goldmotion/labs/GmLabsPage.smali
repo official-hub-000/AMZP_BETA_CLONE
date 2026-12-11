@@ -1324,7 +1324,7 @@
     move-result-object p0
 
     .line 1754
-    invoke-static {p0}, Lcom/nextmotion/IconWindows;->alert(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -4698,7 +4698,7 @@
 
     move-result-object p0
 
-    invoke-static {p0}, Lcom/nextmotion/IconWindows;->alert(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -4841,7 +4841,7 @@
     move-result-object p0
 
     .line 1792
-    invoke-static {p0}, Lcom/nextmotion/IconWindows;->alert(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -5020,7 +5020,7 @@
     move-result-object p0
 
     .line 2649
-    invoke-static {p0}, Lcom/nextmotion/IconWindows;->alert(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     return-void
 .end method
@@ -5379,7 +5379,7 @@
     move-result-object p0
 
     .line 2024
-    invoke-static {p0}, Lcom/nextmotion/IconWindows;->alert(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -5751,7 +5751,7 @@
     move-result-object p0
 
     .line 2207
-    invoke-static {p0}, Lcom/nextmotion/IconWindows;->alert(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     move-result-object p0
 
@@ -7573,7 +7573,7 @@
 
     move-result-object p0
 
-    invoke-static {p0}, Lcom/nextmotion/IconWindows;->alert(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -7839,7 +7839,7 @@
     move-result-object p0
 
     .line 1852
-    invoke-static {p0}, Lcom/nextmotion/IconWindows;->alert(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -8963,7 +8963,7 @@
     move-result-object p0
 
     .line 2394
-    invoke-static {p0}, Lcom/nextmotion/IconWindows;->alert(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -9338,7 +9338,7 @@
     move-result-object p0
 
     .line 1828
-    invoke-static {p0}, Lcom/nextmotion/IconWindows;->alert(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -10266,7 +10266,7 @@
     move-result-object p0
 
     .line 1944
-    invoke-static {p0}, Lcom/nextmotion/IconWindows;->alert(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -11441,7 +11441,7 @@
 
     move-result-object p0
 
-    invoke-static {p0}, Lcom/nextmotion/IconWindows;->alert(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     return-void
 .end method
@@ -11597,7 +11597,7 @@
     move-result-object p2
 
     .line 2059
-    invoke-static {p2}, Lcom/nextmotion/IconWindows;->alert(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
+    invoke-virtual {p2}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     move-result-object p2
 

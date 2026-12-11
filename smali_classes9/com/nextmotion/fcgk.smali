@@ -27862,7 +27862,7 @@
 
     invoke-static {v3, v0}, Lcom/nextmotion/wcj;->watch(Landroid/app/Dialog;Landroid/app/Activity;)V
 
-    invoke-static {v3}, Lcom/nextmotion/IconWindows;->show(Landroid/app/Dialog;)V
+    invoke-virtual {v3}, Landroid/app/Dialog;->show()V
 
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 

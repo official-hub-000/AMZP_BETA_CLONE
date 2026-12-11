@@ -1452,12 +1452,6 @@
 .method static tss(Landroid/widget/FrameLayout;)V
     .locals 29
 
-    invoke-static/range {p0 .. p0}, Lcom/nextmotion/ScopedMenu;->owns(Landroid/view/View;)Z
-    move-result v0
-    if-eqz v0, :legacy_menu_layout
-    return-void
-    :legacy_menu_layout
-
     move-object/from16 v0, p0
 
     const/4 v1, 0x1

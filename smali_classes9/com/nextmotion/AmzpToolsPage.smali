@@ -169,11 +169,6 @@
 
     :no_sub
 
-    # Dedicated still-photo editor, separate from all video/project tools.
-    invoke-static {p0}, Lcom/amzp/photo/PhotoToolsActivity;->entry(Landroid/app/Activity;)Landroid/view/View;
-    move-result-object v4
-    invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
     # ---- feature rows (ewygn.items() = the15 ffrv entries; ewygn.row()
     #      builds each card AND wires its original click -> launch) ----
     invoke-static {}, Lcom/nextmotion/ewygn;->items()[Lcom/nextmotion/ffrv;

@@ -7682,7 +7682,7 @@
 
     iget-object v3, v3, LnVu/EsR;->X:Landroid/widget/ImageView;
 
-    invoke-static {v3, v6}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v3, v6}, Landroid/widget/ImageView;->setImageResource(I)V
 
     invoke-direct {v0}, Ljq8/Zp;->zO()LnVu/EsR;
 
@@ -7823,7 +7823,7 @@
 
     iget-object v1, v1, LnVu/EsR;->X:Landroid/widget/ImageView;
 
-    invoke-static {v1, v6}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v1, v6}, Landroid/widget/ImageView;->setImageResource(I)V
 
     invoke-direct {v0}, Ljq8/Zp;->zO()LnVu/EsR;
 
@@ -7886,7 +7886,7 @@
 
     iget-object v1, v1, LnVu/EsR;->X:Landroid/widget/ImageView;
 
-    invoke-static {v1, v5}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v1, v5}, Landroid/widget/ImageView;->setImageResource(I)V
 
     invoke-direct {v0}, Ljq8/Zp;->zO()LnVu/EsR;
 
@@ -7977,7 +7977,7 @@
 
     iget-object v1, v1, LnVu/EsR;->X:Landroid/widget/ImageView;
 
-    invoke-static {v1, v5}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v1, v5}, Landroid/widget/ImageView;->setImageResource(I)V
 
     invoke-direct {v0}, Ljq8/Zp;->zO()LnVu/EsR;
 
@@ -8214,7 +8214,7 @@
 
     iget-object v1, v1, LnVu/EsR;->X:Landroid/widget/ImageView;
 
-    invoke-static {v1, v6}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v1, v6}, Landroid/widget/ImageView;->setImageResource(I)V
 
     invoke-direct {v0}, Ljq8/Zp;->zO()LnVu/EsR;
 

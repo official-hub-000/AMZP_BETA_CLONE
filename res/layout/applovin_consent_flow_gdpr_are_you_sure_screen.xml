@@ -4,7 +4,7 @@
     <ScrollView android:id="@id/scroll_view" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="@dimen/applovin_sdk_consentFlowGdprControlsViewHeight">
         <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
             <TextView android:id="@id/title_textview" android:text="@string/applovin_gdpr_are_you_sure_screen_title" style="@style/com.applovin.mediation.ConsentFlow.TitleTextView" />
-            <ImageView android:layout_gravity="center_horizontal" android:layout_width="100.0dp" android:layout_height="100.0dp" android:layout_marginBottom="20.0dp" android:src="@drawable/applovin_ic_warning_outline" ><tag android:id="@id/amzp_reviewed_icon_source" android:value="amzp-icon-v140:12:2131231284" /></ImageView>
+            <ImageView android:layout_gravity="center_horizontal" android:layout_width="100.0dp" android:layout_height="100.0dp" android:layout_marginBottom="20.0dp" android:src="@drawable/applovin_ic_warning_outline" />
             <TextView android:id="@id/message_textview" android:layout_marginBottom="20.0dp" android:text="@string/applovin_gdpr_are_you_sure_screen_message" android:layout_marginStart="@dimen/applovin_sdk_consentFlowGdprHorizontalMargin" android:layout_marginEnd="@dimen/applovin_sdk_consentFlowGdprHorizontalMargin" style="@style/com.applovin.mediation.ConsentFlow.BodyTextView" />
         </LinearLayout>
     </ScrollView>

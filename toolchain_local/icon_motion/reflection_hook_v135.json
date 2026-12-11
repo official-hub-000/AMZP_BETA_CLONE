@@ -1,7 +1,0 @@
-[
-  {
-    "path": "smali_classes7/np/protect/⁣⁣⁣⁣⁣⁠⁤⁤⁠⁤⁠⁤⁠⁤⁠.smali",
-    "original": "invoke-virtual {p0, p1, p2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;",
-    "replacement": "invoke-static {p0, p1, p2}, Lcom/nextmotion/IconReflection;->invoke(Ljava/lang/reflect/Method;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;"
-  }
-]

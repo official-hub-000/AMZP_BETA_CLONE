@@ -248,10 +248,6 @@
 
     invoke-virtual {v4, v6}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    # Exact preview-lock factory bind: original bitmap; lock motion.
-    const/16 v6, 0x1e
-    invoke-static {v4, v6}, Lcom/nextmotion/IconExtras;->mark(Landroid/view/View;I)V
-
     new-instance v6, Lcom/nextmotion/kpr;
 
     invoke-direct {v6}, Lcom/nextmotion/kpr;-><init>()V

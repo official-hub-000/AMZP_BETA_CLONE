@@ -3,6 +3,6 @@
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
     <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
         <androidx.appcompat.widget.AppCompatImageView android:id="@id/color_image" android:layout_width="@dimen/color_item_wh" android:layout_height="@dimen/color_item_wh" />
-        <androidx.appcompat.widget.AppCompatImageView android:id="@id/color_unabled" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true" app:srcCompat="@drawable/ic_color_unabled" ><tag android:id="@id/amzp_reviewed_icon_source" android:value="amzp-icon-v140:26:2131231707" /></androidx.appcompat.widget.AppCompatImageView>
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/color_unabled" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true" app:srcCompat="@drawable/ic_color_unabled" />
     </RelativeLayout>
 </androidx.cardview.widget.CardView>

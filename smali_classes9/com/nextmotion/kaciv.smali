@@ -274,12 +274,6 @@
 .method close()V
     .locals 4
 
-    invoke-static {p0}, Lcom/nextmotion/ScopedModels;->deferClose(Ljava/lang/Object;)Z
-    move-result v0
-    if-eqz v0, :scoped_close_native
-    return-void
-    :scoped_close_native
-
     const v0, 0xf713
 
     invoke-static {v0, p0}, Lnp/protect/ۤۦۨۧ;->n(ILjava/lang/Object;)Ljava/lang/Object;

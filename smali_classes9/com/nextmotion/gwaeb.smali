@@ -1312,9 +1312,6 @@
 
     move-result v0
 
-    invoke-static {v0}, Lcom/nextmotion/ScopedCancellation;->cancelled(Z)Z
-    move-result v0
-
     return v0
 .end method
 

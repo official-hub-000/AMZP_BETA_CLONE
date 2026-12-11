@@ -871,7 +871,7 @@
     const v1, 0x7f0804d0
 
     :cond_8
-    invoke-static {v0, v1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
 
     goto :goto_2
 
@@ -890,7 +890,7 @@
 
     iget-object v0, v0, LnVu/tqK;->H:Landroid/widget/ImageButton;
 
-    invoke-static {v0, v1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
 
     :goto_2
     iget-object v0, p0, Ljn/xfY$A;->hUw:LPM3/xfY;

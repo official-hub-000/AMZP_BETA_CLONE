@@ -291,12 +291,11 @@
     invoke-direct/range {v14 .. v18}, LxT/EsR;-><init>(ILkotlin/jvm/functions/Function3;ILjava/lang/Integer;)V
 
     filled-new-array/range {v0 .. v14}, [LxT/EsR;
-    move-result-object v0
-    invoke-static {v0}, Lkotlin/collections/CollectionsKt;->listOf([Ljava/lang/Object;)Ljava/util/List;
+
     move-result-object v0
 
-    # v129: individual Ultra category cards, not one aggregate folder.
-    invoke-static {v0}, LxT/UltraCategories;->append(Ljava/util/List;)Ljava/util/List;
+    invoke-static {v0}, Lkotlin/collections/CollectionsKt;->listOf([Ljava/lang/Object;)Ljava/util/List;
+
     move-result-object v0
 
     sput-object v0, LxT/S;->hUw:Ljava/util/List;

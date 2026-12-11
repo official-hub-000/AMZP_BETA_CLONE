@@ -57,11 +57,6 @@ def check_file(path):
                 if s.startswith('.method') or s.startswith('.end'):
                     prev_invoke = False
                 continue
-            # Labels/try boundaries have zero DEX width. A compiler may end a
-            # protected invoke range immediately before its move-result.
-            # Only a real intervening instruction invalidates the pairing.
-            if s.startswith(':'):
-                continue
             # label refs
             for lab in re.findall(r'(?:goto|if-\w+)\s+\S+\s+(:\w+)', s):
                 if lab not in labels:

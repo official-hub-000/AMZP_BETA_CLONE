@@ -206,13 +206,6 @@
     invoke-static {}, LS1F/Zv9;->GO()V
 
     :cond_7
-    invoke-static {}, Landroidx/compose/ui/platform/AndroidCompositionLocals_androidKt;->H()LS1F/EiH;
-    move-result-object v1
-    invoke-interface {p1, v1}, LS1F/Enc;->Zq(LS1F/q;)Ljava/lang/Object;
-    move-result-object v1
-    check-cast v1, Landroid/content/Context;
-    invoke-static {v0, p0, v1, p1}, Lcom/nextmotion/IconCompose;->remember(LNp/h;ILandroid/content/Context;LS1F/Enc;)LNp/h;
-    move-result-object v0
     return-object v0
 .end method
 

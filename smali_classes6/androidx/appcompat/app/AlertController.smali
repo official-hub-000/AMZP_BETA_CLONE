@@ -665,7 +665,7 @@
 
     iget-object v0, p0, Landroidx/appcompat/app/AlertController;->nvG:Landroid/widget/ImageView;
 
-    invoke-static {v0, p1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setImageResource(I)V
 
     return-void
 
@@ -1610,7 +1610,7 @@
 
     iget v0, p0, Landroidx/appcompat/app/AlertController;->x1:I
 
-    invoke-static {p1, v0}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {p1, v0}, Landroid/widget/ImageView;->setImageResource(I)V
 
     return-void
 

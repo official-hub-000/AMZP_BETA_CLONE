@@ -3876,7 +3876,7 @@
     const v1, 0x7f0804d0
 
     :goto_1
-    invoke-static {v0, v1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
 
     goto :goto_4
 
@@ -3919,7 +3919,7 @@
     const v1, 0x7f0804dd
 
     :goto_3
-    invoke-static {v0, v1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
 
     :goto_4
     invoke-direct {p0}, Lcom/alightcreative/app/motion/activities/EditActivity;->Ws6()Lcom/alightcreative/app/motion/activities/edit/widgets/TimelineLayoutManager;
@@ -7982,7 +7982,7 @@
     const p2, 0x7f080394
 
     :goto_1
-    invoke-static {p1, p2}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {p1, p2}, Landroid/widget/ImageView;->setImageResource(I)V
 
     iget-object p1, p0, Lcom/alightcreative/app/motion/activities/EditActivity;->p:Ljava/util/List;
 
@@ -14980,7 +14980,7 @@
     const v3, 0x7f0804d0
 
     :goto_0
-    invoke-static {v0, v3}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, v3}, Landroid/widget/ImageView;->setImageResource(I)V
 
     iget-object v0, p0, Lcom/alightcreative/app/motion/activities/EditActivity;->H:LnVu/cY;
 
@@ -15708,7 +15708,7 @@
     const v3, 0x7f080394
 
     :goto_1
-    invoke-static {p2, v3}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {p2, v3}, Landroid/widget/ImageView;->setImageResource(I)V
 
     invoke-direct {p1}, Lcom/alightcreative/app/motion/activities/EditActivity;->h1()V
 
@@ -17552,7 +17552,7 @@
     const v0, 0x7f08043c
 
     :goto_1
-    invoke-static {p1, v0}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {p1, v0}, Landroid/widget/ImageView;->setImageResource(I)V
 
     iget-object p1, p0, Lcom/alightcreative/app/motion/activities/EditActivity;->H:LnVu/cY;
 
@@ -17895,7 +17895,7 @@
     const v0, 0x7f080394
 
     :goto_8
-    invoke-static {p1, v0}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {p1, v0}, Landroid/widget/ImageView;->setImageResource(I)V
 
     iget-object p1, p0, Lcom/alightcreative/app/motion/activities/EditActivity;->J:LhqP/h;
 
@@ -20120,7 +20120,7 @@
     move v6, v7
 
     :cond_3
-    invoke-static {v1, v6}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v1, v6}, Landroid/widget/ImageView;->setImageResource(I)V
 
     invoke-virtual {v0}, Lcom/alightcreative/app/motion/activities/EditActivity;->b6s()LTV/n;
 
@@ -20276,7 +20276,7 @@
     move v6, v7
 
     :cond_8
-    invoke-static {v1, v6}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v1, v6}, Landroid/widget/ImageView;->setImageResource(I)V
 
     invoke-virtual {v0}, Lcom/alightcreative/app/motion/activities/EditActivity;->b6s()LTV/n;
 
@@ -22986,7 +22986,7 @@
     const p1, 0x7f0804dd
 
     :goto_0
-    invoke-static {p0, p1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {p0, p1}, Landroid/widget/ImageView;->setImageResource(I)V
 
     :cond_2
     return v0
@@ -23720,7 +23720,7 @@
 
     const v3, 0x7f080443
 
-    invoke-static {v0, v3}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, v3}, Landroid/widget/ImageView;->setImageResource(I)V
 
     iget-object v0, p0, Lcom/alightcreative/app/motion/activities/EditActivity;->H:LnVu/cY;
 
@@ -23800,7 +23800,7 @@
 
     const v1, 0x7f080154
 
-    invoke-static {v0, v1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
 
     invoke-static {v0}, Lcom/nextmotion/shdu;->share(Landroid/widget/ImageView;)V
 
@@ -27837,7 +27837,7 @@
     const v0, 0x7f080394
 
     :goto_0
-    invoke-static {p1, v0}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {p1, v0}, Landroid/widget/ImageView;->setImageResource(I)V
 
     iget-object p1, p0, Lcom/alightcreative/app/motion/activities/EditActivity;->p:Ljava/util/List;
 
@@ -31446,7 +31446,7 @@
     const v5, 0x7f0804dd
 
     :goto_5
-    invoke-static {v0, v5}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, v5}, Landroid/widget/ImageView;->setImageResource(I)V
 
     iget-object v0, v1, Lcom/alightcreative/app/motion/activities/EditActivity;->H:LnVu/cY;
 

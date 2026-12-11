@@ -1198,12 +1198,6 @@
 .method public close()V
     .locals 1
 
-    invoke-static {p0}, Lcom/nextmotion/ScopedModels;->deferClose(Ljava/lang/Object;)Z
-    move-result v0
-    if-eqz v0, :scoped_close_native
-    return-void
-    :scoped_close_native
-
     iget-object v0, p0, Lcom/nextmotion/kfpg;->pool:Ljava/util/concurrent/ExecutorService;
 
     invoke-interface {v0}, Ljava/util/concurrent/ExecutorService;->shutdownNow()Ljava/util/List;

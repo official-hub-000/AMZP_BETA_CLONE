@@ -406,7 +406,7 @@
 
     iget-object v0, v0, LnVu/c;->l:Landroid/widget/ImageView;
 
-    invoke-static {v0, p1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setImageResource(I)V
 
     :cond_2
     :goto_0
@@ -768,7 +768,7 @@
 
     iget-object v0, v0, LnVu/c;->E:Landroid/widget/ImageView;
 
-    invoke-static {v0, p1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setImageResource(I)V
 
     :cond_2
     :goto_0

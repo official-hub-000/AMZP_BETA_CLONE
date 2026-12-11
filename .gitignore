@@ -1,8 +1,3 @@
 build/
 deliverables/
 toolchain_local/ref_classes7.dex
-
-.local/
-.venv/
-__pycache__/
-*.pyc

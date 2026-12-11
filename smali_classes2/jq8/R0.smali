@@ -689,7 +689,7 @@
     const v4, 0x7f080590
 
     :goto_0
-    invoke-static {v2, v4}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v2, v4}, Landroid/widget/ImageView;->setImageResource(I)V
 
     invoke-virtual {p1}, Ljq8/R0$xfY;->x()LPM3/xfY;
 

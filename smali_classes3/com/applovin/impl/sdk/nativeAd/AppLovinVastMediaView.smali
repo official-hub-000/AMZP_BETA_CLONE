@@ -539,7 +539,7 @@
 
     sget p3, Lcom/applovin/sdk/R$drawable;->applovin_ic_replay_icon:I
 
-    invoke-static {v3, p3}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v3, p3}, Landroid/widget/ImageView;->setImageResource(I)V
 
     invoke-virtual {v3, v0}, Landroid/widget/ImageView;->setAdjustViewBounds(Z)V
 
@@ -1859,7 +1859,7 @@
     :goto_1
     iget-object v0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinVastMediaView;->playPauseButtonImageView:Landroid/widget/ImageView;
 
-    invoke-static {v0, p1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setImageResource(I)V
 
     return-void
 .end method

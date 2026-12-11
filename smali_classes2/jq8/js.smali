@@ -14349,7 +14349,7 @@
 
     :cond_24
     :goto_13
-    invoke-static {v2, v4}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v2, v4}, Landroid/widget/ImageView;->setImageResource(I)V
 
     invoke-virtual/range {p2 .. p2}, Lcom/alightcreative/app/motion/scene/SceneSelection;->getSelectedHandle()Lcom/alightcreative/app/motion/scene/ControlHandle;
 
@@ -14367,7 +14367,7 @@
 
     const v4, 0x7f0804e0
 
-    invoke-static {v2, v4}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v2, v4}, Landroid/widget/ImageView;->setImageResource(I)V
 
     goto :goto_14
 
@@ -14380,7 +14380,7 @@
 
     const v4, 0x7f0804e1
 
-    invoke-static {v2, v4}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v2, v4}, Landroid/widget/ImageView;->setImageResource(I)V
 
     :goto_14
     invoke-virtual/range {p2 .. p2}, Lcom/alightcreative/app/motion/scene/SceneSelection;->getSelectedPoint()Ljava/lang/Integer;
@@ -14526,7 +14526,7 @@
 
     const v4, 0x7f0804e2
 
-    invoke-static {v2, v4}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v2, v4}, Landroid/widget/ImageView;->setImageResource(I)V
 
     invoke-direct {v0}, Ljq8/js;->Kpz()Landroid/widget/ImageButton;
 
@@ -14550,7 +14550,7 @@
 
     const v4, 0x7f0804e5
 
-    invoke-static {v2, v4}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v2, v4}, Landroid/widget/ImageView;->setImageResource(I)V
 
     invoke-direct {v0}, Ljq8/js;->Zm()Landroid/widget/ImageButton;
 
@@ -14769,7 +14769,7 @@
 
     const v4, 0x7f080162
 
-    invoke-static {v2, v4}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v2, v4}, Landroid/widget/ImageView;->setImageResource(I)V
 
     goto :goto_16
 
@@ -14780,7 +14780,7 @@
 
     iget-object v2, v2, LnVu/vh;->R6:Landroid/widget/ImageButton;
 
-    invoke-static {v2, v4}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v2, v4}, Landroid/widget/ImageView;->setImageResource(I)V
 
     :goto_16
     invoke-direct {v0}, Ljq8/js;->hk()LnVu/vh;
@@ -14811,7 +14811,7 @@
 
     iget-object v2, v2, LnVu/vh;->R6:Landroid/widget/ImageButton;
 
-    invoke-static {v2, v4}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v2, v4}, Landroid/widget/ImageView;->setImageResource(I)V
 
     invoke-direct {v0}, Ljq8/js;->hk()LnVu/vh;
 
@@ -14842,7 +14842,7 @@
 
     const v4, 0x7f0803e4
 
-    invoke-static {v2, v4}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v2, v4}, Landroid/widget/ImageView;->setImageResource(I)V
 
     invoke-direct {v0}, Ljq8/js;->hk()LnVu/vh;
 

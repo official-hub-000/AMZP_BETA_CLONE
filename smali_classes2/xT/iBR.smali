@@ -1143,7 +1143,7 @@
 
     const v3, 0x7f080191
 
-    invoke-static {v0, v3}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, v3}, Landroid/widget/ImageView;->setImageResource(I)V
 
     invoke-virtual {v2}, LxT/hQU;->w()LnVu/qJ;
 
@@ -1153,7 +1153,7 @@
 
     const v3, 0x7f080192
 
-    invoke-static {v0, v3}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, v3}, Landroid/widget/ImageView;->setImageResource(I)V
 
     goto :goto_5
 
@@ -1166,7 +1166,7 @@
 
     const v3, 0x7f080198
 
-    invoke-static {v0, v3}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, v3}, Landroid/widget/ImageView;->setImageResource(I)V
 
     invoke-virtual {v2}, LxT/hQU;->w()LnVu/qJ;
 
@@ -1176,7 +1176,7 @@
 
     const v3, 0x7f080199
 
-    invoke-static {v0, v3}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, v3}, Landroid/widget/ImageView;->setImageResource(I)V
 
     invoke-virtual {v2}, LxT/hQU;->w()LnVu/qJ;
 

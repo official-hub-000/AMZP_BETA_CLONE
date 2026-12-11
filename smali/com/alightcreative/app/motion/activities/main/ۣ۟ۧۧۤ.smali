@@ -360,7 +360,7 @@
 
     check-cast p0, Landroid/widget/ImageView;
 
-    invoke-static {p0, p1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {p0, p1}, Landroid/widget/ImageView;->setImageResource(I)V
 
     :cond_0
     return-void

@@ -54,7 +54,7 @@
     :cond_0
     sget p1, Lcom/applovin/sdk/R$drawable;->applovin_ic_privacy_icon_layered_list:I
 
-    invoke-static {p2, p1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {p2, p1}, Landroid/widget/ImageView;->setImageResource(I)V
 
     :goto_0
     invoke-virtual {p0, p2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V

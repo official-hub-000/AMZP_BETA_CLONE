@@ -19,16 +19,12 @@
 .field private mPy:F
 .field private mCus:I
 .field private mRf:F
-.field private matrix:[F
 
 # direct methods
 .method public constructor <init>(II)V
     .locals 6
 
     invoke-direct {p0}, Landroid/view/animation/Animation;-><init>()V
-    const/16 v0, 0x9
-    new-array v0, v0, [F
-    iput-object v0, p0, Lcom/nextmotion/EhViewAnim;->matrix:[F
     iput p1, p0, Lcom/nextmotion/EhViewAnim;->kind:I
     iput p2, p0, Lcom/nextmotion/EhViewAnim;->seed:I
     invoke-static {p1}, Lcom/nextmotion/EhRotPainter;->periodOf(I)I
@@ -54,7 +50,7 @@
 .end method
 
 # virtual methods
-.method public initialize(IIII)V
+.method protected initialize(IIII)V
     .locals 0
 
     iput p1, p0, Lcom/nextmotion/EhViewAnim;->mVw:I
@@ -63,7 +59,7 @@
     return-void
 .end method
 
-.method protected applyTransformation(FLandroid/view/animation/Transformation;)V
+.method protected applyTransformation(Landroid/view/animation/Transformation;F)V
     .locals 18
 
     move-object/from16 v13, p0   # this mirror for iget/iput
@@ -392,7 +388,8 @@
     sub-float/2addr v9, v10
     mul-float v10, v7, v5
     sub-float/2addr v9, v10
-    iget-object v10, v13, Lcom/nextmotion/EhViewAnim;->matrix:[F
+    const/16 v10, 0x9
+    new-array v10, v10, [F
     const/4 v15, 0x0
     aput v11, v10, v15
     const/4 v15, 0x1
@@ -413,23 +410,12 @@
     const/16 v15, 0x8
     const/high16 v8, 0x3f800000
     aput v8, v10, v15
-    move-object/from16 v8, p2
+    move-object/from16 v8, p1
     invoke-virtual {v8}, Landroid/view/animation/Transformation;->getMatrix()Landroid/graphics/Matrix;
     move-result-object v8
     invoke-virtual {v8, v10}, Landroid/graphics/Matrix;->setValues([F)V
-    move-object/from16 v8, p2
+    move-object/from16 v8, p1
     iget v9, v13, Lcom/nextmotion/EhViewAnim;->mAl:F
-    # Bound legacy easing overshoot; continuously moving controls stay visible.
-    const v10, 0x3ecccccd
-    cmpl-float v11, v9, v10
-    if-gez v11, :alpha_low_ok
-    move v9, v10
-    :alpha_low_ok
-    const/high16 v10, 0x3f800000
-    cmpg-float v11, v9, v10
-    if-lez v11, :alpha_ok
-    move v9, v10
-    :alpha_ok
     invoke-virtual {v8, v9}, Landroid/view/animation/Transformation;->setAlpha(F)V
     return-void
 

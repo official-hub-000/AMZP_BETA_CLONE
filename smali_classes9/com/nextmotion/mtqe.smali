@@ -2908,9 +2908,6 @@
         }
     .end annotation
 
-    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
-
-
     new-array p3, p3, [B
 
     const/4 v0, 0x3
@@ -3161,9 +3158,6 @@
             Ljava/io/IOException;
         }
     .end annotation
-
-    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
-
 
     :goto_0
     const/16 v0, 0x7c09
@@ -7087,9 +7081,6 @@
 .method rebuild([BIIILjava/io/ByteArrayOutputStream;)V
     .locals 28
 
-    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
-
-
     move-object/from16 v0, p0
 
     move/from16 v1, p3
@@ -8546,9 +8537,6 @@
         }
     .end annotation
 
-    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
-
-
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
@@ -9987,9 +9975,6 @@
             Ljava/io/IOException;
         }
     .end annotation
-
-    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
-
 
     move-object/from16 v0, p0
 
@@ -12606,9 +12591,6 @@
 
 .method walk([BIII)V
     .locals 19
-
-    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
-
 
     move-object/from16 v0, p0
 

@@ -196,7 +196,7 @@
 
     const v8, 0x7f080527
 
-    invoke-static {v6, v8}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v6, v8}, Landroid/widget/ImageView;->setImageResource(I)V
 
     const/high16 v8, 0x41b00000    # 22.0f
 
@@ -294,7 +294,7 @@
 
     const p0, 0x7f080426
 
-    invoke-static {v5, p0}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v5, p0}, Landroid/widget/ImageView;->setImageResource(I)V
 
     if-nez v2, :cond_0
 

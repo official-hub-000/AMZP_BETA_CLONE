@@ -2240,7 +2240,7 @@
     :cond_1
     iget-object v2, v0, Lcom/nextmotion/dxek;->d:Landroid/app/Dialog;
 
-    invoke-static {v2}, Lcom/nextmotion/IconWindows;->show(Landroid/app/Dialog;)V
+    invoke-virtual {v2}, Landroid/app/Dialog;->show()V
 
     if-eqz v1, :cond_2
 

@@ -3410,7 +3410,7 @@
 
     move-result v13
 
-    invoke-static {v12, v13}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v12, v13}, Landroid/widget/ImageView;->setImageResource(I)V
 
     invoke-virtual {v11}, Ljq8/PA$A;->x()Landroid/view/View;
 

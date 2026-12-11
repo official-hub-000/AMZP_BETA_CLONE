@@ -706,13 +706,6 @@
 
     move-result-object v2
 
-    # Only request-registered exports replace the compiled full-scene range.
-    invoke-virtual {v3}, LWh/cY;->R6()Lcom/alightcreative/app/motion/scene/Scene;
-    move-result-object v0
-    invoke-static {v0, p1}, Lcom/nextmotion/ScopedTargets;->crop(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    move-result-object p1
-    check-cast p1, LxPp/cY;
-
     invoke-virtual {p1}, LxPp/cY;->q()LxPp/cY;
 
     move-result-object v0
@@ -1168,17 +1161,7 @@
 
     invoke-direct {v2, v5, v5, v3, v4}, Lcom/alightcreative/app/motion/scene/Rectangle;-><init>(FFFF)V
 
-    # Scoped editor exports select the captured element in the native renderer.
-    # No registered identity => bit-for-bit original default-mask behavior.
-    invoke-static {v0}, Lcom/nextmotion/ScopedTargets;->resolve(Ljava/lang/Object;)Ljava/lang/Long;
-    move-result-object v6
-    move-object/from16 v16, v6
-    if-eqz v6, :scoped_export_default
-    const v28, 0x26d3800
-    goto :scoped_export_ready
-    :scoped_export_default
     const v28, 0x26db800
-    :scoped_export_ready
 
     move-object/from16 v27, v12
 

@@ -343,14 +343,6 @@
 .method static icon(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
     .locals 9
 
-    const/4 v0, 0x1
-    if-ne p1, v0, :legacy_icon
-    const v0, 0x7f080539    # rounded sparkles = Video Effects
-    invoke-virtual {p0, v0}, Landroid/content/Context;->getDrawable(I)Landroid/graphics/drawable/Drawable;
-    move-result-object v0
-    return-object v0
-    :legacy_icon
-
     const/high16 v0, 0x41e00000    # 28.0f
 
     :try_start_0
@@ -4771,8 +4763,6 @@
 
     invoke-static {v6, v9, v10}, Lcom/nextmotion/ucmdk;->twe(Landroid/widget/LinearLayout;Landroid/view/View;Landroid/widget/TextView;)V
 
-    invoke-static {v6, v9, v10}, Lcom/nextmotion/ScopedMenu;->local(Landroid/widget/LinearLayout;Landroid/view/View;Landroid/widget/TextView;)V
-
     new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
 
     const/4 v8, -0x1
@@ -4783,8 +4773,6 @@
 
     invoke-virtual {v3, v6, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-static {v3, v6}, Lcom/nextmotion/ScopedMenu;->capture(Landroid/view/View;Landroid/widget/LinearLayout;)V
-
     new-instance v2, Landroid/widget/ImageView;
 
     invoke-direct {v2, v0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
@@ -4794,9 +4782,6 @@
     move-result-object v6
 
     invoke-virtual {v2, v6}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
-
-    const/4 v6, 0x4
-    invoke-static {v2, v6}, Lcom/nextmotion/IconExtras;->mark(Landroid/view/View;I)V
 
     sget-object v6, Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;
 
@@ -4898,8 +4883,6 @@
 
     invoke-static {v3}, Lcom/nextmotion/qbte;->apply(Landroid/view/View;)V
 
-    invoke-static {v3}, Lcom/nextmotion/ScopedMenu;->scroll(Landroid/view/View;)V
-
     invoke-virtual {v1, v2, v3}, Landroid/view/ViewGroup;->setTag(ILjava/lang/Object;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
@@ -4975,10 +4958,6 @@
     invoke-direct {p3, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
     invoke-virtual {p3, p1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
-
-    invoke-virtual {p3, p2}, Landroid/widget/ImageView;->setContentDescription(Ljava/lang/CharSequence;)V
-
-    invoke-static {p3}, Lcom/nextmotion/IconExtras;->mark(Landroid/view/View;)V
 
     sget-object p1, Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;
 

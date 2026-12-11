@@ -98,7 +98,7 @@
 
     sget v1, Lcom/fyber/inneractive/sdk/R$drawable;->ia_fyber_info_button:I
 
-    invoke-static {v0, v1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
 
     iget-object v0, p0, Lcom/fyber/inneractive/sdk/ui/FyberAdIdentifierLocal;->m:Landroid/widget/ImageView;
 

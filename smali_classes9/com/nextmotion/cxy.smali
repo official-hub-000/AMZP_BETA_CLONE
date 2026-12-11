@@ -331,7 +331,7 @@
 
     const v2, 0x7f080577
 
-    invoke-static {v1, v2}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setImageResource(I)V
 
     sget-object v2, Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;
 
@@ -697,7 +697,7 @@
 
     move-result-object p0
 
-    invoke-static {p0}, Lcom/nextmotion/IconWindows;->show(Landroid/app/Dialog;)V
+    invoke-virtual {p0}, Landroid/app/Dialog;->show()V
 
     return-void
 .end method

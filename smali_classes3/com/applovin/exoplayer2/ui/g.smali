@@ -1644,7 +1644,7 @@
 
     const v1, 0x106000d
 
-    invoke-static {v0, v1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
 
     iget-object v0, p0, Lcom/applovin/exoplayer2/ui/g;->f:Landroid/widget/ImageView;
 

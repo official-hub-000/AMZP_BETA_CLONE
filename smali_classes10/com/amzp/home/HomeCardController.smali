@@ -585,7 +585,7 @@
     invoke-direct {v2, p0}, Landroid/widget/ImageButton;-><init>(Landroid/content/Context;)V
     invoke-virtual {v2, v1}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
     const v1, 0x7f08039a
-    invoke-static {v2, v1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v2, v1}, Landroid/widget/ImageView;->setImageResource(I)V
     sget-object v1, Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;
     invoke-virtual {v2, v1}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
@@ -1209,7 +1209,7 @@
 
     invoke-virtual {v0, v10}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    invoke-static {v0}, Lcom/nextmotion/IconWindows;->show(Landroid/app/Dialog;)V
+    invoke-virtual {v0}, Landroid/app/AlertDialog;->show()V
 
     return-void
 

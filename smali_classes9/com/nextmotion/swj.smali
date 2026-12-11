@@ -2604,8 +2604,6 @@
     .locals 8
 
     :goto_0
-    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
-
     const/16 v0, 0x35f8
 
     invoke-static {v0, p0}, Lnp/protect/ۣۤۤۡ;->n(ILjava/lang/Object;)Ljava/lang/Object;
@@ -4298,8 +4296,6 @@
     const/4 v3, 0x0
 
     :goto_0
-    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
-
     const/16 v4, 0x5c21
 
     new-array v5, v2, [Ljava/lang/Object;

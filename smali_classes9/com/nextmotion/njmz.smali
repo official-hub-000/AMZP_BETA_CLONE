@@ -1256,8 +1256,6 @@
     move-result v9
 
     :goto_8
-    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
-
     div-int/2addr v9, v15
 
     goto :goto_9
@@ -1309,8 +1307,6 @@
     const/4 v15, 0x0
 
     :goto_a
-    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
-
     if-ge v15, v9, :cond_f
 
     const/4 v10, 0x2
@@ -1483,8 +1479,6 @@
     const/4 v2, 0x0
 
     :goto_b
-    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
-
     if-ge v2, v9, :cond_12
 
     const/4 v7, 0x0

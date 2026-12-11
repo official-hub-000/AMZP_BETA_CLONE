@@ -11,7 +11,6 @@ JAVA_HOME=$(python3 -c "import jdk4py;print(jdk4py.JAVA_HOME)")
 export PATH="$JAVA_HOME/bin:$PATH"
 VER="$1"
 [ -n "$VER" ] || { echo "usage: $0 <version e.g. v32>" >&2; exit1; }
-mkdir -p deliverables
 rm -rf "build_$VER"
 java -jar toolchain_local/apktool.jar b . -o "build_$VER"
 python3 - <<EOF

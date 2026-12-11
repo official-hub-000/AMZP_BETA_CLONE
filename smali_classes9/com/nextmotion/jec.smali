@@ -540,12 +540,6 @@
 .method static tv(Landroid/view/ViewGroup;Landroid/view/View;)V
     .locals 27
 
-    invoke-static/range {p1 .. p1}, Lcom/nextmotion/ScopedMenu;->owns(Landroid/view/View;)Z
-    move-result v0
-    if-eqz v0, :legacy_menu_layout
-    return-void
-    :legacy_menu_layout
-
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1

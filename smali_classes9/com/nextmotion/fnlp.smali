@@ -1910,8 +1910,6 @@
     const/4 v12, 0x0
 
     :goto_0
-    invoke-static {}, Lcom/nextmotion/ScopedCancellation;->check()V
-
     new-array v15, v6, [Ljava/lang/Object;
 
     const v3, 0xe89e

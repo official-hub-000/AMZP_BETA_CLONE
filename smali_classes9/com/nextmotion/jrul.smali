@@ -26,7 +26,7 @@
 .method public static show(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
     .locals 0
 
-    invoke-static {p0}, Lcom/nextmotion/IconWindows;->alert(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     move-result-object p0
 

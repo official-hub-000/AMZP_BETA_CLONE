@@ -962,8 +962,6 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/ImageButton;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    invoke-static {v3}, Lcom/nextmotion/IconExtras;->mark(Landroid/view/View;)V
-
     new-instance v4, Lcom/nextmotion/roj;
 
     invoke-direct {v4, v0}, Lcom/nextmotion/roj;-><init>(I)V
@@ -1034,8 +1032,6 @@
 
     invoke-virtual {v1, v5}, Landroid/widget/ImageButton;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    invoke-static {v1}, Lcom/nextmotion/IconExtras;->mark(Landroid/view/View;)V
-
     new-instance v5, Lcom/nextmotion/roj;
 
     const/4 v8, 0x3
@@ -1081,8 +1077,6 @@
     move-result-object v8
 
     invoke-virtual {v5, v8}, Landroid/widget/ImageButton;->setContentDescription(Ljava/lang/CharSequence;)V
-
-    invoke-static {v5}, Lcom/nextmotion/IconExtras;->mark(Landroid/view/View;)V
 
     new-instance v8, Lcom/nextmotion/usnrc;
 
@@ -1169,8 +1163,6 @@
 
     invoke-virtual {v3, v5}, Landroid/widget/ImageButton;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    invoke-static {v3}, Lcom/nextmotion/IconExtras;->mark(Landroid/view/View;)V
-
     new-instance v5, Lcom/nextmotion/vsy;
 
     invoke-direct {v5}, Lcom/nextmotion/vsy;-><init>()V
@@ -1202,8 +1194,6 @@
     move-result-object p0
 
     invoke-virtual {v5, p0}, Landroid/widget/ImageButton;->setContentDescription(Ljava/lang/CharSequence;)V
-
-    invoke-static {v5}, Lcom/nextmotion/IconExtras;->mark(Landroid/view/View;)V
 
     new-instance p0, Lcom/nextmotion/nyqd;
 
@@ -2619,13 +2609,6 @@
 
 .method public static icon(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
     .locals 1
-
-    if-nez p1, :legacy_icon
-    const v0, 0x7f0803da    # rounded color sliders = Filters
-    invoke-virtual {p0, v0}, Landroid/content/Context;->getDrawable(I)Landroid/graphics/drawable/Drawable;
-    move-result-object v0
-    return-object v0
-    :legacy_icon
 
     const/high16 v0, 0x41e00000    # 28.0f
 
@@ -9002,12 +8985,6 @@
 .method public static relayoutTools(Landroid/view/View;)V
     .locals 18
 
-    invoke-static/range {p0 .. p0}, Lcom/nextmotion/ScopedMenu;->owns(Landroid/view/View;)Z
-    move-result v0
-    if-eqz v0, :legacy_menu_layout
-    return-void
-    :legacy_menu_layout
-
     move-object/from16 v0, p0
 
     :try_start_0
@@ -10606,8 +10583,6 @@
     move-result-object v1
 
     invoke-virtual {v4, v1}, Landroid/widget/ImageButton;->setContentDescription(Ljava/lang/CharSequence;)V
-
-    invoke-static {v4}, Lcom/nextmotion/IconExtras;->mark(Landroid/view/View;)V
 
     const/16 v1, 0x8
 

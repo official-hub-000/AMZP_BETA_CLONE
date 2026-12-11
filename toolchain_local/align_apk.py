@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """zipalign (4-byte) for STORED entries; preserves order; uses extra-field padding."""
-import sys, struct, zipfile, zlib
+import sys, struct, zipfile
 
 def align(src, dst, boundary=4):
     zin = zipfile.ZipFile(src)
@@ -19,17 +19,7 @@ def align(src, dst, boundary=4):
             growth[idx] = g
             data_off += g
         # advance
-        # Compute the size we actually write, not the source ZIP's compressor
-        # estimate. DEX uses level 9 to keep test APKs below GitHub's 100 MiB
-        # file limit without removing code, artwork, assets or native libraries.
-        if info.compress_type == zipfile.ZIP_DEFLATED:
-            codec = zlib.compressobj(9 if info.filename.endswith('.dex') else 6, zlib.DEFLATED, -15)
-            payload = zin.read(info.filename)
-            csize = len(codec.compress(payload)) + len(codec.flush())
-        elif info.compress_type == zipfile.ZIP_STORED:
-            csize = info.file_size
-        else:
-            raise ValueError('Unsupported APK compression method')
+        csize = info.compress_size
         off = data_off + csize
         # no data descriptors used by python zipfile for these entries
     # pass2: write
@@ -47,7 +37,7 @@ def align(src, dst, boundary=4):
             zi.create_system = info.create_system
             zi.extra = info.extra
             zi.comment = info.comment
-            zout.writestr(zi, data, compress_type=info.compress_type, compresslevel=9 if info.filename.endswith('.dex') else 6)
+            zout.writestr(zi, data, compress_type=info.compress_type)
     zin.close()
     # report alignment of stored entries
     z2 = zipfile.ZipFile(dst)

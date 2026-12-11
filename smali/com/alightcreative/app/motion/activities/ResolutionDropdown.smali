@@ -240,7 +240,7 @@
 
     move-result p1
 
-    invoke-static {v0, p1}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setImageResource(I)V
 
     invoke-virtual {p0}, Lcom/alightcreative/app/motion/activities/MfS;->getBinding()LnVu/bV;
 

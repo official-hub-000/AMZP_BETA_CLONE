@@ -476,7 +476,7 @@
 
     move-result v0
 
-    invoke-static {p3, v0}, Lcom/nextmotion/IconRole;->setResource(Landroid/widget/ImageView;I)V
+    invoke-virtual {p3, v0}, Landroid/widget/ImageView;->setImageResource(I)V
 
     new-instance p3, Ljq8/aW8;
 
