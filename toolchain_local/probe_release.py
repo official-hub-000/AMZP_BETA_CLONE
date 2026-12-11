@@ -53,7 +53,7 @@ def probe(path, version, baseline=None):
     with zipfile.ZipFile(path) as apk:
         assert apk.testzip() is None, 'ZIP CRC failure'
         dex, classes = classes_in(apk)
-        expected_classes7 = 2143 if version in ('v128', 'v129', 'v130', 'v131', 'v132', 'v133', 'v134', 'v135', 'v136') else 2142
+        expected_classes7 = 2143 if version in ('v128', 'v129', 'v130', 'v131', 'v132', 'v133', 'v134', 'v135', 'v136', 'v137') else 2142
         assert len(dex['classes7.dex']) == expected_classes7, 'classes7 count changed'
         assert len(dex['classes9.dex']) >= 2271, 'classes9 locale loss'
         np_classes = {c for c in classes if c.startswith('Lnp/')}
