@@ -165,22 +165,20 @@
 
 .method public static backOut(F)F
     .locals 4
-
-    const/high16 v0, 0x3f800000
-    sub-float/2addr v0, p0
-    neg-float v0, v0
     const/4 v1, 0x0
+    move v0, p0
     cmpg-float v2, v0, v1
-    if-gez v2, :Lb1
+    if-gez v2, :min
     move v0, v1
-    :Lb1
+    :min
     const/high16 v1, 0x3f800000
     cmpl-float v2, v0, v1
-    if-lez v2, :Lb2
+    if-lez v2, :max
     move v0, v1
-    :Lb2
+    :max
+    sub-float/2addr v0, v1
     const v1, 0x404ccccd
-    mul-float v1, v0, v1
+    mul-float/2addr v1, v0
     const v2, 0x400ccccd
     add-float/2addr v1, v2
     mul-float v2, v0, v0
@@ -193,8 +191,12 @@
 .method public static bump(FF)F
     .locals 3
 
+    const/4 v0, 0x0
+    cmpg-float v0, p0, v0
+    if-ltz v0, :negative
     cmpg-float v0, p0, p1
-    if-gez v0, :Lbp1
+    if-ltz v0, :Lbp1
+    :negative
     const/4 v0, 0x0
     return v0
     :Lbp1
@@ -211,8 +213,12 @@
 .method public static wave(FFF)F
     .locals 4
 
+    const/4 v0, 0x0
+    cmpg-float v0, p0, v0
+    if-ltz v0, :negative
     cmpg-float v0, p0, p2
-    if-gez v0, :Lw1
+    if-ltz v0, :Lw1
+    :negative
     const/4 v0, 0x0
     return v0
     :Lw1
@@ -2440,974 +2446,2208 @@
     return-void
 .end method
 .method private mk0(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x43b40000
-    mul-float v8, p1, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x40c90fdb
+    mul-float v2, v0, v2
+    const v3, 0x40000000
+    mul-float v2, v2, v3
+    float-to-double v14, v2
+    invoke-static {v14, v15}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v14
+    double-to-float v2, v14
+    const v3, 0x3da3d70a
+    mul-float v2, v2, v3
+    const/high16 v3, 0x3f800000
+    add-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v2, 0x43b40000
+    mul-float v2, v0, v2
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk1(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x43b40000
-    mul-float v8, p1, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x3f000000
+    cmpg-float v3, v0, v2
+    if-gez v3, :l1
+    div-float v2, v0, v2
+    invoke-static {v2}, Lcom/nextmotion/EhRotPainter;->backOut(F)F
+    move-result v2
+    const v3, 0x43b40000
+    mul-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    goto :l2
+    :l1
+    const/4 v2, 0x0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    :l2
+    const v2, 0x3f000000
+    invoke-static {v0, v2}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v2
+    const v3, 0x3e6147ae
+    mul-float v2, v2, v3
+    const/high16 v3, 0x3f800000
+    add-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk2(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0xc3b40000
-    mul-float v8, p1, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x3f000000
+    cmpg-float v3, v0, v2
+    if-gez v3, :l1
+    div-float v2, v0, v2
+    invoke-static {v2}, Lcom/nextmotion/EhRotPainter;->backOut(F)F
+    move-result v2
+    const v3, 0x43b40000
+    mul-float v2, v2, v3
+    neg-float v2, v2
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    goto :l2
+    :l1
+    const/4 v2, 0x0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    :l2
+    const v2, 0x3f000000
+    invoke-static {v0, v2}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v2
+    const v3, 0x3e3851ec
+    mul-float v2, v2, v3
+    const/high16 v3, 0x3f800000
+    add-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk3(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x41400000
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x40200000
+    const v3, 0x3f000000
+    invoke-static {v0, v2, v3}, Lcom/nextmotion/EhRotPainter;->wave(FFF)F
+    move-result v2
+    const v3, 0x41d00000
+    mul-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    const v2, 0x3f000000
+    invoke-static {v0, v2}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v2
+    const v3, 0x3e3851ec
+    mul-float v2, v2, v3
+    const/high16 v3, 0x3f800000
+    add-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk4(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x41800000
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const/4 v2, 0x1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mCus:I
+    const v2, 0x3f000000
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mPx:F
+    const/4 v2, 0x0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mPy:F
+    const v2, 0x40400000
+    const v3, 0x3f000000
+    invoke-static {v0, v2, v3}, Lcom/nextmotion/EhRotPainter;->wave(FFF)F
+    move-result v2
+    const v3, 0x42080000
+    mul-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk5(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x41a00000
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
-    const v7, 0xbd75c28f
-    mul-float v8, v6, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mTy:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const/4 v2, 0x1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mCus:I
+    const v2, 0x3e19999a
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mPx:F
+    const v2, 0x3f666666
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mPy:F
+    const v2, 0x3f000000
+    cmpg-float v3, v0, v2
+    if-gez v3, :l1
+    div-float v0, v0, v2
+    const v2, 0x3e99999a
+    cmpg-float v3, v0, v2
+    if-gez v3, :l2
+    div-float v2, v0, v2
+    invoke-static {v2}, Lcom/nextmotion/EhRotPainter;->ease(F)F
+    move-result v2
+    const v3, 0xc2200000
+    mul-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    goto :l3
+    :l2
+    const v2, 0x3ecccccd
+    cmpg-float v3, v0, v2
+    if-gez v3, :l4
+    const v3, 0x3e99999a
+    sub-float v3, v0, v3
+    const v2, 0x3dcccccd
+    div-float v3, v3, v2
+    move v2, v3
+    invoke-static {v2}, Lcom/nextmotion/EhRotPainter;->ease(F)F
+    move-result v2
+    const v3, 0x42480000
+    mul-float v2, v2, v3
+    const v3, 0xc2200000
+    add-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    goto :l3
+    :l4
+    const v2, 0x3f19999a
+    cmpg-float v3, v0, v2
+    if-gez v3, :l5
+    const v3, 0x3ecccccd
+    sub-float v3, v0, v3
+    const v2, 0x3e4ccccd
+    div-float v3, v3, v2
+    move v2, v3
+    invoke-static {v2}, Lcom/nextmotion/EhRotPainter;->ease(F)F
+    move-result v2
+    const v3, 0x420c0000
+    mul-float v2, v2, v3
+    const v3, 0x41200000
+    sub-float v2, v3, v2
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    goto :l3
+    :l5
+    const v2, 0x3f333333
+    cmpg-float v3, v0, v2
+    if-gez v3, :l6
+    const v3, 0x3f19999a
+    sub-float v3, v0, v3
+    const v2, 0x3dcccccd
+    div-float v3, v3, v2
+    move v2, v3
+    invoke-static {v2}, Lcom/nextmotion/EhRotPainter;->ease(F)F
+    move-result v2
+    const v3, 0x42040000
+    mul-float v2, v2, v3
+    const v3, 0xc1c80000
+    add-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    goto :l3
+    :l6
+    const v3, 0x3f333333
+    sub-float v3, v0, v3
+    const v2, 0x3e99999a
+    div-float v3, v3, v2
+    move v2, v3
+    invoke-static {v2}, Lcom/nextmotion/EhRotPainter;->ease(F)F
+    move-result v2
+    const/high16 v3, 0x3f800000
+    sub-float v3, v3, v2
+    const v2, 0x41000000
+    mul-float v2, v3, v2
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    goto :l3
+    :l1
+    const/4 v2, 0x0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    :l3
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk6(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0xbdcccccd
-    mul-float v8, v6, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mTy:F
-    const v7, 0xbd75c28f
-    mul-float v8, v6, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSy:F
-    const v7, 0x3d23d70a
-    mul-float v8, v6, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSx:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const/4 v2, 0x1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mCus:I
+    const v2, 0x3f000000
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mPx:F
+    const/high16 v2, 0x3f800000
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mPy:F
+    const/4 v2, 0x0
+    const v3, 0x3f000000
+    cmpg-float v4, v0, v3
+    if-gez v4, :l1
+    div-float v3, v0, v3
+    const v4, 0x40c90fdb
+    mul-float v4, v3, v4
+    const v5, 0x3fc00000
+    mul-float v4, v4, v5
+    float-to-double v14, v4
+    invoke-static {v14, v15}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v14
+    double-to-float v4, v14
+    move v4, v4
+    invoke-static {v4}, Ljava/lang/Math;->abs(F)F
+    move-result v4
+    const v5, 0x3f000000
+    mul-float v5, v3, v5
+    const/high16 v6, 0x3f800000
+    sub-float v5, v6, v5
+    mul-float v2, v4, v5
+    :l1
+    const v3, 0x41000000
+    mul-float v3, v3, v1
+    mul-float v3, v3, v2
+    neg-float v3, v3
+    iput v3, v12, Lcom/nextmotion/EhRotPainter;->mTy:F
+    const/4 v3, 0x0
+    const v4, 0x3f000000
+    cmpg-float v5, v0, v4
+    if-gez v5, :l2
+    const v4, 0x3e800000
+    cmpg-float v5, v2, v4
+    if-gez v5, :l2
+    sub-float v4, v4, v2
+    const v5, 0x3f99999a
+    mul-float v3, v4, v5
+    :l2
+    const v4, 0x3f000000
+    invoke-static {v0, v4}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v4
+    mul-float v3, v3, v4
+    const v4, 0x3df5c28f
+    mul-float v4, v4, v2
+    const/high16 v5, 0x3f800000
+    add-float v4, v5, v4
+    sub-float v4, v4, v3
+    iput v4, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v4, 0x3d75c28f
+    mul-float v4, v4, v2
+    const/high16 v5, 0x3f800000
+    sub-float v4, v5, v4
+    add-float v4, v4, v3
+    iput v4, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk7(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x3dcccccd
-    mul-float v8, v6, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSx:F
-    const v7, 0x3dcccccd
-    mul-float v8, v6, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSy:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x40400000
+    mul-float v2, v0, v2
+    const v3, 0x3f000000
+    div-float v2, v2, v3
+    const v3, 0x40c90fdb
+    mul-float v2, v2, v3
+    float-to-double v14, v2
+    invoke-static {v14, v15}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v14
+    double-to-float v2, v14
+    const v3, 0x3e99999a
+    mul-float v2, v2, v3
+    const/high16 v3, 0x3f800000
+    add-float v2, v2, v3
+    const v3, 0x3f000000
+    invoke-static {v0, v3}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v3
+    const v4, 0x3ea3d70a
+    mul-float v3, v3, v4
+    mul-float v2, v2, v3
+    const/high16 v3, 0x3f800000
+    add-float v2, v3, v2
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk8(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x3df5c28f
-    mul-float v8, v6, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSx:F
-    const v7, 0x3df5c28f
-    mul-float v8, v6, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSy:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x3df5c28f
+    invoke-static {v0, v2}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v2
+    const v3, 0x3e2e147b
+    sub-float v3, v0, v3
+    const v4, 0x3e0f5c29
+    invoke-static {v3, v4}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v3
+    const v4, 0x3f59999a
+    mul-float v3, v3, v4
+    add-float v2, v2, v3
+    const v3, 0x3eae147b
+    mul-float v2, v2, v3
+    const/high16 v3, 0x3f800000
+    add-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk9(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x3d99999a
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mTy:F
-    const v7, 0x40800000
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x40c90fdb
+    mul-float v2, v0, v2
+    move v3, v2
+    float-to-double v14, v2
+    invoke-static {v14, v15}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v14
+    double-to-float v2, v14
+    const v4, 0x40666666
+    mul-float v2, v2, v4
+    mul-float v2, v2, v1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mTy:F
+    move v2, v3
+    float-to-double v14, v2
+    invoke-static {v14, v15}, Ljava/lang/Math;->cos(D)D
+    move-result-wide v14
+    double-to-float v2, v14
+    const v4, 0x3fb33333
+    mul-float v2, v2, v4
+    mul-float v2, v2, v1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mTx:F
+    move v2, v3
+    float-to-double v14, v2
+    invoke-static {v14, v15}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v14
+    double-to-float v2, v14
+    const v4, 0x40c00000
+    mul-float v2, v2, v4
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk10(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0xbdcccccd
-    mul-float v8, v6, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mTy:F
-    const v7, 0x3d4ccccd
-    mul-float v8, v6, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSx:F
-    const v7, 0x3d4ccccd
-    mul-float v8, v6, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSy:F
+    .locals 16
+    move-object/from16 v12, p0
+    move/from16 v0, p1
+    const v1, 0x3f000000
+    invoke-static {v0, v1}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v2
+    const v3, 0x00000000
+    mul-float v4, v2, v3
+    iput v4, v12, Lcom/nextmotion/EhRotPainter;->mTx:F
+    const v3, 0xbf000000
+    mul-float v4, v2, v3
+    iput v4, v12, Lcom/nextmotion/EhRotPainter;->mTy:F
+    const v3, 0x00000000
+    mul-float v4, v2, v3
+    iput v4, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk11(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x3dcccccd
-    mul-float v8, v6, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mTy:F
-    const v7, 0x40400000
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
+    .locals 16
+    move-object/from16 v12, p0
+    move/from16 v0, p1
+    const v1, 0x3f000000
+    invoke-static {v0, v1}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v2
+    const v3, 0x00000000
+    mul-float v4, v2, v3
+    iput v4, v12, Lcom/nextmotion/EhRotPainter;->mTx:F
+    const v3, 0x3f000000
+    mul-float v4, v2, v3
+    iput v4, v12, Lcom/nextmotion/EhRotPainter;->mTy:F
+    const v3, 0x00000000
+    mul-float v4, v2, v3
+    iput v4, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk12(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x3d75c28f
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mTx:F
-    const v7, 0x40a00000
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x3ecccccd
+    cmpg-float v3, v0, v2
+    if-gez v3, :l1
+    div-float v2, v0, v2
+    const/high16 v3, 0x3f800000
+    sub-float v2, v3, v2
+    goto :l2
+    :l1
+    const/4 v2, 0x0
+    :l2
+    const v3, 0x40c90fdb
+    mul-float v3, v0, v3
+    const v4, 0x41300000
+    mul-float v3, v3, v4
+    const v4, 0x3f000000
+    div-float v3, v3, v4
+    float-to-double v14, v3
+    invoke-static {v14, v15}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v14
+    double-to-float v3, v14
+    mul-float v3, v3, v2
+    const v4, 0x40333333
+    mul-float v3, v3, v4
+    mul-float v3, v3, v1
+    iput v3, v12, Lcom/nextmotion/EhRotPainter;->mTx:F
+    const v3, 0x40c90fdb
+    mul-float v3, v0, v3
+    const v4, 0x41300000
+    mul-float v3, v3, v4
+    const v4, 0x3f000000
+    div-float v3, v3, v4
+    const v4, 0x3f99999a
+    add-float v3, v3, v4
+    float-to-double v14, v3
+    invoke-static {v14, v15}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v14
+    double-to-float v3, v14
+    mul-float v3, v3, v2
+    const v4, 0x41400000
+    mul-float v3, v3, v4
+    iput v3, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    const v3, 0x3dcccccd
+    mul-float v3, v3, v2
+    const/high16 v4, 0x3f800000
+    add-float v3, v4, v3
+    iput v3, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iput v3, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    move/from16 v0, p1
+    const v1, 0x3f000000
+    invoke-static {v0, v1}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v5
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mTx:F
+    mul-float/2addr v2, v5
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mTx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    mul-float/2addr v2, v5
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f800000
+    sub-float/2addr v2, v3
+    mul-float/2addr v2, v5
+    add-float/2addr v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f800000
+    sub-float/2addr v2, v3
+    mul-float/2addr v2, v5
+    add-float/2addr v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk13(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x3d23d70a
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mTx:F
-    const v7, 0x41000000
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x40200000
+    const v3, 0x3f000000
+    invoke-static {v0, v2, v3}, Lcom/nextmotion/EhRotPainter;->wave(FFF)F
+    move-result v2
+    move v2, v2
+    invoke-static {v2}, Ljava/lang/Math;->abs(F)F
+    move-result v2
+    const v3, 0x3ea3d70a
+    mul-float v2, v2, v3
+    const/high16 v3, 0x3f800000
+    add-float v2, v3, v2
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v2, 0x40a00000
+    const v3, 0x3f000000
+    invoke-static {v0, v2, v3}, Lcom/nextmotion/EhRotPainter;->wave(FFF)F
+    move-result v2
+    const v3, 0x3f99999a
+    mul-float v2, v2, v3
+    mul-float v2, v2, v1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mTx:F
+    const v2, 0x3f000000
+    invoke-static {v0, v2}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v2
+    const v3, 0x3dcccccd
+    mul-float v2, v2, v3
+    const/high16 v3, 0x3f800000
+    add-float v2, v3, v2
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk14(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x3d4ccccd
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mTx:F
-    const v7, 0x40400000
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x40200000
+    const v3, 0x3f000000
+    invoke-static {v0, v2, v3}, Lcom/nextmotion/EhRotPainter;->wave(FFF)F
+    move-result v2
+    move v2, v2
+    invoke-static {v2}, Ljava/lang/Math;->abs(F)F
+    move-result v2
+    const v3, 0x3ea3d70a
+    mul-float v2, v2, v3
+    const/high16 v3, 0x3f800000
+    add-float v2, v3, v2
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v2, 0x40a00000
+    const v3, 0x3f000000
+    invoke-static {v0, v2, v3}, Lcom/nextmotion/EhRotPainter;->wave(FFF)F
+    move-result v2
+    const v3, 0x3f99999a
+    mul-float v2, v2, v3
+    mul-float v2, v2, v1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mTx:F
+    const v2, 0x3f000000
+    invoke-static {v0, v2}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v2
+    const v3, 0x3dcccccd
+    mul-float v2, v2, v3
+    const/high16 v3, 0x3f800000
+    add-float v2, v3, v2
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk15(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x41600000
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
-    const v7, 0xbda3d70a
-    mul-float v8, v6, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSy:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x3fc00000
+    const v3, 0x3f000000
+    invoke-static {v0, v2, v3}, Lcom/nextmotion/EhRotPainter;->wave(FFF)F
+    move-result v2
+    const v3, 0x42480000
+    mul-float v2, v2, v3
+    const v3, 0x3c8efa35
+    mul-float v2, v2, v3
+    float-to-double v14, v2
+    invoke-static {v14, v15}, Ljava/lang/Math;->cos(D)D
+    move-result-wide v14
+    double-to-float v2, v14
+    move v3, v2
+    const v2, 0x3f000000
+    invoke-static {v0, v2}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v2
+    const v4, 0x3e4ccccd
+    mul-float v2, v2, v4
+    const/high16 v4, 0x3f800000
+    add-float v2, v4, v2
+    mul-float v3, v3, v2
+    iput v3, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk16(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x41100000
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
-    const v7, 0xbd75c28f
-    mul-float v8, v6, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mTy:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const/4 v2, 0x1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mCus:I
+    const v2, 0x3f000000
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mPx:F
+    const v2, 0x3f666666
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mPy:F
+    const v2, 0x40000000
+    const v3, 0x3f000000
+    invoke-static {v0, v2, v3}, Lcom/nextmotion/EhRotPainter;->wave(FFF)F
+    move-result v2
+    const v3, 0x41b00000
+    mul-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    const v2, 0x3f000000
+    invoke-static {v0, v2}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v2
+    move v3, v2
+    const v4, 0x40200000
+    mul-float v2, v2, v4
+    mul-float v2, v2, v1
+    neg-float v2, v2
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mTy:F
+    const v4, 0x3df5c28f
+    mul-float v3, v3, v4
+    const/high16 v4, 0x3f800000
+    add-float v3, v4, v3
+    iput v3, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iput v3, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk17(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x41600000
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
+    .locals 16
+    move-object/from16 v12, p0
+    move/from16 v0, p1
+    const v1, 0x3f000000
+    invoke-static {v0, v1}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v2
+    const v3, 0x3ed55555
+    mul-float v4, v2, v3
+    iput v4, v12, Lcom/nextmotion/EhRotPainter;->mTx:F
+    const v3, 0xbed55555
+    mul-float v4, v2, v3
+    iput v4, v12, Lcom/nextmotion/EhRotPainter;->mTy:F
+    const v3, 0x41000000
+    mul-float v4, v2, v3
+    iput v4, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk18(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x3dcccccd
-    mul-float v8, v6, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSx:F
-    const v7, 0x3dcccccd
-    mul-float v8, v6, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSy:F
-    const v7, 0x40a00000
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x40200000
+    const v3, 0x3f000000
+    invoke-static {v0, v2, v3}, Lcom/nextmotion/EhRotPainter;->wave(FFF)F
+    move-result v2
+    const v3, 0x41d00000
+    mul-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    const v2, 0x3f000000
+    invoke-static {v0, v2}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v2
+    const v3, 0x3e3851ec
+    mul-float v2, v2, v3
+    const/high16 v3, 0x3f800000
+    add-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk19(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x3da3d70a
-    mul-float v8, v4, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSx:F
-    const v7, 0xbda3d70a
-    mul-float v8, v4, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSy:F
-    const v7, 0x40a00000
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x40400000
+    mul-float v2, v0, v2
+    const v3, 0x3f000000
+    div-float v2, v2, v3
+    const v3, 0x40c90fdb
+    mul-float v2, v2, v3
+    float-to-double v14, v2
+    invoke-static {v14, v15}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v14
+    double-to-float v2, v14
+    const v3, 0x3e99999a
+    mul-float v2, v2, v3
+    const/high16 v3, 0x3f800000
+    add-float v2, v2, v3
+    const v3, 0x3f000000
+    invoke-static {v0, v3}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v3
+    const v4, 0x3ea3d70a
+    mul-float v3, v3, v4
+    mul-float v2, v2, v3
+    const/high16 v3, 0x3f800000
+    add-float v2, v3, v2
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk20(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x3da3d70a
-    mul-float v8, v4, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSx:F
-    const v7, 0xbda3d70a
-    mul-float v8, v4, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSy:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const/4 v2, 0x0
+    const v3, 0x3f000000
+    cmpg-float v4, v0, v3
+    if-gez v4, :l1
+    const/high16 v2, 0x3f800000
+    :l1
+    const v3, 0x40c90fdb
+    mul-float v3, v0, v3
+    const v4, 0x40000000
+    mul-float v3, v3, v4
+    const v4, 0x3f000000
+    div-float v3, v3, v4
+    float-to-double v14, v3
+    invoke-static {v14, v15}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v14
+    double-to-float v3, v14
+    mul-float v3, v3, v2
+    const v4, 0x40900000
+    mul-float v3, v3, v4
+    mul-float v3, v3, v1
+    iput v3, v12, Lcom/nextmotion/EhRotPainter;->mTx:F
+    const v3, 0x40c90fdb
+    mul-float v3, v0, v3
+    const v4, 0x40c00000
+    mul-float v3, v3, v4
+    const v4, 0x3f000000
+    div-float v3, v3, v4
+    float-to-double v14, v3
+    invoke-static {v14, v15}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v14
+    double-to-float v3, v14
+    move v3, v3
+    invoke-static {v3}, Ljava/lang/Math;->abs(F)F
+    move-result v3
+    mul-float v3, v3, v2
+    const v4, 0x3f99999a
+    mul-float v3, v3, v4
+    mul-float v3, v3, v1
+    neg-float v3, v3
+    iput v3, v12, Lcom/nextmotion/EhRotPainter;->mTy:F
+    const v3, 0x40c90fdb
+    mul-float v3, v0, v3
+    const v4, 0x40800000
+    mul-float v3, v3, v4
+    const v4, 0x3f000000
+    div-float v3, v3, v4
+    float-to-double v14, v3
+    invoke-static {v14, v15}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v14
+    double-to-float v3, v14
+    mul-float v3, v3, v2
+    const v4, 0x41800000
+    mul-float v3, v3, v4
+    iput v3, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk21(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x3d851eb8
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mTx:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x40200000
+    const v3, 0x3f000000
+    invoke-static {v0, v2, v3}, Lcom/nextmotion/EhRotPainter;->wave(FFF)F
+    move-result v2
+    move v3, v2
+    const v4, 0x40a00000
+    mul-float v2, v2, v4
+    mul-float v2, v2, v1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mTx:F
+    move v3, v3
+    invoke-static {v3}, Ljava/lang/Math;->abs(F)F
+    move-result v3
+    const v4, 0x3e19999a
+    mul-float v3, v3, v4
+    const/high16 v4, 0x3f800000
+    add-float v3, v4, v3
+    iput v3, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk22(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x3d851eb8
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mTx:F
-    const v7, 0x40e00000
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const/4 v2, 0x1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mCus:I
+    const v2, 0x3f000000
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mPx:F
+    const/high16 v2, 0x3f800000
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mPy:F
+    const v2, 0x3e800000
+    invoke-static {v0, v2}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v2
+    move v3, v2
+    const v4, 0x3e800000
+    sub-float v4, v0, v4
+    const v5, 0x3e800000
+    invoke-static {v4, v5}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v4
+    add-float v2, v3, v4
+    move v3, v2
+    const v4, 0x3e8f5c29
+    mul-float v2, v2, v4
+    const/high16 v4, 0x3f800000
+    sub-float v2, v4, v2
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v4, 0x3e0f5c29
+    mul-float v3, v3, v4
+    const/high16 v4, 0x3f800000
+    add-float v3, v4, v3
+    iput v3, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk23(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x41a00000
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x3f000000
+    cmpg-float v3, v0, v2
+    if-gez v3, :l1
+    div-float v2, v0, v2
+    move v3, v2
+    invoke-static {v3}, Lcom/nextmotion/EhRotPainter;->ease(F)F
+    move-result v3
+    const v4, 0x40490fdb
+    mul-float v3, v3, v4
+    float-to-double v14, v3
+    invoke-static {v14, v15}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v14
+    double-to-float v3, v14
+    const v4, 0x42340000
+    mul-float v3, v3, v4
+    move v4, v2
+    const v5, 0x40c90fdb
+    mul-float v4, v4, v5
+    const v5, 0x40c00000
+    mul-float v4, v4, v5
+    float-to-double v14, v4
+    invoke-static {v14, v15}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v14
+    double-to-float v4, v14
+    const/high16 v5, 0x3f800000
+    sub-float v5, v5, v2
+    mul-float v4, v4, v5
+    const v5, 0x41000000
+    mul-float v4, v4, v5
+    add-float v3, v3, v4
+    iput v3, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    :l1
+    const v2, 0x3f000000
+    invoke-static {v0, v2}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v2
+    const v3, 0x3df5c28f
+    mul-float v2, v2, v3
+    const/high16 v3, 0x3f800000
+    add-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk24(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x3d75c28f
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mTx:F
-    const v7, 0xbdcccccd
-    mul-float v8, v6, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mTy:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x3df5c28f
+    invoke-static {v0, v2}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v2
+    const v3, 0x3e3851ec
+    sub-float v3, v0, v3
+    const v4, 0x3df5c28f
+    invoke-static {v3, v4}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v3
+    add-float v2, v2, v3
+    move v3, v2
+    const v4, 0x3e851eb8
+    mul-float v2, v2, v4
+    const/high16 v4, 0x3f800000
+    sub-float v2, v4, v2
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v4, 0x40200000
+    mul-float v4, v3, v4
+    mul-float v4, v4, v1
+    iput v4, v12, Lcom/nextmotion/EhRotPainter;->mTy:F
+    const v4, 0xc1200000
+    mul-float v4, v3, v4
+    iput v4, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk25(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x43b40000
-    mul-float v8, p1, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
-    const v7, 0x3d75c28f
-    mul-float v8, v6, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSx:F
-    const v7, 0x3d75c28f
-    mul-float v8, v6, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSy:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x40c90fdb
+    mul-float v2, v0, v2
+    float-to-double v14, v2
+    invoke-static {v14, v15}, Ljava/lang/Math;->cos(D)D
+    move-result-wide v14
+    double-to-float v2, v14
+    const v3, 0x3f000000
+    mul-float v2, v2, v3
+    const v3, 0x3f000000
+    add-float v2, v3, v2
+    move v3, v2
+    const v4, 0x3f000000
+    mul-float v2, v2, v4
+    const v4, 0x3f000000
+    add-float v2, v4, v2
+    const v4, 0x3f000000
+    add-float v2, v4, v2
+    const v4, 0x3dcccccd
+    mul-float v3, v3, v4
+    const/high16 v4, 0x3f800000
+    add-float v3, v4, v3
+    iput v3, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iput v3, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk26(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x3d75c28f
-    mul-float v8, v6, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSx:F
-    const v7, 0x3d75c28f
-    mul-float v8, v6, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSy:F
-    const v7, 0x40a00000
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x40c90fdb
+    mul-float v2, v0, v2
+    float-to-double v14, v2
+    invoke-static {v14, v15}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v14
+    double-to-float v2, v14
+    const v3, 0x3df5c28f
+    mul-float v2, v2, v3
+    const/high16 v3, 0x3f800000
+    add-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v2, 0x40c90fdb
+    mul-float v2, v0, v2
+    const v3, 0x3f000000
+    mul-float v2, v2, v3
+    float-to-double v14, v2
+    invoke-static {v14, v15}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v14
+    double-to-float v2, v14
+    const v3, 0x40a00000
+    mul-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk27(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x41400000
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
-    const v7, 0xbda3d70a
-    mul-float v8, v6, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSx:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x3e800000
+    cmpg-float v3, v0, v2
+    if-gez v3, :l1
+    div-float v2, v0, v2
+    invoke-static {v2}, Lcom/nextmotion/EhRotPainter;->ease(F)F
+    move-result v2
+    move v3, v2
+    const v4, 0xc1000000
+    mul-float v4, v4, v3
+    mul-float v4, v4, v1
+    iput v4, v12, Lcom/nextmotion/EhRotPainter;->mTx:F
+    const v4, 0xc0400000
+    mul-float v4, v4, v3
+    mul-float v4, v4, v1
+    iput v4, v12, Lcom/nextmotion/EhRotPainter;->mTy:F
+    const v4, 0xc1c80000
+    mul-float v4, v3, v4
+    iput v4, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    goto :l2
+    :l1
+    const v2, 0x3e800000
+    sub-float v3, v0, v2
+    div-float v3, v3, v2
+    invoke-static {v3}, Lcom/nextmotion/EhRotPainter;->backOut(F)F
+    move-result v3
+    const/high16 v4, 0x3f800000
+    sub-float v4, v4, v3
+    move v5, v4
+    const v6, 0xc1000000
+    mul-float v6, v6, v5
+    mul-float v6, v6, v1
+    iput v6, v12, Lcom/nextmotion/EhRotPainter;->mTx:F
+    const v6, 0xc0400000
+    mul-float v6, v6, v5
+    mul-float v6, v6, v1
+    iput v6, v12, Lcom/nextmotion/EhRotPainter;->mTy:F
+    const v6, 0xc1c80000
+    mul-float v6, v5, v6
+    iput v6, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    const v5, 0x3e800000
+    sub-float v5, v0, v5
+    const v6, 0x3e800000
+    invoke-static {v5, v6}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v5
+    const v6, 0x3e800000
+    mul-float v5, v5, v6
+    const/high16 v6, 0x3f800000
+    add-float v5, v6, v5
+    iput v5, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iput v5, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    :l2
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk28(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x3dcccccd
-    mul-float v8, v4, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSy:F
-    const v7, 0x3ca3d70a
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mTx:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const/4 v2, 0x0
+    const v3, 0x3f000000
+    cmpg-float v4, v0, v3
+    if-gez v4, :l1
+    const v4, 0x40c90fdb
+    mul-float v4, v0, v4
+    const v5, 0x40200000
+    mul-float v4, v4, v5
+    const v5, 0x3f000000
+    div-float v4, v4, v5
+    float-to-double v14, v4
+    invoke-static {v14, v15}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v14
+    double-to-float v4, v14
+    move v4, v4
+    invoke-static {v4}, Ljava/lang/Math;->abs(F)F
+    move-result v4
+    move v2, v4
+    :l1
+    const v4, 0x3e6147ae
+    mul-float v2, v2, v4
+    const/high16 v4, 0x3f800000
+    add-float v2, v4, v2
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v2, 0x40200000
+    const v3, 0x3f000000
+    invoke-static {v0, v2, v3}, Lcom/nextmotion/EhRotPainter;->wave(FFF)F
+    move-result v2
+    const v3, 0x41000000
+    mul-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk29(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x3db851ec
-    mul-float v8, v6, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSx:F
-    const v7, 0x3db851ec
-    mul-float v8, v6, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSy:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x3f000000
+    cmpg-float v3, v0, v2
+    if-gez v3, :l1
+    div-float v2, v0, v2
+    invoke-static {v2}, Lcom/nextmotion/EhRotPainter;->ease(F)F
+    move-result v2
+    const v3, 0x40490fdb
+    mul-float v2, v2, v3
+    float-to-double v14, v2
+    invoke-static {v14, v15}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v14
+    double-to-float v2, v14
+    const v3, 0xc28c0000
+    mul-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    :l1
+    const v2, 0x3f000000
+    invoke-static {v0, v2}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v2
+    move v3, v2
+    const v4, 0x40000000
+    mul-float v2, v2, v4
+    mul-float v2, v2, v1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mTx:F
+    const v4, 0x3e19999a
+    mul-float v3, v3, v4
+    const/high16 v4, 0x3f800000
+    add-float v3, v4, v3
+    iput v3, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iput v3, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk30(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x41200000
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x3fc00000
+    const v3, 0x3f000000
+    invoke-static {v0, v2, v3}, Lcom/nextmotion/EhRotPainter;->wave(FFF)F
+    move-result v2
+    const v3, 0x42480000
+    mul-float v2, v2, v3
+    const v3, 0x3c8efa35
+    mul-float v2, v2, v3
+    float-to-double v14, v2
+    invoke-static {v14, v15}, Ljava/lang/Math;->cos(D)D
+    move-result-wide v14
+    double-to-float v2, v14
+    move v3, v2
+    const v2, 0x3f000000
+    invoke-static {v0, v2}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v2
+    const v4, 0x3e4ccccd
+    mul-float v2, v2, v4
+    const/high16 v4, 0x3f800000
+    add-float v2, v4, v2
+    mul-float v3, v3, v2
+    iput v3, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk31(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x3d6147ae
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mTx:F
-    const v7, 0xbd3851ec
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mTy:F
-    const v7, 0x40800000
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x40600000
+    const v3, 0x3f000000
+    invoke-static {v0, v2, v3}, Lcom/nextmotion/EhRotPainter;->wave(FFF)F
+    move-result v2
+    const v3, 0x41800000
+    mul-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    const v2, 0x3e800000
+    invoke-static {v0, v2}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v2
+    move v3, v2
+    const v4, 0x3e800000
+    sub-float v4, v0, v4
+    const v5, 0x3e800000
+    invoke-static {v4, v5}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v4
+    const v5, 0x3e4ccccd
+    mul-float v3, v3, v5
+    const v5, 0x3e4ccccd
+    mul-float v4, v4, v5
+    const/high16 v5, 0x3f800000
+    sub-float v5, v5, v3
+    add-float v5, v5, v4
+    iput v5, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iput v5, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk32(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x41400000
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
-    const v7, 0xbd75c28f
-    mul-float v8, v6, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mTy:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const/4 v2, 0x1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mCus:I
+    const v2, 0x3f000000
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mPx:F
+    const v2, 0x3f733333
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mPy:F
+    const v2, 0x40400000
+    const v3, 0x3f000000
+    invoke-static {v0, v2, v3}, Lcom/nextmotion/EhRotPainter;->wave(FFF)F
+    move-result v2
+    const v3, 0x41b00000
+    mul-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    const v2, 0x3f000000
+    invoke-static {v0, v2}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v2
+    const v3, 0x3dcccccd
+    mul-float v2, v2, v3
+    const/high16 v3, 0x3f800000
+    add-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk33(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x3db851ec
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mTx:F
+    .locals 16
+    move-object/from16 v12, p0
+    move/from16 v0, p1
+    const v1, 0x3f000000
+    invoke-static {v0, v1}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v2
+    const v3, 0x3eeaaaab
+    mul-float v4, v2, v3
+    iput v4, v12, Lcom/nextmotion/EhRotPainter;->mTx:F
+    const v3, 0x00000000
+    mul-float v4, v2, v3
+    iput v4, v12, Lcom/nextmotion/EhRotPainter;->mTy:F
+    const v3, 0x00000000
+    mul-float v4, v2, v3
+    iput v4, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk34(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x40e00000
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
-    const v7, 0xbd75c28f
-    mul-float v8, v6, v7
-    const v7, 0x3f800000
-    add-float/2addr v8, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mSy:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x3dcccccd
+    invoke-static {v0, v2}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v2
+    const v3, 0x3e23d70a
+    sub-float v3, v0, v3
+    const v4, 0x3dcccccd
+    invoke-static {v3, v4}, Lcom/nextmotion/EhRotPainter;->bump(FF)F
+    move-result v3
+    add-float v2, v2, v3
+    const v3, 0x3e6147ae
+    mul-float v2, v2, v3
+    const/high16 v3, 0x3f800000
+    sub-float v3, v3, v2
+    iput v3, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const/4 v2, 0x0
+    const v3, 0x3e99999a
+    cmpg-float v4, v0, v3
+    if-ltz v4, :l1
+    const v3, 0x3ee66666
+    cmpg-float v4, v0, v3
+    if-gtz v4, :l1
+    const v4, 0x3e99999a
+    sub-float v4, v0, v4
+    const v5, 0x40c90fdb
+    mul-float v4, v4, v5
+    const v5, 0x3e19999a
+    div-float v4, v4, v5
+    float-to-double v14, v4
+    invoke-static {v14, v15}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v14
+    double-to-float v4, v14
+    move v2, v4
+    :l1
+    const v4, 0x40000000
+    mul-float v2, v2, v4
+    mul-float v2, v2, v1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mTx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
 .method private mk35(FF)V
-    .locals 10
-    move-object v0, p0
-    const v1, 0x40c90fdb
-    mul-float v1, p1, v1
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-    move-result-wide v2
-    double-to-float v4, v2
-    float-to-double v2, v1
-    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
-    move-result-wide v2
-    double-to-float v5, v2
-    const v6, 0x3f800000
-    sub-float/2addr v6, v5
-    const v7, 0x3f000000
-    mul-float/2addr v6, v7
-    const v7, 0x41000000
-    mul-float v8, v4, v7
-    iput v8, v0, Lcom/nextmotion/EhRotPainter;->mRot:F
+    .locals 16
+
+    move-object/from16 v12, p0   # this mirror for iget/iput
+    move/from16 v0, v17   # p
+    const v1, 0x3d2aaaab    # dp / canonical glyph size
+    const v2, 0x40c90fdb
+    mul-float v2, v0, v2
+    float-to-double v14, v2
+    invoke-static {v14, v15}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v14
+    double-to-float v2, v14
+    const v3, 0x3df5c28f
+    mul-float v2, v2, v3
+    const/high16 v3, 0x3f800000
+    add-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v2, 0x40c90fdb
+    mul-float v2, v0, v2
+    const v3, 0x3f000000
+    mul-float v2, v2, v3
+    float-to-double v14, v2
+    invoke-static {v14, v15}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v14
+    double-to-float v2, v14
+    const v3, 0x40a00000
+    mul-float v2, v2, v3
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mRot:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_0
+    move v2, v3
+    :safe_min_0
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_0
+    move v2, v3
+    :safe_max_0
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSx:F
+    iget v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
+    const v3, 0x3f333333
+    cmpl-float v4, v2, v3
+    if-gez v4, :safe_min_1
+    move v2, v3
+    :safe_min_1
+    const v3, 0x3fb9999a
+    cmpg-float v4, v2, v3
+    if-lez v4, :safe_max_1
+    move v2, v3
+    :safe_max_1
+    iput v2, v12, Lcom/nextmotion/EhRotPainter;->mSy:F
     return-void
 .end method
 
