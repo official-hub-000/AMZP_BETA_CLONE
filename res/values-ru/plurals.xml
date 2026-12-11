@@ -12,12 +12,6 @@
         <item quantity="many">Перемотать на %d секунд назад</item>
         <item quantity="other">Перемотать на %d секунды назад</item>
     </plurals>
-    <plurals name="fui_error_weak_password">
-        <item quantity="one">Пароль должен состоять из букв и цифр и содержать не меньше %1$d символа.</item>
-        <item quantity="few">Пароль должен состоять из букв и цифр и содержать не меньше %1$d символов.</item>
-        <item quantity="many">Пароль должен состоять из букв и цифр и содержать не меньше %1$d символов.</item>
-        <item quantity="other">Пароль должен состоять из букв и цифр и содержать не меньше %1$d символа.</item>
-    </plurals>
     <plurals name="mtrl_badge_content_description">
         <item quantity="one">%d новое уведомление</item>
         <item quantity="few">%d новых уведомления</item>

@@ -1,0 +1,10 @@
+.class public interface abstract Lcom/ironsource/r3;
+.super Ljava/lang/Object;
+
+
+# virtual methods
+.method public abstract a(Lcom/ironsource/mediationsdk/model/NetworkSettings;)V
+.end method
+
+.method public abstract a(Ljava/lang/String;)V
+.end method

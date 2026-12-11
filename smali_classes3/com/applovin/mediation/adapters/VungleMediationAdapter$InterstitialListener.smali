@@ -2,7 +2,7 @@
 .super Ljava/lang/Object;
 
 # interfaces
-.implements Lcom/vungle/ads/kh;
+.implements Lcom/vungle/ads/InterstitialAdListener;
 
 
 # annotations
@@ -11,7 +11,7 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x2
+    accessFlags = 0x1
     name = "InterstitialListener"
 .end annotation
 
@@ -23,7 +23,7 @@
 
 
 # direct methods
-.method constructor <init>(Lcom/applovin/mediation/adapters/VungleMediationAdapter;Lcom/applovin/mediation/adapter/listeners/MaxInterstitialAdapterListener;)V
+.method public constructor <init>(Lcom/applovin/mediation/adapters/VungleMediationAdapter;Lcom/applovin/mediation/adapter/listeners/MaxInterstitialAdapterListener;)V
     .locals 0
 
     iput-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter$InterstitialListener;->this$0:Lcom/applovin/mediation/adapters/VungleMediationAdapter;
@@ -37,7 +37,7 @@
 
 
 # virtual methods
-.method public onAdClicked(Lcom/vungle/ads/q;)V
+.method public onAdClicked(Lcom/vungle/ads/BaseAd;)V
     .locals 1
 
     iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter$InterstitialListener;->this$0:Lcom/applovin/mediation/adapters/VungleMediationAdapter;
@@ -53,7 +53,7 @@
     return-void
 .end method
 
-.method public onAdEnd(Lcom/vungle/ads/q;)V
+.method public onAdEnd(Lcom/vungle/ads/BaseAd;)V
     .locals 1
 
     iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter$InterstitialListener;->this$0:Lcom/applovin/mediation/adapters/VungleMediationAdapter;
@@ -69,10 +69,12 @@
     return-void
 .end method
 
-.method public onAdFailedToLoad(Lcom/vungle/ads/q;Lcom/vungle/ads/VungleError;)V
+.method public onAdFailedToLoad(Lcom/vungle/ads/BaseAd;Lcom/vungle/ads/VungleError;)V
     .locals 2
 
-    invoke-static {p2}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->access$200(Lcom/vungle/ads/VungleError;)Lcom/applovin/mediation/adapter/MaxAdapterError;
+    const/4 p1, 0x0
+
+    invoke-static {p2, p1}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->access$300(Lcom/vungle/ads/VungleError;Z)Lcom/applovin/mediation/adapter/MaxAdapterError;
 
     move-result-object p1
 
@@ -80,11 +82,9 @@
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v1, "Interstitial ad failed to load with error: "
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
@@ -101,22 +101,30 @@
     return-void
 .end method
 
-.method public onAdFailedToPlay(Lcom/vungle/ads/q;Lcom/vungle/ads/VungleError;)V
+.method public onAdFailedToPlay(Lcom/vungle/ads/BaseAd;Lcom/vungle/ads/VungleError;)V
     .locals 2
 
-    invoke-static {p2}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->access$200(Lcom/vungle/ads/VungleError;)Lcom/applovin/mediation/adapter/MaxAdapterError;
+    new-instance p1, Lcom/applovin/mediation/adapter/MaxAdapterError;
 
-    move-result-object p1
+    sget-object v0, Lcom/applovin/mediation/adapter/MaxAdapterError;->AD_DISPLAY_FAILED:Lcom/applovin/mediation/adapter/MaxAdapterError;
+
+    invoke-virtual {p2}, Lcom/vungle/ads/VungleError;->getCode()I
+
+    move-result v1
+
+    invoke-virtual {p2}, Lcom/vungle/ads/VungleError;->getErrorMessage()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-direct {p1, v0, v1, p2}, Lcom/applovin/mediation/adapter/MaxAdapterError;-><init>(Lcom/applovin/mediation/adapter/MaxAdapterError;ILjava/lang/String;)V
 
     iget-object p2, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter$InterstitialListener;->this$0:Lcom/applovin/mediation/adapters/VungleMediationAdapter;
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v1, "Interstitial ad failed to display with error: "
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
@@ -133,7 +141,7 @@
     return-void
 .end method
 
-.method public onAdImpression(Lcom/vungle/ads/q;)V
+.method public onAdImpression(Lcom/vungle/ads/BaseAd;)V
     .locals 1
 
     iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter$InterstitialListener;->this$0:Lcom/applovin/mediation/adapters/VungleMediationAdapter;
@@ -149,7 +157,7 @@
     return-void
 .end method
 
-.method public onAdLeftApplication(Lcom/vungle/ads/q;)V
+.method public onAdLeftApplication(Lcom/vungle/ads/BaseAd;)V
     .locals 1
 
     iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter$InterstitialListener;->this$0:Lcom/applovin/mediation/adapters/VungleMediationAdapter;
@@ -161,7 +169,7 @@
     return-void
 .end method
 
-.method public onAdLoaded(Lcom/vungle/ads/q;)V
+.method public onAdLoaded(Lcom/vungle/ads/BaseAd;)V
     .locals 2
 
     iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter$InterstitialListener;->this$0:Lcom/applovin/mediation/adapters/VungleMediationAdapter;
@@ -172,7 +180,7 @@
 
     iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter$InterstitialListener;->this$0:Lcom/applovin/mediation/adapters/VungleMediationAdapter;
 
-    invoke-static {v0, p1}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->access$100(Lcom/applovin/mediation/adapters/VungleMediationAdapter;Lcom/vungle/ads/q;)Landroid/os/Bundle;
+    invoke-static {v0, p1}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->access$200(Lcom/applovin/mediation/adapters/VungleMediationAdapter;Lcom/vungle/ads/BaseAd;)Landroid/os/Bundle;
 
     move-result-object p1
 
@@ -183,7 +191,7 @@
     return-void
 .end method
 
-.method public onAdStart(Lcom/vungle/ads/q;)V
+.method public onAdStart(Lcom/vungle/ads/BaseAd;)V
     .locals 1
 
     iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter$InterstitialListener;->this$0:Lcom/applovin/mediation/adapters/VungleMediationAdapter;

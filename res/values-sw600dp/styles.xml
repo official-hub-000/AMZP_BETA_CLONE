@@ -1,5 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <style name="BottomSheet" parent="@style/Widget.Design.BottomSheet.Modal">
+        <item name="android:background">@drawable/rounded_bottom_sheet_bg</item>
+        <item name="android:maxWidth">640.0dp</item>
+    </style>
+    <style name="BottomSheetDarker" parent="@style/Widget.Design.BottomSheet.Modal">
+        <item name="android:background">@drawable/top_rounded_background_8_f4</item>
+        <item name="android:maxWidth">640.0dp</item>
+    </style>
+    <style name="CloudProjectBottomSheetStyle" parent="@style/Widget.Design.BottomSheet.Modal">
+        <item name="android:background">@drawable/shape_cloud_project_bottom_sheet</item>
+        <item name="android:maxWidth">640.0dp</item>
+    </style>
+    <style name="MoveToFolderBottomSheet" parent="@style/Widget.Design.BottomSheet.Modal">
+        <item name="android:background">@drawable/move_to_folder_bottom_sheet_bg</item>
+        <item name="android:maxWidth">640.0dp</item>
+    </style>
+    <style name="VideoBottomSheet" parent="@style/Widget.Design.BottomSheet.Modal">
+        <item name="android:maxWidth">640.0dp</item>
+    </style>
+    <style name="VideoBottomSheetDialogTheme" parent="@style/Theme.Design.Light.BottomSheetDialog">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="bottomSheetStyle">@style/VideoBottomSheet</item>
+    </style>
     <style name="Widget.Design.TabLayout" parent="@style/Base.Widget.Design.TabLayout">
         <item name="tabGravity">center</item>
         <item name="tabMode">fixed</item>

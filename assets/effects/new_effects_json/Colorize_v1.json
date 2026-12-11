@@ -1,0 +1,66 @@
+{
+    "colorEffectAlgorithm": "colorize",
+    "graph": {
+        "effect": {
+            "inputs": {
+                "deltaSaturation": "params:deltaSaturation.value",
+                "hue": "params:hue.value",
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "ColorizeEffect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "effect.output"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "name": "Colorize",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                360
+            ],
+            "name": "hue",
+            "type": "int",
+            "value": 180
+        },
+        {
+            "maxValue": 50,
+            "minValue": 0,
+            "name": "deltaSaturation",
+            "private": true,
+            "type": "int",
+            "value": 30
+        }
+    ],
+    "patches": [
+        {
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

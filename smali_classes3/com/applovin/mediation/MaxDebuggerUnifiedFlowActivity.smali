@@ -1,0 +1,12 @@
+.class public Lcom/applovin/mediation/MaxDebuggerUnifiedFlowActivity;
+.super Lcom/applovin/impl/o7;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Lcom/applovin/impl/o7;-><init>()V
+
+    return-void
+.end method

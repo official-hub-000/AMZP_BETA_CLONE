@@ -1,719 +1,197 @@
 .class public Lcom/applovin/impl/sdk/b;
 .super Ljava/lang/Object;
 
-# interfaces
-.implements Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;
-
-
-# annotations
-.annotation system Ldalvik/annotation/MemberClasses;
-    value = {
-        Lcom/applovin/impl/sdk/b$a;
-    }
-.end annotation
-
-
-# static fields
-.field private static final a:J
-
 
 # instance fields
-.field private final b:Lcom/applovin/impl/sdk/o;
+.field private final a:Lcom/applovin/impl/sdk/l;
 
-.field private final c:Lcom/applovin/impl/sdk/x;
+.field private final b:Ljava/lang/ref/WeakReference;
 
-.field private final d:Ljava/util/HashSet;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/HashSet<",
-            "Lcom/applovin/impl/sdk/c;",
-            ">;"
-        }
-    .end annotation
-.end field
+.field private final c:Ljava/lang/ref/WeakReference;
 
-.field private final e:Ljava/lang/Object;
+.field private d:Lcom/applovin/impl/m7;
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 3
-
-    sget-object v0, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
-
-    const-wide/16 v1, 0x2
-
-    invoke-virtual {v0, v1, v2}, Ljava/util/concurrent/TimeUnit;->toMillis(J)J
-
-    move-result-wide v0
-
-    sput-wide v0, Lcom/applovin/impl/sdk/b;->a:J
-
-    return-void
-.end method
-
-.method public constructor <init>(Lcom/applovin/impl/sdk/o;)V
+.method private constructor <init>(Lcom/applovin/impl/u1;Lcom/applovin/impl/sdk/a$a;Lcom/applovin/impl/sdk/l;)V
     .locals 1
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    new-instance v0, Ljava/util/HashSet;
+    new-instance v0, Ljava/lang/ref/WeakReference;
 
-    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+    invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
-    iput-object v0, p0, Lcom/applovin/impl/sdk/b;->d:Ljava/util/HashSet;
+    iput-object v0, p0, Lcom/applovin/impl/sdk/b;->b:Ljava/lang/ref/WeakReference;
 
-    new-instance v0, Ljava/lang/Object;
+    new-instance p1, Ljava/lang/ref/WeakReference;
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    invoke-direct {p1, p2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
-    iput-object v0, p0, Lcom/applovin/impl/sdk/b;->e:Ljava/lang/Object;
+    iput-object p1, p0, Lcom/applovin/impl/sdk/b;->c:Ljava/lang/ref/WeakReference;
 
-    iput-object p1, p0, Lcom/applovin/impl/sdk/b;->b:Lcom/applovin/impl/sdk/o;
-
-    invoke-virtual {p1}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
-
-    move-result-object p1
-
-    iput-object p1, p0, Lcom/applovin/impl/sdk/b;->c:Lcom/applovin/impl/sdk/x;
+    iput-object p3, p0, Lcom/applovin/impl/sdk/b;->a:Lcom/applovin/impl/sdk/l;
 
     return-void
 .end method
 
-.method private a()V
-    .locals 3
+.method public static a(Lcom/applovin/impl/u1;Lcom/applovin/impl/sdk/a$a;Lcom/applovin/impl/sdk/l;)Lcom/applovin/impl/sdk/b;
+    .locals 1
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/b;->e:Ljava/lang/Object;
+    new-instance v0, Lcom/applovin/impl/sdk/b;
 
-    monitor-enter v0
+    invoke-direct {v0, p0, p1, p2}, Lcom/applovin/impl/sdk/b;-><init>(Lcom/applovin/impl/u1;Lcom/applovin/impl/sdk/a$a;Lcom/applovin/impl/sdk/l;)V
 
-    :try_start_0
-    iget-object v1, p0, Lcom/applovin/impl/sdk/b;->d:Ljava/util/HashSet;
+    invoke-interface {p0}, Lcom/applovin/impl/u1;->getTimeToLiveMillis()J
 
-    invoke-virtual {v1}, Ljava/util/HashSet;->iterator()Ljava/util/Iterator;
+    move-result-wide p0
 
-    move-result-object v1
+    invoke-virtual {v0, p0, p1}, Lcom/applovin/impl/sdk/b;->a(J)V
 
-    :goto_0
-    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+    return-object v0
+.end method
 
-    move-result v2
+.method public static synthetic a(Lcom/applovin/impl/sdk/b;)V
+    .locals 0
 
-    if-eqz v2, :cond_0
-
-    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Lcom/applovin/impl/sdk/c;
-
-    invoke-virtual {v2}, Lcom/applovin/impl/sdk/c;->b()V
-
-    goto :goto_0
-
-    :catchall_0
-    move-exception v1
-
-    goto :goto_1
-
-    :cond_0
-    monitor-exit v0
+    invoke-direct {p0}, Lcom/applovin/impl/sdk/b;->c()V
 
     return-void
-
-    :goto_1
-    monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    throw v1
 .end method
 
-.method private b(Lcom/applovin/impl/sdk/ad/g;)Lcom/applovin/impl/sdk/c;
-    .locals 5
+.method private synthetic c()V
+    .locals 1
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/b;->e:Ljava/lang/Object;
+    invoke-virtual {p0}, Lcom/applovin/impl/sdk/b;->d()V
 
-    monitor-enter v0
+    iget-object v0, p0, Lcom/applovin/impl/sdk/b;->a:Lcom/applovin/impl/sdk/l;
 
-    const/4 v1, 0x0
-
-    if-nez p1, :cond_0
-
-    :try_start_0
-    monitor-exit v0
-
-    return-object v1
-
-    :catchall_0
-    move-exception p1
-
-    goto :goto_0
-
-    :cond_0
-    iget-object v2, p0, Lcom/applovin/impl/sdk/b;->d:Ljava/util/HashSet;
-
-    invoke-virtual {v2}, Ljava/util/HashSet;->iterator()Ljava/util/Iterator;
-
-    move-result-object v2
-
-    :cond_1
-    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v3
-
-    if-eqz v3, :cond_2
-
-    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v3
-
-    check-cast v3, Lcom/applovin/impl/sdk/c;
-
-    invoke-virtual {v3}, Lcom/applovin/impl/sdk/c;->a()Lcom/applovin/impl/sdk/ad/g;
-
-    move-result-object v4
-
-    if-ne p1, v4, :cond_1
-
-    monitor-exit v0
-
-    return-object v3
-
-    :cond_2
-    monitor-exit v0
-
-    return-object v1
-
-    :goto_0
-    monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    throw p1
-.end method
-
-.method private b()V
-    .locals 12
-
-    new-instance v0, Ljava/util/HashSet;
-
-    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
-
-    iget-object v1, p0, Lcom/applovin/impl/sdk/b;->e:Ljava/lang/Object;
-
-    monitor-enter v1
-
-    :try_start_0
-    iget-object v2, p0, Lcom/applovin/impl/sdk/b;->d:Ljava/util/HashSet;
-
-    invoke-virtual {v2}, Ljava/util/HashSet;->iterator()Ljava/util/Iterator;
-
-    move-result-object v2
-
-    :goto_0
-    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v3
-
-    if-eqz v3, :cond_4
-
-    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v3
-
-    check-cast v3, Lcom/applovin/impl/sdk/c;
-
-    invoke-virtual {v3}, Lcom/applovin/impl/sdk/c;->a()Lcom/applovin/impl/sdk/ad/g;
-
-    move-result-object v4
-
-    if-nez v4, :cond_0
-
-    invoke-virtual {v0, v3}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
-
-    goto :goto_0
-
-    :catchall_0
-    move-exception v0
-
-    goto/16 :goto_2
-
-    :cond_0
-    invoke-interface {v4}, Lcom/applovin/impl/sdk/ad/g;->U()J
-
-    move-result-wide v5
-
-    const-wide/16 v7, 0x0
-
-    cmp-long v7, v5, v7
-
-    if-gtz v7, :cond_2
-
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
-
-    move-result v5
-
-    if-eqz v5, :cond_1
-
-    iget-object v5, p0, Lcom/applovin/impl/sdk/b;->c:Lcom/applovin/impl/sdk/x;
-
-    const-string v6, "AdExpirationManager"
-
-    new-instance v7, Ljava/lang/StringBuilder;
-
-    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v8, "Ad expired while app was paused. Preparing to notify listener for ad: "
-
-    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v7, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v5, v6, v4}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
-
-    :cond_1
-    invoke-virtual {v0, v3}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
-
-    goto :goto_0
-
-    :cond_2
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
-
-    move-result v7
-
-    if-eqz v7, :cond_3
-
-    iget-object v7, p0, Lcom/applovin/impl/sdk/b;->c:Lcom/applovin/impl/sdk/x;
-
-    const-string v8, "AdExpirationManager"
-
-    new-instance v9, Ljava/lang/StringBuilder;
-
-    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v10, "Rescheduling expiration with remaining "
-
-    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    sget-object v10, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
-
-    invoke-virtual {v10, v5, v6}, Ljava/util/concurrent/TimeUnit;->toSeconds(J)J
-
-    move-result-wide v10
-
-    invoke-virtual {v9, v10, v11}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    const-string v10, " seconds for ad: "
-
-    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v9, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v7, v8, v4}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
-
-    :cond_3
-    invoke-virtual {v3, v5, v6}, Lcom/applovin/impl/sdk/c;->a(J)V
-
-    goto :goto_0
-
-    :cond_4
-    monitor-exit v1
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    invoke-virtual {v0}, Ljava/util/HashSet;->iterator()Ljava/util/Iterator;
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->f()Lcom/applovin/impl/sdk/a;
 
     move-result-object v0
 
-    :goto_1
-    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+    invoke-virtual {v0, p0}, Lcom/applovin/impl/sdk/a;->a(Lcom/applovin/impl/sdk/b;)V
 
-    move-result v1
-
-    if-eqz v1, :cond_5
-
-    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Lcom/applovin/impl/sdk/c;
-
-    invoke-virtual {p0, v1}, Lcom/applovin/impl/sdk/b;->a(Lcom/applovin/impl/sdk/c;)V
-
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/c;->c()V
-
-    goto :goto_1
-
-    :cond_5
     return-void
-
-    :goto_2
-    :try_start_1
-    monitor-exit v1
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
-
-    throw v0
 .end method
 
 
 # virtual methods
-.method public a(Lcom/applovin/impl/sdk/ad/g;)V
-    .locals 6
+.method public a()V
+    .locals 1
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/b;->e:Ljava/lang/Object;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/b;->d:Lcom/applovin/impl/m7;
 
-    monitor-enter v0
+    if-eqz v0, :cond_0
 
-    :try_start_0
-    invoke-direct {p0, p1}, Lcom/applovin/impl/sdk/b;->b(Lcom/applovin/impl/sdk/ad/g;)Lcom/applovin/impl/sdk/c;
+    invoke-virtual {v0}, Lcom/applovin/impl/m7;->a()V
 
-    move-result-object v1
+    const/4 v0, 0x0
 
-    if-eqz v1, :cond_1
-
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_0
-
-    iget-object v2, p0, Lcom/applovin/impl/sdk/b;->c:Lcom/applovin/impl/sdk/x;
-
-    const-string v3, "AdExpirationManager"
-
-    new-instance v4, Ljava/lang/StringBuilder;
-
-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v5, "Cancelling expiration timer for ad: "
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v4, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-virtual {v2, v3, p1}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
-
-    goto :goto_0
-
-    :catchall_0
-    move-exception p1
-
-    goto :goto_1
+    iput-object v0, p0, Lcom/applovin/impl/sdk/b;->d:Lcom/applovin/impl/m7;
 
     :cond_0
-    :goto_0
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/c;->b()V
+    return-void
+.end method
 
-    invoke-virtual {p0, v1}, Lcom/applovin/impl/sdk/b;->a(Lcom/applovin/impl/sdk/c;)V
+.method public a(J)V
+    .locals 3
 
-    :cond_1
-    monitor-exit v0
+    invoke-virtual {p0}, Lcom/applovin/impl/sdk/b;->a()V
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/b;->a:Lcom/applovin/impl/sdk/l;
+
+    sget-object v1, Lcom/applovin/impl/c5;->g1:Lcom/applovin/impl/c5;
+
+    invoke-virtual {v0, v1}, Lcom/applovin/impl/sdk/l;->a(Lcom/applovin/impl/c5;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Boolean;
+
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/b;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->o0()Lcom/applovin/impl/sdk/SessionTracker;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/SessionTracker;->isApplicationPaused()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
 
     return-void
 
-    :goto_1
-    monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :cond_0
+    iget-object v0, p0, Lcom/applovin/impl/sdk/b;->a:Lcom/applovin/impl/sdk/l;
 
-    throw p1
+    new-instance v1, Lmyobfuscated/yj/z;
+
+    const/4 v2, 0x4
+
+    invoke-direct {v1, p0, v2}, Lmyobfuscated/yj/z;-><init>(Ljava/lang/Object;I)V
+
+    invoke-static {p1, p2, v0, v1}, Lcom/applovin/impl/m7;->a(JLcom/applovin/impl/sdk/l;Ljava/lang/Runnable;)Lcom/applovin/impl/m7;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/b;->d:Lcom/applovin/impl/m7;
+
+    return-void
 .end method
 
-.method public a(Lcom/applovin/impl/sdk/c;)V
+.method public b()Lcom/applovin/impl/u1;
+    .locals 1
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/b;->b:Ljava/lang/ref/WeakReference;
+
+    invoke-virtual {v0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/applovin/impl/u1;
+
+    return-object v0
+.end method
+
+.method public d()V
     .locals 2
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/b;->e:Ljava/lang/Object;
+    invoke-virtual {p0}, Lcom/applovin/impl/sdk/b;->a()V
 
-    monitor-enter v0
+    invoke-virtual {p0}, Lcom/applovin/impl/sdk/b;->b()Lcom/applovin/impl/u1;
 
-    :try_start_0
-    iget-object v1, p0, Lcom/applovin/impl/sdk/b;->d:Ljava/util/HashSet;
+    move-result-object v0
 
-    invoke-virtual {v1, p1}, Ljava/util/HashSet;->remove(Ljava/lang/Object;)Z
-
-    iget-object p1, p0, Lcom/applovin/impl/sdk/b;->d:Ljava/util/HashSet;
-
-    invoke-virtual {p1}, Ljava/util/HashSet;->isEmpty()Z
-
-    move-result p1
-
-    if-eqz p1, :cond_0
-
-    invoke-static {p0}, Lcom/applovin/impl/sdk/AppLovinBroadcastManager;->unregisterReceiver(Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;)V
+    if-nez v0, :cond_0
 
     goto :goto_0
 
-    :catchall_0
-    move-exception p1
-
-    goto :goto_1
-
     :cond_0
-    :goto_0
-    monitor-exit v0
+    invoke-interface {v0}, Lcom/applovin/impl/u1;->setExpired()V
 
-    return-void
+    iget-object v1, p0, Lcom/applovin/impl/sdk/b;->c:Ljava/lang/ref/WeakReference;
 
-    :goto_1
-    monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    throw p1
-.end method
-
-.method public a(Lcom/applovin/impl/sdk/ad/g;Lcom/applovin/impl/sdk/b$a;)Z
-    .locals 8
-
-    iget-object v0, p0, Lcom/applovin/impl/sdk/b;->e:Ljava/lang/Object;
-
-    monitor-enter v0
-
-    :try_start_0
-    invoke-direct {p0, p1}, Lcom/applovin/impl/sdk/b;->b(Lcom/applovin/impl/sdk/ad/g;)Lcom/applovin/impl/sdk/c;
+    invoke-virtual {v1}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
 
     move-result-object v1
 
-    const/4 v2, 0x1
+    check-cast v1, Lcom/applovin/impl/sdk/a$a;
 
-    if-eqz v1, :cond_1
+    if-nez v1, :cond_1
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
-
-    move-result p2
-
-    if-eqz p2, :cond_0
-
-    iget-object p2, p0, Lcom/applovin/impl/sdk/b;->c:Lcom/applovin/impl/sdk/x;
-
-    const-string v1, "AdExpirationManager"
-
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v4, "Ad expiration already scheduled for ad: "
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-virtual {p2, v1, p1}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
-
-    goto :goto_0
-
-    :catchall_0
-    move-exception p1
-
-    goto/16 :goto_1
-
-    :cond_0
     :goto_0
-    monitor-exit v0
-
-    return v2
-
-    :cond_1
-    invoke-interface {p1}, Lcom/applovin/impl/sdk/ad/g;->U()J
-
-    move-result-wide v3
-
-    sget-wide v5, Lcom/applovin/impl/sdk/b;->a:J
-
-    cmp-long v1, v3, v5
-
-    if-gtz v1, :cond_3
-
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
-
-    move-result p2
-
-    if-eqz p2, :cond_2
-
-    iget-object p2, p0, Lcom/applovin/impl/sdk/b;->c:Lcom/applovin/impl/sdk/x;
-
-    const-string v1, "AdExpirationManager"
-
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    const/4 v3, 0x0
-
-    sget-object v3, Ldhy/IcuD/CiFyEpA;->idSZipAWrFIN:Ljava/lang/String;
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {p2, v1, v2}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
-
-    :cond_2
-    invoke-interface {p1}, Lcom/applovin/impl/sdk/ad/g;->V()V
-
-    const/4 p1, 0x0
-
-    monitor-exit v0
-
-    return p1
-
-    :cond_3
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_4
-
-    iget-object v1, p0, Lcom/applovin/impl/sdk/b;->c:Lcom/applovin/impl/sdk/x;
-
-    const-string v3, "AdExpirationManager"
-
-    new-instance v4, Ljava/lang/StringBuilder;
-
-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v5, "Scheduling ad expiration "
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    sget-object v5, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
-
-    invoke-interface {p1}, Lcom/applovin/impl/sdk/ad/g;->U()J
-
-    move-result-wide v6
-
-    invoke-virtual {v5, v6, v7}, Ljava/util/concurrent/TimeUnit;->toSeconds(J)J
-
-    move-result-wide v5
-
-    invoke-virtual {v4, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    const-string v5, " seconds from now for "
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v4, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    const-string v5, "..."
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v1, v3, v4}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
-
-    :cond_4
-    iget-object v1, p0, Lcom/applovin/impl/sdk/b;->d:Ljava/util/HashSet;
-
-    invoke-virtual {v1}, Ljava/util/HashSet;->isEmpty()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_5
-
-    new-instance v1, Landroid/content/IntentFilter;
-
-    const-string v3, "com.applovin.application_paused"
-
-    invoke-direct {v1, v3}, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
-
-    invoke-static {p0, v1}, Lcom/applovin/impl/sdk/AppLovinBroadcastManager;->registerReceiver(Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;Landroid/content/IntentFilter;)V
-
-    new-instance v1, Landroid/content/IntentFilter;
-
-    const-string v3, "com.applovin.application_resumed"
-
-    invoke-direct {v1, v3}, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
-
-    invoke-static {p0, v1}, Lcom/applovin/impl/sdk/AppLovinBroadcastManager;->registerReceiver(Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;Landroid/content/IntentFilter;)V
-
-    :cond_5
-    iget-object v1, p0, Lcom/applovin/impl/sdk/b;->b:Lcom/applovin/impl/sdk/o;
-
-    invoke-static {p1, p2, v1}, Lcom/applovin/impl/sdk/c;->a(Lcom/applovin/impl/sdk/ad/g;Lcom/applovin/impl/sdk/b$a;Lcom/applovin/impl/sdk/o;)Lcom/applovin/impl/sdk/c;
-
-    move-result-object p1
-
-    iget-object p2, p0, Lcom/applovin/impl/sdk/b;->d:Ljava/util/HashSet;
-
-    invoke-virtual {p2, p1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
-
-    monitor-exit v0
-
-    return v2
-
-    :goto_1
-    monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    throw p1
-.end method
-
-.method public onReceive(Landroid/content/Intent;Ljava/util/Map;)V
-    .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Landroid/content/Intent;",
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Ljava/lang/Object;",
-            ">;)V"
-        }
-    .end annotation
-
-    invoke-virtual {p1}, Landroid/content/Intent;->getAction()Ljava/lang/String;
-
-    move-result-object p1
-
-    const-string p2, "com.applovin.application_paused"
-
-    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p2
-
-    if-eqz p2, :cond_0
-
-    invoke-direct {p0}, Lcom/applovin/impl/sdk/b;->a()V
-
     return-void
 
-    :cond_0
-    const-string p2, "com.applovin.application_resumed"
-
-    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p1
-
-    if-eqz p1, :cond_1
-
-    invoke-direct {p0}, Lcom/applovin/impl/sdk/b;->b()V
-
     :cond_1
+    invoke-interface {v1, v0}, Lcom/applovin/impl/sdk/a$a;->onAdExpired(Lcom/applovin/impl/u1;)V
+
     return-void
 .end method

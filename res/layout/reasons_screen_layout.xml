@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/root_reasons" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.ds.picsart.view.text.PicsartTextView android:gravity="center_vertical" android:id="@id/subscription_info" android:padding="10.0dp" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/profile_subscription_wont_be_cancelled" app:drawableStartCompat="@drawable/ic_badge_premium" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintRight_toRightOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/reasons_recycler_view" android:layout_width="0.0dp" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/subscription_info" />
+</androidx.constraintlayout.widget.ConstraintLayout>

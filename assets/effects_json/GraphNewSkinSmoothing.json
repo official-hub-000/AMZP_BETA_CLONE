@@ -1,0 +1,127 @@
+{
+    "name": "GraphNewSkinSmoothing",
+    "mipmap": {
+        "small": [-1],
+        "medium": [-1],
+        "large": [-1]
+    },
+    "creator_name": "REffect",
+    "types": {
+        "fadeInvert70Type": {
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 70,
+            "parameterType": "kParameterInvertFade",
+            "type": "Int",
+            "minValue": 0,
+            "localizedNameKey": "effect_param_smooth"
+        }
+    },
+    "graph": {
+        "source": {
+            "kernel": "Image_ARGB_8888"
+        },
+        "sourceSize": {
+            "kernel": "ShapeOf",
+            "inputs": {
+                "input": "source.value"
+            }
+        },
+        "maxEdge": {
+            "kernel": ">",
+            "inputs": {
+                "x": "sourceSize.width:Int",
+                "y": "sourceSize.height:Int"
+            }
+        },
+        "shapeIf": {
+            "kernel": "InputSwitch",
+            "inputs": {
+                "index": "maxEdge.output:Int",
+                "input0": "sourceSize.height",
+                "input1": "sourceSize.width"
+            }
+        },
+        "value2000": {
+            "kernel":"Scaliar",
+            "set-inputs":{
+                "value":2000
+            }
+        },
+        "greaterThan2000": {
+            "kernel": ">",
+            "inputs": {
+                "x": "shapeIf.output:Int",
+                "y": "value2000.value:Int"
+            }
+        },
+        "value3000": {
+            "kernel":"Scaliar",
+            "set-inputs":{
+                "value":3000
+            }
+        },
+        "greaterThan3000": {
+            "kernel": ">",
+            "inputs": {
+                "x": "shapeIf.output:Int",
+                "y": "value3000.value:Int"
+            }
+        },
+        "mul": {
+            "kernel": "*",
+            "inputs": {
+                "x": "greaterThan2000.output:Int",
+                "y": "greaterThan3000.output:Int"
+            }
+        },
+        "add": {
+            "kernel": "+",
+            "inputs": {
+                "x": "greaterThan2000.output:Int",
+                "y": "mul.output:Int"
+            }
+        },
+        "if": {
+            "kernel": "InputSwitch",
+            "inputs": {
+                "index": "add.output:Int",
+                "input0": { "value": 14},
+                "input1": { "value": 19},
+                "input2": { "value": 21}
+            }
+        },
+        "highpass": {
+            "kernel": "HighPass",
+            "inputs": {
+                "source": "source.value",
+                "radius": "if.output:Int"
+            }
+        },
+        "invert": {
+            "kernel": "Invert",
+            "inputs": {
+                "input": "highpass.output"
+            }
+        },
+        "blend": {
+            "kernel": "PSBlend",
+            "inputs": {
+                "top": "invert.output",
+                "bottom": "source.value",
+                "blend_mode": {
+                    "value": 11
+                }
+            }
+        },
+        "destination": {
+            "kernel": "Image",
+            "inputs": {
+                "value": "blend.output"
+            }
+        }
+    },
+    "params": {
+        "smooth": "fadeInvert70Type"
+    }
+}

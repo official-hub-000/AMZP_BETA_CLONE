@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple android:color="@color/gray_c"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="false">
+        <selector>
+            <item>
+                <shape android:shape="rectangle">
+                    <corners android:radius="16.0dp" />
+                    <solid android:color="@color/white" />
+                    <stroke android:width="0.5dp" android:color="@color/gray_c" />
+                    <padding android:top="1.0dp" />
+                    <padding android:bottom="1.0dp" />
+                    <padding android:right="1.0dp" />
+                    <padding android:left="1.0dp" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

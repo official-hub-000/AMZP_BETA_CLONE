@@ -2,9 +2,11 @@
 <RelativeLayout android:background="@android:color/white" android:layout_width="match_parent" android:layout_height="90.0dp"
   xmlns:android="http://schemas.android.com/apk/res/android">
     <LinearLayout android:orientation="horizontal" android:id="@id/applovin_native_leader_icon_and_text_layout" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toLeftOf="@id/applovin_native_media_content_view" android:layout_alignParentLeft="true" android:layout_toStartOf="@id/applovin_native_media_content_view" android:layout_alignParentStart="true">
-        <FrameLayout android:id="@id/applovin_native_icon_view" style="@style/LargeIconView">
-            <ImageView android:id="@id/applovin_native_icon_image_view" style="@style/LargeIconView" />
+        <FrameLayout style="@style/LargeIconView">
             <FrameLayout android:id="@id/applovin_native_options_view" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <FrameLayout android:id="@id/applovin_native_icon_view" style="@style/LargeIconView">
+                <ImageView android:id="@id/applovin_native_icon_image_view" style="@style/LargeIconView" />
+            </FrameLayout>
         </FrameLayout>
         <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@id/applovin_native_ad_content_linear_layout" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginLeft="8.0dp" android:layout_marginRight="8.0dp" android:layout_marginHorizontal="8.0dp">
             <TextView android:id="@id/applovin_native_title_text_view" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="2.0dp" style="@style/com.applovin.mediation.nativeAds.MaxNativeAdView.LargeScrollingTitleTextView" />

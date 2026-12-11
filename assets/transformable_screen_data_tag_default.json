@@ -1,0 +1,99 @@
+{
+	"mapping": [
+		{
+			"screen": "default",
+			"touchpoint": "default"
+		}
+	],
+	"screens": [
+		{
+			"screen_name": "default",
+			"radio_buttons": {
+				"buttons": [
+					{
+						"right_text_second": "%s",
+						"right_text_first": "__monetization_total__",
+						"had_right_text_second": "%s",
+						"had_right_text_first": "__monetization_total__",
+						"had_buy_button_sub_text": "blank",
+						"had_buy_button_text": "__monetization_continue__",
+						"had_subtitle": "blank",
+						"had_title": "__monetization_months__",
+						"selected": true,
+						"package_id": "subscription_pro_yearly",
+						"buy_button_sub_text": "",
+						"buy_button_text": "__monetization_continue__",
+						"sub_button_text": "__monetization_renews_automatically__",
+						"sub_button_text_color": "#888888",
+						"title": "__monetization_months__"
+					},
+					{
+						"selected": false,
+						"package_id": "subscription_pro_monthly",
+						"buy_button_sub_text": "",
+						"buy_button_text": "__monetization_continue_no_trial__",
+						"sub_button_text": "__monetization_renews_automatically__",
+						"sub_button_text_color": "#888888",
+						"title": "__monetization_month__"
+					}
+				],
+				"purchase_on_select": true,
+				"continue_button_view": {
+					"accent_colors": [
+						"#158380",
+						"#158380"
+					],
+					"style": "fill",
+					"text_color": "#FFFFFF"
+				}
+			},
+			"buttons": [
+				{
+					"style": "fill",
+					"text_color": "#FFFFFF",
+					"bg_color": "#158380",
+					"package_id": "subscription_pro_yearly",
+					"sub_button_text": "__Renews automatically. Cancel anytime.__",
+					"sub_button_text_color": "#888888",
+					"title": "__7-Day Free Trial__"
+				},
+				{
+					"style": "stroke",
+					"text_color": "#158380",
+					"bg_color": "#158380",
+					"package_id": "subscription_pro_monthly",
+					"sub_button_text": "__Renews automatically. Cancel anytime.__",
+					"sub_button_text_color": "#888888",
+					"title": "__Monthly %s__"
+				}
+			],
+			"close_button": {
+				"show": true,
+				"alignment": "left",
+				"ic_url": "https://pastatic.picsart.com/cms-pastatic/3cad8aee-74f3-417e-b844-9ee861e9c359.png"
+			},
+			"header": {
+				"subtitle": {
+					"text": "",
+					"color": "#000000"
+				},
+				"vertical_alignment": "bottom",
+				"title": {
+					"bold": true,
+					"text": "__monetization_upgrade_pro__",
+					"color": "#000000"
+				}
+			},
+			"banner": {
+				"text_alignment": "bottom",
+				"point_color": "#158380",
+				"type": "image",
+				"items": [
+					{
+						"url": "__https://cdn-cms-uploads.picsart.com/cms-uploads/1ac991a8-b50e-42f3-98ab-eebaeba36cf1.png__"
+					}
+				]
+			}
+		}
+	]
+}

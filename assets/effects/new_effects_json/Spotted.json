@@ -1,0 +1,114 @@
+{
+    "graph": {
+        "castedSize": {
+            "inputs": {
+                "input": "params:size.value"
+            },
+            "kernel": "Cast"
+        },
+        "effect": {
+            "inputs": {
+                "backgroundColor": "params:backgroundColor.value",
+                "centerToImage": "params:centerToImage.value",
+                "hue": "params:hue.value",
+                "saturation": "params:saturation.value",
+                "screen": "params:screen.value",
+                "size": "castedSize.output",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "ColoredDotsEffect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "effect.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "localized_name_key": "effect_colored_dots",
+    "name": "Spotted",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "name": "backgroundColor",
+            "private": true,
+            "type": "int",
+            "value": 0
+        },
+        {
+            "min_max": [
+                -180,
+                180
+            ],
+            "name": "hue",
+            "type": "int",
+            "value": 0
+        },
+        {
+            "min_max": [
+                1,
+                5
+            ],
+            "name": "size",
+            "type": "int",
+            "value": 2
+        },
+        {
+            "name": "centerToImage",
+            "private": true,
+            "type": "bool",
+            "value": true
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "saturation",
+            "private": true,
+            "type": "int",
+            "value": 50
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "screen",
+            "private": true,
+            "type": "int",
+            "value": 50
+        }
+    ],
+    "patches": [
+        {
+            "blend": {
+                "param": {
+                    "value": 3
+                }
+            },
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

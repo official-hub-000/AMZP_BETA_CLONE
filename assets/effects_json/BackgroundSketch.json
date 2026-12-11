@@ -1,0 +1,77 @@
+{
+    "name": "BackgroundSketch",
+    "params": {
+        "line": {
+            "priority": 600,
+            "maxValue": 100.0,
+            "value": 15,
+            "minValue": 1,
+            "type": "Int"
+        },
+        "horizontal": {
+            "priority": 100,
+            "maxValue": 100,
+            "value": 0,
+            "minValue": -100,
+            "type": "Int"
+        },
+        "vertical": {
+            "priority": 500,
+            "maxValue": 100,
+            "value": 0,
+            "minValue": -100,
+            "type": "Int"
+        },
+        "color1": {
+            "type": "Color",
+            "value": -1
+        },
+        "texture": {
+            "type":"Int",
+            "maxValue": 1000000,
+            "minValue": 0,
+            "value": 0,
+            "private": true
+        },
+        "fade": {
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 0,
+            "parameterType": "kParameterFade",
+            "type": "Int",
+            "minValue": 0
+        },
+        "blendmode": {
+            "priority": 1500,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                "Normal",
+                "Multiply",
+                "Screen",
+                "Overlay",
+                "Darken",
+                "Lighten",
+                "ColorDodge",
+                "ColorBurn",
+                "SoftLight",
+                "HardLight",
+                "Difference",
+                "Exclusion",
+                "Clear",
+                "Copy",
+                "SourceIn",
+                "SourceOut",
+                "SourceAtop",
+                "DestinationOver",
+                "DestinationIn",
+                "DestinationOut",
+                "DestinationAtop",
+                "XOR",
+                "PlusDarker",
+                "PlusLighte"
+            ]
+        }
+    }
+}

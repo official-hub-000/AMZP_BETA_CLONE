@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple android:color="@color/gray_c"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <selector>
+            <item android:state_selected="true">
+                <shape android:shape="rectangle">
+                    <stroke android:width="1.0dp" android:color="@color/gray_c" />
+                    <corners android:radius="2.0dp" />
+                    <solid android:color="@color/white" />
+                </shape>
+            </item>
+            <item android:color="@color/picsart_primary_accent">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/product_pink" />
+                    <corners android:radius="2.0dp" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

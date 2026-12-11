@@ -1,0 +1,107 @@
+{
+    "graph": {
+        "castedBrightness": {
+            "inputs": {
+                "input": "params:brightness.value"
+            },
+            "kernel": "Cast"
+        },
+        "castedContrast": {
+            "inputs": {
+                "input": "params:contrast.value"
+            },
+            "kernel": "Cast"
+        },
+        "castedLines": {
+            "inputs": {
+                "input": "params:lines.value"
+            },
+            "kernel": "Cast"
+        },
+        "neonCola": {
+            "inputs": {
+                "brightness": "castedBrightness.output",
+                "contrast": "castedContrast.output",
+                "lines": "castedLines.output",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "NeonColaEffect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "neonCola.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "memory": {
+        "rs": "s"
+    },
+    "name": "Neon_Cola",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "auto_value": "(width*height - 3264*2448) * 14 / (512*384 - 3264*2448) + (width*height - 512*384) * 34 / (3264*2448 - 512*384)",
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "lines",
+            "source": "inputs:input_image",
+            "type": "int",
+            "value": 25
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "brightness",
+            "type": "int",
+            "value": 75
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "contrast",
+            "type": "int",
+            "value": 100
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "fade": {
+                "param": {
+                    "value": 25
+                }
+            },
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

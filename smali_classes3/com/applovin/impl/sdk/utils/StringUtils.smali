@@ -105,21 +105,11 @@
     :goto_0
     new-instance v0, Ljava/lang/RuntimeException;
 
-    new-instance v1, Ljava/lang/StringBuilder;
+    const-string v1, "SHA-1 for \""
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v2, "\" failed."
 
-    const-string v2, "SHA-1 for \""
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string p0, "\" failed."
-
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {v1, p0, v2}, Lmyobfuscated/A7/b;->p(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -252,13 +242,13 @@
 
     new-instance p2, Ljava/util/TreeMap;
 
-    new-instance v0, Lcom/applovin/impl/sdk/utils/StringUtils$1;
+    new-instance v0, Lcom/applovin/impl/sdk/utils/StringUtils$a;
 
-    invoke-direct {v0}, Lcom/applovin/impl/sdk/utils/StringUtils$1;-><init>()V
+    invoke-direct {v0}, Lcom/applovin/impl/sdk/utils/StringUtils$a;-><init>()V
 
     invoke-direct {p2, v0}, Ljava/util/TreeMap;-><init>(Ljava/util/Comparator;)V
 
-    invoke-interface {p2, p1}, Ljava/util/Map;->putAll(Ljava/util/Map;)V
+    invoke-virtual {p2, p1}, Ljava/util/TreeMap;->putAll(Ljava/util/Map;)V
 
     move-object p1, p2
 
@@ -494,6 +484,21 @@
     return-object p0
 .end method
 
+.method public static defaultIfEmpty(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    .locals 1
+
+    invoke-static {p0}, Lcom/applovin/impl/sdk/utils/StringUtils;->isValidString(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    return-object p0
+
+    :cond_0
+    return-object p1
+.end method
+
 .method public static emptyIfNull(Ljava/lang/String;)Ljava/lang/String;
     .locals 0
 
@@ -572,34 +577,124 @@
     return-object p0
 .end method
 
-.method public static getHostAndPath(Ljava/lang/String;)Ljava/lang/String;
+.method public static getHost(Ljava/lang/String;)Ljava/lang/String;
     .locals 2
 
+    invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    const-string v1, ""
+
+    if-eqz v0, :cond_0
+
+    return-object v1
+
+    :cond_0
     invoke-static {p0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
 
     move-result-object p0
 
-    new-instance v0, Ljava/lang/StringBuilder;
+    invoke-virtual {p0}, Landroid/net/Uri;->getHost()Ljava/lang/String;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+    move-result-object v0
+
+    if-eqz v0, :cond_1
 
     invoke-virtual {p0}, Landroid/net/Uri;->getHost()Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object p0
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    return-object p0
+
+    :cond_1
+    return-object v1
+.end method
+
+.method public static getHostAndPath(Ljava/lang/String;)Ljava/lang/String;
+    .locals 1
+
+    invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const-string p0, ""
+
+    return-object p0
+
+    :cond_0
+    invoke-static {p0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/net/Uri;->getHost()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/applovin/impl/sdk/utils/StringUtils;->emptyIfNull(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
 
     invoke-virtual {p0}, Landroid/net/Uri;->getPath()Ljava/lang/String;
 
     move-result-object p0
 
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {p0}, Lcom/applovin/impl/sdk/utils/StringUtils;->emptyIfNull(Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object p0
+
+    invoke-static {v0, p0}, Lmyobfuscated/S6/a;->l(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
+.end method
+
+.method public static getRegexMatches(Ljava/util/regex/Matcher;I)Ljava/util/List;
+    .locals 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/regex/Matcher;",
+            "I)",
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+
+    invoke-virtual {p0}, Ljava/util/regex/Matcher;->reset()Ljava/util/regex/Matcher;
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    :cond_0
+    :goto_0
+    invoke-virtual {p0}, Ljava/util/regex/Matcher;->find()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    invoke-virtual {p0, p1}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lcom/applovin/impl/sdk/utils/StringUtils;->isValidString(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    goto :goto_0
+
+    :cond_1
+    return-object v0
 .end method
 
 .method public static isAlphaNumeric(Ljava/lang/String;)Z
@@ -765,8 +860,6 @@
 
     move-result p1
 
-    add-int/lit8 p1, p1, -0x1
-
     invoke-interface {p0}, Ljava/lang/CharSequence;->length()I
 
     move-result p0
@@ -790,6 +883,36 @@
     const-string p0, ""
 
     return-object p0
+.end method
+
+.method public static match(Ljava/lang/String;Ljava/lang/String;)Ljava/util/regex/Matcher;
+    .locals 0
+
+    invoke-static {p1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object p1
+
+    invoke-virtual {p1, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static parseFloat(Ljava/lang/String;F)F
+    .locals 0
+
+    :try_start_0
+    invoke-static {p0}, Ljava/lang/Float;->parseFloat(Ljava/lang/String;)F
+
+    move-result p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return p0
+
+    :catchall_0
+    return p1
 .end method
 
 .method public static parseInt(Ljava/lang/String;)I
@@ -858,13 +981,10 @@
 
     move-result v0
 
-    if-le p0, v0, :cond_1
-
-    invoke-virtual {p1}, Ljava/lang/String;->length()I
+    invoke-static {p0, v0}, Ljava/lang/Math;->min(II)I
 
     move-result p0
 
-    :cond_1
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0, p0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
@@ -928,9 +1048,9 @@
 
     move-result v1
 
-    add-int/2addr p0, v1
+    add-int/2addr v1, p0
 
-    invoke-virtual {v0, p1, p0}, Ljava/lang/StringBuilder;->indexOf(Ljava/lang/String;I)I
+    invoke-virtual {v0, p1, v1}, Ljava/lang/StringBuilder;->indexOf(Ljava/lang/String;I)I
 
     move-result p0
 
@@ -1020,6 +1140,73 @@
     return-object p0
 .end method
 
+.method public static replaceAll(Ljava/lang/StringBuffer;Ljava/lang/String;Ljava/lang/String;)V
+    .locals 2
+
+    invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_2
+
+    invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    goto :goto_1
+
+    :cond_0
+    invoke-static {p2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuffer;->indexOf(Ljava/lang/String;)I
+
+    move-result v0
+
+    :goto_0
+    const/4 v1, -0x1
+
+    if-eq v0, v1, :cond_2
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    add-int/2addr v1, v0
+
+    invoke-virtual {p0, v0, v1, p2}, Ljava/lang/StringBuffer;->replace(IILjava/lang/String;)Ljava/lang/StringBuffer;
+
+    invoke-virtual {p2}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    add-int/2addr v1, v0
+
+    invoke-virtual {p0, p1, v1}, Ljava/lang/StringBuffer;->indexOf(Ljava/lang/String;I)I
+
+    move-result v0
+
+    goto :goto_0
+
+    :cond_1
+    new-instance p0, Ljava/lang/IllegalArgumentException;
+
+    const-string p1, "No replacement target specified"
+
+    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+
+    :cond_2
+    :goto_1
+    return-void
+.end method
+
 .method public static startsWithAtLeastOnePrefix(Ljava/lang/String;Ljava/util/List;)Z
     .locals 1
     .annotation system Ldalvik/annotation/Signature;
@@ -1066,7 +1253,7 @@
 .end method
 
 .method public static toDigitsOnlyVersionString(Ljava/lang/String;)Ljava/lang/String;
-    .locals 6
+    .locals 9
 
     invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
@@ -1098,7 +1285,7 @@
     move v3, v2
 
     :goto_0
-    if-ge v3, v1, :cond_3
+    if-ge v3, v1, :cond_4
 
     aget-object v4, p0, v3
 
@@ -1108,7 +1295,7 @@
 
     if-nez v5, :cond_1
 
-    goto :goto_1
+    goto :goto_2
 
     :cond_1
     const-string v5, "[^0-9]+"
@@ -1119,19 +1306,35 @@
 
     array-length v5, v4
 
-    if-lez v5, :cond_2
+    move v6, v2
 
-    aget-object v4, v4, v2
+    :goto_1
+    if-ge v6, v5, :cond_3
 
-    invoke-interface {v0, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    aget-object v7, v4, v6
+
+    invoke-static {v7}, Lcom/applovin/impl/sdk/utils/StringUtils;->isValidString(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_2
+
+    invoke-virtual {v0, v7}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    goto :goto_2
 
     :cond_2
-    :goto_1
+    add-int/lit8 v6, v6, 0x1
+
+    goto :goto_1
+
+    :cond_3
+    :goto_2
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
-    :cond_3
+    :cond_4
     const-string p0, "."
 
     invoke-static {p0, v0}, Landroid/text/TextUtils;->join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;
@@ -1216,6 +1419,27 @@
     invoke-direct {p0, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
     throw p0
+.end method
+
+.method public static toHttpsString(Ljava/lang/String;)Ljava/lang/String;
+    .locals 2
+
+    const-string v0, "http://"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    const-string v1, "https://"
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object p0
+
+    :cond_0
+    return-object p0
 .end method
 
 .method public static toHumanReadableString(Ljava/lang/String;)Ljava/lang/String;

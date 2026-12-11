@@ -1,0 +1,102 @@
+{
+    "graph": {
+        "bwVintage": {
+            "inputs": {
+                "amount": "castedAmount.output",
+                "bwFade": "params:bwFade.value",
+                "bwMode": "params:bwMode.value",
+                "mode": "params:mode.value",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "BWVintageEffect"
+        },
+        "castedAmount": {
+            "inputs": {
+                "input": "params:amount.value"
+            },
+            "kernel": "Cast"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "bwVintage.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "name": "BW_Vintage",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "amount",
+            "type": "int",
+            "value": 25
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "bwFade",
+            "private": true,
+            "type": "int",
+            "value": 0
+        },
+        {
+            "name": "mode",
+            "private": true,
+            "type": "enum",
+            "value": 0,
+            "values": [
+                "Mode_1",
+                "Mode_2",
+                "Mode_3",
+                "Mode_4"
+            ]
+        },
+        {
+            "name": "bwMode",
+            "private": true,
+            "type": "enum",
+            "value": 1,
+            "values": [
+                "Default",
+                "Red",
+                "Green",
+                "Blue"
+            ]
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

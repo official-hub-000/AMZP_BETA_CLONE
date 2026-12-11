@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.fragment.app.FragmentContainerView android:id="@id/container" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@id/adview" />
+    <com.picsart.editor.base.transition.TransitionAnimatorView android:id="@id/transition_animator" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@id/adview" />
+    <com.picsart.studio.editor.component.view.PremiumReplayWatermarkImageView android:id="@id/fullscreen_watermark_image" android:focusable="false" android:visibility="invisible" android:clickable="false" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="@dimen/premium_replay_watermark_margin_bottom" android:scaleType="centerCrop" android:layout_above="@id/history_player_container" />
+    <androidx.fragment.app.FragmentContainerView android:id="@id/tutorialContainer" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@id/adview" />
+    <FrameLayout android:id="@id/adview" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" />
+    <FrameLayout android:id="@id/history_player_container" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" />
+</RelativeLayout>

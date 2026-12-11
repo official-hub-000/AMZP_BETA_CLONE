@@ -1,0 +1,401 @@
+.class public Lcom/google/android/gms/common/stats/ConnectionTracker;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation build Lcom/google/android/gms/common/annotation/KeepForSdk;
+.end annotation
+
+
+# static fields
+.field public static final b:Ljava/lang/Object;
+
+.field public static volatile c:Lcom/google/android/gms/common/stats/ConnectionTracker;
+
+
+# instance fields
+.field public final a:Lj$/util/concurrent/ConcurrentHashMap;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Ljava/lang/Object;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    sput-object v0, Lcom/google/android/gms/common/stats/ConnectionTracker;->b:Ljava/lang/Object;
+
+    return-void
+.end method
+
+.method private constructor <init>()V
+    .locals 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    new-instance v0, Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v0}, Lj$/util/concurrent/ConcurrentHashMap;-><init>()V
+
+    iput-object v0, p0, Lcom/google/android/gms/common/stats/ConnectionTracker;->a:Lj$/util/concurrent/ConcurrentHashMap;
+
+    return-void
+.end method
+
+.method public static b()Lcom/google/android/gms/common/stats/ConnectionTracker;
+    .locals 2
+
+    sget-object v0, Lcom/google/android/gms/common/stats/ConnectionTracker;->c:Lcom/google/android/gms/common/stats/ConnectionTracker;
+
+    if-nez v0, :cond_1
+
+    sget-object v0, Lcom/google/android/gms/common/stats/ConnectionTracker;->b:Ljava/lang/Object;
+
+    monitor-enter v0
+
+    :try_start_0
+    sget-object v1, Lcom/google/android/gms/common/stats/ConnectionTracker;->c:Lcom/google/android/gms/common/stats/ConnectionTracker;
+
+    if-nez v1, :cond_0
+
+    new-instance v1, Lcom/google/android/gms/common/stats/ConnectionTracker;
+
+    invoke-direct {v1}, Lcom/google/android/gms/common/stats/ConnectionTracker;-><init>()V
+
+    sput-object v1, Lcom/google/android/gms/common/stats/ConnectionTracker;->c:Lcom/google/android/gms/common/stats/ConnectionTracker;
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception v1
+
+    goto :goto_1
+
+    :cond_0
+    :goto_0
+    monitor-exit v0
+
+    goto :goto_2
+
+    :goto_1
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw v1
+
+    :cond_1
+    :goto_2
+    sget-object v0, Lcom/google/android/gms/common/stats/ConnectionTracker;->c:Lcom/google/android/gms/common/stats/ConnectionTracker;
+
+    invoke-static {v0}, Lcom/google/android/gms/common/internal/Preconditions;->h(Ljava/lang/Object;)V
+
+    return-object v0
+.end method
+
+.method public static final f(Landroid/content/Context;Landroid/content/Intent;)Z
+    .locals 1
+
+    invoke-virtual {p1}, Landroid/content/Intent;->getComponent()Landroid/content/ComponentName;
+
+    move-result-object p1
+
+    const/4 v0, 0x0
+
+    if-nez p1, :cond_0
+
+    return v0
+
+    :cond_0
+    invoke-virtual {p1}, Landroid/content/ComponentName;->getPackageName()Ljava/lang/String;
+
+    move-result-object p1
+
+    :try_start_0
+    invoke-static {p0}, Lcom/google/android/gms/common/wrappers/Wrappers;->a(Landroid/content/Context;)Lcom/google/android/gms/common/wrappers/PackageManagerWrapper;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v0, p1}, Lcom/google/android/gms/common/wrappers/PackageManagerWrapper;->a(ILjava/lang/String;)Landroid/content/pm/ApplicationInfo;
+
+    move-result-object p0
+
+    iget p0, p0, Landroid/content/pm/ApplicationInfo;->flags:I
+    :try_end_0
+    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_0 .. :try_end_0} :catch_0
+
+    const/high16 p1, 0x200000
+
+    and-int/2addr p0, p1
+
+    if-eqz p0, :cond_1
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :catch_0
+    :cond_1
+    return v0
+.end method
+
+
+# virtual methods
+.method public final a(Landroid/content/Context;Landroid/content/Intent;Landroid/content/ServiceConnection;I)Z
+    .locals 8
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object v3
+
+    const/4 v7, 0x0
+
+    move-object v1, p0
+
+    move-object v2, p1
+
+    move-object v4, p2
+
+    move-object v5, p3
+
+    move v6, p4
+
+    invoke-virtual/range {v1 .. v7}, Lcom/google/android/gms/common/stats/ConnectionTracker;->e(Landroid/content/Context;Ljava/lang/String;Landroid/content/Intent;Landroid/content/ServiceConnection;ILjava/util/concurrent/Executor;)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public final c(Landroid/content/Context;Landroid/content/ServiceConnection;)V
+    .locals 2
+
+    instance-of v0, p2, Lcom/google/android/gms/common/internal/zzr;
+
+    if-nez v0, :cond_0
+
+    iget-object v0, p0, Lcom/google/android/gms/common/stats/ConnectionTracker;->a:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p2}, Lj$/util/concurrent/ConcurrentHashMap;->containsKey(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    :try_start_0
+    invoke-virtual {v0, p2}, Lj$/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/content/ServiceConnection;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :try_start_1
+    invoke-virtual {p1, v1}, Landroid/content/Context;->unbindService(Landroid/content/ServiceConnection;)V
+    :try_end_1
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_1 .. :try_end_1} :catch_0
+    .catch Ljava/lang/IllegalStateException; {:try_start_1 .. :try_end_1} :catch_0
+    .catch Ljava/util/NoSuchElementException; {:try_start_1 .. :try_end_1} :catch_0
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_1
+
+    :catch_0
+    :goto_0
+    invoke-virtual {v0, p2}, Lj$/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    return-void
+
+    :goto_1
+    invoke-virtual {v0, p2}, Lj$/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    throw p1
+
+    :cond_0
+    :try_start_2
+    invoke-virtual {p1, p2}, Landroid/content/Context;->unbindService(Landroid/content/ServiceConnection;)V
+    :try_end_2
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_2 .. :try_end_2} :catch_1
+    .catch Ljava/lang/IllegalStateException; {:try_start_2 .. :try_end_2} :catch_1
+    .catch Ljava/util/NoSuchElementException; {:try_start_2 .. :try_end_2} :catch_1
+
+    :catch_1
+    return-void
+.end method
+
+.method public final d(Landroid/content/Context;Ljava/lang/String;Landroid/content/Intent;Lmyobfuscated/Cg/e;Landroid/os/UserHandle;)Z
+    .locals 0
+
+    invoke-static {p1, p3}, Lcom/google/android/gms/common/stats/ConnectionTracker;->f(Landroid/content/Context;Landroid/content/Intent;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_0
+
+    const-string p1, "Attempted to bind to a service in a STOPPED package."
+
+    const-string p2, "ConnectionTracker"
+
+    invoke-static {p2, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+
+    const/4 p1, 0x0
+
+    return p1
+
+    :cond_0
+    const/16 p2, 0x1081
+
+    invoke-virtual {p1, p3, p4, p2, p5}, Landroid/content/Context;->bindServiceAsUser(Landroid/content/Intent;Landroid/content/ServiceConnection;ILandroid/os/UserHandle;)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public final e(Landroid/content/Context;Ljava/lang/String;Landroid/content/Intent;Landroid/content/ServiceConnection;ILjava/util/concurrent/Executor;)Z
+    .locals 8
+
+    invoke-static {p1, p3}, Lcom/google/android/gms/common/stats/ConnectionTracker;->f(Landroid/content/Context;Landroid/content/Intent;)Z
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    const-string v2, "ConnectionTracker"
+
+    if-eqz v0, :cond_0
+
+    const-string p1, "Attempted to bind to a service in a STOPPED package."
+
+    invoke-static {v2, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+
+    return v1
+
+    :cond_0
+    instance-of v0, p4, Lcom/google/android/gms/common/internal/zzr;
+
+    const/16 v3, 0x1d
+
+    const/4 v4, 0x0
+
+    if-nez v0, :cond_5
+
+    iget-object v0, p0, Lcom/google/android/gms/common/stats/ConnectionTracker;->a:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p4, p4}, Lj$/util/concurrent/ConcurrentHashMap;->putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Landroid/content/ServiceConnection;
+
+    if-eqz v5, :cond_1
+
+    if-eq p4, v5, :cond_1
+
+    invoke-virtual {p3}, Landroid/content/Intent;->getAction()Ljava/lang/String;
+
+    move-result-object v5
+
+    const/4 v6, 0x3
+
+    new-array v6, v6, [Ljava/lang/Object;
+
+    aput-object p4, v6, v1
+
+    const/4 v7, 0x1
+
+    aput-object p2, v6, v7
+
+    const/4 p2, 0x2
+
+    aput-object v5, v6, p2
+
+    const-string p2, "Duplicate binding with the same ServiceConnection: %s, %s, %s."
+
+    invoke-static {p2, v6}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-static {v2, p2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+
+    :cond_1
+    if-nez p6, :cond_2
+
+    move-object p6, v4
+
+    :cond_2
+    :try_start_0
+    sget p2, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    if-lt p2, v3, :cond_3
+
+    if-eqz p6, :cond_3
+
+    invoke-virtual {p1, p3, p5, p6, p4}, Landroid/content/Context;->bindService(Landroid/content/Intent;ILjava/util/concurrent/Executor;Landroid/content/ServiceConnection;)Z
+
+    move-result p1
+
+    goto :goto_0
+
+    :cond_3
+    invoke-virtual {p1, p3, p4, p5}, Landroid/content/Context;->bindService(Landroid/content/Intent;Landroid/content/ServiceConnection;I)Z
+
+    move-result p1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :goto_0
+    if-eqz p1, :cond_4
+
+    return p1
+
+    :cond_4
+    invoke-virtual {v0, p4, p4}, Lj$/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    return v1
+
+    :catchall_0
+    move-exception p1
+
+    invoke-virtual {v0, p4, p4}, Lj$/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    throw p1
+
+    :cond_5
+    if-nez p6, :cond_6
+
+    move-object p6, v4
+
+    :cond_6
+    sget p2, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    if-lt p2, v3, :cond_7
+
+    if-eqz p6, :cond_7
+
+    invoke-virtual {p1, p3, p5, p6, p4}, Landroid/content/Context;->bindService(Landroid/content/Intent;ILjava/util/concurrent/Executor;Landroid/content/ServiceConnection;)Z
+
+    move-result p1
+
+    goto :goto_1
+
+    :cond_7
+    invoke-virtual {p1, p3, p4, p5}, Landroid/content/Context;->bindService(Landroid/content/Intent;Landroid/content/ServiceConnection;I)Z
+
+    move-result p1
+
+    :goto_1
+    return p1
+.end method

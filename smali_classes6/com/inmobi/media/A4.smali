@@ -1,0 +1,7 @@
+.class public interface abstract Lcom/inmobi/media/A4;
+.super Ljava/lang/Object;
+
+
+# virtual methods
+.method public abstract a(Lcom/inmobi/media/core/config/models/Config;)V
+.end method

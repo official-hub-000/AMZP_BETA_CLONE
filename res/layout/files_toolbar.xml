@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/toolbar_root_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56.0dp" app:layout_scrollFlags="noScroll"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.ds.picsart.view.button.PicsartButton android:gravity="center" android:id="@id/done_btn" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent" />
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/back" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_arrow_left" style="@style/Widget.AppCompat.ActionButton" />
+    <include android:id="@id/title_layout" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" layout="@layout/toolbar_title_view" />
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/storage_info" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_cloud_upload" style="@style/Widget.AppCompat.ActionButton" />
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/edit_folder" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_edit_outline" style="@style/Widget.AppCompat.ActionButton" />
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/more" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_more" style="@style/Widget.AppCompat.ActionButton" />
+    <com.ds.picsart.view.button.PicsartButton android:id="@id/select_btn" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent" />
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/notification_bell" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_notification_outline" android:contentDescription="@string/gen_notification" style="@style/Widget.AppCompat.ActionButton" />
+</LinearLayout>

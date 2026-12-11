@@ -1,0 +1,85 @@
+{
+    "graph": {
+        "effect": {
+            "inputs": {
+                "clarity": "params:clarity.value",
+                "input": "inputs:input_image.value",
+                "saturation": "params:saturation.value"
+            },
+            "kernel": "Enhance"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "effect.output"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "localized_name_key": "effect_customenhance",
+    "name": "CustomEnhance",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "internal_min_max": [
+                0,
+                100
+            ],
+            "min_max": [
+                1,
+                100
+            ],
+            "name": "clarity",
+            "type": "int",
+            "value": 20
+        },
+        {
+            "internal_min_max": [
+                0,
+                100
+            ],
+            "min_max": [
+                1,
+                100
+            ],
+            "name": "saturation",
+            "type": "int",
+            "value": 20
+        }
+    ],
+    "patches": [
+        {
+            "blend": {
+                "param": {
+                    "private": true
+                }
+            },
+            "fade": {
+                "param": {
+                    "private": true
+                }
+            },
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

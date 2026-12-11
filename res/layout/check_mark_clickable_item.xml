@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="start" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:layout_marginBottom="12.0dp" android:layout_marginStart="32.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/imgView" android:layout_width="24.0dp" android:layout_height="24.0dp" />
+    <TextView android:textSize="16.0sp" android:textColor="@color/typography" android:gravity="start" android:id="@id/txtView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12.0dp" />
+    <TextView android:textSize="16.0sp" android:textColor="@color/typography" android:gravity="start" android:id="@id/seeMoreTxtView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="learn_more" android:layout_marginStart="4.0dp" />
+</LinearLayout>

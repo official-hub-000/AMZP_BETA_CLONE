@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:id="@id/create_profile_bottom_sheet" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:layout_gravity="center_horizontal" android:id="@id/drag_handle" android:layout_width="40.0dp" android:layout_height="4.0dp" />
+    <com.ds.picsart.view.text.PicsartTextView android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.text.PicsartTextView android:gravity="center" android:id="@id/tv_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <androidx.fragment.app.FragmentContainerView android:id="@id/container_socials" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.picsart.auth.impl.welcome.views.DividerWithText android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/tv_divider" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.button.PicsartButton android:id="@id/btn_continue_with_email" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.text.PicsartAnchorText android:gravity="center" android:id="@id/tv_terms" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.text.PicsartAnchorText android:gravity="center" android:id="@id/tv_sign_in" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>

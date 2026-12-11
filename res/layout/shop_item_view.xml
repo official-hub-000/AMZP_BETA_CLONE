@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:gravity="center" android:id="@id/parent_layout" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fresco="http://schemas.android.com/apk/res-auto">
+    <com.picsart.studio.utils.DynamicHeightImageView android:layout_gravity="center" android:id="@id/image" android:padding="4.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" fresco:actualImageScaleType="fitCenter" />
+    <com.picsart.studio.views.PicsartProgressBar android:layout_gravity="center" android:id="@id/shop_item_progress_bar" android:visibility="visible" android:layout_width="24.0dp" android:layout_height="24.0dp" />
+    <TextView android:textSize="@dimen/textSize_10" android:textColor="@color/gray_8" android:layout_gravity="center" android:id="@id/shop_item_legal_title" android:paddingTop="24.0dp" android:paddingBottom="24.0dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="legal title" />
+</FrameLayout>

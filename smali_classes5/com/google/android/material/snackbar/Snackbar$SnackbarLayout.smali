@@ -1,33 +1,22 @@
 .class public final Lcom/google/android/material/snackbar/Snackbar$SnackbarLayout;
-.super Lcom/google/android/material/snackbar/BaseTransientBottomBar$x;
-
-
-# annotations
-.annotation system Ldalvik/annotation/EnclosingClass;
-    value = Lcom/google/android/material/snackbar/Snackbar;
-.end annotation
-
-.annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x19
-    name = "SnackbarLayout"
-.end annotation
+.super Lmyobfuscated/Gh/h;
 
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
     .locals 0
 
-    invoke-direct {p0, p1, p2}, Lcom/google/android/material/snackbar/BaseTransientBottomBar$x;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+    invoke-direct {p0, p1, p2}, Lmyobfuscated/Gh/h;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method protected onMeasure(II)V
+.method public final onMeasure(II)V
     .locals 5
 
-    invoke-super {p0, p1, p2}, Lcom/google/android/material/snackbar/BaseTransientBottomBar$x;->onMeasure(II)V
+    invoke-super {p0, p1, p2}, Lmyobfuscated/Gh/h;->onMeasure(II)V
 
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
@@ -96,7 +85,7 @@
 .method public bridge synthetic setBackground(Landroid/graphics/drawable/Drawable;)V
     .locals 0
 
-    invoke-super {p0, p1}, Lcom/google/android/material/snackbar/BaseTransientBottomBar$x;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-super {p0, p1}, Lmyobfuscated/Gh/h;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     return-void
 .end method
@@ -104,7 +93,7 @@
 .method public bridge synthetic setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
     .locals 0
 
-    invoke-super {p0, p1}, Lcom/google/android/material/snackbar/BaseTransientBottomBar$x;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+    invoke-super {p0, p1}, Lmyobfuscated/Gh/h;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
     return-void
 .end method
@@ -112,7 +101,7 @@
 .method public bridge synthetic setBackgroundTintList(Landroid/content/res/ColorStateList;)V
     .locals 0
 
-    invoke-super {p0, p1}, Lcom/google/android/material/snackbar/BaseTransientBottomBar$x;->setBackgroundTintList(Landroid/content/res/ColorStateList;)V
+    invoke-super {p0, p1}, Lmyobfuscated/Gh/h;->setBackgroundTintList(Landroid/content/res/ColorStateList;)V
 
     return-void
 .end method
@@ -120,7 +109,7 @@
 .method public bridge synthetic setBackgroundTintMode(Landroid/graphics/PorterDuff$Mode;)V
     .locals 0
 
-    invoke-super {p0, p1}, Lcom/google/android/material/snackbar/BaseTransientBottomBar$x;->setBackgroundTintMode(Landroid/graphics/PorterDuff$Mode;)V
+    invoke-super {p0, p1}, Lmyobfuscated/Gh/h;->setBackgroundTintMode(Landroid/graphics/PorterDuff$Mode;)V
 
     return-void
 .end method
@@ -128,7 +117,7 @@
 .method public bridge synthetic setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
     .locals 0
 
-    invoke-super {p0, p1}, Lcom/google/android/material/snackbar/BaseTransientBottomBar$x;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-super {p0, p1}, Lmyobfuscated/Gh/h;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     return-void
 .end method
@@ -136,7 +125,7 @@
 .method public bridge synthetic setOnClickListener(Landroid/view/View$OnClickListener;)V
     .locals 0
 
-    invoke-super {p0, p1}, Lcom/google/android/material/snackbar/BaseTransientBottomBar$x;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-super {p0, p1}, Lmyobfuscated/Gh/h;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     return-void
 .end method

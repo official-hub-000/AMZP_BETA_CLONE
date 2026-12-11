@@ -1,0 +1,48 @@
+{
+    "graph": {
+        "bandwhicon": {
+            "inputs": {
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "Effect13"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "bandwhicon.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "localized_name_key": "effect_bwhicon",
+    "name": "BW_Hicon",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "rounded_corners",
+    "support_multiline": true,
+    "icon_multiline": "https://pastatic.picsart.com/cms-pastatic/af10d082-bce0-4af1-b2ac-c229910896fe.svg",
+    "icon_block": "https://pastatic.picsart.com/cms-pastatic/3028d847-8be8-46c0-8bf3-ef8d080748e2.svg"
+  },
+  {
+    "id": "filled_rectangular",
+    "support_multiline": true,
+    "icon_multiline": "https://pastatic.picsart.com/cms-pastatic/7c760c4b-1426-4351-8041-afb1718e641c.svg",
+    "icon_block": "https://pastatic.picsart.com/cms-pastatic/21e658cd-0146-45b2-93e5-71b141d7a478.svg"
+  },
+  {
+    "id": "oval",
+    "support_multiline": true,
+    "icon_multiline": "https://pastatic.picsart.com/cms-pastatic/02346712-bd0c-4fe7-92da-4e83bdf365e1.svg",
+    "icon_block": "https://pastatic.picsart.com/cms-pastatic/9d763aa3-1c17-4773-b89d-a668b6cfca84.svg"
+  },
+  {
+    "id": "diagonal",
+    "support_multiline": true,
+    "icon_multiline": "https://pastatic.picsart.com/cms-pastatic/2744019c-6707-451d-8d50-5219f242269f.svg",
+    "icon_block": "https://pastatic.picsart.com/cms-pastatic/92805b6e-2411-45c1-a35d-1a504356c99d.svg"
+  },
+  {
+    "id": "stroked_rectangular",
+    "support_multiline": true,
+    "icon_multiline": "https://pastatic.picsart.com/cms-pastatic/2f5062d1-3bc9-4473-b56d-e31265859c25.svg",
+    "icon_block": "https://pastatic.picsart.com/cms-pastatic/2e671d97-9fb7-4b19-85d5-009d8b6af633.svg"
+  },
+  {
+    "id": "stroked_and_filled_rectangular",
+    "support_multiline": true,
+    "icon_multiline": "https://pastatic.picsart.com/cms-pastatic/a98aee8c-1149-4bcf-9309-63caf90f2c51.svg",
+    "icon_block": "https://pastatic.picsart.com/cms-pastatic/577edcf7-163f-4b6f-a15c-03e8e4f2982c.svg"
+  },
+  {
+    "id": "filled_circle",
+    "support_multiline": false,
+    "icon_multiline": "https://pastatic.picsart.com/cms-pastatic/a0c8d6fa-13a3-4ae4-a13d-1beb8b4e9385.svg",
+    "icon_block": "https://pastatic.picsart.com/cms-pastatic/a0c8d6fa-13a3-4ae4-a13d-1beb8b4e9385.svg"
+  },
+  {
+    "id": "stroked_circle",
+    "support_multiline": false,
+    "icon_multiline": "https://pastatic.picsart.com/cms-pastatic/0b717b78-0898-4d7e-a9ea-4461d28999c5.svg",
+    "icon_block": "https://pastatic.picsart.com/cms-pastatic/0b717b78-0898-4d7e-a9ea-4461d28999c5.svg"
+  }
+]

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/redirect_root" android:background="@color/canvas" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textSize="24.0sp" android:textColor="@color/typography" android:id="@id/titleTxtView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/subscription_redirect_store" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <TextView android:textSize="16.0sp" android:textColor="@color/typography" android:gravity="center" android:id="@id/subTitleTxtView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/subscription_redirected_play_store" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/titleTxtView" />
+</androidx.constraintlayout.widget.ConstraintLayout>

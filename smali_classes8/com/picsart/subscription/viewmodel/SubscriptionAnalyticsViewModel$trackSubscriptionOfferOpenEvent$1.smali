@@ -1,0 +1,503 @@
+.class final Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;
+.super Lkotlin/coroutines/jvm/internal/SuspendLambda;
+
+# interfaces
+.implements Lmyobfuscated/Qk0/e;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/coroutines/jvm/internal/SuspendLambda;",
+        "Lmyobfuscated/Qk0/e;"
+    }
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u0000\u000c\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0002\u0010\u0002\u001a\u00020\u0001*\u00020\u0000H\n\u00a2\u0006\u0004\u0008\u0002\u0010\u0003"
+    }
+    d2 = {
+        "Lmyobfuscated/dl0/A;",
+        "Lmyobfuscated/Ck0/w;",
+        "<anonymous>",
+        "(Lmyobfuscated/dl0/A;)V"
+    }
+    k = 0x3
+    mv = {
+        0x2,
+        0x2,
+        0x0
+    }
+.end annotation
+
+.annotation runtime Lmyobfuscated/Ik0/c;
+    c = "com.picsart.subscription.viewmodel.SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1"
+    f = "SubscriptionAnalyticsViewModel.kt"
+    l = {}
+    m = "invokeSuspend"
+    v = 0x1
+.end annotation
+
+
+# instance fields
+.field final synthetic $analyticParamsFromEditor:Lcom/picsart/subscription/AnalyticParamsFromEditor;
+
+.field final synthetic $params:Lcom/picsart/subscription/SubscriptionAnalyticsParam;
+
+.field label:I
+
+.field final synthetic this$0:Lcom/picsart/subscription/viewmodel/d;
+
+
+# direct methods
+.method public constructor <init>(Lcom/picsart/subscription/viewmodel/d;Lcom/picsart/subscription/SubscriptionAnalyticsParam;Lcom/picsart/subscription/AnalyticParamsFromEditor;Lmyobfuscated/Gk0/b;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/picsart/subscription/viewmodel/d;",
+            "Lcom/picsart/subscription/SubscriptionAnalyticsParam;",
+            "Lcom/picsart/subscription/AnalyticParamsFromEditor;",
+            "Lmyobfuscated/Gk0/b<",
+            "-",
+            "Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;",
+            ">;)V"
+        }
+    .end annotation
+
+    iput-object p1, p0, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;->this$0:Lcom/picsart/subscription/viewmodel/d;
+
+    iput-object p2, p0, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;->$params:Lcom/picsart/subscription/SubscriptionAnalyticsParam;
+
+    iput-object p3, p0, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;->$analyticParamsFromEditor:Lcom/picsart/subscription/AnalyticParamsFromEditor;
+
+    const/4 p1, 0x2
+
+    invoke-direct {p0, p1, p4}, Lkotlin/coroutines/jvm/internal/SuspendLambda;-><init>(ILmyobfuscated/Gk0/b;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final create(Ljava/lang/Object;Lmyobfuscated/Gk0/b;)Lmyobfuscated/Gk0/b;
+    .locals 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/Object;",
+            "Lmyobfuscated/Gk0/b<",
+            "*>;)",
+            "Lmyobfuscated/Gk0/b<",
+            "Lmyobfuscated/Ck0/w;",
+            ">;"
+        }
+    .end annotation
+
+    new-instance p1, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;
+
+    iget-object v0, p0, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;->this$0:Lcom/picsart/subscription/viewmodel/d;
+
+    iget-object v1, p0, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;->$params:Lcom/picsart/subscription/SubscriptionAnalyticsParam;
+
+    iget-object v2, p0, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;->$analyticParamsFromEditor:Lcom/picsart/subscription/AnalyticParamsFromEditor;
+
+    invoke-direct {p1, v0, v1, v2, p2}, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;-><init>(Lcom/picsart/subscription/viewmodel/d;Lcom/picsart/subscription/SubscriptionAnalyticsParam;Lcom/picsart/subscription/AnalyticParamsFromEditor;Lmyobfuscated/Gk0/b;)V
+
+    return-object p1
+.end method
+
+.method public bridge synthetic invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
+
+    check-cast p1, Lmyobfuscated/dl0/A;
+
+    check-cast p2, Lmyobfuscated/Gk0/b;
+
+    invoke-virtual {p0, p1, p2}, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;->invoke(Lmyobfuscated/dl0/A;Lmyobfuscated/Gk0/b;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public final invoke(Lmyobfuscated/dl0/A;Lmyobfuscated/Gk0/b;)Ljava/lang/Object;
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lmyobfuscated/dl0/A;",
+            "Lmyobfuscated/Gk0/b<",
+            "-",
+            "Lmyobfuscated/Ck0/w;",
+            ">;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    invoke-virtual {p0, p1, p2}, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;->create(Ljava/lang/Object;Lmyobfuscated/Gk0/b;)Lmyobfuscated/Gk0/b;
+
+    move-result-object p1
+
+    check-cast p1, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;
+
+    sget-object p2, Lmyobfuscated/Ck0/w;->a:Lmyobfuscated/Ck0/w;
+
+    invoke-virtual {p1, p2}, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 8
+
+    sget-object v0, Lkotlin/coroutines/intrinsics/CoroutineSingletons;->COROUTINE_SUSPENDED:Lkotlin/coroutines/intrinsics/CoroutineSingletons;
+
+    iget v0, p0, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;->label:I
+
+    if-nez v0, :cond_2
+
+    invoke-static {p1}, Lkotlin/b;->b(Ljava/lang/Object;)V
+
+    iget-object p1, p0, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;->this$0:Lcom/picsart/subscription/viewmodel/d;
+
+    iget-object p1, p1, Lcom/picsart/subscription/viewmodel/d;->i:Ljava/lang/Object;
+
+    invoke-interface {p1}, Lmyobfuscated/Ck0/g;->getValue()Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lmyobfuscated/KS/b;
+
+    check-cast p1, Lcom/picsart/settings/impl/a;
+
+    invoke-virtual {p1}, Lcom/picsart/settings/impl/a;->g()Z
+
+    move-result p1
+
+    iget-object v0, p0, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;->this$0:Lcom/picsart/subscription/viewmodel/d;
+
+    iget-object v0, v0, Lcom/picsart/subscription/viewmodel/d;->c:Lmyobfuscated/Jk/c;
+
+    sget-object v1, Lcom/picsart/studio/common/constants/EventParam;->FULLSCREEN_OFFER_ID:Lcom/picsart/studio/common/constants/EventParam;
+
+    invoke-virtual {v1}, Lcom/picsart/studio/common/constants/EventParam;->getValue()Ljava/lang/String;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;->$params:Lcom/picsart/subscription/SubscriptionAnalyticsParam;
+
+    invoke-virtual {v2}, Lcom/picsart/subscription/SubscriptionAnalyticsParam;->getFullScreenOfferId()Ljava/lang/String;
+
+    move-result-object v2
+
+    new-instance v3, Lkotlin/Pair;
+
+    invoke-direct {v3, v1, v2}, Lkotlin/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    sget-object v1, Lcom/picsart/studio/common/constants/EventParam;->BACKFILL:Lcom/picsart/studio/common/constants/EventParam;
+
+    invoke-virtual {v1}, Lcom/picsart/studio/common/constants/EventParam;->getValue()Ljava/lang/String;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;->$params:Lcom/picsart/subscription/SubscriptionAnalyticsParam;
+
+    invoke-virtual {v2}, Lcom/picsart/subscription/SubscriptionAnalyticsParam;->getBackFill()Z
+
+    move-result v2
+
+    invoke-static {v2}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v2
+
+    new-instance v4, Lkotlin/Pair;
+
+    invoke-direct {v4, v1, v2}, Lkotlin/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    sget-object v1, Lcom/picsart/studio/common/constants/EventParam;->IS_DEFAULT:Lcom/picsart/studio/common/constants/EventParam;
+
+    invoke-virtual {v1}, Lcom/picsart/studio/common/constants/EventParam;->getValue()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object p1
+
+    new-instance v2, Lkotlin/Pair;
+
+    invoke-direct {v2, v1, p1}, Lkotlin/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    sget-object p1, Lcom/picsart/studio/common/constants/EventParam;->SOURCE_SID:Lcom/picsart/studio/common/constants/EventParam;
+
+    invoke-virtual {p1}, Lcom/picsart/studio/common/constants/EventParam;->getValue()Ljava/lang/String;
+
+    move-result-object p1
+
+    iget-object v1, p0, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;->$params:Lcom/picsart/subscription/SubscriptionAnalyticsParam;
+
+    invoke-virtual {v1}, Lcom/picsart/subscription/SubscriptionAnalyticsParam;->getSourceSid()Ljava/lang/String;
+
+    move-result-object v1
+
+    new-instance v5, Lkotlin/Pair;
+
+    invoke-direct {v5, p1, v1}, Lkotlin/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    sget-object p1, Lcom/picsart/analytics/EventParams;->SOURCE:Lcom/picsart/analytics/EventParams;
+
+    invoke-virtual {p1}, Lcom/picsart/analytics/EventParams;->getValue()Ljava/lang/String;
+
+    move-result-object p1
+
+    iget-object v1, p0, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;->$params:Lcom/picsart/subscription/SubscriptionAnalyticsParam;
+
+    invoke-virtual {v1}, Lcom/picsart/subscription/SubscriptionAnalyticsParam;->getSource()Ljava/lang/String;
+
+    move-result-object v1
+
+    new-instance v6, Lkotlin/Pair;
+
+    invoke-direct {v6, p1, v1}, Lkotlin/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    sget-object p1, Lcom/picsart/analytics/EventParams;->TOUCH_POINT:Lcom/picsart/analytics/EventParams;
+
+    invoke-virtual {p1}, Lcom/picsart/analytics/EventParams;->getValue()Ljava/lang/String;
+
+    move-result-object p1
+
+    iget-object v1, p0, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;->$params:Lcom/picsart/subscription/SubscriptionAnalyticsParam;
+
+    invoke-virtual {v1}, Lcom/picsart/subscription/SubscriptionAnalyticsParam;->getTouchPoint()Ljava/lang/String;
+
+    move-result-object v1
+
+    new-instance v7, Lkotlin/Pair;
+
+    invoke-direct {v7, p1, v1}, Lkotlin/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    const/4 p1, 0x6
+
+    new-array p1, p1, [Lkotlin/Pair;
+
+    const/4 v1, 0x0
+
+    aput-object v3, p1, v1
+
+    const/4 v1, 0x1
+
+    aput-object v4, p1, v1
+
+    const/4 v1, 0x2
+
+    aput-object v2, p1, v1
+
+    const/4 v1, 0x3
+
+    aput-object v5, p1, v1
+
+    const/4 v1, 0x4
+
+    aput-object v6, p1, v1
+
+    const/4 v1, 0x5
+
+    aput-object v7, p1, v1
+
+    invoke-static {p1}, Lkotlin/collections/a;->i([Lkotlin/Pair;)Ljava/util/LinkedHashMap;
+
+    move-result-object p1
+
+    iget-object v1, p0, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;->$params:Lcom/picsart/subscription/SubscriptionAnalyticsParam;
+
+    iget-object v2, p0, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;->$analyticParamsFromEditor:Lcom/picsart/subscription/AnalyticParamsFromEditor;
+
+    iget-object v3, p0, Lcom/picsart/subscription/viewmodel/SubscriptionAnalyticsViewModel$trackSubscriptionOfferOpenEvent$1;->this$0:Lcom/picsart/subscription/viewmodel/d;
+
+    sget-object v4, Lcom/picsart/studio/common/constants/EventParam;->SUB_SID:Lcom/picsart/studio/common/constants/EventParam;
+
+    invoke-virtual {v4}, Lcom/picsart/studio/common/constants/EventParam;->getValue()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v1}, Lcom/picsart/subscription/SubscriptionAnalyticsParam;->getSubSid()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-static {v4, v5, p1}, Lmyobfuscated/so/p;->E(Ljava/lang/String;Ljava/lang/String;Ljava/util/LinkedHashMap;)V
+
+    sget-object v4, Lcom/picsart/studio/common/constants/EventParam;->ACTION_BUTTON:Lcom/picsart/studio/common/constants/EventParam;
+
+    invoke-virtual {v4}, Lcom/picsart/studio/common/constants/EventParam;->getValue()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v1}, Lcom/picsart/subscription/SubscriptionAnalyticsParam;->getActionButton()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-static {v4, v5, p1}, Lmyobfuscated/so/p;->E(Ljava/lang/String;Ljava/lang/String;Ljava/util/LinkedHashMap;)V
+
+    sget-object v4, Lcom/picsart/studio/common/constants/EventParam;->SECONDARY_SOURCE:Lcom/picsart/studio/common/constants/EventParam;
+
+    invoke-virtual {v4}, Lcom/picsart/studio/common/constants/EventParam;->getValue()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v1}, Lcom/picsart/subscription/SubscriptionAnalyticsParam;->getSecondarySource()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-static {v4, v5, p1}, Lmyobfuscated/so/p;->E(Ljava/lang/String;Ljava/lang/String;Ljava/util/LinkedHashMap;)V
+
+    sget-object v4, Lcom/picsart/studio/common/constants/EventParam;->OBJECTS_ITEM_ID:Lcom/picsart/studio/common/constants/EventParam;
+
+    invoke-virtual {v4}, Lcom/picsart/studio/common/constants/EventParam;->getValue()Ljava/lang/String;
+
+    move-result-object v4
+
+    const/4 v5, 0x0
+
+    if-eqz v2, :cond_0
+
+    invoke-virtual {v2}, Lcom/picsart/subscription/AnalyticParamsFromEditor;->getItemIds()Ljava/util/List;
+
+    move-result-object v6
+
+    goto :goto_0
+
+    :cond_0
+    move-object v6, v5
+
+    :goto_0
+    new-instance v7, Lkotlin/Pair;
+
+    invoke-direct {v7, v4, v6}, Lkotlin/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    invoke-static {p1, v7}, Lmyobfuscated/fD/b;->V(Ljava/util/Map;Lkotlin/Pair;)V
+
+    sget-object v4, Lcom/picsart/studio/common/constants/EventParam;->SECTION:Lcom/picsart/studio/common/constants/EventParam;
+
+    invoke-virtual {v4}, Lcom/picsart/studio/common/constants/EventParam;->getValue()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v1}, Lcom/picsart/subscription/SubscriptionAnalyticsParam;->getSection()Ljava/lang/String;
+
+    move-result-object v6
+
+    new-instance v7, Lkotlin/Pair;
+
+    invoke-direct {v7, v4, v6}, Lkotlin/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    invoke-static {p1, v7}, Lmyobfuscated/fD/b;->T(Ljava/util/Map;Lkotlin/Pair;)V
+
+    const-string v4, "feature_group"
+
+    invoke-virtual {v1}, Lcom/picsart/subscription/SubscriptionAnalyticsParam;->getFeatureGroup()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-static {v4, v6, p1}, Lmyobfuscated/so/p;->E(Ljava/lang/String;Ljava/lang/String;Ljava/util/LinkedHashMap;)V
+
+    sget-object v4, Lcom/picsart/studio/common/constants/EventParam;->SUB_TOOLS:Lcom/picsart/studio/common/constants/EventParam;
+
+    invoke-virtual {v4}, Lcom/picsart/studio/common/constants/EventParam;->getValue()Ljava/lang/String;
+
+    move-result-object v4
+
+    if-eqz v2, :cond_1
+
+    invoke-virtual {v2}, Lcom/picsart/subscription/AnalyticParamsFromEditor;->getSubTools()Ljava/util/List;
+
+    move-result-object v5
+
+    :cond_1
+    new-instance v2, Lkotlin/Pair;
+
+    invoke-direct {v2, v4, v5}, Lkotlin/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    invoke-static {p1, v2}, Lmyobfuscated/fD/b;->V(Ljava/util/Map;Lkotlin/Pair;)V
+
+    iget-object v2, v3, Lcom/picsart/subscription/viewmodel/d;->h:Lmyobfuscated/kP/a;
+
+    check-cast v2, Lcom/picsart/payment/impl/subscription/domain/d;
+
+    invoke-virtual {v2}, Lcom/picsart/payment/impl/subscription/domain/d;->b()Lmyobfuscated/bP/a;
+
+    move-result-object v2
+
+    invoke-static {p1, v2}, Lmyobfuscated/id/b;->P(Ljava/util/Map;Lmyobfuscated/bP/a;)V
+
+    sget-object v2, Lcom/picsart/studio/common/constants/EventParam;->IS_W2M:Lcom/picsart/studio/common/constants/EventParam;
+
+    invoke-virtual {v2}, Lcom/picsart/studio/common/constants/EventParam;->getValue()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1}, Lcom/picsart/subscription/SubscriptionAnalyticsParam;->isW2m()Ljava/lang/Boolean;
+
+    move-result-object v3
+
+    invoke-static {v2, v3, p1}, Lmyobfuscated/fD/b;->U(Ljava/lang/String;Ljava/lang/Object;Ljava/util/Map;)Ljava/lang/Object;
+
+    :try_start_0
+    sget-object v2, Lcom/picsart/studio/common/constants/EventParam;->NEW_TOOL_NAMES:Lcom/picsart/studio/common/constants/EventParam;
+
+    invoke-virtual {v2}, Lcom/picsart/studio/common/constants/EventParam;->getValue()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1}, Lcom/picsart/subscription/SubscriptionAnalyticsParam;->getNewToolNames()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lmyobfuscated/Ld/c;->C(Ljava/lang/String;)Lmyobfuscated/Oi/h;
+
+    move-result-object v1
+
+    invoke-static {v2, v1, p1}, Lmyobfuscated/fD/b;->U(Ljava/lang/String;Ljava/lang/Object;Ljava/util/Map;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lkotlin/Result;->constructor-impl(Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_1
+
+    :catchall_0
+    move-exception v1
+
+    invoke-static {v1}, Lkotlin/b;->a(Ljava/lang/Throwable;)Lkotlin/Result$Failure;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lkotlin/Result;->constructor-impl(Ljava/lang/Object;)Ljava/lang/Object;
+
+    :goto_1
+    new-instance v1, Lmyobfuscated/Jk/e;
+
+    const-string v2, "subscription_offer_open"
+
+    invoke-direct {v1, v2, p1}, Lmyobfuscated/Jk/e;-><init>(Ljava/lang/String;Ljava/util/Map;)V
+
+    invoke-virtual {v0, v1}, Lmyobfuscated/Jk/c;->a(Lmyobfuscated/Jk/e;)V
+
+    sget-object p1, Lmyobfuscated/Ck0/w;->a:Lmyobfuscated/Ck0/w;
+
+    return-object p1
+
+    :cond_2
+    new-instance p1, Ljava/lang/IllegalStateException;
+
+    const-string v0, "call to \'resume\' before \'invoke\' with coroutine"
+
+    invoke-direct {p1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+.end method

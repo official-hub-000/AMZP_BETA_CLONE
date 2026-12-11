@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.drawee.view.SimpleDraweeView android:id="@id/zoomable_item_id" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:foreground="?selectableItemBackground" app:actualImageScaleType="centerCrop" app:placeholderImage="@color/social_image_placeholder_color" app:viewAspectRatio="1.0" />
+    <ImageView android:layout_gravity="end|bottom" android:id="@id/replay_icon" android:visibility="gone" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_margin="8.0dp" android:src="@drawable/ic_replay_social" />
+</FrameLayout>

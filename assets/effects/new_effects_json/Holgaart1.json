@@ -1,0 +1,92 @@
+{
+    "graph": {
+        "effect": {
+            "inputs": {
+                "left": "params:left.value",
+                "right": "params:right.value",
+                "source": "inputs:input_image.value",
+                "texture": "resources:texture.value",
+                "vignette": "params:vignette.value"
+            },
+            "kernel": "HolgaOneEffect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "effect.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "memory": {
+        "rs": "2048*2048*4+4*s"
+    },
+    "name": "Holgaart1",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "vignette",
+            "type": "int",
+            "value": 0
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "right",
+            "type": "int",
+            "value": 25
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "left",
+            "type": "int",
+            "value": 25
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ],
+    "postLowMemoryNotification": true,
+    "resources": [
+        {
+            "exact_type": "ARGB",
+            "file_name": "texture_4_2048.jpg",
+            "name": "texture",
+            "type": "image"
+        }
+    ]
+}

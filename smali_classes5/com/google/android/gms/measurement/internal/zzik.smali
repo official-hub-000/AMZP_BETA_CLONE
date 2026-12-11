@@ -1,0 +1,108 @@
+.class public final Lcom/google/android/gms/measurement/internal/zzik;
+.super Ljava/lang/Object;
+
+
+# direct methods
+.method public static a(Landroid/os/Bundle;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 3
+
+    invoke-virtual {p0, p1}, Landroid/os/BaseBundle;->get(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    if-nez p0, :cond_0
+
+    return-object p3
+
+    :cond_0
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object p3
+
+    invoke-virtual {p2, p3}, Ljava/lang/Class;->isAssignableFrom(Ljava/lang/Class;)Z
+
+    move-result p3
+
+    if-eqz p3, :cond_1
+
+    return-object p0
+
+    :cond_1
+    new-instance p3, Ljava/lang/IllegalStateException;
+
+    invoke-virtual {p2}, Ljava/lang/Class;->getCanonicalName()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/Class;->getCanonicalName()Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string v0, "\' expected ["
+
+    const-string v1, "] but was ["
+
+    const-string v2, "Invalid conditional user property field type. \'"
+
+    invoke-static {v2, p1, v0, p2, v1}, Lmyobfuscated/k9/d;->s(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string p2, "]"
+
+    invoke-static {p0, p2, p1}, Lmyobfuscated/A7/b;->r(Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {p3, p0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p3
+.end method
+
+.method public static b(Ljava/lang/Object;Landroid/os/Bundle;)V
+    .locals 4
+
+    instance-of v0, p0, Ljava/lang/Double;
+
+    const-string v1, "value"
+
+    if-eqz v0, :cond_0
+
+    check-cast p0, Ljava/lang/Double;
+
+    invoke-virtual {p0}, Ljava/lang/Double;->doubleValue()D
+
+    move-result-wide v2
+
+    invoke-virtual {p1, v1, v2, v3}, Landroid/os/BaseBundle;->putDouble(Ljava/lang/String;D)V
+
+    return-void
+
+    :cond_0
+    instance-of v0, p0, Ljava/lang/Long;
+
+    if-eqz v0, :cond_1
+
+    check-cast p0, Ljava/lang/Long;
+
+    invoke-virtual {p0}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v2
+
+    invoke-virtual {p1, v1, v2, v3}, Landroid/os/BaseBundle;->putLong(Ljava/lang/String;J)V
+
+    return-void
+
+    :cond_1
+    invoke-virtual {p0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p1, v1, p0}, Landroid/os/BaseBundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+.end method

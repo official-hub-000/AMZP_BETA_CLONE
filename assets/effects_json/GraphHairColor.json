@@ -1,0 +1,53 @@
+{
+    "name": "GraphHairColor",
+    "creator_name": "REffect",
+    "graph": {
+        "source": {
+            "kernel": "Image"
+        },
+        "shape": {
+            "kernel":"ShapeOf",
+            "inputs": {
+                "input":"source.value"
+            }
+        },
+        "solidColor": {
+            "kernel":"SolidColor",
+            "inputs": {
+                "size":"shape.size",
+                "color":{}
+            }
+        },
+        "blend":{
+            "kernel":"PSBlend",
+            "inputs":{
+                "bottom":"source.value",
+                "top":"solidColor.output",
+                "blend_mode":{
+                    "value":12
+                }
+            }
+        },
+        "destination": {
+            "kernel": "Image",
+            "inputs": {
+                "value": "blend.output"
+            }
+        }
+    },
+    "params": {
+        "fade": {
+            "parameterType": "kParameterFade",
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 0,
+            "type": "Int",
+            "minValue": 0
+        },
+        "color": {
+            "type": "Color",
+            "value": 16711680,
+            "graphNode": "solidColor->color"
+        }
+    }
+}

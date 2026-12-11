@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView android:textColor="@color/typography" android:ellipsize="marquee" android:gravity="center_vertical" android:id="@android:id/text1" android:background="@color/canvas" android:paddingLeft="8.0dp" android:paddingRight="8.0dp" android:layout_width="match_parent" android:layout_height="?dropdownListPreferredItemHeight" android:foreground="?selectableItemBackground" android:singleLine="true" android:drawablePadding="8.0dp" style="@style/Widget.Picsart.Light.DropDownItem.Spinner"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

@@ -3,15 +3,6 @@
 
 
 # annotations
-.annotation system Ldalvik/annotation/EnclosingClass;
-    value = Lcom/google/android/material/snackbar/BaseTransientBottomBar;
-.end annotation
-
-.annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x9
-    name = "Behavior"
-.end annotation
-
 .annotation system Ldalvik/annotation/Signature;
     value = {
         "Lcom/google/android/material/behavior/SwipeDismissBehavior<",
@@ -22,66 +13,142 @@
 
 
 # instance fields
-.field private final ah:Lcom/google/android/material/snackbar/BaseTransientBottomBar$m;
+.field public final i:Lmyobfuscated/Dh/g;
 
 
 # direct methods
 .method public constructor <init>()V
-    .locals 1
+    .locals 4
 
     invoke-direct {p0}, Lcom/google/android/material/behavior/SwipeDismissBehavior;-><init>()V
 
-    new-instance v0, Lcom/google/android/material/snackbar/BaseTransientBottomBar$m;
+    new-instance v0, Lmyobfuscated/Dh/g;
 
-    invoke-direct {v0, p0}, Lcom/google/android/material/snackbar/BaseTransientBottomBar$m;-><init>(Lcom/google/android/material/behavior/SwipeDismissBehavior;)V
+    const/16 v1, 0x15
 
-    iput-object v0, p0, Lcom/google/android/material/snackbar/BaseTransientBottomBar$Behavior;->ah:Lcom/google/android/material/snackbar/BaseTransientBottomBar$m;
+    invoke-direct {v0, v1}, Lmyobfuscated/Dh/g;-><init>(I)V
 
-    return-void
-.end method
+    const/4 v1, 0x0
 
-.method private Zq(Lcom/google/android/material/snackbar/BaseTransientBottomBar;)V
-    .locals 1
+    const v2, 0x3dcccccd    # 0.1f
 
-    iget-object v0, p0, Lcom/google/android/material/snackbar/BaseTransientBottomBar$Behavior;->ah:Lcom/google/android/material/snackbar/BaseTransientBottomBar$m;
+    invoke-static {v1, v2}, Ljava/lang/Math;->max(FF)F
 
-    invoke-virtual {v0, p1}, Lcom/google/android/material/snackbar/BaseTransientBottomBar$m;->cD(Lcom/google/android/material/snackbar/BaseTransientBottomBar;)V
+    move-result v2
 
-    return-void
-.end method
+    const/high16 v3, 0x3f800000    # 1.0f
 
-.method static synthetic w0(Lcom/google/android/material/snackbar/BaseTransientBottomBar$Behavior;Lcom/google/android/material/snackbar/BaseTransientBottomBar;)V
-    .locals 0
+    invoke-static {v2, v3}, Ljava/lang/Math;->min(FF)F
 
-    invoke-direct {p0, p1}, Lcom/google/android/material/snackbar/BaseTransientBottomBar$Behavior;->Zq(Lcom/google/android/material/snackbar/BaseTransientBottomBar;)V
+    move-result v2
+
+    iput v2, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior;->f:F
+
+    const v2, 0x3f19999a    # 0.6f
+
+    invoke-static {v1, v2}, Ljava/lang/Math;->max(FF)F
+
+    move-result v1
+
+    invoke-static {v1, v3}, Ljava/lang/Math;->min(FF)F
+
+    move-result v1
+
+    iput v1, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior;->g:F
+
+    const/4 v1, 0x0
+
+    iput v1, p0, Lcom/google/android/material/behavior/SwipeDismissBehavior;->e:I
+
+    iput-object v0, p0, Lcom/google/android/material/snackbar/BaseTransientBottomBar$Behavior;->i:Lmyobfuscated/Dh/g;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public pM1(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/MotionEvent;)Z
-    .locals 1
+.method public final k(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/MotionEvent;)Z
+    .locals 3
 
-    iget-object v0, p0, Lcom/google/android/material/snackbar/BaseTransientBottomBar$Behavior;->ah:Lcom/google/android/material/snackbar/BaseTransientBottomBar$m;
+    iget-object v0, p0, Lcom/google/android/material/snackbar/BaseTransientBottomBar$Behavior;->i:Lmyobfuscated/Dh/g;
 
-    invoke-virtual {v0, p1, p2, p3}, Lcom/google/android/material/snackbar/BaseTransientBottomBar$m;->j(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/MotionEvent;)V
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-super {p0, p1, p2, p3}, Lcom/google/android/material/behavior/SwipeDismissBehavior;->pM1(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/MotionEvent;)Z
+    invoke-virtual {p3}, Landroid/view/MotionEvent;->getActionMasked()I
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    const/4 v2, 0x1
+
+    if-eq v1, v2, :cond_0
+
+    const/4 v2, 0x3
+
+    if-eq v1, v2, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    invoke-static {}, Lcom/facebook/soloader/r;->R()Lcom/facebook/soloader/r;
+
+    move-result-object v1
+
+    iget-object v0, v0, Lmyobfuscated/Dh/g;->b:Ljava/lang/Object;
+
+    check-cast v0, Lmyobfuscated/Gh/f;
+
+    invoke-virtual {v1, v0}, Lcom/facebook/soloader/r;->q0(Lmyobfuscated/Gh/f;)V
+
+    goto :goto_0
+
+    :cond_1
+    invoke-virtual {p3}, Landroid/view/MotionEvent;->getX()F
+
+    move-result v1
+
+    float-to-int v1, v1
+
+    invoke-virtual {p3}, Landroid/view/MotionEvent;->getY()F
+
+    move-result v2
+
+    float-to-int v2, v2
+
+    invoke-virtual {p1, p2, v1, v2}, Landroidx/coordinatorlayout/widget/CoordinatorLayout;->p(Landroid/view/View;II)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2
+
+    invoke-static {}, Lcom/facebook/soloader/r;->R()Lcom/facebook/soloader/r;
+
+    move-result-object v1
+
+    iget-object v0, v0, Lmyobfuscated/Dh/g;->b:Ljava/lang/Object;
+
+    check-cast v0, Lmyobfuscated/Gh/f;
+
+    invoke-virtual {v1, v0}, Lcom/facebook/soloader/r;->m0(Lmyobfuscated/Gh/f;)V
+
+    :cond_2
+    :goto_0
+    invoke-super {p0, p1, p2, p3}, Lcom/google/android/material/behavior/SwipeDismissBehavior;->k(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/MotionEvent;)Z
 
     move-result p1
 
     return p1
 .end method
 
-.method public z(Landroid/view/View;)Z
+.method public w(Landroid/view/View;)Z
     .locals 1
 
-    iget-object v0, p0, Lcom/google/android/material/snackbar/BaseTransientBottomBar$Behavior;->ah:Lcom/google/android/material/snackbar/BaseTransientBottomBar$m;
+    iget-object v0, p0, Lcom/google/android/material/snackbar/BaseTransientBottomBar$Behavior;->i:Lmyobfuscated/Dh/g;
 
-    invoke-virtual {v0, p1}, Lcom/google/android/material/snackbar/BaseTransientBottomBar$m;->hUw(Landroid/view/View;)Z
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    move-result p1
+    instance-of p1, p1, Lmyobfuscated/Gh/h;
 
     return p1
 .end method

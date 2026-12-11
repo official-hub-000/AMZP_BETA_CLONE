@@ -30,6 +30,9 @@
 .method public abstract shouldCollectSignalsOnUiThread()Ljava/lang/Boolean;
 .end method
 
+.method public abstract shouldDestroyOnUiThread()Ljava/lang/Boolean;
+.end method
+
 .method public abstract shouldInitializeOnUiThread()Ljava/lang/Boolean;
 .end method
 

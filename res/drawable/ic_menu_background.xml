@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="44.0dp" android:width="44.0dp" android:viewportWidth="44.0" android:viewportHeight="44.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="@color/icon_color" android:pathData="M14,11c-1.11,0 -2,0.89 -2,2v1h3v-3H14z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M18,11h3v3h-3z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M24,11h3v3h-3z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M33,13c0,-1.11 -0.89,-2 -2,-2h-1v3h3V13z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M15,14h3v3h-3z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M21,14h3v3h-3z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M27,14h3v3h-3z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M12,17h3v3h-3z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M18,17h3v3h-3z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M24,17h3v3h-3z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M30,17h3v3h-3z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M15,20h3v3h-3z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M21,20h3v3h-3z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M27,20h3v3h-3z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M12,23h3v3h-3z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M18,23h3v3h-3z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M24,23h3v3h-3z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M30,23h3v3h-3z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M15,26h3v3h-3z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M21,26h3v3h-3z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M27,26h3v3h-3z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M12,30c0,1.11 0.89,2 2,2h1v-3h-3V30z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M18,29h3v3h-3z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M24,29h3v3h-3z" />
+    <path android:fillColor="@color/icon_color" android:pathData="M31,32c1.11,0 2,-0.89 2,-2v-1h-3v3H31z" />
+</vector>

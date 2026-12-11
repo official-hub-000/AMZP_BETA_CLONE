@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.drawee.view.SimpleDraweeView android:id="@id/tier_plan_logo" android:visibility="gone" android:layout_width="196.0dp" android:layout_height="24.0dp" android:layout_marginTop="40.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/divider_cancel" />
+    <TextView android:textSize="24.0sp" android:textColor="@color/lightIconTypographyPrimary1" android:gravity="center" android:id="@id/tools_section_title" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="12.0dp" android:layout_marginTop="16.0dp" android:layout_marginRight="12.0dp" android:text="@string/about_picsart" android:fontFamily="@font/bold" android:layout_marginHorizontal="12.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/tier_plan_logo" />
+    <com.picsart.subscription.viewcomponent.SubsFreeVsPaidView android:id="@id/comparable_view" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="30.0dp" app:layout_constraintTop_toBottomOf="@id/tools_section_title" />
+</merge>

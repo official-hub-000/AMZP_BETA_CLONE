@@ -1,0 +1,84 @@
+{
+  "graph": {
+    "compositionSize": {
+      "kernel": "Point2i",
+      "set-inputs": {
+        "value": [
+          0,
+          0
+        ]
+      }
+    },
+    "canvasImage": {
+      "kernel": "Image_ARGB_8888"
+    },
+    "canvasFillShape" : {
+      "kernel" : "ShapeOf",
+      "inputs" :{
+        "input" : "canvasImage.value"
+      }
+    },
+    "canvas": {
+      "kernel": "Resize",
+      "inputs": {
+        "dimensions": "compositionSize.value",
+        "input": "canvasImage.value",
+        "input_coord" : "canvasAspectTransform2D.coords"
+      }
+    },
+    "displaySize": {
+      "kernel": "Point2i"
+    },
+    "fit": {
+      "kernel": "AspectFit",
+      "inputs": {
+        "bounds": "displaySize.value",
+        "size": "compositionSize.value"
+      }
+    },
+    "canvasAspectTransform2D" :{
+      "kernel" : "AspectTransform2D",
+      "inputs" : {
+        "mode" : { "value" : 0},
+        "source_size": "canvasFillShape.size",
+        "canvas_size": "compositionSize.value"
+      }
+    },
+    "color": {
+      "kernel": "ARGB_8888",
+      "set-inputs": {
+        "value": [
+          255,
+          20,
+          20,
+          20
+        ]
+      }
+    },
+    "display": {
+      "kernel": "Target",
+      "inputs": {
+        "source": "canvas.output",
+        "size": "displaySize.value",
+        "image_size": "fit.output",
+        "color": "color.value"
+      }
+    },
+    "projectionScale":{
+      "kernel": "OrthoScaleFit",
+      "inputs": {
+        "destSize": "displaySize.value",
+        "inputSize": "compositionSize.value"
+      }
+    },
+    "projection": {
+      "kernel": "OrthoM",
+      "inputs": {
+        "left": "projectionScale.left",
+        "right": "projectionScale.right",
+        "bottom": "projectionScale.bottom",
+        "top": "projectionScale.top"
+      }
+    }
+  }
+}

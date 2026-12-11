@@ -1,0 +1,61 @@
+{
+  "name": "blend_fade_v1",
+  "graph": {
+    "blend": {
+      "kernel": "PSBlend",
+      "inputs": {
+        "top": "inputs:texture.value",
+        "bottom": "inputs:input_image.value",
+        "blend_mode": { "value": 25 }
+      }
+    },
+    "source_alpha": {
+      "inputs": {
+        "destination": "blend.output",
+        "source": "inputs:input_image.value"
+      },
+      "kernel": "CopySourceAlpha"
+    },
+    "premultiplyDest": {
+      "inputs": {
+        "input": "source_alpha.output"
+      },
+      "kernel": "Premultiply"
+    },
+    "premultiplySource": {
+      "inputs": {
+        "input": "inputs:input_image.value"
+      },
+      "kernel": "Premultiply"
+    }
+  },
+  "patches": [
+    {
+      "name": "blend_fade",
+      "fade": {
+        "param": {"value": 40}
+      },
+      "param": {
+        "bottom": "premultiplySource.output"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "name": "input_image",
+      "type": "image"
+    },
+    {
+      "name": "texture",
+      "type": "image"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "output_image",
+      "type": "image",
+      "value": "premultiplyDest.output"
+    }
+  ]
+}
+

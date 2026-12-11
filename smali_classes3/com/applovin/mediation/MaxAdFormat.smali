@@ -7,8 +7,6 @@
 
 .field public static final BANNER:Lcom/applovin/mediation/MaxAdFormat;
 
-.field public static final CROSS_PROMO:Lcom/applovin/mediation/MaxAdFormat;
-
 .field public static final INTERSTITIAL:Lcom/applovin/mediation/MaxAdFormat;
 
 .field public static final LEADER:Lcom/applovin/mediation/MaxAdFormat;
@@ -20,6 +18,9 @@
 .field public static final REWARDED:Lcom/applovin/mediation/MaxAdFormat;
 
 .field public static final REWARDED_INTERSTITIAL:Lcom/applovin/mediation/MaxAdFormat;
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+.end field
 
 
 # instance fields
@@ -92,16 +93,6 @@
 
     new-instance v0, Lcom/applovin/mediation/MaxAdFormat;
 
-    const-string v1, "REWARDED_INTER"
-
-    const-string v2, "Rewarded Interstitial"
-
-    invoke-direct {v0, v1, v2}, Lcom/applovin/mediation/MaxAdFormat;-><init>(Ljava/lang/String;Ljava/lang/String;)V
-
-    sput-object v0, Lcom/applovin/mediation/MaxAdFormat;->REWARDED_INTERSTITIAL:Lcom/applovin/mediation/MaxAdFormat;
-
-    new-instance v0, Lcom/applovin/mediation/MaxAdFormat;
-
     const-string v1, "NATIVE"
 
     const-string v2, "Native"
@@ -112,13 +103,13 @@
 
     new-instance v0, Lcom/applovin/mediation/MaxAdFormat;
 
-    const-string v1, "XPROMO"
+    const-string v1, "REWARDED_INTER"
 
-    const-string v2, "Cross Promo"
+    const-string v2, "Rewarded Interstitial"
 
     invoke-direct {v0, v1, v2}, Lcom/applovin/mediation/MaxAdFormat;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
-    sput-object v0, Lcom/applovin/mediation/MaxAdFormat;->CROSS_PROMO:Lcom/applovin/mediation/MaxAdFormat;
+    sput-object v0, Lcom/applovin/mediation/MaxAdFormat;->REWARDED_INTERSTITIAL:Lcom/applovin/mediation/MaxAdFormat;
 
     return-void
 .end method
@@ -136,7 +127,7 @@
 .end method
 
 .method public static formatFromString(Ljava/lang/String;)Lcom/applovin/mediation/MaxAdFormat;
-    .locals 3
+    .locals 2
 
     invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
@@ -175,7 +166,7 @@
     return-object p0
 
     :cond_2
-    const-string v0, "xpromo"
+    const-string v0, "native"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
@@ -183,82 +174,12 @@
 
     if-eqz v0, :cond_3
 
-    sget-object p0, Lcom/applovin/mediation/MaxAdFormat;->CROSS_PROMO:Lcom/applovin/mediation/MaxAdFormat;
-
-    return-object p0
-
-    :cond_3
-    const-string v0, "native"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_4
-
     sget-object p0, Lcom/applovin/mediation/MaxAdFormat;->NATIVE:Lcom/applovin/mediation/MaxAdFormat;
 
     return-object p0
 
-    :cond_4
+    :cond_3
     const-string v0, "leaderboard"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_e
-
-    const-string v0, "leader"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_5
-
-    goto :goto_4
-
-    :cond_5
-    const-string v0, "interstitial"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_d
-
-    const-string v0, "inter"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_6
-
-    goto :goto_3
-
-    :cond_6
-    const-string v0, "appopen"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_c
-
-    const-string v0, "app_open"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_7
-
-    goto :goto_2
-
-    :cond_7
-    const-string v0, "rewarded"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
@@ -266,18 +187,18 @@
 
     if-nez v0, :cond_b
 
-    const-string v0, "reward"
+    const-string v0, "leader"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_8
+    if-eqz v0, :cond_4
 
-    goto :goto_1
+    goto :goto_3
 
-    :cond_8
-    const-string v0, "rewarded_inter"
+    :cond_4
+    const-string v0, "interstitial"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
@@ -285,63 +206,87 @@
 
     if-nez v0, :cond_a
 
-    const-string v0, "rewarded_interstitial"
+    const-string v0, "inter"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_9
+    if-eqz v0, :cond_5
+
+    goto :goto_2
+
+    :cond_5
+    const-string v0, "appopen"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    const-string v0, "app_open"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_6
+
+    goto :goto_1
+
+    :cond_6
+    const-string v0, "rewarded"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_8
+
+    const-string v0, "reward"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_7
 
     goto :goto_0
 
-    :cond_9
-    new-instance v0, Ljava/lang/StringBuilder;
+    :cond_7
+    const-string v0, "Unknown ad format: "
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "Unknown ad format: "
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v0, p0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
     const-string v0, "AppLovinSdk"
 
-    invoke-static {v0, p0}, Lcom/applovin/impl/sdk/x;->j(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v0, p0}, Lcom/applovin/impl/sdk/p;->h(Ljava/lang/String;Ljava/lang/String;)V
 
     return-object v1
 
-    :cond_a
+    :cond_8
     :goto_0
-    sget-object p0, Lcom/applovin/mediation/MaxAdFormat;->REWARDED_INTERSTITIAL:Lcom/applovin/mediation/MaxAdFormat;
-
-    return-object p0
-
-    :cond_b
-    :goto_1
     sget-object p0, Lcom/applovin/mediation/MaxAdFormat;->REWARDED:Lcom/applovin/mediation/MaxAdFormat;
 
     return-object p0
 
-    :cond_c
-    :goto_2
+    :cond_9
+    :goto_1
     sget-object p0, Lcom/applovin/mediation/MaxAdFormat;->APP_OPEN:Lcom/applovin/mediation/MaxAdFormat;
 
     return-object p0
 
-    :cond_d
-    :goto_3
+    :cond_a
+    :goto_2
     sget-object p0, Lcom/applovin/mediation/MaxAdFormat;->INTERSTITIAL:Lcom/applovin/mediation/MaxAdFormat;
 
     return-object p0
 
-    :cond_e
-    :goto_4
+    :cond_b
+    :goto_3
     sget-object p0, Lcom/applovin/mediation/MaxAdFormat;->LEADER:Lcom/applovin/mediation/MaxAdFormat;
 
     return-object p0
@@ -371,14 +316,14 @@
 
     :cond_1
     :goto_0
-    invoke-static {p1, p0, p2}, Lcom/applovin/impl/mediation/d/c;->a(ILcom/applovin/mediation/MaxAdFormat;Landroid/content/Context;)Lcom/applovin/sdk/AppLovinSdkUtils$Size;
+    invoke-static {p1, p0, p2}, Lcom/applovin/impl/a4;->a(ILcom/applovin/mediation/MaxAdFormat;Landroid/content/Context;)Lcom/applovin/sdk/AppLovinSdkUtils$Size;
 
     move-result-object p1
 
     return-object p1
 .end method
 
-.method public getAdaptiveSize(Landroid/app/Activity;)Lcom/applovin/sdk/AppLovinSdkUtils$Size;
+.method public getAdaptiveSize(Landroid/content/Context;)Lcom/applovin/sdk/AppLovinSdkUtils$Size;
     .locals 1
 
     const/4 v0, -0x1
@@ -456,19 +401,6 @@
     return-object v0
 
     :cond_2
-    sget-object v0, Lcom/applovin/mediation/MaxAdFormat;->CROSS_PROMO:Lcom/applovin/mediation/MaxAdFormat;
-
-    if-ne p0, v0, :cond_3
-
-    new-instance v0, Lcom/applovin/sdk/AppLovinSdkUtils$Size;
-
-    const/4 v1, -0x1
-
-    invoke-direct {v0, v1, v1}, Lcom/applovin/sdk/AppLovinSdkUtils$Size;-><init>(II)V
-
-    return-object v0
-
-    :cond_3
     new-instance v0, Lcom/applovin/sdk/AppLovinSdkUtils$Size;
 
     const/4 v1, 0x0
@@ -491,9 +423,30 @@
 
     sget-object v0, Lcom/applovin/mediation/MaxAdFormat;->LEADER:Lcom/applovin/mediation/MaxAdFormat;
 
+    if-ne p0, v0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_1
+    :goto_0
+    const/4 v0, 0x1
+
+    return v0
+.end method
+
+.method public isBannerOrLeaderAd()Z
+    .locals 1
+
+    sget-object v0, Lcom/applovin/mediation/MaxAdFormat;->BANNER:Lcom/applovin/mediation/MaxAdFormat;
+
     if-eq p0, v0, :cond_1
 
-    sget-object v0, Lcom/applovin/mediation/MaxAdFormat;->CROSS_PROMO:Lcom/applovin/mediation/MaxAdFormat;
+    sget-object v0, Lcom/applovin/mediation/MaxAdFormat;->LEADER:Lcom/applovin/mediation/MaxAdFormat;
 
     if-ne p0, v0, :cond_0
 
@@ -524,10 +477,6 @@
 
     sget-object v0, Lcom/applovin/mediation/MaxAdFormat;->REWARDED:Lcom/applovin/mediation/MaxAdFormat;
 
-    if-eq p0, v0, :cond_1
-
-    sget-object v0, Lcom/applovin/mediation/MaxAdFormat;->REWARDED_INTERSTITIAL:Lcom/applovin/mediation/MaxAdFormat;
-
     if-ne p0, v0, :cond_0
 
     goto :goto_0
@@ -545,29 +494,19 @@
 .end method
 
 .method public toString()Ljava/lang/String;
-    .locals 2
+    .locals 3
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v1, "MaxAdFormat{label=\'"
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     iget-object v1, p0, Lcom/applovin/mediation/MaxAdFormat;->a:Ljava/lang/String;
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v2, "\'}"
 
-    const/16 v1, 0x27
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    const/16 v1, 0x7d
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {v1, v2, v0}, Lmyobfuscated/A7/b;->r(Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
 
     move-result-object v0
 

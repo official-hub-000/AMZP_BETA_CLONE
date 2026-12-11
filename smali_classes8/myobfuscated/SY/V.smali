@@ -1,0 +1,22 @@
+.class public final Lmyobfuscated/SY/V;
+.super Lmyobfuscated/RU/g;
+
+
+# instance fields
+.field public final c:Ljava/util/List;
+
+
+# direct methods
+.method public constructor <init>(Ljava/util/List;)V
+    .locals 1
+
+    const-string v0, "boxes"
+
+    invoke-static {p1, v0}, Lmyobfuscated/Rk0/j;->j(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lmyobfuscated/SY/V;->c:Ljava/util/List;
+
+    return-void
+.end method

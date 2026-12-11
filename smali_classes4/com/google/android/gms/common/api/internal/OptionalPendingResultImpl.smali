@@ -1,0 +1,37 @@
+.class public final Lcom/google/android/gms/common/api/internal/OptionalPendingResultImpl;
+.super Lcom/google/android/gms/common/api/OptionalPendingResult;
+
+
+# annotations
+.annotation build Lcom/google/android/gms/common/annotation/KeepForSdk;
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<R::",
+        "Lcom/google/android/gms/common/api/Result;",
+        ">",
+        "Lcom/google/android/gms/common/api/OptionalPendingResult<",
+        "TR;>;"
+    }
+.end annotation
+
+
+# virtual methods
+.method public final await(JLjava/util/concurrent/TimeUnit;)Lcom/google/android/gms/common/api/Result;
+    .locals 0
+
+    sget-object p1, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+
+    const/4 p1, 0x0
+
+    throw p1
+.end method
+
+.method public final setResultCallback(Lcom/google/android/gms/common/api/ResultCallback;)V
+    .locals 0
+
+    const/4 p1, 0x0
+
+    throw p1
+.end method

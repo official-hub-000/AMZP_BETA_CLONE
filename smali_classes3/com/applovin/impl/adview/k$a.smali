@@ -1,4 +1,4 @@
-.class public interface abstract Lcom/applovin/impl/adview/k$a;
+.class interface abstract Lcom/applovin/impl/adview/k$a;
 .super Ljava/lang/Object;
 
 
@@ -17,5 +17,5 @@
 .method public abstract a()V
 .end method
 
-.method public abstract b()Z
+.method public abstract b()V
 .end method

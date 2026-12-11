@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/widgetRoot" android:background="@drawable/widget_white_background" android:layout_width="344.0dp" android:layout_height="220.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_width="124.0dp" android:layout_height="40.0dp" android:layout_marginTop="8.0dp" android:layout_marginBottom="8.0dp" android:src="@drawable/ic_picsart_logo_white_widget_new" android:layout_marginStart="16.0dp" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="16.0dp" android:baselineAligned="false" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp">
+        <FrameLayout android:layout_gravity="center" android:background="@drawable/widget_background" android:layout_width="148.0dp" android:layout_height="148.0dp" android:layout_marginEnd="16.0dp">
+            <ImageView android:id="@id/widget_image_1" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/widget_placeholder_1" android:scaleType="centerCrop" />
+            <ImageView android:layout_gravity="end|bottom" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_margin="6.0dp" android:src="@drawable/ic_replay_widget" />
+        </FrameLayout>
+        <FrameLayout android:layout_gravity="center" android:background="@drawable/widget_background" android:layout_width="148.0dp" android:layout_height="148.0dp">
+            <ImageView android:id="@id/widget_image_2" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/widget_placeholder_2" android:scaleType="centerCrop" />
+            <ImageView android:layout_gravity="end|bottom" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_margin="6.0dp" android:src="@drawable/ic_replay_widget" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

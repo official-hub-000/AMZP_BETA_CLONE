@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="chronometer_font_size">20.0sp</dimen>
+    <dimen name="manual_carousel_arrow">36.0dp</dimen>
+    <dimen name="padding_vertical">8.0dp</dimen>
+    <dimen name="remix_second_image_margin_top">-40.0dp</dimen>
+    <dimen name="remix_second_image_size">100.0dp</dimen>
+    <dimen name="replay_first_image_width">109.0dp</dimen>
+    <dimen name="replay_second_image_width">81.0dp</dimen>
+    <dimen name="replay_third_image_width">91.0dp</dimen>
+</resources>

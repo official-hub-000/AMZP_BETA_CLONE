@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="@drawable/suggested_artists_background" android:layout_width="@dimen/profile_similar_artists_item_width" android:layout_height="@dimen/profile_similar_artists_item_height"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fresco="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/suggested_user_container" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="8.0dp" android:layout_marginTop="16.0dp" android:layout_marginRight="8.0dp" android:layout_marginBottom="16.0dp">
+        <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <com.facebook.drawee.view.SimpleDraweeView android:id="@id/item_suggested_artists_avatar" android:layout_width="80.0dp" android:layout_height="80.0dp" android:layout_marginBottom="8.0dp" fresco:placeholderImage="@drawable/ic_default_avatar" fresco:placeholderImageScaleType="centerCrop" fresco:roundAsCircle="true" />
+            <com.facebook.drawee.view.SimpleDraweeView android:layout_gravity="right|bottom" android:id="@id/verified_badge" android:visibility="gone" android:layout_width="16.0dp" android:layout_height="16.0dp" android:layout_marginRight="4.0dp" android:layout_marginBottom="8.0dp" fresco:placeholderImage="@drawable/ic_verified_badge" />
+        </FrameLayout>
+        <com.ds.picsart.view.text.PicsartTextView android:ellipsize="end" android:gravity="center" android:id="@id/item_suggested_artists_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="2.0dp" android:maxLines="1" />
+        <com.ds.picsart.view.text.PicsartTextView android:gravity="center" android:id="@id/item_suggested_artists_source" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <ImageView android:layout_gravity="end" android:id="@id/item_suggested_artists_close" android:background="?selectableItemBackground" android:paddingLeft="16.0dp" android:paddingTop="2.0dp" android:paddingRight="2.0dp" android:paddingBottom="16.0dp" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/icon_cross" android:contentDescription="@null" />
+    <com.ds.picsart.view.button.PicsartButton android:layout_gravity="center|bottom" android:id="@id/btn_follow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16.0dp" android:layout_marginTop="@dimen/spacing_medium" android:layout_marginRight="16.0dp" android:layout_marginBottom="16.0dp" android:minWidth="@dimen/btn_small_min_width" android:text="@string/social_follow" android:layout_marginEnd="8.0dp" />
+</FrameLayout>

@@ -1,0 +1,26 @@
+.class public final Lcom/google/android/gms/ads/internal/client/zzda;
+.super Lcom/google/android/gms/internal/ads/zzbel;
+
+# interfaces
+.implements Lcom/google/android/gms/ads/internal/client/zzdc;
+
+
+# virtual methods
+.method public final zze()V
+    .locals 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    const/4 v0, 0x1
+
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/ads/zzbel;->zza()Landroid/os/Parcel;
+
+    move-result-object v1
+
+    invoke-virtual {p0, v0, v1}, Lcom/google/android/gms/internal/ads/zzbel;->zzda(ILandroid/os/Parcel;)V
+
+    return-void
+.end method

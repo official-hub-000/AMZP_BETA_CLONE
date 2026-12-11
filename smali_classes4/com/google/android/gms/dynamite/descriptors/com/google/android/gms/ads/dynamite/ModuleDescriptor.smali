@@ -2,10 +2,24 @@
 .super Ljava/lang/Object;
 
 
+# annotations
+.annotation build Lcom/google/android/gms/common/util/DynamiteApi;
+.end annotation
+
+.annotation build Lcom/google/android/gms/common/util/RetainForClient;
+.end annotation
+
+
 # static fields
 .field public static final MODULE_ID:Ljava/lang/String; = "com.google.android.gms.ads.dynamite"
+    .annotation build Lcom/google/android/gms/common/util/RetainForClient;
+    .end annotation
+.end field
 
-.field public static final MODULE_VERSION:I = 0xe91675b
+.field public static final MODULE_VERSION:I = 0xf2edf10
+    .annotation build Lcom/google/android/gms/common/util/RetainForClient;
+    .end annotation
+.end field
 
 
 # direct methods

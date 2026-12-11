@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@id/iv_header" android:layout_width="match_parent" android:layout_height="wrap_content" android:src="@drawable/notifications_image" android:scaleType="centerCrop" android:importantForAccessibility="no" />
+            <com.ds.picsart.view.divider.PicsartDivider android:layout_gravity="center_horizontal" android:id="@id/drag_handle" android:layout_width="@dimen/handle_width" android:layout_height="@dimen/handle_height" />
+            <ImageView android:layout_gravity="right|top" android:id="@id/iv_close" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_cross" />
+        </FrameLayout>
+        <com.ds.picsart.view.text.PicsartTextView android:id="@id/tv_title" android:layout_width="match_parent" android:layout_height="40.0dp" />
+        <com.ds.picsart.view.text.PicsartTextView android:id="@id/tv_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <androidx.recyclerview.widget.RecyclerView android:orientation="vertical" android:id="@id/rv_options" android:layout_width="match_parent" android:layout_height="wrap_content" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+        <com.ds.picsart.view.text.PicsartTextView android:id="@id/tv_note" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <com.ds.picsart.view.button.PicsartButton android:id="@id/btn_primary" android:layout_width="match_parent" android:layout_height="wrap_content" android:contentDescription="continue_button" />
+        <com.ds.picsart.view.button.PicsartButton android:id="@id/btn_cancel" android:layout_width="match_parent" android:layout_height="wrap_content" android:contentDescription="no_button" />
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

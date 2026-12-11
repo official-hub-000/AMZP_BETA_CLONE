@@ -1,0 +1,10 @@
+.class public interface abstract Lcom/inmobi/media/gk;
+.super Ljava/lang/Object;
+
+
+# virtual methods
+.method public abstract a()V
+.end method
+
+.method public abstract a(Landroid/graphics/SurfaceTexture;)V
+.end method

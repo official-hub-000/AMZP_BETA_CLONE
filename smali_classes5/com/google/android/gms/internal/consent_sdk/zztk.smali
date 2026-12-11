@@ -1,0 +1,6 @@
+.class public interface abstract Lcom/google/android/gms/internal/consent_sdk/zztk;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/google/android/gms/internal/consent_sdk/zztm;
+.implements Lcom/google/android/gms/internal/consent_sdk/zztl;

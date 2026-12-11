@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingLeft="16.0dp" android:paddingTop="8.0dp" android:paddingRight="16.0dp" android:paddingBottom="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="16.0dp" android:paddingVertical="8.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.appcompat.widget.AppCompatTextView android:textSize="16.0sp" android:textColor="@color/primary_text_color" android:id="@id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/settings_environment" />
+    <androidx.appcompat.widget.AppCompatTextView android:textSize="14.0sp" android:textColor="@color/secondary_text_color" android:id="@id/current_environment_url" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <RadioGroup android:orientation="horizontal" android:id="@id/environment_group" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.google.android.material.radiobutton.MaterialRadioButton android:textColor="@color/primary_text_color" android:id="@id/prod" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/prod" android:layout_weight="1.0" />
+        <com.google.android.material.radiobutton.MaterialRadioButton android:textColor="@color/primary_text_color" android:id="@id/stage" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/stage" android:layout_weight="1.0" />
+        <com.google.android.material.radiobutton.MaterialRadioButton android:textColor="@color/primary_text_color" android:id="@id/dev" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/dev" android:layout_weight="1.0" />
+    </RadioGroup>
+</LinearLayout>

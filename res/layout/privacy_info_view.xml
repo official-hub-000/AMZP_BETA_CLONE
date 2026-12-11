@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.ds.picsart.view.text.PicsartTextView android:id="@id/about_visibility_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/replay_about_visibility" />
+    <com.ds.picsart.view.text.PicsartTextView android:textColor="@color/iconTypographyTetriary" android:id="@id/about_visibility_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/replay_folders_visible_to_you" />
+</LinearLayout>

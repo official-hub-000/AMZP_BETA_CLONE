@@ -18,8 +18,3 @@
 
     return-void
 .end method
-
-
-# virtual methods
-.method public abstract toJsonObject()Lorg/json/JSONObject;
-.end method

@@ -1,0 +1,104 @@
+{
+  "screens": [
+    {
+      "screen_name": "default",
+      "close_button": {
+        "show": true,
+        "alignment": "left"
+      },
+      "banner": {
+        "type": "image",
+        "text_alignment": "bottom",
+        "items": [
+          {
+            "url": "https://cdn140.picsart.com/80251654523598324250.webp"
+          }
+        ]
+      },
+      "header": {
+        "subtitle": {
+          "text": "__monetization_premium_access_tools__",
+          "color": "#000000"
+        },
+        "title": {
+          "bold": true,
+          "text": "__monetization_world_of_extraordinary_edits__",
+          "color": "#000000"
+        },
+        "vertical_alignment": "bottom"
+      },
+      "buttons": [
+        {
+          "title": "__monetization_free_trial__",
+          "sub_button_text": "__subscription_yearly_a_month__",
+          "sub_button_text_color": "#888888",
+          "package_id": "picsart_gold_yearly",
+          "bg_color": "#158380",
+          "text_color": "#FFFFFF",
+          "style": "fill"
+        },
+        {
+          "title": "__subscription_monthly_price__",
+          "package_id": "picsart_gold_monthly",
+          "bg_color": "#158380",
+          "text_color": "#158380",
+          "style": "stroke"
+        }
+      ],
+      "radio_buttons": {
+        "purchase_on_select": false,
+        "continue_button_view": {
+          "accent_colors": [
+            "#158380",
+            "#158380"
+          ],
+          "style": "fill",
+          "text_color": "#FFFFFF"
+        },
+        "buttons": [
+          {
+            "title": "__monetization_months__",
+            "right_text_first": "__monetization_total__",
+            "right_text_second": "%s",
+            "buy_button_text": "__monetization_continue__",
+            "buy_button_sub_text": "__monetization_free_trial__",
+            "package_id": "picsart_gold_yearly",
+            "selected": true,
+            "had_title": "__monetization_months__",
+            "had_subtitle": "blank",
+            "had_right_text_first": "__monetization_total__",
+            "had_right_text_second": "%s",
+            "had_buy_button_text": "__monetization_continue__",
+            "had_buy_button_sub_text": "blank",
+            "sub_button_text": "__monetization_renews_automatically__",
+            "sub_button_text_color": "#888888"
+          },
+          {
+            "title": "__monetization_month__",
+            "buy_button_text": "__monetization_continue__",
+            "package_id": "picsart_gold_monthly",
+            "selected": false,
+            "sub_button_text": "__monetization_renews_automatically__",
+            "sub_button_text_color": "#888888"
+          }
+        ]
+      },
+      "footer": [
+        {
+          "title": "__subscription_terms_of_use__",
+          "action": "https://picsart.com/terms-and-conditions?hl=en"
+        },
+        {
+          "title": "__subscription_privacy_policy__",
+          "action": "https://picsart.com/privacy-policy?hl=en"
+        }
+      ]
+    }
+  ],
+  "mapping": [
+    {
+      "touchpoint": "default",
+      "screen": "default"
+    }
+  ]
+}

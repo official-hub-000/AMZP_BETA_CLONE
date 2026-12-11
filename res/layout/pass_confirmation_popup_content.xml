@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textSize="16.0sp" android:textColor="@color/gray_8" android:ellipsize="end" android:gravity="center_vertical" android:layout_gravity="start|center" android:id="@id/header_text" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <com.google.android.material.textfield.TextInputLayout android:id="@id/pass_confirm_edit_text_layout" android:layout_width="match_parent" android:layout_height="wrap_content" app:hintEnabled="false">
+        <com.google.android.material.textfield.TextInputEditText android:theme="@style/PasswordChangeEditTextStyle" android:id="@id/pass_confirm_edit_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" android:textCursorDrawable="@null" />
+    </com.google.android.material.textfield.TextInputLayout>
+</LinearLayout>

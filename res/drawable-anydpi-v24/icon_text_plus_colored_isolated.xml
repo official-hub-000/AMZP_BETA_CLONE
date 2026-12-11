@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="24.0dp" android:width="36.0dp" android:viewportWidth="36.0" android:viewportHeight="24.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <path android:fillColor="@drawable/$icon_text_plus_colored_isolated__0" android:pathData="M31.88,18c2.417,0 4.12,-1.319 4.12,-3.478 0,-2.357 -1.914,-2.967 -3.714,-3.544 -1.72,-0.527 -2.157,-0.907 -2.157,-1.615 0,-0.66 0.551,-1.154 1.492,-1.154 1.151,0 1.768,0.61 2.173,1.483l1.882,-1.104C34.913,6.973 33.486,6 31.62,6c-1.947,0 -3.73,1.253 -3.73,3.429 0,2.192 1.686,2.934 3.422,3.445 1.686,0.494 2.449,0.824 2.449,1.68 0,0.644 -0.47,1.22 -1.817,1.22 -1.411,0 -2.206,-0.692 -2.611,-1.763l-1.914,1.137C28.036,16.863 29.56,18 31.88,18" />
+    <path android:fillColor="@drawable/$icon_text_plus_colored_isolated__1" android:pathData="M21.64,18c2.498,0 4.347,-1.517 4.347,-4.005V6.23H23.75v7.582c0,1.121 -0.584,1.962 -2.108,1.962s-2.109,-0.84 -2.109,-1.962V6.231H17.31v7.764c0,2.489 1.85,4.005 4.33,4.005" />
+    <path android:fillColor="@drawable/$icon_text_plus_colored_isolated__2" android:pathData="M11.805,15.593V6.231H9.567v11.538h6.569v-2.176z" />
+    <path android:fillColor="@drawable/$icon_text_plus_colored_isolated__3" android:pathData="M4.233,6.23H0v11.54h2.238v-3.792h1.995c2.19,0 3.877,-1.714 3.877,-3.874 0,-2.159 -1.687,-3.873 -3.877,-3.873m0,5.622H2.238V8.357h1.995c0.957,0 1.655,0.742 1.655,1.747 0,0.99 -0.698,1.748 -1.655,1.748" />
+</vector>

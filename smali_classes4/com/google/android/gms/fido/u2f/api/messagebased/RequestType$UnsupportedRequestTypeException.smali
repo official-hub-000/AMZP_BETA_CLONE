@@ -17,11 +17,11 @@
 .method public constructor <init>(Ljava/lang/String;)V
     .locals 1
 
+    const-string v0, "Unsupported request type "
+
     invoke-static {p1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p1
-
-    const-string v0, "Unsupported request type "
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
 

@@ -1,0 +1,408 @@
+[
+  {
+    "name" : "Love",
+    "category_id" : "love",
+    "category_icon" : "category_sticker_love.png",
+    "items" : [
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/icons/i_clipart_love_1.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/clipart_1.svg",
+        "resource_id" : "clipart_1"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/icons/i_clipart_love_2.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/clipart_2.svg",
+        "resource_id" : "clipart_2"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/icons/i_clipart_love_3.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/clipart_3.svg",
+        "resource_id" : "clipart_3"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/icons/i_clipart_love_4.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/clipart_4.svg",
+        "resource_id" : "clipart_4"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/icons/i_clipart_love_5.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/clipart_5.svg",
+        "resource_id" : "clipart_5"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/icons/i_clipart_love_6.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/clipart_6.svg",
+        "resource_id" : "clipart_6"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/icons/i_clipart_love_7.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/clipart_7.svg",
+        "resource_id" : "clipart_7"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/icons/i_clipart_love_8.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/clipart_8.svg",
+        "resource_id" : "clipart_8"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/icons/i_clipart_love_9.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/clipart_9.svg",
+        "resource_id" : "clipart_9"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/icons/i_clipart_love_10.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/clipart_10.svg",
+        "resource_id" : "clipart_10"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/icons/i_clipart_love_11.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/clipart_11.svg",
+        "resource_id" : "clipart_11"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/icons/i_clipart_love_12.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/clipart_12.svg",
+        "resource_id" : "clipart_12"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/icons/i_clipart_love_13.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/clipart_13.svg",
+        "resource_id" : "clipart_13"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/icons/i_clipart_love_14.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/clipart_14.svg",
+        "resource_id" : "clipart_14"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/icons/i_clipart_love_15.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/clipart_15.svg",
+        "resource_id" : "clipart_15"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/icons/i_clipart_love_16.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/clipart_16.svg",
+        "resource_id" : "clipart_16"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/icons/i_clipart_love_17.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/clipart_17.svg",
+        "resource_id" : "clipart_17"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/icons/i_clipart_love_18.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/clipart_18.svg",
+        "resource_id" : "clipart_18"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/icons/i_clipart_love_19.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/clipart_19.svg",
+        "resource_id" : "clipart_19"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/icons/i_clipart_love_20.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/love/clipart_20.svg",
+        "resource_id" : "clipart_20"
+      }
+    ]
+  },
+  {
+    "name": "Emotion",
+    "category_id": "emotion",
+    "category_icon": "category_sticker_emotion.png",
+    "items": [
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/icons/i_clipart_emotion_1.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/clipart_1.svg",
+        "fill_type" : "absolute",
+        "resource_id" : "clipart_1"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/icons/i_clipart_emotion_2.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/clipart_2.svg",
+        "fill_type" : "absolute",
+        "resource_id" : "clipart_2"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/icons/i_clipart_emotion_3.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/clipart_3.svg",
+        "fill_type" : "absolute",
+        "resource_id" : "clipart_3"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/icons/i_clipart_emotion_4.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/clipart_4.svg",
+        "fill_type" : "absolute",
+        "resource_id" : "clipart_4"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/icons/i_clipart_emotion_5.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/clipart_5.svg",
+        "fill_type" : "absolute",
+        "resource_id" : "clipart_5"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/icons/i_clipart_emotion_6.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/clipart_6.svg",
+        "fill_type" : "absolute",
+        "resource_id" : "clipart_6"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/icons/i_clipart_emotion_7.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/clipart_7.svg",
+        "fill_type" : "absolute",
+        "resource_id" : "clipart_7"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/icons/i_clipart_emotion_8.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/clipart_8.svg",
+        "fill_type" : "absolute",
+        "resource_id" : "clipart_8"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/icons/i_clipart_emotion_9.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/clipart_9.svg",
+        "fill_type" : "absolute",
+        "resource_id" : "clipart_9"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/icons/i_clipart_emotion_10.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/clipart_10.svg",
+        "fill_type" : "absolute",
+        "resource_id" : "clipart_10"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/icons/i_clipart_emotion_11.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/clipart_11.svg",
+        "fill_type" : "absolute",
+        "resource_id" : "clipart_11"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/icons/i_clipart_emotion_12.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/clipart_12.svg",
+        "fill_type" : "absolute",
+        "resource_id" : "clipart_12"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/icons/i_clipart_emotion_13.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/clipart_13.svg",
+        "fill_type" : "absolute",
+        "resource_id" : "clipart_13"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/icons/i_clipart_emotion_14.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/clipart_14.svg",
+        "fill_type" : "absolute",
+        "resource_id" : "clipart_14"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/icons/i_clipart_emotion_15.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/clipart_15.svg",
+        "fill_type" : "absolute",
+        "resource_id" : "clipart_15"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/icons/i_clipart_emotion_16.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/clipart_16.svg",
+        "fill_type" : "absolute",
+        "resource_id" : "clipart_16"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/icons/i_clipart_emotion_17.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/clipart_17.svg",
+        "fill_type" : "absolute",
+        "resource_id" : "clipart_17"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/icons/i_clipart_emotion_18.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/clipart_18.svg",
+        "fill_type" : "absolute",
+        "resource_id" : "clipart_18"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/icons/i_clipart_emotion_19.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/clipart_19.svg",
+        "fill_type" : "absolute",
+        "resource_id" : "clipart_19"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/icons/i_clipart_emotion_20.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/emotion/clipart_20.svg",
+        "fill_type" : "absolute",
+        "resource_id" : "clipart_20"
+      }
+    ]
+  },
+  {
+    "name": "Birthday",
+    "category_id": "birthday",
+    "category_icon": "category_sticker_birthday.png",
+    "items": [
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_1.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_1.svg",
+        "resource_id" : "clipart_1"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_2.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_2.svg",
+        "resource_id" : "clipart_2"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_3.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_3.svg",
+        "resource_id" : "clipart_3"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_4.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_4.svg",
+        "resource_id" : "clipart_4"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_5.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_5.svg",
+        "resource_id" : "clipart_5"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_6.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_6.svg",
+        "resource_id" : "clipart_6"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_7.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_7.svg",
+        "resource_id" : "clipart_7"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_8.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_8.svg",
+        "resource_id" : "clipart_8"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_9.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_9.svg",
+        "resource_id" : "clipart_9"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_10.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_10.svg",
+        "resource_id" : "clipart_10"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_11.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_11.svg",
+        "resource_id" : "clipart_11"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_12.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_12.svg",
+        "resource_id" : "clipart_12"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_13.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_13.svg",
+        "resource_id" : "clipart_13"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_14.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_14.svg",
+        "resource_id" : "clipart_14"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_15.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_15.svg",
+        "resource_id" : "clipart_15"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_16.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_16.svg",
+        "resource_id" : "clipart_16"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_17.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_17.svg",
+        "resource_id" : "clipart_17"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_18.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_18.svg",
+        "resource_id" : "clipart_18"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_19.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_19.svg",
+        "resource_id" : "clipart_19"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_20.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_20.svg",
+        "resource_id" : "clipart_20"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_21.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_21.svg",
+        "resource_id" : "clipart_21"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_22.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_22.svg",
+        "resource_id" : "clipart_22"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_23.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_23.svg",
+        "resource_id" : "clipart_23"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_24.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_24.svg",
+        "resource_id" : "clipart_24"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_25.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_25.svg",
+        "resource_id" : "clipart_25"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_26.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_26.svg",
+        "resource_id" : "clipart_26"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_27.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_27.svg",
+        "resource_id" : "clipart_27"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_28.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_28.svg",
+        "resource_id" : "clipart_28"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_29.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_29.svg",
+        "resource_id" : "clipart_29"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_30.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_30.svg",
+        "resource_id" : "clipart_30"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_31.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_31.svg",
+        "resource_id" : "clipart_31"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_32.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_32.svg",
+        "resource_id" : "clipart_32"
+      },
+      {
+        "icon_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/icons/i_clipart_birthday_33.png",
+        "resource_url" : "https://pastatic.picsart.com/windows/stickers_ver7/birthday/clipart_33.svg",
+        "resource_id" : "clipart_33"
+      }
+    ]
+  }
+]

@@ -2,7 +2,7 @@
 .super Ljava/lang/Object;
 
 # interfaces
-.implements Lcom/vungle/ads/LxM;
+.implements Lcom/vungle/ads/InitializationListener;
 
 
 # annotations
@@ -11,7 +11,7 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x0
+    accessFlags = 0x1
     name = null
 .end annotation
 
@@ -23,8 +23,13 @@
 
 
 # direct methods
-.method constructor <init>(Lcom/applovin/mediation/adapters/VungleMediationAdapter;Lcom/applovin/mediation/adapter/MaxAdapter$OnCompletionListener;)V
+.method public constructor <init>(Lcom/applovin/mediation/adapters/VungleMediationAdapter;Lcom/applovin/mediation/adapter/MaxAdapter$OnCompletionListener;)V
     .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
     iput-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter$1;->this$0:Lcom/applovin/mediation/adapters/VungleMediationAdapter;
 
@@ -39,6 +44,14 @@
 # virtual methods
 .method public onError(Lcom/vungle/ads/VungleError;)V
     .locals 2
+
+    invoke-static {}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->access$100()Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
 
     iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter$1;->this$0:Lcom/applovin/mediation/adapters/VungleMediationAdapter;
 

@@ -1,0 +1,17 @@
+.class public final Lcom/google/android/gms/auth/api/signin/GoogleSignInStatusCodes;
+.super Lcom/google/android/gms/common/api/CommonStatusCodes;
+
+
+# annotations
+.annotation runtime Ljava/lang/Deprecated;
+.end annotation
+
+
+# direct methods
+.method private constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Lcom/google/android/gms/common/api/CommonStatusCodes;-><init>()V
+
+    return-void
+.end method

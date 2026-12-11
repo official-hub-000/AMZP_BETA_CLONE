@@ -1,0 +1,71 @@
+{
+    "name": "GraphBlend",
+    "creator_name": "REffect",
+    "types": {
+        "fade0pType": {
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 0,
+            "parameterType": "kParameterFade",
+            "type": "Int",
+            "minValue": 0
+        }
+    },
+    "graph":{
+        "blend_mode":{
+            "kernel":"Scaliar"
+        },
+        "source":{
+            "kernel":"Image"
+        },
+        "blend":{
+            "kernel":"Blend",
+            "inputs":{
+                "top":"source.value",
+                "bottom":"source.value",
+                "blend_mode":"blend_mode.value"
+            }
+        },
+        "destination":{
+            "kernel":"Image",
+            "inputs":{
+                "value":"blend.output"
+            }
+        }
+    },
+    "params": {
+        "fade": "fade0pType",
+        "blendmode": {
+            "priority": 1500,
+            "type": "Enum",
+            "value": 0,
+            "graphNode":"blend_mode",
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ]
+        }
+    }
+}

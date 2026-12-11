@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="200.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/permission_mode_container" android:layout_width="0.0dp" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <FrameLayout android:id="@id/permission_container" android:layout_width="0.0dp" android:layout_height="200.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        <ImageView android:id="@id/close_card_button" android:visibility="gone" android:layout_width="48.0dp" android:layout_height="48.0dp" android:scaleType="centerInside" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <com.ds.clean.viewGroup.container.LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/manageable_container" android:layout_width="0.0dp" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.5">
+        <com.ds.picsart.view.text.PicsartTextView android:id="@id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.ds.picsart.view.text.PicsartTextView android:gravity="center_horizontal" android:id="@id/tvMessage" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.ds.picsart.view.button.PicsartButton android:textSize="@dimen/textSize_14" android:id="@id/permissionButton" android:layout_width="match_parent" android:layout_height="40.0dp" />
+    </com.ds.clean.viewGroup.container.LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

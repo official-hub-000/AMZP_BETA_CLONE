@@ -1,0 +1,87 @@
+{
+    "name": "BWHDR",
+    "types": {
+        "int25pType": {
+            "maxValue": 100,
+            "value": 25,
+            "type": "Int",
+            "minValue": 0
+        },
+        "fade0pType": {
+            "maxValue": 100,
+            "value": 0,
+            "parameterType": "kParameterFade",
+            "type": "Int",
+            "minValue": 0
+        }
+    },
+    "mipmap":{
+        "large":[1, 9],
+        "medium-ios-large":[1, 10]
+    },
+    "params": {
+        "saturation": {
+            "maxValue": 100,
+            "private": true,
+            "value": 0,
+            "type": "Int",
+            "minValue": 0
+        },
+        "unsharp": {
+            "priority": 900,
+            "maxValue": 100,
+            "value": 100,
+            "type": "Int",
+            "minValue": 0
+        },
+        "blur": {
+            "base": "int25pType",
+            "priority": 800
+        },
+        "fade": {
+            "base": "fade0pType",
+            "private": true
+        },
+        "mode": {
+            "private": true,
+            "type": "Enum",
+            "value": 1,
+            "enumValues": [
+                           "Mode1",
+                           "Mode2"
+                           ]
+        },
+        "blendmode": {
+            "priority": 1500,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ]
+        }
+    }
+}

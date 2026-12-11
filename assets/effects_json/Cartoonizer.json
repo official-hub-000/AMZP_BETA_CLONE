@@ -1,0 +1,91 @@
+{
+	"name": "Cartoonizer",
+	"memory": {
+		"rs": "s+4*s+4*s"
+	},
+	"types": {
+		"int50pType": {
+			"maxValue": 100,
+			"value": 50,
+			"type": "Int",
+			"minValue": 0
+		},
+		"fade0pType": {
+			"priority": 1000,
+			"maxValue": 100,
+			"value": 0,
+			"parameterType": "kParameterFade",
+			"type": "Int",
+			"minValue": 0
+		}
+	},
+    "postLowMemoryNotification" : true,
+	"mipmap":{
+		"android-large":[0, 9],
+        "medium-ios-large":[0, 10]
+	},
+	"params": {
+		"mask2": {
+			"priority": 600,
+			"base": "int50pType",
+			"value": 3
+		},
+		"magic1": {
+			"priority": 700,
+			"maxValue": 255,
+			"value": 190,
+			"type": "Int",
+			"minValue": 0
+		},
+		"mask1": {
+			"priority": 500,
+			"base": "int50pType",
+			"value": 12
+		},
+		"magic2": {
+			"priority": 800,
+			"maxValue": 255,
+			"value": 240,
+			"type": "Int",
+			"minValue": 0
+		},
+		"fade": "fade0pType",
+		"median": {
+			"priority": 900,
+			"base": "int50pType",
+			"value": 27
+		},
+		"blendmode": {
+			"priority": 1500,
+			"type": "Enum",
+			"value": 0,
+			"parameterType": "kParameterBlendMode",
+			"enumValues": [
+				"Normal",
+				"Multiply",
+				"Screen",
+				"Overlay",
+				"Darken",
+				"Lighten",
+				"ColorDodge",
+				"ColorBurn",
+				"SoftLight",
+				"HardLight",
+				"Difference",
+				"Exclusion",
+				"Clear",
+				"Copy",
+				"SourceIn",
+				"SourceOut",
+				"SourceAtop",
+				"DestinationOver",
+				"DestinationIn",
+				"DestinationOut",
+				"DestinationAtop",
+				"XOR",
+				"PlusDarker",
+				"PlusLighte"
+			]
+		}
+	}
+}

@@ -13,22 +13,6 @@
         <item name="android:keyboardNavigationCluster">true</item>
     </style>
     <style name="Base.Widget.AppCompat.Toolbar" parent="@style/Base.V26.Widget.AppCompat.Toolbar" />
-    <style name="FirebaseUI.TextInputEditText.EmailField" parent="@style/FirebaseUI.TextInputEditText">
-        <item name="android:inputType">textEmailAddress</item>
-        <item name="android:autofillHints">emailAddress</item>
-    </style>
-    <style name="FirebaseUI.TextInputEditText.NameField" parent="@style/FirebaseUI.TextInputEditText">
-        <item name="android:inputType">textCapWords</item>
-        <item name="android:autofillHints">name</item>
-    </style>
-    <style name="FirebaseUI.TextInputEditText.PasswordField" parent="@style/FirebaseUI.TextInputEditText">
-        <item name="android:inputType">textPassword</item>
-        <item name="android:autofillHints">password</item>
-    </style>
-    <style name="FirebaseUI.TextInputEditText.PhoneField" parent="@style/FirebaseUI.TextInputEditText">
-        <item name="android:inputType">phone</item>
-        <item name="android:autofillHints">phone</item>
-    </style>
     <style name="Widget.Design.AppBarLayout" parent="@android:style/Widget">
         <item name="android:background">?colorPrimary</item>
         <item name="android:stateListAnimator">@animator/design_appbar_state_list_animator</item>

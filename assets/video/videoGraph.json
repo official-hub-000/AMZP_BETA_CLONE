@@ -1,0 +1,71 @@
+{
+  "graph": {
+    "input_coordinates": {
+      "kernel": "Buffer",
+      "set-inputs": {
+        "value": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "track0->2dto3d": {
+      "kernel": "2Dto3D",
+      "inputs": {
+        "points": "input_coordinates.value"
+      }
+    },
+    "center": {
+      "kernel": "Buffer",
+      "set-inputs": {
+        "value": [
+          0.5,
+          0.5,
+          0.0
+        ]
+      }
+    },
+    "track0->rotation": {
+      "kernel": "Float",
+      "set-inputs": {
+        "value": 0.0
+      }
+    },
+    "coordinates_transform": {
+      "kernel": "MakeTransform3D",
+      "inputs": {
+        "points": "track0->2dto3d.points:Buffer_Float",
+        "center": "center.value:Buffer_Float",
+        "rZ": "track0->rotation.value:Float"
+      }
+    },
+    "track0->3dto2d": {
+      "kernel": "3Dto2D",
+      "inputs": {
+        "points": "coordinates_transform.output:Buffer_Float"
+      }
+    },
+    "camera": {
+      "kernel": "Camera"
+    },
+    "track0": {
+      "kernel": "Stream",
+      "inputs": {
+        "input": "camera.value",
+        "input_coord": "track0->3dto2d.points"
+      }
+    },
+    "videoSticker": {
+      "kernel": "Copy",
+      "inputs": {
+        "image": "track0.output:Image_ARGB_8888"
+      }
+    }
+  }
+}

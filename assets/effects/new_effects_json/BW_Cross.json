@@ -1,0 +1,122 @@
+{
+    "graph": {
+        "bwCross": {
+            "inputs": {
+                "amount": "castedAmount.output",
+                "bwFade": "params:bwFade.value",
+                "bwMode": "params:bwMode.value",
+                "contrast": "castedContrast.output",
+                "mode": "params:mode.value",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "BWCrossEffect"
+        },
+        "castedAmount": {
+            "inputs": {
+                "input": "params:amount.value"
+            },
+            "kernel": "Cast"
+        },
+        "castedContrast": {
+            "inputs": {
+                "input": "params:contrast.value"
+            },
+            "kernel": "Cast"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "bwCross.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "name": "BW_Cross",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "contrast",
+            "type": "int",
+            "value": 0
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "amount",
+            "type": "int",
+            "value": 25
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "bwFade",
+            "private": true,
+            "type": "int",
+            "value": 0
+        },
+        {
+            "name": "mode",
+            "private": true,
+            "type": "enum",
+            "value": 0,
+            "values": [
+                "Mode1",
+                "Mode2"
+            ]
+        },
+        {
+            "name": "bwMode",
+            "private": true,
+            "type": "enum",
+            "value": 1,
+            "values": [
+                "Default",
+                "Red",
+                "Green",
+                "Blue"
+            ]
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "fade": {
+                "param": {
+                    "name": "fade",
+                    "private": true
+                }
+            },
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

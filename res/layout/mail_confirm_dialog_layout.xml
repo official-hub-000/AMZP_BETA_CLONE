@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="@color/canvas" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.picsart.studio.views.PicsartProgressBar android:layout_gravity="center" android:id="@id/send_progress_bar" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <ScrollView android:id="@id/content_scrollview" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/main_content" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@id/email_confirm_image" android:layout_width="wrap_content" android:layout_height="96.0dp" android:layout_marginTop="56.0dp" android:src="@drawable/ic_email_dmca" />
+            <TextView android:textSize="16.0sp" android:textColor="@color/typography" android:gravity="center" android:id="@id/description" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="72.0dp" android:layout_marginTop="8.0dp" android:layout_marginRight="72.0dp" android:text="@string/dmca_only_confirmed_email" android:layout_marginStart="72.0dp" android:layout_marginEnd="72.0dp" />
+            <com.google.android.material.textfield.TextInputLayout android:theme="@style/ShareToPinterestTextFieldTheme" android:id="@id/dmca_email_input" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp" style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/gen_email" android:inputType="textEmailAddress" android:imeOptions="actionDone" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.picsart.studio.reusableviews.button.PicsartButton android:enabled="true" android:id="@id/send_confirm_btn" android:layout_width="232.0dp" android:layout_height="wrap_content" android:layout_marginTop="56.0dp" android:layout_marginBottom="16.0dp" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp" app:button_text="@string/btn_send_email" app:button_type="medium" app:button_view_type="pink_gradient" />
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

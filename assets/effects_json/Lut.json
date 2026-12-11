@@ -1,0 +1,72 @@
+{
+    "creator_name": "REffect",
+    "graph": {
+        "destination": {
+            "inputs": {
+                "value": "lut.output"
+            },
+            "kernel": "Image"
+        },
+        "lut": {
+            "inputs": {
+                "path": {},
+                "source": "source.value"
+            },
+            "kernel": "LUT3D"
+        },
+        "source": {
+            "kernel": "Image"
+        }
+    },
+    "name": "Lut",
+    "mipmap": {
+        "large": [-1],
+        "medium": [-1],
+        "small": [-1]
+    },
+    "params": {
+        "blendmode": {
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ],
+            "parameterType": "kParameterBlendMode",
+            "priority": 1500,
+            "type": "Enum",
+            "value": 0
+        },
+        "fade": "fade0pType"
+    },
+    "types": {
+        "fade0pType": {
+            "maxValue": 100,
+            "minValue": 0,
+            "parameterType": "kParameterFade",
+            "priority": 1000,
+            "type": "Int",
+            "value": 0
+        }
+    }
+}

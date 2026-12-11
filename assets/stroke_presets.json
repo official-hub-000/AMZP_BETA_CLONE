@@ -1,0 +1,70 @@
+[
+  {
+    "id": "0",
+    "name": "solid",
+    "paths": [
+      {
+        "type": "solid"
+      }
+    ],
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/d4625dbc-0f5c-4454-bc2e-7025eb8b9339.png"
+  },
+  {
+    "id": "1",
+    "name": "dashed",
+    "paths": [
+      {
+        "type": "dash",
+        "dash_pattern": [
+          0.05,
+          0.05
+        ]
+      }
+    ],
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/585ea233-8390-4597-98f0-71cb8a0e2b3a.png"
+  },
+  {
+    "id": "2",
+    "name": "dotted",
+    "paths": [
+      {
+        "type": "dash",
+        "dash_pattern": [
+          0.0,
+          0.05
+        ]
+      }
+    ],
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/221b4c14-480c-4c8d-8e32-f52b1a62eae5.png"
+  },
+  {
+    "id": "3",
+    "name": "dash_dot",
+    "paths": [
+      {
+        "type": "dash",
+        "dash_pattern": [
+          0.05,
+          0.05,
+          0.0,
+          0.05
+        ]
+      }
+    ],
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/42e1c2ee-24c6-4ce2-93cc-807f9e652e87.png"
+  },
+  {
+    "id": "4",
+    "name": "long_dash",
+    "paths": [
+      {
+        "type": "dash",
+        "dash_pattern": [
+          0.1,
+          0.1
+        ]
+      }
+    ],
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/03cb0663-b253-40af-b4ac-c0e7b153f3bb.png"
+  }
+]

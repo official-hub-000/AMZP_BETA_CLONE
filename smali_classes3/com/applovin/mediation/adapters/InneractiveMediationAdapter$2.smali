@@ -11,7 +11,7 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x0
+    accessFlags = 0x1
     name = null
 .end annotation
 
@@ -23,8 +23,13 @@
 
 
 # direct methods
-.method constructor <init>(Lcom/applovin/mediation/adapters/InneractiveMediationAdapter;Lcom/applovin/mediation/adapter/listeners/MaxInterstitialAdapterListener;)V
+.method public constructor <init>(Lcom/applovin/mediation/adapters/InneractiveMediationAdapter;Lcom/applovin/mediation/adapter/listeners/MaxInterstitialAdapterListener;)V
     .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
     iput-object p1, p0, Lcom/applovin/mediation/adapters/InneractiveMediationAdapter$2;->this$0:Lcom/applovin/mediation/adapters/InneractiveMediationAdapter;
 
@@ -70,31 +75,27 @@
 .end method
 
 .method public onAdEnteredErrorState(Lcom/fyber/inneractive/sdk/external/InneractiveAdSpot;Lcom/fyber/inneractive/sdk/external/InneractiveUnitController$AdDisplayError;)V
-    .locals 3
+    .locals 2
 
     new-instance p1, Lcom/applovin/mediation/adapter/MaxAdapterError;
 
-    const/4 v0, 0x0
+    sget-object v0, Lcom/applovin/mediation/adapter/MaxAdapterError;->AD_DISPLAY_FAILED:Lcom/applovin/mediation/adapter/MaxAdapterError;
+
+    const/4 v1, 0x0
 
     invoke-virtual {p2}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
     move-result-object p2
 
-    const/16 v1, -0x106d
-
-    const-string v2, "Ad Display Failed"
-
-    invoke-direct {p1, v1, v2, v0, p2}, Lcom/applovin/mediation/adapter/MaxAdapterError;-><init>(ILjava/lang/String;ILjava/lang/String;)V
+    invoke-direct {p1, v0, v1, p2}, Lcom/applovin/mediation/adapter/MaxAdapterError;-><init>(Lcom/applovin/mediation/adapter/MaxAdapterError;ILjava/lang/String;)V
 
     iget-object p2, p0, Lcom/applovin/mediation/adapters/InneractiveMediationAdapter$2;->this$0:Lcom/applovin/mediation/adapters/InneractiveMediationAdapter;
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v1, "Interstitial failed to show: "
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
@@ -129,12 +130,6 @@
     invoke-virtual {p2}, Lcom/fyber/inneractive/sdk/external/ImpressionData;->getCreativeId()Ljava/lang/String;
 
     move-result-object p1
-
-    sget p2, Lcom/applovin/sdk/AppLovinSdk;->VERSION_CODE:I
-
-    const v0, 0x8b9e30
-
-    if-lt p2, v0, :cond_0
 
     invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/sheet_root" android:paddingLeft="16.0dp" android:paddingRight="16.0dp" android:paddingBottom="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="16.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.appcompat.widget.AppCompatImageView android:layout_gravity="center_horizontal" android:id="@id/collapse_indicator" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:src="@drawable/ic_collapse_indicator" android:importantForAccessibility="no" />
+    <com.ds.picsart.view.text.PicsartTextView android:id="@id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" />
+    <com.ds.picsart.view.progress.PicsartProgress android:id="@id/usage_progress" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp">
+        <com.ds.picsart.view.text.PicsartTextView android:id="@id/credits_used" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" />
+        <com.ds.picsart.view.text.PicsartTextView android:id="@id/credits_left" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8.0dp" />
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/recommendation_card" android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dp">
+        <com.ds.picsart.view.text.PicsartTextView android:id="@id/recommendation_title" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <com.ds.picsart.view.text.PicsartTextView android:id="@id/recommendation_credits" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" />
+        <com.ds.picsart.view.button.PicsartButton android:id="@id/compare_plans_button" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" />
+    </LinearLayout>
+    <com.ds.picsart.view.divider.PicsartDivider android:id="@id/divider" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/top_up_row" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp">
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <com.ds.picsart.view.text.PicsartTextView android:id="@id/top_up_title" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <com.ds.picsart.view.text.PicsartTextView android:id="@id/top_up_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" />
+        </LinearLayout>
+        <com.ds.picsart.view.button.PicsartButton android:id="@id/buy_credits_button" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="16.0dp" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,121 @@
+{
+  "enabled": true,
+  "header": {
+    "title": {
+      "text": "__monetization_subscription_paused__",
+      "color": "#000000"
+    },
+    "subtitle": {
+      "text": "__monetization_regain_access_picsart_gold__",
+      "color": "#222222"
+    }
+  },
+  "thumbnail_size": "large",
+  "thumbnails": [
+    {
+      "url": "https://cdn140.picsart.com/85799271069087316395.jpg",
+      "description": {
+        "text": "__Ad Free__",
+        "color": "#888888"
+      }
+    },
+    {
+      "url": "https://cdn140.picsart.com/83327495174071673333.jpg",
+      "description": {
+        "text": "__AI Music__",
+        "color": "#888888"
+      }
+    },
+    {
+      "url": "https://cdn140.picsart.com/40737694593835886322.jpg",
+      "description": {
+        "text": "__Background__",
+        "color": "#888888"
+      }
+    },
+    {
+      "url": "https://cdn140.picsart.com/43975687252776076705.jpg",
+      "description": {
+        "text": "__Retouch__",
+        "color": "#888888"
+      }
+    },
+    {
+      "url": "https://cdn140.picsart.com/29192998619201177970.jpg",
+      "description": {
+        "text": "__Bend tool__",
+        "color": "#888888"
+      }
+    },
+    {
+      "url": "https://cdn140.picsart.com/09643166138283848511.jpg",
+      "description": {
+        "text": "__Collage__",
+        "color": "#888888"
+      }
+    },
+    {
+      "url": "https://cdn140.picsart.com/09428523846408295113.jpg",
+      "description": {
+        "text": "__Remove tool__",
+        "color": "#888888"
+      }
+    },
+    {
+      "url": "https://cdn140.picsart.com/89303587431216832666.jpg",
+      "description": {
+        "text": "__Stickers__",
+        "color": "#888888"
+      }
+    },
+    {
+      "url": "https://cdn140.picsart.com/32221220373613945305.jpg",
+      "description": {
+        "text": "__Template__",
+        "color": "#888888"
+      }
+    },
+    {
+      "url": "https://cdn140.picsart.com/43383759375962291402.jpg",
+      "description": {
+        "text": "__Texts__",
+        "color": "#888888"
+      }
+    },
+    {
+      "url": "https://cdn140.picsart.com/67343901907892047508.jpg",
+      "description": {
+        "text": "__Watermark__",
+        "color": "#888888"
+      }
+    },
+    {
+      "url": "https://cdn140.picsart.com/49069937537383575280.jpg",
+      "description": {
+        "text": "__Web__",
+        "color": "#888888"
+      }
+    }
+  ],
+  "gold_icon": "https://cdn130.aidimension.cn/92083459158434369299.png",
+  "description": {
+    "title": {
+      "text": "__monetization_regain_full_access_gold__",
+      "color": "#000000"
+    },
+    "subtitle": {
+      "text": "__monetization_regain_premium_access__",
+      "color": "#222222"
+    }
+  },
+  "action_button": {
+    "title": "__monetization_resume_subscription__",
+    "action": "resume_subscription",
+    "color": "#158380",
+    "text_color": "#FFFFFF"
+  },
+  "skip_button": {
+    "title": "__gen_skip__",
+    "text_color": "#158380"
+  }
+}

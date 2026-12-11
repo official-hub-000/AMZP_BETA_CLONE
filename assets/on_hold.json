@@ -1,0 +1,14 @@
+{
+  "close_button": {
+    "alignment": "right",
+    "show": true,
+    "ic_url": "https://pastatic.picsart.com/cms-pastatic/142f2473-5caf-4b7e-9bfd-a86fdc56f4a7.png"
+  },
+  "banner": {
+    "url": "https://pastatic.picsart.com/cms-pastatic/71e155f4-f160-4f61-a435-ae8b94f4bd60.png",
+    "type": "image"
+  },
+  "title": "__monetization_stay_with_us__",
+  "sub_title": "__monetization_artistic_premium_features__",
+  "button_text": "__monetization_fix_payment__"
+}

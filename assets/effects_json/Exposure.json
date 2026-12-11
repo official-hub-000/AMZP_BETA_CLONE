@@ -1,0 +1,116 @@
+{
+    "name": "Exposure",
+    "creator_name": "REffect",
+    "types": {
+        "fade0pType": {
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 0,
+            "parameterType": "kParameterFade",
+            "type": "Int",
+            "minValue": 0
+        }
+    },
+    "graph":{
+        "source":{
+            "kernel":"Image"
+        },
+        "exposure":{
+            "kernel":"Scaliar",
+            "set-inputs":{
+                "value":3.80
+            }
+        },
+        "offset":{
+            "kernel":"Scaliar",
+            "set-inputs":{
+                "value":-0.2366
+            }
+        },
+        "gamma":{
+            "kernel":"Scaliar",
+            "set-inputs":{
+                "value":1.39
+            }
+        },
+        "exposure_lut":{
+            "kernel":"Exposure",
+            "inputs": {
+                "exposure":"exposure.value",
+                "offset":"offset.value",
+                "gamma":"gamma.value"
+            }
+        },
+        "imageLUT":{
+            "kernel":"ImageTableLookUp",
+            "inputs": {
+                "source":"source.value",
+                "red":"exposure_lut.lut",
+                "green":"exposure_lut.lut",
+                "blue":"exposure_lut.lut"
+            }
+        },
+        "destination":{
+            "kernel":"Image",
+            "inputs":{
+                "value":"imageLUT.output"
+            }
+        }
+    },
+    "params": {
+        "fade": "fade0pType",
+        "exposure_p":{
+            "graphNode":"exposure",
+            "maxValue": 20,
+            "value": 0,
+            "type": "Float",
+            "minValue": -20
+        },
+        "offset_p":{
+            "graphNode":"offset",
+            "maxValue": 0.5,
+            "value": 0,
+            "type": "Float",
+            "minValue": -0.5
+        },
+        "gamma_p":{
+            "graphNode":"gamma",
+            "maxValue": 9.99,
+            "value": 0.1,
+            "type": "Float",
+            "minValue": 0.01
+        },
+        "blendmode": {
+            "priority": 1500,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ]
+        }
+    }
+}

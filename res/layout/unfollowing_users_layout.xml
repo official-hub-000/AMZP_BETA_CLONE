@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/unfollowing_user_root_view" android:background="@color/canvas" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:layout_marginBottom="8.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fresco="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="start|center" android:orientation="horizontal" android:paddingTop="8.0dp" android:paddingBottom="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16.0dp">
+        <FrameLayout android:id="@id/si_ui_profile_user_img_frame" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <com.facebook.drawee.view.SimpleDraweeView android:id="@id/si_ui_profile_user_img" android:clickable="false" android:duplicateParentState="true" fresco:actualImageScaleType="centerCrop" fresco:failureImage="@drawable/ic_default_avatar" fresco:placeholderImage="@drawable/ic_default_avatar" fresco:roundAsCircle="true" style="@style/Widget.Picsart.Avatar" />
+            <com.facebook.drawee.view.SimpleDraweeView android:layout_gravity="end|bottom" android:id="@id/verified_badge" android:visibility="gone" android:layout_width="12.0dp" android:layout_height="12.0dp" fresco:placeholderImage="@drawable/ic_verified_badge" />
+        </FrameLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginLeft="16.0dp" android:layout_marginRight="16.0dp" android:layout_weight="1.0" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp">
+            <TextView android:gravity="start" android:id="@id/si_ui_profile_username_txt" android:layout_width="wrap_content" android:layout_weight="1.0" style="@style/TextAppearance.Picsart.Light.Username" />
+            <TextView android:gravity="start" android:id="@id/si_ui_profile_displayname_txt" android:layout_width="wrap_content" android:layout_weight="1.0" style="@style/TextAppearance.Picsart.Light.Subusername" />
+        </LinearLayout>
+        <com.picsart.view.FollowButtonNew android:textSize="@dimen/textSize_12" android:id="@id/btn_follow" android:layout_width="126.0dp" android:layout_height="36.0dp" android:text="@string/social_follow" android:layout_marginEnd="8.0dp" fresco:text_selected="@string/social_following" style="@style/PrimaryButton.Light.Follow" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@id/si_ui_profile_user_images_container" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" />
+</LinearLayout>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/shop_item_buy_button_container" android:layout_width="match_parent" android:layout_height="match_parent" android:minWidth="64.0dp" android:minHeight="32.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ProgressBar android:layout_gravity="center" android:id="@id/shop_item_downloading_bar" android:visibility="visible" android:layout_width="@dimen/shop_item_downloading_bar_height" android:layout_height="@dimen/shop_item_downloading_bar_height" android:indeterminate="true" android:indeterminateOnly="true" android:indeterminateDrawable="@drawable/progress_shop_pink_item_download" />
+</FrameLayout>

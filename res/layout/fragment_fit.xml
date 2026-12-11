@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.picsart.editor.component.drawing.ToolView android:id="@id/toolView" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.picsart.studio.reusableviews.alertview.AlertView android:id="@id/noNetworkNotification" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" app:alert_text="@string/gen_no_connection" app:alert_type="no_internet" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintRight_toRightOf="parent" app:layout_constraintTop_toBottomOf="@id/topPanel" />
+    <com.ds.picsart.view.editorprimaryactions.PicsartEditorPrimaryActions android:id="@id/topPanel" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <com.ds.picsart.view.editorbottomcontainer.PicsartEditorBottomContainer android:id="@id/bottomContainer" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
+    <FrameLayout android:id="@id/brush_fragment" android:layout_width="match_parent" android:layout_height="match_parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

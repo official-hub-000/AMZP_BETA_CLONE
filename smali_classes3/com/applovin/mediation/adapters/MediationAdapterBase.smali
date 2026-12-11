@@ -3,18 +3,22 @@
 
 # interfaces
 .implements Lcom/applovin/mediation/adapter/MaxAdapter;
-.implements Lcom/applovin/mediation/adapter/MaxAppOpenAdapter;
-.implements Lcom/applovin/mediation/adapter/MaxInterstitialAdViewAdapter;
 .implements Lcom/applovin/mediation/adapter/MaxNativeAdAdapter;
+.implements Lcom/applovin/mediation/adapter/MaxInterstitialAdViewAdapter;
 .implements Lcom/applovin/mediation/adapter/MaxRewardedAdViewAdapter;
+.implements Lcom/applovin/mediation/adapter/MaxAppOpenAdapter;
+
+
+# static fields
+.field private static final ADAPTIVE_AD_VIEW_TYPE_INLINE:Ljava/lang/String; = "inline"
 
 
 # instance fields
 .field private alwaysRewardUser:Z
 
-.field private final mLogger:Lcom/applovin/impl/sdk/x;
+.field private final mLogger:Lcom/applovin/impl/sdk/p;
 
-.field private final mSdk:Lcom/applovin/impl/sdk/o;
+.field private final mSdk:Lcom/applovin/impl/sdk/l;
 
 .field private final mTag:Ljava/lang/String;
 
@@ -31,17 +35,17 @@
 
     iput-object p1, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mWrappingSdk:Lcom/applovin/sdk/AppLovinSdk;
 
-    invoke-virtual {p1}, Lcom/applovin/sdk/AppLovinSdk;->a()Lcom/applovin/impl/sdk/o;
+    invoke-virtual {p1}, Lcom/applovin/sdk/AppLovinSdk;->a()Lcom/applovin/impl/sdk/l;
 
     move-result-object p1
 
-    iput-object p1, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mSdk:Lcom/applovin/impl/sdk/o;
+    iput-object p1, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mSdk:Lcom/applovin/impl/sdk/l;
 
-    invoke-virtual {p1}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
+    invoke-virtual {p1}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
 
     move-result-object p1
 
-    iput-object p1, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mLogger:Lcom/applovin/impl/sdk/x;
+    iput-object p1, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mLogger:Lcom/applovin/impl/sdk/p;
 
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -56,16 +60,14 @@
     return-void
 .end method
 
-.method protected static mediationTag()Ljava/lang/String;
+.method public static mediationTag()Ljava/lang/String;
     .locals 2
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v1, "AppLovinSdk_"
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     sget-object v1, Lcom/applovin/sdk/AppLovinSdk;->VERSION:Ljava/lang/String;
 
@@ -80,7 +82,7 @@
 
 
 # virtual methods
-.method protected varargs checkActivities(Landroid/content/Context;[Ljava/lang/Class;)V
+.method public varargs checkActivities(Landroid/content/Context;[Ljava/lang/Class;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -95,8 +97,8 @@
     return-void
 .end method
 
-.method protected varargs checkExistence([Ljava/lang/Class;)V
-    .locals 5
+.method public varargs checkExistence([Ljava/lang/Class;)V
+    .locals 4
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "([",
@@ -120,21 +122,13 @@
 
     aget-object v2, p1, v1
 
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v4, "Found: "
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
     invoke-virtual {v2}, Ljava/lang/Class;->getName()Ljava/lang/String;
 
     move-result-object v2
 
-    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v3, "Found: "
 
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v3, v2}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
@@ -148,18 +142,18 @@
     return-void
 .end method
 
-.method protected configureReward(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;)V
+.method public configureReward(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;)V
     .locals 3
 
     invoke-interface {p1}, Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;->getServerParameters()Landroid/os/Bundle;
 
     move-result-object v0
 
-    const-string v1, "always_reward_user"
-
     invoke-interface {p1}, Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;->isTesting()Z
 
     move-result p1
+
+    const-string v1, "always_reward_user"
 
     invoke-static {v1, p1, v0}, Lcom/applovin/impl/sdk/utils/BundleUtils;->getBoolean(Ljava/lang/String;ZLandroid/os/Bundle;)Z
 
@@ -185,11 +179,9 @@
 
     new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v2, "Creating reward: "
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
@@ -214,7 +206,7 @@
     return-void
 .end method
 
-.method protected createDrawableFuture(Ljava/lang/String;Landroid/content/res/Resources;)Ljava/util/concurrent/Future;
+.method public createDrawableFuture(Ljava/lang/String;Landroid/content/res/Resources;)Ljava/util/concurrent/Future;
     .locals 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -243,90 +235,202 @@
     return-object p1
 .end method
 
-.method protected d(Ljava/lang/String;)V
+.method public d(Ljava/lang/String;)V
     .locals 2
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mLogger:Lcom/applovin/impl/sdk/x;
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mLogger:Lcom/applovin/impl/sdk/p;
 
     iget-object v1, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mTag:Ljava/lang/String;
 
-    invoke-virtual {v0, v1, p1}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, p1}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_0
     return-void
 .end method
 
-.method protected e(Ljava/lang/String;)V
+.method public e(Ljava/lang/String;)V
     .locals 2
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mLogger:Lcom/applovin/impl/sdk/x;
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mLogger:Lcom/applovin/impl/sdk/p;
 
     iget-object v1, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mTag:Ljava/lang/String;
 
-    invoke-virtual {v0, v1, p1}, Lcom/applovin/impl/sdk/x;->e(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, p1}, Lcom/applovin/impl/sdk/p;->b(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_0
     return-void
 .end method
 
-.method protected e(Ljava/lang/String;Ljava/lang/Throwable;)V
+.method public e(Ljava/lang/String;Ljava/lang/Throwable;)V
     .locals 2
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mLogger:Lcom/applovin/impl/sdk/x;
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mLogger:Lcom/applovin/impl/sdk/p;
 
     iget-object v1, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mTag:Ljava/lang/String;
 
-    invoke-virtual {v0, v1, p1, p2}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+    invoke-virtual {v0, v1, p1, p2}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
     :cond_0
     return-void
 .end method
 
-.method protected getApplicationContext()Landroid/content/Context;
+.method public getAdaptiveAdViewWidth(Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;Landroid/content/Context;)I
+    .locals 2
+
+    invoke-interface {p1}, Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;->getLocalExtraParameters()Ljava/util/Map;
+
+    move-result-object p1
+
+    const-string v0, "adaptive_banner_width"
+
+    invoke-interface {p1, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    instance-of v0, p1, Ljava/lang/Integer;
+
+    if-eqz v0, :cond_0
+
+    check-cast p1, Ljava/lang/Integer;
+
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+
+    move-result p1
+
+    return p1
+
+    :cond_0
+    if-eqz p1, :cond_1
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "Expected parameter \"adaptive_banner_width\" to be of type Integer, received: "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object p1
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->e(Ljava/lang/String;)V
+
+    :cond_1
+    invoke-static {p2}, Lcom/applovin/impl/p0;->a(Landroid/content/Context;)Landroid/graphics/Point;
+
+    move-result-object p1
+
+    iget p1, p1, Landroid/graphics/Point;->x:I
+
+    invoke-static {p2, p1}, Lcom/applovin/sdk/AppLovinSdkUtils;->pxToDp(Landroid/content/Context;I)I
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public getApplicationContext()Landroid/content/Context;
     .locals 1
 
-    invoke-static {}, Lcom/applovin/impl/sdk/o;->at()Landroid/content/Context;
+    invoke-static {}, Lcom/applovin/impl/sdk/l;->p()Landroid/content/Context;
 
     move-result-object v0
 
     return-object v0
 .end method
 
-.method protected getCachingExecutorService()Ljava/util/concurrent/ExecutorService;
+.method public getCachingExecutorService()Ljava/util/concurrent/ExecutorService;
     .locals 1
 
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mSdk:Lcom/applovin/impl/sdk/o;
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mSdk:Lcom/applovin/impl/sdk/l;
 
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/o;->G()Lcom/applovin/impl/sdk/e/r;
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->s0()Lcom/applovin/impl/i6;
 
     move-result-object v0
 
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/e/r;->c()Ljava/util/concurrent/ExecutorService;
+    invoke-virtual {v0}, Lcom/applovin/impl/i6;->b()Ljava/util/concurrent/ExecutorService;
 
     move-result-object v0
 
     return-object v0
 .end method
 
-.method protected getReward()Lcom/applovin/mediation/MaxReward;
+.method public getInlineAdaptiveAdViewMaximumHeight(Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;)I
+    .locals 2
+
+    invoke-interface {p1}, Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;->getLocalExtraParameters()Ljava/util/Map;
+
+    move-result-object p1
+
+    const-string v0, "inline_adaptive_banner_max_height"
+
+    invoke-interface {p1, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    instance-of v0, p1, Ljava/lang/Integer;
+
+    if-eqz v0, :cond_0
+
+    check-cast p1, Ljava/lang/Integer;
+
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+
+    move-result p1
+
+    return p1
+
+    :cond_0
+    if-eqz p1, :cond_1
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "Expected parameter \"inline_adaptive_banner_max_height\" to be of type Integer, received: "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object p1
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->e(Ljava/lang/String;)V
+
+    :cond_1
+    const/4 p1, -0x1
+
+    return p1
+.end method
+
+.method public getReward()Lcom/applovin/mediation/MaxReward;
     .locals 1
 
     iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->reward:Lcom/applovin/mediation/MaxReward;
@@ -343,10 +447,10 @@
     return-object v0
 .end method
 
-.method getVersionString(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/String;
+.method public getVersionString(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/String;
     .locals 0
 
-    invoke-static {p1, p2}, Lcom/applovin/impl/sdk/utils/v;->b(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p1, p2}, Lcom/applovin/impl/t7;->b(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
@@ -360,7 +464,7 @@
     return-object p1
 .end method
 
-.method protected getWrappingSdk()Lcom/applovin/sdk/AppLovinSdk;
+.method public getWrappingSdk()Lcom/applovin/sdk/AppLovinSdk;
     .locals 1
 
     iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mWrappingSdk:Lcom/applovin/sdk/AppLovinSdk;
@@ -368,23 +472,61 @@
     return-object v0
 .end method
 
-.method protected i(Ljava/lang/String;)V
+.method public i(Ljava/lang/String;)V
     .locals 2
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mLogger:Lcom/applovin/impl/sdk/x;
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mLogger:Lcom/applovin/impl/sdk/p;
 
     iget-object v1, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mTag:Ljava/lang/String;
 
-    invoke-virtual {v0, v1, p1}, Lcom/applovin/impl/sdk/x;->c(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, p1}, Lcom/applovin/impl/sdk/p;->d(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_0
     return-void
+.end method
+
+.method public isAdaptiveAdViewFormat(Lcom/applovin/mediation/MaxAdFormat;Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;)Z
+    .locals 1
+
+    sget-object v0, Lcom/applovin/mediation/MaxAdFormat;->MREC:Lcom/applovin/mediation/MaxAdFormat;
+
+    if-ne p1, v0, :cond_0
+
+    invoke-virtual {p0, p2}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->isInlineAdaptiveAdView(Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    sget-object p2, Lcom/applovin/mediation/MaxAdFormat;->BANNER:Lcom/applovin/mediation/MaxAdFormat;
+
+    if-eq p1, p2, :cond_2
+
+    sget-object p2, Lcom/applovin/mediation/MaxAdFormat;->LEADER:Lcom/applovin/mediation/MaxAdFormat;
+
+    if-ne p1, p2, :cond_1
+
+    goto :goto_0
+
+    :cond_1
+    const/4 p1, 0x0
+
+    return p1
+
+    :cond_2
+    :goto_0
+    const/4 p1, 0x1
+
+    return p1
 .end method
 
 .method public isBeta()Z
@@ -395,16 +537,68 @@
     return v0
 .end method
 
+.method public isInlineAdaptiveAdView(Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;)Z
+    .locals 2
+
+    invoke-interface {p1}, Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;->getLocalExtraParameters()Ljava/util/Map;
+
+    move-result-object p1
+
+    const-string v0, "adaptive_banner_type"
+
+    invoke-interface {p1, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    instance-of v0, p1, Ljava/lang/String;
+
+    if-eqz v0, :cond_0
+
+    check-cast p1, Ljava/lang/String;
+
+    const-string v0, "inline"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result p1
+
+    return p1
+
+    :cond_0
+    if-eqz p1, :cond_1
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "Expected parameter \"adaptive_banner_type\" to be of type String, received: "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object p1
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->e(Ljava/lang/String;)V
+
+    :cond_1
+    const/4 p1, 0x0
+
+    return p1
+.end method
+
 .method public loadAppOpenAd(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;Landroid/app/Activity;Lcom/applovin/mediation/adapter/listeners/MaxAppOpenAdapterListener;)V
     .locals 0
 
     new-instance p1, Ljava/lang/StringBuilder;
 
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string p2, "This adapter ("
 
-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {p1, p2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-interface {p0}, Lcom/applovin/mediation/adapter/MaxAdapter;->getAdapterVersion()Ljava/lang/String;
 
@@ -434,11 +628,9 @@
 
     new-instance p1, Ljava/lang/StringBuilder;
 
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string p2, "This adapter ("
 
-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {p1, p2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-interface {p0}, Lcom/applovin/mediation/adapter/MaxAdapter;->getAdapterVersion()Ljava/lang/String;
 
@@ -463,45 +655,45 @@
     return-void
 .end method
 
-.method protected log(Ljava/lang/String;)V
+.method public log(Ljava/lang/String;)V
     .locals 2
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mLogger:Lcom/applovin/impl/sdk/x;
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mLogger:Lcom/applovin/impl/sdk/p;
 
     iget-object v1, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mTag:Ljava/lang/String;
 
-    invoke-virtual {v0, v1, p1}, Lcom/applovin/impl/sdk/x;->c(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, p1}, Lcom/applovin/impl/sdk/p;->d(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_0
     return-void
 .end method
 
-.method protected log(Ljava/lang/String;Ljava/lang/Throwable;)V
+.method public log(Ljava/lang/String;Ljava/lang/Throwable;)V
     .locals 2
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mLogger:Lcom/applovin/impl/sdk/x;
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mLogger:Lcom/applovin/impl/sdk/p;
 
     iget-object v1, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mTag:Ljava/lang/String;
 
-    invoke-virtual {v0, v1, p1, p2}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+    invoke-virtual {v0, v1, p1, p2}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
     :cond_0
     return-void
 .end method
 
-.method protected shouldAlwaysRewardUser()Z
+.method public shouldAlwaysRewardUser()Z
     .locals 1
 
     iget-boolean v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->alwaysRewardUser:Z
@@ -510,6 +702,14 @@
 .end method
 
 .method public shouldCollectSignalsOnUiThread()Ljava/lang/Boolean;
+    .locals 1
+
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method public shouldDestroyOnUiThread()Ljava/lang/Boolean;
     .locals 1
 
     const/4 v0, 0x0
@@ -546,11 +746,9 @@
 
     new-instance p1, Ljava/lang/StringBuilder;
 
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string p2, "This adapter ("
 
-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {p1, p2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-interface {p0}, Lcom/applovin/mediation/adapter/MaxAdapter;->getAdapterVersion()Ljava/lang/String;
 
@@ -575,16 +773,14 @@
     return-void
 .end method
 
-.method public showInterstitialAd(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;Landroid/view/ViewGroup;Landroidx/lifecycle/et;Landroid/app/Activity;Lcom/applovin/mediation/adapter/listeners/MaxInterstitialAdapterListener;)V
+.method public showInterstitialAd(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;Landroid/view/ViewGroup;Lmyobfuscated/e2/t;Landroid/app/Activity;Lcom/applovin/mediation/adapter/listeners/MaxInterstitialAdapterListener;)V
     .locals 0
 
     new-instance p1, Ljava/lang/StringBuilder;
 
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string p2, "This adapter ("
 
-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {p1, p2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-interface {p0}, Lcom/applovin/mediation/adapter/MaxAdapter;->getAdapterVersion()Ljava/lang/String;
 
@@ -609,16 +805,14 @@
     return-void
 .end method
 
-.method public showRewardedAd(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;Landroid/view/ViewGroup;Landroidx/lifecycle/et;Landroid/app/Activity;Lcom/applovin/mediation/adapter/listeners/MaxRewardedAdapterListener;)V
+.method public showRewardedAd(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;Landroid/view/ViewGroup;Lmyobfuscated/e2/t;Landroid/app/Activity;Lcom/applovin/mediation/adapter/listeners/MaxRewardedAdapterListener;)V
     .locals 0
 
     new-instance p1, Ljava/lang/StringBuilder;
 
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string p2, "This adapter ("
 
-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {p1, p2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-interface {p0}, Lcom/applovin/mediation/adapter/MaxAdapter;->getAdapterVersion()Ljava/lang/String;
 
@@ -643,7 +837,7 @@
     return-void
 .end method
 
-.method protected userError(Ljava/lang/String;)V
+.method public userError(Ljava/lang/String;)V
     .locals 1
 
     const/4 v0, 0x0
@@ -653,30 +847,30 @@
     return-void
 .end method
 
-.method protected userError(Ljava/lang/String;Ljava/lang/Throwable;)V
+.method public userError(Ljava/lang/String;Ljava/lang/Throwable;)V
     .locals 1
 
     iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mTag:Ljava/lang/String;
 
-    invoke-static {v0, p1, p2}, Lcom/applovin/impl/sdk/x;->c(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+    invoke-static {v0, p1, p2}, Lcom/applovin/impl/sdk/p;->c(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
     return-void
 .end method
 
-.method protected w(Ljava/lang/String;)V
+.method public w(Ljava/lang/String;)V
     .locals 2
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mLogger:Lcom/applovin/impl/sdk/x;
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mLogger:Lcom/applovin/impl/sdk/p;
 
     iget-object v1, p0, Lcom/applovin/mediation/adapters/MediationAdapterBase;->mTag:Ljava/lang/String;
 
-    invoke-virtual {v0, v1, p1}, Lcom/applovin/impl/sdk/x;->d(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, p1}, Lcom/applovin/impl/sdk/p;->k(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_0
     return-void

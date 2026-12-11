@@ -1,0 +1,49 @@
+{
+    "name": "RedeyeOld",
+    "creator_name": "Redeye",
+    "mipmap": {
+        "small": [-1],
+        "medium": [-1],
+        "large": [-1]
+    },
+    "types": {
+        "pointArrayXType": {
+            "defaultItemValue":50,
+            "maxItemValue": 100,
+            "minItemValue": 0,
+            "values": [],
+            "parameterType": "kParameterPointX",
+            "type": "Array"
+        },
+        "pointArrayYType": {
+            "defaultItemValue":50,
+            "maxItemValue": 100,
+            "minItemValue": 0,
+            "values": [],
+            "parameterType": "kParameterPointY",
+            "type": "Array"
+        },
+        "radiusArrayType": {
+            "defaultItemValue":10,
+            "maxItemValue": 100,
+            "minItemValue": 5,
+            "values":[],
+            "parameterType": "kParameterPointRadius",
+            "type": "Array"
+        }
+    },
+    "params": {
+        "x": {
+            "base":"pointArrayXType",
+            "parameterGroupKey": "center"
+        },
+        "y": {
+            "base":"pointArrayYType",
+            "parameterGroupKey": "center"
+        },
+        "radius": {
+            "base": "radiusArrayType",
+            "parameterGroupKey": "center"
+        }
+    }
+}

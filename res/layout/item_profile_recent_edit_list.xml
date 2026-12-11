@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingBottom="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.ds.picsart.view.text.PicsartTextView android:id="@id/recent_edited_projects_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:layout_marginStart="12.0dp" android:layout_marginEnd="12.0dp" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/recent_project_list" android:scrollbars="horizontal|vertical" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:layout_marginBottom="8.0dp" android:paddingStart="4.0dp" android:paddingEnd="4.0dp" />
+</LinearLayout>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.ds.picsart.view.text.PicsartTextView android:gravity="center" android:layout_gravity="center" android:id="@id/popupTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <com.picsart.studio.reusableviews.mediaView.MediaView android:layout_gravity="center" android:id="@id/removalMediaViewTest" android:layout_width="256.0dp" android:layout_height="144.0dp" android:layout_marginTop="30.0dp" />
+    <com.ds.picsart.view.text.PicsartTextView android:gravity="center" android:id="@id/popupMessage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="21.0dp" />
+    <com.ds.picsart.view.button.PicsartButton android:id="@id/btnGotIt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAllCaps="false" />
+</LinearLayout>

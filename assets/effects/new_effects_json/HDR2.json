@@ -1,0 +1,110 @@
+{
+    "graph": {
+        "castedSaturation": {
+            "inputs": {
+                "input": "params:saturation.value"
+            },
+            "kernel": "Cast"
+        },
+        "castedUnsharp": {
+            "inputs": {
+                "input": "params:unsharp.value"
+            },
+            "kernel": "Cast"
+        },
+        "effect": {
+            "inputs": {
+                "blur": "params:blur.value",
+                "mode": "params:mode.value",
+                "saturation": "castedSaturation.output",
+                "source": "inputs:input_image.value",
+                "unsharp": "castedUnsharp.output"
+            },
+            "kernel": "HDREffect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "effect.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "memory": {
+        "rs": "4*s"
+    },
+    "name": "HDR2",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "blur",
+            "type": "int",
+            "value": 25
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "unsharp",
+            "type": "int",
+            "value": 100
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "saturation",
+            "type": "int",
+            "value": 0
+        },
+        {
+            "name": "mode",
+            "private": true,
+            "type": "enum",
+            "value": 1,
+            "values": [
+                "Mode1",
+                "Mode2"
+            ]
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "fade": {
+                "param": {
+                    "value": 25
+                }
+            },
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

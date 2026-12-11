@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/auth_nav_graph" app:startDestination="@id/welcomeClassicFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <action android:id="@id/action_global_signInFragment" app:destination="@id/signInFragment" />
+    <fragment android:label="WelcomeClassicFragment" android:name="com.picsart.auth.impl.welcome.presentation.classic.WelcomeClassicFragment" android:id="@id/welcomeClassicFragment">
+        <argument android:name="key_login_touch_point" app:argType="string" app:nullable="true" />
+        <argument android:name="icon_type" app:argType="integer" />
+        <argument android:name="force_show_skip_button" app:argType="boolean" />
+        <argument android:name="source" app:argType="string" app:nullable="true" />
+        <argument android:name="action" app:argType="string" app:nullable="true" />
+        <argument android:name="source_sid" app:argType="string" app:nullable="true" />
+        <argument android:name="account_history" app:argType="boolean" />
+        <argument android:name="is_deutsche_telekom" app:argType="boolean" />
+        <argument android:name="registration_sid" app:argType="string" app:nullable="true" />
+        <action android:id="@id/action_welcome_to_sign_in" app:destination="@id/signInFragment" app:enterAnim="@anim/popup_enter" app:exitAnim="@anim/popup_exit" app:popEnterAnim="@anim/popup_pop_enter" app:popExitAnim="@anim/popup_pop_exit" />
+        <action android:id="@id/action_welcome_to_register" app:destination="@id/registerStepsFragment" app:enterAnim="@anim/slide_in_from_right_straight" app:exitAnim="@anim/slide_out_to_left_straight" app:popEnterAnim="@anim/slide_in_from_left_straight" app:popExitAnim="@anim/slide_out_to_right_straight" />
+    </fragment>
+    <fragment android:label="WelcomeClassicFragment" android:name="com.picsart.auth.impl.signin.presentation.SignInFragment" android:id="@id/signInFragment">
+        <argument android:name="registration_sid" app:argType="string" app:nullable="true" />
+        <argument android:name="existing_email" app:argType="string" app:nullable="true" />
+        <argument android:name="show_smart_login" android:defaultValue="false" app:argType="boolean" />
+        <argument android:name="isFullScreen" app:argType="boolean" />
+        <argument android:name="showSettingsIcon" app:argType="boolean" />
+        <argument android:name="action" app:argType="string" app:nullable="true" />
+        <argument android:name="source" app:argType="string" app:nullable="true" />
+        <argument android:name="key_login_touch_point" app:argType="string" />
+        <argument android:name="key_show_subscription" app:argType="boolean" />
+        <argument android:name="isFromProfile" app:argType="boolean" />
+        <argument android:name="isDeutscheTelekom" android:defaultValue="false" app:argType="boolean" />
+    </fragment>
+    <fragment android:label="RegisterStepsFragment" android:name="com.picsart.auth.impl.signup.presentation.steps.RegisterStepsFragment" android:id="@id/registerStepsFragment">
+        <action android:id="@id/action_register_to_no_network" app:destination="@id/noNetworkFragment" app:popUpTo="@id/registerStepsFragment" />
+        <argument android:name="registration_sid" app:argType="string" app:nullable="true" />
+        <argument android:name="fullscreen" app:argType="boolean" />
+        <argument android:name="key_show_subscription" app:argType="boolean" />
+        <argument android:name="is_sso_username" app:argType="boolean" />
+        <argument android:name="email" app:argType="string" app:nullable="true" />
+        <argument android:name="profileUserName" app:argType="string" app:nullable="true" />
+        <argument android:name="top_icon_type" app:argType="integer" />
+        <action android:id="@id/action_registerStepsFragment_to_permissionCheckFragment" app:destination="@id/permissionCheckFragment" />
+    </fragment>
+    <fragment android:label="NoNetworkFragment" android:name="com.picsart.auth.impl.signup.presentation.steps.nonetworkpage.NoNetworkFragment" android:id="@id/noNetworkFragment" />
+    <fragment android:label="PermissionCheckFragment" android:name="com.picsart.auth.impl.privacy.presenter.permision.PermissionCheckFragment" android:id="@id/permissionCheckFragment">
+        <argument android:name="source" app:argType="string" />
+        <argument android:name="source_sid" app:argType="string" />
+    </fragment>
+    <fragment android:label="@string/accounts_history_fragment" android:name="com.picsart.auth.impl.welcome.presentation.history.AccountsHistoryFragment" android:id="@id/accountsHistoryFragment">
+        <action android:id="@id/action_accountsHistoryFragment_to_welcomeClassicFragment" app:destination="@id/welcomeClassicFragment" app:enterAnim="@anim/slide_in_from_right_straight" app:exitAnim="@anim/slide_out_to_left_straight" app:popEnterAnim="@anim/slide_in_from_left_straight" app:popExitAnim="@anim/slide_out_to_right_straight" />
+        <action android:id="@id/action_accountsHistoryFragment_to_signInFragment" app:destination="@id/signInFragment" app:enterAnim="@anim/popup_enter" app:exitAnim="@anim/popup_exit" app:popEnterAnim="@anim/popup_pop_enter" app:popExitAnim="@anim/popup_pop_exit" />
+    </fragment>
+</navigation>

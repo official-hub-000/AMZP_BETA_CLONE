@@ -42,8 +42,54 @@
 
 
 # direct methods
+.method private static synthetic $values()[Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
+    .locals 3
+
+    const/4 v0, 0x6
+
+    new-array v0, v0, [Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
+
+    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;->NOT_INITIALIZED:Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
+
+    const/4 v2, 0x0
+
+    aput-object v1, v0, v2
+
+    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;->DOES_NOT_APPLY:Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
+
+    const/4 v2, 0x1
+
+    aput-object v1, v0, v2
+
+    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;->INITIALIZING:Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
+
+    const/4 v2, 0x2
+
+    aput-object v1, v0, v2
+
+    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;->INITIALIZED_UNKNOWN:Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
+
+    const/4 v2, 0x3
+
+    aput-object v1, v0, v2
+
+    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;->INITIALIZED_FAILURE:Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
+
+    const/4 v2, 0x4
+
+    aput-object v1, v0, v2
+
+    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;->INITIALIZED_SUCCESS:Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
+
+    const/4 v2, 0x5
+
+    aput-object v1, v0, v2
+
+    return-object v0
+.end method
+
 .method static constructor <clinit>()V
-    .locals 9
+    .locals 6
 
     new-instance v0, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
 
@@ -57,69 +103,63 @@
 
     sput-object v0, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;->NOT_INITIALIZED:Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
 
-    new-instance v1, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
+    new-instance v0, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
 
-    const/4 v2, -0x3
+    const/4 v1, -0x3
 
-    const-string v4, "DOES_NOT_APPLY"
+    const-string v2, "DOES_NOT_APPLY"
 
-    const/4 v5, 0x1
+    const/4 v4, 0x1
 
-    invoke-direct {v1, v4, v5, v2}, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;-><init>(Ljava/lang/String;II)V
+    invoke-direct {v0, v2, v4, v1}, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;-><init>(Ljava/lang/String;II)V
 
-    sput-object v1, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;->DOES_NOT_APPLY:Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
+    sput-object v0, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;->DOES_NOT_APPLY:Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
 
-    new-instance v2, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
+    new-instance v0, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
 
-    const/4 v4, 0x2
+    const/4 v1, 0x2
 
-    const/4 v6, -0x2
+    const/4 v2, -0x2
 
-    const-string v7, "INITIALIZING"
+    const-string v5, "INITIALIZING"
 
-    invoke-direct {v2, v7, v4, v6}, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;-><init>(Ljava/lang/String;II)V
+    invoke-direct {v0, v5, v1, v2}, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;-><init>(Ljava/lang/String;II)V
 
-    sput-object v2, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;->INITIALIZING:Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
+    sput-object v0, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;->INITIALIZING:Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
 
-    move v4, v3
+    new-instance v0, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
 
-    new-instance v3, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
+    const/4 v1, 0x3
 
-    const/4 v6, 0x3
+    const/4 v2, -0x1
 
-    const/4 v7, -0x1
+    const-string v5, "INITIALIZED_UNKNOWN"
 
-    const-string v8, "INITIALIZED_UNKNOWN"
+    invoke-direct {v0, v5, v1, v2}, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;-><init>(Ljava/lang/String;II)V
 
-    invoke-direct {v3, v8, v6, v7}, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;-><init>(Ljava/lang/String;II)V
+    sput-object v0, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;->INITIALIZED_UNKNOWN:Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
 
-    sput-object v3, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;->INITIALIZED_UNKNOWN:Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
+    new-instance v0, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
 
-    move v6, v4
+    const-string v1, "INITIALIZED_FAILURE"
 
-    new-instance v4, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
+    const/4 v2, 0x4
 
-    const-string v7, "INITIALIZED_FAILURE"
+    invoke-direct {v0, v1, v2, v3}, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;-><init>(Ljava/lang/String;II)V
 
-    const/4 v8, 0x4
+    sput-object v0, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;->INITIALIZED_FAILURE:Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
 
-    invoke-direct {v4, v7, v8, v6}, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;-><init>(Ljava/lang/String;II)V
+    new-instance v0, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
 
-    sput-object v4, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;->INITIALIZED_FAILURE:Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
+    const-string v1, "INITIALIZED_SUCCESS"
 
-    move v6, v5
+    const/4 v2, 0x5
 
-    new-instance v5, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
+    invoke-direct {v0, v1, v2, v4}, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;-><init>(Ljava/lang/String;II)V
 
-    const-string v7, "INITIALIZED_SUCCESS"
+    sput-object v0, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;->INITIALIZED_SUCCESS:Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
 
-    const/4 v8, 0x5
-
-    invoke-direct {v5, v7, v8, v6}, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;-><init>(Ljava/lang/String;II)V
-
-    sput-object v5, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;->INITIALIZED_SUCCESS:Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
-
-    filled-new-array/range {v0 .. v5}, [Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
+    invoke-static {}, Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;->$values()[Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
 
     move-result-object v0
 

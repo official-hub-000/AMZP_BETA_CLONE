@@ -1,0 +1,199 @@
+{
+  "aiAvatar": {
+    "endpoint": "editor-tools/avatars",
+    "params": {
+      "getCollectionEndpoint": "editor-tools/avatars",
+      "getCollectionResultsEndpoint": "editor-tools/avatars/images",
+      "promptPackages": [
+        {
+          "packageId": "consumable_ai_avatar_50_one_time",
+          "prompts": {
+            "male": [
+              {
+                "categoryName": "Artsy",
+                "shufflingCount": 2,
+                "prompts": [
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy1"
+                  },
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy2"
+                  },
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy2"
+                  }
+                ]
+              },
+              {
+                "categoryName": "Photography",
+                "shufflingCount": 3,
+                "prompts": [
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy1"
+                  },
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy2"
+                  },
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy2"
+                  }
+                ]
+              }
+            ],
+            "female": [
+              {
+                "categoryName": "Artsy",
+                "shufflingCount": 2,
+                "prompts": [
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy1"
+                  },
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy2"
+                  },
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy2"
+                  }
+                ]
+              },
+              {
+                "categoryName": "Photography",
+                "shufflingCount": 3,
+                "prompts": [
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy1"
+                  },
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy2"
+                  },
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy2"
+                  }
+                ]
+              }
+            ],
+            "other": [
+              {
+                "category_name": "Artsy",
+                "prompt": "An airy, pin-up, handsome, stunning, charming sks man, portait, full head, center composition, smooth, biological human face, very detailed, figurative painter, fine art, Oil painting on canvas, beautiful painting by Daniel F Gerhartz, trending on artstation, ultra detailed, hyper detailed, sharp focus, 8K",
+                "count": 5
+              }
+            ],
+            "dog": [
+              {
+                "categoryName": "Artsy",
+                "shufflingCount": 2,
+                "prompts": [
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy1"
+                  },
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy2"
+                  },
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy2"
+                  }
+                ]
+              },
+              {
+                "categoryName": "Photography",
+                "shufflingCount": 3,
+                "prompts": [
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy1"
+                  },
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy2"
+                  },
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy2"
+                  }
+                ]
+              }
+            ],
+            "cat": [
+              {
+                "categoryName": "Artsy",
+                "shufflingCount": 2,
+                "prompts": [
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy1"
+                  },
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy2"
+                  },
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy2"
+                  }
+                ]
+              },
+              {
+                "categoryName": "Photography",
+                "shufflingCount": 3,
+                "prompts": [
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy1"
+                  },
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy2"
+                  },
+                  {
+                    "prompt": "sks man, mixed media collage, black metal album cover, male, man, art drawn with crayon, painting by Vincent van Gogh, 0.7 blue, 0.5 orange",
+                    "negativePrompt": "blablabla",
+                    "promptId": "Artsy2"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -5,7 +5,8 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;
+        Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;,
+        Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentFlowUserGeography;
     }
 .end annotation
 
@@ -14,6 +15,9 @@
 .method public abstract getConsentDialogState()Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
+.end method
+
+.method public abstract getConsentFlowUserGeography()Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentFlowUserGeography;
 .end method
 
 .method public abstract getCountryCode()Ljava/lang/String;

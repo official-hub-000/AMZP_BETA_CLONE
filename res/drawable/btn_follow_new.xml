@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <selector>
+            <item android:state_checked="true" android:drawable="@drawable/ic_checked_circle" />
+            <item android:state_selected="true" android:drawable="@drawable/ic_checked_circle" />
+            <item android:state_selected="false" android:drawable="@drawable/ic_plus_circle" />
+            <item android:drawable="@drawable/ic_plus_circle" />
+        </selector>
+    </item>
+    <item>
+        <selector>
+            <item android:state_pressed="true">
+                <shape android:shape="oval">
+                    <solid android:color="@color/black_transparent_1A" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</layer-list>

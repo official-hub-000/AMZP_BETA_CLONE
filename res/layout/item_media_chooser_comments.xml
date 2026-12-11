@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:addStatesFromChildren="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:contentDescription="chooser_item_comments" android:importantForAccessibility="no"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include layout="@layout/item_media_chooser" />
+    <ImageView android:id="@id/paIcon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_picsart_project_small" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintRight_toRightOf="parent" />
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/overlayContainer" android:background="@color/black_transparent_80" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintRight_toRightOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <View android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" />
+        <ImageButton android:id="@id/editButton" android:background="?selectableItemBackground" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_chooser_edit" />
+        <View android:layout_width="4.0dp" android:layout_height="match_parent" />
+        <ImageButton android:id="@id/sendButton" android:background="?selectableItemBackground" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_chooser_send" />
+        <View android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -14,13 +14,9 @@
 
 
 # static fields
-.field public static final applovin_consent_flow_gdpr:I = 0x7f130005
+.field public static final applovin_consent_flow_unified_cmp:I = 0x7f130009
 
-.field public static final applovin_consent_flow_privacy_policy:I = 0x7f130006
-
-.field public static final applovin_consent_flow_terms_of_service_and_privacy_policy:I = 0x7f130007
-
-.field public static final omsdk_v_1_0:I = 0x7f130013
+.field public static final omsdk_v1_6_2:I = 0x7f13006b
 
 
 # direct methods

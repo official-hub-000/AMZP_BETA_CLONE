@@ -1,0 +1,205 @@
+{
+  "order": [
+    "replace",
+    "opacity",
+    "crop",
+    "flip_rotate",
+    "shadow",
+    "cutout",
+    "adjust",
+    "effects",
+    "blend",
+    "border",
+    "frame",
+    "shape",
+    "free_crop"
+  ],
+  "enable_transparent_area_trimming": false,
+  "landing_tool": "opacity",
+  "items": [
+    {
+      "key": "replace",
+      "default_icon": "icon_replace",
+      "localization": "__video_editor_replace__",
+      "is_selectable": true,
+      "is_premium": false,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "remove_background",
+      "default_icon": "icon_background_remove",
+      "localization": "__add_objects_remove_bg__",
+      "is_premium": true,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false,
+      "editor" : "photo",
+      "specifications": {
+        "name": "__add_objects_remove_background__",
+        "show_icon": true,
+        "brush_mode": "restore"
+      }
+    },
+    {
+      "key": "adjust",
+      "default_icon": "icon_adjust",
+      "localization": "__tool_colorAdjustment__",
+      "is_premium": false,
+      "is_selectable": false,
+      "show_onboarding": false,
+      "subscription_on_try": false,
+      "editor" : "photo"
+    },
+    {
+      "key": "effects",
+      "default_icon": "icon_effects",
+      "localization": "__effects__",
+      "is_selectable": false,
+      "is_premium": false,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "alignment",
+      "default_icon": "icon_alignment",
+      "localization": "__add_objects_alignment__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false,
+      "editor": "photo"
+    },
+    {
+      "key": "border",
+      "default_icon": "icon_border",
+      "localization": "__gen_border__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false,
+      "specifications": {
+        "method" : "vectorizer"
+      }
+    },
+    {
+      "key": "opacity",
+      "default_icon": "icon_opacity",
+      "localization": "__gen_opacity__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "blend",
+      "default_icon": "icon_blending",
+      "localization": "__add_text_blend__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "flip_rotate",
+      "default_icon": "icon_rotate",
+      "localization": "__flip_rotate__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "shadow",
+      "default_icon": "icon_shadow_out",
+      "localization": "__add_text_shadow__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false,
+      "editor": "photo"
+    },
+    {
+      "key": "crop",
+      "default_icon": "icon_crop",
+      "localization": "__gen_crop__",
+      "is_premium": false,
+      "is_selectable": false,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "cutout",
+      "default_icon": "icon_cutout",
+      "localization": "__tool_cutout__",
+      "is_premium": false,
+      "is_selectable": false,
+      "show_onboarding": false,
+      "subscription_on_try": false,
+      "editor": "photo"
+    },
+    {
+      "key": "frame",
+      "default_icon": "icon_frame",
+      "localization": "__gen_frame__",
+      "is_premium": false,
+      "is_selectable": false,
+      "show_onboarding": false,
+      "subscription_on_try": false,
+      "editor": "photo"
+    },
+    {
+      "key": "shape",
+      "default_icon": "icon_shape_crop",
+      "localization": "__shape__",
+      "is_premium": false,
+      "is_selectable": false,
+      "show_onboarding": false,
+      "subscription_on_try": false,
+      "editor" : "photo"
+    },
+    {
+      "key": "free_crop",
+      "default_icon": "icon_free_crop",
+      "localization": "__gen_free_crop__",
+      "is_premium": false,
+      "is_selectable": false,
+      "show_onboarding": false,
+      "subscription_on_try": false,
+      "editor": "photo"
+    },
+    {
+      "key": "stretch",
+      "default_icon": "icon_stretch_wrap",
+      "localization": "__tool_stretch__",
+      "is_premium": false,
+      "is_selectable": false,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "beautify",
+      "default_icon": "icon_retouch",
+      "localization": "__beautify_retouch_new_name__",
+      "is_premium": false,
+      "is_selectable": false,
+      "show_onboarding": false,
+      "subscription_on_try": false,
+      "specifications": {
+        "subscription_on_parent_apply": false
+      }
+    },
+    {
+      "key": "tool_remove",
+      "default_icon": "icon_remove",
+      "localization": "__gen_remove__",
+      "subscription_on_try": false,
+      "is_premium" : true,
+      "is_selectable": false,
+      "badge": "crown",
+      "specifications": {
+        "subscription_on_parent_apply": false
+      }
+    }
+  ]
+}

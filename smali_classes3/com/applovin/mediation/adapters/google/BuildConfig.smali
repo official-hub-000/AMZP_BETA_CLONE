@@ -13,9 +13,7 @@
 
 .field public static final LIBRARY_PACKAGE_NAME:Ljava/lang/String; = "com.applovin.mediation.adapters.google"
 
-.field public static final VERSION_CODE:I = 0x14fffa1
-
-.field public static final VERSION_NAME:Ljava/lang/String; = "22.2.0.1"
+.field public static final VERSION_NAME:Ljava/lang/String; = "25.3.0.0"
 
 
 # direct methods

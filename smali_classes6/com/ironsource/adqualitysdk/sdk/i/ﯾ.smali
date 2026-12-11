@@ -1,0 +1,42 @@
+.class public final Lcom/ironsource/adqualitysdk/sdk/i/ﯾ;
+.super Lcom/ironsource/adqualitysdk/sdk/i/ᵕ;
+
+
+# instance fields
+.field public final synthetic ﻛ:Lcom/ironsource/adqualitysdk/sdk/i/ﭔ;
+
+.field public final synthetic ｋ:Lcom/ironsource/adqualitysdk/sdk/i/ĺ;
+
+.field public final synthetic ﾇ:Lcom/ironsource/adqualitysdk/sdk/i/ᵤ;
+
+
+# direct methods
+.method public constructor <init>(Lcom/ironsource/adqualitysdk/sdk/i/ﭔ;Lcom/ironsource/adqualitysdk/sdk/i/ᵤ;Lcom/ironsource/adqualitysdk/sdk/i/ĺ;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/ironsource/adqualitysdk/sdk/i/ﯾ;->ﻛ:Lcom/ironsource/adqualitysdk/sdk/i/ﭔ;
+
+    iput-object p2, p0, Lcom/ironsource/adqualitysdk/sdk/i/ﯾ;->ﾇ:Lcom/ironsource/adqualitysdk/sdk/i/ᵤ;
+
+    iput-object p3, p0, Lcom/ironsource/adqualitysdk/sdk/i/ﯾ;->ｋ:Lcom/ironsource/adqualitysdk/sdk/i/ĺ;
+
+    invoke-direct {p0}, Lcom/ironsource/adqualitysdk/sdk/i/ᵕ;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final ﾒ()V
+    .locals 3
+
+    iget-object v0, p0, Lcom/ironsource/adqualitysdk/sdk/i/ﯾ;->ﻛ:Lcom/ironsource/adqualitysdk/sdk/i/ﭔ;
+
+    iget-object v1, p0, Lcom/ironsource/adqualitysdk/sdk/i/ﯾ;->ﾇ:Lcom/ironsource/adqualitysdk/sdk/i/ᵤ;
+
+    iget-object v2, p0, Lcom/ironsource/adqualitysdk/sdk/i/ﯾ;->ｋ:Lcom/ironsource/adqualitysdk/sdk/i/ĺ;
+
+    invoke-virtual {v0, v1, v2}, Lcom/ironsource/adqualitysdk/sdk/i/ﭔ;->ﾇ(Lcom/ironsource/adqualitysdk/sdk/i/ᵤ;Lcom/ironsource/adqualitysdk/sdk/i/ĺ;)V
+
+    return-void
+.end method

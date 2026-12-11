@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/option_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.text.PicsartTextView android:ellipsize="end" android:id="@id/option_title" android:layout_width="0.0dp" android:layout_height="wrap_content" android:maxLines="1" android:layout_weight="1.0" />
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/selected_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" app:srcCompat="@drawable/icon_tick" />
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/premium_icon" android:visibility="gone" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_marginStart="10.0dp" />
+</LinearLayout>

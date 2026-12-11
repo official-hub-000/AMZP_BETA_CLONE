@@ -3,19 +3,21 @@
 
 
 # instance fields
-.field private volatile E:LeX4/m;
+.field public volatile l:Lmyobfuscated/w4/x;
 
-.field private volatile F0:LeX4/Enc;
+.field public volatile m:Lmyobfuscated/w4/c;
 
-.field private volatile FT:LeX4/hz8;
+.field public volatile n:Lmyobfuscated/w4/z;
 
-.field private volatile IB:LeX4/A;
+.field public volatile o:Lmyobfuscated/w4/m;
 
-.field private volatile LV:LeX4/XSt;
+.field public volatile p:Lmyobfuscated/w4/p;
 
-.field private volatile ah:LeX4/c;
+.field public volatile q:Lmyobfuscated/w4/r;
 
-.field private volatile jE:LeX4/Zv9;
+.field public volatile r:Lmyobfuscated/w4/f;
+
+.field public volatile s:Lmyobfuscated/w4/i;
 
 
 # direct methods
@@ -24,107 +26,23 @@
 
     invoke-direct {p0}, Landroidx/work/impl/WorkDatabase;-><init>()V
 
-    return-void
-.end method
+    nop
 
-.method static synthetic C(Landroidx/work/impl/WorkDatabase_Impl;LYa8/CU;)V
-    .locals 0
-
-    invoke-virtual {p0, p1}, LDZ/q;->cv(LYa8/CU;)V
+    nop
 
     return-void
-.end method
-
-.method static synthetic J(Landroidx/work/impl/WorkDatabase_Impl;)Ljava/util/List;
-    .locals 0
-
-    iget-object p0, p0, LDZ/q;->uKP:Ljava/util/List;
-
-    return-object p0
-.end method
-
-.method static synthetic ToE(Landroidx/work/impl/WorkDatabase_Impl;)Ljava/util/List;
-    .locals 0
-
-    iget-object p0, p0, LDZ/q;->uKP:Ljava/util/List;
-
-    return-object p0
-.end method
-
-.method static synthetic XA(Landroidx/work/impl/WorkDatabase_Impl;)Ljava/util/List;
-    .locals 0
-
-    iget-object p0, p0, LDZ/q;->uKP:Ljava/util/List;
-
-    return-object p0
-.end method
-
-.method static synthetic h(Landroidx/work/impl/WorkDatabase_Impl;)Ljava/util/List;
-    .locals 0
-
-    iget-object p0, p0, LDZ/q;->uKP:Ljava/util/List;
-
-    return-object p0
-.end method
-
-.method static synthetic i6(Landroidx/work/impl/WorkDatabase_Impl;LYa8/CU;)LYa8/CU;
-    .locals 0
-
-    iput-object p1, p0, LDZ/q;->hUw:LYa8/CU;
-
-    return-object p1
-.end method
-
-.method static synthetic iVU(Landroidx/work/impl/WorkDatabase_Impl;)Ljava/util/List;
-    .locals 0
-
-    iget-object p0, p0, LDZ/q;->uKP:Ljava/util/List;
-
-    return-object p0
-.end method
-
-.method static synthetic jgN(Landroidx/work/impl/WorkDatabase_Impl;)Ljava/util/List;
-    .locals 0
-
-    iget-object p0, p0, LDZ/q;->uKP:Ljava/util/List;
-
-    return-object p0
-.end method
-
-.method static synthetic r8t(Landroidx/work/impl/WorkDatabase_Impl;)Ljava/util/List;
-    .locals 0
-
-    iget-object p0, p0, LDZ/q;->uKP:Ljava/util/List;
-
-    return-object p0
-.end method
-
-.method static synthetic za(Landroidx/work/impl/WorkDatabase_Impl;)Ljava/util/List;
-    .locals 0
-
-    iget-object p0, p0, LDZ/q;->uKP:Ljava/util/List;
-
-    return-object p0
-.end method
-
-.method static synthetic zm(Landroidx/work/impl/WorkDatabase_Impl;)Ljava/util/List;
-    .locals 0
-
-    iget-object p0, p0, LDZ/q;->uKP:Ljava/util/List;
-
-    return-object p0
 .end method
 
 
 # virtual methods
-.method public D1()LeX4/hz8;
+.method public final A()Lmyobfuscated/w4/i;
     .locals 1
 
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->FT:LeX4/hz8;
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->s:Lmyobfuscated/w4/i;
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->FT:LeX4/hz8;
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->s:Lmyobfuscated/w4/i;
 
     return-object v0
 
@@ -132,15 +50,15 @@
     monitor-enter p0
 
     :try_start_0
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->FT:LeX4/hz8;
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->s:Lmyobfuscated/w4/i;
 
     if-nez v0, :cond_1
 
-    new-instance v0, LeX4/q;
+    new-instance v0, Lmyobfuscated/w4/i;
 
-    invoke-direct {v0, p0}, LeX4/q;-><init>(LDZ/q;)V
+    invoke-direct {v0, p0}, Lmyobfuscated/w4/i;-><init>(Ljava/lang/Object;)V
 
-    iput-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->FT:LeX4/hz8;
+    iput-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->s:Lmyobfuscated/w4/i;
 
     goto :goto_0
 
@@ -151,7 +69,7 @@
 
     :cond_1
     :goto_0
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->FT:LeX4/hz8;
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->s:Lmyobfuscated/w4/i;
 
     monitor-exit p0
 
@@ -165,14 +83,14 @@
     throw v0
 .end method
 
-.method public Yd()LeX4/Enc;
+.method public final B()Lmyobfuscated/w4/m;
     .locals 1
 
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->F0:LeX4/Enc;
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->o:Lmyobfuscated/w4/m;
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->F0:LeX4/Enc;
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->o:Lmyobfuscated/w4/m;
 
     return-object v0
 
@@ -180,15 +98,15 @@
     monitor-enter p0
 
     :try_start_0
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->F0:LeX4/Enc;
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->o:Lmyobfuscated/w4/m;
 
     if-nez v0, :cond_1
 
-    new-instance v0, LeX4/F;
+    new-instance v0, Lmyobfuscated/w4/m;
 
-    invoke-direct {v0, p0}, LeX4/F;-><init>(LDZ/q;)V
+    invoke-direct {v0, p0}, Lmyobfuscated/w4/m;-><init>(Landroidx/work/impl/WorkDatabase_Impl;)V
 
-    iput-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->F0:LeX4/Enc;
+    iput-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->o:Lmyobfuscated/w4/m;
 
     goto :goto_0
 
@@ -199,7 +117,7 @@
 
     :cond_1
     :goto_0
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->F0:LeX4/Enc;
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->o:Lmyobfuscated/w4/m;
 
     monitor-exit p0
 
@@ -213,7 +131,227 @@
     throw v0
 .end method
 
-.method protected cLW()Landroidx/room/CU;
+.method public final C()Lmyobfuscated/w4/p;
+    .locals 3
+
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->p:Lmyobfuscated/w4/p;
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->p:Lmyobfuscated/w4/p;
+
+    return-object v0
+
+    :cond_0
+    monitor-enter p0
+
+    :try_start_0
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->p:Lmyobfuscated/w4/p;
+
+    if-nez v0, :cond_1
+
+    new-instance v0, Lmyobfuscated/w4/p;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p0, v0, Lmyobfuscated/w4/p;->a:Ljava/lang/Object;
+
+    new-instance v1, Lmyobfuscated/w4/e;
+
+    const/4 v2, 0x2
+
+    invoke-direct {v1, p0, v2}, Lmyobfuscated/w4/e;-><init>(Landroidx/work/impl/WorkDatabase_Impl;I)V
+
+    iput-object v1, v0, Lmyobfuscated/w4/p;->b:Ljava/lang/Object;
+
+    iput-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->p:Lmyobfuscated/w4/p;
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception v0
+
+    goto :goto_1
+
+    :cond_1
+    :goto_0
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->p:Lmyobfuscated/w4/p;
+
+    monitor-exit p0
+
+    return-object v0
+
+    :goto_1
+    monitor-exit p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw v0
+.end method
+
+.method public final D()Lmyobfuscated/w4/r;
+    .locals 1
+
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->q:Lmyobfuscated/w4/r;
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->q:Lmyobfuscated/w4/r;
+
+    return-object v0
+
+    :cond_0
+    monitor-enter p0
+
+    :try_start_0
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->q:Lmyobfuscated/w4/r;
+
+    if-nez v0, :cond_1
+
+    new-instance v0, Lmyobfuscated/w4/r;
+
+    invoke-direct {v0, p0}, Lmyobfuscated/w4/r;-><init>(Landroidx/work/impl/WorkDatabase_Impl;)V
+
+    iput-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->q:Lmyobfuscated/w4/r;
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception v0
+
+    goto :goto_1
+
+    :cond_1
+    :goto_0
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->q:Lmyobfuscated/w4/r;
+
+    monitor-exit p0
+
+    return-object v0
+
+    :goto_1
+    monitor-exit p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw v0
+.end method
+
+.method public final E()Lmyobfuscated/w4/x;
+    .locals 1
+
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->l:Lmyobfuscated/w4/x;
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->l:Lmyobfuscated/w4/x;
+
+    return-object v0
+
+    :cond_0
+    monitor-enter p0
+
+    :try_start_0
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->l:Lmyobfuscated/w4/x;
+
+    if-nez v0, :cond_1
+
+    new-instance v0, Lmyobfuscated/w4/x;
+
+    invoke-direct {v0, p0}, Lmyobfuscated/w4/x;-><init>(Landroidx/work/impl/WorkDatabase_Impl;)V
+
+    iput-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->l:Lmyobfuscated/w4/x;
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception v0
+
+    goto :goto_1
+
+    :cond_1
+    :goto_0
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->l:Lmyobfuscated/w4/x;
+
+    monitor-exit p0
+
+    return-object v0
+
+    :goto_1
+    monitor-exit p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw v0
+.end method
+
+.method public final F()Lmyobfuscated/w4/z;
+    .locals 3
+
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->n:Lmyobfuscated/w4/z;
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->n:Lmyobfuscated/w4/z;
+
+    return-object v0
+
+    :cond_0
+    monitor-enter p0
+
+    :try_start_0
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->n:Lmyobfuscated/w4/z;
+
+    if-nez v0, :cond_1
+
+    new-instance v0, Lmyobfuscated/w4/z;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p0, v0, Lmyobfuscated/w4/z;->a:Ljava/lang/Object;
+
+    new-instance v1, Lmyobfuscated/w4/e;
+
+    const/4 v2, 0x5
+
+    invoke-direct {v1, p0, v2}, Lmyobfuscated/w4/e;-><init>(Landroidx/work/impl/WorkDatabase_Impl;I)V
+
+    iput-object v1, v0, Lmyobfuscated/w4/z;->b:Ljava/lang/Object;
+
+    new-instance v1, Lmyobfuscated/w4/l;
+
+    const/16 v2, 0x13
+
+    invoke-direct {v1, p0, v2}, Lmyobfuscated/w4/l;-><init>(Landroidx/work/impl/WorkDatabase_Impl;I)V
+
+    iput-object v1, v0, Lmyobfuscated/w4/z;->c:Ljava/lang/Object;
+
+    iput-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->n:Lmyobfuscated/w4/z;
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception v0
+
+    goto :goto_1
+
+    :cond_1
+    :goto_0
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->n:Lmyobfuscated/w4/z;
+
+    monitor-exit p0
+
+    return-object v0
+
+    :goto_1
+    monitor-exit p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw v0
+.end method
+
+.method public final e()Landroidx/room/a;
     .locals 10
 
     new-instance v0, Ljava/util/HashMap;
@@ -226,7 +364,7 @@
 
     invoke-direct {v2, v1}, Ljava/util/HashMap;-><init>(I)V
 
-    new-instance v1, Landroidx/room/CU;
+    new-instance v1, Landroidx/room/a;
 
     const-string v8, "WorkProgress"
 
@@ -234,9 +372,7 @@
 
     const-string v3, "Dependency"
 
-    const/4 v4, 0x0
-
-    sget-object v4, LhZI/Qa/zNFTGVmSfnI;->UvXhKVPhbzVr:Ljava/lang/String;
+    const-string v4, "WorkSpec"
 
     const-string v5, "WorkTag"
 
@@ -248,113 +384,185 @@
 
     move-result-object v3
 
-    invoke-direct {v1, p0, v0, v2, v3}, Landroidx/room/CU;-><init>(LDZ/q;Ljava/util/Map;Ljava/util/Map;[Ljava/lang/String;)V
+    invoke-direct {v1, p0, v0, v2, v3}, Landroidx/room/a;-><init>(Landroidx/room/d;Ljava/util/HashMap;Ljava/util/HashMap;[Ljava/lang/String;)V
 
     return-object v1
 .end method
 
-.method public e0E()LeX4/c;
-    .locals 1
+.method public final g(Lmyobfuscated/L3/c;)Lmyobfuscated/U3/e;
+    .locals 3
 
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->ah:LeX4/c;
+    new-instance v0, Lmyobfuscated/L3/B;
 
-    if-eqz v0, :cond_0
+    new-instance v1, Lmyobfuscated/l2/d;
 
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->ah:LeX4/c;
+    const/16 v2, 0x12
 
-    return-object v0
+    invoke-direct {v1, p0, v2}, Lmyobfuscated/l2/d;-><init>(Ljava/lang/Object;I)V
 
-    :cond_0
-    monitor-enter p0
+    invoke-direct {v0, p1, v1}, Lmyobfuscated/L3/B;-><init>(Lmyobfuscated/L3/c;Lmyobfuscated/l2/d;)V
 
-    :try_start_0
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->ah:LeX4/c;
+    iget-object v1, p1, Lmyobfuscated/L3/c;->a:Landroid/content/Context;
 
-    if-nez v0, :cond_1
-
-    new-instance v0, LeX4/K;
-
-    invoke-direct {v0, p0}, LeX4/K;-><init>(LDZ/q;)V
-
-    iput-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->ah:LeX4/c;
-
-    goto :goto_0
-
-    :catchall_0
-    move-exception v0
-
-    goto :goto_1
-
-    :cond_1
-    :goto_0
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->ah:LeX4/c;
-
-    monitor-exit p0
-
-    return-object v0
-
-    :goto_1
-    monitor-exit p0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    throw v0
-.end method
-
-.method protected l(LDZ/h;)LYa8/h;
-    .locals 4
-
-    new-instance v0, LDZ/s;
-
-    new-instance v1, Landroidx/work/impl/WorkDatabase_Impl$xfY;
-
-    const/16 v2, 0xc
-
-    invoke-direct {v1, p0, v2}, Landroidx/work/impl/WorkDatabase_Impl$xfY;-><init>(Landroidx/work/impl/WorkDatabase_Impl;I)V
-
-    const-string v2, "c103703e120ae8cc73c9248622f3cd1e"
-
-    const-string v3, "49f946663a8deb7054212b8adda248c6"
-
-    invoke-direct {v0, p1, v1, v2, v3}, LDZ/s;-><init>(LDZ/h;LDZ/s$A;Ljava/lang/String;Ljava/lang/String;)V
-
-    iget-object v1, p1, LDZ/h;->hUw:Landroid/content/Context;
-
-    invoke-static {v1}, LYa8/h$A;->hUw(Landroid/content/Context;)LYa8/h$A$xfY;
+    invoke-static {v1}, Lmyobfuscated/U3/c;->a(Landroid/content/Context;)Lmyobfuscated/T0/d;
 
     move-result-object v1
 
-    iget-object v2, p1, LDZ/h;->j:Ljava/lang/String;
+    iget-object v2, p1, Lmyobfuscated/L3/c;->b:Ljava/lang/String;
 
-    invoke-virtual {v1, v2}, LYa8/h$A$xfY;->cD(Ljava/lang/String;)LYa8/h$A$xfY;
+    invoke-virtual {v1, v2}, Lmyobfuscated/T0/d;->u(Ljava/lang/String;)V
 
-    move-result-object v1
+    invoke-virtual {v1, v0}, Lmyobfuscated/T0/d;->f(Lmyobfuscated/U3/b;)V
 
-    invoke-virtual {v1, v0}, LYa8/h$A$xfY;->j(LYa8/h$xfY;)LYa8/h$A$xfY;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, LYa8/h$A$xfY;->hUw()LYa8/h$A;
+    invoke-virtual {v1}, Lmyobfuscated/T0/d;->c()Lmyobfuscated/U3/c;
 
     move-result-object v0
 
-    iget-object p1, p1, LDZ/h;->cD:LYa8/h$CU;
+    iget-object p1, p1, Lmyobfuscated/L3/c;->c:Lmyobfuscated/U3/d;
 
-    invoke-interface {p1, v0}, LYa8/h$CU;->hUw(LYa8/h$A;)LYa8/h;
+    invoke-interface {p1, v0}, Lmyobfuscated/U3/d;->c(Lmyobfuscated/U3/c;)Lmyobfuscated/U3/e;
 
     move-result-object p1
 
     return-object p1
 .end method
 
-.method public oiZ()LeX4/Zv9;
+.method public final i(Ljava/util/LinkedHashMap;)Ljava/util/List;
+    .locals 2
+
+    new-instance p1, Ljava/util/ArrayList;
+
+    invoke-direct {p1}, Ljava/util/ArrayList;-><init>()V
+
+    new-instance v0, Lmyobfuscated/o4/d;
+
+    const/16 v1, 0x9
+
+    invoke-direct {v0, v1}, Lmyobfuscated/o4/d;-><init>(I)V
+
+    invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    new-instance v0, Lmyobfuscated/o4/d;
+
+    const/16 v1, 0xa
+
+    invoke-direct {v0, v1}, Lmyobfuscated/o4/d;-><init>(I)V
+
+    invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    new-instance v0, Lmyobfuscated/o4/d;
+
+    const/16 v1, 0xb
+
+    invoke-direct {v0, v1}, Lmyobfuscated/o4/d;-><init>(I)V
+
+    invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    new-instance v0, Lmyobfuscated/o4/d;
+
+    const/16 v1, 0xc
+
+    invoke-direct {v0, v1}, Lmyobfuscated/o4/d;-><init>(I)V
+
+    invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    new-instance v0, Lmyobfuscated/o4/d;
+
+    const/16 v1, 0xd
+
+    invoke-direct {v0, v1}, Lmyobfuscated/o4/d;-><init>(I)V
+
+    invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    new-instance v0, Lmyobfuscated/o4/d;
+
+    const/16 v1, 0xe
+
+    invoke-direct {v0, v1}, Lmyobfuscated/o4/d;-><init>(I)V
+
+    invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    new-instance v0, Lmyobfuscated/o4/d;
+
+    const/16 v1, 0xf
+
+    invoke-direct {v0, v1}, Lmyobfuscated/o4/d;-><init>(I)V
+
+    invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    new-instance v0, Lmyobfuscated/o4/d;
+
+    const/16 v1, 0x10
+
+    invoke-direct {v0, v1}, Lmyobfuscated/o4/d;-><init>(I)V
+
+    invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    return-object p1
+.end method
+
+.method public final n()Ljava/util/Set;
     .locals 1
 
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->jE:LeX4/Zv9;
+    new-instance v0, Ljava/util/HashSet;
+
+    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+
+    return-object v0
+.end method
+
+.method public final p()Ljava/util/Map;
+    .locals 3
+
+    new-instance v0, Ljava/util/HashMap;
+
+    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+
+    sget-object v1, Ljava/util/Collections;->EMPTY_LIST:Ljava/util/List;
+
+    const-class v2, Lmyobfuscated/w4/x;
+
+    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    const-class v2, Lmyobfuscated/w4/c;
+
+    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    const-class v2, Lmyobfuscated/w4/z;
+
+    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    const-class v2, Lmyobfuscated/w4/m;
+
+    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    const-class v2, Lmyobfuscated/w4/p;
+
+    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    const-class v2, Lmyobfuscated/w4/r;
+
+    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    const-class v2, Lmyobfuscated/w4/f;
+
+    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    const-class v2, Lmyobfuscated/w4/i;
+
+    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    return-object v0
+.end method
+
+.method public final y()Lmyobfuscated/w4/c;
+    .locals 2
+
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->m:Lmyobfuscated/w4/c;
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->jE:LeX4/Zv9;
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->m:Lmyobfuscated/w4/c;
 
     return-object v0
 
@@ -362,15 +570,23 @@
     monitor-enter p0
 
     :try_start_0
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->jE:LeX4/Zv9;
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->m:Lmyobfuscated/w4/c;
 
     if-nez v0, :cond_1
 
-    new-instance v0, LeX4/AWD;
+    new-instance v0, Lmyobfuscated/w4/c;
 
-    invoke-direct {v0, p0}, LeX4/AWD;-><init>(LDZ/q;)V
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    iput-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->jE:LeX4/Zv9;
+    iput-object p0, v0, Lmyobfuscated/w4/c;->a:Ljava/lang/Object;
+
+    new-instance v1, Lmyobfuscated/w4/b;
+
+    invoke-direct {v1, p0}, Lmyobfuscated/L3/e;-><init>(Landroidx/room/d;)V
+
+    iput-object v1, v0, Lmyobfuscated/w4/c;->b:Ljava/lang/Object;
+
+    iput-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->m:Lmyobfuscated/w4/c;
 
     goto :goto_0
 
@@ -381,7 +597,7 @@
 
     :cond_1
     :goto_0
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->jE:LeX4/Zv9;
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->m:Lmyobfuscated/w4/c;
 
     monitor-exit p0
 
@@ -395,14 +611,14 @@
     throw v0
 .end method
 
-.method public rs()LeX4/XSt;
-    .locals 1
+.method public final z()Lmyobfuscated/w4/f;
+    .locals 2
 
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->LV:LeX4/XSt;
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->r:Lmyobfuscated/w4/f;
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->LV:LeX4/XSt;
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->r:Lmyobfuscated/w4/f;
 
     return-object v0
 
@@ -410,15 +626,23 @@
     monitor-enter p0
 
     :try_start_0
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->LV:LeX4/XSt;
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->r:Lmyobfuscated/w4/f;
 
     if-nez v0, :cond_1
 
-    new-instance v0, LeX4/V;
+    new-instance v0, Lmyobfuscated/w4/f;
 
-    invoke-direct {v0, p0}, LeX4/V;-><init>(LDZ/q;)V
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    iput-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->LV:LeX4/XSt;
+    iput-object p0, v0, Lmyobfuscated/w4/f;->a:Ljava/lang/Object;
+
+    new-instance v1, Lmyobfuscated/w4/e;
+
+    invoke-direct {v1, p0}, Lmyobfuscated/w4/e;-><init>(Landroidx/room/d;)V
+
+    iput-object v1, v0, Lmyobfuscated/w4/f;->b:Ljava/lang/Object;
+
+    iput-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->r:Lmyobfuscated/w4/f;
 
     goto :goto_0
 
@@ -429,103 +653,7 @@
 
     :cond_1
     :goto_0
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->LV:LeX4/XSt;
-
-    monitor-exit p0
-
-    return-object v0
-
-    :goto_1
-    monitor-exit p0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    throw v0
-.end method
-
-.method public v5()LeX4/m;
-    .locals 1
-
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->E:LeX4/m;
-
-    if-eqz v0, :cond_0
-
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->E:LeX4/m;
-
-    return-object v0
-
-    :cond_0
-    monitor-enter p0
-
-    :try_start_0
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->E:LeX4/m;
-
-    if-nez v0, :cond_1
-
-    new-instance v0, LeX4/x;
-
-    invoke-direct {v0, p0}, LeX4/x;-><init>(LDZ/q;)V
-
-    iput-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->E:LeX4/m;
-
-    goto :goto_0
-
-    :catchall_0
-    move-exception v0
-
-    goto :goto_1
-
-    :cond_1
-    :goto_0
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->E:LeX4/m;
-
-    monitor-exit p0
-
-    return-object v0
-
-    :goto_1
-    monitor-exit p0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    throw v0
-.end method
-
-.method public w0()LeX4/A;
-    .locals 1
-
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->IB:LeX4/A;
-
-    if-eqz v0, :cond_0
-
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->IB:LeX4/A;
-
-    return-object v0
-
-    :cond_0
-    monitor-enter p0
-
-    :try_start_0
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->IB:LeX4/A;
-
-    if-nez v0, :cond_1
-
-    new-instance v0, LeX4/CU;
-
-    invoke-direct {v0, p0}, LeX4/CU;-><init>(LDZ/q;)V
-
-    iput-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->IB:LeX4/A;
-
-    goto :goto_0
-
-    :catchall_0
-    move-exception v0
-
-    goto :goto_1
-
-    :cond_1
-    :goto_0
-    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->IB:LeX4/A;
+    iget-object v0, p0, Landroidx/work/impl/WorkDatabase_Impl;->r:Lmyobfuscated/w4/f;
 
     monitor-exit p0
 

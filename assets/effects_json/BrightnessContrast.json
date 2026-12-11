@@ -1,0 +1,88 @@
+{
+    "name": "BrightnessContrast",
+    "creator_name": "REffect",
+    "types": {
+        "fade0pType": {
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 0,
+            "parameterType": "kParameterFade",
+            "type": "Int",
+            "minValue": 0
+        }
+    },
+    "graph":{
+        "source":{
+            "kernel":"Image"
+        },
+        "brightness":{
+            "kernel":"Scaliar",
+            "set-inputs":{
+                "value":93.0
+            }
+        },
+        "contrast":{
+            "kernel":"Scaliar",
+            "set-inputs":{
+                "value":-20.0
+            }
+        },
+        "brightness_contrast_lut":{
+            "kernel":"BrightnessContrast",
+            "inputs": {
+                "brightness":"brightness.value",
+                "contrast":"contrast.value"
+            }
+        },
+        "imageLUT":{
+            "kernel":"ImageTableLookUp",
+            "inputs": {
+                "source":"source.value",
+                "red":"brightness_contrast_lut.lut",
+                "green":"brightness_contrast_lut.lut",
+                "blue":"brightness_contrast_lut.lut"
+            }
+        },
+        "destination":{
+            "kernel":"Image",
+            "inputs":{
+                "value":"imageLUT.output"
+            }
+        }
+    },
+    "params": {
+        "fade": "fade0pType",
+        "blendmode": {
+            "priority": 1500,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ]
+        }
+    }
+}

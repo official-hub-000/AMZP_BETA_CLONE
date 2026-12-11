@@ -1,0 +1,72 @@
+{
+    "graph": {
+        "effect": {
+            "inputs": {
+                "color": "params:color.value",
+                "roundCorner": "params:roundCorner.value",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "YesterColorEffect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "effect.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "localized_name_key": "effect_warmcolor",
+    "memory": {
+        "rs": "4*s"
+    },
+    "name": "Warm_Color",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "name": "color",
+            "private": true,
+            "type": "int",
+            "value": 16777215
+        },
+        {
+            "name": "roundCorner",
+            "type": "bool",
+            "value": false
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "fade": {
+                "param": {
+                    "value": 25
+                }
+            },
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ],
+    "postLowMemoryNotification": true
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="20.0dp" android:width="20.0dp" android:viewportWidth="20.0" android:viewportHeight="20.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <path android:fillColor="@drawable/$ic_new_circle_badge__0" android:pathData="M11.6,13.2C14.6928,13.2 17.2,10.6928 17.2,7.6C17.2,4.5072 14.6928,2 11.6,2C8.5072,2 6,4.5072 6,7.6C6,10.6928 8.5072,13.2 11.6,13.2Z" android:fillType="evenOdd" />
+</vector>

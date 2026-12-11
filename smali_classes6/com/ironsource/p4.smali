@@ -1,0 +1,15 @@
+.class public interface abstract Lcom/ironsource/p4;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/ironsource/p4$a;
+    }
+.end annotation
+
+
+# virtual methods
+.method public abstract a()J
+.end method

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="280.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.ds.picsart.view.text.PicsartTextView android:gravity="center" android:id="@id/onboardingTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <com.picsart.studio.reusableviews.mediaView.MediaView android:id="@id/onboardingMedia" android:layout_width="256.0dp" android:layout_height="256.0dp" />
+    <com.ds.picsart.view.text.PicsartTextView android:gravity="center" android:id="@id/onboardingMessage" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.button.PicsartButton android:id="@id/onboardingPrimaryButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAllCaps="false" />
+    <com.ds.picsart.view.button.PicsartButton android:id="@id/onboardingSecondaryButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAllCaps="false" />
+</LinearLayout>

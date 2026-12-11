@@ -1,0 +1,105 @@
+{
+	"name": "Stenciler2",
+	"memory": {
+		"rs": "4*2048*1536+4*s"
+	},
+	"localizedNameKey": "effect_stenciler2",
+	"types": {
+		"int0pType": {
+			"maxValue": 100,
+			"value": 0,
+			"type": "Int",
+			"minValue": 0
+		},
+		"fade25pType": {
+			"priority": 1000,
+			"maxValue": 100,
+			"value": 25,
+			"parameterType": "kParameterFade",
+			"type": "Int",
+			"minValue": 0
+		}
+	},
+    "postLowMemoryNotification" : true,
+    "mipmap":{
+        "android-large":[1, 9],
+        "medium-ios-large":[1, 10]
+    },
+	"params": {
+		"gamma": {
+			"priority": 700,
+			"maxValue": 100,
+			"value": 50,
+			"type": "Int",
+			"minValue": 0
+		},
+		"color": {
+			"type": "Color",
+			"value": -16777216
+		},
+		"vignette": {
+			"priority": 900,
+			"maxValue": 100,
+			"value": 50,
+			"type": "Int",
+			"minValue": 0
+		},
+		"median": {
+			"base": "int0pType",
+			"priority": 800
+		},
+		"texture": {
+			"private": true,
+			"type": "Enum",
+			"value": 1,
+			"enumValues": [
+				"paper1",
+				"paper2",
+				"paper3",
+				"paper4",
+				"paper5",
+				"paper6",
+				"paper7",
+				"paper8"
+			]
+		},
+		"fade": "fade25pType",
+		"intensity": {
+			"priority": 600,
+			"base": "int0pType",
+			"maxValue": 255
+		},
+		"blendmode": {
+			"priority": 1500,
+			"type": "Enum",
+			"value": 0,
+			"parameterType": "kParameterBlendMode",
+			"enumValues": [
+				"Normal",
+				"Multiply",
+				"Screen",
+				"Overlay",
+				"Darken",
+				"Lighten",
+				"ColorDodge",
+				"ColorBurn",
+				"SoftLight",
+				"HardLight",
+				"Difference",
+				"Exclusion",
+				"Clear",
+				"Copy",
+				"SourceIn",
+				"SourceOut",
+				"SourceAtop",
+				"DestinationOver",
+				"DestinationIn",
+				"DestinationOut",
+				"DestinationAtop",
+				"XOR",
+				"PlusDarker",
+				"PlusLighte"
+			]
+		}
+	}
+}

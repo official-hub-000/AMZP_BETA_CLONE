@@ -1,0 +1,29 @@
+.class public final synthetic Lcom/google/android/gms/measurement/internal/zzdh;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lmyobfuscated/Xg/o;
+
+
+# direct methods
+.method public synthetic constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final zza()Ljava/lang/Object;
+    .locals 1
+
+    sget-object v0, Lcom/google/android/gms/measurement/internal/zzbf;->a:Ljava/util/List;
+
+    invoke-static {}, Lcom/google/android/gms/internal/measurement/zzmz;->zzas()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method

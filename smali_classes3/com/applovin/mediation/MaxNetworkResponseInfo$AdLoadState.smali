@@ -33,7 +33,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 5
+    .locals 3
 
     new-instance v0, Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;
 
@@ -45,27 +45,27 @@
 
     sput-object v0, Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;->AD_LOAD_NOT_ATTEMPTED:Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;
 
-    new-instance v1, Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;
+    new-instance v0, Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;
 
-    const-string v2, "AD_LOADED"
+    const-string v1, "AD_LOADED"
 
-    const/4 v3, 0x1
+    const/4 v2, 0x1
 
-    invoke-direct {v1, v2, v3}, Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;-><init>(Ljava/lang/String;I)V
+    invoke-direct {v0, v1, v2}, Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;-><init>(Ljava/lang/String;I)V
 
-    sput-object v1, Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;->AD_LOADED:Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;
+    sput-object v0, Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;->AD_LOADED:Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;
 
-    new-instance v2, Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;
+    new-instance v0, Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;
 
-    const-string v3, "FAILED_TO_LOAD"
+    const-string v1, "FAILED_TO_LOAD"
 
-    const/4 v4, 0x2
+    const/4 v2, 0x2
 
-    invoke-direct {v2, v3, v4}, Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;-><init>(Ljava/lang/String;I)V
+    invoke-direct {v0, v1, v2}, Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;-><init>(Ljava/lang/String;I)V
 
-    sput-object v2, Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;->FAILED_TO_LOAD:Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;
+    sput-object v0, Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;->FAILED_TO_LOAD:Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;
 
-    filled-new-array {v0, v1, v2}, [Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;
+    invoke-static {}, Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;->a()[Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;
 
     move-result-object v0
 
@@ -76,15 +76,38 @@
 
 .method private constructor <init>(Ljava/lang/String;I)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
 
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
 
     return-void
+.end method
+
+.method private static synthetic a()[Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;
+    .locals 3
+
+    const/4 v0, 0x3
+
+    new-array v0, v0, [Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;
+
+    sget-object v1, Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;->AD_LOAD_NOT_ATTEMPTED:Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;
+
+    const/4 v2, 0x0
+
+    aput-object v1, v0, v2
+
+    sget-object v1, Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;->AD_LOADED:Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;
+
+    const/4 v2, 0x1
+
+    aput-object v1, v0, v2
+
+    sget-object v1, Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;->FAILED_TO_LOAD:Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;
+
+    const/4 v2, 0x2
+
+    aput-object v1, v0, v2
+
+    return-object v0
 .end method
 
 .method public static valueOf(Ljava/lang/String;)Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;

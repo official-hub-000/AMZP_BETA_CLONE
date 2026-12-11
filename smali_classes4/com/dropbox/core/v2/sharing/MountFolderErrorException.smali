@@ -1,0 +1,30 @@
+.class public Lcom/dropbox/core/v2/sharing/MountFolderErrorException;
+.super Lcom/dropbox/core/DbxApiException;
+
+
+# static fields
+.field private static final serialVersionUID:J
+
+
+# instance fields
+.field public final errorValue:Lmyobfuscated/Xa/n;
+
+
+# direct methods
+.method public constructor <init>(Ljava/lang/String;Ljava/lang/String;Lmyobfuscated/Ha/p;Lmyobfuscated/Xa/n;)V
+    .locals 0
+
+    invoke-static {p1, p3, p4}, Lcom/dropbox/core/DbxApiException;->buildMessage(Ljava/lang/String;Lmyobfuscated/Ha/p;Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {p0, p2, p3, p1}, Lcom/dropbox/core/DbxApiException;-><init>(Ljava/lang/String;Lmyobfuscated/Ha/p;Ljava/lang/String;)V
+
+    new-instance p1, Ljava/lang/NullPointerException;
+
+    const-string p2, "errorValue"
+
+    invoke-direct {p1, p2}, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+.end method

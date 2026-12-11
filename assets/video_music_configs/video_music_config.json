@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "search_enabled": true,
+  "content_providers": [{
+    "name": "epidemic",
+    "display_name": "__Moods__",
+    "tags": [{
+      "tag": "hiphop",
+      "display_name": "Hip Hop",
+      "button_color": "#f2f2f2",
+      "button_start_color": "#C209C1",
+      "button_end_color": "#effdaf"
+    },
+      {
+        "tag": "pop",
+        "display_name": "Pop",
+        "button_color": "#f2f2f2",
+        "button_start_color": "#C209C1",
+        "button_end_color": "#a860ff"
+      },
+      {
+        "tag": "love",
+        "display_name": "Love",
+        "button_color": "#f2f2f2",
+        "button_start_color": "#ffe259",
+        "button_end_color": "#ffa751"
+      },
+      {
+        "tag": "dance",
+        "display_name": "Dance",
+        "button_color": "#f2f2f2",
+        "button_start_color": "#E5202C",
+        "button_end_color": "#C209C1"
+      }
+    ],
+    "songs": [{
+      "id": "pop_better_came_along",
+      "url": "https://cdn130.picsart.com/75258810992683917612.mp3",
+      "thumb_url": "https://cdn130.picsart.com/93586266294256359483.png",
+      "license": "licensed",
+      "is_paid": true,
+      "song_name": "Better Came Along",
+      "artist_name": "Pop",
+      "duration": "176",
+      "tags": [
+        "pop"
+      ]
+    },
+      {
+        "id": "hiphop_easy_man",
+        "url": "https://cdn140.picsart.com/70431435182214668798.mp3",
+        "thumb_url": "https://cdn140.picsart.com/04160707754191985972.png",
+        "license": "licensed",
+        "is_paid": false,
+        "song_name": "Easy Man",
+        "artist_name": "Hip Hop",
+        "duration": "224",
+        "tags": [
+          "hiphop"
+        ]
+      },
+      {
+        "id": "love_i_want_you_now",
+        "url": "https://cdn130.picsart.com/44086224431890919577.mp3",
+        "thumb_url": "https://cdn140.picsart.com/43850098504852150711.png",
+        "license": "licensed",
+        "is_paid": true,
+        "song_name": "I Want You Now",
+        "artist_name": "Love",
+        "duration": "188",
+        "tags": [
+          "love"
+        ]
+      },
+      {
+        "id": "raspberry",
+        "url": "https://cdn140.picsart.com/65128449028941335497.mp3",
+        "thumb_url": "https://cdn140.picsart.com/04160707754191985972.png",
+        "license": "licensed",
+        "is_paid": false,
+        "song_name": "Raspberry",
+        "artist_name": "Hip Hop",
+        "duration": "106",
+        "tags": [
+          "hiphop"
+        ]
+      },
+
+      {
+        "id": "the_enchanted_princess",
+        "url": "https://cdn130.picsart.com/18581650926731062833.mp3",
+        "thumb_url": "https://cdn140.picsart.com/43850098504852150711.png",
+        "license": "licensed",
+        "is_paid": true,
+        "song_name": "The Enchanted Princess",
+        "artist_name": "Love",
+        "duration": "112",
+        "tags": [
+          "love"
+        ]
+      },
+      {
+        "id": "wild",
+        "url": "https://cdn130.picsart.com/00077205619343338905.mp3",
+        "thumb_url": "https://cdn130.picsart.com/16224584303126745166.png",
+        "license": "licensed",
+        "is_paid": true,
+        "song_name": "Wild",
+        "artist_name": "Dance",
+        "duration": "134",
+        "tags": [
+          "dance"
+        ]
+      }
+    ]
+  }]
+}

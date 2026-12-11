@@ -8,7 +8,7 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0xc
+    accessFlags = 0x9
     name = "SavedState"
 .end annotation
 
@@ -26,16 +26,16 @@
 
 
 # instance fields
-.field final x:I
+.field public final c:I
 
 
 # direct methods
 .method static constructor <clinit>()V
     .locals 1
 
-    new-instance v0, Lcom/google/android/material/sidesheet/SideSheetBehavior$SavedState$xfY;
+    new-instance v0, Lcom/google/android/material/sidesheet/SideSheetBehavior$SavedState$1;
 
-    invoke-direct {v0}, Lcom/google/android/material/sidesheet/SideSheetBehavior$SavedState$xfY;-><init>()V
+    invoke-direct {v0}, Lcom/google/android/material/sidesheet/SideSheetBehavior$SavedState$1;-><init>()V
 
     sput-object v0, Lcom/google/android/material/sidesheet/SideSheetBehavior$SavedState;->CREATOR:Landroid/os/Parcelable$Creator;
 
@@ -51,33 +51,33 @@
 
     move-result p1
 
-    iput p1, p0, Lcom/google/android/material/sidesheet/SideSheetBehavior$SavedState;->x:I
+    iput p1, p0, Lcom/google/android/material/sidesheet/SideSheetBehavior$SavedState;->c:I
 
     return-void
 .end method
 
-.method public constructor <init>(Landroid/os/Parcelable;Lcom/google/android/material/sidesheet/SideSheetBehavior;)V
-    .locals 0
+.method public constructor <init>(Lcom/google/android/material/sidesheet/SideSheetBehavior;)V
+    .locals 1
 
-    invoke-direct {p0, p1}, Landroidx/customview/view/AbsSavedState;-><init>(Landroid/os/Parcelable;)V
+    sget-object v0, Landroid/view/AbsSavedState;->EMPTY_STATE:Landroid/view/AbsSavedState;
 
-    invoke-static {p2}, Lcom/google/android/material/sidesheet/SideSheetBehavior;->F(Lcom/google/android/material/sidesheet/SideSheetBehavior;)I
+    invoke-direct {p0, v0}, Landroidx/customview/view/AbsSavedState;-><init>(Landroid/os/Parcelable;)V
 
-    move-result p1
+    iget p1, p1, Lcom/google/android/material/sidesheet/SideSheetBehavior;->h:I
 
-    iput p1, p0, Lcom/google/android/material/sidesheet/SideSheetBehavior$SavedState;->x:I
+    iput p1, p0, Lcom/google/android/material/sidesheet/SideSheetBehavior$SavedState;->c:I
 
     return-void
 .end method
 
 
 # virtual methods
-.method public writeToParcel(Landroid/os/Parcel;I)V
+.method public final writeToParcel(Landroid/os/Parcel;I)V
     .locals 0
 
     invoke-super {p0, p1, p2}, Landroidx/customview/view/AbsSavedState;->writeToParcel(Landroid/os/Parcel;I)V
 
-    iget p2, p0, Lcom/google/android/material/sidesheet/SideSheetBehavior$SavedState;->x:I
+    iget p2, p0, Lcom/google/android/material/sidesheet/SideSheetBehavior$SavedState;->c:I
 
     invoke-virtual {p1, p2}, Landroid/os/Parcel;->writeInt(I)V
 

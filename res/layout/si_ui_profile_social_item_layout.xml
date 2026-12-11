@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.ds.picsart.view.button.PicsartButton android:id="@id/social_connection_item_button" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/spacing_small" android:layout_marginRight="@dimen/spacing_small"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

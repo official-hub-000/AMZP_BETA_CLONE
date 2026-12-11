@@ -1,0 +1,18 @@
+.class public abstract Lmyobfuscated/r0/u;
+.super Ljava/lang/Object;
+
+
+# instance fields
+.field public final a:Landroid/graphics/ColorFilter;
+
+
+# direct methods
+.method public constructor <init>(Landroid/graphics/ColorFilter;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lmyobfuscated/r0/u;->a:Landroid/graphics/ColorFilter;
+
+    return-void
+.end method

@@ -1,0 +1,12 @@
+[
+  {
+    "enabled": true,
+    "package": "picsart_gold_monthly",
+    "period": "P1M"
+  },
+  {
+    "enabled": true,
+    "package": "picsart_gold_yearly",
+    "period": "P1Y"
+  }
+]

@@ -1,0 +1,12 @@
+.class public abstract Lcom/google/common/util/concurrent/e;
+.super Ljava/lang/Object;
+
+
+# direct methods
+.method public static a()Ljava/util/concurrent/Executor;
+    .locals 1
+
+    sget-object v0, Lcom/google/common/util/concurrent/DirectExecutor;->INSTANCE:Lcom/google/common/util/concurrent/DirectExecutor;
+
+    return-object v0
+.end method

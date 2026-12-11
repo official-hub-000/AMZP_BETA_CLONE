@@ -1,0 +1,35 @@
+.class public final Lmyobfuscated/IB/b;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lmyobfuscated/f4/a;
+
+
+# instance fields
+.field public final a:Lcom/ds/picsart/view/editorbottomcontainer/PicsartEditorBottomContainer;
+
+.field public final b:Lcom/ds/picsart/view/editorbottomcontainer/PicsartEditorBottomContainer;
+
+
+# direct methods
+.method public constructor <init>(Lcom/ds/picsart/view/editorbottomcontainer/PicsartEditorBottomContainer;Lcom/ds/picsart/view/editorbottomcontainer/PicsartEditorBottomContainer;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lmyobfuscated/IB/b;->a:Lcom/ds/picsart/view/editorbottomcontainer/PicsartEditorBottomContainer;
+
+    iput-object p2, p0, Lmyobfuscated/IB/b;->b:Lcom/ds/picsart/view/editorbottomcontainer/PicsartEditorBottomContainer;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final getRoot()Landroid/view/View;
+    .locals 1
+
+    iget-object v0, p0, Lmyobfuscated/IB/b;->a:Lcom/ds/picsart/view/editorbottomcontainer/PicsartEditorBottomContainer;
+
+    return-object v0
+.end method

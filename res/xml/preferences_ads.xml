@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <SwitchPreference android:title="Ads Enabled" android:key="all_ads" android:defaultValue="true" />
+    <PreferenceCategory android:title="Ad Types">
+        <SwitchPreference android:title="Native Ads" android:key="native" android:defaultValue="true" />
+        <SwitchPreference android:title="Interstitial Ads" android:key="interstitial" android:defaultValue="true" />
+        <SwitchPreference android:title="Banner Ads" android:key="banner" android:defaultValue="true" />
+        <SwitchPreference android:title="Hashtag Ad" android:key="hashtag" android:defaultValue="true" />
+        <SwitchPreference android:title="Two touch Ad" android:key="two_touch" android:defaultValue="true" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="GDPR" android:key="gdpr_category">
+        <SwitchPreference android:title="Enable Force GDPR for Applovin-Max" android:key="applovin_max_gdpr" android:defaultValue="false" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="Debug Settings" android:key="debug_settings">
+        <Preference android:title="Show Mediation debugger for Applovin-Max" android:key="mediation_debugger" android:defaultValue="false" />
+        <SwitchPreference android:title="Enable debug mode for Applovin-Max" android:key="debug_mode_force" android:defaultValue="false" />
+    </PreferenceCategory>
+</PreferenceScreen>

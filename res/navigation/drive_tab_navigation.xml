@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/drive_tab" app:startDestination="@id/user_space_fragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:name="com.picsart.userProjects.internal.userFilesSpace.UserFilesSpaceFragment" android:id="@id/user_space_fragment" />
+    <include app:graph="@navigation/files_nav_graph" />
+    <fragment android:name="com.picsart.userProjects.internal.userFilesSpace.notRegisteredSpace.NotRegisteredUserStorageSpaceFragment" android:id="@id/authorization" />
+    <action android:id="@id/action_user_files" app:destination="@id/user_media_content" app:popUpTo="@id/user_space_fragment" app:popUpToInclusive="true" />
+    <action android:id="@id/action_user_files_from_auth" app:destination="@id/user_media_content" app:popUpTo="@id/authorization" app:popUpToInclusive="true" />
+    <action android:id="@id/action_to_authorization" app:destination="@id/authorization" app:popUpTo="@id/user_space_fragment" app:popUpToInclusive="true" />
+</navigation>

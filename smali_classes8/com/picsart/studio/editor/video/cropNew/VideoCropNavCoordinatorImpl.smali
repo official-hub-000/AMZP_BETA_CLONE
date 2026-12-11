@@ -1,0 +1,298 @@
+.class public final Lcom/picsart/studio/editor/video/cropNew/VideoCropNavCoordinatorImpl;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/picsart/studio/editor/video/navigationCordinator/VideoCropNavCoordinator;
+
+
+# annotations
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0008\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\u0008\n\u0018\u00002\u00020\u0001B\u0007\u00a2\u0006\u0004\u0008\u0002\u0010\u0003J\u0019\u0010\u0007\u001a\u00020\u00062\u0008\u0010\u0005\u001a\u0004\u0018\u00010\u0004H\u0016\u00a2\u0006\u0004\u0008\u0007\u0010\u0008J-\u0010\r\u001a\u00020\u000b2\u0006\u0010\u0005\u001a\u00020\u00042\u0014\u0010\u000c\u001a\u0010\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\u000b\u0018\u00010\tH\u0016\u00a2\u0006\u0004\u0008\r\u0010\u000eR\"\u0010\u000f\u001a\u00020\n8\u0016@\u0016X\u0096\u000e\u00a2\u0006\u0012\n\u0004\u0008\u000f\u0010\u0010\u001a\u0004\u0008\u0011\u0010\u0012\"\u0004\u0008\u0013\u0010\u0014\u00a8\u0006\u0015"
+    }
+    d2 = {
+        "Lcom/picsart/studio/editor/video/cropNew/VideoCropNavCoordinatorImpl;",
+        "Lcom/picsart/studio/editor/video/navigationCordinator/VideoCropNavCoordinator;",
+        "<init>",
+        "()V",
+        "Landroidx/fragment/app/FragmentActivity;",
+        "activity",
+        "Lmyobfuscated/Ck0/w;",
+        "navigateBack",
+        "(Landroidx/fragment/app/FragmentActivity;)V",
+        "Lkotlin/Function1;",
+        "Lcom/picsart/studio/editor/video/main/VideoBaseFragment$CloseAction;",
+        "",
+        "fragmentOnBackPressedCallback",
+        "handleOnBackPressed",
+        "(Landroidx/fragment/app/FragmentActivity;Lmyobfuscated/Qk0/c;)Z",
+        "closeActionType",
+        "Lcom/picsart/studio/editor/video/main/VideoBaseFragment$CloseAction;",
+        "getCloseActionType",
+        "()Lcom/picsart/studio/editor/video/main/VideoBaseFragment$CloseAction;",
+        "setCloseActionType",
+        "(Lcom/picsart/studio/editor/video/main/VideoBaseFragment$CloseAction;)V",
+        "_picsart_compileGlobalReleaseKotlin"
+    }
+    k = 0x1
+    mv = {
+        0x2,
+        0x2,
+        0x0
+    }
+    xi = 0x30
+.end annotation
+
+
+# instance fields
+.field private closeActionType:Lcom/picsart/studio/editor/video/main/VideoBaseFragment$CloseAction;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    sget-object v0, Lcom/picsart/studio/editor/video/main/VideoBaseFragment$CloseAction;->Back:Lcom/picsart/studio/editor/video/main/VideoBaseFragment$CloseAction;
+
+    iput-object v0, p0, Lcom/picsart/studio/editor/video/cropNew/VideoCropNavCoordinatorImpl;->closeActionType:Lcom/picsart/studio/editor/video/main/VideoBaseFragment$CloseAction;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public bridge back(Landroidx/fragment/app/Fragment;)V
+    .locals 0
+
+    invoke-static {p0, p1}, Lmyobfuscated/u20/d;->a(Lcom/picsart/studio/editor/video/navigationCordinator/BaseNavCoordinator;Landroidx/fragment/app/Fragment;)V
+
+    return-void
+.end method
+
+.method public bridge close(Landroidx/fragment/app/Fragment;)V
+    .locals 0
+
+    invoke-static {p0, p1}, Lmyobfuscated/u20/d;->b(Lcom/picsart/studio/editor/video/navigationCordinator/BaseNavCoordinator;Landroidx/fragment/app/Fragment;)V
+
+    return-void
+.end method
+
+.method public bridge done(Landroidx/fragment/app/Fragment;)V
+    .locals 0
+
+    invoke-static {p0, p1}, Lmyobfuscated/u20/d;->c(Lcom/picsart/studio/editor/video/navigationCordinator/BaseNavCoordinator;Landroidx/fragment/app/Fragment;)V
+
+    return-void
+.end method
+
+.method public getCloseActionType()Lcom/picsart/studio/editor/video/main/VideoBaseFragment$CloseAction;
+    .locals 1
+
+    iget-object v0, p0, Lcom/picsart/studio/editor/video/cropNew/VideoCropNavCoordinatorImpl;->closeActionType:Lcom/picsart/studio/editor/video/main/VideoBaseFragment$CloseAction;
+
+    return-object v0
+.end method
+
+.method public bridge getCurrentNavDest(Landroidx/navigation/d;)Lmyobfuscated/y3/e;
+    .locals 0
+
+    invoke-static {p0, p1}, Lmyobfuscated/u20/d;->d(Lcom/picsart/studio/editor/video/navigationCordinator/BaseNavCoordinator;Landroidx/navigation/d;)Lmyobfuscated/y3/e;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public bridge getVideoEditorNavController(Landroidx/fragment/app/Fragment;)Landroidx/navigation/d;
+    .locals 0
+
+    invoke-static {p0, p1}, Lmyobfuscated/u20/d;->e(Lcom/picsart/studio/editor/video/navigationCordinator/BaseNavCoordinator;Landroidx/fragment/app/Fragment;)Landroidx/navigation/d;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public bridge getVideoEditorNavController(Landroidx/fragment/app/FragmentActivity;)Landroidx/navigation/d;
+    .locals 0
+
+    invoke-static {p0, p1}, Lmyobfuscated/u20/d;->f(Lcom/picsart/studio/editor/video/navigationCordinator/BaseNavCoordinator;Landroidx/fragment/app/FragmentActivity;)Landroidx/navigation/d;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public bridge getVideoEditorSavedStateHandle(Landroidx/fragment/app/Fragment;)Lmyobfuscated/e2/Y;
+    .locals 0
+
+    invoke-static {p0, p1}, Lmyobfuscated/u20/d;->g(Lcom/picsart/studio/editor/video/navigationCordinator/BaseNavCoordinator;Landroidx/fragment/app/Fragment;)Lmyobfuscated/e2/Y;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public bridge getVideoSettingToolNavController(Landroidx/fragment/app/Fragment;)Landroidx/navigation/d;
+    .locals 0
+
+    invoke-static {p0, p1}, Lmyobfuscated/u20/d;->h(Lcom/picsart/studio/editor/video/navigationCordinator/BaseNavCoordinator;Landroidx/fragment/app/Fragment;)Landroidx/navigation/d;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public bridge getVideoSettingToolNavController(Landroidx/fragment/app/FragmentActivity;)Landroidx/navigation/d;
+    .locals 0
+
+    invoke-static {p0, p1}, Lmyobfuscated/u20/d;->i(Lcom/picsart/studio/editor/video/navigationCordinator/BaseNavCoordinator;Landroidx/fragment/app/FragmentActivity;)Landroidx/navigation/d;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public bridge getVideoSettingToolNavHostFragment(Landroidx/fragment/app/Fragment;)Landroidx/navigation/fragment/NavHostFragment;
+    .locals 0
+
+    invoke-static {p0, p1}, Lmyobfuscated/u20/d;->j(Lcom/picsart/studio/editor/video/navigationCordinator/BaseNavCoordinator;Landroidx/fragment/app/Fragment;)Landroidx/navigation/fragment/NavHostFragment;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public bridge getVideoSettingToolNavHostFragment(Landroidx/fragment/app/FragmentActivity;)Landroidx/navigation/fragment/NavHostFragment;
+    .locals 0
+
+    invoke-static {p0, p1}, Lmyobfuscated/u20/d;->k(Lcom/picsart/studio/editor/video/navigationCordinator/BaseNavCoordinator;Landroidx/fragment/app/FragmentActivity;)Landroidx/navigation/fragment/NavHostFragment;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public bridge getVideoToolNavController(Landroidx/fragment/app/Fragment;)Landroidx/navigation/d;
+    .locals 0
+
+    invoke-static {p0, p1}, Lmyobfuscated/u20/d;->l(Lcom/picsart/studio/editor/video/navigationCordinator/BaseNavCoordinator;Landroidx/fragment/app/Fragment;)Landroidx/navigation/d;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public bridge getVideoToolNavController(Landroidx/fragment/app/FragmentActivity;)Landroidx/navigation/d;
+    .locals 0
+
+    invoke-static {p0, p1}, Lmyobfuscated/u20/d;->m(Lcom/picsart/studio/editor/video/navigationCordinator/BaseNavCoordinator;Landroidx/fragment/app/FragmentActivity;)Landroidx/navigation/d;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public handleOnBackPressed(Landroidx/fragment/app/FragmentActivity;Lmyobfuscated/Qk0/c;)Z
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroidx/fragment/app/FragmentActivity;",
+            "Lmyobfuscated/Qk0/c;",
+            ")Z"
+        }
+    .end annotation
+
+    const-string v0, "activity"
+
+    invoke-static {p1, v0}, Lmyobfuscated/Rk0/j;->j(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {p0, p1, p2}, Lmyobfuscated/u20/d;->n(Lcom/picsart/studio/editor/video/navigationCordinator/BaseNavCoordinator;Landroidx/fragment/app/FragmentActivity;Lmyobfuscated/Qk0/c;)Z
+
+    invoke-virtual {p0, p1}, Lcom/picsart/studio/editor/video/cropNew/VideoCropNavCoordinatorImpl;->navigateBack(Landroidx/fragment/app/FragmentActivity;)V
+
+    const/4 p1, 0x1
+
+    return p1
+.end method
+
+.method public navigateBack(Landroidx/fragment/app/FragmentActivity;)V
+    .locals 0
+
+    if-eqz p1, :cond_0
+
+    invoke-virtual {p0, p1}, Lcom/picsart/studio/editor/video/cropNew/VideoCropNavCoordinatorImpl;->getVideoEditorNavController(Landroidx/fragment/app/FragmentActivity;)Landroidx/navigation/d;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_0
+
+    invoke-virtual {p1}, Landroidx/navigation/d;->s()Z
+
+    :cond_0
+    return-void
+.end method
+
+.method public bridge onBackPressedCallbackCreated(Lmyobfuscated/h/x;)V
+    .locals 0
+
+    invoke-static {p0, p1}, Lmyobfuscated/u20/d;->o(Lcom/picsart/studio/editor/video/navigationCordinator/BaseNavCoordinator;Lmyobfuscated/h/x;)V
+
+    return-void
+.end method
+
+.method public bridge onCreate(Landroidx/fragment/app/FragmentActivity;)V
+    .locals 0
+
+    invoke-static {p0, p1}, Lmyobfuscated/u20/d;->p(Lcom/picsart/studio/editor/video/navigationCordinator/BaseNavCoordinator;Landroidx/fragment/app/FragmentActivity;)V
+
+    return-void
+.end method
+
+.method public bridge registerBackPressedDispatcher(Landroidx/fragment/app/Fragment;Lmyobfuscated/N10/a;)V
+    .locals 0
+
+    invoke-static {p0, p1, p2}, Lmyobfuscated/u20/d;->q(Lcom/picsart/studio/editor/video/navigationCordinator/BaseNavCoordinator;Landroidx/fragment/app/Fragment;Lmyobfuscated/N10/a;)V
+
+    return-void
+.end method
+
+.method public bridge safeNavigate(Landroidx/navigation/d;ILmyobfuscated/Qk0/c;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroidx/navigation/d;",
+            "I",
+            "Lmyobfuscated/Qk0/c;",
+            ")V"
+        }
+    .end annotation
+
+    invoke-static {p0, p1, p2, p3}, Lmyobfuscated/u20/d;->r(Lcom/picsart/studio/editor/video/navigationCordinator/BaseNavCoordinator;Landroidx/navigation/d;ILmyobfuscated/Qk0/c;)V
+
+    return-void
+.end method
+
+.method public setCloseActionType(Lcom/picsart/studio/editor/video/main/VideoBaseFragment$CloseAction;)V
+    .locals 1
+
+    const-string v0, "<set-?>"
+
+    invoke-static {p1, v0}, Lmyobfuscated/Rk0/j;->j(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iput-object p1, p0, Lcom/picsart/studio/editor/video/cropNew/VideoCropNavCoordinatorImpl;->closeActionType:Lcom/picsart/studio/editor/video/main/VideoBaseFragment$CloseAction;
+
+    return-void
+.end method
+
+.method public bridge setGraph(Landroidx/navigation/fragment/NavHostFragment;ILandroid/os/Bundle;Ljava/lang/Integer;)V
+    .locals 0
+
+    invoke-static {p0, p1, p2, p3, p4}, Lmyobfuscated/u20/d;->s(Lcom/picsart/studio/editor/video/navigationCordinator/BaseNavCoordinator;Landroidx/navigation/fragment/NavHostFragment;ILandroid/os/Bundle;Ljava/lang/Integer;)V
+
+    return-void
+.end method

@@ -1,0 +1,114 @@
+{
+    "name": "GraphDenoise",
+    "creator_name": "REffect",
+    "postLowMemoryNotification": true,
+    "mipmap": {
+        "small": [1, 3],
+        "medium": [1, 3],
+        "large": [1, 4]
+    },
+    "types": {
+        "int50pType": {
+            "maxValue": 100,
+            "value": 50,
+            "type": "Int",
+            "minValue": 0
+        },
+        "int0pType": {
+            "maxValue": 100,
+            "value": 0,
+            "type": "Int",
+            "minValue": 0
+        }
+    },
+    "graph": {
+        "source": {
+            "kernel": "Image"
+        },
+        "NoiseReduction": {
+            "kernel": "NoiseReduction",
+            "inputs": {
+                "image": "source.value",
+                "saturation": {},
+                "details": {},
+                "denoising": {},
+                "contrast": {},
+                "fade": {},
+                "skip": {
+                    "value": 1
+                }
+            }
+        },
+        "destination": {
+            "kernel": "Image",
+            "inputs": {
+                "value": "NoiseReduction.output"
+            }
+        }
+    },
+    
+    
+    "params": {
+        "saturation": {
+            "private": true,
+            "base": "int0pType",
+            "graphNode": "NoiseReduction->saturation"
+        },
+        "details": {
+            "base": "int50pType",
+            "priority": 900,
+            "graphNode": "NoiseReduction->details"
+        },
+        "denoising": {
+            "private": true,
+            "priority": 800,
+            "base": "int50pType",
+            "value": 0,
+            "graphNode": "NoiseReduction->denoising"
+        },
+        "contrast": {
+            "private": true,
+            "base": "int50pType",
+            "value": 5,
+            "graphNode": "NoiseReduction->contrast"
+        },
+        "fade": {
+            "private": true,
+            "base": "int0pType",
+            "graphNode": "NoiseReduction->fade"
+        },
+        "blendmode": {
+            "private": true,
+            "priority": 1500,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ]
+        }
+    }
+}

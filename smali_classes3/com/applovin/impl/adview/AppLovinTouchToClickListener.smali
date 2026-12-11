@@ -35,15 +35,13 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/applovin/impl/sdk/o;Lcom/applovin/impl/sdk/c/b;Landroid/content/Context;Lcom/applovin/impl/adview/AppLovinTouchToClickListener$OnClickListener;)V
+.method public constructor <init>(Lcom/applovin/impl/sdk/l;Lcom/applovin/impl/c5;Landroid/content/Context;Lcom/applovin/impl/adview/AppLovinTouchToClickListener$OnClickListener;)V
     .locals 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
-            "Lcom/applovin/impl/sdk/o;",
-            "Lcom/applovin/impl/sdk/c/b<",
-            "Ljava/lang/Integer;",
-            ">;",
+            "Lcom/applovin/impl/sdk/l;",
+            "Lcom/applovin/impl/c5;",
             "Landroid/content/Context;",
             "Lcom/applovin/impl/adview/AppLovinTouchToClickListener$OnClickListener;",
             ")V"
@@ -52,9 +50,9 @@
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    sget-object v0, Lcom/applovin/impl/sdk/c/b;->aY:Lcom/applovin/impl/sdk/c/b;
+    sget-object v0, Lcom/applovin/impl/c5;->c0:Lcom/applovin/impl/c5;
 
-    invoke-virtual {p1, v0}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;)Ljava/lang/Object;
+    invoke-virtual {p1, v0}, Lcom/applovin/impl/sdk/l;->a(Lcom/applovin/impl/c5;)Ljava/lang/Object;
 
     move-result-object v0
 
@@ -66,9 +64,9 @@
 
     iput-wide v0, p0, Lcom/applovin/impl/adview/AppLovinTouchToClickListener;->a:J
 
-    sget-object v0, Lcom/applovin/impl/sdk/c/b;->aZ:Lcom/applovin/impl/sdk/c/b;
+    sget-object v0, Lcom/applovin/impl/c5;->d0:Lcom/applovin/impl/c5;
 
-    invoke-virtual {p1, v0}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;)Ljava/lang/Object;
+    invoke-virtual {p1, v0}, Lcom/applovin/impl/sdk/l;->a(Lcom/applovin/impl/c5;)Ljava/lang/Object;
 
     move-result-object v0
 
@@ -80,9 +78,9 @@
 
     iput v0, p0, Lcom/applovin/impl/adview/AppLovinTouchToClickListener;->b:I
 
-    sget-object v0, Lcom/applovin/impl/sdk/c/b;->bc:Lcom/applovin/impl/sdk/c/b;
+    sget-object v0, Lcom/applovin/impl/c5;->h0:Lcom/applovin/impl/c5;
 
-    invoke-virtual {p1, v0}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;)Ljava/lang/Object;
+    invoke-virtual {p1, v0}, Lcom/applovin/impl/sdk/l;->a(Lcom/applovin/impl/c5;)Ljava/lang/Object;
 
     move-result-object v0
 
@@ -98,7 +96,7 @@
 
     iput v0, p0, Lcom/applovin/impl/adview/AppLovinTouchToClickListener;->c:I
 
-    invoke-virtual {p1, p2}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;)Ljava/lang/Object;
+    invoke-virtual {p1, p2}, Lcom/applovin/impl/sdk/l;->a(Lcom/applovin/impl/c5;)Ljava/lang/Object;
 
     move-result-object p1
 
@@ -162,9 +160,9 @@
 
     mul-float/2addr p1, p1
 
-    add-float/2addr v0, p1
+    add-float/2addr p1, v0
 
-    float-to-double p1, v0
+    float-to-double p1, p1
 
     invoke-static {p1, p2}, Ljava/lang/Math;->sqrt(D)D
 
@@ -180,23 +178,11 @@
 .end method
 
 .method private a(Landroid/view/View;Landroid/view/MotionEvent;)V
-    .locals 2
+    .locals 1
 
-    new-instance v0, Landroid/graphics/PointF;
+    iget-object v0, p0, Lcom/applovin/impl/adview/AppLovinTouchToClickListener;->i:Lcom/applovin/impl/adview/AppLovinTouchToClickListener$OnClickListener;
 
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawX()F
-
-    move-result v1
-
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawY()F
-
-    move-result p2
-
-    invoke-direct {v0, v1, p2}, Landroid/graphics/PointF;-><init>(FF)V
-
-    iget-object p2, p0, Lcom/applovin/impl/adview/AppLovinTouchToClickListener;->i:Lcom/applovin/impl/adview/AppLovinTouchToClickListener$OnClickListener;
-
-    invoke-interface {p2, p1, v0}, Lcom/applovin/impl/adview/AppLovinTouchToClickListener$OnClickListener;->onClick(Landroid/view/View;Landroid/graphics/PointF;)V
+    invoke-interface {v0, p1, p2}, Lcom/applovin/impl/adview/AppLovinTouchToClickListener$OnClickListener;->onClick(Landroid/view/View;Landroid/view/MotionEvent;)V
 
     const/4 p1, 0x1
 
@@ -206,7 +192,7 @@
 .end method
 
 .method private a(Landroid/view/MotionEvent;)Z
-    .locals 5
+    .locals 6
 
     iget v0, p0, Lcom/applovin/impl/adview/AppLovinTouchToClickListener;->c:I
 
@@ -219,7 +205,7 @@
     :cond_0
     iget-object v0, p0, Lcom/applovin/impl/adview/AppLovinTouchToClickListener;->h:Landroid/content/Context;
 
-    invoke-static {v0}, Lcom/applovin/impl/sdk/utils/h;->a(Landroid/content/Context;)Landroid/graphics/Point;
+    invoke-static {v0}, Lcom/applovin/impl/p0;->b(Landroid/content/Context;)Landroid/graphics/Point;
 
     move-result-object v0
 
@@ -235,11 +221,9 @@
 
     int-to-float v4, v3
 
-    cmpg-float v4, v2, v4
+    cmpg-float v5, v2, v4
 
-    if-ltz v4, :cond_2
-
-    int-to-float v4, v3
+    if-ltz v5, :cond_2
 
     cmpg-float v4, p1, v4
 
@@ -281,6 +265,11 @@
 # virtual methods
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .locals 8
+    .annotation build Landroid/annotation/SuppressLint;
+        value = {
+            "ClickableViewAccessibility"
+        }
+    .end annotation
 
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 

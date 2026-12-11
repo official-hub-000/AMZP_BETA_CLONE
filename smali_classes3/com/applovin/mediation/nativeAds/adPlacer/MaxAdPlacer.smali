@@ -2,7 +2,7 @@
 .super Ljava/lang/Object;
 
 # interfaces
-.implements Lcom/applovin/impl/mediation/nativeAds/a/b$a;
+.implements Lcom/applovin/impl/b3$a;
 
 
 # annotations
@@ -18,20 +18,34 @@
 
 .field private b:Lcom/applovin/mediation/nativeAds/MaxNativeAdViewBinder;
 
-.field private final c:Lcom/applovin/impl/mediation/nativeAds/a/a;
+.field private final c:Lcom/applovin/impl/a3;
 
-.field private final d:Lcom/applovin/impl/mediation/nativeAds/a/b;
+.field private final d:Lcom/applovin/impl/b3;
 
 .field private e:Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer$Listener;
 
-.field protected final logger:Lcom/applovin/impl/sdk/x;
+.field protected final logger:Lcom/applovin/impl/sdk/p;
 
-.field protected final sdk:Lcom/applovin/impl/sdk/o;
+.field protected final sdk:Lcom/applovin/impl/sdk/l;
 
 
 # direct methods
+.method public constructor <init>(Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacerSettings;)V
+    .locals 1
+
+    invoke-static {}, Lcom/applovin/impl/sdk/l;->p()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-direct {p0, p1, v0}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;-><init>(Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacerSettings;Landroid/content/Context;)V
+
+    return-void
+.end method
+
 .method public constructor <init>(Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacerSettings;Landroid/content/Context;)V
     .locals 1
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
     invoke-static {p2}, Lcom/applovin/sdk/AppLovinSdk;->getInstance(Landroid/content/Context;)Lcom/applovin/sdk/AppLovinSdk;
 
@@ -44,6 +58,8 @@
 
 .method public constructor <init>(Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacerSettings;Lcom/applovin/sdk/AppLovinSdk;Landroid/content/Context;)V
     .locals 1
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -51,31 +67,31 @@
 
     iput-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->a:Lcom/applovin/sdk/AppLovinSdkUtils$Size;
 
-    invoke-virtual {p2}, Lcom/applovin/sdk/AppLovinSdk;->a()Lcom/applovin/impl/sdk/o;
+    invoke-virtual {p2}, Lcom/applovin/sdk/AppLovinSdk;->a()Lcom/applovin/impl/sdk/l;
 
     move-result-object p2
 
-    iput-object p2, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->sdk:Lcom/applovin/impl/sdk/o;
+    iput-object p2, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->sdk:Lcom/applovin/impl/sdk/l;
 
-    invoke-virtual {p2}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
+    invoke-virtual {p2}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
 
     move-result-object p2
 
-    iput-object p2, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/x;
+    iput-object p2, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/p;
 
-    new-instance v0, Lcom/applovin/impl/mediation/nativeAds/a/a;
+    new-instance v0, Lcom/applovin/impl/a3;
 
-    invoke-direct {v0, p1}, Lcom/applovin/impl/mediation/nativeAds/a/a;-><init>(Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacerSettings;)V
+    invoke-direct {v0, p1}, Lcom/applovin/impl/a3;-><init>(Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacerSettings;)V
 
-    iput-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/mediation/nativeAds/a/a;
+    iput-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/a3;
 
-    new-instance v0, Lcom/applovin/impl/mediation/nativeAds/a/b;
+    new-instance v0, Lcom/applovin/impl/b3;
 
-    invoke-direct {v0, p1, p3, p0}, Lcom/applovin/impl/mediation/nativeAds/a/b;-><init>(Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacerSettings;Landroid/content/Context;Lcom/applovin/impl/mediation/nativeAds/a/b$a;)V
+    invoke-direct {v0, p1, p3, p0}, Lcom/applovin/impl/b3;-><init>(Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacerSettings;Landroid/content/Context;Lcom/applovin/impl/b3$a;)V
 
-    iput-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->d:Lcom/applovin/impl/mediation/nativeAds/a/b;
+    iput-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->d:Lcom/applovin/impl/b3;
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result p3
 
@@ -83,11 +99,9 @@
 
     new-instance p3, Ljava/lang/StringBuilder;
 
-    invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v0, "Initializing ad placer with settings: "
 
-    invoke-virtual {p3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {p3, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {p3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
@@ -97,18 +111,10 @@
 
     const-string p3, "MaxAdPlacer"
 
-    invoke-virtual {p2, p3, p1}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {p2, p3, p1}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_0
     return-void
-.end method
-
-.method static synthetic a(Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;)Lcom/applovin/impl/mediation/nativeAds/a/a;
-    .locals 0
-
-    iget-object p0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/mediation/nativeAds/a/a;
-
-    return-object p0
 .end method
 
 .method private a()V
@@ -116,17 +122,17 @@
 
     :cond_0
     :goto_0
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->d:Lcom/applovin/impl/mediation/nativeAds/a/b;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->d:Lcom/applovin/impl/b3;
 
-    invoke-virtual {v0}, Lcom/applovin/impl/mediation/nativeAds/a/b;->b()Z
+    invoke-virtual {v0}, Lcom/applovin/impl/b3;->d()Z
 
     move-result v0
 
     if-eqz v0, :cond_2
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/mediation/nativeAds/a/a;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/a3;
 
-    invoke-virtual {v0}, Lcom/applovin/impl/mediation/nativeAds/a/a;->a()I
+    invoke-virtual {v0}, Lcom/applovin/impl/a3;->c()I
 
     move-result v0
 
@@ -134,21 +140,19 @@
 
     if-eq v0, v1, :cond_2
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v1
 
     if-eqz v1, :cond_1
 
-    iget-object v1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/x;
+    iget-object v1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/p;
 
     new-instance v2, Ljava/lang/StringBuilder;
 
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v3, "Placing ad at position: "
 
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
@@ -158,18 +162,18 @@
 
     const-string v3, "MaxAdPlacer"
 
-    invoke-virtual {v1, v3, v2}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v1, v3, v2}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_1
-    iget-object v1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->d:Lcom/applovin/impl/mediation/nativeAds/a/b;
+    iget-object v1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->d:Lcom/applovin/impl/b3;
 
-    invoke-virtual {v1}, Lcom/applovin/impl/mediation/nativeAds/a/b;->d()Lcom/applovin/mediation/MaxAd;
+    invoke-virtual {v1}, Lcom/applovin/impl/b3;->b()Lcom/applovin/mediation/MaxAd;
 
     move-result-object v1
 
-    iget-object v2, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/mediation/nativeAds/a/a;
+    iget-object v2, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/a3;
 
-    invoke-virtual {v2, v1, v0}, Lcom/applovin/impl/mediation/nativeAds/a/a;->a(Lcom/applovin/mediation/MaxAd;I)V
+    invoke-virtual {v2, v1, v0}, Lcom/applovin/impl/a3;->a(Lcom/applovin/mediation/MaxAd;I)V
 
     iget-object v1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->e:Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer$Listener;
 
@@ -183,18 +187,86 @@
     return-void
 .end method
 
+.method private synthetic a(I)V
+    .locals 3
+
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/p;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "Removing item at position: "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "MaxAdPlacer"
+
+    invoke-virtual {v0, v2, v1}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_0
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/a3;
+
+    invoke-virtual {v0, p1}, Lcom/applovin/impl/a3;->i(I)V
+
+    return-void
+.end method
+
+.method private synthetic a(ILjava/util/Collection;)V
+    .locals 3
+
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/p;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "Clearing trailing ads after position "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    const-string v1, "MaxAdPlacer"
+
+    invoke-virtual {v0, v1, p1}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_0
+    iget-object p1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/a3;
+
+    invoke-virtual {p1, p2}, Lcom/applovin/impl/a3;->a(Ljava/util/Collection;)V
+
+    return-void
+.end method
+
+.method public static synthetic a(Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;I)V
+    .locals 0
+
+    invoke-direct {p0, p1}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->a(I)V
+
+    return-void
+.end method
+
 .method private a(Ljava/util/Collection;Ljava/lang/Runnable;)V
     .locals 3
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Ljava/util/Collection<",
-            "Ljava/lang/Integer;",
-            ">;",
-            "Ljava/lang/Runnable;",
-            ")V"
-        }
-    .end annotation
 
     invoke-interface {p1}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
 
@@ -213,19 +285,19 @@
 
     check-cast v1, Ljava/lang/Integer;
 
-    iget-object v2, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/mediation/nativeAds/a/a;
+    iget-object v2, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/a3;
 
     invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
 
     move-result v1
 
-    invoke-virtual {v2, v1}, Lcom/applovin/impl/mediation/nativeAds/a/a;->c(I)Lcom/applovin/mediation/MaxAd;
+    invoke-virtual {v2, v1}, Lcom/applovin/impl/a3;->a(I)Lcom/applovin/mediation/MaxAd;
 
     move-result-object v1
 
-    iget-object v2, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->d:Lcom/applovin/impl/mediation/nativeAds/a/b;
+    iget-object v2, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->d:Lcom/applovin/impl/b3;
 
-    invoke-virtual {v2, v1}, Lcom/applovin/impl/mediation/nativeAds/a/b;->a(Lcom/applovin/mediation/MaxAd;)V
+    invoke-virtual {v2, v1}, Lcom/applovin/impl/b3;->a(Lcom/applovin/mediation/MaxAd;)V
 
     goto :goto_0
 
@@ -238,21 +310,19 @@
 
     if-nez p2, :cond_2
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result p2
 
     if-eqz p2, :cond_1
 
-    iget-object p2, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/x;
+    iget-object p2, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/p;
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v1, "Removed "
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-interface {p1}, Ljava/util/Collection;->size()I
 
@@ -272,7 +342,7 @@
 
     const-string v1, "MaxAdPlacer"
 
-    invoke-virtual {p2, v1, v0}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {p2, v1, v0}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_1
     iget-object p2, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->e:Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer$Listener;
@@ -310,28 +380,67 @@
     return-void
 .end method
 
-.method static synthetic b(Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;)Lcom/applovin/impl/mediation/nativeAds/a/b;
+.method private synthetic b()V
+    .locals 3
+
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/p;
+
+    const-string v1, "MaxAdPlacer"
+
+    const-string v2, "Clearing all cached ads"
+
+    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_0
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/a3;
+
+    invoke-virtual {v0}, Lcom/applovin/impl/a3;->a()V
+
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->d:Lcom/applovin/impl/b3;
+
+    invoke-virtual {v0}, Lcom/applovin/impl/b3;->a()V
+
+    return-void
+.end method
+
+.method public static synthetic b(Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;ILjava/util/Collection;)V
     .locals 0
 
-    iget-object p0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->d:Lcom/applovin/impl/mediation/nativeAds/a/b;
+    invoke-direct {p0, p1, p2}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->a(ILjava/util/Collection;)V
 
-    return-object p0
+    return-void
+.end method
+
+.method public static synthetic c(Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;)V
+    .locals 0
+
+    invoke-direct {p0}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->b()V
+
+    return-void
 .end method
 
 
 # virtual methods
 .method public clearAds()V
-    .locals 2
+    .locals 3
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/mediation/nativeAds/a/a;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/a3;
 
-    invoke-virtual {v0}, Lcom/applovin/impl/mediation/nativeAds/a/a;->b()Ljava/util/Collection;
+    invoke-virtual {v0}, Lcom/applovin/impl/a3;->b()Ljava/util/Collection;
 
     move-result-object v0
 
-    new-instance v1, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer$1;
+    new-instance v1, Lmyobfuscated/F30/j;
 
-    invoke-direct {v1, p0}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer$1;-><init>(Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;)V
+    const/16 v2, 0x8
+
+    invoke-direct {v1, p0, v2}, Lmyobfuscated/F30/j;-><init>(Ljava/lang/Object;I)V
 
     invoke-direct {p0, v0, v1}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->a(Ljava/util/Collection;Ljava/lang/Runnable;)V
 
@@ -339,7 +448,7 @@
 .end method
 
 .method public clearTrailingAds(I)Ljava/util/Collection;
-    .locals 2
+    .locals 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(I)",
@@ -349,9 +458,9 @@
         }
     .end annotation
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/mediation/nativeAds/a/a;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/a3;
 
-    invoke-virtual {v0, p1}, Lcom/applovin/impl/mediation/nativeAds/a/a;->d(I)Ljava/util/Collection;
+    invoke-virtual {v0, p1}, Lcom/applovin/impl/a3;->e(I)Ljava/util/Collection;
 
     move-result-object v0
 
@@ -361,9 +470,11 @@
 
     if-nez v1, :cond_0
 
-    new-instance v1, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer$2;
+    new-instance v1, Lmyobfuscated/BZ/i;
 
-    invoke-direct {v1, p0, p1, v0}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer$2;-><init>(Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;ILjava/util/Collection;)V
+    const/4 v2, 0x5
+
+    invoke-direct {v1, p0, p1, v0, v2}, Lmyobfuscated/BZ/i;-><init>(Ljava/lang/Object;ILjava/lang/Object;I)V
 
     invoke-direct {p0, v0, v1}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->a(Ljava/util/Collection;Ljava/lang/Runnable;)V
 
@@ -374,28 +485,26 @@
 .method public destroy()V
     .locals 3
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/x;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/p;
 
-    const/4 v1, 0x0
-
-    sget-object v1, LS0/sfUe/pHsbRqMPh;->QwzUMVsnKfhWo:Ljava/lang/String;
+    const-string v1, "MaxAdPlacer"
 
     const-string v2, "Destroying ad placer"
 
-    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_0
     invoke-virtual {p0}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->clearAds()V
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->d:Lcom/applovin/impl/mediation/nativeAds/a/b;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->d:Lcom/applovin/impl/b3;
 
-    invoke-virtual {v0}, Lcom/applovin/impl/mediation/nativeAds/a/b;->a()V
+    invoke-virtual {v0}, Lcom/applovin/impl/b3;->c()V
 
     return-void
 .end method
@@ -409,9 +518,9 @@
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/mediation/nativeAds/a/a;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/a3;
 
-    invoke-virtual {v0, p1}, Lcom/applovin/impl/mediation/nativeAds/a/a;->c(I)Lcom/applovin/mediation/MaxAd;
+    invoke-virtual {v0, p1}, Lcom/applovin/impl/a3;->a(I)Lcom/applovin/mediation/MaxAd;
 
     move-result-object p1
 
@@ -431,14 +540,14 @@
     return-wide v0
 .end method
 
-.method public getAdSize(II)Lcom/applovin/sdk/AppLovinSdkUtils$Size;
-    .locals 4
+.method public getAdSize(I)Lcom/applovin/sdk/AppLovinSdkUtils$Size;
+    .locals 2
 
     invoke-virtual {p0, p1}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->isFilledPosition(I)Z
 
     move-result v0
 
-    if-eqz v0, :cond_7
+    if-eqz v0, :cond_2
 
     iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->a:Lcom/applovin/sdk/AppLovinSdkUtils$Size;
 
@@ -446,136 +555,36 @@
 
     if-eq v0, v1, :cond_0
 
-    const/4 v1, 0x1
+    const/4 v0, 0x1
 
     goto :goto_0
 
     :cond_0
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
     :goto_0
-    if-eqz v1, :cond_1
+    iget-object v1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/a3;
 
-    invoke-virtual {v0}, Lcom/applovin/sdk/AppLovinSdkUtils$Size;->getWidth()I
-
-    move-result v0
-
-    goto :goto_1
-
-    :cond_1
-    const/16 v0, 0x168
-
-    :goto_1
-    invoke-static {v0, p2}, Ljava/lang/Math;->min(II)I
-
-    move-result p2
-
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/mediation/nativeAds/a/a;
-
-    invoke-virtual {v0, p1}, Lcom/applovin/impl/mediation/nativeAds/a/a;->c(I)Lcom/applovin/mediation/MaxAd;
+    invoke-virtual {v1, p1}, Lcom/applovin/impl/a3;->a(I)Lcom/applovin/mediation/MaxAd;
 
     move-result-object p1
 
-    check-cast p1, Lcom/applovin/impl/mediation/a/d;
+    check-cast p1, Lcom/applovin/impl/h3;
 
-    invoke-virtual {p1}, Lcom/applovin/impl/mediation/a/d;->J()Ljava/lang/String;
+    if-eqz v0, :cond_1
+
+    iget-object p1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->a:Lcom/applovin/sdk/AppLovinSdkUtils$Size;
+
+    return-object p1
+
+    :cond_1
+    invoke-virtual {p1}, Lcom/applovin/impl/h3;->v0()Lcom/applovin/mediation/nativeAds/MaxNativeAdView;
 
     move-result-object v0
 
-    const-string v2, "small_template_1"
+    if-eqz v0, :cond_2
 
-    invoke-virtual {v2, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_3
-
-    if-eqz v1, :cond_2
-
-    iget-object p1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->a:Lcom/applovin/sdk/AppLovinSdkUtils$Size;
-
-    invoke-virtual {p1}, Lcom/applovin/sdk/AppLovinSdkUtils$Size;->getHeight()I
-
-    move-result p1
-
-    goto :goto_2
-
-    :cond_2
-    const/16 p1, 0x78
-
-    :goto_2
-    new-instance v0, Lcom/applovin/sdk/AppLovinSdkUtils$Size;
-
-    invoke-direct {v0, p2, p1}, Lcom/applovin/sdk/AppLovinSdkUtils$Size;-><init>(II)V
-
-    return-object v0
-
-    :cond_3
-    const-string v0, "medium_template_1"
-
-    invoke-virtual {p1}, Lcom/applovin/impl/mediation/a/d;->J()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v0, v2}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_5
-
-    if-eqz v1, :cond_4
-
-    iget-object p1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->a:Lcom/applovin/sdk/AppLovinSdkUtils$Size;
-
-    invoke-virtual {p1}, Lcom/applovin/sdk/AppLovinSdkUtils$Size;->getWidth()I
-
-    move-result p1
-
-    int-to-double v0, p1
-
-    iget-object p1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->a:Lcom/applovin/sdk/AppLovinSdkUtils$Size;
-
-    invoke-virtual {p1}, Lcom/applovin/sdk/AppLovinSdkUtils$Size;->getHeight()I
-
-    move-result p1
-
-    int-to-double v2, p1
-
-    div-double/2addr v0, v2
-
-    goto :goto_3
-
-    :cond_4
-    const-wide v0, 0x3ff3333333333333L    # 1.2
-
-    :goto_3
-    new-instance p1, Lcom/applovin/sdk/AppLovinSdkUtils$Size;
-
-    int-to-double v2, p2
-
-    div-double/2addr v2, v0
-
-    double-to-int v0, v2
-
-    invoke-direct {p1, p2, v0}, Lcom/applovin/sdk/AppLovinSdkUtils$Size;-><init>(II)V
-
-    return-object p1
-
-    :cond_5
-    if-eqz v1, :cond_6
-
-    iget-object p1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->a:Lcom/applovin/sdk/AppLovinSdkUtils$Size;
-
-    return-object p1
-
-    :cond_6
-    invoke-virtual {p1}, Lcom/applovin/impl/mediation/a/d;->I()Lcom/applovin/mediation/nativeAds/MaxNativeAdView;
-
-    move-result-object p2
-
-    if-eqz p2, :cond_7
-
-    invoke-virtual {p1}, Lcom/applovin/impl/mediation/a/d;->I()Lcom/applovin/mediation/nativeAds/MaxNativeAdView;
+    invoke-virtual {p1}, Lcom/applovin/impl/h3;->v0()Lcom/applovin/mediation/nativeAds/MaxNativeAdView;
 
     move-result-object p1
 
@@ -583,21 +592,21 @@
 
     move-result-object p1
 
-    new-instance p2, Lcom/applovin/sdk/AppLovinSdkUtils$Size;
+    new-instance v0, Lcom/applovin/sdk/AppLovinSdkUtils$Size;
 
     invoke-virtual {p1}, Landroid/view/View;->getMeasuredWidth()I
 
-    move-result v0
+    move-result v1
 
     invoke-virtual {p1}, Landroid/view/View;->getMeasuredHeight()I
 
     move-result p1
 
-    invoke-direct {p2, v0, p1}, Lcom/applovin/sdk/AppLovinSdkUtils$Size;-><init>(II)V
+    invoke-direct {v0, v1, p1}, Lcom/applovin/sdk/AppLovinSdkUtils$Size;-><init>(II)V
 
-    return-object p2
+    return-object v0
 
-    :cond_7
+    :cond_2
     sget-object p1, Lcom/applovin/sdk/AppLovinSdkUtils$Size;->ZERO:Lcom/applovin/sdk/AppLovinSdkUtils$Size;
 
     return-object p1
@@ -606,9 +615,9 @@
 .method public getAdjustedCount(I)I
     .locals 1
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/mediation/nativeAds/a/a;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/a3;
 
-    invoke-virtual {v0, p1}, Lcom/applovin/impl/mediation/nativeAds/a/a;->e(I)I
+    invoke-virtual {v0, p1}, Lcom/applovin/impl/a3;->b(I)I
 
     move-result p1
 
@@ -618,9 +627,9 @@
 .method public getAdjustedPosition(I)I
     .locals 1
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/mediation/nativeAds/a/a;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/a3;
 
-    invoke-virtual {v0, p1}, Lcom/applovin/impl/mediation/nativeAds/a/a;->f(I)I
+    invoke-virtual {v0, p1}, Lcom/applovin/impl/a3;->c(I)I
 
     move-result p1
 
@@ -630,9 +639,9 @@
 .method public getOriginalPosition(I)I
     .locals 1
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/mediation/nativeAds/a/a;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/a3;
 
-    invoke-virtual {v0, p1}, Lcom/applovin/impl/mediation/nativeAds/a/a;->g(I)I
+    invoke-virtual {v0, p1}, Lcom/applovin/impl/a3;->d(I)I
 
     move-result p1
 
@@ -642,21 +651,19 @@
 .method public insertItem(I)V
     .locals 3
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/x;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/p;
 
     new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v2, "Inserting item at position: "
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
@@ -666,12 +673,12 @@
 
     const-string v2, "MaxAdPlacer"
 
-    invoke-virtual {v0, v2, v1}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v2, v1}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_0
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/mediation/nativeAds/a/a;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/a3;
 
-    invoke-virtual {v0, p1}, Lcom/applovin/impl/mediation/nativeAds/a/a;->h(I)V
+    invoke-virtual {v0, p1}, Lcom/applovin/impl/a3;->f(I)V
 
     return-void
 .end method
@@ -679,9 +686,9 @@
 .method public isAdPosition(I)Z
     .locals 1
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/mediation/nativeAds/a/a;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/a3;
 
-    invoke-virtual {v0, p1}, Lcom/applovin/impl/mediation/nativeAds/a/a;->a(I)Z
+    invoke-virtual {v0, p1}, Lcom/applovin/impl/a3;->g(I)Z
 
     move-result p1
 
@@ -691,9 +698,9 @@
 .method public isFilledPosition(I)Z
     .locals 1
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/mediation/nativeAds/a/a;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/a3;
 
-    invoke-virtual {v0, p1}, Lcom/applovin/impl/mediation/nativeAds/a/a;->b(I)Z
+    invoke-virtual {v0, p1}, Lcom/applovin/impl/a3;->h(I)Z
 
     move-result p1
 
@@ -703,24 +710,24 @@
 .method public loadAds()V
     .locals 3
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/x;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/p;
 
     const-string v1, "MaxAdPlacer"
 
     const-string v2, "Loading ads"
 
-    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_0
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->d:Lcom/applovin/impl/mediation/nativeAds/a/b;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->d:Lcom/applovin/impl/b3;
 
-    invoke-virtual {v0}, Lcom/applovin/impl/mediation/nativeAds/a/b;->c()V
+    invoke-virtual {v0}, Lcom/applovin/impl/b3;->e()V
 
     return-void
 .end method
@@ -728,9 +735,9 @@
 .method public moveItem(II)V
     .locals 1
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/mediation/nativeAds/a/a;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/a3;
 
-    invoke-virtual {v0, p1, p2}, Lcom/applovin/impl/mediation/nativeAds/a/a;->b(II)V
+    invoke-virtual {v0, p1, p2}, Lcom/applovin/impl/a3;->b(II)V
 
     return-void
 .end method
@@ -764,21 +771,19 @@
 .method public onNativeAdLoadFailed(Ljava/lang/String;Lcom/applovin/mediation/MaxError;)V
     .locals 2
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result p1
 
     if-eqz p1, :cond_0
 
-    iget-object p1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/x;
+    iget-object p1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/p;
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v1, "Native ad failed to load: "
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
@@ -788,7 +793,7 @@
 
     const-string v0, "MaxAdPlacer"
 
-    invoke-virtual {p1, v0, p2}, Lcom/applovin/impl/sdk/x;->e(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {p1, v0, p2}, Lcom/applovin/impl/sdk/p;->b(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_0
     return-void
@@ -797,19 +802,19 @@
 .method public onNativeAdLoaded()V
     .locals 3
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/x;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/p;
 
     const-string v1, "MaxAdPlacer"
 
     const-string v2, "Native ad enqueued"
 
-    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_0
     invoke-direct {p0}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->a()V
@@ -818,7 +823,7 @@
 .end method
 
 .method public removeItem(I)V
-    .locals 2
+    .locals 3
 
     invoke-virtual {p0, p1}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->isFilledPosition(I)Z
 
@@ -840,9 +845,11 @@
     sget-object v0, Ljava/util/Collections;->EMPTY_LIST:Ljava/util/List;
 
     :goto_0
-    new-instance v1, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer$3;
+    new-instance v1, Lmyobfuscated/B40/f;
 
-    invoke-direct {v1, p0, p1}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer$3;-><init>(Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;I)V
+    const/4 v2, 0x6
+
+    invoke-direct {v1, p0, p1, v2}, Lmyobfuscated/B40/f;-><init>(Ljava/lang/Object;II)V
 
     invoke-direct {p0, v0, v1}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->a(Ljava/util/Collection;Ljava/lang/Runnable;)V
 
@@ -852,9 +859,9 @@
 .method public renderAd(ILandroid/view/ViewGroup;)V
     .locals 6
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/mediation/nativeAds/a/a;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/a3;
 
-    invoke-virtual {v0, p1}, Lcom/applovin/impl/mediation/nativeAds/a/a;->c(I)Lcom/applovin/mediation/MaxAd;
+    invoke-virtual {v0, p1}, Lcom/applovin/impl/a3;->a(I)Lcom/applovin/mediation/MaxAd;
 
     move-result-object v0
 
@@ -862,21 +869,19 @@
 
     if-nez v0, :cond_0
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result p2
 
     if-eqz p2, :cond_8
 
-    iget-object p2, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/x;
+    iget-object p2, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/p;
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v2, "An ad is not available for position: "
 
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
@@ -884,36 +889,34 @@
 
     move-result-object p1
 
-    invoke-virtual {p2, v1, p1}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {p2, v1, p1}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
 
     return-void
 
     :cond_0
     move-object v2, v0
 
-    check-cast v2, Lcom/applovin/impl/mediation/a/d;
+    check-cast v2, Lcom/applovin/impl/h3;
 
-    invoke-virtual {v2}, Lcom/applovin/impl/mediation/a/d;->I()Lcom/applovin/mediation/nativeAds/MaxNativeAdView;
+    invoke-virtual {v2}, Lcom/applovin/impl/h3;->v0()Lcom/applovin/mediation/nativeAds/MaxNativeAdView;
 
     move-result-object v2
 
     if-eqz v2, :cond_1
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_3
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/x;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/p;
 
     new-instance v3, Ljava/lang/StringBuilder;
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v4, "Using pre-rendered ad at position: "
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
@@ -921,7 +924,7 @@
 
     move-result-object p1
 
-    invoke-virtual {v0, v1, p1}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, p1}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
 
     goto :goto_0
 
@@ -942,29 +945,27 @@
 
     invoke-direct {v2, v4, v5}, Lcom/applovin/mediation/nativeAds/MaxNativeAdView;-><init>(Lcom/applovin/mediation/nativeAds/MaxNativeAdViewBinder;Landroid/content/Context;)V
 
-    iget-object v4, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->d:Lcom/applovin/impl/mediation/nativeAds/a/b;
+    iget-object v4, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->d:Lcom/applovin/impl/b3;
 
-    invoke-virtual {v4, v2, v0}, Lcom/applovin/impl/mediation/nativeAds/a/b;->a(Lcom/applovin/mediation/nativeAds/MaxNativeAdView;Lcom/applovin/mediation/MaxAd;)Z
+    invoke-virtual {v4, v2, v0}, Lcom/applovin/impl/b3;->a(Lcom/applovin/mediation/nativeAds/MaxNativeAdView;Lcom/applovin/mediation/MaxAd;)Z
 
     move-result v0
 
     if-eqz v0, :cond_2
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_3
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/x;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/p;
 
     new-instance v3, Ljava/lang/StringBuilder;
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v4, "Rendered ad at position: "
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
@@ -972,24 +973,22 @@
 
     move-result-object p1
 
-    invoke-virtual {v0, v1, p1}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, p1}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
 
     goto :goto_0
 
     :cond_2
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_3
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/x;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/p;
 
     new-instance v4, Ljava/lang/StringBuilder;
 
-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v4, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v4, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
@@ -997,7 +996,7 @@
 
     move-result-object p1
 
-    invoke-virtual {v0, v1, p1}, Lcom/applovin/impl/sdk/x;->e(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, p1}, Lcom/applovin/impl/sdk/p;->b(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_3
     :goto_0
@@ -1046,19 +1045,17 @@
     return-void
 
     :cond_7
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result p2
 
     if-eqz p2, :cond_8
 
-    iget-object p2, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/x;
+    iget-object p2, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->logger:Lcom/applovin/impl/sdk/p;
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v0, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
@@ -1070,7 +1067,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p2, v1, p1}, Lcom/applovin/impl/sdk/x;->e(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {p2, v1, p1}, Lcom/applovin/impl/sdk/p;->b(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_8
     return-void
@@ -1107,9 +1104,9 @@
 .method public updateFillablePositions(II)V
     .locals 1
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/mediation/nativeAds/a/a;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->c:Lcom/applovin/impl/a3;
 
-    invoke-virtual {v0, p1, p2}, Lcom/applovin/impl/mediation/nativeAds/a/a;->a(II)V
+    invoke-virtual {v0, p1, p2}, Lcom/applovin/impl/a3;->c(II)V
 
     const/4 v0, -0x1
 

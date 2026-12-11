@@ -1,0 +1,17 @@
+{
+  "popular_free_effects": [
+    "HDROne",
+    "SoftenBlur",
+    "SharpenDodger",
+    "MotionBlur",
+    "BlackAndWhite",
+    "FocalZoom",
+    "Tranquil",
+    "Effect7",
+    "Film",
+    "Cinerama"
+  ],
+  "popular_paid_effects": [
+    "GraphGlitch"
+  ]
+}

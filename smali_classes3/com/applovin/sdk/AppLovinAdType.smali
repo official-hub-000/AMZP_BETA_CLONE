@@ -5,8 +5,6 @@
 # static fields
 .field public static final APP_OPEN:Lcom/applovin/sdk/AppLovinAdType;
 
-.field public static final AUTO_INCENTIVIZED:Lcom/applovin/sdk/AppLovinAdType;
-
 .field public static final INCENTIVIZED:Lcom/applovin/sdk/AppLovinAdType;
 
 .field public static final NATIVE:Lcom/applovin/sdk/AppLovinAdType;
@@ -48,14 +46,6 @@
 
     new-instance v0, Lcom/applovin/sdk/AppLovinAdType;
 
-    const-string v1, "AUTOREW"
-
-    invoke-direct {v0, v1}, Lcom/applovin/sdk/AppLovinAdType;-><init>(Ljava/lang/String;)V
-
-    sput-object v0, Lcom/applovin/sdk/AppLovinAdType;->AUTO_INCENTIVIZED:Lcom/applovin/sdk/AppLovinAdType;
-
-    new-instance v0, Lcom/applovin/sdk/AppLovinAdType;
-
     const-string v1, "NATIVE"
 
     invoke-direct {v0, v1}, Lcom/applovin/sdk/AppLovinAdType;-><init>(Ljava/lang/String;)V
@@ -76,7 +66,7 @@
 .end method
 
 .method public static fromString(Ljava/lang/String;)Lcom/applovin/sdk/AppLovinAdType;
-    .locals 3
+    .locals 2
 
     const-string v0, "REGULAR"
 
@@ -117,7 +107,7 @@
     return-object p0
 
     :cond_2
-    const-string v0, "AUTOREW"
+    const-string v0, "NATIVE"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
@@ -125,37 +115,16 @@
 
     if-eqz v0, :cond_3
 
-    sget-object p0, Lcom/applovin/sdk/AppLovinAdType;->AUTO_INCENTIVIZED:Lcom/applovin/sdk/AppLovinAdType;
-
-    return-object p0
-
-    :cond_3
-    const-string v0, "NATIVE"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_4
-
     sget-object p0, Lcom/applovin/sdk/AppLovinAdType;->NATIVE:Lcom/applovin/sdk/AppLovinAdType;
 
     return-object p0
 
-    :cond_4
+    :cond_3
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    new-instance v1, Ljava/lang/StringBuilder;
+    const-string v1, "Unknown Ad Type: "
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "Unknown Ad Type: "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {v1, p0}, Lmyobfuscated/k9/d;->m(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 

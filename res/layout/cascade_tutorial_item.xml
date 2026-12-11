@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.ds.cascade.molecules.tutorial.TutorialCardSlot android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:layout_gravity="center_horizontal" android:orientation="vertical" android:id="@id/tutorialCard" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.ds.cascade.molecules.tutorial.TutorialMediaContainer android:id="@id/tutorialCardMedia" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <com.ds.picsart.view.text.PicsartTextView android:ellipsize="end" android:id="@id/tutorialCardTitle" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" />
+        <com.ds.picsart.view.text.PicsartTextView android:ellipsize="end" android:id="@id/tutorialCardSubtitle" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" />
+    </LinearLayout>
+</com.ds.cascade.molecules.tutorial.TutorialCardSlot>

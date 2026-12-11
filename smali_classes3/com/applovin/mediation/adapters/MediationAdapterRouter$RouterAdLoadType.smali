@@ -8,7 +8,7 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x401a
+    accessFlags = 0x4019
     name = "RouterAdLoadType"
 .end annotation
 
@@ -34,8 +34,42 @@
 
 
 # direct methods
+.method private static synthetic $values()[Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
+    .locals 3
+
+    const/4 v0, 0x4
+
+    new-array v0, v0, [Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
+
+    sget-object v1, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;->INTERSTITIAL:Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
+
+    const/4 v2, 0x0
+
+    aput-object v1, v0, v2
+
+    sget-object v1, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;->APPOPEN:Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
+
+    const/4 v2, 0x1
+
+    aput-object v1, v0, v2
+
+    sget-object v1, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;->REWARDED:Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
+
+    const/4 v2, 0x2
+
+    aput-object v1, v0, v2
+
+    sget-object v1, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;->ADVIEW:Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
+
+    const/4 v2, 0x3
+
+    aput-object v1, v0, v2
+
+    return-object v0
+.end method
+
 .method static constructor <clinit>()V
-    .locals 6
+    .locals 3
 
     new-instance v0, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
 
@@ -47,37 +81,37 @@
 
     sput-object v0, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;->INTERSTITIAL:Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
 
-    new-instance v1, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
+    new-instance v0, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
 
-    const-string v2, "APPOPEN"
+    const-string v1, "APPOPEN"
 
-    const/4 v3, 0x1
+    const/4 v2, 0x1
 
-    invoke-direct {v1, v2, v3}, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;-><init>(Ljava/lang/String;I)V
+    invoke-direct {v0, v1, v2}, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;-><init>(Ljava/lang/String;I)V
 
-    sput-object v1, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;->APPOPEN:Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
+    sput-object v0, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;->APPOPEN:Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
 
-    new-instance v2, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
+    new-instance v0, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
 
-    const-string v3, "REWARDED"
+    const-string v1, "REWARDED"
 
-    const/4 v4, 0x2
+    const/4 v2, 0x2
 
-    invoke-direct {v2, v3, v4}, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;-><init>(Ljava/lang/String;I)V
+    invoke-direct {v0, v1, v2}, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;-><init>(Ljava/lang/String;I)V
 
-    sput-object v2, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;->REWARDED:Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
+    sput-object v0, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;->REWARDED:Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
 
-    new-instance v3, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
+    new-instance v0, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
 
-    const-string v4, "ADVIEW"
+    const-string v1, "ADVIEW"
 
-    const/4 v5, 0x3
+    const/4 v2, 0x3
 
-    invoke-direct {v3, v4, v5}, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;-><init>(Ljava/lang/String;I)V
+    invoke-direct {v0, v1, v2}, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;-><init>(Ljava/lang/String;I)V
 
-    sput-object v3, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;->ADVIEW:Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
+    sput-object v0, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;->ADVIEW:Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
 
-    filled-new-array {v0, v1, v2, v3}, [Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
+    invoke-static {}, Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;->$values()[Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
 
     move-result-object v0
 

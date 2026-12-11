@@ -1,0 +1,62 @@
+{
+  "is_default": true,
+  "fade_config": {
+    "title": "__Intensity__",
+    "default_value": 70
+  },
+  "zoom_config": {
+    "zoom_value": 1.3,
+    "minimum_resolution": 3500
+  },
+  "onboarding": {
+    "image_url": "https://cdn140.picsart.com/03229228554201554600.png",
+    "title": "__AI Enhance__",
+    "primary_text": "__Enhance your photos__",
+    "secondary_text": "__Improve the quality of your photos with just a single tap using our latest AI tech.__",
+    "limit": 1
+  },
+  "loading": {
+    "primary_texts": [
+      "__Fixing details__",
+      "__Reducing blur__",
+      "__Adding pixels__",
+      "__Almost there__"
+    ],
+    "secondary_text": "__Our AI is enhancing your photo. This might take a while.__",
+    "animation_url": "Components/ProgressLoading/enhance_progress_dark.json",
+    "steps": [
+      {
+        "animation_url": "ai_animation_fixing_details.json"
+      },
+      {
+        "animation_url": "ai_animation_reducing_blur.json"
+      },
+      {
+        "animation_url": "ai_animation_adding_pixels.json"
+      },
+      {
+        "animation_url": "ai_animation_almost_there.json"
+      }
+    ]
+  },
+  "feedback": {
+    "tooltip_limit": 3,
+    "title": "__How can we improve this tool?__",
+    "button_inactive_title": "__Submit Feedback__",
+    "button_active_title": "__Feedback submitted__",
+    "answers": [
+      {
+        "text": "__Loading needs to be quicker.__",
+        "analytics_id": "ai_be_quicker"
+      },
+      {
+        "text": "__There’s quality loss in the final result.__",
+        "analytics_id": "ai_quality_los"
+      },
+      {
+        "text": "__The result is too similar to the original.__",
+        "analytics_id": "ai_similar_to_original"
+      }
+    ]
+  }
+}

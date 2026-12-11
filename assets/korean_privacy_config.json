@@ -1,0 +1,93 @@
+{
+  "enabled": true,
+  "sign_in": {
+    "question_screen": {
+      "title": "__growth_mobile_over_years_old__",
+      "description": "__growth_mobile_must_be_fourteen_years__",
+      "yes_button": {
+        "title": "__gen_yes__",
+        "background_color": "C208C1",
+        "title_color": "FFFFFF"
+      },
+      "no_button": {
+        "title": "__gen_no__",
+        "background_color": "FFFFFF",
+        "title_color": "C208C1"
+      }
+    },
+    "warning_screen": {
+      "title": "__growth_mobile_minimum_age__",
+      "description": "__growth_mobile_minimum_age_requirement__",
+      "understand_button": {
+        "title": "__growth_mobile_understand__",
+        "background_color": "C208C1",
+        "title_color": "FFFFFF"
+      }
+    }
+  },
+  "sign_up": {
+    "title": "__growth_mobile_get_started__",
+    "optional_section_title": "__growth_mobile_optional__",
+    "continue_button": {
+      "title": "__gen_continue__",
+      "background_color": "C208C1",
+      "title_color": "FFFFFF"
+    },
+    "read_more_button": {
+      "title": "__growth_mobile_read_more__",
+      "title_color": "5A00EE"
+    },
+    "show_less_button": {
+      "title": "__growth_mobile_show_less__",
+      "title_color": "5A00EE"
+    },
+    "required_points": [
+      {
+        "id": "terms_of_use_consent",
+        "title": "__growth_mobile_read_and_agree__",
+        "description": ""
+      },
+      {
+        "id": "above_14_age_consent",
+        "title": "__growth_mobile_confirm_that__",
+        "description": ""
+      },
+      {
+        "id": "mandatory_pii_consent",
+        "title": "__growth_mobile_consent_use_information__",
+        "description": "__growth_mobile_consent_use_personal_information__",
+        "attributed_texts": [
+          "__growth_personal_data__",
+          "__growth_data_retention__"
+        ]
+      }
+    ],
+    "optional_points": [
+      {
+        "id": "optional_pii_consent",
+        "title": "__growth_mobile_consent_optional_collection__",
+        "description": "__growth_mobile_consent_use_following_personal_information__",
+        "attributed_texts": [
+          "__growth_until_delete__",
+          "__growth_data_deleted__",
+          "__growth_mobile_personal_data__"
+        ]
+      },
+      {
+        "id": "pii_usage_and_collect_consent",
+        "title": "__growth_mobile_information_for_receiving_updates__",
+        "description": "__growth_mobile_use_email_address__",
+        "attributed_texts": [
+          "__growth_marketing_content__",
+          "__growth_unsuscribe__"
+        ]
+      },
+      {
+        "id": "pii_usage_consent",
+        "title": "__growth_mobile_receiving_updates_on_products__",
+        "description": "__growth_mobile_receiving_marketing_content__",
+        "attributed_texts": []
+      }
+    ]
+  }
+}

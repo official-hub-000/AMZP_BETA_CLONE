@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/bucket_fill_tooltip_root" android:paddingBottom="56.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.picsart.studio.onboarding.tooltip.RelativeLayoutWithShadow android:id="@id/tooltip_shadow_layout" android:focusable="true" android:clickable="true" android:layout_width="312.0dp" android:layout_height="wrap_content" android:layout_centerHorizontal="true" app:shadowColor="@color/gray_4d">
+        <LinearLayout android:orientation="vertical" android:id="@id/bucket_fill_tooltip_content" android:clipChildren="true" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <VideoView android:id="@id/video_view" android:layout_width="match_parent" android:layout_height="220.0dp" />
+                <View android:id="@id/video_place_holder" android:background="@color/light_background" android:layout_width="match_parent" android:layout_height="220.0dp" />
+            </FrameLayout>
+            <com.ds.picsart.view.text.PicsartTextView android:id="@id/tooltip_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/drawing_brand_bucket_fill" />
+            <com.ds.picsart.view.text.PicsartTextView android:id="@id/tooltip_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/drawing_fill_colors_textures" android:lineSpacingExtra="4.0dp" />
+            <com.ds.picsart.view.text.PicsartTextView android:gravity="left|center" android:id="@id/tooltip_action_button" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="44.0dp" android:text="@string/drawing_got_it_lc" />
+        </LinearLayout>
+    </com.picsart.studio.onboarding.tooltip.RelativeLayoutWithShadow>
+    <ImageView android:id="@id/bottom_arrow" android:paddingLeft="6.0dp" android:paddingRight="6.0dp" android:paddingBottom="@dimen/spacing_small" android:layout_width="26.0dp" android:layout_height="18.0dp" android:layout_marginTop="-10.399994dp" android:layout_below="@id/tooltip_shadow_layout" android:layout_centerHorizontal="true" android:elevation="2.0dp" />
+    <com.ds.picsart.view.loader.PicsartLoader android:id="@id/video_place_holder_loading" android:layout_width="50.0dp" android:layout_height="50.0dp" android:layout_marginTop="85.0dp" android:indeterminateBehavior="repeat" android:layout_centerHorizontal="true" />
+</RelativeLayout>

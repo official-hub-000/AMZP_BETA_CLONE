@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="hashtag_margin_start_end">40.0dp</dimen>
+    <dimen name="hashtag_relevant_text_padding">8.0dp</dimen>
+    <dimen name="remix_first_image_height">340.0dp</dimen>
+    <dimen name="remix_first_image_width">463.0dp</dimen>
+    <dimen name="remix_second_image_margin_start">310.0dp</dimen>
+    <dimen name="remix_second_image_margin_top">-15.0dp</dimen>
+    <dimen name="remix_second_image_size">180.0dp</dimen>
+    <dimen name="remix_second_image_tex_size">20.0sp</dimen>
+    <dimen name="replay_first_image_height">130.0dp</dimen>
+    <dimen name="replay_first_image_width">159.0dp</dimen>
+    <dimen name="replay_second_image_height">140.0dp</dimen>
+    <dimen name="replay_second_image_width">131.0dp</dimen>
+    <dimen name="replay_third_image_height">151.0dp</dimen>
+    <dimen name="replay_third_image_width">141.0dp</dimen>
+    <dimen name="social_item_large_margin">40.0dp</dimen>
+    <dimen name="social_item_margin">16.0dp</dimen>
+    <dimen name="social_recycler_top_margin">32.0dp</dimen>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.ds.picsart.view.editortoolslider.PicsartEditorToolSliderGroup android:id="@id/brush_settings_content" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/preview_container" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.socialin.android.photo.draw.view.BrushPreview android:id="@id/brush_preview" android:background="@drawable/brush_preview_checkerboard" android:layout_width="match_parent" android:layout_height="0.0dp" />
+        <com.socialin.android.photo.textart.TextBrushPreview android:gravity="center" android:id="@id/text_brush_preview" android:background="@drawable/brush_preview_checkerboard" android:scrollbars="vertical" android:layout_width="match_parent" android:layout_height="0.0dp" android:text="@string/tap_to_edit" />
+        <com.picsart.studio.brushlib.bucketFill.BucketFillPreview android:id="@id/bucket_fill_preview" android:background="@drawable/brush_preview_checkerboard" android:layout_width="match_parent" android:layout_height="@dimen/brush_preview_view_height" />
+    </FrameLayout>
+    <com.ds.picsart.view.editorassetlibrary.PicsartEditorAssetLibrary android:id="@id/shape_library" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.editorfontsuggestions.PicsartEditorFontSuggestions android:id="@id/font_suggestions" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.editortoolslider.PicsartEditorToolSlider android:id="@id/size_slider" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.editortoolslider.PicsartEditorToolSlider android:id="@id/scale_slider" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.editortoolslider.PicsartEditorToolSlider android:id="@id/tolerance_slider" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.editortoolslider.PicsartEditorToolSlider android:id="@id/opacity_slider" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.editortoolslider.PicsartEditorToolSlider android:id="@id/hardness_slider" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.editortoolslider.PicsartEditorToolSlider android:id="@id/spacing_slider" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.editortoolslider.PicsartEditorToolSlider android:id="@id/shape_stroke_size_slider" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.editortoolslider.PicsartEditorToolSlider android:id="@id/scatter_slider" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.editortoolslider.PicsartEditorToolSlider android:id="@id/size_jitter_slider" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.editortoolslider.PicsartEditorToolSlider android:id="@id/angle_slider" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.editortoolslider.PicsartEditorToolSlider android:id="@id/angle_jitter_slider" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.editortoolslider.PicsartEditorToolSlider android:id="@id/squish_slider" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.editortoolslider.PicsartEditorToolSlider android:id="@id/hue_jitter_slider" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <include android:id="@id/vary_thickness_row" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@layout/view_brush_settings_switch" />
+    <include android:id="@id/vary_opacity_row" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@layout/view_brush_settings_switch" />
+    <include android:id="@id/auto_orient_row" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@layout/view_brush_settings_switch" />
+    <include android:id="@id/zoomability_row" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@layout/view_brush_settings_switch" />
+    <com.ds.picsart.view.segment.PicsartSegments android:layout_gravity="center_horizontal" android:id="@id/style_segments" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.button.PicsartButton android:layout_gravity="center_horizontal" android:id="@id/reset_button" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/draw_reset" />
+</com.ds.picsart.view.editortoolslider.PicsartEditorToolSliderGroup>

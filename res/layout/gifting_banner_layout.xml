@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/gifting_banner_layout" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/banner_gifting_container" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.ds.picsart.view.text.PicsartTextView android:ellipsize="end" android:id="@id/tv_banner_title" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_margin="8.0dp" android:maxLines="2" android:layout_weight="1.0" />
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/icon_banner" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_margin="8.0dp" android:src="@drawable/icon_chevron_right" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/banner_tab_container" android:paddingTop="4.0dp" android:paddingBottom="4.0dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="16.0dp" android:paddingEnd="16.0dp">
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/icon_banner_leading" android:layout_width="24.0dp" android:layout_height="24.0dp" />
+        <com.ds.picsart.view.text.PicsartTextView android:ellipsize="end" android:id="@id/tv_banner_title_tab" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:layout_marginBottom="8.0dp" android:maxLines="1" android:layout_marginStart="8.0dp" />
+    </LinearLayout>
+</FrameLayout>

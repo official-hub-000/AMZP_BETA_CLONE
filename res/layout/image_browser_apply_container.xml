@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include layout="@layout/skeleton_apply_container_loading" />
+    <com.ds.picsart.view.text.PicsartTextView android:ellipsize="end" android:id="@id/apply_description" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="3" />
+    <com.ds.picsart.view.button.PicsartButton android:id="@id/remix_button_id" android:layout_width="match_parent" android:layout_height="@dimen/image_browser_apply_buttons_size_v2" android:layout_marginLeft="16.0dp" android:layout_marginRight="16.0dp" android:text="@string/messaging_participate" android:layout_marginHorizontal="16.0dp" />
+</LinearLayout>

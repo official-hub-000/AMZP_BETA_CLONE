@@ -1,0 +1,47 @@
+{
+  "selected_tool": "refine",
+  "subtools": [
+    {
+      "id": "refine",
+      "name": "Refine",
+      "icon": "icon_stretch_wrap",
+      "license": "free",
+      "size": 60,
+      "power": 20
+    },
+    {
+      "id": "refine_plus",
+      "name": "Refine+",
+      "icon": "icon_reshape_pro",
+      "license": "premium",
+      "new_badge": "https://cdn140.picsart.com/new_badge_premium.png",
+      "premium_badge": "https://cdn140.picsart.com/88880974314811581859.png",
+      "size": 80,
+      "power": 50
+    },
+    {
+      "id": "enlarge",
+      "name": "Enlarge",
+      "icon": "icon_reshape_enlarge",
+      "license": "free",
+      "size": 80,
+      "power": 50
+    },
+    {
+      "id": "reduce",
+      "name": "Reduce",
+      "icon": "icon_reshape_reduce",
+      "license": "free",
+      "size": 80,
+      "power": 50
+    },
+    {
+      "id": "restore",
+      "name": "Restore",
+      "icon": "icon_reshape_restore",
+      "license": "free",
+      "size": 80,
+      "power": 90
+    }
+  ]
+}

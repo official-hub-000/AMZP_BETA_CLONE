@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="sharedpref" path="subscription.shared.preferences.xml" />
+    <include domain="sharedpref" path="com.picsart.analytics.xml" />
+    <include domain="sharedpref" path="accounts.history.preferences.xml" />
+    <include domain="database" path="." />
+    <exclude domain="external" path="." />
+</full-backup-content>

@@ -2,183 +2,139 @@
 .super Landroid/view/View;
 
 
-# annotations
-.annotation system Ldalvik/annotation/MemberClasses;
-    value = {
-        Lcom/google/android/material/timepicker/ClockHandView$A;
-    }
-.end annotation
-
-
 # instance fields
-.field private final E:Ljava/util/List;
+.field public final a:Landroid/animation/ValueAnimator;
 
-.field private F:I
+.field public b:Z
 
-.field private H:F
+.field public final c:Ljava/util/ArrayList;
 
-.field private final K:I
+.field public final d:I
 
-.field private final Q:F
+.field public final e:F
 
-.field private R:F
+.field public final f:Landroid/graphics/Paint;
 
-.field private T:F
+.field public final g:Landroid/graphics/RectF;
 
-.field private final ah:I
+.field public final h:I
 
-.field private final ak:Landroid/graphics/Paint;
+.field public i:F
 
-.field private final cD:Landroid/animation/TimeInterpolator;
+.field public j:Z
 
-.field private cv:D
+.field public k:D
 
-.field private d:I
+.field public l:I
 
-.field private db:Z
-
-.field private final f:Landroid/graphics/RectF;
-
-.field private final j:I
-
-.field private l:Z
-
-.field private q:Z
-
-.field private final w:I
-
-.field private final x:Landroid/animation/ValueAnimator;
-
-.field private z:Z
+.field public m:I
 
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .locals 6
 
-    sget v0, LsfJ/A;->f:I
+    const v0, 0x7f0403db
 
-    invoke-direct {p0, p1, p2, v0}, Lcom/google/android/material/timepicker/ClockHandView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+    invoke-direct {p0, p1, p2, v0}, Landroid/view/View;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
 
-    return-void
-.end method
+    new-instance v1, Landroid/animation/ValueAnimator;
 
-.method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 4
+    invoke-direct {v1}, Landroid/animation/ValueAnimator;-><init>()V
 
-    invoke-direct {p0, p1, p2, p3}, Landroid/view/View;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+    iput-object v1, p0, Lcom/google/android/material/timepicker/ClockHandView;->a:Landroid/animation/ValueAnimator;
 
-    new-instance v0, Landroid/animation/ValueAnimator;
+    new-instance v1, Ljava/util/ArrayList;
 
-    invoke-direct {v0}, Landroid/animation/ValueAnimator;-><init>()V
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    iput-object v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->x:Landroid/animation/ValueAnimator;
+    iput-object v1, p0, Lcom/google/android/material/timepicker/ClockHandView;->c:Ljava/util/ArrayList;
 
-    new-instance v0, Ljava/util/ArrayList;
+    new-instance v1, Landroid/graphics/Paint;
 
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+    invoke-direct {v1}, Landroid/graphics/Paint;-><init>()V
 
-    iput-object v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->E:Ljava/util/List;
+    iput-object v1, p0, Lcom/google/android/material/timepicker/ClockHandView;->f:Landroid/graphics/Paint;
 
-    new-instance v0, Landroid/graphics/Paint;
+    new-instance v2, Landroid/graphics/RectF;
 
-    invoke-direct {v0}, Landroid/graphics/Paint;-><init>()V
+    invoke-direct {v2}, Landroid/graphics/RectF;-><init>()V
 
-    iput-object v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->ak:Landroid/graphics/Paint;
+    iput-object v2, p0, Lcom/google/android/material/timepicker/ClockHandView;->g:Landroid/graphics/RectF;
 
-    new-instance v1, Landroid/graphics/RectF;
+    const/4 v2, 0x1
 
-    invoke-direct {v1}, Landroid/graphics/RectF;-><init>()V
+    iput v2, p0, Lcom/google/android/material/timepicker/ClockHandView;->m:I
 
-    iput-object v1, p0, Lcom/google/android/material/timepicker/ClockHandView;->f:Landroid/graphics/RectF;
+    sget-object v3, Lmyobfuscated/ch/a;->l:[I
 
-    const/4 v1, 0x1
+    const v4, 0x7f15062c
 
-    const/4 v1, 0x1
-
-    iput v1, p0, Lcom/google/android/material/timepicker/ClockHandView;->d:I
-
-    sget-object v2, LsfJ/F;->p:[I
-
-    sget v3, LsfJ/Enc;->K:I
-
-    invoke-virtual {p1, p2, v2, p3, v3}, Landroid/content/Context;->obtainStyledAttributes(Landroid/util/AttributeSet;[III)Landroid/content/res/TypedArray;
+    invoke-virtual {p1, p2, v3, v0, v4}, Landroid/content/Context;->obtainStyledAttributes(Landroid/util/AttributeSet;[III)Landroid/content/res/TypedArray;
 
     move-result-object p2
 
-    sget p3, LsfJ/A;->x1:I
+    const v0, 0x7f040424
 
-    const/16 v2, 0xc8
+    const/16 v3, 0xc8
 
-    invoke-static {p1, p3, v2}, LfmI/c;->q(Landroid/content/Context;II)I
+    invoke-static {v0, p1, v3}, Lmyobfuscated/w1/c;->Z(ILandroid/content/Context;I)I
 
-    move-result p3
+    const v0, 0x7f040434
 
-    iput p3, p0, Lcom/google/android/material/timepicker/ClockHandView;->j:I
+    sget-object v3, Lmyobfuscated/dh/a;->b:Lmyobfuscated/c2/a;
 
-    sget p3, LsfJ/A;->z:I
+    invoke-static {p1, v0, v3}, Lmyobfuscated/w1/c;->a0(Landroid/content/Context;ILandroid/animation/TimeInterpolator;)Landroid/animation/TimeInterpolator;
 
-    sget-object v2, LIB8/xfY;->j:Landroid/animation/TimeInterpolator;
+    const/4 v0, 0x0
 
-    invoke-static {p1, p3, v2}, LfmI/c;->H(Landroid/content/Context;ILandroid/animation/TimeInterpolator;)Landroid/animation/TimeInterpolator;
-
-    move-result-object p3
-
-    iput-object p3, p0, Lcom/google/android/material/timepicker/ClockHandView;->cD:Landroid/animation/TimeInterpolator;
-
-    sget p3, LsfJ/F;->hk:I
-
-    const/4 v2, 0x0
-
-    invoke-virtual {p2, p3, v2}, Landroid/content/res/TypedArray;->getDimensionPixelSize(II)I
-
-    move-result p3
-
-    iput p3, p0, Lcom/google/android/material/timepicker/ClockHandView;->F:I
-
-    sget p3, LsfJ/F;->Kpz:I
-
-    invoke-virtual {p2, p3, v2}, Landroid/content/res/TypedArray;->getDimensionPixelSize(II)I
-
-    move-result p3
-
-    iput p3, p0, Lcom/google/android/material/timepicker/ClockHandView;->ah:I
-
-    invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
-
-    move-result-object p3
-
-    sget v3, LsfJ/h;->ak:I
-
-    invoke-virtual {p3, v3}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+    invoke-virtual {p2, v2, v0}, Landroid/content/res/TypedArray;->getDimensionPixelSize(II)I
 
     move-result v3
 
-    iput v3, p0, Lcom/google/android/material/timepicker/ClockHandView;->K:I
+    iput v3, p0, Lcom/google/android/material/timepicker/ClockHandView;->l:I
 
-    sget v3, LsfJ/h;->LV:I
+    const/4 v3, 0x2
 
-    invoke-virtual {p3, v3}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+    invoke-virtual {p2, v3, v0}, Landroid/content/res/TypedArray;->getDimensionPixelSize(II)I
 
-    move-result p3
+    move-result v4
 
-    int-to-float p3, p3
+    iput v4, p0, Lcom/google/android/material/timepicker/ClockHandView;->d:I
 
-    iput p3, p0, Lcom/google/android/material/timepicker/ClockHandView;->Q:F
+    invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
-    sget p3, LsfJ/F;->QP:I
+    move-result-object v4
 
-    invoke-virtual {p2, p3, v2}, Landroid/content/res/TypedArray;->getColor(II)I
+    const v5, 0x7f070412
 
-    move-result p3
+    invoke-virtual {v4, v5}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
 
-    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAntiAlias(Z)V
+    move-result v5
 
-    invoke-virtual {v0, p3}, Landroid/graphics/Paint;->setColor(I)V
+    iput v5, p0, Lcom/google/android/material/timepicker/ClockHandView;->h:I
 
-    const/4 p3, 0x0
+    const v5, 0x7f070410
 
-    invoke-virtual {p0, p3}, Lcom/google/android/material/timepicker/ClockHandView;->w(F)V
+    invoke-virtual {v4, v5}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    move-result v4
+
+    int-to-float v4, v4
+
+    iput v4, p0, Lcom/google/android/material/timepicker/ClockHandView;->e:F
+
+    invoke-virtual {p2, v0, v0}, Landroid/content/res/TypedArray;->getColor(II)I
+
+    move-result v0
+
+    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setAntiAlias(Z)V
+
+    invoke-virtual {v1, v0}, Landroid/graphics/Paint;->setColor(I)V
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Lcom/google/android/material/timepicker/ClockHandView;->b(F)V
 
     invoke-static {p1}, Landroid/view/ViewConfiguration;->get(Landroid/content/Context;)Landroid/view/ViewConfiguration;
 
@@ -186,102 +142,27 @@
 
     invoke-virtual {p1}, Landroid/view/ViewConfiguration;->getScaledTouchSlop()I
 
-    move-result p1
+    sget-object p1, Lmyobfuscated/F1/h0;->a:Ljava/util/WeakHashMap;
 
-    iput p1, p0, Lcom/google/android/material/timepicker/ClockHandView;->w:I
-
-    const/4 p1, 0x2
-
-    invoke-static {p0, p1}, Lw9w/Xo;->hsj(Landroid/view/View;I)V
+    invoke-virtual {p0, v3}, Landroid/view/View;->setImportantForAccessibility(I)V
 
     invoke-virtual {p2}, Landroid/content/res/TypedArray;->recycle()V
 
     return-void
 .end method
 
-.method private T(FFZZZ)Z
-    .locals 2
 
-    invoke-direct {p0, p1, p2}, Lcom/google/android/material/timepicker/ClockHandView;->q(FF)I
-
-    move-result p1
-
-    invoke-virtual {p0}, Lcom/google/android/material/timepicker/ClockHandView;->H()F
-
-    move-result p2
-
-    int-to-float p1, p1
-
-    cmpl-float p2, p2, p1
-
-    const/4 v0, 0x1
-
-    const/4 v0, 0x0
-
-    const/4 v1, 0x1
-
-    const/4 v1, 0x1
-
-    if-eqz p2, :cond_0
-
-    move p2, v1
-
-    goto :goto_0
-
-    :cond_0
-    move p2, v0
-
-    :goto_0
-    if-eqz p4, :cond_1
-
-    if-eqz p2, :cond_1
-
-    return v1
-
-    :cond_1
-    if-nez p2, :cond_3
-
-    if-eqz p3, :cond_2
-
-    goto :goto_1
-
-    :cond_2
-    return v0
-
-    :cond_3
-    :goto_1
-    if-eqz p5, :cond_4
-
-    iget-boolean p2, p0, Lcom/google/android/material/timepicker/ClockHandView;->q:Z
-
-    if-eqz p2, :cond_4
-
-    move v0, v1
-
-    :cond_4
-    invoke-virtual {p0, p1, v0}, Lcom/google/android/material/timepicker/ClockHandView;->cLW(FZ)V
-
-    return v1
-.end method
-
-.method private X(I)I
+# virtual methods
+.method public final a(I)I
     .locals 1
-
-    const/4 v0, 0x1
 
     const/4 v0, 0x2
 
     if-ne p1, v0, :cond_0
 
-    iget p1, p0, Lcom/google/android/material/timepicker/ClockHandView;->F:I
+    iget p1, p0, Lcom/google/android/material/timepicker/ClockHandView;->l:I
 
     int-to-float p1, p1
-
-    const v0, 0x3ff52c83
-
-    const v0, 0x358fcf23
-
-    const v0, 0x358fcf23
 
     const v0, 0x3f28f5c3    # 0.66f
 
@@ -294,105 +175,26 @@
     return p1
 
     :cond_0
-    iget p1, p0, Lcom/google/android/material/timepicker/ClockHandView;->F:I
+    iget p1, p0, Lcom/google/android/material/timepicker/ClockHandView;->l:I
 
     return p1
 .end method
 
-.method private cD(FF)V
-    .locals 3
+.method public final b(F)V
+    .locals 6
 
-    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
+    iget-object v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->a:Landroid/animation/ValueAnimator;
 
-    move-result v0
+    if-eqz v0, :cond_0
 
-    const/4 v1, 0x1
-
-    const/4 v1, 0x2
-
-    div-int/2addr v0, v1
-
-    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
-
-    move-result v2
-
-    div-int/2addr v2, v1
-
-    int-to-float v0, v0
-
-    int-to-float v2, v2
-
-    invoke-static {v0, v2, p1, p2}, LNmY/xfY;->hUw(FFFF)F
-
-    move-result p1
-
-    invoke-direct {p0, v1}, Lcom/google/android/material/timepicker/ClockHandView;->X(I)I
-
-    move-result p2
-
-    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
-
-    move-result-object v0
-
-    const/16 v2, 0xc
-
-    invoke-static {v0, v2}, Lcom/google/android/material/internal/MY;->cD(Landroid/content/Context;I)F
-
-    move-result v0
-
-    int-to-float p2, p2
-
-    add-float/2addr p2, v0
-
-    cmpg-float p1, p1, p2
-
-    if-gtz p1, :cond_0
-
-    goto :goto_0
+    invoke-virtual {v0}, Landroid/animation/ValueAnimator;->cancel()V
 
     :cond_0
-    const/4 v1, 0x1
-
-    const/4 v1, 0x1
-
-    :goto_0
-    iput v1, p0, Lcom/google/android/material/timepicker/ClockHandView;->d:I
-
-    return-void
-.end method
-
-.method public static synthetic hUw(Lcom/google/android/material/timepicker/ClockHandView;Landroid/animation/ValueAnimator;)V
-    .locals 1
-
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedValue()Ljava/lang/Object;
-
-    move-result-object p1
-
-    check-cast p1, Ljava/lang/Float;
-
-    invoke-virtual {p1}, Ljava/lang/Float;->floatValue()F
-
-    move-result p1
-
-    const/4 v0, 0x1
-
-    const/4 v0, 0x1
-
-    invoke-direct {p0, p1, v0}, Lcom/google/android/material/timepicker/ClockHandView;->pM1(FZ)V
-
-    return-void
-.end method
-
-.method private pM1(FZ)V
-    .locals 7
-
     const/high16 v0, 0x43b40000    # 360.0f
 
     rem-float/2addr p1, v0
 
-    iput p1, p0, Lcom/google/android/material/timepicker/ClockHandView;->R:F
+    iput p1, p0, Lcom/google/android/material/timepicker/ClockHandView;->i:F
 
     const/high16 v0, 0x42b40000    # 90.0f
 
@@ -404,7 +206,7 @@
 
     move-result-wide v0
 
-    iput-wide v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->cv:D
+    iput-wide v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->k:D
 
     invoke-virtual {p0}, Landroid/view/View;->getHeight()I
 
@@ -418,9 +220,9 @@
 
     div-int/lit8 v1, v1, 0x2
 
-    iget v2, p0, Lcom/google/android/material/timepicker/ClockHandView;->d:I
+    iget v2, p0, Lcom/google/android/material/timepicker/ClockHandView;->m:I
 
-    invoke-direct {p0, v2}, Lcom/google/android/material/timepicker/ClockHandView;->X(I)I
+    invoke-virtual {p0, v2}, Lcom/google/android/material/timepicker/ClockHandView;->a(I)I
 
     move-result v2
 
@@ -428,7 +230,7 @@
 
     int-to-float v2, v2
 
-    iget-wide v3, p0, Lcom/google/android/material/timepicker/ClockHandView;->cv:D
+    iget-wide v3, p0, Lcom/google/android/material/timepicker/ClockHandView;->k:D
 
     invoke-static {v3, v4}, Ljava/lang/Math;->cos(D)D
 
@@ -438,182 +240,90 @@
 
     mul-float/2addr v3, v2
 
-    add-float/2addr v1, v3
+    add-float/2addr v3, v1
 
     int-to-float v0, v0
 
-    iget-wide v3, p0, Lcom/google/android/material/timepicker/ClockHandView;->cv:D
+    iget-wide v4, p0, Lcom/google/android/material/timepicker/ClockHandView;->k:D
 
-    invoke-static {v3, v4}, Ljava/lang/Math;->sin(D)D
+    invoke-static {v4, v5}, Ljava/lang/Math;->sin(D)D
 
-    move-result-wide v3
+    move-result-wide v4
 
-    double-to-float v3, v3
+    double-to-float v1, v4
 
-    mul-float/2addr v2, v3
+    mul-float/2addr v2, v1
 
-    add-float/2addr v0, v2
+    add-float/2addr v2, v0
 
-    iget-object v2, p0, Lcom/google/android/material/timepicker/ClockHandView;->f:Landroid/graphics/RectF;
+    iget v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->d:I
 
-    iget v3, p0, Lcom/google/android/material/timepicker/ClockHandView;->ah:I
+    int-to-float v0, v0
 
-    int-to-float v4, v3
+    sub-float v1, v3, v0
 
-    sub-float v4, v1, v4
+    sub-float v4, v2, v0
 
-    int-to-float v5, v3
+    add-float/2addr v3, v0
 
-    sub-float v5, v0, v5
+    add-float/2addr v2, v0
 
-    int-to-float v6, v3
+    iget-object v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->g:Landroid/graphics/RectF;
 
-    add-float/2addr v1, v6
+    invoke-virtual {v0, v1, v4, v3, v2}, Landroid/graphics/RectF;->set(FFFF)V
 
-    int-to-float v3, v3
+    iget-object v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->c:Ljava/util/ArrayList;
 
-    add-float/2addr v0, v3
-
-    invoke-virtual {v2, v4, v5, v1, v0}, Landroid/graphics/RectF;->set(FFFF)V
-
-    iget-object v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->E:Ljava/util/List;
-
-    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
 
+    :cond_1
     :goto_0
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_2
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v1
 
-    check-cast v1, Lcom/google/android/material/timepicker/ClockHandView$A;
+    check-cast v1, Lmyobfuscated/Kh/a;
 
-    invoke-interface {v1, p1, p2}, Lcom/google/android/material/timepicker/ClockHandView$A;->hUw(FZ)V
+    check-cast v1, Lcom/google/android/material/timepicker/ClockFaceView;
+
+    iget v2, v1, Lcom/google/android/material/timepicker/ClockFaceView;->I:F
+
+    sub-float/2addr v2, p1
+
+    invoke-static {v2}, Ljava/lang/Math;->abs(F)F
+
+    move-result v2
+
+    const v3, 0x3a83126f    # 0.001f
+
+    cmpl-float v2, v2, v3
+
+    if-lez v2, :cond_1
+
+    iput p1, v1, Lcom/google/android/material/timepicker/ClockFaceView;->I:F
+
+    invoke-virtual {v1}, Lcom/google/android/material/timepicker/ClockFaceView;->u()V
 
     goto :goto_0
 
-    :cond_0
+    :cond_2
     invoke-virtual {p0}, Landroid/view/View;->invalidate()V
 
     return-void
 .end method
 
-.method private q(FF)I
-    .locals 4
+.method public final onDraw(Landroid/graphics/Canvas;)V
+    .locals 13
 
-    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
-
-    move-result v0
-
-    div-int/lit8 v0, v0, 0x2
-
-    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
-
-    move-result v1
-
-    div-int/lit8 v1, v1, 0x2
-
-    int-to-float v0, v0
-
-    sub-float/2addr p1, v0
-
-    float-to-double v2, p1
-
-    int-to-float p1, v1
-
-    sub-float/2addr p2, p1
-
-    float-to-double p1, p2
-
-    invoke-static {p1, p2, v2, v3}, Ljava/lang/Math;->atan2(DD)D
-
-    move-result-wide p1
-
-    invoke-static {p1, p2}, Ljava/lang/Math;->toDegrees(D)D
-
-    move-result-wide p1
-
-    double-to-int p1, p1
-
-    add-int/lit8 p2, p1, 0x5a
-
-    if-gez p2, :cond_0
-
-    add-int/lit16 p1, p1, 0x1c2
-
-    return p1
-
-    :cond_0
-    return p2
-.end method
-
-.method private uKP(F)Landroid/util/Pair;
-    .locals 4
-
-    invoke-virtual {p0}, Lcom/google/android/material/timepicker/ClockHandView;->H()F
-
-    move-result v0
-
-    sub-float v1, v0, p1
-
-    invoke-static {v1}, Ljava/lang/Math;->abs(F)F
-
-    move-result v1
-
-    const/high16 v2, 0x43340000    # 180.0f
-
-    cmpl-float v1, v1, v2
-
-    if-lez v1, :cond_1
-
-    cmpl-float v1, v0, v2
-
-    const/high16 v3, 0x43b40000    # 360.0f
-
-    if-lez v1, :cond_0
-
-    cmpg-float v1, p1, v2
-
-    if-gez v1, :cond_0
-
-    add-float/2addr p1, v3
-
-    :cond_0
-    cmpg-float v1, v0, v2
-
-    if-gez v1, :cond_1
-
-    cmpl-float v1, p1, v2
-
-    if-lez v1, :cond_1
-
-    add-float/2addr v0, v3
-
-    :cond_1
-    new-instance v1, Landroid/util/Pair;
-
-    invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
-
-    move-result-object v0
-
-    invoke-static {p1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
-
-    move-result-object p1
-
-    invoke-direct {v1, v0, p1}, Landroid/util/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
-
-    return-object v1
-.end method
-
-.method private x(Landroid/graphics/Canvas;)V
-    .locals 10
+    invoke-super {p0, p1}, Landroid/view/View;->onDraw(Landroid/graphics/Canvas;)V
 
     invoke-virtual {p0}, Landroid/view/View;->getHeight()I
 
@@ -627,9 +337,9 @@
 
     div-int/lit8 v1, v1, 0x2
 
-    iget v2, p0, Lcom/google/android/material/timepicker/ClockHandView;->d:I
+    iget v2, p0, Lcom/google/android/material/timepicker/ClockHandView;->m:I
 
-    invoke-direct {p0, v2}, Lcom/google/android/material/timepicker/ClockHandView;->X(I)I
+    invoke-virtual {p0, v2}, Lcom/google/android/material/timepicker/ClockHandView;->a(I)I
 
     move-result v2
 
@@ -637,7 +347,7 @@
 
     int-to-float v3, v2
 
-    iget-wide v5, p0, Lcom/google/android/material/timepicker/ClockHandView;->cv:D
+    iget-wide v5, p0, Lcom/google/android/material/timepicker/ClockHandView;->k:D
 
     invoke-static {v5, v6}, Ljava/lang/Math;->cos(D)D
 
@@ -653,7 +363,7 @@
 
     int-to-float v5, v0
 
-    iget-wide v7, p0, Lcom/google/android/material/timepicker/ClockHandView;->cv:D
+    iget-wide v7, p0, Lcom/google/android/material/timepicker/ClockHandView;->k:D
 
     invoke-static {v7, v8}, Ljava/lang/Math;->sin(D)D
 
@@ -665,262 +375,77 @@
 
     add-float/2addr v3, v5
 
-    iget-object v7, p0, Lcom/google/android/material/timepicker/ClockHandView;->ak:Landroid/graphics/Paint;
+    const/4 v7, 0x0
 
-    const/4 v8, 0x0
+    iget-object v8, p0, Lcom/google/android/material/timepicker/ClockHandView;->f:Landroid/graphics/Paint;
 
-    invoke-virtual {v7, v8}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+    invoke-virtual {v8, v7}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    iget v7, p0, Lcom/google/android/material/timepicker/ClockHandView;->ah:I
+    iget v7, p0, Lcom/google/android/material/timepicker/ClockHandView;->d:I
 
-    int-to-float v7, v7
+    int-to-float v9, v7
 
-    iget-object v8, p0, Lcom/google/android/material/timepicker/ClockHandView;->ak:Landroid/graphics/Paint;
+    invoke-virtual {p1, v6, v3, v9, v8}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    invoke-virtual {p1, v6, v3, v7, v8}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+    iget-wide v9, p0, Lcom/google/android/material/timepicker/ClockHandView;->k:D
 
-    iget-wide v6, p0, Lcom/google/android/material/timepicker/ClockHandView;->cv:D
+    invoke-static {v9, v10}, Ljava/lang/Math;->sin(D)D
 
-    invoke-static {v6, v7}, Ljava/lang/Math;->sin(D)D
+    move-result-wide v9
 
-    move-result-wide v6
+    iget-wide v11, p0, Lcom/google/android/material/timepicker/ClockHandView;->k:D
 
-    iget-wide v8, p0, Lcom/google/android/material/timepicker/ClockHandView;->cv:D
+    invoke-static {v11, v12}, Ljava/lang/Math;->cos(D)D
 
-    invoke-static {v8, v9}, Ljava/lang/Math;->cos(D)D
+    move-result-wide v11
 
-    move-result-wide v8
-
-    iget v3, p0, Lcom/google/android/material/timepicker/ClockHandView;->ah:I
-
-    sub-int/2addr v2, v3
+    sub-int/2addr v2, v7
 
     int-to-float v2, v2
 
     float-to-double v2, v2
 
-    mul-double/2addr v8, v2
+    mul-double/2addr v11, v2
 
-    double-to-int v8, v8
+    double-to-int v6, v11
 
-    add-int/2addr v1, v8
+    add-int/2addr v1, v6
 
-    int-to-float v1, v1
+    int-to-float v6, v1
 
-    mul-double/2addr v2, v6
+    mul-double/2addr v2, v9
 
-    double-to-int v2, v2
+    double-to-int v1, v2
 
-    add-int/2addr v0, v2
+    add-int/2addr v0, v1
 
     int-to-float v7, v0
 
-    iget-object v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->ak:Landroid/graphics/Paint;
+    iget v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->h:I
 
-    iget v2, p0, Lcom/google/android/material/timepicker/ClockHandView;->K:I
+    int-to-float v0, v0
 
-    int-to-float v2, v2
-
-    invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
-
-    iget-object v8, p0, Lcom/google/android/material/timepicker/ClockHandView;->ak:Landroid/graphics/Paint;
+    invoke-virtual {v8, v0}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
     move-object v3, p1
 
-    move v6, v1
-
     invoke-virtual/range {v3 .. v8}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    iget p1, p0, Lcom/google/android/material/timepicker/ClockHandView;->Q:F
+    iget p1, p0, Lcom/google/android/material/timepicker/ClockHandView;->e:F
 
-    iget-object v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->ak:Landroid/graphics/Paint;
-
-    invoke-virtual {v3, v4, v5, p1, v0}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+    invoke-virtual {v3, v4, v5, p1, v8}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
     return-void
 .end method
 
-
-# virtual methods
-.method public H()F
-    .locals 1
-
-    iget v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->R:F
-
-    return v0
-.end method
-
-.method public R6()Landroid/graphics/RectF;
-    .locals 1
-
-    iget-object v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->f:Landroid/graphics/RectF;
-
-    return-object v0
-.end method
-
-.method public cLW(FZ)V
-    .locals 3
-
-    const/4 v0, 0x1
-
-    const/4 v0, 0x0
-
-    iget-object v1, p0, Lcom/google/android/material/timepicker/ClockHandView;->x:Landroid/animation/ValueAnimator;
-
-    if-eqz v1, :cond_0
-
-    invoke-virtual {v1}, Landroid/animation/ValueAnimator;->cancel()V
-
-    :cond_0
-    if-nez p2, :cond_1
-
-    invoke-direct {p0, p1, v0}, Lcom/google/android/material/timepicker/ClockHandView;->pM1(FZ)V
-
-    return-void
-
-    :cond_1
-    invoke-direct {p0, p1}, Lcom/google/android/material/timepicker/ClockHandView;->uKP(F)Landroid/util/Pair;
-
-    move-result-object p1
-
-    iget-object p2, p0, Lcom/google/android/material/timepicker/ClockHandView;->x:Landroid/animation/ValueAnimator;
-
-    iget-object v1, p1, Landroid/util/Pair;->first:Ljava/lang/Object;
-
-    check-cast v1, Ljava/lang/Float;
-
-    invoke-virtual {v1}, Ljava/lang/Float;->floatValue()F
-
-    move-result v1
-
-    iget-object p1, p1, Landroid/util/Pair;->second:Ljava/lang/Object;
-
-    check-cast p1, Ljava/lang/Float;
-
-    invoke-virtual {p1}, Ljava/lang/Float;->floatValue()F
-
-    move-result p1
-
-    const/4 v2, 0x2
-
-    new-array v2, v2, [F
-
-    aput v1, v2, v0
-
-    const/4 v0, 0x1
-
-    const/4 v0, 0x1
-
-    aput p1, v2, v0
-
-    invoke-virtual {p2, v2}, Landroid/animation/ValueAnimator;->setFloatValues([F)V
-
-    iget-object p1, p0, Lcom/google/android/material/timepicker/ClockHandView;->x:Landroid/animation/ValueAnimator;
-
-    iget p2, p0, Lcom/google/android/material/timepicker/ClockHandView;->j:I
-
-    int-to-long v0, p2
-
-    invoke-virtual {p1, v0, v1}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
-
-    iget-object p1, p0, Lcom/google/android/material/timepicker/ClockHandView;->x:Landroid/animation/ValueAnimator;
-
-    iget-object p2, p0, Lcom/google/android/material/timepicker/ClockHandView;->cD:Landroid/animation/TimeInterpolator;
-
-    invoke-virtual {p1, p2}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
-
-    iget-object p1, p0, Lcom/google/android/material/timepicker/ClockHandView;->x:Landroid/animation/ValueAnimator;
-
-    new-instance p2, Lcom/google/android/material/timepicker/xfY;
-
-    invoke-direct {p2, p0}, Lcom/google/android/material/timepicker/xfY;-><init>(Lcom/google/android/material/timepicker/ClockHandView;)V
-
-    invoke-virtual {p1, p2}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
-
-    iget-object p1, p0, Lcom/google/android/material/timepicker/ClockHandView;->x:Landroid/animation/ValueAnimator;
-
-    new-instance p2, Lcom/google/android/material/timepicker/ClockHandView$xfY;
-
-    invoke-direct {p2, p0}, Lcom/google/android/material/timepicker/ClockHandView$xfY;-><init>(Lcom/google/android/material/timepicker/ClockHandView;)V
-
-    invoke-virtual {p1, p2}, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
-
-    iget-object p1, p0, Lcom/google/android/material/timepicker/ClockHandView;->x:Landroid/animation/ValueAnimator;
-
-    invoke-virtual {p1}, Landroid/animation/ValueAnimator;->start()V
-
-    return-void
-.end method
-
-.method public db(I)V
-    .locals 0
-
-    iput p1, p0, Lcom/google/android/material/timepicker/ClockHandView;->F:I
-
-    invoke-virtual {p0}, Landroid/view/View;->invalidate()V
-
-    return-void
-.end method
-
-.method public j(Lcom/google/android/material/timepicker/ClockHandView$A;)V
-    .locals 1
-
-    iget-object v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->E:Ljava/util/List;
-
-    invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    return-void
-.end method
-
-.method l(Z)V
-    .locals 1
-
-    iget-boolean v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->l:Z
-
-    if-eqz v0, :cond_0
-
-    if-nez p1, :cond_0
-
-    const/4 v0, 0x1
-
-    const/4 v0, 0x1
-
-    iput v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->d:I
-
-    :cond_0
-    iput-boolean p1, p0, Lcom/google/android/material/timepicker/ClockHandView;->l:Z
-
-    invoke-virtual {p0}, Landroid/view/View;->invalidate()V
-
-    return-void
-.end method
-
-.method public ojl()I
-    .locals 1
-
-    iget v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->ah:I
-
-    return v0
-.end method
-
-.method protected onDraw(Landroid/graphics/Canvas;)V
-    .locals 0
-
-    invoke-super {p0, p1}, Landroid/view/View;->onDraw(Landroid/graphics/Canvas;)V
-
-    invoke-direct {p0, p1}, Lcom/google/android/material/timepicker/ClockHandView;->x(Landroid/graphics/Canvas;)V
-
-    return-void
-.end method
-
-.method protected onLayout(ZIIII)V
+.method public final onLayout(ZIIII)V
     .locals 0
 
     invoke-super/range {p0 .. p5}, Landroid/view/View;->onLayout(ZIIII)V
 
     move-object p1, p0
 
-    iget-object p2, p1, Lcom/google/android/material/timepicker/ClockHandView;->x:Landroid/animation/ValueAnimator;
+    iget-object p2, p1, Lcom/google/android/material/timepicker/ClockHandView;->a:Landroid/animation/ValueAnimator;
 
     invoke-virtual {p2}, Landroid/animation/ValueAnimator;->isRunning()Z
 
@@ -928,18 +453,16 @@
 
     if-nez p2, :cond_0
 
-    invoke-virtual {p0}, Lcom/google/android/material/timepicker/ClockHandView;->H()F
+    iget p2, p1, Lcom/google/android/material/timepicker/ClockHandView;->i:F
 
-    move-result p2
-
-    invoke-virtual {p0, p2}, Lcom/google/android/material/timepicker/ClockHandView;->w(F)V
+    invoke-virtual {p0, p2}, Lcom/google/android/material/timepicker/ClockHandView;->b(F)V
 
     :cond_0
     return-void
 .end method
 
-.method public onTouchEvent(Landroid/view/MotionEvent;)Z
-    .locals 7
+.method public final onTouchEvent(Landroid/view/MotionEvent;)Z
+    .locals 9
 
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
@@ -947,131 +470,195 @@
 
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
-    move-result v2
+    move-result v1
 
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getY()F
 
-    move-result v3
+    move-result p1
 
-    const/4 p1, 0x1
+    const/4 v2, 0x2
 
-    const/4 v1, 0x1
+    const/4 v3, 0x1
 
-    const/4 v1, 0x0
+    const/4 v4, 0x0
 
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_3
 
-    if-eq v0, p1, :cond_0
+    if-eq v0, v3, :cond_0
 
-    const/4 v4, 0x2
+    if-eq v0, v2, :cond_0
 
-    if-eq v0, v4, :cond_0
+    move v0, v4
 
-    move v4, v1
+    move v5, v0
 
-    move v5, v4
-
-    move v6, v5
-
-    goto :goto_2
+    goto :goto_1
 
     :cond_0
-    iget v4, p0, Lcom/google/android/material/timepicker/ClockHandView;->H:F
+    iget-boolean v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->j:Z
 
-    sub-float v4, v2, v4
+    iget-boolean v5, p0, Lcom/google/android/material/timepicker/ClockHandView;->b:Z
 
-    float-to-int v4, v4
+    if-eqz v5, :cond_2
 
-    iget v5, p0, Lcom/google/android/material/timepicker/ClockHandView;->T:F
+    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
 
-    sub-float v5, v3, v5
+    move-result v5
 
-    float-to-int v5, v5
+    div-int/2addr v5, v2
 
-    mul-int/2addr v4, v4
+    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
 
-    mul-int/2addr v5, v5
+    move-result v6
 
-    add-int/2addr v4, v5
+    div-int/2addr v6, v2
 
-    iget v5, p0, Lcom/google/android/material/timepicker/ClockHandView;->w:I
+    int-to-float v5, v5
 
-    if-le v4, v5, :cond_1
+    int-to-float v6, v6
 
-    move v4, p1
+    sub-float v5, v1, v5
+
+    sub-float v6, p1, v6
+
+    float-to-double v7, v5
+
+    float-to-double v5, v6
+
+    invoke-static {v7, v8, v5, v6}, Ljava/lang/Math;->hypot(DD)D
+
+    move-result-wide v5
+
+    double-to-float v5, v5
+
+    invoke-virtual {p0, v2}, Lcom/google/android/material/timepicker/ClockHandView;->a(I)I
+
+    move-result v6
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v7
+
+    const/16 v8, 0xc
+
+    invoke-static {v8, v7}, Lmyobfuscated/vh/m;->g(ILandroid/content/Context;)F
+
+    move-result v7
+
+    int-to-float v6, v6
+
+    add-float/2addr v6, v7
+
+    cmpg-float v5, v5, v6
+
+    if-gtz v5, :cond_1
+
+    move v5, v2
 
     goto :goto_0
 
     :cond_1
-    move v4, v1
+    move v5, v3
 
     :goto_0
-    iput-boolean v4, p0, Lcom/google/android/material/timepicker/ClockHandView;->db:Z
+    iput v5, p0, Lcom/google/android/material/timepicker/ClockHandView;->m:I
 
-    iget-boolean v4, p0, Lcom/google/android/material/timepicker/ClockHandView;->z:Z
-
-    if-ne v0, p1, :cond_2
-
-    move v0, p1
+    :cond_2
+    move v5, v4
 
     goto :goto_1
 
-    :cond_2
-    move v0, v1
+    :cond_3
+    iput-boolean v4, p0, Lcom/google/android/material/timepicker/ClockHandView;->j:Z
+
+    move v5, v3
+
+    move v0, v4
 
     :goto_1
-    iget-boolean v5, p0, Lcom/google/android/material/timepicker/ClockHandView;->l:Z
+    iget-boolean v6, p0, Lcom/google/android/material/timepicker/ClockHandView;->j:Z
 
-    if-eqz v5, :cond_3
+    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
 
-    invoke-direct {p0, v2, v3}, Lcom/google/android/material/timepicker/ClockHandView;->cD(FF)V
+    move-result v7
 
-    :cond_3
-    move v6, v0
+    div-int/2addr v7, v2
 
-    move v5, v1
+    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
+
+    move-result v8
+
+    div-int/2addr v8, v2
+
+    int-to-float v2, v7
+
+    sub-float/2addr v1, v2
+
+    float-to-double v1, v1
+
+    int-to-float v7, v8
+
+    sub-float/2addr p1, v7
+
+    float-to-double v7, p1
+
+    invoke-static {v7, v8, v1, v2}, Ljava/lang/Math;->atan2(DD)D
+
+    move-result-wide v1
+
+    invoke-static {v1, v2}, Ljava/lang/Math;->toDegrees(D)D
+
+    move-result-wide v1
+
+    double-to-int p1, v1
+
+    add-int/lit8 v1, p1, 0x5a
+
+    if-gez v1, :cond_4
+
+    add-int/lit16 v1, p1, 0x1c2
+
+    :cond_4
+    iget p1, p0, Lcom/google/android/material/timepicker/ClockHandView;->i:F
+
+    int-to-float v1, v1
+
+    cmpl-float p1, p1, v1
+
+    if-eqz p1, :cond_5
+
+    move p1, v3
 
     goto :goto_2
 
-    :cond_4
-    iput v2, p0, Lcom/google/android/material/timepicker/ClockHandView;->H:F
-
-    iput v3, p0, Lcom/google/android/material/timepicker/ClockHandView;->T:F
-
-    iput-boolean p1, p0, Lcom/google/android/material/timepicker/ClockHandView;->db:Z
-
-    iput-boolean v1, p0, Lcom/google/android/material/timepicker/ClockHandView;->z:Z
-
-    move v5, p1
-
-    move v4, v1
-
-    move v6, v4
+    :cond_5
+    move p1, v4
 
     :goto_2
-    iget-boolean v0, p0, Lcom/google/android/material/timepicker/ClockHandView;->z:Z
+    if-eqz v5, :cond_6
 
-    move-object v1, p0
+    if-eqz p1, :cond_6
 
-    invoke-direct/range {v1 .. v6}, Lcom/google/android/material/timepicker/ClockHandView;->T(FFZZZ)Z
+    :goto_3
+    move v4, v3
 
-    move-result v2
+    goto :goto_4
 
-    or-int/2addr v0, v2
+    :cond_6
+    if-nez p1, :cond_7
 
-    iput-boolean v0, v1, Lcom/google/android/material/timepicker/ClockHandView;->z:Z
+    if-eqz v0, :cond_8
 
-    return p1
-.end method
+    :cond_7
+    invoke-virtual {p0, v1}, Lcom/google/android/material/timepicker/ClockHandView;->b(F)V
 
-.method public w(F)V
-    .locals 1
+    goto :goto_3
 
-    const/4 v0, 0x1
+    :cond_8
+    :goto_4
+    or-int p1, v6, v4
 
-    const/4 v0, 0x0
+    iput-boolean p1, p0, Lcom/google/android/material/timepicker/ClockHandView;->j:Z
 
-    invoke-virtual {p0, p1, v0}, Lcom/google/android/material/timepicker/ClockHandView;->cLW(FZ)V
-
-    return-void
+    return v3
 .end method

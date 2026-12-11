@@ -1,0 +1,83 @@
+{
+    "name": "ColorEyeLens",
+    "localizedNameKey": "effect_coloreye",
+    "mipmap": {
+        "small": [-1],
+        "medium": [-1],
+        "large": [-1]
+    },
+    "types": {
+        "originXArrayType": {
+            "maxItemValue": 100,
+            "minItemValue": 0,
+            "defaultItemValue":50,
+            "values": [],
+            "type": "Array"
+        },
+        "originYArrayType": {
+            "maxItemValue": 100,
+            "minItemValue": 0,
+            "defaultItemValue":50,
+            "values": [],
+            "type": "Array"
+        },
+        "widthArrayType": {
+            "maxItemValue": 100,
+            "minItemValue": 0,
+            "defaultItemValue":50,
+            "values":[],
+            "type": "Array"
+        },
+        "heightArrayType": {
+            "maxItemValue": 100,
+            "minItemValue": 0,
+            "defaultItemValue":50,
+            "values":[],
+            "type": "Array"
+        },
+        "indexArrayType": {
+            "maxItemValue": 100,
+            "minItemValue": 0,
+            "defaultItemValue":0,
+            "values": [],
+            "type": "Array"
+        },
+        "hueType": {
+            "maxValue": 360,
+            "minValue": 0,
+            "value": 200,
+            "type": "Int"
+        },
+        "saturationType": {
+            "maxValue": 100,
+            "minValue": 0,
+            "value": 70,
+            "type": "Int"
+        },
+        "opacityType": {
+            "maxValue": 100,
+            "minValue": 0,
+            "value": 10,
+            "type": "Int"
+        },
+        "hardnessType": {
+            "maxValue": 100,
+            "minValue": 0,
+            "value": 70,
+            "type": "Int"
+        },
+        "int0pType": {
+            "maxValue": 100,
+            "value": 0,
+            "type": "Int",
+            "minValue": 0
+        }
+    },
+    "params": {
+        "index" : "indexArrayType",
+        "x"     : "originXArrayType",
+        "y"     : "originYArrayType",
+        "width" : "widthArrayType",
+        "height": "heightArrayType"
+    }
+}

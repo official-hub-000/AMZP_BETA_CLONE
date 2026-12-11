@@ -1,0 +1,61 @@
+{
+    "name": "SunlessTan",
+    "types": {
+        "fade50pType": {
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 50,
+            "parameterType": "kParameterFade",
+            "type": "Int",
+            "minValue": 0
+        }
+    },
+    "params": {
+        "mode": {
+            "priority": 900,
+            "type": "Enum",
+            "value": 2,
+            "enumValues": [
+                           "Mode1",
+                           "Mode2",
+                           "Mode3",
+                           "Mode4",
+                           "Mode5"
+                           ]
+        },
+        "fade": "fade50pType",
+        "blendmode": {
+            "private": false,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ]
+        }
+    }
+}
+

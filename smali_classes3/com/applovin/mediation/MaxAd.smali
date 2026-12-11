@@ -4,6 +4,8 @@
 
 # virtual methods
 .method public abstract getAdReviewCreativeId()Ljava/lang/String;
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 .end method
 
 .method public abstract getAdUnitId()Ljava/lang/String;

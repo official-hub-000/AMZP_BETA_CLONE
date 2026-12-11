@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@id/pro_badge" android:title="" android:contentDescription="dolphin_search_button" app:showAsAction="always" />
+    <item android:icon="@drawable/icon_video_tutorial" android:id="@id/videoTutorial" android:title="" android:contentDescription="tutorial_icon" app:showAsAction="always" />
+    <item android:icon="@drawable/ic_search_dolphin" android:id="@id/search" android:title="@string/gen_search" android:contentDescription="dolphin_search_button" app:showAsAction="always" />
+    <item android:id="@id/notification_bell_item" android:visible="false" android:title="@string/gen_notification" android:contentDescription="@string/gen_notification" app:actionLayout="@layout/view_notification_bell" app:showAsAction="always" />
+</menu>

@@ -35,7 +35,7 @@
 
 .field public static final enum PUBLIC_KEY:Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType;
 
-.field private static final synthetic zza:[Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType;
+.field public static final synthetic a:[Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType;
 
 
 # instance fields
@@ -44,25 +44,23 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 4
+    .locals 3
 
     new-instance v0, Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType;
 
-    const-string v1, "PUBLIC_KEY"
-
-    const/4 v2, 0x0
-
-    const-string v3, "public-key"
-
-    invoke-direct {v0, v1, v2, v3}, Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType;-><init>(Ljava/lang/String;ILjava/lang/String;)V
+    invoke-direct {v0}, Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType;-><init>()V
 
     sput-object v0, Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType;->PUBLIC_KEY:Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType;
 
-    filled-new-array {v0}, [Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType;
+    const/4 v1, 0x1
 
-    move-result-object v0
+    new-array v1, v1, [Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType;
 
-    sput-object v0, Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType;->zza:[Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType;
+    const/4 v2, 0x0
+
+    aput-object v0, v1, v2
+
+    sput-object v1, Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType;->a:[Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType;
 
     new-instance v0, Lcom/google/android/gms/fido/fido2/api/common/zzaq;
 
@@ -73,18 +71,18 @@
     return-void
 .end method
 
-.method private constructor <init>(Ljava/lang/String;ILjava/lang/String;)V
-    .locals 0
+.method public constructor <init>()V
+    .locals 2
 
-    const-string p1, "PUBLIC_KEY"
+    const-string v0, "PUBLIC_KEY"
 
-    const/4 p2, 0x0
+    const/4 v1, 0x0
 
-    invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
+    invoke-direct {p0, v0, v1}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
 
-    const-string p1, "public-key"
+    const-string v0, "public-key"
 
-    iput-object p1, p0, Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType;->zzb:Ljava/lang/String;
+    iput-object v0, p0, Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType;->zzb:Ljava/lang/String;
 
     return-void
 .end method
@@ -128,13 +126,11 @@
     :cond_1
     new-instance v0, Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType$UnsupportedPublicKeyCredTypeException;
 
-    filled-new-array {p0}, [Ljava/lang/Object;
+    const-string v1, "PublicKeyCredentialType "
 
-    move-result-object p0
+    const-string v2, " not supported"
 
-    const-string v1, "PublicKeyCredentialType %s not supported"
-
-    invoke-static {v1, p0}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v1, p0, v2}, Lmyobfuscated/A7/b;->p(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -160,7 +156,7 @@
 .method public static values()[Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType;
     .locals 1
 
-    sget-object v0, Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType;->zza:[Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType;
+    sget-object v0, Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType;->a:[Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType;
 
     invoke-virtual {v0}, [Lcom/google/android/gms/fido/fido2/api/common/PublicKeyCredentialType;->clone()Ljava/lang/Object;
 

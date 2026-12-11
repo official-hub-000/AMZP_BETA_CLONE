@@ -1,0 +1,52 @@
+{
+	"name": "Pixelize",
+	"mipmap": {
+		"android-small": [-1],
+		"android-medium": [-1],
+		"android-large": [-1],
+		"medium-ios-large": [0, 6]
+	},
+	"postLowMemoryNotification": true,
+	"params": {
+		"amount": {
+			"priority": 900,
+			"maxValue": 20,
+			"value": 4,
+			"type": "Int",
+			"minValue": 1,
+			"auto-value" : "(w*h - 3264*2448) * 2 / (512*384 - 3264*2448) + (w*h - 512*384) * 5 / (3264*2448 - 512*384)"
+		},
+		"blendmode": {
+			"priority": 1500,
+			"type": "Enum",
+			"value": 0,
+			"parameterType": "kParameterBlendMode",
+			"enumValues": [
+				"Normal",
+				"Multiply",
+				"Screen",
+				"Overlay",
+				"Darken",
+				"Lighten",
+				"ColorDodge",
+				"ColorBurn",
+				"SoftLight",
+				"HardLight",
+				"Difference",
+				"Exclusion",
+				"Clear",
+				"Copy",
+				"SourceIn",
+				"SourceOut",
+				"SourceAtop",
+				"DestinationOver",
+				"DestinationIn",
+				"DestinationOut",
+				"DestinationAtop",
+				"XOR",
+				"PlusDarker",
+				"PlusLighte"
+			]
+		}
+	}
+}

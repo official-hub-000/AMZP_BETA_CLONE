@@ -1,0 +1,734 @@
+[
+  {
+    "id": "18",
+    "preview_url": "https://hcdn.picsart.com/354284004001900.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "shadow_offset_x": 0.08184146881103516,
+      "letter_spacing": 0,
+      "shadow_amount": 100,
+      "line_spacing": 15,
+      "opacity": 100,
+      "stroke_color": "FFC400",
+      "shadow_offset_y": -0.10230159759521484,
+      "font_resource": {
+        "package": "package_neon_fonts",
+        "resource_url": "https://pastatic.picsart.com/99487875614758807989.otf",
+        "type": "text",
+        "resource_id": "260461589013900",
+        "source_type": "shop",
+        "license": "premium"
+      },
+      "fill_color": "FFFFFF",
+      "stroke_width": 20,
+      "bend": 0,
+      "blendmode": "normal",
+      "shadow_opacity": 100,
+      "shadow_color": "FFA100"
+    }
+  },
+  {
+    "id": "17",
+    "preview_url": "https://hcdn.picsart.com/354280821040900.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "shadow_offset_x": -2.9872074127197266,
+      "bend": 0,
+      "opacity": 100,
+      "stroke_width": 63,
+      "shadow_opacity": 100,
+      "shadow_offset_y": -12.378514289855957,
+      "shadow_color": "304FFE",
+      "shadow_amount": 1,
+      "stroke_color": "FFC9C9",
+      "fill_color": "DD2C00",
+      "line_spacing": 10.160697937011719,
+      "letter_spacing": 0,
+      "blendmode": "normal",
+      "font_resource": {
+        "package": "package_seventies_fonts",
+        "resource_url": "https://cdn111.picsart.com/245225668035900.otf",
+        "type": "text",
+        "resource_id": "245225668048900",
+        "source_type": "shop",
+        "license": "premium"
+      }
+    }
+  },
+  {
+    "id": "1",
+    "preview_url": "https://hcdn.picsart.com/350577438064900.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "stroke_width": 24,
+      "blendmode": "normal",
+      "font_resource": {
+        "package": "package_gothic_fonts",
+        "resource_url": "https://cdn111.picsart.com/243090645040900.otf",
+        "type": "text",
+        "resource_id": "243090646009900",
+        "source_type": "shop",
+        "license": "premium"
+      },
+      "bend": 0,
+      "letter_spacing": 0,
+      "fill_color": "E2ADFF",
+      "opacity": 100,
+      "line_spacing": 15,
+      "stroke_color": "AA00FF"
+    }
+  },
+  {
+    "id": "16",
+    "preview_url": "https://hcdn.picsart.com/354276053006900.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "line_spacing": 19.869436264038086,
+      "stroke_width": 86,
+      "shadow_offset_x": 6.219948768615723,
+      "letter_spacing": 0,
+      "bend": 0,
+      "shadow_offset_y": 6.1636762619018555,
+      "opacity": 100,
+      "font_resource": {
+        "package": "package_seventies_fonts",
+        "resource_url": "https://cdn111.picsart.com/245225668032900.otf",
+        "type": "text",
+        "resource_id": "245225668041900",
+        "source_type": "shop",
+        "license": "premium"
+      },
+      "blendmode": "normal",
+      "shadow_color": "FF3D00",
+      "shadow_amount": 1,
+      "shadow_opacity": 100,
+      "stroke_color": "EA80FC",
+      "fill_color": "DD2C00"
+    }
+  },
+  {
+    "id": "20",
+    "preview_url": "https://hcdn.picsart.com/356115649049900.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "shadow_amount": 50,
+      "bend": 0,
+      "shadow_opacity": 100,
+      "fill_color": "FFFFFF",
+      "shadow_color": "00E5CB",
+      "letter_spacing": 0,
+      "font_resource": {
+        "resource_id": "260462217034900",
+        "source_type": "shop",
+        "package": "package_handwritten_fonts_vol_2",
+        "license": "premium",
+        "type": "text",
+        "resource_url": "https://pastatic.picsart.com/60831972650656402357.otf"
+      },
+      "stroke_width": 49,
+      "opacity": 100,
+      "blendmode": "normal",
+      "shadow_offset_y": -0.35805606842041016,
+      "shadow_offset_x": -0.17391300201416016,
+      "stroke_color": "00EDB3",
+      "line_spacing": 15
+    }
+  },
+  {
+    "id": "25",
+    "preview_url": "https://hcdn.picsart.com/356112824024900.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "texture_resource": {
+        "resource_url": "https://hcdn.picsart.com/356112824025900.png",
+        "resource_id": "500AFA94-5B84-43D2-98F1-40E0552E197E.png",
+        "source_type": "local",
+        "type": "background"
+      },
+      "stroke_width": 53,
+      "letter_spacing": 0,
+      "stroke_color": "3E5BFE",
+      "opacity": 100,
+      "line_spacing": 15,
+      "font_resource": {
+        "resource_id": "230454627008900",
+        "source_type": "shop",
+        "package": "package_headline_fonts",
+        "license": "premium",
+        "type": "text",
+        "resource_url": "https://cdn111.picsart.com/230454626054900.otf"
+      },
+      "blendmode": "normal",
+      "bend": -18.554689407348633
+    }
+  },
+  {
+    "id": "19",
+    "preview_url": "https://hcdn.picsart.com/356115796046900.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "shadow_opacity": 100,
+      "shadow_color": "3D5AFE",
+      "shadow_offset_x": 2,
+      "letter_spacing": 0,
+      "texture_resource": {
+        "resource_url": "https://hcdn.picsart.com/356115796038900.png",
+        "resource_id": "CFBE1949-F2BB-47B3-BEFD-07F6618338CF.png",
+        "source_type": "local",
+        "type": "background"
+      },
+      "bend": 0,
+      "opacity": 100,
+      "shadow_offset_y": 10,
+      "blendmode": "normal",
+      "line_spacing": 15,
+      "shadow_amount": 50,
+      "font_resource": {
+        "resource_id": "327501994019900",
+        "source_type": "shop",
+        "package": "package_textart_3",
+        "license": "premium",
+        "type": "text",
+        "resource_url": "https://pastatic.picsart.com/19468885143601451993.ttf"
+      }
+    }
+  },
+  {
+    "id": "21",
+    "preview_url": "https://hcdn.picsart.com/356115471023900.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "opacity": 100,
+      "line_spacing": 15,
+      "gradient_angle": -180,
+      "gradient_top_color": "67469A",
+      "stroke_width": 34,
+      "gradient_bottom_color": "EC3A61",
+      "blendmode": "normal",
+      "stroke_color": "FFFFFF",
+      "font_resource": {
+        "resource_id": "325103775100900",
+        "source_type": "shop",
+        "package": "package_maryam_kamal_co_fonts",
+        "license": "premium",
+        "type": "text",
+        "resource_url": "https://pastatic.picsart.com/04313830649142622883.otf"
+      },
+      "letter_spacing": 0,
+      "bend": 0
+    }
+  },
+  {
+    "id": "23",
+    "preview_url": "https://hcdn.picsart.com/356114568079900.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "letter_spacing": 0,
+      "shadow_amount": 1,
+      "font_resource": {
+        "resource_id": "230454673232900",
+        "source_type": "shop",
+        "package": "package_3d_fonts",
+        "license": "premium",
+        "type": "text",
+        "resource_url": "https://cdn111.picsart.com/230454673135900.otf"
+      },
+      "shadow_offset_y": 6.419437408447266,
+      "shadow_color": "0022E1",
+      "stroke_width": 41,
+      "blendmode": "normal",
+      "shadow_offset_x": -4.265984535217285,
+      "fill_color": "FF3E00",
+      "opacity": 100,
+      "shadow_opacity": 100,
+      "line_spacing": 15,
+      "stroke_color": "65FFD9",
+      "bend": 0
+    }
+  },
+  {
+    "id": "22",
+    "preview_url": "https://hcdn.picsart.com/356115216023900.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "shadow_offset_y": -0.2301788330078125,
+      "stroke_width": 36,
+      "font_resource": {
+        "resource_id": "286061894044900",
+        "source_type": "shop",
+        "package": "package_valentines_font_pack",
+        "license": "premium",
+        "type": "text",
+        "resource_url": "https://pastatic.picsart.com/18061458979677805934.otf"
+      },
+      "shadow_opacity": 100,
+      "shadow_amount": 100,
+      "blendmode": "normal",
+      "stroke_color": "E040FC",
+      "shadow_offset_x": -0.17391300201416016,
+      "line_spacing": 15,
+      "fill_color": "FFFFFF",
+      "shadow_color": "AA00FF",
+      "letter_spacing": 0,
+      "opacity": 100,
+      "bend": 0
+    }
+  },
+  {
+    "id": "12",
+    "preview_url": "https://cdn140.picsart.com/30284804864731204085.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "bend": -17.578113555908203,
+      "stroke_color": "D50000",
+      "letter_spacing": 0,
+      "stroke_width": 72,
+      "gradient_angle": 33,
+      "line_spacing": 15,
+      "font_resource": {
+        "package": "package_valentines_font_pack",
+        "resource_url": "https://pastatic.picsart.com/12470793181744707179.otf",
+        "type": "text",
+        "resource_id": "286061894045900",
+        "source_type": "shop",
+        "license": "premium"
+      },
+      "opacity": 100,
+      "gradient_bottom_color": "FFAA00",
+      "blendmode": "normal",
+      "gradient_top_color": "F5385C"
+    }
+  },
+  {
+    "id": "4",
+    "preview_url": "https://hcdn.picsart.com/351077149040900.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "shadow_offset_x": 4.709568500518799,
+      "font_resource": {
+        "package": "package_calligraphy_fonts",
+        "resource_url": "https://cdn111.picsart.com/243506126000900.ttf",
+        "type": "text",
+        "resource_id": "243506126037900",
+        "source_type": "shop",
+        "license": "premium"
+      },
+      "shadow_offset_y": 15.080455780029297,
+      "shadow_amount": 1,
+      "opacity": 100,
+      "stroke_width": 81,
+      "shadow_color": "FF5252",
+      "blendmode": "normal",
+      "fill_color": "FFFFFF",
+      "stroke_color": "FFC400",
+      "shadow_opacity": 100,
+      "letter_spacing": 0,
+      "bend": 0,
+      "line_spacing": 15
+    }
+  },
+  {
+    "id": "14",
+    "preview_url": "https://hcdn.picsart.com/354201451022900.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "shadow_opacity": 100,
+      "stroke_color": "64FFDA",
+      "stroke_width": 58,
+      "line_spacing": 15,
+      "shadow_amount": 1,
+      "blendmode": "normal",
+      "gradient_bottom_color": "FF00C2",
+      "gradient_top_color": "FFB300",
+      "letter_spacing": 0,
+      "shadow_color": "304FFE",
+      "gradient_angle": 0,
+      "font_resource": {
+        "package": "package_textart_3",
+        "resource_url": "https://pastatic.picsart.com/19468885143601451993.ttf",
+        "type": "text",
+        "resource_id": "327501994019900",
+        "source_type": "shop",
+        "license": "premium"
+      },
+      "opacity": 100,
+      "shadow_offset_x": 8.39385986328125,
+      "bend": 0,
+      "shadow_offset_y": 27.135540008544922
+    }
+  },
+  {
+    "id": "7",
+    "preview_url": "https://hcdn.picsart.com/351074649014900.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "shadow_offset_y": 15.080432891845703,
+      "shadow_amount": 1,
+      "opacity": 100,
+      "line_spacing": 15,
+      "font_resource": {
+        "package": "package_arcade_fonts",
+        "resource_url": "https://cdn111.picsart.com/230454673159900.ttf",
+        "type": "text",
+        "resource_id": "230454673166900",
+        "source_type": "shop",
+        "license": "premium"
+      },
+      "shadow_opacity": 100,
+      "stroke_width": 48,
+      "blendmode": "normal",
+      "letter_spacing": 0,
+      "bend": 0,
+      "shadow_color": "64FFDA",
+      "fill_color": "D500F9",
+      "shadow_offset_x": -4.773918151855469,
+      "stroke_color": "FFFFFF"
+    }
+  },
+  {
+    "id": "13",
+    "preview_url": "https://cdn140.picsart.com/35904552532369746716.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "font_resource": {
+        "package": "package_gothic_fonts",
+        "resource_url": "https://cdn111.picsart.com/243090645040900.otf",
+        "type": "text",
+        "resource_id": "243090646009900",
+        "source_type": "shop",
+        "license": "premium"
+      },
+      "texture_resource": {
+        "resource_url": "https://hcdn.picsart.com/351437864012900.png",
+        "resource_id": "720929465683392",
+        "source_type": "local",
+        "type": "background"
+      },
+      "bend": 0,
+      "blendmode": "normal",
+      "opacity": 100,
+      "line_spacing": 15,
+      "stroke_color": "5D0096",
+      "stroke_width": 40,
+      "letter_spacing": 0
+    }
+  },
+  {
+    "id": "9",
+    "preview_url": "https://cdn140.picsart.com/82359876837775567929.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "fill_color": "FFFFFF",
+      "opacity": 100,
+      "letter_spacing": 0,
+      "font_resource": {
+        "package": "package_neon_fonts",
+        "resource_url": "https://pastatic.picsart.com/99487875614758807989.otf",
+        "type": "text",
+        "resource_id": "260461589013900",
+        "source_type": "shop",
+        "license": "premium"
+      },
+      "shadow_offset_x": -1.698000192642212,
+      "shadow_color": "E040FB",
+      "stroke_color": "E040FB",
+      "shadow_amount": 100,
+      "bend": 0,
+      "shadow_offset_y": 0.1386759877204895,
+      "stroke_width": 31,
+      "blendmode": "normal",
+      "shadow_opacity": 100,
+      "line_spacing": 29.956707000732422
+    }
+  },
+  {
+    "id": "6",
+    "preview_url": "https://hcdn.picsart.com/351075747028900.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "stroke_color": "FFFFFF",
+      "shadow_amount": 1,
+      "letter_spacing": 0,
+      "texture_resource": {
+        "package": "simple",
+        "type": "bg",
+        "resource_id": "bg_20",
+        "source_type": "default"
+      },
+      "line_spacing": 15,
+      "stroke_width": 65,
+      "opacity": 100,
+      "shadow_opacity": 100,
+      "bend": 0,
+      "blendmode": "normal",
+      "font_resource": {
+        "package": "package_posterama_190_2001",
+        "resource_url": "https://cdn111.picsart.com/243173990007900.otf",
+        "type": "text",
+        "resource_id": "243173990036900",
+        "source_type": "shop",
+        "license": "premium"
+      },
+      "shadow_offset_x": 6.741745948791504,
+      "shadow_color": "304FFE",
+      "shadow_offset_y": 12.70959758758545
+    }
+  },
+  {
+    "id": "3",
+    "preview_url": "https://hcdn.picsart.com/350745452039900.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "font_resource": {
+        "package": "package_bebas_neue",
+        "resource_url": "https://pastatic.picsart.com/71340114916197814541.ttf",
+        "type": "text",
+        "resource_id": "308263260049900",
+        "source_type": "shop",
+        "license": "premium"
+      },
+      "letter_spacing": 0,
+      "texture_resource": {
+        "package": "local",
+        "resource_url": "https://hcdn.picsart.com/350745452038900.png",
+        "resource_id": "820504062434774",
+        "source_type": "local",
+        "type": "photo"
+      },
+      "opacity": 100,
+      "bend": 0,
+      "line_spacing": 15,
+      "blendmode": "normal"
+    }
+  },
+  {
+    "id": "5",
+    "preview_url": "https://hcdn.picsart.com/351076681050900.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "gradient_top_color": "40C4FF",
+      "shadow_opacity": 100,
+      "shadow_amount": 1,
+      "shadow_offset_y": 7.629114151000977,
+      "gradient_angle": 57,
+      "shadow_color": "E2ADFF",
+      "gradient_bottom_color": "891E7F",
+      "stroke_color": "000000",
+      "opacity": 100,
+      "stroke_width": 38,
+      "bend": -10.666666030883789,
+      "blendmode": "normal",
+      "line_spacing": 15,
+      "shadow_offset_x": 0.9839125871658325,
+      "font_resource": {
+        "package": "package_gothic_fonts",
+        "resource_url": "https://cdn111.picsart.com/243090645040900.otf",
+        "type": "text",
+        "resource_id": "243090646009900",
+        "source_type": "shop",
+        "license": "premium"
+      },
+      "letter_spacing": 0
+    }
+  },
+  {
+    "id": "8",
+    "preview_url": "https://cdn140.picsart.com/89105517825405399142.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "line_spacing": 15,
+      "shadow_opacity": 100,
+      "shadow_offset_x": 11.207160949707031,
+      "stroke_color": "AA00FF",
+      "shadow_color": "450099",
+      "shadow_offset_y": 13.196928024291992,
+      "opacity": 100,
+      "blendmode": "normal",
+      "shadow_amount": 1,
+      "texture_resource": {
+        "resource_url": "https://hcdn.picsart.com/350830936092900.png",
+        "resource_id": "987084554962773",
+        "source_type": "local",
+        "type": "background"
+      },
+      "bend": 0,
+      "stroke_width": 70,
+      "font_resource": {
+        "package": "package_retro_fonts",
+        "resource_url": "https://cdn111.picsart.com/230454697162900.ttf",
+        "type": "text",
+        "resource_id": "230454697327900",
+        "source_type": "shop",
+        "license": "premium"
+      },
+      "letter_spacing": 0
+    }
+  },
+  {
+    "id": "2",
+    "preview_url": "https://hcdn.picsart.com/351077864023900.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "fill_color": "FFFFFF",
+      "shadow_amount": 100,
+      "line_spacing": 0,
+      "shadow_opacity": 100,
+      "font_resource": {
+        "package": "package_calligraphy_fonts",
+        "resource_url": "https://cdn111.picsart.com/243506126008900.ttf",
+        "type": "text",
+        "resource_id": "243506126045900",
+        "source_type": "shop",
+        "license": "premium"
+      },
+      "letter_spacing": 13.534173011779785,
+      "blendmode": "normal",
+      "stroke_color": "FFC9C9",
+      "shadow_offset_x": 0.30652138590812683,
+      "stroke_width": 14,
+      "bend": 0,
+      "shadow_offset_y": 1.5326004028320312,
+      "shadow_color": "FF5252",
+      "opacity": 100
+    }
+  },
+  {
+    "id": "10",
+    "preview_url": "https://cdn140.picsart.com/91791315951556619774.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "blendmode": "normal",
+      "shadow_amount": 100,
+      "stroke_color": "FF483F",
+      "shadow_offset_x": 2,
+      "line_spacing": 15,
+      "shadow_color": "D50000",
+      "font_resource": {
+        "package": "package_handwritten_fonts",
+        "resource_url": "https://cdn111.picsart.com/243086395009900.otf",
+        "type": "text",
+        "resource_id": "243086395033900",
+        "source_type": "shop",
+        "license": "premium"
+      },
+      "bend": 0,
+      "shadow_offset_y": 10,
+      "stroke_width": 29,
+      "opacity": 100,
+      "shadow_opacity": 100,
+      "letter_spacing": 0,
+      "fill_color": "FFFFFF"
+    }
+  },
+  {
+    "id": "11",
+    "preview_url": "https://cdn140.picsart.com/80240229710482164474.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "line_spacing": 15,
+      "bend": 0,
+      "shadow_offset_y": 15.882357597351074,
+      "stroke_width": 100,
+      "fill_color": "FFDCD1",
+      "shadow_opacity": 100,
+      "shadow_amount": 1,
+      "letter_spacing": 0,
+      "font_resource": {
+        "package": "package_graffiti_fonts",
+        "resource_url": "https://cdn111.picsart.com/243085981001900.ttf",
+        "type": "text",
+        "resource_id": "243085981029900",
+        "source_type": "shop",
+        "license": "premium"
+      },
+      "shadow_color": "930000",
+      "blendmode": "normal",
+      "shadow_offset_x": 6.219948768615723,
+      "stroke_color": "DD2C00",
+      "opacity": 100
+    }
+  },
+  {
+    "id": "24",
+    "preview_url": "https://hcdn.picsart.com/356114174052900.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "font_resource": {
+        "resource_id": "243090319038900",
+        "source_type": "shop",
+        "package": "package_freehand_fonts",
+        "license": "premium",
+        "type": "text",
+        "resource_url": "https://cdn111.picsart.com/243090319009900.ttf"
+      },
+      "shadow_color": "000000",
+      "shadow_opacity": 41.8300666809082,
+      "bend": 0,
+      "opacity": 100,
+      "letter_spacing": 0,
+      "shadow_amount": 47.264705657958984,
+      "stroke_width": 63,
+      "line_spacing": 15,
+      "gradient_top_color": "0B0BFD",
+      "shadow_offset_y": 10,
+      "blendmode": "normal",
+      "gradient_bottom_color": "16D8D5",
+      "gradient_angle": -180,
+      "shadow_offset_x": 2,
+      "stroke_color": "FF3D00"
+    }
+  },
+  {
+    "id": "15",
+    "preview_url": "https://hcdn.picsart.com/354202262087900.png",
+    "commercial": false,
+    "is_paid": true,
+    "data": {
+      "opacity": 100,
+      "stroke_color": "FF6E40",
+      "shadow_amount": 1,
+      "fill_color": "FFFFFF",
+      "shadow_offset_x": -2.3478260040283203,
+      "letter_spacing": 0,
+      "blendmode": "normal",
+      "stroke_width": 35,
+      "shadow_color": "DD2C00",
+      "bend": 0,
+      "line_spacing": 3.7161052227020264,
+      "shadow_opacity": 100,
+      "shadow_offset_y": 5.524296760559082,
+      "font_resource": {
+        "package": "package_newspaper_fonts",
+        "resource_url": "https://cdn111.picsart.com/230454697000900.ttf",
+        "type": "text",
+        "resource_id": "230454697025900",
+        "source_type": "shop",
+        "license": "premium"
+      }
+    }
+  }
+]

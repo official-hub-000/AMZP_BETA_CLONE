@@ -1,5 +1,5 @@
 .class public Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$MaxAdRecyclerViewHolder;
-.super Landroidx/recyclerview/widget/RecyclerView$VI;
+.super Landroidx/recyclerview/widget/t;
 
 
 # annotations
@@ -21,7 +21,7 @@
 .method public constructor <init>(Landroid/view/View;)V
     .locals 1
 
-    invoke-direct {p0, p1}, Landroidx/recyclerview/widget/RecyclerView$VI;-><init>(Landroid/view/View;)V
+    invoke-direct {p0, p1}, Landroidx/recyclerview/widget/t;-><init>(Landroid/view/View;)V
 
     sget v0, Lcom/applovin/sdk/R$id;->applovin_native_ad_view_container:I
 

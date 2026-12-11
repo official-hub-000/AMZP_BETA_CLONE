@@ -1,0 +1,71 @@
+{
+    "graph": {
+        "castedVignette": {
+            "inputs": {
+                "input": "params:vignette.value"
+            },
+            "kernel": "Cast"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "twilight.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        },
+        "twilight": {
+            "inputs": {
+                "source": "inputs:input_image.value",
+                "vignette": "castedVignette.output"
+            },
+            "kernel": "DuskEffect"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "localized_name_key": "effect_twilight",
+    "name": "Twilight",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "vignette",
+            "type": "int",
+            "value": 100
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "fade": {
+                "param": {
+                    "value": 25
+                }
+            },
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

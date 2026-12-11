@@ -1,253 +1,313 @@
-.class Lcom/google/android/material/datepicker/h;
-.super Landroid/widget/BaseAdapter;
-
-
-# static fields
-.field private static final q:I
+.class public final Lcom/google/android/material/datepicker/h;
+.super Lmyobfuscated/K3/d0;
 
 
 # instance fields
-.field private final cD:I
+.field public final a:Ljava/util/Calendar;
 
-.field private final j:Ljava/util/Calendar;
+.field public final b:Ljava/util/Calendar;
 
-.field private final x:I
+.field public final synthetic c:Lcom/google/android/material/datepicker/MaterialCalendar;
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
-
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x1a
-
-    if-lt v0, v1, :cond_0
-
-    const/4 v0, 0x4
-
-    goto :goto_0
-
-    :cond_0
-    const/4 v0, 0x1
-
-    :goto_0
-    sput v0, Lcom/google/android/material/datepicker/h;->q:I
-
-    return-void
-.end method
-
-.method public constructor <init>()V
-    .locals 2
-
-    invoke-direct {p0}, Landroid/widget/BaseAdapter;-><init>()V
-
-    invoke-static {}, Lcom/google/android/material/datepicker/AWD;->ojl()Ljava/util/Calendar;
-
-    move-result-object v0
-
-    iput-object v0, p0, Lcom/google/android/material/datepicker/h;->j:Ljava/util/Calendar;
-
-    const/4 v1, 0x7
-
-    invoke-virtual {v0, v1}, Ljava/util/Calendar;->getMaximum(I)I
-
-    move-result v1
-
-    iput v1, p0, Lcom/google/android/material/datepicker/h;->cD:I
-
-    invoke-virtual {v0}, Ljava/util/Calendar;->getFirstDayOfWeek()I
-
-    move-result v0
-
-    iput v0, p0, Lcom/google/android/material/datepicker/h;->x:I
-
-    return-void
-.end method
-
-.method public constructor <init>(I)V
-    .locals 2
-
-    invoke-direct {p0}, Landroid/widget/BaseAdapter;-><init>()V
-
-    invoke-static {}, Lcom/google/android/material/datepicker/AWD;->ojl()Ljava/util/Calendar;
-
-    move-result-object v0
-
-    iput-object v0, p0, Lcom/google/android/material/datepicker/h;->j:Ljava/util/Calendar;
-
-    const/4 v1, 0x7
-
-    invoke-virtual {v0, v1}, Ljava/util/Calendar;->getMaximum(I)I
-
-    move-result v0
-
-    iput v0, p0, Lcom/google/android/material/datepicker/h;->cD:I
-
-    iput p1, p0, Lcom/google/android/material/datepicker/h;->x:I
-
-    return-void
-.end method
-
-.method private j(I)I
+.method public constructor <init>(Lcom/google/android/material/datepicker/MaterialCalendar;)V
     .locals 1
 
-    iget v0, p0, Lcom/google/android/material/datepicker/h;->x:I
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    add-int/2addr p1, v0
+    iput-object p1, p0, Lcom/google/android/material/datepicker/h;->c:Lcom/google/android/material/datepicker/MaterialCalendar;
 
-    iget v0, p0, Lcom/google/android/material/datepicker/h;->cD:I
+    const/4 p1, 0x0
 
-    if-le p1, v0, :cond_0
+    invoke-static {p1}, Lmyobfuscated/ph/j;->i(Ljava/util/Calendar;)Ljava/util/Calendar;
 
-    sub-int/2addr p1, v0
+    move-result-object v0
 
-    :cond_0
-    return p1
+    iput-object v0, p0, Lcom/google/android/material/datepicker/h;->a:Ljava/util/Calendar;
+
+    invoke-static {p1}, Lmyobfuscated/ph/j;->i(Ljava/util/Calendar;)Ljava/util/Calendar;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/google/android/material/datepicker/h;->b:Ljava/util/Calendar;
+
+    return-void
 .end method
 
 
 # virtual methods
-.method public getCount()I
-    .locals 1
+.method public final g(Landroid/graphics/Canvas;Landroidx/recyclerview/widget/RecyclerView;Lmyobfuscated/K3/n0;)V
+    .locals 21
 
-    iget v0, p0, Lcom/google/android/material/datepicker/h;->cD:I
+    move-object/from16 v0, p0
 
-    return v0
-.end method
+    invoke-virtual/range {p2 .. p2}, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()Landroidx/recyclerview/widget/l;
 
-.method public bridge synthetic getItem(I)Ljava/lang/Object;
-    .locals 0
+    move-result-object v1
 
-    invoke-virtual {p0, p1}, Lcom/google/android/material/datepicker/h;->hUw(I)Ljava/lang/Integer;
+    instance-of v1, v1, Lcom/google/android/material/datepicker/q;
 
-    move-result-object p1
+    if-eqz v1, :cond_6
 
-    return-object p1
-.end method
+    invoke-virtual/range {p2 .. p2}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/n;
 
-.method public getItemId(I)J
-    .locals 2
+    move-result-object v1
 
-    const-wide/16 v0, 0x0
+    instance-of v1, v1, Landroidx/recyclerview/widget/GridLayoutManager;
 
-    return-wide v0
-.end method
+    if-nez v1, :cond_0
 
-.method public getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;
-    .locals 3
-
-    move-object v0, p2
-
-    check-cast v0, Landroid/widget/TextView;
-
-    if-nez p2, :cond_0
-
-    invoke-virtual {p3}, Landroid/view/View;->getContext()Landroid/content/Context;
-
-    move-result-object p2
-
-    invoke-static {p2}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
-
-    move-result-object p2
-
-    sget v0, LsfJ/c;->F0:I
-
-    const/4 v1, 0x0
-
-    invoke-virtual {p2, v0, p3, v1}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;Z)Landroid/view/View;
-
-    move-result-object p2
-
-    move-object v0, p2
-
-    check-cast v0, Landroid/widget/TextView;
+    goto/16 :goto_5
 
     :cond_0
-    iget-object p2, p0, Lcom/google/android/material/datepicker/h;->j:Ljava/util/Calendar;
+    invoke-virtual/range {p2 .. p2}, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()Landroidx/recyclerview/widget/l;
 
-    invoke-direct {p0, p1}, Lcom/google/android/material/datepicker/h;->j(I)I
+    move-result-object v1
 
-    move-result p1
+    check-cast v1, Lcom/google/android/material/datepicker/q;
 
-    const/4 v1, 0x7
-
-    invoke-virtual {p2, v1, p1}, Ljava/util/Calendar;->set(II)V
-
-    invoke-virtual {v0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
-
-    move-result-object p1
-
-    iget-object p1, p1, Landroid/content/res/Configuration;->locale:Ljava/util/Locale;
-
-    iget-object p2, p0, Lcom/google/android/material/datepicker/h;->j:Ljava/util/Calendar;
-
-    sget v2, Lcom/google/android/material/datepicker/h;->q:I
-
-    invoke-virtual {p2, v1, v2, p1}, Ljava/util/Calendar;->getDisplayName(IILjava/util/Locale;)Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    invoke-virtual {p3}, Landroid/view/View;->getContext()Landroid/content/Context;
-
-    move-result-object p1
-
-    sget p2, LsfJ/qfV;->E:I
-
-    invoke-virtual {p1, p2}, Landroid/content/Context;->getString(I)Ljava/lang/String;
-
-    move-result-object p1
-
-    iget-object p2, p0, Lcom/google/android/material/datepicker/h;->j:Ljava/util/Calendar;
-
-    const/4 p3, 0x2
-
-    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
+    invoke-virtual/range {p2 .. p2}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/n;
 
     move-result-object v2
 
-    invoke-virtual {p2, v1, p3, v2}, Ljava/util/Calendar;->getDisplayName(IILjava/util/Locale;)Ljava/lang/String;
+    check-cast v2, Landroidx/recyclerview/widget/GridLayoutManager;
 
-    move-result-object p2
+    iget-object v3, v0, Lcom/google/android/material/datepicker/h;->c:Lcom/google/android/material/datepicker/MaterialCalendar;
 
-    filled-new-array {p2}, [Ljava/lang/Object;
+    iget-object v4, v3, Lcom/google/android/material/datepicker/MaterialCalendar;->f0:Lcom/google/android/material/datepicker/DateSelector;
 
-    move-result-object p2
+    invoke-interface {v4}, Lcom/google/android/material/datepicker/DateSelector;->s0()Ljava/util/ArrayList;
 
-    invoke-static {p1, p2}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    move-result-object v4
 
-    move-result-object p1
+    invoke-virtual {v4}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
-    invoke-virtual {v0, p1}, Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
+    move-result-object v4
 
-    return-object v0
-.end method
+    :cond_1
+    :goto_0
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
 
-.method public hUw(I)Ljava/lang/Integer;
-    .locals 1
+    move-result v5
 
-    iget v0, p0, Lcom/google/android/material/datepicker/h;->cD:I
+    if-eqz v5, :cond_6
 
-    if-lt p1, v0, :cond_0
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    const/4 p1, 0x0
+    move-result-object v5
 
-    return-object p1
+    check-cast v5, Lmyobfuscated/E1/b;
 
-    :cond_0
-    invoke-direct {p0, p1}, Lcom/google/android/material/datepicker/h;->j(I)I
+    iget-object v6, v5, Lmyobfuscated/E1/b;->a:Ljava/lang/Object;
 
-    move-result p1
+    iget-object v5, v5, Lmyobfuscated/E1/b;->b:Ljava/lang/Object;
 
-    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    if-eqz v6, :cond_1
 
-    move-result-object p1
+    if-nez v5, :cond_2
 
-    return-object p1
+    goto :goto_0
+
+    :cond_2
+    check-cast v6, Ljava/lang/Long;
+
+    invoke-virtual {v6}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v6
+
+    iget-object v8, v0, Lcom/google/android/material/datepicker/h;->a:Ljava/util/Calendar;
+
+    invoke-virtual {v8, v6, v7}, Ljava/util/Calendar;->setTimeInMillis(J)V
+
+    check-cast v5, Ljava/lang/Long;
+
+    invoke-virtual {v5}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v5
+
+    iget-object v7, v0, Lcom/google/android/material/datepicker/h;->b:Ljava/util/Calendar;
+
+    invoke-virtual {v7, v5, v6}, Ljava/util/Calendar;->setTimeInMillis(J)V
+
+    const/4 v5, 0x1
+
+    invoke-virtual {v8, v5}, Ljava/util/Calendar;->get(I)I
+
+    move-result v6
+
+    iget-object v8, v1, Lcom/google/android/material/datepicker/q;->i:Lcom/google/android/material/datepicker/MaterialCalendar;
+
+    iget-object v8, v8, Lcom/google/android/material/datepicker/MaterialCalendar;->g0:Lcom/google/android/material/datepicker/CalendarConstraints;
+
+    iget-object v8, v8, Lcom/google/android/material/datepicker/CalendarConstraints;->a:Lcom/google/android/material/datepicker/Month;
+
+    iget v8, v8, Lcom/google/android/material/datepicker/Month;->c:I
+
+    sub-int/2addr v6, v8
+
+    invoke-virtual {v7, v5}, Ljava/util/Calendar;->get(I)I
+
+    move-result v5
+
+    iget-object v7, v1, Lcom/google/android/material/datepicker/q;->i:Lcom/google/android/material/datepicker/MaterialCalendar;
+
+    iget-object v7, v7, Lcom/google/android/material/datepicker/MaterialCalendar;->g0:Lcom/google/android/material/datepicker/CalendarConstraints;
+
+    iget-object v7, v7, Lcom/google/android/material/datepicker/CalendarConstraints;->a:Lcom/google/android/material/datepicker/Month;
+
+    iget v7, v7, Lcom/google/android/material/datepicker/Month;->c:I
+
+    sub-int/2addr v5, v7
+
+    invoke-virtual {v2, v6}, Landroidx/recyclerview/widget/LinearLayoutManager;->C(I)Landroid/view/View;
+
+    move-result-object v7
+
+    invoke-virtual {v2, v5}, Landroidx/recyclerview/widget/LinearLayoutManager;->C(I)Landroid/view/View;
+
+    move-result-object v8
+
+    iget v9, v2, Landroidx/recyclerview/widget/GridLayoutManager;->G:I
+
+    div-int/2addr v6, v9
+
+    div-int/2addr v5, v9
+
+    move v9, v6
+
+    :goto_1
+    if-gt v9, v5, :cond_1
+
+    iget v10, v2, Landroidx/recyclerview/widget/GridLayoutManager;->G:I
+
+    mul-int/2addr v10, v9
+
+    invoke-virtual {v2, v10}, Landroidx/recyclerview/widget/LinearLayoutManager;->C(I)Landroid/view/View;
+
+    move-result-object v10
+
+    if-nez v10, :cond_3
+
+    goto :goto_4
+
+    :cond_3
+    invoke-virtual {v10}, Landroid/view/View;->getTop()I
+
+    move-result v11
+
+    iget-object v12, v3, Lcom/google/android/material/datepicker/MaterialCalendar;->k0:Lmyobfuscated/K3/k;
+
+    iget-object v12, v12, Lmyobfuscated/K3/k;->e:Ljava/lang/Object;
+
+    check-cast v12, Lmyobfuscated/L20/c;
+
+    iget-object v12, v12, Lmyobfuscated/L20/c;->b:Ljava/lang/Object;
+
+    check-cast v12, Landroid/graphics/Rect;
+
+    iget v12, v12, Landroid/graphics/Rect;->top:I
+
+    add-int/2addr v11, v12
+
+    invoke-virtual {v10}, Landroid/view/View;->getBottom()I
+
+    move-result v10
+
+    iget-object v12, v3, Lcom/google/android/material/datepicker/MaterialCalendar;->k0:Lmyobfuscated/K3/k;
+
+    iget-object v12, v12, Lmyobfuscated/K3/k;->e:Ljava/lang/Object;
+
+    check-cast v12, Lmyobfuscated/L20/c;
+
+    iget-object v12, v12, Lmyobfuscated/L20/c;->b:Ljava/lang/Object;
+
+    check-cast v12, Landroid/graphics/Rect;
+
+    iget v12, v12, Landroid/graphics/Rect;->bottom:I
+
+    sub-int/2addr v10, v12
+
+    if-ne v9, v6, :cond_4
+
+    if-eqz v7, :cond_4
+
+    invoke-virtual {v7}, Landroid/view/View;->getLeft()I
+
+    move-result v12
+
+    invoke-virtual {v7}, Landroid/view/View;->getWidth()I
+
+    move-result v13
+
+    div-int/lit8 v13, v13, 0x2
+
+    add-int/2addr v13, v12
+
+    goto :goto_2
+
+    :cond_4
+    const/4 v13, 0x0
+
+    :goto_2
+    if-ne v9, v5, :cond_5
+
+    if-eqz v8, :cond_5
+
+    invoke-virtual {v8}, Landroid/view/View;->getLeft()I
+
+    move-result v12
+
+    invoke-virtual {v8}, Landroid/view/View;->getWidth()I
+
+    move-result v14
+
+    div-int/lit8 v14, v14, 0x2
+
+    add-int/2addr v14, v12
+
+    goto :goto_3
+
+    :cond_5
+    invoke-virtual/range {p2 .. p2}, Landroid/view/View;->getWidth()I
+
+    move-result v14
+
+    :goto_3
+    int-to-float v12, v13
+
+    int-to-float v11, v11
+
+    int-to-float v13, v14
+
+    int-to-float v10, v10
+
+    iget-object v14, v3, Lcom/google/android/material/datepicker/MaterialCalendar;->k0:Lmyobfuscated/K3/k;
+
+    iget-object v14, v14, Lmyobfuscated/K3/k;->i:Ljava/lang/Object;
+
+    move-object/from16 v20, v14
+
+    check-cast v20, Landroid/graphics/Paint;
+
+    move-object/from16 v15, p1
+
+    move/from16 v19, v10
+
+    move/from16 v17, v11
+
+    move/from16 v16, v12
+
+    move/from16 v18, v13
+
+    invoke-virtual/range {v15 .. v20}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
+
+    :goto_4
+    add-int/lit8 v9, v9, 0x1
+
+    goto :goto_1
+
+    :cond_6
+    :goto_5
+    return-void
 .end method

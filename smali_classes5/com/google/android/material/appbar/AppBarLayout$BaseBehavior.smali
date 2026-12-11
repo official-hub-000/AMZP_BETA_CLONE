@@ -1,5 +1,5 @@
 .class public Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;
-.super Lcom/google/android/material/appbar/xfY;
+.super Lmyobfuscated/eh/g;
 
 
 # annotations
@@ -8,7 +8,7 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0xc
+    accessFlags = 0x9
     name = "BaseBehavior"
 .end annotation
 
@@ -23,26 +23,36 @@
         "<T:",
         "Lcom/google/android/material/appbar/AppBarLayout;",
         ">",
-        "Lcom/google/android/material/appbar/xfY;"
+        "Lmyobfuscated/eh/g;"
     }
 .end annotation
 
 
 # instance fields
-.field private E:I
+.field public j:I
 
-.field private Q:Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
+.field public k:I
 
-.field private ah:I
+.field public l:Landroid/animation/ValueAnimator;
 
-.field private ak:Ljava/lang/ref/WeakReference;
+.field public m:Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
+
+.field public n:Ljava/lang/ref/WeakReference;
+
+.field public o:Lcom/google/android/material/appbar/d;
 
 
 # direct methods
 .method public constructor <init>()V
-    .locals 0
+    .locals 1
 
-    invoke-direct {p0}, Lcom/google/android/material/appbar/xfY;-><init>()V
+    invoke-direct {p0}, Lmyobfuscated/eh/i;-><init>()V
+
+    const/4 v0, -0x1
+
+    iput v0, p0, Lmyobfuscated/eh/g;->f:I
+
+    iput v0, p0, Lmyobfuscated/eh/g;->h:I
 
     return-void
 .end method
@@ -50,60 +60,89 @@
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
     .locals 0
 
-    invoke-direct {p0, p1, p2}, Lcom/google/android/material/appbar/xfY;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+    const/4 p1, 0x0
+
+    invoke-direct {p0, p1}, Lmyobfuscated/eh/i;-><init>(I)V
+
+    const/4 p1, -0x1
+
+    iput p1, p0, Lmyobfuscated/eh/g;->f:I
+
+    iput p1, p0, Lmyobfuscated/eh/g;->h:I
 
     return-void
 .end method
 
-.method static synthetic AI(Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;)I
-    .locals 0
+.method public static B(Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;Landroidx/coordinatorlayout/widget/CoordinatorLayout;)Landroid/view/View;
+    .locals 3
 
-    iget p0, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->E:I
+    invoke-virtual {p1}, Landroid/view/ViewGroup;->getChildCount()I
 
-    return p0
-.end method
+    move-result p0
 
-.method static synthetic Zq(Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;Landroidx/coordinatorlayout/widget/CoordinatorLayout;)Landroid/view/View;
-    .locals 0
+    const/4 v0, 0x0
 
-    invoke-direct {p0, p1}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->e0E(Landroidx/coordinatorlayout/widget/CoordinatorLayout;)Landroid/view/View;
+    :goto_0
+    if-ge v0, p0, :cond_1
 
-    move-result-object p0
+    invoke-virtual {p1, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v2
+
+    check-cast v2, Lmyobfuscated/p1/e;
+
+    iget-object v2, v2, Lmyobfuscated/p1/e;->a:Lmyobfuscated/p1/b;
+
+    instance-of v2, v2, Lcom/google/android/material/appbar/AppBarLayout$ScrollingViewBehavior;
+
+    if-eqz v2, :cond_0
+
+    return-object v1
+
+    :cond_0
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    const/4 p0, 0x0
 
     return-object p0
 .end method
 
-.method private e0E(Landroidx/coordinatorlayout/widget/CoordinatorLayout;)Landroid/view/View;
+.method public static D(Landroidx/coordinatorlayout/widget/CoordinatorLayout;)Landroid/view/View;
     .locals 4
 
-    invoke-virtual {p1}, Landroid/view/ViewGroup;->getChildCount()I
+    invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v0
 
     const/4 v1, 0x0
 
     :goto_0
-    if-ge v1, v0, :cond_1
+    if-ge v1, v0, :cond_2
 
-    invoke-virtual {p1, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+    invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
 
-    invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    instance-of v3, v2, Lmyobfuscated/F1/x;
 
-    move-result-object v3
+    if-nez v3, :cond_1
 
-    check-cast v3, Landroidx/coordinatorlayout/widget/CoordinatorLayout$XSt;
+    instance-of v3, v2, Landroid/widget/AbsListView;
 
-    invoke-virtual {v3}, Landroidx/coordinatorlayout/widget/CoordinatorLayout$XSt;->R6()Landroidx/coordinatorlayout/widget/CoordinatorLayout$A;
+    if-nez v3, :cond_1
 
-    move-result-object v3
-
-    instance-of v3, v3, Lcom/google/android/material/appbar/AppBarLayout$ScrollingViewBehavior;
+    instance-of v3, v2, Landroid/widget/ScrollView;
 
     if-eqz v3, :cond_0
 
-    return-object v2
+    goto :goto_1
 
     :cond_0
     add-int/lit8 v1, v1, 0x1
@@ -111,578 +150,1744 @@
     goto :goto_0
 
     :cond_1
-    const/4 p1, 0x0
+    :goto_1
+    return-object v2
 
-    return-object p1
+    :cond_2
+    const/4 p0, 0x0
+
+    return-object p0
 .end method
 
-.method private h(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;)V
-    .locals 0
+.method public static H(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;IIZ)V
+    .locals 7
 
-    const/4 p1, 0x0
-
-    throw p1
-.end method
-
-.method private t(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;)V
-    .locals 1
-
-    invoke-static {p1}, Lw9w/Xo;->d(Landroid/view/View;)Z
+    invoke-static {p2}, Ljava/lang/Math;->abs(I)I
 
     move-result v0
 
-    if-nez v0, :cond_0
+    invoke-virtual {p1}, Landroid/view/ViewGroup;->getChildCount()I
 
-    new-instance v0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$xfY;
+    move-result v1
 
-    invoke-direct {v0, p0, p2, p1}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$xfY;-><init>(Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;Lcom/google/android/material/appbar/AppBarLayout;Landroidx/coordinatorlayout/widget/CoordinatorLayout;)V
+    const/4 v2, 0x0
 
-    invoke-static {p1, v0}, Lw9w/Xo;->h(Landroid/view/View;Lw9w/xfY;)V
+    move v3, v2
+
+    :goto_0
+    const/4 v4, 0x0
+
+    if-ge v3, v1, :cond_1
+
+    invoke-virtual {p1, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Landroid/view/View;->getTop()I
+
+    move-result v6
+
+    if-lt v0, v6, :cond_0
+
+    invoke-virtual {v5}, Landroid/view/View;->getBottom()I
+
+    move-result v6
+
+    if-gt v0, v6, :cond_0
+
+    goto :goto_1
 
     :cond_0
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    move-object v5, v4
+
+    :goto_1
+    if-eqz v5, :cond_3
+
+    invoke-virtual {v5}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v0
+
+    check-cast v0, Lmyobfuscated/eh/b;
+
+    iget v0, v0, Lmyobfuscated/eh/b;->a:I
+
+    and-int/lit8 v1, v0, 0x1
+
+    if-eqz v1, :cond_3
+
+    sget-object v1, Lmyobfuscated/F1/h0;->a:Ljava/util/WeakHashMap;
+
+    invoke-virtual {v5}, Landroid/view/View;->getMinimumHeight()I
+
+    move-result v1
+
+    const/4 v3, 0x1
+
+    if-lez p3, :cond_2
+
+    and-int/lit8 p3, v0, 0xc
+
+    if-eqz p3, :cond_2
+
+    neg-int p2, p2
+
+    invoke-virtual {v5}, Landroid/view/View;->getBottom()I
+
+    move-result p3
+
+    sub-int/2addr p3, v1
+
+    invoke-virtual {p1}, Lcom/google/android/material/appbar/AppBarLayout;->getTopInset()I
+
+    move-result v0
+
+    sub-int/2addr p3, v0
+
+    if-lt p2, p3, :cond_3
+
+    goto :goto_2
+
+    :cond_2
+    and-int/lit8 p3, v0, 0x2
+
+    if-eqz p3, :cond_3
+
+    neg-int p2, p2
+
+    invoke-virtual {v5}, Landroid/view/View;->getBottom()I
+
+    move-result p3
+
+    sub-int/2addr p3, v1
+
+    invoke-virtual {p1}, Lcom/google/android/material/appbar/AppBarLayout;->getTopInset()I
+
+    move-result v0
+
+    sub-int/2addr p3, v0
+
+    if-lt p2, p3, :cond_3
+
+    goto :goto_2
+
+    :cond_3
+    move v3, v2
+
+    :goto_2
+    iget-boolean p2, p1, Lcom/google/android/material/appbar/AppBarLayout;->l:Z
+
+    if-eqz p2, :cond_4
+
+    invoke-static {p0}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->D(Landroidx/coordinatorlayout/widget/CoordinatorLayout;)Landroid/view/View;
+
+    move-result-object p2
+
+    invoke-virtual {p1, p2}, Lcom/google/android/material/appbar/AppBarLayout;->h(Landroid/view/View;)Z
+
+    move-result v3
+
+    :cond_4
+    invoke-virtual {p1, v3}, Lcom/google/android/material/appbar/AppBarLayout;->g(Z)Z
+
+    move-result p2
+
+    if-nez p4, :cond_8
+
+    if-eqz p2, :cond_b
+
+    iget-object p0, p0, Landroidx/coordinatorlayout/widget/CoordinatorLayout;->b:Lmyobfuscated/g20/b;
+
+    iget-object p0, p0, Lmyobfuscated/g20/b;->c:Ljava/lang/Object;
+
+    check-cast p0, Lmyobfuscated/C/K;
+
+    invoke-virtual {p0, p1}, Lmyobfuscated/C/K;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/util/ArrayList;
+
+    if-nez p0, :cond_5
+
+    goto :goto_3
+
+    :cond_5
+    new-instance v4, Ljava/util/ArrayList;
+
+    invoke-direct {v4, p0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+
+    :goto_3
+    if-nez v4, :cond_6
+
+    sget-object v4, Ljava/util/Collections;->EMPTY_LIST:Ljava/util/List;
+
+    :cond_6
+    invoke-interface {v4}, Ljava/util/List;->size()I
+
+    move-result p0
+
+    :goto_4
+    if-ge v2, p0, :cond_b
+
+    invoke-interface {v4, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object p2
+
+    check-cast p2, Landroid/view/View;
+
+    invoke-virtual {p2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object p2
+
+    check-cast p2, Lmyobfuscated/p1/e;
+
+    iget-object p2, p2, Lmyobfuscated/p1/e;->a:Lmyobfuscated/p1/b;
+
+    instance-of p3, p2, Lcom/google/android/material/appbar/AppBarLayout$ScrollingViewBehavior;
+
+    if-eqz p3, :cond_7
+
+    check-cast p2, Lcom/google/android/material/appbar/AppBarLayout$ScrollingViewBehavior;
+
+    iget p0, p2, Lmyobfuscated/eh/h;->f:I
+
+    if-eqz p0, :cond_b
+
+    goto :goto_5
+
+    :cond_7
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_4
+
+    :cond_8
+    :goto_5
+    invoke-virtual {p1}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_9
+
+    invoke-virtual {p1}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
+
+    :cond_9
+    invoke-virtual {p1}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_a
+
+    invoke-virtual {p1}, Landroid/view/View;->getForeground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->jumpToCurrentState()V
+
+    :cond_a
+    invoke-virtual {p1}, Landroid/view/View;->getStateListAnimator()Landroid/animation/StateListAnimator;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_b
+
+    invoke-virtual {p1}, Landroid/view/View;->getStateListAnimator()Landroid/animation/StateListAnimator;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/animation/StateListAnimator;->jumpToCurrentState()V
+
+    :cond_b
     return-void
 .end method
 
 
 # virtual methods
-.method AM()I
-    .locals 2
+.method public final C(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;I)V
+    .locals 4
 
-    invoke-virtual {p0}, Lcom/google/android/material/appbar/CU;->Hm()I
+    invoke-virtual {p0}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->y()I
 
     move-result v0
 
-    iget v1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->E:I
+    sub-int/2addr v0, p3
+
+    invoke-static {v0}, Ljava/lang/Math;->abs(I)I
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    invoke-static {v1}, Ljava/lang/Math;->abs(F)F
+
+    move-result v2
+
+    cmpl-float v1, v2, v1
+
+    if-lez v1, :cond_0
+
+    int-to-float v0, v0
+
+    div-float/2addr v0, v2
+
+    const/high16 v1, 0x447a0000    # 1000.0f
+
+    mul-float/2addr v0, v1
+
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+
+    move-result v0
+
+    mul-int/lit8 v0, v0, 0x3
+
+    goto :goto_0
+
+    :cond_0
+    int-to-float v0, v0
+
+    invoke-virtual {p2}, Landroid/view/View;->getHeight()I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    div-float/2addr v0, v1
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    add-float/2addr v0, v1
+
+    const/high16 v1, 0x43160000    # 150.0f
+
+    mul-float/2addr v0, v1
+
+    float-to-int v0, v0
+
+    :goto_0
+    invoke-virtual {p0}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->y()I
+
+    move-result v1
+
+    if-ne v1, p3, :cond_2
+
+    iget-object p1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->l:Landroid/animation/ValueAnimator;
+
+    if-eqz p1, :cond_1
+
+    invoke-virtual {p1}, Landroid/animation/ValueAnimator;->isRunning()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_1
+
+    iget-object p1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->l:Landroid/animation/ValueAnimator;
+
+    invoke-virtual {p1}, Landroid/animation/ValueAnimator;->cancel()V
+
+    :cond_1
+    return-void
+
+    :cond_2
+    iget-object v2, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->l:Landroid/animation/ValueAnimator;
+
+    if-nez v2, :cond_3
+
+    new-instance v2, Landroid/animation/ValueAnimator;
+
+    invoke-direct {v2}, Landroid/animation/ValueAnimator;-><init>()V
+
+    iput-object v2, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->l:Landroid/animation/ValueAnimator;
+
+    sget-object v3, Lmyobfuscated/dh/a;->e:Landroid/view/animation/DecelerateInterpolator;
+
+    invoke-virtual {v2, v3}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
+
+    iget-object v2, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->l:Landroid/animation/ValueAnimator;
+
+    new-instance v3, Lcom/google/android/material/appbar/a;
+
+    invoke-direct {v3, p1, p0, p2}, Lcom/google/android/material/appbar/a;-><init>(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;Lcom/google/android/material/appbar/AppBarLayout;)V
+
+    invoke-virtual {v2, v3}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
+
+    goto :goto_1
+
+    :cond_3
+    invoke-virtual {v2}, Landroid/animation/ValueAnimator;->cancel()V
+
+    :goto_1
+    iget-object p1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->l:Landroid/animation/ValueAnimator;
+
+    const/16 p2, 0x258
+
+    invoke-static {v0, p2}, Ljava/lang/Math;->min(II)I
+
+    move-result p2
+
+    int-to-long v2, p2
+
+    invoke-virtual {p1, v2, v3}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
+
+    iget-object p1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->l:Landroid/animation/ValueAnimator;
+
+    filled-new-array {v1, p3}, [I
+
+    move-result-object p2
+
+    invoke-virtual {p1, p2}, Landroid/animation/ValueAnimator;->setIntValues([I)V
+
+    iget-object p1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->l:Landroid/animation/ValueAnimator;
+
+    invoke-virtual {p1}, Landroid/animation/ValueAnimator;->start()V
+
+    return-void
+.end method
+
+.method public final E(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroid/view/View;I[I)V
+    .locals 8
+
+    if-eqz p4, :cond_1
+
+    if-gez p4, :cond_0
+
+    invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->getTotalScrollRange()I
+
+    move-result v0
+
+    neg-int v0, v0
+
+    invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->getDownNestedPreScrollRange()I
+
+    move-result v1
+
+    add-int/2addr v1, v0
+
+    :goto_0
+    move v6, v0
+
+    move v7, v1
+
+    goto :goto_1
+
+    :cond_0
+    invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->getUpNestedPreScrollRange()I
+
+    move-result v0
+
+    neg-int v0, v0
+
+    const/4 v1, 0x0
+
+    goto :goto_0
+
+    :goto_1
+    if-eq v6, v7, :cond_1
+
+    invoke-virtual {p0}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->y()I
+
+    move-result v0
+
+    sub-int v5, v0, p4
+
+    move-object v2, p0
+
+    move-object v3, p1
+
+    move-object v4, p2
+
+    invoke-virtual/range {v2 .. v7}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->z(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;III)I
+
+    move-result p1
+
+    const/4 p2, 0x1
+
+    aput p1, p5, p2
+
+    goto :goto_2
+
+    :cond_1
+    move-object v4, p2
+
+    :goto_2
+    iget-boolean p1, v4, Lcom/google/android/material/appbar/AppBarLayout;->l:Z
+
+    if-eqz p1, :cond_2
+
+    invoke-virtual {v4, p3}, Lcom/google/android/material/appbar/AppBarLayout;->h(Landroid/view/View;)Z
+
+    move-result p1
+
+    invoke-virtual {v4, p1}, Lcom/google/android/material/appbar/AppBarLayout;->g(Z)Z
+
+    :cond_2
+    return-void
+.end method
+
+.method public final F(Landroid/os/Parcelable;Lcom/google/android/material/appbar/AppBarLayout;)Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
+    .locals 7
+
+    invoke-virtual {p0}, Lmyobfuscated/eh/i;->w()I
+
+    move-result v0
+
+    invoke-virtual {p2}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    move v3, v2
+
+    :goto_0
+    if-ge v3, v1, :cond_5
+
+    invoke-virtual {p2, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Landroid/view/View;->getBottom()I
+
+    move-result v5
+
+    add-int/2addr v5, v0
+
+    invoke-virtual {v4}, Landroid/view/View;->getTop()I
+
+    move-result v6
+
+    add-int/2addr v6, v0
+
+    if-gtz v6, :cond_4
+
+    if-ltz v5, :cond_4
+
+    new-instance v1, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
+
+    if-nez p1, :cond_0
+
+    sget-object p1, Landroidx/customview/view/AbsSavedState;->b:Landroidx/customview/view/AbsSavedState;
+
+    :cond_0
+    invoke-direct {v1, p1}, Landroidx/customview/view/AbsSavedState;-><init>(Landroid/os/Parcelable;)V
+
+    const/4 p1, 0x1
+
+    if-nez v0, :cond_1
+
+    move v6, p1
+
+    goto :goto_1
+
+    :cond_1
+    move v6, v2
+
+    :goto_1
+    iput-boolean v6, v1, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;->d:Z
+
+    if-nez v6, :cond_2
+
+    neg-int v0, v0
+
+    invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->getTotalScrollRange()I
+
+    move-result v6
+
+    if-lt v0, v6, :cond_2
+
+    move v0, p1
+
+    goto :goto_2
+
+    :cond_2
+    move v0, v2
+
+    :goto_2
+    iput-boolean v0, v1, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;->c:Z
+
+    iput v3, v1, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;->e:I
+
+    sget-object v0, Lmyobfuscated/F1/h0;->a:Ljava/util/WeakHashMap;
+
+    invoke-virtual {v4}, Landroid/view/View;->getMinimumHeight()I
+
+    move-result v0
+
+    invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->getTopInset()I
+
+    move-result p2
+
+    add-int/2addr p2, v0
+
+    if-ne v5, p2, :cond_3
+
+    move v2, p1
+
+    :cond_3
+    iput-boolean v2, v1, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;->g:Z
+
+    int-to-float p1, v5
+
+    invoke-virtual {v4}, Landroid/view/View;->getHeight()I
+
+    move-result p2
+
+    int-to-float p2, p2
+
+    div-float/2addr p1, p2
+
+    iput p1, v1, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;->f:F
+
+    return-object v1
+
+    :cond_4
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_0
+
+    :cond_5
+    const/4 p1, 0x0
+
+    return-object p1
+.end method
+
+.method public final G(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;)V
+    .locals 12
+
+    invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->getTopInset()I
+
+    move-result v0
+
+    invoke-virtual {p2}, Landroid/view/View;->getPaddingTop()I
+
+    move-result v1
+
+    add-int/2addr v1, v0
+
+    invoke-virtual {p0}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->y()I
+
+    move-result v0
+
+    sub-int/2addr v0, v1
+
+    invoke-virtual {p2}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v2
+
+    const/4 v3, 0x0
+
+    move v4, v3
+
+    :goto_0
+    const/16 v5, 0x20
+
+    if-ge v4, v2, :cond_2
+
+    invoke-virtual {p2, v4}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Landroid/view/View;->getTop()I
+
+    move-result v7
+
+    invoke-virtual {v6}, Landroid/view/View;->getBottom()I
+
+    move-result v8
+
+    invoke-virtual {v6}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v6
+
+    check-cast v6, Lmyobfuscated/eh/b;
+
+    iget v9, v6, Lmyobfuscated/eh/b;->a:I
+
+    and-int/2addr v9, v5
+
+    if-ne v9, v5, :cond_0
+
+    iget v9, v6, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    sub-int/2addr v7, v9
+
+    iget v6, v6, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    add-int/2addr v8, v6
+
+    :cond_0
+    neg-int v6, v0
+
+    if-gt v7, v6, :cond_1
+
+    if-lt v8, v6, :cond_1
+
+    goto :goto_1
+
+    :cond_1
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_0
+
+    :cond_2
+    const/4 v4, -0x1
+
+    :goto_1
+    if-ltz v4, :cond_9
+
+    invoke-virtual {p2, v4}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v6
+
+    check-cast v6, Lmyobfuscated/eh/b;
+
+    iget v7, v6, Lmyobfuscated/eh/b;->a:I
+
+    and-int/lit8 v8, v7, 0x11
+
+    const/16 v9, 0x11
+
+    if-ne v8, v9, :cond_9
+
+    invoke-virtual {v2}, Landroid/view/View;->getTop()I
+
+    move-result v8
+
+    neg-int v8, v8
+
+    invoke-virtual {v2}, Landroid/view/View;->getBottom()I
+
+    move-result v9
+
+    neg-int v9, v9
+
+    if-nez v4, :cond_3
+
+    sget-object v4, Lmyobfuscated/F1/h0;->a:Ljava/util/WeakHashMap;
+
+    invoke-virtual {p2}, Landroid/view/View;->getFitsSystemWindows()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_3
+
+    invoke-virtual {v2}, Landroid/view/View;->getFitsSystemWindows()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_3
+
+    invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->getTopInset()I
+
+    move-result v4
+
+    sub-int/2addr v8, v4
+
+    :cond_3
+    and-int/lit8 v4, v7, 0x2
+
+    const/4 v10, 0x2
+
+    if-ne v4, v10, :cond_4
+
+    sget-object v4, Lmyobfuscated/F1/h0;->a:Ljava/util/WeakHashMap;
+
+    invoke-virtual {v2}, Landroid/view/View;->getMinimumHeight()I
+
+    move-result v2
+
+    add-int/2addr v9, v2
+
+    goto :goto_2
+
+    :cond_4
+    and-int/lit8 v4, v7, 0x5
+
+    const/4 v11, 0x5
+
+    if-ne v4, v11, :cond_6
+
+    sget-object v4, Lmyobfuscated/F1/h0;->a:Ljava/util/WeakHashMap;
+
+    invoke-virtual {v2}, Landroid/view/View;->getMinimumHeight()I
+
+    move-result v2
+
+    add-int/2addr v2, v9
+
+    if-ge v0, v2, :cond_5
+
+    move v8, v2
+
+    goto :goto_2
+
+    :cond_5
+    move v9, v2
+
+    :cond_6
+    :goto_2
+    and-int/lit8 v2, v7, 0x20
+
+    if-ne v2, v5, :cond_7
+
+    iget v2, v6, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    add-int/2addr v8, v2
+
+    iget v2, v6, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    sub-int/2addr v9, v2
+
+    :cond_7
+    add-int v2, v9, v8
+
+    div-int/2addr v2, v10
+
+    if-ge v0, v2, :cond_8
+
+    move v8, v9
+
+    :cond_8
+    add-int/2addr v8, v1
+
+    invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->getTotalScrollRange()I
+
+    move-result v0
+
+    neg-int v0, v0
+
+    invoke-static {v8, v0, v3}, Lmyobfuscated/vy/b;->f(III)I
+
+    move-result v0
+
+    invoke-virtual {p0, p1, p2, v0}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->C(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;I)V
+
+    :cond_9
+    return-void
+.end method
+
+.method public final l(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)Z
+    .locals 4
+
+    check-cast p2, Lcom/google/android/material/appbar/AppBarLayout;
+
+    invoke-super {p0, p1, p2, p3}, Lmyobfuscated/eh/i;->l(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)Z
+
+    invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->getPendingAction()I
+
+    move-result p3
+
+    iget-object v0, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->m:Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x1
+
+    if-eqz v0, :cond_3
+
+    and-int/lit8 v3, p3, 0x8
+
+    if-nez v3, :cond_3
+
+    iget-boolean p3, v0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;->c:Z
+
+    if-eqz p3, :cond_0
+
+    invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->getTotalScrollRange()I
+
+    move-result p3
+
+    neg-int p3, p3
+
+    invoke-virtual {p0, p1, p2, p3}, Lmyobfuscated/eh/g;->A(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)V
+
+    goto :goto_2
+
+    :cond_0
+    iget-boolean p3, v0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;->d:Z
+
+    if-eqz p3, :cond_1
+
+    invoke-virtual {p0, p1, p2, v1}, Lmyobfuscated/eh/g;->A(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)V
+
+    goto :goto_2
+
+    :cond_1
+    iget p3, v0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;->e:I
+
+    invoke-virtual {p2, p3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object p3
+
+    invoke-virtual {p3}, Landroid/view/View;->getBottom()I
+
+    move-result v0
+
+    neg-int v0, v0
+
+    iget-object v3, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->m:Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
+
+    iget-boolean v3, v3, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;->g:Z
+
+    if-eqz v3, :cond_2
+
+    sget-object v3, Lmyobfuscated/F1/h0;->a:Ljava/util/WeakHashMap;
+
+    invoke-virtual {p3}, Landroid/view/View;->getMinimumHeight()I
+
+    move-result p3
+
+    invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->getTopInset()I
+
+    move-result v3
+
+    add-int/2addr v3, p3
+
+    add-int/2addr v3, v0
+
+    goto :goto_0
+
+    :cond_2
+    invoke-virtual {p3}, Landroid/view/View;->getHeight()I
+
+    move-result p3
+
+    int-to-float p3, p3
+
+    iget-object v3, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->m:Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
+
+    iget v3, v3, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;->f:F
+
+    mul-float/2addr p3, v3
+
+    invoke-static {p3}, Ljava/lang/Math;->round(F)I
+
+    move-result p3
+
+    add-int v3, p3, v0
+
+    :goto_0
+    invoke-virtual {p0, p1, p2, v3}, Lmyobfuscated/eh/g;->A(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)V
+
+    goto :goto_2
+
+    :cond_3
+    if-eqz p3, :cond_8
+
+    and-int/lit8 v0, p3, 0x4
+
+    if-eqz v0, :cond_4
+
+    move v0, v2
+
+    goto :goto_1
+
+    :cond_4
+    move v0, v1
+
+    :goto_1
+    and-int/lit8 v3, p3, 0x2
+
+    if-eqz v3, :cond_6
+
+    invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->getUpNestedPreScrollRange()I
+
+    move-result p3
+
+    neg-int p3, p3
+
+    if-eqz v0, :cond_5
+
+    invoke-virtual {p0, p1, p2, p3}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->C(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;I)V
+
+    goto :goto_2
+
+    :cond_5
+    invoke-virtual {p0, p1, p2, p3}, Lmyobfuscated/eh/g;->A(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)V
+
+    goto :goto_2
+
+    :cond_6
+    and-int/2addr p3, v2
+
+    if-eqz p3, :cond_8
+
+    if-eqz v0, :cond_7
+
+    invoke-virtual {p0, p1, p2, v1}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->C(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;I)V
+
+    goto :goto_2
+
+    :cond_7
+    invoke-virtual {p0, p1, p2, v1}, Lmyobfuscated/eh/g;->A(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)V
+
+    :cond_8
+    :goto_2
+    iput v1, p2, Lcom/google/android/material/appbar/AppBarLayout;->f:I
+
+    const/4 p3, 0x0
+
+    iput-object p3, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->m:Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
+
+    invoke-virtual {p0}, Lmyobfuscated/eh/i;->w()I
+
+    move-result p3
+
+    invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->getTotalScrollRange()I
+
+    move-result v0
+
+    neg-int v0, v0
+
+    invoke-static {p3, v0, v1}, Lmyobfuscated/vy/b;->f(III)I
+
+    move-result p3
+
+    iget-object v0, p0, Lmyobfuscated/eh/i;->a:Lmyobfuscated/eh/j;
+
+    if-eqz v0, :cond_9
+
+    invoke-virtual {v0, p3}, Lmyobfuscated/eh/j;->b(I)Z
+
+    goto :goto_3
+
+    :cond_9
+    iput p3, p0, Lmyobfuscated/eh/i;->b:I
+
+    :goto_3
+    invoke-virtual {p0}, Lmyobfuscated/eh/i;->w()I
+
+    move-result p3
+
+    invoke-static {p1, p2, p3, v1, v2}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->H(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;IIZ)V
+
+    invoke-virtual {p0}, Lmyobfuscated/eh/i;->w()I
+
+    move-result p3
+
+    invoke-virtual {p2, p3}, Lcom/google/android/material/appbar/AppBarLayout;->e(I)V
+
+    invoke-static {p1}, Lmyobfuscated/F1/h0;->d(Landroid/view/View;)Landroid/view/View$AccessibilityDelegate;
+
+    move-result-object p3
+
+    if-eqz p3, :cond_a
+
+    return v2
+
+    :cond_a
+    new-instance p3, Lcom/google/android/material/appbar/b;
+
+    invoke-direct {p3, p1, p0, p2}, Lcom/google/android/material/appbar/b;-><init>(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;Lcom/google/android/material/appbar/AppBarLayout;)V
+
+    invoke-static {p1, p3}, Lmyobfuscated/F1/h0;->o(Landroid/view/View;Lmyobfuscated/F1/b;)V
+
+    return v2
+.end method
+
+.method public final m(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;III)Z
+    .locals 2
+
+    check-cast p2, Lcom/google/android/material/appbar/AppBarLayout;
+
+    invoke-virtual {p2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object p5
+
+    check-cast p5, Lmyobfuscated/p1/e;
+
+    iget p5, p5, Landroid/view/ViewGroup$MarginLayoutParams;->height:I
+
+    const/4 v0, -0x2
+
+    const/4 v1, 0x0
+
+    if-ne p5, v0, :cond_0
+
+    invoke-static {v1, v1}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
+
+    move-result p5
+
+    invoke-virtual {p1, p3, p4, p5, p2}, Landroidx/coordinatorlayout/widget/CoordinatorLayout;->s(IIILandroid/view/View;)V
+
+    const/4 p1, 0x1
+
+    return p1
+
+    :cond_0
+    return v1
+.end method
+
+.method public final bridge synthetic o(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;II[II)V
+    .locals 0
+
+    check-cast p2, Lcom/google/android/material/appbar/AppBarLayout;
+
+    move-object p4, p3
+
+    move-object p3, p2
+
+    move-object p2, p1
+
+    move-object p1, p0
+
+    invoke-virtual/range {p1 .. p6}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->E(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroid/view/View;I[I)V
+
+    return-void
+.end method
+
+.method public final p(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;III[I)V
+    .locals 6
+
+    move-object v2, p2
+
+    check-cast v2, Lcom/google/android/material/appbar/AppBarLayout;
+
+    if-gez p5, :cond_0
+
+    invoke-virtual {v2}, Lcom/google/android/material/appbar/AppBarLayout;->getDownNestedScrollRange()I
+
+    move-result p2
+
+    neg-int v4, p2
+
+    invoke-virtual {p0}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->y()I
+
+    move-result p2
+
+    sub-int v3, p2, p5
+
+    const/4 v5, 0x0
+
+    move-object v0, p0
+
+    move-object v1, p1
+
+    invoke-virtual/range {v0 .. v5}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->z(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;III)I
+
+    move-result p1
+
+    const/4 p2, 0x1
+
+    aput p1, p6, p2
+
+    goto :goto_0
+
+    :cond_0
+    move-object v0, p0
+
+    move-object v1, p1
+
+    :goto_0
+    if-nez p5, :cond_2
+
+    invoke-static {v1}, Lmyobfuscated/F1/h0;->d(Landroid/view/View;)Landroid/view/View$AccessibilityDelegate;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_1
+
+    goto :goto_1
+
+    :cond_1
+    new-instance p1, Lcom/google/android/material/appbar/b;
+
+    invoke-direct {p1, v1, p0, v2}, Lcom/google/android/material/appbar/b;-><init>(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;Lcom/google/android/material/appbar/AppBarLayout;)V
+
+    invoke-static {v1, p1}, Lmyobfuscated/F1/h0;->o(Landroid/view/View;Lmyobfuscated/F1/b;)V
+
+    :cond_2
+    :goto_1
+    return-void
+.end method
+
+.method public final r(Landroid/view/View;Landroid/os/Parcelable;)V
+    .locals 0
+
+    check-cast p1, Lcom/google/android/material/appbar/AppBarLayout;
+
+    instance-of p1, p2, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
+
+    if-eqz p1, :cond_0
+
+    check-cast p2, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
+
+    iput-object p2, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->m:Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
+
+    return-void
+
+    :cond_0
+    const/4 p1, 0x0
+
+    iput-object p1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->m:Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
+
+    return-void
+.end method
+
+.method public final s(Landroid/view/View;)Landroid/os/Parcelable;
+    .locals 1
+
+    check-cast p1, Lcom/google/android/material/appbar/AppBarLayout;
+
+    sget-object v0, Landroid/view/View$BaseSavedState;->EMPTY_STATE:Landroid/view/AbsSavedState;
+
+    invoke-virtual {p0, v0, p1}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->F(Landroid/os/Parcelable;Lcom/google/android/material/appbar/AppBarLayout;)Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
+
+    move-result-object p1
+
+    if-nez p1, :cond_0
+
+    return-object v0
+
+    :cond_0
+    return-object p1
+.end method
+
+.method public final t(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;Landroid/view/View;II)Z
+    .locals 0
+
+    check-cast p2, Lcom/google/android/material/appbar/AppBarLayout;
+
+    and-int/lit8 p4, p5, 0x2
+
+    if-eqz p4, :cond_1
+
+    iget-boolean p4, p2, Lcom/google/android/material/appbar/AppBarLayout;->l:Z
+
+    if-nez p4, :cond_0
+
+    invoke-virtual {p2}, Lcom/google/android/material/appbar/AppBarLayout;->getTotalScrollRange()I
+
+    move-result p4
+
+    if-eqz p4, :cond_1
+
+    invoke-virtual {p1}, Landroid/view/View;->getHeight()I
+
+    move-result p1
+
+    invoke-virtual {p3}, Landroid/view/View;->getHeight()I
+
+    move-result p3
+
+    sub-int/2addr p1, p3
+
+    invoke-virtual {p2}, Landroid/view/View;->getHeight()I
+
+    move-result p2
+
+    if-gt p1, p2, :cond_1
+
+    :cond_0
+    const/4 p1, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    const/4 p1, 0x0
+
+    :goto_0
+    if-eqz p1, :cond_2
+
+    iget-object p2, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->l:Landroid/animation/ValueAnimator;
+
+    if-eqz p2, :cond_2
+
+    invoke-virtual {p2}, Landroid/animation/ValueAnimator;->cancel()V
+
+    :cond_2
+    const/4 p2, 0x0
+
+    iput-object p2, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->n:Ljava/lang/ref/WeakReference;
+
+    iput p6, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->k:I
+
+    return p1
+.end method
+
+.method public final u(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;I)V
+    .locals 1
+
+    check-cast p2, Lcom/google/android/material/appbar/AppBarLayout;
+
+    iget v0, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->k:I
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, 0x1
+
+    if-ne p4, v0, :cond_1
+
+    :cond_0
+    invoke-virtual {p0, p1, p2}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->G(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;)V
+
+    iget-boolean p1, p2, Lcom/google/android/material/appbar/AppBarLayout;->l:Z
+
+    if-eqz p1, :cond_1
+
+    invoke-virtual {p2, p3}, Lcom/google/android/material/appbar/AppBarLayout;->h(Landroid/view/View;)Z
+
+    move-result p1
+
+    invoke-virtual {p2, p1}, Lcom/google/android/material/appbar/AppBarLayout;->g(Z)Z
+
+    :cond_1
+    new-instance p1, Ljava/lang/ref/WeakReference;
+
+    invoke-direct {p1, p3}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    iput-object p1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->n:Ljava/lang/ref/WeakReference;
+
+    return-void
+.end method
+
+.method public final y()I
+    .locals 2
+
+    invoke-virtual {p0}, Lmyobfuscated/eh/i;->w()I
+
+    move-result v0
+
+    iget v1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->j:I
 
     add-int/2addr v0, v1
 
     return v0
 .end method
 
-.method public bridge synthetic Bb(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;)Landroid/os/Parcelable;
-    .locals 0
+.method public final z(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;III)I
+    .locals 16
 
-    invoke-static {p2}, Landroid/support/v4/media/session/A;->hUw(Ljava/lang/Object;)V
+    move-object/from16 v0, p0
 
-    const/4 p2, 0x0
+    move-object/from16 v1, p1
 
-    invoke-virtual {p0, p1, p2}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->jgN(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;)Landroid/os/Parcelable;
+    move/from16 v2, p4
 
-    move-result-object p1
+    move-object/from16 v3, p2
 
-    return-object p1
-.end method
+    check-cast v3, Lcom/google/android/material/appbar/AppBarLayout;
 
-.method C(Landroid/os/Parcelable;Lcom/google/android/material/appbar/AppBarLayout;)Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
-    .locals 0
+    invoke-virtual {v0}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->y()I
 
-    invoke-virtual {p0}, Lcom/google/android/material/appbar/CU;->Hm()I
+    move-result v4
 
-    const/4 p1, 0x0
+    const/4 v5, 0x0
 
-    throw p1
-.end method
+    if-eqz v2, :cond_c
 
-.method public D1(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;I)Z
-    .locals 0
+    if-lt v4, v2, :cond_c
 
-    invoke-super {p0, p1, p2, p3}, Lcom/google/android/material/appbar/CU;->l(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)Z
+    move/from16 v6, p5
 
-    const/4 p1, 0x0
+    if-gt v4, v6, :cond_c
 
-    throw p1
-.end method
+    invoke-static/range {p3 .. p5}, Lmyobfuscated/vy/b;->f(III)I
 
-.method public bridge synthetic E(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;IIII)Z
-    .locals 7
+    move-result v2
 
-    invoke-static {p2}, Landroid/support/v4/media/session/A;->hUw(Ljava/lang/Object;)V
+    if-eq v4, v2, :cond_d
 
-    const/4 v2, 0x0
+    iget-boolean v6, v3, Lcom/google/android/material/appbar/AppBarLayout;->e:Z
 
-    move-object v0, p0
+    if-eqz v6, :cond_4
 
-    move-object v1, p1
+    invoke-static {v2}, Ljava/lang/Math;->abs(I)I
 
-    move v3, p3
+    move-result v6
 
-    move v4, p4
+    invoke-virtual {v3}, Landroid/view/ViewGroup;->getChildCount()I
 
-    move v5, p5
+    move-result v7
 
-    move v6, p6
+    move v8, v5
 
-    invoke-virtual/range {v0 .. v6}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->XA(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;IIII)Z
+    :goto_0
+    if-ge v8, v7, :cond_4
 
-    move-result p1
+    invoke-virtual {v3, v8}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
-    return p1
-.end method
+    move-result-object v9
 
-.method public bridge synthetic F0(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;II[II)V
-    .locals 8
+    invoke-virtual {v9}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    invoke-static {p2}, Landroid/support/v4/media/session/A;->hUw(Ljava/lang/Object;)V
+    move-result-object v10
 
-    const/4 v2, 0x0
+    check-cast v10, Lmyobfuscated/eh/b;
 
-    move-object v0, p0
+    iget-object v11, v10, Lmyobfuscated/eh/b;->c:Landroid/view/animation/Interpolator;
 
-    move-object v1, p1
+    invoke-virtual {v9}, Landroid/view/View;->getTop()I
 
-    move-object v3, p3
+    move-result v12
 
-    move v4, p4
+    if-lt v6, v12, :cond_3
 
-    move v5, p5
+    invoke-virtual {v9}, Landroid/view/View;->getBottom()I
 
-    move-object v6, p6
+    move-result v12
 
-    move v7, p7
+    if-gt v6, v12, :cond_3
 
-    invoke-virtual/range {v0 .. v7}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->J(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroid/view/View;II[II)V
+    if-eqz v11, :cond_4
 
-    return-void
-.end method
+    iget v7, v10, Lmyobfuscated/eh/b;->a:I
 
-.method bridge synthetic GO(Landroid/view/View;)I
-    .locals 0
+    and-int/lit8 v8, v7, 0x1
 
-    invoke-static {p1}, Landroid/support/v4/media/session/A;->hUw(Ljava/lang/Object;)V
+    if-eqz v8, :cond_0
 
-    const/4 p1, 0x0
+    invoke-virtual {v9}, Landroid/view/View;->getHeight()I
 
-    invoke-virtual {p0, p1}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->oiZ(Lcom/google/android/material/appbar/AppBarLayout;)I
+    move-result v8
 
-    move-result p1
+    iget v12, v10, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    return p1
-.end method
+    add-int/2addr v8, v12
 
-.method public J(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroid/view/View;II[II)V
-    .locals 0
+    iget v10, v10, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    const/4 p1, 0x0
+    add-int/2addr v8, v10
 
-    if-eqz p5, :cond_1
+    and-int/lit8 v7, v7, 0x2
 
-    if-gez p5, :cond_0
+    if-eqz v7, :cond_1
 
-    throw p1
+    sget-object v7, Lmyobfuscated/F1/h0;->a:Ljava/util/WeakHashMap;
+
+    invoke-virtual {v9}, Landroid/view/View;->getMinimumHeight()I
+
+    move-result v7
+
+    sub-int/2addr v8, v7
+
+    goto :goto_1
 
     :cond_0
-    throw p1
+    move v8, v5
 
     :cond_1
-    throw p1
-.end method
+    :goto_1
+    sget-object v7, Lmyobfuscated/F1/h0;->a:Ljava/util/WeakHashMap;
 
-.method bridge synthetic M(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;)V
-    .locals 0
+    invoke-virtual {v9}, Landroid/view/View;->getFitsSystemWindows()Z
 
-    invoke-static {p2}, Landroid/support/v4/media/session/A;->hUw(Ljava/lang/Object;)V
+    move-result v7
 
-    const/4 p2, 0x0
+    if-eqz v7, :cond_2
 
-    invoke-virtual {p0, p1, p2}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->v5(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;)V
+    invoke-virtual {v3}, Lcom/google/android/material/appbar/AppBarLayout;->getTopInset()I
 
-    return-void
-.end method
+    move-result v7
 
-.method public bridge synthetic Q(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;IIIII[I)V
-    .locals 10
+    sub-int/2addr v8, v7
 
-    invoke-static {p2}, Landroid/support/v4/media/session/A;->hUw(Ljava/lang/Object;)V
+    :cond_2
+    if-lez v8, :cond_4
 
-    const/4 v2, 0x0
+    invoke-virtual {v9}, Landroid/view/View;->getTop()I
 
-    move-object v0, p0
+    move-result v7
 
-    move-object v1, p1
+    sub-int/2addr v6, v7
 
-    move-object v3, p3
+    int-to-float v7, v8
 
-    move v4, p4
+    int-to-float v6, v6
 
-    move v5, p5
+    div-float/2addr v6, v7
 
-    move/from16 v6, p6
+    invoke-interface {v11, v6}, Landroid/animation/TimeInterpolator;->getInterpolation(F)F
 
-    move/from16 v7, p7
+    move-result v6
 
-    move/from16 v8, p8
+    mul-float/2addr v6, v7
 
-    move-object/from16 v9, p9
+    invoke-static {v6}, Ljava/lang/Math;->round(F)I
 
-    invoke-virtual/range {v0 .. v9}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->ToE(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroid/view/View;IIIII[I)V
+    move-result v6
 
-    return-void
-.end method
+    invoke-static {v2}, Ljava/lang/Integer;->signum(I)I
 
-.method public bridge synthetic R(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;I)V
-    .locals 0
+    move-result v7
 
-    invoke-static {p2}, Landroid/support/v4/media/session/A;->hUw(Ljava/lang/Object;)V
+    invoke-virtual {v9}, Landroid/view/View;->getTop()I
 
-    const/4 p2, 0x0
+    move-result v8
 
-    invoke-virtual {p0, p1, p2, p3, p4}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->iVU(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroid/view/View;I)V
+    add-int/2addr v8, v6
 
-    return-void
-.end method
+    mul-int/2addr v8, v7
 
-.method public ToE(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroid/view/View;IIIII[I)V
-    .locals 0
+    goto :goto_2
 
-    if-ltz p7, :cond_1
-
-    if-nez p7, :cond_0
-
-    invoke-direct {p0, p1, p2}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->t(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;)V
-
-    :cond_0
-    return-void
-
-    :cond_1
-    const/4 p1, 0x0
-
-    throw p1
-.end method
-
-.method public XA(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;IIII)Z
-    .locals 0
-
-    const/4 p1, 0x0
-
-    throw p1
-.end method
-
-.method Yd(Lcom/google/android/material/appbar/AppBarLayout;)I
-    .locals 0
-
-    const/4 p1, 0x0
-
-    throw p1
-.end method
-
-.method public bridge synthetic Z5u(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;Landroid/view/View;II)Z
-    .locals 7
-
-    invoke-static {p2}, Landroid/support/v4/media/session/A;->hUw(Ljava/lang/Object;)V
-
-    const/4 v2, 0x0
-
-    move-object v0, p0
-
-    move-object v1, p1
-
-    move-object v3, p3
-
-    move-object v4, p4
-
-    move v5, p5
-
-    move v6, p6
-
-    invoke-virtual/range {v0 .. v6}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->za(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroid/view/View;Landroid/view/View;II)Z
-
-    move-result p1
-
-    return p1
-.end method
-
-.method bridge synthetic cv(Landroid/view/View;)Z
-    .locals 0
-
-    invoke-static {p1}, Landroid/support/v4/media/session/A;->hUw(Ljava/lang/Object;)V
-
-    const/4 p1, 0x0
-
-    invoke-virtual {p0, p1}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->rs(Lcom/google/android/material/appbar/AppBarLayout;)Z
-
-    move-result p1
-
-    return p1
-.end method
-
-.method bridge synthetic d(Landroid/view/View;)I
-    .locals 0
-
-    invoke-static {p1}, Landroid/support/v4/media/session/A;->hUw(Ljava/lang/Object;)V
-
-    const/4 p1, 0x0
-
-    invoke-virtual {p0, p1}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->Yd(Lcom/google/android/material/appbar/AppBarLayout;)I
-
-    move-result p1
-
-    return p1
-.end method
-
-.method i6(Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;Z)V
-    .locals 1
-
-    iget-object v0, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->Q:Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
-
-    if-eqz v0, :cond_1
-
-    if-eqz p2, :cond_0
+    :cond_3
+    add-int/lit8 v8, v8, 0x1
 
     goto :goto_0
 
-    :cond_0
-    return-void
+    :cond_4
+    move v8, v2
 
-    :cond_1
-    :goto_0
-    iput-object p1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->Q:Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
+    :goto_2
+    iget-object v6, v0, Lmyobfuscated/eh/i;->a:Lmyobfuscated/eh/j;
 
-    return-void
-.end method
+    if-eqz v6, :cond_5
 
-.method public iVU(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroid/view/View;I)V
-    .locals 1
+    invoke-virtual {v6, v8}, Lmyobfuscated/eh/j;->b(I)Z
 
-    iget v0, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->ah:I
+    move-result v6
 
-    if-eqz v0, :cond_0
+    goto :goto_3
 
-    const/4 v0, 0x1
+    :cond_5
+    iput v8, v0, Lmyobfuscated/eh/i;->b:I
 
-    if-eq p4, v0, :cond_0
+    move v6, v5
 
-    new-instance p1, Ljava/lang/ref/WeakReference;
+    :goto_3
+    sub-int v7, v4, v2
 
-    invoke-direct {p1, p3}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+    sub-int v8, v2, v8
 
-    iput-object p1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->ak:Ljava/lang/ref/WeakReference;
+    iput v8, v0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->j:I
 
-    return-void
+    const/4 v8, 0x1
 
-    :cond_0
-    invoke-direct {p0, p1, p2}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->h(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;)V
+    if-eqz v6, :cond_9
 
-    const/4 p1, 0x0
+    move v9, v5
 
-    throw p1
-.end method
+    :goto_4
+    invoke-virtual {v3}, Landroid/view/ViewGroup;->getChildCount()I
 
-.method public jgN(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;)Landroid/os/Parcelable;
-    .locals 0
+    move-result v10
 
-    invoke-super {p0, p1, p2}, Landroidx/coordinatorlayout/widget/CoordinatorLayout$A;->Bb(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;)Landroid/os/Parcelable;
+    if-ge v9, v10, :cond_9
 
-    move-result-object p1
+    invoke-virtual {v3, v9}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
-    invoke-virtual {p0, p1, p2}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->C(Landroid/os/Parcelable;Lcom/google/android/material/appbar/AppBarLayout;)Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
+    move-result-object v10
 
-    move-result-object p2
+    invoke-virtual {v10}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    if-nez p2, :cond_0
+    move-result-object v10
 
-    return-object p1
+    check-cast v10, Lmyobfuscated/eh/b;
 
-    :cond_0
-    return-object p2
-.end method
+    iget-object v11, v10, Lmyobfuscated/eh/b;->b:Lmyobfuscated/ce/k;
 
-.method public bridge synthetic l(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)Z
-    .locals 0
+    if-eqz v11, :cond_8
 
-    invoke-static {p2}, Landroid/support/v4/media/session/A;->hUw(Ljava/lang/Object;)V
+    iget v10, v10, Lmyobfuscated/eh/b;->a:I
 
-    const/4 p2, 0x0
+    and-int/2addr v10, v8
 
-    invoke-virtual {p0, p1, p2, p3}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->D1(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;I)Z
+    if-eqz v10, :cond_8
 
-    move-result p1
+    invoke-virtual {v3, v9}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
-    return p1
-.end method
+    move-result-object v10
 
-.method oiZ(Lcom/google/android/material/appbar/AppBarLayout;)I
-    .locals 0
+    invoke-virtual {v0}, Lmyobfuscated/eh/i;->w()I
 
-    const/4 p1, 0x0
+    move-result v12
 
-    throw p1
-.end method
+    int-to-float v12, v12
 
-.method r8t(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;III)I
-    .locals 2
+    iget-object v13, v11, Lmyobfuscated/ce/k;->c:Ljava/lang/Object;
 
-    invoke-virtual {p0}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->AM()I
+    check-cast v13, Landroid/graphics/Rect;
 
-    move-result v0
+    iget-object v11, v11, Lmyobfuscated/ce/k;->b:Ljava/lang/Object;
 
-    const/4 v1, 0x0
+    check-cast v11, Landroid/graphics/Rect;
 
-    if-eqz p4, :cond_1
+    invoke-virtual {v10, v11}, Landroid/view/View;->getDrawingRect(Landroid/graphics/Rect;)V
 
-    if-lt v0, p4, :cond_1
+    invoke-virtual {v3, v10, v11}, Landroid/view/ViewGroup;->offsetDescendantRectToMyCoords(Landroid/view/View;Landroid/graphics/Rect;)V
 
-    if-gt v0, p5, :cond_1
+    invoke-virtual {v3}, Lcom/google/android/material/appbar/AppBarLayout;->getTopInset()I
 
-    invoke-static {p3, p4, p5}, LhVl/xfY;->j(III)I
+    move-result v14
 
-    move-result p3
+    neg-int v14, v14
 
-    if-ne v0, p3, :cond_0
+    invoke-virtual {v11, v5, v14}, Landroid/graphics/Rect;->offset(II)V
 
-    goto :goto_0
+    iget v14, v11, Landroid/graphics/Rect;->top:I
 
-    :cond_0
-    const/4 p1, 0x0
+    int-to-float v14, v14
 
-    throw p1
+    invoke-static {v12}, Ljava/lang/Math;->abs(F)F
 
-    :cond_1
-    iput v1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->E:I
+    move-result v12
 
-    :goto_0
-    invoke-direct {p0, p1, p2}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->t(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;)V
+    sub-float/2addr v14, v12
 
-    return v1
-.end method
+    const/4 v12, 0x0
 
-.method rs(Lcom/google/android/material/appbar/AppBarLayout;)Z
-    .locals 2
+    cmpg-float v15, v14, v12
 
-    iget-object p1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->ak:Ljava/lang/ref/WeakReference;
+    if-gtz v15, :cond_7
 
-    const/4 v0, 0x1
+    invoke-virtual {v11}, Landroid/graphics/Rect;->height()I
 
-    if-eqz p1, :cond_1
+    move-result v15
 
-    invoke-virtual {p1}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+    int-to-float v15, v15
 
-    move-result-object p1
+    div-float v15, v14, v15
 
-    check-cast p1, Landroid/view/View;
+    invoke-static {v15}, Ljava/lang/Math;->abs(F)F
 
-    if-eqz p1, :cond_0
+    move-result v15
 
-    invoke-virtual {p1}, Landroid/view/View;->isShown()Z
+    const/high16 v8, 0x3f800000    # 1.0f
 
-    move-result v1
+    invoke-static {v15, v12, v8}, Lmyobfuscated/vy/b;->e(FFF)F
 
-    if-eqz v1, :cond_0
+    move-result v12
 
-    const/4 v1, -0x1
+    neg-float v14, v14
 
-    invoke-virtual {p1, v1}, Landroid/view/View;->canScrollVertically(I)Z
+    sub-float v12, v8, v12
 
-    move-result p1
+    mul-float/2addr v12, v12
 
-    if-nez p1, :cond_0
+    sub-float/2addr v8, v12
 
-    return v0
+    invoke-virtual {v11}, Landroid/graphics/Rect;->height()I
 
-    :cond_0
-    const/4 p1, 0x0
+    move-result v11
 
-    return p1
+    int-to-float v11, v11
 
-    :cond_1
-    return v0
-.end method
+    const v12, 0x3e99999a    # 0.3f
 
-.method v5(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;)V
-    .locals 0
+    mul-float/2addr v11, v12
 
-    invoke-direct {p0, p1, p2}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->h(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;)V
+    mul-float/2addr v11, v8
 
-    const/4 p1, 0x0
+    sub-float/2addr v14, v11
 
-    throw p1
-.end method
+    invoke-virtual {v10, v14}, Landroid/view/View;->setTranslationY(F)V
 
-.method bridge synthetic w0(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;III)I
-    .locals 6
+    invoke-virtual {v10, v13}, Landroid/view/View;->getDrawingRect(Landroid/graphics/Rect;)V
 
-    invoke-static {p2}, Landroid/support/v4/media/session/A;->hUw(Ljava/lang/Object;)V
+    neg-float v8, v14
 
-    const/4 v2, 0x0
+    float-to-int v8, v8
 
-    move-object v0, p0
+    invoke-virtual {v13, v5, v8}, Landroid/graphics/Rect;->offset(II)V
 
-    move-object v1, p1
+    invoke-virtual {v13}, Landroid/graphics/Rect;->height()I
 
-    move v3, p3
+    move-result v8
 
-    move v4, p4
+    int-to-float v8, v8
 
-    move v5, p5
+    cmpl-float v8, v14, v8
 
-    invoke-virtual/range {v0 .. v5}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->r8t(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;III)I
+    if-ltz v8, :cond_6
 
-    move-result p1
+    const/4 v8, 0x4
 
-    return p1
-.end method
+    invoke-virtual {v10, v8}, Landroid/view/View;->setVisibility(I)V
 
-.method public bridge synthetic x1(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/os/Parcelable;)V
-    .locals 0
+    goto :goto_5
 
-    invoke-static {p2}, Landroid/support/v4/media/session/A;->hUw(Ljava/lang/Object;)V
+    :cond_6
+    invoke-virtual {v10, v5}, Landroid/view/View;->setVisibility(I)V
 
-    const/4 p2, 0x0
+    :goto_5
+    sget-object v8, Lmyobfuscated/F1/h0;->a:Ljava/util/WeakHashMap;
 
-    invoke-virtual {p0, p1, p2, p3}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->zm(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroid/os/Parcelable;)V
+    invoke-virtual {v10, v13}, Landroid/view/View;->setClipBounds(Landroid/graphics/Rect;)V
 
-    return-void
-.end method
+    goto :goto_6
 
-.method public za(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroid/view/View;Landroid/view/View;II)Z
-    .locals 0
+    :cond_7
+    sget-object v8, Lmyobfuscated/F1/h0;->a:Ljava/util/WeakHashMap;
 
-    and-int/lit8 p1, p5, 0x2
+    const/4 v8, 0x0
 
-    const/4 p2, 0x0
+    invoke-virtual {v10, v8}, Landroid/view/View;->setClipBounds(Landroid/graphics/Rect;)V
 
-    if-nez p1, :cond_0
+    invoke-virtual {v10, v12}, Landroid/view/View;->setTranslationY(F)V
 
-    iput-object p2, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->ak:Ljava/lang/ref/WeakReference;
+    invoke-virtual {v10, v5}, Landroid/view/View;->setVisibility(I)V
 
-    iput p6, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->ah:I
+    :cond_8
+    :goto_6
+    add-int/lit8 v9, v9, 0x1
 
-    const/4 p1, 0x0
+    const/4 v8, 0x1
 
-    return p1
+    goto/16 :goto_4
 
-    :cond_0
-    throw p2
-.end method
+    :cond_9
+    if-nez v6, :cond_a
 
-.method public zm(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;Landroid/os/Parcelable;)V
-    .locals 1
+    iget-boolean v6, v3, Lcom/google/android/material/appbar/AppBarLayout;->e:Z
 
-    instance-of v0, p3, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
+    if-eqz v6, :cond_a
 
-    if-eqz v0, :cond_0
+    invoke-virtual {v1, v3}, Landroidx/coordinatorlayout/widget/CoordinatorLayout;->f(Landroid/view/View;)V
 
-    check-cast p3, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
+    :cond_a
+    invoke-virtual {v0}, Lmyobfuscated/eh/i;->w()I
 
-    const/4 v0, 0x1
+    move-result v6
 
-    invoke-virtual {p0, p3, v0}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->i6(Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;Z)V
+    invoke-virtual {v3, v6}, Lcom/google/android/material/appbar/AppBarLayout;->e(I)V
 
-    iget-object p3, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->Q:Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
+    if-ge v2, v4, :cond_b
 
-    invoke-virtual {p3}, Landroidx/customview/view/AbsSavedState;->hUw()Landroid/os/Parcelable;
+    const/4 v8, -0x1
 
-    move-result-object p3
+    goto :goto_7
 
-    invoke-super {p0, p1, p2, p3}, Landroidx/coordinatorlayout/widget/CoordinatorLayout$A;->x1(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/os/Parcelable;)V
+    :cond_b
+    const/4 v8, 0x1
 
-    return-void
+    :goto_7
+    invoke-static {v1, v3, v2, v8, v5}, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->H(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout;IIZ)V
 
-    :cond_0
-    invoke-super {p0, p1, p2, p3}, Landroidx/coordinatorlayout/widget/CoordinatorLayout$A;->x1(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/os/Parcelable;)V
+    move v5, v7
 
-    const/4 p1, 0x0
+    goto :goto_8
 
-    iput-object p1, p0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->Q:Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState;
+    :cond_c
+    iput v5, v0, Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;->j:I
 
-    return-void
+    :cond_d
+    :goto_8
+    invoke-static {v1}, Lmyobfuscated/F1/h0;->d(Landroid/view/View;)Landroid/view/View$AccessibilityDelegate;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_e
+
+    return v5
+
+    :cond_e
+    new-instance v2, Lcom/google/android/material/appbar/b;
+
+    invoke-direct {v2, v1, v0, v3}, Lcom/google/android/material/appbar/b;-><init>(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/appbar/AppBarLayout$BaseBehavior;Lcom/google/android/material/appbar/AppBarLayout;)V
+
+    invoke-static {v1, v2}, Lmyobfuscated/F1/h0;->o(Landroid/view/View;Lmyobfuscated/F1/b;)V
+
+    return v5
 .end method

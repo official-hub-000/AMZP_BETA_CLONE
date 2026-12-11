@@ -1,0 +1,69 @@
+{
+  "order": [
+    "opacity",
+    "flip_rotate",
+    "shadow",
+    "adjust",
+    "effects",
+    "blend"
+  ],
+  "landing_tool": "opacity",
+  "items": [
+    {
+      "key": "adjust",
+      "default_icon": "icon_adjust",
+      "localization": "__tool_colorAdjustment__",
+      "is_premium": false,
+      "is_selectable": false,
+      "show_onboarding": false,
+      "subscription_on_try": false,
+      "editor": "photo"
+    },
+    {
+      "key": "effects",
+      "default_icon": "icon_effects",
+      "localization": "__effects__",
+      "is_premium": false,
+      "is_selectable": false,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "opacity",
+      "default_icon": "icon_opacity",
+      "localization": "__gen_opacity__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "blend",
+      "default_icon": "icon_blending",
+      "localization": "__add_text_blend__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "flip_rotate",
+      "default_icon": "icon_rotate",
+      "localization": "__flip_rotate__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "shadow",
+      "default_icon": "icon_shadow_out",
+      "localization": "__add_text_shadow__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false,
+      "editor": "photo"
+    }
+  ]
+}

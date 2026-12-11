@@ -1,0 +1,269 @@
+.class public final Lcom/unity3d/ads/network/mapper/HttpRequestToOkHttpRequestKt;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u0000\"\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0008\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0003\u001a\u0019\u0010\u0003\u001a\u0004\u0018\u00010\u00022\u0006\u0010\u0001\u001a\u00020\u0000H\u0002\u00a2\u0006\u0004\u0008\u0003\u0010\u0004\u001a\u0013\u0010\u0007\u001a\u00020\u0006*\u00020\u0005H\u0002\u00a2\u0006\u0004\u0008\u0007\u0010\u0008\u001a\u0011\u0010\n\u001a\u00020\t*\u00020\u0005\u00a2\u0006\u0004\u0008\n\u0010\u000b\u00a8\u0006\u000c"
+    }
+    d2 = {
+        "Lcom/unity3d/ads/network/model/HttpBody;",
+        "body",
+        "Lmyobfuscated/yl0/b0;",
+        "generateOkHttpBody",
+        "(Lcom/unity3d/ads/network/model/HttpBody;)Lmyobfuscated/yl0/b0;",
+        "Lcom/unity3d/ads/network/model/HttpRequest;",
+        "Lmyobfuscated/yl0/F;",
+        "generateOkHttpHeaders",
+        "(Lcom/unity3d/ads/network/model/HttpRequest;)Lmyobfuscated/yl0/F;",
+        "Lmyobfuscated/yl0/U;",
+        "toOkHttpRequest",
+        "(Lcom/unity3d/ads/network/model/HttpRequest;)Lmyobfuscated/yl0/U;",
+        "unity-ads_defaultRelease"
+    }
+    k = 0x2
+    mv = {
+        0x1,
+        0x8,
+        0x0
+    }
+    xi = 0x30
+.end annotation
+
+
+# direct methods
+.method private static final generateOkHttpBody(Lcom/unity3d/ads/network/model/HttpBody;)Lmyobfuscated/yl0/b0;
+    .locals 2
+
+    instance-of v0, p0, Lcom/unity3d/ads/network/model/HttpBody$StringBody;
+
+    const-string v1, "text/plain;charset=utf-8"
+
+    if-eqz v0, :cond_0
+
+    sget-object v0, Lmyobfuscated/yl0/K;->e:Lkotlin/text/Regex;
+
+    invoke-static {v1}, Lmyobfuscated/vv/C;->P(Ljava/lang/String;)Lmyobfuscated/yl0/K;
+
+    move-result-object v0
+
+    check-cast p0, Lcom/unity3d/ads/network/model/HttpBody$StringBody;
+
+    invoke-virtual {p0}, Lcom/unity3d/ads/network/model/HttpBody$StringBody;->getContent()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {v0, p0}, Lmyobfuscated/yl0/b0;->create(Lmyobfuscated/yl0/K;Ljava/lang/String;)Lmyobfuscated/yl0/b0;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_0
+    instance-of v0, p0, Lcom/unity3d/ads/network/model/HttpBody$ByteArrayBody;
+
+    if-eqz v0, :cond_1
+
+    sget-object v0, Lmyobfuscated/yl0/K;->e:Lkotlin/text/Regex;
+
+    invoke-static {v1}, Lmyobfuscated/vv/C;->P(Ljava/lang/String;)Lmyobfuscated/yl0/K;
+
+    move-result-object v0
+
+    check-cast p0, Lcom/unity3d/ads/network/model/HttpBody$ByteArrayBody;
+
+    invoke-virtual {p0}, Lcom/unity3d/ads/network/model/HttpBody$ByteArrayBody;->getContent()[B
+
+    move-result-object p0
+
+    invoke-static {v0, p0}, Lmyobfuscated/yl0/b0;->create(Lmyobfuscated/yl0/K;[B)Lmyobfuscated/yl0/b0;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_1
+    instance-of p0, p0, Lcom/unity3d/ads/network/model/HttpBody$EmptyBody;
+
+    if-eqz p0, :cond_2
+
+    const/4 p0, 0x0
+
+    return-object p0
+
+    :cond_2
+    new-instance p0, Lkotlin/NoWhenBranchMatchedException;
+
+    invoke-direct {p0}, Lkotlin/NoWhenBranchMatchedException;-><init>()V
+
+    throw p0
+.end method
+
+.method private static final generateOkHttpHeaders(Lcom/unity3d/ads/network/model/HttpRequest;)Lmyobfuscated/yl0/F;
+    .locals 9
+
+    new-instance v0, Lmyobfuscated/yl0/E;
+
+    invoke-direct {v0}, Lmyobfuscated/yl0/E;-><init>()V
+
+    invoke-virtual {p0}, Lcom/unity3d/ads/network/model/HttpRequest;->getHeaders()Ljava/util/Map;
+
+    move-result-object p0
+
+    invoke-interface {p0}, Ljava/util/Map;->entrySet()Ljava/util/Set;
+
+    move-result-object p0
+
+    invoke-interface {p0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/util/Map$Entry;
+
+    invoke-interface {v1}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/String;
+
+    invoke-interface {v1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/util/List;
+
+    move-object v3, v1
+
+    check-cast v3, Ljava/lang/Iterable;
+
+    const/4 v7, 0x0
+
+    const/16 v8, 0x3e
+
+    const-string v4, ","
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    invoke-static/range {v3 .. v8}, Lmyobfuscated/Dk0/u;->X0(Ljava/lang/Iterable;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lmyobfuscated/Qk0/c;I)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v2, v1}, Lmyobfuscated/yl0/E;->a(Ljava/lang/String;Ljava/lang/String;)V
+
+    goto :goto_0
+
+    :cond_0
+    invoke-static {v0}, Lmyobfuscated/Eg0/g;->h(Lmyobfuscated/yl0/E;)Lmyobfuscated/yl0/F;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static final toOkHttpRequest(Lcom/unity3d/ads/network/model/HttpRequest;)Lmyobfuscated/yl0/U;
+    .locals 7
+
+    const-string v0, "<this>"
+
+    invoke-static {p0, v0}, Lmyobfuscated/Rk0/j;->j(Ljava/lang/Object;Ljava/lang/String;)V
+
+    new-instance v0, Lmyobfuscated/yl0/T;
+
+    invoke-direct {v0}, Lmyobfuscated/yl0/T;-><init>()V
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p0}, Lcom/unity3d/ads/network/model/HttpRequest;->getBaseURL()Ljava/lang/String;
+
+    move-result-object v2
+
+    const/4 v3, 0x1
+
+    new-array v4, v3, [C
+
+    const/4 v5, 0x0
+
+    const/16 v6, 0x2f
+
+    aput-char v6, v4, v5
+
+    invoke-static {v2, v4}, Lmyobfuscated/al0/q;->O1(Ljava/lang/String;[C)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v6}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Lcom/unity3d/ads/network/model/HttpRequest;->getPath()Ljava/lang/String;
+
+    move-result-object v2
+
+    new-array v3, v3, [C
+
+    aput-char v6, v3, v5
+
+    invoke-static {v2, v3}, Lmyobfuscated/al0/q;->O1(Ljava/lang/String;[C)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "/"
+
+    invoke-static {v1, v2}, Lmyobfuscated/al0/q;->k1(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Lmyobfuscated/yl0/T;->g(Ljava/lang/String;)V
+
+    invoke-virtual {p0}, Lcom/unity3d/ads/network/model/HttpRequest;->getMethod()Lcom/unity3d/ads/network/model/RequestType;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p0}, Lcom/unity3d/ads/network/model/HttpRequest;->getBody()Lcom/unity3d/ads/network/model/HttpBody;
+
+    move-result-object v2
+
+    invoke-static {v2}, Lcom/unity3d/ads/network/mapper/HttpRequestToOkHttpRequestKt;->generateOkHttpBody(Lcom/unity3d/ads/network/model/HttpBody;)Lmyobfuscated/yl0/b0;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v1, v2}, Lmyobfuscated/yl0/T;->e(Ljava/lang/String;Lmyobfuscated/yl0/b0;)V
+
+    invoke-static {p0}, Lcom/unity3d/ads/network/mapper/HttpRequestToOkHttpRequestKt;->generateOkHttpHeaders(Lcom/unity3d/ads/network/model/HttpRequest;)Lmyobfuscated/yl0/F;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0}, Lmyobfuscated/yl0/T;->d(Lmyobfuscated/yl0/F;)V
+
+    new-instance p0, Lmyobfuscated/yl0/U;
+
+    invoke-direct {p0, v0}, Lmyobfuscated/yl0/U;-><init>(Lmyobfuscated/yl0/T;)V
+
+    return-object p0
+.end method

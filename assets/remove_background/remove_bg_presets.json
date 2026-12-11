@@ -1,0 +1,4540 @@
+{
+  "bg_preset": {
+    "selected_category": "color",
+    "template_title": "Templates",
+    "category_items_max_count": 99,
+    "see_all_title": "See All",
+    "categories": [
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "ffffff",
+            "main_item_config": {},
+            "background": {
+              "color": "#ffffff"
+            }
+          },
+          {
+            "id": "9e9e9e",
+            "main_item_config": {},
+            "background": {
+              "color": "#9e9e9e"
+            }
+          },
+          {
+            "id": "424242",
+            "main_item_config": {},
+            "background": {
+              "color": "#424242"
+            }
+          },
+          {
+            "id": "000000",
+            "main_item_config": {},
+            "background": {
+              "color": "#000000"
+            }
+          },
+          {
+            "id": "ffc9c9",
+            "main_item_config": {},
+            "background": {
+              "color": "#ffc9c9"
+            }
+          },
+          {
+            "id": "ff8a80",
+            "main_item_config": {},
+            "background": {
+              "color": "#ff8a80"
+            }
+          },
+          {
+            "id": "ff5252",
+            "main_item_config": {},
+            "background": {
+              "color": "#ff5252"
+            }
+          },
+          {
+            "id": "ff1744",
+            "main_item_config": {},
+            "background": {
+              "color": "#ff1744"
+            }
+          },
+          {
+            "id": "d50000",
+            "main_item_config": {},
+            "background": {
+              "color": "#d50000"
+            }
+          },
+          {
+            "id": "aa00ff",
+            "main_item_config": {},
+            "background": {
+              "color": "#aa00ff"
+            }
+          },
+          {
+            "id": "d500f9",
+            "main_item_config": {},
+            "background": {
+              "color": "#d500f9"
+            }
+          },
+          {
+            "id": "e040fb",
+            "main_item_config": {},
+            "background": {
+              "color": "#e040fb"
+            }
+          },
+          {
+            "id": "ea80fc",
+            "main_item_config": {},
+            "background": {
+              "color": "#ea80fc"
+            }
+          },
+          {
+            "id": "e2adff",
+            "main_item_config": {},
+            "background": {
+              "color": "#e2adff"
+            }
+          },
+          {
+            "id": "b8bcff",
+            "main_item_config": {},
+            "background": {
+              "color": "#b8bcff"
+            }
+          },
+          {
+            "id": "8c9eff",
+            "main_item_config": {},
+            "background": {
+              "color": "#8c9eff"
+            }
+          },
+          {
+            "id": "536dfe",
+            "main_item_config": {},
+            "background": {
+              "color": "#536dfe"
+            }
+          },
+          {
+            "id": "3d5afe",
+            "main_item_config": {},
+            "background": {
+              "color": "#3d5afe"
+            }
+          },
+          {
+            "id": "304ffe",
+            "main_item_config": {},
+            "background": {
+              "color": "#304ffe"
+            }
+          },
+          {
+            "id": "0091ea",
+            "main_item_config": {},
+            "background": {
+              "color": "#0091ea"
+            }
+          },
+          {
+            "id": "00b0ff",
+            "main_item_config": {},
+            "background": {
+              "color": "#00b0ff"
+            }
+          },
+          {
+            "id": "40c4ff",
+            "main_item_config": {},
+            "background": {
+              "color": "#40c4ff"
+            }
+          },
+          {
+            "id": "80d8ff",
+            "main_item_config": {},
+            "background": {
+              "color": "#80d8ff"
+            }
+          },
+          {
+            "id": "ade2ff",
+            "main_item_config": {},
+            "background": {
+              "color": "#ade2ff"
+            }
+          },
+          {
+            "id": "ccfff3",
+            "main_item_config": {},
+            "background": {
+              "color": "#ccfff3"
+            }
+          },
+          {
+            "id": "a7ffeb",
+            "main_item_config": {},
+            "background": {
+              "color": "#a7ffeb"
+            }
+          },
+          {
+            "id": "64ffda",
+            "main_item_config": {},
+            "background": {
+              "color": "#64ffda"
+            }
+          },
+          {
+            "id": "c6ff00",
+            "main_item_config": {},
+            "background": {
+              "color": "#c6ff00"
+            }
+          },
+          {
+            "id": "eeff41",
+            "main_item_config": {},
+            "background": {
+              "color": "#eeff41"
+            }
+          },
+          {
+            "id": "f4ff81",
+            "main_item_config": {},
+            "background": {
+              "color": "#f4ff81"
+            }
+          },
+          {
+            "id": "f8ffa6",
+            "main_item_config": {},
+            "background": {
+              "color": "#f8ffa6"
+            }
+          },
+          {
+            "id": "ffe57f",
+            "main_item_config": {},
+            "background": {
+              "color": "#ffe57f"
+            }
+          },
+          {
+            "id": "ffd740",
+            "main_item_config": {},
+            "background": {
+              "color": "#ffd740"
+            }
+          },
+          {
+            "id": "ffc400",
+            "main_item_config": {},
+            "background": {
+              "color": "#ffc400"
+            }
+          },
+          {
+            "id": "ffab00",
+            "main_item_config": {},
+            "background": {
+              "color": "#ffab00"
+            }
+          },
+          {
+            "id": "dd2c00",
+            "main_item_config": {},
+            "background": {
+              "color": "#dd2c00"
+            }
+          },
+          {
+            "id": "ff3d00",
+            "main_item_config": {},
+            "background": {
+              "color": "#ff3d00"
+            }
+          },
+          {
+            "id": "ff6e40",
+            "main_item_config": {},
+            "background": {
+              "color": "#ff6e40"
+            }
+          },
+          {
+            "id": "ff9e80",
+            "main_item_config": {},
+            "background": {
+              "color": "#ff9e80"
+            }
+          },
+          {
+            "id": "ffdcd1",
+            "main_item_config": {},
+            "background": {
+              "color": "#ffdcd1"
+            }
+          }
+        ],
+        "title": "Color",
+        "id": "color"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Marble1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/63058043859584679829.jpg"
+            }
+          },
+          {
+            "id": "Marble2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/01410258914206732166.jpg"
+            }
+          },
+          {
+            "id": "Marble4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/07061016833032384736.jpg"
+            }
+          },
+          {
+            "id": "Marble5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/68569283014464788351.jpg"
+            }
+          },
+          {
+            "id": "Marble8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/98720178089568900499.jpg"
+            }
+          },
+          {
+            "id": "Marble10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/72046048077755114014.jpg"
+            }
+          },
+          {
+            "id": "Marble11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/85461551177539748552.jpg"
+            }
+          },
+          {
+            "id": "Marble13",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/27910837055475356788.jpg"
+            }
+          },
+          {
+            "id": "Marble16",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/91216351742388264389.jpg"
+            }
+          },
+          {
+            "id": "Marble17",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/98300368101859495853.jpg"
+            }
+          },
+          {
+            "id": "Marble18",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/27778206793532978644.jpg"
+            }
+          },
+          {
+            "id": "Marble19",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/77156156065658413057.jpg"
+            }
+          },
+          {
+            "id": "Marble20",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/21247814074330291585.jpg"
+            }
+          },
+          {
+            "id": "Marble21",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/99777001977976145340.jpg"
+            }
+          },
+          {
+            "id": "Marble22",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/219a2247-776f-431f-bbb2-be8e24596de6.jpg"
+            }
+          }
+        ],
+        "title": "Marble",
+        "id": "Marble"
+      },
+      {
+        "items": [
+          {
+            "id": "father's_day_1",
+            "main_item_config": {
+              "settings": {
+                "shadow_opacity": 24,
+                "shadow_blur": 83,
+                "shadow_offset_x": 1,
+                "shadow_offset_y": 0
+              },
+              "effects": [
+                {
+                  "effect_name": "Adjust",
+                  "effect_type": "adjust",
+                  "json": "Adjust",
+                  "params": {
+                    "brightness": 29,
+                    "contrast": 28,
+                    "shadows": 7,
+                    "highlights": 0,
+                    "saturation": 0,
+                    "hue": 0,
+                    "temperature": 0,
+                    "clarity": 0,
+                    "noise": 0
+                  }
+                }
+              ]
+            },
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/6a9301d3-bbd8-49cb-a7b5-365e5a498d1f.jpg"
+            }
+          },
+          {
+            "id": "father's_day_2",
+            "main_item_config": {
+              "settings": {
+                "shadow_opacity": 16,
+                "shadow_blur": 82,
+                "shadow_offset_x": 4,
+                "shadow_offset_y": 3
+              },
+              "effects": [
+                {
+                  "effect_name": "Adjust",
+                  "effect_type": "adjust",
+                  "json": "Adjust",
+                  "params": {
+                    "brightness": 21,
+                    "contrast": 11,
+                    "shadows": 0,
+                    "highlights": 0,
+                    "saturation": 0,
+                    "hue": 0,
+                    "temperature": 0,
+                    "clarity": 0,
+                    "noise": 0
+                  }
+                }
+              ]
+            },
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/f5102f23-556c-4d3d-a851-59d1ed828d31.jpg"
+            }
+          },
+          {
+            "id": "father's_day_3",
+            "main_item_config": {
+              "settings": {
+                "shadow_opacity": 18,
+                "shadow_blur": 83,
+                "shadow_offset_x": 5,
+                "shadow_offset_y": 5
+              },
+              "effects": [
+                {
+                  "effect_name": "Adjust",
+                  "effect_type": "adjust",
+                  "json": "Adjust",
+                  "params": {
+                    "brightness": 20,
+                    "contrast": 10,
+                    "shadows": 6,
+                    "highlights": 0,
+                    "saturation": 0,
+                    "hue": 0,
+                    "temperature": -15,
+                    "clarity": 0,
+                    "noise": 0
+                  }
+                }
+              ]
+            },
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/b4062aff-c202-4c0b-a015-0527586b8a8f.jpg"
+            }
+          },
+          {
+            "id": "father's_day_4",
+            "main_item_config": {
+              "settings": {
+                "shadow_opacity": 11,
+                "shadow_blur": 88,
+                "shadow_offset_x": 4,
+                "shadow_offset_y": 2
+              },
+              "effects": [
+                {
+                  "effect_name": "Adjust",
+                  "effect_type": "adjust",
+                  "json": "Adjust",
+                  "params": {
+                    "brightness": 32,
+                    "contrast": 27,
+                    "shadows": 28,
+                    "highlights": 0,
+                    "saturation": 0,
+                    "hue": 0,
+                    "temperature": -13,
+                    "clarity": 0,
+                    "noise": 0
+                  }
+                }
+              ]
+            },
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/56e5fd6e-24f5-4201-a880-503d17e99b01.jpg"
+            }
+          },
+          {
+            "id": "father's_day_5",
+            "main_item_config": {
+              "settings": {
+                "shadow_opacity": 11,
+                "shadow_blur": 89,
+                "shadow_offset_x": -1,
+                "shadow_offset_y": 5
+              },
+              "effects": [
+                {
+                  "effect_name": "Adjust",
+                  "effect_type": "adjust",
+                  "json": "Adjust",
+                  "params": {
+                    "brightness": 29,
+                    "contrast": 14,
+                    "shadows": 4,
+                    "highlights": 0,
+                    "saturation": 12,
+                    "hue": 0,
+                    "temperature": 0,
+                    "clarity": 0,
+                    "noise": 0
+                  }
+                }
+              ]
+            },
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/d2bd4367-71b9-4800-a899-4da4b55a1feb.jpg"
+            }
+          },
+          {
+            "id": "father's_day_6",
+            "main_item_config": {
+              "settings": {
+                "shadow_opacity": 13,
+                "shadow_blur": 86,
+                "shadow_offset_x": 2,
+                "shadow_offset_y": 2
+              },
+              "effects": [
+                {
+                  "effect_name": "Adjust",
+                  "effect_type": "adjust",
+                  "json": "Adjust",
+                  "params": {
+                    "brightness": 25,
+                    "contrast": 16,
+                    "shadows": 18,
+                    "highlights": 0,
+                    "saturation": 14,
+                    "hue": 0,
+                    "temperature": 0,
+                    "clarity": 0,
+                    "noise": 0
+                  }
+                }
+              ]
+            },
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/3c0841e3-efd9-4737-a7bf-05f8a784aae8.jpg"
+            }
+          },
+          {
+            "id": "father's_day_7",
+            "main_item_config": {
+              "settings": {
+                "shadow_opacity": 22,
+                "shadow_blur": 89,
+                "shadow_offset_x": 2,
+                "shadow_offset_y": 2
+              },
+              "effects": [
+                {
+                  "effect_name": "Adjust",
+                  "effect_type": "adjust",
+                  "json": "Adjust",
+                  "params": {
+                    "brightness": 25,
+                    "contrast": 26,
+                    "shadows": 13,
+                    "highlights": 14,
+                    "saturation": 0,
+                    "hue": 0,
+                    "temperature": 0,
+                    "clarity": 0,
+                    "noise": 0
+                  }
+                }
+              ]
+            },
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/751d00ee-4525-4156-96b0-ad3aa5e35c6b.jpg"
+            }
+          },
+          {
+            "id": "father's_day_8",
+            "main_item_config": {
+              "settings": {
+                "shadow_opacity": 11,
+                "shadow_blur": 70,
+                "shadow_offset_x": -1,
+                "shadow_offset_y": 2
+              },
+              "effects": [
+                {
+                  "effect_name": "Adjust",
+                  "effect_type": "adjust",
+                  "json": "Adjust",
+                  "params": {
+                    "brightness": 22,
+                    "contrast": 4,
+                    "shadows": 4,
+                    "highlights": 0,
+                    "saturation": 12,
+                    "hue": 0,
+                    "temperature": 0,
+                    "clarity": 0,
+                    "noise": 0
+                  }
+                }
+              ]
+            },
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/126362ec-df06-4372-8839-90e53e5c4111.jpg"
+            }
+          },
+          {
+            "id": "father's_day_9",
+            "main_item_config": {
+              "settings": {
+                "shadow_opacity": 11,
+                "shadow_blur": 89,
+                "shadow_offset_x": 5,
+                "shadow_offset_y": 5
+              },
+              "effects": [
+                {
+                  "effect_name": "Adjust",
+                  "effect_type": "adjust",
+                  "json": "Adjust",
+                  "params": {
+                    "brightness": 28,
+                    "contrast": 18,
+                    "shadows": 0,
+                    "highlights": 0,
+                    "saturation": 0,
+                    "hue": 0,
+                    "temperature": 0,
+                    "clarity": 0,
+                    "noise": 0
+                  }
+                }
+              ]
+            },
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/d942df31-c186-4d28-8d48-960ea005efac.jpg"
+            }
+          },
+          {
+            "id": "father's_day_10",
+            "main_item_config": {
+              "settings": {
+                "shadow_opacity": 12,
+                "shadow_blur": 91,
+                "shadow_offset_x": -2,
+                "shadow_offset_y": 5
+              },
+              "effects": [
+                {
+                  "effect_name": "Adjust",
+                  "effect_type": "adjust",
+                  "json": "Adjust",
+                  "params": {
+                    "brightness": 19,
+                    "contrast": 11,
+                    "shadows": 0,
+                    "highlights": 0,
+                    "saturation": 0,
+                    "hue": 0,
+                    "temperature": 0,
+                    "clarity": 0,
+                    "noise": 0
+                  }
+                }
+              ]
+            },
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/ab3eb7c7-e1b1-463f-b6db-48052636137d.jpg"
+            }
+          },
+          {
+            "id": "father's_day_11",
+            "main_item_config": {
+              "settings": {
+                "shadow_opacity": 28,
+                "shadow_blur": 84,
+                "shadow_offset_x": 5,
+                "shadow_offset_y": 2
+              },
+              "effects": [
+                {
+                  "effect_name": "Adjust",
+                  "effect_type": "adjust",
+                  "json": "Adjust",
+                  "params": {
+                    "brightness": 13,
+                    "contrast": 12,
+                    "shadows": 5,
+                    "highlights": -14,
+                    "saturation": 0,
+                    "hue": 0,
+                    "temperature": -8,
+                    "clarity": 0,
+                    "noise": 0
+                  }
+                }
+              ]
+            },
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/f8eed53c-cf96-4aaf-b00f-b10fd15a624b.jpg"
+            }
+          },
+          {
+            "id": "father's_day_12",
+            "main_item_config": {
+              "settings": {
+                "shadow_opacity": 24,
+                "shadow_blur": 85,
+                "shadow_offset_x": -3,
+                "shadow_offset_y": 3
+              },
+              "effects": [
+                {
+                  "effect_name": "Adjust",
+                  "effect_type": "adjust",
+                  "json": "Adjust",
+                  "params": {
+                    "brightness": 12,
+                    "contrast": 17,
+                    "shadows": 6,
+                    "highlights": 0,
+                    "saturation": 0,
+                    "hue": 0,
+                    "temperature": -16,
+                    "clarity": 0,
+                    "noise": 0
+                  }
+                }
+              ]
+            },
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/ee582e38-b348-4f1c-97e7-346becf0f27f.jpg"
+            }
+          },
+          {
+            "id": "father's_day_13",
+            "main_item_config": {
+              "settings": {
+                "shadow_opacity": 17,
+                "shadow_blur": 88,
+                "shadow_offset_x": 3,
+                "shadow_offset_y": 3
+              },
+              "effects": [
+                {
+                  "effect_name": "Adjust",
+                  "effect_type": "adjust",
+                  "json": "Adjust",
+                  "params": {
+                    "brightness": 23,
+                    "contrast": 11,
+                    "shadows": 7,
+                    "highlights": 0,
+                    "saturation": 0,
+                    "hue": 0,
+                    "temperature": 0,
+                    "clarity": 0,
+                    "noise": 0
+                  }
+                }
+              ]
+            },
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/a738f6f2-5a45-47f0-9397-014d24a650a2.jpg"
+            }
+          },
+          {
+            "id": "father's_day_14",
+            "main_item_config": {
+              "settings": {
+                "shadow_opacity": 14,
+                "shadow_blur": 84,
+                "shadow_offset_x": -7,
+                "shadow_offset_y": 5
+              },
+              "effects": [
+                {
+                  "effect_name": "Adjust",
+                  "effect_type": "adjust",
+                  "json": "Adjust",
+                  "params": {
+                    "brightness": 14,
+                    "contrast": 9,
+                    "shadows": 0,
+                    "highlights": 0,
+                    "saturation": 0,
+                    "hue": 0,
+                    "temperature": 0,
+                    "clarity": 0,
+                    "noise": 0
+                  }
+                }
+              ]
+            },
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/7a92d0b1-cd3b-4f5c-b0ce-60a26aa744b4.jpg"
+            }
+          },
+          {
+            "id": "father's_day_15",
+            "main_item_config": {
+              "settings": {
+                "shadow_opacity": 12,
+                "shadow_blur": 87,
+                "shadow_offset_x": -1,
+                "shadow_offset_y": 5
+              },
+              "effects": [
+                {
+                  "effect_name": "Adjust",
+                  "effect_type": "adjust",
+                  "json": "Adjust",
+                  "params": {
+                    "brightness": 19,
+                    "contrast": 13,
+                    "shadows": 14,
+                    "highlights": -14,
+                    "saturation": 0,
+                    "hue": 0,
+                    "temperature": 0,
+                    "clarity": 0,
+                    "noise": 0
+                  }
+                }
+              ]
+            },
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/6adc8efd-6c9f-494b-9f0a-1bf602858718.jpg"
+            }
+          }
+        ],
+        "title": "Father's Day",
+        "id": "father's_day"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "summer1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/08ca7212-e2d7-4354-b887-4faad3691943.jpg"
+            }
+          },
+          {
+            "id": "summer2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/d0e25685-0422-4e88-b22f-9852b1a3f4c4.jpg"
+            }
+          },
+          {
+            "id": "summer3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/1c392403-f665-4549-a65d-467339724a4b.jpg"
+            }
+          },
+          {
+            "id": "summer4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/d39eea76-0ff1-40c1-b842-95f575ccf132.jpg"
+            }
+          },
+          {
+            "id": "summer5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/aa264222-2fd1-4c55-aac3-e45453d34822.jpg"
+            }
+          },
+          {
+            "id": "summer6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/48b9253d-c495-48ba-b1aa-f3ea033498cf.jpg"
+            }
+          },
+          {
+            "id": "summer7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/5bddca3e-3f42-41aa-8c00-d4685dff6f49.jpg"
+            }
+          },
+          {
+            "id": "summer8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/4aa54a99-1f9f-4764-9338-afd5d3b41f6f.jpg"
+            }
+          },
+          {
+            "id": "summer9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/7d66caa5-8d30-434a-96d7-5ecfe243b9a9.jpg"
+            }
+          },
+          {
+            "id": "summer10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/e8e584a5-fa05-4a6b-893e-2600dc6abf6c.jpg"
+            }
+          },
+          {
+            "id": "summer11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/071a73e8-ec3b-4fde-a1c3-3575fe4a7591.jpg"
+            }
+          }
+        ],
+        "title": "Summer",
+        "category_id": "summer"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "colorful_summer1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/4ad460a8-be6b-4b9b-8c9c-b98e7691acad.jpg"
+            }
+          },
+          {
+            "id": "colorful_summer2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/9de94ad7-c4db-4278-9f8c-3ca2811eb799.jpg"
+            }
+          },
+          {
+            "id": "colorful_summer3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/1c392403-f665-4549-a65d-467339724a4b.jpg"
+            }
+          },
+          {
+            "id": "colorful_summer4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/0eaa4b69-6abe-489d-9955-11f51aefb601.jpg"
+            }
+          },
+          {
+            "id": "colorful_summer5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/4eac70d6-26c5-4391-9ae1-61db3ee53746.jpg"
+            }
+          },
+          {
+            "id": "colorful_summer6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/5e005d30-77ba-4eba-8863-b289eeb08dbd.jpg"
+            }
+          },
+          {
+            "id": "colorful_summer7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/96b47410-cbbe-4fd5-aa92-a9b9c0887de3.jpg"
+            }
+          },
+          {
+            "id": "colorful_summer8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/0c893637-1dce-4514-b22b-4882ec7b1671.jpg"
+            }
+          }
+        ],
+        "title": "Colorful summer",
+        "category_id": "colorful_summer"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "y2k_1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/2626d000-9461-4340-bab2-e07afcc75dc0.jpg"
+            }
+          },
+          {
+            "id": "y2k_2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/bcc33afe-b140-4737-92a1-b8f8ba24945f.jpg"
+            }
+          },
+          {
+            "id": "y2k_3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/7959b37c-fab2-4339-bf02-f03e7a2e7327.jpg"
+            }
+          },
+          {
+            "id": "y2k_4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/d5359a43-d821-4843-a091-c79057bd0339.jpg"
+            }
+          },
+          {
+            "id": "y2k_5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/5676a342-f980-4eac-9da5-b0bc8ba2c744.jpg"
+            }
+          },
+          {
+            "id": "y2k_6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/737eb4b9-a044-4c40-bb69-81b362888fe0.jpg"
+            }
+          },
+          {
+            "id": "y2k_7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/dd0e4010-c3d6-4d25-a908-73191e4e3c57.jpg"
+            }
+          },
+          {
+            "id": "y2k_8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/e2f98867-1711-40f0-a0d2-820fe18f50b5.jpg"
+            }
+          },
+          {
+            "id": "y2k_9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/45667857-ae47-441d-8250-7a0dbc61c8a2.jpg"
+            }
+          },
+          {
+            "id": "y2k_10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/42879fc6-8264-435b-996e-84ec865da9bb.jpg"
+            }
+          },
+          {
+            "id": "y2k_11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/d7f36d95-1a89-4481-8f8d-0d869b8964ee.jpg"
+            }
+          },
+          {
+            "id": "y2k_12",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/1056d211-a543-4d2a-a76b-3fb65c693fa5.jpg"
+            }
+          },
+          {
+            "id": "y2k_13",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/267b326a-9cc7-4907-b113-fdc3104392fd.jpg"
+            }
+          },
+          {
+            "id": "y2k_14",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/76948f4c-db91-4868-b832-e7b30fa9e030.jpg"
+            }
+          },
+          {
+            "id": "y2k_15",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/212c8bff-2678-4b04-aa80-ada3b8f4bfb1.jpg"
+            }
+          }
+        ],
+        "title": "Y2K",
+        "id": "y2k"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Pink",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/96c7a89e-fa8a-4c28-86d1-d98798d9978b.jpg"
+            }
+          },
+          {
+            "id": "Gradient",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/c4d4b8b2-357f-4df3-8e31-391ea274559e.jpg"
+            }
+          },
+          {
+            "id": "Grey",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/b12473d9-a006-4c2f-a0e1-361c41bb855b.jpg"
+            }
+          },
+          {
+            "id": "Modern",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/7861800a-f3eb-4e50-b6a8-ff83c0e0d94e.jpg"
+            }
+          },
+          {
+            "id": "Black",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/3ef51c61-db08-49e5-b951-36a2e3b1adf9.jpg"
+            }
+          },
+          {
+            "id": "Texture",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/bba04e15-c22e-4021-93a6-9739b937f7f0.jpg"
+            }
+          },
+          {
+            "id": "Abstract",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/68b3315a-aaa3-4395-993d-a5effc43ba37.jpg"
+            }
+          },
+          {
+            "id": "Plant",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/757a1869-b89f-4fc9-a95f-40e0b19ab8b5.jpg"
+            }
+          },
+          {
+            "id": "Office",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/60631a30-d5ea-4e6d-8137-8c50be6b186f.jpg"
+            }
+          }
+        ],
+        "title": "Profile Pictures",
+        "id": "profile_pictures"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "womens_day_1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/c2b14225-24c8-43f8-b04b-87aebcf23ce1.jpg"
+            }
+          },
+          {
+            "id": "womens_day_2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/ab82b40e-7401-4de5-a1b8-d9ab43d1e4d8.jpg"
+            }
+          },
+          {
+            "id": "womens_day_3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/e7ec1082-e7d5-4d11-b5e3-4ef6845a2e17.jpg"
+            }
+          },
+          {
+            "id": "womens_day_4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/04f24033-359c-4eb9-9fa6-3c4262c51e63.jpg"
+            }
+          },
+          {
+            "id": "womens_day_5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/9cfd588c-498c-4624-a47c-c62a482ca659.jpg"
+            }
+          },
+          {
+            "id": "womens_day_6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/8916a199-7bbc-41d3-9923-3249f156a053.jpg"
+            }
+          },
+          {
+            "id": "womens_day_7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/bf773b80-82f2-4ed6-89b8-1950acec12b0.jpg"
+            }
+          },
+          {
+            "id": "womens_day_8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/315a3abd-d77f-44c2-b5a4-1dc03486fb59.jpg"
+            }
+          },
+          {
+            "id": "womens_day_9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/bc6965f8-10e0-4fe8-be92-2ce40e7a3433.jpg"
+            }
+          },
+          {
+            "id": "womens_day_10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/5deede78-608f-46b3-b3a3-074d17f49fe5.jpg"
+            }
+          },
+          {
+            "id": "womens_day_11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/32c113de-2948-41c3-a038-47e1bb85adf7.jpg"
+            }
+          },
+          {
+            "id": "womens_day_12",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/fe52d6e2-c79b-4f3c-a276-59edc2423516.jpg"
+            }
+          },
+          {
+            "id": "womens_day_13",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/5bc6873a-42c2-4e44-9850-50657cfb9615.jpg"
+            }
+          },
+          {
+            "id": "womens_day_14",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/a151ac35-d24a-4b4c-9dd4-572bd1f89bee.jpg"
+            }
+          },
+          {
+            "id": "womens_day_15",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/831740d0-8f3e-4978-bbec-aee04862557c.jpg"
+            }
+          },
+          {
+            "id": "womens_day_16",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/6d52ac53-66a1-4e4f-82a4-cdf69906d303.jpg"
+            }
+          },
+          {
+            "id": "womens_day_17",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/ce25e60f-ebb7-4c44-940b-8a8a8882ba01.jpg"
+            }
+          },
+          {
+            "id": "womens_day_18",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/63bbd931-cc9e-4bc3-8fe4-0bbb9d13d328.jpg"
+            }
+          },
+          {
+            "id": "womens_day_19",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/f6811905-3b05-436a-a920-b973e8ce93d7.jpg"
+            }
+          },
+          {
+            "id": "womens_day_20",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/5900aeb1-31b2-4228-b803-4fb333e675a3.jpg"
+            }
+          }
+        ],
+        "title": "Mother's Day",
+        "id": "womens_day"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "floral_photoshoot_1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/fe0cd3b0-e7f7-44c1-8d75-90e5a8a2ff48.jpg"
+            }
+          },
+          {
+            "id": "floral_photoshoot_2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/a0d3c40e-0bcd-4b67-9e4f-2a353390c918.jpg"
+            }
+          },
+          {
+            "id": "floral_photoshoot_3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/22bd6ce6-f23b-47dd-9da7-24292a71a980.jpg"
+            }
+          },
+          {
+            "id": "floral_photoshoot_4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/ce47da7a-28ab-4248-b3a0-b14a47ef85c0.jpg"
+            }
+          },
+          {
+            "id": "floral_photoshoot_5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/0b64d152-1a1b-4598-9466-3be24095bef9.jpg"
+            }
+          },
+          {
+            "id": "floral_photoshoot_6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/e6d2194a-5968-474d-8699-ece07dbf662e.jpg"
+            }
+          },
+          {
+            "id": "floral_photoshoot_7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/fca93243-603a-47e2-b22f-819ede39d680.jpg"
+            }
+          },
+          {
+            "id": "floral_photoshoot_8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/b1e4f3b7-95c2-4c92-a0fd-6cd3901e37ea.jpg"
+            }
+          },
+          {
+            "id": "floral_photoshoot_9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/c1c4a8ac-d784-47e4-892e-aabaa06961ec.jpg"
+            }
+          },
+          {
+            "id": "floral_photoshoot_10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/ba978b56-ef06-42c9-b5ac-2d5f3bfa807b.jpg"
+            }
+          },
+          {
+            "id": "floral_photoshoot_11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/d94f8dc2-3602-49bb-abaf-236c3097dc97.jpg"
+            }
+          },
+          {
+            "id": "floral_photoshoot_12",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/50277509-4c30-4a11-aac0-10c2eced0822.jpg"
+            }
+          },
+          {
+            "id": "floral_photoshoot_13",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/7c7311d6-a177-4f12-9e6b-1a65d9ecd601.jpg"
+            }
+          },
+          {
+            "id": "floral_photoshoot_14",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/c801990b-0bbc-45b6-9920-f696a9ab4205.jpg"
+            }
+          },
+          {
+            "id": "floral_photoshoot_15",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/51d391c9-15ff-4721-be9e-c8a7fafc48a4.jpg"
+            }
+          },
+          {
+            "id": "floral_photoshoot_16",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/70c637a7-4fa2-4d46-9eb7-a31226320965.jpg"
+            }
+          },
+          {
+            "id": "floral_photoshoot_17",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/265f9f60-a734-469d-b5fe-429873569eed.jpg"
+            }
+          },
+          {
+            "id": "floral_photoshoot_18",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/1afa7fa3-c6d7-49aa-9e34-963a9afa64b2.jpg"
+            }
+          }
+        ],
+        "title": "Floral Photoshoot",
+        "id": "floral_photoshoot"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "floral_shop_15",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/cfa4869d-3c88-4e34-9fef-71fdd58340bd.png"
+            }
+          },
+          {
+            "id": "floral_shop_16",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/2eda20e6-601a-488d-8248-08f45b906e8b.png"
+            }
+          },
+          {
+            "id": "floral_shop_17",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/aa1850c4-c5d6-4ba3-9c14-0a8e1492c03e.png"
+            }
+          },
+          {
+            "id": "floral_shop_18",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/ba5aba2f-73e4-4347-b00e-e05d71edaf83.png"
+            }
+          },
+          {
+            "id": "Blossom",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/3a1d3fcd-7c3e-42a9-9b4d-e8f4c3dc9b69.jpg"
+            }
+          },
+          {
+            "id": "Botanic_Bliss",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/fda45ad7-83a5-41c3-8959-f66758384adc.jpg"
+            }
+          },
+          {
+            "id": "Floral_Heaven",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/38f949a8-e8d5-4913-8e1c-3973be780478.jpg"
+            }
+          },
+          {
+            "id": "Sun_Kissed",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/6df8c561-ef64-416b-b5af-b0fca1fac1d9.jpg"
+            }
+          },
+          {
+            "id": "Wildflower",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/fed71c28-92e8-47e4-9e7b-9f001529a3b6.jpg"
+            }
+          },
+          {
+            "id": "Dreamy_Garden",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/e4fe2b0f-f6b1-43ab-afce-ca54fdfde42e.jpg"
+            }
+          },
+          {
+            "id": "Lavender_Mist",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/cf7bc164-9a59-447b-8aa0-0e71f2dee25d.jpg"
+            }
+          },
+          {
+            "id": "Bloom_&_Glow",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/b2cceb2b-afb7-4438-b36d-04e0bac69512.jpg"
+            }
+          },
+          {
+            "id": "Camellia_Charm",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/fda4b433-9361-49f3-9fa4-595f22e1e3dc.jpg"
+            }
+          },
+          {
+            "id": "Blushing_Booms",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/014694ed-a606-42c0-a01e-f45e983ab8b7.jpg"
+            }
+          },
+          {
+            "id": "Flourish",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/dec3ce33-d802-480a-bbf6-a3bd38e9f5f3.jpg"
+            }
+          },
+          {
+            "id": "Daisy_Delight",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/85c81dbe-0242-4f4b-af5c-ba9034dcb342.jpg"
+            }
+          },
+          {
+            "id": "Lilac",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/b5ed3d08-5128-45c0-858f-0d110983a896.jpg"
+            }
+          },
+          {
+            "id": "Jasmine_Kiss",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/138592df-a78a-4cee-a3d8-5161d7fa9b56.jpg"
+            }
+          },
+          {
+            "id": "Dewy_Rose",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn-cms-uploads.picsart.com/cms-uploads/0bdd2fdf-26c1-4343-9981-6ccd41d0dac5.jpg"
+            }
+          }
+        ],
+        "title": "Floral Shop",
+        "id": "floral_shop"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "BW2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/fe6f22ef-c939-4a7f-b0b6-dac333011097.jpg"
+            }
+          },
+          {
+            "id": "Simple2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/6046d07d-8dc2-477b-b360-7ea7558829c5.jpg"
+            }
+          },
+          {
+            "id": "BW8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/2ef76e6d-09c5-474f-9034-67e32d11d0c8.jpg"
+            }
+          },
+          {
+            "id": "Simple4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/83ffa85f-6ef7-408c-a74f-c8f571de705d.jpg"
+            }
+          },
+          {
+            "id": "BW11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/8f719d71-febc-4a6d-b25d-47d2f7314944.jpg"
+            }
+          },
+          {
+            "id": "BW9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/d235aff3-1f54-481a-9bd6-540c14ab9616.jpg"
+            }
+          },
+          {
+            "id": "Simple7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/91643cf7-df67-4c4f-8af6-6e981084e588.jpg"
+            }
+          },
+          {
+            "id": "Simple8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/f9b588e4-b72e-4942-bbbb-e41fadc24d3f.jpg"
+            }
+          },
+          {
+            "id": "Simple9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/5074c436-a0ff-461a-9914-3a8af0808c8a.jpg"
+            }
+          },
+          {
+            "id": "Simple10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/80685973-be69-4c20-af7d-13ef9524cff0.jpg"
+            }
+          }
+        ],
+        "title": "Simple",
+        "id": "simple"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Newspaper1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/8c471c29-5020-40bf-9134-8633248e8237.jpg"
+            }
+          },
+          {
+            "id": "Newspaper2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/e210279c-796b-44a0-b436-881bf8f258a0.jpg"
+            }
+          },
+          {
+            "id": "Newspaper3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/b92eb5c3-27ff-482b-9df0-d56ecfb9ec12.jpg"
+            }
+          },
+          {
+            "id": "Newspaper4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/eeb56a98-d49f-4aaf-b0a2-df844f32f987.jpg"
+            }
+          },
+          {
+            "id": "Newspaper5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/f90ad644-4400-431c-bf4a-ebd36b67052a.jpg"
+            }
+          },
+          {
+            "id": "Newspaper6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/0d7b9145-d75d-4ae3-b386-e0e3dd06d51e.jpg"
+            }
+          },
+          {
+            "id": "Newspaper7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/9f5d2283-4c09-493a-984f-35c391851bc6.jpg"
+            }
+          },
+          {
+            "id": "Newspaper8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/604e10b6-15f9-41a5-b1a3-7100f7833824.jpg"
+            }
+          },
+          {
+            "id": "Newspaper9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/54f4a67c-75b9-4508-aa65-4844fc5b25e4.jpg"
+            }
+          },
+          {
+            "id": "Newspaper10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/a1951eae-192a-4875-9cfc-e559937748fb.jpg"
+            }
+          },
+          {
+            "id": "Newspaper11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/a0bb604b-2f82-4138-8d20-cc34214a8b44.jpg"
+            }
+          },
+          {
+            "id": "Newspaper12",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/92678f47-5bf4-4b97-88ad-d372b2376e76.jpg"
+            }
+          },
+          {
+            "id": "Newspaper13",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/0edb5aab-71af-4545-86b4-26f617ac574c.jpg"
+            }
+          }
+        ],
+        "title": "Newspaper",
+        "id": "newspaper"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Sheets1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/88661eda-701a-4822-bddd-8962421c08df.jpg"
+            }
+          },
+          {
+            "id": "Sheets2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/41ba34cd-f086-435b-91ab-03872622ae10.jpg"
+            }
+          },
+          {
+            "id": "Sheets3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/c4215e4c-3890-4e4d-8d4b-0d2998f78235.jpg"
+            }
+          },
+          {
+            "id": "Sheets4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/f0fd522c-c9b6-4469-9a72-3cb9da3070fb.jpg"
+            }
+          },
+          {
+            "id": "Sheets5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/8a6bbaf2-82f1-4277-9d9b-31bfd8911fce.jpg"
+            }
+          },
+          {
+            "id": "Sheets6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/4a19d1d7-997a-4e8c-9fd7-5d1df6c4b42a.jpg"
+            }
+          },
+          {
+            "id": "Sheets7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/0ce096b2-23fa-4383-999a-43b8f986eb0c.jpg"
+            }
+          },
+          {
+            "id": "Sheets8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/50dc4fdc-bc86-4aab-9b86-9565d4d48eff.jpg"
+            }
+          },
+          {
+            "id": "Sheets9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/e128a769-d46e-4ea9-9eff-61e697cc3cd4.jpg"
+            }
+          },
+          {
+            "id": "Sheets10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/1843c995-b6e4-447e-8814-413ec79e1262.jpg"
+            }
+          },
+          {
+            "id": "Sheets11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/10508c85-103f-4d9f-b758-62ac5b0b1084.jpg"
+            }
+          },
+          {
+            "id": "Sheets12",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/ef2e899f-4e1b-43de-88b0-9791ca5beaa5.jpg"
+            }
+          },
+          {
+            "id": "Sheets13",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/78635006-cc16-49ed-b6ee-0b0968505a1a.jpg"
+            }
+          },
+          {
+            "id": "Sheets14",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/e47e26cb-b8bb-4a1a-805a-a7e6ed4c7e9e.jpg"
+            }
+          },
+          {
+            "id": "Sheets15",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/6bf29111-b423-4597-863e-4019c729bfe6.jpg"
+            }
+          },
+          {
+            "id": "Sheets16",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/546f4517-d8e6-49c8-a6ed-e84fd4181a02.jpg"
+            }
+          }
+        ],
+        "title": "Sheets",
+        "id": "sheets"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Floral1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/697062be-ed1a-40c0-935c-2e29a368ccd6.jpg"
+            }
+          },
+          {
+            "id": "Floral2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/17cdb187-d80e-484f-9646-b5f5d47bb336.jpg"
+            }
+          },
+          {
+            "id": "Floral3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/0b3eaba7-d638-403d-a8c4-b33a15e79388.jpg"
+            }
+          },
+          {
+            "id": "Floral4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/52dbf77b-bcd5-44ae-a167-3999c9a4dfc5.jpg"
+            }
+          },
+          {
+            "id": "Floral5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/66cb3986-3e82-4659-9e1b-1a1fb8df4193.jpg"
+            }
+          },
+          {
+            "id": "Floral6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/656a878b-db78-4e7e-84ec-02b0d38c1ce0.jpg"
+            }
+          },
+          {
+            "id": "Floral7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/483ccac9-dac9-459b-bca7-c772cd1a2373.jpg"
+            }
+          },
+          {
+            "id": "Floral8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/96afe308-7651-481a-ae40-30acaa73670b.jpg"
+            }
+          },
+          {
+            "id": "Floral9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/c84f4b08-af79-43d5-8650-62aa4f3a7709.jpg"
+            }
+          },
+          {
+            "id": "Floral10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/1bdcd48f-a274-47e8-baff-1d54e072dd74.jpg"
+            }
+          },
+          {
+            "id": "Floral11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/945b1dec-75b1-4850-8c40-b8878afefc62.jpg"
+            }
+          },
+          {
+            "id": "Floral12",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/9a3f6d91-2e51-4fae-821d-4fa240a4344c.jpg"
+            }
+          },
+          {
+            "id": "Floral13",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/7a67b658-0747-4d07-a99f-027ba4aa665e.jpg"
+            }
+          },
+          {
+            "id": "Floral14",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/2e2a6e50-3caf-4f9f-9789-97582b5cd1e7.jpg"
+            }
+          },
+          {
+            "id": "Floral15",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/43e4d96d-82aa-4bb4-9073-19f8273e9fcf.jpg"
+            }
+          },
+          {
+            "id": "Floral16",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/d3c8f9c7-e921-4fd8-ad55-f044288b8408.jpg"
+            }
+          },
+          {
+            "id": "Floral17",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/f3db201c-e3ca-4138-b62f-79f0ec0fd07b.jpg"
+            }
+          },
+          {
+            "id": "Floral18",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/a95815d1-56f5-42a1-bd0d-17af64d8b5eb.jpg"
+            }
+          },
+          {
+            "id": "Floral19",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/2e1351d6-3529-4673-948b-2768cf200f4a.jpg"
+            }
+          },
+          {
+            "id": "Floral18",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/9d831d00-87dd-4691-8324-cc4958d0df51.jpg"
+            }
+          }
+        ],
+        "title": "Floral",
+        "id": "floral"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Walls1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/a9724a5e-edcc-4859-80e6-7ee98050bc27.jpg"
+            }
+          },
+          {
+            "id": "Walls2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/fe3944f7-d382-4137-b263-bd778b15bf93.jpg"
+            }
+          },
+          {
+            "id": "Walls3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/09d7f32a-932e-4d42-af36-892e4160d366.jpg"
+            }
+          },
+          {
+            "id": "Walls4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/a76e5aa2-e02a-41e0-a809-d86a7203fd91.jpg"
+            }
+          },
+          {
+            "id": "Walls5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/e5dd1576-c742-4743-b2ef-a8616ee433d0.jpg"
+            }
+          },
+          {
+            "id": "Walls6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/de395728-c406-448e-83f1-ea8d5603d029.jpg"
+            }
+          },
+          {
+            "id": "Walls7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/fac42602-5c65-427b-893a-8968d99c5d0a.jpg"
+            }
+          },
+          {
+            "id": "Walls8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/f8c3e97a-39c9-410b-b9cc-abbf02a3ae14.jpg"
+            }
+          },
+          {
+            "id": "Walls9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/a671cf43-d742-44a2-904f-2bfe5288d13c.jpg"
+            }
+          },
+          {
+            "id": "Walls10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/96f8b486-b344-4ebf-971d-f5543687ccd3.jpg"
+            }
+          },
+          {
+            "id": "Walls11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/569138b5-a8b8-41ca-ace5-c7b260100a5f.jpg"
+            }
+          },
+          {
+            "id": "Walls12",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/f9eb2128-4d30-4078-835c-f507ffac80cd.jpg"
+            }
+          },
+          {
+            "id": "Walls13",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/4fe7e81e-ad33-4725-8697-130eda9c7a31.jpg"
+            }
+          },
+          {
+            "id": "Walls14",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/a27c9c3f-d59d-4b56-8efe-ff95e8dae85a.jpg"
+            }
+          }
+        ],
+        "title": "Walls",
+        "id": "walls"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "BlurredCity1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/8086d834-aa30-4f26-80f9-55f7cfe3880e.jpg"
+            }
+          },
+          {
+            "id": "BlurredCity2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/067e2be9-3d18-4202-b3b5-a1c66f99eb10.jpg"
+            }
+          },
+          {
+            "id": "BlurredCity3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/ececf8b1-c937-4770-af48-0a549c6c0d0e.jpg"
+            }
+          },
+          {
+            "id": "BlurredCity4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/6a4fe74d-4812-41da-ad49-1bc68d82d0b7.jpg"
+            }
+          },
+          {
+            "id": "BlurredCity5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/452b8210-1e0a-40a2-a91b-137a3b82e5f5.jpg"
+            }
+          },
+          {
+            "id": "BlurredCity6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/e6f8af05-df77-43a1-9fef-e6a15e667ec8.jpg"
+            }
+          },
+          {
+            "id": "BlurredCity7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/9fcca84b-60a3-48ae-9caa-a7d150fc929b.jpg"
+            }
+          },
+          {
+            "id": "BlurredCity8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/8d593d93-719e-4976-a971-6bf19887682d.jpg"
+            }
+          },
+          {
+            "id": "BlurredCity9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/aa33ceae-b2a2-4853-9fde-06022d9c7174.jpg"
+            }
+          }
+        ],
+        "title": "Blurred City",
+        "id": "blurred_city"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Forest2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/589c518c-c23b-4d18-9169-74d3d73a120b.jpg"
+            }
+          },
+          {
+            "id": "Forest3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/4be17228-b44a-4763-9a6d-8b8d4b0dc2ef.jpg"
+            }
+          },
+          {
+            "id": "Forest4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/663e06d7-f3fe-4047-895b-92452e4809bc.jpg"
+            }
+          },
+          {
+            "id": "Forest6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/466278db-3fc0-487e-bb64-9b5404a3c545.jpg"
+            }
+          },
+          {
+            "id": "Forest7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/293ef5f8-5870-4865-b7ee-0f88d67fe140.jpg"
+            }
+          },
+          {
+            "id": "Forest8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/99c838b3-4861-415c-9a34-49a2357ae2d5.jpg"
+            }
+          },
+          {
+            "id": "Forest9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/fef00229-9186-417d-8374-b7c9fdc66d8a.jpg"
+            }
+          },
+          {
+            "id": "Forest10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/0bda9ee6-9bc4-4063-aa62-b79c8fc51e59.jpg"
+            }
+          },
+          {
+            "id": "Forest14",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/5e698944-04cd-419a-b0ac-e43fa4267cbd.jpg"
+            }
+          },
+          {
+            "id": "Forest15",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/ce50b52e-7859-4f90-8579-db4c8cfae907.jpg"
+            }
+          },
+          {
+            "id": "Forest16",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/0d6b0b7c-bedc-4ffe-bd4c-bc716f87d003.jpg"
+            }
+          }
+        ],
+        "title": "Forest",
+        "id": "forest"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Buildings1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/2181d61d-1dbb-4e2c-b21f-3fbd6853b789.jpg"
+            }
+          },
+          {
+            "id": "Buildings17",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/e7029ca0-db9a-45f5-a9a3-3fd4965781d4.jpg"
+            }
+          },
+          {
+            "id": "Buildings19",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/d8e18f72-f576-4e8a-a7e5-2af363f7ffe3.jpg"
+            }
+          },
+          {
+            "id": "Buildings16",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/07ed27d6-8f8b-499f-af91-e7a110276658.jpg"
+            }
+          },
+          {
+            "id": "Buildings5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/150d458c-0f36-4607-bc34-facd44089120.jpg"
+            }
+          },
+          {
+            "id": "Buildings6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/1e7fb674-333e-47e5-bff9-b58fadde2066.jpg"
+            }
+          },
+          {
+            "id": "Buildings7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/21071568-475c-4826-b087-ed882a3366b0.jpg"
+            }
+          },
+          {
+            "id": "Buildings8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/c5e95cc2-30c3-43c6-bd2d-623b1b52c76c.jpg"
+            }
+          },
+          {
+            "id": "Buildings4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/fe633ef7-940e-4af2-b464-21431874c8e2.jpg"
+            }
+          },
+          {
+            "id": "Buildings2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/bb0b51a4-fe56-4125-8814-e181ec52ebad.jpg"
+            }
+          },
+          {
+            "id": "Buildings3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/c4c6fc13-98b5-4016-b3be-90027af22563.jpg"
+            }
+          },
+          {
+            "id": "Buildings9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/97395708-801e-41b9-a53e-7fd0c8a02f78.jpg"
+            }
+          },
+          {
+            "id": "Buildings10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/cb3a1117-9b66-42c3-938f-3f33a3be5701.jpg"
+            }
+          },
+          {
+            "id": "Buildings11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/6ecc7142-abdc-45df-a608-7fdea31e4946.jpg"
+            }
+          },
+          {
+            "id": "Buildings12",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/17020943-0960-4673-bf97-33f26723dfd3.jpg"
+            }
+          },
+          {
+            "id": "Buildings13",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/e0c99a77-272c-4689-87b3-af81e7dbfb04.jpg"
+            }
+          },
+          {
+            "id": "Buildings18",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/24704d2d-656d-4e9d-a20c-7cfe84d31cff.jpg"
+            }
+          },
+          {
+            "id": "Buildings14",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/a433ff52-0acd-4e8f-b26f-9ed5d82f4ae0.jpg"
+            }
+          },
+          {
+            "id": "Buildings15",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/c0365bc2-2830-467b-acfe-91f70f439691.jpg"
+            }
+          },
+          {
+            "id": "Buildings20",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/3d32779d-cd7e-4da0-b6fc-cfdc2501287d.jpg"
+            }
+          }
+        ],
+        "title": "Buildings",
+        "id": "Buildings"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Colorful walls5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/f0cf8bb3-830f-4549-88f1-f804ae575d23.png"
+            }
+          },
+          {
+            "id": "Colorful walls1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/8bfe6541-4682-4db3-b880-0e630f6a17a6.png"
+            }
+          },
+          {
+            "id": "Colorful walls4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/81d4e9a3-3c8f-4692-bdb9-53cde4223c11.png"
+            }
+          },
+          {
+            "id": "Colorful walls2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/f8170d6f-c2db-404d-9fae-47dca847a244.png"
+            }
+          },
+          {
+            "id": "Colorful walls3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/2d3d8b31-ada1-4be4-8ecb-41da1de6b77f.png"
+            }
+          },
+          {
+            "id": "Colorful walls6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/aacdd057-c784-402c-ae34-d0542614e0cd.png"
+            }
+          },
+          {
+            "id": "Colorful walls7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/e093d61e-bdec-4484-87c3-ed9b2781e1f2.png"
+            }
+          },
+          {
+            "id": "Colorful walls8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/9ee452bf-3dac-44f6-be16-7c6a453b7eaf.png"
+            }
+          },
+          {
+            "id": "Colorful walls9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/52399f69-c6cf-465b-b6db-82479997736e.png"
+            }
+          },
+          {
+            "id": "Colorful walls10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/5f1f9abf-345f-4ea6-b87d-5cf344ea99b7.png"
+            }
+          },
+          {
+            "id": "Colorful walls11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/3ba0de6c-e8f0-4ab5-80bc-924096237087.png"
+            }
+          },
+          {
+            "id": "Colorful walls12",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/81817dfb-4082-4e94-a44c-08ce9d2e76e0.png"
+            }
+          },
+          {
+            "id": "Colorful walls13",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/99832d92-34a0-40ae-b6aa-a3a2ccec3c12.png"
+            }
+          },
+          {
+            "id": "Colorful walls14",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/ca623188-8d99-4d4c-98b7-05baaf676fa3.png"
+            }
+          },
+          {
+            "id": "Colorful walls15",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/fdd3add4-23b7-4fb1-b435-9e323894389c.png"
+            }
+          }
+        ],
+        "title": "Colorful walls",
+        "id": "Colorful walls"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Paper_Walls1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/7a80c2ad-15af-4200-a670-aade75ccb174.jpg"
+            }
+          },
+          {
+            "id": "Paper_Walls2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/fe5b3d73-15cc-4303-aa8b-bf017ab86b65.jpg"
+            }
+          },
+          {
+            "id": "Paper_Walls3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/cdf91788-d1d9-44f6-8846-28360e1c18d1.jpg"
+            }
+          },
+          {
+            "id": "Paper_Walls4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/65ca8639-0d30-409e-93d7-2960c5897ab4.jpg"
+            }
+          },
+          {
+            "id": "Paper_Walls5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/389dd11f-6bb7-47a7-818e-87bf645a5026.jpg"
+            }
+          },
+          {
+            "id": "Paper_Walls6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/8eb77d06-60c5-4d6b-9b64-ce000300936b.jpg"
+            }
+          },
+          {
+            "id": "Paper_Walls7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/530bbf6b-4431-4590-84a8-fc4e2c6e929d.jpg"
+            }
+          },
+          {
+            "id": "Paper_Walls8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/1e9ded0f-8108-41da-a709-40dcdd6b454d.jpg"
+            }
+          },
+          {
+            "id": "Paper_Walls9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/65499e03-6087-4b68-9418-9ceb795aef65.jpg"
+            }
+          },
+          {
+            "id": "Paper_Walls10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/09d57107-9b25-4f74-b3bd-9aafe834ec39.jpg"
+            }
+          },
+          {
+            "id": "Paper_Walls11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/c2688f2e-7bb2-4825-9418-3c39ebd18e91.jpg"
+            }
+          },
+          {
+            "id": "Paper_Walls12",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/e4b02f54-e68b-4311-94d8-9995b83565f2.jpg"
+            }
+          },
+          {
+            "id": "Paper_Walls13",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/9688fb3f-455b-498a-8b64-77d7f5ba6260.jpg"
+            }
+          },
+          {
+            "id": "Paper_Walls14",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/74a3be49-a973-4749-9197-eaabfd09a8e7.jpg"
+            }
+          },
+          {
+            "id": "Paper_Walls15",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/24aeb85a-ada5-4888-9f96-440ef972eea5.jpg"
+            }
+          }
+        ],
+        "title": "Paper Walls",
+        "id": "Paper_Walls"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Water16",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/5db78ae5-5e70-449a-b465-2a0e47fc001e.jpg"
+            }
+          },
+          {
+            "id": "Water15",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/8c598733-3ca1-42ed-9745-e3eabe2dfb39.jpg"
+            }
+          },
+          {
+            "id": "Water10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/cdfedf54-d941-42b1-bfc5-63da42ba8278.jpg"
+            }
+          },
+          {
+            "id": "Water11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/48dbc421-f8f8-45ed-b60d-c817033fea30.jpg"
+            }
+          },
+          {
+            "id": "Water12",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/e7cec80f-1a7f-4a29-95d2-bdfb54f03124.jpg"
+            }
+          },
+          {
+            "id": "Water2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/ddba2ac5-7a36-4e1e-9fb5-d3b73810b8ac.jpg"
+            }
+          },
+          {
+            "id": "Water3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/2b813dec-e0b2-48c5-a9b0-278735aca5a3.jpg"
+            }
+          },
+          {
+            "id": "Water4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/9b704341-1526-442a-819d-f02687d1890c.jpg"
+            }
+          },
+          {
+            "id": "Water5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/73f989ae-cb04-423b-9f38-1e7f172be776.jpg"
+            }
+          },
+          {
+            "id": "Water7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/e296ae80-de0e-4e9e-9dfd-08ec57836ac6.jpg"
+            }
+          },
+          {
+            "id": "Water8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/7713c545-c305-4a56-ad47-edb09c993345.jpg"
+            }
+          },
+          {
+            "id": "Water9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/653da2d1-9e6f-40fd-8440-8113ccee9b4c.jpg"
+            }
+          },
+          {
+            "id": "Water13",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/03bbf251-4a35-455a-a92b-53f07663002a.jpg"
+            }
+          },
+          {
+            "id": "Water14",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/fee06e32-f913-4c58-bd3f-bcc64a4510b0.jpg"
+            }
+          },
+          {
+            "id": "Water6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/919a3324-9edd-452e-9f79-12b2891a0d72.jpg"
+            }
+          },
+          {
+            "id": "Water1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/d909d286-91da-4b14-8bc7-4a03c03892be.jpg"
+            }
+          }
+        ],
+        "title": "Water",
+        "id": "Water"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Travel16",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/dbecf7.jpg"
+            }
+          },
+          {
+            "id": "Travel19",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/efdfdb.jpg"
+            }
+          },
+          {
+            "id": "Travel3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/8de6fb.jpg"
+            }
+          },
+          {
+            "id": "Travel17",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/e8f6ff.jpg"
+            }
+          },
+          {
+            "id": "Travel6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/a9cbdc.jpg"
+            }
+          },
+          {
+            "id": "Travel14",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/d5ecf3.jpg"
+            }
+          },
+          {
+            "id": "Travel13",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/d2e0d4.jpg"
+            }
+          },
+          {
+            "id": "Travel4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/87abc9.jpg"
+            }
+          },
+          {
+            "id": "Travel2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/8bc6d6.jpg"
+            }
+          },
+          {
+            "id": "Travel10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/c1bbb6.jpg"
+            }
+          },
+          {
+            "id": "Travel21",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/fff8c7.jpg"
+            }
+          },
+          {
+            "id": "Travel5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/a2e2f9.jpg"
+            }
+          },
+          {
+            "id": "Travel18",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/eef3f8.jpg"
+            }
+          },
+          {
+            "id": "Travel12",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/c7bbbc.jpg"
+            }
+          },
+          {
+            "id": "Travel15",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/dac7c9.jpg"
+            }
+          },
+          {
+            "id": "Travel9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/bef4fb.jpg"
+            }
+          },
+          {
+            "id": "Travel1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/7cb4c9.jpg"
+            }
+          },
+          {
+            "id": "Travel8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/b7dbe6.jpg"
+            }
+          },
+          {
+            "id": "Travel7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/b6c1c9-.jpg"
+            }
+          },
+          {
+            "id": "Travel11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/c1f1ff.jpg"
+            }
+          }
+        ],
+        "title": "Landmarks",
+        "id": "Landmarks"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Shadow9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/14422173713090625931.jpg"
+            }
+          },
+          {
+            "id": "Shadow5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/32934186971050120299.jpg"
+            }
+          },
+          {
+            "id": "Shadow7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/32738146989630524377.jpg"
+            }
+          },
+          {
+            "id": "Shadow4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/87356988996522030833.jpg"
+            }
+          },
+          {
+            "id": "Shadow3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/69849012847605871248.jpg"
+            }
+          },
+          {
+            "id": "Shadow4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/12824703513428290407.jpg"
+            }
+          },
+          {
+            "id": "Shadow1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/36436035543540877014.jpg"
+            }
+          },
+          {
+            "id": "Shadow2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/99371505254000359664.jpg"
+            }
+          },
+          {
+            "id": "Shadow8",
+            "background": {
+              "id": "Shadow4",
+              "main_item_config": {
+                "settings": {
+                  "shadow_opacity": 56,
+                  "shadow_blur": 28,
+                  "shadow_offset_x": 10,
+                  "shadow_offset_y": 7
+                },
+                "effects": [
+                  {
+                    "effect_name": "Adjust",
+                    "effect_type": "adjust",
+                    "json": "Adjust",
+                    "params": {
+                      "brightness": 6,
+                      "contrast": 8,
+                      "shadows": -42,
+                      "highlights": 15,
+                      "saturation": 5,
+                      "hue": 0,
+                      "temperature": 0,
+                      "clarity": 0,
+                      "noise": 0
+                    }
+                  }
+                ]
+              },
+              "result_image": "https://cdn140.picsart.com/72937510010573758144.jpg"
+            },
+            "main_item_config": {}
+          }
+        ],
+        "title": "Shadow",
+        "id": "Shadow"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Nature9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/a6cfda.jpg"
+            }
+          },
+          {
+            "id": "Nature15",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/c2d6e9.jpg"
+            }
+          },
+          {
+            "id": "Nature13",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/c1cbd7.jpg"
+            }
+          },
+          {
+            "id": "Nature10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/a9d6db.jpg"
+            }
+          },
+          {
+            "id": "Nature14",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/c1d6d3.png"
+            }
+          },
+          {
+            "id": "Nature1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/4d8da3.jpg"
+            }
+          },
+          {
+            "id": "Nature11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/b8cde4.jpg"
+            }
+          },
+          {
+            "id": "Nature19",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/dbd0cc.jpg"
+            }
+          },
+          {
+            "id": "Nature18",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/d27b7a.jpg"
+            }
+          },
+          {
+            "id": "Nature17",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/c6d7db.jpg"
+            }
+          },
+          {
+            "id": "Nature6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/82bac7.jpg"
+            }
+          },
+          {
+            "id": "Nature20",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/dbd2ce-.jpg"
+            }
+          },
+          {
+            "id": "Nature4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/25b9bb.jpg"
+            }
+          },
+          {
+            "id": "Nature2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/7ccaf9.jpg"
+            }
+          },
+          {
+            "id": "Nature5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/72a1a3.jpg"
+            }
+          },
+          {
+            "id": "Nature16",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/c5b3a7.jpg"
+            }
+          },
+          {
+            "id": "Nature8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/757c87.jpg"
+            }
+          },
+          {
+            "id": "Nature3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/9cc4d2.jpg"
+            }
+          },
+          {
+            "id": "Nature12",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/bbd0d4.jpg"
+            }
+          },
+          {
+            "id": "Nature21",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/e8af8c.jpg"
+            }
+          }
+        ],
+        "title": "Nature",
+        "id": "Nature"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Minimalistic2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/6b15c26f-fe0d-42d6-b86d-4021bf64cc1d.jpg"
+            }
+          },
+          {
+            "id": "Minimalistic1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/a90ad197-7883-458e-87d6-6076c452597f.jpg"
+            }
+          },
+          {
+            "id": "Minimalistic14",
+            "title": "Minimalistic",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/43b3a95d-df68-4e3b-a636-307d381f8c6a.jpg"
+            }
+          },
+          {
+            "id": "Minimalistic3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/35d4a2bb-9869-4332-b3d9-91201e66c984.jpg"
+            }
+          },
+          {
+            "id": "Minimalistic15",
+            "title": "Minimalistic",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/b505d22b-203a-4088-929f-8dc2ee55f72e.jpg"
+            }
+          },
+          {
+            "id": "Minimalistic11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/df1748a7-ff9b-4eb9-b8a8-28b69db83d06.jpg"
+            }
+          },
+          {
+            "id": "Minimalistic4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/523fa863-c2b9-41ff-9239-88360b46be45.jpg"
+            }
+          },
+          {
+            "id": "Minimalistic5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/e4287859-cf3d-4652-9b6f-a199219241f7.jpg"
+            }
+          },
+          {
+            "id": "Minimalistic6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/954a9705-fbfb-48a7-8b00-d4b4eb20462f.jpg"
+            }
+          },
+          {
+            "id": "Minimalistic7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/dac791da-a607-4dbf-bbae-bab38fc9a000.jpg"
+            }
+          },
+          {
+            "id": "Minimalistic12",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/153e3bbb-9716-4b1d-96f7-21515721b3e3.jpg"
+            }
+          },
+          {
+            "id": "Minimalistic8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/2ec8cf10-bad4-4296-b606-c07c8d3784a0.jpg"
+            }
+          },
+          {
+            "id": "Minimalistic9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/732d44b8-66ae-4876-a6b5-a732679950ac.jpg"
+            }
+          },
+          {
+            "id": "Minimalistic10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/a6dee19d-3650-4f1e-9f6e-47a753626410.jpg"
+            }
+          },
+          {
+            "id": "Minimalistic13",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/61d0cabb-0b07-4d78-8d80-2d26a5a3e632.jpg"
+            }
+          },
+          {
+            "id": "Minimalistic14",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/56227b1e-9c07-4f52-adb0-88aca8cb5245.jpg"
+            }
+          }
+        ],
+        "title": "Minimalistic",
+        "id": "Minimalistic"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Paper1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/1bcfe6e1-f241-465e-a63d-b1d203278bf5.jpg"
+            }
+          },
+          {
+            "id": "Paper2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/0f174a29-ff14-419d-9dca-0728ea20e249.jpg"
+            }
+          },
+          {
+            "id": "Paper3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/adf9f815-9e5e-4816-a86d-95ba10d28bad.jpg"
+            }
+          },
+          {
+            "id": "Paper4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/ef041882-dadf-48a0-8d52-32ec33e7ba5b.jpg"
+            }
+          },
+          {
+            "id": "Paper5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/cf3a9bae-b65a-4981-a257-ad1575b69b99.jpg"
+            }
+          },
+          {
+            "id": "Paper6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/a301fcc2-9024-445e-9be2-b341e35f00e9.jpg"
+            }
+          },
+          {
+            "id": "Paper7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/95fe22bc-11b1-459a-a88f-eea320193ba8.jpg"
+            }
+          },
+          {
+            "id": "Paper8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/4f02a40a-60fa-47e2-982e-87e9acd71557.jpg"
+            }
+          },
+          {
+            "id": "Paper9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/6d460f89-e1fb-448b-9b5e-6a93d263ba00.jpg"
+            }
+          },
+          {
+            "id": "Paper10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/8cc1353c-feb7-4e80-85ba-7b20c9b0d33a.jpg"
+            }
+          },
+          {
+            "id": "Paper11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/3cea6517-13a0-4c11-9f3e-7115037d331d.jpg"
+            }
+          },
+          {
+            "id": "Paper12",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/1af8e2ea-b7fb-448c-b5ef-daa663ef5ba5.jpg"
+            }
+          },
+          {
+            "id": "Paper13",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/d534119f-0623-4c2d-8247-8899904521b7.jpg"
+            }
+          },
+          {
+            "id": "Paper14",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/20ded1da-ea56-48f1-8ad6-9513d7cc828e.jpg"
+            }
+          },
+          {
+            "id": "Paper15",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/0dcaa505-9032-45bb-b36a-55f48fddc888.jpg"
+            }
+          },
+          {
+            "id": "Paper16",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/9710d703-b25c-43af-a62d-0fd6b5f8e305.jpg"
+            }
+          }
+        ],
+        "title": "Paper",
+        "id": "Paper"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Stone Marble1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/2d2e9d11-d3fc-4fbd-a81b-536a003a4598.jpg"
+            }
+          },
+          {
+            "id": "Stone Marble2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/9b94a590-a46d-4f35-a8b8-ce507879f94c.jpg"
+            }
+          },
+          {
+            "id": "Stone Marble3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/8ff57758-5d4a-44e2-a9c5-01419d061c87.jpg"
+            }
+          },
+          {
+            "id": "Stone Marble4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/64bbcf3e-08e5-43d8-8e09-99e23c062fcf.jpg"
+            }
+          },
+          {
+            "id": "Stone Marble5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/e8a8c796-9cbb-4627-ac55-ce3edd681cf8.jpg"
+            }
+          },
+          {
+            "id": "Stone Marble6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/3b077ce4-4563-43c8-88c4-742f9c472208.jpg"
+            }
+          },
+          {
+            "id": "Stone Marble7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/9c0f97d7-eae1-4538-bdfc-ea9f4d4285d0.jpg"
+            }
+          },
+          {
+            "id": "Stone Marble8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/f7fc9535-b281-4f8b-8be5-7ab1321e50da.jpg"
+            }
+          },
+          {
+            "id": "Stone Marble9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/62bba96f-ab83-4bbe-a62d-04c82bcada3b.jpg"
+            }
+          },
+          {
+            "id": "Stone Marble10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/c5bea8b5-3233-4f58-949e-9a35b77bc9d8.jpg"
+            }
+          },
+          {
+            "id": "Stone Marble11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/a2a1beac-df58-43bf-a41a-d08fc3e69d0e.jpg"
+            }
+          },
+          {
+            "id": "Stone Marble12",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/404ea8ec-7d56-46cd-b807-9c767cedaa96.jpg"
+            }
+          },
+          {
+            "id": "Stone Marble13",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/4870168f-8065-46bd-a9bf-17e251b005c6.jpg"
+            }
+          },
+          {
+            "id": "Stone Marble14",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/0ffc55ee-6634-4c86-a39e-c8c8a9080b01.jpg"
+            }
+          },
+          {
+            "id": "Stone Marble15",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/70eae607-f49d-411f-a2d8-c74a43be29f9.jpg"
+            }
+          },
+          {
+            "id": "Stone Marble16",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/39eda5b2-9ada-4a9b-b7a7-aa834625167f.jpg"
+            }
+          },
+          {
+            "id": "Stone Marble17",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/702f092a-ca34-4fa5-9b49-9171adbf919b.jpg"
+            }
+          },
+          {
+            "id": "Stone Marble18",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/c2f9d85c-5af3-4881-bb82-71f6126c81ee.jpg"
+            }
+          },
+          {
+            "id": "Stone Marble19",
+            "title": "Stone Marble",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/81734aff-c1f3-49f7-b2a2-a0c885a5917a.jpg"
+            }
+          },
+          {
+            "id": "Stone Marble20",
+            "title": "Stone Marble",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/f5941594-e983-4be4-9c32-36e82506d891.jpg"
+            }
+          }
+        ],
+        "title": "Stone Marble",
+        "id": "Stone Marble"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Fabric Walls14",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/a11dac90-c2fc-45a7-8526-33bff282c55a.jpg"
+            }
+          },
+          {
+            "id": "Fabric Walls1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/ba234e63-0fa6-4e53-9505-bbe6ed2ba9f3.jpg"
+            }
+          },
+          {
+            "id": "Fabric Walls2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/601b5c4b-a053-4288-9fee-6e65f8a1b5a9.jpg"
+            }
+          },
+          {
+            "id": "Fabric Walls3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/8c0d673e-7c7e-4aa6-96a2-01a661b33858.jpg"
+            }
+          },
+          {
+            "id": "Fabric Walls5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/86e2fb1e-703e-4bd5-9863-6ccb7ab545db.jpg"
+            }
+          },
+          {
+            "id": "Fabric Walls7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/cb636a3f-e41a-4603-8431-d77499c81181.jpg"
+            }
+          },
+          {
+            "id": "Fabric Walls8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/dbbe8a1b-b20c-44ea-8f17-302b56cfa450.jpg"
+            }
+          },
+          {
+            "id": "Fabric Walls9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/3955708c-402f-4ae7-89bd-57941628c0b4.jpg"
+            }
+          },
+          {
+            "id": "Fabric Walls10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/c1e995bd-6b50-4ee2-a2af-ad44220d562e.jpg"
+            }
+          },
+          {
+            "id": "Fabric Walls11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/5c1550b1-cf25-4b81-ab6c-2e31b25ef4d3.jpg"
+            }
+          },
+          {
+            "id": "Fabric Walls12",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/76bdfd6d-44dc-458e-a1ea-60a28d5474d3.jpg"
+            }
+          },
+          {
+            "id": "Fabric Walls13",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/6ac34b09-ca7e-45fa-8a25-d82378e39cf9.jpg"
+            }
+          },
+          {
+            "id": "Fabric Walls4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/46941e86-ce2c-43ec-952b-a7214ccb3b85.jpg"
+            }
+          },
+          {
+            "id": "Fabric Walls6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/5343e51f-4727-4660-9545-55c242742e70.jpg"
+            }
+          }
+        ],
+        "title": "Fabric Walls",
+        "id": "Fabric Walls"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Spa4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/5933e707-2105-45ba-a4ac-dbf0bb458594.jpg"
+            }
+          },
+          {
+            "id": "Spa5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/d4188d82-6712-4660-a5cb-444fee1d3f51.jpg"
+            }
+          },
+          {
+            "id": "Spa6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/40f833b0-6a68-499d-96e9-c01d39401dec.jpg"
+            }
+          },
+          {
+            "id": "Spa7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/63cad03a-a9bd-46d2-8382-09b6db09a154.jpg"
+            }
+          },
+          {
+            "id": "Spa8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/5768a950-cce7-452c-9b8e-d0f3f83d0e72.jpg"
+            }
+          },
+          {
+            "id": "Spa9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/09bada74-f804-47be-baed-419fff9b6f86.jpg"
+            }
+          },
+          {
+            "id": "Spa10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/cb2cec9a-ebf0-4639-8298-88bcf19dcf12.jpg"
+            }
+          },
+          {
+            "id": "Spa11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/6841e083-0c6d-42c5-a2e4-754e3f98e45f.jpg"
+            }
+          },
+          {
+            "id": "Spa12",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/a9440640-96b1-4e77-ae51-5444a02972e1.jpg"
+            }
+          },
+          {
+            "id": "Spa13",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/6ca238b4-d7c4-46d7-b1fc-70ee08efa3e0.jpg"
+            }
+          },
+          {
+            "id": "Spa14",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/ced3a2cb-03da-49c3-a824-1f5dc9c00105.jpg"
+            }
+          },
+          {
+            "id": "Spa3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/60ab4125-6c39-4dc9-9177-4b05dd9d7759.jpg"
+            }
+          },
+          {
+            "id": "Spa1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/8b43ea2a-5136-4219-a84c-fece9bb716f2.jpg"
+            }
+          },
+          {
+            "id": "Spa2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/dbc858cb-143b-435d-8255-a81fb944e8db.jpg"
+            }
+          }
+        ],
+        "title": "Spa",
+        "id": "Spa"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Rainbow6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/rainbow-sky_3-8db4cb.jpg"
+            }
+          },
+          {
+            "id": "Sunset3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/sky-sunrise_sunset-18-fd8683.png"
+            }
+          },
+          {
+            "id": "Sunset8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/sky-sunrise_sunset-5-8872aa.png"
+            }
+          },
+          {
+            "id": "Sunset5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/sky-sunrise_sunset-12-827a9f.png"
+            }
+          },
+          {
+            "id": "Rainbow4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/rainbow-sky_7-7490ba.jpg"
+            }
+          },
+          {
+            "id": "Sunset9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/sky-sunrise_sunset-2-fb886f.png"
+            }
+          },
+          {
+            "id": "Rainbow1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/rainbow-sky_12-6588a1.png"
+            }
+          },
+          {
+            "id": "Sunset4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/sky-sunrise_sunset-17-9396b7.png"
+            }
+          },
+          {
+            "id": "Rainbow3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/rainbow-sky_10-a4bcce.jpg"
+            }
+          },
+          {
+            "id": "Sunset6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/sky-sunrise_sunset-8-8074ac.png"
+            }
+          },
+          {
+            "id": "Sunset2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/sky-sunrise_sunset-19-4893bc.png"
+            }
+          },
+          {
+            "id": "Sunset1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/sky-sunrise_sunset-22-c699bb.png"
+            }
+          },
+          {
+            "id": "Sunset7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/sky-sunrise_sunset-6-8872aa.png"
+            }
+          },
+          {
+            "id": "Rainbow2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/rainbow-sky_11-9db2cc.jpg"
+            }
+          }
+        ],
+        "title": "Sky",
+        "id": "Sky"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Wood12",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/00972903401731191363.jpg"
+            }
+          },
+          {
+            "id": "Wood13",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/39512984160971159023.jpg"
+            }
+          },
+          {
+            "id": "Wood9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/41473394987889583298.jpg"
+            }
+          },
+          {
+            "id": "Wood7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/78850670673577886313.jpg"
+            }
+          },
+          {
+            "id": "Wood8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/82620160410838889225.jpg"
+            }
+          },
+          {
+            "id": "Wood6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/00043548360292852486.jpg"
+            }
+          },
+          {
+            "id": "Wood4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/22372352881989504574.jpg"
+            }
+          }
+        ],
+        "title": "Wood",
+        "id": "Wood"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Fabric11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/ceb9bb.jpg"
+            }
+          },
+          {
+            "id": "Fabric17",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/ebc7de.jpg"
+            }
+          },
+          {
+            "id": "Fabric14",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/dad2c9.jpg"
+            }
+          },
+          {
+            "id": "Fabric12",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/d5c196.jpg"
+            }
+          },
+          {
+            "id": "Fabric2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/7c756f.jpg"
+            }
+          },
+          {
+            "id": "Fabric7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/ad89a0.jpg"
+            }
+          },
+          {
+            "id": "Fabric16",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/e9eeee.jpg"
+            }
+          },
+          {
+            "id": "Fabric8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/b6ecfc.jpg"
+            }
+          },
+          {
+            "id": "Fabric5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/98c9cf.jpg"
+            }
+          },
+          {
+            "id": "Fabric15",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://cdn140.picsart.com/e5aab2.jpg"
+            }
+          }
+        ],
+        "title": "Fabric",
+        "id": "Fabric"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Spring7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/2b0a9888-378c-4adc-ab53-46bf09c6b02d.jpg"
+            }
+          },
+          {
+            "id": "Spring6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/7350dd65-10cc-441f-a9a4-ad5515a342e8.jpg"
+            }
+          },
+          {
+            "id": "Spring13",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/f26ecb92-6953-4df2-9adf-8eabf6a3bec5.jpg"
+            }
+          },
+          {
+            "id": "Spring1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/24fe2613-2413-49d4-b6ec-ab8eacda0127.jpg"
+            }
+          },
+          {
+            "id": "Spring3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/ddc6d104-da02-4eaf-989a-332841f46453.jpg"
+            }
+          },
+          {
+            "id": "Spring2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/08ed46cb-da11-4212-91f6-a06475afe990.jpg"
+            }
+          },
+          {
+            "id": "Spring4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/f02ef330-00b0-4ec7-9763-2502395e4a57.jpg"
+            }
+          },
+          {
+            "id": "Spring5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/9d541b43-87a8-4b72-87df-be3c7399b1b7.jpg"
+            }
+          },
+          {
+            "id": "Spring8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/204ca46b-5672-45e9-84d3-1ebe48401353.jpg"
+            }
+          },
+          {
+            "id": "Spring9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/67a0e5ed-f1c3-4d02-ae16-4d37f30e4226.jpg"
+            }
+          },
+          {
+            "id": "Spring10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/9f144088-736c-421e-8c30-625630cc4e82.jpg"
+            }
+          },
+          {
+            "id": "Spring11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/b9d714f8-9cda-47aa-b049-860e21064b6e.jpg"
+            }
+          },
+          {
+            "id": "Spring12",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/b4b9dcb6-1670-40dd-939e-b5e869682e30.jpg"
+            }
+          },
+          {
+            "id": "Spring14",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/6162e3ff-42e8-4ff9-9858-875ecac2b537.jpg"
+            }
+          },
+          {
+            "id": "Spring15",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/ca96394f-ea75-44fa-b317-07bd4b4e4dc4.jpg"
+            }
+          },
+          {
+            "id": "Spring16",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/d8963f05-9913-4d3f-91dc-0da0554c624c.jpg"
+            }
+          }
+        ],
+        "title": "Spring",
+        "id": "Spring"
+      },
+      {
+        "items": [
+          {
+            "id": "transparent",
+            "main_item_config": {},
+            "background": {
+              "color": "#00FFFFFF"
+            }
+          },
+          {
+            "id": "Wood plates1",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/514fa606-48fd-4bfa-897b-adfc82a7515d.jpg"
+            }
+          },
+          {
+            "id": "Wood plates2",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/1e75facc-2b23-47b3-998e-2552affef865.jpg"
+            }
+          },
+          {
+            "id": "Wood plates3",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/ae379d56-8eb1-4a12-a6cf-fdbfa46aa655.jpg"
+            }
+          },
+          {
+            "id": "Wood plates4",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/025649e0-963b-4930-908e-9c97d907af84.jpg"
+            }
+          },
+          {
+            "id": "Wood plates5",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/e2d9174c-fe69-4871-804f-f50d9c24cce6.jpg"
+            }
+          },
+          {
+            "id": "Wood plates6",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/58e0d7b3-a4b3-44e8-91a3-a0cbd8a8e574.jpg"
+            }
+          },
+          {
+            "id": "Wood plates7",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/b6121ad2-ef1f-496d-8514-604dea90ab48.jpg"
+            }
+          },
+          {
+            "id": "Wood plates8",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/aa222fbc-e335-4a9f-b084-60cb48f8ad6c.jpg"
+            }
+          },
+          {
+            "id": "Wood plates9",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/d8bea57f-7e26-4046-98f1-5e245cd2b18a.jpg"
+            }
+          },
+          {
+            "id": "Wood plates10",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/6180c3b7-98e8-46fd-a63c-3c7eefa9511e.jpg"
+            }
+          },
+          {
+            "id": "Wood plates11",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/9f39f382-a13b-4050-8b59-9cfc203082ec.jpg"
+            }
+          },
+          {
+            "id": "Wood plates12",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/6c870352-1f25-49de-9952-b3102c781c6b.jpg"
+            }
+          },
+          {
+            "id": "Wood plates13",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/d8e27c83-560e-4bb6-9594-06ed3b355782.jpg"
+            }
+          },
+          {
+            "id": "Wood plates14",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/1839f9b5-bf97-4b99-83ef-05ccf88a7874.jpg"
+            }
+          },
+          {
+            "id": "Wood plates15",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/0d2d80e2-dfcb-46f0-a0b5-c605e7a088f7.jpg"
+            }
+          },
+          {
+            "id": "Wood plates16",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/06abacdc-257f-4596-be9a-2da161e208fb.jpg"
+            }
+          },
+          {
+            "id": "Wood plates17",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/e5b76274-9568-419a-822f-d8f66dde6f86.jpg"
+            }
+          },
+          {
+            "id": "Wood plates18",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/4e962af7-b55c-4f22-8601-2999f2314d62.jpg"
+            }
+          },
+          {
+            "id": "Wood plates19",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/5c1ead65-e1e3-42e5-8e04-261be2b85721.jpg"
+            }
+          },
+          {
+            "id": "Wood plates20",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/3c765b96-a6ef-49f8-9997-01c49013f859.jpg"
+            }
+          },
+          {
+            "id": "Wood plates21",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/efbd8773-c093-45c1-bd3e-627ee35057ea.jpg"
+            }
+          },
+          {
+            "id": "Wood plates22",
+            "main_item_config": {},
+            "background": {
+              "result_image": "https://pastatic.picsart.com/cms-pastatic/2dd8c6e4-a271-430c-9fd0-0befc94e6c1d.jpg"
+            }
+          }
+        ],
+        "title": "Wood plates",
+        "id": "Wood plates"
+      }
+    ]
+  }
+}

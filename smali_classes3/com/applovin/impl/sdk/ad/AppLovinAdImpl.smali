@@ -3,49 +3,97 @@
 
 # interfaces
 .implements Lcom/applovin/sdk/AppLovinAd;
+.implements Lcom/applovin/impl/u1;
 
 
 # instance fields
-.field private final a:Landroid/os/Bundle;
+.field private a:Lcom/applovin/impl/u;
 
-.field private b:Lcom/applovin/impl/sdk/ad/d;
+.field private b:Z
 
-.field private c:Lcom/applovin/impl/sdk/ad/f;
-
-.field protected final source:Lcom/applovin/impl/sdk/ad/b;
+.field private c:Lcom/applovin/impl/sdk/ad/c;
 
 
 # direct methods
-.method protected constructor <init>(Lorg/json/JSONObject;Lorg/json/JSONObject;Lcom/applovin/impl/sdk/ad/b;Lcom/applovin/impl/sdk/o;)V
+.method public constructor <init>(Lorg/json/JSONObject;Lorg/json/JSONObject;Lcom/applovin/impl/sdk/l;)V
     .locals 0
 
-    invoke-direct {p0, p1, p2, p4}, Lcom/applovin/impl/sdk/AppLovinAdBase;-><init>(Lorg/json/JSONObject;Lorg/json/JSONObject;Lcom/applovin/impl/sdk/o;)V
-
-    new-instance p1, Landroid/os/Bundle;
-
-    invoke-direct {p1}, Landroid/os/Bundle;-><init>()V
-
-    iput-object p1, p0, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->a:Landroid/os/Bundle;
-
-    iput-object p3, p0, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->source:Lcom/applovin/impl/sdk/ad/b;
+    invoke-direct {p0, p1, p2, p3}, Lcom/applovin/impl/sdk/AppLovinAdBase;-><init>(Lorg/json/JSONObject;Lorg/json/JSONObject;Lcom/applovin/impl/sdk/l;)V
 
     return-void
 .end method
 
+.method private b()J
+    .locals 3
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/AppLovinAdBase;->sdk:Lcom/applovin/impl/sdk/l;
+
+    sget-object v1, Lcom/applovin/impl/c5;->h1:Lcom/applovin/impl/c5;
+
+    invoke-virtual {v0, v1}, Lcom/applovin/impl/sdk/l;->a(Lcom/applovin/impl/c5;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Long;
+
+    invoke-virtual {v0}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v0
+
+    const-string v2, "ad_expiration_ms"
+
+    invoke-virtual {p0, v2, v0, v1}, Lcom/applovin/impl/sdk/AppLovinAdBase;->getLongFromAdObject(Ljava/lang/String;J)J
+
+    move-result-wide v0
+
+    return-wide v0
+.end method
+
 
 # virtual methods
+.method public canExpire()Z
+    .locals 4
+
+    invoke-virtual {p0}, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->getSize()Lcom/applovin/sdk/AppLovinAdSize;
+
+    move-result-object v0
+
+    sget-object v1, Lcom/applovin/sdk/AppLovinAdSize;->INTERSTITIAL:Lcom/applovin/sdk/AppLovinAdSize;
+
+    if-ne v0, v1, :cond_0
+
+    invoke-direct {p0}, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->b()J
+
+    move-result-wide v0
+
+    const-wide/16 v2, 0x0
+
+    cmp-long v0, v0, v2
+
+    if-lez v0, :cond_0
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
 .method public equals(Ljava/lang/Object;)Z
     .locals 6
 
-    instance-of v0, p1, Lcom/applovin/impl/sdk/ad/f;
+    instance-of v0, p1, Lcom/applovin/impl/sdk/ad/c;
 
     if-eqz v0, :cond_0
 
     move-object v0, p1
 
-    check-cast v0, Lcom/applovin/impl/sdk/ad/f;
+    check-cast v0, Lcom/applovin/impl/sdk/ad/c;
 
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/ad/f;->b()Lcom/applovin/sdk/AppLovinAd;
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/ad/c;->c()Lcom/applovin/sdk/AppLovinAd;
 
     move-result-object v0
 
@@ -113,60 +161,28 @@
     return-wide v0
 .end method
 
-.method public getAdValue(Ljava/lang/String;)Ljava/lang/String;
-    .locals 1
-
-    const/4 v0, 0x0
-
-    invoke-virtual {p0, p1, v0}, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->getAdValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p1
-
-    return-object p1
-.end method
-
-.method public getAdValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .locals 2
-
-    new-instance v0, Lorg/json/JSONObject;
-
-    invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
-
-    const-string v1, "ad_values"
-
-    invoke-virtual {p0, v1, v0}, Lcom/applovin/impl/sdk/AppLovinAdBase;->getJsonObjectFromAdObject(Ljava/lang/String;Lorg/json/JSONObject;)Lorg/json/JSONObject;
-
-    move-result-object v0
-
-    invoke-static {v0, p1, p2}, Lcom/applovin/impl/sdk/utils/JsonUtils;->getString(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p1
-
-    return-object p1
-.end method
-
-.method public getAdZone()Lcom/applovin/impl/sdk/ad/d;
+.method public getAdZone()Lcom/applovin/impl/u;
     .locals 6
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->b:Lcom/applovin/impl/sdk/ad/d;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->a:Lcom/applovin/impl/u;
 
     if-eqz v0, :cond_1
 
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/ad/d;->c()Lcom/applovin/sdk/AppLovinAdSize;
+    invoke-virtual {v0}, Lcom/applovin/impl/u;->f()Lcom/applovin/sdk/AppLovinAdSize;
 
     move-result-object v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->b:Lcom/applovin/impl/sdk/ad/d;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->a:Lcom/applovin/impl/u;
 
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/ad/d;->d()Lcom/applovin/sdk/AppLovinAdType;
+    invoke-virtual {v0}, Lcom/applovin/impl/u;->g()Lcom/applovin/sdk/AppLovinAdType;
 
     move-result-object v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->b:Lcom/applovin/impl/sdk/ad/d;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->a:Lcom/applovin/impl/u;
 
     return-object v0
 
@@ -183,7 +199,7 @@
 
     if-nez v0, :cond_1
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->b:Lcom/applovin/impl/sdk/ad/d;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->a:Lcom/applovin/impl/u;
 
     return-object v0
 
@@ -218,27 +234,33 @@
 
     move-result v4
 
-    invoke-static {v1, v2, v0, v3, v4}, Lcom/applovin/impl/sdk/ad/d;->a(Lcom/applovin/sdk/AppLovinAdSize;Lcom/applovin/sdk/AppLovinAdType;Ljava/lang/String;ZZ)Lcom/applovin/impl/sdk/ad/d;
+    invoke-static {v1, v2, v0, v3, v4}, Lcom/applovin/impl/u;->a(Lcom/applovin/sdk/AppLovinAdSize;Lcom/applovin/sdk/AppLovinAdType;Ljava/lang/String;ZZ)Lcom/applovin/impl/u;
 
     move-result-object v0
 
-    iput-object v0, p0, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->b:Lcom/applovin/impl/sdk/ad/d;
+    iput-object v0, p0, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->a:Lcom/applovin/impl/u;
 
     return-object v0
 .end method
 
-.method public getDummyAd()Lcom/applovin/impl/sdk/ad/f;
+.method public getDummyAd()Lcom/applovin/impl/sdk/ad/c;
     .locals 1
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->c:Lcom/applovin/impl/sdk/ad/f;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->c:Lcom/applovin/impl/sdk/ad/c;
 
     return-object v0
 .end method
 
-.method public getMAXAdValues()Landroid/os/Bundle;
-    .locals 1
+.method public getMediationServeId()Ljava/lang/String;
+    .locals 2
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->a:Landroid/os/Bundle;
+    const-string v0, "event_id"
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1}, Lcom/applovin/impl/sdk/AppLovinAdBase;->getStringFromFullResponse(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
 
     return-object v0
 .end method
@@ -249,6 +271,17 @@
 .method public getRawFullResponse()Ljava/lang/String;
     .locals 2
 
+    iget-object v0, p0, Lcom/applovin/impl/sdk/AppLovinAdBase;->synchronizedFullResponse:Lcom/applovin/impl/m5;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Lcom/applovin/impl/m5;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_0
     iget-object v0, p0, Lcom/applovin/impl/sdk/AppLovinAdBase;->fullResponseLock:Ljava/lang/Object;
 
     monitor-enter v0
@@ -292,12 +325,37 @@
     return-object v0
 .end method
 
-.method public getSource()Lcom/applovin/impl/sdk/ad/b;
-    .locals 1
+.method public getTimeToLiveMillis()J
+    .locals 4
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->source:Lcom/applovin/impl/sdk/ad/b;
+    invoke-virtual {p0}, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->canExpire()Z
 
-    return-object v0
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    const-wide v0, 0x7fffffffffffffffL
+
+    return-wide v0
+
+    :cond_0
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    invoke-virtual {p0}, Lcom/applovin/impl/sdk/AppLovinAdBase;->getCreatedAtMillis()J
+
+    move-result-wide v2
+
+    sub-long/2addr v0, v2
+
+    invoke-direct {p0}, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->b()J
+
+    move-result-wide v2
+
+    sub-long/2addr v2, v0
+
+    return-wide v2
 .end method
 
 .method public getType()Lcom/applovin/sdk/AppLovinAdType;
@@ -321,11 +379,11 @@
 .method public getZoneId()Ljava/lang/String;
     .locals 2
 
-    invoke-virtual {p0}, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->getAdZone()Lcom/applovin/impl/sdk/ad/d;
+    invoke-virtual {p0}, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->getAdZone()Lcom/applovin/impl/u;
 
     move-result-object v0
 
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/ad/d;->e()Z
+    invoke-virtual {v0}, Lcom/applovin/impl/u;->i()Z
 
     move-result v0
 
@@ -362,19 +420,19 @@
 .method public hasVideoUrl()Z
     .locals 3
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/AppLovinAdBase;->sdk:Lcom/applovin/impl/sdk/o;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/AppLovinAdBase;->sdk:Lcom/applovin/impl/sdk/l;
 
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/AppLovinAdBase;->sdk:Lcom/applovin/impl/sdk/o;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/AppLovinAdBase;->sdk:Lcom/applovin/impl/sdk/l;
 
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
 
     move-result-object v0
 
@@ -382,7 +440,7 @@
 
     const-string v2, "Attempting to invoke hasVideoUrl() from base ad class"
 
-    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/x;->e(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/p;->b(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_0
     const/4 v0, 0x0
@@ -398,6 +456,14 @@
     move-result-wide v0
 
     long-to-int v0, v0
+
+    return v0
+.end method
+
+.method public isExpired()Z
+    .locals 1
+
+    iget-boolean v0, p0, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->b:Z
 
     return v0
 .end method
@@ -431,10 +497,20 @@
     return v0
 .end method
 
-.method public setDummyAd(Lcom/applovin/impl/sdk/ad/f;)V
+.method public setDummyAd(Lcom/applovin/impl/sdk/ad/c;)V
     .locals 0
 
-    iput-object p1, p0, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->c:Lcom/applovin/impl/sdk/ad/f;
+    iput-object p1, p0, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->c:Lcom/applovin/impl/sdk/ad/c;
+
+    return-void
+.end method
+
+.method public setExpired()V
+    .locals 1
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->b:Z
 
     return-void
 .end method
@@ -443,6 +519,21 @@
     .locals 3
 
     :try_start_0
+    iget-object v0, p0, Lcom/applovin/impl/sdk/AppLovinAdBase;->synchronizedAdObject:Lcom/applovin/impl/m5;
+
+    if-eqz v0, :cond_0
+
+    const-string v1, "shown"
+
+    invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object p1
+
+    invoke-virtual {v0, v1, p1}, Lcom/applovin/impl/m5;->a(Ljava/lang/String;Ljava/lang/Object;)V
+
+    return-void
+
+    :cond_0
     iget-object v0, p0, Lcom/applovin/impl/sdk/AppLovinAdBase;->adObjectLock:Ljava/lang/Object;
 
     monitor-enter v0
@@ -476,56 +567,20 @@
     return-void
 .end method
 
-.method public setMaxAdValue(Ljava/lang/String;Ljava/lang/Object;)V
-    .locals 1
-
-    iget-object v0, p0, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->a:Landroid/os/Bundle;
-
-    invoke-static {p1, p2, v0}, Lcom/applovin/impl/sdk/utils/BundleUtils;->put(Ljava/lang/String;Ljava/lang/Object;Landroid/os/Bundle;)V
-
-    return-void
-.end method
-
-.method public shouldCancelHtmlCachingIfShown()Z
-    .locals 2
-
-    sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
-
-    const-string v1, "chcis"
-
-    invoke-virtual {p0, v1, v0}, Lcom/applovin/impl/sdk/AppLovinAdBase;->getBooleanFromAdObject(Ljava/lang/String;Ljava/lang/Boolean;)Z
-
-    move-result v0
-
-    return v0
-.end method
-
 .method public toString()Ljava/lang/String;
     .locals 3
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v1, "AppLovinAd{adIdNumber="
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {p0}, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->getAdIdNumber()J
 
     move-result-wide v1
 
     invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    const-string v1, ", source="
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p0}, Lcom/applovin/impl/sdk/ad/AppLovinAdImpl;->getSource()Lcom/applovin/impl/sdk/ad/b;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
     const-string v1, ", zoneId=\""
 
@@ -537,13 +592,9 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, "\""
+    const-string v1, "\"}"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const/16 v1, 0x7d
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 

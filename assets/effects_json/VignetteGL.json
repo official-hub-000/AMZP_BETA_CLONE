@@ -1,0 +1,78 @@
+{
+    "name": "VignetteGL",
+    "types": {
+        "int25pType": {
+            "maxValue": 100,
+            "value": 25,
+            "type": "Int",
+            "minValue": 0
+        },
+        "fade0pType": {
+            "priority" : 1000,
+            "maxValue": 100,
+            "value": 0,
+            "parameterType": "kParameterFade",
+            "type": "Int",
+            "minValue": 0
+        }
+    },
+    "params": {
+        "radius": {
+            "base" : "int25pType",
+            "priority" : 900
+        },
+        "color": {
+            "type": "Color",
+            "value": 0
+        },
+        "blendmode": {
+            "priority" : 1500,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Hue",
+                           "Saturation",
+                           "Color",
+                           "Luminosity",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ]
+        },
+        "mode": {
+            "priority" : 800,
+            "type": "Enum",
+            "value": 4,
+            "enumValues": [
+                           "Sqrt",
+                           "Linear",
+                           "Square",
+                           "Cube",
+                           "Sin"
+                           ]
+        },
+        "fade": "fade0pType"
+    }
+}

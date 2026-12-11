@@ -2,14 +2,6 @@
 .super Ljava/lang/Object;
 
 
-# annotations
-.annotation system Ldalvik/annotation/MemberClasses;
-    value = {
-        Lcom/applovin/sdk/AppLovinSdkSettings$TermsFlowSettings;
-    }
-.end annotation
-
-
 # instance fields
 .field private a:Z
 
@@ -19,72 +11,21 @@
 
 .field private d:Z
 
-.field private e:Z
+.field private e:Ljava/lang/String;
 
-.field private f:Z
+.field private f:Ljava/lang/String;
 
 .field private g:Ljava/lang/String;
 
-.field private final h:Lcom/applovin/sdk/AppLovinSdkSettings$TermsFlowSettings;
+.field private final h:Ljava/util/Map;
 
-.field private i:Ljava/util/List;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/List<",
-            "Ljava/lang/String;",
-            ">;"
-        }
-    .end annotation
-.end field
+.field private final i:Ljava/util/Map;
 
-.field private j:Ljava/util/List;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/List<",
-            "Ljava/lang/String;",
-            ">;"
-        }
-    .end annotation
-.end field
+.field private final j:Lcom/applovin/sdk/AppLovinTermsAndPrivacyPolicyFlowSettings;
 
-.field private final k:Ljava/util/Map;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Ljava/lang/String;",
-            ">;"
-        }
-    .end annotation
-.end field
+.field private k:Lcom/applovin/impl/sdk/l;
 
-.field private final l:Ljava/lang/Object;
-
-.field private final localSettings:Ljava/util/Map;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Ljava/lang/Object;",
-            ">;"
-        }
-    .end annotation
-.end field
-
-.field private m:Lcom/applovin/impl/sdk/o;
-
-.field private final metaData:Ljava/util/Map;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Ljava/lang/String;",
-            ">;"
-        }
-    .end annotation
-.end field
-
-.field private n:Ljava/lang/String;
+.field private l:Ljava/lang/String;
 
 
 # direct methods
@@ -95,71 +36,59 @@
 
     const/4 v0, 0x1
 
-    iput-boolean v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->f:Z
+    iput-boolean v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->d:Z
 
-    new-instance v1, Ljava/util/HashMap;
+    invoke-static {}, Lmyobfuscated/S6/a;->y()Ljava/util/Map;
 
-    invoke-direct {v1}, Ljava/util/HashMap;-><init>()V
+    move-result-object v1
 
-    iput-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->localSettings:Ljava/util/Map;
+    iput-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->h:Ljava/util/Map;
 
-    new-instance v1, Ljava/util/HashMap;
+    invoke-static {}, Lmyobfuscated/S6/a;->y()Ljava/util/Map;
 
-    invoke-direct {v1}, Ljava/util/HashMap;-><init>()V
+    move-result-object v1
 
-    iput-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->metaData:Ljava/util/Map;
-
-    sget-object v1, Ljava/util/Collections;->EMPTY_LIST:Ljava/util/List;
-
-    iput-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->i:Ljava/util/List;
-
-    iput-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->j:Ljava/util/List;
-
-    new-instance v1, Ljava/util/HashMap;
-
-    invoke-direct {v1}, Ljava/util/HashMap;-><init>()V
-
-    iput-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->k:Ljava/util/Map;
-
-    new-instance v1, Ljava/lang/Object;
-
-    invoke-direct {v1}, Ljava/lang/Object;-><init>()V
-
-    iput-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->l:Ljava/lang/Object;
+    iput-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->i:Ljava/util/Map;
 
     const-string v1, ""
 
-    iput-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->n:Ljava/lang/String;
-
-    invoke-static {p1}, Lcom/applovin/impl/sdk/utils/v;->a(Landroid/content/Context;)Z
-
-    move-result v1
-
-    iput-boolean v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->a:Z
+    iput-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->l:Ljava/lang/String;
 
     iput-boolean v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->c:Z
 
-    iput-boolean v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->d:Z
+    if-nez p1, :cond_0
 
-    iput-boolean v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->e:Z
+    const-string v0, "AppLovinSdkSettings"
 
-    invoke-static {p1}, Lcom/applovin/impl/b/a/b;->a(Landroid/content/Context;)Lcom/applovin/impl/b/a/c;
+    const-string v1, "context cannot be null. Please provide a valid context."
 
-    move-result-object v0
+    invoke-static {v0, v1}, Lcom/applovin/impl/sdk/p;->h(Ljava/lang/String;Ljava/lang/String;)V
 
-    iput-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->h:Lcom/applovin/sdk/AppLovinSdkSettings$TermsFlowSettings;
-
-    invoke-direct {p0, p1}, Lcom/applovin/sdk/AppLovinSdkSettings;->a(Landroid/content/Context;)V
-
-    if-eqz p1, :cond_0
-
-    invoke-virtual {p1}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+    :cond_0
+    invoke-static {p1}, Lcom/applovin/impl/t7;->e(Landroid/content/Context;)Landroid/content/Context;
 
     move-result-object p1
 
-    iput-object p1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->n:Ljava/lang/String;
+    invoke-static {p1}, Lcom/applovin/impl/t7;->m(Landroid/content/Context;)Z
 
-    :cond_0
+    move-result v0
+
+    iput-boolean v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->a:Z
+
+    invoke-static {p1}, Lcom/applovin/impl/v0;->a(Landroid/content/Context;)Lcom/applovin/impl/privacy/consentFlow/TermsAndPrivacyPolicyFlowSettingsImpl;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->j:Lcom/applovin/sdk/AppLovinTermsAndPrivacyPolicyFlowSettings;
+
+    invoke-virtual {p1}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->l:Ljava/lang/String;
+
+    invoke-direct {p0, p1}, Lcom/applovin/sdk/AppLovinSdkSettings;->a(Landroid/content/Context;)V
+
     return-void
 .end method
 
@@ -170,15 +99,15 @@
 
     move-result-object v0
 
-    const-string v1, "applovin_settings"
-
-    const-string v2, "raw"
-
     invoke-virtual {p1}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v1
 
-    invoke-virtual {v0, v1, v2, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    const-string v2, "applovin_settings"
+
+    const-string v3, "raw"
+
+    invoke-virtual {v0, v2, v3, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v0
 
@@ -189,7 +118,7 @@
     :cond_0
     const/4 v1, 0x0
 
-    invoke-static {v0, p1, v1}, Lcom/applovin/impl/sdk/utils/v;->a(ILandroid/content/Context;Lcom/applovin/impl/sdk/o;)Ljava/lang/String;
+    invoke-static {v0, p1, v1}, Lcom/applovin/impl/t7;->a(ILandroid/content/Context;Lcom/applovin/impl/sdk/l;)Ljava/lang/String;
 
     move-result-object p1
 
@@ -219,57 +148,180 @@
 
     move-result-object p1
 
-    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->l:Ljava/lang/Object;
+    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->h:Ljava/util/Map;
 
-    monitor-enter v0
-
-    :try_start_0
-    iget-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->k:Ljava/util/Map;
-
-    invoke-interface {v1, p1}, Ljava/util/Map;->putAll(Ljava/util/Map;)V
-
-    monitor-exit v0
+    invoke-interface {v0, p1}, Ljava/util/Map;->putAll(Ljava/util/Map;)V
 
     return-void
-
-    :catchall_0
-    move-exception p1
-
-    monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    throw p1
 .end method
 
 
 # virtual methods
-.method protected attachAppLovinSdk(Lcom/applovin/impl/sdk/o;)V
-    .locals 1
+.method public attachAppLovinSdk(Lcom/applovin/impl/sdk/l;)V
+    .locals 5
 
-    iput-object p1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->m:Lcom/applovin/impl/sdk/o;
+    iput-object p1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->k:Lcom/applovin/impl/sdk/l;
 
+    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->e:Ljava/lang/String;
+
+    invoke-static {v0}, Lcom/applovin/impl/sdk/utils/StringUtils;->isValidString(Ljava/lang/String;)Z
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {p1}, Lcom/applovin/impl/sdk/l;->u0()Lcom/applovin/impl/l7;
+
+    move-result-object v0
+
+    iget-object v2, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->e:Ljava/lang/String;
+
+    const-string v3, ","
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v2}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Lcom/applovin/impl/l7;->a(Ljava/util/List;)V
+
+    iput-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->e:Ljava/lang/String;
+
+    :cond_0
+    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->f:Ljava/lang/String;
+
+    if-eqz v0, :cond_2
+
+    invoke-virtual {p1}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
+
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {p1}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
+
+    move-result-object v0
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    const-string v3, "Setting user id: "
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v3, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->f:Ljava/lang/String;
+
+    const-string v4, "AppLovinSdkSettings"
+
+    invoke-static {v2, v3, v0, v4}, Lmyobfuscated/qu/f;->G(Ljava/lang/StringBuilder;Ljava/lang/String;Lcom/applovin/impl/sdk/p;Ljava/lang/String;)V
+
+    :cond_1
+    invoke-virtual {p1}, Lcom/applovin/impl/sdk/l;->y0()Lcom/applovin/impl/s7;
+
+    move-result-object v0
+
+    iget-object v2, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->f:Ljava/lang/String;
+
+    invoke-virtual {v0, v2}, Lcom/applovin/impl/s7;->a(Ljava/lang/String;)V
+
+    iput-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->f:Ljava/lang/String;
+
+    :cond_2
     iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->g:Ljava/lang/String;
 
     invoke-static {v0}, Lcom/applovin/impl/sdk/utils/StringUtils;->isValidString(Ljava/lang/String;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
-
-    invoke-virtual {p1}, Lcom/applovin/impl/sdk/o;->ar()Lcom/applovin/impl/mediation/debugger/ui/testmode/c;
-
-    move-result-object p1
+    if-eqz v0, :cond_3
 
     iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->g:Ljava/lang/String;
 
-    invoke-virtual {p1, v0}, Lcom/applovin/impl/mediation/debugger/ui/testmode/c;->a(Ljava/lang/String;)V
+    invoke-static {v0, p1}, Lcom/applovin/impl/sdk/m;->a(Ljava/lang/String;Lcom/applovin/impl/sdk/l;)V
 
-    const/4 p1, 0x0
+    iput-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->g:Ljava/lang/String;
 
-    iput-object p1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->g:Ljava/lang/String;
+    :cond_3
+    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->i:Ljava/util/Map;
 
-    :cond_0
+    invoke-interface {v0}, Ljava/util/Map;->entrySet()Ljava/util/Set;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :goto_0
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_4
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/util/Map$Entry;
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-interface {v1}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Ljava/lang/String;
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v3, ":"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-interface {v1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/String;
+
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "details"
+
+    invoke-static {v2, v1}, Lcom/applovin/impl/sdk/utils/CollectionUtils;->hashMap(Ljava/lang/String;Ljava/lang/String;)Ljava/util/HashMap;
+
+    move-result-object v1
+
+    invoke-virtual {p1}, Lcom/applovin/impl/sdk/l;->x0()Lcom/applovin/impl/r7;
+
+    move-result-object v2
+
+    sget-object v3, Lcom/applovin/impl/h2;->m:Lcom/applovin/impl/h2;
+
+    const-string v4, "preInitExtraParameter"
+
+    invoke-virtual {v2, v3, v4, v1}, Lcom/applovin/impl/i2;->a(Lcom/applovin/impl/h2;Ljava/lang/String;Ljava/util/Map;)V
+
+    goto :goto_0
+
+    :cond_4
+    iget-object p1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->i:Ljava/util/Map;
+
+    invoke-interface {p1}, Ljava/util/Map;->clear()V
+
     return-void
 .end method
 
@@ -285,12 +337,12 @@
         }
     .end annotation
 
-    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->l:Ljava/lang/Object;
+    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->h:Ljava/util/Map;
 
     monitor-enter v0
 
     :try_start_0
-    iget-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->k:Ljava/util/Map;
+    iget-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->h:Ljava/util/Map;
 
     invoke-static {v1}, Lcom/applovin/impl/sdk/utils/CollectionUtils;->map(Ljava/util/Map;)Ljava/util/Map;
 
@@ -310,42 +362,33 @@
     throw v1
 .end method
 
-.method public getInitializationAdUnitIds()Ljava/util/List;
+.method public getTermsAndPrivacyPolicyFlowSettings()Lcom/applovin/sdk/AppLovinTermsAndPrivacyPolicyFlowSettings;
     .locals 1
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()",
-            "Ljava/util/List<",
-            "Ljava/lang/String;",
-            ">;"
-        }
-    .end annotation
 
-    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->j:Ljava/util/List;
+    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->j:Lcom/applovin/sdk/AppLovinTermsAndPrivacyPolicyFlowSettings;
 
     return-object v0
 .end method
 
-.method public getTermsFlowSettings()Lcom/applovin/sdk/AppLovinSdkSettings$TermsFlowSettings;
+.method public getUserIdentifier()Ljava/lang/String;
     .locals 1
 
-    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->h:Lcom/applovin/sdk/AppLovinSdkSettings$TermsFlowSettings;
+    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->k:Lcom/applovin/impl/sdk/l;
+
+    if-nez v0, :cond_0
+
+    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->f:Ljava/lang/String;
 
     return-object v0
-.end method
 
-.method public getTestDeviceAdvertisingIds()Ljava/util/List;
-    .locals 1
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()",
-            "Ljava/util/List<",
-            "Ljava/lang/String;",
-            ">;"
-        }
-    .end annotation
+    :cond_0
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->y0()Lcom/applovin/impl/s7;
 
-    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->i:Ljava/util/List;
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/applovin/impl/s7;->e()Ljava/lang/String;
+
+    move-result-object v0
 
     return-object v0
 .end method
@@ -354,22 +397,6 @@
     .locals 1
 
     iget-boolean v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->c:Z
-
-    return v0
-.end method
-
-.method public isExceptionHandlerEnabled()Z
-    .locals 1
-
-    iget-boolean v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->d:Z
-
-    return v0
-.end method
-
-.method public isLocationCollectionEnabled()Z
-    .locals 1
-
-    iget-boolean v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->e:Z
 
     return v0
 .end method
@@ -395,11 +422,9 @@
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v1, "setCreativeDebuggerEnabled(creativeDebuggerEnabled="
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
@@ -413,7 +438,7 @@
 
     const-string v1, "AppLovinSdkSettings"
 
-    invoke-static {v1, v0}, Lcom/applovin/impl/sdk/x;->k(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v1, v0}, Lcom/applovin/impl/sdk/p;->e(Ljava/lang/String;Ljava/lang/String;)V
 
     iget-boolean v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->c:Z
 
@@ -424,7 +449,7 @@
     :cond_0
     iput-boolean p1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->c:Z
 
-    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->m:Lcom/applovin/impl/sdk/o;
+    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->k:Lcom/applovin/impl/sdk/l;
 
     if-nez v0, :cond_1
 
@@ -434,84 +459,40 @@
     :cond_1
     if-eqz p1, :cond_2
 
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/o;->ab()Lcom/applovin/impl/a/a/a;
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->z()Lcom/applovin/impl/f1;
 
     move-result-object p1
 
-    invoke-virtual {p1}, Lcom/applovin/impl/a/a/a;->a()V
+    invoke-virtual {p1}, Lcom/applovin/impl/f1;->l()V
 
     return-void
 
     :cond_2
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/o;->ab()Lcom/applovin/impl/a/a/a;
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->z()Lcom/applovin/impl/f1;
 
     move-result-object p1
 
-    invoke-virtual {p1}, Lcom/applovin/impl/a/a/a;->b()V
-
-    return-void
-.end method
-
-.method public setExceptionHandlerEnabled(Z)V
-    .locals 2
-
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v1, "setExceptionHandlerEnabled(exceptionHandlerEnabled="
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
-
-    const-string v1, ")"
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    const-string v1, "AppLovinSdkSettings"
-
-    invoke-static {v1, v0}, Lcom/applovin/impl/sdk/x;->k(Ljava/lang/String;Ljava/lang/String;)V
-
-    iput-boolean p1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->d:Z
+    invoke-virtual {p1}, Lcom/applovin/impl/f1;->k()V
 
     return-void
 .end method
 
 .method public setExtraParameter(Ljava/lang/String;Ljava/lang/String;)V
-    .locals 3
+    .locals 4
 
-    const-string v0, "AppLovinSdkSettings"
+    const-string v0, ", value="
 
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v1, ")"
 
     const-string v2, "setExtraParameter(key="
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {v2, p1, v0, p2, v1}, Lmyobfuscated/k9/d;->n(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v0
 
-    const-string v2, ", value="
+    const-string v1, "AppLovinSdkSettings"
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v2, ")"
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-static {v0, v1}, Lcom/applovin/impl/sdk/x;->k(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v1, v0}, Lcom/applovin/impl/sdk/p;->e(Ljava/lang/String;Ljava/lang/String;)V
 
     invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
@@ -519,23 +500,19 @@
 
     if-eqz v0, :cond_0
 
-    const-string p2, "AppLovinSdkSettings"
+    new-instance p2, Ljava/lang/StringBuilder;
 
-    new-instance v0, Ljava/lang/StringBuilder;
+    const-string v0, "Failed to set extra parameter for null or empty key: "
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {p2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    const-string v1, "Failed to set extra parameter for null or empty key: "
+    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p1
 
-    invoke-static {p2, p1}, Lcom/applovin/impl/sdk/x;->j(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v1, p1}, Lcom/applovin/impl/sdk/p;->h(Ljava/lang/String;Ljava/lang/String;)V
 
     return-void
 
@@ -546,57 +523,67 @@
 
     invoke-virtual {p2}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    move-result-object p2
+    move-result-object v1
 
     goto :goto_0
 
     :cond_1
-    move-object p2, v0
+    move-object v1, v0
 
     :goto_0
-    const-string v1, "test_mode_network"
+    const-string v2, "test_mode_network"
 
-    invoke-virtual {v1, p1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+    invoke-virtual {v2, p1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
-    move-result v1
+    move-result v2
 
-    if-eqz v1, :cond_4
+    if-eqz v2, :cond_4
 
-    iget-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->m:Lcom/applovin/impl/sdk/o;
+    iget-object v2, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->k:Lcom/applovin/impl/sdk/l;
 
-    if-eqz v1, :cond_3
+    if-eqz v2, :cond_3
 
-    invoke-static {p2}, Lcom/applovin/impl/sdk/utils/StringUtils;->isValidString(Ljava/lang/String;)Z
+    invoke-static {v1}, Lcom/applovin/impl/sdk/utils/StringUtils;->isValidString(Ljava/lang/String;)Z
 
-    move-result v1
+    move-result v2
 
-    if-eqz v1, :cond_2
+    if-eqz v2, :cond_2
 
-    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->m:Lcom/applovin/impl/sdk/o;
+    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->k:Lcom/applovin/impl/sdk/l;
 
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/o;->ar()Lcom/applovin/impl/mediation/debugger/ui/testmode/c;
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->u0()Lcom/applovin/impl/l7;
 
     move-result-object v0
 
-    invoke-virtual {v0, p2}, Lcom/applovin/impl/mediation/debugger/ui/testmode/c;->a(Ljava/lang/String;)V
+    const-string v2, ","
 
-    goto :goto_1
+    invoke-virtual {v1, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v2}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Lcom/applovin/impl/l7;->a(Ljava/util/List;)V
+
+    goto :goto_2
 
     :cond_2
-    iget-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->m:Lcom/applovin/impl/sdk/o;
+    iget-object v2, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->k:Lcom/applovin/impl/sdk/l;
 
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/o;->ar()Lcom/applovin/impl/mediation/debugger/ui/testmode/c;
+    invoke-virtual {v2}, Lcom/applovin/impl/sdk/l;->u0()Lcom/applovin/impl/l7;
 
-    move-result-object v1
+    move-result-object v2
 
-    invoke-virtual {v1, v0}, Lcom/applovin/impl/mediation/debugger/ui/testmode/c;->a(Ljava/lang/String;)V
+    invoke-virtual {v2, v0}, Lcom/applovin/impl/l7;->a(Ljava/lang/String;)V
 
-    goto :goto_1
+    goto :goto_2
 
     :cond_3
-    iput-object p2, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->g:Ljava/lang/String;
+    iput-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->e:Ljava/lang/String;
 
-    goto :goto_1
+    goto :goto_2
 
     :cond_4
     const-string v0, "fan"
@@ -605,7 +592,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_5
+    if-nez v0, :cond_8
 
     const-string v0, "esc"
 
@@ -613,193 +600,114 @@
 
     move-result v0
 
-    if-eqz v0, :cond_6
+    if-eqz v0, :cond_5
+
+    goto :goto_1
 
     :cond_5
-    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->n:Ljava/lang/String;
+    const-string v0, "disable_all_logs"
 
-    const-string v1, "com.unity."
-
-    invoke-virtual {v0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_6
+    if-eqz v0, :cond_6
 
-    return-void
+    invoke-static {v1}, Ljava/lang/Boolean;->parseBoolean(Ljava/lang/String;)Z
+
+    move-result v0
+
+    invoke-static {v0}, Lcom/applovin/impl/sdk/p;->a(Z)V
+
+    goto :goto_2
 
     :cond_6
+    const-string v0, "package_name_override"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_9
+
+    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->k:Lcom/applovin/impl/sdk/l;
+
+    if-eqz v0, :cond_7
+
+    invoke-static {v1, v0}, Lcom/applovin/impl/sdk/m;->a(Ljava/lang/String;Lcom/applovin/impl/sdk/l;)V
+
+    goto :goto_2
+
+    :cond_7
+    iput-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->g:Ljava/lang/String;
+
+    goto :goto_2
+
+    :cond_8
     :goto_1
-    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->l:Ljava/lang/Object;
+    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->l:Ljava/lang/String;
 
-    monitor-enter v0
+    const-string v2, "com.unity."
 
-    :try_start_0
-    iget-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->k:Ljava/util/Map;
+    invoke-virtual {v0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
-    invoke-interface {v1, p1, p2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    move-result v0
 
-    monitor-exit v0
+    if-nez v0, :cond_9
 
     return-void
 
-    :catchall_0
-    move-exception p1
+    :cond_9
+    :goto_2
+    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->k:Lcom/applovin/impl/sdk/l;
 
-    monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    throw p1
-.end method
-
-.method public setInitializationAdUnitIds(Ljava/util/List;)V
-    .locals 5
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Ljava/util/List<",
-            "Ljava/lang/String;",
-            ">;)V"
-        }
-    .end annotation
+    if-eqz v0, :cond_a
 
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "setInitializationAdUnitIds(initializationAdUnitIds="
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v2, ":"
 
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, ")"
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object p2
 
-    const-string v1, "AppLovinSdkSettings"
+    const-string v0, "details"
 
-    invoke-static {v1, v0}, Lcom/applovin/impl/sdk/x;->k(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v0, p2}, Lcom/applovin/impl/sdk/utils/CollectionUtils;->hashMap(Ljava/lang/String;Ljava/lang/String;)Ljava/util/HashMap;
 
-    if-eqz p1, :cond_3
+    move-result-object p2
 
-    new-instance v0, Ljava/util/ArrayList;
+    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->k:Lcom/applovin/impl/sdk/l;
 
-    invoke-interface {p1}, Ljava/util/List;->size()I
-
-    move-result v2
-
-    invoke-direct {v0, v2}, Ljava/util/ArrayList;-><init>(I)V
-
-    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-
-    move-result-object p1
-
-    :cond_0
-    :goto_0
-    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_2
-
-    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Ljava/lang/String;
-
-    invoke-static {v2}, Lcom/applovin/impl/sdk/utils/StringUtils;->isValidString(Ljava/lang/String;)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_0
-
-    invoke-virtual {v2}, Ljava/lang/String;->length()I
-
-    move-result v3
-
-    if-lez v3, :cond_0
-
-    invoke-virtual {v2}, Ljava/lang/String;->length()I
-
-    move-result v3
-
-    const/16 v4, 0x10
-
-    if-ne v3, v4, :cond_1
-
-    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    goto :goto_0
-
-    :cond_1
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v4, "Unable to set initialization ad unit id ("
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v2, ") - please make sure it is in the format of XXXXXXXXXXXXXXXX"
-
-    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-static {v1, v2}, Lcom/applovin/impl/sdk/x;->j(Ljava/lang/String;Ljava/lang/String;)V
-
-    goto :goto_0
-
-    :cond_2
-    iput-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->j:Ljava/util/List;
-
-    return-void
-
-    :cond_3
-    sget-object p1, Ljava/util/Collections;->EMPTY_LIST:Ljava/util/List;
-
-    iput-object p1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->j:Ljava/util/List;
-
-    return-void
-.end method
-
-.method public setLocationCollectionEnabled(Z)V
-    .locals 2
-
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v1, "setLocationCollectionEnabled(locationCollectionEnabled="
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
-
-    const-string v1, ")"
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->x0()Lcom/applovin/impl/r7;
 
     move-result-object v0
 
-    const-string v1, "AppLovinSdkSettings"
+    sget-object v2, Lcom/applovin/impl/h2;->m:Lcom/applovin/impl/h2;
 
-    invoke-static {v1, v0}, Lcom/applovin/impl/sdk/x;->k(Ljava/lang/String;Ljava/lang/String;)V
+    const-string v3, "postInitExtraParameter"
 
-    iput-boolean p1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->e:Z
+    invoke-virtual {v0, v2, v3, p2}, Lcom/applovin/impl/i2;->a(Lcom/applovin/impl/h2;Ljava/lang/String;Ljava/util/Map;)V
+
+    goto :goto_3
+
+    :cond_a
+    iget-object p2, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->i:Ljava/util/Map;
+
+    invoke-interface {p2, p1, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :goto_3
+    iget-object p2, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->h:Ljava/util/Map;
+
+    invoke-interface {p2, p1, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     return-void
 .end method
@@ -809,11 +717,9 @@
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v1, "setMuted(muted="
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
@@ -827,7 +733,7 @@
 
     const-string v1, "AppLovinSdkSettings"
 
-    invoke-static {v1, v0}, Lcom/applovin/impl/sdk/x;->k(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v1, v0}, Lcom/applovin/impl/sdk/p;->e(Ljava/lang/String;Ljava/lang/String;)V
 
     iput-boolean p1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->b:Z
 
@@ -839,11 +745,9 @@
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v1, "setShouldFailAdDisplayIfDontKeepActivitiesIsEnabled(shouldFailAdDisplayIfDontKeepActivitiesIsEnabled="
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
@@ -857,33 +761,23 @@
 
     const-string v1, "AppLovinSdkSettings"
 
-    invoke-static {v1, v0}, Lcom/applovin/impl/sdk/x;->k(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v1, v0}, Lcom/applovin/impl/sdk/p;->e(Ljava/lang/String;Ljava/lang/String;)V
 
-    iput-boolean p1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->f:Z
+    iput-boolean p1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->d:Z
 
     return-void
 .end method
 
-.method public setTestDeviceAdvertisingIds(Ljava/util/List;)V
-    .locals 5
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Ljava/util/List<",
-            "Ljava/lang/String;",
-            ">;)V"
-        }
-    .end annotation
+.method public setUserIdentifier(Ljava/lang/String;)V
+    .locals 4
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v1, "setUserIdentifier(userIdentifier="
 
-    const-string v1, "setTestDeviceAdvertisingIds(testDeviceAdvertisingIds="
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     const-string v1, ")"
 
@@ -895,81 +789,96 @@
 
     const-string v1, "AppLovinSdkSettings"
 
-    invoke-static {v1, v0}, Lcom/applovin/impl/sdk/x;->k(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v1, v0}, Lcom/applovin/impl/sdk/p;->e(Ljava/lang/String;Ljava/lang/String;)V
 
-    if-eqz p1, :cond_2
+    invoke-static {p1}, Lcom/applovin/impl/sdk/utils/StringUtils;->isValidString(Ljava/lang/String;)Z
 
-    new-instance v0, Ljava/util/ArrayList;
+    move-result v0
 
-    invoke-interface {p1}, Ljava/util/List;->size()I
+    if-eqz v0, :cond_0
 
-    move-result v2
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
 
-    invoke-direct {v0, v2}, Ljava/util/ArrayList;-><init>(I)V
+    move-result v0
 
-    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    const/16 v2, 0x8
 
-    move-result-object p1
-
-    :goto_0
-    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_1
-
-    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Ljava/lang/String;
-
-    if-eqz v2, :cond_0
-
-    invoke-virtual {v2}, Ljava/lang/String;->length()I
+    invoke-static {v2}, Lcom/applovin/impl/t7;->d(I)I
 
     move-result v3
 
-    const/16 v4, 0x24
+    if-le v0, v3, :cond_0
 
-    if-ne v3, v4, :cond_0
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    const-string v3, "Provided user id longer than supported ("
 
-    goto :goto_0
+    invoke-direct {v0, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v3
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v3, " bytes, "
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-static {v2}, Lcom/applovin/impl/t7;->d(I)I
+
+    move-result v2
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v2, " maximum)"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v2, "AppLovinSdk"
+
+    invoke-static {v2, v0}, Lcom/applovin/impl/sdk/p;->h(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_0
-    new-instance v3, Ljava/lang/StringBuilder;
+    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->k:Lcom/applovin/impl/sdk/l;
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+    if-eqz v0, :cond_2
 
-    const-string v4, "Unable to set test device advertising id ("
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
-    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result v0
 
-    const-string v2, ") - please make sure it is in the format of xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+    if-eqz v0, :cond_1
 
-    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->k:Lcom/applovin/impl/sdk/l;
 
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-static {v1, v2}, Lcom/applovin/impl/sdk/x;->j(Ljava/lang/String;Ljava/lang/String;)V
+    const-string v2, "Setting user id: "
 
-    goto :goto_0
+    invoke-static {v2, p1, v0, v1}, Lmyobfuscated/so/p;->D(Ljava/lang/String;Ljava/lang/String;Lcom/applovin/impl/sdk/p;Ljava/lang/String;)V
 
     :cond_1
-    iput-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->i:Ljava/util/List;
+    iget-object v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->k:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->y0()Lcom/applovin/impl/s7;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Lcom/applovin/impl/s7;->a(Ljava/lang/String;)V
 
     return-void
 
     :cond_2
-    sget-object p1, Ljava/util/Collections;->EMPTY_LIST:Ljava/util/List;
-
-    iput-object p1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->i:Ljava/util/List;
+    iput-object p1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->f:Ljava/lang/String;
 
     return-void
 .end method
@@ -979,11 +888,9 @@
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v1, "setVerboseLogging(isVerboseLoggingEnabled="
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
@@ -997,9 +904,9 @@
 
     const-string v1, "AppLovinSdkSettings"
 
-    invoke-static {v1, v0}, Lcom/applovin/impl/sdk/x;->k(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v1, v0}, Lcom/applovin/impl/sdk/p;->e(Ljava/lang/String;Ljava/lang/String;)V
 
-    invoke-static {}, Lcom/applovin/impl/sdk/utils/v;->a()Z
+    invoke-static {}, Lcom/applovin/impl/t7;->l()Z
 
     move-result v0
 
@@ -1007,11 +914,11 @@
 
     const-string v0, "Ignoring setting of verbose logging - it is configured from Android manifest already."
 
-    invoke-static {v1, v0}, Lcom/applovin/impl/sdk/x;->j(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v1, v0}, Lcom/applovin/impl/sdk/p;->h(Ljava/lang/String;Ljava/lang/String;)V
 
     const/4 v0, 0x0
 
-    invoke-static {v0}, Lcom/applovin/impl/sdk/utils/v;->a(Landroid/content/Context;)Z
+    invoke-static {v0}, Lcom/applovin/impl/t7;->m(Landroid/content/Context;)Z
 
     move-result v0
 
@@ -1019,7 +926,7 @@
 
     const-string p1, "Attempted to programmatically set verbose logging flag to value different from value configured in Android Manifest."
 
-    invoke-static {v1, p1}, Lcom/applovin/impl/sdk/x;->j(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v1, p1}, Lcom/applovin/impl/sdk/p;->h(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_0
     return-void
@@ -1033,21 +940,19 @@
 .method public shouldFailAdDisplayIfDontKeepActivitiesIsEnabled()Z
     .locals 1
 
-    iget-boolean v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->f:Z
+    iget-boolean v0, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->d:Z
 
     return v0
 .end method
 
 .method public toString()Ljava/lang/String;
-    .locals 2
+    .locals 3
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v1, "AppLovinSdkSettings{isVerboseLoggingEnabled="
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     iget-boolean v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->a:Z
 
@@ -1061,59 +966,15 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
-    const-string v1, ", testDeviceAdvertisingIds="
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->i:Ljava/util/List;
-
-    invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v1, ", initializationAdUnitIds="
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-object v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->j:Ljava/util/List;
-
-    invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
     const-string v1, ", creativeDebuggerEnabled="
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     iget-boolean v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->c:Z
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+    const/16 v2, 0x7d
 
-    const-string v1, ", exceptionHandlerEnabled="
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-boolean v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->d:Z
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
-
-    const-string v1, ", locationCollectionEnabled="
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-boolean v1, p0, Lcom/applovin/sdk/AppLovinSdkSettings;->e:Z
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
-
-    const/16 v1, 0x7d
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {v0, v1, v2}, Lmyobfuscated/A7/b;->t(Ljava/lang/StringBuilder;ZC)Ljava/lang/String;
 
     move-result-object v0
 

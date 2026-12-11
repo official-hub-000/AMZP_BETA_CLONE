@@ -1,0 +1,116 @@
+{
+    "graph": {
+        "effect": {
+            "inputs": {
+                "color1": "params:color1.value",
+                "color2": "params:color2.value",
+                "magic1": "params:magic1.value",
+                "magic2": "params:magic2.value",
+                "mask1": "params:mask1.value",
+                "mask2": "params:mask2.value",
+                "mode": "params:mode.value",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "SketcherEffect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "effect.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "memory": {
+        "rs": "s+4*s+s"
+    },
+    "name": "Sketcher1",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "mask1",
+            "type": "int",
+            "value": 10
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "mask2",
+            "type": "int",
+            "value": 0
+        },
+        {
+            "min_max": [
+                0,
+                255
+            ],
+            "name": "magic1",
+            "type": "int",
+            "value": 200
+        },
+        {
+            "min_max": [
+                0,
+                255
+            ],
+            "name": "magic2",
+            "type": "int",
+            "value": 255
+        },
+        {
+            "name": "color1",
+            "type": "color",
+            "value": 0
+        },
+        {
+            "name": "color2",
+            "type": "color",
+            "value": 16777215
+        },
+        {
+            "name": "mode",
+            "private": true,
+            "type": "enum",
+            "value": 1,
+            "values": [
+                "SKETCHER_MODE_1",
+                "SKETCHER_MODE_2"
+            ]
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ],
+    "postLowMemoryNotification": true
+}

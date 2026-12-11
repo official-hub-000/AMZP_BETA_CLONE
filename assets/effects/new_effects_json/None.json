@@ -1,0 +1,25 @@
+{
+    "graph": {
+        "noop": {
+            "inputs": {
+                "value": "inputs:input_image.value"
+            },
+            "kernel": "NoOp"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "name": "None",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "inputs:input_image.value"
+        }
+    ],
+    "version": 1
+}

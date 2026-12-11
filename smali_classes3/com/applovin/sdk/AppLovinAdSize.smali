@@ -5,8 +5,6 @@
 # static fields
 .field public static final BANNER:Lcom/applovin/sdk/AppLovinAdSize;
 
-.field public static final CROSS_PROMO:Lcom/applovin/sdk/AppLovinAdSize;
-
 .field public static final INTERSTITIAL:Lcom/applovin/sdk/AppLovinAdSize;
 
 .field public static final LEADER:Lcom/applovin/sdk/AppLovinAdSize;
@@ -74,14 +72,6 @@
 
     new-instance v0, Lcom/applovin/sdk/AppLovinAdSize;
 
-    const-string v1, "XPROMO"
-
-    invoke-direct {v0, v3, v3, v1}, Lcom/applovin/sdk/AppLovinAdSize;-><init>(IILjava/lang/String;)V
-
-    sput-object v0, Lcom/applovin/sdk/AppLovinAdSize;->CROSS_PROMO:Lcom/applovin/sdk/AppLovinAdSize;
-
-    new-instance v0, Lcom/applovin/sdk/AppLovinAdSize;
-
     const-string v1, "NATIVE"
 
     invoke-direct {v0, v3, v3, v1}, Lcom/applovin/sdk/AppLovinAdSize;-><init>(IILjava/lang/String;)V
@@ -106,7 +96,7 @@
 .end method
 
 .method public static fromString(Ljava/lang/String;)Lcom/applovin/sdk/AppLovinAdSize;
-    .locals 3
+    .locals 2
 
     const-string v0, "BANNER"
 
@@ -153,7 +143,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_6
+    if-nez v0, :cond_5
 
     const-string v0, "INTER"
 
@@ -166,7 +156,7 @@
     goto :goto_0
 
     :cond_3
-    const-string v0, "XPROMO"
+    const-string v0, "NATIVE"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
@@ -174,37 +164,16 @@
 
     if-eqz v0, :cond_4
 
-    sget-object p0, Lcom/applovin/sdk/AppLovinAdSize;->CROSS_PROMO:Lcom/applovin/sdk/AppLovinAdSize;
-
-    return-object p0
-
-    :cond_4
-    const-string v0, "NATIVE"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_5
-
     sget-object p0, Lcom/applovin/sdk/AppLovinAdSize;->NATIVE:Lcom/applovin/sdk/AppLovinAdSize;
 
     return-object p0
 
-    :cond_5
+    :cond_4
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    new-instance v1, Ljava/lang/StringBuilder;
+    const-string v1, "Unknown Ad Size: "
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "Unknown Ad Size: "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {v1, p0}, Lmyobfuscated/k9/d;->m(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -212,7 +181,7 @@
 
     throw v0
 
-    :cond_6
+    :cond_5
     :goto_0
     sget-object p0, Lcom/applovin/sdk/AppLovinAdSize;->INTERSTITIAL:Lcom/applovin/sdk/AppLovinAdSize;
 

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="background_item_size">144.0dp</dimen>
+    <dimen name="card_photos_height_grid">272.0dp</dimen>
+    <dimen name="card_photos_height_line">136.0dp</dimen>
+    <dimen name="color_item_size">72.0dp</dimen>
+    <dimen name="create_flow_item_badge_size">40.0dp</dimen>
+    <dimen name="discovery_category_item_height">110.0dp</dimen>
+    <dimen name="discovery_category_item_margin">8.0dp</dimen>
+    <dimen name="discovery_category_item_width">160.0dp</dimen>
+    <dimen name="discovery_divider_height">2.0dp</dimen>
+    <dimen name="discovery_layout_margin_top">16.0dp</dimen>
+    <dimen name="discovery_layout_padding_bottom">12.0dp</dimen>
+    <dimen name="discovery_padding">16.0dp</dimen>
+    <dimen name="discovery_recycler_view_margin">24.0dp</dimen>
+    <dimen name="invite_friends_between_button_space">16.0dp</dimen>
+    <dimen name="invite_friends_buttons_container_top_margin">24.0dp</dimen>
+    <dimen name="invite_friends_description_text_size">17.0sp</dimen>
+    <dimen name="onboarding_sign_up_right_left_margin">120.0dp</dimen>
+    <dimen name="pill_icon_size">24.0dp</dimen>
+    <dimen name="pill_m2_height">96.0dp</dimen>
+    <dimen name="pill_m2_margin">8.0dp</dimen>
+    <dimen name="pill_width">149.0dp</dimen>
+    <dimen name="register_steps_back_button_margin">24.0dp</dimen>
+    <dimen name="register_steps_extra_line_size">7.0dp</dimen>
+    <dimen name="register_steps_indicator_top_margin">39.0dp</dimen>
+</resources>

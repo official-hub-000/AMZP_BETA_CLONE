@@ -11,7 +11,7 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x0
+    accessFlags = 0x1
     name = null
 .end annotation
 
@@ -23,8 +23,13 @@
 
 
 # direct methods
-.method constructor <init>(Lcom/applovin/mediation/adapters/InneractiveMediationAdapter;Lcom/applovin/mediation/adapter/listeners/MaxRewardedAdapterListener;)V
+.method public constructor <init>(Lcom/applovin/mediation/adapters/InneractiveMediationAdapter;Lcom/applovin/mediation/adapter/listeners/MaxRewardedAdapterListener;)V
     .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
     iput-object p1, p0, Lcom/applovin/mediation/adapters/InneractiveMediationAdapter$4;->this$0:Lcom/applovin/mediation/adapters/InneractiveMediationAdapter;
 
@@ -46,15 +51,11 @@
 
     invoke-virtual {v0, v1}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->log(Ljava/lang/String;)V
 
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/InneractiveMediationAdapter$4;->val$listener:Lcom/applovin/mediation/adapter/listeners/MaxRewardedAdapterListener;
-
-    invoke-interface {v0}, Lcom/applovin/mediation/adapter/listeners/MaxRewardedAdapterListener;->onRewardedAdVideoCompleted()V
-
     return-void
 .end method
 
 .method public onPlayerError()V
-    .locals 4
+    .locals 2
 
     iget-object v0, p0, Lcom/applovin/mediation/adapters/InneractiveMediationAdapter$4;->this$0:Lcom/applovin/mediation/adapters/InneractiveMediationAdapter;
 
@@ -64,13 +65,7 @@
 
     iget-object v0, p0, Lcom/applovin/mediation/adapters/InneractiveMediationAdapter$4;->val$listener:Lcom/applovin/mediation/adapter/listeners/MaxRewardedAdapterListener;
 
-    new-instance v1, Lcom/applovin/mediation/adapter/MaxAdapterError;
-
-    const/16 v2, -0x106d
-
-    const-string v3, "Ad Display Failed"
-
-    invoke-direct {v1, v2, v3}, Lcom/applovin/mediation/adapter/MaxAdapterError;-><init>(ILjava/lang/String;)V
+    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->AD_DISPLAY_FAILED:Lcom/applovin/mediation/adapter/MaxAdapterError;
 
     invoke-interface {v0, v1}, Lcom/applovin/mediation/adapter/listeners/MaxRewardedAdapterListener;->onRewardedAdDisplayFailed(Lcom/applovin/mediation/adapter/MaxAdapterError;)V
 

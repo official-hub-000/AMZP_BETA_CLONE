@@ -2,8 +2,19 @@
 .super Lcom/google/android/material/appbar/AppBarLayout$ScrollingViewBehavior;
 
 
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/google/android/material/search/SearchBar;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "ScrollingViewBehavior"
+.end annotation
+
+
 # instance fields
-.field private db:Z
+.field public g:Z
 
 
 # direct methods
@@ -14,7 +25,7 @@
 
     const/4 v0, 0x0
 
-    iput-boolean v0, p0, Lcom/google/android/material/search/SearchBar$ScrollingViewBehavior;->db:Z
+    iput-boolean v0, p0, Lcom/google/android/material/search/SearchBar$ScrollingViewBehavior;->g:Z
 
     return-void
 .end method
@@ -26,27 +37,40 @@
 
     const/4 p1, 0x0
 
-    iput-boolean p1, p0, Lcom/google/android/material/search/SearchBar$ScrollingViewBehavior;->db:Z
+    iput-boolean p1, p0, Lcom/google/android/material/search/SearchBar$ScrollingViewBehavior;->g:Z
 
     return-void
 .end method
 
 
 # virtual methods
-.method public db(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;)Z
+.method public final h(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;)Z
     .locals 0
 
-    invoke-super {p0, p1, p2, p3}, Lcom/google/android/material/appbar/AppBarLayout$ScrollingViewBehavior;->db(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;)Z
+    invoke-super {p0, p1, p2, p3}, Lcom/google/android/material/appbar/AppBarLayout$ScrollingViewBehavior;->h(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;)Z
 
-    move-result p1
+    iget-boolean p1, p0, Lcom/google/android/material/search/SearchBar$ScrollingViewBehavior;->g:Z
 
-    return p1
-.end method
+    const/4 p2, 0x0
 
-.method protected e()Z
-    .locals 1
+    if-nez p1, :cond_0
 
-    const/4 v0, 0x1
+    instance-of p1, p3, Lcom/google/android/material/appbar/AppBarLayout;
 
-    return v0
+    if-eqz p1, :cond_0
+
+    const/4 p1, 0x1
+
+    iput-boolean p1, p0, Lcom/google/android/material/search/SearchBar$ScrollingViewBehavior;->g:Z
+
+    check-cast p3, Lcom/google/android/material/appbar/AppBarLayout;
+
+    invoke-virtual {p3, p2}, Landroid/view/View;->setBackgroundColor(I)V
+
+    const/4 p1, 0x0
+
+    invoke-virtual {p3, p1}, Lcom/google/android/material/appbar/AppBarLayout;->setTargetElevation(F)V
+
+    :cond_0
+    return p2
 .end method

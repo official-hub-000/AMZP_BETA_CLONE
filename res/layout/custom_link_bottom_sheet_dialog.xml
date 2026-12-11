@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:layout_marginBottom="8.0dp" android:divider="@drawable/challenges_bottom_sheet_divider" android:showDividers="middle"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.appcompat.widget.AppCompatTextView android:textSize="20.0sp" android:textColor="@color/typography" android:gravity="center" android:id="@id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:layout_marginBottom="12.0dp" android:text="Title" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp" />
+    <androidx.core.widget.NestedScrollView android:id="@id/nested_scr_view" android:paddingBottom="64.0dp" android:scrollbars="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/title">
+        <LinearLayout android:orientation="vertical" android:id="@id/nested_container" android:layout_width="match_parent" android:layout_height="wrap_content" android:divider="@drawable/challenges_bottom_sheet_divider" android:showDividers="middle" />
+    </androidx.core.widget.NestedScrollView>
+    <com.picsart.studio.reusableviews.button.PicsartButton android:id="@id/cancel_btn" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="16.0dp" android:layout_alignBottom="@id/nested_scr_view" app:button_text="@string/gen_cancel" app:button_type="large" app:button_view_type="white" />
+</RelativeLayout>

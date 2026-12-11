@@ -1,0 +1,12 @@
+<!--
+  - (c) 2025 Picsart, Inc.  All rights reserved.
+  -->
+
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none"
+  xmlns="http://www.w3.org/2000/svg">
+  <path d="M97 50C97 24.0426 75.9574 3 50 3C24.0426 3 3 24.0426 3 50C3 75.9574 24.0426 97 50 97C75.9574 97 97 75.9574 97 50Z"
+    stroke="white"
+    stroke-width="3"
+    stroke-linecap="round"
+    fill="none"/>
+</svg>

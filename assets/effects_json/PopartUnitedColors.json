@@ -1,0 +1,150 @@
+{
+  "name": "PopartUnitedColors",
+  "localizedNameKey" : "effect_popartcolors",
+  "types": {
+	"fade25pType": {
+	  "priority": 1000,
+	  "maxValue": 100,
+	  "value": 25,
+	  "type": "Int",
+	  "minValue": 0
+	},
+	"int0pType": {
+	  "maxValue": 100,
+	  "value": 0,
+	  "type": "Int",
+	  "minValue": 0
+	}
+  },
+  "params": {
+	"mode3": {
+	  "private": true,
+	  "type": "Enum",
+	  "value": 1,
+	  "enumValues": [
+		"STD",
+		"Red",
+		"Green",
+		"Blue"
+	  ]
+	},
+	"color41": {
+	  "private": true,
+	  "maxValue": 3,
+	  "value": 3,
+	  "type": "Int",
+	  "minValue": 0
+	},
+	"mode1": {
+	  "private": true,
+	  "type": "Enum",
+	  "value": 1,
+	  "enumValues": [
+		"STD",
+		"Red",
+		"Green",
+		"Blue"
+	  ]
+	},
+	"color21": {
+	  "private": true,
+	  "maxValue": 3,
+	  "value": 1,
+	  "type": "Int",
+	  "minValue": 0
+	},
+	"color32": {
+	  "private": true,
+	  "maxValue": 3,
+	  "value": 2,
+	  "type": "Int",
+	  "minValue": 0
+	},
+	"color12": {
+	  "private": true,
+	  "base": "int0pType",
+	  "maxValue": 3
+	},
+	"mode4": {
+	  "private": true,
+	  "type": "Enum",
+	  "value": 1,
+	  "enumValues": [
+		"STD",
+		"Red",
+		"Green",
+		"Blue"
+	  ]
+	},
+	"mode2": {
+	  "private": true,
+	  "type": "Enum",
+	  "value": 1,
+	  "enumValues": [
+		"STD",
+		"Red",
+		"Green",
+		"Blue"
+	  ]
+	},
+	"color31": {
+	  "private": true,
+	  "maxValue": 3,
+	  "value": 2,
+	  "type": "Int",
+	  "minValue": 0
+	},
+	"color42": {
+	  "private": true,
+	  "maxValue": 3,
+	  "value": 3,
+	  "type": "Int",
+	  "minValue": 0
+	},
+	"color11": {
+	  "private": true,
+	  "base": "int0pType",
+	  "maxValue": 3
+	},
+	"fade": "fade25pType",
+	"color22": {
+	  "private": true,
+	  "maxValue": 3,
+	  "value": 1,
+	  "type": "Int",
+	  "minValue": 0
+	},
+	"blendmode": {
+	  "priority": 1500,
+	  "type": "Enum",
+	  "value": 0,
+	  "enumValues": [
+		"Normal",
+		"Multiply",
+		"Screen",
+		"Overlay",
+		"Darken",
+		"Lighten",
+		"ColorDodge",
+		"ColorBurn",
+		"SoftLight",
+		"HardLight",
+		"Difference",
+		"Exclusion",
+		"Clear",
+		"Copy",
+		"SourceIn",
+		"SourceOut",
+		"SourceAtop",
+		"DestinationOver",
+		"DestinationIn",
+		"DestinationOut",
+		"DestinationAtop",
+		"XOR",
+		"PlusDarker",
+		"PlusLighte"
+	  ]
+	}
+  },
+  "copySourceAlpha": false
+}

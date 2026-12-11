@@ -1,0 +1,10 @@
+.class public interface abstract Lcom/google/android/gms/internal/ads/zzcmn;
+.super Ljava/lang/Object;
+
+
+# virtual methods
+.method public abstract getContext()Landroid/content/Context;
+.end method
+
+.method public abstract zzj()Landroid/app/Activity;
+.end method

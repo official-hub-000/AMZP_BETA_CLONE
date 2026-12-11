@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/fte_popup_container" android:background="@drawable/info_popup_white_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:elevation="4.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:fresco="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/imageContainer" android:layout_width="match_parent" android:layout_height="wrap_content" fresco:layout_constraintEnd_toEndOf="parent" fresco:layout_constraintStart_toStartOf="parent" fresco:layout_constraintTop_toTopOf="parent">
+        <com.facebook.drawee.view.SimpleDraweeView android:id="@id/imageView" android:layout_width="match_parent" android:layout_height="wrap_content" fresco:fadeDuration="200" />
+        <com.facebook.drawee.view.SimpleDraweeView android:layout_gravity="end|bottom" android:id="@id/image_premium_icon" android:visibility="gone" android:layout_width="36.0dp" android:layout_height="36.0dp" android:layout_marginBottom="4.0dp" android:layout_marginEnd="4.0dp" />
+    </FrameLayout>
+    <View android:id="@id/divider_horizontal" android:background="@color/black_22_20" android:layout_width="0.0dp" android:layout_height="@dimen/item_info_divider_size" fresco:layout_constraintEnd_toEndOf="parent" fresco:layout_constraintStart_toStartOf="parent" fresco:layout_constraintTop_toBottomOf="@id/imageContainer" />
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" fresco:layout_constraintBottom_toBottomOf="parent" fresco:layout_constraintEnd_toEndOf="parent" fresco:layout_constraintStart_toStartOf="parent" fresco:layout_constraintTop_toBottomOf="@id/imageContainer">
+        <TextView android:textColor="@color/popup_text_color_selector" android:gravity="center" android:id="@id/addBtn" android:layout_width="match_parent" android:layout_height="@dimen/item_info_popup_top_padding" android:text="@string/add_objects_add" />
+        <View android:id="@id/divider" android:background="@color/black_22_20" android:layout_width="match_parent" android:layout_height="@dimen/item_info_divider_size" />
+        <TextView android:textColor="@color/popup_text_color_selector" android:gravity="center" android:id="@id/saveBtn" android:layout_width="match_parent" android:layout_height="@dimen/item_info_popup_top_padding" android:text="Save to collections" />
+        <View android:id="@id/report_divider" android:background="@color/black_22_20" android:layout_width="match_parent" android:layout_height="@dimen/item_info_divider_size" />
+        <TextView android:textColor="@color/popup_text_color_selector" android:gravity="center" android:id="@id/report" android:layout_width="match_parent" android:layout_height="@dimen/item_info_popup_top_padding" android:text="@string/report" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

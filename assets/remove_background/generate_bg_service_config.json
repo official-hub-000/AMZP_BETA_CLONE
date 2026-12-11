@@ -1,0 +1,19 @@
+{
+  "configuration": {
+    "name": "text2image",
+    "service_base_url": "https://ai.picsart.com/gw1/text-to-image-middleware/v2/",
+    "service_path": "task/",
+    "max_apply_attempts": 30,
+    "min_delay": 1000
+  },
+  "batch_configuration": {
+    "preferred_size": 4,
+    "task_type": "t2i",
+    "remove_extra_spaces": true,
+    "image_size": 512
+  },
+  "publicity_maker_config": {
+    "base_url": "https://ai.picsart.com/gw1/text-to-image-middleware/v1/",
+    "service_path": "photos/visibility"
+  }
+}

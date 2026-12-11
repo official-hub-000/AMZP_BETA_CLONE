@@ -16,11 +16,13 @@
 
 .field private final e:J
 
-.field private final f:Lcom/applovin/mediation/MaxError;
+.field private final f:Ljava/lang/String;
+
+.field private final g:Lcom/applovin/mediation/MaxError;
 
 
 # direct methods
-.method public constructor <init>(Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;Lcom/applovin/mediation/MaxMediatedNetworkInfo;Landroid/os/Bundle;ZJLcom/applovin/mediation/MaxError;)V
+.method public constructor <init>(Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;Lcom/applovin/mediation/MaxMediatedNetworkInfo;Landroid/os/Bundle;ZJLjava/lang/String;Lcom/applovin/mediation/MaxError;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,14 +37,16 @@
 
     iput-wide p5, p0, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->e:J
 
-    iput-object p7, p0, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->f:Lcom/applovin/mediation/MaxError;
+    iput-object p7, p0, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->f:Ljava/lang/String;
+
+    iput-object p8, p0, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->g:Lcom/applovin/mediation/MaxError;
 
     return-void
 .end method
 
 
 # virtual methods
-.method protected canEqual(Ljava/lang/Object;)Z
+.method public canEqual(Ljava/lang/Object;)Z
     .locals 0
 
     instance-of p1, p1, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;
@@ -183,6 +187,31 @@
     return v2
 
     :cond_a
+    invoke-virtual {p0}, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->getBCode()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p1}, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->getBCode()Ljava/lang/String;
+
+    move-result-object v3
+
+    if-nez v1, :cond_b
+
+    if-eqz v3, :cond_c
+
+    goto :goto_3
+
+    :cond_b
+    invoke-virtual {v1, v3}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_c
+
+    :goto_3
+    return v2
+
+    :cond_c
     invoke-virtual {p0}, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->getError()Lcom/applovin/mediation/MaxError;
 
     move-result-object v1
@@ -191,23 +220,23 @@
 
     move-result-object p1
 
-    if-nez v1, :cond_b
+    if-nez v1, :cond_d
 
-    if-eqz p1, :cond_c
+    if-eqz p1, :cond_e
 
-    goto :goto_3
+    goto :goto_4
 
-    :cond_b
+    :cond_d
     invoke-virtual {v1, p1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_c
+    if-nez p1, :cond_e
 
-    :goto_3
+    :goto_4
     return v2
 
-    :cond_c
+    :cond_e
     return v0
 .end method
 
@@ -215,6 +244,14 @@
     .locals 1
 
     iget-object v0, p0, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->a:Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;
+
+    return-object v0
+.end method
+
+.method public getBCode()Ljava/lang/String;
+    .locals 1
+
+    iget-object v0, p0, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->f:Ljava/lang/String;
 
     return-object v0
 .end method
@@ -230,7 +267,7 @@
 .method public getError()Lcom/applovin/mediation/MaxError;
     .locals 1
 
-    iget-object v0, p0, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->f:Lcom/applovin/mediation/MaxError;
+    iget-object v0, p0, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->g:Lcom/applovin/mediation/MaxError;
 
     return-object v0
 .end method
@@ -252,7 +289,7 @@
 .end method
 
 .method public hashCode()I
-    .locals 6
+    .locals 5
 
     invoke-virtual {p0}, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->isBidding()Z
 
@@ -268,105 +305,123 @@
     const/16 v0, 0x61
 
     :goto_0
-    const/16 v1, 0x3b
-
-    add-int/2addr v0, v1
+    add-int/lit8 v0, v0, 0x3b
 
     invoke-virtual {p0}, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->getLatencyMillis()J
 
-    move-result-wide v2
+    move-result-wide v1
 
-    mul-int/2addr v0, v1
+    mul-int/lit8 v0, v0, 0x3b
 
-    const/16 v4, 0x20
+    const/16 v3, 0x20
 
-    ushr-long v4, v2, v4
+    ushr-long v3, v1, v3
 
-    xor-long/2addr v2, v4
+    xor-long/2addr v1, v3
 
-    long-to-int v2, v2
+    long-to-int v1, v1
 
-    add-int/2addr v0, v2
+    add-int/2addr v0, v1
 
     invoke-virtual {p0}, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->getAdLoadState()Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;
 
-    move-result-object v2
+    move-result-object v1
 
-    mul-int/2addr v0, v1
+    mul-int/lit8 v0, v0, 0x3b
 
-    const/16 v3, 0x2b
+    const/16 v2, 0x2b
 
-    if-nez v2, :cond_1
+    if-nez v1, :cond_1
 
-    move v2, v3
+    move v1, v2
 
     goto :goto_1
 
     :cond_1
-    invoke-virtual {v2}, Ljava/lang/Object;->hashCode()I
+    invoke-virtual {v1}, Ljava/lang/Object;->hashCode()I
 
-    move-result v2
+    move-result v1
 
     :goto_1
-    add-int/2addr v0, v2
+    add-int/2addr v0, v1
 
     invoke-virtual {p0}, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->getMediatedNetwork()Lcom/applovin/mediation/MaxMediatedNetworkInfo;
 
-    move-result-object v2
+    move-result-object v1
 
-    mul-int/2addr v0, v1
+    mul-int/lit8 v0, v0, 0x3b
 
-    if-nez v2, :cond_2
+    if-nez v1, :cond_2
 
-    move v2, v3
+    move v1, v2
 
     goto :goto_2
 
     :cond_2
-    invoke-virtual {v2}, Ljava/lang/Object;->hashCode()I
+    invoke-virtual {v1}, Ljava/lang/Object;->hashCode()I
 
-    move-result v2
+    move-result v1
 
     :goto_2
-    add-int/2addr v0, v2
+    add-int/2addr v0, v1
 
     invoke-virtual {p0}, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->getCredentials()Landroid/os/Bundle;
 
-    move-result-object v2
+    move-result-object v1
 
-    mul-int/2addr v0, v1
+    mul-int/lit8 v0, v0, 0x3b
 
-    if-nez v2, :cond_3
+    if-nez v1, :cond_3
 
-    move v2, v3
+    move v1, v2
 
     goto :goto_3
 
     :cond_3
-    invoke-virtual {v2}, Ljava/lang/Object;->hashCode()I
+    invoke-virtual {v1}, Ljava/lang/Object;->hashCode()I
 
-    move-result v2
+    move-result v1
 
     :goto_3
-    add-int/2addr v0, v2
+    add-int/2addr v0, v1
 
-    invoke-virtual {p0}, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->getError()Lcom/applovin/mediation/MaxError;
+    invoke-virtual {p0}, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->getBCode()Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v1
 
-    mul-int/2addr v0, v1
+    mul-int/lit8 v0, v0, 0x3b
 
-    if-nez v2, :cond_4
+    if-nez v1, :cond_4
+
+    move v1, v2
 
     goto :goto_4
 
     :cond_4
-    invoke-virtual {v2}, Ljava/lang/Object;->hashCode()I
+    invoke-virtual {v1}, Ljava/lang/Object;->hashCode()I
 
-    move-result v3
+    move-result v1
 
     :goto_4
-    add-int/2addr v0, v3
+    add-int/2addr v0, v1
+
+    invoke-virtual {p0}, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->getError()Lcom/applovin/mediation/MaxError;
+
+    move-result-object v1
+
+    mul-int/lit8 v0, v0, 0x3b
+
+    if-nez v1, :cond_5
+
+    goto :goto_5
+
+    :cond_5
+    invoke-virtual {v1}, Ljava/lang/Object;->hashCode()I
+
+    move-result v2
+
+    :goto_5
+    add-int/2addr v0, v2
 
     return v0
 .end method
@@ -386,11 +441,9 @@
 
     new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v2, "MaxResponseInfo{adLoadState="
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     iget-object v2, p0, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->a:Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;
 
@@ -426,7 +479,7 @@
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    sget-object v1, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl$1;->a:[I
+    sget-object v1, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl$a;->a:[I
 
     iget-object v2, p0, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->a:Lcom/applovin/mediation/MaxNetworkResponseInfo$AdLoadState;
 
@@ -451,7 +504,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v1, p0, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->f:Lcom/applovin/mediation/MaxError;
+    iget-object v1, p0, Lcom/applovin/impl/mediation/MaxNetworkResponseInfoImpl;->g:Lcom/applovin/mediation/MaxError;
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 

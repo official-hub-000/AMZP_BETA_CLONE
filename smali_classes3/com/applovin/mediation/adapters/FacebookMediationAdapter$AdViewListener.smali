@@ -11,7 +11,7 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x2
+    accessFlags = 0x1
     name = "AdViewListener"
 .end annotation
 
@@ -25,7 +25,7 @@
 
 
 # direct methods
-.method constructor <init>(Lcom/applovin/mediation/adapters/FacebookMediationAdapter;Lcom/applovin/mediation/MaxAdFormat;Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;)V
+.method public constructor <init>(Lcom/applovin/mediation/adapters/FacebookMediationAdapter;Lcom/applovin/mediation/MaxAdFormat;Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;)V
     .locals 0
 
     iput-object p1, p0, Lcom/applovin/mediation/adapters/FacebookMediationAdapter$AdViewListener;->this$0:Lcom/applovin/mediation/adapters/FacebookMediationAdapter;
@@ -118,7 +118,7 @@
 
     iget-object v0, p0, Lcom/applovin/mediation/adapters/FacebookMediationAdapter$AdViewListener;->this$0:Lcom/applovin/mediation/adapters/FacebookMediationAdapter;
 
-    invoke-static {v0}, Lcom/applovin/mediation/adapters/FacebookMediationAdapter;->access$500(Lcom/applovin/mediation/adapters/FacebookMediationAdapter;)Lcom/facebook/ads/AdView;
+    invoke-static {v0}, Lcom/applovin/mediation/adapters/FacebookMediationAdapter;->access$400(Lcom/applovin/mediation/adapters/FacebookMediationAdapter;)Lcom/facebook/ads/AdView;
 
     move-result-object v0
 

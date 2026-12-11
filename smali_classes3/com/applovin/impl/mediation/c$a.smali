@@ -14,5 +14,5 @@
 
 
 # virtual methods
-.method public abstract c(Lcom/applovin/impl/mediation/a/c;)V
+.method public abstract a(Lcom/applovin/impl/g3;)V
 .end method

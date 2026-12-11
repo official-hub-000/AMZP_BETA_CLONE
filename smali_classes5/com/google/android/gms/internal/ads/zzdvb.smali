@@ -1,0 +1,49 @@
+.class final synthetic Lcom/google/android/gms/internal/ads/zzdvb;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/google/android/gms/internal/ads/zzhbn;
+
+
+# instance fields
+.field private final synthetic zza:Lcom/google/android/gms/internal/ads/zzdvf;
+
+.field private final synthetic zzb:Ljava/lang/String;
+
+.field private final synthetic zzc:Lorg/json/JSONObject;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lcom/google/android/gms/internal/ads/zzdvf;Ljava/lang/String;Lorg/json/JSONObject;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/google/android/gms/internal/ads/zzdvb;->zza:Lcom/google/android/gms/internal/ads/zzdvf;
+
+    iput-object p2, p0, Lcom/google/android/gms/internal/ads/zzdvb;->zzb:Ljava/lang/String;
+
+    iput-object p3, p0, Lcom/google/android/gms/internal/ads/zzdvb;->zzc:Lorg/json/JSONObject;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final synthetic zza(Ljava/lang/Object;)Lmyobfuscated/ki/v;
+    .locals 3
+
+    iget-object v0, p0, Lcom/google/android/gms/internal/ads/zzdvb;->zza:Lcom/google/android/gms/internal/ads/zzdvf;
+
+    iget-object v1, p0, Lcom/google/android/gms/internal/ads/zzdvb;->zzb:Ljava/lang/String;
+
+    iget-object v2, p0, Lcom/google/android/gms/internal/ads/zzdvb;->zzc:Lorg/json/JSONObject;
+
+    check-cast p1, Lcom/google/android/gms/internal/ads/zzclb;
+
+    invoke-virtual {v0, v1, v2, p1}, Lcom/google/android/gms/internal/ads/zzdvf;->zzj(Ljava/lang/String;Lorg/json/JSONObject;Lcom/google/android/gms/internal/ads/zzclb;)Lmyobfuscated/ki/v;
+
+    move-result-object p1
+
+    return-object p1
+.end method

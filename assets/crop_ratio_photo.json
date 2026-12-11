@@ -1,0 +1,103 @@
+[
+  {
+    "id": "free",
+    "image": "icon_unlock_outline",
+    "title": "gen_free",
+    "source": "free",
+    "ratio": 0
+  },
+  {
+    "id": "square",
+    "image": "icon_square",
+    "title": "square",
+    "source": "1:1",
+    "ratio": 1
+  },
+  {
+    "id": "three_four",
+    "image": "icon_3x4_portrait",
+    "title": "3:4",
+    "source": "3:4",
+    "ratio": 1.3333,
+    "reversible": true
+  },
+  {
+    "id": "three_two",
+    "image": "icon_3x2_landscape",
+    "title": "3:2",
+    "source": "3:2",
+    "ratio": 0.6666,
+    "reversible": true
+  },
+  {
+    "id": "sixteen_nine",
+    "image": "icon_16x9_landscape",
+    "title": "16:9",
+    "source": "16:9",
+    "ratio": 0.5625,
+    "reversible": true
+  },
+  {
+    "id": "crop_item_intsa_sqaure",
+    "image": "icon_crop_instagram_square",
+    "title": "square",
+    "source": "instagram_square",
+    "ratio": 1
+  },
+  {
+    "id": "crop_item_intsa_portrait",
+    "image": "icon_crop_instagram_portrait",
+    "title": "crop_portrait",
+    "source": "instagram_portrait",
+    "ratio": 1.25
+  },
+  {
+    "id": "crop_item_insta_story",
+    "image": "icon_crop_instagram_story",
+    "title": "crop_story",
+    "source": "instagram_story",
+    "ratio": 1.7777
+  },
+  {
+    "id": "crop_item_fb_post",
+    "image": "icon_crop_facebook_post",
+    "title": "post",
+    "source": "fb_post",
+    "ratio": 0.525
+  },
+  {
+    "id": "crop_item_fb_cover",
+    "image": "icon_crop_facebook_cover",
+    "title": "gen_cover",
+    "source": "fb_cover",
+    "ratio": 0.378
+  },
+  {
+    "id": "crop_item_pinterest_post",
+    "image": "icon_crop_pinterest",
+    "title": "post",
+    "source": "pinterest_post",
+    "ratio": 1.5
+  },
+  {
+    "id": "crop_item_tw_post",
+    "image": "icon_crop_twitter_post",
+    "title": "post",
+    "source": "tw_post",
+    "ratio": 0.5
+  },
+  {
+    "id": "crop_item_tw_header",
+    "image": "icon_crop_twitter_header",
+    "title": "crop_header",
+    "source": "tw_header",
+    "ratio": 0.3333
+  },
+  {
+    "id": "crop_item_youtube_thumbnail",
+    "image": "icon_crop_youtube_thumbnail",
+    "title": "gen_youtube",
+    "source": "youtube_thumbnail",
+    "ratio": 0.5625
+  }
+]

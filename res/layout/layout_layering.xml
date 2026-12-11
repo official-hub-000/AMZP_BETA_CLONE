@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:id="@id/topPopupViewContent" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="56.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.ds.picsart.view.toolbutton.PicsartToolButton android:id="@id/layeringMoveUp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.toolbutton.PicsartToolButton android:id="@id/layeringMoveDown" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.toolbutton.PicsartToolButton android:id="@id/layeringDuplicate" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+</LinearLayout>

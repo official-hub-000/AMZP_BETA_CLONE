@@ -1,0 +1,112 @@
+{
+    "name": "GraphGlitch",
+    "mipmap": {
+        "large": [-1],
+        "medium": [-1],
+        "small": [-1]
+    },
+    "creator_name": "REffect",
+    "graph": {
+        "source": {
+            "kernel": "Image"
+        },
+        "shift->x":{
+            "kernel":"Int"
+        },
+        "shift->y":{
+            "kernel":"Int"
+        },
+        "glitch_mode":{
+            "kernel":"Scaliar"
+        },
+        "cast_shift_x":{
+            "kernel":"Cast",
+            "inputs": {
+                "input": "shift->x.value"
+            }
+        },
+        "cast_shift_y":{
+            "kernel":"Cast",
+            "inputs": {
+                "input": "shift->y.value"
+            }
+        },
+        "shift":{
+            "kernel":"Point",
+            "inputs":{
+                "x":"cast_shift_x.output",
+                "y":"cast_shift_y.output"
+            }
+        },
+        "mode": {
+            "kernel": "GlitchMode",
+            "inputs": {
+                "mode": "glitch_mode.value",
+                "shift": "shift.point"
+            }
+        },
+        "channelShift": {
+            "kernel": "ChannelShift",
+            "inputs": {
+                "input": "source.value",
+                "redShift": "mode.redShift",
+                "greenShift": "mode.greenShift",
+                "blueShift": "mode.blueShift"
+            }
+        },
+        "fade":{
+            "kernel":"Fade",
+            "inputs":{
+                "top":"channelShift.output",
+                "bottom":"source.value",
+                "fade":{}
+            }
+        },
+        "destination": {
+            "kernel": "Image",
+            "inputs": {
+                "value": "fade.output"
+            }
+        }
+    },
+    "params": {
+        "fade":{
+            "priority": 100,
+            "maxValue": 100,
+            "value": 0,
+            "type": "Int",
+            "minValue": 0,
+            "graphNode":"fade->fade"
+        },
+        "Horizontal": {
+            "priority": 1,
+            "maxValue": 100,
+            "value": 8,
+            "type": "Int",
+            "minValue": -100,
+            "graphNode":"shift->x"
+        },
+        "Vertical": {
+            "priority": 2,
+            "maxValue": 100,
+            "value": 4,
+            "type": "Int",
+            "minValue": -100,
+            "graphNode":"shift->y"
+        },
+        "Mode": {
+            "priority": 3,
+            "type": "Enum",
+            "value": 0,
+            "graphNode":"glitch_mode",
+            "enumValues": [
+                           "RB",
+                           "RG",
+                           "GB",
+                           "GP",
+                           "YB",
+                           "CR"
+                           ]
+        }
+    }
+}

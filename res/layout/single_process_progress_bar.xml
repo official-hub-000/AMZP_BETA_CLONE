@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.ds.picsart.view.progress.PicsartProgress android:id="@id/progressBar" android:layout_width="@dimen/match_constraint" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/endContainer" app:layout_constraintStart_toEndOf="@id/closeButton" app:layout_constraintTop_toTopOf="parent" />
+    <ImageView android:id="@id/closeButton" android:layout_width="@dimen/alert_view_action_button_size" android:layout_height="@dimen/alert_view_action_button_size" android:src="@drawable/ic_alert_close" android:contentDescription="@null" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <FrameLayout android:id="@id/endContainer" android:layout_width="@dimen/alert_view_action_button_size" android:layout_height="@dimen/alert_view_action_button_size" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <ImageView android:id="@id/retryButton" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/ic_alert_retry" android:contentDescription="@null" />
+        <TextView android:textSize="@dimen/process_percent_text_size" android:gravity="center" android:id="@id/processPercent" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </FrameLayout>
+</merge>

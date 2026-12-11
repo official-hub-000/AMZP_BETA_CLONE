@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.picsart.studio.editor.tool.cutout.CutoutView android:id="@id/cutout_view" android:paddingBottom="@dimen/editor_brush_bottom_bar_height" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.picsart.editor.ui.Magnifier android:id="@id/magnifierView" android:visibility="gone" android:layout_width="@dimen/magnifier_size" android:layout_height="@dimen/magnifier_size" />
+    <androidx.fragment.app.FragmentContainerView android:id="@id/brushContainer" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <androidx.fragment.app.FragmentContainerView android:id="@id/borderContainer" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <androidx.fragment.app.FragmentContainerView android:id="@id/brushPreviewContainer" android:layout_width="match_parent" android:layout_height="match_parent" />
+</FrameLayout>

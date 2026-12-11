@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape android:shape="ring" android:innerRadiusRatio="24.0" android:useLevel="false" android:thickness="2.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient android:endColor="@color/accent_pink" android:angle="270.0" android:type="sweep" android:color="@color/accent_pink" />
+</shape>

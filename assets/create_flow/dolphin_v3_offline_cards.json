@@ -1,0 +1,254 @@
+[
+  {
+    "tab_id": "photo_tab",
+    "cards": [
+      {
+        "id": "offline_tools_card",
+        "type": "icon_card",
+        "title": "tools",
+        "subtitle": "",
+        "visibleItemsCount": 5.5,
+        "aspectRatio": 1,
+        "items": [
+          {
+            "decorations": [],
+            "clickAction": {
+              "type": "deeplink",
+              "target": "picsart://editor?component=text"
+            },
+            "title": "gen_text",
+            "iconName": "icon_text"
+          },
+          {
+            "decorations": [],
+            "clickAction": {
+              "type": "deeplink",
+              "target": "picsart://editor?component=remove_background"
+            },
+            "title": "add_objects_remove_bg",
+            "iconName": "icon_background_remove"
+          },
+          {
+            "decorations": [],
+            "clickAction": {
+              "type": "deeplink",
+              "target": "picsart://editor?component=effects&effect-category=simple"
+            },
+            "title": "effects",
+            "iconName": "icon_effects"
+          },
+          {
+            "decorations": [],
+            "clickAction": {
+              "type": "deeplink",
+              "target": "picsart://collage"
+            },
+            "title": "gen_collage",
+            "iconName": "icon_layout_collage"
+          },
+          {
+            "decorations": [],
+            "clickAction": {
+              "type": "deeplink",
+              "target": "picsart://editor?component=beautify"
+            },
+            "title": "beautify_retouch_new_name",
+            "iconName": "icon_retouch"
+          },
+          {
+            "decorations": [],
+            "clickAction": {
+              "type": "deeplink",
+              "target": "picsart://editor?component=square_fit"
+            },
+            "title": "editor_fit",
+            "iconName": "icon_fit_image"
+          },
+          {
+            "decorations": [],
+            "clickAction": {
+              "type": "deeplink",
+              "target": "picsart://editor?component=stretch"
+            },
+            "title": "tool_stretch",
+            "iconName": "icon_stretch_wrap"
+          },
+          {
+            "decorations": [],
+            "clickAction": {
+              "type": "deeplink",
+              "target": "picsart://editor?component=crop"
+            },
+            "title": "gen_crop",
+            "iconName": "icon_crop"
+          },
+          {
+            "decorations": [],
+            "clickAction": {
+              "type": "deeplink",
+              "target": "picsart://editor?component=adjust"
+            },
+            "title": "tool_colorAdjustment",
+            "iconName": "icon_adjust"
+          }
+        ]
+      },
+      {
+        "id": "offline_no_network_empty_state",
+        "type": "no_network_empty_state",
+        "title": "gen_no_connection",
+        "subtitle": "msg_error_no_network_connection"
+      }
+    ]
+  },
+  {
+    "tab_id": "draw_tab",
+    "cards": [
+      {
+        "id": "offline_draw_popular_sizes_card",
+        "type": "icon_card",
+        "title": "Popular sizes",
+        "subtitle": "",
+        "visibleItemsCount": 5.5,
+        "aspectRatio": 1,
+        "items": [
+          {
+            "decorations": [],
+            "clickAction": {
+              "type": "deeplink",
+              "target": "picsart://draw?use-blank=true&width=2048&height=2048"
+            },
+            "title": "growth_square",
+            "type": "icon",
+            "iconName": "icon_crop_instagram_square",
+            "tintColor": "#C209C1"
+          },
+          {
+            "decorations": [],
+            "clickAction": {
+              "type": "deeplink",
+              "target": "picsart://draw?use-blank=true&width=1080&height=1920"
+            },
+            "title": "growth_story",
+            "type": "icon",
+            "iconName": "icon_crop_instagram_story",
+            "tintColor": "#C209C1"
+          },
+          {
+            "decorations": [],
+            "clickAction": {
+              "type": "deeplink",
+              "target": "picsart://draw?use-blank=true&width=1200&height=630"
+            },
+            "title": "post",
+            "type": "icon",
+            "iconName": "icon_crop_facebook_post",
+            "tintColor": "#C209C1"
+          },
+          {
+            "decorations": [],
+            "clickAction": {
+              "type": "deeplink",
+              "target": "picsart://draw?use-blank=true&width=820&height=312"
+            },
+            "title": "gen_cover",
+            "type": "icon",
+            "iconName": "icon_crop_facebook_cover",
+            "tintColor": "#C209C1"
+          },
+          {
+            "decorations": [],
+            "clickAction": {
+              "type": "deeplink",
+              "target": "picsart://draw?use-blank=true&width=1000&height=1500"
+            },
+            "title": "growth_post",
+            "type": "icon",
+            "iconName": "icon_crop_pinterest",
+            "tintColor": "#C209C1"
+          },
+          {
+            "decorations": [],
+            "clickAction": {
+              "type": "deeplink",
+              "target": "picsart://draw?use-blank=true&width=1200&height=675"
+            },
+            "title": "growth_post",
+            "type": "icon",
+            "iconName": "icon_crop_twitter_post",
+            "tintColor": "#C209C1"
+          },
+          {
+            "decorations": [],
+            "clickAction": {
+              "type": "deeplink",
+              "target": "picsart://draw?use-blank=true&width=1500&height=500"
+            },
+            "title": "growth_header",
+            "type": "icon",
+            "iconName": "icon_crop_twitter_header",
+            "tintColor": "#C209C1"
+          },
+          {
+            "decorations": [],
+            "clickAction": {
+              "type": "deeplink",
+              "target": "picsart://draw?use-blank=true&width=1546&height=423"
+            },
+            "title": "gen_youtube",
+            "type": "icon",
+            "iconName": "icon_crop_youtube_thumbnail",
+            "tintColor": "#C209C1"
+          },
+          {
+            "decorations": [],
+            "clickAction": {
+              "type": "deeplink",
+              "target": "picsart://draw?size=custom"
+            },
+            "title": "growth_custom",
+            "type": "icon",
+            "iconName": "icon_plus",
+            "tintColor": "#C209C1"
+          }
+        ]
+      },
+      {
+        "id": "offline_drawings_card",
+        "title": "create_flow_drawings",
+        "type": "draw_color_draw",
+        "supports_offline": true,
+        "show_blank_option": true,
+        "items_count": 10,
+        "items": [
+          {
+            "action": "picsart://draw?use-blank=true&canvas-size=recent&source=blank",
+            "text": "draw_create_new",
+            "type": "new_canvas"
+          },
+          {
+            "action": "picsart://editor?chooser=photo&isABReplayFromProject=0&analytic-origin=create_flow&chooser=photo&dismiss-presented-controlers=0&directory=recent&hide-banner=1&analytic-source=photo",
+            "text": "growth_use_photo",
+            "type": "use_photo"
+          },
+          {
+            "action": "picsartdraw://",
+            "text": "growth_color_app",
+            "type": "color_app",
+            "keep_original_color": true
+          }
+        ],
+        "more": {
+          "action": "picsart://draw?source=create_flow",
+          "text": "gen_more"
+        }
+      },
+      {
+        "id": "offline_draw_no_network_empty_state",
+        "type": "no_network_empty_state",
+        "title": "gen_no_connection",
+        "subtitle": "msg_error_no_network_connection"
+      }
+    ]
+  }
+]

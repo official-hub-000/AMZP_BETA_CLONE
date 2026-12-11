@@ -1,0 +1,93 @@
+{
+	"name": "Holgaart4",
+	"memory": {
+		"rs" : "2048*2048*4+4*s"
+	},
+	"types": {
+		"int25pType": {
+			"maxValue": 100,
+			"value": 25,
+			"type": "Int",
+			"minValue": 0
+		},
+		"fade0pType": {
+			"priority": 1000,
+			"maxValue": 100,
+			"value": 0,
+			"parameterType": "kParameterFade",
+			"type": "Int",
+			"minValue": 0
+		},
+		"int0pType": {
+			"maxValue": 100,
+			"value": 0,
+			"type": "Int",
+			"minValue": 0
+		}
+	},
+    "postLowMemoryNotification" : true,
+    "mipmap":{
+        "android-large":[0, 9],
+        "medium-ios-large":[0,11]
+    },
+	"params": {
+		"fade": "fade0pType",
+		"left": {
+			"base": "int0pType",
+			"priority": 700,
+			"value": 25
+		},
+		"textureIndex": {
+			"private": true,
+			"type": "Enum",
+			"value": 3,
+			"enumValues": [
+				"texture1",
+				"texture2",
+				"texture3",
+				"texture4"
+			]
+		},
+		"right": {
+			"base": "int0pType",
+			"priority": 800,
+			"value": 25
+		},
+		"vignette": {
+			"base": "int0pType",
+			"priority": 900
+		},
+		"blendmode": {
+			"priority": 1500,
+			"type": "Enum",
+			"value": 0,
+			"parameterType": "kParameterBlendMode",
+			"enumValues": [
+				"Normal",
+				"Multiply",
+				"Screen",
+				"Overlay",
+				"Darken",
+				"Lighten",
+				"ColorDodge",
+				"ColorBurn",
+				"SoftLight",
+				"HardLight",
+				"Difference",
+				"Exclusion",
+				"Clear",
+				"Copy",
+				"SourceIn",
+				"SourceOut",
+				"SourceAtop",
+				"DestinationOver",
+				"DestinationIn",
+				"DestinationOut",
+				"DestinationAtop",
+				"XOR",
+				"PlusDarker",
+				"PlusLighte"
+			]
+		}
+	}
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="match_parent" android:layout_height="60.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="@dimen/textSize_16" android:textStyle="bold" android:textColor="@color/black_22" android:layout_gravity="center_vertical" android:id="@id/option_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1 hour" android:layout_marginStart="20.0dp" />
+    <View android:background="@color/gray_c" android:layout_width="match_parent" android:layout_height="1.0dp" />
+</FrameLayout>

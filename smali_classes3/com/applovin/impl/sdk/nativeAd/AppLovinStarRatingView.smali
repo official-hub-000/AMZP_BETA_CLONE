@@ -2,6 +2,14 @@
 .super Landroid/view/View;
 
 
+# annotations
+.annotation build Landroid/annotation/SuppressLint;
+    value = {
+        "ViewConstructor"
+    }
+.end annotation
+
+
 # static fields
 .field private static final DEFAULT_PADDING_DP:I = 0x2
 
@@ -35,8 +43,6 @@
     .locals 2
 
     new-instance v0, Landroid/graphics/Paint;
-
-    const/4 v1, 0x1
 
     const/4 v1, 0x1
 
@@ -147,9 +153,9 @@
 
     mul-double/2addr v5, v7
 
-    add-double/2addr v3, v5
+    add-double/2addr v5, v3
 
-    double-to-float v0, v3
+    double-to-float v0, v5
 
     invoke-virtual {p1, p2}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
 
@@ -161,17 +167,17 @@
 
     mul-float/2addr v2, v1
 
-    add-float/2addr v0, v2
+    add-float/2addr v2, v0
 
     invoke-virtual {p0}, Landroid/view/View;->getHeight()I
 
-    move-result v1
+    move-result v0
 
-    int-to-float v1, v1
+    int-to-float v0, v0
 
-    const/4 v2, 0x0
+    const/4 v1, 0x0
 
-    invoke-direct {p2, v2, v2, v0, v1}, Landroid/graphics/RectF;-><init>(FFFF)V
+    invoke-direct {p2, v1, v1, v2, v0}, Landroid/graphics/RectF;-><init>(FFFF)V
 
     sget-object v0, Lcom/applovin/impl/sdk/nativeAd/AppLovinStarRatingView;->filledStarPaint:Landroid/graphics/Paint;
 
@@ -185,13 +191,11 @@
 
     new-instance v0, Landroid/graphics/PointF;
 
-    const/4 v1, 0x1
+    iget v1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinStarRatingView;->paddingDp:F
 
-    const/4 v1, 0x0
+    const/4 v2, 0x0
 
-    iget v2, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinStarRatingView;->paddingDp:F
-
-    invoke-direct {v0, v1, v2}, Landroid/graphics/PointF;-><init>(FF)V
+    invoke-direct {v0, v2, v1}, Landroid/graphics/PointF;-><init>(FF)V
 
     iget v1, v0, Landroid/graphics/PointF;->x:F
 
@@ -269,9 +273,9 @@
 
     move-result-wide p0
 
-    add-double/2addr v0, p0
+    add-double/2addr p0, v0
 
-    invoke-static {v0, v1}, Ljava/lang/Math;->sqrt(D)D
+    invoke-static {p0, p1}, Ljava/lang/Math;->sqrt(D)D
 
     move-result-wide p0
 
@@ -307,9 +311,9 @@
 
     mul-double/2addr v4, v6
 
-    add-double/2addr v2, v4
+    add-double/2addr v4, v2
 
-    double-to-float v0, v2
+    double-to-float v0, v4
 
     iget p0, p0, Landroid/graphics/PointF;->y:F
 
@@ -319,9 +323,9 @@
 
     mul-double/2addr p0, v6
 
-    add-double/2addr v2, p0
+    add-double/2addr p0, v2
 
-    double-to-float p0, v2
+    double-to-float p0, p0
 
     invoke-direct {v1, v0, p0}, Landroid/graphics/PointF;-><init>(FF)V
 
@@ -361,8 +365,6 @@
 
     move-result-object p1
 
-    const/4 v1, 0x1
-
     const/4 v1, 0x0
 
     invoke-interface {p1, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -388,10 +390,6 @@
     move-result v4
 
     float-to-double v4, v4
-
-    const v6, -0x59e0cb8d
-
-    const v6, -0x59e0cb8d
 
     const v6, 0x3f71463a
 
@@ -479,24 +477,22 @@
         }
     .end annotation
 
-    const v0, 0x40c90fdb
+    const/4 v0, 0x5
 
-    const/4 v1, 0x1
+    int-to-float v1, v0
 
-    const/4 v1, 0x5
+    const v2, 0x40c90fdb
 
-    int-to-float v2, v1
+    div-float/2addr v2, v1
 
-    div-float/2addr v0, v2
+    new-instance v1, Ljava/util/ArrayList;
 
-    new-instance v2, Ljava/util/ArrayList;
-
-    invoke-direct {v2, v1}, Ljava/util/ArrayList;-><init>(I)V
+    invoke-direct {v1, v0}, Ljava/util/ArrayList;-><init>(I)V
 
     const/4 v3, 0x0
 
     :goto_0
-    if-ge v3, v1, :cond_0
+    if-ge v3, v0, :cond_0
 
     iget v4, p1, Landroid/graphics/PointF;->x:F
 
@@ -512,9 +508,9 @@
 
     mul-double/2addr v10, v6
 
-    add-double/2addr v4, v10
+    add-double/2addr v10, v4
 
-    double-to-float v4, v4
+    double-to-float v4, v10
 
     iget v5, p1, Landroid/graphics/PointF;->y:F
 
@@ -524,44 +520,44 @@
 
     move-result-wide v8
 
-    mul-double/2addr v6, v8
+    mul-double/2addr v8, v6
 
-    add-double/2addr v10, v6
+    add-double/2addr v8, v10
 
-    double-to-float v5, v10
+    double-to-float v5, v8
 
     new-instance v6, Landroid/graphics/PointF;
 
     invoke-direct {v6, v4, v5}, Landroid/graphics/PointF;-><init>(FF)V
 
-    invoke-virtual {v2, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v1, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    add-float/2addr p3, v0
+    add-float/2addr p3, v2
 
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
     :cond_0
-    return-object v2
+    return-object v1
 .end method
 
 .method private getTotalHorizontalSpacing()D
     .locals 3
 
-    const/high16 v0, 0x40000000    # 2.0f
+    iget v0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinStarRatingView;->paddingDp:F
 
-    iget v1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinStarRatingView;->paddingDp:F
+    const/high16 v1, 0x40000000    # 2.0f
 
-    mul-float/2addr v1, v0
+    mul-float/2addr v0, v1
 
-    const/high16 v0, 0x40800000    # 4.0f
+    iget v1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinStarRatingView;->interStarsSpacingDp:F
 
-    iget v2, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinStarRatingView;->interStarsSpacingDp:F
+    const/high16 v2, 0x40800000    # 4.0f
 
-    mul-float/2addr v2, v0
+    mul-float/2addr v1, v2
 
-    add-float/2addr v1, v2
+    add-float/2addr v1, v0
 
     float-to-double v0, v1
 
@@ -589,33 +585,33 @@
 
     sget-object v0, Lcom/applovin/impl/sdk/nativeAd/AppLovinStarRatingView;->emptyStarPaint:Landroid/graphics/Paint;
 
-    sget v1, Lcom/applovin/sdk/R$color;->applovin_sdk_starColor:I
-
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
-    move-result-object v2
+    move-result-object v1
 
-    invoke-static {v1, v2}, Lcom/applovin/impl/sdk/utils/g;->a(ILandroid/content/Context;)I
+    sget v2, Lcom/applovin/sdk/R$color;->applovin_sdk_starColor:I
 
-    move-result v2
+    invoke-virtual {v1, v2}, Landroid/content/Context;->getColor(I)I
 
-    invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
+    move-result v1
 
-    sget-object v2, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
+    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+    sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
-    const/high16 v2, 0x3f000000    # 0.5f
+    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+    const/high16 v1, 0x3f000000    # 0.5f
+
+    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
     sget-object v0, Lcom/applovin/impl/sdk/nativeAd/AppLovinStarRatingView;->filledStarPaint:Landroid/graphics/Paint;
 
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
-    move-result-object v2
+    move-result-object v1
 
-    invoke-static {v1, v2}, Lcom/applovin/impl/sdk/utils/g;->a(ILandroid/content/Context;)I
+    invoke-virtual {v1, v2}, Landroid/content/Context;->getColor(I)I
 
     move-result v1
 
@@ -630,7 +626,7 @@
 
 
 # virtual methods
-.method protected onDraw(Landroid/graphics/Canvas;)V
+.method public onDraw(Landroid/graphics/Canvas;)V
     .locals 6
 
     iget-object v0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinStarRatingView;->starRating:Ljava/lang/Double;
@@ -662,13 +658,13 @@
 
     int-to-float v0, v1
 
-    const/high16 v1, 0x40000000    # 2.0f
+    iget v1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinStarRatingView;->paddingDp:F
 
-    iget v4, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinStarRatingView;->paddingDp:F
+    const/high16 v4, 0x40000000    # 2.0f
 
-    mul-float/2addr v4, v1
+    mul-float/2addr v1, v4
 
-    sub-float/2addr v0, v4
+    sub-float/2addr v0, v1
 
     float-to-double v0, v0
 
@@ -679,8 +675,6 @@
     double-to-float v0, v0
 
     iput v0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinStarRatingView;->sideLength:F
-
-    const/4 v1, 0x1
 
     const/4 v1, 0x0
 

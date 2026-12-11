@@ -1,0 +1,17 @@
+{
+  "order": [
+    "flip_rotate"
+  ],
+  "items": [
+    {
+      "subscription_on_try": false,
+      "default_icon": "icon_rotate",
+      "key": "flip_rotate",
+      "show_onboarding": false,
+      "is_premium": false,
+      "localization": "__Flip/Rotate__",
+      "is_selectable": true
+    }
+  ],
+  "landing_tool": "flip_rotate"
+}

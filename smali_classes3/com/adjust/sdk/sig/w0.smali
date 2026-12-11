@@ -1,0 +1,2 @@
+.class public interface abstract Lcom/adjust/sdk/sig/w0;
+.super Ljava/lang/Object;

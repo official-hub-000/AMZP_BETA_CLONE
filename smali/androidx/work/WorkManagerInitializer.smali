@@ -2,20 +2,20 @@
 .super Ljava/lang/Object;
 
 # interfaces
-.implements LJEj/xfY;
+.implements Lmyobfuscated/Y3/b;
 
 
 # annotations
 .annotation system Ldalvik/annotation/Signature;
     value = {
         "Ljava/lang/Object;",
-        "LJEj/xfY;"
+        "Lmyobfuscated/Y3/b;"
     }
 .end annotation
 
 
 # static fields
-.field private static final hUw:Ljava/lang/String;
+.field public static final a:Ljava/lang/String;
 
 
 # direct methods
@@ -24,11 +24,15 @@
 
     const-string v0, "WrkMgrInitializer"
 
-    invoke-static {v0}, Landroidx/work/F;->q(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0}, Lmyobfuscated/n4/r;->g(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    sput-object v0, Landroidx/work/WorkManagerInitializer;->hUw:Ljava/lang/String;
+    sput-object v0, Landroidx/work/WorkManagerInitializer;->a:Ljava/lang/String;
+
+    nop
+
+    nop
 
     return-void
 .end method
@@ -38,59 +42,51 @@
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
+    nop
+
+    nop
+
     return-void
 .end method
 
 
 # virtual methods
-.method public bridge synthetic create(Landroid/content/Context;)Ljava/lang/Object;
-    .locals 0
+.method public final create(Landroid/content/Context;)Ljava/lang/Object;
+    .locals 3
 
-    invoke-virtual {p0, p1}, Landroidx/work/WorkManagerInitializer;->j(Landroid/content/Context;)Landroidx/work/Ki;
+    invoke-static {}, Lmyobfuscated/n4/r;->e()Lmyobfuscated/n4/r;
+
+    move-result-object v0
+
+    sget-object v1, Landroidx/work/WorkManagerInitializer;->a:Ljava/lang/String;
+
+    const-string v2, "Initializing WorkManager with default configuration."
+
+    invoke-virtual {v0, v1, v2}, Lmyobfuscated/n4/r;->a(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v0, Lmyobfuscated/lz/e;
+
+    const/16 v1, 0x11
+
+    invoke-direct {v0, v1}, Lmyobfuscated/lz/e;-><init>(I)V
+
+    invoke-virtual {v0}, Lmyobfuscated/lz/e;->a()Lmyobfuscated/n4/a;
+
+    move-result-object v0
+
+    invoke-static {p1, v0}, Lmyobfuscated/ii/g;->K(Landroid/content/Context;Lmyobfuscated/n4/a;)V
+
+    invoke-static {p1}, Lmyobfuscated/ii/g;->y(Landroid/content/Context;)Landroidx/work/impl/a;
 
     move-result-object p1
 
     return-object p1
 .end method
 
-.method public hUw()Ljava/util/List;
+.method public final dependencies()Ljava/util/List;
     .locals 1
 
     sget-object v0, Ljava/util/Collections;->EMPTY_LIST:Ljava/util/List;
 
     return-object v0
-.end method
-
-.method public j(Landroid/content/Context;)Landroidx/work/Ki;
-    .locals 4
-
-    invoke-static {}, Landroidx/work/F;->cD()Landroidx/work/F;
-
-    move-result-object v0
-
-    sget-object v1, Landroidx/work/WorkManagerInitializer;->hUw:Ljava/lang/String;
-
-    const/4 v2, 0x0
-
-    new-array v2, v2, [Ljava/lang/Throwable;
-
-    const-string v3, "Initializing WorkManager with default configuration."
-
-    invoke-virtual {v0, v1, v3, v2}, Landroidx/work/F;->hUw(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Throwable;)V
-
-    new-instance v0, Landroidx/work/A$A;
-
-    invoke-direct {v0}, Landroidx/work/A$A;-><init>()V
-
-    invoke-virtual {v0}, Landroidx/work/A$A;->hUw()Landroidx/work/A;
-
-    move-result-object v0
-
-    invoke-static {p1, v0}, Landroidx/work/Ki;->R6(Landroid/content/Context;Landroidx/work/A;)V
-
-    invoke-static {p1}, Landroidx/work/Ki;->x(Landroid/content/Context;)Landroidx/work/Ki;
-
-    move-result-object p1
-
-    return-object p1
 .end method

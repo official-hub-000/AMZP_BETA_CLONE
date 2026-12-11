@@ -1,0 +1,12 @@
+.class public final Lcom/google/android/gms/internal/ads/zzejp;
+.super Lcom/google/android/gms/internal/ads/zzeju;
+
+
+# direct methods
+.method public constructor <init>(Lcom/google/android/gms/internal/ads/zzejh;Lcom/google/android/gms/ads/internal/util/zzg;)V
+    .locals 0
+
+    invoke-direct {p0, p1, p2}, Lcom/google/android/gms/internal/ads/zzeju;-><init>(Lcom/google/android/gms/internal/ads/zzejh;Lcom/google/android/gms/ads/internal/util/zzg;)V
+
+    return-void
+.end method

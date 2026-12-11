@@ -1,182 +1,167 @@
-.class public final enum Lcom/applovin/impl/mediation/d$a;
-.super Ljava/lang/Enum;
+.class Lcom/applovin/impl/mediation/d$a;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/applovin/impl/u5$b;
 
 
 # annotations
-.annotation system Ldalvik/annotation/EnclosingClass;
-    value = Lcom/applovin/impl/mediation/d;
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/applovin/impl/mediation/d;->a(Ljava/lang/String;Lcom/applovin/mediation/MaxAdFormat;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Landroid/content/Context;Lcom/applovin/impl/mediation/ads/a$a;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x4019
-    name = "a"
+    accessFlags = 0x1
+    name = null
 .end annotation
-
-.annotation system Ldalvik/annotation/Signature;
-    value = {
-        "Ljava/lang/Enum<",
-        "Lcom/applovin/impl/mediation/d$a;",
-        ">;"
-    }
-.end annotation
-
-
-# static fields
-.field public static final enum a:Lcom/applovin/impl/mediation/d$a;
-
-.field public static final enum b:Lcom/applovin/impl/mediation/d$a;
-
-.field public static final enum c:Lcom/applovin/impl/mediation/d$a;
-
-.field public static final enum d:Lcom/applovin/impl/mediation/d$a;
-
-.field public static final enum e:Lcom/applovin/impl/mediation/d$a;
-
-.field public static final enum f:Lcom/applovin/impl/mediation/d$a;
-
-.field private static final synthetic h:[Lcom/applovin/impl/mediation/d$a;
 
 
 # instance fields
-.field private final g:Ljava/lang/String;
+.field final synthetic a:J
+
+.field final synthetic b:Ljava/util/Map;
+
+.field final synthetic c:Ljava/lang/String;
+
+.field final synthetic d:Lcom/applovin/impl/e3;
+
+.field final synthetic e:Landroid/content/Context;
+
+.field final synthetic f:Lcom/applovin/impl/mediation/ads/a$a;
+
+.field final synthetic g:Lcom/applovin/impl/mediation/d;
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 9
-
-    new-instance v0, Lcom/applovin/impl/mediation/d$a;
-
-    const/4 v1, 0x0
-
-    const-string v2, "publisher_initiated"
-
-    const-string v3, "PUBLISHER_INITIATED"
-
-    invoke-direct {v0, v3, v1, v2}, Lcom/applovin/impl/mediation/d$a;-><init>(Ljava/lang/String;ILjava/lang/String;)V
-
-    sput-object v0, Lcom/applovin/impl/mediation/d$a;->a:Lcom/applovin/impl/mediation/d$a;
-
-    new-instance v1, Lcom/applovin/impl/mediation/d$a;
-
-    const/4 v2, 0x1
-
-    const-string v3, "sequential_or_precache"
-
-    const-string v4, "SEQUENTIAL_OR_PRECACHE"
-
-    invoke-direct {v1, v4, v2, v3}, Lcom/applovin/impl/mediation/d$a;-><init>(Ljava/lang/String;ILjava/lang/String;)V
-
-    sput-object v1, Lcom/applovin/impl/mediation/d$a;->b:Lcom/applovin/impl/mediation/d$a;
-
-    new-instance v2, Lcom/applovin/impl/mediation/d$a;
-
-    const/4 v3, 0x2
-
-    const-string v4, "refresh"
-
-    const-string v5, "REFRESH"
-
-    invoke-direct {v2, v5, v3, v4}, Lcom/applovin/impl/mediation/d$a;-><init>(Ljava/lang/String;ILjava/lang/String;)V
-
-    sput-object v2, Lcom/applovin/impl/mediation/d$a;->c:Lcom/applovin/impl/mediation/d$a;
-
-    new-instance v3, Lcom/applovin/impl/mediation/d$a;
-
-    const/4 v4, 0x3
-
-    const-string v5, "exponential_retry"
-
-    const-string v6, "EXPONENTIAL_RETRY"
-
-    invoke-direct {v3, v6, v4, v5}, Lcom/applovin/impl/mediation/d$a;-><init>(Ljava/lang/String;ILjava/lang/String;)V
-
-    sput-object v3, Lcom/applovin/impl/mediation/d$a;->d:Lcom/applovin/impl/mediation/d$a;
-
-    new-instance v4, Lcom/applovin/impl/mediation/d$a;
-
-    const/4 v5, 0x4
-
-    const-string v6, "expired"
-
-    const-string v7, "EXPIRED"
-
-    invoke-direct {v4, v7, v5, v6}, Lcom/applovin/impl/mediation/d$a;-><init>(Ljava/lang/String;ILjava/lang/String;)V
-
-    sput-object v4, Lcom/applovin/impl/mediation/d$a;->e:Lcom/applovin/impl/mediation/d$a;
-
-    new-instance v5, Lcom/applovin/impl/mediation/d$a;
-
-    const/4 v6, 0x5
-
-    const-string v7, "native_ad_placer"
-
-    const-string v8, "NATIVE_AD_PLACER"
-
-    invoke-direct {v5, v8, v6, v7}, Lcom/applovin/impl/mediation/d$a;-><init>(Ljava/lang/String;ILjava/lang/String;)V
-
-    sput-object v5, Lcom/applovin/impl/mediation/d$a;->f:Lcom/applovin/impl/mediation/d$a;
-
-    filled-new-array/range {v0 .. v5}, [Lcom/applovin/impl/mediation/d$a;
-
-    move-result-object v0
-
-    sput-object v0, Lcom/applovin/impl/mediation/d$a;->h:[Lcom/applovin/impl/mediation/d$a;
-
-    return-void
-.end method
-
-.method private constructor <init>(Ljava/lang/String;ILjava/lang/String;)V
+.method public constructor <init>(Lcom/applovin/impl/mediation/d;JLjava/util/Map;Ljava/lang/String;Lcom/applovin/impl/e3;Landroid/content/Context;Lcom/applovin/impl/mediation/ads/a$a;)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Ljava/lang/String;",
-            ")V"
-        }
-    .end annotation
 
-    invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
+    iput-object p1, p0, Lcom/applovin/impl/mediation/d$a;->g:Lcom/applovin/impl/mediation/d;
 
-    iput-object p3, p0, Lcom/applovin/impl/mediation/d$a;->g:Ljava/lang/String;
+    iput-wide p2, p0, Lcom/applovin/impl/mediation/d$a;->a:J
+
+    iput-object p4, p0, Lcom/applovin/impl/mediation/d$a;->b:Ljava/util/Map;
+
+    iput-object p5, p0, Lcom/applovin/impl/mediation/d$a;->c:Ljava/lang/String;
+
+    iput-object p6, p0, Lcom/applovin/impl/mediation/d$a;->d:Lcom/applovin/impl/e3;
+
+    iput-object p7, p0, Lcom/applovin/impl/mediation/d$a;->e:Landroid/content/Context;
+
+    iput-object p8, p0, Lcom/applovin/impl/mediation/d$a;->f:Lcom/applovin/impl/mediation/ads/a$a;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
-.end method
-
-.method public static valueOf(Ljava/lang/String;)Lcom/applovin/impl/mediation/d$a;
-    .locals 1
-
-    const-class v0, Lcom/applovin/impl/mediation/d$a;
-
-    invoke-static {v0, p0}, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
-
-    move-result-object p0
-
-    check-cast p0, Lcom/applovin/impl/mediation/d$a;
-
-    return-object p0
-.end method
-
-.method public static values()[Lcom/applovin/impl/mediation/d$a;
-    .locals 1
-
-    sget-object v0, Lcom/applovin/impl/mediation/d$a;->h:[Lcom/applovin/impl/mediation/d$a;
-
-    invoke-virtual {v0}, [Lcom/applovin/impl/mediation/d$a;->clone()Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, [Lcom/applovin/impl/mediation/d$a;
-
-    return-object v0
 .end method
 
 
 # virtual methods
-.method public a()Ljava/lang/String;
-    .locals 1
+.method public a(Lorg/json/JSONArray;)V
+    .locals 9
 
-    iget-object v0, p0, Lcom/applovin/impl/mediation/d$a;->g:Ljava/lang/String;
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
-    return-object v0
+    move-result-wide v0
+
+    iget-wide v2, p0, Lcom/applovin/impl/mediation/d$a;->a:J
+
+    sub-long/2addr v0, v2
+
+    iget-object v2, p0, Lcom/applovin/impl/mediation/d$a;->b:Ljava/util/Map;
+
+    invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v0
+
+    const-string v1, "sct_ms"
+
+    invoke-interface {v2, v1, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    iget-object v0, p0, Lcom/applovin/impl/mediation/d$a;->b:Ljava/util/Map;
+
+    iget-object v1, p0, Lcom/applovin/impl/mediation/d$a;->g:Lcom/applovin/impl/mediation/d;
+
+    iget-object v2, p0, Lcom/applovin/impl/mediation/d$a;->c:Ljava/lang/String;
+
+    invoke-virtual {v1, v2}, Lcom/applovin/impl/mediation/d;->b(Ljava/lang/String;)I
+
+    move-result v1
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    const-string v2, "calfc"
+
+    invoke-interface {v0, v2, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    new-instance v3, Lcom/applovin/impl/a6;
+
+    iget-object v4, p0, Lcom/applovin/impl/mediation/d$a;->d:Lcom/applovin/impl/e3;
+
+    iget-object v6, p0, Lcom/applovin/impl/mediation/d$a;->e:Landroid/content/Context;
+
+    iget-object v0, p0, Lcom/applovin/impl/mediation/d$a;->g:Lcom/applovin/impl/mediation/d;
+
+    invoke-static {v0}, Lcom/applovin/impl/mediation/d;->a(Lcom/applovin/impl/mediation/d;)Lcom/applovin/impl/sdk/l;
+
+    move-result-object v7
+
+    iget-object v8, p0, Lcom/applovin/impl/mediation/d$a;->f:Lcom/applovin/impl/mediation/ads/a$a;
+
+    move-object v5, p1
+
+    invoke-direct/range {v3 .. v8}, Lcom/applovin/impl/a6;-><init>(Lcom/applovin/impl/e3;Lorg/json/JSONArray;Landroid/content/Context;Lcom/applovin/impl/sdk/l;Lcom/applovin/impl/mediation/ads/a$a;)V
+
+    iget-object p1, p0, Lcom/applovin/impl/mediation/d$a;->g:Lcom/applovin/impl/mediation/d;
+
+    invoke-static {p1}, Lcom/applovin/impl/mediation/d;->a(Lcom/applovin/impl/mediation/d;)Lcom/applovin/impl/sdk/l;
+
+    move-result-object p1
+
+    sget-object v0, Lcom/applovin/impl/v3;->B8:Lcom/applovin/impl/c5;
+
+    invoke-virtual {p1, v0}, Lcom/applovin/impl/sdk/l;->a(Lcom/applovin/impl/c5;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Ljava/lang/Boolean;
+
+    invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_0
+
+    iget-object p1, p0, Lcom/applovin/impl/mediation/d$a;->g:Lcom/applovin/impl/mediation/d;
+
+    invoke-static {p1}, Lcom/applovin/impl/mediation/d;->a(Lcom/applovin/impl/mediation/d;)Lcom/applovin/impl/sdk/l;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Lcom/applovin/impl/sdk/l;->s0()Lcom/applovin/impl/i6;
+
+    move-result-object p1
+
+    sget-object v0, Lcom/applovin/impl/i6$b;->c:Lcom/applovin/impl/i6$b;
+
+    invoke-virtual {p1, v3, v0}, Lcom/applovin/impl/i6;->a(Lcom/applovin/impl/n5;Lcom/applovin/impl/i6$b;)V
+
+    return-void
+
+    :cond_0
+    iget-object p1, p0, Lcom/applovin/impl/mediation/d$a;->g:Lcom/applovin/impl/mediation/d;
+
+    invoke-static {p1}, Lcom/applovin/impl/mediation/d;->a(Lcom/applovin/impl/mediation/d;)Lcom/applovin/impl/sdk/l;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Lcom/applovin/impl/sdk/l;->s0()Lcom/applovin/impl/i6;
+
+    move-result-object p1
+
+    invoke-virtual {p1, v3}, Lcom/applovin/impl/i6;->a(Lcom/applovin/impl/n5;)V
+
+    return-void
 .end method

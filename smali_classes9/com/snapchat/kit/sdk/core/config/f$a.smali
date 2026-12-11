@@ -1,0 +1,20 @@
+.class public abstract Lcom/snapchat/kit/sdk/core/config/f$a;
+.super Ljava/lang/Enum;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Enum<",
+        "Lcom/snapchat/kit/sdk/core/config/f$a;",
+        ">;"
+    }
+.end annotation
+
+
+# static fields
+.field public static final a:I = 0x1
+
+.field public static final b:I = 0x2
+
+.field public static final c:I = 0x3

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.drawee.view.SimpleDraweeView android:id="@id/tabIcon" android:layout_width="38.0dp" android:layout_height="38.0dp" />
+    <TextView android:textSize="9.0sp" android:textColor="@color/tab_text_selector" android:gravity="center_horizontal" android:id="@id/tabTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+</LinearLayout>

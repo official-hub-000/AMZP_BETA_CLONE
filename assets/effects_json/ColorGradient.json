@@ -1,0 +1,99 @@
+{
+	"name": "ColorGradient",
+	"memory": {
+		"android-c": "4*s+4*s"
+	},
+	"types": {
+        "int0pType": {
+            "maxValue": 100,
+            "value": 0,
+            "type": "Int",
+            "minValue": 0
+        },
+        "int50pType": {
+            "maxValue": 100,
+            "value": 50,
+            "type": "Int",
+            "minValue": 0
+        },
+        "fade0pType": {
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 0,
+            "parameterType": "kParameterFade",
+            "type": "Int",
+            "minValue": 0
+        }
+    },
+    "postLowMemoryNotification" : true,
+    "mipmap":{
+        "android-large":[0, 9],
+        "medium-ios-large":[0,11]
+        
+    },
+    "params": {
+        "color1": {
+            "type": "Color",
+            "value": 16468087
+        },
+        "customTopColors": {
+            "base": "int0pType",
+            "maxValue": 4
+        },
+        "color2": {
+            "type": "Color",
+            "value": 647137
+        },
+        "useCustomColors": {
+            "type": "Bool",
+            "value": true
+        },
+        "saturation": {
+            "priority": 900,
+            "base": "int50pType",
+            "value": 65
+        },
+        "fade": "fade0pType",
+        "hue": {
+            "priority": 800,
+            "base": "int0pType",
+            "maxValue": 360
+        },
+        "customBottomColors": {
+            "base": "int0pType",
+            "maxValue": 4
+        },
+        "blendmode": {
+            "priority": 1500,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ]
+        }
+    }
+}

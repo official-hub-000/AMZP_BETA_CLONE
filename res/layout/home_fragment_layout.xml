@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ViewStub android:id="@id/home_app_bar_stub" android:layout="@layout/home_app_bar_content" android:inflatedId="@id/home_app_bar" android:layout_width="0.0dp" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <androidx.viewpager.widget.ViewPager android:id="@id/home_view_pager" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/home_app_bar" />
+    <com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@id/home_plus_button" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="12.0dp" android:contentDescription="@string/gen_create" android:layout_marginEnd="12.0dp" app:fabCustomSize="48.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:maxImageSize="24.0dp" app:srcCompat="@drawable/icon_plus" />
+</androidx.constraintlayout.widget.ConstraintLayout>

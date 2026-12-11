@@ -1,0 +1,160 @@
+.class public final Lmyobfuscated/Cd/a;
+.super Lcom/facebook/datasource/d;
+
+
+# instance fields
+.field public final synthetic a:Ljava/lang/String;
+
+.field public final synthetic b:Z
+
+.field public final synthetic c:Lmyobfuscated/Cd/c;
+
+
+# direct methods
+.method public constructor <init>(Lmyobfuscated/Cd/c;Ljava/lang/String;Z)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lmyobfuscated/Cd/a;->c:Lmyobfuscated/Cd/c;
+
+    iput-object p2, p0, Lmyobfuscated/Cd/a;->a:Ljava/lang/String;
+
+    iput-boolean p3, p0, Lmyobfuscated/Cd/a;->b:Z
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final b(Lcom/facebook/datasource/c;)V
+    .locals 4
+
+    invoke-virtual {p1}, Lcom/facebook/datasource/c;->i()Z
+
+    move-result v0
+
+    invoke-virtual {p1}, Lcom/facebook/datasource/c;->d()F
+
+    move-result v1
+
+    iget-object v2, p0, Lmyobfuscated/Cd/a;->a:Ljava/lang/String;
+
+    iget-object v3, p0, Lmyobfuscated/Cd/a;->c:Lmyobfuscated/Cd/c;
+
+    invoke-virtual {v3, v2, p1}, Lmyobfuscated/Cd/c;->g(Ljava/lang/String;Lcom/facebook/datasource/c;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_0
+
+    const-string v0, "ignore_old_datasource @ onProgress"
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v3, v0, v1}, Lmyobfuscated/Cd/c;->h(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    invoke-virtual {p1}, Lcom/facebook/datasource/c;->a()Z
+
+    return-void
+
+    :cond_0
+    if-nez v0, :cond_2
+
+    iget-object p1, v3, Lmyobfuscated/Cd/c;->f:Lmyobfuscated/Gd/a;
+
+    iget-object v0, p1, Lmyobfuscated/Gd/a;->e:Lmyobfuscated/Fd/e;
+
+    const/4 v2, 0x3
+
+    invoke-virtual {v0, v2}, Lmyobfuscated/Fd/e;->d(I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v2
+
+    if-nez v2, :cond_1
+
+    goto :goto_0
+
+    :cond_1
+    iget v2, v0, Lmyobfuscated/Fd/e;->r:I
+
+    add-int/lit8 v2, v2, 0x1
+
+    iput v2, v0, Lmyobfuscated/Fd/e;->r:I
+
+    invoke-virtual {p1, v1}, Lmyobfuscated/Gd/a;->r(F)V
+
+    invoke-virtual {v0}, Lmyobfuscated/Fd/e;->a()V
+
+    :cond_2
+    :goto_0
+    return-void
+.end method
+
+.method public final d(Lcom/facebook/datasource/c;)V
+    .locals 4
+
+    invoke-virtual {p1}, Lcom/facebook/datasource/c;->c()Ljava/lang/Throwable;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    iget-object v2, p0, Lmyobfuscated/Cd/a;->c:Lmyobfuscated/Cd/c;
+
+    iget-object v3, p0, Lmyobfuscated/Cd/a;->a:Ljava/lang/String;
+
+    invoke-virtual {v2, v3, p1, v0, v1}, Lmyobfuscated/Cd/c;->k(Ljava/lang/String;Lcom/facebook/datasource/c;Ljava/lang/Throwable;Z)V
+
+    return-void
+.end method
+
+.method public final e(Lcom/facebook/datasource/c;)V
+    .locals 8
+
+    invoke-virtual {p1}, Lcom/facebook/datasource/c;->i()Z
+
+    move-result v5
+
+    invoke-virtual {p1}, Lcom/facebook/datasource/c;->d()F
+
+    move-result v4
+
+    invoke-virtual {p1}, Lcom/facebook/datasource/c;->e()Ljava/lang/Object;
+
+    move-result-object v3
+
+    iget-object v0, p0, Lmyobfuscated/Cd/a;->c:Lmyobfuscated/Cd/c;
+
+    if-eqz v3, :cond_0
+
+    iget-object v1, p0, Lmyobfuscated/Cd/a;->a:Ljava/lang/String;
+
+    iget-boolean v6, p0, Lmyobfuscated/Cd/a;->b:Z
+
+    const/4 v7, 0x0
+
+    move-object v2, p1
+
+    invoke-virtual/range {v0 .. v7}, Lmyobfuscated/Cd/c;->l(Ljava/lang/String;Lcom/facebook/datasource/c;Ljava/lang/Object;FZZZ)V
+
+    return-void
+
+    :cond_0
+    move-object v2, p1
+
+    if-eqz v5, :cond_1
+
+    new-instance p1, Ljava/lang/NullPointerException;
+
+    invoke-direct {p1}, Ljava/lang/NullPointerException;-><init>()V
+
+    const/4 v1, 0x1
+
+    iget-object v3, p0, Lmyobfuscated/Cd/a;->a:Ljava/lang/String;
+
+    invoke-virtual {v0, v3, v2, p1, v1}, Lmyobfuscated/Cd/c;->k(Ljava/lang/String;Lcom/facebook/datasource/c;Ljava/lang/Throwable;Z)V
+
+    :cond_1
+    return-void
+.end method

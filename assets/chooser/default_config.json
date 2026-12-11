@@ -1,0 +1,159 @@
+{
+  "text": {
+    "search_enabled": false,
+    "hashtag_enabled": false,
+    "onboarding_enabled": false,
+    "tabs": [
+      {
+        "id": "discover",
+        "title": "gen_discover",
+        "image": "ic_chooser_discover"
+      },
+      {
+        "id": "recent",
+        "title": "gen_recent",
+        "image": "ic_chooser_recent"
+      },
+      {
+        "id": "mine",
+        "title": "tab_my_text",
+        "image": "ic_chooser_my_stuff"
+      },
+      {
+        "id": "premium",
+        "title": "shop_tab_premium",
+        "image": "ic_chooser_premium"
+      }
+    ],
+    "T2I": {
+      "button_icon": "https://cdn140.picsart.com/88084073551511939521.png",
+      "button_text": "__AI Image__"
+    }
+  },
+  "replay": {
+    "search_enabled": true,
+    "hashtag_enabled": true,
+    "onboarding_enabled": false,
+    "tabs": [
+      {
+        "id": "discover",
+        "title": "gen_discover",
+        "image": "ic_chooser_discover"
+      },
+      {
+        "id": "recent",
+        "title": "gen_recent",
+        "image": "ic_chooser_recent"
+      },
+      {
+        "id": "collections",
+        "title": "profile_collection",
+        "image": "ic_collections"
+      }
+    ]
+  },
+  "template": {
+    "search_enabled": false,
+    "hashtag_enabled": true,
+    "onboarding_enabled": false,
+    "tabs": [
+      {
+        "id": "discover",
+        "title": "gen_discover",
+        "image": "ic_chooser_discover"
+      },
+      {
+        "id": "recent",
+        "title": "gen_recent",
+        "image": "ic_chooser_recent"
+      }
+    ]
+  },
+  "sticker": {
+    "search_enabled": true,
+    "hashtag_enabled": true,
+    "onboarding_enabled": false,
+    "tabs": [
+      {
+        "id": "discover",
+        "title": "gen_discover",
+        "image": "ic_chooser_discover"
+      },
+      {
+        "id": "recent",
+        "title": "gen_recent",
+        "image": "ic_chooser_recent"
+      },
+      {
+        "id": "collections",
+        "title": "profile_collection",
+        "image": "ic_collections"
+      },
+      {
+        "id": "premium",
+        "title": "shop_tab_premium",
+        "image": "ic_chooser_premium"
+      }
+    ]
+  },
+  "photo": {
+    "search_enabled": true,
+    "hashtag_enabled": true,
+    "onboarding_enabled": false,
+    "tabs": [
+      {
+        "id": "discover",
+        "title": "gen_discover",
+        "image": "ic_chooser_discover"
+      },
+      {
+        "id": "albums",
+        "title": "choosers_gallery",
+        "image": "ic_chooser_albums"
+      },
+      {
+        "id": "collections",
+        "title": "profile_collection",
+        "image": "ic_collections"
+      },
+      {
+        "id": "backgrounds",
+        "title": "create_flow_bg",
+        "image": "ic_chooser_backgrounds"
+      }
+    ]
+  },
+  "touchpoints": {
+    "default": {
+      "text2Image": false,
+      "text2Sticker": false
+    },
+    "collage": {
+      "text2Image": true
+    },
+    "free_style_collage": {
+      "text2Image": true
+    },
+    "replay": {
+      "text2Image": true
+    },
+    "video_add_photo": {
+      "text2Image": true
+    },
+    "editor_add_photo": {
+      "text2Image": true
+    },
+    "drawing_add_photo": {
+      "text2Image": true
+    },
+    "create_flow_photo": {
+      "text2Image": true
+    },
+    "editor_add_sticker": {
+      "text2Sticker": false
+    },
+    "video_add_sticker": {
+      "text2Sticker": false
+    }
+  }
+}

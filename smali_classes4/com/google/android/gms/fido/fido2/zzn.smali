@@ -5,41 +5,19 @@
 .implements Lcom/google/android/gms/common/api/internal/RemoteCall;
 
 
-# instance fields
-.field public final synthetic zza:Lcom/google/android/gms/fido/fido2/Fido2PrivilegedApiClient;
-
-.field public final synthetic zzb:Lcom/google/android/gms/fido/fido2/api/common/BrowserPublicKeyCredentialRequestOptions;
-
-
-# direct methods
-.method public synthetic constructor <init>(Lcom/google/android/gms/fido/fido2/Fido2PrivilegedApiClient;Lcom/google/android/gms/fido/fido2/api/common/BrowserPublicKeyCredentialRequestOptions;)V
-    .locals 0
-
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    iput-object p1, p0, Lcom/google/android/gms/fido/fido2/zzn;->zza:Lcom/google/android/gms/fido/fido2/Fido2PrivilegedApiClient;
-
-    iput-object p2, p0, Lcom/google/android/gms/fido/fido2/zzn;->zzb:Lcom/google/android/gms/fido/fido2/api/common/BrowserPublicKeyCredentialRequestOptions;
-
-    return-void
-.end method
-
-
 # virtual methods
 .method public final accept(Ljava/lang/Object;Ljava/lang/Object;)V
-    .locals 3
-
-    iget-object v0, p0, Lcom/google/android/gms/fido/fido2/zzn;->zza:Lcom/google/android/gms/fido/fido2/Fido2PrivilegedApiClient;
-
-    iget-object v1, p0, Lcom/google/android/gms/fido/fido2/zzn;->zzb:Lcom/google/android/gms/fido/fido2/api/common/BrowserPublicKeyCredentialRequestOptions;
+    .locals 2
 
     check-cast p1, Lcom/google/android/gms/internal/fido/zzk;
 
     check-cast p2, Lcom/google/android/gms/tasks/TaskCompletionSource;
 
-    new-instance v2, Lcom/google/android/gms/fido/fido2/zzt;
+    new-instance v0, Lmyobfuscated/Jg/c;
 
-    invoke-direct {v2, v0, p2}, Lcom/google/android/gms/fido/fido2/zzt;-><init>(Lcom/google/android/gms/fido/fido2/Fido2PrivilegedApiClient;Lcom/google/android/gms/tasks/TaskCompletionSource;)V
+    const/4 v1, 0x3
+
+    invoke-direct {v0, v1, p2}, Lmyobfuscated/Jg/c;-><init>(ILcom/google/android/gms/tasks/TaskCompletionSource;)V
 
     invoke-virtual {p1}, Lcom/google/android/gms/common/internal/BaseGmsClient;->getService()Landroid/os/IInterface;
 
@@ -47,7 +25,9 @@
 
     check-cast p1, Lcom/google/android/gms/internal/fido/zzn;
 
-    invoke-virtual {p1, v2, v1}, Lcom/google/android/gms/internal/fido/zzn;->zze(Lcom/google/android/gms/internal/fido/zzm;Lcom/google/android/gms/fido/fido2/api/common/BrowserPublicKeyCredentialRequestOptions;)V
+    const/4 p2, 0x0
+
+    invoke-virtual {p1, v0, p2}, Lcom/google/android/gms/internal/fido/zzn;->zze(Lcom/google/android/gms/internal/fido/zzm;Lcom/google/android/gms/fido/fido2/api/common/BrowserPublicKeyCredentialRequestOptions;)V
 
     return-void
 .end method

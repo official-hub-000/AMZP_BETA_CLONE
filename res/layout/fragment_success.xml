@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.ds.picsart.view.text.PicsartTextView android:gravity="center" android:id="@id/tv_title" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.text.PicsartTextView android:gravity="center" android:id="@id/tv_description" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <ImageView android:id="@id/iv_main" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" />
+    <com.ds.picsart.view.button.PicsartButton android:id="@id/pb_primary" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.button.PicsartButton android:id="@id/pb_secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" />
+</LinearLayout>

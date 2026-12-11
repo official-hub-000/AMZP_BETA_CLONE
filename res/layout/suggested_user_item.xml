@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@color/canvas" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fresco="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:layout_width="40.0dp" android:layout_height="40.0dp" android:layout_marginBottom="8.0dp">
+        <com.facebook.drawee.view.SimpleDraweeView android:layout_gravity="center" android:id="@id/avatar" android:layout_width="40.0dp" android:layout_height="40.0dp" fresco:actualImageScaleType="centerCrop" fresco:roundAsCircle="true" />
+        <com.facebook.drawee.view.SimpleDraweeView android:layout_gravity="end|bottom" android:id="@id/verified_badge" android:visibility="visible" android:layout_width="16.0dp" android:layout_height="16.0dp" />
+        <ImageView android:layout_gravity="center" android:id="@id/check_view" android:background="@drawable/suggested_friends_background" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_tick" android:scaleType="center" />
+    </FrameLayout>
+    <TextView android:textSize="@dimen/textSize_11" android:textColor="@color/typography" android:ellipsize="end" android:gravity="center" android:id="@id/user_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" style="@style/TextAppearance.Picsart.Light.Username" />
+</LinearLayout>

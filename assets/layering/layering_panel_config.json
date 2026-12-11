@@ -1,0 +1,16 @@
+{
+  "default_open_state": true,
+  "lock_button_visibility": true,
+  "hide_button_visibility": true,
+  "plus_button_visibility": false,
+  "layer_popup_ordering": [
+    "move_up",
+    "move_down",
+    "duplicate",
+    "delete"
+  ],
+  "background_popup_ordering": [
+    "duplicate",
+    "clear"
+  ]
+}

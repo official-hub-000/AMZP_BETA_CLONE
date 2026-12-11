@@ -1,0 +1,48 @@
+{
+    "name": "Invert",
+    "colorEffectAlgorithm" : "invert",
+    "types": {
+        "amount100pType": {
+            "maxValue": 360,
+            "value": 180,
+            "minValue": 0,
+            "type": "Int"
+        }
+    },
+    
+    "params": {
+        "hue": "amount100pType",
+        "blendmode": {
+            "priority" : 1500,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ]
+        }
+    }
+}

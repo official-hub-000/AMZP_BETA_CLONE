@@ -1,0 +1,178 @@
+{
+    "graph": {
+        "castedBlur": {
+            "inputs": {
+                "input": "params:blur.value"
+            },
+            "kernel": "Cast"
+        },
+        "castedFromTop": {
+            "inputs": {
+                "input": "params:fromTop.value"
+            },
+            "kernel": "Cast"
+        },
+        "castedHorizont": {
+            "inputs": {
+                "input": "params:horizont.value"
+            },
+            "kernel": "Cast"
+        },
+        "castedLinear": {
+            "inputs": {
+                "input": "params:linear.value"
+            },
+            "kernel": "Cast"
+        },
+        "castedRotate": {
+            "inputs": {
+                "input": "params:rotate.value"
+            },
+            "kernel": "Cast"
+        },
+        "castedZoom": {
+            "inputs": {
+                "input": "params:zoom.value"
+            },
+            "kernel": "Cast"
+        },
+        "clampZoom": {
+            "inputs": {
+                "max": {
+                    "value": 5.0
+                },
+                "min": {
+                    "value": 0.1
+                },
+                "value": "divZoom.output"
+            },
+            "kernel": "MinMax"
+        },
+        "divBlur": {
+            "inputs": {
+                "x": "castedBlur.output",
+                "y": {
+                    "value": 100.0
+                }
+            },
+            "kernel": "/"
+        },
+        "divHorizont": {
+            "inputs": {
+                "x": "subHorizont.output",
+                "y": {
+                    "value": 100.0
+                }
+            },
+            "kernel": "/"
+        },
+        "divZoom": {
+            "inputs": {
+                "x": "subZoom.output",
+                "y": {
+                    "value": 20.0
+                }
+            },
+            "kernel": "/"
+        },
+        "effect": {
+            "inputs": {
+                "blur": "divBlur.output",
+                "fromTop": "castedFromTop.output",
+                "horizont": "divHorizont.output",
+                "linear": "castedLinear.output",
+                "rotate": "castedRotate.output",
+                "source": "inputs:input_image.value",
+                "zoom": "clampZoom.value"
+            },
+            "kernel": "TinyPlanet"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "effect.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "subHorizont": {
+            "inputs": {
+                "x": "castedHorizont.output",
+                "y": {
+                    "value": 50.0
+                }
+            },
+            "kernel": "-"
+        },
+        "subZoom": {
+            "inputs": {
+                "x": {
+                    "value": 100.0
+                },
+                "y": "castedZoom.output"
+            },
+            "kernel": "-"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "name": "Tiny_Planet",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "zoom",
+            "type": "int",
+            "value": 50
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "blur",
+            "type": "int",
+            "value": 50
+        },
+        {
+            "min_max": [
+                0,
+                360
+            ],
+            "name": "rotate",
+            "type": "int",
+            "value": 180
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "horizont",
+            "type": "int",
+            "value": 50
+        },
+        {
+            "name": "linear",
+            "private": true,
+            "type": "bool",
+            "value": false
+        },
+        {
+            "name": "fromTop",
+            "type": "bool",
+            "value": false
+        }
+    ]
+}

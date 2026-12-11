@@ -14,41 +14,43 @@
 
 
 # static fields
-.field public static a:I = -0x1
+.field public static h:I = -0x1
+
+.field private static final i:Ljava/lang/Float;
 
 
 # instance fields
-.field private final b:Landroid/media/AudioManager;
+.field private final a:Landroid/media/AudioManager;
 
-.field private final c:Landroid/content/Context;
+.field private final b:Landroid/content/Context;
 
-.field private final d:Lcom/applovin/impl/sdk/o;
+.field private final c:Lcom/applovin/impl/sdk/l;
 
-.field private final e:Ljava/util/Set;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/Set<",
-            "Lcom/applovin/impl/sdk/j$a;",
-            ">;"
-        }
-    .end annotation
-.end field
+.field private final d:Ljava/util/Set;
 
-.field private final f:Ljava/lang/Object;
+.field private final e:Ljava/lang/Object;
 
-.field private g:Z
+.field private f:Z
 
-.field private h:I
+.field private g:I
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 0
+    .locals 1
+
+    const/high16 v0, 0x41700000    # 15.0f
+
+    invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/applovin/impl/sdk/j;->i:Ljava/lang/Float;
 
     return-void
 .end method
 
-.method constructor <init>(Lcom/applovin/impl/sdk/o;)V
+.method public constructor <init>(Lcom/applovin/impl/sdk/l;)V
     .locals 1
 
     invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
@@ -57,21 +59,21 @@
 
     invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
 
-    iput-object v0, p0, Lcom/applovin/impl/sdk/j;->e:Ljava/util/Set;
+    iput-object v0, p0, Lcom/applovin/impl/sdk/j;->d:Ljava/util/Set;
 
     new-instance v0, Ljava/lang/Object;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    iput-object v0, p0, Lcom/applovin/impl/sdk/j;->f:Ljava/lang/Object;
+    iput-object v0, p0, Lcom/applovin/impl/sdk/j;->e:Ljava/lang/Object;
 
-    iput-object p1, p0, Lcom/applovin/impl/sdk/j;->d:Lcom/applovin/impl/sdk/o;
+    iput-object p1, p0, Lcom/applovin/impl/sdk/j;->c:Lcom/applovin/impl/sdk/l;
 
-    invoke-static {}, Lcom/applovin/impl/sdk/o;->at()Landroid/content/Context;
+    invoke-static {}, Lcom/applovin/impl/sdk/l;->p()Landroid/content/Context;
 
     move-result-object p1
 
-    iput-object p1, p0, Lcom/applovin/impl/sdk/j;->c:Landroid/content/Context;
+    iput-object p1, p0, Lcom/applovin/impl/sdk/j;->b:Landroid/content/Context;
 
     const-string v0, "audio"
 
@@ -81,7 +83,75 @@
 
     check-cast p1, Landroid/media/AudioManager;
 
-    iput-object p1, p0, Lcom/applovin/impl/sdk/j;->b:Landroid/media/AudioManager;
+    iput-object p1, p0, Lcom/applovin/impl/sdk/j;->a:Landroid/media/AudioManager;
+
+    return-void
+.end method
+
+.method private a()Ljava/lang/Float;
+    .locals 4
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->a:Landroid/media/AudioManager;
+
+    if-nez v0, :cond_0
+
+    sget-object v0, Lcom/applovin/impl/sdk/j;->i:Ljava/lang/Float;
+
+    return-object v0
+
+    :cond_0
+    const/4 v1, 0x3
+
+    :try_start_0
+    invoke-virtual {v0, v1}, Landroid/media/AudioManager;->getStreamMaxVolume(I)I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-object v0
+
+    :catchall_0
+    move-exception v0
+
+    iget-object v1, p0, Lcom/applovin/impl/sdk/j;->c:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v1}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
+
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    iget-object v1, p0, Lcom/applovin/impl/sdk/j;->c:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v1}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
+
+    move-result-object v1
+
+    const-string v2, "AudioSessionManager"
+
+    const-string v3, "Unable to collect the maximum device volume"
+
+    invoke-virtual {v1, v2, v3, v0}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    :cond_1
+    sget-object v0, Lcom/applovin/impl/sdk/j;->i:Ljava/lang/Float;
+
+    return-object v0
+.end method
+
+.method private static synthetic a(Lcom/applovin/impl/sdk/j$a;I)V
+    .locals 0
+
+    invoke-interface {p0, p1}, Lcom/applovin/impl/sdk/j$a;->a(I)V
 
     return-void
 .end method
@@ -107,22 +177,125 @@
     return v0
 .end method
 
-.method private b()V
+.method private b(I)V
+    .locals 5
+
+    iget-boolean v0, p0, Lcom/applovin/impl/sdk/j;->f:Z
+
+    if-eqz v0, :cond_0
+
+    return-void
+
+    :cond_0
+    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->c:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
+
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->c:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "Ringer mode is "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "AudioSessionManager"
+
+    invoke-virtual {v0, v2, v1}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_1
+    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->e:Ljava/lang/Object;
+
+    monitor-enter v0
+
+    :try_start_0
+    iget-object v1, p0, Lcom/applovin/impl/sdk/j;->d:Ljava/util/Set;
+
+    invoke-interface {v1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :goto_0
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lcom/applovin/impl/sdk/j$a;
+
+    new-instance v3, Lmyobfuscated/yV/l;
+
+    const/4 v4, 0x3
+
+    invoke-direct {v3, v2, p1, v4}, Lmyobfuscated/yV/l;-><init>(Ljava/lang/Object;II)V
+
+    invoke-static {v3}, Lcom/applovin/sdk/AppLovinSdkUtils;->runOnUiThread(Ljava/lang/Runnable;)V
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_1
+
+    :cond_2
+    monitor-exit v0
+
+    return-void
+
+    :goto_1
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw p1
+.end method
+
+.method public static synthetic b(Lcom/applovin/impl/sdk/j$a;I)V
+    .locals 0
+
+    invoke-static {p0, p1}, Lcom/applovin/impl/sdk/j;->a(Lcom/applovin/impl/sdk/j$a;I)V
+
+    return-void
+.end method
+
+.method private d()V
     .locals 3
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->d:Lcom/applovin/impl/sdk/o;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->c:Lcom/applovin/impl/sdk/l;
 
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->d:Lcom/applovin/impl/sdk/o;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->c:Lcom/applovin/impl/sdk/l;
 
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
 
     move-result-object v0
 
@@ -130,14 +303,14 @@
 
     const-string v2, "Observing ringer mode..."
 
-    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_0
-    sget v0, Lcom/applovin/impl/sdk/j;->a:I
+    sget v0, Lcom/applovin/impl/sdk/j;->h:I
 
-    iput v0, p0, Lcom/applovin/impl/sdk/j;->h:I
+    iput v0, p0, Lcom/applovin/impl/sdk/j;->g:I
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->c:Landroid/content/Context;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->b:Landroid/content/Context;
 
     new-instance v1, Landroid/content/IntentFilter;
 
@@ -166,117 +339,22 @@
     return-void
 .end method
 
-.method private b(I)V
-    .locals 4
-
-    iget-boolean v0, p0, Lcom/applovin/impl/sdk/j;->g:Z
-
-    if-eqz v0, :cond_0
-
-    return-void
-
-    :cond_0
-    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->d:Lcom/applovin/impl/sdk/o;
-
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
-
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_1
-
-    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->d:Lcom/applovin/impl/sdk/o;
-
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
-
-    move-result-object v0
-
-    const-string v1, "AudioSessionManager"
-
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v3, "Ringer mode is "
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
-
-    :cond_1
-    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->f:Ljava/lang/Object;
-
-    monitor-enter v0
-
-    :try_start_0
-    iget-object v1, p0, Lcom/applovin/impl/sdk/j;->e:Ljava/util/Set;
-
-    invoke-interface {v1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
-
-    move-result-object v1
-
-    :goto_0
-    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_2
-
-    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Lcom/applovin/impl/sdk/j$a;
-
-    new-instance v3, Lcom/applovin/impl/sdk/j$1;
-
-    invoke-direct {v3, p0, v2, p1}, Lcom/applovin/impl/sdk/j$1;-><init>(Lcom/applovin/impl/sdk/j;Lcom/applovin/impl/sdk/j$a;I)V
-
-    invoke-static {v3}, Lcom/applovin/sdk/AppLovinSdkUtils;->runOnUiThread(Ljava/lang/Runnable;)V
-
-    goto :goto_0
-
-    :catchall_0
-    move-exception p1
-
-    goto :goto_1
-
-    :cond_2
-    monitor-exit v0
-
-    return-void
-
-    :goto_1
-    monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    throw p1
-.end method
-
-.method private c()V
+.method private e()V
     .locals 3
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->d:Lcom/applovin/impl/sdk/o;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->c:Lcom/applovin/impl/sdk/l;
 
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->d:Lcom/applovin/impl/sdk/o;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->c:Lcom/applovin/impl/sdk/l;
 
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
 
     move-result-object v0
 
@@ -284,10 +362,10 @@
 
     const-string v2, "Stopping observation of mute switch state..."
 
-    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_0
-    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->c:Landroid/content/Context;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->b:Landroid/content/Context;
 
     invoke-virtual {v0, p0}, Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
 
@@ -298,27 +376,15 @@
 
 
 # virtual methods
-.method public a()I
-    .locals 1
-
-    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->b:Landroid/media/AudioManager;
-
-    invoke-virtual {v0}, Landroid/media/AudioManager;->getRingerMode()I
-
-    move-result v0
-
-    return v0
-.end method
-
 .method public a(Lcom/applovin/impl/sdk/j$a;)V
     .locals 2
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->f:Ljava/lang/Object;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->e:Ljava/lang/Object;
 
     monitor-enter v0
 
     :try_start_0
-    iget-object v1, p0, Lcom/applovin/impl/sdk/j;->e:Ljava/util/Set;
+    iget-object v1, p0, Lcom/applovin/impl/sdk/j;->d:Ljava/util/Set;
 
     invoke-interface {v1, p1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
@@ -336,11 +402,11 @@
     goto :goto_0
 
     :cond_0
-    iget-object v1, p0, Lcom/applovin/impl/sdk/j;->e:Ljava/util/Set;
+    iget-object v1, p0, Lcom/applovin/impl/sdk/j;->d:Ljava/util/Set;
 
     invoke-interface {v1, p1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    iget-object p1, p0, Lcom/applovin/impl/sdk/j;->e:Ljava/util/Set;
+    iget-object p1, p0, Lcom/applovin/impl/sdk/j;->d:Ljava/util/Set;
 
     invoke-interface {p1}, Ljava/util/Set;->size()I
 
@@ -350,7 +416,7 @@
 
     if-ne p1, v1, :cond_1
 
-    invoke-direct {p0}, Lcom/applovin/impl/sdk/j;->b()V
+    invoke-direct {p0}, Lcom/applovin/impl/sdk/j;->d()V
 
     :cond_1
     monitor-exit v0
@@ -365,15 +431,83 @@
     throw p1
 .end method
 
+.method public b()Ljava/lang/Float;
+    .locals 5
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->a:Landroid/media/AudioManager;
+
+    const/4 v1, 0x0
+
+    if-nez v0, :cond_0
+
+    return-object v1
+
+    :cond_0
+    const/4 v2, 0x3
+
+    :try_start_0
+    invoke-virtual {v0, v2}, Landroid/media/AudioManager;->getStreamVolume(I)I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    invoke-direct {p0}, Lcom/applovin/impl/sdk/j;->a()Ljava/lang/Float;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/Float;->floatValue()F
+
+    move-result v2
+
+    div-float/2addr v0, v2
+
+    invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-object v0
+
+    :catchall_0
+    move-exception v0
+
+    iget-object v2, p0, Lcom/applovin/impl/sdk/j;->c:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v2}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
+
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_1
+
+    iget-object v2, p0, Lcom/applovin/impl/sdk/j;->c:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v2}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
+
+    move-result-object v2
+
+    const-string v3, "AudioSessionManager"
+
+    const-string v4, "Unable to collect device volume"
+
+    invoke-virtual {v2, v3, v4, v0}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    :cond_1
+    return-object v1
+.end method
+
 .method public b(Lcom/applovin/impl/sdk/j$a;)V
     .locals 2
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->f:Ljava/lang/Object;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->e:Ljava/lang/Object;
 
     monitor-enter v0
 
     :try_start_0
-    iget-object v1, p0, Lcom/applovin/impl/sdk/j;->e:Ljava/util/Set;
+    iget-object v1, p0, Lcom/applovin/impl/sdk/j;->d:Ljava/util/Set;
 
     invoke-interface {v1, p1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
@@ -391,11 +525,11 @@
     goto :goto_0
 
     :cond_0
-    iget-object v1, p0, Lcom/applovin/impl/sdk/j;->e:Ljava/util/Set;
+    iget-object v1, p0, Lcom/applovin/impl/sdk/j;->d:Ljava/util/Set;
 
     invoke-interface {v1, p1}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
 
-    iget-object p1, p0, Lcom/applovin/impl/sdk/j;->e:Ljava/util/Set;
+    iget-object p1, p0, Lcom/applovin/impl/sdk/j;->d:Ljava/util/Set;
 
     invoke-interface {p1}, Ljava/util/Set;->isEmpty()Z
 
@@ -403,7 +537,7 @@
 
     if-eqz p1, :cond_1
 
-    invoke-direct {p0}, Lcom/applovin/impl/sdk/j;->c()V
+    invoke-direct {p0}, Lcom/applovin/impl/sdk/j;->e()V
 
     :cond_1
     monitor-exit v0
@@ -418,22 +552,34 @@
     throw p1
 .end method
 
+.method public c()I
+    .locals 1
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/j;->a:Landroid/media/AudioManager;
+
+    invoke-virtual {v0}, Landroid/media/AudioManager;->getRingerMode()I
+
+    move-result v0
+
+    return v0
+.end method
+
 .method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
     .locals 0
 
-    const-string p1, "android.media.RINGER_MODE_CHANGED"
-
     invoke-virtual {p2}, Landroid/content/Intent;->getAction()Ljava/lang/String;
 
-    move-result-object p2
+    move-result-object p1
 
-    invoke-virtual {p1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    const-string p2, "android.media.RINGER_MODE_CHANGED"
+
+    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
     if-eqz p1, :cond_0
 
-    iget-object p1, p0, Lcom/applovin/impl/sdk/j;->b:Landroid/media/AudioManager;
+    iget-object p1, p0, Lcom/applovin/impl/sdk/j;->a:Landroid/media/AudioManager;
 
     invoke-virtual {p1}, Landroid/media/AudioManager;->getRingerMode()I
 
@@ -447,16 +593,6 @@
 
 .method public onReceive(Landroid/content/Intent;Ljava/util/Map;)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Landroid/content/Intent;",
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Ljava/lang/Object;",
-            ">;)V"
-        }
-    .end annotation
 
     invoke-virtual {p1}, Landroid/content/Intent;->getAction()Ljava/lang/String;
 
@@ -472,15 +608,15 @@
 
     const/4 p1, 0x1
 
-    iput-boolean p1, p0, Lcom/applovin/impl/sdk/j;->g:Z
+    iput-boolean p1, p0, Lcom/applovin/impl/sdk/j;->f:Z
 
-    iget-object p1, p0, Lcom/applovin/impl/sdk/j;->b:Landroid/media/AudioManager;
+    iget-object p1, p0, Lcom/applovin/impl/sdk/j;->a:Landroid/media/AudioManager;
 
     invoke-virtual {p1}, Landroid/media/AudioManager;->getRingerMode()I
 
     move-result p1
 
-    iput p1, p0, Lcom/applovin/impl/sdk/j;->h:I
+    iput p1, p0, Lcom/applovin/impl/sdk/j;->g:I
 
     return-void
 
@@ -495,11 +631,11 @@
 
     const/4 p1, 0x0
 
-    iput-boolean p1, p0, Lcom/applovin/impl/sdk/j;->g:Z
+    iput-boolean p1, p0, Lcom/applovin/impl/sdk/j;->f:Z
 
-    iget p1, p0, Lcom/applovin/impl/sdk/j;->h:I
+    iget p1, p0, Lcom/applovin/impl/sdk/j;->g:I
 
-    iget-object p2, p0, Lcom/applovin/impl/sdk/j;->b:Landroid/media/AudioManager;
+    iget-object p2, p0, Lcom/applovin/impl/sdk/j;->a:Landroid/media/AudioManager;
 
     invoke-virtual {p2}, Landroid/media/AudioManager;->getRingerMode()I
 
@@ -507,11 +643,11 @@
 
     if-eq p1, p2, :cond_1
 
-    sget p1, Lcom/applovin/impl/sdk/j;->a:I
+    sget p1, Lcom/applovin/impl/sdk/j;->h:I
 
-    iput p1, p0, Lcom/applovin/impl/sdk/j;->h:I
+    iput p1, p0, Lcom/applovin/impl/sdk/j;->g:I
 
-    iget-object p1, p0, Lcom/applovin/impl/sdk/j;->b:Landroid/media/AudioManager;
+    iget-object p1, p0, Lcom/applovin/impl/sdk/j;->a:Landroid/media/AudioManager;
 
     invoke-virtual {p1}, Landroid/media/AudioManager;->getRingerMode()I
 

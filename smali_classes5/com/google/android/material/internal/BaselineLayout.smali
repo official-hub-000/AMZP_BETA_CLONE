@@ -3,7 +3,7 @@
 
 
 # instance fields
-.field private j:I
+.field public a:I
 
 
 # direct methods
@@ -16,7 +16,7 @@
 
     const/4 p1, -0x1
 
-    iput p1, p0, Lcom/google/android/material/internal/BaselineLayout;->j:I
+    iput p1, p0, Lcom/google/android/material/internal/BaselineLayout;->a:I
 
     return-void
 .end method
@@ -26,12 +26,12 @@
 .method public getBaseline()I
     .locals 1
 
-    iget v0, p0, Lcom/google/android/material/internal/BaselineLayout;->j:I
+    iget v0, p0, Lcom/google/android/material/internal/BaselineLayout;->a:I
 
     return v0
 .end method
 
-.method protected onLayout(ZIIII)V
+.method public final onLayout(ZIIII)V
     .locals 6
 
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
@@ -84,13 +84,13 @@
 
     move-result v2
 
-    sub-int v3, p4, v1
+    const/4 v3, 0x2
 
-    div-int/lit8 v3, v3, 0x2
+    invoke-static {p4, v1, v3, p3}, Lmyobfuscated/so/p;->r(IIII)I
 
-    add-int/2addr v3, p3
+    move-result v3
 
-    iget v4, p0, Lcom/google/android/material/internal/BaselineLayout;->j:I
+    iget v4, p0, Lcom/google/android/material/internal/BaselineLayout;->a:I
 
     const/4 v5, -0x1
 
@@ -102,7 +102,7 @@
 
     if-eq v4, v5, :cond_1
 
-    iget v4, p0, Lcom/google/android/material/internal/BaselineLayout;->j:I
+    iget v4, p0, Lcom/google/android/material/internal/BaselineLayout;->a:I
 
     add-int/2addr v4, p2
 
@@ -133,7 +133,7 @@
     return-void
 .end method
 
-.method protected onMeasure(II)V
+.method public final onMeasure(II)V
     .locals 11
 
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
@@ -241,7 +241,7 @@
 
     move-result v3
 
-    iput v6, p0, Lcom/google/android/material/internal/BaselineLayout;->j:I
+    iput v6, p0, Lcom/google/android/material/internal/BaselineLayout;->a:I
 
     :cond_3
     invoke-virtual {p0}, Landroid/view/View;->getSuggestedMinimumHeight()I

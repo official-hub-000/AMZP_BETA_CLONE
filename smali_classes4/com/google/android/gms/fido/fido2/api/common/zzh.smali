@@ -2,6 +2,11 @@
 .super Lcom/google/android/gms/common/internal/safeparcel/AbstractSafeParcelable;
 
 
+# annotations
+.annotation build Lcom/google/android/gms/common/internal/safeparcel/SafeParcelable$Class;
+.end annotation
+
+
 # static fields
 .field public static final CREATOR:Landroid/os/Parcelable$Creator;
     .annotation system Ldalvik/annotation/Signature;
@@ -15,9 +20,9 @@
 
 
 # instance fields
-.field private final zza:Z
+.field public final a:Z
 
-.field private final zzb:[B
+.field public final b:[B
 
 
 # direct methods
@@ -38,9 +43,9 @@
 
     invoke-direct {p0}, Lcom/google/android/gms/common/internal/safeparcel/AbstractSafeParcelable;-><init>()V
 
-    iput-boolean p1, p0, Lcom/google/android/gms/fido/fido2/api/common/zzh;->zza:Z
+    iput-boolean p1, p0, Lcom/google/android/gms/fido/fido2/api/common/zzh;->a:Z
 
-    iput-object p2, p0, Lcom/google/android/gms/fido/fido2/api/common/zzh;->zzb:[B
+    iput-object p2, p0, Lcom/google/android/gms/fido/fido2/api/common/zzh;->b:[B
 
     return-void
 .end method
@@ -61,15 +66,15 @@
     :cond_0
     check-cast p1, Lcom/google/android/gms/fido/fido2/api/common/zzh;
 
-    iget-boolean v0, p0, Lcom/google/android/gms/fido/fido2/api/common/zzh;->zza:Z
+    iget-boolean v0, p0, Lcom/google/android/gms/fido/fido2/api/common/zzh;->a:Z
 
-    iget-boolean v2, p1, Lcom/google/android/gms/fido/fido2/api/common/zzh;->zza:Z
+    iget-boolean v2, p1, Lcom/google/android/gms/fido/fido2/api/common/zzh;->a:Z
 
     if-ne v0, v2, :cond_1
 
-    iget-object v0, p0, Lcom/google/android/gms/fido/fido2/api/common/zzh;->zzb:[B
+    iget-object v0, p0, Lcom/google/android/gms/fido/fido2/api/common/zzh;->b:[B
 
-    iget-object p1, p1, Lcom/google/android/gms/fido/fido2/api/common/zzh;->zzb:[B
+    iget-object p1, p1, Lcom/google/android/gms/fido/fido2/api/common/zzh;->b:[B
 
     invoke-static {v0, p1}, Ljava/util/Arrays;->equals([B[B)Z
 
@@ -86,21 +91,29 @@
 .end method
 
 .method public final hashCode()I
-    .locals 2
+    .locals 3
 
-    iget-boolean v0, p0, Lcom/google/android/gms/fido/fido2/api/common/zzh;->zza:Z
+    iget-boolean v0, p0, Lcom/google/android/gms/fido/fido2/api/common/zzh;->a:Z
 
     invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
     move-result-object v0
 
-    iget-object v1, p0, Lcom/google/android/gms/fido/fido2/api/common/zzh;->zzb:[B
+    const/4 v1, 0x2
 
-    filled-new-array {v0, v1}, [Ljava/lang/Object;
+    new-array v1, v1, [Ljava/lang/Object;
 
-    move-result-object v0
+    const/4 v2, 0x0
 
-    invoke-static {v0}, Lcom/google/android/gms/common/internal/Objects;->hashCode([Ljava/lang/Object;)I
+    aput-object v0, v1, v2
+
+    const/4 v0, 0x1
+
+    iget-object v2, p0, Lcom/google/android/gms/fido/fido2/api/common/zzh;->b:[B
+
+    aput-object v2, v1, v0
+
+    invoke-static {v1}, Ljava/util/Arrays;->hashCode([Ljava/lang/Object;)I
 
     move-result v0
 
@@ -110,114 +123,31 @@
 .method public final writeToParcel(Landroid/os/Parcel;I)V
     .locals 3
 
-    invoke-static {p1}, Lcom/google/android/gms/common/internal/safeparcel/SafeParcelWriter;->beginObjectHeader(Landroid/os/Parcel;)I
+    const/16 p2, 0x4f45
+
+    invoke-static {p1, p2}, Lcom/google/android/gms/common/internal/safeparcel/SafeParcelWriter;->q(Landroid/os/Parcel;I)I
 
     move-result p2
 
-    const/4 v0, 0x1
+    const/4 v0, 0x4
 
-    iget-boolean v1, p0, Lcom/google/android/gms/fido/fido2/api/common/zzh;->zza:Z
+    const/4 v1, 0x1
 
-    invoke-static {p1, v0, v1}, Lcom/google/android/gms/common/internal/safeparcel/SafeParcelWriter;->writeBoolean(Landroid/os/Parcel;IZ)V
+    invoke-static {p1, v1, v0}, Lcom/google/android/gms/common/internal/safeparcel/SafeParcelWriter;->p(Landroid/os/Parcel;II)V
 
-    iget-object v0, p0, Lcom/google/android/gms/fido/fido2/api/common/zzh;->zzb:[B
+    iget-boolean v0, p0, Lcom/google/android/gms/fido/fido2/api/common/zzh;->a:Z
+
+    invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeInt(I)V
+
+    iget-object v0, p0, Lcom/google/android/gms/fido/fido2/api/common/zzh;->b:[B
 
     const/4 v1, 0x0
 
     const/4 v2, 0x2
 
-    invoke-static {p1, v2, v0, v1}, Lcom/google/android/gms/common/internal/safeparcel/SafeParcelWriter;->writeByteArray(Landroid/os/Parcel;I[BZ)V
+    invoke-static {p1, v2, v0, v1}, Lcom/google/android/gms/common/internal/safeparcel/SafeParcelWriter;->b(Landroid/os/Parcel;I[BZ)V
 
-    invoke-static {p1, p2}, Lcom/google/android/gms/common/internal/safeparcel/SafeParcelWriter;->finishObjectHeader(Landroid/os/Parcel;I)V
+    invoke-static {p1, p2}, Lcom/google/android/gms/common/internal/safeparcel/SafeParcelWriter;->r(Landroid/os/Parcel;I)V
 
     return-void
-.end method
-
-.method public final zza()Lorg/json/JSONObject;
-    .locals 7
-
-    :try_start_0
-    new-instance v0, Lorg/json/JSONObject;
-
-    invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
-
-    const-string v1, "enabled"
-
-    iget-boolean v2, p0, Lcom/google/android/gms/fido/fido2/api/common/zzh;->zza:Z
-
-    invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
-
-    new-instance v1, Lorg/json/JSONObject;
-
-    invoke-direct {v1}, Lorg/json/JSONObject;-><init>()V
-
-    iget-object v2, p0, Lcom/google/android/gms/fido/fido2/api/common/zzh;->zzb:[B
-
-    if-eqz v2, :cond_0
-
-    const-string v3, "first"
-
-    const/4 v4, 0x0
-
-    const/16 v5, 0x1f
-
-    invoke-static {v2, v4, v5}, Ljava/util/Arrays;->copyOfRange([BII)[B
-
-    move-result-object v2
-
-    const/16 v4, 0xb
-
-    invoke-static {v2, v4}, Landroid/util/Base64;->encodeToString([BI)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v3, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
-
-    iget-object v2, p0, Lcom/google/android/gms/fido/fido2/api/common/zzh;->zzb:[B
-
-    array-length v3, v2
-
-    const/16 v5, 0x40
-
-    if-ne v3, v5, :cond_0
-
-    const-string v3, "second"
-
-    const/16 v6, 0x20
-
-    invoke-static {v2, v6, v5}, Ljava/util/Arrays;->copyOfRange([BII)[B
-
-    move-result-object v2
-
-    invoke-static {v2, v4}, Landroid/util/Base64;->encodeToString([BI)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v3, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
-
-    goto :goto_0
-
-    :catch_0
-    move-exception v0
-
-    goto :goto_1
-
-    :cond_0
-    :goto_0
-    const-string v2, "results"
-
-    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
-    :try_end_0
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
-
-    return-object v0
-
-    :goto_1
-    new-instance v1, Ljava/lang/RuntimeException;
-
-    const-string v2, "Error encoding AuthenticationExtensionsPrfOutputs to JSON object"
-
-    invoke-direct {v1, v2, v0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
-
-    throw v1
 .end method

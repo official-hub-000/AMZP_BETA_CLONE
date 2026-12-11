@@ -8,6 +8,10 @@
 
     invoke-direct {p0}, Landroid/content/ContentProvider;-><init>()V
 
+    nop
+
+    nop
+
     return-void
 .end method
 
@@ -50,7 +54,7 @@
 .end method
 
 .method public final onCreate()Z
-    .locals 2
+    .locals 4
 
     invoke-virtual {p0}, Landroid/content/ContentProvider;->getContext()Landroid/content/Context;
 
@@ -64,13 +68,70 @@
 
     if-eqz v1, :cond_0
 
-    invoke-static {v0}, Landroidx/startup/xfY;->R6(Landroid/content/Context;)Landroidx/startup/xfY;
+    invoke-static {v0}, Lmyobfuscated/Y3/a;->c(Landroid/content/Context;)Lmyobfuscated/Y3/a;
 
     move-result-object v0
 
-    invoke-virtual {v0}, Landroidx/startup/xfY;->hUw()V
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    iget-object v2, v0, Lmyobfuscated/Y3/a;->c:Landroid/content/Context;
+
+    :try_start_0
+    const-string v3, "Startup"
+
+    invoke-static {v3}, Lmyobfuscated/WV/a;->h(Ljava/lang/String;)V
+
+    new-instance v3, Landroid/content/ComponentName;
+
+    invoke-direct {v3, v2, v1}, Landroid/content/ComponentName;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    invoke-virtual {v2}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v1
+
+    const/16 v2, 0x80
+
+    invoke-virtual {v1, v3, v2}, Landroid/content/pm/PackageManager;->getProviderInfo(Landroid/content/ComponentName;I)Landroid/content/pm/ProviderInfo;
+
+    move-result-object v1
+
+    iget-object v1, v1, Landroid/content/pm/ProviderInfo;->metaData:Landroid/os/Bundle;
+
+    invoke-virtual {v0, v1}, Lmyobfuscated/Y3/a;->a(Landroid/os/Bundle;)V
+    :try_end_0
+    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_0 .. :try_end_0} :catch_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    invoke-static {}, Lmyobfuscated/WV/a;->r()V
+
+    goto :goto_1
+
+    :catchall_0
+    move-exception v0
+
+    goto :goto_0
+
+    :catch_0
+    move-exception v0
+
+    :try_start_1
+    new-instance v1, Landroidx/startup/StartupException;
+
+    invoke-direct {v1, v0}, Landroidx/startup/StartupException;-><init>(Ljava/lang/Throwable;)V
+
+    throw v1
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    :goto_0
+    invoke-static {}, Lmyobfuscated/WV/a;->r()V
+
+    throw v0
 
     :cond_0
+    :goto_1
     const/4 v0, 0x1
 
     return v0

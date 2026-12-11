@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/shop_item_container" android:background="@android:color/white" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fresco="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:layout_weight="1.0">
+            <TextView android:textSize="@dimen/textSize_14" android:textColor="@color/gray_4d" android:ellipsize="end" android:layout_gravity="center_vertical" android:id="@id/packageName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16.0dp" android:maxLines="1" android:lines="1" android:maxLength="40" android:layout_marginStart="16.0dp" />
+            <com.facebook.drawee.view.SimpleDraweeView android:layout_gravity="center_vertical" android:id="@id/subscription_icn" android:visibility="gone" android:layout_width="36.0dp" android:layout_height="36.0dp" android:layout_marginLeft="4.0dp" fresco:actualImageScaleType="centerInside" />
+        </LinearLayout>
+        <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <FrameLayout android:id="@id/buy_button_container" android:visibility="visible" android:duplicateParentState="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:layout_marginRight="16.0dp" android:layout_marginBottom="10.0dp" android:minWidth="64.0dp" android:minHeight="32.0dp" android:layout_marginEnd="16.0dp" />
+        </RelativeLayout>
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/shop_category_item_list" android:scrollbars="horizontal|vertical" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>

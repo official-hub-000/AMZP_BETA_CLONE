@@ -1,0 +1,10 @@
+[
+    {
+        "title": "__subscription_terms_of_use__",
+        "action": "https://picsart.com/terms-of-use"
+    },
+    {
+        "title": "__subscription_privacy_policy__",
+        "action": "https://picsart.com/privacy-policy"
+    }
+]

@@ -1,2 +1,0 @@
-.class public final synthetic Lcom/google/android/gms/internal/ads/zzfru;
-.super Ljava/lang/Object;

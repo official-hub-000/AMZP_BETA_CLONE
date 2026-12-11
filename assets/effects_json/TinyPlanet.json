@@ -1,0 +1,47 @@
+{
+	"name" : "TinyPlanet",
+	"types": {
+		"false": {
+			"type": "Bool",
+			"value": false
+		}
+	},
+	"params": {
+		"zoom": {
+			"maxValue": 100,
+			"value": 50,
+			"type": "Int",
+			"minValue": 0,
+			"priority": 10
+		},
+		"rotate": {
+			"maxValue": 360,
+			"value": 180,
+			"type": "Int",
+			"minValue": 0,
+			"priority": 200
+		},
+		"horizont": {
+			"maxValue": 100,
+			"value": 50,
+			"type": "Int",
+			"minValue": 0,
+			"priority": 50
+		},
+		"blur": {
+			"maxValue": 100,
+			"value": 50,
+			"type": "Int",
+			"minValue": 0,
+			"priority": 100
+		},
+		"linear": {
+			"base": "false",
+			"private": true
+		},
+		"fromTop": {
+			"base": "false"
+		}
+	}
+
+}

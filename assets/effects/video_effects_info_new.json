@@ -1,0 +1,412 @@
+{
+  "data": [
+    {
+      "category_id": "video_fltr",
+      "category_localized_key": "__FLTR__",
+      "effects": [
+        {
+          "effect_inapp_name": "Glitch",
+          "effect_name": "GraphGlitch",
+          "effect_title_color": "99E5515C",
+          "json": "Glitch",
+          "license": "premium",
+          "title": "__Glitch__"
+        },
+        {
+          "effect_name": "mil1",
+          "effect_title_color": "99b2de00",
+          "effect_type": "json",
+          "json": "mil1_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__MIL1__"
+        },
+        {
+          "effect_name": "mil2",
+          "effect_title_color": "99b2de00",
+          "effect_type": "json",
+          "json": "mil2_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__MIL2__"
+        },
+        {
+          "effect_name": "mil3",
+          "effect_title_color": "99b2de00",
+          "effect_type": "json",
+          "json": "mil3_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__MIL3__"
+        },
+        {
+          "effect_name": "mil4",
+          "effect_title_color": "99b2de00",
+          "effect_type": "json",
+          "json": "mil4_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__MIL4__"
+        },
+        {
+          "effect_name": "sun1",
+          "effect_title_color": "99fd7613",
+          "effect_type": "json",
+          "json": "sun1_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__SUN1__"
+        },
+        {
+          "effect_name": "sun2",
+          "effect_title_color": "99fd7613",
+          "effect_type": "json",
+          "json": "sun2_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__SUN2__"
+        },
+        {
+          "effect_name": "sun3",
+          "effect_title_color": "99fd7613",
+          "effect_type": "json",
+          "json": "sun3_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__SUN3__"
+        },
+        {
+          "effect_name": 1991,
+          "effect_title_color": "99a25eca",
+          "effect_type": "json",
+          "json": 1991,
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__1991__"
+        },
+        {
+          "effect_name": 1992,
+          "effect_title_color": "99a25eca",
+          "effect_type": "json",
+          "json": 1992,
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__1992__"
+        },
+        {
+          "effect_name": 1993,
+          "effect_title_color": "99a25eca",
+          "effect_type": "json",
+          "json": 1993,
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__1993__"
+        },
+        {
+          "effect_name": 1994,
+          "effect_title_color": "99a25eca",
+          "effect_type": "json",
+          "json": 1994,
+          "license": "premium",
+          "new_badge": true,
+          "prefetch_effect": true,
+          "title": "__1994__"
+        },
+        {
+          "effect_name": 1995,
+          "effect_title_color": "99a25eca",
+          "effect_type": "json",
+          "json": 1995,
+          "license": "premium",
+          "new_badge": true,
+          "prefetch_effect": true,
+          "title": "__1995__"
+        },
+        {
+          "effect_name": 1996,
+          "effect_title_color": "99a25eca",
+          "effect_type": "json",
+          "json": 1996,
+          "license": "premium",
+          "new_badge": true,
+          "prefetch_effect": true,
+          "title": "__1996__"
+        },
+        {
+          "effect_name": "kpp1",
+          "effect_title_color": "99f08e66",
+          "effect_type": "json",
+          "json": "kpp1_v1",
+          "license": "premium",
+          "new_badge": true,
+          "prefetch_effect": true,
+          "title": "__KPP1__"
+        },
+        {
+          "effect_name": "kpp2",
+          "effect_title_color": "99f08e66",
+          "effect_type": "json",
+          "json": "kpp2_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__KPP2__"
+        },
+        {
+          "effect_name": "kpp3",
+          "effect_title_color": "99f08e66",
+          "effect_type": "json",
+          "json": "kpp3_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__KPP3__"
+        },
+        {
+          "effect_name": "mv1",
+          "effect_title_color": "99f5bf52",
+          "effect_type": "json",
+          "json": "mv1_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__MV1__"
+        },
+        {
+          "effect_name": "mv2",
+          "effect_title_color": "99f5bf52",
+          "effect_type": "json",
+          "json": "mv2_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__MV2__"
+        },
+        {
+          "effect_name": "mv3",
+          "effect_title_color": "99f5bf52",
+          "effect_type": "json",
+          "json": "mv3_v1",
+          "license": "premium",
+          "new_badge": true,
+          "prefetch_effect": true,
+          "title": "__MV3__"
+        },
+        {
+          "effect_name": "mv4",
+          "effect_title_color": "99f5bf52",
+          "effect_type": "json",
+          "json": "mv4_v1",
+          "license": "premium",
+          "new_badge": true,
+          "prefetch_effect": true,
+          "title": "__MV4__"
+        },
+        {
+          "effect_name": "mv5",
+          "effect_title_color": "99f5bf52",
+          "effect_type": "json",
+          "json": "mv5_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__MV5__"
+        },
+        {
+          "effect_name": "mnch1",
+          "effect_title_color": "99E5515C",
+          "effect_type": "json",
+          "json": "mnch1_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__MNCH1__"
+        },
+        {
+          "effect_name": "mnch2",
+          "effect_title_color": "99E5515C",
+          "effect_type": "json",
+          "json": "mnch2_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__MNCH2__"
+        },
+        {
+          "effect_name": "mnch3",
+          "effect_title_color": "99E5515C",
+          "effect_type": "json",
+          "json": "mnch3_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__MNCH3__"
+        },
+        {
+          "effect_name": "vin1",
+          "effect_title_color": 99000000,
+          "effect_type": "json",
+          "json": "vin1_v1",
+          "new_badge": true,
+          "prefetch_effect": true,
+          "title": "__VIN1__"
+        },
+        {
+          "effect_name": "vin2",
+          "effect_title_color": 99000000,
+          "effect_type": "json",
+          "json": "vin2_v1",
+          "new_badge": true,
+          "prefetch_effect": true,
+          "title": "__VIN2__"
+        },
+        {
+          "effect_name": "vin3",
+          "effect_title_color": 99000000,
+          "effect_type": "json",
+          "json": "vin3_v1",
+          "new_badge": true,
+          "prefetch_effect": true,
+          "title": "__VIN3__"
+        },
+        {
+          "effect_name": "vin4",
+          "effect_title_color": 99000000,
+          "effect_type": "json",
+          "json": "vin4_v1",
+          "new_badge": true,
+          "prefetch_effect": true,
+          "title": "__VIN4__"
+        },
+        {
+          "effect_name": "blh1",
+          "effect_title_color": "99bc2861",
+          "effect_type": "json",
+          "json": "blh1_v1",
+          "license": "premium",
+          "new_badge": true,
+          "prefetch_effect": true,
+          "title": "__BLH1__"
+        },
+        {
+          "effect_name": "blh2",
+          "effect_title_color": "99bc2861",
+          "effect_type": "json",
+          "json": "blh2_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__BLH2__"
+        },
+        {
+          "effect_name": "blh3",
+          "effect_title_color": "99bc2861",
+          "effect_type": "json",
+          "json": "blh3_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__BLH3__"
+        },
+        {
+          "effect_name": "dtn1",
+          "effect_title_color": "99115b8e",
+          "effect_type": "json",
+          "json": "dtn1_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__DTN1__"
+        },
+        {
+          "effect_name": "dtn2",
+          "effect_title_color": "99115b8e",
+          "effect_type": "json",
+          "json": "dtn2_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__DTN2__"
+        },
+        {
+          "effect_name": "dtn3",
+          "effect_title_color": "99115b8e",
+          "effect_type": "json",
+          "json": "dtn3_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__DTN3__"
+        },
+        {
+          "effect_name": "dtn4",
+          "effect_title_color": "99115b8e",
+          "effect_type": "json",
+          "json": "dtn4_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__DTN4__"
+        },
+        {
+          "effect_name": "dtn5",
+          "effect_title_color": "99115b8e",
+          "effect_type": "json",
+          "json": "dtn5_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__DTN5__"
+        },
+        {
+          "effect_name": "brn",
+          "effect_title_color": "99b2de00",
+          "effect_type": "json",
+          "json": "brn_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__BRN__"
+        },
+        {
+          "effect_name": "ICY1",
+          "effect_title_color": "9978ade4",
+          "effect_type": "json",
+          "json": "ICY1_v1",
+          "license": "premium",
+          "new_badge": true,
+          "prefetch_effect": true,
+          "title": "__ICY1__"
+        },
+        {
+          "effect_name": "ICY3",
+          "effect_title_color": "9978ade4",
+          "effect_type": "json",
+          "json": "ICY3_v1",
+          "license": "premium",
+          "new_badge": true,
+          "prefetch_effect": true,
+          "title": "__ICY3__"
+        },
+        {
+          "effect_name": "spc1",
+          "effect_title_color": "99d66c51",
+          "effect_type": "json",
+          "json": "spc1_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__SPC1__"
+        },
+        {
+          "effect_name": "spc2",
+          "effect_title_color": "99d66c51",
+          "effect_type": "json",
+          "json": "spc2_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__SPC2__"
+        },
+        {
+          "effect_name": "spc3",
+          "effect_title_color": "99d66c51",
+          "effect_type": "json",
+          "json": "spc3_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "__SPC3__"
+        }
+      ],
+      "icon": "https://cdn140.picsart.com/44224249269495181225.png"
+    }
+  ],
+  "first_category": "fx",
+  "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+  "onboarded_category": "artistic",
+  "premium_badge": "https://cdn140.picsart.com/62697438617367614633.png",
+  "recent_category": false,
+  "version": 1
+}

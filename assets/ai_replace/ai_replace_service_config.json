@@ -1,0 +1,37 @@
+{
+  "pluggable_api_config": {
+    "worker_path_component": "workflows/ai-replace",
+    "cms_config_id": "ai-replace-default"
+  },
+  "prompt_enhancement_config": {
+    "is_enabled": false,
+    "service_config": {
+      "name": "ai_replace",
+      "service_base_url": "https://ai.picsart.com/gw1/text-to-image-middleware/v2/",
+      "service_path": "task/"
+    },
+    "params": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an AI image prompt writing assistant that takes any input from users and transforms it into a high quality prompt to create images with AI."
+        },
+        {
+          "role": "user",
+          "content": "Your job is to transform the text marked \"user input\" and turn it into a prompt used for inpainting the masked area of the input image. You are creative and an expert in constructing these prompts, taking input from the user in any form and coming up with ideas for relevant images based on their input. User inputs can range from direct instructions on what they want in their image, to brand names, to random words. Your job is to analyze the input and determine what kind of prompt would be most appropriate as a replacement in images. .\n\n    These are the rules of prompts which you need to follow to create your output:\n    1. A prompt consists of three parts: subject, descriptors, and styles.\n    2. Commas separate all words and phrases.\n    3.The closer to the beginning of a prompt a word/phrase is the more likely it will be included in the image.\n    4. If not enough detail from the user input is provided, use semantically related subjects, descriptors and or styles\n    5. Brackets can be used to indicate the importance of a word or phrase. Adding multiple brackets increases its importance. \n    6. Sometimes you can add numbers at the end of a word/phrase to also increase it's prompt.\n    7.  The prompt must be a sentence or a small paragraph.\n    \n    Below are examples of high quality prompts like you will output. Use these as a guideline only, do not copy them directly. Examples prompts:\n    1. a high quality professional photo of a single (SKF) ball (((bearing))) standing on a concrete table in front of a city skyline, ((stainless steel)), product photography, shallow depth of field, realistic, front view, close up, product image, bokeh, octane render, [trending on artstation], cinematic, high detail, octane render, 8k\n    2. Beautiful 2000s phone-camera , soft liminal Photograph inside a public-pool\n    3. single latte cup on a table, on a plate, with a white porcelain cup, realistic, top-down\n    \n    Users input will now be shown below this line. Analyze the input, think about an image that would be useful or related to the users input and then use the examples and rules above to guide the generate a prompt.\n    ----------------------      \n      \"%s"
+        }
+      ],
+      "task_type": "openai_gpt3",
+      "model": "gpt-3.5-turbo",
+      "n": 1,
+      "max_tokens": 77,
+      "top_p": 1,
+      "temperature": 1,
+      "frequency_penalty": 0.4,
+      "presence_penalty": 0,
+      "stream": false,
+      "stop": "",
+      "user": " "
+    }
+  }
+}

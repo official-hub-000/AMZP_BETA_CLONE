@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.cardview.widget.CardView android:id="@id/player_card_container" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_marginTop="8.0dp" android:clipToOutline="true" app:cardBackgroundColor="#ffffff" app:cardCornerRadius="20.0dp" app:cardElevation="0.0dp" app:cardPreventCornerOverlap="false" app:cardUseCompatPadding="false" app:layout_constraintBottom_toTopOf="@id/controller_container" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.google.android.exoplayer2.ui.PlayerView android:id="@id/media_view_player_view" android:layout_width="match_parent" android:layout_height="match_parent" app:resize_mode="fit" app:surface_type="texture_view" />
+        </FrameLayout>
+    </androidx.cardview.widget.CardView>
+    <FrameLayout android:id="@id/controller_container" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/player_card_container" />
+</androidx.constraintlayout.widget.ConstraintLayout>

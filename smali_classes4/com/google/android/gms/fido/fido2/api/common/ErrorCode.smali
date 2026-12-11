@@ -57,7 +57,7 @@
 
 .field public static final enum UNKNOWN_ERR:Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
 
-.field private static final synthetic zza:[Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
+.field public static final synthetic a:[Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
 
 
 # instance fields
@@ -66,7 +66,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 15
+    .locals 26
 
     new-instance v0, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
 
@@ -82,153 +82,181 @@
 
     new-instance v1, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
 
-    const-string v2, "INVALID_STATE_ERR"
+    const-string v4, "INVALID_STATE_ERR"
 
-    const/4 v4, 0x1
+    const/4 v5, 0x1
 
-    const/16 v5, 0xb
+    const/16 v6, 0xb
 
-    invoke-direct {v1, v2, v4, v5}, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
+    invoke-direct {v1, v4, v5, v6}, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
 
     sput-object v1, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->INVALID_STATE_ERR:Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
 
-    new-instance v2, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
-
-    const/4 v4, 0x2
-
-    const/16 v6, 0x12
-
-    const-string v7, "SECURITY_ERR"
-
-    invoke-direct {v2, v7, v4, v6}, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
-
-    sput-object v2, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->SECURITY_ERR:Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
-
-    move v4, v3
-
-    new-instance v3, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
-
-    const/4 v6, 0x3
-
-    const/16 v7, 0x13
-
-    const-string v8, "NETWORK_ERR"
-
-    invoke-direct {v3, v8, v6, v7}, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
-
-    sput-object v3, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->NETWORK_ERR:Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
-
-    move v6, v4
-
     new-instance v4, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
 
-    const/4 v7, 0x4
+    const/16 v7, 0x12
 
-    const/16 v8, 0x14
+    const-string v8, "SECURITY_ERR"
 
-    const-string v9, "ABORT_ERR"
+    const/4 v9, 0x2
 
-    invoke-direct {v4, v9, v7, v8}, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
+    invoke-direct {v4, v8, v9, v7}, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
 
-    sput-object v4, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->ABORT_ERR:Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
-
-    move v7, v5
-
-    new-instance v5, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
-
-    const/4 v8, 0x5
-
-    const/16 v9, 0x17
-
-    const-string v10, "TIMEOUT_ERR"
-
-    invoke-direct {v5, v10, v8, v9}, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
-
-    sput-object v5, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->TIMEOUT_ERR:Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
-
-    move v8, v6
-
-    new-instance v6, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
-
-    const/4 v9, 0x6
-
-    const/16 v10, 0x1b
-
-    const-string v11, "ENCODING_ERR"
-
-    invoke-direct {v6, v11, v9, v10}, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
-
-    sput-object v6, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->ENCODING_ERR:Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
-
-    move v9, v7
+    sput-object v4, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->SECURITY_ERR:Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
 
     new-instance v7, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
 
-    const/4 v10, 0x7
+    const/16 v8, 0x13
 
-    const/16 v11, 0x1c
+    const-string v10, "NETWORK_ERR"
 
-    const-string v12, "UNKNOWN_ERR"
+    const/4 v11, 0x3
 
-    invoke-direct {v7, v12, v10, v11}, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
+    invoke-direct {v7, v10, v11, v8}, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
 
-    sput-object v7, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->UNKNOWN_ERR:Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
-
-    move v10, v8
+    sput-object v7, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->NETWORK_ERR:Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
 
     new-instance v8, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
 
-    const/16 v11, 0x8
+    const/16 v10, 0x14
 
-    const/16 v12, 0x1d
+    const-string v12, "ABORT_ERR"
 
-    const-string v13, "CONSTRAINT_ERR"
+    const/4 v13, 0x4
 
-    invoke-direct {v8, v13, v11, v12}, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
+    invoke-direct {v8, v12, v13, v10}, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
 
-    sput-object v8, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->CONSTRAINT_ERR:Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
-
-    move v11, v9
-
-    new-instance v9, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
-
-    const-string v12, "DATA_ERR"
-
-    const/16 v13, 0x1e
-
-    invoke-direct {v9, v12, v10, v13}, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
-
-    sput-object v9, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->DATA_ERR:Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
+    sput-object v8, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->ABORT_ERR:Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
 
     new-instance v10, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
 
-    const/16 v12, 0xa
+    const/16 v12, 0x17
 
-    const/16 v13, 0x23
+    const-string v14, "TIMEOUT_ERR"
 
-    const-string v14, "NOT_ALLOWED_ERR"
+    const/4 v15, 0x5
 
-    invoke-direct {v10, v14, v12, v13}, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
+    invoke-direct {v10, v14, v15, v12}, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
 
-    sput-object v10, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->NOT_ALLOWED_ERR:Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
+    sput-object v10, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->TIMEOUT_ERR:Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
 
-    move v12, v11
+    new-instance v12, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
+
+    const/16 v14, 0x1b
+
+    move/from16 v16, v2
+
+    const-string v2, "ENCODING_ERR"
+
+    move/from16 v17, v5
+
+    const/4 v5, 0x6
+
+    invoke-direct {v12, v2, v5, v14}, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
+
+    sput-object v12, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->ENCODING_ERR:Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
+
+    new-instance v2, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
+
+    const/16 v14, 0x1c
+
+    move/from16 v18, v5
+
+    const-string v5, "UNKNOWN_ERR"
+
+    move/from16 v19, v9
+
+    const/4 v9, 0x7
+
+    invoke-direct {v2, v5, v9, v14}, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
+
+    sput-object v2, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->UNKNOWN_ERR:Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
+
+    new-instance v5, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
+
+    const/16 v14, 0x1d
+
+    move/from16 v20, v9
+
+    const-string v9, "CONSTRAINT_ERR"
+
+    move/from16 v21, v11
+
+    const/16 v11, 0x8
+
+    invoke-direct {v5, v9, v11, v14}, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
+
+    sput-object v5, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->CONSTRAINT_ERR:Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
+
+    new-instance v9, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
+
+    const-string v14, "DATA_ERR"
+
+    move/from16 v22, v11
+
+    const/16 v11, 0x1e
+
+    invoke-direct {v9, v14, v3, v11}, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
+
+    sput-object v9, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->DATA_ERR:Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
 
     new-instance v11, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
 
-    const-string v13, "ATTESTATION_NOT_PRIVATE_ERR"
+    const/16 v14, 0x23
 
-    const/16 v14, 0x24
+    move/from16 v23, v3
 
-    invoke-direct {v11, v13, v12, v14}, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
+    const-string v3, "NOT_ALLOWED_ERR"
 
-    sput-object v11, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->ATTESTATION_NOT_PRIVATE_ERR:Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
+    move/from16 v24, v13
 
-    filled-new-array/range {v0 .. v11}, [Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
+    const/16 v13, 0xa
 
-    move-result-object v0
+    invoke-direct {v11, v3, v13, v14}, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
 
-    sput-object v0, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->zza:[Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
+    sput-object v11, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->NOT_ALLOWED_ERR:Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
+
+    new-instance v3, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
+
+    const-string v14, "ATTESTATION_NOT_PRIVATE_ERR"
+
+    move/from16 v25, v13
+
+    const/16 v13, 0x24
+
+    invoke-direct {v3, v14, v6, v13}, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
+
+    sput-object v3, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->ATTESTATION_NOT_PRIVATE_ERR:Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
+
+    const/16 v13, 0xc
+
+    new-array v13, v13, [Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
+
+    aput-object v0, v13, v16
+
+    aput-object v1, v13, v17
+
+    aput-object v4, v13, v19
+
+    aput-object v7, v13, v21
+
+    aput-object v8, v13, v24
+
+    aput-object v10, v13, v15
+
+    aput-object v12, v13, v18
+
+    aput-object v2, v13, v20
+
+    aput-object v5, v13, v22
+
+    aput-object v9, v13, v23
+
+    aput-object v11, v13, v25
+
+    aput-object v3, v13, v6
+
+    sput-object v13, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->a:[Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
 
     new-instance v0, Lcom/google/android/gms/fido/fido2/api/common/zzw;
 
@@ -239,7 +267,7 @@
     return-void
 .end method
 
-.method private constructor <init>(Ljava/lang/String;II)V
+.method public constructor <init>(Ljava/lang/String;II)V
     .locals 0
 
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
@@ -306,7 +334,7 @@
 .method public static values()[Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
     .locals 1
 
-    sget-object v0, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->zza:[Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
+    sget-object v0, Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->a:[Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;
 
     invoke-virtual {v0}, [Lcom/google/android/gms/fido/fido2/api/common/ErrorCode;->clone()Ljava/lang/Object;
 

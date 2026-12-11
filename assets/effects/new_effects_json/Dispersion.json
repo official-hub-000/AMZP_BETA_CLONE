@@ -1,0 +1,163 @@
+{
+  "graph": {
+    "effect": {
+      "inputs": {
+        "autoDirection": { "value": 1 },
+        "backgroundWidth": "params:backgroundWidth.value",
+        "direction": "params:direction.value",
+        "input": "inputs:input_image.value",
+        "mask": "inputs:mask.value",
+        "mode": "params:brushMode.value",
+        "rotatability": "params:rotatability.value",
+        "shape": "params:shape.value",
+        "size": "params:size.value",
+        "stretch": "params:stretch.value"
+      },
+      "kernel": "Dispersion"
+    },
+    "premultiplyDest": {
+      "inputs": {
+        "input": "effect.output"
+      },
+      "kernel": "Premultiply"
+    },
+    "premultiplySource": {
+      "inputs": {
+        "input": "inputs:input_image.value"
+      },
+      "kernel": "Premultiply"
+    }
+  },
+  "inputs": [
+    {
+      "name": "input_image",
+      "type": "image"
+    },
+    {
+      "name": "mask",
+      "type": "image"
+    }
+  ],
+  "localized_name_key": "effect_dispersion",
+  "name": "Dispersion",
+  "outputs": [
+    {
+      "name": "output_image",
+      "type": "image",
+      "value": "premultiplyDest.output"
+    },
+    {
+      "name": "output_direction",
+      "type": "int",
+      "value": "effect.direction"
+    }
+  ],
+  "params": [
+    {
+      "min_max": [
+        0,
+        100
+      ],
+      "name": "stretch",
+      "type": "int",
+      "value": 50
+    },
+    {
+      "min_max": [
+        0,
+        100
+      ],
+      "name": "rotatability",
+      "private": true,
+      "type": "int",
+      "value": 0
+    },
+    {
+      "min_max": [
+        0,
+        360
+      ],
+      "name": "direction",
+      "type": "int",
+      "value": 0
+    },
+    {
+      "internal_min_max": [
+        0,
+        100
+      ],
+      "min_max": [
+        0,
+        100
+      ],
+      "name": "size",
+      "type": "int",
+      "value": 25
+    },
+    {
+      "internal_min_max": [
+        0,
+        100
+      ],
+      "min_max": [
+        0,
+        100
+      ],
+      "name": "backgroundWidth",
+      "private": true,
+      "type": "int",
+      "value": 50
+    },
+    {
+      "name": "shape",
+      "private": true,
+      "type": "enum",
+      "value": 0,
+      "values": [
+        "Pyramid",
+        "Cube"
+      ]
+    },
+    {
+      "name": "brushMode",
+      "private": true,
+      "type": "enum",
+      "value": 0,
+      "values": [
+        "Effect",
+        "Mask"
+      ]
+    },
+    {
+      "name": "maskColor",
+      "private": true,
+      "type": "color",
+      "value": 16711680
+    },
+    {
+      "internal_min_max": [
+        0,
+        100
+      ],
+      "min_max": [
+        0,
+        100
+      ],
+      "name": "maskOpacity",
+      "private": true,
+      "type": "float",
+      "value": 50
+    }
+  ],
+  "patches": [
+    {
+      "name": "blend_fade",
+      "param": {
+        "bottom": "premultiplySource.output"
+      }
+    },
+    {
+      "name": "cache"
+    }
+  ]
+}

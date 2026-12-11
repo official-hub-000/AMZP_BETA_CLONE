@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:background="@color/canvas" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:id="@id/toolbar_container" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <include android:id="@id/app_bar_layout" layout="@layout/default_appbar_layout" />
+    </LinearLayout>
+    <FrameLayout android:id="@id/activity_invite_friends_additional" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/toolbar_container" />
+    <ImageView android:layout_width="match_parent" android:layout_height="8.0dp" android:src="@drawable/below_shadow" android:layout_below="@id/toolbar_container" />
+</RelativeLayout>

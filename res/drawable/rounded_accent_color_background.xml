@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple android:color="@color/accent_dark_picsart"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="true" android:state_pressed="false">
+        <selector>
+            <item android:state_enabled="true">
+                <shape>
+                    <solid android:color="@color/accent_picsart" />
+                    <corners android:radius="2.0dp" />
+                    <padding android:left="8.0dp" android:right="8.0dp" />
+                </shape>
+            </item>
+            <item android:state_enabled="false">
+                <shape>
+                    <solid android:color="@color/black_transparent_20" />
+                    <corners android:radius="2.0dp" />
+                    <padding android:left="8.0dp" android:right="8.0dp" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

@@ -14,5 +14,5 @@
 
 
 # virtual methods
-.method public abstract onAdRefresh()V
+.method public abstract a(Lcom/applovin/impl/sdk/ad/b;)V
 .end method

@@ -2,6 +2,11 @@
 .super Lcom/google/android/gms/common/internal/safeparcel/AbstractSafeParcelable;
 
 
+# annotations
+.annotation build Lcom/google/android/gms/common/internal/safeparcel/SafeParcelable$Class;
+.end annotation
+
+
 # static fields
 .field public static final CREATOR:Landroid/os/Parcelable$Creator;
     .annotation system Ldalvik/annotation/Signature;
@@ -15,7 +20,7 @@
 
 
 # instance fields
-.field private final zza:[[B
+.field public final a:[[B
 
 
 # direct methods
@@ -50,7 +55,7 @@
     move v2, v0
 
     :goto_0
-    invoke-static {v2}, Lcom/google/android/gms/common/internal/Preconditions;->checkArgument(Z)V
+    invoke-static {v2}, Lcom/google/android/gms/common/internal/Preconditions;->b(Z)V
 
     array-length v2, p1
 
@@ -68,7 +73,7 @@
     move v2, v1
 
     :goto_1
-    invoke-static {v2}, Lcom/google/android/gms/common/internal/Preconditions;->checkArgument(Z)V
+    invoke-static {v2}, Lcom/google/android/gms/common/internal/Preconditions;->b(Z)V
 
     move v2, v0
 
@@ -92,7 +97,7 @@
     move v3, v0
 
     :goto_3
-    invoke-static {v3}, Lcom/google/android/gms/common/internal/Preconditions;->checkArgument(Z)V
+    invoke-static {v3}, Lcom/google/android/gms/common/internal/Preconditions;->b(Z)V
 
     add-int/lit8 v3, v2, 0x1
 
@@ -108,7 +113,7 @@
     move v4, v0
 
     :goto_4
-    invoke-static {v4}, Lcom/google/android/gms/common/internal/Preconditions;->checkArgument(Z)V
+    invoke-static {v4}, Lcom/google/android/gms/common/internal/Preconditions;->b(Z)V
 
     aget-object v3, p1, v3
 
@@ -131,14 +136,14 @@
     move v3, v0
 
     :goto_5
-    invoke-static {v3}, Lcom/google/android/gms/common/internal/Preconditions;->checkArgument(Z)V
+    invoke-static {v3}, Lcom/google/android/gms/common/internal/Preconditions;->b(Z)V
 
     add-int/lit8 v2, v2, 0x2
 
     goto :goto_2
 
     :cond_7
-    iput-object p1, p0, Lcom/google/android/gms/fido/fido2/api/common/zzai;->zza:[[B
+    iput-object p1, p0, Lcom/google/android/gms/fido/fido2/api/common/zzai;->a:[[B
 
     return-void
 .end method
@@ -159,9 +164,9 @@
     :cond_0
     check-cast p1, Lcom/google/android/gms/fido/fido2/api/common/zzai;
 
-    iget-object v0, p0, Lcom/google/android/gms/fido/fido2/api/common/zzai;->zza:[[B
+    iget-object v0, p0, Lcom/google/android/gms/fido/fido2/api/common/zzai;->a:[[B
 
-    iget-object p1, p1, Lcom/google/android/gms/fido/fido2/api/common/zzai;->zza:[[B
+    iget-object p1, p1, Lcom/google/android/gms/fido/fido2/api/common/zzai;->a:[[B
 
     invoke-static {v0, p1}, Ljava/util/Arrays;->deepEquals([Ljava/lang/Object;[Ljava/lang/Object;)Z
 
@@ -171,9 +176,9 @@
 .end method
 
 .method public final hashCode()I
-    .locals 5
+    .locals 7
 
-    iget-object v0, p0, Lcom/google/android/gms/fido/fido2/api/common/zzai;->zza:[[B
+    iget-object v0, p0, Lcom/google/android/gms/fido/fido2/api/common/zzai;->a:[[B
 
     array-length v1, v0
 
@@ -181,45 +186,49 @@
 
     move v3, v2
 
+    move v4, v3
+
     :goto_0
-    if-ge v2, v1, :cond_0
+    if-ge v3, v1, :cond_0
 
-    aget-object v4, v0, v2
+    aget-object v5, v0, v3
 
-    filled-new-array {v4}, [Ljava/lang/Object;
+    const/4 v6, 0x1
 
-    move-result-object v4
+    new-array v6, v6, [Ljava/lang/Object;
 
-    invoke-static {v4}, Lcom/google/android/gms/common/internal/Objects;->hashCode([Ljava/lang/Object;)I
+    aput-object v5, v6, v2
 
-    move-result v4
+    invoke-static {v6}, Ljava/util/Arrays;->hashCode([Ljava/lang/Object;)I
 
-    xor-int/2addr v3, v4
+    move-result v5
 
-    add-int/lit8 v2, v2, 0x1
+    xor-int/2addr v4, v5
+
+    add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
     :cond_0
-    return v3
+    return v4
 .end method
 
 .method public final writeToParcel(Landroid/os/Parcel;I)V
-    .locals 3
+    .locals 2
 
-    invoke-static {p1}, Lcom/google/android/gms/common/internal/safeparcel/SafeParcelWriter;->beginObjectHeader(Landroid/os/Parcel;)I
+    const/16 p2, 0x4f45
+
+    invoke-static {p1, p2}, Lcom/google/android/gms/common/internal/safeparcel/SafeParcelWriter;->q(Landroid/os/Parcel;I)I
 
     move-result p2
 
-    iget-object v0, p0, Lcom/google/android/gms/fido/fido2/api/common/zzai;->zza:[[B
+    const/4 v0, 0x1
 
-    const/4 v1, 0x0
+    iget-object v1, p0, Lcom/google/android/gms/fido/fido2/api/common/zzai;->a:[[B
 
-    const/4 v2, 0x1
+    invoke-static {p1, v0, v1}, Lcom/google/android/gms/common/internal/safeparcel/SafeParcelWriter;->c(Landroid/os/Parcel;I[[B)V
 
-    invoke-static {p1, v2, v0, v1}, Lcom/google/android/gms/common/internal/safeparcel/SafeParcelWriter;->writeByteArrayArray(Landroid/os/Parcel;I[[BZ)V
-
-    invoke-static {p1, p2}, Lcom/google/android/gms/common/internal/safeparcel/SafeParcelWriter;->finishObjectHeader(Landroid/os/Parcel;I)V
+    invoke-static {p1, p2}, Lcom/google/android/gms/common/internal/safeparcel/SafeParcelWriter;->r(Landroid/os/Parcel;I)V
 
     return-void
 .end method

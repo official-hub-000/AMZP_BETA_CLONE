@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <PreferenceCategory android:title="@string/pref_enable_fb_action_follow_title" app:iconSpaceReserved="false">
+        <SwitchPreferenceCompat android:title="@string/notifications_new_followers" android:key="follow_added" android:summary="@string/notifications_someone_starts_following" android:defaultValue="true" app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/pref_enable_mention_notifications_title" app:iconSpaceReserved="false">
+        <SwitchPreferenceCompat android:title="@string/notifications_post_mentions" android:key="user_tag_added" android:summary="@string/notifications_someone_mentions" android:defaultValue="true" app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat android:title="@string/notifications_comment_mentions" android:key="mention_added" android:summary="@string/notifications_someone_mentions_comment" android:defaultValue="true" app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+</PreferenceScreen>

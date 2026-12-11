@@ -15,19 +15,13 @@
 
 # direct methods
 .method public constructor <init>(I)V
-    .locals 1
+    .locals 2
 
-    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    const-string v0, "ChannelIdValueType "
 
-    move-result-object p1
+    const-string v1, " not supported"
 
-    filled-new-array {p1}, [Ljava/lang/Object;
-
-    move-result-object p1
-
-    const-string v0, "ChannelIdValueType %s not supported"
-
-    invoke-static {v0, p1}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {p1, v0, v1}, Lmyobfuscated/A7/b;->g(ILjava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 

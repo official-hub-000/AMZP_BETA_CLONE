@@ -1,0 +1,100 @@
+{
+  "order": [
+    "replace",
+    "color",
+    "border",
+    "shadow",
+    "opacity",
+    "blend",
+    "flip_rotate",
+    "invert"
+  ],
+  "items": [
+    {
+      "default_icon": "icon_replace",
+      "key": "replace",
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_premium": false,
+      "editor": "photo",
+      "localization": "__Replace__",
+      "is_selectable": true
+    },
+    {
+      "subscription_on_try": false,
+      "default_icon": "icon_color",
+      "key": "color",
+      "show_onboarding": false,
+      "is_premium": false,
+      "localization": "__Color__",
+      "is_selectable": true
+    },
+    {
+      "default_icon": "icon_alignment",
+      "key": "alignment",
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_premium": false,
+      "editor": "photo",
+      "localization": "__Alignment__",
+      "is_selectable": true
+    },
+    {
+      "subscription_on_try": false,
+      "default_icon": "icon_border",
+      "key": "border",
+      "show_onboarding": false,
+      "is_premium": false,
+      "localization": "__Stroke__",
+      "is_selectable": true
+    },
+    {
+      "subscription_on_try": false,
+      "default_icon": "icon_opacity",
+      "key": "opacity",
+      "show_onboarding": false,
+      "is_premium": false,
+      "localization": "__Opacity__",
+      "is_selectable": true
+    },
+    {
+      "subscription_on_try": false,
+      "default_icon": "icon_blending",
+      "key": "blend",
+      "show_onboarding": false,
+      "is_premium": false,
+      "localization": "__Blend__",
+      "is_selectable": true
+    },
+    {
+      "subscription_on_try": false,
+      "default_icon": "icon_rotate",
+      "key": "flip_rotate",
+      "show_onboarding": false,
+      "is_premium": false,
+      "localization": "__Flip/Rotate__",
+      "is_selectable": true
+    },
+    {
+      "default_icon": "icon_shadow_out",
+      "key": "shadow",
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_premium": false,
+      "editor": "photo",
+      "localization": "__Shadow__",
+      "is_selectable": true
+    },
+    {
+      "default_icon": "icon_invert",
+      "key": "invert",
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_premium": false,
+      "editor": "photo",
+      "localization": "__Invert__",
+      "is_selectable": false
+    }
+  ],
+  "landing_tool": "replace"
+}

@@ -8,7 +8,7 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0xa
+    accessFlags = 0x9
     name = "c"
 .end annotation
 
@@ -40,7 +40,7 @@
     return-void
 .end method
 
-.method synthetic constructor <init>(Ljava/lang/String;Lcom/applovin/impl/mediation/d$1;)V
+.method public synthetic constructor <init>(Ljava/lang/String;Lcom/applovin/impl/mediation/d$a;)V
     .locals 0
 
     invoke-direct {p0, p1}, Lcom/applovin/impl/mediation/d$c;-><init>(Ljava/lang/String;)V
@@ -48,7 +48,7 @@
     return-void
 .end method
 
-.method static synthetic a(Lcom/applovin/impl/mediation/d$c;I)I
+.method public static synthetic a(Lcom/applovin/impl/mediation/d$c;I)I
     .locals 0
 
     iput p1, p0, Lcom/applovin/impl/mediation/d$c;->c:I
@@ -56,7 +56,7 @@
     return p1
 .end method
 
-.method static synthetic a(Lcom/applovin/impl/mediation/d$c;Lcom/applovin/impl/mediation/ads/a$a;)Lcom/applovin/impl/mediation/ads/a$a;
+.method public static synthetic a(Lcom/applovin/impl/mediation/d$c;Lcom/applovin/impl/mediation/ads/a$a;)Lcom/applovin/impl/mediation/ads/a$a;
     .locals 0
 
     iput-object p1, p0, Lcom/applovin/impl/mediation/d$c;->d:Lcom/applovin/impl/mediation/ads/a$a;
@@ -64,7 +64,7 @@
     return-object p1
 .end method
 
-.method static synthetic a(Lcom/applovin/impl/mediation/d$c;)Ljava/util/concurrent/atomic/AtomicBoolean;
+.method public static synthetic a(Lcom/applovin/impl/mediation/d$c;)Ljava/util/concurrent/atomic/AtomicBoolean;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/impl/mediation/d$c;->b:Ljava/util/concurrent/atomic/AtomicBoolean;
@@ -72,7 +72,7 @@
     return-object p0
 .end method
 
-.method static synthetic b(Lcom/applovin/impl/mediation/d$c;)Lcom/applovin/impl/mediation/ads/a$a;
+.method public static synthetic b(Lcom/applovin/impl/mediation/d$c;)Lcom/applovin/impl/mediation/ads/a$a;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/impl/mediation/d$c;->d:Lcom/applovin/impl/mediation/ads/a$a;
@@ -80,7 +80,7 @@
     return-object p0
 .end method
 
-.method static synthetic c(Lcom/applovin/impl/mediation/d$c;)Ljava/lang/String;
+.method public static synthetic c(Lcom/applovin/impl/mediation/d$c;)Ljava/lang/String;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/impl/mediation/d$c;->a:Ljava/lang/String;
@@ -88,7 +88,7 @@
     return-object p0
 .end method
 
-.method static synthetic d(Lcom/applovin/impl/mediation/d$c;)I
+.method public static synthetic d(Lcom/applovin/impl/mediation/d$c;)I
     .locals 0
 
     iget p0, p0, Lcom/applovin/impl/mediation/d$c;->c:I
@@ -96,7 +96,7 @@
     return p0
 .end method
 
-.method static synthetic e(Lcom/applovin/impl/mediation/d$c;)I
+.method public static synthetic e(Lcom/applovin/impl/mediation/d$c;)I
     .locals 2
 
     iget v0, p0, Lcom/applovin/impl/mediation/d$c;->c:I

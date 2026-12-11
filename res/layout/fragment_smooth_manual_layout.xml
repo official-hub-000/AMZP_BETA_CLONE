@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/smooth_manual_root" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ViewStub android:id="@id/imageViewContainer" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.beautify.studio.impl.common.OverlayDrawerView android:id="@id/overlayView" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.ds.picsart.view.loader.PicsartLoader android:id="@id/overlayProgress" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+</FrameLayout>

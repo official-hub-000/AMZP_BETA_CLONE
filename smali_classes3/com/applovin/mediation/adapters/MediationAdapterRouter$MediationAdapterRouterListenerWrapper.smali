@@ -8,7 +8,7 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x12
+    accessFlags = 0x11
     name = "MediationAdapterRouterListenerWrapper"
 .end annotation
 
@@ -26,7 +26,7 @@
 
 
 # direct methods
-.method constructor <init>(Lcom/applovin/mediation/adapters/MediationAdapterRouter;Lcom/applovin/mediation/adapter/MaxAdapter;Lcom/applovin/mediation/adapter/listeners/MaxAdapterListener;Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;Landroid/view/View;)V
+.method public constructor <init>(Lcom/applovin/mediation/adapters/MediationAdapterRouter;Lcom/applovin/mediation/adapter/MaxAdapter;Lcom/applovin/mediation/adapter/listeners/MaxAdapterListener;Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;Landroid/view/View;)V
     .locals 0
 
     iput-object p1, p0, Lcom/applovin/mediation/adapters/MediationAdapterRouter$MediationAdapterRouterListenerWrapper;->this$0:Lcom/applovin/mediation/adapters/MediationAdapterRouter;
@@ -46,7 +46,7 @@
 
 
 # virtual methods
-.method getAdView()Landroid/view/View;
+.method public getAdView()Landroid/view/View;
     .locals 1
 
     iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterRouter$MediationAdapterRouterListenerWrapper;->mAdView:Landroid/view/View;
@@ -54,7 +54,7 @@
     return-object v0
 .end method
 
-.method getAdapter()Lcom/applovin/mediation/adapter/MaxAdapter;
+.method public getAdapter()Lcom/applovin/mediation/adapter/MaxAdapter;
     .locals 1
 
     iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterRouter$MediationAdapterRouterListenerWrapper;->mAdapter:Lcom/applovin/mediation/adapter/MaxAdapter;
@@ -62,7 +62,7 @@
     return-object v0
 .end method
 
-.method getListener()Lcom/applovin/mediation/adapter/listeners/MaxAdapterListener;
+.method public getListener()Lcom/applovin/mediation/adapter/listeners/MaxAdapterListener;
     .locals 1
 
     iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterRouter$MediationAdapterRouterListenerWrapper;->mListener:Lcom/applovin/mediation/adapter/listeners/MaxAdapterListener;
@@ -70,7 +70,7 @@
     return-object v0
 .end method
 
-.method getLoadType()Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
+.method public getLoadType()Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
     .locals 1
 
     iget-object v0, p0, Lcom/applovin/mediation/adapters/MediationAdapterRouter$MediationAdapterRouterListenerWrapper;->mLoadType:Lcom/applovin/mediation/adapters/MediationAdapterRouter$RouterAdLoadType;
@@ -78,7 +78,7 @@
     return-object v0
 .end method
 
-.method setAdView(Landroid/view/View;)V
+.method public setAdView(Landroid/view/View;)V
     .locals 0
 
     iput-object p1, p0, Lcom/applovin/mediation/adapters/MediationAdapterRouter$MediationAdapterRouterListenerWrapper;->mAdView:Landroid/view/View;

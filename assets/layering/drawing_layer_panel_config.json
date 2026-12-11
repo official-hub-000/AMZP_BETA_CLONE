@@ -1,0 +1,12 @@
+{
+  "default_open_state": true,
+  "lock_button_visibility": false,
+  "hide_button_visibility": true,
+  "settings_button_visibility": true,
+  "layer_popup_ordering": [
+    "duplicate",
+    "merge",
+    "clear",
+    "delete"
+  ]
+}

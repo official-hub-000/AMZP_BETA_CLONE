@@ -8,7 +8,7 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0xa
+    accessFlags = 0x9
     name = "c"
 .end annotation
 
@@ -18,15 +18,9 @@
 
 .field b:Z
 
-.field final c:Ljava/util/Collection;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/Collection<",
-            "Lcom/applovin/sdk/AppLovinAdLoadListener;",
-            ">;"
-        }
-    .end annotation
-.end field
+.field c:Z
+
+.field final d:Ljava/util/Collection;
 
 
 # direct methods
@@ -45,12 +39,12 @@
 
     invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
 
-    iput-object v0, p0, Lcom/applovin/impl/sdk/AppLovinAdServiceImpl$c;->c:Ljava/util/Collection;
+    iput-object v0, p0, Lcom/applovin/impl/sdk/AppLovinAdServiceImpl$c;->d:Ljava/util/Collection;
 
     return-void
 .end method
 
-.method synthetic constructor <init>(Lcom/applovin/impl/sdk/AppLovinAdServiceImpl$1;)V
+.method public synthetic constructor <init>(Lcom/applovin/impl/sdk/AppLovinAdServiceImpl$a;)V
     .locals 0
 
     invoke-direct {p0}, Lcom/applovin/impl/sdk/AppLovinAdServiceImpl$c;-><init>()V
@@ -65,13 +59,19 @@
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v1, "AdLoadState{, isWaitingForAd="
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-boolean v1, p0, Lcom/applovin/impl/sdk/AppLovinAdServiceImpl$c;->b:Z
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v1, ", isReloadingExpiredAd="
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-boolean v1, p0, Lcom/applovin/impl/sdk/AppLovinAdServiceImpl$c;->b:Z
+    iget-boolean v1, p0, Lcom/applovin/impl/sdk/AppLovinAdServiceImpl$c;->c:Z
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
@@ -79,7 +79,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v1, p0, Lcom/applovin/impl/sdk/AppLovinAdServiceImpl$c;->c:Ljava/util/Collection;
+    iget-object v1, p0, Lcom/applovin/impl/sdk/AppLovinAdServiceImpl$c;->d:Ljava/util/Collection;
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 

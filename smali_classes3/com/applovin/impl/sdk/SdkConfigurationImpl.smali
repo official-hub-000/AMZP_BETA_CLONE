@@ -6,38 +6,18 @@
 
 
 # instance fields
-.field private final a:Ljava/util/List;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/List<",
-            "Ljava/lang/String;",
-            ">;"
-        }
-    .end annotation
-.end field
+.field private final a:Lcom/applovin/impl/sdk/l;
 
-.field private final b:Lcom/applovin/impl/sdk/o;
+.field private b:Ljava/util/List;
 
 
 # direct methods
-.method public constructor <init>(Ljava/util/List;Lcom/applovin/impl/sdk/o;)V
+.method public constructor <init>(Lcom/applovin/impl/sdk/l;)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Ljava/util/List<",
-            "Ljava/lang/String;",
-            ">;",
-            "Lcom/applovin/impl/sdk/o;",
-            ")V"
-        }
-    .end annotation
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/applovin/impl/sdk/SdkConfigurationImpl;->a:Ljava/util/List;
-
-    iput-object p2, p0, Lcom/applovin/impl/sdk/SdkConfigurationImpl;->b:Lcom/applovin/impl/sdk/o;
+    iput-object p1, p0, Lcom/applovin/impl/sdk/SdkConfigurationImpl;->a:Lcom/applovin/impl/sdk/l;
 
     return-void
 .end method
@@ -47,9 +27,9 @@
 .method public getConsentDialogState()Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;
     .locals 2
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/SdkConfigurationImpl;->b:Lcom/applovin/impl/sdk/o;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SdkConfigurationImpl;->a:Lcom/applovin/impl/sdk/l;
 
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/o;->ax()Lcom/applovin/sdk/AppLovinSdkSettings;
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->p0()Lcom/applovin/sdk/AppLovinSdkSettings;
 
     move-result-object v0
 
@@ -74,11 +54,11 @@
     goto :goto_0
 
     :cond_0
-    iget-object v0, p0, Lcom/applovin/impl/sdk/SdkConfigurationImpl;->b:Lcom/applovin/impl/sdk/o;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SdkConfigurationImpl;->a:Lcom/applovin/impl/sdk/l;
 
-    sget-object v1, Lcom/applovin/impl/sdk/c/b;->gQ:Lcom/applovin/impl/sdk/c/b;
+    sget-object v1, Lcom/applovin/impl/c5;->h7:Lcom/applovin/impl/c5;
 
-    invoke-virtual {v0, v1}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;)Ljava/lang/Object;
+    invoke-virtual {v0, v1}, Lcom/applovin/impl/sdk/l;->a(Lcom/applovin/impl/c5;)Ljava/lang/Object;
 
     move-result-object v0
 
@@ -116,14 +96,58 @@
     return-object v0
 .end method
 
+.method public getConsentFlowUserGeography()Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentFlowUserGeography;
+    .locals 2
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SdkConfigurationImpl;->a:Lcom/applovin/impl/sdk/l;
+
+    sget-object v1, Lcom/applovin/impl/c5;->h7:Lcom/applovin/impl/c5;
+
+    invoke-virtual {v0, v1}, Lcom/applovin/impl/sdk/l;->a(Lcom/applovin/impl/c5;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/String;
+
+    const-string v1, "applies"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    sget-object v0, Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentFlowUserGeography;->GDPR:Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentFlowUserGeography;
+
+    return-object v0
+
+    :cond_0
+    const-string v1, "does_not_apply"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    sget-object v0, Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentFlowUserGeography;->OTHER:Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentFlowUserGeography;
+
+    return-object v0
+
+    :cond_1
+    sget-object v0, Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentFlowUserGeography;->UNKNOWN:Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentFlowUserGeography;
+
+    return-object v0
+.end method
+
 .method public getCountryCode()Ljava/lang/String;
     .locals 2
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/SdkConfigurationImpl;->b:Lcom/applovin/impl/sdk/o;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SdkConfigurationImpl;->a:Lcom/applovin/impl/sdk/l;
 
-    sget-object v1, Lcom/applovin/impl/sdk/c/b;->gR:Lcom/applovin/impl/sdk/c/b;
+    sget-object v1, Lcom/applovin/impl/c5;->i7:Lcom/applovin/impl/c5;
 
-    invoke-virtual {v0, v1}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;)Ljava/lang/Object;
+    invoke-virtual {v0, v1}, Lcom/applovin/impl/sdk/l;->a(Lcom/applovin/impl/c5;)Ljava/lang/Object;
 
     move-result-object v0
 
@@ -143,7 +167,7 @@
         }
     .end annotation
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/SdkConfigurationImpl;->a:Ljava/util/List;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SdkConfigurationImpl;->b:Ljava/util/List;
 
     return-object v0
 .end method
@@ -151,17 +175,33 @@
 .method public isTestModeEnabled()Z
     .locals 1
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/SdkConfigurationImpl;->b:Lcom/applovin/impl/sdk/o;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SdkConfigurationImpl;->a:Lcom/applovin/impl/sdk/l;
 
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/o;->ar()Lcom/applovin/impl/mediation/debugger/ui/testmode/c;
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->u0()Lcom/applovin/impl/l7;
 
     move-result-object v0
 
-    invoke-virtual {v0}, Lcom/applovin/impl/mediation/debugger/ui/testmode/c;->a()Z
+    invoke-virtual {v0}, Lcom/applovin/impl/l7;->c()Z
 
     move-result v0
 
     return v0
+.end method
+
+.method public setEnabledAmazonAdUnitIds(Ljava/util/List;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;)V"
+        }
+    .end annotation
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/SdkConfigurationImpl;->b:Ljava/util/List;
+
+    return-void
 .end method
 
 .method public toString()Ljava/lang/String;
@@ -169,11 +209,9 @@
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v1, "AppLovinSdkConfiguration{, countryCode="
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {p0}, Lcom/applovin/impl/sdk/SdkConfigurationImpl;->getCountryCode()Ljava/lang/String;
 

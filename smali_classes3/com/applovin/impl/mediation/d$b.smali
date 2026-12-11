@@ -11,23 +11,15 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0xa
+    accessFlags = 0x9
     name = "b"
 .end annotation
 
 
 # instance fields
-.field private final a:Lcom/applovin/impl/sdk/o;
+.field private final a:Lcom/applovin/impl/sdk/l;
 
 .field private final b:Ljava/lang/ref/WeakReference;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/lang/ref/WeakReference<",
-            "Landroid/content/Context;",
-            ">;"
-        }
-    .end annotation
-.end field
 
 .field private final c:Lcom/applovin/impl/mediation/d;
 
@@ -36,82 +28,33 @@
 .field private final e:Lcom/applovin/mediation/MaxAdFormat;
 
 .field private final f:Ljava/util/Map;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Ljava/lang/Object;",
-            ">;"
-        }
-    .end annotation
-.end field
 
 .field private final g:Ljava/util/Map;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Ljava/lang/Object;",
-            ">;"
-        }
-    .end annotation
-.end field
 
 .field private final h:Ljava/util/Map;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Ljava/lang/Object;",
-            ">;"
-        }
-    .end annotation
-.end field
 
 .field private final i:I
 
 .field private j:J
 
+.field private k:J
+
 
 # direct methods
-.method private constructor <init>(Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Lcom/applovin/impl/mediation/d$c;Lcom/applovin/mediation/MaxAdFormat;JLcom/applovin/impl/mediation/d;Lcom/applovin/impl/sdk/o;Landroid/content/Context;)V
+.method private constructor <init>(Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Lcom/applovin/impl/mediation/d$c;Lcom/applovin/mediation/MaxAdFormat;JJLcom/applovin/impl/mediation/d;Lcom/applovin/impl/sdk/l;Landroid/content/Context;)V
     .locals 1
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Ljava/lang/Object;",
-            ">;",
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Ljava/lang/Object;",
-            ">;",
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Ljava/lang/Object;",
-            ">;",
-            "Lcom/applovin/impl/mediation/d$c;",
-            "Lcom/applovin/mediation/MaxAdFormat;",
-            "J",
-            "Lcom/applovin/impl/mediation/d;",
-            "Lcom/applovin/impl/sdk/o;",
-            "Landroid/content/Context;",
-            ")V"
-        }
-    .end annotation
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p9, p0, Lcom/applovin/impl/mediation/d$b;->a:Lcom/applovin/impl/sdk/o;
+    iput-object p11, p0, Lcom/applovin/impl/mediation/d$b;->a:Lcom/applovin/impl/sdk/l;
 
     new-instance v0, Ljava/lang/ref/WeakReference;
 
-    invoke-direct {v0, p10}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+    invoke-direct {v0, p12}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     iput-object v0, p0, Lcom/applovin/impl/mediation/d$b;->b:Ljava/lang/ref/WeakReference;
 
-    iput-object p8, p0, Lcom/applovin/impl/mediation/d$b;->c:Lcom/applovin/impl/mediation/d;
+    iput-object p10, p0, Lcom/applovin/impl/mediation/d$b;->c:Lcom/applovin/impl/mediation/d;
 
     iput-object p4, p0, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
 
@@ -124,6 +67,8 @@
     iput-object p3, p0, Lcom/applovin/impl/mediation/d$b;->h:Ljava/util/Map;
 
     iput-wide p6, p0, Lcom/applovin/impl/mediation/d$b;->j:J
+
+    iput-wide p8, p0, Lcom/applovin/impl/mediation/d$b;->k:J
 
     const-string p1, "disable_auto_retries"
 
@@ -154,9 +99,9 @@
 
     if-eqz p1, :cond_1
 
-    sget-object p1, Lcom/applovin/impl/sdk/c/a;->N:Lcom/applovin/impl/sdk/c/b;
+    sget-object p1, Lcom/applovin/impl/v3;->u8:Lcom/applovin/impl/c5;
 
-    invoke-virtual {p9, p1}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;)Ljava/lang/Object;
+    invoke-virtual {p11, p1}, Lcom/applovin/impl/sdk/l;->a(Lcom/applovin/impl/c5;)Ljava/lang/Object;
 
     move-result-object p1
 
@@ -177,9 +122,9 @@
     return-void
 
     :cond_1
-    sget-object p1, Lcom/applovin/impl/sdk/c/a;->N:Lcom/applovin/impl/sdk/c/b;
+    sget-object p1, Lcom/applovin/impl/v3;->u8:Lcom/applovin/impl/c5;
 
-    invoke-virtual {p9, p1}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;)Ljava/lang/Object;
+    invoke-virtual {p11, p1}, Lcom/applovin/impl/sdk/l;->a(Lcom/applovin/impl/c5;)Ljava/lang/Object;
 
     move-result-object p1
 
@@ -194,76 +139,125 @@
     return-void
 .end method
 
-.method synthetic constructor <init>(Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Lcom/applovin/impl/mediation/d$c;Lcom/applovin/mediation/MaxAdFormat;JLcom/applovin/impl/mediation/d;Lcom/applovin/impl/sdk/o;Landroid/content/Context;Lcom/applovin/impl/mediation/d$1;)V
+.method public synthetic constructor <init>(Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Lcom/applovin/impl/mediation/d$c;Lcom/applovin/mediation/MaxAdFormat;JJLcom/applovin/impl/mediation/d;Lcom/applovin/impl/sdk/l;Landroid/content/Context;Lcom/applovin/impl/mediation/d$a;)V
     .locals 0
 
-    invoke-direct/range {p0 .. p10}, Lcom/applovin/impl/mediation/d$b;-><init>(Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Lcom/applovin/impl/mediation/d$c;Lcom/applovin/mediation/MaxAdFormat;JLcom/applovin/impl/mediation/d;Lcom/applovin/impl/sdk/o;Landroid/content/Context;)V
+    invoke-direct/range {p0 .. p12}, Lcom/applovin/impl/mediation/d$b;-><init>(Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Lcom/applovin/impl/mediation/d$c;Lcom/applovin/mediation/MaxAdFormat;JJLcom/applovin/impl/mediation/d;Lcom/applovin/impl/sdk/l;Landroid/content/Context;)V
 
     return-void
 .end method
 
-.method static synthetic a(Lcom/applovin/impl/mediation/d$b;)Ljava/util/Map;
-    .locals 0
+.method private synthetic a(ILjava/lang/String;)V
+    .locals 8
 
-    iget-object p0, p0, Lcom/applovin/impl/mediation/d$b;->g:Ljava/util/Map;
+    iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->g:Ljava/util/Map;
 
-    return-object p0
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p1
+
+    const-string v1, "retry_delay_sec"
+
+    invoke-interface {v0, v1, p1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    iget-object p1, p0, Lcom/applovin/impl/mediation/d$b;->g:Ljava/util/Map;
+
+    iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
+
+    invoke-static {v0}, Lcom/applovin/impl/mediation/d$c;->d(Lcom/applovin/impl/mediation/d$c;)I
+
+    move-result v0
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    const-string v1, "retry_attempt"
+
+    invoke-interface {p1, v1, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    iget-object p1, p0, Lcom/applovin/impl/mediation/d$b;->b:Ljava/lang/ref/WeakReference;
+
+    invoke-virtual {p1}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Landroid/content/Context;
+
+    if-eqz p1, :cond_0
+
+    :goto_0
+    move-object v6, p1
+
+    goto :goto_1
+
+    :cond_0
+    invoke-static {}, Lcom/applovin/impl/sdk/l;->p()Landroid/content/Context;
+
+    move-result-object p1
+
+    goto :goto_0
+
+    :goto_1
+    iget-object p1, p0, Lcom/applovin/impl/mediation/d$b;->h:Ljava/util/Map;
+
+    sget-object v0, Lcom/applovin/impl/i;->e:Lcom/applovin/impl/i;
+
+    invoke-virtual {v0}, Lcom/applovin/impl/i;->b()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "art"
+
+    invoke-interface {p1, v1, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    iget-object p1, p0, Lcom/applovin/impl/mediation/d$b;->h:Ljava/util/Map;
+
+    iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
+
+    invoke-static {v0}, Lcom/applovin/impl/mediation/d$c;->d(Lcom/applovin/impl/mediation/d$c;)I
+
+    move-result v0
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    const-string v1, "era"
+
+    invoke-interface {p1, v1, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    iput-wide v0, p0, Lcom/applovin/impl/mediation/d$b;->k:J
+
+    iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->c:Lcom/applovin/impl/mediation/d;
+
+    iget-object v2, p0, Lcom/applovin/impl/mediation/d$b;->e:Lcom/applovin/mediation/MaxAdFormat;
+
+    iget-object v3, p0, Lcom/applovin/impl/mediation/d$b;->f:Ljava/util/Map;
+
+    iget-object v4, p0, Lcom/applovin/impl/mediation/d$b;->g:Ljava/util/Map;
+
+    iget-object v5, p0, Lcom/applovin/impl/mediation/d$b;->h:Ljava/util/Map;
+
+    move-object v7, p0
+
+    move-object v1, p2
+
+    invoke-static/range {v0 .. v7}, Lcom/applovin/impl/mediation/d;->a(Lcom/applovin/impl/mediation/d;Ljava/lang/String;Lcom/applovin/mediation/MaxAdFormat;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Landroid/content/Context;Lcom/applovin/impl/mediation/ads/a$a;)V
+
+    return-void
 .end method
 
-.method static synthetic b(Lcom/applovin/impl/mediation/d$b;)Lcom/applovin/impl/mediation/d$c;
+.method public static synthetic a(Lcom/applovin/impl/mediation/d$b;ILjava/lang/String;)V
     .locals 0
 
-    iget-object p0, p0, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
+    invoke-direct {p0, p1, p2}, Lcom/applovin/impl/mediation/d$b;->a(ILjava/lang/String;)V
 
-    return-object p0
-.end method
-
-.method static synthetic c(Lcom/applovin/impl/mediation/d$b;)Ljava/lang/ref/WeakReference;
-    .locals 0
-
-    iget-object p0, p0, Lcom/applovin/impl/mediation/d$b;->b:Ljava/lang/ref/WeakReference;
-
-    return-object p0
-.end method
-
-.method static synthetic d(Lcom/applovin/impl/mediation/d$b;)Lcom/applovin/impl/sdk/o;
-    .locals 0
-
-    iget-object p0, p0, Lcom/applovin/impl/mediation/d$b;->a:Lcom/applovin/impl/sdk/o;
-
-    return-object p0
-.end method
-
-.method static synthetic e(Lcom/applovin/impl/mediation/d$b;)Ljava/util/Map;
-    .locals 0
-
-    iget-object p0, p0, Lcom/applovin/impl/mediation/d$b;->h:Ljava/util/Map;
-
-    return-object p0
-.end method
-
-.method static synthetic f(Lcom/applovin/impl/mediation/d$b;)Lcom/applovin/mediation/MaxAdFormat;
-    .locals 0
-
-    iget-object p0, p0, Lcom/applovin/impl/mediation/d$b;->e:Lcom/applovin/mediation/MaxAdFormat;
-
-    return-object p0
-.end method
-
-.method static synthetic g(Lcom/applovin/impl/mediation/d$b;)Ljava/util/Map;
-    .locals 0
-
-    iget-object p0, p0, Lcom/applovin/impl/mediation/d$b;->f:Ljava/util/Map;
-
-    return-object p0
-.end method
-
-.method static synthetic h(Lcom/applovin/impl/mediation/d$b;)Lcom/applovin/impl/mediation/d;
-    .locals 0
-
-    iget-object p0, p0, Lcom/applovin/impl/mediation/d$b;->c:Lcom/applovin/impl/mediation/d;
-
-    return-object p0
+    return-void
 .end method
 
 
@@ -293,11 +287,9 @@
 
     new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v2, "Wrong callback invoked for ad: "
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
@@ -311,23 +303,101 @@
 .end method
 
 .method public onAdLoadFailed(Ljava/lang/String;Lcom/applovin/mediation/MaxError;)V
-    .locals 5
+    .locals 11
 
     iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->c:Lcom/applovin/impl/mediation/d;
 
-    invoke-virtual {v0, p1}, Lcom/applovin/impl/mediation/d;->b(Ljava/lang/String;)V
+    invoke-static {v0, p1}, Lcom/applovin/impl/mediation/d;->a(Lcom/applovin/impl/mediation/d;Ljava/lang/String;)V
 
-    iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->a:Lcom/applovin/impl/sdk/o;
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
-    sget-object v1, Lcom/applovin/impl/sdk/c/a;->O:Lcom/applovin/impl/sdk/c/b;
+    move-result-wide v0
 
-    iget-object v2, p0, Lcom/applovin/impl/mediation/d$b;->e:Lcom/applovin/mediation/MaxAdFormat;
+    iget-wide v2, p0, Lcom/applovin/impl/mediation/d$b;->j:J
 
-    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;Lcom/applovin/mediation/MaxAdFormat;)Z
+    sub-long v9, v0, v2
+
+    invoke-interface {p2}, Lcom/applovin/mediation/MaxError;->getWaterfall()Lcom/applovin/mediation/MaxAdWaterfallInfo;
+
+    move-result-object v0
+
+    move-object v5, v0
+
+    check-cast v5, Lcom/applovin/impl/mediation/MaxAdWaterfallInfoImpl;
+
+    if-eqz v5, :cond_0
+
+    iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->Z()Lcom/applovin/impl/mediation/MediationServiceImpl;
+
+    move-result-object v4
+
+    iget-wide v7, p0, Lcom/applovin/impl/mediation/d$b;->k:J
+
+    move-object v6, p2
+
+    invoke-virtual/range {v4 .. v10}, Lcom/applovin/impl/mediation/MediationServiceImpl;->processWaterfallInfoPostback(Lcom/applovin/impl/mediation/MaxAdWaterfallInfoImpl;Lcom/applovin/mediation/MaxError;JJ)V
+
+    goto :goto_0
+
+    :cond_0
+    move-object v6, p2
+
+    :goto_0
+    invoke-interface {v6}, Lcom/applovin/mediation/MaxError;->getCode()I
+
+    move-result p2
+
+    const/16 v0, -0x15e3
+
+    const/4 v1, 0x0
+
+    if-ne p2, v0, :cond_1
+
+    iget-object p2, p0, Lcom/applovin/impl/mediation/d$b;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-static {p2}, Lcom/applovin/impl/t7;->c(Lcom/applovin/impl/sdk/l;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_1
+
+    iget-object p2, p0, Lcom/applovin/impl/mediation/d$b;->a:Lcom/applovin/impl/sdk/l;
+
+    sget-object v0, Lcom/applovin/impl/c5;->H6:Lcom/applovin/impl/c5;
+
+    invoke-virtual {p2, v0}, Lcom/applovin/impl/sdk/l;->a(Lcom/applovin/impl/c5;)Ljava/lang/Object;
+
+    move-result-object p2
+
+    check-cast p2, Ljava/lang/Boolean;
+
+    invoke-virtual {p2}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result p2
+
+    if-eqz p2, :cond_1
+
+    const/4 p2, 0x1
+
+    goto :goto_1
+
+    :cond_1
+    move p2, v1
+
+    :goto_1
+    iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->a:Lcom/applovin/impl/sdk/l;
+
+    sget-object v2, Lcom/applovin/impl/v3;->v8:Lcom/applovin/impl/c5;
+
+    iget-object v3, p0, Lcom/applovin/impl/mediation/d$b;->e:Lcom/applovin/mediation/MaxAdFormat;
+
+    invoke-virtual {v0, v2, v3}, Lcom/applovin/impl/sdk/l;->a(Lcom/applovin/impl/c5;Lcom/applovin/mediation/MaxAdFormat;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_3
 
     iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
 
@@ -335,13 +405,15 @@
 
     move-result v0
 
-    iget v1, p0, Lcom/applovin/impl/mediation/d$b;->i:I
+    iget v2, p0, Lcom/applovin/impl/mediation/d$b;->i:I
 
-    if-lt v0, v1, :cond_0
+    if-ge v0, v2, :cond_3
 
-    goto :goto_0
+    if-eqz p2, :cond_2
 
-    :cond_0
+    goto :goto_2
+
+    :cond_2
     iget-object p2, p0, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
 
     invoke-static {p2}, Lcom/applovin/impl/mediation/d$c;->e(Lcom/applovin/impl/mediation/d$c;)I
@@ -362,9 +434,11 @@
 
     double-to-int p2, v0
 
-    new-instance v0, Lcom/applovin/impl/mediation/d$b$1;
+    new-instance v0, Lcom/applovin/impl/mediation/i;
 
-    invoke-direct {v0, p0, p2, p1}, Lcom/applovin/impl/mediation/d$b$1;-><init>(Lcom/applovin/impl/mediation/d$b;ILjava/lang/String;)V
+    const/4 v1, 0x0
+
+    invoke-direct {v0, p0, p2, p1, v1}, Lcom/applovin/impl/mediation/i;-><init>(Lcom/applovin/impl/mediation/ads/a$a;ILjava/lang/String;I)V
 
     sget-object p1, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
 
@@ -378,59 +452,49 @@
 
     return-void
 
-    :cond_1
-    :goto_0
+    :cond_3
+    :goto_2
+    iget-object p2, p0, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
+
+    invoke-static {p2, v1}, Lcom/applovin/impl/mediation/d$c;->a(Lcom/applovin/impl/mediation/d$c;I)I
+
+    iget-object p2, p0, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
+
+    invoke-static {p2}, Lcom/applovin/impl/mediation/d$c;->a(Lcom/applovin/impl/mediation/d$c;)Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    move-result-object p2
+
+    invoke-virtual {p2, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
+
+    iget-object p2, p0, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
+
+    invoke-static {p2}, Lcom/applovin/impl/mediation/d$c;->b(Lcom/applovin/impl/mediation/d$c;)Lcom/applovin/impl/mediation/ads/a$a;
+
+    move-result-object p2
+
+    if-eqz p2, :cond_4
+
+    move-object p2, v6
+
+    check-cast p2, Lcom/applovin/impl/mediation/MaxErrorImpl;
+
     iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
 
-    const/4 v1, 0x0
-
-    invoke-static {v0, v1}, Lcom/applovin/impl/mediation/d$c;->a(Lcom/applovin/impl/mediation/d$c;I)I
-
-    iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
-
-    invoke-static {v0}, Lcom/applovin/impl/mediation/d$c;->a(Lcom/applovin/impl/mediation/d$c;)Ljava/util/concurrent/atomic/AtomicBoolean;
+    invoke-static {v0}, Lcom/applovin/impl/mediation/d$c;->c(Lcom/applovin/impl/mediation/d$c;)Ljava/lang/String;
 
     move-result-object v0
 
-    invoke-virtual {v0, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
+    invoke-virtual {p2, v0}, Lcom/applovin/impl/mediation/MaxErrorImpl;->setLoadTag(Ljava/lang/String;)V
 
-    iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
+    invoke-virtual {p2, v9, v10}, Lcom/applovin/impl/mediation/MaxErrorImpl;->setRequestLatencyMillis(J)V
 
-    invoke-static {v0}, Lcom/applovin/impl/mediation/d$c;->b(Lcom/applovin/impl/mediation/d$c;)Lcom/applovin/impl/mediation/ads/a$a;
+    iget-object p2, p0, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
 
-    move-result-object v0
+    invoke-static {p2}, Lcom/applovin/impl/mediation/d$c;->b(Lcom/applovin/impl/mediation/d$c;)Lcom/applovin/impl/mediation/ads/a$a;
 
-    if-eqz v0, :cond_2
+    move-result-object p2
 
-    move-object v0, p2
-
-    check-cast v0, Lcom/applovin/impl/mediation/MaxErrorImpl;
-
-    iget-object v1, p0, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
-
-    invoke-static {v1}, Lcom/applovin/impl/mediation/d$c;->c(Lcom/applovin/impl/mediation/d$c;)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Lcom/applovin/impl/mediation/MaxErrorImpl;->setLoadTag(Ljava/lang/String;)V
-
-    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
-
-    move-result-wide v1
-
-    iget-wide v3, p0, Lcom/applovin/impl/mediation/d$b;->j:J
-
-    sub-long/2addr v1, v3
-
-    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/mediation/MaxErrorImpl;->setRequestLatencyMillis(J)V
-
-    iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
-
-    invoke-static {v0}, Lcom/applovin/impl/mediation/d$c;->b(Lcom/applovin/impl/mediation/d$c;)Lcom/applovin/impl/mediation/ads/a$a;
-
-    move-result-object v0
-
-    invoke-static {v0, p1, p2}, Lcom/applovin/impl/sdk/utils/n;->a(Lcom/applovin/mediation/MaxAdListener;Ljava/lang/String;Lcom/applovin/mediation/MaxError;)V
+    invoke-static {p2, p1, v6}, Lcom/applovin/impl/x2;->a(Lcom/applovin/mediation/MaxAdListener;Ljava/lang/String;Lcom/applovin/mediation/MaxError;)V
 
     iget-object p1, p0, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
 
@@ -438,7 +502,7 @@
 
     invoke-static {p1, p2}, Lcom/applovin/impl/mediation/d$c;->a(Lcom/applovin/impl/mediation/d$c;Lcom/applovin/impl/mediation/ads/a$a;)Lcom/applovin/impl/mediation/ads/a$a;
 
-    :cond_2
+    :cond_4
     return-void
 .end method
 
@@ -447,7 +511,7 @@
 
     move-object v0, p1
 
-    check-cast v0, Lcom/applovin/impl/mediation/a/a;
+    check-cast v0, Lcom/applovin/impl/c3;
 
     iget-object v1, p0, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
 
@@ -455,7 +519,7 @@
 
     move-result-object v1
 
-    invoke-virtual {v0, v1}, Lcom/applovin/impl/mediation/a/a;->a(Ljava/lang/String;)V
+    invoke-virtual {v0, v1}, Lcom/applovin/impl/c3;->i(Ljava/lang/String;)V
 
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
@@ -465,15 +529,42 @@
 
     sub-long/2addr v1, v3
 
-    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/mediation/a/a;->a(J)V
+    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/c3;->a(J)V
 
+    invoke-virtual {v0}, Lcom/applovin/impl/c3;->getWaterfall()Lcom/applovin/mediation/MaxAdWaterfallInfo;
+
+    move-result-object v1
+
+    move-object v3, v1
+
+    check-cast v3, Lcom/applovin/impl/mediation/MaxAdWaterfallInfoImpl;
+
+    if-eqz v3, :cond_0
+
+    iget-object v1, p0, Lcom/applovin/impl/mediation/d$b;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v1}, Lcom/applovin/impl/sdk/l;->Z()Lcom/applovin/impl/mediation/MediationServiceImpl;
+
+    move-result-object v2
+
+    iget-wide v5, p0, Lcom/applovin/impl/mediation/d$b;->k:J
+
+    invoke-virtual {v0}, Lcom/applovin/impl/c3;->getRequestLatencyMillis()J
+
+    move-result-wide v7
+
+    const/4 v4, 0x0
+
+    invoke-virtual/range {v2 .. v8}, Lcom/applovin/impl/mediation/MediationServiceImpl;->processWaterfallInfoPostback(Lcom/applovin/impl/mediation/MaxAdWaterfallInfoImpl;Lcom/applovin/mediation/MaxError;JJ)V
+
+    :cond_0
     iget-object v1, p0, Lcom/applovin/impl/mediation/d$b;->c:Lcom/applovin/impl/mediation/d;
 
     invoke-interface {p1}, Lcom/applovin/mediation/MaxAd;->getAdUnitId()Ljava/lang/String;
 
     move-result-object v2
 
-    invoke-static {v1, v2}, Lcom/applovin/impl/mediation/d;->a(Lcom/applovin/impl/mediation/d;Ljava/lang/String;)V
+    invoke-static {v1, v2}, Lcom/applovin/impl/mediation/d;->b(Lcom/applovin/impl/mediation/d;Ljava/lang/String;)V
 
     iget-object v1, p0, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
 
@@ -489,11 +580,11 @@
 
     if-eqz v1, :cond_4
 
-    invoke-virtual {v0}, Lcom/applovin/impl/mediation/a/a;->m()Lcom/applovin/impl/mediation/g;
+    invoke-virtual {v0}, Lcom/applovin/impl/c3;->B()Lcom/applovin/impl/mediation/h;
 
     move-result-object v1
 
-    invoke-virtual {v1}, Lcom/applovin/impl/mediation/g;->e()Lcom/applovin/impl/mediation/MediationServiceImpl$a;
+    invoke-virtual {v1}, Lcom/applovin/impl/mediation/h;->c()Lcom/applovin/impl/mediation/MediationServiceImpl$b;
 
     move-result-object v1
 
@@ -503,7 +594,7 @@
 
     move-result-object v3
 
-    invoke-virtual {v1, v3}, Lcom/applovin/impl/mediation/MediationServiceImpl$a;->a(Lcom/applovin/impl/mediation/ads/a$a;)V
+    invoke-virtual {v1, v3}, Lcom/applovin/impl/mediation/MediationServiceImpl$b;->a(Lcom/applovin/impl/mediation/ads/a$a;)V
 
     iget-object v1, p0, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
 
@@ -513,7 +604,7 @@
 
     invoke-interface {v1, v0}, Lcom/applovin/mediation/MaxAdListener;->onAdLoaded(Lcom/applovin/mediation/MaxAd;)V
 
-    invoke-virtual {v0}, Lcom/applovin/impl/mediation/a/a;->i()Ljava/lang/String;
+    invoke-virtual {v0}, Lcom/applovin/impl/c3;->R()Ljava/lang/String;
 
     move-result-object v1
 
@@ -523,7 +614,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1
 
     iget-object v1, p0, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
 
@@ -533,81 +624,36 @@
 
     invoke-interface {v1, v0}, Lcom/applovin/mediation/MaxAdRevenueListener;->onAdRevenuePaid(Lcom/applovin/mediation/MaxAd;)V
 
-    :cond_0
-    iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
-
-    invoke-static {v0}, Lcom/applovin/impl/mediation/d$c;->b(Lcom/applovin/impl/mediation/d$c;)Lcom/applovin/impl/mediation/ads/a$a;
-
+    :cond_1
     iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
 
     const/4 v1, 0x0
 
     invoke-static {v0, v1}, Lcom/applovin/impl/mediation/d$c;->a(Lcom/applovin/impl/mediation/d$c;Lcom/applovin/impl/mediation/ads/a$a;)Lcom/applovin/impl/mediation/ads/a$a;
 
-    iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->a:Lcom/applovin/impl/sdk/o;
+    iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->a:Lcom/applovin/impl/sdk/l;
 
-    sget-object v1, Lcom/applovin/impl/sdk/c/a;->M:Lcom/applovin/impl/sdk/c/b;
+    sget-object v1, Lcom/applovin/impl/v3;->r8:Lcom/applovin/impl/c5;
 
-    invoke-virtual {v0, v1}, Lcom/applovin/impl/sdk/o;->b(Lcom/applovin/impl/sdk/c/b;)Ljava/util/List;
-
-    move-result-object v0
-
-    invoke-interface {p1}, Lcom/applovin/mediation/MaxAd;->getAdUnitId()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-interface {v0, v1}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_2
-
-    iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->a:Lcom/applovin/impl/sdk/o;
-
-    sget-object v1, Lcom/applovin/impl/sdk/c/a;->L:Lcom/applovin/impl/sdk/c/b;
-
-    invoke-interface {p1}, Lcom/applovin/mediation/MaxAd;->getFormat()Lcom/applovin/mediation/MaxAdFormat;
-
-    move-result-object v3
-
-    invoke-virtual {v0, v1, v3}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;Lcom/applovin/mediation/MaxAdFormat;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_1
-
-    goto :goto_0
-
-    :cond_1
-    move-object v8, p0
-
-    goto :goto_3
-
-    :cond_2
-    :goto_0
-    iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->a:Lcom/applovin/impl/sdk/o;
-
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/o;->ar()Lcom/applovin/impl/mediation/debugger/ui/testmode/c;
+    invoke-virtual {v0, v1}, Lcom/applovin/impl/sdk/l;->a(Lcom/applovin/impl/c5;)Ljava/lang/Object;
 
     move-result-object v0
 
-    invoke-virtual {v0}, Lcom/applovin/impl/mediation/debugger/ui/testmode/c;->a()Z
+    check-cast v0, Ljava/lang/Boolean;
+
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-nez v0, :cond_3
 
-    iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->a:Lcom/applovin/impl/sdk/o;
+    iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->c:Lcom/applovin/impl/mediation/d;
 
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/o;->ar()Lcom/applovin/impl/mediation/debugger/ui/testmode/c;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Lcom/applovin/impl/mediation/debugger/ui/testmode/c;->b()Z
+    invoke-virtual {v0, p1}, Lcom/applovin/impl/mediation/d;->a(Lcom/applovin/mediation/MaxAd;)Z
 
     move-result v0
 
-    if-nez v0, :cond_1
+    if-eqz v0, :cond_3
 
     iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->b:Ljava/lang/ref/WeakReference;
 
@@ -617,38 +663,42 @@
 
     check-cast v0, Landroid/content/Context;
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_2
 
-    :goto_1
+    :goto_0
     move-object v7, v0
-
-    goto :goto_2
-
-    :cond_3
-    invoke-static {}, Lcom/applovin/impl/sdk/o;->at()Landroid/content/Context;
-
-    move-result-object v0
 
     goto :goto_1
 
-    :goto_2
+    :cond_2
+    invoke-static {}, Lcom/applovin/impl/sdk/l;->p()Landroid/content/Context;
+
+    move-result-object v0
+
+    goto :goto_0
+
+    :goto_1
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lcom/applovin/impl/mediation/d$b;->j:J
 
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    iput-wide v0, p0, Lcom/applovin/impl/mediation/d$b;->k:J
+
     iget-object v0, p0, Lcom/applovin/impl/mediation/d$b;->h:Ljava/util/Map;
 
-    sget-object v1, Lcom/applovin/impl/mediation/d$a;->b:Lcom/applovin/impl/mediation/d$a;
+    sget-object v1, Lcom/applovin/impl/i;->c:Lcom/applovin/impl/i;
 
-    invoke-virtual {v1}, Lcom/applovin/impl/mediation/d$a;->a()Ljava/lang/String;
+    invoke-virtual {v1}, Lcom/applovin/impl/i;->b()Ljava/lang/String;
 
     move-result-object v1
 
-    const/4 v2, 0x0
-
-    sget-object v2, Lcj/lk/nLYoBK;->whOnlwDV:Ljava/lang/String;
+    const-string v2, "art"
 
     invoke-interface {v0, v2, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -674,7 +724,9 @@
 
     return-void
 
-    :goto_3
+    :cond_3
+    move-object v8, p0
+
     iget-object p1, v8, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
 
     invoke-static {p1}, Lcom/applovin/impl/mediation/d$c;->a(Lcom/applovin/impl/mediation/d$c;)Ljava/util/concurrent/atomic/AtomicBoolean;
@@ -690,7 +742,7 @@
 
     iget-object p1, v8, Lcom/applovin/impl/mediation/d$b;->c:Lcom/applovin/impl/mediation/d;
 
-    invoke-static {p1, v0}, Lcom/applovin/impl/mediation/d;->a(Lcom/applovin/impl/mediation/d;Lcom/applovin/impl/mediation/a/a;)V
+    invoke-static {p1, v0}, Lcom/applovin/impl/mediation/d;->a(Lcom/applovin/impl/mediation/d;Lcom/applovin/impl/c3;)V
 
     iget-object p1, v8, Lcom/applovin/impl/mediation/d$b;->d:Lcom/applovin/impl/mediation/d$c;
 

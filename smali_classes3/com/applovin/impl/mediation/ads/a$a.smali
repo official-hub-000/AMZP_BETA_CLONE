@@ -3,8 +3,8 @@
 
 # interfaces
 .implements Lcom/applovin/mediation/MaxAdListener;
-.implements Lcom/applovin/mediation/MaxAdRequestListener;
 .implements Lcom/applovin/mediation/MaxAdRevenueListener;
+.implements Lcom/applovin/mediation/MaxAdRequestListener;
 
 
 # annotations

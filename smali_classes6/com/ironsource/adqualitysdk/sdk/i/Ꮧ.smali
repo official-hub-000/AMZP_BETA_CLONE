@@ -1,0 +1,47 @@
+.class public final Lcom/ironsource/adqualitysdk/sdk/i/Ꮧ;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/ironsource/adqualitysdk/sdk/i/ϯ;
+
+
+# instance fields
+.field public final synthetic ﾒ:Lcom/ironsource/adqualitysdk/sdk/i/ת;
+
+
+# direct methods
+.method public constructor <init>(Lcom/ironsource/adqualitysdk/sdk/i/ת;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/ironsource/adqualitysdk/sdk/i/Ꮧ;->ﾒ:Lcom/ironsource/adqualitysdk/sdk/i/ת;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final ﾒ(Ljava/util/ArrayList;Lcom/ironsource/adqualitysdk/sdk/i/ﭘ;)Ljava/lang/Object;
+    .locals 4
+
+    new-instance v0, Lcom/ironsource/adqualitysdk/sdk/i/ث;
+
+    iget-object v1, p0, Lcom/ironsource/adqualitysdk/sdk/i/Ꮧ;->ﾒ:Lcom/ironsource/adqualitysdk/sdk/i/ת;
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    const/4 v2, 0x0
+
+    const-class v3, Lcom/google/android/gms/ads/FullScreenContentCallback;
+
+    invoke-static {p1, v2, v3}, Lcom/ironsource/adqualitysdk/sdk/i/ﹽ;->ﾒ(Ljava/util/List;ILjava/lang/Class;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lcom/google/android/gms/ads/FullScreenContentCallback;
+
+    invoke-direct {v0, v1, p1, p2}, Lcom/ironsource/adqualitysdk/sdk/i/ث;-><init>(Lcom/ironsource/adqualitysdk/sdk/i/ת;Lcom/google/android/gms/ads/FullScreenContentCallback;Lcom/ironsource/adqualitysdk/sdk/i/ﭘ;)V
+
+    return-object v0
+.end method

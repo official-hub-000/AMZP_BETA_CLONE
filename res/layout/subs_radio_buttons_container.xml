@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/buttons_container" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:id="@id/subs_button_container" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="16.0dp" android:contentDescription="payment_radio_button" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/freeTrialToggleContainer" android:visibility="gone" android:layout_width="match_parent" android:layout_height="48.0dp">
+        <TextView android:gravity="center_vertical" android:id="@id/free_trial_text_view" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginLeft="8.0dp" android:layout_marginRight="8.0dp" android:layout_weight="1.0" android:layout_marginHorizontal="8.0dp" />
+        <com.ds.picsart.view.pswitch.PicsartSwitch android:id="@id/freeTrialToggle" android:layout_width="54.0dp" android:layout_height="13.0dp" android:contentDescription="subscription_toggle" android:layout_marginEnd="8.0dp" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/trial_reminder_toggle_container" android:visibility="gone" android:layout_width="match_parent" android:layout_height="56.0dp">
+        <TextView android:gravity="center_vertical" android:id="@id/trial_reminder_toggle_text" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginLeft="8.0dp" android:layout_marginRight="8.0dp" android:layout_weight="1.0" android:layout_marginHorizontal="8.0dp" />
+        <com.ds.picsart.view.pswitch.PicsartSwitch android:id="@id/trial_reminder_toggle" android:layout_width="54.0dp" android:layout_height="13.0dp" android:contentDescription="subscription_toggle" android:layout_marginEnd="8.0dp" />
+    </LinearLayout>
+    <com.picsart.subscription.gold.ParagraphView android:layout_gravity="center" android:id="@id/continue_button_container" android:visibility="visible" android:layout_width="match_parent" android:layout_height="48.0dp" android:layout_marginTop="16.0dp" android:contentDescription="payment_button" />
+    <TextView android:textSize="14.0sp" android:gravity="center" android:layout_gravity="center" android:id="@id/subButtonTextView" android:visibility="gone" android:layout_width="match_parent" android:layout_height="40.0dp" android:layout_marginTop="8.0dp" android:maxLines="2" />
+</LinearLayout>

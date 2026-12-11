@@ -1,0 +1,57 @@
+{
+    "name": "GraphNewTeethsWhitening",
+    "creator_name": "REffect",
+    "mipmap": {
+		"large": [-1],
+		"medium": [-1],
+		"small": [-1]
+	},
+    "types": {
+        "fadeInvert50pType": {
+            "priority": 1000,
+            "maxValue": 70,
+            "value": 35,
+            "parameterType": "kParameterInvertFade",
+            "type": "Int",
+            "minValue": 0
+        }
+    },
+    "graph": {
+        "source": {
+            "kernel": "Image"
+        },
+        "BrightnessContrast": {
+            "kernel": "BrightnessContrast",
+            "inputs": {
+                "brightness":{"value":41.0},
+                "contrast" : {"value":-9.0}
+            }
+        },
+        "ImageTableLookUp": {
+            "kernel": "ImageTableLookUp",
+            "inputs": {
+                "source":"source.value",
+                "rgb": "BrightnessContrast.lut"
+            }
+        },
+        "hsl" : {
+            "kernel": "HSL",
+            "inputs": {
+                "source": "ImageTableLookUp.output",
+                "hue": {"value": 0.469},
+                "saturation": {"value": 0.43},
+                "lightness": {"value": 0.625}
+                
+            }
+        },
+        "destination": {
+            "kernel": "Image",
+            "inputs": {
+                "value": "hsl.output"
+            }
+        }
+    },
+    "params": {
+        "whiten": "fadeInvert50pType"
+    }
+}

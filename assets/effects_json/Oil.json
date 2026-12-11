@@ -1,0 +1,76 @@
+{
+	"name": "Oil",
+    "mipmap": {
+        "android-small": [-1],
+        "android-medium": [-1],
+        "android-large": [-1],
+        "low-ios-small": [-1],
+        "low-ios-medium": [4],
+        "low-ios-large": [4],
+        "medium-ios-small": [-1],
+        "medium-ios-medium": [-1],
+        "medium-ios-large": [5],
+        "high-ios-small": [-1],
+        "high-ios-medium": [-1],
+        "high-ios-large": [5]
+    },
+	"types": {
+		"fade0pType": {
+			"priority": 1000,
+			"maxValue": 100,
+			"value": 0,
+			"parameterType": "kParameterFade",
+			"type": "Int",
+			"minValue": 0
+		},
+		"int50pType": {
+			"maxValue": 100,
+			"value": 50,
+			"type": "Int",
+			"minValue": 0
+		}
+	},
+	"params": {
+		"scale": {
+			"base": "int50pType",
+			"value": 1,
+			"private": true
+		},
+		"fade": {
+			"base" : "fade0pType",
+			"auto-value" : "(w*h - 3000*3000) * 20 / (1000*1000 - 3000*3000) + (w*h - 1000*1000) * 1 / (3000*3000 - 1000*1000)"
+		},
+		"blendmode": {
+			"priority": 1500,
+			"type": "Enum",
+			"value": 0,
+			"parameterType": "kParameterBlendMode",
+			"enumValues": [
+				"Normal",
+				"Multiply",
+				"Screen",
+				"Overlay",
+				"Darken",
+				"Lighten",
+				"ColorDodge",
+				"ColorBurn",
+				"SoftLight",
+				"HardLight",
+				"Difference",
+				"Exclusion",
+				"Clear",
+				"Copy",
+				"SourceIn",
+				"SourceOut",
+				"SourceAtop",
+				"DestinationOver",
+				"DestinationIn",
+				"DestinationOut",
+				"DestinationAtop",
+				"XOR",
+				"PlusDarker",
+				"PlusLighte"
+			]
+		}
+	}
+}

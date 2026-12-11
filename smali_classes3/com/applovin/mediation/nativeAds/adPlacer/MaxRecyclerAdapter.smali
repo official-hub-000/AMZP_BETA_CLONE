@@ -1,5 +1,5 @@
 .class public Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;
-.super Landroidx/recyclerview/widget/RecyclerView$c;
+.super Landroidx/recyclerview/widget/l;
 
 # interfaces
 .implements Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer$Listener;
@@ -8,15 +8,15 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$MaxAdRecyclerViewHolder;,
-        Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$a;,
-        Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$AdPositionBehavior;
+        Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$AdPositionBehavior;,
+        Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$b;,
+        Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$MaxAdRecyclerViewHolder;
     }
 .end annotation
 
 .annotation system Ldalvik/annotation/Signature;
     value = {
-        "Landroidx/recyclerview/widget/RecyclerView$c;",
+        "Landroidx/recyclerview/widget/l;",
         "Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer$Listener;"
     }
 .end annotation
@@ -25,13 +25,13 @@
 # instance fields
 .field private final a:Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;
 
-.field private final b:Landroidx/recyclerview/widget/RecyclerView$c;
+.field private final b:Landroidx/recyclerview/widget/l;
 
-.field private final c:Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$a;
+.field private final c:Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$b;
 
 .field private d:Landroidx/recyclerview/widget/RecyclerView;
 
-.field private e:Lcom/applovin/impl/mediation/nativeAds/a/c;
+.field private e:Lcom/applovin/impl/j5;
 
 .field private f:Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer$Listener;
 
@@ -41,18 +41,18 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacerSettings;Landroidx/recyclerview/widget/RecyclerView$c;Landroid/app/Activity;)V
+.method public constructor <init>(Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacerSettings;Landroidx/recyclerview/widget/l;Landroid/app/Activity;)V
     .locals 2
 
-    invoke-direct {p0}, Landroidx/recyclerview/widget/RecyclerView$c;-><init>()V
+    invoke-direct {p0}, Landroidx/recyclerview/widget/l;-><init>()V
 
-    new-instance v0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$a;
+    new-instance v0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$b;
 
     const/4 v1, 0x0
 
-    invoke-direct {v0, p0, v1}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$a;-><init>(Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$1;)V
+    invoke-direct {v0, p0, v1}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$b;-><init>(Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$a;)V
 
-    iput-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->c:Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$a;
+    iput-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->c:Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$b;
 
     const/16 v1, 0x8
 
@@ -70,86 +70,20 @@
 
     invoke-virtual {v1, p0}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->setListener(Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer$Listener;)V
 
-    invoke-virtual {p2}, Landroidx/recyclerview/widget/RecyclerView$c;->hasStableIds()Z
+    invoke-virtual {p2}, Landroidx/recyclerview/widget/l;->hasStableIds()Z
 
     move-result p1
 
-    invoke-super {p0, p1}, Landroidx/recyclerview/widget/RecyclerView$c;->setHasStableIds(Z)V
+    invoke-super {p0, p1}, Landroidx/recyclerview/widget/l;->setHasStableIds(Z)V
 
-    iput-object p2, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/RecyclerView$c;
+    iput-object p2, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/l;
 
-    invoke-virtual {p2, v0}, Landroidx/recyclerview/widget/RecyclerView$c;->registerAdapterDataObserver(Landroidx/recyclerview/widget/RecyclerView$qfV;)V
+    invoke-virtual {p2, v0}, Landroidx/recyclerview/widget/l;->registerAdapterDataObserver(Lmyobfuscated/K3/Y;)V
 
     return-void
 .end method
 
-.method private a(I)I
-    .locals 3
-
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->d:Landroidx/recyclerview/widget/RecyclerView;
-
-    invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->d:Landroidx/recyclerview/widget/RecyclerView;
-
-    invoke-virtual {v1}, Landroid/view/View;->getWidth()I
-
-    move-result v1
-
-    invoke-static {v0, v1}, Lcom/applovin/sdk/AppLovinSdkUtils;->pxToDp(Landroid/content/Context;I)I
-
-    move-result v0
-
-    iget-object v1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->d:Landroidx/recyclerview/widget/RecyclerView;
-
-    invoke-virtual {v1}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/RecyclerView$m;
-
-    move-result-object v1
-
-    instance-of v2, v1, Landroidx/recyclerview/widget/GridLayoutManager;
-
-    if-eqz v2, :cond_0
-
-    check-cast v1, Landroidx/recyclerview/widget/GridLayoutManager;
-
-    invoke-virtual {v1}, Landroidx/recyclerview/widget/GridLayoutManager;->Kgh()I
-
-    move-result v2
-
-    invoke-virtual {v1}, Landroidx/recyclerview/widget/GridLayoutManager;->lv1()Landroidx/recyclerview/widget/GridLayoutManager$h;
-
-    move-result-object v1
-
-    invoke-virtual {v1, p1}, Landroidx/recyclerview/widget/GridLayoutManager$h;->q(I)I
-
-    move-result p1
-
-    div-int/2addr v0, v2
-
-    mul-int/2addr v0, p1
-
-    return v0
-
-    :cond_0
-    instance-of p1, v1, Landroidx/recyclerview/widget/StaggeredGridLayoutManager;
-
-    if-eqz p1, :cond_1
-
-    check-cast v1, Landroidx/recyclerview/widget/StaggeredGridLayoutManager;
-
-    invoke-virtual {v1}, Landroidx/recyclerview/widget/StaggeredGridLayoutManager;->bo()I
-
-    move-result p1
-
-    div-int/2addr v0, p1
-
-    :cond_1
-    return v0
-.end method
-
-.method static synthetic a(Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;)I
+.method public static synthetic a(Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;)I
     .locals 0
 
     iget p0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->g:I
@@ -157,7 +91,7 @@
     return p0
 .end method
 
-.method static synthetic b(Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;)Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;
+.method public static synthetic b(Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;)Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->a:Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;
@@ -165,15 +99,15 @@
     return-object p0
 .end method
 
-.method static synthetic c(Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;)Landroidx/recyclerview/widget/RecyclerView$c;
+.method public static synthetic c(Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;)Landroidx/recyclerview/widget/l;
     .locals 0
 
-    iget-object p0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/RecyclerView$c;
+    iget-object p0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/l;
 
     return-object p0
 .end method
 
-.method static synthetic d(Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;)Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$AdPositionBehavior;
+.method public static synthetic d(Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;)Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$AdPositionBehavior;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->h:Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$AdPositionBehavior;
@@ -187,11 +121,11 @@
     .locals 2
 
     :try_start_0
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/RecyclerView$c;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/l;
 
-    iget-object v1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->c:Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$a;
+    iget-object v1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->c:Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$b;
 
-    invoke-virtual {v0, v1}, Landroidx/recyclerview/widget/RecyclerView$c;->unregisterAdapterDataObserver(Landroidx/recyclerview/widget/RecyclerView$qfV;)V
+    invoke-virtual {v0, v1}, Landroidx/recyclerview/widget/l;->unregisterAdapterDataObserver(Lmyobfuscated/K3/Y;)V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
@@ -200,11 +134,11 @@
 
     invoke-virtual {v0}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->destroy()V
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->e:Lcom/applovin/impl/mediation/nativeAds/a/c;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->e:Lcom/applovin/impl/j5;
 
     if-eqz v0, :cond_0
 
-    invoke-virtual {v0}, Lcom/applovin/impl/mediation/nativeAds/a/c;->a()V
+    invoke-virtual {v0}, Lcom/applovin/impl/j5;->a()V
 
     :cond_0
     return-void
@@ -235,9 +169,9 @@
 
     iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->a:Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;
 
-    iget-object v1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/RecyclerView$c;
+    iget-object v1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/l;
 
-    invoke-virtual {v1}, Landroidx/recyclerview/widget/RecyclerView$c;->getItemCount()I
+    invoke-virtual {v1}, Landroidx/recyclerview/widget/l;->getItemCount()I
 
     move-result v1
 
@@ -251,9 +185,9 @@
 .method public getItemId(I)J
     .locals 2
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/RecyclerView$c;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/l;
 
-    invoke-virtual {v0}, Landroidx/recyclerview/widget/RecyclerView$c;->hasStableIds()Z
+    invoke-virtual {v0}, Landroidx/recyclerview/widget/l;->hasStableIds()Z
 
     move-result v0
 
@@ -281,7 +215,7 @@
     return-wide v0
 
     :cond_1
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/RecyclerView$c;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/l;
 
     iget-object v1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->a:Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;
 
@@ -289,7 +223,7 @@
 
     move-result p1
 
-    invoke-virtual {v0, p1}, Landroidx/recyclerview/widget/RecyclerView$c;->getItemId(I)J
+    invoke-virtual {v0, p1}, Landroidx/recyclerview/widget/l;->getItemId(I)J
 
     move-result-wide v0
 
@@ -312,7 +246,7 @@
     return p1
 
     :cond_0
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/RecyclerView$c;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/l;
 
     iget-object v1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->a:Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;
 
@@ -320,7 +254,7 @@
 
     move-result p1
 
-    invoke-virtual {v0, p1}, Landroidx/recyclerview/widget/RecyclerView$c;->getItemViewType(I)I
+    invoke-virtual {v0, p1}, Landroidx/recyclerview/widget/l;->getItemViewType(I)I
 
     move-result p1
 
@@ -365,7 +299,7 @@
 .method public onAdLoaded(I)V
     .locals 1
 
-    invoke-virtual {p0, p1}, Landroidx/recyclerview/widget/RecyclerView$c;->notifyItemChanged(I)V
+    invoke-virtual {p0, p1}, Landroidx/recyclerview/widget/l;->notifyItemChanged(I)V
 
     iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->f:Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer$Listener;
 
@@ -406,33 +340,31 @@
 .method public onAttachedToRecyclerView(Landroidx/recyclerview/widget/RecyclerView;)V
     .locals 1
 
-    invoke-super {p0, p1}, Landroidx/recyclerview/widget/RecyclerView$c;->onAttachedToRecyclerView(Landroidx/recyclerview/widget/RecyclerView;)V
-
     iput-object p1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->d:Landroidx/recyclerview/widget/RecyclerView;
 
-    new-instance v0, Lcom/applovin/impl/mediation/nativeAds/a/c;
+    new-instance v0, Lcom/applovin/impl/j5;
 
-    invoke-direct {v0, p1}, Lcom/applovin/impl/mediation/nativeAds/a/c;-><init>(Landroid/view/View;)V
+    invoke-direct {v0, p1}, Lcom/applovin/impl/j5;-><init>(Landroid/view/View;)V
 
-    iput-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->e:Lcom/applovin/impl/mediation/nativeAds/a/c;
+    iput-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->e:Lcom/applovin/impl/j5;
 
-    new-instance p1, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$1;
+    new-instance p1, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$a;
 
-    invoke-direct {p1, p0}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$1;-><init>(Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;)V
+    invoke-direct {p1, p0}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$a;-><init>(Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;)V
 
-    invoke-virtual {v0, p1}, Lcom/applovin/impl/mediation/nativeAds/a/c;->a(Lcom/applovin/impl/mediation/nativeAds/a/c$a;)V
+    invoke-virtual {v0, p1}, Lcom/applovin/impl/j5;->a(Lcom/applovin/impl/j5$a;)V
 
     return-void
 .end method
 
-.method public onBindViewHolder(Landroidx/recyclerview/widget/RecyclerView$VI;I)V
+.method public onBindViewHolder(Landroidx/recyclerview/widget/t;I)V
     .locals 4
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->e:Lcom/applovin/impl/mediation/nativeAds/a/c;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->e:Lcom/applovin/impl/j5;
 
-    iget-object v1, p1, Landroidx/recyclerview/widget/RecyclerView$VI;->itemView:Landroid/view/View;
+    iget-object v1, p1, Landroidx/recyclerview/widget/t;->itemView:Landroid/view/View;
 
-    invoke-virtual {v0, v1, p2}, Lcom/applovin/impl/mediation/nativeAds/a/c;->a(Landroid/view/View;I)V
+    invoke-virtual {v0, v1, p2}, Lcom/applovin/impl/j5;->a(Landroid/view/View;I)V
 
     iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->a:Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;
 
@@ -444,11 +376,7 @@
 
     iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->a:Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;
 
-    invoke-direct {p0, p2}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->a(I)I
-
-    move-result v1
-
-    invoke-virtual {v0, p2, v1}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->getAdSize(II)Lcom/applovin/sdk/AppLovinSdkUtils$Size;
+    invoke-virtual {v0, p2}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;->getAdSize(I)Lcom/applovin/sdk/AppLovinSdkUtils$Size;
 
     move-result-object v0
 
@@ -542,7 +470,7 @@
     return-void
 
     :cond_3
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/RecyclerView$c;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/l;
 
     iget-object v1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->a:Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;
 
@@ -550,12 +478,12 @@
 
     move-result p2
 
-    invoke-virtual {v0, p1, p2}, Landroidx/recyclerview/widget/RecyclerView$c;->onBindViewHolder(Landroidx/recyclerview/widget/RecyclerView$VI;I)V
+    invoke-virtual {v0, p1, p2}, Landroidx/recyclerview/widget/l;->onBindViewHolder(Landroidx/recyclerview/widget/t;I)V
 
     return-void
 .end method
 
-.method public onCreateViewHolder(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/RecyclerView$VI;
+.method public onCreateViewHolder(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/t;
     .locals 3
 
     const/16 v0, -0x2a
@@ -584,7 +512,7 @@
 
     iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->d:Landroidx/recyclerview/widget/RecyclerView;
 
-    invoke-virtual {v0}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/RecyclerView$m;
+    invoke-virtual {v0}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/n;
 
     move-result-object v0
 
@@ -594,7 +522,7 @@
 
     if-eqz v0, :cond_0
 
-    invoke-virtual {v0}, Landroidx/recyclerview/widget/RecyclerView$m;->ak()Z
+    invoke-virtual {v0}, Landroidx/recyclerview/widget/n;->p()Z
 
     move-result v0
 
@@ -621,9 +549,9 @@
     return-object p2
 
     :cond_1
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/RecyclerView$c;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/l;
 
-    invoke-virtual {v0, p1, p2}, Landroidx/recyclerview/widget/RecyclerView$c;->onCreateViewHolder(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/RecyclerView$VI;
+    invoke-virtual {v0, p1, p2}, Landroidx/recyclerview/widget/l;->onCreateViewHolder(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/t;
 
     move-result-object p1
 
@@ -633,95 +561,87 @@
 .method public onDetachedFromRecyclerView(Landroidx/recyclerview/widget/RecyclerView;)V
     .locals 1
 
-    invoke-super {p0, p1}, Landroidx/recyclerview/widget/RecyclerView$c;->onDetachedFromRecyclerView(Landroidx/recyclerview/widget/RecyclerView;)V
-
     const/4 p1, 0x0
 
     iput-object p1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->d:Landroidx/recyclerview/widget/RecyclerView;
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->e:Lcom/applovin/impl/mediation/nativeAds/a/c;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->e:Lcom/applovin/impl/j5;
 
     if-eqz v0, :cond_0
 
-    invoke-virtual {v0}, Lcom/applovin/impl/mediation/nativeAds/a/c;->a()V
+    invoke-virtual {v0}, Lcom/applovin/impl/j5;->a()V
 
-    iput-object p1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->e:Lcom/applovin/impl/mediation/nativeAds/a/c;
+    iput-object p1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->e:Lcom/applovin/impl/j5;
 
     :cond_0
     return-void
 .end method
 
-.method public onFailedToRecycleView(Landroidx/recyclerview/widget/RecyclerView$VI;)Z
+.method public onFailedToRecycleView(Landroidx/recyclerview/widget/t;)Z
     .locals 1
 
     instance-of v0, p1, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$MaxAdRecyclerViewHolder;
 
     if-eqz v0, :cond_0
 
-    invoke-super {p0, p1}, Landroidx/recyclerview/widget/RecyclerView$c;->onFailedToRecycleView(Landroidx/recyclerview/widget/RecyclerView$VI;)Z
-
-    move-result p1
+    const/4 p1, 0x0
 
     return p1
 
     :cond_0
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/RecyclerView$c;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/l;
 
-    invoke-virtual {v0, p1}, Landroidx/recyclerview/widget/RecyclerView$c;->onFailedToRecycleView(Landroidx/recyclerview/widget/RecyclerView$VI;)Z
+    invoke-virtual {v0, p1}, Landroidx/recyclerview/widget/l;->onFailedToRecycleView(Landroidx/recyclerview/widget/t;)Z
 
     move-result p1
 
     return p1
 .end method
 
-.method public onViewAttachedToWindow(Landroidx/recyclerview/widget/RecyclerView$VI;)V
+.method public onViewAttachedToWindow(Landroidx/recyclerview/widget/t;)V
     .locals 1
 
     instance-of v0, p1, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$MaxAdRecyclerViewHolder;
 
     if-eqz v0, :cond_0
 
-    invoke-super {p0, p1}, Landroidx/recyclerview/widget/RecyclerView$c;->onViewAttachedToWindow(Landroidx/recyclerview/widget/RecyclerView$VI;)V
-
     return-void
 
     :cond_0
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/RecyclerView$c;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/l;
 
-    invoke-virtual {v0, p1}, Landroidx/recyclerview/widget/RecyclerView$c;->onViewAttachedToWindow(Landroidx/recyclerview/widget/RecyclerView$VI;)V
+    invoke-virtual {v0, p1}, Landroidx/recyclerview/widget/l;->onViewAttachedToWindow(Landroidx/recyclerview/widget/t;)V
 
     return-void
 .end method
 
-.method public onViewDetachedFromWindow(Landroidx/recyclerview/widget/RecyclerView$VI;)V
+.method public onViewDetachedFromWindow(Landroidx/recyclerview/widget/t;)V
     .locals 1
 
     instance-of v0, p1, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$MaxAdRecyclerViewHolder;
 
     if-eqz v0, :cond_0
 
-    invoke-super {p0, p1}, Landroidx/recyclerview/widget/RecyclerView$c;->onViewDetachedFromWindow(Landroidx/recyclerview/widget/RecyclerView$VI;)V
-
     return-void
 
     :cond_0
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/RecyclerView$c;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/l;
 
-    invoke-virtual {v0, p1}, Landroidx/recyclerview/widget/RecyclerView$c;->onViewDetachedFromWindow(Landroidx/recyclerview/widget/RecyclerView$VI;)V
+    invoke-virtual {v0, p1}, Landroidx/recyclerview/widget/l;->onViewDetachedFromWindow(Landroidx/recyclerview/widget/t;)V
 
     return-void
 .end method
 
-.method public onViewRecycled(Landroidx/recyclerview/widget/RecyclerView$VI;)V
+.method public onViewRecycled(Landroidx/recyclerview/widget/t;)V
     .locals 2
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->e:Lcom/applovin/impl/mediation/nativeAds/a/c;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->e:Lcom/applovin/impl/j5;
 
     if-eqz v0, :cond_0
 
-    iget-object v1, p1, Landroidx/recyclerview/widget/RecyclerView$VI;->itemView:Landroid/view/View;
+    iget-object v1, p1, Landroidx/recyclerview/widget/t;->itemView:Landroid/view/View;
 
-    invoke-virtual {v0, v1}, Lcom/applovin/impl/mediation/nativeAds/a/c;->a(Landroid/view/View;)V
+    invoke-virtual {v0, v1}, Lcom/applovin/impl/j5;->b(Landroid/view/View;)V
 
     :cond_0
     instance-of v0, p1, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$MaxAdRecyclerViewHolder;
@@ -730,7 +650,7 @@
 
     iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->a:Lcom/applovin/mediation/nativeAds/adPlacer/MaxAdPlacer;
 
-    invoke-virtual {p1}, Landroidx/recyclerview/widget/RecyclerView$VI;->getBindingAdapterPosition()I
+    invoke-virtual {p1}, Landroidx/recyclerview/widget/t;->getBindingAdapterPosition()I
 
     move-result v1
 
@@ -740,25 +660,21 @@
 
     if-eqz v0, :cond_1
 
-    move-object v0, p1
+    check-cast p1, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$MaxAdRecyclerViewHolder;
 
-    check-cast v0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$MaxAdRecyclerViewHolder;
+    invoke-virtual {p1}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$MaxAdRecyclerViewHolder;->getContainerView()Landroid/view/ViewGroup;
 
-    invoke-virtual {v0}, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$MaxAdRecyclerViewHolder;->getContainerView()Landroid/view/ViewGroup;
+    move-result-object p1
 
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/view/ViewGroup;->removeAllViews()V
+    invoke-virtual {p1}, Landroid/view/ViewGroup;->removeAllViews()V
 
     :cond_1
-    invoke-super {p0, p1}, Landroidx/recyclerview/widget/RecyclerView$c;->onViewRecycled(Landroidx/recyclerview/widget/RecyclerView$VI;)V
-
     return-void
 
     :cond_2
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/RecyclerView$c;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/l;
 
-    invoke-virtual {v0, p1}, Landroidx/recyclerview/widget/RecyclerView$c;->onViewRecycled(Landroidx/recyclerview/widget/RecyclerView$VI;)V
+    invoke-virtual {v0, p1}, Landroidx/recyclerview/widget/l;->onViewRecycled(Landroidx/recyclerview/widget/t;)V
 
     return-void
 .end method
@@ -774,23 +690,23 @@
 .method public setHasStableIds(Z)V
     .locals 2
 
-    invoke-super {p0, p1}, Landroidx/recyclerview/widget/RecyclerView$c;->setHasStableIds(Z)V
+    invoke-super {p0, p1}, Landroidx/recyclerview/widget/l;->setHasStableIds(Z)V
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/RecyclerView$c;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/l;
 
-    iget-object v1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->c:Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$a;
+    iget-object v1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->c:Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$b;
 
-    invoke-virtual {v0, v1}, Landroidx/recyclerview/widget/RecyclerView$c;->unregisterAdapterDataObserver(Landroidx/recyclerview/widget/RecyclerView$qfV;)V
+    invoke-virtual {v0, v1}, Landroidx/recyclerview/widget/l;->unregisterAdapterDataObserver(Lmyobfuscated/K3/Y;)V
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/RecyclerView$c;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/l;
 
-    invoke-virtual {v0, p1}, Landroidx/recyclerview/widget/RecyclerView$c;->setHasStableIds(Z)V
+    invoke-virtual {v0, p1}, Landroidx/recyclerview/widget/l;->setHasStableIds(Z)V
 
-    iget-object p1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/RecyclerView$c;
+    iget-object p1, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->b:Landroidx/recyclerview/widget/l;
 
-    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->c:Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$a;
+    iget-object v0, p0, Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter;->c:Lcom/applovin/mediation/nativeAds/adPlacer/MaxRecyclerAdapter$b;
 
-    invoke-virtual {p1, v0}, Landroidx/recyclerview/widget/RecyclerView$c;->registerAdapterDataObserver(Landroidx/recyclerview/widget/RecyclerView$qfV;)V
+    invoke-virtual {p1, v0}, Landroidx/recyclerview/widget/l;->registerAdapterDataObserver(Lmyobfuscated/K3/Y;)V
 
     return-void
 .end method

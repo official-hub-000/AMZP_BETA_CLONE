@@ -1,0 +1,118 @@
+{
+    "name": "Mirrors",
+    "mipmap": {
+        "large": [-1],
+        "medium": [-1],
+        "small": [-1]
+    },
+    "creator_name": "RXEffect",
+    "graph": {
+        "source": {
+            "kernel": "Image"
+        },
+        "flip_mode":{
+            "kernel":"Int"
+        },
+        "mode":{
+            "kernel":"Int"
+        },
+        "offset":{
+            "kernel":"Float"
+        },
+        
+        "offsetValue":{
+            "kernel":"*",
+            "inputs": {
+                "x": { "value": 0.5},
+                "y": "offset.value"
+            }
+        },
+        "offsetPercent":{
+            "kernel":"/",
+            "inputs": {
+                "x": "offsetValue.output",
+                "y": { "value": 100.0}
+            }
+        },
+        
+        "mirror": {
+            "kernel": "Mirror",
+            "inputs": {
+                "image": "source.value",
+                "flipMode": "flip_mode.value",
+                "mode": "mode.value",
+                "offset":"offsetPercent.output"
+            }
+        },
+        "destination": {
+            "kernel": "Image_ARGB_8888",
+            "inputs": {
+                "value": "mirror.output"
+            }
+        }
+    },
+    "params": {
+        "offset": {
+            "priority": 3,
+            "minValue": 0,
+            "maxValue": 100,
+            "value": 25,
+            "type": "Int",
+            "graphNode": "offset"
+        },
+        "flipMode": {
+            "priority": 1,
+            "type": "Enum",
+            "value": 0,
+            "graphNode":"flip_mode",
+            "enumValues": [
+                "Horizontal",
+                "Vertical"
+            ]
+        },
+        
+        "mode": {
+            "priority": 2,
+            "type": "Enum",
+            "value": 0,
+            "graphNode":"mode",
+            "enumValues": [
+                "Mode1",
+                "Mode2"
+            ]
+        },
+        "blendmode": {
+            "private": false,
+            "priority": 1500,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                "Normal",
+                "Multiply",
+                "Screen",
+                "Overlay",
+                "Darken",
+                "Lighten",
+                "ColorDodge",
+                "ColorBurn",
+                "SoftLight",
+                "HardLight",
+                "Difference",
+                "Exclusion",
+                "Clear",
+                "Copy",
+                "SourceIn",
+                "SourceOut",
+                "SourceAtop",
+                "DestinationOver",
+                "DestinationIn",
+                "DestinationOut",
+                "DestinationAtop",
+                "XOR",
+                "PlusDarker",
+                "PlusLighte"
+            ]
+        }
+    }
+}

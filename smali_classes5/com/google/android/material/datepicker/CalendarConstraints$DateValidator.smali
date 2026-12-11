@@ -17,5 +17,5 @@
 
 
 # virtual methods
-.method public abstract z(J)Z
+.method public abstract X(J)Z
 .end method

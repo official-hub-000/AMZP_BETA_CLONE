@@ -14,454 +14,84 @@
 
 
 # instance fields
-.field private a:Lcom/applovin/impl/sdk/utils/s;
+.field private final a:Lcom/applovin/impl/sdk/l;
 
-.field private final b:Ljava/lang/Object;
+.field private final b:Lcom/applovin/impl/sdk/d;
 
-.field private final c:Ljava/util/concurrent/atomic/AtomicBoolean;
-
-.field private d:Z
-
-.field private final e:Lcom/applovin/impl/sdk/o;
-
-.field private final f:Ljava/lang/ref/WeakReference;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/lang/ref/WeakReference<",
-            "Lcom/applovin/impl/sdk/e$a;",
-            ">;"
-        }
-    .end annotation
-.end field
-
-.field private g:J
+.field private final c:Ljava/util/List;
 
 
 # direct methods
-.method public constructor <init>(Lcom/applovin/impl/sdk/o;Lcom/applovin/impl/sdk/e$a;)V
+.method public constructor <init>(Lcom/applovin/impl/sdk/l;)V
     .locals 1
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    new-instance v0, Ljava/lang/Object;
-
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
-
-    iput-object v0, p0, Lcom/applovin/impl/sdk/e;->b:Ljava/lang/Object;
-
-    new-instance v0, Ljava/util/concurrent/atomic/AtomicBoolean;
-
-    invoke-direct {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>()V
-
-    iput-object v0, p0, Lcom/applovin/impl/sdk/e;->c:Ljava/util/concurrent/atomic/AtomicBoolean;
-
-    new-instance v0, Ljava/lang/ref/WeakReference;
-
-    invoke-direct {v0, p2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
-
-    iput-object v0, p0, Lcom/applovin/impl/sdk/e;->f:Ljava/lang/ref/WeakReference;
-
-    iput-object p1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    return-void
-.end method
-
-.method static synthetic a(Lcom/applovin/impl/sdk/e;)V
-    .locals 0
-
-    invoke-direct {p0}, Lcom/applovin/impl/sdk/e;->k()V
-
-    return-void
-.end method
-
-.method static synthetic b(Lcom/applovin/impl/sdk/e;)Ljava/lang/ref/WeakReference;
-    .locals 0
-
-    iget-object p0, p0, Lcom/applovin/impl/sdk/e;->f:Ljava/lang/ref/WeakReference;
-
-    return-object p0
-.end method
-
-.method private i()V
-    .locals 4
-
-    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->b:Ljava/lang/Object;
-
-    monitor-enter v0
-
-    :try_start_0
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/utils/s;
-
-    if-eqz v1, :cond_0
-
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/utils/s;->b()V
-
-    goto :goto_0
-
-    :catchall_0
-    move-exception v1
-
-    goto :goto_1
-
-    :cond_0
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
-
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_1
-
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
-
-    move-result-object v1
-
-    const-string v2, "AdRefreshManager"
-
-    const-string v3, "An ad load is in progress. Will pause refresh once the ad finishes loading."
-
-    invoke-virtual {v1, v2, v3}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
-
-    :cond_1
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->c:Ljava/util/concurrent/atomic/AtomicBoolean;
-
-    const/4 v2, 0x1
-
-    invoke-virtual {v1, v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
-
-    :goto_0
-    monitor-exit v0
-
-    return-void
-
-    :goto_1
-    monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    throw v1
-.end method
-
-.method private j()V
-    .locals 3
-
-    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->b:Ljava/lang/Object;
-
-    monitor-enter v0
-
-    :try_start_0
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/utils/s;
-
-    if-eqz v1, :cond_0
-
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/utils/s;->c()V
-
-    goto :goto_0
-
-    :catchall_0
-    move-exception v1
-
-    goto :goto_1
-
-    :cond_0
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->c:Ljava/util/concurrent/atomic/AtomicBoolean;
-
-    const/4 v2, 0x0
-
-    invoke-virtual {v1, v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
-
-    :goto_0
-    monitor-exit v0
-
-    return-void
-
-    :goto_1
-    monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    throw v1
-.end method
-
-.method private k()V
-    .locals 3
-
-    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->b:Ljava/lang/Object;
-
-    monitor-enter v0
-
-    const/4 v1, 0x0
-
-    :try_start_0
-    iput-object v1, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/utils/s;
-
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    sget-object v2, Lcom/applovin/impl/sdk/c/a;->r:Lcom/applovin/impl/sdk/c/b;
-
-    invoke-virtual {v1, v2}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;)Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Ljava/lang/Boolean;
-
-    invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result v1
-
-    if-nez v1, :cond_0
-
-    invoke-static {p0}, Lcom/applovin/impl/sdk/AppLovinBroadcastManager;->unregisterReceiver(Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;)V
-
-    goto :goto_0
-
-    :catchall_0
-    move-exception v1
-
-    goto :goto_1
-
-    :cond_0
-    :goto_0
-    monitor-exit v0
-
-    return-void
-
-    :goto_1
-    monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    throw v1
-.end method
-
-.method private l()V
-    .locals 2
-
-    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    sget-object v1, Lcom/applovin/impl/sdk/c/a;->q:Lcom/applovin/impl/sdk/c/b;
-
-    invoke-virtual {v0, v1}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;)Ljava/lang/Object;
+    invoke-static {}, Lmyobfuscated/k9/d;->u()Ljava/util/List;
 
     move-result-object v0
 
-    check-cast v0, Ljava/lang/Boolean;
+    iput-object v0, p0, Lcom/applovin/impl/sdk/e;->c:Ljava/util/List;
 
-    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+    iput-object p1, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
 
-    move-result v0
+    new-instance v0, Lcom/applovin/impl/sdk/d;
 
-    if-eqz v0, :cond_0
+    invoke-direct {v0, p1}, Lcom/applovin/impl/sdk/d;-><init>(Lcom/applovin/impl/sdk/l;)V
 
-    invoke-direct {p0}, Lcom/applovin/impl/sdk/e;->i()V
+    iput-object v0, p0, Lcom/applovin/impl/sdk/e;->b:Lcom/applovin/impl/sdk/d;
 
-    :cond_0
     return-void
 .end method
 
-.method private m()V
+.method private a(Lcom/applovin/sdk/AppLovinAdType;)Lcom/applovin/impl/sdk/d$a;
     .locals 4
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    sget-object v1, Lcom/applovin/impl/sdk/c/a;->q:Lcom/applovin/impl/sdk/c/b;
-
-    invoke-virtual {v0, v1}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Ljava/lang/Boolean;
-
-    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_5
-
-    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->b:Ljava/lang/Object;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->c:Ljava/util/List;
 
     monitor-enter v0
 
     :try_start_0
-    iget-boolean v1, p0, Lcom/applovin/impl/sdk/e;->d:Z
+    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->c:Ljava/util/List;
 
-    if-eqz v1, :cond_1
-
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
-
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_0
-
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
+    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v1
-
-    const-string v2, "AdRefreshManager"
-
-    const-string v3, "Fullscreen ad dismissed but banner ad refresh paused by publisher. Waiting for publisher to resume banner ad refresh."
-
-    invoke-virtual {v1, v2, v3}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
-
-    goto :goto_0
-
-    :catchall_0
-    move-exception v1
-
-    goto :goto_1
 
     :cond_0
-    :goto_0
-    monitor-exit v0
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
-    return-void
+    move-result v2
 
-    :cond_1
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
+    if-eqz v2, :cond_1
 
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/o;->U()Lcom/applovin/impl/sdk/SessionTracker;
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    move-result-object v1
+    move-result-object v2
 
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/SessionTracker;->isApplicationPaused()Z
+    check-cast v2, Lcom/applovin/impl/sdk/d$a;
 
-    move-result v1
+    invoke-virtual {v2}, Lcom/applovin/impl/sdk/d$a;->f()Lcom/applovin/sdk/AppLovinAdType;
 
-    if-eqz v1, :cond_3
+    move-result-object v3
 
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
+    invoke-virtual {v3, p1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
 
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
+    move-result v3
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    if-eqz v3, :cond_0
 
-    move-result v1
+    invoke-direct {p0, v2}, Lcom/applovin/impl/sdk/e;->a(Lcom/applovin/impl/sdk/d$a;)Z
 
-    if-eqz v1, :cond_2
+    move-result v3
 
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
+    if-nez v3, :cond_0
 
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
+    invoke-direct {p0, v2}, Lcom/applovin/impl/sdk/e;->b(Lcom/applovin/impl/sdk/d$a;)Z
 
-    move-result-object v1
+    move-result v3
 
-    const-string v2, "AdRefreshManager"
-
-    const-string v3, "Waiting for the application to enter foreground to resume the timer."
-
-    invoke-virtual {v1, v2, v3}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
-
-    :cond_2
-    monitor-exit v0
-
-    return-void
-
-    :cond_3
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/utils/s;
-
-    if-eqz v1, :cond_4
-
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/utils/s;->c()V
-
-    :cond_4
-    monitor-exit v0
-
-    return-void
-
-    :goto_1
-    monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    throw v1
-
-    :cond_5
-    return-void
-.end method
-
-
-# virtual methods
-.method public a(J)V
-    .locals 3
-
-    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->b:Ljava/lang/Object;
-
-    monitor-enter v0
-
-    :try_start_0
-    invoke-virtual {p0}, Lcom/applovin/impl/sdk/e;->c()V
-
-    iput-wide p1, p0, Lcom/applovin/impl/sdk/e;->g:J
-
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    new-instance v2, Lcom/applovin/impl/sdk/e$1;
-
-    invoke-direct {v2, p0}, Lcom/applovin/impl/sdk/e$1;-><init>(Lcom/applovin/impl/sdk/e;)V
-
-    invoke-static {p1, p2, v1, v2}, Lcom/applovin/impl/sdk/utils/s;->a(JLcom/applovin/impl/sdk/o;Ljava/lang/Runnable;)Lcom/applovin/impl/sdk/utils/s;
-
-    move-result-object p1
-
-    iput-object p1, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/utils/s;
-
-    iget-object p1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    sget-object p2, Lcom/applovin/impl/sdk/c/a;->r:Lcom/applovin/impl/sdk/c/b;
-
-    invoke-virtual {p1, p2}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;)Ljava/lang/Object;
-
-    move-result-object p1
-
-    check-cast p1, Ljava/lang/Boolean;
-
-    invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result p1
-
-    if-nez p1, :cond_0
-
-    new-instance p1, Landroid/content/IntentFilter;
-
-    const-string p2, "com.applovin.application_paused"
-
-    invoke-direct {p1, p2}, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
-
-    invoke-static {p0, p1}, Lcom/applovin/impl/sdk/AppLovinBroadcastManager;->registerReceiver(Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;Landroid/content/IntentFilter;)V
-
-    new-instance p1, Landroid/content/IntentFilter;
-
-    const-string p2, "com.applovin.application_resumed"
-
-    invoke-direct {p1, p2}, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
-
-    invoke-static {p0, p1}, Lcom/applovin/impl/sdk/AppLovinBroadcastManager;->registerReceiver(Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;Landroid/content/IntentFilter;)V
-
-    new-instance p1, Landroid/content/IntentFilter;
-
-    const-string p2, "com.applovin.fullscreen_ad_displayed"
-
-    invoke-direct {p1, p2}, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
-
-    invoke-static {p0, p1}, Lcom/applovin/impl/sdk/AppLovinBroadcastManager;->registerReceiver(Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;Landroid/content/IntentFilter;)V
-
-    new-instance p1, Landroid/content/IntentFilter;
-
-    const-string p2, "com.applovin.fullscreen_ad_hidden"
-
-    invoke-direct {p1, p2}, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
-
-    invoke-static {p0, p1}, Lcom/applovin/impl/sdk/AppLovinBroadcastManager;->registerReceiver(Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;Landroid/content/IntentFilter;)V
+    if-eqz v3, :cond_0
 
     goto :goto_0
 
@@ -470,113 +100,17 @@
 
     goto :goto_1
 
-    :cond_0
-    :goto_0
-    iget-object p1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    sget-object p2, Lcom/applovin/impl/sdk/c/a;->q:Lcom/applovin/impl/sdk/c/b;
-
-    invoke-virtual {p1, p2}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;)Ljava/lang/Object;
-
-    move-result-object p1
-
-    check-cast p1, Ljava/lang/Boolean;
-
-    invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result p1
-
-    if-eqz p1, :cond_2
-
-    iget-object p1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    invoke-virtual {p1}, Lcom/applovin/impl/sdk/o;->V()Lcom/applovin/impl/sdk/v;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Lcom/applovin/impl/sdk/v;->b()Z
-
-    move-result p1
-
-    if-nez p1, :cond_1
-
-    iget-object p1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    invoke-virtual {p1}, Lcom/applovin/impl/sdk/o;->U()Lcom/applovin/impl/sdk/SessionTracker;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Lcom/applovin/impl/sdk/SessionTracker;->isApplicationPaused()Z
-
-    move-result p1
-
-    if-eqz p1, :cond_2
-
     :cond_1
-    iget-object p1, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/utils/s;
+    const/4 v2, 0x0
 
-    invoke-virtual {p1}, Lcom/applovin/impl/sdk/utils/s;->b()V
+    :goto_0
+    iget-object p1, p0, Lcom/applovin/impl/sdk/e;->c:Ljava/util/List;
 
-    :cond_2
-    iget-object p1, p0, Lcom/applovin/impl/sdk/e;->c:Ljava/util/concurrent/atomic/AtomicBoolean;
+    invoke-interface {p1, v2}, Ljava/util/List;->remove(Ljava/lang/Object;)Z
 
-    const/4 p2, 0x1
-
-    const/4 v1, 0x0
-
-    invoke-virtual {p1, p2, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->compareAndSet(ZZ)Z
-
-    move-result p1
-
-    if-eqz p1, :cond_4
-
-    iget-object p1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    sget-object p2, Lcom/applovin/impl/sdk/c/a;->s:Lcom/applovin/impl/sdk/c/b;
-
-    invoke-virtual {p1, p2}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;)Ljava/lang/Object;
-
-    move-result-object p1
-
-    check-cast p1, Ljava/lang/Boolean;
-
-    invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result p1
-
-    if-eqz p1, :cond_4
-
-    iget-object p1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    invoke-virtual {p1}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
-
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
-
-    move-result p1
-
-    if-eqz p1, :cond_3
-
-    iget-object p1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    invoke-virtual {p1}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
-
-    move-result-object p1
-
-    const-string p2, "AdRefreshManager"
-
-    const-string v1, "Pausing refresh for a previous request."
-
-    invoke-virtual {p1, p2, v1}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
-
-    :cond_3
-    iget-object p1, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/utils/s;
-
-    invoke-virtual {p1}, Lcom/applovin/impl/sdk/utils/s;->b()V
-
-    :cond_4
     monitor-exit v0
 
-    return-void
+    return-object v2
 
     :goto_1
     monitor-exit v0
@@ -586,29 +120,27 @@
     throw p1
 .end method
 
-.method public a()Z
-    .locals 2
+.method private a()V
+    .locals 4
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->b:Ljava/lang/Object;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->c:Ljava/util/List;
 
     monitor-enter v0
 
     :try_start_0
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/utils/s;
+    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->b:Lcom/applovin/impl/sdk/d;
 
-    if-eqz v1, :cond_0
+    new-instance v2, Ljava/util/ArrayList;
 
-    const/4 v1, 0x1
+    iget-object v3, p0, Lcom/applovin/impl/sdk/e;->c:Ljava/util/List;
 
-    goto :goto_0
+    invoke-direct {v2, v3}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
-    :cond_0
-    const/4 v1, 0x0
+    invoke-virtual {v1, v2}, Lcom/applovin/impl/sdk/d;->a(Ljava/util/List;)V
 
-    :goto_0
     monitor-exit v0
 
-    return v1
+    return-void
 
     :catchall_0
     move-exception v1
@@ -620,424 +152,867 @@
     throw v1
 .end method
 
-.method public b()J
+.method private a(Lcom/applovin/impl/sdk/e$a;Lcom/applovin/impl/sdk/ad/b;Lcom/applovin/impl/sdk/d$a;)V
     .locals 3
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->b:Ljava/lang/Object;
+    if-nez p1, :cond_0
 
-    monitor-enter v0
-
-    :try_start_0
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/utils/s;
-
-    if-eqz v1, :cond_0
-
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/utils/s;->a()J
-
-    move-result-wide v1
-
-    goto :goto_0
-
-    :catchall_0
-    move-exception v1
-
-    goto :goto_1
+    return-void
 
     :cond_0
-    const-wide/16 v1, -0x1
+    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
 
-    :goto_0
-    monitor-exit v0
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
 
-    return-wide v1
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
-    :goto_1
-    monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    move-result v0
 
-    throw v1
-.end method
+    if-eqz v0, :cond_1
 
-.method public c()V
-    .locals 2
+    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->b:Ljava/lang/Object;
-
-    monitor-enter v0
-
-    :try_start_0
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/utils/s;
-
-    if-eqz v1, :cond_0
-
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/utils/s;->d()V
-
-    invoke-direct {p0}, Lcom/applovin/impl/sdk/e;->k()V
-
-    goto :goto_0
-
-    :catchall_0
-    move-exception v1
-
-    goto :goto_1
-
-    :cond_0
-    :goto_0
-    monitor-exit v0
-
-    return-void
-
-    :goto_1
-    monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    throw v1
-.end method
-
-.method public d()V
-    .locals 2
-
-    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->b:Ljava/lang/Object;
-
-    monitor-enter v0
-
-    :try_start_0
-    invoke-direct {p0}, Lcom/applovin/impl/sdk/e;->i()V
-
-    const/4 v1, 0x1
-
-    iput-boolean v1, p0, Lcom/applovin/impl/sdk/e;->d:Z
-
-    monitor-exit v0
-
-    return-void
-
-    :catchall_0
-    move-exception v1
-
-    monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    throw v1
-.end method
-
-.method public e()V
-    .locals 2
-
-    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->b:Ljava/lang/Object;
-
-    monitor-enter v0
-
-    :try_start_0
-    invoke-direct {p0}, Lcom/applovin/impl/sdk/e;->j()V
-
-    const/4 v1, 0x0
-
-    iput-boolean v1, p0, Lcom/applovin/impl/sdk/e;->d:Z
-
-    monitor-exit v0
-
-    return-void
-
-    :catchall_0
-    move-exception v1
-
-    monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    throw v1
-.end method
-
-.method public f()Z
-    .locals 1
-
-    iget-boolean v0, p0, Lcom/applovin/impl/sdk/e;->d:Z
-
-    return v0
-.end method
-
-.method public g()V
-    .locals 2
-
-    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    sget-object v1, Lcom/applovin/impl/sdk/c/a;->p:Lcom/applovin/impl/sdk/c/b;
-
-    invoke-virtual {v0, v1}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;)Ljava/lang/Object;
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
 
     move-result-object v0
 
-    check-cast v0, Ljava/lang/Boolean;
+    const-string v1, "AdPersistenceManager"
 
-    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+    const-string v2, "Loading persisted ad"
+
+    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_1
+    invoke-interface {p1, p2}, Lcom/applovin/impl/sdk/e$a;->a(Lcom/applovin/impl/sdk/ad/b;)V
+
+    iget-object p1, p0, Lcom/applovin/impl/sdk/e;->b:Lcom/applovin/impl/sdk/d;
+
+    invoke-virtual {p1, p3}, Lcom/applovin/impl/sdk/d;->b(Lcom/applovin/impl/sdk/d$a;)V
+
+    iget-object p1, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {p1}, Lcom/applovin/impl/sdk/l;->g()Lcom/applovin/impl/f;
+
+    move-result-object p1
+
+    sget-object p3, Lcom/applovin/impl/h2;->b0:Lcom/applovin/impl/h2;
+
+    invoke-virtual {p1, p3, p2}, Lcom/applovin/impl/f;->a(Lcom/applovin/impl/h2;Lcom/applovin/impl/sdk/ad/b;)V
+
+    return-void
+.end method
+
+.method private synthetic a(Lcom/applovin/impl/sdk/e$a;Lcom/applovin/impl/sdk/d$a;Lcom/applovin/impl/u;Lcom/applovin/impl/sdk/ad/b;Ljava/lang/String;)V
+    .locals 1
+
+    if-eqz p4, :cond_1
+
+    invoke-static {p5}, Lcom/applovin/impl/sdk/utils/StringUtils;->isValidString(Ljava/lang/String;)Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    invoke-direct {p0}, Lcom/applovin/impl/sdk/e;->i()V
-
-    :cond_0
-    return-void
-.end method
-
-.method public h()V
-    .locals 9
-
-    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    sget-object v1, Lcom/applovin/impl/sdk/c/a;->p:Lcom/applovin/impl/sdk/c/b;
-
-    invoke-virtual {v0, v1}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Ljava/lang/Boolean;
-
-    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_6
-
-    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->b:Ljava/lang/Object;
-
-    monitor-enter v0
-
-    :try_start_0
-    iget-boolean v1, p0, Lcom/applovin/impl/sdk/e;->d:Z
-
-    if-eqz v1, :cond_1
-
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
-
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_0
-
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
-
-    move-result-object v1
-
-    const-string v2, "AdRefreshManager"
-
-    const-string v3, "Application resumed but banner ad refresh paused by publisher. Waiting for publisher to resume banner ad refresh."
-
-    invoke-virtual {v1, v2, v3}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
-
     goto :goto_0
 
-    :catchall_0
-    move-exception v1
-
-    goto :goto_2
-
     :cond_0
-    :goto_0
-    monitor-exit v0
+    invoke-direct {p0, p1, p4, p2}, Lcom/applovin/impl/sdk/e;->a(Lcom/applovin/impl/sdk/e$a;Lcom/applovin/impl/sdk/ad/b;Lcom/applovin/impl/sdk/d$a;)V
 
     return-void
 
     :cond_1
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
+    :goto_0
+    invoke-direct {p0, p1, p2, p3, p5}, Lcom/applovin/impl/sdk/e;->a(Lcom/applovin/impl/sdk/e$a;Lcom/applovin/impl/sdk/d$a;Lcom/applovin/impl/u;Ljava/lang/String;)V
 
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/o;->V()Lcom/applovin/impl/sdk/v;
+    return-void
+.end method
 
-    move-result-object v1
+.method private a(Lcom/applovin/impl/sdk/e$a;Lcom/applovin/impl/sdk/d$a;Lcom/applovin/impl/u;Ljava/lang/String;)V
+    .locals 2
 
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/v;->b()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_3
-
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
-
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_2
-
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
-
-    move-result-object v1
-
-    const-string v2, "AdRefreshManager"
-
-    const-string v3, "Waiting for the full screen ad to be dismissed to resume the timer."
-
-    invoke-virtual {v1, v2, v3}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
-
-    :cond_2
-    monitor-exit v0
+    if-nez p1, :cond_0
 
     return-void
 
-    :cond_3
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/utils/s;
+    :cond_0
+    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
 
-    const/4 v2, 0x0
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
 
-    if-eqz v1, :cond_5
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
-    iget-wide v3, p0, Lcom/applovin/impl/sdk/e;->g:J
+    move-result v0
 
-    invoke-virtual {p0}, Lcom/applovin/impl/sdk/e;->b()J
+    if-eqz v0, :cond_1
 
-    move-result-wide v5
+    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
 
-    sub-long/2addr v3, v5
-
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->e:Lcom/applovin/impl/sdk/o;
-
-    sget-object v5, Lcom/applovin/impl/sdk/c/a;->o:Lcom/applovin/impl/sdk/c/b;
-
-    invoke-virtual {v1, v5}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;)Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Ljava/lang/Long;
-
-    invoke-virtual {v1}, Ljava/lang/Long;->longValue()J
-
-    move-result-wide v5
-
-    const-wide/16 v7, 0x0
-
-    cmp-long v1, v5, v7
-
-    if-ltz v1, :cond_4
-
-    cmp-long v1, v3, v5
-
-    if-lez v1, :cond_4
-
-    invoke-virtual {p0}, Lcom/applovin/impl/sdk/e;->c()V
-
-    const/4 v2, 0x1
-
-    goto :goto_1
-
-    :cond_4
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/utils/s;
-
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/utils/s;->c()V
-
-    :cond_5
-    :goto_1
-    monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    if-eqz v2, :cond_6
-
-    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->f:Ljava/lang/ref/WeakReference;
-
-    invoke-virtual {v0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
 
     move-result-object v0
 
-    check-cast v0, Lcom/applovin/impl/sdk/e$a;
+    const-string v1, "AdPersistenceManager"
 
-    if-eqz v0, :cond_6
+    invoke-virtual {v0, v1, p4}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
 
-    invoke-interface {v0}, Lcom/applovin/impl/sdk/e$a;->onAdRefresh()V
+    :cond_1
+    const/4 v0, 0x0
+
+    invoke-interface {p1, v0}, Lcom/applovin/impl/sdk/e$a;->a(Lcom/applovin/impl/sdk/ad/b;)V
+
+    iget-object p1, p0, Lcom/applovin/impl/sdk/e;->b:Lcom/applovin/impl/sdk/d;
+
+    invoke-virtual {p1, p2}, Lcom/applovin/impl/sdk/d;->b(Lcom/applovin/impl/sdk/d$a;)V
+
+    new-instance p1, Lcom/applovin/impl/sdk/AppLovinError;
+
+    const/4 p2, -0x1
+
+    invoke-direct {p1, p2, p4}, Lcom/applovin/impl/sdk/AppLovinError;-><init>(ILjava/lang/String;)V
+
+    iget-object p2, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {p2}, Lcom/applovin/impl/sdk/l;->g()Lcom/applovin/impl/f;
+
+    move-result-object p2
+
+    sget-object p4, Lcom/applovin/impl/h2;->c0:Lcom/applovin/impl/h2;
+
+    invoke-virtual {p2, p4, p3, p1}, Lcom/applovin/impl/f;->a(Lcom/applovin/impl/h2;Lcom/applovin/impl/u;Lcom/applovin/impl/sdk/AppLovinError;)V
+
+    return-void
+.end method
+
+.method public static synthetic a(Lcom/applovin/impl/sdk/e;Lcom/applovin/impl/sdk/e$a;Lcom/applovin/impl/sdk/d$a;Lcom/applovin/impl/u;Lcom/applovin/impl/sdk/ad/b;Ljava/lang/String;)V
+    .locals 0
+
+    invoke-direct/range {p0 .. p5}, Lcom/applovin/impl/sdk/e;->a(Lcom/applovin/impl/sdk/e$a;Lcom/applovin/impl/sdk/d$a;Lcom/applovin/impl/u;Lcom/applovin/impl/sdk/ad/b;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method private a(Lcom/applovin/impl/sdk/d$a;)Z
+    .locals 4
+
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v0
+
+    iget-object v2, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    sget-object v3, Lcom/applovin/impl/c5;->f1:Lcom/applovin/impl/c5;
+
+    invoke-virtual {v2, v3}, Lcom/applovin/impl/sdk/l;->a(Lcom/applovin/impl/c5;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/Long;
+
+    invoke-virtual {v2}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v2
+
+    add-long/2addr v2, v0
+
+    invoke-virtual {p1}, Lcom/applovin/impl/sdk/d$a;->c()J
+
+    move-result-wide v0
+
+    cmp-long p1, v2, v0
+
+    if-ltz p1, :cond_0
+
+    const/4 p1, 0x1
+
+    return p1
+
+    :cond_0
+    const/4 p1, 0x0
+
+    return p1
+.end method
+
+.method public static synthetic b(Lcom/applovin/impl/sdk/e;)V
+    .locals 0
+
+    invoke-direct {p0}, Lcom/applovin/impl/sdk/e;->d()V
+
+    return-void
+.end method
+
+.method private b(Lcom/applovin/impl/sdk/d$a;)Z
+    .locals 4
+
+    invoke-virtual {p1}, Lcom/applovin/impl/sdk/d$a;->b()J
+
+    move-result-wide v0
+
+    const-wide/16 v2, 0x0
+
+    cmp-long p1, v0, v2
+
+    if-eqz p1, :cond_0
+
+    invoke-static {}, Lcom/applovin/impl/sdk/l;->o()J
+
+    move-result-wide v2
+
+    cmp-long p1, v0, v2
+
+    if-eqz p1, :cond_0
+
+    const/4 p1, 0x1
+
+    return p1
+
+    :cond_0
+    const/4 p1, 0x0
+
+    return p1
+.end method
+
+.method private synthetic c()V
+    .locals 0
+
+    invoke-direct {p0}, Lcom/applovin/impl/sdk/e;->e()V
+
+    invoke-direct {p0}, Lcom/applovin/impl/sdk/e;->a()V
+
+    return-void
+.end method
+
+.method private synthetic c(Lcom/applovin/impl/sdk/d$a;)V
+    .locals 2
+
+    if-nez p1, :cond_0
+
+    iget-object p1, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {p1}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
+
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_1
+
+    iget-object p1, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {p1}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
+
+    move-result-object p1
+
+    const-string v0, "AdPersistenceManager"
+
+    const-string v1, "Ad failed to persist"
+
+    invoke-virtual {p1, v0, v1}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+
+    :cond_0
+    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->c:Ljava/util/List;
+
+    invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    iget-object p1, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    sget-object v0, Lcom/applovin/impl/c5;->d1:Lcom/applovin/impl/c5;
+
+    invoke-virtual {p1, v0}, Lcom/applovin/impl/sdk/l;->a(Lcom/applovin/impl/c5;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Ljava/lang/Boolean;
+
+    invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_1
+
+    invoke-direct {p0}, Lcom/applovin/impl/sdk/e;->h()V
+
+    :cond_1
+    return-void
+.end method
+
+.method public static synthetic c(Lcom/applovin/impl/sdk/e;)V
+    .locals 0
+
+    invoke-direct {p0}, Lcom/applovin/impl/sdk/e;->c()V
+
+    return-void
+.end method
+
+.method private synthetic d()V
+    .locals 2
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->r0()Lcom/applovin/impl/f5;
+
+    move-result-object v0
+
+    sget-object v1, Lcom/applovin/impl/e5;->E:Lcom/applovin/impl/e5;
+
+    invoke-virtual {v0, v1}, Lcom/applovin/impl/f5;->b(Lcom/applovin/impl/e5;)V
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->b:Lcom/applovin/impl/sdk/d;
+
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/d;->a()V
+
+    return-void
+.end method
+
+.method private d(Lcom/applovin/impl/sdk/d$a;)V
+    .locals 1
+
+    if-nez p1, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->c:Ljava/util/List;
+
+    invoke-interface {v0, p1}, Ljava/util/List;->remove(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    :goto_0
+    return-void
+
+    :cond_1
+    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->b:Lcom/applovin/impl/sdk/d;
+
+    invoke-virtual {v0, p1}, Lcom/applovin/impl/sdk/d;->b(Lcom/applovin/impl/sdk/d$a;)V
+
+    return-void
+.end method
+
+.method public static synthetic d(Lcom/applovin/impl/sdk/e;Lcom/applovin/impl/sdk/d$a;)V
+    .locals 0
+
+    invoke-direct {p0, p1}, Lcom/applovin/impl/sdk/e;->c(Lcom/applovin/impl/sdk/d$a;)V
+
+    return-void
+.end method
+
+.method private e()V
+    .locals 9
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->r0()Lcom/applovin/impl/f5;
+
+    move-result-object v0
+
+    sget-object v1, Lcom/applovin/impl/e5;->E:Lcom/applovin/impl/e5;
+
+    invoke-virtual {v0, v1}, Lcom/applovin/impl/f5;->a(Lcom/applovin/impl/e5;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/String;
+
+    if-nez v0, :cond_0
+
+    goto/16 :goto_3
+
+    :cond_0
+    new-instance v1, Lorg/json/JSONArray;
+
+    invoke-direct {v1}, Lorg/json/JSONArray;-><init>()V
+
+    invoke-static {v0, v1}, Lcom/applovin/impl/sdk/utils/JsonUtils;->toJsonArray(Ljava/lang/String;Lorg/json/JSONArray;)Lorg/json/JSONArray;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lorg/json/JSONArray;->length()I
+
+    move-result v1
+
+    add-int/lit8 v1, v1, -0x1
+
+    :goto_0
+    if-ltz v1, :cond_4
+
+    :try_start_0
+    new-instance v2, Lorg/json/JSONObject;
+
+    invoke-direct {v2}, Lorg/json/JSONObject;-><init>()V
+
+    invoke-static {v0, v1, v2}, Lcom/applovin/impl/sdk/utils/JsonUtils;->getJSONObject(Lorg/json/JSONArray;ILorg/json/JSONObject;)Lorg/json/JSONObject;
+
+    move-result-object v2
+
+    iget-object v3, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-static {v2, v3}, Lcom/applovin/impl/sdk/d$a;->a(Lorg/json/JSONObject;Lcom/applovin/impl/sdk/l;)Lcom/applovin/impl/sdk/d$a;
+
+    move-result-object v2
+
+    if-nez v2, :cond_1
+
+    goto :goto_2
+
+    :cond_1
+    invoke-direct {p0, v2}, Lcom/applovin/impl/sdk/e;->a(Lcom/applovin/impl/sdk/d$a;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_2
+
+    invoke-virtual {v2}, Lcom/applovin/impl/sdk/d$a;->c()J
+
+    move-result-wide v2
+
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v4
+
+    sub-long/2addr v2, v4
+
+    iget-object v4, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v4}, Lcom/applovin/impl/sdk/l;->g()Lcom/applovin/impl/f;
+
+    move-result-object v4
+
+    sget-object v5, Lcom/applovin/impl/h2;->d0:Lcom/applovin/impl/h2;
+
+    const-string v6, "details"
+
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v8, "ttl = "
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v7, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    const-string v2, "ms"
+
+    invoke-virtual {v7, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v6, v2}, Lcom/applovin/impl/sdk/utils/CollectionUtils;->map(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Map;
+
+    move-result-object v2
+
+    invoke-virtual {v4, v5, v2}, Lcom/applovin/impl/i2;->d(Lcom/applovin/impl/h2;Ljava/util/Map;)V
+
+    goto :goto_2
+
+    :catchall_0
+    move-exception v2
+
+    goto :goto_1
+
+    :cond_2
+    iget-object v3, p0, Lcom/applovin/impl/sdk/e;->c:Ljava/util/List;
+
+    const/4 v4, 0x0
+
+    invoke-interface {v3, v4, v2}, Ljava/util/List;->add(ILjava/lang/Object;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_2
+
+    :goto_1
+    iget-object v3, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v3}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
+
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
+
+    move-result v3
+
+    const-string v4, "AdPersistenceManager"
+
+    if-eqz v3, :cond_3
+
+    iget-object v3, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v3}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
+
+    move-result-object v3
+
+    const-string v5, "Failed to deserialize persisted ad file path"
+
+    invoke-virtual {v3, v4, v5, v2}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    :cond_3
+    iget-object v3, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v3}, Lcom/applovin/impl/sdk/l;->E()Lcom/applovin/impl/s1;
+
+    move-result-object v3
+
+    const-string v5, "deserializePersistedAdFilePath"
+
+    invoke-virtual {v3, v4, v5, v2}, Lcom/applovin/impl/s1;->c(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    :goto_2
+    add-int/lit8 v1, v1, -0x1
+
+    goto :goto_0
+
+    :cond_4
+    :goto_3
+    return-void
+.end method
+
+.method private f()V
+    .locals 5
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->s0()Lcom/applovin/impl/i6;
+
+    move-result-object v0
+
+    new-instance v1, Lcom/applovin/impl/x6;
+
+    iget-object v2, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    new-instance v3, Lmyobfuscated/z5/b;
+
+    const/4 v4, 0x1
+
+    invoke-direct {v3, p0, v4}, Lmyobfuscated/z5/b;-><init>(Lcom/applovin/impl/sdk/e;I)V
+
+    const-string v4, "loadPersistedAdFilesQueueAndCleanupAsync"
+
+    invoke-direct {v1, v2, v4, v3}, Lcom/applovin/impl/x6;-><init>(Lcom/applovin/impl/sdk/l;Ljava/lang/String;Ljava/lang/Runnable;)V
+
+    sget-object v2, Lcom/applovin/impl/i6$b;->e:Lcom/applovin/impl/i6$b;
+
+    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/i6;->a(Lcom/applovin/impl/n5;Lcom/applovin/impl/i6$b;)V
+
+    return-void
+.end method
+
+.method private h()V
+    .locals 7
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->c:Ljava/util/List;
+
+    monitor-enter v1
+
+    :try_start_0
+    iget-object v2, p0, Lcom/applovin/impl/sdk/e;->c:Ljava/util/List;
+
+    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    :goto_0
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_1
+
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Lcom/applovin/impl/sdk/d$a;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
+
+    :try_start_1
+    invoke-virtual {v3}, Lcom/applovin/impl/sdk/d$a;->a()Lorg/json/JSONObject;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception v3
+
+    :try_start_2
+    iget-object v4, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v4}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
+
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_0
+
+    iget-object v4, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v4}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
+
+    move-result-object v4
+
+    const-string v5, "AdPersistenceManager"
+
+    const-string v6, "Failed to serialize persisted ad file path"
+
+    invoke-virtual {v4, v5, v6, v3}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    goto :goto_1
+
+    :catchall_1
+    move-exception v0
+
+    goto :goto_2
+
+    :cond_0
+    :goto_1
+    iget-object v4, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v4}, Lcom/applovin/impl/sdk/l;->E()Lcom/applovin/impl/s1;
+
+    move-result-object v4
+
+    const-string v5, "AdPersistenceManager"
+
+    const-string v6, "serializePersistedAdFilePath"
+
+    invoke-virtual {v4, v5, v6, v3}, Lcom/applovin/impl/s1;->c(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    goto :goto_0
+
+    :cond_1
+    monitor-exit v1
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+
+    new-instance v1, Lorg/json/JSONArray;
+
+    invoke-direct {v1, v0}, Lorg/json/JSONArray;-><init>(Ljava/util/Collection;)V
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->r0()Lcom/applovin/impl/f5;
+
+    move-result-object v0
+
+    sget-object v2, Lcom/applovin/impl/e5;->E:Lcom/applovin/impl/e5;
+
+    invoke-virtual {v1}, Lorg/json/JSONArray;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v2, v1}, Lcom/applovin/impl/f5;->b(Lcom/applovin/impl/e5;Ljava/lang/Object;)V
 
     return-void
 
     :goto_2
-    :try_start_1
-    monitor-exit v0
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :try_start_3
+    monitor-exit v1
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_1
 
-    throw v1
+    throw v0
+.end method
 
-    :cond_6
+
+# virtual methods
+.method public a(Lcom/applovin/impl/sdk/ad/b;)V
+    .locals 0
+
+    if-nez p1, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-static {p1}, Lcom/applovin/impl/sdk/d$a;->a(Lcom/applovin/impl/sdk/ad/b;)Lcom/applovin/impl/sdk/d$a;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Lcom/applovin/impl/sdk/e;->d(Lcom/applovin/impl/sdk/d$a;)V
+
+    return-void
+.end method
+
+.method public a(Lcom/applovin/impl/u;Lcom/applovin/impl/sdk/e$a;)V
+    .locals 7
+
+    if-nez p2, :cond_1
+
+    iget-object p1, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {p1}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
+
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
+
+    move-result p1
+
+    const-string p2, "Persisted ad could not be retrieved: listener is null"
+
+    if-eqz p1, :cond_0
+
+    iget-object p1, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {p1}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
+
+    move-result-object p1
+
+    const-string v0, "AdPersistenceManager"
+
+    invoke-virtual {p1, v0, p2}, Lcom/applovin/impl/sdk/p;->b(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_0
+    const/4 p1, 0x0
+
+    new-array p1, p1, [Ljava/lang/Object;
+
+    invoke-static {p2, p1}, Lcom/applovin/impl/m1;->a(Ljava/lang/String;[Ljava/lang/Object;)V
+
+    return-void
+
+    :cond_1
+    const/4 v0, 0x0
+
+    if-nez p1, :cond_2
+
+    const-string p1, "Persisted ad could not be retrieved: adZone is null"
+
+    invoke-direct {p0, p2, v0, v0, p1}, Lcom/applovin/impl/sdk/e;->a(Lcom/applovin/impl/sdk/e$a;Lcom/applovin/impl/sdk/d$a;Lcom/applovin/impl/u;Ljava/lang/String;)V
+
+    return-void
+
+    :cond_2
+    iget-object v1, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v1}, Lcom/applovin/impl/sdk/l;->g()Lcom/applovin/impl/f;
+
+    move-result-object v1
+
+    sget-object v2, Lcom/applovin/impl/h2;->a0:Lcom/applovin/impl/h2;
+
+    invoke-virtual {v1, v2, p1, v0}, Lcom/applovin/impl/f;->a(Lcom/applovin/impl/h2;Lcom/applovin/impl/u;Lcom/applovin/impl/sdk/AppLovinError;)V
+
+    invoke-virtual {p1}, Lcom/applovin/impl/u;->g()Lcom/applovin/sdk/AppLovinAdType;
+
+    move-result-object v0
+
+    invoke-direct {p0, v0}, Lcom/applovin/impl/sdk/e;->a(Lcom/applovin/sdk/AppLovinAdType;)Lcom/applovin/impl/sdk/d$a;
+
+    move-result-object v4
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->b:Lcom/applovin/impl/sdk/d;
+
+    new-instance v1, Lmyobfuscated/E2/e;
+
+    const/16 v6, 0x8
+
+    move-object v2, p0
+
+    move-object v5, p1
+
+    move-object v3, p2
+
+    invoke-direct/range {v1 .. v6}, Lmyobfuscated/E2/e;-><init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;I)V
+
+    invoke-virtual {v0, v4, v1}, Lcom/applovin/impl/sdk/d;->a(Lcom/applovin/impl/sdk/d$a;Lcom/applovin/impl/sdk/d$c;)V
+
+    return-void
+.end method
+
+.method public b()V
+    .locals 2
+
+    invoke-direct {p0}, Lcom/applovin/impl/sdk/e;->f()V
+
+    new-instance v0, Landroid/content/IntentFilter;
+
+    const-string v1, "com.applovin.application_paused"
+
+    invoke-direct {v0, v1}, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
+
+    invoke-static {p0, v0}, Lcom/applovin/impl/sdk/AppLovinBroadcastManager;->registerReceiver(Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;Landroid/content/IntentFilter;)V
+
+    return-void
+.end method
+
+.method public b(Lcom/applovin/impl/sdk/ad/b;)V
+    .locals 3
+
+    if-nez p1, :cond_0
+
+    return-void
+
+    :cond_0
+    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->g()Lcom/applovin/impl/f;
+
+    move-result-object v0
+
+    sget-object v1, Lcom/applovin/impl/h2;->X:Lcom/applovin/impl/h2;
+
+    invoke-virtual {v0, v1, p1}, Lcom/applovin/impl/f;->a(Lcom/applovin/impl/h2;Lcom/applovin/impl/sdk/ad/b;)V
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->b:Lcom/applovin/impl/sdk/d;
+
+    new-instance v1, Lmyobfuscated/w2/g;
+
+    const/16 v2, 0xb
+
+    invoke-direct {v1, p0, v2}, Lmyobfuscated/w2/g;-><init>(Ljava/lang/Object;I)V
+
+    invoke-virtual {v0, p1, v1}, Lcom/applovin/impl/sdk/d;->b(Lcom/applovin/impl/sdk/ad/b;Lcom/applovin/impl/sdk/d$b;)V
+
+    return-void
+.end method
+
+.method public g()V
+    .locals 5
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->s0()Lcom/applovin/impl/i6;
+
+    move-result-object v0
+
+    new-instance v1, Lcom/applovin/impl/x6;
+
+    iget-object v2, p0, Lcom/applovin/impl/sdk/e;->a:Lcom/applovin/impl/sdk/l;
+
+    new-instance v3, Lmyobfuscated/z5/b;
+
+    const/4 v4, 0x0
+
+    invoke-direct {v3, p0, v4}, Lmyobfuscated/z5/b;-><init>(Lcom/applovin/impl/sdk/e;I)V
+
+    const-string v4, "resetManagerState"
+
+    invoke-direct {v1, v2, v4, v3}, Lcom/applovin/impl/x6;-><init>(Lcom/applovin/impl/sdk/l;Ljava/lang/String;Ljava/lang/Runnable;)V
+
+    sget-object v2, Lcom/applovin/impl/i6$b;->e:Lcom/applovin/impl/i6$b;
+
+    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/i6;->a(Lcom/applovin/impl/n5;Lcom/applovin/impl/i6$b;)V
+
     return-void
 .end method
 
 .method public onReceive(Landroid/content/Intent;Ljava/util/Map;)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Landroid/content/Intent;",
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Ljava/lang/Object;",
-            ">;)V"
-        }
-    .end annotation
 
-    invoke-virtual {p1}, Landroid/content/Intent;->getAction()Ljava/lang/String;
+    invoke-direct {p0}, Lcom/applovin/impl/sdk/e;->h()V
 
-    move-result-object p1
-
-    const-string p2, "com.applovin.application_paused"
-
-    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p2
-
-    if-eqz p2, :cond_0
-
-    invoke-virtual {p0}, Lcom/applovin/impl/sdk/e;->g()V
-
-    return-void
-
-    :cond_0
-    const-string p2, "com.applovin.application_resumed"
-
-    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p2
-
-    if-eqz p2, :cond_1
-
-    invoke-virtual {p0}, Lcom/applovin/impl/sdk/e;->h()V
-
-    return-void
-
-    :cond_1
-    const-string p2, "com.applovin.fullscreen_ad_displayed"
-
-    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p2
-
-    if-eqz p2, :cond_2
-
-    invoke-direct {p0}, Lcom/applovin/impl/sdk/e;->l()V
-
-    return-void
-
-    :cond_2
-    const-string p2, "com.applovin.fullscreen_ad_hidden"
-
-    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p1
-
-    if-eqz p1, :cond_3
-
-    invoke-direct {p0}, Lcom/applovin/impl/sdk/e;->m()V
-
-    :cond_3
     return-void
 .end method

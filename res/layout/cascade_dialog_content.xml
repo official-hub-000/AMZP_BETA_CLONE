@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/dialogRoot" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/dialogIconWrapper" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:layout_gravity="center" android:id="@id/dialogIcon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:importantForAccessibility="no" />
+    </FrameLayout>
+    <com.ds.picsart.view.text.PicsartTextView android:gravity="center" android:id="@id/dialogTitle" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.text.PicsartTextView android:gravity="center" android:id="@id/dialogDescription" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <FrameLayout android:id="@id/dialogChildren" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.button.PicsartButton android:id="@id/dialogPrimaryAction" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.button.PicsartButton android:id="@id/dialogSecondaryAction" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>

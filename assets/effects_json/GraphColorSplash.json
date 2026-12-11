@@ -1,0 +1,114 @@
+{
+    "name": "GraphColorSplash",
+    "creator_name": "REffect",
+    "types": {
+        "int30pType": {
+            "maxValue": 80,
+            "value": 30,
+            "type": "Int",
+            "minValue": 0
+        },
+        "int80pType": {
+            "maxValue": 360,
+            "value": -1,
+            "type": "Int",
+            "minValue": -1,
+            "localizedNameKey" : "effect_param_mask"
+        }
+    },
+    "graph": {
+        "source": {
+            "kernel": "Image"
+        },
+        "hueCalculator": {
+            "kernel": "HueCalculator",
+            "inputs": {
+                "minHue1": {},
+                "maxHue1": {},
+                "minHue2": {},
+                "maxHue2": {},
+                "minHue3": {},
+                "maxHue3": {},
+                "selectedHue1": {},
+                "selectedHue2": {},
+                "selectedHue3": {}
+            }
+        },
+        "colorSplash": {
+            "kernel": "ColorSplash",
+            "inputs": {
+                "image": "source.value",
+                "minHue1": "hueCalculator.resultMinHue1",
+                "maxHue1": "hueCalculator.resultMaxHue1",
+                "minHue2": "hueCalculator.resultMinHue2",
+                "maxHue2": "hueCalculator.resultMaxHue2",
+                "minHue3": "hueCalculator.resultMinHue3",
+                "maxHue3": "hueCalculator.resultMaxHue3",
+                "mode" : {}
+            }
+        },
+        "destination": {
+            "kernel": "Image",
+            "inputs": {
+                "value": "colorSplash.output"
+            }
+        }
+    },
+    "params" : {
+        "minHue1" : {
+            "base": "int30pType",
+            "localizedNameKey" : "effect_param_minhue",
+            "graphNode": "hueCalculator->minHue1"
+        },
+        "minHue2" :  {
+            "base": "int30pType",
+            "localizedNameKey" : "effect_param_minhue",
+            "graphNode": "hueCalculator->minHue2"
+        },
+        "minHue3" : {
+            "base": "int30pType",
+            "localizedNameKey" : "effect_param_minhue",
+            "graphNode": "hueCalculator->minHue3"
+        },
+        "maxHue1" : {
+            "base": "int30pType",
+            "localizedNameKey" : "effect_param_maxhue",
+            "graphNode": "hueCalculator->maxHue1"
+        },
+        "maxHue2" :  {
+            "base": "int30pType",
+            "localizedNameKey" : "effect_param_maxhue",
+            "graphNode": "hueCalculator->maxHue2"
+        },
+        "maxHue3" :  {
+            "base": "int30pType",
+            "localizedNameKey" : "effect_param_maxhue",
+            "graphNode": "hueCalculator->maxHue3"
+        },
+        "selectedHue1" : {
+            "base": "int80pType",
+            "localizedNameKey" : "effect_param_selectedhue",
+            "graphNode": "hueCalculator->selectedHue1"
+        },
+        "selectedHue2" : {
+            "base": "int80pType",
+            "localizedNameKey" : "effect_param_selectedhue",
+            "graphNode": "hueCalculator->selectedHue2"
+        },
+        "selectedHue3" : {
+            "base": "int80pType",
+            "localizedNameKey" : "effect_param_selectedhue",
+            "graphNode": "hueCalculator->selectedHue3"
+        },
+        "mode" : {
+            "type" : "Enum",
+            "value" : 0,
+            "enumValues" : [
+                            "grayscale",
+                            "sepia"
+                            ],
+             "graphNode": "colorSplash->mode"
+            
+        }
+    }
+}

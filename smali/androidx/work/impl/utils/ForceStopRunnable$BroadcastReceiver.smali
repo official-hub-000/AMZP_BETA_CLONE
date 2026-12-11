@@ -2,19 +2,8 @@
 .super Landroid/content/BroadcastReceiver;
 
 
-# annotations
-.annotation system Ldalvik/annotation/EnclosingClass;
-    value = Landroidx/work/impl/utils/ForceStopRunnable;
-.end annotation
-
-.annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x9
-    name = "BroadcastReceiver"
-.end annotation
-
-
 # static fields
-.field private static final hUw:Ljava/lang/String;
+.field public static final a:Ljava/lang/String;
 
 
 # direct methods
@@ -23,11 +12,15 @@
 
     const-string v0, "ForceStopRunnable$Rcvr"
 
-    invoke-static {v0}, Landroidx/work/F;->q(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0}, Lmyobfuscated/n4/r;->g(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    sput-object v0, Landroidx/work/impl/utils/ForceStopRunnable$BroadcastReceiver;->hUw:Ljava/lang/String;
+    sput-object v0, Landroidx/work/impl/utils/ForceStopRunnable$BroadcastReceiver;->a:Ljava/lang/String;
+
+    nop
+
+    nop
 
     return-void
 .end method
@@ -37,15 +30,19 @@
 
     invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
 
+    nop
+
+    nop
+
     return-void
 .end method
 
 
 # virtual methods
-.method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
-    .locals 3
+.method public final onReceive(Landroid/content/Context;Landroid/content/Intent;)V
+    .locals 1
 
-    if-eqz p2, :cond_0
+    if-eqz p2, :cond_1
 
     invoke-virtual {p2}, Landroid/content/Intent;->getAction()Ljava/lang/String;
 
@@ -57,24 +54,31 @@
 
     move-result p2
 
-    if-eqz p2, :cond_0
+    if-eqz p2, :cond_1
 
-    invoke-static {}, Landroidx/work/F;->cD()Landroidx/work/F;
+    invoke-static {}, Lmyobfuscated/n4/r;->e()Lmyobfuscated/n4/r;
 
     move-result-object p2
 
-    sget-object v0, Landroidx/work/impl/utils/ForceStopRunnable$BroadcastReceiver;->hUw:Ljava/lang/String;
+    iget p2, p2, Lmyobfuscated/n4/r;->a:I
 
-    const/4 v1, 0x0
+    const/4 v0, 0x2
 
-    new-array v1, v1, [Ljava/lang/Throwable;
+    if-gt p2, v0, :cond_0
 
-    const-string v2, "Rescheduling alarm that keeps track of force-stops."
+    sget-object p2, Landroidx/work/impl/utils/ForceStopRunnable$BroadcastReceiver;->a:Ljava/lang/String;
 
-    invoke-virtual {p2, v0, v2, v1}, Landroidx/work/F;->H(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Throwable;)V
+    const-string v0, "Rescheduling alarm that keeps track of force-stops."
 
-    invoke-static {p1}, Landroidx/work/impl/utils/ForceStopRunnable;->H(Landroid/content/Context;)V
+    invoke-static {p2, v0}, Landroid/util/Log;->v(Ljava/lang/String;Ljava/lang/String;)I
 
     :cond_0
+    invoke-static {p1}, Lmyobfuscated/x4/b;->c(Landroid/content/Context;)V
+
+    :cond_1
+    nop
+
+    nop
+
     return-void
 .end method

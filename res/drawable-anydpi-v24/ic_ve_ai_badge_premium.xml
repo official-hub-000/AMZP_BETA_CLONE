@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="44.0dp" android:width="44.0dp" android:viewportWidth="44.0" android:viewportHeight="44.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <path android:fillColor="@drawable/$ic_ve_ai_badge_premium__0" android:pathData="M22,22m-22,0a22,22 0,1 1,44 0a22,22 0,1 1,-44 0" />
+    <path android:fillColor="#ffffff" android:pathData="M11,16.9541C11,16.0838 12.0017,15.5737 12.7307,16.0728L15.8689,18.2212C16.2476,18.4805 16.7517,18.4805 17.1304,18.2212L21.3686,15.3198C21.7473,15.0605 22.2514,15.0605 22.6301,15.3198L26.8682,18.2212C27.247,18.4805 27.751,18.4805 28.1298,18.2212L31.268,16.0728C31.997,15.5737 32.9987,16.0838 32.9987,16.9541L33,26.723C33,27.9112 32.0151,28.8745 30.8001,28.8745H13.2012C11.9863,28.8745 11.0013,27.9112 11.0013,26.723L11,16.9541Z" />
+</vector>

@@ -1,195 +1,571 @@
 .class public Lcom/applovin/impl/sdk/c;
 .super Ljava/lang/Object;
 
+# interfaces
+.implements Lcom/applovin/impl/sdk/h$d;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/applovin/impl/sdk/c$a;
+    }
+.end annotation
+
 
 # instance fields
-.field private final a:Lcom/applovin/impl/sdk/o;
+.field private final a:Lcom/applovin/impl/sdk/l;
 
-.field private final b:Ljava/lang/ref/WeakReference;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/lang/ref/WeakReference<",
-            "Lcom/applovin/impl/sdk/ad/g;",
-            ">;"
-        }
-    .end annotation
-.end field
+.field private final b:Ljava/util/Map;
 
-.field private final c:Ljava/lang/ref/WeakReference;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/lang/ref/WeakReference<",
-            "Lcom/applovin/impl/sdk/b$a;",
-            ">;"
-        }
-    .end annotation
-.end field
+.field private final c:Ljava/lang/Object;
 
-.field private d:Lcom/applovin/impl/sdk/utils/s;
+.field private final d:Ljava/util/List;
+
+.field private final e:Ljava/lang/Object;
+
+.field private final f:Ljava/util/Set;
+
+.field private final g:Ljava/util/Set;
+
+.field private h:Z
 
 
 # direct methods
-.method private constructor <init>(Lcom/applovin/impl/sdk/ad/g;Lcom/applovin/impl/sdk/b$a;Lcom/applovin/impl/sdk/o;)V
-    .locals 1
+.method public constructor <init>(Lcom/applovin/impl/sdk/l;)V
+    .locals 2
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    new-instance v0, Ljava/lang/ref/WeakReference;
+    new-instance v0, Ljava/util/HashMap;
 
-    invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
-    iput-object v0, p0, Lcom/applovin/impl/sdk/c;->b:Ljava/lang/ref/WeakReference;
+    iput-object v0, p0, Lcom/applovin/impl/sdk/c;->b:Ljava/util/Map;
 
-    new-instance p1, Ljava/lang/ref/WeakReference;
+    new-instance v0, Ljava/lang/Object;
 
-    invoke-direct {p1, p2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/applovin/impl/sdk/c;->c:Ljava/lang/ref/WeakReference;
+    iput-object v0, p0, Lcom/applovin/impl/sdk/c;->c:Ljava/lang/Object;
 
-    iput-object p3, p0, Lcom/applovin/impl/sdk/c;->a:Lcom/applovin/impl/sdk/o;
+    new-instance v0, Ljava/util/ArrayList;
 
-    return-void
-.end method
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-.method public static a(Lcom/applovin/impl/sdk/ad/g;Lcom/applovin/impl/sdk/b$a;Lcom/applovin/impl/sdk/o;)Lcom/applovin/impl/sdk/c;
-    .locals 1
+    iput-object v0, p0, Lcom/applovin/impl/sdk/c;->d:Ljava/util/List;
 
-    new-instance v0, Lcom/applovin/impl/sdk/c;
+    new-instance v0, Ljava/lang/Object;
 
-    invoke-direct {v0, p0, p1, p2}, Lcom/applovin/impl/sdk/c;-><init>(Lcom/applovin/impl/sdk/ad/g;Lcom/applovin/impl/sdk/b$a;Lcom/applovin/impl/sdk/o;)V
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    invoke-interface {p0}, Lcom/applovin/impl/sdk/ad/g;->U()J
+    iput-object v0, p0, Lcom/applovin/impl/sdk/c;->e:Ljava/lang/Object;
 
-    move-result-wide p0
+    new-instance v0, Ljava/util/HashSet;
 
-    invoke-virtual {v0, p0, p1}, Lcom/applovin/impl/sdk/c;->a(J)V
+    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
 
-    return-object v0
-.end method
+    iput-object v0, p0, Lcom/applovin/impl/sdk/c;->f:Ljava/util/Set;
 
-.method static synthetic a(Lcom/applovin/impl/sdk/c;)Lcom/applovin/impl/sdk/o;
-    .locals 0
+    new-instance v0, Ljava/util/HashSet;
 
-    iget-object p0, p0, Lcom/applovin/impl/sdk/c;->a:Lcom/applovin/impl/sdk/o;
+    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
 
-    return-object p0
-.end method
+    iput-object v0, p0, Lcom/applovin/impl/sdk/c;->g:Ljava/util/Set;
 
+    const/4 v1, 0x0
 
-# virtual methods
-.method public a()Lcom/applovin/impl/sdk/ad/g;
-    .locals 1
+    iput-boolean v1, p0, Lcom/applovin/impl/sdk/c;->h:Z
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/c;->b:Ljava/lang/ref/WeakReference;
+    iput-object p1, p0, Lcom/applovin/impl/sdk/c;->a:Lcom/applovin/impl/sdk/l;
 
-    invoke-virtual {v0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+    sget-object p1, Lcom/applovin/impl/sdk/h$c;->b:Lcom/applovin/impl/sdk/h$c;
 
-    move-result-object v0
+    invoke-virtual {v0, p1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
 
-    check-cast v0, Lcom/applovin/impl/sdk/ad/g;
+    sget-object p1, Lcom/applovin/impl/sdk/h$c;->c:Lcom/applovin/impl/sdk/h$c;
 
-    return-object v0
-.end method
+    invoke-virtual {v0, p1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
 
-.method public a(J)V
-    .locals 2
+    sget-object p1, Lcom/applovin/impl/sdk/h$c;->d:Lcom/applovin/impl/sdk/h$c;
 
-    invoke-virtual {p0}, Lcom/applovin/impl/sdk/c;->b()V
+    invoke-virtual {v0, p1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/c;->a:Lcom/applovin/impl/sdk/o;
+    sget-object p1, Lcom/applovin/impl/sdk/h$c;->f:Lcom/applovin/impl/sdk/h$c;
 
-    sget-object v1, Lcom/applovin/impl/sdk/c/b;->bJ:Lcom/applovin/impl/sdk/c/b;
+    invoke-virtual {v0, p1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
 
-    invoke-virtual {v0, v1}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;)Ljava/lang/Object;
+    sget-object p1, Lcom/applovin/impl/sdk/h$c;->h:Lcom/applovin/impl/sdk/h$c;
 
-    move-result-object v0
+    invoke-virtual {v0, p1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
 
-    check-cast v0, Ljava/lang/Boolean;
+    sget-object p1, Lcom/applovin/impl/sdk/h$c;->g:Lcom/applovin/impl/sdk/h$c;
 
-    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result v0
-
-    if-nez v0, :cond_0
-
-    iget-object v0, p0, Lcom/applovin/impl/sdk/c;->a:Lcom/applovin/impl/sdk/o;
-
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/o;->U()Lcom/applovin/impl/sdk/SessionTracker;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/SessionTracker;->isApplicationPaused()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    return-void
-
-    :cond_0
-    iget-object v0, p0, Lcom/applovin/impl/sdk/c;->a:Lcom/applovin/impl/sdk/o;
-
-    new-instance v1, Lcom/applovin/impl/sdk/c$1;
-
-    invoke-direct {v1, p0}, Lcom/applovin/impl/sdk/c$1;-><init>(Lcom/applovin/impl/sdk/c;)V
-
-    invoke-static {p1, p2, v0, v1}, Lcom/applovin/impl/sdk/utils/s;->a(JLcom/applovin/impl/sdk/o;Ljava/lang/Runnable;)Lcom/applovin/impl/sdk/utils/s;
-
-    move-result-object p1
-
-    iput-object p1, p0, Lcom/applovin/impl/sdk/c;->d:Lcom/applovin/impl/sdk/utils/s;
+    invoke-virtual {v0, p1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
 
     return-void
 .end method
 
-.method public b()V
-    .locals 1
+.method private b()Ljava/util/List;
+    .locals 3
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/c;->d:Lcom/applovin/impl/sdk/utils/s;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/c;->e:Ljava/lang/Object;
 
-    if-eqz v0, :cond_0
+    monitor-enter v0
 
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/utils/s;->d()V
+    :try_start_0
+    new-instance v1, Ljava/util/ArrayList;
 
-    const/4 v0, 0x0
+    iget-object v2, p0, Lcom/applovin/impl/sdk/c;->d:Ljava/util/List;
 
-    iput-object v0, p0, Lcom/applovin/impl/sdk/c;->d:Lcom/applovin/impl/sdk/utils/s;
+    invoke-direct {v1, v2}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
-    :cond_0
-    return-void
+    monitor-exit v0
+
+    return-object v1
+
+    :catchall_0
+    move-exception v1
+
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw v1
 .end method
 
-.method public c()V
-    .locals 2
+.method private b(Lcom/applovin/impl/sdk/h$b;)V
+    .locals 4
 
-    invoke-virtual {p0}, Lcom/applovin/impl/sdk/c;->b()V
+    iget-object v0, p0, Lcom/applovin/impl/sdk/c;->c:Ljava/lang/Object;
 
-    invoke-virtual {p0}, Lcom/applovin/impl/sdk/c;->a()Lcom/applovin/impl/sdk/ad/g;
+    monitor-enter v0
 
-    move-result-object v0
+    if-nez p1, :cond_0
 
-    if-nez v0, :cond_0
+    :try_start_0
+    monitor-exit v0
+
+    return-void
+
+    :catchall_0
+    move-exception p1
 
     goto :goto_0
 
     :cond_0
-    invoke-interface {v0}, Lcom/applovin/impl/sdk/ad/g;->V()V
-
-    iget-object v1, p0, Lcom/applovin/impl/sdk/c;->c:Ljava/lang/ref/WeakReference;
-
-    invoke-virtual {v1}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+    invoke-virtual {p1}, Lcom/applovin/impl/sdk/h$b;->b()Ljava/lang/String;
 
     move-result-object v1
 
-    check-cast v1, Lcom/applovin/impl/sdk/b$a;
+    invoke-virtual {p1}, Lcom/applovin/impl/sdk/h$b;->c()Lcom/applovin/impl/sdk/h$c;
 
-    if-nez v1, :cond_1
+    move-result-object v2
 
-    :goto_0
+    sget-object v3, Lcom/applovin/impl/sdk/h$c;->g:Lcom/applovin/impl/sdk/h$c;
+
+    if-ne v2, v3, :cond_1
+
+    iget-object p1, p0, Lcom/applovin/impl/sdk/c;->b:Ljava/util/Map;
+
+    invoke-interface {p1, v1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    monitor-exit v0
+
     return-void
 
     :cond_1
-    invoke-interface {v1, v0}, Lcom/applovin/impl/sdk/b$a;->onAdExpired(Lcom/applovin/impl/sdk/ad/g;)V
+    iget-object v2, p0, Lcom/applovin/impl/sdk/c;->b:Ljava/util/Map;
+
+    invoke-interface {v2, v1}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2
+
+    monitor-exit v0
 
     return-void
+
+    :cond_2
+    iget-object v2, p0, Lcom/applovin/impl/sdk/c;->b:Ljava/util/Map;
+
+    invoke-interface {v2, v1, p1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    monitor-exit v0
+
+    return-void
+
+    :goto_0
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw p1
+.end method
+
+.method private c()Z
+    .locals 1
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/c;->f:Ljava/util/Set;
+
+    invoke-interface {v0}, Ljava/util/Set;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/c;->d:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method private d()V
+    .locals 3
+
+    invoke-virtual {p0}, Lcom/applovin/impl/sdk/c;->a()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-direct {p0}, Lcom/applovin/impl/sdk/c;->b()Ljava/util/List;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :goto_0
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lcom/applovin/impl/sdk/c$a;
+
+    invoke-interface {v2, v0}, Lcom/applovin/impl/sdk/c$a;->a(Ljava/util/List;)V
+
+    goto :goto_0
+
+    :cond_0
+    return-void
+.end method
+
+
+# virtual methods
+.method public a()Ljava/util/List;
+    .locals 4
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/c;->c:Ljava/lang/Object;
+
+    monitor-enter v0
+
+    :try_start_0
+    new-instance v1, Ljava/util/ArrayList;
+
+    iget-object v2, p0, Lcom/applovin/impl/sdk/c;->b:Ljava/util/Map;
+
+    invoke-interface {v2}, Ljava/util/Map;->size()I
+
+    move-result v2
+
+    invoke-direct {v1, v2}, Ljava/util/ArrayList;-><init>(I)V
+
+    iget-object v2, p0, Lcom/applovin/impl/sdk/c;->b:Ljava/util/Map;
+
+    invoke-interface {v2}, Ljava/util/Map;->values()Ljava/util/Collection;
+
+    move-result-object v2
+
+    invoke-interface {v2}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    :goto_0
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_0
+
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Lcom/applovin/impl/sdk/h$b;
+
+    invoke-virtual {v3}, Lcom/applovin/impl/sdk/h$b;->a()Lorg/json/JSONObject;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception v1
+
+    goto :goto_1
+
+    :cond_0
+    monitor-exit v0
+
+    return-object v1
+
+    :goto_1
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw v1
+.end method
+
+.method public a(Lcom/applovin/impl/sdk/c$a;)V
+    .locals 2
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/c;->e:Ljava/lang/Object;
+
+    monitor-enter v0
+
+    if-eqz p1, :cond_0
+
+    :try_start_0
+    iget-object v1, p0, Lcom/applovin/impl/sdk/c;->d:Ljava/util/List;
+
+    invoke-interface {v1, p1}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    iget-object v1, p0, Lcom/applovin/impl/sdk/c;->d:Ljava/util/List;
+
+    invoke-interface {v1, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    iget-boolean p1, p0, Lcom/applovin/impl/sdk/c;->h:Z
+
+    if-nez p1, :cond_0
+
+    iget-object p1, p0, Lcom/applovin/impl/sdk/c;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {p1}, Lcom/applovin/impl/sdk/l;->m()Lcom/applovin/impl/sdk/h;
+
+    move-result-object p1
+
+    iget-object v1, p0, Lcom/applovin/impl/sdk/c;->g:Ljava/util/Set;
+
+    invoke-virtual {p1, p0, v1}, Lcom/applovin/impl/sdk/h;->a(Lcom/applovin/impl/sdk/h$d;Ljava/util/Set;)V
+
+    const/4 p1, 0x1
+
+    iput-boolean p1, p0, Lcom/applovin/impl/sdk/c;->h:Z
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_1
+
+    :cond_0
+    :goto_0
+    monitor-exit v0
+
+    return-void
+
+    :goto_1
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw p1
+.end method
+
+.method public a(Lcom/applovin/impl/sdk/h$b;)V
+    .locals 0
+
+    invoke-direct {p0, p1}, Lcom/applovin/impl/sdk/c;->b(Lcom/applovin/impl/sdk/h$b;)V
+
+    invoke-direct {p0}, Lcom/applovin/impl/sdk/c;->d()V
+
+    return-void
+.end method
+
+.method public a(Ljava/lang/Object;)V
+    .locals 2
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/c;->e:Ljava/lang/Object;
+
+    monitor-enter v0
+
+    :try_start_0
+    iget-object v1, p0, Lcom/applovin/impl/sdk/c;->f:Ljava/util/Set;
+
+    invoke-interface {v1, p1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    iget-boolean p1, p0, Lcom/applovin/impl/sdk/c;->h:Z
+
+    if-nez p1, :cond_0
+
+    iget-object p1, p0, Lcom/applovin/impl/sdk/c;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {p1}, Lcom/applovin/impl/sdk/l;->m()Lcom/applovin/impl/sdk/h;
+
+    move-result-object p1
+
+    iget-object v1, p0, Lcom/applovin/impl/sdk/c;->g:Ljava/util/Set;
+
+    invoke-virtual {p1, p0, v1}, Lcom/applovin/impl/sdk/h;->a(Lcom/applovin/impl/sdk/h$d;Ljava/util/Set;)V
+
+    const/4 p1, 0x1
+
+    iput-boolean p1, p0, Lcom/applovin/impl/sdk/c;->h:Z
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_1
+
+    :cond_0
+    :goto_0
+    monitor-exit v0
+
+    return-void
+
+    :goto_1
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw p1
+.end method
+
+.method public b(Lcom/applovin/impl/sdk/c$a;)V
+    .locals 2
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/c;->e:Ljava/lang/Object;
+
+    monitor-enter v0
+
+    :try_start_0
+    iget-object v1, p0, Lcom/applovin/impl/sdk/c;->d:Ljava/util/List;
+
+    invoke-interface {v1, p1}, Ljava/util/List;->remove(Ljava/lang/Object;)Z
+
+    iget-boolean p1, p0, Lcom/applovin/impl/sdk/c;->h:Z
+
+    if-eqz p1, :cond_0
+
+    invoke-direct {p0}, Lcom/applovin/impl/sdk/c;->c()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_0
+
+    iget-object p1, p0, Lcom/applovin/impl/sdk/c;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {p1}, Lcom/applovin/impl/sdk/l;->m()Lcom/applovin/impl/sdk/h;
+
+    move-result-object p1
+
+    invoke-virtual {p1, p0}, Lcom/applovin/impl/sdk/h;->a(Lcom/applovin/impl/sdk/h$d;)V
+
+    const/4 p1, 0x0
+
+    iput-boolean p1, p0, Lcom/applovin/impl/sdk/c;->h:Z
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_1
+
+    :cond_0
+    :goto_0
+    monitor-exit v0
+
+    return-void
+
+    :goto_1
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw p1
+.end method
+
+.method public b(Ljava/lang/Object;)V
+    .locals 2
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/c;->e:Ljava/lang/Object;
+
+    monitor-enter v0
+
+    :try_start_0
+    iget-object v1, p0, Lcom/applovin/impl/sdk/c;->f:Ljava/util/Set;
+
+    invoke-interface {v1, p1}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
+
+    iget-boolean p1, p0, Lcom/applovin/impl/sdk/c;->h:Z
+
+    if-eqz p1, :cond_0
+
+    invoke-direct {p0}, Lcom/applovin/impl/sdk/c;->c()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_0
+
+    iget-object p1, p0, Lcom/applovin/impl/sdk/c;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {p1}, Lcom/applovin/impl/sdk/l;->m()Lcom/applovin/impl/sdk/h;
+
+    move-result-object p1
+
+    invoke-virtual {p1, p0}, Lcom/applovin/impl/sdk/h;->a(Lcom/applovin/impl/sdk/h$d;)V
+
+    const/4 p1, 0x0
+
+    iput-boolean p1, p0, Lcom/applovin/impl/sdk/c;->h:Z
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_1
+
+    :cond_0
+    :goto_0
+    monitor-exit v0
+
+    return-void
+
+    :goto_1
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw p1
 .end method

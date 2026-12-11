@@ -1,0 +1,150 @@
+{
+    "name": "GraphNewSkinTone",
+    "mipmap": {
+        "large": [-1],
+        "medium": [-1],
+        "small": [-1]
+    },
+    "creator_name": "REffect",
+    "graph":{
+        "source": {
+            "kernel": "Image_ARGB_8888"
+        },
+        "mask": {
+            "kernel": "Image_8",
+            "set-inputs": {
+                "value": [[255, 255, 255, 255],
+                    [255, 255, 255, 255],
+                    [255, 255, 255, 255],
+                    [255, 255, 255, 255]]
+            }
+        },
+        "shapeOf": {
+            "kernel": "ShapeOf",
+            "inputs": {
+                "input": "source.value"
+            }
+        },
+        "maskUpscale": {
+            "kernel":"Resize",
+            "inputs":{
+                "input": "mask.value",
+                "dimensions":"shapeOf.size"
+            }
+        },
+        "mean": {
+            "kernel": "Scaliar"
+        },
+        "ARGBToLAB": {
+            "kernel": "Convert",
+            "inputs": {
+                "input": "mean.value:ARGB_8888"
+            }
+        },
+        "LABToBuffer": {
+            "kernel": "Convert",
+            "inputs": {
+                "input": "ARGBToLAB.output:LAB_fff"
+            }
+        },
+        "std": {
+            "kernel": "Buffer_Float",
+            "set-inputs": {
+                "value": [0.0, 0.0, 0.0]
+            }
+        },
+        "convertToLAB": {
+            "kernel": "Convert",
+            "inputs": {
+                "input": "source.value"
+            }
+        },
+        "coloringCalc": {
+            "kernel": "ColoringCalc",
+            "inputs": {
+                "image_mask": "maskUpscale.output",
+                "image_lab": "convertToLAB.output:Image_Alpha_LAB_8888"
+            }
+        },
+        "meanStore": {
+            "kernel": "Buffer",
+            "inputs": {
+                "value": "coloringCalc.mean"
+            }
+        },
+        "stdStore": {
+            "kernel": "Buffer",
+            "inputs": {
+                "value": "coloringCalc.std"
+            }
+        },
+        "colorChanger": {
+            "kernel": "Coloring",
+            "inputs": {
+                "image_lab": "convertToLAB.output:Image_Alpha_LAB_8888",
+                "src_mean": "meanStore.value",
+                "src_std": "stdStore.value",
+                "dst_mean": "LABToBuffer.output",
+                "dst_std": "std.value",
+                "fade": {}
+            }
+        },
+        "convertToARGB": {
+            "kernel": "Convert",
+            "inputs": {
+                "input": "colorChanger.output"
+            }
+        },
+        "coloringFade": {
+            "kernel": "ColoringFade",
+            "inputs": {
+                "top": "source.value",
+                "bottom": "convertToARGB.output:Image_ARGB_8888",
+                "mask": "maskUpscale.output"
+            }
+        },
+        "blend":{
+            "kernel":"PSBlend",
+            "inputs":{
+                "bottom":"source.value",
+                "top":"coloringFade.output",
+                "blend_mode":{
+                    "value":12
+                }
+            }
+        },
+        "destination": {
+            "kernel": "Image",
+            "inputs": {
+                "value": "blend.output"
+            }
+        }
+    },
+    "disable_conections": [
+        ["meanStore", "value"],
+        ["stdStore", "value"]
+    ],
+    "params": {
+        "amount": {
+            "parameterType": "kParameterInvertFade",
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 100,
+            "type": "Int",
+            "minValue": 0
+        },
+        "color": {
+            "type": "Color",
+            "value": 16711680,
+            "graphNode": "mean"
+        },
+        "coloring": {
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 0,
+            "type": "Int",
+            "minValue": 0,
+            "graphNode": "colorChanger->fade"
+        }
+    }
+}

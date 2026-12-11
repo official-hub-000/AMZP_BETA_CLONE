@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.picsart.studio.view.PointParameterView android:layout_gravity="center" android:id="@id/point_cursor" android:background="@drawable/icon_target" android:visibility="invisible" android:layout_width="64.0dp" android:layout_height="64.0dp" />
+    <com.ds.picsart.view.editorbottomcontainer.PicsartEditorBottomContainer android:layout_gravity="bottom" android:id="@id/settings_view" android:paddingTop="@dimen/spacing_medium" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</FrameLayout>

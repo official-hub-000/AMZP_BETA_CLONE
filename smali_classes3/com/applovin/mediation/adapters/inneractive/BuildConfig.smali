@@ -13,9 +13,7 @@
 
 .field public static final LIBRARY_PACKAGE_NAME:Ljava/lang/String; = "com.applovin.mediation.adapters.inneractive"
 
-.field public static final VERSION_CODE:I = 0x7a614f
-
-.field public static final VERSION_NAME:Ljava/lang/String; = "8.2.3.3"
+.field public static final VERSION_NAME:Ljava/lang/String; = "8.4.5.0"
 
 
 # direct methods

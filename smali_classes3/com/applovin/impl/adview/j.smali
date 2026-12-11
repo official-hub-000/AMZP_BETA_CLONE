@@ -1,89 +1,208 @@
-.class public abstract Lcom/applovin/impl/adview/j;
-.super Landroid/view/View;
+.class public final Lcom/applovin/impl/adview/j;
+.super Lcom/applovin/impl/adview/e;
 
 
-# annotations
-.annotation system Ldalvik/annotation/MemberClasses;
-    value = {
-        Lcom/applovin/impl/adview/j$a;
-    }
-.end annotation
+# static fields
+.field private static final e:Landroid/graphics/Paint;
+
+.field private static final f:Landroid/graphics/Paint;
 
 
 # instance fields
-.field protected a:F
+.field private final c:[F
 
-.field protected final b:Landroid/content/Context;
+.field private d:Landroid/graphics/Path;
 
 
 # direct methods
-.method protected constructor <init>(Landroid/content/Context;)V
-    .locals 1
+.method static constructor <clinit>()V
+    .locals 2
 
-    invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+    new-instance v0, Landroid/graphics/Paint;
 
-    const/high16 v0, 0x3f800000    # 1.0f
+    const/4 v1, 0x1
 
-    iput v0, p0, Lcom/applovin/impl/adview/j;->a:F
+    invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
-    iput-object p1, p0, Lcom/applovin/impl/adview/j;->b:Landroid/content/Context;
+    sput-object v0, Lcom/applovin/impl/adview/j;->e:Landroid/graphics/Paint;
+
+    new-instance v0, Landroid/graphics/Paint;
+
+    invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
+
+    sput-object v0, Lcom/applovin/impl/adview/j;->f:Landroid/graphics/Paint;
 
     return-void
 .end method
 
-.method public static a(Lcom/applovin/impl/adview/j$a;Landroid/content/Context;)Lcom/applovin/impl/adview/j;
-    .locals 1
+.method public constructor <init>(Landroid/content/Context;)V
+    .locals 2
 
-    sget-object v0, Lcom/applovin/impl/adview/j$a;->c:Lcom/applovin/impl/adview/j$a;
+    invoke-direct {p0, p1}, Lcom/applovin/impl/adview/e;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {p0, v0}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+    const/16 p1, 0xc
 
-    move-result v0
+    new-array p1, p1, [F
 
-    if-eqz v0, :cond_0
+    fill-array-data p1, :array_0
 
-    new-instance p0, Lcom/applovin/impl/adview/r;
+    iput-object p1, p0, Lcom/applovin/impl/adview/j;->c:[F
 
-    invoke-direct {p0, p1}, Lcom/applovin/impl/adview/r;-><init>(Landroid/content/Context;)V
+    sget-object p1, Lcom/applovin/impl/adview/j;->e:Landroid/graphics/Paint;
 
-    return-object p0
+    const/16 v0, 0x50
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v0, v1, v1, v1}, Landroid/graphics/Paint;->setARGB(IIII)V
+
+    sget-object p1, Lcom/applovin/impl/adview/j;->f:Landroid/graphics/Paint;
+
+    const/4 v0, -0x1
+
+    invoke-virtual {p1, v0}, Landroid/graphics/Paint;->setColor(I)V
+
+    sget-object v0, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
+
+    invoke-virtual {p1, v0}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+
+    return-void
+
+    :array_0
+    .array-data 4
+        0x41f00000    # 30.0f
+        0x41f00000    # 30.0f
+        0x42480000    # 50.0f
+        0x42480000    # 50.0f
+        0x41f00000    # 30.0f
+        0x428c0000    # 70.0f
+        0x425c0000    # 55.0f
+        0x41f00000    # 30.0f
+        0x42960000    # 75.0f
+        0x42480000    # 50.0f
+        0x425c0000    # 55.0f
+        0x428c0000    # 70.0f
+    .end array-data
+.end method
+
+.method private a()V
+    .locals 5
+
+    const/4 v0, 0x0
+
+    move v1, v0
+
+    :goto_0
+    iget-object v2, p0, Lcom/applovin/impl/adview/j;->c:[F
+
+    array-length v3, v2
+
+    if-ge v1, v3, :cond_0
+
+    aget v3, v2, v1
+
+    const v4, 0x3e99999a    # 0.3f
+
+    mul-float/2addr v3, v4
+
+    iget v4, p0, Lcom/applovin/impl/adview/e;->a:F
+
+    mul-float/2addr v3, v4
+
+    aput v3, v2, v1
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
 
     :cond_0
-    sget-object v0, Lcom/applovin/impl/adview/j$a;->b:Lcom/applovin/impl/adview/j$a;
+    new-instance v1, Landroid/graphics/Path;
 
-    invoke-virtual {p0, v0}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+    invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    move-result v0
+    iput-object v1, p0, Lcom/applovin/impl/adview/j;->d:Landroid/graphics/Path;
 
-    if-eqz v0, :cond_1
+    iget-object v2, p0, Lcom/applovin/impl/adview/j;->c:[F
 
-    new-instance p0, Lcom/applovin/impl/adview/s;
+    aget v0, v2, v0
 
-    invoke-direct {p0, p1}, Lcom/applovin/impl/adview/s;-><init>(Landroid/content/Context;)V
+    const/4 v3, 0x1
 
-    return-object p0
+    aget v2, v2, v3
 
-    :cond_1
-    sget-object v0, Lcom/applovin/impl/adview/j$a;->d:Lcom/applovin/impl/adview/j$a;
+    invoke-virtual {v1, v0, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    invoke-virtual {p0, v0}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+    iget-object v0, p0, Lcom/applovin/impl/adview/j;->d:Landroid/graphics/Path;
 
-    move-result p0
+    iget-object v1, p0, Lcom/applovin/impl/adview/j;->c:[F
 
-    if-eqz p0, :cond_2
+    const/4 v2, 0x2
 
-    new-instance p0, Lcom/applovin/impl/adview/t;
+    aget v2, v1, v2
 
-    invoke-direct {p0, p1}, Lcom/applovin/impl/adview/t;-><init>(Landroid/content/Context;)V
+    const/4 v3, 0x3
 
-    return-object p0
+    aget v1, v1, v3
 
-    :cond_2
-    new-instance p0, Lcom/applovin/impl/adview/z;
+    invoke-virtual {v0, v2, v1}, Landroid/graphics/Path;->lineTo(FF)V
 
-    invoke-direct {p0, p1}, Lcom/applovin/impl/adview/z;-><init>(Landroid/content/Context;)V
+    iget-object v0, p0, Lcom/applovin/impl/adview/j;->d:Landroid/graphics/Path;
 
-    return-object p0
+    iget-object v1, p0, Lcom/applovin/impl/adview/j;->c:[F
+
+    const/4 v2, 0x4
+
+    aget v2, v1, v2
+
+    const/4 v3, 0x5
+
+    aget v1, v1, v3
+
+    invoke-virtual {v0, v2, v1}, Landroid/graphics/Path;->lineTo(FF)V
+
+    iget-object v0, p0, Lcom/applovin/impl/adview/j;->d:Landroid/graphics/Path;
+
+    iget-object v1, p0, Lcom/applovin/impl/adview/j;->c:[F
+
+    const/4 v2, 0x6
+
+    aget v2, v1, v2
+
+    const/4 v3, 0x7
+
+    aget v1, v1, v3
+
+    invoke-virtual {v0, v2, v1}, Landroid/graphics/Path;->moveTo(FF)V
+
+    iget-object v0, p0, Lcom/applovin/impl/adview/j;->d:Landroid/graphics/Path;
+
+    iget-object v1, p0, Lcom/applovin/impl/adview/j;->c:[F
+
+    const/16 v2, 0x8
+
+    aget v2, v1, v2
+
+    const/16 v3, 0x9
+
+    aget v1, v1, v3
+
+    invoke-virtual {v0, v2, v1}, Landroid/graphics/Path;->lineTo(FF)V
+
+    iget-object v0, p0, Lcom/applovin/impl/adview/j;->d:Landroid/graphics/Path;
+
+    iget-object v1, p0, Lcom/applovin/impl/adview/j;->c:[F
+
+    const/16 v2, 0xa
+
+    aget v2, v1, v2
+
+    const/16 v3, 0xb
+
+    aget v1, v1, v3
+
+    invoke-virtual {v0, v2, v1}, Landroid/graphics/Path;->lineTo(FF)V
+
+    return-void
 .end method
 
 
@@ -97,53 +216,71 @@
 
     div-float/2addr p1, v0
 
-    invoke-virtual {p0, p1}, Lcom/applovin/impl/adview/j;->setViewScale(F)V
+    invoke-virtual {p0, p1}, Lcom/applovin/impl/adview/e;->setViewScale(F)V
 
-    invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    invoke-direct {p0}, Lcom/applovin/impl/adview/j;->a()V
 
-    move-result-object p1
-
-    if-eqz p1, :cond_0
-
-    invoke-virtual {p0}, Lcom/applovin/impl/adview/j;->getSize()F
-
-    move-result v0
-
-    float-to-int v0, v0
-
-    iput v0, p1, Landroid/view/ViewGroup$LayoutParams;->width:I
-
-    invoke-virtual {p0}, Lcom/applovin/impl/adview/j;->getSize()F
-
-    move-result v0
-
-    float-to-int v0, v0
-
-    iput v0, p1, Landroid/view/ViewGroup$LayoutParams;->height:I
-
-    :cond_0
     return-void
 .end method
 
-.method public getSize()F
+.method public getCenter()F
     .locals 2
 
-    const/high16 v0, 0x41f00000    # 30.0f
+    invoke-virtual {p0}, Lcom/applovin/impl/adview/e;->getSize()F
 
-    iget v1, p0, Lcom/applovin/impl/adview/j;->a:F
+    move-result v0
 
-    mul-float/2addr v1, v0
+    const/high16 v1, 0x40000000    # 2.0f
 
-    return v1
+    div-float/2addr v0, v1
+
+    return v0
 .end method
 
-.method public abstract getStyle()Lcom/applovin/impl/adview/j$a;
+.method public getStrokeWidth()F
+    .locals 2
+
+    iget v0, p0, Lcom/applovin/impl/adview/e;->a:F
+
+    const/high16 v1, 0x40000000    # 2.0f
+
+    mul-float/2addr v0, v1
+
+    return v0
 .end method
 
-.method public setViewScale(F)V
-    .locals 0
+.method public getStyle()Lcom/applovin/impl/adview/e$a;
+    .locals 1
 
-    iput p1, p0, Lcom/applovin/impl/adview/j;->a:F
+    sget-object v0, Lcom/applovin/impl/adview/e$a;->e:Lcom/applovin/impl/adview/e$a;
+
+    return-object v0
+.end method
+
+.method public onDraw(Landroid/graphics/Canvas;)V
+    .locals 2
+
+    invoke-super {p0, p1}, Landroid/view/View;->onDraw(Landroid/graphics/Canvas;)V
+
+    invoke-virtual {p0}, Lcom/applovin/impl/adview/j;->getCenter()F
+
+    move-result v0
+
+    sget-object v1, Lcom/applovin/impl/adview/j;->e:Landroid/graphics/Paint;
+
+    invoke-virtual {p1, v0, v0, v0, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    sget-object v0, Lcom/applovin/impl/adview/j;->f:Landroid/graphics/Paint;
+
+    invoke-virtual {p0}, Lcom/applovin/impl/adview/j;->getStrokeWidth()F
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+
+    iget-object v1, p0, Lcom/applovin/impl/adview/j;->d:Landroid/graphics/Path;
+
+    invoke-virtual {p1, v1, v0}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
     return-void
 .end method

@@ -26,6 +26,16 @@
 
 .field private clickDestinationUri:Landroid/net/Uri;
 
+.field private clickTrackingRequests:Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Lcom/applovin/impl/sdk/network/e;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 .field private clickTrackingUrls:Ljava/util/List;
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -44,7 +54,7 @@
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "Ljava/util/List<",
-            "Lcom/applovin/impl/sdk/network/l;",
+            "Lcom/applovin/impl/sdk/network/e;",
             ">;"
         }
     .end annotation
@@ -60,25 +70,27 @@
     .end annotation
 .end field
 
+.field private mainImageAspectRatio:F
+
 .field private mainImageUri:Landroid/net/Uri;
 
 .field private privacyDestinationUri:Landroid/net/Uri;
 
 .field private privacyIconUri:Landroid/net/Uri;
 
-.field private final sdk:Lcom/applovin/impl/sdk/o;
+.field private final sdk:Lcom/applovin/impl/sdk/l;
 
 .field private starRating:Ljava/lang/Double;
 
 .field private title:Ljava/lang/String;
 
-.field private vastAd:Lcom/applovin/impl/c/a;
+.field private vastAd:Lcom/applovin/impl/u7;
 
 .field private viewableMRC100Requests:Ljava/util/List;
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "Ljava/util/List<",
-            "Lcom/applovin/impl/sdk/network/l;",
+            "Lcom/applovin/impl/sdk/network/e;",
             ">;"
         }
     .end annotation
@@ -88,7 +100,7 @@
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "Ljava/util/List<",
-            "Lcom/applovin/impl/sdk/network/l;",
+            "Lcom/applovin/impl/sdk/network/e;",
             ">;"
         }
     .end annotation
@@ -98,7 +110,7 @@
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "Ljava/util/List<",
-            "Lcom/applovin/impl/sdk/network/l;",
+            "Lcom/applovin/impl/sdk/network/e;",
             ">;"
         }
     .end annotation
@@ -106,7 +118,7 @@
 
 
 # direct methods
-.method public constructor <init>(Lorg/json/JSONObject;Lorg/json/JSONObject;Lcom/applovin/impl/sdk/o;)V
+.method public constructor <init>(Lorg/json/JSONObject;Lorg/json/JSONObject;Lcom/applovin/impl/sdk/l;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -115,12 +127,12 @@
 
     iput-object p2, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->fullResponse:Lorg/json/JSONObject;
 
-    iput-object p3, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->sdk:Lcom/applovin/impl/sdk/o;
+    iput-object p3, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->sdk:Lcom/applovin/impl/sdk/l;
 
     return-void
 .end method
 
-.method static synthetic access$000(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Lorg/json/JSONObject;
+.method public static synthetic access$000(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Lorg/json/JSONObject;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->adObject:Lorg/json/JSONObject;
@@ -128,7 +140,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$100(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Lorg/json/JSONObject;
+.method public static synthetic access$100(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Lorg/json/JSONObject;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->fullResponse:Lorg/json/JSONObject;
@@ -136,15 +148,23 @@
     return-object p0
 .end method
 
-.method static synthetic access$1000(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Lcom/applovin/impl/c/a;
+.method public static synthetic access$1000(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Landroid/net/Uri;
     .locals 0
 
-    iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->vastAd:Lcom/applovin/impl/c/a;
+    iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->privacyIconUri:Landroid/net/Uri;
 
     return-object p0
 .end method
 
-.method static synthetic access$1100(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Landroid/net/Uri;
+.method public static synthetic access$1100(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Lcom/applovin/impl/u7;
+    .locals 0
+
+    iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->vastAd:Lcom/applovin/impl/u7;
+
+    return-object p0
+.end method
+
+.method public static synthetic access$1200(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Landroid/net/Uri;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->clickDestinationUri:Landroid/net/Uri;
@@ -152,7 +172,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$1200(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Landroid/net/Uri;
+.method public static synthetic access$1300(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Landroid/net/Uri;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->clickDestinationBackupUri:Landroid/net/Uri;
@@ -160,7 +180,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$1300(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/util/List;
+.method public static synthetic access$1400(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/util/List;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->clickTrackingUrls:Ljava/util/List;
@@ -168,7 +188,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$1400(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/util/List;
+.method public static synthetic access$1500(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/util/List;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->jsTrackers:Ljava/util/List;
@@ -176,7 +196,15 @@
     return-object p0
 .end method
 
-.method static synthetic access$1500(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/util/List;
+.method public static synthetic access$1600(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/util/List;
+    .locals 0
+
+    iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->clickTrackingRequests:Ljava/util/List;
+
+    return-object p0
+.end method
+
+.method public static synthetic access$1700(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/util/List;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->impressionRequests:Ljava/util/List;
@@ -184,7 +212,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$1600(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/lang/Double;
+.method public static synthetic access$1800(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/lang/Double;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->starRating:Ljava/lang/Double;
@@ -192,7 +220,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$1700(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Landroid/net/Uri;
+.method public static synthetic access$1900(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Landroid/net/Uri;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->privacyDestinationUri:Landroid/net/Uri;
@@ -200,7 +228,15 @@
     return-object p0
 .end method
 
-.method static synthetic access$1800(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/util/List;
+.method public static synthetic access$200(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Lcom/applovin/impl/sdk/l;
+    .locals 0
+
+    iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->sdk:Lcom/applovin/impl/sdk/l;
+
+    return-object p0
+.end method
+
+.method public static synthetic access$2000(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/util/List;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->viewableMRC50Requests:Ljava/util/List;
@@ -208,7 +244,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$1900(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/util/List;
+.method public static synthetic access$2100(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/util/List;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->viewableMRC100Requests:Ljava/util/List;
@@ -216,15 +252,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$200(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Lcom/applovin/impl/sdk/o;
-    .locals 0
-
-    iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->sdk:Lcom/applovin/impl/sdk/o;
-
-    return-object p0
-.end method
-
-.method static synthetic access$2000(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/util/List;
+.method public static synthetic access$2200(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/util/List;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->viewableVideo50Requests:Ljava/util/List;
@@ -232,7 +260,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$300(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/lang/String;
+.method public static synthetic access$300(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/lang/String;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->title:Ljava/lang/String;
@@ -240,7 +268,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$400(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/lang/String;
+.method public static synthetic access$400(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/lang/String;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->advertiser:Ljava/lang/String;
@@ -248,7 +276,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$500(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/lang/String;
+.method public static synthetic access$500(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/lang/String;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->body:Ljava/lang/String;
@@ -256,7 +284,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$600(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/lang/String;
+.method public static synthetic access$600(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Ljava/lang/String;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->callToAction:Ljava/lang/String;
@@ -264,7 +292,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$700(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Landroid/net/Uri;
+.method public static synthetic access$700(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Landroid/net/Uri;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->iconUri:Landroid/net/Uri;
@@ -272,7 +300,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$800(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Landroid/net/Uri;
+.method public static synthetic access$800(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Landroid/net/Uri;
     .locals 0
 
     iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->mainImageUri:Landroid/net/Uri;
@@ -280,12 +308,12 @@
     return-object p0
 .end method
 
-.method static synthetic access$900(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)Landroid/net/Uri;
+.method public static synthetic access$900(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;)F
     .locals 0
 
-    iget-object p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->privacyIconUri:Landroid/net/Uri;
+    iget p0, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->mainImageAspectRatio:F
 
-    return-object p0
+    return p0
 .end method
 
 
@@ -297,7 +325,7 @@
 
     const/4 v1, 0x0
 
-    invoke-direct {v0, p0, v1}, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;-><init>(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$1;)V
+    invoke-direct {v0, p0, v1}, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;-><init>(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$a;)V
 
     return-object v0
 .end method
@@ -342,6 +370,23 @@
     return-object p0
 .end method
 
+.method public setClickTrackingRequests(Ljava/util/List;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Lcom/applovin/impl/sdk/network/e;",
+            ">;)",
+            "Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;"
+        }
+    .end annotation
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->clickTrackingRequests:Ljava/util/List;
+
+    return-object p0
+.end method
+
 .method public setClickTrackingUrls(Ljava/util/List;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
@@ -373,7 +418,7 @@
         value = {
             "(",
             "Ljava/util/List<",
-            "Lcom/applovin/impl/sdk/network/l;",
+            "Lcom/applovin/impl/sdk/network/e;",
             ">;)",
             "Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;"
         }
@@ -441,10 +486,10 @@
     return-object p0
 .end method
 
-.method public setVastAd(Lcom/applovin/impl/c/a;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
+.method public setVastAd(Lcom/applovin/impl/u7;)Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;
     .locals 0
 
-    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->vastAd:Lcom/applovin/impl/c/a;
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;->vastAd:Lcom/applovin/impl/u7;
 
     return-object p0
 .end method
@@ -455,7 +500,7 @@
         value = {
             "(",
             "Ljava/util/List<",
-            "Lcom/applovin/impl/sdk/network/l;",
+            "Lcom/applovin/impl/sdk/network/e;",
             ">;)",
             "Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;"
         }
@@ -472,7 +517,7 @@
         value = {
             "(",
             "Ljava/util/List<",
-            "Lcom/applovin/impl/sdk/network/l;",
+            "Lcom/applovin/impl/sdk/network/e;",
             ">;)",
             "Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;"
         }
@@ -489,7 +534,7 @@
         value = {
             "(",
             "Ljava/util/List<",
-            "Lcom/applovin/impl/sdk/network/l;",
+            "Lcom/applovin/impl/sdk/network/e;",
             ">;)",
             "Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl$Builder;"
         }

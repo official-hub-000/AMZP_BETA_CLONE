@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/light_canvas" />
+            <size android:height="44.0dp" android:width="44.0dp" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/ic_added_items" android:left="11.0dp" android:top="10.0dp" android:right="11.0dp" android:bottom="10.0dp" />
+</layer-list>

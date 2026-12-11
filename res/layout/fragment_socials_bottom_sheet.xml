@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:id="@id/prompt_setting_bottom_sheet" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.ds.picsart.view.divider.PicsartDivider android:layout_gravity="center_horizontal" android:id="@id/drag_handle" android:layout_width="@dimen/size_24" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.text.PicsartTextView android:ellipsize="end" android:gravity="center_vertical" android:layout_gravity="center" android:id="@id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" />
+    <androidx.fragment.app.FragmentContainerView android:id="@id/container_socials" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/size_24" android:layout_marginStart="@dimen/margin_16" android:layout_marginEnd="@dimen/margin_16" />
+    <com.ds.picsart.view.text.PicsartAnchorText android:gravity="center" android:id="@id/tv_read_terms" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/textSize_18" android:layout_marginTop="@dimen/textSize_16" android:layout_marginRight="@dimen/textSize_18" android:layout_marginBottom="@dimen/size_24" android:lineSpacingExtra="4.0dp" />
+</LinearLayout>

@@ -1,0 +1,17 @@
+{
+	"name": "Mask",
+	"localizedNameKey": "effect_mask",
+    "invertMask" : true,
+    "params": {
+        "color": {
+            "type": "Color",
+            "value": 16711680
+        },
+        "opacity" : {
+            "maxValue": 100,
+            "value": 50,
+            "type": "Float",
+            "minValue": 0
+        }
+    }
+}

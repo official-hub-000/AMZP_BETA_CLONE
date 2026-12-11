@@ -1,0 +1,7 @@
+.class public interface abstract Lcom/ironsource/adqualitysdk/sdk/i/ḷ;
+.super Ljava/lang/Object;
+
+
+# virtual methods
+.method public abstract ﾒ(Lcom/ironsource/adqualitysdk/sdk/i/ṙ;)Z
+.end method

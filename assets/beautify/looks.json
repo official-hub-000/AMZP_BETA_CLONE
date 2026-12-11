@@ -1,0 +1,1014 @@
+{
+  "looks": [
+    {
+      "icon": "https://cdn130.picsart.com/77134240075385235971.jpg",
+      "lookLocalizedKey": "None",
+      "license": "free",
+      "look_id": "None"
+    },
+    {
+      "icon": "https://cdn130.picsart.com/77134240075385235971.jpg",
+      "premiumIcon": "https://cdn140.picsart.com/62697438617367614633.png",
+      "look_localized_key": "localizedKey",
+      "look_id": "look1",
+      "license": "free",
+      "settings": {
+        "intensity": 70
+      },
+      "tools": [
+        {
+          "params": {
+            "effect": {
+              "fade": 29,
+              "name": "SFT3"
+            }
+          },
+          "type": "effects"
+        },
+        {
+          "type": "smooth",
+          "params": {
+            "effectName": "skin_smoothing",
+            "effect_value": 30,
+            "type": "smooth"
+          }
+        },
+        {
+          "type": "face",
+          "params": {
+            "faces": [
+              {
+                "tools": [
+                  {
+                    "sub_tool_name": "face_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "face_jaw_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "face_chin_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "face_forhead_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_size_power",
+                    "value": -17
+                  },
+                  {
+                    "sub_tool_name": "nose_lift_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_narrow_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_tip_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "lips_size_power",
+                    "value": 10
+                  },
+                  {
+                    "sub_tool_name": "lips_height_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "lips_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "lips_vertical_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_size_power",
+                    "value": 9
+                  },
+                  {
+                    "sub_tool_name": "eyes_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_height_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_vertical_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_rotate_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_lift_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_size_power",
+                    "value": 8
+                  },
+                  {
+                    "sub_tool_name": "brow_swing_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_rotate_power",
+                    "value": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "makeup",
+          "params": {
+            "categories": [
+              {
+                "name": "LipColor",
+                "effectName": "Lips47",
+                "json":"lips47",
+                "fade": 88
+              },
+              {
+                "name": "EyeShadow",
+                "effectName": "Eyeshadow52",
+                "json":"eyeshadow52",
+                "fade": 55
+              },
+              {
+                "name": "Eyeliner",
+                "effectName": "Eyeliner23",
+                "json":"eyeliner23",
+                "fade": 65
+              },
+              {
+                "name": "Contour",
+                "effectName": "ContourShadow9",
+                "json":"contour-shadow9",
+                "fade": 65
+              },
+              {
+                "name": "Highlight",
+                "effectName":  "ContourHighlight9",
+                "json":"contour-highlight9",
+                "fade": 60
+              },
+              {
+                "name":"Blush",
+                "effectName":"Blush20_v1",
+                "json":"blush20_v1",
+                "fade":79
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "icon": "https://cdn130.picsart.com/77134240075385235971.jpg",
+      "premiumIcon": "https://cdn140.picsart.com/62697438617367614633.png",
+      "look_localized_key": "localizedKey",
+      "look_id": "look2",
+      "license": "free",
+      "settings": {
+        "intensity": 70
+      },
+      "tools": [
+        {
+          "params": {
+            "effect": {
+              "fade": 18,
+              "name": "SFT2"
+            }
+          },
+          "type": "effects"
+        },
+        {
+          "type": "smooth",
+          "params": {
+            "effectName": "skin_smoothing",
+            "effect_value": 30,
+            "type": "smooth"
+          }
+        },
+        {
+          "type": "face",
+          "params": {
+            "faces": [
+              {
+                "tools": [
+                  {
+                    "sub_tool_name": "face_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "face_jaw_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "face_chin_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "face_forhead_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_size_power",
+                    "value": -10
+                  },
+                  {
+                    "sub_tool_name": "nose_lift_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_narrow_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_tip_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "lips_size_power",
+                    "value": 22
+                  },
+                  {
+                    "sub_tool_name": "lips_height_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "lips_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "lips_vertical_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_size_power",
+                    "value": 8
+                  },
+                  {
+                    "sub_tool_name": "eyes_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_height_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_vertical_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_rotate_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_lift_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_size_power",
+                    "value": 25
+                  },
+                  {
+                    "sub_tool_name": "brow_swing_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_rotate_power",
+                    "value": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "makeup",
+          "params": {
+            "categories": [
+              {
+                "name": "Eyeliner",
+                "effectName": "Eyeliner19",
+                "fade": 80,
+                "color": "ff000000"
+              },
+              {
+                "name": "Eyelashes",
+                "effectName": "Eyelashes18",
+                "fade": 80,
+                "color": "ff000000"
+              },
+              {
+                "name": "LipColor",
+                "effectName": "Lips28_v1",
+                "fade": 100
+              },
+              {
+                "name": "Freckles",
+                "effectName": "Freckles13_v1",
+                "fade": 50
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "icon": "https://cdn130.picsart.com/77134240075385235971.jpg",
+      "premiumIcon": "https://cdn140.picsart.com/62697438617367614633.png",
+      "look_localized_key": "localizedKey",
+      "look_id": "look3",
+      "license": "free",
+      "settings": {
+        "intensity": 70
+      },
+      "tools": [
+        {
+          "params": {
+            "effect": {
+              "fade": 18,
+              "name": "SFT2"
+            }
+          },
+          "type": "effects"
+        },
+        {
+          "type": "smooth",
+          "params": {
+            "effectName": "skin_smoothing",
+            "effect_value": 22,
+            "type": "smooth"
+          }
+        },
+        {
+          "type": "face",
+          "params": {
+            "faces": [
+              {
+                "tools": [
+                  {
+                    "sub_tool_name": "face_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "face_jaw_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "face_chin_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "face_forhead_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_size_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_lift_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_narrow_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_tip_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "lips_size_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "lips_height_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "lips_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "lips_vertical_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_size_power",
+                    "value": 8
+                  },
+                  {
+                    "sub_tool_name": "eyes_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_height_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_vertical_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_rotate_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_lift_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_size_power",
+                    "value": 20
+                  },
+                  {
+                    "sub_tool_name": "brow_swing_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_rotate_power",
+                    "value": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "makeup",
+          "params": {
+            "categories": [
+              {
+                "name": "Eyeliner",
+                "effectName": "Eyeliner19",
+                "fade": 80,
+                "color": "ff000000"
+              },
+              {
+                "name": "Eyelashes",
+                "effectName": "Eyelashes18",
+                "fade": 80,
+                "color": "ff000000"
+              },
+              {
+                "name": "LipColor",
+                "effectName": "Lips28_v1",
+                "fade": 100
+              },
+              {
+                "name": "Freckles",
+                "effectName": "Freckles13_v1",
+                "fade": 50
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "icon": "https://cdn130.picsart.com/77134240075385235971.jpg",
+      "premiumIcon": "https://cdn140.picsart.com/62697438617367614633.png",
+      "look_localized_key": "localizedKey",
+      "look_id": "look4",
+      "license": "free",
+      "settings": {
+        "intensity": 70
+      },
+      "tools": [
+        {
+          "params": {
+            "effect": {
+              "fade": 30,
+              "name": "FD1"
+            }
+          },
+          "type": "effects"
+        },
+        {
+          "type": "smooth",
+          "params": {
+            "effectName": "skin_smoothing",
+            "effect_value": 35,
+            "type": "smooth"
+          }
+        },
+        {
+          "type": "face",
+          "params": {
+            "faces": [
+              {
+                "tools": [
+                  {
+                    "sub_tool_name": "face_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "face_jaw_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "face_chin_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "face_forhead_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_size_power",
+                    "value": -8
+                  },
+                  {
+                    "sub_tool_name": "nose_lift_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_narrow_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_tip_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "lips_size_power",
+                    "value": 15
+                  },
+                  {
+                    "sub_tool_name": "lips_height_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "lips_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "lips_vertical_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_size_power",
+                    "value": 8
+                  },
+                  {
+                    "sub_tool_name": "eyes_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_height_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_vertical_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_rotate_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_lift_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_size_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_swing_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_rotate_power",
+                    "value": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "makeup",
+          "params": {
+            "categories": [
+              {
+                "name": "Eyeliner",
+                "effectName": "Eyeliner19",
+                "fade": 80,
+                "color": "ff000000"
+              },
+              {
+                "name": "Eyelashes",
+                "effectName": "Eyelashes18",
+                "fade": 80,
+                "color": "ff000000"
+              },
+              {
+                "name": "LipColor",
+                "effectName": "Lips28_v1",
+                "fade": 100
+              },
+              {
+                "name": "Freckles",
+                "effectName": "Freckles13_v1",
+                "fade": 50
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "icon": "https://cdn130.picsart.com/77134240075385235971.jpg",
+      "premiumIcon": "https://cdn140.picsart.com/62697438617367614633.png",
+      "look_localized_key": "localizedKey",
+      "look_id": "look5",
+      "license": "free",
+      "settings": {
+        "intensity": 70
+      },
+      "tools": [
+        {
+          "params": {
+            "effect": {
+              "fade": 10,
+              "name": "FD1"
+            }
+          },
+          "type": "effects"
+        },
+        {
+          "type": "smooth",
+          "params": {
+            "effectName": "skin_smoothing",
+            "effect_value": 40,
+            "type": "smooth"
+          }
+        },
+        {
+          "type": "face",
+          "params": {
+            "faces": [
+              {
+                "tools": [
+                  {
+                    "sub_tool_name": "face_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "face_jaw_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "face_chin_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "face_forhead_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_size_power",
+                    "value": -16
+                  },
+                  {
+                    "sub_tool_name": "nose_lift_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_narrow_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_tip_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "lips_size_power",
+                    "value": 5
+                  },
+                  {
+                    "sub_tool_name": "lips_height_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "lips_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "lips_vertical_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_size_power",
+                    "value": 12
+                  },
+                  {
+                    "sub_tool_name": "eyes_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_height_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_vertical_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_rotate_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_lift_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_size_power",
+                    "value": 30
+                  },
+                  {
+                    "sub_tool_name": "brow_swing_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_rotate_power",
+                    "value": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "makeup",
+          "params": {
+            "categories": [
+              {
+                "name": "Eyeliner",
+                "effectName": "Eyeliner19",
+                "fade": 80,
+                "color": "ff000000"
+              },
+              {
+                "name": "Eyelashes",
+                "effectName": "Eyelashes18",
+                "fade": 80,
+                "color": "ff000000"
+              },
+              {
+                "name": "LipColor",
+                "effectName": "Lips28_v1",
+                "fade": 100
+              },
+              {
+                "name": "Freckles",
+                "effectName": "Freckles13_v1",
+                "fade": 50
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "icon": "https://cdn130.picsart.com/77134240075385235971.jpg",
+      "premiumIcon": "https://cdn140.picsart.com/62697438617367614633.png",
+      "look_localized_key": "localizedKey",
+      "look_id": "look6",
+      "license": "free",
+      "settings": {
+        "intensity": 70
+      },
+      "tools": [
+        {
+          "params": {
+            "effect": {
+              "fade": 40,
+              "name": "SFT2"
+            }
+          },
+          "type": "effects"
+        },
+        {
+          "type": "smooth",
+          "params": {
+            "effectName": "skin_smoothing",
+            "effect_value": 30,
+            "type": "smooth"
+          }
+        },
+        {
+          "type": "face",
+          "params": {
+            "faces": [
+              {
+                "tools": [
+                  {
+                    "sub_tool_name": "face_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "face_jaw_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "face_chin_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "face_forhead_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_size_power",
+                    "value": -8
+                  },
+                  {
+                    "sub_tool_name": "nose_lift_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_narrow_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_tip_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "nose_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "lips_size_power",
+                    "value": 5
+                  },
+                  {
+                    "sub_tool_name": "lips_height_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "lips_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "lips_vertical_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_size_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_height_power",
+                    "value": 8
+                  },
+                  {
+                    "sub_tool_name": "eyes_vertical_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_width_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "eyes_rotate_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_lift_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_size_power",
+                    "value": 13
+                  },
+                  {
+                    "sub_tool_name": "brow_swing_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_move_power",
+                    "value": 0
+                  },
+                  {
+                    "sub_tool_name": "brow_rotate_power",
+                    "value": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "makeup",
+          "params": {
+            "categories": [
+              {
+                "name": "Eyeliner",
+                "effectName": "Eyeliner19",
+                "fade": 80,
+                "color": "ff000000"
+              },
+              {
+                "name": "Eyelashes",
+                "effectName": "Eyelashes18",
+                "fade": 80,
+                "color": "ff000000"
+              },
+              {
+                "name": "LipColor",
+                "effectName": "Lips28_v1",
+                "fade": 100
+              },
+              {
+                "name": "Freckles",
+                "effectName": "Freckles13_v1",
+                "fade": 50
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

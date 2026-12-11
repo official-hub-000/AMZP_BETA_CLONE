@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/container" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.ds.picsart.view.loader.PicsartLoader android:layout_gravity="center" android:id="@id/export_fragment_progress" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <FrameLayout android:id="@id/gif_export_canvas" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.ds.picsart.view.editorprimaryactions.PicsartEditorPrimaryActions android:id="@id/action_bar" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <com.facebook.drawee.view.SimpleDraweeView android:id="@id/preview" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="138.0dp" android:minHeight="130.0dp" />
+        <com.picsart.studio.reusableviews.alertview.AlertView android:id="@id/error_notification" android:layout_width="match_parent" android:layout_height="wrap_content" app:alert_text="@string/error" app:alert_type="error" />
+        <LinearLayout android:gravity="start" android:layout_gravity="bottom" android:orientation="vertical" android:id="@id/gif_export_bottom_bar" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="horizontal" android:id="@id/speed_text_container" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <com.ds.picsart.view.text.PicsartTextView android:gravity="center" android:id="@id/speed_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/gif_speed_message" />
+                <com.ds.picsart.view.text.PicsartTextView android:gravity="center" android:id="@id/speed_value" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:id="@id/speed_seekbar_container" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <androidx.appcompat.widget.AppCompatSeekBar android:id="@id/speed_seekbar" android:layout_width="match_parent" android:layout_height="0.0dp" android:max="9" android:layout_weight="1.0" />
+                <androidx.recyclerview.widget.RecyclerView android:id="@id/recycler_view" android:layout_width="match_parent" android:layout_height="60.0dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

@@ -1,0 +1,311 @@
+.class public final synthetic Lmyobfuscated/tF/a;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lmyobfuscated/Qk0/c;
+
+
+# instance fields
+.field public final synthetic a:I
+
+.field public final synthetic b:Lcom/picsart/growth/intentonboarding/impl/miniapp/ui/b;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lcom/picsart/growth/intentonboarding/impl/miniapp/ui/b;I)V
+    .locals 0
+
+    iput p2, p0, Lmyobfuscated/tF/a;->a:I
+
+    iput-object p1, p0, Lmyobfuscated/tF/a;->b:Lcom/picsart/growth/intentonboarding/impl/miniapp/ui/b;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 9
+
+    iget v0, p0, Lmyobfuscated/tF/a;->a:I
+
+    sget-object v1, Lmyobfuscated/Ck0/w;->a:Lmyobfuscated/Ck0/w;
+
+    const/4 v2, 0x0
+
+    iget-object v3, p0, Lmyobfuscated/tF/a;->b:Lcom/picsart/growth/intentonboarding/impl/miniapp/ui/b;
+
+    packed-switch v0, :pswitch_data_0
+
+    check-cast p1, Ljava/lang/Boolean;
+
+    invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result p1
+
+    iget-object v0, v3, Lcom/picsart/growth/intentonboarding/impl/miniapp/ui/b;->c:Lmyobfuscated/iF/a;
+
+    iget-object v0, v0, Lmyobfuscated/iF/a;->c:Lcom/ds/picsart/view/loader/PicsartLoader;
+
+    const-string v3, "actionMiniAppLoader"
+
+    invoke-static {v0, v3}, Lmyobfuscated/Rk0/j;->i(Ljava/lang/Object;Ljava/lang/String;)V
+
+    if-eqz p1, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const/16 v2, 0x8
+
+    :goto_0
+    invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
+
+    return-object v1
+
+    :pswitch_0
+    check-cast p1, Lcom/picsart/jedi/api/portal/MiniAppEntity;
+
+    if-eqz p1, :cond_a
+
+    iget-object v0, v3, Lcom/picsart/growth/intentonboarding/impl/miniapp/ui/b;->a:Lcom/picsart/growth/intentonboarding/impl/miniapp/OnboardingMiniAppFragment;
+
+    invoke-virtual {v0}, Landroidx/fragment/app/Fragment;->D0()Landroidx/fragment/app/k;
+
+    move-result-object v4
+
+    iget-object v4, v4, Landroidx/fragment/app/k;->c:Lmyobfuscated/Q9/d;
+
+    const-string v5, "getFragments(...)"
+
+    invoke-static {v4, v5}, Lmyobfuscated/D0/b;->k(Lmyobfuscated/Q9/d;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Landroidx/fragment/app/Fragment;
+
+    const/4 v5, 0x0
+
+    if-eqz v4, :cond_1
+
+    iget-object v4, v4, Landroidx/fragment/app/Fragment;->B:Ljava/lang/String;
+
+    goto :goto_1
+
+    :cond_1
+    move-object v4, v5
+
+    :goto_1
+    const-string v6, "OnboardingMiniAppFragment.MINI_APP_TAG"
+
+    invoke-static {v4, v6}, Lmyobfuscated/Rk0/j;->e(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_2
+
+    goto/16 :goto_4
+
+    :cond_2
+    new-instance v4, Lcom/picsart/jedi/api/launcher/a;
+
+    invoke-direct {v4, p1}, Lcom/picsart/jedi/api/launcher/a;-><init>(Lcom/picsart/jedi/api/portal/MiniAppEntity;)V
+
+    sget-object p1, Lcom/picsart/jedi/api/context/Theme;->DARK:Lcom/picsart/jedi/api/context/Theme;
+
+    invoke-static {p1}, Lmyobfuscated/Cl/b;->a0(Lcom/picsart/jedi/api/context/Theme;)Lcom/picsart/jedi/api/context/Config;
+
+    move-result-object p1
+
+    iput-object p1, v4, Lcom/picsart/jedi/api/launcher/a;->e:Lcom/picsart/jedi/api/context/Config;
+
+    new-instance p1, Lcom/picsart/jedi/api/launcher/Location;
+
+    iget-object v3, v3, Lcom/picsart/growth/intentonboarding/impl/miniapp/ui/b;->b:Lmyobfuscated/sF/m;
+
+    invoke-virtual {v3}, Lcom/picsart/mvi/store/b;->a()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Lmyobfuscated/sF/l;
+
+    iget-object v3, v3, Lmyobfuscated/sF/l;->a:Lcom/picsart/growth/intentonboarding/impl/miniapp/OnboardingMiniAppFragment$Arguments;
+
+    new-instance v6, Lkotlin/collections/builders/MapBuilder;
+
+    invoke-direct {v6}, Lkotlin/collections/builders/MapBuilder;-><init>()V
+
+    if-eqz v3, :cond_3
+
+    iget-object v7, v3, Lcom/picsart/growth/intentonboarding/impl/miniapp/OnboardingMiniAppFragment$Arguments;->c:Ljava/util/Map;
+
+    goto :goto_2
+
+    :cond_3
+    move-object v7, v5
+
+    :goto_2
+    if-nez v7, :cond_4
+
+    invoke-static {}, Lkotlin/collections/a;->a()Ljava/util/Map;
+
+    move-result-object v7
+
+    :cond_4
+    invoke-interface {v6, v7}, Ljava/util/Map;->putAll(Ljava/util/Map;)V
+
+    if-eqz v3, :cond_6
+
+    iget-object v7, v3, Lcom/picsart/growth/intentonboarding/impl/miniapp/OnboardingMiniAppFragment$Arguments;->d:Ljava/lang/String;
+
+    if-eqz v7, :cond_6
+
+    invoke-static {v7}, Lmyobfuscated/al0/q;->Y0(Ljava/lang/CharSequence;)Z
+
+    move-result v8
+
+    if-nez v8, :cond_5
+
+    goto :goto_3
+
+    :cond_5
+    move-object v7, v5
+
+    :goto_3
+    if-eqz v7, :cond_6
+
+    const-string v8, "source"
+
+    invoke-interface {v6, v8, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v7
+
+    check-cast v7, Ljava/lang/String;
+
+    :cond_6
+    if-eqz v3, :cond_8
+
+    iget-object v7, v3, Lcom/picsart/growth/intentonboarding/impl/miniapp/OnboardingMiniAppFragment$Arguments;->e:Ljava/lang/String;
+
+    if-eqz v7, :cond_8
+
+    invoke-static {v7}, Lmyobfuscated/al0/q;->Y0(Ljava/lang/CharSequence;)Z
+
+    move-result v8
+
+    if-nez v8, :cond_7
+
+    move-object v5, v7
+
+    :cond_7
+    if-eqz v5, :cond_8
+
+    sget-object v7, Lcom/picsart/studio/common/constants/EventParam;->SID:Lcom/picsart/studio/common/constants/EventParam;
+
+    invoke-virtual {v7}, Lcom/picsart/studio/common/constants/EventParam;->getValue()Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-interface {v6, v7, v5}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Ljava/lang/String;
+
+    :cond_8
+    if-eqz v3, :cond_9
+
+    iget-boolean v3, v3, Lcom/picsart/growth/intentonboarding/impl/miniapp/OnboardingMiniAppFragment$Arguments;->f:Z
+
+    if-nez v3, :cond_9
+
+    const-string v3, "showSkip"
+
+    const-string v5, "false"
+
+    invoke-interface {v6, v3, v5}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_9
+    invoke-virtual {v6}, Lkotlin/collections/builders/MapBuilder;->build()Ljava/util/Map;
+
+    move-result-object v3
+
+    invoke-direct {p1, v3}, Lcom/picsart/jedi/api/launcher/Location;-><init>(Ljava/util/Map;)V
+
+    iput-object p1, v4, Lcom/picsart/jedi/api/launcher/a;->d:Lcom/picsart/jedi/api/launcher/Location;
+
+    invoke-virtual {v4}, Lcom/picsart/jedi/api/launcher/a;->a()Lcom/picsart/jedi/api/launcher/LauncherParams;
+
+    move-result-object p1
+
+    new-instance v3, Lcom/picsart/miniappcommon/MiniAppContainerFragment;
+
+    invoke-direct {v3}, Lcom/picsart/miniappcommon/MiniAppContainerFragment;-><init>()V
+
+    new-instance v4, Lkotlin/Pair;
+
+    const-string v5, "params"
+
+    invoke-direct {v4, v5, p1}, Lkotlin/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    new-instance p1, Lkotlin/Pair;
+
+    const-string v5, "touchpoint"
+
+    const-string v6, "intent_onboarding_action"
+
+    invoke-direct {p1, v5, v6}, Lkotlin/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    new-instance v5, Lkotlin/Pair;
+
+    const-string v7, "origin"
+
+    invoke-direct {v5, v7, v6}, Lkotlin/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    const/4 v6, 0x3
+
+    new-array v6, v6, [Lkotlin/Pair;
+
+    aput-object v4, v6, v2
+
+    const/4 v2, 0x1
+
+    aput-object p1, v6, v2
+
+    const/4 p1, 0x2
+
+    aput-object v5, v6, p1
+
+    invoke-static {v6}, Lmyobfuscated/bd/s;->m([Lkotlin/Pair;)Landroid/os/Bundle;
+
+    move-result-object p1
+
+    invoke-virtual {v3, p1}, Landroidx/fragment/app/Fragment;->F1(Landroid/os/Bundle;)V
+
+    invoke-virtual {v0}, Landroidx/fragment/app/Fragment;->D0()Landroidx/fragment/app/k;
+
+    move-result-object p1
+
+    const-string v2, "getChildFragmentManager(...)"
+
+    invoke-static {p1, v2}, Lmyobfuscated/Rk0/j;->i(Ljava/lang/Object;Ljava/lang/String;)V
+
+    new-instance v2, Lmyobfuscated/su/a;
+
+    const/4 v4, 0x6
+
+    invoke-direct {v2, v4}, Lmyobfuscated/su/a;-><init>(I)V
+
+    invoke-virtual {v3, p1, v0, v2}, Lcom/picsart/miniappcommon/MiniAppContainerFragment;->S1(Landroidx/fragment/app/k;Lmyobfuscated/e2/A;Lmyobfuscated/Qk0/e;)V
+
+    :cond_a
+    :goto_4
+    return-object v1
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
+.end method

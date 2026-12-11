@@ -1,0 +1,18 @@
+{
+  "enabled_tabs": [
+    "home",
+    "create"
+  ],
+  "tiers": {
+    "free": {
+      "title": "Try Pro",
+      "action": "picsart://subscription?type=full-screen-promotion&ignore-gold-page=true"
+    }
+  },
+  "gold": {
+    "free": {
+      "title": "Try Pro",
+      "action": "picsart://subscription?type=full-screen-promotion&ignore-gold-page=true"
+    }
+  }
+}

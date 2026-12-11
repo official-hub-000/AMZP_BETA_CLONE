@@ -2,17 +2,21 @@
 .super Landroid/app/job/JobService;
 
 # interfaces
-.implements LrVr/A;
+.implements Lmyobfuscated/o4/b;
 
 
 # static fields
-.field private static final x:Ljava/lang/String;
+.field public static final e:Ljava/lang/String;
 
 
 # instance fields
-.field private final cD:Ljava/util/Map;
+.field public a:Landroidx/work/impl/a;
 
-.field private j:LrVr/K;
+.field public final b:Ljava/util/HashMap;
+
+.field public final c:Lmyobfuscated/o4/k;
+
+.field public d:Lmyobfuscated/k2/a;
 
 
 # direct methods
@@ -21,11 +25,15 @@
 
     const-string v0, "SystemJobService"
 
-    invoke-static {v0}, Landroidx/work/F;->q(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0}, Lmyobfuscated/n4/r;->g(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    sput-object v0, Landroidx/work/impl/background/systemjob/SystemJobService;->x:Ljava/lang/String;
+    sput-object v0, Landroidx/work/impl/background/systemjob/SystemJobService;->e:Ljava/lang/String;
+
+    nop
+
+    nop
 
     return-void
 .end method
@@ -39,13 +47,62 @@
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
-    iput-object v0, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->cD:Ljava/util/Map;
+    iput-object v0, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->b:Ljava/util/HashMap;
+
+    invoke-static {}, Lmyobfuscated/o2/e;->j()Lmyobfuscated/o4/k;
+
+    move-result-object v0
+
+    iput-object v0, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->c:Lmyobfuscated/o4/k;
+
+    nop
+
+    nop
 
     return-void
 .end method
 
-.method private static hUw(Landroid/app/job/JobParameters;)Ljava/lang/String;
-    .locals 2
+.method public static a(Ljava/lang/String;)V
+    .locals 3
+
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/os/Looper;->getThread()Ljava/lang/Thread;
+
+    move-result-object v0
+
+    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
+
+    move-result-object v1
+
+    if-ne v0, v1, :cond_0
+
+    nop
+
+    nop
+
+    return-void
+
+    :cond_0
+    new-instance v0, Ljava/lang/IllegalStateException;
+
+    const-string v1, "Cannot invoke "
+
+    const-string v2, " on a background thread"
+
+    invoke-static {v1, p0, v2}, Lmyobfuscated/A7/b;->p(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {v0, p0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+.end method
+
+.method public static b(Landroid/app/job/JobParameters;)Lmyobfuscated/w4/n;
+    .locals 3
 
     const-string v0, "EXTRA_WORK_SPEC_ID"
 
@@ -62,13 +119,23 @@
 
     if-eqz v1, :cond_0
 
+    new-instance v1, Lmyobfuscated/w4/n;
+
     invoke-virtual {p0, v0}, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object p0
+    move-result-object v0
+
+    const-string v2, "EXTRA_WORK_SPEC_GENERATION"
+
+    invoke-virtual {p0, v2}, Landroid/os/BaseBundle;->getInt(Ljava/lang/String;)I
+
+    move-result p0
+
+    invoke-direct {v1, v0, p0}, Lmyobfuscated/w4/n;-><init>(Ljava/lang/String;I)V
     :try_end_0
     .catch Ljava/lang/NullPointerException; {:try_start_0 .. :try_end_0} :catch_0
 
-    return-object p0
+    return-object v1
 
     :catch_0
     :cond_0
@@ -79,291 +146,280 @@
 
 
 # virtual methods
-.method public R6(Ljava/lang/String;Z)V
-    .locals 4
+.method public final c(Lmyobfuscated/w4/n;Z)V
+    .locals 3
 
-    invoke-static {}, Landroidx/work/F;->cD()Landroidx/work/F;
+    const-string v0, "onExecuted"
+
+    invoke-static {v0}, Landroidx/work/impl/background/systemjob/SystemJobService;->a(Ljava/lang/String;)V
+
+    invoke-static {}, Lmyobfuscated/n4/r;->e()Lmyobfuscated/n4/r;
 
     move-result-object v0
 
-    sget-object v1, Landroidx/work/impl/background/systemjob/SystemJobService;->x:Ljava/lang/String;
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    const-string v2, "%s executed on JobScheduler"
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    filled-new-array {p1}, [Ljava/lang/Object;
-
-    move-result-object v3
-
-    invoke-static {v2, v3}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-virtual {p1}, Lmyobfuscated/w4/n;->b()Ljava/lang/String;
 
     move-result-object v2
 
-    const/4 v3, 0x0
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    new-array v3, v3, [Ljava/lang/Throwable;
+    const-string v2, " executed on JobScheduler"
 
-    invoke-virtual {v0, v1, v2, v3}, Landroidx/work/F;->hUw(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Throwable;)V
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v0, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->cD:Ljava/util/Map;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    monitor-enter v0
+    move-result-object v1
 
-    :try_start_0
-    iget-object v1, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->cD:Ljava/util/Map;
+    sget-object v2, Landroidx/work/impl/background/systemjob/SystemJobService;->e:Ljava/lang/String;
 
-    invoke-interface {v1, p1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v0, v2, v1}, Lmyobfuscated/n4/r;->a(Ljava/lang/String;Ljava/lang/String;)V
 
-    move-result-object p1
+    iget-object v0, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->b:Ljava/util/HashMap;
 
-    check-cast p1, Landroid/app/job/JobParameters;
+    invoke-virtual {v0, p1}, Ljava/util/HashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    move-result-object v0
 
-    if-eqz p1, :cond_0
+    check-cast v0, Landroid/app/job/JobParameters;
 
-    invoke-virtual {p0, p1, p2}, Landroid/app/job/JobService;->jobFinished(Landroid/app/job/JobParameters;Z)V
+    iget-object v1, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->c:Lmyobfuscated/o4/k;
+
+    invoke-interface {v1, p1}, Lmyobfuscated/o4/k;->f(Lmyobfuscated/w4/n;)Lmyobfuscated/o4/j;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {p0, v0, p2}, Landroid/app/job/JobService;->jobFinished(Landroid/app/job/JobParameters;Z)V
 
     :cond_0
+    nop
+
+    nop
+
     return-void
-
-    :catchall_0
-    move-exception p1
-
-    :try_start_1
-    monitor-exit v0
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
-
-    throw p1
 .end method
 
-.method public onCreate()V
-    .locals 4
+.method public final onCreate()V
+    .locals 3
 
-    invoke-super {p0}, Landroid/app/Service;->onCreate()V
+    invoke-super {p0}, Landroid/app/job/JobService;->onCreate()V
 
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
     move-result-object v0
 
-    invoke-static {v0}, LrVr/K;->T(Landroid/content/Context;)LrVr/K;
+    invoke-static {v0}, Landroidx/work/impl/a;->e(Landroid/content/Context;)Landroidx/work/impl/a;
 
     move-result-object v0
 
-    iput-object v0, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->j:LrVr/K;
+    iput-object v0, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->a:Landroidx/work/impl/a;
 
-    invoke-virtual {v0}, LrVr/K;->w()LrVr/h;
+    iget-object v1, v0, Landroidx/work/impl/a;->f:Lmyobfuscated/o4/e;
 
-    move-result-object v0
+    new-instance v2, Lmyobfuscated/k2/a;
 
-    invoke-virtual {v0, p0}, LrVr/h;->cD(LrVr/A;)V
+    iget-object v0, v0, Landroidx/work/impl/a;->d:Lmyobfuscated/y4/a;
+
+    invoke-direct {v2, v1, v0}, Lmyobfuscated/k2/a;-><init>(Lmyobfuscated/o4/e;Lmyobfuscated/y4/a;)V
+
+    iput-object v2, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->d:Lmyobfuscated/k2/a;
+
+    invoke-virtual {v1, p0}, Lmyobfuscated/o4/e;->a(Lmyobfuscated/o4/b;)V
     :try_end_0
     .catch Ljava/lang/IllegalStateException; {:try_start_0 .. :try_end_0} :catch_0
+
+    nop
+
+    nop
 
     return-void
 
     :catch_0
+    move-exception v0
+
     invoke-virtual {p0}, Landroid/app/Service;->getApplication()Landroid/app/Application;
 
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    const-class v2, Landroid/app/Application;
+
+    invoke-virtual {v2, v1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    invoke-static {}, Lmyobfuscated/n4/r;->e()Lmyobfuscated/n4/r;
+
     move-result-object v0
 
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    sget-object v1, Landroidx/work/impl/background/systemjob/SystemJobService;->e:Ljava/lang/String;
 
-    move-result-object v0
+    const-string v2, "Could not find WorkManager instance; this may be because an auto-backup is in progress. Ignoring JobScheduler commands for now. Please make sure that you are initializing WorkManager if you have manually disabled WorkManagerInitializer."
 
-    const-class v1, Landroid/app/Application;
+    invoke-virtual {v0, v1, v2}, Lmyobfuscated/n4/r;->h(Ljava/lang/String;Ljava/lang/String;)V
 
-    invoke-virtual {v1, v0}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+    nop
 
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    invoke-static {}, Landroidx/work/F;->cD()Landroidx/work/F;
-
-    move-result-object v0
-
-    sget-object v1, Landroidx/work/impl/background/systemjob/SystemJobService;->x:Ljava/lang/String;
-
-    const/4 v2, 0x0
-
-    new-array v2, v2, [Ljava/lang/Throwable;
-
-    const-string v3, "Could not find WorkManager instance; this may be because an auto-backup is in progress. Ignoring JobScheduler commands for now. Please make sure that you are initializing WorkManager if you have manually disabled WorkManagerInitializer."
-
-    invoke-virtual {v0, v1, v3, v2}, Landroidx/work/F;->X(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Throwable;)V
+    nop
 
     return-void
 
     :cond_0
-    new-instance v0, Ljava/lang/IllegalStateException;
+    new-instance v1, Ljava/lang/IllegalStateException;
 
-    const-string v1, "WorkManager needs to be initialized via a ContentProvider#onCreate() or an Application#onCreate()."
+    const-string v2, "WorkManager needs to be initialized via a ContentProvider#onCreate() or an Application#onCreate()."
 
-    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+    invoke-direct {v1, v2, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    throw v0
+    throw v1
 .end method
 
-.method public onDestroy()V
+.method public final onDestroy()V
     .locals 1
 
-    invoke-super {p0}, Landroid/app/Service;->onDestroy()V
+    invoke-super {p0}, Landroid/app/job/JobService;->onDestroy()V
 
-    iget-object v0, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->j:LrVr/K;
+    iget-object v0, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->a:Landroidx/work/impl/a;
 
     if-eqz v0, :cond_0
 
-    invoke-virtual {v0}, LrVr/K;->w()LrVr/h;
+    iget-object v0, v0, Landroidx/work/impl/a;->f:Lmyobfuscated/o4/e;
 
-    move-result-object v0
-
-    invoke-virtual {v0, p0}, LrVr/h;->ojl(LrVr/A;)V
+    invoke-virtual {v0, p0}, Lmyobfuscated/o4/e;->g(Lmyobfuscated/o4/b;)V
 
     :cond_0
+    nop
+
+    nop
+
     return-void
 .end method
 
-.method public onStartJob(Landroid/app/job/JobParameters;)Z
-    .locals 8
+.method public final onStartJob(Landroid/app/job/JobParameters;)Z
+    .locals 7
 
-    iget-object v0, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->j:LrVr/K;
+    const-string v0, "onStartJob"
+
+    invoke-static {v0}, Landroidx/work/impl/background/systemjob/SystemJobService;->a(Ljava/lang/String;)V
+
+    iget-object v0, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->a:Landroidx/work/impl/a;
 
     const/4 v1, 0x1
 
     const/4 v2, 0x0
 
+    sget-object v3, Landroidx/work/impl/background/systemjob/SystemJobService;->e:Ljava/lang/String;
+
     if-nez v0, :cond_0
 
-    invoke-static {}, Landroidx/work/F;->cD()Landroidx/work/F;
+    invoke-static {}, Lmyobfuscated/n4/r;->e()Lmyobfuscated/n4/r;
 
     move-result-object v0
 
-    sget-object v3, Landroidx/work/impl/background/systemjob/SystemJobService;->x:Ljava/lang/String;
-
     const-string v4, "WorkManager is not initialized; requesting retry."
 
-    new-array v5, v2, [Ljava/lang/Throwable;
-
-    invoke-virtual {v0, v3, v4, v5}, Landroidx/work/F;->hUw(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Throwable;)V
+    invoke-virtual {v0, v3, v4}, Lmyobfuscated/n4/r;->a(Ljava/lang/String;Ljava/lang/String;)V
 
     invoke-virtual {p0, p1, v1}, Landroid/app/job/JobService;->jobFinished(Landroid/app/job/JobParameters;Z)V
 
     return v2
 
     :cond_0
-    invoke-static {p1}, Landroidx/work/impl/background/systemjob/SystemJobService;->hUw(Landroid/app/job/JobParameters;)Ljava/lang/String;
+    invoke-static {p1}, Landroidx/work/impl/background/systemjob/SystemJobService;->b(Landroid/app/job/JobParameters;)Lmyobfuscated/w4/n;
 
     move-result-object v0
 
-    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+    if-nez v0, :cond_1
 
-    move-result v3
-
-    if-eqz v3, :cond_1
-
-    invoke-static {}, Landroidx/work/F;->cD()Landroidx/work/F;
+    invoke-static {}, Lmyobfuscated/n4/r;->e()Lmyobfuscated/n4/r;
 
     move-result-object p1
 
-    sget-object v0, Landroidx/work/impl/background/systemjob/SystemJobService;->x:Ljava/lang/String;
+    const-string v0, "WorkSpec id not found!"
 
-    const-string v1, "WorkSpec id not found!"
-
-    new-array v3, v2, [Ljava/lang/Throwable;
-
-    invoke-virtual {p1, v0, v1, v3}, Landroidx/work/F;->j(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Throwable;)V
+    invoke-virtual {p1, v3, v0}, Lmyobfuscated/n4/r;->c(Ljava/lang/String;Ljava/lang/String;)V
 
     return v2
 
     :cond_1
-    iget-object v3, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->cD:Ljava/util/Map;
+    iget-object v4, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->b:Ljava/util/HashMap;
 
-    monitor-enter v3
+    invoke-virtual {v4, v0}, Ljava/util/HashMap;->containsKey(Ljava/lang/Object;)Z
 
-    :try_start_0
-    iget-object v4, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->cD:Ljava/util/Map;
+    move-result v5
 
-    invoke-interface {v4, v0}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
+    if-eqz v5, :cond_2
 
-    move-result v4
-
-    if-eqz v4, :cond_2
-
-    invoke-static {}, Landroidx/work/F;->cD()Landroidx/work/F;
+    invoke-static {}, Lmyobfuscated/n4/r;->e()Lmyobfuscated/n4/r;
 
     move-result-object p1
 
-    sget-object v1, Landroidx/work/impl/background/systemjob/SystemJobService;->x:Ljava/lang/String;
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    const-string v4, "Job is already being executed by SystemJobService: %s"
+    const-string v4, "Job is already being executed by SystemJobService: "
 
-    filled-new-array {v0}, [Ljava/lang/Object;
+    invoke-direct {v1, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
 
-    invoke-static {v4, v0}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v0
-
-    new-array v4, v2, [Ljava/lang/Throwable;
-
-    invoke-virtual {p1, v1, v0, v4}, Landroidx/work/F;->hUw(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Throwable;)V
-
-    monitor-exit v3
+    invoke-virtual {p1, v3, v0}, Lmyobfuscated/n4/r;->a(Ljava/lang/String;Ljava/lang/String;)V
 
     return v2
 
-    :catchall_0
-    move-exception p1
-
-    goto :goto_0
-
     :cond_2
-    invoke-static {}, Landroidx/work/F;->cD()Landroidx/work/F;
+    invoke-static {}, Lmyobfuscated/n4/r;->e()Lmyobfuscated/n4/r;
 
-    move-result-object v4
+    move-result-object v2
 
-    sget-object v5, Landroidx/work/impl/background/systemjob/SystemJobService;->x:Ljava/lang/String;
+    new-instance v5, Ljava/lang/StringBuilder;
 
-    const-string v6, "onStartJob for %s"
+    const-string v6, "onStartJob for "
 
-    filled-new-array {v0}, [Ljava/lang/Object;
+    invoke-direct {v5, v6}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    move-result-object v7
+    invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    invoke-static {v6, v7}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v6
+    move-result-object v5
 
-    new-array v2, v2, [Ljava/lang/Throwable;
+    invoke-virtual {v2, v3, v5}, Lmyobfuscated/n4/r;->a(Ljava/lang/String;Ljava/lang/String;)V
 
-    invoke-virtual {v4, v5, v6, v2}, Landroidx/work/F;->hUw(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Throwable;)V
-
-    iget-object v2, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->cD:Ljava/util/Map;
-
-    invoke-interface {v2, v0, p1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    monitor-exit v3
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    invoke-virtual {v4, v0, p1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    new-instance v3, Landroidx/work/WorkerParameters$xfY;
+    const/16 v3, 0x18
 
-    invoke-direct {v3}, Landroidx/work/WorkerParameters$xfY;-><init>()V
+    if-lt v2, v3, :cond_5
 
-    invoke-virtual {p1}, Landroid/app/job/JobParameters;->getTriggeredContentUris()[Landroid/net/Uri;
+    new-instance v3, Lmyobfuscated/m10/a;
+
+    const/4 v4, 0x5
+
+    invoke-direct {v3, v4}, Lmyobfuscated/m10/a;-><init>(I)V
+
+    invoke-static {p1}, Lmyobfuscated/N10/b;->j(Landroid/app/job/JobParameters;)[Landroid/net/Uri;
 
     move-result-object v4
 
     if-eqz v4, :cond_3
 
-    invoke-virtual {p1}, Landroid/app/job/JobParameters;->getTriggeredContentUris()[Landroid/net/Uri;
+    invoke-static {p1}, Lmyobfuscated/N10/b;->j(Landroid/app/job/JobParameters;)[Landroid/net/Uri;
 
     move-result-object v4
 
@@ -371,16 +427,16 @@
 
     move-result-object v4
 
-    iput-object v4, v3, Landroidx/work/WorkerParameters$xfY;->j:Ljava/util/List;
+    iput-object v4, v3, Lmyobfuscated/m10/a;->c:Ljava/lang/Object;
 
     :cond_3
-    invoke-virtual {p1}, Landroid/app/job/JobParameters;->getTriggeredContentAuthorities()[Ljava/lang/String;
+    invoke-static {p1}, Lmyobfuscated/N10/b;->i(Landroid/app/job/JobParameters;)[Ljava/lang/String;
 
     move-result-object v4
 
     if-eqz v4, :cond_4
 
-    invoke-virtual {p1}, Landroid/app/job/JobParameters;->getTriggeredContentAuthorities()[Ljava/lang/String;
+    invoke-static {p1}, Lmyobfuscated/N10/b;->i(Landroid/app/job/JobParameters;)[Ljava/lang/String;
 
     move-result-object v4
 
@@ -388,132 +444,159 @@
 
     move-result-object v4
 
-    iput-object v4, v3, Landroidx/work/WorkerParameters$xfY;->hUw:Ljava/util/List;
+    iput-object v4, v3, Lmyobfuscated/m10/a;->b:Ljava/lang/Object;
 
     :cond_4
     const/16 v4, 0x1c
 
-    if-lt v2, v4, :cond_5
+    if-lt v2, v4, :cond_6
 
-    invoke-static {p1}, LYdU/c;->hUw(Landroid/app/job/JobParameters;)Landroid/net/Network;
+    invoke-static {p1}, Lmyobfuscated/LL/j;->d(Landroid/app/job/JobParameters;)Landroid/net/Network;
 
     move-result-object p1
 
-    iput-object p1, v3, Landroidx/work/WorkerParameters$xfY;->cD:Landroid/net/Network;
+    iput-object p1, v3, Lmyobfuscated/m10/a;->d:Ljava/lang/Object;
+
+    goto :goto_0
 
     :cond_5
-    iget-object p1, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->j:LrVr/K;
+    const/4 v3, 0x0
 
-    invoke-virtual {p1, v0, v3}, LrVr/K;->jE(Ljava/lang/String;Landroidx/work/WorkerParameters$xfY;)V
+    :cond_6
+    :goto_0
+    iget-object p1, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->d:Lmyobfuscated/k2/a;
+
+    iget-object v2, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->c:Lmyobfuscated/o4/k;
+
+    invoke-interface {v2, v0}, Lmyobfuscated/o4/k;->m(Lmyobfuscated/w4/n;)Lmyobfuscated/o4/j;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0, v3}, Lmyobfuscated/k2/a;->O(Lmyobfuscated/o4/j;Lmyobfuscated/m10/a;)V
 
     return v1
-
-    :goto_0
-    :try_start_1
-    monitor-exit v3
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
-
-    throw p1
 .end method
 
-.method public onStopJob(Landroid/app/job/JobParameters;)Z
+.method public final onStopJob(Landroid/app/job/JobParameters;)Z
     .locals 6
 
-    iget-object v0, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->j:LrVr/K;
+    const-string v0, "onStopJob"
+
+    invoke-static {v0}, Landroidx/work/impl/background/systemjob/SystemJobService;->a(Ljava/lang/String;)V
+
+    iget-object v0, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->a:Landroidx/work/impl/a;
 
     const/4 v1, 0x1
 
-    const/4 v2, 0x0
-
     if-nez v0, :cond_0
 
-    invoke-static {}, Landroidx/work/F;->cD()Landroidx/work/F;
+    invoke-static {}, Lmyobfuscated/n4/r;->e()Lmyobfuscated/n4/r;
 
     move-result-object p1
 
-    sget-object v0, Landroidx/work/impl/background/systemjob/SystemJobService;->x:Ljava/lang/String;
+    sget-object v0, Landroidx/work/impl/background/systemjob/SystemJobService;->e:Ljava/lang/String;
 
-    const-string v3, "WorkManager is not initialized; requesting retry."
+    const-string v2, "WorkManager is not initialized; requesting retry."
 
-    new-array v2, v2, [Ljava/lang/Throwable;
-
-    invoke-virtual {p1, v0, v3, v2}, Landroidx/work/F;->hUw(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Throwable;)V
+    invoke-virtual {p1, v0, v2}, Lmyobfuscated/n4/r;->a(Ljava/lang/String;Ljava/lang/String;)V
 
     return v1
 
     :cond_0
-    invoke-static {p1}, Landroidx/work/impl/background/systemjob/SystemJobService;->hUw(Landroid/app/job/JobParameters;)Ljava/lang/String;
+    invoke-static {p1}, Landroidx/work/impl/background/systemjob/SystemJobService;->b(Landroid/app/job/JobParameters;)Lmyobfuscated/w4/n;
+
+    move-result-object v0
+
+    if-nez v0, :cond_1
+
+    invoke-static {}, Lmyobfuscated/n4/r;->e()Lmyobfuscated/n4/r;
 
     move-result-object p1
 
-    invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_1
-
-    invoke-static {}, Landroidx/work/F;->cD()Landroidx/work/F;
-
-    move-result-object p1
-
-    sget-object v0, Landroidx/work/impl/background/systemjob/SystemJobService;->x:Ljava/lang/String;
+    sget-object v0, Landroidx/work/impl/background/systemjob/SystemJobService;->e:Ljava/lang/String;
 
     const-string v1, "WorkSpec id not found!"
 
-    new-array v3, v2, [Ljava/lang/Throwable;
+    invoke-virtual {p1, v0, v1}, Lmyobfuscated/n4/r;->c(Ljava/lang/String;Ljava/lang/String;)V
 
-    invoke-virtual {p1, v0, v1, v3}, Landroidx/work/F;->j(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Throwable;)V
+    const/4 p1, 0x0
 
-    return v2
+    return p1
 
     :cond_1
-    invoke-static {}, Landroidx/work/F;->cD()Landroidx/work/F;
+    invoke-static {}, Lmyobfuscated/n4/r;->e()Lmyobfuscated/n4/r;
 
-    move-result-object v0
+    move-result-object v2
 
-    sget-object v3, Landroidx/work/impl/background/systemjob/SystemJobService;->x:Ljava/lang/String;
+    sget-object v3, Landroidx/work/impl/background/systemjob/SystemJobService;->e:Ljava/lang/String;
 
-    const-string v4, "onStopJob for %s"
+    new-instance v4, Ljava/lang/StringBuilder;
 
-    filled-new-array {p1}, [Ljava/lang/Object;
+    const-string v5, "onStopJob for "
 
-    move-result-object v5
+    invoke-direct {v4, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-static {v4, v5}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v4
 
-    new-array v2, v2, [Ljava/lang/Throwable;
+    invoke-virtual {v2, v3, v4}, Lmyobfuscated/n4/r;->a(Ljava/lang/String;Ljava/lang/String;)V
 
-    invoke-virtual {v0, v3, v4, v2}, Landroidx/work/F;->hUw(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Throwable;)V
+    iget-object v2, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->b:Ljava/util/HashMap;
 
-    iget-object v0, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->cD:Ljava/util/Map;
+    invoke-virtual {v2, v0}, Ljava/util/HashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    monitor-enter v0
+    iget-object v2, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->c:Lmyobfuscated/o4/k;
 
-    :try_start_0
-    iget-object v2, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->cD:Ljava/util/Map;
+    invoke-interface {v2, v0}, Lmyobfuscated/o4/k;->f(Lmyobfuscated/w4/n;)Lmyobfuscated/o4/j;
 
-    invoke-interface {v2, p1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+    move-result-object v2
 
-    monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    if-eqz v2, :cond_3
 
-    iget-object v0, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->j:LrVr/K;
+    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    invoke-virtual {v0, p1}, LrVr/K;->Q(Ljava/lang/String;)V
+    const/16 v4, 0x1f
 
-    iget-object v0, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->j:LrVr/K;
+    if-lt v3, v4, :cond_2
 
-    invoke-virtual {v0}, LrVr/K;->w()LrVr/h;
+    invoke-static {p1}, Lmyobfuscated/A2/t;->b(Landroid/app/job/JobParameters;)I
+
+    move-result p1
+
+    goto :goto_0
+
+    :cond_2
+    const/16 p1, -0x200
+
+    :goto_0
+    iget-object v3, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->d:Lmyobfuscated/k2/a;
+
+    invoke-virtual {v3, v2, p1}, Lmyobfuscated/k2/a;->R(Lmyobfuscated/o4/j;I)V
+
+    :cond_3
+    iget-object p1, p0, Landroidx/work/impl/background/systemjob/SystemJobService;->a:Landroidx/work/impl/a;
+
+    iget-object p1, p1, Landroidx/work/impl/a;->f:Lmyobfuscated/o4/e;
+
+    invoke-virtual {v0}, Lmyobfuscated/w4/n;->b()Ljava/lang/String;
 
     move-result-object v0
 
-    invoke-virtual {v0, p1}, LrVr/h;->q(Ljava/lang/String;)Z
+    iget-object v2, p1, Lmyobfuscated/o4/e;->k:Ljava/lang/Object;
+
+    monitor-enter v2
+
+    :try_start_0
+    iget-object p1, p1, Lmyobfuscated/o4/e;->i:Ljava/util/HashSet;
+
+    invoke-virtual {p1, v0}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
 
     move-result p1
+
+    monitor-exit v2
 
     xor-int/2addr p1, v1
 
@@ -522,10 +605,9 @@
     :catchall_0
     move-exception p1
 
-    :try_start_1
-    monitor-exit v0
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    monitor-exit v2
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     throw p1
 .end method

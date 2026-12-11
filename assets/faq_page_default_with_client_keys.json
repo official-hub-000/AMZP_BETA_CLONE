@@ -1,0 +1,102 @@
+{
+  "gold_old": {
+    "title": "__subscription_FAQ__",
+    "questions": [
+      {
+        "name": "seperate_packages",
+        "question": "__subscription_buy_separate_packages__",
+        "answer": "__subscription_premium_for_fixed_price__"
+      },
+      {
+        "name": "charged_in_trial",
+        "question": "__subscription_account_was_charged__",
+        "answer": "__subscription_account_is_safe__"
+      },
+      {
+        "name": "cancel_subscription",
+        "question": "__subscription_how_cancel__",
+        "answer": "__subscription_plan_linked_google_account__"
+      },
+      {
+        "name": "charged_without_auth",
+        "question": "__subscription_why_charge_account__",
+        "answer": "__subscription_auto_renewed_google__"
+      },
+      {
+        "name": "multiple_device_use",
+        "question": "__subscription_use_on_both_devices__",
+        "answer": "__subscription_links_google_account__"
+      },
+      {
+        "name": "refund_after_cancel",
+        "question": "__subscription_why_cant_get_refund__",
+        "answer": "__subscription_cancel_free_during_trial__"
+      },
+      {
+        "name": "yearly_charge_query",
+        "question": "__subscription_charged_whole_amount_query__",
+        "answer": "__subscription_payments_made_upfront__"
+      }
+    ]
+  },
+  "plus": {
+    "questions": [
+      {
+        "answer": "",
+        "question": "__monetization_subscription_plan__",
+        "name": "cancel_subscription"
+      },
+      {
+        "answer": "",
+        "question": "__monetization_multiple_devices__",
+        "name": "multiple_device_use"
+      },
+      {
+        "answer": "__monetization_recovering_subscription_description__",
+        "question": "__monetization_recovering_subscription__",
+        "name": "recovering_subscription"
+      },
+      {
+        "answer": "__monetization_auto_renewal_description__",
+        "question": "__monetization_auto_renewal__",
+        "name": "auto_renewal"
+      },
+      {
+        "answer": "__monetization_refund_policy_description__",
+        "question": "__monetization_refund_policy__",
+        "name": "refund_policy"
+      }
+    ],
+    "title": "__subscription_FAQ__"
+  },
+  "pro": {
+    "questions": [
+      {
+        "answer": "",
+        "question": "__monetization_subscription_plan__",
+        "name": "subscription_plan"
+      },
+      {
+        "answer": "",
+        "question": "__monetization_multiple_devices__",
+        "name": "multiple_device_use"
+      },
+      {
+        "answer": "__monetization_recovering_subscription_description__",
+        "question": "__monetization_recovering_subscription__",
+        "name": "recovering_subscription"
+      },
+      {
+        "answer": "__monetization_auto_renewal_description__",
+        "question": "__monetization_auto_renewal__",
+        "name": "auto_renewal"
+      },
+      {
+        "answer": "__monetization_refund_policy_description__",
+        "question": "__monetization_refund_policy__",
+        "name": "refund_policy"
+      }
+    ],
+    "title": "__subscription_FAQ__"
+  }
+}

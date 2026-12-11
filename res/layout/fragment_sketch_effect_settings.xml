@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.socialin.android.photo.effectsnew.component.EyeDropperOverlay android:id="@id/content_space" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <LinearLayout android:gravity="bottom" android:layout_gravity="bottom" android:orientation="vertical" android:id="@id/settings_view" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.ds.picsart.view.editorbottomcontainer.PicsartEditorBottomContainer android:layout_gravity="center" android:id="@id/sliders_container" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/colors_recycler_view" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <LinearLayout android:gravity="center" android:id="@id/background_settings_pattern" android:visibility="gone" android:layout_width="match_parent" android:layout_height="52.0dp">
+            <com.ds.picsart.view.button.PicsartButton android:id="@id/background_settings_image_button" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

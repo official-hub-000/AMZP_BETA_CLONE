@@ -1,0 +1,83 @@
+{
+    "name": "GraphNewHairColor",
+    "creator_name": "REffect",
+    "mipmap": {
+        "small": [-1],
+        "medium": [-1],
+        "large": [-1]
+    },
+    "graph": {
+        "source": {
+            "kernel": "Image_ARGB_8888"
+        },
+        "shape": {
+            "kernel":"ShapeOf",
+            "inputs": {
+                "input":"source.value"
+            }
+        },
+        "solidColor": {
+            "kernel":"SolidColor",
+            "inputs": {
+                "size":"shape.size",
+                "color":{}
+            }
+        },
+        "gray": {
+            "kernel": "CPU:Gray",
+            "inputs": {
+                "image": "source.value"
+            }
+        },
+        "blend": {
+            "kernel": "PSBlend",
+            "inputs":{
+                "bottom":"gray.output",
+                "top":"solidColor.output",
+                "blend_mode":{
+                    "value":11
+                }
+            }
+        },
+        "hsl": {
+            "kernel": "HSL",
+            "inputs": {
+                "source": "blend.output",
+                "hue": { "value": 0.0 },
+                "saturation": {},
+                "lightness": { "value": 0.0 }
+            }
+        },
+        "destination": {
+            "kernel": "Image",
+            "inputs": {
+                "value": "hsl.output"
+            }
+        }
+    },
+    "params": {
+        "amount": {
+            "parameterType": "kParameterInvertFade",
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 50,
+            "type": "Int",
+            "minValue": 0
+        },
+        "saturation": {
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 50,
+            "type": "Float",
+            "minValue": 0,
+            "realMaxValue": 1.0,
+            "realMinValue": -0.2,
+            "graphNode": "hsl->saturation"
+        },
+        "color": {
+            "type": "Color",
+            "value": 16711680,
+            "graphNode": "solidColor->color"
+        }
+    }
+}

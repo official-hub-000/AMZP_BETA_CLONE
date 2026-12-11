@@ -43,7 +43,7 @@
 
 
 # virtual methods
-.method protected canEqual(Ljava/lang/Object;)Z
+.method public canEqual(Ljava/lang/Object;)Z
     .locals 0
 
     instance-of p1, p1, Lcom/applovin/impl/sdk/AppLovinError;
@@ -139,30 +139,28 @@
 .end method
 
 .method public hashCode()I
-    .locals 3
+    .locals 2
 
     invoke-virtual {p0}, Lcom/applovin/impl/sdk/AppLovinError;->getCode()I
 
     move-result v0
 
-    const/16 v1, 0x3b
-
-    add-int/2addr v0, v1
+    add-int/lit8 v0, v0, 0x3b
 
     invoke-virtual {p0}, Lcom/applovin/impl/sdk/AppLovinError;->getMessage()Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v1
 
-    mul-int/2addr v0, v1
+    mul-int/lit8 v0, v0, 0x3b
 
-    if-nez v2, :cond_0
+    if-nez v1, :cond_0
 
     const/16 v1, 0x2b
 
     goto :goto_0
 
     :cond_0
-    invoke-virtual {v2}, Ljava/lang/Object;->hashCode()I
+    invoke-virtual {v1}, Ljava/lang/Object;->hashCode()I
 
     move-result v1
 
@@ -177,11 +175,9 @@
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v1, "AppLovinError(code="
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {p0}, Lcom/applovin/impl/sdk/AppLovinError;->getCode()I
 

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_gravity="center" android:id="@id/parent_layout" android:background="@color/light_canvas" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:fresco="http://schemas.android.com/apk/res-auto">
+    <com.picsart.studio.utils.DynamicHeightImageView android:layout_gravity="center" android:id="@id/item_image" android:layout_width="match_parent" android:layout_height="wrap_content" fresco:actualImageScaleType="fitCenter" fresco:layout_constraintBottom_toBottomOf="parent" fresco:layout_constraintEnd_toEndOf="parent" fresco:layout_constraintStart_toStartOf="parent" fresco:layout_constraintTop_toTopOf="parent" />
+    <com.picsart.studio.views.PicsartProgressBar android:layout_gravity="center" android:id="@id/item_progress_bar" android:visibility="gone" android:layout_width="24.0dp" android:layout_height="24.0dp" fresco:layout_constraintBottom_toBottomOf="parent" fresco:layout_constraintEnd_toEndOf="parent" fresco:layout_constraintStart_toStartOf="parent" fresco:layout_constraintTop_toTopOf="parent" />
+</FrameLayout>

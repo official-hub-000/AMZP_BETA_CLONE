@@ -1,0 +1,55 @@
+{
+  "tools": {
+    "hairstyle": {
+      "license": "credit",
+      "payment": {
+        "touchpoint": "try",
+        "tool_id": "hairstyles.pap-haircuts",
+        "subscription_offer_touchpoint": "hairstyle_credits"
+      }
+    },
+    "ai_filters": {
+      "license": "credit",
+      "payment": {
+        "touchpoint": "try",
+        "tool_id": "ai_filters",
+        "subscription_offer_touchpoint": "editor_effect_genai"
+      }
+    },
+    "hd_portrait": {
+      "license": "subscription",
+      "payment": {
+        "touchpoint": "apply",
+        "subscription_offer_touchpoint": "editor_object_hd_portrait"
+      }
+    },
+    "eye_bag_removal": {
+      "license": "subscription",
+      "payment": {
+        "touchpoint": "apply",
+        "subscription_offer_touchpoint": "editor_eye_bag"
+      }
+    },
+    "wrinkle_removal": {
+      "license": "subscription",
+      "payment": {
+        "touchpoint": "apply",
+        "subscription_offer_touchpoint": "editor_wrinkle"
+      }
+    },
+    "makeup": {
+      "license": "subscription",
+      "payment": {
+        "touchpoint": "apply",
+        "subscription_offer_touchpoint": "editor_object_makeup"
+      }
+    },
+    "face_transformation": {
+      "license": "subscription",
+      "payment": {
+        "touchpoint": "apply",
+        "subscription_offer_touchpoint": "editor_object_face_transformation"
+      }
+    }
+  }
+}

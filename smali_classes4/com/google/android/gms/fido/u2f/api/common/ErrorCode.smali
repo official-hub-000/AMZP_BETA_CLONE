@@ -42,9 +42,7 @@
 
 .field public static final enum TIMEOUT:Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
 
-.field private static final zza:Ljava/lang/String;
-
-.field private static final synthetic zzb:[Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
+.field public static final synthetic a:[Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
 
 
 # instance fields
@@ -53,7 +51,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 8
+    .locals 13
 
     new-instance v0, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
 
@@ -67,67 +65,71 @@
 
     new-instance v1, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
 
-    const-string v2, "OTHER_ERROR"
+    const-string v3, "OTHER_ERROR"
 
-    const/4 v3, 0x1
+    const/4 v4, 0x1
 
-    invoke-direct {v1, v2, v3, v3}, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
+    invoke-direct {v1, v3, v4, v4}, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
 
     sput-object v1, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;->OTHER_ERROR:Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
 
-    new-instance v2, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
-
-    const-string v3, "BAD_REQUEST"
-
-    const/4 v4, 0x2
-
-    invoke-direct {v2, v3, v4, v4}, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
-
-    sput-object v2, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;->BAD_REQUEST:Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
-
     new-instance v3, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
 
-    const-string v4, "CONFIGURATION_UNSUPPORTED"
+    const-string v5, "BAD_REQUEST"
 
-    const/4 v5, 0x3
+    const/4 v6, 0x2
 
-    invoke-direct {v3, v4, v5, v5}, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
+    invoke-direct {v3, v5, v6, v6}, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
 
-    sput-object v3, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;->CONFIGURATION_UNSUPPORTED:Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
-
-    new-instance v4, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
-
-    const-string v5, "DEVICE_INELIGIBLE"
-
-    const/4 v6, 0x4
-
-    invoke-direct {v4, v5, v6, v6}, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
-
-    sput-object v4, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;->DEVICE_INELIGIBLE:Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
+    sput-object v3, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;->BAD_REQUEST:Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
 
     new-instance v5, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
 
-    const-string v6, "TIMEOUT"
+    const-string v7, "CONFIGURATION_UNSUPPORTED"
 
-    const/4 v7, 0x5
+    const/4 v8, 0x3
 
-    invoke-direct {v5, v6, v7, v7}, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
+    invoke-direct {v5, v7, v8, v8}, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
 
-    sput-object v5, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;->TIMEOUT:Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
+    sput-object v5, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;->CONFIGURATION_UNSUPPORTED:Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
 
-    filled-new-array/range {v0 .. v5}, [Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
+    new-instance v7, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
 
-    move-result-object v0
+    const-string v9, "DEVICE_INELIGIBLE"
 
-    sput-object v0, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;->zzb:[Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
+    const/4 v10, 0x4
 
-    const-class v0, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
+    invoke-direct {v7, v9, v10, v10}, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
 
-    invoke-virtual {v0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+    sput-object v7, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;->DEVICE_INELIGIBLE:Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
 
-    move-result-object v0
+    new-instance v9, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
 
-    sput-object v0, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;->zza:Ljava/lang/String;
+    const-string v11, "TIMEOUT"
+
+    const/4 v12, 0x5
+
+    invoke-direct {v9, v11, v12, v12}, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;-><init>(Ljava/lang/String;II)V
+
+    sput-object v9, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;->TIMEOUT:Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
+
+    const/4 v11, 0x6
+
+    new-array v11, v11, [Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
+
+    aput-object v0, v11, v2
+
+    aput-object v1, v11, v4
+
+    aput-object v3, v11, v6
+
+    aput-object v5, v11, v8
+
+    aput-object v7, v11, v10
+
+    aput-object v9, v11, v12
+
+    sput-object v11, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;->a:[Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
 
     new-instance v0, Lcom/google/android/gms/fido/u2f/api/common/zzc;
 
@@ -138,7 +140,7 @@
     return-void
 .end method
 
-.method private constructor <init>(Ljava/lang/String;II)V
+.method public constructor <init>(Ljava/lang/String;II)V
     .locals 0
 
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
@@ -198,7 +200,7 @@
 .method public static values()[Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
     .locals 1
 
-    sget-object v0, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;->zzb:[Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
+    sget-object v0, Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;->a:[Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;
 
     invoke-virtual {v0}, [Lcom/google/android/gms/fido/u2f/api/common/ErrorCode;->clone()Ljava/lang/Object;
 

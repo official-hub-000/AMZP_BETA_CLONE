@@ -1,36 +1,36 @@
 .class public Lcom/google/android/material/internal/NavigationMenuItemView;
-.super Lcom/google/android/material/internal/XSt;
+.super Lmyobfuscated/vh/e;
 
 # interfaces
-.implements Landroidx/appcompat/view/menu/Enc$xfY;
+.implements Lmyobfuscated/t/w;
 
 
 # static fields
-.field private static final oiZ:[I
+.field public static final G:[I
 
 
 # instance fields
-.field private AI:Landroidx/appcompat/view/menu/cY;
+.field public A:Landroid/widget/FrameLayout;
 
-.field private AM:I
+.field public B:Lmyobfuscated/t/m;
 
-.field private M:Z
+.field public C:Landroid/content/res/ColorStateList;
 
-.field private final Yd:Lw9w/xfY;
+.field public D:Z
 
-.field private Zq:Landroid/widget/FrameLayout;
+.field public E:Landroid/graphics/drawable/Drawable;
 
-.field e:Z
+.field public final F:Lmyobfuscated/B3/w;
 
-.field private e0E:Landroid/graphics/drawable/Drawable;
+.field public v:I
 
-.field n:Z
+.field public w:Z
 
-.field private rs:Z
+.field public x:Z
 
-.field private t:Landroid/content/res/ColorStateList;
+.field public final y:Z
 
-.field private final w0:Landroid/widget/CheckedTextView;
+.field public final z:Landroid/widget/CheckedTextView;
 
 
 # direct methods
@@ -43,61 +43,53 @@
 
     move-result-object v0
 
-    sput-object v0, Lcom/google/android/material/internal/NavigationMenuItemView;->oiZ:[I
+    sput-object v0, Lcom/google/android/material/internal/NavigationMenuItemView;->G:[I
 
     return-void
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .locals 3
 
-    const/4 v0, 0x0
-
-    invoke-direct {p0, p1, p2, v0}, Lcom/google/android/material/internal/NavigationMenuItemView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-
-    return-void
-.end method
-
-.method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 2
-
-    invoke-direct {p0, p1, p2, p3}, Lcom/google/android/material/internal/XSt;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+    invoke-direct {p0, p1, p2}, Lmyobfuscated/vh/e;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
 
     const/4 p2, 0x1
 
-    iput-boolean p2, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->n:Z
+    iput-boolean p2, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->y:Z
 
-    new-instance p3, Lcom/google/android/material/internal/NavigationMenuItemView$xfY;
+    new-instance v0, Lmyobfuscated/B3/w;
 
-    invoke-direct {p3, p0}, Lcom/google/android/material/internal/NavigationMenuItemView$xfY;-><init>(Lcom/google/android/material/internal/NavigationMenuItemView;)V
+    const/16 v1, 0xd
 
-    iput-object p3, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->Yd:Lw9w/xfY;
+    invoke-direct {v0, p0, v1}, Lmyobfuscated/B3/w;-><init>(Ljava/lang/Object;I)V
 
-    const/4 v0, 0x0
+    iput-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->F:Lmyobfuscated/B3/w;
 
-    invoke-virtual {p0, v0}, Landroidx/appcompat/widget/LinearLayoutCompat;->setOrientation(I)V
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v1}, Landroidx/appcompat/widget/LinearLayoutCompat;->setOrientation(I)V
 
     invoke-static {p1}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
 
-    move-result-object v0
+    move-result-object v1
 
-    sget v1, LsfJ/c;->uKP:I
+    const v2, 0x7f0d0124
 
-    invoke-virtual {v0, v1, p0, p2}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;Z)Landroid/view/View;
+    invoke-virtual {v1, v2, p0, p2}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;Z)Landroid/view/View;
 
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p1
 
-    sget v0, LsfJ/h;->j:I
+    const v1, 0x7f070140
 
-    invoke-virtual {p1, v0}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+    invoke-virtual {p1, v1}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
 
     move-result p1
 
     invoke-virtual {p0, p1}, Lcom/google/android/material/internal/NavigationMenuItemView;->setIconSize(I)V
 
-    sget p1, LsfJ/V;->q:I
+    const p1, 0x7f0a05a8
 
     invoke-virtual {p0, p1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
@@ -105,107 +97,13 @@
 
     check-cast p1, Landroid/widget/CheckedTextView;
 
-    iput-object p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->w0:Landroid/widget/CheckedTextView;
+    iput-object p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->z:Landroid/widget/CheckedTextView;
 
     invoke-virtual {p1, p2}, Landroid/view/View;->setDuplicateParentStateEnabled(Z)V
 
-    invoke-static {p1, p3}, Lw9w/Xo;->h(Landroid/view/View;Lw9w/xfY;)V
+    invoke-static {p1, v0}, Lmyobfuscated/F1/h0;->o(Landroid/view/View;Lmyobfuscated/F1/b;)V
 
     return-void
-.end method
-
-.method private Bb()Landroid/graphics/drawable/StateListDrawable;
-    .locals 4
-
-    new-instance v0, Landroid/util/TypedValue;
-
-    invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
-
-    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
-
-    move-result-object v1
-
-    sget v2, LTnI/xfY;->ah:I
-
-    const/4 v3, 0x1
-
-    invoke-virtual {v1, v2, v0, v3}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_0
-
-    new-instance v1, Landroid/graphics/drawable/StateListDrawable;
-
-    invoke-direct {v1}, Landroid/graphics/drawable/StateListDrawable;-><init>()V
-
-    sget-object v2, Lcom/google/android/material/internal/NavigationMenuItemView;->oiZ:[I
-
-    new-instance v3, Landroid/graphics/drawable/ColorDrawable;
-
-    iget v0, v0, Landroid/util/TypedValue;->data:I
-
-    invoke-direct {v3, v0}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
-
-    invoke-virtual {v1, v2, v3}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
-
-    new-instance v0, Landroid/graphics/drawable/ColorDrawable;
-
-    const/4 v2, 0x0
-
-    invoke-direct {v0, v2}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
-
-    sget-object v2, Landroid/view/ViewGroup;->EMPTY_STATE_SET:[I
-
-    invoke-virtual {v1, v2, v0}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
-
-    return-object v1
-
-    :cond_0
-    const/4 v0, 0x0
-
-    return-object v0
-.end method
-
-.method private Jd()Z
-    .locals 1
-
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->AI:Landroidx/appcompat/view/menu/cY;
-
-    invoke-virtual {v0}, Landroidx/appcompat/view/menu/cY;->getTitle()Ljava/lang/CharSequence;
-
-    move-result-object v0
-
-    if-nez v0, :cond_0
-
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->AI:Landroidx/appcompat/view/menu/cY;
-
-    invoke-virtual {v0}, Landroidx/appcompat/view/menu/cY;->getIcon()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v0
-
-    if-nez v0, :cond_0
-
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->AI:Landroidx/appcompat/view/menu/cY;
-
-    invoke-virtual {v0}, Landroidx/appcompat/view/menu/cY;->getActionView()Landroid/view/View;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_0
-
-    const/4 v0, 0x1
-
-    return v0
-
-    :cond_0
-    const/4 v0, 0x0
-
-    return v0
 .end method
 
 .method private setActionView(Landroid/view/View;)V
@@ -213,11 +111,11 @@
 
     if-eqz p1, :cond_2
 
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->Zq:Landroid/widget/FrameLayout;
+    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->A:Landroid/widget/FrameLayout;
 
     if-nez v0, :cond_0
 
-    sget v0, LsfJ/V;->R6:I
+    const v0, 0x7f0a05a7
 
     invoke-virtual {p0, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
@@ -231,7 +129,7 @@
 
     check-cast v0, Landroid/widget/FrameLayout;
 
-    iput-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->Zq:Landroid/widget/FrameLayout;
+    iput-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->A:Landroid/widget/FrameLayout;
 
     :cond_0
     invoke-virtual {p1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
@@ -249,11 +147,11 @@
     invoke-virtual {v0, p1}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
     :cond_1
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->Zq:Landroid/widget/FrameLayout;
+    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->A:Landroid/widget/FrameLayout;
 
     invoke-virtual {v0}, Landroid/view/ViewGroup;->removeAllViews()V
 
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->Zq:Landroid/widget/FrameLayout;
+    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->A:Landroid/widget/FrameLayout;
 
     invoke-virtual {v0, p1}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
@@ -261,247 +159,248 @@
     return-void
 .end method
 
-.method private x1()V
-    .locals 2
 
-    invoke-direct {p0}, Lcom/google/android/material/internal/NavigationMenuItemView;->Jd()Z
+# virtual methods
+.method public final b(Lmyobfuscated/t/m;)V
+    .locals 6
+
+    iput-object p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->B:Lmyobfuscated/t/m;
+
+    iget v0, p1, Lmyobfuscated/t/m;->a:I
+
+    if-lez v0, :cond_0
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setId(I)V
+
+    :cond_0
+    invoke-virtual {p1}, Lmyobfuscated/t/m;->isVisible()Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
-
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->w0:Landroid/widget/CheckedTextView;
-
     const/16 v1, 0x8
 
-    invoke-virtual {v0, v1}, Landroid/widget/CheckedTextView;->setVisibility(I)V
-
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->Zq:Landroid/widget/FrameLayout;
+    const/4 v2, 0x0
 
     if-eqz v0, :cond_1
 
-    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v0
-
-    check-cast v0, Landroidx/appcompat/widget/LinearLayoutCompat$xfY;
-
-    const/4 v1, -0x1
-
-    iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->width:I
-
-    iget-object v1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->Zq:Landroid/widget/FrameLayout;
-
-    invoke-virtual {v1, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-
-    return-void
-
-    :cond_0
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->w0:Landroid/widget/CheckedTextView;
-
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Landroid/widget/CheckedTextView;->setVisibility(I)V
-
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->Zq:Landroid/widget/FrameLayout;
-
-    if-eqz v0, :cond_1
-
-    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v0
-
-    check-cast v0, Landroidx/appcompat/widget/LinearLayoutCompat$xfY;
-
-    const/4 v1, -0x2
-
-    iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->width:I
-
-    iget-object v1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->Zq:Landroid/widget/FrameLayout;
-
-    invoke-virtual {v1, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-
-    :cond_1
-    return-void
-.end method
-
-
-# virtual methods
-.method public R6()Z
-    .locals 1
-
-    const/4 v0, 0x0
-
-    return v0
-.end method
-
-.method public Z5u()V
-    .locals 2
-
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->Zq:Landroid/widget/FrameLayout;
-
-    if-eqz v0, :cond_0
-
-    invoke-virtual {v0}, Landroid/view/ViewGroup;->removeAllViews()V
-
-    :cond_0
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->w0:Landroid/widget/CheckedTextView;
-
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1, v1, v1, v1}, Landroid/widget/TextView;->setCompoundDrawables(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
-
-    return-void
-.end method
-
-.method public cD(Landroidx/appcompat/view/menu/cY;I)V
-    .locals 0
-
-    iput-object p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->AI:Landroidx/appcompat/view/menu/cY;
-
-    invoke-virtual {p1}, Landroidx/appcompat/view/menu/cY;->getItemId()I
-
-    move-result p2
-
-    if-lez p2, :cond_0
-
-    invoke-virtual {p1}, Landroidx/appcompat/view/menu/cY;->getItemId()I
-
-    move-result p2
-
-    invoke-virtual {p0, p2}, Landroid/view/View;->setId(I)V
-
-    :cond_0
-    invoke-virtual {p1}, Landroidx/appcompat/view/menu/cY;->isVisible()Z
-
-    move-result p2
-
-    if-eqz p2, :cond_1
-
-    const/4 p2, 0x0
+    move v0, v2
 
     goto :goto_0
 
     :cond_1
-    const/16 p2, 0x8
+    move v0, v1
 
     :goto_0
-    invoke-virtual {p0, p2}, Landroid/view/View;->setVisibility(I)V
+    invoke-virtual {p0, v0}, Landroid/view/View;->setVisibility(I)V
 
     invoke-virtual {p0}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
 
-    move-result-object p2
+    move-result-object v0
 
-    if-nez p2, :cond_2
+    if-nez v0, :cond_3
 
-    invoke-direct {p0}, Lcom/google/android/material/internal/NavigationMenuItemView;->Bb()Landroid/graphics/drawable/StateListDrawable;
+    new-instance v0, Landroid/util/TypedValue;
 
-    move-result-object p2
+    invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
 
-    invoke-static {p0, p2}, Lw9w/Xo;->tEh(Landroid/view/View;Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
+
+    move-result-object v3
+
+    const v4, 0x7f04013c
+
+    const/4 v5, 0x1
+
+    invoke-virtual {v3, v4, v0, v5}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_2
+
+    new-instance v3, Landroid/graphics/drawable/StateListDrawable;
+
+    invoke-direct {v3}, Landroid/graphics/drawable/StateListDrawable;-><init>()V
+
+    new-instance v4, Landroid/graphics/drawable/ColorDrawable;
+
+    iget v0, v0, Landroid/util/TypedValue;->data:I
+
+    invoke-direct {v4, v0}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+
+    sget-object v0, Lcom/google/android/material/internal/NavigationMenuItemView;->G:[I
+
+    invoke-virtual {v3, v0, v4}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+
+    new-instance v0, Landroid/graphics/drawable/ColorDrawable;
+
+    invoke-direct {v0, v2}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+
+    sget-object v4, Landroid/view/ViewGroup;->EMPTY_STATE_SET:[I
+
+    invoke-virtual {v3, v4, v0}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+
+    goto :goto_1
 
     :cond_2
-    invoke-virtual {p1}, Landroidx/appcompat/view/menu/cY;->isCheckable()Z
+    const/4 v3, 0x0
 
-    move-result p2
+    :goto_1
+    sget-object v0, Lmyobfuscated/F1/h0;->a:Ljava/util/WeakHashMap;
 
-    invoke-virtual {p0, p2}, Lcom/google/android/material/internal/NavigationMenuItemView;->setCheckable(Z)V
+    invoke-virtual {p0, v3}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    invoke-virtual {p1}, Landroidx/appcompat/view/menu/cY;->isChecked()Z
+    :cond_3
+    invoke-virtual {p1}, Lmyobfuscated/t/m;->isCheckable()Z
 
-    move-result p2
+    move-result v0
 
-    invoke-virtual {p0, p2}, Lcom/google/android/material/internal/NavigationMenuItemView;->setChecked(Z)V
+    invoke-virtual {p0, v0}, Lcom/google/android/material/internal/NavigationMenuItemView;->setCheckable(Z)V
 
-    invoke-virtual {p1}, Landroidx/appcompat/view/menu/cY;->isEnabled()Z
+    invoke-virtual {p1}, Lmyobfuscated/t/m;->isChecked()Z
 
-    move-result p2
+    move-result v0
 
-    invoke-virtual {p0, p2}, Landroid/view/View;->setEnabled(Z)V
+    invoke-virtual {p0, v0}, Lcom/google/android/material/internal/NavigationMenuItemView;->setChecked(Z)V
 
-    invoke-virtual {p1}, Landroidx/appcompat/view/menu/cY;->getTitle()Ljava/lang/CharSequence;
+    invoke-virtual {p1}, Lmyobfuscated/t/m;->isEnabled()Z
 
-    move-result-object p2
+    move-result v0
 
-    invoke-virtual {p0, p2}, Lcom/google/android/material/internal/NavigationMenuItemView;->setTitle(Ljava/lang/CharSequence;)V
+    invoke-virtual {p0, v0}, Landroid/view/View;->setEnabled(Z)V
 
-    invoke-virtual {p1}, Landroidx/appcompat/view/menu/cY;->getIcon()Landroid/graphics/drawable/Drawable;
+    iget-object v0, p1, Lmyobfuscated/t/m;->e:Ljava/lang/CharSequence;
 
-    move-result-object p2
+    invoke-virtual {p0, v0}, Lcom/google/android/material/internal/NavigationMenuItemView;->setTitle(Ljava/lang/CharSequence;)V
 
-    invoke-virtual {p0, p2}, Lcom/google/android/material/internal/NavigationMenuItemView;->setIcon(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {p1}, Lmyobfuscated/t/m;->getIcon()Landroid/graphics/drawable/Drawable;
 
-    invoke-virtual {p1}, Landroidx/appcompat/view/menu/cY;->getActionView()Landroid/view/View;
+    move-result-object v0
 
-    move-result-object p2
+    invoke-virtual {p0, v0}, Lcom/google/android/material/internal/NavigationMenuItemView;->setIcon(Landroid/graphics/drawable/Drawable;)V
 
-    invoke-direct {p0, p2}, Lcom/google/android/material/internal/NavigationMenuItemView;->setActionView(Landroid/view/View;)V
+    invoke-virtual {p1}, Lmyobfuscated/t/m;->getActionView()Landroid/view/View;
 
-    invoke-virtual {p1}, Landroidx/appcompat/view/menu/cY;->getContentDescription()Ljava/lang/CharSequence;
+    move-result-object v0
 
-    move-result-object p2
+    invoke-direct {p0, v0}, Lcom/google/android/material/internal/NavigationMenuItemView;->setActionView(Landroid/view/View;)V
 
-    invoke-virtual {p0, p2}, Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
+    iget-object v0, p1, Lmyobfuscated/t/m;->q:Ljava/lang/CharSequence;
 
-    invoke-virtual {p1}, Landroidx/appcompat/view/menu/cY;->getTooltipText()Ljava/lang/CharSequence;
+    invoke-virtual {p0, v0}, Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
+
+    iget-object p1, p1, Lmyobfuscated/t/m;->r:Ljava/lang/CharSequence;
+
+    invoke-static {p0, p1}, Lmyobfuscated/rL/q;->P(Landroid/view/View;Ljava/lang/CharSequence;)V
+
+    iget-object p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->B:Lmyobfuscated/t/m;
+
+    iget-object v0, p1, Lmyobfuscated/t/m;->e:Ljava/lang/CharSequence;
+
+    iget-object v3, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->z:Landroid/widget/CheckedTextView;
+
+    if-nez v0, :cond_4
+
+    invoke-virtual {p1}, Lmyobfuscated/t/m;->getIcon()Landroid/graphics/drawable/Drawable;
 
     move-result-object p1
 
-    invoke-static {p0, p1}, Landroidx/appcompat/widget/Xo;->hUw(Landroid/view/View;Ljava/lang/CharSequence;)V
+    if-nez p1, :cond_4
 
-    invoke-direct {p0}, Lcom/google/android/material/internal/NavigationMenuItemView;->x1()V
+    iget-object p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->B:Lmyobfuscated/t/m;
 
+    invoke-virtual {p1}, Lmyobfuscated/t/m;->getActionView()Landroid/view/View;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_4
+
+    invoke-virtual {v3, v1}, Landroid/widget/CheckedTextView;->setVisibility(I)V
+
+    iget-object p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->A:Landroid/widget/FrameLayout;
+
+    if-eqz p1, :cond_5
+
+    invoke-virtual {p1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object p1
+
+    check-cast p1, Lmyobfuscated/u/i0;
+
+    const/4 v0, -0x1
+
+    iput v0, p1, Landroid/widget/LinearLayout$LayoutParams;->width:I
+
+    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->A:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v0, p1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    return-void
+
+    :cond_4
+    invoke-virtual {v3, v2}, Landroid/widget/CheckedTextView;->setVisibility(I)V
+
+    iget-object p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->A:Landroid/widget/FrameLayout;
+
+    if-eqz p1, :cond_5
+
+    invoke-virtual {p1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object p1
+
+    check-cast p1, Lmyobfuscated/u/i0;
+
+    const/4 v0, -0x2
+
+    iput v0, p1, Landroid/widget/LinearLayout$LayoutParams;->width:I
+
+    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->A:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v0, p1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_5
     return-void
 .end method
 
-.method public getItemData()Landroidx/appcompat/view/menu/cY;
+.method public getItemData()Lmyobfuscated/t/m;
     .locals 1
 
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->AI:Landroidx/appcompat/view/menu/cY;
+    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->B:Lmyobfuscated/t/m;
 
     return-object v0
 .end method
 
-.method public nvG(Landroidx/appcompat/view/menu/cY;Z)V
-    .locals 0
-
-    iput-boolean p2, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->n:Z
-
-    const/4 p2, 0x0
-
-    invoke-virtual {p0, p1, p2}, Lcom/google/android/material/internal/NavigationMenuItemView;->cD(Landroidx/appcompat/view/menu/cY;I)V
-
-    return-void
-.end method
-
-.method protected onCreateDrawableState(I)[I
+.method public final onCreateDrawableState(I)[I
     .locals 1
 
     add-int/lit8 p1, p1, 0x1
 
-    invoke-super {p0, p1}, Landroid/view/View;->onCreateDrawableState(I)[I
+    invoke-super {p0, p1}, Landroid/view/ViewGroup;->onCreateDrawableState(I)[I
 
     move-result-object p1
 
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->AI:Landroidx/appcompat/view/menu/cY;
+    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->B:Lmyobfuscated/t/m;
 
     if-eqz v0, :cond_0
 
-    invoke-virtual {v0}, Landroidx/appcompat/view/menu/cY;->isCheckable()Z
+    invoke-virtual {v0}, Lmyobfuscated/t/m;->isCheckable()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->AI:Landroidx/appcompat/view/menu/cY;
+    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->B:Lmyobfuscated/t/m;
 
-    invoke-virtual {v0}, Landroidx/appcompat/view/menu/cY;->isChecked()Z
+    invoke-virtual {v0}, Lmyobfuscated/t/m;->isChecked()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    sget-object v0, Lcom/google/android/material/internal/NavigationMenuItemView;->oiZ:[I
+    sget-object v0, Lcom/google/android/material/internal/NavigationMenuItemView;->G:[I
 
     invoke-static {p1, v0}, Landroid/view/View;->mergeDrawableStates([I[I)[I
 
@@ -514,19 +413,19 @@
 
     invoke-virtual {p0}, Landroid/view/View;->refreshDrawableState()V
 
-    iget-boolean v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->e:Z
+    iget-boolean v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->x:Z
 
     if-eq v0, p1, :cond_0
 
-    iput-boolean p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->e:Z
+    iput-boolean p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->x:Z
 
-    iget-object p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->Yd:Lw9w/xfY;
+    iget-object p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->z:Landroid/widget/CheckedTextView;
 
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->w0:Landroid/widget/CheckedTextView;
+    const/16 v0, 0x800
 
-    const/16 v1, 0x800
+    iget-object v1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->F:Lmyobfuscated/B3/w;
 
-    invoke-virtual {p1, v0, v1}, Lw9w/xfY;->db(Landroid/view/View;I)V
+    invoke-virtual {v1, p1, v0}, Lmyobfuscated/F1/b;->h(Landroid/view/View;I)V
 
     :cond_0
     return-void
@@ -537,11 +436,9 @@
 
     invoke-virtual {p0}, Landroid/view/View;->refreshDrawableState()V
 
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->w0:Landroid/widget/CheckedTextView;
+    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->z:Landroid/widget/CheckedTextView;
 
     invoke-virtual {v0, p1}, Landroid/widget/CheckedTextView;->setChecked(Z)V
-
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->w0:Landroid/widget/CheckedTextView;
 
     invoke-virtual {v0}, Landroid/widget/TextView;->getTypeface()Landroid/graphics/Typeface;
 
@@ -549,7 +446,7 @@
 
     if-eqz p1, :cond_0
 
-    iget-boolean p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->n:Z
+    iget-boolean p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->y:Z
 
     if-eqz p1, :cond_0
 
@@ -589,7 +486,7 @@
 
     if-eqz p1, :cond_2
 
-    iget-boolean v1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->rs:Z
+    iget-boolean v1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->D:Z
 
     if-eqz v1, :cond_1
 
@@ -607,31 +504,27 @@
     move-result-object p1
 
     :goto_0
-    invoke-static {p1}, LAa/xfY;->IB(Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
-
-    move-result-object p1
-
     invoke-virtual {p1}, Landroid/graphics/drawable/Drawable;->mutate()Landroid/graphics/drawable/Drawable;
 
     move-result-object p1
 
-    iget-object v1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->t:Landroid/content/res/ColorStateList;
+    iget-object v1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->C:Landroid/content/res/ColorStateList;
 
-    invoke-static {p1, v1}, LAa/xfY;->pM1(Landroid/graphics/drawable/Drawable;Landroid/content/res/ColorStateList;)V
+    invoke-static {p1, v1}, Lmyobfuscated/w1/a;->h(Landroid/graphics/drawable/Drawable;Landroid/content/res/ColorStateList;)V
 
     :cond_1
-    iget v1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->AM:I
+    iget v1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->v:I
 
     invoke-virtual {p1, v0, v0, v1, v1}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
 
     goto :goto_1
 
     :cond_2
-    iget-boolean v1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->M:Z
+    iget-boolean v1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->w:Z
 
     if-eqz v1, :cond_4
 
-    iget-object p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->e0E:Landroid/graphics/drawable/Drawable;
+    iget-object p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->E:Landroid/graphics/drawable/Drawable;
 
     if-nez p1, :cond_3
 
@@ -639,38 +532,40 @@
 
     move-result-object p1
 
-    sget v1, LsfJ/XSt;->T:I
-
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
-    move-result-object v2
+    move-result-object v1
 
-    invoke-virtual {v2}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
+    invoke-virtual {v1}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
 
-    move-result-object v2
+    move-result-object v1
 
-    invoke-static {p1, v1, v2}, LzEz/c;->q(Landroid/content/res/Resources;ILandroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;
+    sget-object v2, Lmyobfuscated/u1/p;->a:Ljava/lang/ThreadLocal;
+
+    const v2, 0x7f080b8f
+
+    invoke-static {p1, v2, v1}, Lmyobfuscated/u1/i;->a(Landroid/content/res/Resources;ILandroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;
 
     move-result-object p1
 
-    iput-object p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->e0E:Landroid/graphics/drawable/Drawable;
+    iput-object p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->E:Landroid/graphics/drawable/Drawable;
 
     if-eqz p1, :cond_3
 
-    iget v1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->AM:I
+    iget v1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->v:I
 
     invoke-virtual {p1, v0, v0, v1, v1}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
 
     :cond_3
-    iget-object p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->e0E:Landroid/graphics/drawable/Drawable;
+    iget-object p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->E:Landroid/graphics/drawable/Drawable;
 
     :cond_4
     :goto_1
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->w0:Landroid/widget/CheckedTextView;
+    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->z:Landroid/widget/CheckedTextView;
 
     const/4 v1, 0x0
 
-    invoke-static {v0, p1, v1, v1, v1}, Landroidx/core/widget/D;->T(Landroid/widget/TextView;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v0, p1, v1, v1, v1}, Landroid/widget/TextView;->setCompoundDrawablesRelative(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
 
     return-void
 .end method
@@ -678,7 +573,7 @@
 .method public setIconPadding(I)V
     .locals 1
 
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->w0:Landroid/widget/CheckedTextView;
+    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->z:Landroid/widget/CheckedTextView;
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setCompoundDrawablePadding(I)V
 
@@ -688,15 +583,15 @@
 .method public setIconSize(I)V
     .locals 0
 
-    iput p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->AM:I
+    iput p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->v:I
 
     return-void
 .end method
 
-.method setIconTintList(Landroid/content/res/ColorStateList;)V
+.method public setIconTintList(Landroid/content/res/ColorStateList;)V
     .locals 0
 
-    iput-object p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->t:Landroid/content/res/ColorStateList;
+    iput-object p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->C:Landroid/content/res/ColorStateList;
 
     if-eqz p1, :cond_0
 
@@ -708,13 +603,13 @@
     const/4 p1, 0x0
 
     :goto_0
-    iput-boolean p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->rs:Z
+    iput-boolean p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->D:Z
 
-    iget-object p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->AI:Landroidx/appcompat/view/menu/cY;
+    iget-object p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->B:Lmyobfuscated/t/m;
 
     if-eqz p1, :cond_1
 
-    invoke-virtual {p1}, Landroidx/appcompat/view/menu/cY;->getIcon()Landroid/graphics/drawable/Drawable;
+    invoke-virtual {p1}, Lmyobfuscated/t/m;->getIcon()Landroid/graphics/drawable/Drawable;
 
     move-result-object p1
 
@@ -727,7 +622,7 @@
 .method public setMaxLines(I)V
     .locals 1
 
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->w0:Landroid/widget/CheckedTextView;
+    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->z:Landroid/widget/CheckedTextView;
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setMaxLines(I)V
 
@@ -737,7 +632,7 @@
 .method public setNeedsEmptyIcon(Z)V
     .locals 0
 
-    iput-boolean p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->M:Z
+    iput-boolean p1, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->w:Z
 
     return-void
 .end method
@@ -745,9 +640,9 @@
 .method public setTextAppearance(I)V
     .locals 1
 
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->w0:Landroid/widget/CheckedTextView;
+    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->z:Landroid/widget/CheckedTextView;
 
-    invoke-static {v0, p1}, Landroidx/core/widget/D;->E(Landroid/widget/TextView;I)V
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextAppearance(I)V
 
     return-void
 .end method
@@ -755,7 +650,7 @@
 .method public setTextColor(Landroid/content/res/ColorStateList;)V
     .locals 1
 
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->w0:Landroid/widget/CheckedTextView;
+    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->z:Landroid/widget/CheckedTextView;
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(Landroid/content/res/ColorStateList;)V
 
@@ -765,7 +660,7 @@
 .method public setTitle(Ljava/lang/CharSequence;)V
     .locals 1
 
-    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->w0:Landroid/widget/CheckedTextView;
+    iget-object v0, p0, Lcom/google/android/material/internal/NavigationMenuItemView;->z:Landroid/widget/CheckedTextView;
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 

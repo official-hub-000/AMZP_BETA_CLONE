@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "main_config": {
+    "size": 1024,
+    "selected_item": "brush",
+    "brush_size": 30,
+    "is_slider_visible": true
+  },
+  "pluggable_service": {
+    "endpoint": "workflows/remove-tool/execute",
+    "cms_configuration_id": "remove-tool-default",
+    "should_resize": true,
+    "timeout": 20000,
+    "result_without_masking": false
+  },
+  "items": [
+    {
+      "id": "select",
+      "localization": "remove_select",
+      "icon": "IconTouchPointInstance",
+      "subtools": [
+        {
+          "id": "tap",
+          "localization": "remove_segment_tap",
+          "icon": "IconTouchPointInstance",
+          "params": {
+            "scale_factor": 28,
+            "skip_transparent": true
+          },
+          "onboarding": {
+            "limit": 3,
+            "repeat_count": 2,
+            "description": "Tap or brush to remove specific things"
+          },
+          "service": {
+            "endpoint": "workflows/segment-anything/execute",
+            "config_id": "segment-anything-default",
+            "automatic": true
+          }
+        },
+        {
+          "id": "background",
+          "localization": "monetization_background",
+          "icon": "IconBackgroundRemove",
+          "params": {
+            "blur_intensity": 100
+          }
+        },
+        {
+          "id": "foreground",
+          "localization": "remove_segment_foreground",
+          "icon": "IconPersonCutout",
+          "params": {
+            "scale_factor": 15
+          }
+        },
+        {
+          "id": "text",
+          "localization": "remove_segment_text",
+          "icon": "IconDetectText",
+          "params": {
+            "scale_factor": 15
+          },
+          "service": {
+            "endpoint": "workflows/text-segmentation/execute"
+          }
+        }
+      ]
+    },
+    {
+      "id": "brush",
+      "localization": "gen_brush",
+      "icon": "IconBrush"
+    },
+    {
+      "id": "erase",
+      "localization": "gen_erase",
+      "icon": "IconEraser"
+    }
+  ],
+  "onboarding_config": {
+    "media_data": [
+      {
+        "media_url": "https://cdn130.picsart.com/57120344438725632886.mp4",
+        "media_url_placeholder": "https://cdn130.picsart.com/288946102009201.jpg",
+        "description": "Brush over the object you want to remove & tap 'Remove' to do the magic!"
+      },
+      {
+        "media_url": "https://pastatic.picsart.com/cms-pastatic/747404bf-0106-42d6-936d-104c1aac62a2.mp4",
+        "media_url_placeholder": "https://pastatic.picsart.com/cms-pastatic/6d78884e-5046-4bc9-b6d5-d5cd2854c7da.jpg",
+        "description": "Check out some examples of Remove tool usage"
+      }
+    ],
+    "title": "Remove Tool",
+    "limit": 3
+  }
+}

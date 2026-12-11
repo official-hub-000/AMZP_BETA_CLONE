@@ -1,0 +1,118 @@
+{
+    "graph": {
+        "effect": {
+            "inputs": {
+                "color1": "params:color1.value",
+                "color2": "params:color2.value",
+                "customBottomColors": "params:customBottomColors.value",
+                "customTopColors": "params:customTopColors.value",
+                "hue": "params:hue.value",
+                "input": "inputs:input_image.value",
+                "saturation": "params:saturation.value",
+                "useCustomColors": "params:useCustomColors.value"
+            },
+            "kernel": "ColorGradientEffect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "source_alpha.output"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        },
+        "source_alpha": {
+            "inputs": {
+                "destination": "effect.output",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "CopySourceAlpha"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "memory": {
+        "android-c": "4*s+4*s"
+    },
+    "name": "Color_Gradient",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                360
+            ],
+            "name": "hue",
+            "type": "int",
+            "value": 0
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "saturation",
+            "type": "int",
+            "value": 65
+        },
+        {
+            "name": "color1",
+            "type": "color",
+            "value": 16468087
+        },
+        {
+            "name": "color2",
+            "type": "color",
+            "value": 647137
+        },
+        {
+            "name": "useCustomColors",
+            "type": "bool",
+            "value": true
+        },
+        {
+            "min_max": [
+                0,
+                4
+            ],
+            "name": "customTopColors",
+            "type": "int",
+            "value": 0
+        },
+        {
+            "min_max": [
+                0,
+                4
+            ],
+            "name": "customBottomColors",
+            "type": "int",
+            "value": 0
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ],
+    "postLowMemoryNotification": true
+}

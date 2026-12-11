@@ -1,0 +1,108 @@
+{
+	"name": "Sketcher1",
+	"memory": {
+		"rs": "s+4*s+s"
+	},
+	"types": {
+		"int0pType": {
+			"maxValue": 100,
+			"value": 0,
+			"type": "Int",
+			"minValue": 0
+		},
+		"int50pType": {
+			"maxValue": 100,
+			"value": 50,
+			"type": "Int",
+			"minValue": 0
+		},
+		"fade0pType": {
+			"priority": 1000,
+			"maxValue": 100,
+			"value": 0,
+			"parameterType": "kParameterFade",
+			"type": "Int",
+			"minValue": 0
+		}
+	},
+    "postLowMemoryNotification" : true,
+	"mipmap":{
+		"large":[0, 9],
+        "medium-ios-large":[1, 8]
+	},
+	"params": {
+		"color2": {
+			"type": "Color",
+			"value": 16777215
+		},
+		"magic1": {
+			"priority": 800,
+			"maxValue": 255,
+			"value": 200,
+			"type": "Int",
+			"minValue": 0
+		},
+		"mask1": {
+			"priority": 600,
+			"base": "int50pType",
+			"value": 10
+		},
+		"magic2": {
+			"priority": 900,
+			"maxValue": 255,
+			"value": 255,
+			"type": "Int",
+			"minValue": 0
+		},
+		"mode": {
+			"private": true,
+			"type": "Enum",
+			"value": 1,
+			"enumValues": [
+				"SKETCHER_MODE_1",
+				"SKETCHER_MODE_2"
+			]
+		},
+		"color1": {
+			"type": "Color",
+			"value": 0
+		},
+		"fade": "fade0pType",
+		"mask2": {
+			"base": "int0pType",
+			"priority": 700
+		},
+		"blendmode": {
+			"priority": 1500,
+			"type": "Enum",
+			"value": 0,
+			"parameterType": "kParameterBlendMode",
+			"enumValues": [
+				"Normal",
+				"Multiply",
+				"Screen",
+				"Overlay",
+				"Darken",
+				"Lighten",
+				"ColorDodge",
+				"ColorBurn",
+				"SoftLight",
+				"HardLight",
+				"Difference",
+				"Exclusion",
+				"Clear",
+				"Copy",
+				"SourceIn",
+				"SourceOut",
+				"SourceAtop",
+				"DestinationOver",
+				"DestinationIn",
+				"DestinationOut",
+				"DestinationAtop",
+				"XOR",
+				"PlusDarker",
+				"PlusLighte"
+			]
+		}
+	}
+}

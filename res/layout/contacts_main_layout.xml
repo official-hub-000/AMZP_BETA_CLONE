@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@id/coordinator_layout" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_alignParentTop="true"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include layout="@layout/default_appbar_layout" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:layout_alignParentTop="true" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        <FrameLayout android:id="@id/fragment" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <ImageView android:layout_width="match_parent" android:layout_height="8.0dp" android:src="@drawable/below_shadow" />
+    </FrameLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

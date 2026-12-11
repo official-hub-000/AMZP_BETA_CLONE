@@ -14,5 +14,5 @@
 
 
 # virtual methods
-.method public abstract onClick(Landroid/view/View;Landroid/graphics/PointF;)V
+.method public abstract onClick(Landroid/view/View;Landroid/view/MotionEvent;)V
 .end method

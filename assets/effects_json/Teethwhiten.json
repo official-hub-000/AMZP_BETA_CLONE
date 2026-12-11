@@ -1,0 +1,56 @@
+{
+  "name": "Teethwhiten",
+  "localizedNameKey" : "effect_teethwhitener",
+  "types": {
+	"fade35pType": {
+	  "priority": 1000,
+	  "maxValue": 100,
+	  "value": 0,
+	  "parameterType": "kParameterFade",
+	  "type": "Int",
+	  "minValue": 0
+	}
+  },
+  "params": {
+	"fade": {
+	  "base": "fade35pType",
+	  "private": true
+	},
+	"blendmode": {
+	  "private": false,
+	  "type": "Enum",
+	  "value": 0,
+	  "parameterType": "kParameterBlendMode",
+	  "enumValues": [
+		"Normal",
+		"Multiply",
+		"Screen",
+		"Overlay",
+		"Darken",
+		"Lighten",
+		"ColorDodge",
+		"ColorBurn",
+		"SoftLight",
+		"HardLight",
+		"Difference",
+		"Exclusion",
+		"Hue",
+		"Saturation",
+		"Color",
+		"Luminosity",
+		"Clear",
+		"Copy",
+		"SourceIn",
+		"SourceOut",
+		"SourceAtop",
+		"DestinationOver",
+		"DestinationIn",
+		"DestinationOut",
+		"DestinationAtop",
+		"XOR",
+		"PlusDarker",
+		"PlusLighte"
+	  ]
+	}
+  }
+}

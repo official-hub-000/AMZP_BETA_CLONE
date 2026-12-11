@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation app:startDestination="@id/userFiles"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:name="com.picsart.userProjects.internal.chooser.ChooserFilesFragment" android:id="@id/userFiles">
+        <action android:id="@id/open_file" app:destination="@id/userFiles" />
+    </fragment>
+</navigation>

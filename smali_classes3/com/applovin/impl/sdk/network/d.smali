@@ -1,202 +1,769 @@
 .class public Lcom/applovin/impl/sdk/network/d;
-.super Landroid/content/BroadcastReceiver;
+.super Ljava/lang/Object;
 
 
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Lcom/applovin/impl/sdk/network/d$a;
+        Lcom/applovin/impl/sdk/network/d$b;
     }
 .end annotation
 
 
 # instance fields
-.field private final a:Ljava/util/List;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/List<",
-            "Lcom/applovin/impl/sdk/network/d$a;",
-            ">;"
-        }
-    .end annotation
-.end field
+.field private a:Ljava/lang/String;
+
+.field private b:Ljava/lang/String;
+
+.field private c:Ljava/lang/String;
+
+.field private d:Ljava/lang/String;
+
+.field private e:Ljava/util/Map;
+
+.field private f:Ljava/util/Map;
+
+.field private g:Ljava/util/Map;
+
+.field private h:Lcom/applovin/impl/z4$a;
+
+.field private i:Z
+
+.field private j:Z
+
+.field private k:Z
+
+.field private l:Z
+
+.field private m:Ljava/lang/String;
+
+.field private n:I
 
 
 # direct methods
-.method public constructor <init>(Landroid/content/Context;)V
-    .locals 2
+.method private constructor <init>(Lcom/applovin/impl/sdk/network/d$b;)V
+    .locals 1
 
-    invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    new-instance v0, Ljava/util/ArrayList;
-
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
-
-    invoke-static {v0}, Ljava/util/Collections;->synchronizedList(Ljava/util/List;)Ljava/util/List;
+    invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
 
     move-result-object v0
 
-    iput-object v0, p0, Lcom/applovin/impl/sdk/network/d;->a:Ljava/util/List;
+    invoke-virtual {v0}, Ljava/util/UUID;->toString()Ljava/lang/String;
 
-    invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/applovin/impl/sdk/network/d;->a:Ljava/lang/String;
+
+    invoke-static {p1}, Lcom/applovin/impl/sdk/network/d$b;->a(Lcom/applovin/impl/sdk/network/d$b;)Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/applovin/impl/sdk/network/d;->b:Ljava/lang/String;
+
+    invoke-static {p1}, Lcom/applovin/impl/sdk/network/d$b;->b(Lcom/applovin/impl/sdk/network/d$b;)Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/applovin/impl/sdk/network/d;->c:Ljava/lang/String;
+
+    invoke-static {p1}, Lcom/applovin/impl/sdk/network/d$b;->e(Lcom/applovin/impl/sdk/network/d$b;)Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/applovin/impl/sdk/network/d;->d:Ljava/lang/String;
+
+    invoke-static {p1}, Lcom/applovin/impl/sdk/network/d$b;->f(Lcom/applovin/impl/sdk/network/d$b;)Ljava/util/Map;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/applovin/impl/sdk/network/d;->e:Ljava/util/Map;
+
+    invoke-static {p1}, Lcom/applovin/impl/sdk/network/d$b;->g(Lcom/applovin/impl/sdk/network/d$b;)Ljava/util/Map;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/applovin/impl/sdk/network/d;->f:Ljava/util/Map;
+
+    invoke-static {p1}, Lcom/applovin/impl/sdk/network/d$b;->h(Lcom/applovin/impl/sdk/network/d$b;)Ljava/util/Map;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/applovin/impl/sdk/network/d;->g:Ljava/util/Map;
+
+    invoke-static {p1}, Lcom/applovin/impl/sdk/network/d$b;->i(Lcom/applovin/impl/sdk/network/d$b;)Lcom/applovin/impl/z4$a;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/applovin/impl/sdk/network/d;->h:Lcom/applovin/impl/z4$a;
+
+    invoke-static {p1}, Lcom/applovin/impl/sdk/network/d$b;->j(Lcom/applovin/impl/sdk/network/d$b;)Z
+
+    move-result v0
+
+    iput-boolean v0, p0, Lcom/applovin/impl/sdk/network/d;->i:Z
+
+    invoke-static {p1}, Lcom/applovin/impl/sdk/network/d$b;->k(Lcom/applovin/impl/sdk/network/d$b;)Z
+
+    move-result v0
+
+    iput-boolean v0, p0, Lcom/applovin/impl/sdk/network/d;->j:Z
+
+    invoke-static {p1}, Lcom/applovin/impl/sdk/network/d$b;->l(Lcom/applovin/impl/sdk/network/d$b;)Z
+
+    move-result v0
+
+    iput-boolean v0, p0, Lcom/applovin/impl/sdk/network/d;->k:Z
+
+    invoke-static {p1}, Lcom/applovin/impl/sdk/network/d$b;->c(Lcom/applovin/impl/sdk/network/d$b;)Z
+
+    move-result v0
+
+    iput-boolean v0, p0, Lcom/applovin/impl/sdk/network/d;->l:Z
+
+    invoke-static {p1}, Lcom/applovin/impl/sdk/network/d$b;->d(Lcom/applovin/impl/sdk/network/d$b;)Ljava/lang/String;
 
     move-result-object p1
 
-    new-instance v0, Landroid/content/IntentFilter;
+    iput-object p1, p0, Lcom/applovin/impl/sdk/network/d;->m:Ljava/lang/String;
 
-    const-string v1, "android.net.conn.CONNECTIVITY_CHANGE"
+    const/4 p1, 0x0
 
-    invoke-direct {v0, v1}, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {p1, p0, v0}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+    iput p1, p0, Lcom/applovin/impl/sdk/network/d;->n:I
 
     return-void
 .end method
 
-.method private static a(Landroid/content/Intent;)Z
-    .locals 1
+.method public synthetic constructor <init>(Lcom/applovin/impl/sdk/network/d$b;Lcom/applovin/impl/sdk/network/d$a;)V
+    .locals 0
 
-    invoke-virtual {p0}, Landroid/content/Intent;->getExtras()Landroid/os/Bundle;
+    invoke-direct {p0, p1}, Lcom/applovin/impl/sdk/network/d;-><init>(Lcom/applovin/impl/sdk/network/d$b;)V
 
-    move-result-object p0
+    return-void
+.end method
 
-    if-eqz p0, :cond_0
+.method public constructor <init>(Lorg/json/JSONObject;Lcom/applovin/impl/sdk/l;)V
+    .locals 9
 
-    const-string v0, "networkInfo"
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    invoke-virtual {p0, v0}, Landroid/os/BaseBundle;->get(Ljava/lang/String;)Ljava/lang/Object;
+    invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
 
-    move-result-object p0
+    move-result-object p2
 
-    instance-of v0, p0, Landroid/net/NetworkInfo;
+    invoke-virtual {p2}, Ljava/util/UUID;->toString()Ljava/lang/String;
 
-    if-eqz v0, :cond_0
+    move-result-object p2
 
-    check-cast p0, Landroid/net/NetworkInfo;
+    const-string v0, "uniqueId"
 
-    invoke-virtual {p0}, Landroid/net/NetworkInfo;->isConnected()Z
+    invoke-static {p1, v0, p2}, Lcom/applovin/impl/sdk/utils/JsonUtils;->getString(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result p0
+    move-result-object p2
 
-    return p0
+    const-string v0, "communicatorRequestId"
+
+    const-string v1, ""
+
+    invoke-static {p1, v0, v1}, Lcom/applovin/impl/sdk/utils/JsonUtils;->getString(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v2, "httpMethod"
+
+    invoke-static {p1, v2, v1}, Lcom/applovin/impl/sdk/utils/JsonUtils;->getString(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "targetUrl"
+
+    invoke-virtual {p1, v3}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    const-string v4, "backupUrl"
+
+    invoke-static {p1, v4, v1}, Lcom/applovin/impl/sdk/utils/JsonUtils;->getString(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v4, "attemptNumber"
+
+    invoke-virtual {p1, v4}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
+
+    move-result v4
+
+    const-string v5, "parameters"
+
+    invoke-static {p1, v5}, Lcom/applovin/impl/sdk/utils/JsonUtils;->valueExists(Lorg/json/JSONObject;Ljava/lang/String;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_0
+
+    invoke-virtual {p1, v5}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+
+    move-result-object v5
+
+    invoke-static {v5}, Lcom/applovin/impl/sdk/utils/JsonUtils;->toStringMap(Lorg/json/JSONObject;)Ljava/util/Map;
+
+    move-result-object v5
+
+    invoke-static {v5}, Lj$/util/DesugarCollections;->synchronizedMap(Ljava/util/Map;)Ljava/util/Map;
+
+    move-result-object v5
+
+    goto :goto_0
 
     :cond_0
-    const/4 p0, 0x0
+    new-instance v5, Ljava/util/HashMap;
 
-    return p0
+    invoke-direct {v5}, Ljava/util/HashMap;-><init>()V
+
+    :goto_0
+    const-string v6, "httpHeaders"
+
+    invoke-static {p1, v6}, Lcom/applovin/impl/sdk/utils/JsonUtils;->valueExists(Lorg/json/JSONObject;Ljava/lang/String;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_1
+
+    invoke-virtual {p1, v6}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+
+    move-result-object v6
+
+    invoke-static {v6}, Lcom/applovin/impl/sdk/utils/JsonUtils;->toStringMap(Lorg/json/JSONObject;)Ljava/util/Map;
+
+    move-result-object v6
+
+    invoke-static {v6}, Lj$/util/DesugarCollections;->synchronizedMap(Ljava/util/Map;)Ljava/util/Map;
+
+    move-result-object v6
+
+    goto :goto_1
+
+    :cond_1
+    new-instance v6, Ljava/util/HashMap;
+
+    invoke-direct {v6}, Ljava/util/HashMap;-><init>()V
+
+    :goto_1
+    const-string v7, "requestBody"
+
+    invoke-static {p1, v7}, Lcom/applovin/impl/sdk/utils/JsonUtils;->valueExists(Lorg/json/JSONObject;Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_2
+
+    invoke-virtual {p1, v7}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+
+    move-result-object v7
+
+    invoke-static {v7}, Lcom/applovin/impl/sdk/utils/JsonUtils;->toStringObjectMap(Lorg/json/JSONObject;)Ljava/util/Map;
+
+    move-result-object v7
+
+    invoke-static {v7}, Lj$/util/DesugarCollections;->synchronizedMap(Ljava/util/Map;)Ljava/util/Map;
+
+    move-result-object v7
+
+    goto :goto_2
+
+    :cond_2
+    new-instance v7, Ljava/util/HashMap;
+
+    invoke-direct {v7}, Ljava/util/HashMap;-><init>()V
+
+    :goto_2
+    iput-object p2, p0, Lcom/applovin/impl/sdk/network/d;->a:Ljava/lang/String;
+
+    iput-object v2, p0, Lcom/applovin/impl/sdk/network/d;->b:Ljava/lang/String;
+
+    iput-object v0, p0, Lcom/applovin/impl/sdk/network/d;->m:Ljava/lang/String;
+
+    iput-object v3, p0, Lcom/applovin/impl/sdk/network/d;->c:Ljava/lang/String;
+
+    iput-object v1, p0, Lcom/applovin/impl/sdk/network/d;->d:Ljava/lang/String;
+
+    iput-object v5, p0, Lcom/applovin/impl/sdk/network/d;->e:Ljava/util/Map;
+
+    iput-object v6, p0, Lcom/applovin/impl/sdk/network/d;->f:Ljava/util/Map;
+
+    iput-object v7, p0, Lcom/applovin/impl/sdk/network/d;->g:Ljava/util/Map;
+
+    sget-object p2, Lcom/applovin/impl/z4$a;->c:Lcom/applovin/impl/z4$a;
+
+    invoke-virtual {p2}, Lcom/applovin/impl/z4$a;->b()I
+
+    move-result p2
+
+    const-string v0, "encodingType"
+
+    invoke-virtual {p1, v0, p2}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
+
+    move-result p2
+
+    invoke-static {p2}, Lcom/applovin/impl/z4$a;->a(I)Lcom/applovin/impl/z4$a;
+
+    move-result-object p2
+
+    iput-object p2, p0, Lcom/applovin/impl/sdk/network/d;->h:Lcom/applovin/impl/z4$a;
+
+    const-string p2, "isEncodingEnabled"
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p1, p2, v0}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+
+    move-result p2
+
+    iput-boolean p2, p0, Lcom/applovin/impl/sdk/network/d;->i:Z
+
+    const-string p2, "gzipBodyEncoding"
+
+    invoke-virtual {p1, p2, v0}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+
+    move-result p2
+
+    iput-boolean p2, p0, Lcom/applovin/impl/sdk/network/d;->j:Z
+
+    const-string p2, "isAllowedPreInitEvent"
+
+    invoke-virtual {p1, p2, v0}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+
+    move-result p2
+
+    iput-boolean p2, p0, Lcom/applovin/impl/sdk/network/d;->k:Z
+
+    const-string p2, "shouldFireInWebView"
+
+    invoke-virtual {p1, p2, v0}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+
+    move-result p1
+
+    iput-boolean p1, p0, Lcom/applovin/impl/sdk/network/d;->l:Z
+
+    iput v4, p0, Lcom/applovin/impl/sdk/network/d;->n:I
+
+    return-void
+.end method
+
+.method public static b()Lcom/applovin/impl/sdk/network/d$b;
+    .locals 1
+
+    new-instance v0, Lcom/applovin/impl/sdk/network/d$b;
+
+    invoke-direct {v0}, Lcom/applovin/impl/sdk/network/d$b;-><init>()V
+
+    return-object v0
 .end method
 
 
 # virtual methods
-.method public a(Lcom/applovin/impl/sdk/network/d$a;)V
-    .locals 1
+.method public a()V
+    .locals 3
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/network/d;->a:Ljava/util/List;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/network/d;->e:Ljava/util/Map;
 
-    invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-static {v0}, Lcom/applovin/impl/sdk/utils/CollectionUtils;->map(Ljava/util/Map;)Ljava/util/Map;
+
+    move-result-object v0
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v1
+
+    invoke-static {v1, v2}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "postback_ts"
+
+    invoke-interface {v0, v2, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    iput-object v0, p0, Lcom/applovin/impl/sdk/network/d;->e:Ljava/util/Map;
 
     return-void
 .end method
 
-.method public b(Lcom/applovin/impl/sdk/network/d$a;)V
+.method public c()I
     .locals 1
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/network/d;->a:Ljava/util/List;
+    iget v0, p0, Lcom/applovin/impl/sdk/network/d;->n:I
 
-    invoke-interface {v0, p1}, Ljava/util/List;->remove(Ljava/lang/Object;)Z
-
-    return-void
+    return v0
 .end method
 
-.method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
+.method public d()Ljava/lang/String;
     .locals 1
 
-    invoke-virtual {p2}, Landroid/content/Intent;->getAction()Ljava/lang/String;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/network/d;->d:Ljava/lang/String;
 
-    move-result-object p1
+    return-object v0
+.end method
 
-    if-eqz p1, :cond_3
+.method public e()Ljava/lang/String;
+    .locals 1
 
-    invoke-virtual {p2}, Landroid/content/Intent;->getAction()Ljava/lang/String;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/network/d;->m:Ljava/lang/String;
 
-    move-result-object p1
+    return-object v0
+.end method
 
-    const-string v0, "android.net.conn.CONNECTIVITY_CHANGE"
+.method public equals(Ljava/lang/Object;)Z
+    .locals 2
 
-    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    if-ne p0, p1, :cond_0
 
-    move-result p1
+    const/4 p1, 0x1
 
-    if-nez p1, :cond_0
-
-    goto :goto_2
+    return p1
 
     :cond_0
-    invoke-virtual {p0}, Landroid/content/BroadcastReceiver;->isInitialStickyBroadcast()Z
+    if-eqz p1, :cond_2
 
-    move-result p1
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    if-eqz p1, :cond_1
+    move-result-object v0
 
-    goto :goto_2
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    :cond_1
-    new-instance p1, Ljava/util/ArrayList;
+    move-result-object v1
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/network/d;->a:Ljava/util/List;
-
-    invoke-direct {p1, v0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
-
-    invoke-static {p2}, Lcom/applovin/impl/sdk/network/d;->a(Landroid/content/Intent;)Z
-
-    move-result p2
-
-    if-eqz p2, :cond_2
-
-    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-
-    move-result-object p1
-
-    :goto_0
-    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result p2
-
-    if-eqz p2, :cond_3
-
-    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object p2
-
-    check-cast p2, Lcom/applovin/impl/sdk/network/d$a;
-
-    invoke-interface {p2}, Lcom/applovin/impl/sdk/network/d$a;->a()V
+    if-eq v0, v1, :cond_1
 
     goto :goto_0
 
+    :cond_1
+    check-cast p1, Lcom/applovin/impl/sdk/network/d;
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/network/d;->a:Ljava/lang/String;
+
+    iget-object p1, p1, Lcom/applovin/impl/sdk/network/d;->a:Ljava/lang/String;
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    return p1
+
     :cond_2
-    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    :goto_0
+    const/4 p1, 0x0
 
-    move-result-object p1
+    return p1
+.end method
 
-    :goto_1
-    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+.method public f()Lcom/applovin/impl/z4$a;
+    .locals 1
 
-    move-result p2
+    iget-object v0, p0, Lcom/applovin/impl/sdk/network/d;->h:Lcom/applovin/impl/z4$a;
 
-    if-eqz p2, :cond_3
+    return-object v0
+.end method
 
-    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+.method public g()Ljava/util/Map;
+    .locals 1
 
-    move-result-object p2
+    iget-object v0, p0, Lcom/applovin/impl/sdk/network/d;->f:Ljava/util/Map;
 
-    check-cast p2, Lcom/applovin/impl/sdk/network/d$a;
+    return-object v0
+.end method
 
-    invoke-interface {p2}, Lcom/applovin/impl/sdk/network/d$a;->b()V
+.method public h()Ljava/lang/String;
+    .locals 1
 
-    goto :goto_1
+    iget-object v0, p0, Lcom/applovin/impl/sdk/network/d;->b:Ljava/lang/String;
 
-    :cond_3
-    :goto_2
+    return-object v0
+.end method
+
+.method public hashCode()I
+    .locals 1
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/network/d;->a:Ljava/lang/String;
+
+    invoke-virtual {v0}, Ljava/lang/String;->hashCode()I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public i()Ljava/util/Map;
+    .locals 1
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/network/d;->e:Ljava/util/Map;
+
+    return-object v0
+.end method
+
+.method public j()Ljava/util/Map;
+    .locals 1
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/network/d;->g:Ljava/util/Map;
+
+    return-object v0
+.end method
+
+.method public k()Ljava/lang/String;
+    .locals 1
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/network/d;->c:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method public l()V
+    .locals 1
+
+    iget v0, p0, Lcom/applovin/impl/sdk/network/d;->n:I
+
+    add-int/lit8 v0, v0, 0x1
+
+    iput v0, p0, Lcom/applovin/impl/sdk/network/d;->n:I
+
     return-void
+.end method
+
+.method public m()Z
+    .locals 1
+
+    iget-boolean v0, p0, Lcom/applovin/impl/sdk/network/d;->k:Z
+
+    return v0
+.end method
+
+.method public n()Z
+    .locals 1
+
+    iget-boolean v0, p0, Lcom/applovin/impl/sdk/network/d;->i:Z
+
+    return v0
+.end method
+
+.method public o()Z
+    .locals 1
+
+    iget-boolean v0, p0, Lcom/applovin/impl/sdk/network/d;->j:Z
+
+    return v0
+.end method
+
+.method public p()Z
+    .locals 1
+
+    iget-boolean v0, p0, Lcom/applovin/impl/sdk/network/d;->l:Z
+
+    return v0
+.end method
+
+.method public q()Lorg/json/JSONObject;
+    .locals 3
+
+    new-instance v0, Lorg/json/JSONObject;
+
+    invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
+
+    iget-object v1, p0, Lcom/applovin/impl/sdk/network/d;->a:Ljava/lang/String;
+
+    const-string v2, "uniqueId"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    iget-object v1, p0, Lcom/applovin/impl/sdk/network/d;->m:Ljava/lang/String;
+
+    const-string v2, "communicatorRequestId"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    iget-object v1, p0, Lcom/applovin/impl/sdk/network/d;->b:Ljava/lang/String;
+
+    const-string v2, "httpMethod"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    iget-object v1, p0, Lcom/applovin/impl/sdk/network/d;->c:Ljava/lang/String;
+
+    const-string v2, "targetUrl"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    iget-object v1, p0, Lcom/applovin/impl/sdk/network/d;->d:Ljava/lang/String;
+
+    const-string v2, "backupUrl"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    iget-object v1, p0, Lcom/applovin/impl/sdk/network/d;->h:Lcom/applovin/impl/z4$a;
+
+    const-string v2, "encodingType"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    iget-boolean v1, p0, Lcom/applovin/impl/sdk/network/d;->i:Z
+
+    const-string v2, "isEncodingEnabled"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+
+    iget-boolean v1, p0, Lcom/applovin/impl/sdk/network/d;->j:Z
+
+    const-string v2, "gzipBodyEncoding"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+
+    iget-boolean v1, p0, Lcom/applovin/impl/sdk/network/d;->k:Z
+
+    const-string v2, "isAllowedPreInitEvent"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+
+    iget v1, p0, Lcom/applovin/impl/sdk/network/d;->n:I
+
+    const-string v2, "attemptNumber"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+
+    iget-object v1, p0, Lcom/applovin/impl/sdk/network/d;->e:Ljava/util/Map;
+
+    if-eqz v1, :cond_0
+
+    new-instance v1, Lorg/json/JSONObject;
+
+    iget-object v2, p0, Lcom/applovin/impl/sdk/network/d;->e:Ljava/util/Map;
+
+    invoke-direct {v1, v2}, Lorg/json/JSONObject;-><init>(Ljava/util/Map;)V
+
+    const-string v2, "parameters"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    :cond_0
+    iget-object v1, p0, Lcom/applovin/impl/sdk/network/d;->f:Ljava/util/Map;
+
+    if-eqz v1, :cond_1
+
+    new-instance v1, Lorg/json/JSONObject;
+
+    iget-object v2, p0, Lcom/applovin/impl/sdk/network/d;->f:Ljava/util/Map;
+
+    invoke-direct {v1, v2}, Lorg/json/JSONObject;-><init>(Ljava/util/Map;)V
+
+    const-string v2, "httpHeaders"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    :cond_1
+    iget-object v1, p0, Lcom/applovin/impl/sdk/network/d;->g:Ljava/util/Map;
+
+    if-eqz v1, :cond_2
+
+    new-instance v1, Lorg/json/JSONObject;
+
+    iget-object v2, p0, Lcom/applovin/impl/sdk/network/d;->g:Ljava/util/Map;
+
+    invoke-direct {v1, v2}, Lorg/json/JSONObject;-><init>(Ljava/util/Map;)V
+
+    const-string v2, "requestBody"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    :cond_2
+    return-object v0
+.end method
+
+.method public toString()Ljava/lang/String;
+    .locals 3
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "PostbackRequest{uniqueId=\'"
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v1, p0, Lcom/applovin/impl/sdk/network/d;->a:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "\', communicatorRequestId=\'"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v1, p0, Lcom/applovin/impl/sdk/network/d;->m:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "\', httpMethod=\'"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v1, p0, Lcom/applovin/impl/sdk/network/d;->b:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "\', targetUrl=\'"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v1, p0, Lcom/applovin/impl/sdk/network/d;->c:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "\', backupUrl=\'"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v1, p0, Lcom/applovin/impl/sdk/network/d;->d:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "\', attemptNumber="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v1, p0, Lcom/applovin/impl/sdk/network/d;->n:I
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v1, ", isEncodingEnabled="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v1, p0, Lcom/applovin/impl/sdk/network/d;->i:Z
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v1, ", isGzipBodyEncoding="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v1, p0, Lcom/applovin/impl/sdk/network/d;->j:Z
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v1, ", isAllowedPreInitEvent="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v1, p0, Lcom/applovin/impl/sdk/network/d;->k:Z
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v1, ", shouldFireInWebView="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v1, p0, Lcom/applovin/impl/sdk/network/d;->l:Z
+
+    const/16 v2, 0x7d
+
+    invoke-static {v0, v1, v2}, Lmyobfuscated/A7/b;->t(Ljava/lang/StringBuilder;ZC)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
 .end method

@@ -10,11 +10,3 @@
 
     return-void
 .end method
-
-
-# virtual methods
-.method public abstract getClientDataJSON()[B
-.end method
-
-.method public abstract serializeToBytes()[B
-.end method

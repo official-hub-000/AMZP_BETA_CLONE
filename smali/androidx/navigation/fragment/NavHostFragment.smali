@@ -3,15 +3,9 @@
 
 
 # annotations
-.annotation system Ldalvik/annotation/MemberClasses;
-    value = {
-        Landroidx/navigation/fragment/NavHostFragment$xfY;
-    }
-.end annotation
-
 .annotation runtime Lkotlin/Metadata;
     d1 = {
-        "\u0000n\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0008\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\u0008\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0003\n\u0002\u0018\u0002\n\u0002\u0008\u0003\n\u0002\u0018\u0002\n\u0002\u0008\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0008\u0005\n\u0002\u0018\u0002\n\u0002\u0008\r\n\u0002\u0010\u0008\n\u0002\u0008\u0003\n\u0002\u0010\u000b\n\u0002\u0008\u000b\u0008\u0016\u0018\u0000 ?2\u00020\u00012\u00020\u0002:\u0001@B\u0007\u00a2\u0006\u0004\u0008\u0003\u0010\u0004J\u0017\u0010\u0008\u001a\u00020\u00072\u0006\u0010\u0006\u001a\u00020\u0005H\u0017\u00a2\u0006\u0004\u0008\u0008\u0010\tJ\u0019\u0010\u000c\u001a\u00020\u00072\u0008\u0010\u000b\u001a\u0004\u0018\u00010\nH\u0017\u00a2\u0006\u0004\u0008\u000c\u0010\rJ\u0017\u0010\u0010\u001a\u00020\u00072\u0006\u0010\u000f\u001a\u00020\u000eH\u0015\u00a2\u0006\u0004\u0008\u0010\u0010\u0011J\u0017\u0010\u0014\u001a\u00020\u00072\u0006\u0010\u0013\u001a\u00020\u0012H\u0015\u00a2\u0006\u0004\u0008\u0014\u0010\u0015J\u0017\u0010\u0018\u001a\n\u0012\u0006\u0008\u0001\u0012\u00020\u00170\u0016H\u0015\u00a2\u0006\u0004\u0008\u0018\u0010\u0019J-\u0010\u001f\u001a\u0004\u0018\u00010\u001e2\u0006\u0010\u001b\u001a\u00020\u001a2\u0008\u0010\u001d\u001a\u0004\u0018\u00010\u001c2\u0008\u0010\u000b\u001a\u0004\u0018\u00010\nH\u0016\u00a2\u0006\u0004\u0008\u001f\u0010 J!\u0010\"\u001a\u00020\u00072\u0006\u0010!\u001a\u00020\u001e2\u0008\u0010\u000b\u001a\u0004\u0018\u00010\nH\u0016\u00a2\u0006\u0004\u0008\"\u0010#J)\u0010&\u001a\u00020\u00072\u0006\u0010\u0006\u001a\u00020\u00052\u0006\u0010%\u001a\u00020$2\u0008\u0010\u000b\u001a\u0004\u0018\u00010\nH\u0017\u00a2\u0006\u0004\u0008&\u0010\'J\u0017\u0010)\u001a\u00020\u00072\u0006\u0010(\u001a\u00020\nH\u0017\u00a2\u0006\u0004\u0008)\u0010\rJ\u000f\u0010*\u001a\u00020\u0007H\u0016\u00a2\u0006\u0004\u0008*\u0010\u0004R\u001b\u0010\u000f\u001a\u00020\u000e8@X\u0080\u0084\u0002\u00a2\u0006\u000c\n\u0004\u0008+\u0010,\u001a\u0004\u0008-\u0010.R\u0018\u00101\u001a\u0004\u0018\u00010\u001e8\u0002@\u0002X\u0082\u000e\u00a2\u0006\u0006\n\u0004\u0008/\u00100R\u0016\u00105\u001a\u0002028\u0002@\u0002X\u0082\u000e\u00a2\u0006\u0006\n\u0004\u00083\u00104R\u0016\u00109\u001a\u0002068\u0002@\u0002X\u0082\u000e\u00a2\u0006\u0006\n\u0004\u00087\u00108R\u0014\u0010<\u001a\u0002028BX\u0082\u0004\u00a2\u0006\u0006\u001a\u0004\u0008:\u0010;R\u0011\u0010\u0013\u001a\u00020\u00128F\u00a2\u0006\u0006\u001a\u0004\u0008=\u0010>\u00a8\u0006A"
+        "\u0000\u0010\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0008\u0003\u0008\u0016\u0018\u00002\u00020\u00012\u00020\u0002B\u0007\u00a2\u0006\u0004\u0008\u0003\u0010\u0004\u00a8\u0006\u0005"
     }
     d2 = {
         "Landroidx/navigation/fragment/NavHostFragment;",
@@ -19,66 +13,6 @@
         "",
         "<init>",
         "()V",
-        "Landroid/content/Context;",
-        "context",
-        "",
-        "onAttach",
-        "(Landroid/content/Context;)V",
-        "Landroid/os/Bundle;",
-        "savedInstanceState",
-        "onCreate",
-        "(Landroid/os/Bundle;)V",
-        "Lcx/c;",
-        "navHostController",
-        "Bb",
-        "(Lcx/c;)V",
-        "Landroidx/navigation/h;",
-        "navController",
-        "x1",
-        "(Landroidx/navigation/h;)V",
-        "Landroidx/navigation/Zv9;",
-        "Landroidx/navigation/fragment/xfY$CU;",
-        "Q",
-        "()Landroidx/navigation/Zv9;",
-        "Landroid/view/LayoutInflater;",
-        "inflater",
-        "Landroid/view/ViewGroup;",
-        "container",
-        "Landroid/view/View;",
-        "onCreateView",
-        "(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;",
-        "view",
-        "onViewCreated",
-        "(Landroid/view/View;Landroid/os/Bundle;)V",
-        "Landroid/util/AttributeSet;",
-        "attrs",
-        "onInflate",
-        "(Landroid/content/Context;Landroid/util/AttributeSet;Landroid/os/Bundle;)V",
-        "outState",
-        "onSaveInstanceState",
-        "onDestroyView",
-        "j",
-        "Lkotlin/Lazy;",
-        "K",
-        "()Lcx/c;",
-        "cD",
-        "Landroid/view/View;",
-        "viewParent",
-        "",
-        "x",
-        "I",
-        "graphId",
-        "",
-        "q",
-        "Z",
-        "defaultNavHost",
-        "ak",
-        "()I",
-        "containerId",
-        "f",
-        "()Landroidx/navigation/h;",
-        "H",
-        "xfY",
         "navigation-fragment_release"
     }
     k = 0x1
@@ -91,195 +25,92 @@
 .end annotation
 
 
-# static fields
-.field public static final H:Landroidx/navigation/fragment/NavHostFragment$xfY;
-
-
 # instance fields
-.field private cD:Landroid/view/View;
+.field public final d0:Lmyobfuscated/Ck0/g;
 
-.field private final j:Lkotlin/Lazy;
+.field public e0:Landroid/view/View;
 
-.field private q:Z
+.field public f0:I
 
-.field private x:I
+.field public g0:Z
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
-
-    new-instance v0, Landroidx/navigation/fragment/NavHostFragment$xfY;
-
-    const/4 v1, 0x0
-
-    invoke-direct {v0, v1}, Landroidx/navigation/fragment/NavHostFragment$xfY;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
-
-    sput-object v0, Landroidx/navigation/fragment/NavHostFragment;->H:Landroidx/navigation/fragment/NavHostFragment$xfY;
-
-    return-void
-.end method
-
 .method public constructor <init>()V
     .locals 1
 
     invoke-direct {p0}, Landroidx/fragment/app/Fragment;-><init>()V
 
-    new-instance v0, Landroidx/navigation/fragment/NavHostFragment$A;
+    new-instance v0, Landroidx/navigation/fragment/NavHostFragment$navHostController$2;
 
-    invoke-direct {v0, p0}, Landroidx/navigation/fragment/NavHostFragment$A;-><init>(Landroidx/navigation/fragment/NavHostFragment;)V
+    invoke-direct {v0, p0}, Landroidx/navigation/fragment/NavHostFragment$navHostController$2;-><init>(Landroidx/navigation/fragment/NavHostFragment;)V
 
-    invoke-static {v0}, Lkotlin/LazyKt;->lazy(Lkotlin/jvm/functions/Function0;)Lkotlin/Lazy;
+    invoke-static {v0}, Lkotlin/a;->b(Lmyobfuscated/Qk0/a;)Lmyobfuscated/Ck0/g;
 
     move-result-object v0
 
-    iput-object v0, p0, Landroidx/navigation/fragment/NavHostFragment;->j:Lkotlin/Lazy;
+    iput-object v0, p0, Landroidx/navigation/fragment/NavHostFragment;->d0:Lmyobfuscated/Ck0/g;
 
-    return-void
-.end method
+    nop
 
-.method public static final synthetic F0(Landroidx/navigation/fragment/NavHostFragment;)I
-    .locals 0
-
-    iget p0, p0, Landroidx/navigation/fragment/NavHostFragment;->x:I
-
-    return p0
-.end method
-
-.method private final ak()I
-    .locals 2
-
-    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getId()I
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    const/4 v1, -0x1
-
-    if-eq v0, v1, :cond_0
-
-    return v0
-
-    :cond_0
-    sget v0, LPQy/XSt;->hUw:I
-
-    return v0
-.end method
-
-.method public static final synthetic jE(Landroidx/navigation/fragment/NavHostFragment;I)V
-    .locals 0
-
-    iput p1, p0, Landroidx/navigation/fragment/NavHostFragment;->x:I
+    nop
 
     return-void
 .end method
 
 
 # virtual methods
-.method protected Bb(Lcx/c;)V
+.method public final N1()Lmyobfuscated/v3/p;
     .locals 1
 
-    const/4 v0, 0x0
+    iget-object v0, p0, Landroidx/navigation/fragment/NavHostFragment;->d0:Lmyobfuscated/Ck0/g;
 
-    sget-object v0, LF0/gWB/swaAYnvmA;->vNVyD:Ljava/lang/String;
-
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-virtual {p0, p1}, Landroidx/navigation/fragment/NavHostFragment;->x1(Landroidx/navigation/h;)V
-
-    return-void
-.end method
-
-.method public final K()Lcx/c;
-    .locals 1
-
-    iget-object v0, p0, Landroidx/navigation/fragment/NavHostFragment;->j:Lkotlin/Lazy;
-
-    invoke-interface {v0}, Lkotlin/Lazy;->getValue()Ljava/lang/Object;
+    invoke-interface {v0}, Lmyobfuscated/Ck0/g;->getValue()Ljava/lang/Object;
 
     move-result-object v0
 
-    check-cast v0, Lcx/c;
+    check-cast v0, Lmyobfuscated/v3/p;
 
     return-object v0
 .end method
 
-.method protected Q()Landroidx/navigation/Zv9;
-    .locals 4
-
-    new-instance v0, Landroidx/navigation/fragment/xfY;
-
-    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->requireContext()Landroid/content/Context;
-
-    move-result-object v1
-
-    const-string v2, "requireContext()"
-
-    invoke-static {v1, v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getChildFragmentManager()Landroidx/fragment/app/FragmentManager;
-
-    move-result-object v2
-
-    const-string v3, "childFragmentManager"
-
-    invoke-static {v2, v3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-direct {p0}, Landroidx/navigation/fragment/NavHostFragment;->ak()I
-
-    move-result v3
-
-    invoke-direct {v0, v1, v2, v3}, Landroidx/navigation/fragment/xfY;-><init>(Landroid/content/Context;Landroidx/fragment/app/FragmentManager;I)V
-
-    return-object v0
-.end method
-
-.method public final f()Landroidx/navigation/h;
-    .locals 1
-
-    invoke-virtual {p0}, Landroidx/navigation/fragment/NavHostFragment;->K()Lcx/c;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public onAttach(Landroid/content/Context;)V
+.method public final Z0(Landroid/content/Context;)V
     .locals 1
 
     const-string v0, "context"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lmyobfuscated/Rk0/j;->j(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-super {p0, p1}, Landroidx/fragment/app/Fragment;->onAttach(Landroid/content/Context;)V
+    invoke-super {p0, p1}, Landroidx/fragment/app/Fragment;->Z0(Landroid/content/Context;)V
 
-    iget-boolean p1, p0, Landroidx/navigation/fragment/NavHostFragment;->q:Z
+    iget-boolean p1, p0, Landroidx/navigation/fragment/NavHostFragment;->g0:Z
 
     if-eqz p1, :cond_0
 
-    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getParentFragmentManager()Landroidx/fragment/app/FragmentManager;
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->H0()Landroidx/fragment/app/k;
 
     move-result-object p1
 
-    invoke-virtual {p1}, Landroidx/fragment/app/FragmentManager;->FT()Landroidx/fragment/app/eWj;
+    new-instance v0, Lmyobfuscated/a2/a;
 
-    move-result-object p1
+    invoke-direct {v0, p1}, Lmyobfuscated/a2/a;-><init>(Landroidx/fragment/app/k;)V
 
-    invoke-virtual {p1, p0}, Landroidx/fragment/app/eWj;->ak(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/eWj;
+    invoke-virtual {v0, p0}, Lmyobfuscated/a2/a;->u(Landroidx/fragment/app/Fragment;)V
 
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroidx/fragment/app/eWj;->uKP()I
+    invoke-virtual {v0}, Lmyobfuscated/a2/a;->h()V
 
     :cond_0
+    nop
+
+    nop
+
     return-void
 .end method
 
-.method public onCreate(Landroid/os/Bundle;)V
+.method public final b1(Landroid/os/Bundle;)V
     .locals 2
 
-    invoke-virtual {p0}, Landroidx/navigation/fragment/NavHostFragment;->K()Lcx/c;
+    invoke-virtual {p0}, Landroidx/navigation/fragment/NavHostFragment;->N1()Lmyobfuscated/v3/p;
 
     if-eqz p1, :cond_0
 
@@ -295,34 +126,36 @@
 
     const/4 v0, 0x1
 
-    iput-boolean v0, p0, Landroidx/navigation/fragment/NavHostFragment;->q:Z
+    iput-boolean v0, p0, Landroidx/navigation/fragment/NavHostFragment;->g0:Z
 
-    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getParentFragmentManager()Landroidx/fragment/app/FragmentManager;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroidx/fragment/app/FragmentManager;->FT()Landroidx/fragment/app/eWj;
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->H0()Landroidx/fragment/app/k;
 
     move-result-object v0
 
-    invoke-virtual {v0, p0}, Landroidx/fragment/app/eWj;->ak(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/eWj;
+    new-instance v1, Lmyobfuscated/a2/a;
 
-    move-result-object v0
+    invoke-direct {v1, v0}, Lmyobfuscated/a2/a;-><init>(Landroidx/fragment/app/k;)V
 
-    invoke-virtual {v0}, Landroidx/fragment/app/eWj;->uKP()I
+    invoke-virtual {v1, p0}, Lmyobfuscated/a2/a;->u(Landroidx/fragment/app/Fragment;)V
+
+    invoke-virtual {v1}, Lmyobfuscated/a2/a;->h()V
 
     :cond_0
-    invoke-super {p0, p1}, Landroidx/fragment/app/Fragment;->onCreate(Landroid/os/Bundle;)V
+    invoke-super {p0, p1}, Landroidx/fragment/app/Fragment;->b1(Landroid/os/Bundle;)V
+
+    nop
+
+    nop
 
     return-void
 .end method
 
-.method public onCreateView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;
+.method public final e1(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;
     .locals 0
 
     const-string p2, "inflater"
 
-    invoke-static {p1, p2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, p2}, Lmyobfuscated/Rk0/j;->j(Ljava/lang/Object;Ljava/lang/String;)V
 
     new-instance p2, Landroidx/fragment/app/FragmentContainerView;
 
@@ -332,89 +165,101 @@
 
     const-string p3, "inflater.context"
 
-    invoke-static {p1, p3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, p3}, Lmyobfuscated/Rk0/j;->i(Ljava/lang/Object;Ljava/lang/String;)V
 
     invoke-direct {p2, p1}, Landroidx/fragment/app/FragmentContainerView;-><init>(Landroid/content/Context;)V
 
-    invoke-direct {p0}, Landroidx/navigation/fragment/NavHostFragment;->ak()I
+    iget p1, p0, Landroidx/fragment/app/Fragment;->z:I
 
-    move-result p1
+    if-eqz p1, :cond_0
 
+    const/4 p3, -0x1
+
+    if-eq p1, p3, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const p1, 0x7f0a0c4c
+
+    :goto_0
     invoke-virtual {p2, p1}, Landroid/view/View;->setId(I)V
 
     return-object p2
 .end method
 
-.method public onDestroyView()V
+.method public final g1()V
     .locals 4
 
-    invoke-super {p0}, Landroidx/fragment/app/Fragment;->onDestroyView()V
+    const/4 v0, 0x1
 
-    iget-object v0, p0, Landroidx/navigation/fragment/NavHostFragment;->cD:Landroid/view/View;
+    iput-boolean v0, p0, Landroidx/fragment/app/Fragment;->I:Z
+
+    iget-object v0, p0, Landroidx/navigation/fragment/NavHostFragment;->e0:Landroid/view/View;
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_0
 
-    invoke-static {v0}, Lcx/F;->j(Landroid/view/View;)Landroidx/navigation/h;
+    invoke-static {v0}, Landroidx/navigation/f;->b(Landroid/view/View;)Landroidx/navigation/d;
 
     move-result-object v2
 
-    invoke-virtual {p0}, Landroidx/navigation/fragment/NavHostFragment;->K()Lcx/c;
+    invoke-virtual {p0}, Landroidx/navigation/fragment/NavHostFragment;->N1()Lmyobfuscated/v3/p;
 
     move-result-object v3
 
     if-ne v2, v3, :cond_0
 
-    invoke-static {v0, v1}, Lcx/F;->R6(Landroid/view/View;Landroidx/navigation/h;)V
+    invoke-static {v0, v1}, Landroidx/navigation/f;->g(Landroid/view/View;Lmyobfuscated/v3/p;)V
 
     :cond_0
-    iput-object v1, p0, Landroidx/navigation/fragment/NavHostFragment;->cD:Landroid/view/View;
+    iput-object v1, p0, Landroidx/navigation/fragment/NavHostFragment;->e0:Landroid/view/View;
+
+    nop
+
+    nop
 
     return-void
 .end method
 
-.method public onInflate(Landroid/content/Context;Landroid/util/AttributeSet;Landroid/os/Bundle;)V
+.method public final k1(Landroid/content/Context;Landroid/util/AttributeSet;Landroid/os/Bundle;)V
     .locals 2
 
     const-string v0, "context"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lmyobfuscated/Rk0/j;->j(Ljava/lang/Object;Ljava/lang/String;)V
 
     const-string v0, "attrs"
 
-    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p2, v0}, Lmyobfuscated/Rk0/j;->j(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-super {p0, p1, p2, p3}, Landroidx/fragment/app/Fragment;->onInflate(Landroid/content/Context;Landroid/util/AttributeSet;Landroid/os/Bundle;)V
+    invoke-super {p0, p1, p2, p3}, Landroidx/fragment/app/Fragment;->k1(Landroid/content/Context;Landroid/util/AttributeSet;Landroid/os/Bundle;)V
 
-    sget-object p3, Lcx/et;->H:[I
+    sget-object p3, Lmyobfuscated/v3/H;->b:[I
 
     invoke-virtual {p1, p2, p3}, Landroid/content/Context;->obtainStyledAttributes(Landroid/util/AttributeSet;[I)Landroid/content/res/TypedArray;
 
     move-result-object p3
 
-    const-string v0, "context.obtainStyledAttr\u2026tion.R.styleable.NavHost)"
+    const-string v0, "context.obtainStyledAttr\u2026yleable.NavHost\n        )"
 
-    invoke-static {p3, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p3, v0}, Lmyobfuscated/Rk0/j;->i(Ljava/lang/Object;Ljava/lang/String;)V
 
-    sget v0, Lcx/et;->X:I
+    const/4 v0, 0x0
 
-    const/4 v1, 0x0
+    invoke-virtual {p3, v0, v0}, Landroid/content/res/TypedArray;->getResourceId(II)I
 
-    invoke-virtual {p3, v0, v1}, Landroid/content/res/TypedArray;->getResourceId(II)I
+    move-result v1
 
-    move-result v0
+    if-eqz v1, :cond_0
 
-    if-eqz v0, :cond_0
-
-    iput v0, p0, Landroidx/navigation/fragment/NavHostFragment;->x:I
+    iput v1, p0, Landroidx/navigation/fragment/NavHostFragment;->f0:I
 
     :cond_0
-    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
-
     invoke-virtual {p3}, Landroid/content/res/TypedArray;->recycle()V
 
-    sget-object p3, LPQy/V;->R6:[I
+    sget-object p3, Lmyobfuscated/y3/h;->c:[I
 
     invoke-virtual {p1, p2, p3}, Landroid/content/Context;->obtainStyledAttributes(Landroid/util/AttributeSet;[I)Landroid/content/res/TypedArray;
 
@@ -422,11 +267,9 @@
 
     const-string p2, "context.obtainStyledAttr\u2026tyleable.NavHostFragment)"
 
-    invoke-static {p1, p2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, p2}, Lmyobfuscated/Rk0/j;->i(Ljava/lang/Object;Ljava/lang/String;)V
 
-    sget p2, LPQy/V;->q:I
-
-    invoke-virtual {p1, p2, v1}, Landroid/content/res/TypedArray;->getBoolean(IZ)Z
+    invoke-virtual {p1, v0, v0}, Landroid/content/res/TypedArray;->getBoolean(IZ)Z
 
     move-result p2
 
@@ -434,24 +277,22 @@
 
     const/4 p2, 0x1
 
-    iput-boolean p2, p0, Landroidx/navigation/fragment/NavHostFragment;->q:Z
+    iput-boolean p2, p0, Landroidx/navigation/fragment/NavHostFragment;->g0:Z
 
     :cond_1
     invoke-virtual {p1}, Landroid/content/res/TypedArray;->recycle()V
 
+    nop
+
+    nop
+
     return-void
 .end method
 
-.method public onSaveInstanceState(Landroid/os/Bundle;)V
+.method public final q1(Landroid/os/Bundle;)V
     .locals 2
 
-    const-string v0, "outState"
-
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-super {p0, p1}, Landroidx/fragment/app/Fragment;->onSaveInstanceState(Landroid/os/Bundle;)V
-
-    iget-boolean v0, p0, Landroidx/navigation/fragment/NavHostFragment;->q:Z
+    iget-boolean v0, p0, Landroidx/navigation/fragment/NavHostFragment;->g0:Z
 
     if-eqz v0, :cond_0
 
@@ -462,27 +303,29 @@
     invoke-virtual {p1, v0, v1}, Landroid/os/BaseBundle;->putBoolean(Ljava/lang/String;Z)V
 
     :cond_0
+    nop
+
+    nop
+
     return-void
 .end method
 
-.method public onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V
+.method public final t1(Landroid/view/View;Landroid/os/Bundle;)V
     .locals 1
 
-    const-string v0, "view"
+    const-string p2, "view"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-super {p0, p1, p2}, Landroidx/fragment/app/Fragment;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V
+    invoke-static {p1, p2}, Lmyobfuscated/Rk0/j;->j(Ljava/lang/Object;Ljava/lang/String;)V
 
     instance-of p2, p1, Landroid/view/ViewGroup;
 
     if-eqz p2, :cond_1
 
-    invoke-virtual {p0}, Landroidx/navigation/fragment/NavHostFragment;->K()Lcx/c;
+    invoke-virtual {p0}, Landroidx/navigation/fragment/NavHostFragment;->N1()Lmyobfuscated/v3/p;
 
     move-result-object p2
 
-    invoke-static {p1, p2}, Lcx/F;->R6(Landroid/view/View;Landroidx/navigation/h;)V
+    invoke-static {p1, p2}, Landroidx/navigation/f;->g(Landroid/view/View;Lmyobfuscated/v3/p;)V
 
     invoke-virtual {p1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -496,45 +339,43 @@
 
     const-string p2, "null cannot be cast to non-null type android.view.View"
 
-    invoke-static {p1, p2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, p2}, Lmyobfuscated/Rk0/j;->h(Ljava/lang/Object;Ljava/lang/String;)V
 
     check-cast p1, Landroid/view/View;
 
-    iput-object p1, p0, Landroidx/navigation/fragment/NavHostFragment;->cD:Landroid/view/View;
-
-    invoke-static {p1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+    iput-object p1, p0, Landroidx/navigation/fragment/NavHostFragment;->e0:Landroid/view/View;
 
     invoke-virtual {p1}, Landroid/view/View;->getId()I
 
     move-result p1
 
-    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getId()I
-
-    move-result p2
+    iget p2, p0, Landroidx/fragment/app/Fragment;->z:I
 
     if-ne p1, p2, :cond_0
 
-    iget-object p1, p0, Landroidx/navigation/fragment/NavHostFragment;->cD:Landroid/view/View;
+    iget-object p1, p0, Landroidx/navigation/fragment/NavHostFragment;->e0:Landroid/view/View;
 
-    invoke-static {p1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+    invoke-static {p1}, Lmyobfuscated/Rk0/j;->g(Ljava/lang/Object;)V
 
-    invoke-virtual {p0}, Landroidx/navigation/fragment/NavHostFragment;->K()Lcx/c;
+    invoke-virtual {p0}, Landroidx/navigation/fragment/NavHostFragment;->N1()Lmyobfuscated/v3/p;
 
     move-result-object p2
 
-    invoke-static {p1, p2}, Lcx/F;->R6(Landroid/view/View;Landroidx/navigation/h;)V
+    invoke-static {p1, p2}, Landroidx/navigation/f;->g(Landroid/view/View;Lmyobfuscated/v3/p;)V
 
     :cond_0
+    nop
+
+    nop
+
     return-void
 
     :cond_1
     new-instance p2, Ljava/lang/StringBuilder;
 
-    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v0, "created host view "
 
-    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {p2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
@@ -555,50 +396,4 @@
     invoke-direct {p2, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
     throw p2
-.end method
-
-.method protected x1(Landroidx/navigation/h;)V
-    .locals 5
-
-    const-string v0, "navController"
-
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-virtual {p1}, Landroidx/navigation/h;->z()Landroidx/navigation/AWD;
-
-    move-result-object v0
-
-    new-instance v1, LPQy/A;
-
-    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->requireContext()Landroid/content/Context;
-
-    move-result-object v2
-
-    const-string v3, "requireContext()"
-
-    invoke-static {v2, v3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getChildFragmentManager()Landroidx/fragment/app/FragmentManager;
-
-    move-result-object v3
-
-    const-string v4, "childFragmentManager"
-
-    invoke-static {v3, v4}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-direct {v1, v2, v3}, LPQy/A;-><init>(Landroid/content/Context;Landroidx/fragment/app/FragmentManager;)V
-
-    invoke-virtual {v0, v1}, Landroidx/navigation/AWD;->j(Landroidx/navigation/Zv9;)Landroidx/navigation/Zv9;
-
-    invoke-virtual {p1}, Landroidx/navigation/h;->z()Landroidx/navigation/AWD;
-
-    move-result-object p1
-
-    invoke-virtual {p0}, Landroidx/navigation/fragment/NavHostFragment;->Q()Landroidx/navigation/Zv9;
-
-    move-result-object v0
-
-    invoke-virtual {p1, v0}, Landroidx/navigation/AWD;->j(Landroidx/navigation/Zv9;)Landroidx/navigation/Zv9;
-
-    return-void
 .end method

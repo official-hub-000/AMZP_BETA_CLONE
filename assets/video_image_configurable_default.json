@@ -1,0 +1,165 @@
+{
+  "items": [
+    {
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_premium": false,
+      "localization": "__Replace__",
+      "default_icon": "icon_replace",
+      "key": "replace"
+    },
+    {
+      "specifications": {
+        "button_color": "#72ffea",
+        "text_color": "#080808",
+        "brush_mode": "erase",
+        "sod_version": "SOD3",
+        "show_reset": true,
+        "show_icon": true,
+        "name": "__Remove Background__"
+      },
+      "editor": "photo",
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_premium": true,
+      "localization": "__Remove BG__",
+      "default_icon": "icon_background_remove",
+      "key": "remove_background"
+    },
+    {
+      "editor": "photo",
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_premium": false,
+      "localization": "__Adjust__",
+      "default_icon": "icon_adjust",
+      "is_selectable": "false",
+      "key": "adjust"
+    },
+    {
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_premium": false,
+      "localization": "__Effects__",
+      "default_icon": "icon_effects",
+      "is_selectable": "false",
+      "key": "effects"
+    },
+    {
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_premium": true,
+      "localization": "__Alignment__",
+      "default_icon": "icon_alignment",
+      "key": "alignment"
+    },
+    {
+      "default_icon": "icon_border",
+      "is_premium": false,
+      "is_selectable": "false",
+      "key": "border",
+      "localization": "__Border__",
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_premium": false,
+      "localization": "__Opacity__",
+      "default_icon": "icon_opacity",
+      "key": "opacity"
+    },
+    {
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_premium": false,
+      "localization": "__Blend__",
+      "default_icon": "icon_blending",
+      "key": "blend"
+    },
+    {
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_premium": false,
+      "localization": "__Flip/Rotate__",
+      "default_icon": "icon_rotate",
+      "key": "flip_rotate"
+    },
+    {
+      "editor": "photo",
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_premium": false,
+      "localization": "__Shadow__",
+      "default_icon": "icon_shadow_out",
+      "key": "shadow"
+    },
+    {
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_premium": false,
+      "localization": "__Crop__",
+      "default_icon": "icon_crop",
+      "is_selectable": "false",
+      "key": "crop"
+    },
+    {
+      "editor": "photo",
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_premium": false,
+      "localization": "__Cutout__",
+      "default_icon": "icon_cutout",
+      "is_selectable": "false",
+      "key": "cutout"
+    },
+    {
+      "editor": "photo",
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_premium": false,
+      "localization": "__Frame__",
+      "default_icon": "icon_frame",
+      "is_selectable": "false",
+      "key": "frame"
+    },
+    {
+      "editor": "photo",
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_premium": false,
+      "localization": "__Shape__",
+      "default_icon": "icon_shape_crop",
+      "is_selectable": "false",
+      "key": "shape"
+    },
+    {
+      "editor": "photo",
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_premium": false,
+      "localization": "__Free Crop__",
+      "default_icon": "icon_free_crop",
+      "is_selectable": "false",
+      "key": "free_crop"
+    }
+  ],
+  "landing_tool": "opacity",
+  "order": [
+    "replace",
+    "opacity",
+    "remove_background",
+    "crop",
+    "flip_rotate",
+    "shadow",
+    "cutout",
+    "adjust",
+    "effects",
+    "blend",
+    "border",
+    "frame",
+    "shape",
+    "free_crop"
+  ]
+}

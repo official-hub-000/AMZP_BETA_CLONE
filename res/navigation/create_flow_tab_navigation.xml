@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/create_flow_tab_navigation" app:startDestination="@id/create_flow_tab_fragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:name="com.picsart.createflowredesign.TabFragmentRedesignFragment" android:id="@id/create_flow_tab_fragment" />
+</navigation>

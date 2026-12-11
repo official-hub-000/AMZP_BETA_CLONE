@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.picsart.view.desktop.DesktopActionsConstraintLayout android:id="@id/mediaChooserRoot" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include android:id="@id/baseLayout" layout="@layout/fragment_chooser_base" />
+    <com.picsart.chooser.root.popup.ItemInfoPopupNew android:id="@id/itemInfoPopup" android:focusable="true" android:visibility="gone" android:clickable="true" android:layout_width="0.0dp" android:layout_height="0.0dp" android:alpha="0.0" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+</com.picsart.view.desktop.DesktopActionsConstraintLayout>

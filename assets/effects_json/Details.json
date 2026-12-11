@@ -1,0 +1,55 @@
+{
+	"name": "Details",
+    "mipmap": {
+        "small": [1,3],
+        "medium": [1,3],
+        "large": [1,4]
+    },
+    "types": {
+		"int50pType": {
+			"maxValue": 100,
+			"value": 50,
+			"type": "Int",
+			"minValue": 0
+		},
+		"fade0pType": {
+			"maxValue": 100,
+			"value": 0,
+			"parameterType": "kParameterFade",
+			"type": "Int",
+			"minValue": 0
+		},
+		"int0pType": {
+			"maxValue": 100,
+			"value": 0,
+			"type": "Int",
+			"minValue": 0
+		}
+	},
+	"postLowMemoryNotification": true,
+	"params": {
+		"saturation": {
+			"private": true,
+			"base": "int0pType"
+		},
+		"details": {
+			"base": "int50pType",
+			"priority": 900
+		},
+		"denoising": {
+			"priority": 800,
+			"base": "int50pType",
+			"value": 0,
+			"private": true
+		},
+		"contrast": {
+			"private": true,
+			"base": "int50pType",
+			"value": 5
+		},
+		"fade": {
+			"private": true,
+			"base": "fade0pType"
+		}
+	}
+}

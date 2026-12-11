@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:gravity="center" android:layout_gravity="center" android:id="@id/my_sticker_fragment_container" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/category_lst" android:paddingBottom="16.0dp" android:scrollbars="horizontal|vertical" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <FrameLayout android:id="@id/shop_subscription_tooltip_view_container" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/subscription_tooltip_margin" android:layout_marginRight="@dimen/subscription_tooltip_margin" android:layout_marginBottom="8.0dp" android:layout_alignParentBottom="true" />
+    <FrameLayout android:id="@id/info_view_container" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <FrameLayout android:id="@id/no_network_layout" android:layout_width="match_parent" android:layout_height="match_parent" />
+</RelativeLayout>

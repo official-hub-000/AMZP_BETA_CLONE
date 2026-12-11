@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:layout_gravity="start|bottom" android:id="@id/generation_status_bubble_circle" android:layout_width="60.0dp" android:layout_height="60.0dp">
+        <ImageView android:layout_gravity="center" android:id="@id/generation_status_bubble_icon" android:layout_width="28.0dp" android:layout_height="28.0dp" android:src="@drawable/icon_image_outline" android:importantForAccessibility="no" />
+        <com.airbnb.lottie.LottieAnimationView android:id="@id/generation_status_bubble_animation" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="15.0dp" android:importantForAccessibility="no" app:lottie_loop="true" />
+        <com.picsart.growth.generationstatus.impl.ui.BubbleProgressRing android:id="@id/generation_status_bubble_progress" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" />
+    </FrameLayout>
+    <ImageView android:layout_gravity="end|top" android:id="@id/generation_status_bubble_close" android:padding="4.0dp" android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/icon_cross" android:importantForAccessibility="no" />
+</merge>

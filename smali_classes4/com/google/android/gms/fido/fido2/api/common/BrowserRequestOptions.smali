@@ -10,11 +10,3 @@
 
     return-void
 .end method
-
-
-# virtual methods
-.method public abstract getClientDataHash()[B
-.end method
-
-.method public abstract getOrigin()Landroid/net/Uri;
-.end method

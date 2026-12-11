@@ -1,5 +1,5 @@
 .class public Lcom/applovin/impl/sdk/nativeAd/a;
-.super Lcom/applovin/impl/sdk/e/d;
+.super Lcom/applovin/impl/n5;
 
 
 # annotations
@@ -11,36 +11,156 @@
 
 
 # instance fields
-.field private final a:Lcom/applovin/impl/sdk/d/e;
+.field private final g:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
 
-.field private final b:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
+.field private final h:Lcom/applovin/impl/sdk/nativeAd/a$a;
 
-.field private final c:Lcom/applovin/impl/sdk/nativeAd/a$a;
+.field private final i:Ljava/lang/String;
 
 
 # direct methods
-.method public constructor <init>(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;Lcom/applovin/impl/sdk/o;Lcom/applovin/impl/sdk/nativeAd/a$a;)V
+.method public constructor <init>(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;Lcom/applovin/impl/sdk/l;Lcom/applovin/impl/sdk/nativeAd/a$a;)V
     .locals 1
 
     const-string v0, "TaskCacheNativeAd"
 
-    invoke-direct {p0, v0, p2}, Lcom/applovin/impl/sdk/e/d;-><init>(Ljava/lang/String;Lcom/applovin/impl/sdk/o;)V
+    invoke-direct {p0, v0, p2}, Lcom/applovin/impl/n5;-><init>(Ljava/lang/String;Lcom/applovin/impl/sdk/l;)V
 
-    new-instance p2, Lcom/applovin/impl/sdk/d/e;
+    invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
 
-    invoke-direct {p2}, Lcom/applovin/impl/sdk/d/e;-><init>()V
+    move-result-object p2
 
-    iput-object p2, p0, Lcom/applovin/impl/sdk/nativeAd/a;->a:Lcom/applovin/impl/sdk/d/e;
+    invoke-virtual {p2}, Ljava/util/UUID;->toString()Ljava/lang/String;
 
-    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/a;->b:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
+    move-result-object p2
 
-    iput-object p3, p0, Lcom/applovin/impl/sdk/nativeAd/a;->c:Lcom/applovin/impl/sdk/nativeAd/a$a;
+    iput-object p2, p0, Lcom/applovin/impl/sdk/nativeAd/a;->i:Ljava/lang/String;
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/a;->g:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
+
+    iput-object p3, p0, Lcom/applovin/impl/sdk/nativeAd/a;->h:Lcom/applovin/impl/sdk/nativeAd/a$a;
 
     return-void
 .end method
 
-.method private a(Landroid/net/Uri;)Landroid/net/Uri;
-    .locals 10
+.method private a(Landroid/net/Uri;)F
+    .locals 4
+
+    new-instance v0, Ljava/io/File;
+
+    invoke-virtual {p1}, Landroid/net/Uri;->getPath()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {v0, p1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Ljava/io/File;->exists()Z
+
+    move-result p1
+
+    const/high16 v1, -0x40800000    # -1.0f
+
+    if-nez p1, :cond_0
+
+    return v1
+
+    :cond_0
+    :try_start_0
+    new-instance p1, Ljava/io/FileInputStream;
+
+    invoke-direct {p1, v0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+    :try_end_0
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+
+    :try_start_1
+    new-instance v0, Landroid/graphics/BitmapFactory$Options;
+
+    invoke-direct {v0}, Landroid/graphics/BitmapFactory$Options;-><init>()V
+
+    const/4 v2, 0x1
+
+    iput-boolean v2, v0, Landroid/graphics/BitmapFactory$Options;->inJustDecodeBounds:Z
+
+    const/4 v2, 0x0
+
+    invoke-static {p1, v2, v0}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;Landroid/graphics/Rect;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
+
+    iget v2, v0, Landroid/graphics/BitmapFactory$Options;->outWidth:I
+
+    iget v0, v0, Landroid/graphics/BitmapFactory$Options;->outHeight:I
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    if-lez v2, :cond_1
+
+    if-lez v0, :cond_1
+
+    int-to-float v2, v2
+
+    int-to-float v0, v0
+
+    div-float/2addr v2, v0
+
+    :try_start_2
+    invoke-virtual {p1}, Ljava/io/FileInputStream;->close()V
+
+    return v2
+
+    :catch_0
+    move-exception p1
+
+    goto :goto_1
+
+    :cond_1
+    invoke-virtual {p1}, Ljava/io/FileInputStream;->close()V
+    :try_end_2
+    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_0
+
+    goto :goto_2
+
+    :catchall_0
+    move-exception v0
+
+    :try_start_3
+    invoke-virtual {p1}, Ljava/io/FileInputStream;->close()V
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+
+    goto :goto_0
+
+    :catchall_1
+    move-exception p1
+
+    :try_start_4
+    invoke-virtual {v0, p1}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
+    :goto_0
+    throw v0
+    :try_end_4
+    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_0
+
+    :goto_1
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2
+
+    iget-object v0, p0, Lcom/applovin/impl/n5;->c:Lcom/applovin/impl/sdk/p;
+
+    iget-object v2, p0, Lcom/applovin/impl/n5;->b:Ljava/lang/String;
+
+    const-string v3, "Failed to calculate aspect ratio"
+
+    invoke-virtual {v0, v2, v3, p1}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    :cond_2
+    :goto_2
+    return v1
+.end method
+
+.method private b(Landroid/net/Uri;)Landroid/net/Uri;
+    .locals 12
 
     const/4 v0, 0x0
 
@@ -49,23 +169,21 @@
     return-object v0
 
     :cond_0
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v1
 
     if-eqz v1, :cond_1
 
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e/d;->h:Lcom/applovin/impl/sdk/x;
+    iget-object v1, p0, Lcom/applovin/impl/n5;->c:Lcom/applovin/impl/sdk/p;
 
-    iget-object v2, p0, Lcom/applovin/impl/sdk/e/d;->g:Ljava/lang/String;
+    iget-object v2, p0, Lcom/applovin/impl/n5;->b:Ljava/lang/String;
 
     new-instance v3, Ljava/lang/StringBuilder;
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v4, "Attempting to cache resource: "
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
@@ -73,16 +191,22 @@
 
     move-result-object v3
 
-    invoke-virtual {v1, v2, v3}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v1, v2, v3}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_1
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e/d;->f:Lcom/applovin/impl/sdk/o;
+    iget-object v1, p0, Lcom/applovin/impl/sdk/nativeAd/a;->g:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
 
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/o;->S()Lcom/applovin/impl/sdk/u;
+    invoke-static {v1}, Lcom/applovin/impl/j2;->a(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;)Ljava/util/Map;
+
+    move-result-object v11
+
+    iget-object v1, p0, Lcom/applovin/impl/n5;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v1}, Lcom/applovin/impl/sdk/l;->I()Lcom/applovin/impl/sdk/n;
 
     move-result-object v2
 
-    invoke-virtual {p0}, Lcom/applovin/impl/sdk/e/d;->f()Landroid/content/Context;
+    invoke-virtual {p0}, Lcom/applovin/impl/n5;->a()Landroid/content/Context;
 
     move-result-object v3
 
@@ -90,101 +214,129 @@
 
     move-result-object v4
 
-    iget-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/a;->b:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
+    iget-object v1, p0, Lcom/applovin/impl/sdk/nativeAd/a;->g:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
 
-    invoke-virtual {p1}, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;->getCachePrefix()Ljava/lang/String;
+    invoke-virtual {v1}, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;->getCachePrefix()Ljava/lang/String;
 
     move-result-object v5
 
     sget-object v6, Ljava/util/Collections;->EMPTY_LIST:Ljava/util/List;
 
+    iget-object v10, p0, Lcom/applovin/impl/sdk/nativeAd/a;->i:Ljava/lang/String;
+
     const/4 v8, 0x0
 
-    iget-object v9, p0, Lcom/applovin/impl/sdk/nativeAd/a;->a:Lcom/applovin/impl/sdk/d/e;
+    const/4 v9, 0x1
 
     const/4 v7, 0x0
 
-    invoke-virtual/range {v2 .. v9}, Lcom/applovin/impl/sdk/u;->a(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ZZLcom/applovin/impl/sdk/d/e;)Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-static {p1}, Lcom/applovin/impl/sdk/utils/StringUtils;->isValidString(Ljava/lang/String;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_4
-
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e/d;->f:Lcom/applovin/impl/sdk/o;
-
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/o;->S()Lcom/applovin/impl/sdk/u;
+    invoke-virtual/range {v2 .. v11}, Lcom/applovin/impl/sdk/n;->a(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ZZILjava/lang/String;Ljava/util/Map;)Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-virtual {p0}, Lcom/applovin/impl/sdk/e/d;->f()Landroid/content/Context;
+    invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
-    move-result-object v2
+    move-result v2
 
-    invoke-virtual {v1, p1, v2}, Lcom/applovin/impl/sdk/u;->a(Ljava/lang/String;Landroid/content/Context;)Ljava/io/File;
+    if-eqz v2, :cond_3
 
-    move-result-object v1
-
-    if-eqz v1, :cond_3
-
-    invoke-static {v1}, Landroid/net/Uri;->fromFile(Ljava/io/File;)Landroid/net/Uri;
-
-    move-result-object p1
-
-    if-eqz p1, :cond_2
-
-    return-object p1
-
-    :cond_2
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
-
-    move-result p1
-
-    if-eqz p1, :cond_4
-
-    iget-object p1, p0, Lcom/applovin/impl/sdk/e/d;->h:Lcom/applovin/impl/sdk/x;
-
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e/d;->g:Ljava/lang/String;
-
-    const-string v2, "Unable to extract Uri from image file"
-
-    invoke-virtual {p1, v1, v2}, Lcom/applovin/impl/sdk/x;->e(Ljava/lang/String;Ljava/lang/String;)V
-
-    goto :goto_0
-
-    :cond_3
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v1
 
-    if-eqz v1, :cond_4
+    if-eqz v1, :cond_2
 
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e/d;->h:Lcom/applovin/impl/sdk/x;
+    iget-object v1, p0, Lcom/applovin/impl/n5;->c:Lcom/applovin/impl/sdk/p;
 
-    iget-object v2, p0, Lcom/applovin/impl/sdk/e/d;->g:Ljava/lang/String;
+    iget-object v2, p0, Lcom/applovin/impl/n5;->b:Ljava/lang/String;
 
     new-instance v3, Ljava/lang/StringBuilder;
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v4, "Unable to cache resource for uri: "
 
-    const-string v4, "Unable to retrieve File from cached image filename = "
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p1
 
-    invoke-virtual {v1, v2, p1}, Lcom/applovin/impl/sdk/x;->e(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v1, v2, p1}, Lcom/applovin/impl/sdk/p;->b(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_2
+    return-object v0
+
+    :cond_3
+    iget-object p1, p0, Lcom/applovin/impl/n5;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {p1}, Lcom/applovin/impl/sdk/l;->I()Lcom/applovin/impl/sdk/n;
+
+    move-result-object p1
+
+    invoke-virtual {p0}, Lcom/applovin/impl/n5;->a()Landroid/content/Context;
+
+    move-result-object v2
+
+    invoke-virtual {p1, v1, v2}, Lcom/applovin/impl/sdk/n;->a(Ljava/lang/String;Landroid/content/Context;)Ljava/io/File;
+
+    move-result-object p1
+
+    if-nez p1, :cond_5
+
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_4
+
+    iget-object p1, p0, Lcom/applovin/impl/n5;->c:Lcom/applovin/impl/sdk/p;
+
+    iget-object v2, p0, Lcom/applovin/impl/n5;->b:Ljava/lang/String;
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    const-string v4, "Unable to retrieve File from cached image filename = "
+
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p1, v2, v1}, Lcom/applovin/impl/sdk/p;->b(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_4
-    :goto_0
     return-object v0
+
+    :cond_5
+    invoke-static {p1}, Landroid/net/Uri;->fromFile(Ljava/io/File;)Landroid/net/Uri;
+
+    move-result-object p1
+
+    if-nez p1, :cond_7
+
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_6
+
+    iget-object p1, p0, Lcom/applovin/impl/n5;->c:Lcom/applovin/impl/sdk/p;
+
+    iget-object v1, p0, Lcom/applovin/impl/n5;->b:Ljava/lang/String;
+
+    const-string v2, "Unable to extract Uri from image file"
+
+    invoke-virtual {p1, v1, v2}, Lcom/applovin/impl/sdk/p;->b(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_6
+    return-object v0
+
+    :cond_7
+    return-object p1
 .end method
 
 
@@ -192,25 +344,23 @@
 .method public run()V
     .locals 5
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/e/d;->h:Lcom/applovin/impl/sdk/x;
+    iget-object v0, p0, Lcom/applovin/impl/n5;->c:Lcom/applovin/impl/sdk/p;
 
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e/d;->g:Ljava/lang/String;
+    iget-object v1, p0, Lcom/applovin/impl/n5;->b:Ljava/lang/String;
 
     new-instance v2, Ljava/lang/StringBuilder;
 
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v3, "Begin caching ad #"
 
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    iget-object v3, p0, Lcom/applovin/impl/sdk/nativeAd/a;->b:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
+    iget-object v3, p0, Lcom/applovin/impl/sdk/nativeAd/a;->g:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
 
     invoke-virtual {v3}, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;->getAdIdNumber()J
 
@@ -226,79 +376,91 @@
 
     move-result-object v2
 
-    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_0
-    iget-object v0, p0, Lcom/applovin/impl/sdk/nativeAd/a;->b:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/nativeAd/a;->g:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
 
     invoke-virtual {v0}, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;->getIconUri()Landroid/net/Uri;
 
     move-result-object v0
 
-    invoke-direct {p0, v0}, Lcom/applovin/impl/sdk/nativeAd/a;->a(Landroid/net/Uri;)Landroid/net/Uri;
+    invoke-direct {p0, v0}, Lcom/applovin/impl/sdk/nativeAd/a;->b(Landroid/net/Uri;)Landroid/net/Uri;
 
     move-result-object v0
 
     if-eqz v0, :cond_1
 
-    iget-object v1, p0, Lcom/applovin/impl/sdk/nativeAd/a;->b:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
+    iget-object v1, p0, Lcom/applovin/impl/sdk/nativeAd/a;->g:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
 
     invoke-virtual {v1, v0}, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;->setIconUri(Landroid/net/Uri;)V
 
     :cond_1
-    iget-object v0, p0, Lcom/applovin/impl/sdk/nativeAd/a;->b:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/nativeAd/a;->g:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
 
     invoke-virtual {v0}, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;->getMainImageUri()Landroid/net/Uri;
 
     move-result-object v0
 
-    invoke-direct {p0, v0}, Lcom/applovin/impl/sdk/nativeAd/a;->a(Landroid/net/Uri;)Landroid/net/Uri;
+    invoke-direct {p0, v0}, Lcom/applovin/impl/sdk/nativeAd/a;->b(Landroid/net/Uri;)Landroid/net/Uri;
 
     move-result-object v0
 
     if-eqz v0, :cond_2
 
-    iget-object v1, p0, Lcom/applovin/impl/sdk/nativeAd/a;->b:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
+    iget-object v1, p0, Lcom/applovin/impl/sdk/nativeAd/a;->g:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
 
     invoke-virtual {v1, v0}, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;->setMainImageUri(Landroid/net/Uri;)V
 
+    invoke-direct {p0, v0}, Lcom/applovin/impl/sdk/nativeAd/a;->a(Landroid/net/Uri;)F
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    cmpl-float v1, v0, v1
+
+    if-lez v1, :cond_2
+
+    iget-object v1, p0, Lcom/applovin/impl/sdk/nativeAd/a;->g:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
+
+    invoke-virtual {v1, v0}, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;->setMainImageAspectRatio(F)V
+
     :cond_2
-    iget-object v0, p0, Lcom/applovin/impl/sdk/nativeAd/a;->b:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/nativeAd/a;->g:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
 
     invoke-virtual {v0}, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;->getPrivacyIconUri()Landroid/net/Uri;
 
     move-result-object v0
 
-    invoke-direct {p0, v0}, Lcom/applovin/impl/sdk/nativeAd/a;->a(Landroid/net/Uri;)Landroid/net/Uri;
+    invoke-direct {p0, v0}, Lcom/applovin/impl/sdk/nativeAd/a;->b(Landroid/net/Uri;)Landroid/net/Uri;
 
     move-result-object v0
 
     if-eqz v0, :cond_3
 
-    iget-object v1, p0, Lcom/applovin/impl/sdk/nativeAd/a;->b:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
+    iget-object v1, p0, Lcom/applovin/impl/sdk/nativeAd/a;->g:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
 
     invoke-virtual {v1, v0}, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;->setPrivacyIconUri(Landroid/net/Uri;)V
 
     :cond_3
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_4
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/e/d;->h:Lcom/applovin/impl/sdk/x;
+    iget-object v0, p0, Lcom/applovin/impl/n5;->c:Lcom/applovin/impl/sdk/p;
 
-    iget-object v1, p0, Lcom/applovin/impl/sdk/e/d;->g:Ljava/lang/String;
+    iget-object v1, p0, Lcom/applovin/impl/n5;->b:Ljava/lang/String;
 
     new-instance v2, Ljava/lang/StringBuilder;
 
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v3, "Finished caching ad #"
 
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    iget-object v3, p0, Lcom/applovin/impl/sdk/nativeAd/a;->b:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
+    iget-object v3, p0, Lcom/applovin/impl/sdk/nativeAd/a;->g:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
 
     invoke-virtual {v3}, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;->getAdIdNumber()J
 
@@ -310,12 +472,12 @@
 
     move-result-object v2
 
-    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_4
-    iget-object v0, p0, Lcom/applovin/impl/sdk/nativeAd/a;->c:Lcom/applovin/impl/sdk/nativeAd/a$a;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/nativeAd/a;->h:Lcom/applovin/impl/sdk/nativeAd/a$a;
 
-    iget-object v1, p0, Lcom/applovin/impl/sdk/nativeAd/a;->b:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
+    iget-object v1, p0, Lcom/applovin/impl/sdk/nativeAd/a;->g:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;
 
     invoke-interface {v0, v1}, Lcom/applovin/impl/sdk/nativeAd/a$a;->a(Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdImpl;)V
 

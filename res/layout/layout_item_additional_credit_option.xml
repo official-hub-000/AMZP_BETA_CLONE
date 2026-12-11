@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.ds.picsart.view.image.PicsartImageFrame android:id="@id/frameContainer" android:layout_width="158.0dp" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/contentContainer" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.ds.clean.viewGroup.container.LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/badge_container" android:visibility="visible" android:layout_width="match_parent" android:layout_height="26.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+            <ImageView android:id="@id/badgeIcon" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/icon_lens_flare" />
+            <com.ds.picsart.view.text.PicsartTextView android:id="@id/textBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </com.ds.clean.viewGroup.container.LinearLayout>
+        <com.picsart.subscription.components.banner.ui.SimpleSubscriptionBanner android:id="@id/image_icon" android:layout_width="64.0dp" android:layout_height="64.0dp" android:scaleType="fitCenter" android:contentDescription="icon" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/badge_container" app:layout_goneMarginTop="28.0dp" />
+        <com.ds.picsart.view.text.PicsartTextView android:textSize="16.0sp" android:id="@id/textTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/image_icon" />
+        <com.ds.picsart.view.text.PicsartTextView android:textSize="14.0sp" android:id="@id/text_subtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="18.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/textTitle" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.ds.picsart.view.image.PicsartImageFrame>

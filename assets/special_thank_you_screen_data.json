@@ -1,0 +1,19 @@
+[
+	{
+		"title": "__monetization_scored_fifty_off__",
+		"subtitle": "__monetization_creative_goals__",
+		"description": "__monetization_subscription_renew_linter_ignore_placeholders__",
+		"description_link": "",
+		"description_link_text": "__action_settings__",
+		"button": {
+			"title": "__growth_start_creating__",
+			"action": "",
+			"bg_color": "package"
+		},
+		"touchpoint": "special_offer",
+		"banner": {
+			"type": "lottie",
+			"url": "https://pastatic.picsart.com/cms-pastatic/7cbec968-c1f2-4933-baa7-41c232a39b0c.json"
+		}
+	}
+]

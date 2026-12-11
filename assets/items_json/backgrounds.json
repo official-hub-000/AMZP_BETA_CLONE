@@ -1,0 +1,129 @@
+[
+  {
+    "name": "Simple",
+    "category_id" : "simple",
+    "localized_package_name": "category_simple",
+    "items" : [
+      {
+        "resource_url_1024" : "https://pastatic.picsart.com/windows/backgrounds_ver7/1024/bg_1.jpg",
+        "icon_url" : "https://pastatic.picsart.com/windows/backgrounds_ver7/icons/i_bg_1.jpg",
+        "resource_url_2048" : "https://pastatic.picsart.com/windows/backgrounds_ver7/2048/bg_1.jpg",
+        "resource_id" : "bg_1"
+      },
+      {
+        "resource_url_1024" : "https://pastatic.picsart.com/windows/backgrounds_ver7/1024/bg_2.jpg",
+        "icon_url" : "https://pastatic.picsart.com/windows/backgrounds_ver7/icons/i_bg_2.jpg",
+        "resource_url_2048" : "https://pastatic.picsart.com/windows/backgrounds_ver7/2048/bg_2.jpg",
+        "resource_id" : "bg_2"
+      },
+      {
+        "resource_url_1024" : "https://pastatic.picsart.com/windows/backgrounds_ver7/1024/bg_3.jpg",
+        "icon_url" : "https://pastatic.picsart.com/windows/backgrounds_ver7/icons/i_bg_3.jpg",
+        "resource_url_2048" : "https://pastatic.picsart.com/windows/backgrounds_ver7/2048/bg_3.jpg",
+        "resource_id" : "bg_3"
+      },
+      {
+        "resource_url_1024" : "https://pastatic.picsart.com/windows/backgrounds_ver7/1024/bg_4.jpg",
+        "icon_url" : "https://pastatic.picsart.com/windows/backgrounds_ver7/icons/i_bg_4.jpg",
+        "resource_url_2048" : "https://pastatic.picsart.com/windows/backgrounds_ver7/2048/bg_4.jpg",
+        "resource_id" : "bg_4"
+      },
+      {
+        "resource_url_1024" : "https://pastatic.picsart.com/windows/backgrounds_ver7/1024/bg_5.jpg",
+        "icon_url" : "https://pastatic.picsart.com/windows/backgrounds_ver7/icons/i_bg_5.jpg",
+        "resource_url_2048" : "https://pastatic.picsart.com/windows/backgrounds_ver7/2048/bg_5.jpg",
+        "resource_id" : "bg_5"
+      },
+      {
+        "resource_url_1024" : "https://pastatic.picsart.com/windows/backgrounds_ver7/1024/bg_6.jpg",
+        "icon_url" : "https://pastatic.picsart.com/windows/backgrounds_ver7/icons/i_bg_6.jpg",
+        "resource_url_2048" : "https://pastatic.picsart.com/windows/backgrounds_ver7/2048/bg_6.jpg",
+        "resource_id" : "bg_6"
+      },
+      {
+        "resource_url_1024" : "https://pastatic.picsart.com/windows/backgrounds_ver7/1024/bg_7.jpg",
+        "icon_url" : "https://pastatic.picsart.com/windows/backgrounds_ver7/icons/i_bg_7.jpg",
+        "resource_url_2048" : "https://pastatic.picsart.com/windows/backgrounds_ver7/2048/bg_7.jpg",
+        "resource_id" : "bg_7"
+      },
+      {
+        "resource_url_1024" : "https://pastatic.picsart.com/windows/backgrounds_ver7/1024/bg_8.jpg",
+        "icon_url" : "https://pastatic.picsart.com/windows/backgrounds_ver7/icons/i_bg_8.jpg",
+        "resource_url_2048" : "https://pastatic.picsart.com/windows/backgrounds_ver7/2048/bg_8.jpg",
+        "resource_id" : "bg_8"
+      },
+      {
+        "resource_url_1024" : "https://pastatic.picsart.com/windows/backgrounds_ver7/1024/bg_9.jpg",
+        "icon_url" : "https://pastatic.picsart.com/windows/backgrounds_ver7/icons/i_bg_9.jpg",
+        "resource_url_2048" : "https://pastatic.picsart.com/windows/backgrounds_ver7/2048/bg_9.jpg",
+        "resource_id" : "bg_9"
+      },
+      {
+        "resource_url_1024" : "https://pastatic.picsart.com/windows/backgrounds_ver7/1024/bg_10.jpg",
+        "icon_url" : "https://pastatic.picsart.com/windows/backgrounds_ver7/icons/i_bg_10.jpg",
+        "resource_url_2048" : "https://pastatic.picsart.com/windows/backgrounds_ver7/2048/bg_10.jpg",
+        "resource_id" : "bg_10"
+      },
+      {
+        "resource_url_1024" : "https://pastatic.picsart.com/windows/backgrounds_ver7/1024/bg_11.jpg",
+        "icon_url" : "https://pastatic.picsart.com/windows/backgrounds_ver7/icons/i_bg_11.jpg",
+        "resource_url_2048" : "https://pastatic.picsart.com/windows/backgrounds_ver7/2048/bg_11.jpg",
+        "resource_id" : "bg_11"
+      },
+      {
+        "resource_url_1024" : "https://pastatic.picsart.com/windows/backgrounds_ver7/1024/bg_12.jpg",
+        "icon_url" : "https://pastatic.picsart.com/windows/backgrounds_ver7/icons/i_bg_12.jpg",
+        "resource_url_2048" : "https://pastatic.picsart.com/windows/backgrounds_ver7/2048/bg_12.jpg",
+        "resource_id" : "bg_12"
+      },
+      {
+        "resource_url_1024" : "https://pastatic.picsart.com/windows/backgrounds_ver7/1024/bg_13.jpg",
+        "icon_url" : "https://pastatic.picsart.com/windows/backgrounds_ver7/icons/i_bg_13.jpg",
+        "resource_url_2048" : "https://pastatic.picsart.com/windows/backgrounds_ver7/2048/bg_13.jpg",
+        "resource_id" : "bg_13"
+      },
+      {
+        "resource_url_1024" : "https://pastatic.picsart.com/windows/backgrounds_ver7/1024/bg_14.jpg",
+        "icon_url" : "https://pastatic.picsart.com/windows/backgrounds_ver7/icons/i_bg_14.jpg",
+        "resource_url_2048" : "https://pastatic.picsart.com/windows/backgrounds_ver7/2048/bg_14.jpg",
+        "resource_id" : "bg_14"
+      },
+      {
+        "resource_url_1024" : "https://pastatic.picsart.com/windows/backgrounds_ver7/1024/bg_15.jpg",
+        "icon_url" : "https://pastatic.picsart.com/windows/backgrounds_ver7/icons/i_bg_15.jpg",
+        "resource_url_2048" : "https://pastatic.picsart.com/windows/backgrounds_ver7/2048/bg_15.jpg",
+        "resource_id" : "bg_15"
+      },
+      {
+        "resource_url_1024" : "https://pastatic.picsart.com/windows/backgrounds_ver7/1024/bg_16.jpg",
+        "icon_url" : "https://pastatic.picsart.com/windows/backgrounds_ver7/icons/i_bg_16.jpg",
+        "resource_url_2048" : "https://pastatic.picsart.com/windows/backgrounds_ver7/2048/bg_16.jpg",
+        "resource_id" : "bg_16"
+      },
+      {
+        "resource_url_1024" : "https://pastatic.picsart.com/windows/backgrounds_ver7/1024/bg_17.jpg",
+        "icon_url" : "https://pastatic.picsart.com/windows/backgrounds_ver7/icons/i_bg_17.jpg",
+        "resource_url_2048" : "https://pastatic.picsart.com/windows/backgrounds_ver7/2048/bg_17.jpg",
+        "resource_id" : "bg_17"
+      },
+      {
+        "resource_url_1024" : "https://pastatic.picsart.com/windows/backgrounds_ver7/1024/bg_18.jpg",
+        "icon_url" : "https://pastatic.picsart.com/windows/backgrounds_ver7/icons/i_bg_18.jpg",
+        "resource_url_2048" : "https://pastatic.picsart.com/windows/backgrounds_ver7/2048/bg_18.jpg",
+        "resource_id" : "bg_18"
+      },
+      {
+        "resource_url_1024" : "https://pastatic.picsart.com/windows/backgrounds_ver7/1024/bg_19.jpg",
+        "icon_url" : "https://pastatic.picsart.com/windows/backgrounds_ver7/icons/i_bg_19.jpg",
+        "resource_url_2048" : "https://pastatic.picsart.com/windows/backgrounds_ver7/2048/bg_19.jpg",
+        "resource_id" : "bg_19"
+      },
+      {
+        "resource_url_1024" : "https://pastatic.picsart.com/windows/backgrounds_ver7/1024/bg_20.jpg",
+        "icon_url" : "https://pastatic.picsart.com/windows/backgrounds_ver7/icons/i_bg_20.jpg",
+        "resource_url_2048" : "https://pastatic.picsart.com/windows/backgrounds_ver7/2048/bg_20.jpg",
+        "resource_id" : "bg_20"
+      }
+    ]
+  }
+]

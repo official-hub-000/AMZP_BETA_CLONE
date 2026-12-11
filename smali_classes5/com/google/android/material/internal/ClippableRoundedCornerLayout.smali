@@ -3,9 +3,9 @@
 
 
 # instance fields
-.field private cD:F
+.field public a:Landroid/graphics/Path;
 
-.field private j:Landroid/graphics/Path;
+.field public b:F
 
 
 # direct methods
@@ -19,14 +19,53 @@
 
 
 # virtual methods
-.method protected dispatchDraw(Landroid/graphics/Canvas;)V
+.method public final a(FFFFF)V
+    .locals 1
+
+    new-instance v0, Landroid/graphics/RectF;
+
+    invoke-direct {v0, p1, p2, p3, p4}, Landroid/graphics/RectF;-><init>(FFFF)V
+
+    iget-object p1, p0, Lcom/google/android/material/internal/ClippableRoundedCornerLayout;->a:Landroid/graphics/Path;
+
+    if-nez p1, :cond_0
+
+    new-instance p1, Landroid/graphics/Path;
+
+    invoke-direct {p1}, Landroid/graphics/Path;-><init>()V
+
+    iput-object p1, p0, Lcom/google/android/material/internal/ClippableRoundedCornerLayout;->a:Landroid/graphics/Path;
+
+    :cond_0
+    iput p5, p0, Lcom/google/android/material/internal/ClippableRoundedCornerLayout;->b:F
+
+    iget-object p1, p0, Lcom/google/android/material/internal/ClippableRoundedCornerLayout;->a:Landroid/graphics/Path;
+
+    invoke-virtual {p1}, Landroid/graphics/Path;->reset()V
+
+    iget-object p1, p0, Lcom/google/android/material/internal/ClippableRoundedCornerLayout;->a:Landroid/graphics/Path;
+
+    sget-object p2, Landroid/graphics/Path$Direction;->CW:Landroid/graphics/Path$Direction;
+
+    invoke-virtual {p1, v0, p5, p5, p2}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
+
+    iget-object p1, p0, Lcom/google/android/material/internal/ClippableRoundedCornerLayout;->a:Landroid/graphics/Path;
+
+    invoke-virtual {p1}, Landroid/graphics/Path;->close()V
+
+    invoke-virtual {p0}, Landroid/view/View;->invalidate()V
+
+    return-void
+.end method
+
+.method public final dispatchDraw(Landroid/graphics/Canvas;)V
     .locals 2
 
-    iget-object v0, p0, Lcom/google/android/material/internal/ClippableRoundedCornerLayout;->j:Landroid/graphics/Path;
+    iget-object v0, p0, Lcom/google/android/material/internal/ClippableRoundedCornerLayout;->a:Landroid/graphics/Path;
 
     if-nez v0, :cond_0
 
-    invoke-super {p0, p1}, Landroid/view/View;->dispatchDraw(Landroid/graphics/Canvas;)V
+    invoke-super {p0, p1}, Landroid/widget/FrameLayout;->dispatchDraw(Landroid/graphics/Canvas;)V
 
     return-void
 
@@ -35,11 +74,11 @@
 
     move-result v0
 
-    iget-object v1, p0, Lcom/google/android/material/internal/ClippableRoundedCornerLayout;->j:Landroid/graphics/Path;
+    iget-object v1, p0, Lcom/google/android/material/internal/ClippableRoundedCornerLayout;->a:Landroid/graphics/Path;
 
     invoke-virtual {p1, v1}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
 
-    invoke-super {p0, p1}, Landroid/view/View;->dispatchDraw(Landroid/graphics/Canvas;)V
+    invoke-super {p0, p1}, Landroid/widget/FrameLayout;->dispatchDraw(Landroid/graphics/Canvas;)V
 
     invoke-virtual {p1, v0}, Landroid/graphics/Canvas;->restoreToCount(I)V
 
@@ -49,7 +88,7 @@
 .method public getCornerRadius()F
     .locals 1
 
-    iget v0, p0, Lcom/google/android/material/internal/ClippableRoundedCornerLayout;->cD:F
+    iget v0, p0, Lcom/google/android/material/internal/ClippableRoundedCornerLayout;->b:F
 
     return v0
 .end method

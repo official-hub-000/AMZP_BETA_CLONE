@@ -1,0 +1,65 @@
+{
+	"name": "Polygonize",
+	"localizedNameKey": "effect_polygon",
+	"mipmap": {
+		"small": [-1],
+		"medium": [-1],
+		"large": [-1]
+	},
+	"types": {
+		"fade25pType": {
+			"priority": 1000,
+			"maxValue": 100,
+			"value": 25,
+			"parameterType": "kParameterFade",
+			"type": "Int",
+			"minValue": 0
+		},
+		"int50pType": {
+			"maxValue": 100,
+			"value": 50,
+			"type": "Int",
+			"minValue": 0
+		}
+	},
+	"params": {
+		"density": {
+			"base": "int50pType",
+			"priority": 900,
+			"auto-value" : "(w*h - 3264*2448) * 15 / (512*384 - 3264*2448) + (w*h - 512*384) * 5 / (3264*2448 - 512*384)"
+		},
+		"fade": "fade25pType",
+		"blendmode": {
+			"priority": 1500,
+			"type": "Enum",
+			"value": 0,
+			"parameterType": "kParameterBlendMode",
+			"enumValues": [
+				"Normal",
+				"Multiply",
+				"Screen",
+				"Overlay",
+				"Darken",
+				"Lighten",
+				"ColorDodge",
+				"ColorBurn",
+				"SoftLight",
+				"HardLight",
+				"Difference",
+				"Exclusion",
+				"Clear",
+				"Copy",
+				"SourceIn",
+				"SourceOut",
+				"SourceAtop",
+				"DestinationOver",
+				"DestinationIn",
+				"DestinationOut",
+				"DestinationAtop",
+				"XOR",
+				"PlusDarker",
+				"PlusLighte"
+			]
+		}
+	}
+}

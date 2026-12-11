@@ -2,6 +2,14 @@
 .super Ljava/lang/Object;
 
 
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/applovin/impl/sdk/SessionTracker$e;
+    }
+.end annotation
+
+
 # static fields
 .field public static final ACTION_APPLICATION_PAUSED:Ljava/lang/String; = "com.applovin.application_paused"
 
@@ -9,30 +17,42 @@
 
 
 # instance fields
-.field final a:Lcom/applovin/impl/sdk/o;
+.field final a:Lcom/applovin/impl/sdk/l;
 
-.field private final b:Ljava/util/concurrent/atomic/AtomicBoolean;
+.field private final b:Ljava/lang/String;
 
 .field private final c:Ljava/util/concurrent/atomic/AtomicBoolean;
 
-.field private final d:Ljava/util/concurrent/atomic/AtomicInteger;
+.field private final d:Ljava/util/concurrent/atomic/AtomicBoolean;
 
-.field private e:Ljava/util/Date;
+.field private final e:Ljava/util/concurrent/atomic/AtomicInteger;
 
-.field private f:Ljava/util/Date;
+.field private final f:Ljava/util/concurrent/atomic/AtomicLong;
+
+.field private final g:Ljava/util/concurrent/atomic/AtomicLong;
+
+.field private final h:Ljava/util/concurrent/atomic/AtomicLong;
+
+.field private i:Ljava/util/Date;
+
+.field private j:Ljava/util/Date;
 
 
 # direct methods
-.method constructor <init>(Lcom/applovin/impl/sdk/o;)V
+.method public constructor <init>(Lcom/applovin/impl/sdk/l;)V
     .locals 2
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    new-instance v0, Ljava/util/concurrent/atomic/AtomicBoolean;
+    invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
 
-    invoke-direct {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>()V
+    move-result-object v0
 
-    iput-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->b:Ljava/util/concurrent/atomic/AtomicBoolean;
+    invoke-virtual {v0}, Ljava/util/UUID;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->b:Ljava/lang/String;
 
     new-instance v0, Ljava/util/concurrent/atomic/AtomicBoolean;
 
@@ -40,29 +60,53 @@
 
     iput-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->c:Ljava/util/concurrent/atomic/AtomicBoolean;
 
+    new-instance v0, Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-direct {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>()V
+
+    iput-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->d:Ljava/util/concurrent/atomic/AtomicBoolean;
+
     new-instance v0, Ljava/util/concurrent/atomic/AtomicInteger;
 
     invoke-direct {v0}, Ljava/util/concurrent/atomic/AtomicInteger;-><init>()V
 
-    iput-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->d:Ljava/util/concurrent/atomic/AtomicInteger;
+    iput-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->e:Ljava/util/concurrent/atomic/AtomicInteger;
 
-    iput-object p1, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/o;
+    new-instance v0, Ljava/util/concurrent/atomic/AtomicLong;
 
-    invoke-static {}, Lcom/applovin/impl/sdk/o;->at()Landroid/content/Context;
+    invoke-direct {v0}, Ljava/util/concurrent/atomic/AtomicLong;-><init>()V
+
+    iput-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->f:Ljava/util/concurrent/atomic/AtomicLong;
+
+    new-instance v0, Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-direct {v0}, Ljava/util/concurrent/atomic/AtomicLong;-><init>()V
+
+    iput-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->g:Ljava/util/concurrent/atomic/AtomicLong;
+
+    new-instance v0, Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-direct {v0}, Ljava/util/concurrent/atomic/AtomicLong;-><init>()V
+
+    iput-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->h:Ljava/util/concurrent/atomic/AtomicLong;
+
+    iput-object p1, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-static {}, Lcom/applovin/impl/sdk/l;->p()Landroid/content/Context;
 
     move-result-object p1
 
     check-cast p1, Landroid/app/Application;
 
-    new-instance v0, Lcom/applovin/impl/sdk/SessionTracker$1;
+    new-instance v0, Lcom/applovin/impl/sdk/SessionTracker$a;
 
-    invoke-direct {v0, p0}, Lcom/applovin/impl/sdk/SessionTracker$1;-><init>(Lcom/applovin/impl/sdk/SessionTracker;)V
+    invoke-direct {v0, p0}, Lcom/applovin/impl/sdk/SessionTracker$a;-><init>(Lcom/applovin/impl/sdk/SessionTracker;)V
 
     invoke-virtual {p1, v0}, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
 
-    new-instance v0, Lcom/applovin/impl/sdk/SessionTracker$2;
+    new-instance v0, Lcom/applovin/impl/sdk/SessionTracker$b;
 
-    invoke-direct {v0, p0}, Lcom/applovin/impl/sdk/SessionTracker$2;-><init>(Lcom/applovin/impl/sdk/SessionTracker;)V
+    invoke-direct {v0, p0}, Lcom/applovin/impl/sdk/SessionTracker$b;-><init>(Lcom/applovin/impl/sdk/SessionTracker;)V
 
     invoke-virtual {p1, v0}, Landroid/app/Application;->registerComponentCallbacks(Landroid/content/ComponentCallbacks;)V
 
@@ -76,9 +120,9 @@
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    new-instance v1, Lcom/applovin/impl/sdk/SessionTracker$3;
+    new-instance v1, Lcom/applovin/impl/sdk/SessionTracker$c;
 
-    invoke-direct {v1, p0}, Lcom/applovin/impl/sdk/SessionTracker$3;-><init>(Lcom/applovin/impl/sdk/SessionTracker;)V
+    invoke-direct {v1, p0}, Lcom/applovin/impl/sdk/SessionTracker$c;-><init>(Lcom/applovin/impl/sdk/SessionTracker;)V
 
     invoke-virtual {p1, v1, v0}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
 
@@ -88,44 +132,7 @@
 .method private a()V
     .locals 3
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->c:Ljava/util/concurrent/atomic/AtomicBoolean;
-
-    const/4 v1, 0x1
-
-    const/4 v2, 0x0
-
-    invoke-virtual {v0, v1, v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->compareAndSet(ZZ)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    invoke-direct {p0}, Lcom/applovin/impl/sdk/SessionTracker;->d()V
-
-    :cond_0
-    return-void
-.end method
-
-.method static synthetic a(Lcom/applovin/impl/sdk/SessionTracker;)V
-    .locals 0
-
-    invoke-direct {p0}, Lcom/applovin/impl/sdk/SessionTracker;->a()V
-
-    return-void
-.end method
-
-.method static synthetic b(Lcom/applovin/impl/sdk/SessionTracker;)Ljava/util/concurrent/atomic/AtomicInteger;
-    .locals 0
-
-    iget-object p0, p0, Lcom/applovin/impl/sdk/SessionTracker;->d:Ljava/util/concurrent/atomic/AtomicInteger;
-
-    return-object p0
-.end method
-
-.method private b()V
-    .locals 3
-
-    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->c:Ljava/util/concurrent/atomic/AtomicBoolean;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->d:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v1, 0x0
 
@@ -143,22 +150,59 @@
     return-void
 .end method
 
-.method private c()V
-    .locals 7
+.method public static synthetic a(Lcom/applovin/impl/sdk/SessionTracker;)V
+    .locals 0
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/o;
+    invoke-direct {p0}, Lcom/applovin/impl/sdk/SessionTracker;->b()V
 
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
+    return-void
+.end method
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+.method public static synthetic b(Lcom/applovin/impl/sdk/SessionTracker;)Ljava/util/concurrent/atomic/AtomicInteger;
+    .locals 0
+
+    iget-object p0, p0, Lcom/applovin/impl/sdk/SessionTracker;->e:Ljava/util/concurrent/atomic/AtomicInteger;
+
+    return-object p0
+.end method
+
+.method private b()V
+    .locals 3
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->d:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->compareAndSet(ZZ)Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/o;
+    invoke-direct {p0}, Lcom/applovin/impl/sdk/SessionTracker;->d()V
 
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
+    :cond_0
+    return-void
+.end method
+
+.method private c()V
+    .locals 7
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
+
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/l;
+
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
 
     move-result-object v0
 
@@ -166,9 +210,17 @@
 
     const-string v2, "Application Paused"
 
-    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_0
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->f:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v1
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/concurrent/atomic/AtomicLong;->set(J)V
+
     new-instance v0, Landroid/content/Intent;
 
     const-string v1, "com.applovin.application_paused"
@@ -179,7 +231,7 @@
 
     invoke-static {v0, v1}, Lcom/applovin/impl/sdk/AppLovinBroadcastManager;->sendBroadcastSync(Landroid/content/Intent;Ljava/util/Map;)V
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->b:Ljava/util/concurrent/atomic/AtomicBoolean;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->c:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
 
@@ -190,11 +242,11 @@
     goto :goto_0
 
     :cond_1
-    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/o;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/l;
 
-    sget-object v1, Lcom/applovin/impl/sdk/c/b;->dU:Lcom/applovin/impl/sdk/c/b;
+    sget-object v1, Lcom/applovin/impl/c5;->C3:Lcom/applovin/impl/c5;
 
-    invoke-virtual {v0, v1}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;)Ljava/lang/Object;
+    invoke-virtual {v0, v1}, Lcom/applovin/impl/sdk/l;->a(Lcom/applovin/impl/c5;)Ljava/lang/Object;
 
     move-result-object v0
 
@@ -204,11 +256,11 @@
 
     move-result v0
 
-    iget-object v1, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/o;
+    iget-object v1, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/l;
 
-    sget-object v2, Lcom/applovin/impl/sdk/c/b;->dW:Lcom/applovin/impl/sdk/c/b;
+    sget-object v2, Lcom/applovin/impl/c5;->E3:Lcom/applovin/impl/c5;
 
-    invoke-virtual {v1, v2}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;)Ljava/lang/Object;
+    invoke-virtual {v1, v2}, Lcom/applovin/impl/sdk/l;->a(Lcom/applovin/impl/c5;)Ljava/lang/Object;
 
     move-result-object v1
 
@@ -224,7 +276,7 @@
 
     move-result-wide v1
 
-    iget-object v3, p0, Lcom/applovin/impl/sdk/SessionTracker;->e:Ljava/util/Date;
+    iget-object v3, p0, Lcom/applovin/impl/sdk/SessionTracker;->i:Ljava/util/Date;
 
     if-eqz v3, :cond_2
 
@@ -232,7 +284,7 @@
 
     move-result-wide v3
 
-    iget-object v5, p0, Lcom/applovin/impl/sdk/SessionTracker;->e:Ljava/util/Date;
+    iget-object v5, p0, Lcom/applovin/impl/sdk/SessionTracker;->i:Ljava/util/Date;
 
     invoke-virtual {v5}, Ljava/util/Date;->getTime()J
 
@@ -245,9 +297,9 @@
     if-ltz v1, :cond_3
 
     :cond_2
-    iget-object v1, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/o;
+    iget-object v1, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/l;
 
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/o;->x()Lcom/applovin/impl/sdk/EventServiceImpl;
+    invoke-virtual {v1}, Lcom/applovin/impl/sdk/l;->G()Lcom/applovin/impl/sdk/EventServiceImpl;
 
     move-result-object v1
 
@@ -261,7 +313,7 @@
 
     invoke-direct {v1}, Ljava/util/Date;-><init>()V
 
-    iput-object v1, p0, Lcom/applovin/impl/sdk/SessionTracker;->e:Ljava/util/Date;
+    iput-object v1, p0, Lcom/applovin/impl/sdk/SessionTracker;->i:Ljava/util/Date;
 
     :cond_3
     if-nez v0, :cond_4
@@ -270,17 +322,17 @@
 
     invoke-direct {v0}, Ljava/util/Date;-><init>()V
 
-    iput-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->e:Ljava/util/Date;
+    iput-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->i:Ljava/util/Date;
 
     :cond_4
     :goto_0
     return-void
 .end method
 
-.method static synthetic c(Lcom/applovin/impl/sdk/SessionTracker;)V
+.method public static synthetic c(Lcom/applovin/impl/sdk/SessionTracker;)V
     .locals 0
 
-    invoke-direct {p0}, Lcom/applovin/impl/sdk/SessionTracker;->b()V
+    invoke-direct {p0}, Lcom/applovin/impl/sdk/SessionTracker;->a()V
 
     return-void
 .end method
@@ -288,19 +340,19 @@
 .method private d()V
     .locals 7
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/o;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/l;
 
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
 
-    invoke-static {}, Lcom/applovin/impl/sdk/x;->a()Z
+    invoke-static {}, Lcom/applovin/impl/sdk/p;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/o;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/l;
 
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/o;->F()Lcom/applovin/impl/sdk/x;
+    invoke-virtual {v0}, Lcom/applovin/impl/sdk/l;->Q()Lcom/applovin/impl/sdk/p;
 
     move-result-object v0
 
@@ -308,14 +360,40 @@
 
     const-string v2, "Application Resumed"
 
-    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/x;->b(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, v2}, Lcom/applovin/impl/sdk/p;->a(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_0
-    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/o;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->g:Ljava/util/concurrent/atomic/AtomicLong;
 
-    sget-object v1, Lcom/applovin/impl/sdk/c/b;->dU:Lcom/applovin/impl/sdk/c/b;
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
-    invoke-virtual {v0, v1}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;)Ljava/lang/Object;
+    move-result-wide v1
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/concurrent/atomic/AtomicLong;->set(J)V
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->h:Ljava/util/concurrent/atomic/AtomicLong;
+
+    iget-object v1, p0, Lcom/applovin/impl/sdk/SessionTracker;->g:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v1}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v1
+
+    iget-object v3, p0, Lcom/applovin/impl/sdk/SessionTracker;->f:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v3}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v3
+
+    sub-long/2addr v1, v3
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/concurrent/atomic/AtomicLong;->addAndGet(J)J
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/l;
+
+    sget-object v1, Lcom/applovin/impl/c5;->C3:Lcom/applovin/impl/c5;
+
+    invoke-virtual {v0, v1}, Lcom/applovin/impl/sdk/l;->a(Lcom/applovin/impl/c5;)Ljava/lang/Object;
 
     move-result-object v0
 
@@ -325,11 +403,11 @@
 
     move-result v0
 
-    iget-object v1, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/o;
+    iget-object v1, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/l;
 
-    sget-object v2, Lcom/applovin/impl/sdk/c/b;->dV:Lcom/applovin/impl/sdk/c/b;
+    sget-object v2, Lcom/applovin/impl/c5;->D3:Lcom/applovin/impl/c5;
 
-    invoke-virtual {v1, v2}, Lcom/applovin/impl/sdk/o;->a(Lcom/applovin/impl/sdk/c/b;)Ljava/lang/Object;
+    invoke-virtual {v1, v2}, Lcom/applovin/impl/sdk/l;->a(Lcom/applovin/impl/c5;)Ljava/lang/Object;
 
     move-result-object v1
 
@@ -349,7 +427,7 @@
 
     invoke-static {v3, v4}, Lcom/applovin/impl/sdk/AppLovinBroadcastManager;->sendBroadcastSync(Landroid/content/Intent;Ljava/util/Map;)V
 
-    iget-object v3, p0, Lcom/applovin/impl/sdk/SessionTracker;->b:Ljava/util/concurrent/atomic/AtomicBoolean;
+    iget-object v3, p0, Lcom/applovin/impl/sdk/SessionTracker;->c:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v4, 0x0
 
@@ -359,7 +437,7 @@
 
     if-eqz v3, :cond_1
 
-    return-void
+    goto :goto_0
 
     :cond_1
     sget-object v3, Ljava/util/concurrent/TimeUnit;->MINUTES:Ljava/util/concurrent/TimeUnit;
@@ -368,7 +446,7 @@
 
     move-result-wide v1
 
-    iget-object v3, p0, Lcom/applovin/impl/sdk/SessionTracker;->f:Ljava/util/Date;
+    iget-object v3, p0, Lcom/applovin/impl/sdk/SessionTracker;->j:Ljava/util/Date;
 
     if-eqz v3, :cond_2
 
@@ -376,7 +454,7 @@
 
     move-result-wide v3
 
-    iget-object v5, p0, Lcom/applovin/impl/sdk/SessionTracker;->f:Ljava/util/Date;
+    iget-object v5, p0, Lcom/applovin/impl/sdk/SessionTracker;->j:Ljava/util/Date;
 
     invoke-virtual {v5}, Ljava/util/Date;->getTime()J
 
@@ -389,9 +467,9 @@
     if-ltz v1, :cond_3
 
     :cond_2
-    iget-object v1, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/o;
+    iget-object v1, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/l;
 
-    invoke-virtual {v1}, Lcom/applovin/impl/sdk/o;->x()Lcom/applovin/impl/sdk/EventServiceImpl;
+    invoke-virtual {v1}, Lcom/applovin/impl/sdk/l;->G()Lcom/applovin/impl/sdk/EventServiceImpl;
 
     move-result-object v1
 
@@ -405,7 +483,7 @@
 
     invoke-direct {v1}, Ljava/util/Date;-><init>()V
 
-    iput-object v1, p0, Lcom/applovin/impl/sdk/SessionTracker;->f:Ljava/util/Date;
+    iput-object v1, p0, Lcom/applovin/impl/sdk/SessionTracker;->j:Ljava/util/Date;
 
     :cond_3
     if-nez v0, :cond_4
@@ -414,28 +492,145 @@
 
     invoke-direct {v0}, Ljava/util/Date;-><init>()V
 
-    iput-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->f:Ljava/util/Date;
+    iput-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->j:Ljava/util/Date;
 
     :cond_4
-    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->a:Lcom/applovin/impl/sdk/o;
-
-    invoke-virtual {v0}, Lcom/applovin/impl/sdk/o;->J()Lcom/applovin/impl/sdk/d/g;
-
-    move-result-object v0
-
-    sget-object v1, Lcom/applovin/impl/sdk/d/f;->m:Lcom/applovin/impl/sdk/d/f;
-
-    invoke-virtual {v0, v1}, Lcom/applovin/impl/sdk/d/g;->a(Lcom/applovin/impl/sdk/d/f;)J
-
+    :goto_0
     return-void
 .end method
 
 
 # virtual methods
+.method public getAppEnteredBackgroundTimeMillis()J
+    .locals 2
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->f:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v0
+
+    return-wide v0
+.end method
+
+.method public getAppEnteredForegroundTimeMillis()J
+    .locals 2
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->g:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v0
+
+    return-wide v0
+.end method
+
+.method public getCurrentApplicationState()Lcom/applovin/impl/sdk/SessionTracker$e;
+    .locals 4
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->d:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    sget-object v0, Lcom/applovin/impl/sdk/SessionTracker$e;->c:Lcom/applovin/impl/sdk/SessionTracker$e;
+
+    return-object v0
+
+    :cond_0
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->f:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v0
+
+    const-wide/16 v2, 0x0
+
+    cmp-long v0, v0, v2
+
+    if-eqz v0, :cond_1
+
+    sget-object v0, Lcom/applovin/impl/sdk/SessionTracker$e;->d:Lcom/applovin/impl/sdk/SessionTracker$e;
+
+    return-object v0
+
+    :cond_1
+    sget-object v0, Lcom/applovin/impl/sdk/SessionTracker$e;->b:Lcom/applovin/impl/sdk/SessionTracker$e;
+
+    return-object v0
+.end method
+
+.method public getCurrentApplicationStateDurationMillis()J
+    .locals 4
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    sget-object v2, Lcom/applovin/impl/sdk/SessionTracker$d;->a:[I
+
+    invoke-virtual {p0}, Lcom/applovin/impl/sdk/SessionTracker;->getCurrentApplicationState()Lcom/applovin/impl/sdk/SessionTracker$e;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/Enum;->ordinal()I
+
+    move-result v3
+
+    aget v2, v2, v3
+
+    const/4 v3, 0x1
+
+    if-eq v2, v3, :cond_2
+
+    const/4 v3, 0x2
+
+    if-eq v2, v3, :cond_1
+
+    const/4 v3, 0x3
+
+    if-eq v2, v3, :cond_0
+
+    const-wide/16 v0, -0x1
+
+    return-wide v0
+
+    :cond_0
+    iget-object v2, p0, Lcom/applovin/impl/sdk/SessionTracker;->g:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v2}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v2
+
+    :goto_0
+    sub-long/2addr v0, v2
+
+    return-wide v0
+
+    :cond_1
+    iget-object v2, p0, Lcom/applovin/impl/sdk/SessionTracker;->f:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v2}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v2
+
+    goto :goto_0
+
+    :cond_2
+    invoke-static {}, Lcom/applovin/impl/sdk/l;->o()J
+
+    move-result-wide v2
+
+    goto :goto_0
+.end method
+
 .method public getLastTrimMemoryLevel()I
     .locals 1
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->d:Ljava/util/concurrent/atomic/AtomicInteger;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->e:Ljava/util/concurrent/atomic/AtomicInteger;
 
     invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicInteger;->get()I
 
@@ -444,10 +639,53 @@
     return v0
 .end method
 
+.method public getSessionId()Ljava/lang/String;
+    .locals 1
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->b:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method public getTotalBackgroundDurationMillis()J
+    .locals 4
+
+    invoke-virtual {p0}, Lcom/applovin/impl/sdk/SessionTracker;->getCurrentApplicationState()Lcom/applovin/impl/sdk/SessionTracker$e;
+
+    move-result-object v0
+
+    sget-object v1, Lcom/applovin/impl/sdk/SessionTracker$e;->c:Lcom/applovin/impl/sdk/SessionTracker$e;
+
+    if-ne v0, v1, :cond_0
+
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->h:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v0
+
+    invoke-virtual {p0}, Lcom/applovin/impl/sdk/SessionTracker;->getCurrentApplicationStateDurationMillis()J
+
+    move-result-wide v2
+
+    add-long/2addr v2, v0
+
+    return-wide v2
+
+    :cond_0
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->h:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v0
+
+    return-wide v0
+.end method
+
 .method public isApplicationPaused()Z
     .locals 1
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->c:Ljava/util/concurrent/atomic/AtomicBoolean;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->d:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
 
@@ -459,7 +697,7 @@
 .method public pauseForClick()V
     .locals 2
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->b:Ljava/util/concurrent/atomic/AtomicBoolean;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->c:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v1, 0x1
 
@@ -471,7 +709,7 @@
 .method public resumeForClick()V
     .locals 2
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->b:Ljava/util/concurrent/atomic/AtomicBoolean;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/SessionTracker;->c:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v1, 0x0
 

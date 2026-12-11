@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:weightSum="3.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="center" android:orientation="vertical" android:id="@id/container" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="3.0">
+        <FrameLayout android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:id="@id/iv_image" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="50.0dp" android:layout_marginBottom="@dimen/image_margin_bottom" android:scaleType="fitXY" android:maxWidth="300.0dp" android:maxHeight="@dimen/image_max_height" android:contentDescription="@null" />
+            <com.airbnb.lottie.LottieAnimationView android:id="@id/lottie_view" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/image_margin_bottom" />
+        </FrameLayout>
+        <com.ds.picsart.view.text.PicsartTextView android:textSize="@dimen/textSize_20" android:textColor="@color/light_typography" android:ellipsize="end" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/tv_title" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/title_margin_bottom" android:maxWidth="300.0dp" android:maxLines="3" android:lineSpacingExtra="1.3999939pt" android:fontFamily="@font/medium" android:textAlignment="center" />
+        <com.ds.picsart.view.text.PicsartTextView android:textSize="@dimen/textSize_14" android:textColor="@color/light_typography" android:ellipsize="end" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/tv_content" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="300.0dp" android:maxLines="5" android:lineSpacingExtra="1.3999939pt" android:fontFamily="@font/medium" />
+        <com.ds.picsart.view.button.PicsartButton android:layout_gravity="center_horizontal" android:id="@id/btn_primary" android:visibility="gone" android:layout_width="232.0dp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/primary_button_margin_top" />
+        <com.ds.picsart.view.button.PicsartButton android:layout_gravity="center_horizontal" android:id="@id/btn_secondary" android:visibility="gone" android:layout_width="232.0dp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/secondary_button_margin_top" />
+    </LinearLayout>
+    <com.ds.picsart.view.button.PicsartButton android:layout_gravity="center|bottom" android:id="@id/btn_bottom" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1.0" />
+</LinearLayout>

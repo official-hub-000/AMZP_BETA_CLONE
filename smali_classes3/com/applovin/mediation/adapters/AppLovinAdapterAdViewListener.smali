@@ -2,10 +2,10 @@
 .super Ljava/lang/Object;
 
 # interfaces
-.implements Lcom/applovin/adview/AppLovinAdViewEventListener;
-.implements Lcom/applovin/impl/sdk/ad/i;
-.implements Lcom/applovin/sdk/AppLovinAdClickListener;
+.implements Lcom/applovin/impl/q2;
 .implements Lcom/applovin/sdk/AppLovinAdDisplayListener;
+.implements Lcom/applovin/sdk/AppLovinAdClickListener;
+.implements Lcom/applovin/adview/AppLovinAdViewEventListener;
 
 
 # instance fields
@@ -31,58 +31,108 @@
     return-void
 .end method
 
-.method static synthetic access$000(Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;)Lcom/applovin/mediation/adapters/AppLovinMediationAdapter;
+.method public static synthetic a(Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;Lcom/applovin/sdk/AppLovinAd;)V
     .locals 0
 
-    iget-object p0, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->parentAdapter:Lcom/applovin/mediation/adapters/AppLovinMediationAdapter;
+    invoke-direct {p0, p1}, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->lambda$adReceived$0(Lcom/applovin/sdk/AppLovinAd;)V
 
-    return-object p0
+    return-void
 .end method
 
-.method static synthetic access$100(Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;)Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;
-    .locals 0
+.method private synthetic lambda$adReceived$0(Lcom/applovin/sdk/AppLovinAd;)V
+    .locals 5
 
-    iget-object p0, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->listener:Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->parentAdapter:Lcom/applovin/mediation/adapters/AppLovinMediationAdapter;
 
-    return-object p0
+    new-instance v1, Lcom/applovin/adview/AppLovinAdView;
+
+    iget-object v2, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->parentAdapter:Lcom/applovin/mediation/adapters/AppLovinMediationAdapter;
+
+    invoke-virtual {v2}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->getWrappingSdk()Lcom/applovin/sdk/AppLovinSdk;
+
+    move-result-object v2
+
+    invoke-interface {p1}, Lcom/applovin/sdk/AppLovinAd;->getSize()Lcom/applovin/sdk/AppLovinAdSize;
+
+    move-result-object v3
+
+    iget-object v4, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->parentAdapter:Lcom/applovin/mediation/adapters/AppLovinMediationAdapter;
+
+    invoke-virtual {v4}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v4
+
+    invoke-direct {v1, v2, v3, v4}, Lcom/applovin/adview/AppLovinAdView;-><init>(Lcom/applovin/sdk/AppLovinSdk;Lcom/applovin/sdk/AppLovinAdSize;Landroid/content/Context;)V
+
+    iput-object v1, v0, Lcom/applovin/mediation/adapters/AppLovinMediationAdapter;->loadedAdView:Lcom/applovin/adview/AppLovinAdView;
+
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->parentAdapter:Lcom/applovin/mediation/adapters/AppLovinMediationAdapter;
+
+    iget-object v0, v0, Lcom/applovin/mediation/adapters/AppLovinMediationAdapter;->loadedAdView:Lcom/applovin/adview/AppLovinAdView;
+
+    invoke-virtual {v0, p0}, Lcom/applovin/adview/AppLovinAdView;->setAdDisplayListener(Lcom/applovin/sdk/AppLovinAdDisplayListener;)V
+
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->parentAdapter:Lcom/applovin/mediation/adapters/AppLovinMediationAdapter;
+
+    iget-object v0, v0, Lcom/applovin/mediation/adapters/AppLovinMediationAdapter;->loadedAdView:Lcom/applovin/adview/AppLovinAdView;
+
+    invoke-virtual {v0, p0}, Lcom/applovin/adview/AppLovinAdView;->setAdClickListener(Lcom/applovin/sdk/AppLovinAdClickListener;)V
+
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->parentAdapter:Lcom/applovin/mediation/adapters/AppLovinMediationAdapter;
+
+    iget-object v0, v0, Lcom/applovin/mediation/adapters/AppLovinMediationAdapter;->loadedAdView:Lcom/applovin/adview/AppLovinAdView;
+
+    invoke-virtual {v0, p0}, Lcom/applovin/adview/AppLovinAdView;->setAdViewEventListener(Lcom/applovin/adview/AppLovinAdViewEventListener;)V
+
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->listener:Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;
+
+    iget-object v1, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->parentAdapter:Lcom/applovin/mediation/adapters/AppLovinMediationAdapter;
+
+    iget-object v1, v1, Lcom/applovin/mediation/adapters/AppLovinMediationAdapter;->loadedAdView:Lcom/applovin/adview/AppLovinAdView;
+
+    invoke-interface {v0, v1}, Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;->onAdViewAdLoaded(Landroid/view/View;)V
+
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->parentAdapter:Lcom/applovin/mediation/adapters/AppLovinMediationAdapter;
+
+    iget-object v0, v0, Lcom/applovin/mediation/adapters/AppLovinMediationAdapter;->loadedAdView:Lcom/applovin/adview/AppLovinAdView;
+
+    invoke-virtual {v0, p1}, Lcom/applovin/adview/AppLovinAdView;->renderAd(Lcom/applovin/sdk/AppLovinAd;)V
+
+    return-void
 .end method
 
 
 # virtual methods
 .method public adClicked(Lcom/applovin/sdk/AppLovinAd;)V
-    .locals 3
+    .locals 2
 
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->parentAdapter:Lcom/applovin/mediation/adapters/AppLovinMediationAdapter;
+    iget-object p1, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->parentAdapter:Lcom/applovin/mediation/adapters/AppLovinMediationAdapter;
 
-    new-instance v1, Ljava/lang/StringBuilder;
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    iget-object v2, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->adFormat:Lcom/applovin/mediation/MaxAdFormat;
+    iget-object v1, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->adFormat:Lcom/applovin/mediation/MaxAdFormat;
 
-    invoke-virtual {v2}, Lcom/applovin/mediation/MaxAdFormat;->getLabel()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v2, " ad clicked"
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v1}, Lcom/applovin/mediation/MaxAdFormat;->getLabel()Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-virtual {v0, v1}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->log(Ljava/lang/String;)V
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->listener:Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;
+    const-string v1, " ad clicked"
 
-    invoke-static {p1}, Lcom/applovin/mediation/adapters/AppLovinMediationAdapter;->getExtraInfo(Lcom/applovin/sdk/AppLovinAd;)Landroid/os/Bundle;
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object p1
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-interface {v0, p1}, Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;->onAdViewAdClicked(Landroid/os/Bundle;)V
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->log(Ljava/lang/String;)V
+
+    iget-object p1, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->listener:Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;
+
+    invoke-interface {p1}, Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;->onAdViewAdClicked()V
 
     return-void
 .end method
@@ -194,39 +244,35 @@
 .end method
 
 .method public adHidden(Lcom/applovin/sdk/AppLovinAd;)V
-    .locals 3
+    .locals 2
 
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->parentAdapter:Lcom/applovin/mediation/adapters/AppLovinMediationAdapter;
+    iget-object p1, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->parentAdapter:Lcom/applovin/mediation/adapters/AppLovinMediationAdapter;
 
-    new-instance v1, Ljava/lang/StringBuilder;
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    iget-object v2, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->adFormat:Lcom/applovin/mediation/MaxAdFormat;
+    iget-object v1, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->adFormat:Lcom/applovin/mediation/MaxAdFormat;
 
-    invoke-virtual {v2}, Lcom/applovin/mediation/MaxAdFormat;->getLabel()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v2, " ad hidden"
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v1}, Lcom/applovin/mediation/MaxAdFormat;->getLabel()Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-virtual {v0, v1}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->log(Ljava/lang/String;)V
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->listener:Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;
+    const-string v1, " ad hidden"
 
-    invoke-static {p1}, Lcom/applovin/mediation/adapters/AppLovinMediationAdapter;->getExtraInfo(Lcom/applovin/sdk/AppLovinAd;)Landroid/os/Bundle;
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object p1
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-interface {v0, p1}, Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;->onAdViewAdHidden(Landroid/os/Bundle;)V
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->log(Ljava/lang/String;)V
+
+    iget-object p1, p0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;->listener:Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;
+
+    invoke-interface {p1}, Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;->onAdViewAdHidden()V
 
     return-void
 .end method
@@ -322,9 +368,11 @@
 
     invoke-virtual {v0, v1}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->log(Ljava/lang/String;)V
 
-    new-instance v0, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener$1;
+    new-instance v0, Lmyobfuscated/Bj/V;
 
-    invoke-direct {v0, p0, p1}, Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener$1;-><init>(Lcom/applovin/mediation/adapters/AppLovinAdapterAdViewListener;Lcom/applovin/sdk/AppLovinAd;)V
+    const/16 v1, 0x1a
+
+    invoke-direct {v0, v1, p0, p1}, Lmyobfuscated/Bj/V;-><init>(ILjava/lang/Object;Ljava/lang/Object;)V
 
     invoke-static {v0}, Lcom/applovin/sdk/AppLovinSdkUtils;->runOnUiThread(Ljava/lang/Runnable;)V
 

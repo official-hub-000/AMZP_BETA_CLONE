@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "groups": {
+    "main": [
+      "volume",
+      "fade",
+      "delete",
+      "replace"
+    ]
+  },
+  "items": [
+    {
+      "key": "volume",
+      "type": "tool",
+      "icon": "icon_sound_on",
+      "localization_key": "video_music_volume"
+    },
+    {
+      "key": "fade",
+      "type": "tool",
+      "icon": "icon_fade",
+      "localization_key": "fade"
+    },
+    {
+      "key": "delete",
+      "type": "tool",
+      "icon": "icon_delete",
+      "localization_key": "gen_delete"
+    },
+    {
+      "key": "replace",
+      "type": "tool",
+      "icon": "icon_replace",
+      "localization_key": "video_editor_replace"
+    }
+  ],
+  "badge_config": {
+    "session_count": 3
+  }
+}

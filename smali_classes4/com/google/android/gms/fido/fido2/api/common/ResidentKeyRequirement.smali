@@ -39,7 +39,7 @@
 
 .field public static final enum RESIDENT_KEY_REQUIRED:Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;
 
-.field private static final synthetic zza:[Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;
+.field public static final synthetic a:[Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;
 
 
 # instance fields
@@ -48,7 +48,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 6
+    .locals 8
 
     new-instance v0, Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;
 
@@ -64,35 +64,39 @@
 
     new-instance v1, Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;
 
-    const-string v2, "RESIDENT_KEY_PREFERRED"
+    const-string v3, "RESIDENT_KEY_PREFERRED"
 
-    const/4 v3, 0x1
+    const/4 v4, 0x1
 
-    const-string v4, "preferred"
+    const-string v5, "preferred"
 
-    invoke-direct {v1, v2, v3, v4}, Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;-><init>(Ljava/lang/String;ILjava/lang/String;)V
+    invoke-direct {v1, v3, v4, v5}, Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;-><init>(Ljava/lang/String;ILjava/lang/String;)V
 
     sput-object v1, Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;->RESIDENT_KEY_PREFERRED:Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;
 
-    new-instance v2, Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;
+    new-instance v3, Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;
 
-    const-string v3, "RESIDENT_KEY_REQUIRED"
+    const-string v5, "RESIDENT_KEY_REQUIRED"
 
-    const/4 v4, 0x2
+    const/4 v6, 0x2
 
-    const/4 v5, 0x0
+    const-string v7, "required"
 
-    sget-object v5, Lgih/bO/fZZztnsYAaL;->zUQUwqveQwAVg:Ljava/lang/String;
+    invoke-direct {v3, v5, v6, v7}, Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;-><init>(Ljava/lang/String;ILjava/lang/String;)V
 
-    invoke-direct {v2, v3, v4, v5}, Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;-><init>(Ljava/lang/String;ILjava/lang/String;)V
+    sput-object v3, Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;->RESIDENT_KEY_REQUIRED:Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;
 
-    sput-object v2, Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;->RESIDENT_KEY_REQUIRED:Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;
+    const/4 v5, 0x3
 
-    filled-new-array {v0, v1, v2}, [Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;
+    new-array v5, v5, [Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;
 
-    move-result-object v0
+    aput-object v0, v5, v2
 
-    sput-object v0, Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;->zza:[Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;
+    aput-object v1, v5, v4
+
+    aput-object v3, v5, v6
+
+    sput-object v5, Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;->a:[Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;
 
     new-instance v0, Lcom/google/android/gms/fido/fido2/api/common/zzas;
 
@@ -103,7 +107,7 @@
     return-void
 .end method
 
-.method private constructor <init>(Ljava/lang/String;ILjava/lang/String;)V
+.method public constructor <init>(Ljava/lang/String;ILjava/lang/String;)V
     .locals 0
 
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
@@ -174,7 +178,7 @@
 .method public static values()[Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;
     .locals 1
 
-    sget-object v0, Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;->zza:[Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;
+    sget-object v0, Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;->a:[Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;
 
     invoke-virtual {v0}, [Lcom/google/android/gms/fido/fido2/api/common/ResidentKeyRequirement;->clone()Ljava/lang/Object;
 

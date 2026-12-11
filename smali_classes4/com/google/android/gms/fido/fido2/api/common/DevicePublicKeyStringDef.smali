@@ -3,11 +3,3 @@
 
 # interfaces
 .implements Ljava/lang/annotation/Annotation;
-
-
-# static fields
-.field public static final DIRECT:Ljava/lang/String; = "direct"
-
-.field public static final INDIRECT:Ljava/lang/String; = "indirect"
-
-.field public static final NONE:Ljava/lang/String; = "none"

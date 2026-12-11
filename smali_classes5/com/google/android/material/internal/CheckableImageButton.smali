@@ -14,15 +14,15 @@
 
 
 # static fields
-.field private static final db:[I
+.field public static final g:[I
 
 
 # instance fields
-.field private H:Z
+.field public d:Z
 
-.field private T:Z
+.field public e:Z
 
-.field private q:Z
+.field public f:Z
 
 
 # direct methods
@@ -35,7 +35,7 @@
 
     move-result-object v0
 
-    sput-object v0, Lcom/google/android/material/internal/CheckableImageButton;->db:[I
+    sput-object v0, Lcom/google/android/material/internal/CheckableImageButton;->g:[I
 
     return-void
 .end method
@@ -43,67 +43,51 @@
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
     .locals 1
 
-    sget v0, LTnI/xfY;->K:I
+    const v0, 0x7f0402e1
 
-    invoke-direct {p0, p1, p2, v0}, Lcom/google/android/material/internal/CheckableImageButton;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-
-    return-void
-.end method
-
-.method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 0
-
-    invoke-direct {p0, p1, p2, p3}, Landroidx/appcompat/widget/AppCompatImageButton;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+    invoke-direct {p0, p1, p2, v0}, Landroidx/appcompat/widget/AppCompatImageButton;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
 
     const/4 p1, 0x1
 
-    iput-boolean p1, p0, Lcom/google/android/material/internal/CheckableImageButton;->H:Z
+    iput-boolean p1, p0, Lcom/google/android/material/internal/CheckableImageButton;->e:Z
 
-    iput-boolean p1, p0, Lcom/google/android/material/internal/CheckableImageButton;->T:Z
+    iput-boolean p1, p0, Lcom/google/android/material/internal/CheckableImageButton;->f:Z
 
-    new-instance p1, Lcom/google/android/material/internal/CheckableImageButton$xfY;
+    new-instance p1, Lmyobfuscated/B3/w;
 
-    invoke-direct {p1, p0}, Lcom/google/android/material/internal/CheckableImageButton$xfY;-><init>(Lcom/google/android/material/internal/CheckableImageButton;)V
+    const/16 p2, 0xc
 
-    invoke-static {p0, p1}, Lw9w/Xo;->h(Landroid/view/View;Lw9w/xfY;)V
+    invoke-direct {p1, p0, p2}, Lmyobfuscated/B3/w;-><init>(Ljava/lang/Object;I)V
+
+    invoke-static {p0, p1}, Lmyobfuscated/F1/h0;->o(Landroid/view/View;Lmyobfuscated/F1/b;)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public hUw()Z
+.method public final isChecked()Z
     .locals 1
 
-    iget-boolean v0, p0, Lcom/google/android/material/internal/CheckableImageButton;->H:Z
+    iget-boolean v0, p0, Lcom/google/android/material/internal/CheckableImageButton;->d:Z
 
     return v0
 .end method
 
-.method public isChecked()Z
+.method public final onCreateDrawableState(I)[I
     .locals 1
 
-    iget-boolean v0, p0, Lcom/google/android/material/internal/CheckableImageButton;->q:Z
-
-    return v0
-.end method
-
-.method public onCreateDrawableState(I)[I
-    .locals 2
-
-    iget-boolean v0, p0, Lcom/google/android/material/internal/CheckableImageButton;->q:Z
+    iget-boolean v0, p0, Lcom/google/android/material/internal/CheckableImageButton;->d:Z
 
     if-eqz v0, :cond_0
 
-    sget-object v0, Lcom/google/android/material/internal/CheckableImageButton;->db:[I
+    add-int/lit8 p1, p1, 0x1
 
-    array-length v1, v0
-
-    add-int/2addr p1, v1
-
-    invoke-super {p0, p1}, Landroid/view/View;->onCreateDrawableState(I)[I
+    invoke-super {p0, p1}, Landroid/widget/ImageButton;->onCreateDrawableState(I)[I
 
     move-result-object p1
+
+    sget-object v0, Lcom/google/android/material/internal/CheckableImageButton;->g:[I
 
     invoke-static {p1, v0}, Landroid/view/View;->mergeDrawableStates([I[I)[I
 
@@ -112,54 +96,52 @@
     return-object p1
 
     :cond_0
-    invoke-super {p0, p1}, Landroid/view/View;->onCreateDrawableState(I)[I
+    invoke-super {p0, p1}, Landroid/widget/ImageButton;->onCreateDrawableState(I)[I
 
     move-result-object p1
 
     return-object p1
 .end method
 
-.method protected onRestoreInstanceState(Landroid/os/Parcelable;)V
+.method public final onRestoreInstanceState(Landroid/os/Parcelable;)V
     .locals 1
 
     instance-of v0, p1, Lcom/google/android/material/internal/CheckableImageButton$SavedState;
 
     if-nez v0, :cond_0
 
-    invoke-super {p0, p1}, Landroid/view/View;->onRestoreInstanceState(Landroid/os/Parcelable;)V
+    invoke-super {p0, p1}, Landroid/widget/ImageButton;->onRestoreInstanceState(Landroid/os/Parcelable;)V
 
     return-void
 
     :cond_0
     check-cast p1, Lcom/google/android/material/internal/CheckableImageButton$SavedState;
 
-    invoke-virtual {p1}, Landroidx/customview/view/AbsSavedState;->hUw()Landroid/os/Parcelable;
+    iget-object v0, p1, Landroidx/customview/view/AbsSavedState;->a:Landroid/os/Parcelable;
 
-    move-result-object v0
+    invoke-super {p0, v0}, Landroid/widget/ImageButton;->onRestoreInstanceState(Landroid/os/Parcelable;)V
 
-    invoke-super {p0, v0}, Landroid/view/View;->onRestoreInstanceState(Landroid/os/Parcelable;)V
-
-    iget-boolean p1, p1, Lcom/google/android/material/internal/CheckableImageButton$SavedState;->x:Z
+    iget-boolean p1, p1, Lcom/google/android/material/internal/CheckableImageButton$SavedState;->c:Z
 
     invoke-virtual {p0, p1}, Lcom/google/android/material/internal/CheckableImageButton;->setChecked(Z)V
 
     return-void
 .end method
 
-.method protected onSaveInstanceState()Landroid/os/Parcelable;
+.method public final onSaveInstanceState()Landroid/os/Parcelable;
     .locals 2
 
-    invoke-super {p0}, Landroid/view/View;->onSaveInstanceState()Landroid/os/Parcelable;
+    invoke-super {p0}, Landroid/widget/ImageButton;->onSaveInstanceState()Landroid/os/Parcelable;
 
     move-result-object v0
 
     new-instance v1, Lcom/google/android/material/internal/CheckableImageButton$SavedState;
 
-    invoke-direct {v1, v0}, Lcom/google/android/material/internal/CheckableImageButton$SavedState;-><init>(Landroid/os/Parcelable;)V
+    invoke-direct {v1, v0}, Landroidx/customview/view/AbsSavedState;-><init>(Landroid/os/Parcelable;)V
 
-    iget-boolean v0, p0, Lcom/google/android/material/internal/CheckableImageButton;->q:Z
+    iget-boolean v0, p0, Lcom/google/android/material/internal/CheckableImageButton;->d:Z
 
-    iput-boolean v0, v1, Lcom/google/android/material/internal/CheckableImageButton$SavedState;->x:Z
+    iput-boolean v0, v1, Lcom/google/android/material/internal/CheckableImageButton$SavedState;->c:Z
 
     return-object v1
 .end method
@@ -167,11 +149,11 @@
 .method public setCheckable(Z)V
     .locals 1
 
-    iget-boolean v0, p0, Lcom/google/android/material/internal/CheckableImageButton;->H:Z
+    iget-boolean v0, p0, Lcom/google/android/material/internal/CheckableImageButton;->e:Z
 
     if-eq v0, p1, :cond_0
 
-    iput-boolean p1, p0, Lcom/google/android/material/internal/CheckableImageButton;->H:Z
+    iput-boolean p1, p0, Lcom/google/android/material/internal/CheckableImageButton;->e:Z
 
     const/4 p1, 0x0
 
@@ -184,15 +166,15 @@
 .method public setChecked(Z)V
     .locals 1
 
-    iget-boolean v0, p0, Lcom/google/android/material/internal/CheckableImageButton;->H:Z
+    iget-boolean v0, p0, Lcom/google/android/material/internal/CheckableImageButton;->e:Z
 
     if-eqz v0, :cond_0
 
-    iget-boolean v0, p0, Lcom/google/android/material/internal/CheckableImageButton;->q:Z
+    iget-boolean v0, p0, Lcom/google/android/material/internal/CheckableImageButton;->d:Z
 
     if-eq v0, p1, :cond_0
 
-    iput-boolean p1, p0, Lcom/google/android/material/internal/CheckableImageButton;->q:Z
+    iput-boolean p1, p0, Lcom/google/android/material/internal/CheckableImageButton;->d:Z
 
     invoke-virtual {p0}, Landroid/view/View;->refreshDrawableState()V
 
@@ -207,7 +189,7 @@
 .method public setPressable(Z)V
     .locals 0
 
-    iput-boolean p1, p0, Lcom/google/android/material/internal/CheckableImageButton;->T:Z
+    iput-boolean p1, p0, Lcom/google/android/material/internal/CheckableImageButton;->f:Z
 
     return-void
 .end method
@@ -215,20 +197,20 @@
 .method public setPressed(Z)V
     .locals 1
 
-    iget-boolean v0, p0, Lcom/google/android/material/internal/CheckableImageButton;->T:Z
+    iget-boolean v0, p0, Lcom/google/android/material/internal/CheckableImageButton;->f:Z
 
     if-eqz v0, :cond_0
 
-    invoke-super {p0, p1}, Landroid/view/View;->setPressed(Z)V
+    invoke-super {p0, p1}, Landroid/widget/ImageButton;->setPressed(Z)V
 
     :cond_0
     return-void
 .end method
 
-.method public toggle()V
+.method public final toggle()V
     .locals 1
 
-    iget-boolean v0, p0, Lcom/google/android/material/internal/CheckableImageButton;->q:Z
+    iget-boolean v0, p0, Lcom/google/android/material/internal/CheckableImageButton;->d:Z
 
     xor-int/lit8 v0, v0, 0x1
 

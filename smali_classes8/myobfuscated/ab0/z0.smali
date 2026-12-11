@@ -1,0 +1,2 @@
+.class public final Lmyobfuscated/ab0/z0;
+.super Ljava/lang/Object;

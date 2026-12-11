@@ -1,0 +1,503 @@
+{
+    "name": "Glitch2",
+    "creator_name": "REffect",
+    "mipmap": {
+        "large": [-1],
+        "medium": [-1],
+        "small": [-1]
+    },
+    "graph": {
+        "source": {
+            "kernel": "Image"
+        },
+        "range": {
+            "kernel": "Point",
+            "inputs": {
+                "x": {
+                    "value": 0
+                },
+                "y": {
+                    "value": 255
+                }
+            }
+        },
+        "textureSize": {
+            "kernel": "Point",
+            "inputs": {
+                "x" : {
+                    "value": 1
+                },
+                "y" : "sourceSize.y"
+            }
+        },
+        "bW": {
+            "kernel": "Gray",
+            "inputs": {
+                "image": "source.value"
+            }
+        },
+        "blackAndWhite": {
+            "kernel": "Image_ARGB_8888",
+            "inputs": {
+                "value": "bW.output:Image_ARGB_8888"
+            }
+        },
+        "shapeOfSource": {
+            "kernel": "ShapeOf",
+            "inputs": {
+                "input": "source.value:Image_ARGB_8888"
+            }
+        },
+        "sourceSize": {
+            "kernel": "Point",
+            "inputs": {
+                "point": "shapeOfSource.size"
+            }
+        },
+        "generationRange": {
+            "kernel": "Point",
+            "inputs": {
+                "x": {
+                    "value": 1
+                },
+                "y": "sourceSize.y"
+            }
+        },
+        "addAmplitude1": {
+            "kernel": "+",
+            "inputs": {
+                "x": {
+                    "value": 0.1
+                },
+                "y": {}
+            }
+        },
+        "amplitude1": {
+            "kernel": "Percent",
+            "inputs": {
+                "percent": "addAmplitude1.output",
+                "number": "sourceSize.x"
+            }
+        },
+        "length1_1": {
+            "kernel": "Percent",
+            "inputs": {
+                "percent": {},
+                "number": "sourceSize.y"
+            }
+        },
+        "length1_2": {
+            "kernel": "Percent",
+            "inputs": {
+                "percent": {
+                    "value" : 4.0
+                },
+                "number": "sourceSize.y"
+            }
+        },
+        "phase1": {
+            "kernel": "Scaliar",
+            "set-inputs": {
+                "value": 5.0
+            }
+        },
+        "add1": {
+            "kernel": "+",
+            "inputs": {
+                "x": "phase1.value",
+                "y": {}
+            }
+        },
+        "waveGenerator1_1": {
+            "kernel": "WaveGenerator",
+            "inputs": {
+                "amplitude": "amplitude1.value",
+                "length": "length1_1.value",
+                "phase": "add1.output",
+                "waveType": {
+                    "value": 1
+                },
+                "generationRange": "generationRange.point:Point2i"
+            }
+        },
+        "waveGenerator1_2": {
+            "kernel": "WaveGenerator",
+            "inputs": {
+                "amplitude": "amplitude1.value",
+                "length": "length1_2.value",
+                "phase": "add1.output",
+                "waveType": {
+                    "value": 1
+                },
+                "generationRange": "generationRange.point:Point2i"
+            }
+        },
+        "add1_1": {
+            "kernel": "+",
+            "inputs": {
+                "x": "waveGenerator1_1.output:Buffer_Int",
+                "y": "waveGenerator1_2.output:Buffer_Int"
+            }
+        },
+        "shiftValues1": {
+            "kernel": "Buffer_Int",
+            "inputs": {
+                "value": "add1_1.output:Buffer_Int"
+            }
+        },
+        "minMaxRange1": {
+            "kernel": "MinMax",
+            "inputs": {
+                "buffer": "shiftValues1.value"
+            }
+        },
+        "minMax1": {
+            "kernel": "Point",
+            "inputs": {
+                "point" : "minMaxRange1.minMax:Point2i"
+            }
+        },
+        "mapBufferToRange1": {
+            "kernel": "MapToRange",
+            "inputs": {
+                "buffer": "shiftValues1.value",
+                "fromRange": "minMax1.point:Point2i",
+                "toRange": "range.point"
+            }
+        },
+        "textureFromValues1": {
+            "kernel": "BufferToImage",
+            "inputs": {
+                "buffer": "mapBufferToRange1.output:Buffer_8",
+                "size": "textureSize.point"
+            }
+        },
+        "imageShift1": {
+            "kernel": "ImageRowColumnShift",
+            "inputs": {
+                "input": "blackAndWhite.value",
+                "rowShifts": "textureFromValues1.output:Image_8",
+                "rowShiftsActualRange": "minMax1.point:Point2i"
+            }
+        },
+        "maskOriginalImage": {
+            "kernel": "Image_8"
+        },
+        "maskresize": {
+            "kernel": "Resize",
+            "inputs": {
+                "input": "maskOriginalImage.value",
+                "dimensions": "sourceSize.point:Point2i"
+            }
+        },
+        "maskImage": {
+            "kernel": "Image_8",
+            "inputs":{
+                "value": "maskresize.output"
+            }
+        },
+        "mask": {
+            "kernel": "Mask",
+            "inputs": {
+                "source": "imageShift1.output",
+                "image": "blackAndWhite.value",
+                "mask": "maskImage.value"
+            }
+        },
+        "addAmplitude2": {
+            "kernel": "+",
+            "inputs": {
+                "x": {
+                    "value": 0.5
+                },
+                "y": {}
+            }
+        },
+        "amplitude2": {
+            "kernel": "Percent",
+            "inputs": {
+                "percent": "addAmplitude2.output",
+                "number": "sourceSize.x"
+            }
+        },
+        "length2_1": {
+            "kernel": "Percent",
+            "inputs": {
+                "percent": {
+                    "value": 2.0
+                },
+                "number": "sourceSize.y"
+            }
+        },
+        "length2_2": {
+            "kernel": "Percent",
+            "inputs": {
+                "percent": {
+                    "value": 3.0
+                },
+                "number": "sourceSize.y"
+            }
+        },
+        "phase2": {
+            "kernel": "Scaliar",
+            "set-inputs": {
+                "value": 10.0
+            }
+        },
+        "add2": {
+            "kernel": "+",
+            "inputs": {
+                "x": "phase2.value",
+                "y": {}
+            }
+        },
+        "waveGenerator2_1": {
+            "kernel": "WaveGenerator",
+            "inputs": {
+                "amplitude": "amplitude2.value",
+                "length": "length2_1.value",
+                "phase": "add2.output",
+                "waveType": {
+                    "value": 1
+                },
+                "generationRange": "generationRange.point:Point2i"
+            }
+        },
+        "waveGenerator2_2": {
+            "kernel": "WaveGenerator",
+            "inputs": {
+                "amplitude": "amplitude2.value",
+                "length": "length2_2.value",
+                "phase": "add2.output",
+                "waveType": {
+                    "value": 1
+                },
+                "generationRange": "generationRange.point:Point2i"
+            }
+        },
+        "add2_1": {
+            "kernel": "+",
+            "inputs": {
+                "x": "waveGenerator2_1.output:Buffer_Int",
+                "y": "waveGenerator2_2.output:Buffer_Int"
+            }
+        },
+        "shiftValues2": {
+            "kernel": "Buffer_Int",
+            "inputs": {
+                "value": "add2_1.output:Buffer_Int"
+            }
+        },
+        "minMaxRange2": {
+            "kernel": "MinMax",
+            "inputs": {
+                "buffer": "shiftValues2.value"
+            }
+        },
+        "minMax2": {
+            "kernel": "Point",
+            "inputs": {
+                "point" : "minMaxRange2.minMax:Point2i"
+            }
+        },
+        "mapBufferToRange2": {
+            "kernel": "MapToRange",
+            "inputs": {
+                "buffer": "shiftValues2.value",
+                "fromRange": "minMax2.point:Point2i",
+                "toRange": "range.point"
+            }
+        },
+        "textureFromValues2": {
+            "kernel": "BufferToImage",
+            "inputs": {
+                "buffer": "mapBufferToRange2.output:Buffer_8",
+                "size": "textureSize.point"
+            }
+        },
+        "imageShift2": {
+            "kernel": "ImageRowColumnShift",
+            "inputs": {
+                "input": "blackAndWhite.value",
+                "rowShifts": "textureFromValues2.output:Image_8",
+                "rowShiftsActualRange": "minMax2.point:Point2i"
+            }
+        },
+        "blendR": {
+            "kernel": "Blend",
+            "inputs": {
+                "top": "imageShift2.output",
+                "bottom": "mask.output:Image_ARGB_8888",
+                "green": {
+                    "value": 0
+                },
+                "blue": {
+                    "value": 0
+                },
+                "blend_mode": {
+                    "value": 28
+                }
+            }
+        },
+        "addAmplitude3": {
+            "kernel": "+",
+            "inputs": {
+                "x": {
+                    "value": 0.1
+                },
+                "y": {}
+            }
+        },
+        "amplitude3": {
+            "kernel": "Percent",
+            "inputs": {
+                "percent": "addAmplitude3.output",
+                "number": "sourceSize.x"
+            }
+        },
+        "length3_1": {
+            "kernel": "Percent",
+            "inputs": {
+                "percent": {
+                    "value": 1.0
+                },
+                "number": "sourceSize.y"
+            }
+        },
+        "phase3": {
+            "kernel": "Scaliar",
+            "set-inputs": {
+                "value": 25.0
+            }
+        },
+        "add3": {
+            "kernel": "+",
+            "inputs": {
+                "x": "phase3.value",
+                "y": {}
+            }
+        },
+        "waveGenerator3_1": {
+            "kernel": "WaveGenerator",
+            "inputs": {
+                "amplitude": "amplitude3.value",
+                "length": "length3_1.value",
+                "phase": "add3.output",
+                "waveType": {
+                    "value": 1
+                },
+                "generationRange": "generationRange.point:Point2i"
+            }
+        },
+        "shiftValues3": {
+            "kernel": "Buffer_Int",
+            "inputs": {
+                "value": "waveGenerator3_1.output:Buffer_Int"
+            }
+        },
+        "minMaxRange3": {
+            "kernel": "MinMax",
+            "inputs": {
+                "buffer": "shiftValues3.value"
+            }
+        },
+        "minMax3": {
+            "kernel": "Point",
+            "inputs": {
+                "point" : "minMaxRange3.minMax:Point2i"
+            }
+        },
+        "mapBufferToRange3": {
+            "kernel": "MapToRange",
+            "inputs": {
+                "buffer": "shiftValues3.value",
+                "fromRange": "minMax3.point:Point2i",
+                "toRange": "range.point"
+            }
+        },
+        "textureFromValues3": {
+            "kernel": "BufferToImage",
+            "inputs": {
+                "buffer": "mapBufferToRange3.output:Buffer_8",
+                "size": "textureSize.point"
+            }
+        },
+        "imageShift3": {
+            "kernel": "ImageRowColumnShift",
+            "inputs": {
+                "input": "blackAndWhite.value",
+                "rowShifts": "textureFromValues3.output:Image_8",
+                "rowShiftsActualRange": "minMax3.point:Point2i"
+            }
+        },
+        "blur": {
+            "kernel": "HorizontalBoxBlur",
+            "inputs": {
+                "source": "imageShift3.output",
+                "kernel_size": {
+                    "value": 25
+                }
+            }
+        },
+        "blendB": {
+            "kernel": "Blend",
+            "inputs": {
+                "top": "blur.output",
+                "bottom": "blendR.output",
+                "red": {
+                    "value": 0
+                },
+                "green": {
+                    "value": 0
+                },
+                "blend_mode": {
+                    "value": 28
+                }
+            }
+        },
+        "destination": {
+            "kernel": "Image",
+            "inputs": {
+                "value": "blendB.output"
+            }
+        }
+    },
+    "params": {
+        "fade": {
+            "priority": 1000,
+            "minValue": 0,
+            "maxValue": 100,
+            "value": 0,
+            "parameterType": "kParameterFade",
+            "type": "Int"
+        },
+        "wave_1": {
+            "priority": 2,
+            "minValue": 0,
+            "maxValue": 100,
+            "realMaxValue": 70,
+            "realMinValue": 1,
+            "value": 3,
+            "type": "Float",
+            "graphNode": "length1_1->percent"
+        },
+        "wave_2": {
+            "priority": 900,
+            "minValue": 0,
+            "maxValue": 100,
+            "value": 0,
+            "type": "Float",
+            "graphNodes": ["add1->y", "add2->y", "add3->y"]
+        },
+        "wave_3": {
+            "priority": 3,
+            "minValue": 1,
+            "maxValue": 100,
+            "realMinValue": 0,
+            "realMaxValue": 10,
+            "value": 5,
+            "type": "Float",
+            "graphNodes": ["addAmplitude1->y", "addAmplitude2->y", "addAmplitude3->y"]
+        }
+    }
+}

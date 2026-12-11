@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.progressindicator.CircularProgressIndicator android:layout_gravity="center" android:id="@id/content_loading_progress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:indeterminate="true" app:indicatorColor="@color/accent_picsart" />
+    <FrameLayout android:id="@id/empty_view" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/comments_rv" android:paddingTop="16.0dp" android:paddingBottom="16.0dp" android:scrollbars="horizontal|vertical" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" />
+</FrameLayout>

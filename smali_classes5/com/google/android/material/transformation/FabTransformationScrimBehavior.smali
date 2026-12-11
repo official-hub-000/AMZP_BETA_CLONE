@@ -8,80 +8,155 @@
 
 
 # instance fields
-.field private final cD:LIB8/XSt;
+.field public final c:Lmyobfuscated/dh/f;
 
-.field private final x:LIB8/XSt;
+.field public final d:Lmyobfuscated/dh/f;
 
 
 # direct methods
 .method public constructor <init>()V
-    .locals 5
+    .locals 3
 
     invoke-direct {p0}, Lcom/google/android/material/transformation/ExpandableTransformationBehavior;-><init>()V
 
-    new-instance v0, LIB8/XSt;
+    new-instance v0, Lmyobfuscated/dh/f;
 
     const-wide/16 v1, 0x4b
 
-    const-wide/16 v3, 0x96
+    invoke-direct {v0, v1, v2}, Lmyobfuscated/dh/f;-><init>(J)V
 
-    invoke-direct {v0, v1, v2, v3, v4}, LIB8/XSt;-><init>(JJ)V
+    iput-object v0, p0, Lcom/google/android/material/transformation/FabTransformationScrimBehavior;->c:Lmyobfuscated/dh/f;
 
-    iput-object v0, p0, Lcom/google/android/material/transformation/FabTransformationScrimBehavior;->cD:LIB8/XSt;
-
-    new-instance v0, LIB8/XSt;
+    new-instance v0, Lmyobfuscated/dh/f;
 
     const-wide/16 v1, 0x0
 
-    invoke-direct {v0, v1, v2, v3, v4}, LIB8/XSt;-><init>(JJ)V
+    invoke-direct {v0, v1, v2}, Lmyobfuscated/dh/f;-><init>(J)V
 
-    iput-object v0, p0, Lcom/google/android/material/transformation/FabTransformationScrimBehavior;->x:LIB8/XSt;
+    iput-object v0, p0, Lcom/google/android/material/transformation/FabTransformationScrimBehavior;->d:Lmyobfuscated/dh/f;
 
     return-void
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 4
+    .locals 2
 
     invoke-direct {p0, p1, p2}, Lcom/google/android/material/transformation/ExpandableTransformationBehavior;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
 
-    new-instance p1, LIB8/XSt;
+    new-instance p1, Lmyobfuscated/dh/f;
 
     const-wide/16 v0, 0x4b
 
-    const-wide/16 v2, 0x96
+    invoke-direct {p1, v0, v1}, Lmyobfuscated/dh/f;-><init>(J)V
 
-    invoke-direct {p1, v0, v1, v2, v3}, LIB8/XSt;-><init>(JJ)V
+    iput-object p1, p0, Lcom/google/android/material/transformation/FabTransformationScrimBehavior;->c:Lmyobfuscated/dh/f;
 
-    iput-object p1, p0, Lcom/google/android/material/transformation/FabTransformationScrimBehavior;->cD:LIB8/XSt;
-
-    new-instance p1, LIB8/XSt;
+    new-instance p1, Lmyobfuscated/dh/f;
 
     const-wide/16 v0, 0x0
 
-    invoke-direct {p1, v0, v1, v2, v3}, LIB8/XSt;-><init>(JJ)V
+    invoke-direct {p1, v0, v1}, Lmyobfuscated/dh/f;-><init>(J)V
 
-    iput-object p1, p0, Lcom/google/android/material/transformation/FabTransformationScrimBehavior;->x:LIB8/XSt;
+    iput-object p1, p0, Lcom/google/android/material/transformation/FabTransformationScrimBehavior;->d:Lmyobfuscated/dh/f;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public X9x(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/MotionEvent;)Z
+.method public final f(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;)Z
     .locals 0
 
-    invoke-super {p0, p1, p2, p3}, Landroidx/coordinatorlayout/widget/CoordinatorLayout$A;->X9x(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/MotionEvent;)Z
-
-    move-result p1
+    instance-of p1, p3, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
 
     return p1
 .end method
 
-.method public ojl(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;)Z
+.method public final v(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/MotionEvent;)Z
     .locals 0
 
     const/4 p1, 0x0
 
     return p1
+.end method
+
+.method public final x(Landroid/view/View;Landroid/view/View;ZZ)Landroid/animation/AnimatorSet;
+    .locals 4
+
+    new-instance p1, Ljava/util/ArrayList;
+
+    invoke-direct {p1}, Ljava/util/ArrayList;-><init>()V
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    if-eqz p3, :cond_0
+
+    iget-object v0, p0, Lcom/google/android/material/transformation/FabTransformationScrimBehavior;->c:Lmyobfuscated/dh/f;
+
+    goto :goto_0
+
+    :cond_0
+    iget-object v0, p0, Lcom/google/android/material/transformation/FabTransformationScrimBehavior;->d:Lmyobfuscated/dh/f;
+
+    :goto_0
+    const/4 v1, 0x0
+
+    const/4 v2, 0x1
+
+    const/4 v3, 0x0
+
+    if-eqz p3, :cond_2
+
+    if-nez p4, :cond_1
+
+    invoke-virtual {p2, v3}, Landroid/view/View;->setAlpha(F)V
+
+    :cond_1
+    sget-object p4, Landroid/view/View;->ALPHA:Landroid/util/Property;
+
+    new-array v2, v2, [F
+
+    const/high16 v3, 0x3f800000    # 1.0f
+
+    aput v3, v2, v1
+
+    invoke-static {p2, p4, v2}, Landroid/animation/ObjectAnimator;->ofFloat(Ljava/lang/Object;Landroid/util/Property;[F)Landroid/animation/ObjectAnimator;
+
+    move-result-object p4
+
+    goto :goto_1
+
+    :cond_2
+    sget-object p4, Landroid/view/View;->ALPHA:Landroid/util/Property;
+
+    new-array v2, v2, [F
+
+    aput v3, v2, v1
+
+    invoke-static {p2, p4, v2}, Landroid/animation/ObjectAnimator;->ofFloat(Ljava/lang/Object;Landroid/util/Property;[F)Landroid/animation/ObjectAnimator;
+
+    move-result-object p4
+
+    :goto_1
+    invoke-virtual {v0, p4}, Lmyobfuscated/dh/f;->a(Landroid/animation/ObjectAnimator;)V
+
+    invoke-virtual {p1, p4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    new-instance p4, Landroid/animation/AnimatorSet;
+
+    invoke-direct {p4}, Landroid/animation/AnimatorSet;-><init>()V
+
+    invoke-static {p4, p1}, Lmyobfuscated/b6/k;->e0(Landroid/animation/AnimatorSet;Ljava/util/ArrayList;)V
+
+    new-instance p1, Lmyobfuscated/Bh/k;
+
+    const/4 v0, 0x4
+
+    invoke-direct {p1, p2, v0, p3}, Lmyobfuscated/Bh/k;-><init>(Landroid/view/View;IZ)V
+
+    invoke-virtual {p4, p1}, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
+
+    return-object p4
 .end method

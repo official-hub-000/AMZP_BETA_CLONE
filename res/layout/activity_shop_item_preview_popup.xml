@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/activity_shop_item_preview_popup" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/preview_fragment_container" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.google.android.material.appbar.AppBarLayout android:id="@id/main_app_bar_layout_id" android:background="@color/transparent" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="-12.0dp" android:layout_marginTop="-2.0dp" android:layout_marginRight="-12.0dp">
+        <androidx.appcompat.widget.Toolbar android:gravity="center_vertical" android:id="@id/shop_item_activity_toolbar" android:background="@color/transparent" android:layout_width="match_parent" android:layout_height="?actionBarSize" android:elevation="4.0dp" app:layout_scrollFlags="scroll|enterAlways" app:titleTextAppearance="@style/ToolbarTitle">
+            <TextView android:textSize="@dimen/textSize_18" android:textColor="@color/typography" android:id="@id/toolbar_textview" android:background="?selectableItemBackgroundBorderless" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </androidx.appcompat.widget.Toolbar>
+    </com.google.android.material.appbar.AppBarLayout>
+    <View android:id="@id/action_bar_shadow" android:background="@drawable/gradient_action_bar_shadow" android:layout_width="match_parent" android:layout_height="4.0dp" android:layout_below="@id/main_app_bar_layout_id" />
+</RelativeLayout>

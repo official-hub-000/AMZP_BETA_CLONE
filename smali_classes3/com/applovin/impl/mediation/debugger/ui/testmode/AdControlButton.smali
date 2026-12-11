@@ -8,8 +8,8 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$a;,
-        Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;
+        Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;,
+        Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$a;
     }
 .end annotation
 
@@ -19,7 +19,7 @@
 
 .field private final b:Landroid/widget/Button;
 
-.field private final c:Lcom/applovin/impl/adview/a;
+.field private final c:Lcom/applovin/impl/a;
 
 .field private d:Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;
 
@@ -72,7 +72,7 @@
 
     iput-object p3, p0, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton;->b:Landroid/widget/Button;
 
-    new-instance v0, Lcom/applovin/impl/adview/a;
+    new-instance v0, Lcom/applovin/impl/a;
 
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
@@ -82,9 +82,9 @@
 
     const v3, 0x1010079
 
-    invoke-direct {v0, v1, v2, v3}, Lcom/applovin/impl/adview/a;-><init>(Landroid/content/Context;II)V
+    invoke-direct {v0, v1, v2, v3}, Lcom/applovin/impl/a;-><init>(Landroid/content/Context;II)V
 
-    iput-object v0, p0, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton;->c:Lcom/applovin/impl/adview/a;
+    iput-object v0, p0, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton;->c:Lcom/applovin/impl/a;
 
     sget-object v1, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;->a:Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;
 
@@ -124,7 +124,7 @@
 
     invoke-direct {p0}, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton;->a()V
 
-    invoke-virtual {v0, v3}, Lcom/applovin/impl/adview/a;->setColor(I)V
+    invoke-virtual {v0, v3}, Lcom/applovin/impl/a;->setColor(I)V
 
     new-instance p1, Landroid/widget/FrameLayout$LayoutParams;
 
@@ -132,97 +132,107 @@
 
     invoke-virtual {p0, v0, p1}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-direct {p0, v1}, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton;->a(Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;)V
+    invoke-direct {p0, v1}, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton;->c(Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;)V
 
     return-void
 .end method
 
+.method private a(Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;)I
+    .locals 1
+
+    sget-object v0, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;->a:Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;
+
+    if-ne v0, p1, :cond_0
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object p1
+
+    sget v0, Lcom/applovin/sdk/R$color;->applovin_sdk_brand_color:I
+
+    invoke-virtual {p1, v0}, Landroid/content/Context;->getColor(I)I
+
+    move-result p1
+
+    return p1
+
+    :cond_0
+    sget-object v0, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;->b:Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;
+
+    if-ne v0, p1, :cond_1
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object p1
+
+    sget v0, Lcom/applovin/sdk/R$color;->applovin_sdk_brand_color:I
+
+    invoke-virtual {p1, v0}, Landroid/content/Context;->getColor(I)I
+
+    move-result p1
+
+    return p1
+
+    :cond_1
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object p1
+
+    sget v0, Lcom/applovin/sdk/R$color;->applovin_sdk_adControlbutton_brightBlueColor:I
+
+    invoke-virtual {p1, v0}, Landroid/content/Context;->getColor(I)I
+
+    move-result p1
+
+    return p1
+.end method
+
 .method private a()V
-    .locals 3
+    .locals 4
 
-    const v0, 0x10100a7
+    const/4 v0, 0x0
 
-    filled-new-array {v0}, [I
+    new-array v1, v0, [I
 
-    move-result-object v0
+    const/4 v2, 0x2
 
-    const/4 v1, 0x0
+    new-array v2, v2, [[I
 
-    new-array v1, v1, [I
+    const v3, 0x10100a7
 
-    filled-new-array {v0, v1}, [[I
+    filled-new-array {v3}, [I
+
+    move-result-object v3
+
+    aput-object v3, v2, v0
+
+    const/4 v0, 0x1
+
+    aput-object v1, v2, v0
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
 
     sget v1, Lcom/applovin/sdk/R$color;->applovin_sdk_highlightTextColor:I
 
-    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+    invoke-virtual {v0, v1}, Landroid/content/Context;->getColor(I)I
 
-    move-result-object v2
+    move-result v0
 
-    invoke-static {v1, v2}, Lcom/applovin/impl/sdk/utils/g;->a(ILandroid/content/Context;)I
+    const/4 v1, -0x1
 
-    move-result v1
+    filled-new-array {v0, v1}, [I
 
-    const/4 v2, -0x1
+    move-result-object v0
 
-    filled-new-array {v1, v2}, [I
+    new-instance v1, Landroid/content/res/ColorStateList;
 
-    move-result-object v1
-
-    new-instance v2, Landroid/content/res/ColorStateList;
-
-    invoke-direct {v2, v0, v1}, Landroid/content/res/ColorStateList;-><init>([[I[I)V
+    invoke-direct {v1, v2, v0}, Landroid/content/res/ColorStateList;-><init>([[I[I)V
 
     iget-object v0, p0, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton;->b:Landroid/widget/Button;
 
-    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextColor(Landroid/content/res/ColorStateList;)V
-
-    return-void
-.end method
-
-.method private a(Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;)V
-    .locals 2
-
-    sget-object v0, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;->b:Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;
-
-    if-ne v0, p1, :cond_0
-
-    const/4 v0, 0x0
-
-    invoke-virtual {p0, v0}, Landroid/view/View;->setEnabled(Z)V
-
-    iget-object v0, p0, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton;->c:Lcom/applovin/impl/adview/a;
-
-    invoke-virtual {v0}, Lcom/applovin/impl/adview/a;->a()V
-
-    goto :goto_0
-
-    :cond_0
-    const/4 v0, 0x1
-
-    invoke-virtual {p0, v0}, Landroid/view/View;->setEnabled(Z)V
-
-    iget-object v0, p0, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton;->c:Lcom/applovin/impl/adview/a;
-
-    invoke-virtual {v0}, Lcom/applovin/impl/adview/a;->b()V
-
-    :goto_0
-    iget-object v0, p0, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton;->b:Landroid/widget/Button;
-
-    invoke-direct {p0, p1}, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton;->b(Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    iget-object v0, p0, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton;->a:Landroid/graphics/drawable/GradientDrawable;
-
-    invoke-direct {p0, p1}, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton;->c(Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;)I
-
-    move-result p1
-
-    invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(Landroid/content/res/ColorStateList;)V
 
     return-void
 .end method
@@ -253,54 +263,50 @@
     return-object p1
 .end method
 
-.method private c(Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;)I
-    .locals 1
+.method private c(Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;)V
+    .locals 2
 
-    sget-object v0, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;->a:Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;
+    sget-object v0, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;->b:Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;
 
     if-ne v0, p1, :cond_0
 
-    sget p1, Lcom/applovin/sdk/R$color;->applovin_sdk_brand_color:I
+    const/4 v0, 0x0
 
-    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+    invoke-virtual {p0, v0}, Landroid/view/View;->setEnabled(Z)V
 
-    move-result-object v0
+    iget-object v0, p0, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton;->c:Lcom/applovin/impl/a;
 
-    invoke-static {p1, v0}, Lcom/applovin/impl/sdk/utils/g;->a(ILandroid/content/Context;)I
+    invoke-virtual {v0}, Lcom/applovin/impl/a;->a()V
 
-    move-result p1
-
-    return p1
+    goto :goto_0
 
     :cond_0
-    sget-object v0, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;->b:Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;
+    const/4 v0, 0x1
 
-    if-ne v0, p1, :cond_1
+    invoke-virtual {p0, v0}, Landroid/view/View;->setEnabled(Z)V
 
-    sget p1, Lcom/applovin/sdk/R$color;->applovin_sdk_brand_color:I
+    iget-object v0, p0, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton;->c:Lcom/applovin/impl/a;
 
-    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+    invoke-virtual {v0}, Lcom/applovin/impl/a;->b()V
 
-    move-result-object v0
+    :goto_0
+    iget-object v0, p0, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton;->b:Landroid/widget/Button;
 
-    invoke-static {p1, v0}, Lcom/applovin/impl/sdk/utils/g;->a(ILandroid/content/Context;)I
+    invoke-direct {p0, p1}, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton;->b(Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;)Ljava/lang/String;
 
-    move-result p1
+    move-result-object v1
 
-    return p1
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    :cond_1
-    sget p1, Lcom/applovin/sdk/R$color;->applovin_sdk_adControlbutton_brightBlueColor:I
+    iget-object v0, p0, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton;->a:Landroid/graphics/drawable/GradientDrawable;
 
-    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
-
-    move-result-object v0
-
-    invoke-static {p1, v0}, Lcom/applovin/impl/sdk/utils/g;->a(ILandroid/content/Context;)I
+    invoke-direct {p0, p1}, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton;->a(Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;)I
 
     move-result p1
 
-    return p1
+    invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    return-void
 .end method
 
 
@@ -341,7 +347,7 @@
 
     if-eq v0, p1, :cond_0
 
-    invoke-direct {p0, p1}, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton;->a(Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;)V
+    invoke-direct {p0, p1}, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton;->c(Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;)V
 
     :cond_0
     iput-object p1, p0, Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton;->d:Lcom/applovin/impl/mediation/debugger/ui/testmode/AdControlButton$b;

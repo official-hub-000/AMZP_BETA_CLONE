@@ -5,47 +5,19 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Lcom/applovin/impl/sdk/AppLovinBroadcastManager$a;,
-        Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;,
-        Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;
+        Lcom/applovin/impl/sdk/AppLovinBroadcastManager$c;,
+        Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;,
+        Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;
     }
 .end annotation
 
 
 # static fields
 .field private static final a:Ljava/util/Map;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/Map<",
-            "Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;",
-            "Ljava/util/ArrayList<",
-            "Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;",
-            ">;>;"
-        }
-    .end annotation
-.end field
 
 .field private static final b:Ljava/util/Map;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Ljava/util/ArrayList<",
-            "Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;",
-            ">;>;"
-        }
-    .end annotation
-.end field
 
 .field private static final c:Ljava/util/ArrayList;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/ArrayList<",
-            "Lcom/applovin/impl/sdk/AppLovinBroadcastManager$a;",
-            ">;"
-        }
-    .end annotation
-.end field
 
 .field private static final d:Landroid/os/Handler;
 
@@ -72,13 +44,13 @@
 
     sput-object v0, Lcom/applovin/impl/sdk/AppLovinBroadcastManager;->c:Ljava/util/ArrayList;
 
-    new-instance v0, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$1;
+    new-instance v0, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$a;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
 
     move-result-object v1
 
-    invoke-direct {v0, v1}, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$1;-><init>(Landroid/os/Looper;)V
+    invoke-direct {v0, v1}, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$a;-><init>(Landroid/os/Looper;)V
 
     sput-object v0, Lcom/applovin/impl/sdk/AppLovinBroadcastManager;->d:Landroid/os/Handler;
 
@@ -95,16 +67,6 @@
 
 .method private static a(Landroid/content/Intent;)Ljava/util/List;
     .locals 11
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Landroid/content/Intent;",
-            ")",
-            "Ljava/util/List<",
-            "Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;",
-            ">;"
-        }
-    .end annotation
 
     sget-object v1, Lcom/applovin/impl/sdk/AppLovinBroadcastManager;->a:Ljava/util/Map;
 
@@ -170,16 +132,16 @@
 
     move-object v10, v2
 
-    check-cast v10, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;
+    check-cast v10, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$c;
 
-    iget-boolean v2, v10, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;->c:Z
+    iget-boolean v2, v10, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$c;->c:Z
 
     if-eqz v2, :cond_1
 
     goto :goto_0
 
     :cond_1
-    iget-object v2, v10, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;->a:Landroid/content/IntentFilter;
+    iget-object v2, v10, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$c;->a:Landroid/content/IntentFilter;
 
     const-string v8, "AppLovinBroadcastManager"
 
@@ -207,7 +169,7 @@
 
     const/4 v2, 0x1
 
-    iput-boolean v2, v10, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;->c:Z
+    iput-boolean v2, v10, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$c;->c:Z
 
     goto :goto_0
 
@@ -234,11 +196,11 @@
 
     move-result-object v0
 
-    check-cast v0, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;
+    check-cast v0, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$c;
 
     const/4 v2, 0x0
 
-    iput-boolean v2, v0, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;->c:Z
+    iput-boolean v2, v0, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$c;->c:Z
 
     goto :goto_1
 
@@ -255,7 +217,7 @@
     throw p0
 .end method
 
-.method static synthetic a()V
+.method public static synthetic a()V
     .locals 0
 
     invoke-static {}, Lcom/applovin/impl/sdk/AppLovinBroadcastManager;->b()V
@@ -290,7 +252,7 @@
     goto :goto_3
 
     :cond_1
-    new-array v3, v2, [Lcom/applovin/impl/sdk/AppLovinBroadcastManager$a;
+    new-array v3, v2, [Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;
 
     invoke-virtual {v1, v3}, Ljava/util/ArrayList;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
 
@@ -312,7 +274,7 @@
     goto :goto_2
 
     :cond_2
-    iget-object v4, v1, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$a;->c:Ljava/util/List;
+    iget-object v4, v1, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;->c:Ljava/util/List;
 
     invoke-interface {v4}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -330,19 +292,19 @@
 
     move-result-object v5
 
-    check-cast v5, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;
+    check-cast v5, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$c;
 
     if-eqz v5, :cond_3
 
-    iget-boolean v6, v5, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;->d:Z
+    iget-boolean v6, v5, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$c;->d:Z
 
     if-nez v6, :cond_3
 
-    iget-object v5, v5, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;->b:Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;
+    iget-object v5, v5, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$c;->b:Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;
 
-    iget-object v6, v1, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$a;->a:Landroid/content/Intent;
+    iget-object v6, v1, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;->a:Landroid/content/Intent;
 
-    iget-object v7, v1, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$a;->b:Ljava/util/Map;
+    iget-object v7, v1, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;->b:Ljava/util/Map;
 
     invoke-interface {v5, v6, v7}, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;->onReceive(Landroid/content/Intent;Ljava/util/Map;)V
 
@@ -371,9 +333,9 @@
     monitor-enter v0
 
     :try_start_0
-    new-instance v1, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;
+    new-instance v1, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$c;
 
-    invoke-direct {v1, p1, p0}, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;-><init>(Landroid/content/IntentFilter;Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;)V
+    invoke-direct {v1, p1, p0}, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$c;-><init>(Landroid/content/IntentFilter;Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;)V
 
     invoke-interface {v0, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -491,9 +453,9 @@
     :cond_0
     sget-object v2, Lcom/applovin/impl/sdk/AppLovinBroadcastManager;->c:Ljava/util/ArrayList;
 
-    new-instance v3, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$a;
+    new-instance v3, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;
 
-    invoke-direct {v3, p0, p1, v1}, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$a;-><init>(Landroid/content/Intent;Ljava/util/Map;Ljava/util/List;)V
+    invoke-direct {v3, p0, p1, v1}, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;-><init>(Landroid/content/Intent;Ljava/util/Map;Ljava/util/List;)V
 
     invoke-virtual {v2, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
@@ -560,13 +522,13 @@
 
     move-result-object v1
 
-    check-cast v1, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;
+    check-cast v1, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$c;
 
-    iget-boolean v2, v1, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;->d:Z
+    iget-boolean v2, v1, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$c;->d:Z
 
     if-nez v2, :cond_1
 
-    iget-object v1, v1, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;->b:Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;
+    iget-object v1, v1, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$c;->b:Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;
 
     invoke-interface {v1, p0, p1}, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;->onReceive(Landroid/content/Intent;Ljava/util/Map;)V
 
@@ -613,7 +575,7 @@
 
     const-string v1, "ad"
 
-    invoke-interface {v0, v1, p1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v0, v1, p1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     new-instance p1, Landroid/content/Intent;
 
@@ -667,13 +629,13 @@
 
     move-result-object v2
 
-    check-cast v2, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;
+    check-cast v2, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$c;
 
     const/4 v3, 0x1
 
-    iput-boolean v3, v2, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;->d:Z
+    iput-boolean v3, v2, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$c;->d:Z
 
-    iget-object v4, v2, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;->a:Landroid/content/IntentFilter;
+    iget-object v4, v2, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$c;->a:Landroid/content/IntentFilter;
 
     invoke-virtual {v4}, Landroid/content/IntentFilter;->actionsIterator()Ljava/util/Iterator;
 
@@ -722,13 +684,13 @@
 
     move-result-object v8
 
-    check-cast v8, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;
+    check-cast v8, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$c;
 
-    iget-object v8, v8, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;->b:Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;
+    iget-object v8, v8, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$c;->b:Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;
 
     if-ne v8, p0, :cond_4
 
-    iput-boolean v3, v2, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;->d:Z
+    iput-boolean v3, v2, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$c;->d:Z
 
     invoke-interface {v7}, Ljava/util/Iterator;->remove()V
 

@@ -1,0 +1,21 @@
+{
+	"disabled_touchpoints": [
+		"app_launch",
+		"social_share_done",
+		"editor_save_image",
+		"onboarding"
+	],
+	"touchpoints": [
+		{
+			"name": "default",
+			"info": [
+				{
+					"screens": [
+						"offer_optimus"
+					],
+					"launch_logic": []
+				}
+			]
+		}
+	]
+}

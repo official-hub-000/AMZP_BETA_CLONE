@@ -1,0 +1,160 @@
+{
+  "landing_tool": "face",
+  "face_tools": [
+    {
+      "subtools": [
+        {
+          "effect_name": "face_width_power",
+          "icon": "icon_face_width",
+          "name": "faceWidth"
+        },
+        {
+          "effect_name": "face_jaw_power",
+          "icon": "icon_face_chin_width",
+          "name": "faceChin"
+        },
+        {
+          "effect_name": "face_chin_power",
+          "icon": "icon_face_chin_height",
+          "name": "faceShorten"
+        },
+        {
+          "effect_name": "face_forhead_power",
+          "icon": "icon_face_forehead",
+          "name": "faceForeHead"
+        }
+      ],
+      "icon": "icon_face_main",
+      "localization_key": "beautify_face",
+      "name": "face"
+    },
+    {
+      "subtools": [
+        {
+          "effect_name": "nose_size_power",
+          "icon": "icon_nose_height",
+          "name": "noseSize"
+        },
+        {
+          "effect_name": "nose_lift_power",
+          "icon": "icon_nose_lift",
+          "name": "noseLift"
+        },
+        {
+          "effect_name": "nose_narrow_power",
+          "icon": "icon_nose_narrow",
+          "name": "noseNarrow"
+        },
+        {
+          "effect_name": "nose_tip_power",
+          "icon": "icon_nose_tip",
+          "name": "noseTip"
+        },
+        {
+          "effect_name": "nose_width_power",
+          "icon": "icon_nose_width",
+          "name": "noseWidth"
+        }
+      ],
+      "icon": "icon_nose",
+      "localization_key": "beautify_nose",
+      "name": "nose"
+    },
+    {
+      "subtools": [
+        {
+          "effect_name": "lips_size_power",
+          "icon": "icon_lips_size",
+          "name": "lipsSize"
+        },
+        {
+          "effect_name": "lips_height_power",
+          "icon": "icon_lips_height",
+          "name": "lipsHeight"
+        },
+        {
+          "effect_name": "lips_width_power",
+          "icon": "icon_lips_width",
+          "name": "lipsWidth"
+        },
+        {
+          "effect_name": "lips_vertical_move_power",
+          "icon": "icon_lips_vertical",
+          "name": "lipsVertical"
+        }
+      ],
+      "icon": "icon_lips_main",
+      "localization_key": "beautify_lips",
+      "name": "lips"
+    },
+    {
+      "subtools": [
+        {
+          "effect_name": "eyes_size_power",
+          "icon": "icon_eyes_size",
+          "name": "eyeSize"
+        },
+        {
+          "effect_name": "eyes_move_power",
+          "icon": "icon_eyes_distance",
+          "name": "eyeDistance"
+        },
+        {
+          "effect_name": "eyes_height_power",
+          "icon": "icon_eyes_height",
+          "name": "eyeHeight"
+        },
+        {
+          "effect_name": "eyes_vertical_move_power",
+          "icon": "icon_eyes_vertical",
+          "name": "eyeVertical"
+        },
+        {
+          "effect_name": "eyes_width_power",
+          "icon": "icon_eyes_width",
+          "name": "eyeWidth"
+        },
+        {
+          "effect_name": "eyes_rotate_power",
+          "icon": "icon_eyes_rotate",
+          "name": "eyeRotate"
+        }
+      ],
+      "icon": "icon_eyes_main",
+      "localization_key": "beautify_eyes",
+      "name": "eyes"
+    },
+    {
+      "subtools": [
+        {
+          "effect_name": "brow_lift_power",
+          "icon": "icon_eyebrows_height",
+          "name": "eyebrowHeight"
+        },
+        {
+          "effect_name": "brow_size_power",
+          "icon": "icon_eyebrows_thickness",
+          "name": "eyebrowThickness"
+        },
+        {
+          "effect_name": "brow_swing_power",
+          "icon": "icon_eyebrows_up",
+          "name": "eyebrowUp"
+        },
+        {
+          "effect_name": "brow_move_power",
+          "icon": "icon_eyebrows_distance",
+          "name": "eyebrowDistance"
+        },
+        {
+          "effect_name": "brow_rotate_power",
+          "icon": "icon_eyebrows_rotate",
+          "name": "eyebrowRotate"
+        }
+      ],
+      "icon": "icon_eyebrows_main",
+      "localization_key": "beautify_eyebrows",
+      "name": "eyeBrows"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/paging_constraint_root" android:background="@color/light_canvas" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@id/social_swipe_refresh" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintRight_toRightOf="parent" app:layout_constraintTop_toBottomOf="@id/no_network_notification">
+        <FrameLayout android:id="@id/swipe_refresh_content" android:layout_width="match_parent" android:layout_height="match_parent">
+            <androidx.recyclerview.widget.RecyclerView android:orientation="vertical" android:id="@id/recycler_view" android:visibility="visible" android:scrollbars="vertical" android:descendantFocusability="afterDescendants" android:layout_width="match_parent" android:layout_height="match_parent" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+            <FrameLayout android:id="@id/not_net_container" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+        </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    <com.picsart.studio.views.PicsartProgressBar android:id="@id/loading_view" android:visibility="gone" android:layout_width="@dimen/progress_bar_small" android:layout_height="@dimen/progress_bar_small" app:layout_constraintBottom_toBottomOf="@id/social_swipe_refresh" app:layout_constraintLeft_toLeftOf="@id/social_swipe_refresh" app:layout_constraintRight_toRightOf="@id/social_swipe_refresh" app:layout_constraintTop_toTopOf="@id/social_swipe_refresh" />
+    <com.picsart.studio.reusableviews.alertview.AlertView android:id="@id/no_network_notification" android:layout_width="0.0dp" android:layout_height="wrap_content" app:alert_text="@string/gen_no_connection" app:alert_type="no_internet" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

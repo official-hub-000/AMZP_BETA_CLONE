@@ -3,51 +3,30 @@
 
 
 # annotations
-.annotation system Ldalvik/annotation/EnclosingClass;
-    value = Lcom/google/android/material/bottomappbar/BottomAppBar;
-.end annotation
-
-.annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x9
-    name = "Behavior"
-.end annotation
-
 .annotation system Ldalvik/annotation/Signature;
     value = {
         "Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior<",
-        "Lcom/google/android/material/bottomappbar/BottomAppBar;",
+        "Ljava/lang/Object;",
         ">;"
     }
 .end annotation
 
 
-# instance fields
-.field private final K:Landroid/view/View$OnLayoutChangeListener;
-
-.field private final Q:Landroid/graphics/Rect;
-
-.field private ak:Ljava/lang/ref/WeakReference;
-
-.field private f:I
-
-
 # direct methods
 .method public constructor <init>()V
-    .locals 1
+    .locals 2
 
     invoke-direct {p0}, Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior;-><init>()V
 
-    new-instance v0, Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior$xfY;
+    new-instance v0, Lmyobfuscated/DG/e;
 
-    invoke-direct {v0, p0}, Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior$xfY;-><init>(Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior;)V
+    const/16 v1, 0x14
 
-    iput-object v0, p0, Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior;->K:Landroid/view/View$OnLayoutChangeListener;
+    invoke-direct {v0, p0, v1}, Lmyobfuscated/DG/e;-><init>(Ljava/lang/Object;I)V
 
     new-instance v0, Landroid/graphics/Rect;
 
     invoke-direct {v0}, Landroid/graphics/Rect;-><init>()V
-
-    iput-object v0, p0, Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior;->Q:Landroid/graphics/Rect;
 
     return-void
 .end method
@@ -57,124 +36,37 @@
 
     invoke-direct {p0, p1, p2}, Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
 
-    new-instance p1, Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior$xfY;
+    new-instance p1, Lmyobfuscated/DG/e;
 
-    invoke-direct {p1, p0}, Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior$xfY;-><init>(Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior;)V
+    const/16 p2, 0x14
 
-    iput-object p1, p0, Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior;->K:Landroid/view/View$OnLayoutChangeListener;
+    invoke-direct {p1, p0, p2}, Lmyobfuscated/DG/e;-><init>(Ljava/lang/Object;I)V
 
     new-instance p1, Landroid/graphics/Rect;
 
     invoke-direct {p1}, Landroid/graphics/Rect;-><init>()V
 
-    iput-object p1, p0, Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior;->Q:Landroid/graphics/Rect;
-
     return-void
-.end method
-
-.method static synthetic e(Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior;)Ljava/lang/ref/WeakReference;
-    .locals 0
-
-    iget-object p0, p0, Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior;->ak:Ljava/lang/ref/WeakReference;
-
-    return-object p0
 .end method
 
 
 # virtual methods
-.method public bridge synthetic Z5u(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;Landroid/view/View;II)Z
-    .locals 7
-
-    invoke-static {p2}, Landroid/support/v4/media/session/A;->hUw(Ljava/lang/Object;)V
-
-    const/4 v2, 0x0
-
-    move-object v0, p0
-
-    move-object v1, p1
-
-    move-object v3, p3
-
-    move-object v4, p4
-
-    move v5, p5
-
-    move v6, p6
-
-    invoke-virtual/range {v0 .. v6}, Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior;->w0(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/bottomappbar/BottomAppBar;Landroid/view/View;Landroid/view/View;II)Z
-
-    move-result p1
-
-    return p1
-.end method
-
-.method public bridge synthetic l(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)Z
+.method public final l(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)Z
     .locals 0
 
-    invoke-static {p2}, Landroid/support/v4/media/session/A;->hUw(Ljava/lang/Object;)V
+    new-instance p1, Ljava/lang/ClassCastException;
 
-    const/4 p2, 0x0
+    invoke-direct {p1}, Ljava/lang/ClassCastException;-><init>()V
 
-    invoke-virtual {p0, p1, p2, p3}, Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior;->n(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/bottomappbar/BottomAppBar;I)Z
-
-    move-result p1
-
-    return p1
+    throw p1
 .end method
 
-.method public n(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/bottomappbar/BottomAppBar;I)Z
-    .locals 2
-
-    new-instance v0, Ljava/lang/ref/WeakReference;
-
-    invoke-direct {v0, p2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
-
-    iput-object v0, p0, Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior;->ak:Ljava/lang/ref/WeakReference;
-
-    invoke-static {p2}, Lcom/google/android/material/bottomappbar/BottomAppBar;->w0(Lcom/google/android/material/bottomappbar/BottomAppBar;)Landroid/view/View;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_0
-
-    invoke-static {v0}, Lw9w/Xo;->n(Landroid/view/View;)Z
-
-    move-result v1
-
-    if-nez v1, :cond_0
-
-    invoke-static {p2, v0}, Lcom/google/android/material/bottomappbar/BottomAppBar;->Zq(Lcom/google/android/material/bottomappbar/BottomAppBar;Landroid/view/View;)V
-
-    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v1
-
-    check-cast v1, Landroidx/coordinatorlayout/widget/CoordinatorLayout$XSt;
-
-    iget v1, v1, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
-
-    iput v1, p0, Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior;->f:I
-
-    iget-object v1, p0, Lcom/google/android/material/bottomappbar/BottomAppBar$Behavior;->K:Landroid/view/View$OnLayoutChangeListener;
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->addOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
-
-    invoke-static {p2}, Lcom/google/android/material/bottomappbar/BottomAppBar;->n(Lcom/google/android/material/bottomappbar/BottomAppBar;)V
-
-    :cond_0
-    invoke-virtual {p1, p2, p3}, Landroidx/coordinatorlayout/widget/CoordinatorLayout;->R(Landroid/view/View;I)V
-
-    invoke-super {p0, p1, p2, p3}, Lcom/google/android/material/behavior/HideBottomViewOnScrollBehavior;->l(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;I)Z
-
-    move-result p1
-
-    return p1
-.end method
-
-.method public w0(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Lcom/google/android/material/bottomappbar/BottomAppBar;Landroid/view/View;Landroid/view/View;II)Z
+.method public final t(Landroidx/coordinatorlayout/widget/CoordinatorLayout;Landroid/view/View;Landroid/view/View;Landroid/view/View;II)Z
     .locals 0
 
-    const/4 p1, 0x0
+    new-instance p1, Ljava/lang/ClassCastException;
+
+    invoke-direct {p1}, Ljava/lang/ClassCastException;-><init>()V
 
     throw p1
 .end method

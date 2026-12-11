@@ -1,74 +1,59 @@
-.class public Lcom/applovin/impl/sdk/nativeAd/c;
-.super Lcom/applovin/impl/sdk/e/k;
+.class public final synthetic Lcom/applovin/impl/sdk/nativeAd/c;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
-.field private final b:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdLoadListener;
+.field public final synthetic a:I
+
+.field public final synthetic b:Ljava/lang/Object;
 
 
 # direct methods
-.method public constructor <init>(Lcom/applovin/impl/sdk/ad/d;Ljava/lang/String;Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdLoadListener;Lcom/applovin/impl/sdk/o;)V
+.method public synthetic constructor <init>(Ljava/lang/Object;I)V
     .locals 0
 
-    invoke-direct {p0, p1, p2, p4}, Lcom/applovin/impl/sdk/e/k;-><init>(Lcom/applovin/impl/sdk/ad/d;Ljava/lang/String;Lcom/applovin/impl/sdk/o;)V
+    iput p2, p0, Lcom/applovin/impl/sdk/nativeAd/c;->a:I
 
-    iput-object p3, p0, Lcom/applovin/impl/sdk/nativeAd/c;->b:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdLoadListener;
+    iput-object p1, p0, Lcom/applovin/impl/sdk/nativeAd/c;->b:Ljava/lang/Object;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method protected a(Lorg/json/JSONObject;)Lcom/applovin/impl/sdk/e/d;
-    .locals 3
+.method public final run()V
+    .locals 1
 
-    new-instance v0, Lcom/applovin/impl/sdk/nativeAd/d;
+    iget v0, p0, Lcom/applovin/impl/sdk/nativeAd/c;->a:I
 
-    iget-object v1, p0, Lcom/applovin/impl/sdk/nativeAd/c;->b:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdLoadListener;
+    packed-switch v0, :pswitch_data_0
 
-    iget-object v2, p0, Lcom/applovin/impl/sdk/e/d;->f:Lcom/applovin/impl/sdk/o;
+    iget-object v0, p0, Lcom/applovin/impl/sdk/nativeAd/c;->b:Ljava/lang/Object;
 
-    invoke-direct {v0, p1, v1, v2}, Lcom/applovin/impl/sdk/nativeAd/d;-><init>(Lorg/json/JSONObject;Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdLoadListener;Lcom/applovin/impl/sdk/o;)V
+    check-cast v0, Lcom/applovin/impl/sdk/nativeAd/AppLovinVastMediaView$f;
 
-    return-object v0
-.end method
-
-.method protected a(ILjava/lang/String;)V
-    .locals 2
-
-    invoke-super {p0, p1, p2}, Lcom/applovin/impl/sdk/e/k;->a(ILjava/lang/String;)V
-
-    iget-object v0, p0, Lcom/applovin/impl/sdk/nativeAd/c;->b:Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdLoadListener;
-
-    new-instance v1, Lcom/applovin/impl/sdk/AppLovinError;
-
-    invoke-direct {v1, p1, p2}, Lcom/applovin/impl/sdk/AppLovinError;-><init>(ILjava/lang/String;)V
-
-    invoke-interface {v0, v1}, Lcom/applovin/impl/sdk/nativeAd/AppLovinNativeAdLoadListener;->onNativeAdLoadFailed(Lcom/applovin/impl/sdk/AppLovinError;)V
+    invoke-static {v0}, Lcom/applovin/impl/sdk/nativeAd/AppLovinVastMediaView$f;->a(Lcom/applovin/impl/sdk/nativeAd/AppLovinVastMediaView$f;)V
 
     return-void
-.end method
 
-.method protected b()Ljava/lang/String;
-    .locals 1
+    :pswitch_0
+    iget-object v0, p0, Lcom/applovin/impl/sdk/nativeAd/c;->b:Ljava/lang/Object;
 
-    iget-object v0, p0, Lcom/applovin/impl/sdk/e/d;->f:Lcom/applovin/impl/sdk/o;
+    check-cast v0, Lcom/applovin/impl/sdk/nativeAd/AppLovinVastMediaView$e;
 
-    invoke-static {v0}, Lcom/applovin/impl/sdk/utils/i;->j(Lcom/applovin/impl/sdk/o;)Ljava/lang/String;
+    invoke-static {v0}, Lcom/applovin/impl/sdk/nativeAd/AppLovinVastMediaView$e;->a(Lcom/applovin/impl/sdk/nativeAd/AppLovinVastMediaView$e;)V
 
-    move-result-object v0
+    return-void
 
-    return-object v0
-.end method
+    nop
 
-.method protected c()Ljava/lang/String;
-    .locals 1
-
-    iget-object v0, p0, Lcom/applovin/impl/sdk/e/d;->f:Lcom/applovin/impl/sdk/o;
-
-    invoke-static {v0}, Lcom/applovin/impl/sdk/utils/i;->k(Lcom/applovin/impl/sdk/o;)Ljava/lang/String;
-
-    move-result-object v0
-
-    return-object v0
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
 .end method

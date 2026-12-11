@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="@dimen/effect_thumb_width" android:layout_height="@dimen/effect_thumb_width" android:layout_margin="3.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/adapter_item_selector" android:duplicateParentState="true" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.facebook.drawee.view.SimpleDraweeView android:id="@id/adapter_image_id" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <com.facebook.drawee.view.SimpleDraweeView android:layout_gravity="end" android:id="@id/premium_badge" android:visibility="gone" android:layout_width="36.0dp" android:layout_height="36.0dp" />
+        <com.facebook.drawee.view.SimpleDraweeView android:layout_gravity="end" android:id="@id/new_badge" android:visibility="gone" android:layout_width="36.0dp" android:layout_height="36.0dp" />
+    </FrameLayout>
+    <com.ds.picsart.view.text.PicsartTextView android:ellipsize="end" android:gravity="center_horizontal" android:layout_gravity="center|bottom" android:id="@id/adapter_text_id" android:duplicateParentState="true" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</FrameLayout>

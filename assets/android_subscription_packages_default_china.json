@@ -1,0 +1,108 @@
+[
+  {
+    "enabled": false,
+    "package": "121595",
+    "period": "P1M",
+    "price_amount_micros": 53000000,
+    "price_currency": "53¥",
+    "currency": "CNY",
+    "package_name": "Monthly Subscription",
+    "store_mini_description": "PicsArt美易会员包月"
+  },
+  {
+    "enabled": false,
+    "package": "123072",
+    "period": "P6M",
+    "price_amount_micros": 178000000,
+    "price_currency": "178¥",
+    "currency": "CNY",
+    "package_name": "Half Yearly Subscription",
+    "store_mini_description": "PicsArt美易会员6个月"
+  },
+  {
+    "enabled": false,
+    "package": "122775",
+    "period": "P1Y",
+    "price_amount_micros": 333000000,
+    "price_currency": "333¥",
+    "currency": "CNY",
+    "package_name": "Yearly Subscription",
+    "store_mini_description": "PicsArt美易会员包年"
+  },
+  {
+    "enabled": false,
+    "package": "127034",
+    "period": "P1Y",
+    "price_amount_micros": 333000000,
+    "price_currency": "333¥",
+    "currency": "CNY",
+    "package_name": "Yearly Subscription",
+    "store_mini_description": "PicsArt美易会员包年",
+    "ft_period": 3,
+    "not_ft_package": "123843",
+    "button_text_without_free_trial": "开始订阅"
+  },
+  {
+    "enabled": false,
+    "package": "127163",
+    "period": "P6M",
+    "price_amount_micros": 178000000,
+    "price_currency": "178¥",
+    "currency": "CNY",
+    "package_name": "Half Yearly Subscription",
+    "store_mini_description": "PicsArt美易会员6个月",
+    "ft_period": 3,
+    "not_ft_package": "123844",
+    "button_text_without_free_trial": "开始订阅"
+  },
+  {
+    "enabled": false,
+    "package": "123844",
+    "period": "P6M",
+    "price_amount_micros": 178000000,
+    "price_currency": "178¥",
+    "currency": "CNY",
+    "package_name": "Half Yearly Subscription",
+    "store_mini_description": "PicsArt美易会员6个月"
+  },
+  {
+    "enabled": false,
+    "package": "123842",
+    "period": "P1M",
+    "price_amount_micros": 53000000,
+    "price_currency": "53¥",
+    "currency": "CNY",
+    "package_name": "Monthly Subscription",
+    "store_mini_description": "PicsArt美易会员包月"
+  },
+  {
+    "enabled": true,
+    "package": "133497",
+    "period": "P1M",
+    "price_amount_micros": 30000000,
+    "price_currency": "30¥",
+    "currency": "CNY",
+    "package_name": "Monthly Subscription",
+    "store_mini_description": "PicsArt美易会员包月"
+  },
+  {
+    "enabled": true,
+    "package": "133405",
+    "period": "P6M",
+    "price_amount_micros": 50000000,
+    "price_currency": "50¥",
+    "currency": "CNY",
+    "package_name": "Half Yearly Subscription",
+    "store_mini_description": "PicsArt美易会员6个月"
+  },
+  {
+    "enabled": true,
+    "package": "123843",
+    "period": "P1Y",
+    "price_amount_micros": 333000000,
+    "price_currency": "333¥",
+    "currency": "CNY",
+    "package_name": "Yearly Subscription",
+    "store_mini_description": "PicsArt美易会员包年"
+  }
+]

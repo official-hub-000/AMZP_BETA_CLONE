@@ -13,9 +13,7 @@
 
 .field public static final LIBRARY_PACKAGE_NAME:Ljava/lang/String; = "com.applovin.mediation.adapters.vungle"
 
-.field public static final VERSION_CODE:I = 0x6af6d0
-
-.field public static final VERSION_NAME:Ljava/lang/String; = "7.1.0.0"
+.field public static final VERSION_NAME:Ljava/lang/String; = "7.7.4.0"
 
 
 # direct methods

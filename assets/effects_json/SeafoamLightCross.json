@@ -1,0 +1,48 @@
+{
+  "name": "SeafoamLightCross",
+  "types": {
+	"fade25pType": {
+	  "priority": 1000,
+	  "maxValue": 100,
+	  "value": 25,
+	  "parameterType": "kParameterFade",
+	  "type": "Int",
+	  "minValue": 0
+	}
+  },
+  "params": {
+	"fade": "fade25pType",
+	"blendmode": {
+	  "priority": 1500,
+	  "type": "Enum",
+	  "value": 0,
+	  "parameterType": "kParameterBlendMode",
+	  "enumValues": [
+		"Normal",
+		"Multiply",
+		"Screen",
+		"Overlay",
+		"Darken",
+		"Lighten",
+		"ColorDodge",
+		"ColorBurn",
+		"SoftLight",
+		"HardLight",
+		"Difference",
+		"Exclusion",
+		"Clear",
+		"Copy",
+		"SourceIn",
+		"SourceOut",
+		"SourceAtop",
+		"DestinationOver",
+		"DestinationIn",
+		"DestinationOut",
+		"DestinationAtop",
+		"XOR",
+		"PlusDarker",
+		"PlusLighte"
+	  ]
+	}
+  }
+}

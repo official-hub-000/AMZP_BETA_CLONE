@@ -1,0 +1,10 @@
+{
+  "blip_service_config": {
+    "service_path": "v2/blip"
+  },
+  "chat_gpt_service_config": {
+    "service_path": "v1/ai-writer",
+    "character_limit": 100,
+    "tone": "professional"
+  }
+}

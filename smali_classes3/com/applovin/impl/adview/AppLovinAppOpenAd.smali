@@ -7,20 +7,16 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/applovin/sdk/AppLovinSdk;)V
+.method public constructor <init>()V
     .locals 1
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    invoke-static {}, Lcom/applovin/impl/sdk/o;->at()Landroid/content/Context;
+    invoke-static {}, Lcom/applovin/adview/AppLovinInterstitialAd;->create()Lcom/applovin/adview/AppLovinInterstitialAdDialog;
 
     move-result-object v0
 
-    invoke-static {p1, v0}, Lcom/applovin/adview/AppLovinInterstitialAd;->create(Lcom/applovin/sdk/AppLovinSdk;Landroid/content/Context;)Lcom/applovin/adview/AppLovinInterstitialAdDialog;
-
-    move-result-object p1
-
-    iput-object p1, p0, Lcom/applovin/impl/adview/AppLovinAppOpenAd;->a:Lcom/applovin/adview/AppLovinInterstitialAdDialog;
+    iput-object v0, p0, Lcom/applovin/impl/adview/AppLovinAppOpenAd;->a:Lcom/applovin/adview/AppLovinInterstitialAdDialog;
 
     return-void
 .end method

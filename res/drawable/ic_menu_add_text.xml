@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="44.0dp" android:width="44.0dp" android:viewportWidth="44.0" android:viewportHeight="44.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="@color/dark_icon_color" android:pathData="M23,26l0,-6l3,0l0,-2l-8,0l0,2l3,0l0,6z" />
+    <path android:fillColor="@color/dark_icon_color" android:pathData="M10,10m-1,0a1,1 0,1 1,2 0a1,1 0,1 1,-2 0" />
+    <path android:fillColor="@color/dark_icon_color" android:pathData="M34,10m-1,0a1,1 0,1 1,2 0a1,1 0,1 1,-2 0" />
+    <path android:fillColor="@color/dark_icon_color" android:pathData="M12,9h20v1h-20z" />
+    <path android:fillColor="@color/dark_icon_color" android:pathData="M10,34m-1,0a1,1 0,1 1,2 0a1,1 0,1 1,-2 0" />
+    <path android:fillColor="@color/dark_icon_color" android:pathData="M34,34m-1,0a1,1 0,1 1,2 0a1,1 0,1 1,-2 0" />
+    <path android:fillColor="@color/dark_icon_color" android:pathData="M12,34h20v1h-20z" />
+    <path android:fillColor="@color/dark_icon_color" android:pathData="M34,12h1v20h-1z" />
+    <path android:fillColor="@color/dark_icon_color" android:pathData="M9,12h1v20h-1z" />
+</vector>

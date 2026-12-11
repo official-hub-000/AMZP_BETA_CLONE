@@ -36,7 +36,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 5
+    .locals 3
 
     new-instance v0, Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;
 
@@ -48,27 +48,27 @@
 
     sput-object v0, Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;->UNKNOWN:Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;
 
-    new-instance v1, Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;
+    new-instance v0, Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;
 
-    const-string v2, "APPLIES"
+    const-string v1, "APPLIES"
 
-    const/4 v3, 0x1
+    const/4 v2, 0x1
 
-    invoke-direct {v1, v2, v3}, Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;-><init>(Ljava/lang/String;I)V
+    invoke-direct {v0, v1, v2}, Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;-><init>(Ljava/lang/String;I)V
 
-    sput-object v1, Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;->APPLIES:Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;
+    sput-object v0, Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;->APPLIES:Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;
 
-    new-instance v2, Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;
+    new-instance v0, Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;
 
-    const-string v3, "DOES_NOT_APPLY"
+    const-string v1, "DOES_NOT_APPLY"
 
-    const/4 v4, 0x2
+    const/4 v2, 0x2
 
-    invoke-direct {v2, v3, v4}, Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;-><init>(Ljava/lang/String;I)V
+    invoke-direct {v0, v1, v2}, Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;-><init>(Ljava/lang/String;I)V
 
-    sput-object v2, Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;->DOES_NOT_APPLY:Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;
+    sput-object v0, Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;->DOES_NOT_APPLY:Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;
 
-    filled-new-array {v0, v1, v2}, [Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;
+    invoke-static {}, Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;->a()[Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;
 
     move-result-object v0
 
@@ -79,15 +79,38 @@
 
 .method private constructor <init>(Ljava/lang/String;I)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
 
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
 
     return-void
+.end method
+
+.method private static synthetic a()[Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;
+    .locals 3
+
+    const/4 v0, 0x3
+
+    new-array v0, v0, [Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;
+
+    sget-object v1, Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;->UNKNOWN:Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;
+
+    const/4 v2, 0x0
+
+    aput-object v1, v0, v2
+
+    sget-object v1, Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;->APPLIES:Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;
+
+    const/4 v2, 0x1
+
+    aput-object v1, v0, v2
+
+    sget-object v1, Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;->DOES_NOT_APPLY:Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;
+
+    const/4 v2, 0x2
+
+    aput-object v1, v0, v2
+
+    return-object v0
 .end method
 
 .method public static valueOf(Ljava/lang/String;)Lcom/applovin/sdk/AppLovinSdkConfiguration$ConsentDialogState;

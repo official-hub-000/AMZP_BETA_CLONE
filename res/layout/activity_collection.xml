@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@id/root_view" android:background="@color/canvas" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.appbar.AppBarLayout android:id="@id/app_bar" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.google.android.material.appbar.CollapsingToolbarLayout android:id="@id/collapsing_toolbar" android:layout_width="match_parent" android:layout_height="wrap_content" app:contentScrim="?colorPrimary" app:expandedTitleGravity="center|bottom" app:expandedTitleTextAppearance="@style/MaterialTabLayoutTextAppearance" app:layout_scrollFlags="scroll|exitUntilCollapsed" app:titleEnabled="false">
+            <include android:id="@id/collection_info_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="?actionBarSize" android:layout_marginBottom="21.0dp" app:layout_scrollFlags="scroll|enterAlways" layout="@layout/layout_collection_info_card" />
+            <androidx.appcompat.widget.Toolbar android:id="@id/toolbar" android:background="@color/primary_navigation" android:layout_width="match_parent" android:layout_height="?actionBarSize" android:stateListAnimator="@drawable/collection_elevated_toolbar" app:layout_collapseMode="pin" app:layout_scrollFlags="scroll|enterAlways" app:subtitleTextAppearance="@style/CollectionToolbarSubtitleTextAppearance" app:titleTextAppearance="@style/CollectionToolbarTitleTextAppearance">
+                <com.picsart.collections.view.TwoStateButton android:textSize="14.0sp" android:textStyle="bold" android:textColor="#c209c1" android:id="@id/select_btn" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent" android:textAlignment="center" app:initialTitle="@string/collections_select_all" app:ultimateTitle="@string/collection_clear_all" />
+            </androidx.appcompat.widget.Toolbar>
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+        <androidx.core.widget.NestedScrollView android:id="@id/nestedScrollView" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.picsart.studio.reusableviews.alertview.AlertView android:id="@id/collection_notification" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" app:alert_text="@string/gen_success" app:alert_type="success" />
+        </androidx.core.widget.NestedScrollView>
+        <com.google.android.material.tabs.TabLayout android:id="@id/tab_layout" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_collapseMode="pin" app:tabGravity="fill" app:tabIndicatorColor="@color/accent_blue" app:tabMaxWidth="0.0dp" app:tabMode="fixed" app:tabTextAppearance="@style/MaterialTabLayoutTextAppearance" app:tabTextColor="@color/collection_tab_text_selector" />
+    </com.google.android.material.appbar.AppBarLayout>
+    <com.picsart.studio.profile.DeactivatedViewPager android:id="@id/view_pager" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

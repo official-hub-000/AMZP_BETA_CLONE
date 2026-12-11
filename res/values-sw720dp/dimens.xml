@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="canvas_sizes_recyclerview_height">242.0dp</dimen>
+    <dimen name="collection_remove_dialog_margin">32.0dp</dimen>
+    <dimen name="color_promo_button_top_margin">24.0dp</dimen>
+    <dimen name="color_promo_view_height">200.0dp</dimen>
+    <dimen name="dashboard_top_item_counts_margin">64.0dp</dimen>
+    <dimen name="dashboard_tops_empty_desc_margin">42.0dp</dimen>
+    <dimen name="hashtag_banner_text_margin_start">64.0dp</dimen>
+    <dimen name="hashtag_discovery_banner_sub_title">18.0sp</dimen>
+    <dimen name="hashtag_discovery_banner_title">36.0sp</dimen>
+    <dimen name="inapp_button_height">66.0dp</dimen>
+    <dimen name="learnability_remix_image_margin_top">70.0dp</dimen>
+    <dimen name="profile_action_button_top_margin">24.0dp</dimen>
+    <dimen name="remix_first_image_width">523.0dp</dimen>
+    <dimen name="remix_second_image_margin_start">360.0dp</dimen>
+    <dimen name="remix_second_image_margin_top">-75.0dp</dimen>
+    <dimen name="remix_second_image_size">240.0dp</dimen>
+    <dimen name="reporting_dialog_button_height">92.0dp</dimen>
+    <dimen name="reporting_dialog_button_padding">24.0dp</dimen>
+    <dimen name="reporting_reason_item_padding">24.0dp</dimen>
+    <dimen name="search_users_end">0.791</dimen>
+    <dimen name="search_users_start">0.209</dimen>
+    <dimen name="subscription_tooltip_margin">192.0dp</dimen>
+    <dimen name="trending_item_height">148.0dp</dimen>
+    <dimen name="trending_item_width">128.0dp</dimen>
+    <dimen name="txt_size_inapp_button">22.0sp</dimen>
+    <dimen name="txt_size_inapp_footer_button">22.0sp</dimen>
+    <dimen name="txt_size_inapp_footer_message">20.0sp</dimen>
+    <dimen name="txt_size_inapp_footer_title">24.0sp</dimen>
+    <dimen name="txt_size_inapp_half_button">22.0sp</dimen>
+    <dimen name="txt_size_inapp_half_message">24.0sp</dimen>
+    <dimen name="txt_size_inapp_half_title">36.0sp</dimen>
+    <dimen name="txt_size_inapp_message">24.0sp</dimen>
+    <dimen name="txt_size_inapp_title">36.0sp</dimen>
+</resources>

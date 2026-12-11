@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:gravity="center" android:id="@id/shop_hotzontal_root_item" android:background="@drawable/category_item_border" android:layout_width="wrap_content" android:layout_height="@dimen/shop_horizontal_adapter_font_item_height" android:foreground="?selectableItemBackground"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.drawee.view.SimpleDraweeView android:layout_gravity="center" android:id="@id/shop_category_item_icon" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_margin="4.0dp" />
+    <TextView android:textSize="@dimen/textSize_30" android:textColor="@color/color_black" android:gravity="center" android:id="@id/shop_category_item_textView" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="4.0dp" android:layout_centerInParent="true" />
+    <com.picsart.studio.views.PicsartProgressBar android:layout_gravity="center" android:id="@id/shop_item_progress_bar" android:visibility="invisible" android:layout_width="24.0dp" android:layout_height="24.0dp" />
+</FrameLayout>

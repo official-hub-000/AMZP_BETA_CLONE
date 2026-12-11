@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="true">
+        <vector android:height="44.0dp" android:width="44.0dp" android:viewportWidth="44.0" android:viewportHeight="44.0">
+            <path android:fillColor="@color/white" android:pathData="M22,44C34.15,44 44,34.15 44,22C44,9.85 34.15,0 22,0C9.85,0 0,9.85 0,22C0,34.15 9.85,44 22,44ZM17.464,31.37L31.314,23.752C32.695,22.993 32.695,21.007 31.314,20.248L17.464,12.63C16.131,11.897 14.5,12.861 14.5,14.382L14.5,29.618C14.5,31.139 16.131,32.103 17.464,31.37Z" android:fillType="evenOdd" />
+        </vector>
+    </item>
+    <item android:state_enabled="false">
+        <vector android:height="44.0dp" android:width="44.0dp" android:viewportWidth="44.0" android:viewportHeight="44.0">
+            <path android:fillColor="@color/brush_settings_reset_button" android:pathData="M22,44C34.15,44 44,34.15 44,22C44,9.85 34.15,0 22,0C9.85,0 0,9.85 0,22C0,34.15 9.85,44 22,44ZM17.464,31.37L31.314,23.752C32.695,22.993 32.695,21.007 31.314,20.248L17.464,12.63C16.131,11.897 14.5,12.861 14.5,14.382L14.5,29.618C14.5,31.139 16.131,32.103 17.464,31.37Z" android:fillType="evenOdd" />
+        </vector>
+    </item>
+</selector>

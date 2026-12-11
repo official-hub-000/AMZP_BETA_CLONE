@@ -39,7 +39,7 @@
 
 .field public static final enum NONE:Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;
 
-.field private static final synthetic zza:[Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;
+.field public static final synthetic a:[Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;
 
 
 # instance fields
@@ -48,7 +48,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 6
+    .locals 8
 
     new-instance v0, Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;
 
@@ -64,33 +64,39 @@
 
     new-instance v1, Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;
 
-    const-string v2, "INDIRECT"
+    const-string v3, "INDIRECT"
 
-    const/4 v3, 0x1
+    const/4 v4, 0x1
 
-    const-string v4, "indirect"
+    const-string v5, "indirect"
 
-    invoke-direct {v1, v2, v3, v4}, Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;-><init>(Ljava/lang/String;ILjava/lang/String;)V
+    invoke-direct {v1, v3, v4, v5}, Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;-><init>(Ljava/lang/String;ILjava/lang/String;)V
 
     sput-object v1, Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;->INDIRECT:Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;
 
-    new-instance v2, Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;
+    new-instance v3, Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;
 
-    const-string v3, "DIRECT"
+    const-string v5, "DIRECT"
 
-    const/4 v4, 0x2
+    const/4 v6, 0x2
 
-    const-string v5, "direct"
+    const-string v7, "direct"
 
-    invoke-direct {v2, v3, v4, v5}, Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;-><init>(Ljava/lang/String;ILjava/lang/String;)V
+    invoke-direct {v3, v5, v6, v7}, Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;-><init>(Ljava/lang/String;ILjava/lang/String;)V
 
-    sput-object v2, Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;->DIRECT:Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;
+    sput-object v3, Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;->DIRECT:Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;
 
-    filled-new-array {v0, v1, v2}, [Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;
+    const/4 v5, 0x3
 
-    move-result-object v0
+    new-array v5, v5, [Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;
 
-    sput-object v0, Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;->zza:[Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;
+    aput-object v0, v5, v2
+
+    aput-object v1, v5, v4
+
+    aput-object v3, v5, v6
+
+    sput-object v5, Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;->a:[Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;
 
     new-instance v0, Lcom/google/android/gms/fido/fido2/api/common/zzb;
 
@@ -101,7 +107,7 @@
     return-void
 .end method
 
-.method private constructor <init>(Ljava/lang/String;ILjava/lang/String;)V
+.method public constructor <init>(Ljava/lang/String;ILjava/lang/String;)V
     .locals 0
 
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
@@ -172,7 +178,7 @@
 .method public static values()[Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;
     .locals 1
 
-    sget-object v0, Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;->zza:[Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;
+    sget-object v0, Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;->a:[Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;
 
     invoke-virtual {v0}, [Lcom/google/android/gms/fido/fido2/api/common/AttestationConveyancePreference;->clone()Ljava/lang/Object;
 

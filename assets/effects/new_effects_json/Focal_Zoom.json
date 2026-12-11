@@ -1,0 +1,147 @@
+{
+    "graph": {
+        "effect": {
+            "inputs": {
+                "blur": "params:blur.value",
+                "centerX": "point.x",
+                "centerY": "point.y",
+                "hardness": "params:hardness.value",
+                "mode": "params:mode.value",
+                "size": "params:size.value",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "FocalZoomEffect"
+        },
+        "point": {
+            "inputs": {
+                "point": "params:point.value"
+            },
+            "kernel": "NewPointFloat"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "source_alpha.output"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        },
+        "source_alpha": {
+            "inputs": {
+                "destination": "effect.destination",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "CopySourceAlpha"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "localized_name_key": "effect_zoomblur",
+    "memory": {
+        "rs": "s"
+    },
+    "mipmap": {
+        "android-large": [
+            0,
+            9
+        ],
+        "medium-ios-large": [
+            0,
+            10
+        ]
+    },
+    "name": "Focal_Zoom",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "blur",
+            "type": "int",
+            "value": 25
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "size",
+            "type": "int",
+            "value": 50
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "hardness",
+            "type": "int",
+            "value": 50
+        },
+        {
+            "min_max": [
+                [
+                    0,
+                    0
+                ],
+                [
+                    100,
+                    100
+                ]
+            ],
+            "name": "point",
+            "type": "point",
+            "value": [
+                50,
+                50
+            ]
+        },
+        {
+            "name": "mode",
+            "private": true,
+            "type": "enum",
+            "value": 0,
+            "values": [
+                "Normal",
+                "Multiply",
+                "Screen",
+                "Overlay",
+                "Exclusion",
+                "Color"
+            ]
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "fade": {
+                "param": {
+                    "value": 25
+                }
+            },
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ],
+    "postLowMemoryNotification": true
+}

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "groups": {
+    "main": [
+      "volume"
+    ]
+  },
+  "items": [
+    {
+      "key": "volume",
+      "type": "tool",
+      "icon": "icon_sound_on",
+      "localization_key": "video_music_volume"
+    }
+  ],
+  "badge_config": {
+    "session_count": 3
+  }
+}

@@ -1,0 +1,71 @@
+{
+    "name": "GradientMap",
+    "creator_name":"GradientMap",
+    "types": {
+        "fade0pType": {
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 0,
+            "parameterType": "kParameterFade",
+            "type": "Int",
+            "minValue": 0
+        },
+        "arrayHueType": {
+            "maxItemValue": 360,
+            "minItemValue": 0,
+            "defaultItemValue":0,
+            "values":[],
+            "type": "Array"
+        },
+        "arrayPosType": {
+            "maxItemValue": 100,
+            "minItemValue": 0,
+            "defaultItemValue":0,
+            "values":[],
+            "type": "Array"
+        }
+    },
+    "params": {
+        "colors": {
+            "base": "arrayHueType",
+            "values": ["#6f156c", "#00601b", "#fd7c00"]
+        },
+        "positions": {
+            "base": "arrayPosType",
+            "values": [0, 50, 100]
+        },
+        "fade": "fade0pType",
+        "blendmode": {
+            "priority": 1500,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ]
+        }
+    }
+}

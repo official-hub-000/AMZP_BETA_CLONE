@@ -1,0 +1,41 @@
+.class public final Lmyobfuscated/pl/b;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lmyobfuscated/el/l;
+
+
+# instance fields
+.field public final a:Lcom/google/gson/Gson;
+
+
+# direct methods
+.method public constructor <init>(Lcom/google/gson/Gson;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lmyobfuscated/pl/b;->a:Lcom/google/gson/Gson;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final serialize(Ljava/lang/Object;)Ljava/lang/String;
+    .locals 1
+
+    check-cast p1, Lmyobfuscated/pl/m;
+
+    const-string v0, "model"
+
+    invoke-static {p1, v0}, Lmyobfuscated/Rk0/j;->j(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iget-object v0, p0, Lmyobfuscated/pl/b;->a:Lcom/google/gson/Gson;
+
+    invoke-virtual {v0, p1}, Lcom/google/gson/Gson;->toJson(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
+    return-object p1
+.end method

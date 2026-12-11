@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="match_parent" android:layout_height="36.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/filters_bg_view" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/content_provider_tabs_bg" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp" app:tint="#f5f7fa" />
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/filter_selection_view" android:layout_width="wrap_content" android:layout_height="match_parent" android:src="@drawable/content_provider_tabs_bg" app:tint="@color/blue_007AFF" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/recycler_view" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" />
+</FrameLayout>

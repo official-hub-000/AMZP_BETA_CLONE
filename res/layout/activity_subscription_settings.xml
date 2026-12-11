@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:background="@color/canvas" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:fresco="http://schemas.android.com/apk/res-auto">
+    <androidx.appcompat.widget.Toolbar android:id="@id/subscription_settings_activity_toolbar" android:background="@color/primary_navigation" android:layout_width="match_parent" android:layout_height="?actionBarSize" fresco:layout_constraintTop_toTopOf="parent" />
+    <ScrollView android:id="@id/terms_scroll_view" android:scrollbars="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="?actionBarSize">
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/subs_middle_container" android:paddingTop="22.0dp" android:layout_width="match_parent" android:layout_height="0.0dp">
+            <com.facebook.drawee.view.SimpleDraweeView android:id="@id/subscription_settings_screen_logo" android:layout_width="match_parent" android:layout_height="24.0dp" fresco:actualImageScaleType="fitCenter" />
+            <TextView android:textSize="14.0sp" android:textColor="@color/typography" android:gravity="center_horizontal" android:id="@id/subscription_title_textView" android:layout_width="match_parent" android:layout_height="wrap_content" fresco:layout_constraintTop_toBottomOf="@id/subscription_settings_screen_logo" />
+            <TextView android:textSize="14.0sp" android:textColor="@color/typography" android:gravity="center_horizontal" android:id="@id/subscription_subtitle_textView" android:layout_width="match_parent" android:layout_height="wrap_content" fresco:layout_constraintTop_toBottomOf="@id/subscription_title_textView" />
+            <View android:id="@id/faq_title_line" android:background="@color/gray_c" android:layout_width="match_parent" android:layout_height="1.0dp" fresco:layout_constraintTop_toBottomOf="@id/subscription_subtitle_textView" />
+            <TextView android:textSize="@dimen/textSize_16" android:textStyle="bold" android:textColor="@color/typography" android:id="@id/faq_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18.0dp" fresco:layout_constraintStart_toStartOf="parent" fresco:layout_constraintTop_toBottomOf="@id/faq_title_line" />
+            <LinearLayout android:orientation="vertical" android:id="@id/subs_question_container" android:layout_width="match_parent" android:layout_height="wrap_content" fresco:layout_constraintEnd_toEndOf="parent" fresco:layout_constraintStart_toStartOf="parent" fresco:layout_constraintTop_toBottomOf="@id/faq_title" />
+            <TextView android:textStyle="bold" android:textColor="@color/blue_3D89F9" android:gravity="center_horizontal" android:id="@id/subscription_settings_terms_and_conditions" android:layout_width="match_parent" android:layout_height="wrap_content" fresco:layout_constraintTop_toBottomOf="@id/subs_question_container" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

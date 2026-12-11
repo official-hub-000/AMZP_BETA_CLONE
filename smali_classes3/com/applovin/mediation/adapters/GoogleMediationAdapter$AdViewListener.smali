@@ -8,7 +8,7 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x2
+    accessFlags = 0x1
     name = "AdViewListener"
 .end annotation
 
@@ -24,7 +24,7 @@
 
 
 # direct methods
-.method constructor <init>(Lcom/applovin/mediation/adapters/GoogleMediationAdapter;Ljava/lang/String;Lcom/applovin/mediation/MaxAdFormat;Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;)V
+.method public constructor <init>(Lcom/applovin/mediation/adapters/GoogleMediationAdapter;Ljava/lang/String;Lcom/applovin/mediation/MaxAdFormat;Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;)V
     .locals 0
 
     iput-object p1, p0, Lcom/applovin/mediation/adapters/GoogleMediationAdapter$AdViewListener;->this$0:Lcom/applovin/mediation/adapters/GoogleMediationAdapter;
@@ -75,7 +75,7 @@
 .method public onAdFailedToLoad(Lcom/google/android/gms/ads/LoadAdError;)V
     .locals 3
 
-    invoke-static {p1}, Lcom/applovin/mediation/adapters/GoogleMediationAdapter;->access$200(Lcom/google/android/gms/ads/AdError;)Lcom/applovin/mediation/adapter/MaxAdapterError;
+    invoke-static {p1}, Lcom/applovin/mediation/adapters/GoogleMediationAdapter;->access$100(Lcom/google/android/gms/ads/AdError;)Lcom/applovin/mediation/adapter/MaxAdapterError;
 
     move-result-object p1
 
@@ -189,12 +189,6 @@
 
     invoke-virtual {v0, v1}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->log(Ljava/lang/String;)V
 
-    sget v0, Lcom/applovin/sdk/AppLovinSdk;->VERSION_CODE:I
-
-    const v1, 0x8b9e30
-
-    if-lt v0, v1, :cond_3
-
     new-instance v0, Landroid/os/Bundle;
 
     const/4 v1, 0x3
@@ -203,7 +197,7 @@
 
     iget-object v1, p0, Lcom/applovin/mediation/adapters/GoogleMediationAdapter$AdViewListener;->this$0:Lcom/applovin/mediation/adapters/GoogleMediationAdapter;
 
-    invoke-static {v1}, Lcom/applovin/mediation/adapters/GoogleMediationAdapter;->access$1400(Lcom/applovin/mediation/adapters/GoogleMediationAdapter;)Lcom/google/android/gms/ads/AdView;
+    invoke-static {v1}, Lcom/applovin/mediation/adapters/GoogleMediationAdapter;->access$600(Lcom/applovin/mediation/adapters/GoogleMediationAdapter;)Lcom/google/android/gms/ads/AdView;
 
     move-result-object v1
 
@@ -236,7 +230,7 @@
     :cond_1
     iget-object v1, p0, Lcom/applovin/mediation/adapters/GoogleMediationAdapter$AdViewListener;->this$0:Lcom/applovin/mediation/adapters/GoogleMediationAdapter;
 
-    invoke-static {v1}, Lcom/applovin/mediation/adapters/GoogleMediationAdapter;->access$1400(Lcom/applovin/mediation/adapters/GoogleMediationAdapter;)Lcom/google/android/gms/ads/AdView;
+    invoke-static {v1}, Lcom/applovin/mediation/adapters/GoogleMediationAdapter;->access$600(Lcom/applovin/mediation/adapters/GoogleMediationAdapter;)Lcom/google/android/gms/ads/AdView;
 
     move-result-object v1
 
@@ -267,24 +261,11 @@
 
     iget-object v2, p0, Lcom/applovin/mediation/adapters/GoogleMediationAdapter$AdViewListener;->this$0:Lcom/applovin/mediation/adapters/GoogleMediationAdapter;
 
-    invoke-static {v2}, Lcom/applovin/mediation/adapters/GoogleMediationAdapter;->access$1400(Lcom/applovin/mediation/adapters/GoogleMediationAdapter;)Lcom/google/android/gms/ads/AdView;
+    invoke-static {v2}, Lcom/applovin/mediation/adapters/GoogleMediationAdapter;->access$600(Lcom/applovin/mediation/adapters/GoogleMediationAdapter;)Lcom/google/android/gms/ads/AdView;
 
     move-result-object v2
 
     invoke-interface {v1, v2, v0}, Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;->onAdViewAdLoaded(Landroid/view/View;Landroid/os/Bundle;)V
-
-    return-void
-
-    :cond_3
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/GoogleMediationAdapter$AdViewListener;->listener:Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;
-
-    iget-object v1, p0, Lcom/applovin/mediation/adapters/GoogleMediationAdapter$AdViewListener;->this$0:Lcom/applovin/mediation/adapters/GoogleMediationAdapter;
-
-    invoke-static {v1}, Lcom/applovin/mediation/adapters/GoogleMediationAdapter;->access$1400(Lcom/applovin/mediation/adapters/GoogleMediationAdapter;)Lcom/google/android/gms/ads/AdView;
-
-    move-result-object v1
-
-    invoke-interface {v0, v1}, Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;->onAdViewAdLoaded(Landroid/view/View;)V
 
     return-void
 .end method

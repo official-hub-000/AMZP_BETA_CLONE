@@ -1,0 +1,89 @@
+{
+	"name": "HDROne",
+    "localizedNameKey" : "effect_hdr",
+	"memory": {
+		"rs": "4*s"
+	},
+	"types": {
+		"int25pType": {
+			"maxValue": 100,
+			"value": 25,
+			"type": "Int",
+			"minValue": 0
+		},
+		"fade25pType": {
+			"priority": 1000,
+			"maxValue": 100,
+			"value": 25,
+			"parameterType": "kParameterFade",
+			"type": "Int",
+			"minValue": 0
+		}
+	},
+    "mipmap":{
+        "android-large":[1, 9],
+        "medium-ios-large":[1,10]
+    },
+	"params": {
+		"saturation": {
+			"priority": 900,
+			"maxValue": 100,
+			"value": 0,
+			"type": "Int",
+			"minValue": 0
+		},
+		"unsharp": {
+			"priority": 800,
+			"maxValue": 100,
+			"value": 50,
+			"type": "Int",
+			"minValue": 0
+		},
+		"blur": {
+			"base": "int25pType",
+			"priority": 700
+		},
+		"fade": "fade25pType",
+		"mode": {
+			"private": true,
+			"type": "Enum",
+			"value": 0,
+			"enumValues": [
+				"Mode1",
+				"Mode2"
+			]
+		},
+		"blendmode": {
+			"priority": 1500,
+			"type": "Enum",
+			"value": 0,
+			"parameterType": "kParameterBlendMode",
+			"enumValues": [
+				"Normal",
+				"Multiply",
+				"Screen",
+				"Overlay",
+				"Darken",
+				"Lighten",
+				"ColorDodge",
+				"ColorBurn",
+				"SoftLight",
+				"HardLight",
+				"Difference",
+				"Exclusion",
+				"Clear",
+				"Copy",
+				"SourceIn",
+				"SourceOut",
+				"SourceAtop",
+				"DestinationOver",
+				"DestinationIn",
+				"DestinationOut",
+				"DestinationAtop",
+				"XOR",
+				"PlusDarker",
+				"PlusLighte"
+			]
+		}
+	}
+}

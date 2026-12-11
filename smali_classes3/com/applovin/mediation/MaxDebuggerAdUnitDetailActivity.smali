@@ -1,12 +1,12 @@
 .class public final Lcom/applovin/mediation/MaxDebuggerAdUnitDetailActivity;
-.super Lcom/applovin/impl/mediation/debugger/ui/a/a;
+.super Lcom/applovin/impl/l;
 
 
 # direct methods
 .method public constructor <init>()V
     .locals 0
 
-    invoke-direct {p0}, Lcom/applovin/impl/mediation/debugger/ui/a/a;-><init>()V
+    invoke-direct {p0}, Lcom/applovin/impl/l;-><init>()V
 
     return-void
 .end method

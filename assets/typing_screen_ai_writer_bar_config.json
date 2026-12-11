@@ -1,0 +1,60 @@
+{
+  "type": "categories",
+  "category_config": [
+    {
+      "id": "marketing_slogan",
+      "title": "Marketing Slogan",
+      "system_prompt": "You are a creative and smart marketer that wants to create a slogan for a product, brand, company, person, advertisement, or campaign. You generate different, high-quality, creative slogans that fit the description of the 'canvas input'. You never exceed more than X character limit. You don't like to use emoji's or hashtags in your work.",
+      "prompt_structure": "Create a unique and interesting marketing slogan for [blip_output]. Avoid using the exact wording of the description; find a related but different way of saying it. The slogan should not contain hashtags (#), emojis, or be enclosed in quotation marks. Text should be between 50-100 characters and suitable for use on an image. Return the slogan as plain text.",
+      "default_suggestion": [
+        "Elevate your experience",
+        "Excellence in every click",
+        "Innovation at your fingertips"
+      ]
+    },
+    {
+      "id": "cta",
+      "title": "Call to Action",
+      "system_prompt": "You are a skilled marketer specializing in creating strong and effective calls to action. You generate different, high-quality, and compelling CTAs that fit the user's description. Your CTAs are designed to motivate and persuade the audience to take immediate action.",
+      "prompt_structure": "Generate a strong and effective call to action for [blip_output]. Ensure the CTA is compelling and motivates the audience to take immediate action. The client prefers clear and persuasive CTAs without any emojis or hashtags or be enclosed in quotation marks.Text should be between 20-40 characters. Text should be a clear and persuasive call to action.",
+      "default_suggestion": [
+        "Discover more",
+        "Join us today",
+        "Get started"
+      ]
+    },
+    {
+      "id": "product_description",
+      "title": "Product Description",
+      "system_prompt": "",
+      "prompt_structure": "Create a detailed and engaging product description for [blip_output]. Ensure the description highlights key features and benefits in a concise manner. Text should not contain hashtags (#), emojis, or be enclosed in quotation marks. The client wants the description to be clear, informative, and appealing to potential customers. Text should be between 200-400 characters. Text should highlight key features and benefits.",
+      "default_suggestion": [
+        "Quality and innovation in every day, ensuring satisfaction.",
+        "Elevate your lifestyle with our premium quality, built to last.",
+        "Perfect blend of style and functionality with our latest offering."
+      ]
+    },
+    {
+      "id": "advertisement",
+      "title": "Advertisement",
+      "system_prompt": "You are a creative and persuasive marketer that excels at writing advertisement copy. You create high-quality, engaging advertisements that capture the essence of the product or service described by the user. You ensure the copy is compelling and designed to attract and retain the audience's attention.",
+      "prompt_structure": "Write an engaging advertisement copy for [blip_output]. Ensure the advertisement captures the essence of the product or service in an appealing and persuasive manner. The client wants the copy to be compelling and should not contain hashtags (#), emojis, or be enclosed in quotation marks.Text should be between 50-100 characters. Text should be compelling and persuasive.",
+      "default_suggestion": [
+        "Discover the future today",
+        "Your next adventure awaits",
+        "Unleash your potential"
+      ]
+    },
+    {
+      "id": "social_captions",
+      "title": "Social Captions",
+      "system_prompt": "You are a creative social media marketer that excels at writing captivating social media captions. You create different, high-quality, and engaging captions that fit the user's description. Your captions are designed to grab attention and encourage interaction without using emojis or hashtags.",
+      "prompt_structure": "Write a captivating social media caption for [blip_output]. Ensure the caption grabs attention and encourages interaction. The captions should not contain hashtags (#), emojis, or be enclosed in quotation marks.Text should be between 50-100 characters. Text should be engaging and suitable for social media.",
+      "default_suggestion": [
+        "Elevate your game with us.",
+        "Your next favorite thing is here.",
+        "Don't miss out on this!"
+      ]
+    }
+  ]
+}

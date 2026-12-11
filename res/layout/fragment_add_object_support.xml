@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:layoutDirection="ltr"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.ds.picsart.view.editorprimaryactions.PicsartEditorPrimaryActions android:layout_gravity="top" android:id="@id/effects_top_panel" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:id="@id/adjust_settings_view" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.ds.picsart.view.button.PicsartButton android:enabled="false" android:gravity="center" android:layout_gravity="end" android:id="@id/resetButton" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/margin_8" android:layout_marginBottom="@dimen/margin_8" android:layout_marginStart="@dimen/margin_16" android:layout_marginEnd="@dimen/margin_16" />
+        <com.ds.picsart.view.editorbottomcontainer.PicsartEditorBottomContainer android:id="@id/adjust_bottom_container" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <androidx.cardview.widget.CardView android:id="@id/card_view" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_xlarge" app:cardCornerRadius="16.0dp" app:cardElevation="0.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/top_panel_layout">
+            <com.picsart.studio.reusableviews.mediaView.MediaView android:id="@id/preview_media" android:layout_width="320.0dp" android:layout_height="360.0dp" />
+        </androidx.cardview.widget.CardView>
+        <com.ds.picsart.view.text.PicsartTextView android:id="@id/primary_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/card_view" />
+        <com.ds.picsart.view.text.PicsartTextView android:gravity="center" android:id="@id/secondary_tv" android:layout_width="320.0dp" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/primary_tv" />
+        <com.ds.picsart.view.button.PicsartButton android:id="@id/try_btn" android:layout_width="320.0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/horizontal_margin_40" android:layout_marginTop="@dimen/spacing_large" android:layout_marginRight="@dimen/horizontal_margin_40" android:layout_marginBottom="@dimen/spacing_xlarge" android:layout_marginHorizontal="@dimen/horizontal_margin_40" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/secondary_tv" />
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/top_panel_layout" android:layout_width="match_parent" android:layout_height="44.0dp" android:layout_marginTop="@dimen/spacing_large" app:layout_constraintTop_toTopOf="parent">
+            <com.ds.picsart.view.button.PicsartButton android:id="@id/close_btn" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+            <com.ds.picsart.view.text.PicsartTextView android:id="@id/title_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

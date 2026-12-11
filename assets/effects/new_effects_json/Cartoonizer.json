@@ -1,0 +1,133 @@
+{
+    "graph": {
+        "cartoonizer": {
+            "inputs": {
+                "magic1": "castedMagic1.output",
+                "magic2": "castedMagic2.output",
+                "mask1": "castedMask1.output",
+                "mask2": "castedMask2.output",
+                "median": "castedMedian.output",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "CartoonizerEffect"
+        },
+        "castedMagic1": {
+            "inputs": {
+                "input": "params:magic1.value"
+            },
+            "kernel": "Cast"
+        },
+        "castedMagic2": {
+            "inputs": {
+                "input": "params:magic2.value"
+            },
+            "kernel": "Cast"
+        },
+        "castedMask1": {
+            "inputs": {
+                "input": "params:mask1.value"
+            },
+            "kernel": "Cast"
+        },
+        "castedMask2": {
+            "inputs": {
+                "input": "params:mask2.value"
+            },
+            "kernel": "Cast"
+        },
+        "castedMedian": {
+            "inputs": {
+                "input": "params:median.value"
+            },
+            "kernel": "Cast"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "cartoonizer.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "memory": {
+        "rs": "s+4*s+4*s"
+    },
+    "name": "Cartoonizer",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "mask1",
+            "type": "int",
+            "value": 12
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "mask2",
+            "type": "int",
+            "value": 3
+        },
+        {
+            "min_max": [
+                0,
+                255
+            ],
+            "name": "magic1",
+            "type": "int",
+            "value": 190
+        },
+        {
+            "min_max": [
+                0,
+                255
+            ],
+            "name": "magic2",
+            "type": "int",
+            "value": 240
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "median",
+            "type": "int",
+            "value": 27
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ],
+    "postLowMemoryNotification": true
+}

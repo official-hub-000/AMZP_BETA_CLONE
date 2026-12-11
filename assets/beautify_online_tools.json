@@ -1,0 +1,45 @@
+{
+  "host": "https://ai.picsart.com",
+  "chinaHost": "https://ai.aidimension.cn",
+  "uploadEndpoint": "uploadImage",
+  "gateway": "v2",
+  "estimatedGetCount": 20,
+  "firstApplyDelay": 5000,
+  "applyDelay": 1000,
+  "faceCorrection": {
+    "endpoint": "face-correction",
+    "tools": {
+      "blemishFix": {
+        "version": "v1",
+        "params": {
+          "types": "blemish",
+          "version": "new",
+          "restore_colors": "true"
+        }
+      },
+      "smooth": {
+        "version": "v1",
+        "params": {
+          "types": "face-smooth"
+        }
+      },
+      "eyeBagRemoval": {
+        "version": "v1",
+        "params": {
+          "types": "eye-bag"
+        }
+      },
+      "wrinkleRemoval": {
+        "version": "v1",
+        "params": {
+          "types": "wrinkle"
+        }
+      }
+    }
+  },
+  "hdPortrait": {
+    "endpoint": "text-to-image-middleware/enhancement/v2",
+    "newModelEnabled": true,
+    "params": {}
+  }
+}

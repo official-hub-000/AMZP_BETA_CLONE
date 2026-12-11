@@ -1,0 +1,16 @@
+[
+	{
+		"id": "subtitle_pro_id",
+		"subtitle": {
+			"text": "__monetization_premium_access__",
+			"color": "textColors.base"
+		}
+	},
+	{
+		"id": "subtitle_plus_id",
+		"subtitle": {
+			"text": "__monetization_design_premium_tools__",
+			"color": "textColors.base"
+		}
+	}
+]

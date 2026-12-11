@@ -1,0 +1,161 @@
+.class public final Lmyobfuscated/bQ/b;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lmyobfuscated/bQ/i;
+
+
+# instance fields
+.field public final a:Z
+
+.field public final b:Z
+
+.field public final c:Z
+
+
+# direct methods
+.method public constructor <init>(ZZZ)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-boolean p1, p0, Lmyobfuscated/bQ/b;->a:Z
+
+    iput-boolean p2, p0, Lmyobfuscated/bQ/b;->b:Z
+
+    iput-boolean p3, p0, Lmyobfuscated/bQ/b;->c:Z
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 2
+
+    if-ne p0, p1, :cond_0
+
+    goto :goto_1
+
+    :cond_0
+    instance-of v0, p1, Lmyobfuscated/bQ/b;
+
+    if-nez v0, :cond_1
+
+    goto :goto_0
+
+    :cond_1
+    check-cast p1, Lmyobfuscated/bQ/b;
+
+    iget-boolean v0, p0, Lmyobfuscated/bQ/b;->a:Z
+
+    iget-boolean v1, p1, Lmyobfuscated/bQ/b;->a:Z
+
+    if-eq v0, v1, :cond_2
+
+    goto :goto_0
+
+    :cond_2
+    iget-boolean v0, p0, Lmyobfuscated/bQ/b;->b:Z
+
+    iget-boolean v1, p1, Lmyobfuscated/bQ/b;->b:Z
+
+    if-eq v0, v1, :cond_3
+
+    goto :goto_0
+
+    :cond_3
+    iget-boolean v0, p0, Lmyobfuscated/bQ/b;->c:Z
+
+    iget-boolean p1, p1, Lmyobfuscated/bQ/b;->c:Z
+
+    if-eq v0, p1, :cond_4
+
+    :goto_0
+    const/4 p1, 0x0
+
+    return p1
+
+    :cond_4
+    :goto_1
+    const/4 p1, 0x1
+
+    return p1
+.end method
+
+.method public final hashCode()I
+    .locals 4
+
+    iget-boolean v0, p0, Lmyobfuscated/bQ/b;->a:Z
+
+    const/16 v1, 0x4d5
+
+    const/16 v2, 0x4cf
+
+    if-eqz v0, :cond_0
+
+    move v0, v2
+
+    goto :goto_0
+
+    :cond_0
+    move v0, v1
+
+    :goto_0
+    mul-int/lit8 v0, v0, 0x1f
+
+    iget-boolean v3, p0, Lmyobfuscated/bQ/b;->b:Z
+
+    if-eqz v3, :cond_1
+
+    move v3, v2
+
+    goto :goto_1
+
+    :cond_1
+    move v3, v1
+
+    :goto_1
+    add-int/2addr v0, v3
+
+    mul-int/lit8 v0, v0, 0x1f
+
+    iget-boolean v3, p0, Lmyobfuscated/bQ/b;->c:Z
+
+    if-eqz v3, :cond_2
+
+    move v1, v2
+
+    :cond_2
+    add-int/2addr v0, v1
+
+    return v0
+.end method
+
+.method public final toString()Ljava/lang/String;
+    .locals 5
+
+    const-string v0, ", isSettingsMandatory="
+
+    const-string v1, ", isOneTimePurchase="
+
+    const-string v2, "ShowDirectThankYou(isOldGold="
+
+    iget-boolean v3, p0, Lmyobfuscated/bQ/b;->a:Z
+
+    iget-boolean v4, p0, Lmyobfuscated/bQ/b;->b:Z
+
+    invoke-static {v2, v0, v3, v4, v1}, Lmyobfuscated/S6/a;->x(Ljava/lang/String;Ljava/lang/String;ZZLjava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, ")"
+
+    iget-boolean v2, p0, Lmyobfuscated/bQ/b;->c:Z
+
+    invoke-static {v0, v2, v1}, Lmyobfuscated/k9/d;->p(Ljava/lang/StringBuilder;ZLjava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method

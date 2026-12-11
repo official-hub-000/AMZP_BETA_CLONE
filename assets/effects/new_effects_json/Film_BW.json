@@ -1,0 +1,100 @@
+{
+    "graph": {
+        "bwfilm": {
+            "inputs": {
+                "desaturate": "params:desaturate.value",
+                "gamma": "params:gamma.value",
+                "inputShift": "castedInputShift.output",
+                "outputShift": "castedOutputShift.output",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "FilmEffect"
+        },
+        "castedInputShift": {
+            "inputs": {
+                "input": "params:inputShift.value"
+            },
+            "kernel": "Cast"
+        },
+        "castedOutputShift": {
+            "inputs": {
+                "input": "params:outputShift.value"
+            },
+            "kernel": "Cast"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "bwfilm.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "localized_name_key": "effect_filmbw",
+    "name": "Film_BW",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "inputShift",
+            "type": "int",
+            "value": 50
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "outputShift",
+            "type": "int",
+            "value": 50
+        },
+        {
+            "min_max": [
+                0.1,
+                100
+            ],
+            "name": "gamma",
+            "private": true,
+            "type": "float",
+            "value": 14.4
+        },
+        {
+            "name": "desaturate",
+            "private": true,
+            "type": "bool",
+            "value": true
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

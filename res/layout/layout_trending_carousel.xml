@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/root_trending_carousel" android:background="@color/light_gray" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.picsart.hashtags.main.views.RelatedHashtagsRecyclerView android:id="@id/trending_recycler_view" android:paddingLeft="16.0dp" android:paddingRight="16.0dp" android:scrollbars="horizontal|vertical" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>

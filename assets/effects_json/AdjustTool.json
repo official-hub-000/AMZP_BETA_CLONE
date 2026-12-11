@@ -1,0 +1,61 @@
+{
+    "name": "AdjustTool",
+    "types": {
+        "amount0pType": {
+            "maxValue": 100,
+            "value": 0,
+            "minValue": -100,
+            "type": "Int"
+        }
+    },
+    "params": {
+        "clarity": {
+            "base": "amount0pType",
+            "minValue": 0,
+            "maxValue": 100
+        },
+        "brightness": "amount0pType",
+        "contrast": "amount0pType",
+        "saturation": "amount0pType",
+        "hue": {
+            "base": "amount0pType",
+            "minValue": -180,
+            "maxValue": 180
+        },
+        "shadows": "amount0pType",
+        "highlights": "amount0pType",
+        "temperature": "amount0pType",
+        "blendmode": {
+            "private": true,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ]
+        }
+    }
+}

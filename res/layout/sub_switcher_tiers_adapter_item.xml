@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/parent_layout" android:layout_width="match_parent" android:layout_height="36.0dp" android:layout_marginLeft="8.0dp" android:layout_marginRight="8.0dp" android:layout_marginHorizontal="8.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textSize="14.0sp" android:textColor="@color/text_primary" android:gravity="center_vertical" android:layout_gravity="center_vertical" android:id="@id/tool_text_view" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="24.0dp" android:layout_marginLeft="8.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/plus_text_field_container" android:layout_width="48.0dp" android:layout_height="wrap_content" android:layout_marginEnd="12.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/pro_text_field_container" app:layout_constraintTop_toTopOf="parent">
+        <ImageView android:id="@id/plus_checkmark_field" android:layout_width="48.0dp" android:layout_height="12.0dp" android:src="@drawable/ic_checkmark_active" android:minWidth="48.0dp" />
+        <TextView android:id="@id/plus_text_field" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/pro_text_field_container" android:layout_width="48.0dp" android:layout_height="wrap_content" android:layout_marginEnd="6.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <ImageView android:id="@id/pro_checkmark_field" android:layout_width="48.0dp" android:layout_height="12.0dp" android:src="@drawable/ic_checkmark_active" android:minWidth="48.0dp" />
+        <TextView android:id="@id/pro_text_field" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

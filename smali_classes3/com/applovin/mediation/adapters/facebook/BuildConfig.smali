@@ -13,9 +13,7 @@
 
 .field public static final LIBRARY_PACKAGE_NAME:Ljava/lang/String; = "com.applovin.mediation.adapters.facebook"
 
-.field public static final VERSION_CODE:I = 0x5dd770
-
-.field public static final VERSION_NAME:Ljava/lang/String; = "6.15.0.0"
+.field public static final VERSION_NAME:Ljava/lang/String; = "6.21.0.0"
 
 
 # direct methods

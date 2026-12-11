@@ -11,33 +11,47 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Lcom/applovin/mediation/adapters/VungleMediationAdapter$MaxVungleNativeAd;,
-        Lcom/applovin/mediation/adapters/VungleMediationAdapter$NativeListener;,
+        Lcom/applovin/mediation/adapters/VungleMediationAdapter$InterstitialListener;,
+        Lcom/applovin/mediation/adapters/VungleMediationAdapter$AppOpenAdListener;,
+        Lcom/applovin/mediation/adapters/VungleMediationAdapter$RewardedListener;,
         Lcom/applovin/mediation/adapters/VungleMediationAdapter$NativeAdViewListener;,
         Lcom/applovin/mediation/adapters/VungleMediationAdapter$AdViewAdListener;,
-        Lcom/applovin/mediation/adapters/VungleMediationAdapter$RewardedListener;,
-        Lcom/applovin/mediation/adapters/VungleMediationAdapter$AppOpenAdListener;,
-        Lcom/applovin/mediation/adapters/VungleMediationAdapter$InterstitialListener;
+        Lcom/applovin/mediation/adapters/VungleMediationAdapter$NativeListener;,
+        Lcom/applovin/mediation/adapters/VungleMediationAdapter$MaxVungleNativeAd;
     }
 .end annotation
 
 
 # static fields
+.field private static final ADAPTER_AD_FORMAT_AD_VIEW:Ljava/lang/String; = "MaxAdViewAdapter"
+
+.field private static final ADAPTER_AD_FORMAT_AD_VIEW_ADAPTIVE:Ljava/lang/String; = "MaxAdViewAdapter-adaptive"
+
+.field private static final ADAPTER_AD_FORMAT_APP_OPEN:Ljava/lang/String; = "MaxAppOpenAdapter"
+
+.field private static final ADAPTER_AD_FORMAT_INTERSTITIAL:Ljava/lang/String; = "MaxInterstitialAdapter"
+
+.field private static final ADAPTER_AD_FORMAT_NATIVE:Ljava/lang/String; = "MaxNativeAdAdapter"
+
+.field private static final ADAPTER_AD_FORMAT_NATIVE_BANNER:Ljava/lang/String; = "MaxNativeAdAdapter-banner"
+
+.field private static final ADAPTER_AD_FORMAT_REWARDED:Ljava/lang/String; = "MaxRewardedAdapter"
+
 .field private static initializationStatus:Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
 
 .field private static final initialized:Ljava/util/concurrent/atomic/AtomicBoolean;
 
 
 # instance fields
-.field private appOpenAd:Lcom/vungle/ads/KLa;
+.field private adViewAd:Lcom/vungle/ads/VungleBannerView;
 
-.field private bannerAd:Lcom/vungle/ads/K;
+.field private appOpenAd:Lcom/vungle/ads/InterstitialAd;
 
-.field private interstitialAd:Lcom/vungle/ads/KLa;
+.field private interstitialAd:Lcom/vungle/ads/InterstitialAd;
 
-.field private nativeAd:Lcom/vungle/ads/Z;
+.field private nativeAd:Lcom/vungle/ads/NativeAd;
 
-.field private rewardedAd:Lcom/vungle/ads/Xo;
+.field private rewardedAd:Lcom/vungle/ads/RewardedAd;
 
 
 # direct methods
@@ -61,7 +75,7 @@
     return-void
 .end method
 
-.method static synthetic access$000()Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
+.method public static synthetic access$000()Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
     .locals 1
 
     sget-object v0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->initializationStatus:Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
@@ -69,7 +83,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$002(Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;)Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
+.method public static synthetic access$002(Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;)Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
     .locals 0
 
     sput-object p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->initializationStatus:Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
@@ -77,43 +91,51 @@
     return-object p0
 .end method
 
-.method static synthetic access$100(Lcom/applovin/mediation/adapters/VungleMediationAdapter;Lcom/vungle/ads/q;)Landroid/os/Bundle;
+.method public static synthetic access$100()Ljava/util/concurrent/atomic/AtomicBoolean;
+    .locals 1
+
+    sget-object v0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->initialized:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    return-object v0
+.end method
+
+.method public static synthetic access$200(Lcom/applovin/mediation/adapters/VungleMediationAdapter;Lcom/vungle/ads/BaseAd;)Landroid/os/Bundle;
     .locals 0
 
-    invoke-direct {p0, p1}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->maybeCreateExtraInfoBundle(Lcom/vungle/ads/q;)Landroid/os/Bundle;
+    invoke-direct {p0, p1}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->maybeCreateExtraInfoBundle(Lcom/vungle/ads/BaseAd;)Landroid/os/Bundle;
 
     move-result-object p0
 
     return-object p0
 .end method
 
-.method static synthetic access$200(Lcom/vungle/ads/VungleError;)Lcom/applovin/mediation/adapter/MaxAdapterError;
+.method public static synthetic access$300(Lcom/vungle/ads/VungleError;Z)Lcom/applovin/mediation/adapter/MaxAdapterError;
     .locals 0
 
-    invoke-static {p0}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->toMaxError(Lcom/vungle/ads/VungleError;)Lcom/applovin/mediation/adapter/MaxAdapterError;
+    invoke-static {p0, p1}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->toMaxError(Lcom/vungle/ads/VungleError;Z)Lcom/applovin/mediation/adapter/MaxAdapterError;
 
     move-result-object p0
 
     return-object p0
 .end method
 
-.method static synthetic access$300(Lcom/applovin/mediation/adapters/VungleMediationAdapter;)Lcom/vungle/ads/K;
+.method public static synthetic access$400(Lcom/applovin/mediation/adapters/VungleMediationAdapter;)Lcom/vungle/ads/VungleBannerView;
     .locals 0
 
-    iget-object p0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->bannerAd:Lcom/vungle/ads/K;
+    iget-object p0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->adViewAd:Lcom/vungle/ads/VungleBannerView;
 
     return-object p0
 .end method
 
-.method static synthetic access$400(Lcom/applovin/mediation/adapters/VungleMediationAdapter;)Lcom/vungle/ads/Z;
+.method public static synthetic access$500(Lcom/applovin/mediation/adapters/VungleMediationAdapter;)Lcom/vungle/ads/NativeAd;
     .locals 0
 
-    iget-object p0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->nativeAd:Lcom/vungle/ads/Z;
+    iget-object p0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->nativeAd:Lcom/vungle/ads/NativeAd;
 
     return-object p0
 .end method
 
-.method static synthetic access$500(Lcom/applovin/mediation/adapters/VungleMediationAdapter;Lcom/applovin/mediation/nativeAds/MaxNativeAdView;)Ljava/util/List;
+.method public static synthetic access$600(Lcom/applovin/mediation/adapters/VungleMediationAdapter;Lcom/applovin/mediation/nativeAds/MaxNativeAdView;)Ljava/util/List;
     .locals 0
 
     invoke-direct {p0, p1}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->getClickableViews(Lcom/applovin/mediation/nativeAds/MaxNativeAdView;)Ljava/util/List;
@@ -123,8 +145,58 @@
     return-object p0
 .end method
 
+.method private getAdaptiveAdSize(Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;Landroid/content/Context;)Lcom/vungle/ads/VungleAdSize;
+    .locals 2
+
+    invoke-virtual {p0, p1, p2}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->getAdaptiveAdViewWidth(Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;Landroid/content/Context;)I
+
+    move-result v0
+
+    invoke-virtual {p0, p1}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->isInlineAdaptiveAdView(Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    invoke-virtual {p0, p1}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->getInlineAdaptiveAdViewMaximumHeight(Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;)I
+
+    move-result p1
+
+    if-lez p1, :cond_0
+
+    invoke-static {v0, p1}, Lcom/vungle/ads/VungleAdSize;->getAdSizeWithWidthAndHeight(II)Lcom/vungle/ads/VungleAdSize;
+
+    move-result-object p1
+
+    return-object p1
+
+    :cond_0
+    invoke-static {p2, v0}, Lcom/vungle/ads/VungleAdSize;->getAdSizeWithWidth(Landroid/content/Context;I)Lcom/vungle/ads/VungleAdSize;
+
+    move-result-object p1
+
+    return-object p1
+
+    :cond_1
+    sget-object p1, Lcom/applovin/mediation/MaxAdFormat;->BANNER:Lcom/applovin/mediation/MaxAdFormat;
+
+    invoke-virtual {p1, v0, p2}, Lcom/applovin/mediation/MaxAdFormat;->getAdaptiveSize(ILandroid/content/Context;)Lcom/applovin/sdk/AppLovinSdkUtils$Size;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Lcom/applovin/sdk/AppLovinSdkUtils$Size;->getHeight()I
+
+    move-result p1
+
+    invoke-static {v0, p1}, Lcom/vungle/ads/VungleAdSize;->getAdSizeWithWidthAndHeight(II)Lcom/vungle/ads/VungleAdSize;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
 .method private getClickableViews(Lcom/applovin/mediation/nativeAds/MaxNativeAdView;)Ljava/util/List;
-    .locals 3
+    .locals 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -138,7 +210,7 @@
 
     new-instance v0, Ljava/util/ArrayList;
 
-    const/4 v1, 0x6
+    const/4 v1, 0x7
 
     invoke-direct {v0, v1}, Ljava/util/ArrayList;-><init>(I)V
 
@@ -152,7 +224,7 @@
 
     move-result-object v1
 
-    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     :cond_0
     invoke-virtual {p1}, Lcom/applovin/mediation/nativeAds/MaxNativeAdView;->getAdvertiserTextView()Landroid/widget/TextView;
@@ -165,7 +237,7 @@
 
     move-result-object v1
 
-    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     :cond_1
     invoke-virtual {p1}, Lcom/applovin/mediation/nativeAds/MaxNativeAdView;->getBodyTextView()Landroid/widget/TextView;
@@ -178,7 +250,7 @@
 
     move-result-object v1
 
-    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     :cond_2
     invoke-virtual {p1}, Lcom/applovin/mediation/nativeAds/MaxNativeAdView;->getCallToActionButton()Landroid/widget/Button;
@@ -191,7 +263,7 @@
 
     move-result-object v1
 
-    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     :cond_3
     invoke-virtual {p1}, Lcom/applovin/mediation/nativeAds/MaxNativeAdView;->getIconImageView()Landroid/widget/ImageView;
@@ -204,32 +276,22 @@
 
     move-result-object v1
 
-    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     :cond_4
-    sget v1, Lcom/applovin/sdk/AppLovinSdk;->VERSION_CODE:I
+    invoke-virtual {p1}, Lcom/applovin/mediation/nativeAds/MaxNativeAdView;->getMediaContentViewGroup()Landroid/view/ViewGroup;
 
-    const v2, 0xa7d8c0
+    move-result-object v1
 
-    if-lt v1, v2, :cond_5
+    if-eqz v1, :cond_5
 
     invoke-virtual {p1}, Lcom/applovin/mediation/nativeAds/MaxNativeAdView;->getMediaContentViewGroup()Landroid/view/ViewGroup;
 
     move-result-object p1
 
-    goto :goto_0
+    invoke-virtual {v0, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     :cond_5
-    invoke-virtual {p1}, Lcom/applovin/mediation/nativeAds/MaxNativeAdView;->getMediaContentView()Landroid/widget/FrameLayout;
-
-    move-result-object p1
-
-    :goto_0
-    if-eqz p1, :cond_6
-
-    invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    :cond_6
     return-object v0
 .end method
 
@@ -252,39 +314,112 @@
     return-object p1
 .end method
 
-.method private maybeCreateExtraInfoBundle(Lcom/vungle/ads/q;)Landroid/os/Bundle;
+.method private logAdaptiveSizeMismatch(Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;Lcom/vungle/ads/VungleBannerView;Landroid/content/Context;)V
     .locals 2
 
-    invoke-virtual {p1}, Lcom/vungle/ads/q;->getCreativeId()Ljava/lang/String;
+    invoke-virtual {p0, p1, p3}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->getAdaptiveAdViewWidth(Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;Landroid/content/Context;)I
+
+    move-result p3
+
+    invoke-virtual {p0, p1}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->getInlineAdaptiveAdViewMaximumHeight(Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;)I
+
+    move-result p1
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "AdaptiveBannerSizeMismatch:w-"
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string p3, "|maxh-"
+
+    invoke-virtual {v0, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p1
 
-    invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+    invoke-static {p2, p1}, Lcom/vungle/ads/VungleMediationLogger;->logError(Lcom/vungle/ads/VungleAdType;Ljava/lang/String;)V
 
-    move-result v0
+    return-void
+.end method
 
-    if-eqz v0, :cond_0
+.method private maybeCreateExtraInfoBundle(Lcom/vungle/ads/BaseAd;)Landroid/os/Bundle;
+    .locals 3
 
-    const/4 p1, 0x0
-
-    return-object p1
-
-    :cond_0
     new-instance v0, Landroid/os/Bundle;
 
-    const/4 v1, 0x1
+    const/4 v1, 0x3
 
     invoke-direct {v0, v1}, Landroid/os/Bundle;-><init>(I)V
+
+    invoke-virtual {p1}, Lcom/vungle/ads/BaseAd;->getCreativeId()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {p1}, Lcom/applovin/sdk/AppLovinSdkUtils;->isValidString(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
 
     const-string v1, "creative_id"
 
     invoke-virtual {v0, v1, p1}, Landroid/os/BaseBundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
 
+    :cond_0
+    iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->adViewAd:Lcom/vungle/ads/VungleBannerView;
+
+    if-eqz p1, :cond_1
+
+    invoke-virtual {p1}, Lcom/vungle/ads/VungleBannerView;->getAdViewSize()Lcom/vungle/ads/VungleAdSize;
+
+    move-result-object p1
+
+    const-string v1, "ad_width"
+
+    invoke-virtual {p1}, Lcom/vungle/ads/VungleAdSize;->getWidth()I
+
+    move-result v2
+
+    invoke-virtual {v0, v1, v2}, Landroid/os/BaseBundle;->putInt(Ljava/lang/String;I)V
+
+    const-string v1, "ad_height"
+
+    invoke-virtual {p1}, Lcom/vungle/ads/VungleAdSize;->getHeight()I
+
+    move-result p1
+
+    invoke-virtual {v0, v1, p1}, Landroid/os/BaseBundle;->putInt(Ljava/lang/String;I)V
+
+    :cond_1
     return-object v0
 .end method
 
-.method private static toMaxError(Lcom/vungle/ads/VungleError;)Lcom/applovin/mediation/adapter/MaxAdapterError;
-    .locals 4
+.method private shouldFailAdLoadWhenSdkNotInitialized(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;)Z
+    .locals 2
+
+    invoke-interface {p1}, Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;->getServerParameters()Landroid/os/Bundle;
+
+    move-result-object p1
+
+    const-string v0, "fail_ad_load_when_sdk_not_initialized"
+
+    const/4 v1, 0x1
+
+    invoke-virtual {p1, v0, v1}, Landroid/os/BaseBundle;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method private static toMaxError(Lcom/vungle/ads/VungleError;Z)Lcom/applovin/mediation/adapter/MaxAdapterError;
+    .locals 3
 
     invoke-virtual {p0}, Lcom/vungle/ads/VungleError;->getCode()I
 
@@ -292,35 +427,45 @@
 
     sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->UNSPECIFIED:Lcom/applovin/mediation/adapter/MaxAdapterError;
 
-    if-eqz v0, :cond_4
+    const/4 v2, 0x2
+
+    if-eq v0, v2, :cond_7
 
     const/4 v2, 0x6
 
+    if-eq v0, v2, :cond_6
+
+    const/16 v2, 0x76
+
+    if-eq v0, v2, :cond_5
+
+    const/16 v2, 0x77
+
+    if-eq v0, v2, :cond_5
+
+    const/16 v2, 0x130
+
+    if-eq v0, v2, :cond_4
+
+    const/16 v2, 0x131
+
     if-eq v0, v2, :cond_3
 
-    const/4 v2, 0x2
+    const/16 v2, 0x7d0
 
     if-eq v0, v2, :cond_2
 
-    const/4 v2, 0x3
+    const/16 v2, 0x7d1
 
-    if-eq v0, v2, :cond_3
+    if-eq v0, v2, :cond_2
 
-    const/16 v2, 0x271a
+    const/16 v2, 0x2711
 
     if-eq v0, v2, :cond_1
 
-    const/16 v2, 0x271b
+    const/16 v2, 0x2712
 
-    if-eq v0, v2, :cond_0
-
-    const/16 v2, 0x2723
-
-    if-eq v0, v2, :cond_2
-
-    const/16 v2, 0x2724
-
-    if-eq v0, v2, :cond_0
+    if-eq v0, v2, :cond_1
 
     sparse-switch v0, :sswitch_data_0
 
@@ -330,123 +475,250 @@
 
     packed-switch v0, :pswitch_data_2
 
-    goto :goto_0
+    packed-switch v0, :pswitch_data_3
+
+    packed-switch v0, :pswitch_data_4
+
+    goto :goto_1
 
     :pswitch_0
-    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->WEBVIEW_ERROR:Lcom/applovin/mediation/adapter/MaxAdapterError;
+    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->TIMEOUT:Lcom/applovin/mediation/adapter/MaxAdapterError;
 
-    goto :goto_0
+    goto :goto_1
 
     :pswitch_1
-    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->INVALID_LOAD_STATE:Lcom/applovin/mediation/adapter/MaxAdapterError;
+    :sswitch_0
+    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->SERVER_ERROR:Lcom/applovin/mediation/adapter/MaxAdapterError;
+
+    goto :goto_1
+
+    :sswitch_1
+    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->MISSING_ACTIVITY:Lcom/applovin/mediation/adapter/MaxAdapterError;
+
+    goto :goto_1
+
+    :sswitch_2
+    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->MISSING_REQUIRED_NATIVE_AD_ASSETS:Lcom/applovin/mediation/adapter/MaxAdapterError;
+
+    goto :goto_1
+
+    :sswitch_3
+    if-eqz p1, :cond_0
+
+    sget-object p1, Lcom/applovin/mediation/adapter/MaxAdapterError;->AD_NOT_READY:Lcom/applovin/mediation/adapter/MaxAdapterError;
+
+    :goto_0
+    move-object v1, p1
+
+    goto :goto_1
+
+    :cond_0
+    sget-object p1, Lcom/applovin/mediation/adapter/MaxAdapterError;->INVALID_LOAD_STATE:Lcom/applovin/mediation/adapter/MaxAdapterError;
 
     goto :goto_0
 
     :pswitch_2
-    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->SERVER_ERROR:Lcom/applovin/mediation/adapter/MaxAdapterError;
+    :sswitch_4
+    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->INVALID_LOAD_STATE:Lcom/applovin/mediation/adapter/MaxAdapterError;
 
-    goto :goto_0
-
-    :sswitch_0
-    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->TIMEOUT:Lcom/applovin/mediation/adapter/MaxAdapterError;
-
-    goto :goto_0
-
-    :sswitch_1
-    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->NO_FILL:Lcom/applovin/mediation/adapter/MaxAdapterError;
-
-    goto :goto_0
-
-    :sswitch_2
-    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->AD_EXPIRED:Lcom/applovin/mediation/adapter/MaxAdapterError;
-
-    goto :goto_0
-
-    :cond_0
-    :pswitch_3
-    :sswitch_3
-    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->NO_CONNECTION:Lcom/applovin/mediation/adapter/MaxAdapterError;
-
-    goto :goto_0
+    goto :goto_1
 
     :cond_1
-    :pswitch_4
-    :sswitch_4
-    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->INTERNAL_ERROR:Lcom/applovin/mediation/adapter/MaxAdapterError;
+    :sswitch_5
+    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->NO_FILL:Lcom/applovin/mediation/adapter/MaxAdapterError;
 
-    goto :goto_0
+    goto :goto_1
 
     :cond_2
-    :pswitch_5
-    :sswitch_5
-    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->INVALID_CONFIGURATION:Lcom/applovin/mediation/adapter/MaxAdapterError;
+    :sswitch_6
+    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->WEBVIEW_ERROR:Lcom/applovin/mediation/adapter/MaxAdapterError;
 
-    goto :goto_0
+    goto :goto_1
 
     :cond_3
-    :sswitch_6
-    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->NOT_INITIALIZED:Lcom/applovin/mediation/adapter/MaxAdapterError;
+    :pswitch_3
+    :sswitch_7
+    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->AD_DISPLAY_FAILED:Lcom/applovin/mediation/adapter/MaxAdapterError;
+
+    goto :goto_1
 
     :cond_4
-    :goto_0
-    new-instance v2, Lcom/applovin/mediation/adapter/MaxAdapterError;
+    :sswitch_8
+    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->AD_EXPIRED:Lcom/applovin/mediation/adapter/MaxAdapterError;
 
-    invoke-virtual {v1}, Lcom/applovin/impl/mediation/MaxErrorImpl;->getErrorCode()I
+    goto :goto_1
 
-    move-result v3
+    :cond_5
+    :pswitch_4
+    :sswitch_9
+    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->INTERNAL_ERROR:Lcom/applovin/mediation/adapter/MaxAdapterError;
 
-    invoke-virtual {v1}, Lcom/applovin/impl/mediation/MaxErrorImpl;->getErrorMessage()Ljava/lang/String;
+    goto :goto_1
 
-    move-result-object v1
+    :cond_6
+    :sswitch_a
+    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->NOT_INITIALIZED:Lcom/applovin/mediation/adapter/MaxAdapterError;
+
+    goto :goto_1
+
+    :cond_7
+    :pswitch_5
+    :sswitch_b
+    sget-object v1, Lcom/applovin/mediation/adapter/MaxAdapterError;->INVALID_CONFIGURATION:Lcom/applovin/mediation/adapter/MaxAdapterError;
+
+    :goto_1
+    new-instance p1, Lcom/applovin/mediation/adapter/MaxAdapterError;
 
     invoke-virtual {p0}, Lcom/vungle/ads/VungleError;->getLocalizedMessage()Ljava/lang/String;
 
     move-result-object p0
 
-    invoke-direct {v2, v3, v1, v0, p0}, Lcom/applovin/mediation/adapter/MaxAdapterError;-><init>(ILjava/lang/String;ILjava/lang/String;)V
+    invoke-direct {p1, v1, v0, p0}, Lcom/applovin/mediation/adapter/MaxAdapterError;-><init>(Lcom/applovin/mediation/adapter/MaxAdapterError;ILjava/lang/String;)V
 
-    return-object v2
+    return-object p1
 
     nop
 
     :sswitch_data_0
     .sparse-switch
-        0x6 -> :sswitch_6
-        0x71 -> :sswitch_4
-        0x82 -> :sswitch_4
-        0xcf -> :sswitch_5
-        0x130 -> :sswitch_2
-        0xbb9 -> :sswitch_4
-        0x2711 -> :sswitch_1
-        0x2713 -> :sswitch_5
-        0x2728 -> :sswitch_3
-        0x272c -> :sswitch_5
-        0x2736 -> :sswitch_3
-        0x273f -> :sswitch_0
+        0x6 -> :sswitch_a
+        0x6d -> :sswitch_9
+        0xc8 -> :sswitch_4
+        0xc9 -> :sswitch_b
+        0xca -> :sswitch_4
+        0xcb -> :sswitch_4
+        0xcc -> :sswitch_4
+        0xcd -> :sswitch_4
+        0xce -> :sswitch_4
+        0xcf -> :sswitch_b
+        0xd0 -> :sswitch_4
+        0xd1 -> :sswitch_4
+        0xd2 -> :sswitch_3
+        0xd4 -> :sswitch_5
+        0x12e -> :sswitch_7
+        0x133 -> :sswitch_8
+        0x140 -> :sswitch_6
+        0x190 -> :sswitch_7
+        0x1f4 -> :sswitch_b
+        0x258 -> :sswitch_2
+        0x7d9 -> :sswitch_1
+        0x4e21 -> :sswitch_0
+        0x7531 -> :sswitch_b
+        0x7532 -> :sswitch_9
+        0x7533 -> :sswitch_9
     .end sparse-switch
 
     :pswitch_data_0
-    .packed-switch 0x271d
-        :pswitch_5
+    .packed-switch 0x65
         :pswitch_2
-        :pswitch_1
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_4
     .end packed-switch
 
     :pswitch_data_1
-    .packed-switch 0x272f
-        :pswitch_0
-        :pswitch_0
+    .packed-switch 0x6f
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_4
         :pswitch_3
-        :pswitch_5
-        :pswitch_5
+        :pswitch_4
     .end packed-switch
 
     :pswitch_data_2
-    .packed-switch 0x2738
-        :pswitch_4
-        :pswitch_4
-        :pswitch_1
+    .packed-switch 0xd6
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_0
     .end packed-switch
+
+    :pswitch_data_3
+    .packed-switch 0xdc
+        :pswitch_1
+        :pswitch_1
+        :pswitch_5
+        :pswitch_2
+    .end packed-switch
+
+    :pswitch_data_4
+    .packed-switch 0x13b
+        :pswitch_4
+        :pswitch_4
+        :pswitch_3
+        :pswitch_3
+    .end packed-switch
+.end method
+
+.method private toVungleAdSize(Lcom/applovin/mediation/MaxAdFormat;ZLcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;Landroid/content/Context;)Lcom/vungle/ads/VungleAdSize;
+    .locals 0
+
+    if-eqz p2, :cond_0
+
+    invoke-virtual {p0, p1, p3}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->isAdaptiveAdViewFormat(Lcom/applovin/mediation/MaxAdFormat;Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_0
+
+    invoke-direct {p0, p3, p4}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->getAdaptiveAdSize(Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;Landroid/content/Context;)Lcom/vungle/ads/VungleAdSize;
+
+    move-result-object p1
+
+    return-object p1
+
+    :cond_0
+    sget-object p2, Lcom/applovin/mediation/MaxAdFormat;->BANNER:Lcom/applovin/mediation/MaxAdFormat;
+
+    if-ne p1, p2, :cond_1
+
+    sget-object p1, Lcom/vungle/ads/VungleAdSize;->BANNER:Lcom/vungle/ads/VungleAdSize;
+
+    return-object p1
+
+    :cond_1
+    sget-object p2, Lcom/applovin/mediation/MaxAdFormat;->LEADER:Lcom/applovin/mediation/MaxAdFormat;
+
+    if-ne p1, p2, :cond_2
+
+    sget-object p1, Lcom/vungle/ads/VungleAdSize;->BANNER_LEADERBOARD:Lcom/vungle/ads/VungleAdSize;
+
+    return-object p1
+
+    :cond_2
+    sget-object p2, Lcom/applovin/mediation/MaxAdFormat;->MREC:Lcom/applovin/mediation/MaxAdFormat;
+
+    if-ne p1, p2, :cond_3
+
+    sget-object p1, Lcom/vungle/ads/VungleAdSize;->MREC:Lcom/vungle/ads/VungleAdSize;
+
+    return-object p1
+
+    :cond_3
+    new-instance p2, Ljava/lang/IllegalArgumentException;
+
+    new-instance p3, Ljava/lang/StringBuilder;
+
+    const-string p4, "Unsupported ad view ad format: "
+
+    invoke-direct {p3, p4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p1}, Lcom/applovin/mediation/MaxAdFormat;->getLabel()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {p2, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw p2
 .end method
 
 .method private updateUserPrivacySettings(Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;)V
@@ -464,93 +736,25 @@
 
     const-string v1, ""
 
-    invoke-static {v0, v1}, Lcom/vungle/ads/bV;->setGDPRStatus(ZLjava/lang/String;)V
+    invoke-static {v0, v1}, Lcom/vungle/ads/VunglePrivacySettings;->setGDPRStatus(ZLjava/lang/String;)V
 
     :cond_0
     invoke-interface {p1}, Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;->isDoNotSell()Ljava/lang/Boolean;
 
-    move-result-object v0
-
-    if-eqz v0, :cond_1
-
-    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result v0
-
-    xor-int/lit8 v0, v0, 0x1
-
-    invoke-static {v0}, Lcom/vungle/ads/bV;->setCCPAStatus(Z)V
-
-    :cond_1
-    invoke-interface {p1}, Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;->isAgeRestrictedUser()Ljava/lang/Boolean;
-
     move-result-object p1
 
-    if-eqz p1, :cond_2
+    if-eqz p1, :cond_1
 
     invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
 
     move-result p1
 
-    invoke-static {p1}, Lcom/vungle/ads/bV;->setCOPPAStatus(Z)V
+    xor-int/lit8 p1, p1, 0x1
 
-    :cond_2
-    return-void
-.end method
-
-.method private static vungleAdSize(Lcom/applovin/mediation/MaxAdFormat;)Lcom/vungle/ads/m;
-    .locals 3
-
-    sget-object v0, Lcom/applovin/mediation/MaxAdFormat;->BANNER:Lcom/applovin/mediation/MaxAdFormat;
-
-    if-ne p0, v0, :cond_0
-
-    sget-object p0, Lcom/vungle/ads/m;->BANNER:Lcom/vungle/ads/m;
-
-    return-object p0
-
-    :cond_0
-    sget-object v0, Lcom/applovin/mediation/MaxAdFormat;->LEADER:Lcom/applovin/mediation/MaxAdFormat;
-
-    if-ne p0, v0, :cond_1
-
-    sget-object p0, Lcom/vungle/ads/m;->BANNER_LEADERBOARD:Lcom/vungle/ads/m;
-
-    return-object p0
+    invoke-static {p1}, Lcom/vungle/ads/VunglePrivacySettings;->setCCPAStatus(Z)V
 
     :cond_1
-    sget-object v0, Lcom/applovin/mediation/MaxAdFormat;->MREC:Lcom/applovin/mediation/MaxAdFormat;
-
-    if-ne p0, v0, :cond_2
-
-    sget-object p0, Lcom/vungle/ads/m;->VUNGLE_MREC:Lcom/vungle/ads/m;
-
-    return-object p0
-
-    :cond_2
-    new-instance v0, Ljava/lang/IllegalArgumentException;
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "Unsupported ad view ad format: "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p0}, Lcom/applovin/mediation/MaxAdFormat;->getLabel()Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-direct {v0, p0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw v0
+    return-void
 .end method
 
 
@@ -568,11 +772,11 @@
 
     move-result-object p1
 
-    invoke-static {p1}, Lcom/vungle/ads/VungleAds;->getBiddingToken(Landroid/content/Context;)Ljava/lang/String;
+    new-instance p2, Lcom/applovin/mediation/adapters/VungleMediationAdapter$2;
 
-    move-result-object p1
+    invoke-direct {p2, p0, p3}, Lcom/applovin/mediation/adapters/VungleMediationAdapter$2;-><init>(Lcom/applovin/mediation/adapters/VungleMediationAdapter;Lcom/applovin/mediation/adapter/listeners/MaxSignalCollectionListener;)V
 
-    invoke-interface {p3, p1}, Lcom/applovin/mediation/adapter/listeners/MaxSignalCollectionListener;->onSignalCollected(Ljava/lang/String;)V
+    invoke-static {p1, p2}, Lcom/vungle/ads/VungleAds;->getBiddingToken(Landroid/content/Context;Lcom/vungle/ads/BidTokenCallback;)V
 
     return-void
 .end method
@@ -580,7 +784,7 @@
 .method public getAdapterVersion()Ljava/lang/String;
     .locals 1
 
-    const-string v0, "7.1.0.0"
+    const-string v0, "7.7.4.0"
 
     return-object v0
 .end method
@@ -588,7 +792,7 @@
 .method public getSdkVersion()Ljava/lang/String;
     .locals 2
 
-    const-class v0, Lcom/vungle/ads/VI;
+    const-class v0, Lcom/vungle/ads/BuildConfig;
 
     const-string v1, "VERSION_NAME"
 
@@ -630,11 +834,9 @@
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v1, "Initializing Vungle SDK with app id: "
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -652,13 +854,13 @@
 
     sput-object v0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->initializationStatus:Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
 
-    sget-object v0, Lcom/vungle/ads/VungleAds$WrapperFramework;->max:Lcom/vungle/ads/VungleAds$WrapperFramework;
+    const-string v0, "max"
 
     invoke-virtual {p0}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->getAdapterVersion()Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-static {v0, v1}, Lcom/vungle/ads/VungleAds;->setIntegrationName(Lcom/vungle/ads/VungleAds$WrapperFramework;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lcom/vungle/ads/VungleAds;->setIntegrationName(Ljava/lang/String;Ljava/lang/String;)V
 
     invoke-direct {p0, p2}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->getContext(Landroid/app/Activity;)Landroid/content/Context;
 
@@ -668,15 +870,11 @@
 
     invoke-direct {v0, p0, p3}, Lcom/applovin/mediation/adapters/VungleMediationAdapter$1;-><init>(Lcom/applovin/mediation/adapters/VungleMediationAdapter;Lcom/applovin/mediation/adapter/MaxAdapter$OnCompletionListener;)V
 
-    invoke-static {p2, p1, v0}, Lcom/vungle/ads/VungleAds;->init(Landroid/content/Context;Ljava/lang/String;Lcom/vungle/ads/LxM;)V
+    invoke-static {p2, p1, v0}, Lcom/vungle/ads/VungleAds;->init(Landroid/content/Context;Ljava/lang/String;Lcom/vungle/ads/InitializationListener;)V
 
     return-void
 
     :cond_0
-    const-string p1, "Vungle SDK already initialized"
-
-    invoke-virtual {p0, p1}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->log(Ljava/lang/String;)V
-
     sget-object p1, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->initializationStatus:Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;
 
     invoke-interface {p3, p1, v1}, Lcom/applovin/mediation/adapter/MaxAdapter$OnCompletionListener;->onCompletion(Lcom/applovin/mediation/adapter/MaxAdapter$InitializationStatus;Ljava/lang/String;)V
@@ -685,7 +883,7 @@
 .end method
 
 .method public loadAdViewAd(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;Lcom/applovin/mediation/MaxAdFormat;Landroid/app/Activity;Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;)V
-    .locals 9
+    .locals 10
 
     invoke-interface {p1}, Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;->getBidResponse()Ljava/lang/String;
 
@@ -719,11 +917,9 @@
 
     new-instance v5, Ljava/lang/StringBuilder;
 
-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v6, "Loading "
 
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v5, v6}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     const-string v6, ""
 
@@ -744,15 +940,9 @@
     const-string v6, "native "
 
     :cond_1
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
     const-string v3, " ad for placement: "
 
-    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {v5, v6, v1, v3, v2}, Lmyobfuscated/A7/b;->B(Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     const-string v3, "..."
 
@@ -764,6 +954,12 @@
 
     invoke-virtual {p0, v3}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->log(Ljava/lang/String;)V
 
+    invoke-direct {p0, p1}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->shouldFailAdLoadWhenSdkNotInitialized(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_2
+
     invoke-static {}, Lcom/vungle/ads/VungleAds;->isInitialized()Z
 
     move-result v3
@@ -772,11 +968,9 @@
 
     new-instance p1, Ljava/lang/StringBuilder;
 
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string p2, "Vungle SDK not successfully initialized: failing "
 
-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {p1, p2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -813,52 +1007,138 @@
 
     invoke-direct/range {v3 .. v8}, Lcom/applovin/mediation/adapters/VungleMediationAdapter$NativeAdViewListener;-><init>(Lcom/applovin/mediation/adapters/VungleMediationAdapter;Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;Lcom/applovin/mediation/MaxAdFormat;Landroid/content/Context;Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;)V
 
-    new-instance p1, Lcom/vungle/ads/Z;
+    new-instance p1, Lcom/vungle/ads/NativeAd;
 
-    invoke-direct {p1, p3, v2}, Lcom/vungle/ads/Z;-><init>(Landroid/content/Context;Ljava/lang/String;)V
+    invoke-direct {p0, p3}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->getContext(Landroid/app/Activity;)Landroid/content/Context;
 
-    iput-object p1, v4, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->nativeAd:Lcom/vungle/ads/Z;
+    move-result-object p2
 
-    invoke-virtual {p1, v3}, Lcom/vungle/ads/q;->setAdListener(Lcom/vungle/ads/Ki;)V
+    invoke-direct {p1, p2, v2}, Lcom/vungle/ads/NativeAd;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
-    iget-object p1, v4, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->nativeAd:Lcom/vungle/ads/Z;
+    iput-object p1, v4, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->nativeAd:Lcom/vungle/ads/NativeAd;
 
-    invoke-virtual {p1, v0}, Lcom/vungle/ads/q;->load(Ljava/lang/String;)V
+    invoke-virtual {p1, v3}, Lcom/vungle/ads/BaseAd;->setAdListener(Lcom/vungle/ads/BaseAdListener;)V
+
+    iget-object p1, v4, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->nativeAd:Lcom/vungle/ads/NativeAd;
+
+    const-string p2, "MaxNativeAdAdapter-banner"
+
+    invoke-virtual {p1, p2}, Lcom/vungle/ads/BaseAd;->setAdapterAdFormat(Ljava/lang/String;)V
+
+    iget-object p1, v4, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->nativeAd:Lcom/vungle/ads/NativeAd;
+
+    invoke-virtual {p1, v0}, Lcom/vungle/ads/BaseAd;->load(Ljava/lang/String;)V
 
     return-void
 
     :cond_3
     move-object v4, p0
 
+    move-object v5, p1
+
     move-object v6, p2
 
     move-object v8, p4
 
-    invoke-static {v6}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->vungleAdSize(Lcom/applovin/mediation/MaxAdFormat;)Lcom/vungle/ads/m;
+    invoke-interface {v5}, Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;->getServerParameters()Landroid/os/Bundle;
 
     move-result-object p1
 
-    new-instance p2, Lcom/vungle/ads/K;
+    const-string p2, "adaptive_banner"
 
-    invoke-direct {p2, v7, v2, p1}, Lcom/vungle/ads/K;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/vungle/ads/m;)V
+    const/4 p3, 0x0
 
-    iput-object p2, v4, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->bannerAd:Lcom/vungle/ads/K;
+    invoke-virtual {p1, p2, p3}, Landroid/os/BaseBundle;->getBoolean(Ljava/lang/String;Z)Z
 
-    new-instance p1, Lcom/applovin/mediation/adapters/VungleMediationAdapter$AdViewAdListener;
+    move-result p1
 
-    invoke-direct {p1, p0, v1, v8}, Lcom/applovin/mediation/adapters/VungleMediationAdapter$AdViewAdListener;-><init>(Lcom/applovin/mediation/adapters/VungleMediationAdapter;Ljava/lang/String;Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;)V
+    if-eqz p1, :cond_4
 
-    invoke-virtual {p2, p1}, Lcom/vungle/ads/q;->setAdListener(Lcom/vungle/ads/Ki;)V
+    invoke-static {v2}, Lcom/vungle/ads/VungleAds;->isInline(Ljava/lang/String;)Z
 
-    iget-object p1, v4, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->bannerAd:Lcom/vungle/ads/K;
+    move-result p2
 
-    invoke-virtual {p1, v0}, Lcom/vungle/ads/q;->load(Ljava/lang/String;)V
+    if-nez p2, :cond_4
+
+    const-string p1, "Please use a Vungle inline placement ID in order to use Vungle adaptive ads"
+
+    invoke-virtual {p0, p1}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->userError(Ljava/lang/String;)V
+
+    const/4 p1, 0x1
+
+    goto :goto_1
+
+    :cond_4
+    if-eqz p1, :cond_5
+
+    sget p2, Lcom/applovin/sdk/AppLovinSdk;->VERSION_CODE:I
+
+    const p4, 0xc6abc3
+
+    if-ge p2, p4, :cond_5
+
+    const-string p1, "Please update AppLovin MAX SDK to version 13.2.0 or higher in order to use Vungle adaptive ads"
+
+    invoke-virtual {p0, p1}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->userError(Ljava/lang/String;)V
+
+    move p1, p3
+
+    goto :goto_1
+
+    :cond_5
+    move v9, p3
+
+    move p3, p1
+
+    move p1, v9
+
+    :goto_1
+    invoke-direct {p0, v6, p3, v5, v7}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->toVungleAdSize(Lcom/applovin/mediation/MaxAdFormat;ZLcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;Landroid/content/Context;)Lcom/vungle/ads/VungleAdSize;
+
+    move-result-object p2
+
+    new-instance p4, Lcom/vungle/ads/VungleBannerView;
+
+    invoke-direct {p4, v7, v2, p2}, Lcom/vungle/ads/VungleBannerView;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/vungle/ads/VungleAdSize;)V
+
+    iput-object p4, v4, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->adViewAd:Lcom/vungle/ads/VungleBannerView;
+
+    new-instance p2, Lcom/applovin/mediation/adapters/VungleMediationAdapter$AdViewAdListener;
+
+    invoke-direct {p2, p0, v1, v8}, Lcom/applovin/mediation/adapters/VungleMediationAdapter$AdViewAdListener;-><init>(Lcom/applovin/mediation/adapters/VungleMediationAdapter;Ljava/lang/String;Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;)V
+
+    invoke-virtual {p4, p2}, Lcom/vungle/ads/VungleBannerView;->setAdListener(Lcom/vungle/ads/BannerAdListener;)V
+
+    iget-object p2, v4, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->adViewAd:Lcom/vungle/ads/VungleBannerView;
+
+    if-eqz p3, :cond_6
+
+    const-string p3, "MaxAdViewAdapter-adaptive"
+
+    goto :goto_2
+
+    :cond_6
+    const-string p3, "MaxAdViewAdapter"
+
+    :goto_2
+    invoke-virtual {p2, p3}, Lcom/vungle/ads/VungleBannerView;->setAdapterAdFormat(Ljava/lang/String;)V
+
+    if-eqz p1, :cond_7
+
+    iget-object p1, v4, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->adViewAd:Lcom/vungle/ads/VungleBannerView;
+
+    invoke-direct {p0, v5, p1, v7}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->logAdaptiveSizeMismatch(Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;Lcom/vungle/ads/VungleBannerView;Landroid/content/Context;)V
+
+    :cond_7
+    iget-object p1, v4, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->adViewAd:Lcom/vungle/ads/VungleBannerView;
+
+    invoke-virtual {p1, v0}, Lcom/vungle/ads/VungleBannerView;->load(Ljava/lang/String;)V
 
     return-void
 .end method
 
 .method public loadAppOpenAd(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;Landroid/app/Activity;Lcom/applovin/mediation/adapter/listeners/MaxAppOpenAdapterListener;)V
-    .locals 5
+    .locals 6
 
     invoke-interface {p1}, Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;->getBidResponse()Ljava/lang/String;
 
@@ -874,11 +1154,9 @@
 
     new-instance v3, Ljava/lang/StringBuilder;
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v4, "Loading "
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     if-eqz v1, :cond_0
 
@@ -890,23 +1168,21 @@
     const-string v1, ""
 
     :goto_0
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v4, "app open ad for placement: "
 
-    const-string v1, "app open ad for placement: "
+    const-string v5, "..."
 
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v1, "..."
-
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {v3, v1, v4, v2, v5}, Lmyobfuscated/S6/a;->r(Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
     invoke-virtual {p0, v1}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->log(Ljava/lang/String;)V
+
+    invoke-direct {p0, p1}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->shouldFailAdLoadWhenSdkNotInitialized(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
 
     invoke-static {}, Lcom/vungle/ads/VungleAds;->isInitialized()Z
 
@@ -927,35 +1203,41 @@
     :cond_1
     invoke-direct {p0, p1}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->updateUserPrivacySettings(Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;)V
 
-    new-instance p1, Lcom/vungle/ads/KLa;
+    new-instance p1, Lcom/vungle/ads/InterstitialAd;
 
     invoke-direct {p0, p2}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->getContext(Landroid/app/Activity;)Landroid/content/Context;
 
     move-result-object p2
 
-    new-instance v1, Lcom/vungle/ads/A;
+    new-instance v1, Lcom/vungle/ads/AdConfig;
 
-    invoke-direct {v1}, Lcom/vungle/ads/A;-><init>()V
+    invoke-direct {v1}, Lcom/vungle/ads/AdConfig;-><init>()V
 
-    invoke-direct {p1, p2, v2, v1}, Lcom/vungle/ads/KLa;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/vungle/ads/A;)V
+    invoke-direct {p1, p2, v2, v1}, Lcom/vungle/ads/InterstitialAd;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/vungle/ads/AdConfig;)V
 
-    iput-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->appOpenAd:Lcom/vungle/ads/KLa;
+    iput-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->appOpenAd:Lcom/vungle/ads/InterstitialAd;
 
     new-instance p2, Lcom/applovin/mediation/adapters/VungleMediationAdapter$AppOpenAdListener;
 
     invoke-direct {p2, p0, p3}, Lcom/applovin/mediation/adapters/VungleMediationAdapter$AppOpenAdListener;-><init>(Lcom/applovin/mediation/adapters/VungleMediationAdapter;Lcom/applovin/mediation/adapter/listeners/MaxAppOpenAdapterListener;)V
 
-    invoke-virtual {p1, p2}, Lcom/vungle/ads/q;->setAdListener(Lcom/vungle/ads/Ki;)V
+    invoke-virtual {p1, p2}, Lcom/vungle/ads/BaseAd;->setAdListener(Lcom/vungle/ads/BaseAdListener;)V
 
-    iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->appOpenAd:Lcom/vungle/ads/KLa;
+    iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->appOpenAd:Lcom/vungle/ads/InterstitialAd;
 
-    invoke-virtual {p1, v0}, Lcom/vungle/ads/nn;->load(Ljava/lang/String;)V
+    const-string p2, "MaxAppOpenAdapter"
+
+    invoke-virtual {p1, p2}, Lcom/vungle/ads/BaseAd;->setAdapterAdFormat(Ljava/lang/String;)V
+
+    iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->appOpenAd:Lcom/vungle/ads/InterstitialAd;
+
+    invoke-virtual {p1, v0}, Lcom/vungle/ads/BaseFullscreenAd;->load(Ljava/lang/String;)V
 
     return-void
 .end method
 
 .method public loadInterstitialAd(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;Landroid/app/Activity;Lcom/applovin/mediation/adapter/listeners/MaxInterstitialAdapterListener;)V
-    .locals 5
+    .locals 6
 
     invoke-interface {p1}, Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;->getBidResponse()Ljava/lang/String;
 
@@ -971,11 +1253,9 @@
 
     new-instance v3, Ljava/lang/StringBuilder;
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v4, "Loading "
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     if-eqz v1, :cond_0
 
@@ -987,23 +1267,21 @@
     const-string v1, ""
 
     :goto_0
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v4, "interstitial ad for placement: "
 
-    const-string v1, "interstitial ad for placement: "
+    const-string v5, "..."
 
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v1, "..."
-
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {v3, v1, v4, v2, v5}, Lmyobfuscated/S6/a;->r(Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
     invoke-virtual {p0, v1}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->log(Ljava/lang/String;)V
+
+    invoke-direct {p0, p1}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->shouldFailAdLoadWhenSdkNotInitialized(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
 
     invoke-static {}, Lcom/vungle/ads/VungleAds;->isInitialized()Z
 
@@ -1024,35 +1302,41 @@
     :cond_1
     invoke-direct {p0, p1}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->updateUserPrivacySettings(Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;)V
 
-    new-instance p1, Lcom/vungle/ads/KLa;
+    new-instance p1, Lcom/vungle/ads/InterstitialAd;
 
     invoke-direct {p0, p2}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->getContext(Landroid/app/Activity;)Landroid/content/Context;
 
     move-result-object p2
 
-    new-instance v1, Lcom/vungle/ads/A;
+    new-instance v1, Lcom/vungle/ads/AdConfig;
 
-    invoke-direct {v1}, Lcom/vungle/ads/A;-><init>()V
+    invoke-direct {v1}, Lcom/vungle/ads/AdConfig;-><init>()V
 
-    invoke-direct {p1, p2, v2, v1}, Lcom/vungle/ads/KLa;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/vungle/ads/A;)V
+    invoke-direct {p1, p2, v2, v1}, Lcom/vungle/ads/InterstitialAd;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/vungle/ads/AdConfig;)V
 
-    iput-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->interstitialAd:Lcom/vungle/ads/KLa;
+    iput-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->interstitialAd:Lcom/vungle/ads/InterstitialAd;
 
     new-instance p2, Lcom/applovin/mediation/adapters/VungleMediationAdapter$InterstitialListener;
 
     invoke-direct {p2, p0, p3}, Lcom/applovin/mediation/adapters/VungleMediationAdapter$InterstitialListener;-><init>(Lcom/applovin/mediation/adapters/VungleMediationAdapter;Lcom/applovin/mediation/adapter/listeners/MaxInterstitialAdapterListener;)V
 
-    invoke-virtual {p1, p2}, Lcom/vungle/ads/q;->setAdListener(Lcom/vungle/ads/Ki;)V
+    invoke-virtual {p1, p2}, Lcom/vungle/ads/BaseAd;->setAdListener(Lcom/vungle/ads/BaseAdListener;)V
 
-    iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->interstitialAd:Lcom/vungle/ads/KLa;
+    iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->interstitialAd:Lcom/vungle/ads/InterstitialAd;
 
-    invoke-virtual {p1, v0}, Lcom/vungle/ads/nn;->load(Ljava/lang/String;)V
+    const-string p2, "MaxInterstitialAdapter"
+
+    invoke-virtual {p1, p2}, Lcom/vungle/ads/BaseAd;->setAdapterAdFormat(Ljava/lang/String;)V
+
+    iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->interstitialAd:Lcom/vungle/ads/InterstitialAd;
+
+    invoke-virtual {p1, v0}, Lcom/vungle/ads/BaseFullscreenAd;->load(Ljava/lang/String;)V
 
     return-void
 .end method
 
 .method public loadNativeAd(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;Landroid/app/Activity;Lcom/applovin/mediation/adapter/listeners/MaxNativeAdAdapterListener;)V
-    .locals 5
+    .locals 6
 
     invoke-interface {p1}, Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;->getBidResponse()Ljava/lang/String;
 
@@ -1068,11 +1352,9 @@
 
     new-instance v3, Ljava/lang/StringBuilder;
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v4, "Loading "
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     if-eqz v1, :cond_0
 
@@ -1084,23 +1366,21 @@
     const-string v1, ""
 
     :goto_0
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v4, "native ad for placement: "
 
-    const-string v1, "native ad for placement: "
+    const-string v5, "..."
 
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v1, "..."
-
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {v3, v1, v4, v2, v5}, Lmyobfuscated/S6/a;->r(Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
     invoke-virtual {p0, v1}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->log(Ljava/lang/String;)V
+
+    invoke-direct {p0, p1}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->shouldFailAdLoadWhenSdkNotInitialized(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
 
     invoke-static {}, Lcom/vungle/ads/VungleAds;->isInitialized()Z
 
@@ -1121,11 +1401,15 @@
     :cond_1
     invoke-direct {p0, p1}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->updateUserPrivacySettings(Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;)V
 
-    new-instance v1, Lcom/vungle/ads/Z;
+    new-instance v1, Lcom/vungle/ads/NativeAd;
 
-    invoke-direct {v1, p2, v2}, Lcom/vungle/ads/Z;-><init>(Landroid/content/Context;Ljava/lang/String;)V
+    invoke-direct {p0, p2}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->getContext(Landroid/app/Activity;)Landroid/content/Context;
 
-    iput-object v1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->nativeAd:Lcom/vungle/ads/Z;
+    move-result-object v3
+
+    invoke-direct {v1, v3, v2}, Lcom/vungle/ads/NativeAd;-><init>(Landroid/content/Context;Ljava/lang/String;)V
+
+    iput-object v1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->nativeAd:Lcom/vungle/ads/NativeAd;
 
     new-instance v2, Lcom/applovin/mediation/adapters/VungleMediationAdapter$NativeListener;
 
@@ -1135,17 +1419,23 @@
 
     invoke-direct {v2, p0, p1, p2, p3}, Lcom/applovin/mediation/adapters/VungleMediationAdapter$NativeListener;-><init>(Lcom/applovin/mediation/adapters/VungleMediationAdapter;Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;Landroid/content/Context;Lcom/applovin/mediation/adapter/listeners/MaxNativeAdAdapterListener;)V
 
-    invoke-virtual {v1, v2}, Lcom/vungle/ads/q;->setAdListener(Lcom/vungle/ads/Ki;)V
+    invoke-virtual {v1, v2}, Lcom/vungle/ads/BaseAd;->setAdListener(Lcom/vungle/ads/BaseAdListener;)V
 
-    iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->nativeAd:Lcom/vungle/ads/Z;
+    iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->nativeAd:Lcom/vungle/ads/NativeAd;
 
-    invoke-virtual {p1, v0}, Lcom/vungle/ads/q;->load(Ljava/lang/String;)V
+    const-string p2, "MaxNativeAdAdapter"
+
+    invoke-virtual {p1, p2}, Lcom/vungle/ads/BaseAd;->setAdapterAdFormat(Ljava/lang/String;)V
+
+    iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->nativeAd:Lcom/vungle/ads/NativeAd;
+
+    invoke-virtual {p1, v0}, Lcom/vungle/ads/BaseAd;->load(Ljava/lang/String;)V
 
     return-void
 .end method
 
 .method public loadRewardedAd(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;Landroid/app/Activity;Lcom/applovin/mediation/adapter/listeners/MaxRewardedAdapterListener;)V
-    .locals 5
+    .locals 6
 
     invoke-interface {p1}, Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;->getBidResponse()Ljava/lang/String;
 
@@ -1161,11 +1451,9 @@
 
     new-instance v3, Ljava/lang/StringBuilder;
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v4, "Loading "
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     if-eqz v1, :cond_0
 
@@ -1177,23 +1465,21 @@
     const-string v1, ""
 
     :goto_0
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v4, "rewarded ad for placement: "
 
-    const-string v1, "rewarded ad for placement: "
+    const-string v5, "..."
 
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v1, "..."
-
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {v3, v1, v4, v2, v5}, Lmyobfuscated/S6/a;->r(Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
     invoke-virtual {p0, v1}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->log(Ljava/lang/String;)V
+
+    invoke-direct {p0, p1}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->shouldFailAdLoadWhenSdkNotInitialized(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
 
     invoke-static {}, Lcom/vungle/ads/VungleAds;->isInitialized()Z
 
@@ -1214,29 +1500,35 @@
     :cond_1
     invoke-direct {p0, p1}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->updateUserPrivacySettings(Lcom/applovin/mediation/adapter/parameters/MaxAdapterParameters;)V
 
-    new-instance p1, Lcom/vungle/ads/Xo;
+    new-instance p1, Lcom/vungle/ads/RewardedAd;
 
     invoke-direct {p0, p2}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->getContext(Landroid/app/Activity;)Landroid/content/Context;
 
     move-result-object p2
 
-    new-instance v1, Lcom/vungle/ads/A;
+    new-instance v1, Lcom/vungle/ads/AdConfig;
 
-    invoke-direct {v1}, Lcom/vungle/ads/A;-><init>()V
+    invoke-direct {v1}, Lcom/vungle/ads/AdConfig;-><init>()V
 
-    invoke-direct {p1, p2, v2, v1}, Lcom/vungle/ads/Xo;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/vungle/ads/A;)V
+    invoke-direct {p1, p2, v2, v1}, Lcom/vungle/ads/RewardedAd;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/vungle/ads/AdConfig;)V
 
-    iput-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->rewardedAd:Lcom/vungle/ads/Xo;
+    iput-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->rewardedAd:Lcom/vungle/ads/RewardedAd;
 
     new-instance p2, Lcom/applovin/mediation/adapters/VungleMediationAdapter$RewardedListener;
 
     invoke-direct {p2, p0, p3}, Lcom/applovin/mediation/adapters/VungleMediationAdapter$RewardedListener;-><init>(Lcom/applovin/mediation/adapters/VungleMediationAdapter;Lcom/applovin/mediation/adapter/listeners/MaxRewardedAdapterListener;)V
 
-    invoke-virtual {p1, p2}, Lcom/vungle/ads/q;->setAdListener(Lcom/vungle/ads/Ki;)V
+    invoke-virtual {p1, p2}, Lcom/vungle/ads/BaseAd;->setAdListener(Lcom/vungle/ads/BaseAdListener;)V
 
-    iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->rewardedAd:Lcom/vungle/ads/Xo;
+    iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->rewardedAd:Lcom/vungle/ads/RewardedAd;
 
-    invoke-virtual {p1, v0}, Lcom/vungle/ads/nn;->load(Ljava/lang/String;)V
+    const-string p2, "MaxRewardedAdapter"
+
+    invoke-virtual {p1, p2}, Lcom/vungle/ads/BaseAd;->setAdapterAdFormat(Ljava/lang/String;)V
+
+    iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->rewardedAd:Lcom/vungle/ads/RewardedAd;
+
+    invoke-virtual {p1, v0}, Lcom/vungle/ads/BaseFullscreenAd;->load(Ljava/lang/String;)V
 
     return-void
 .end method
@@ -1244,74 +1536,74 @@
 .method public onDestroy()V
     .locals 2
 
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->bannerAd:Lcom/vungle/ads/K;
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->adViewAd:Lcom/vungle/ads/VungleBannerView;
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_0
 
-    invoke-virtual {v0, v1}, Lcom/vungle/ads/q;->setAdListener(Lcom/vungle/ads/Ki;)V
+    invoke-virtual {v0, v1}, Lcom/vungle/ads/VungleBannerView;->setAdListener(Lcom/vungle/ads/BannerAdListener;)V
 
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->bannerAd:Lcom/vungle/ads/K;
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->adViewAd:Lcom/vungle/ads/VungleBannerView;
 
-    invoke-virtual {v0}, Lcom/vungle/ads/K;->finishAd()V
+    invoke-virtual {v0}, Lcom/vungle/ads/VungleBannerView;->finishAd()V
 
-    iput-object v1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->bannerAd:Lcom/vungle/ads/K;
+    iput-object v1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->adViewAd:Lcom/vungle/ads/VungleBannerView;
 
     :cond_0
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->nativeAd:Lcom/vungle/ads/Z;
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->nativeAd:Lcom/vungle/ads/NativeAd;
 
     if-eqz v0, :cond_1
 
-    invoke-virtual {v0, v1}, Lcom/vungle/ads/q;->setAdListener(Lcom/vungle/ads/Ki;)V
+    invoke-virtual {v0, v1}, Lcom/vungle/ads/BaseAd;->setAdListener(Lcom/vungle/ads/BaseAdListener;)V
 
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->nativeAd:Lcom/vungle/ads/Z;
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->nativeAd:Lcom/vungle/ads/NativeAd;
 
-    invoke-virtual {v0}, Lcom/vungle/ads/Z;->unregisterView()V
+    invoke-virtual {v0}, Lcom/vungle/ads/NativeAd;->unregisterView()V
 
-    iput-object v1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->nativeAd:Lcom/vungle/ads/Z;
+    iput-object v1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->nativeAd:Lcom/vungle/ads/NativeAd;
 
     :cond_1
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->interstitialAd:Lcom/vungle/ads/KLa;
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->interstitialAd:Lcom/vungle/ads/InterstitialAd;
 
     if-eqz v0, :cond_2
 
-    invoke-virtual {v0, v1}, Lcom/vungle/ads/q;->setAdListener(Lcom/vungle/ads/Ki;)V
+    invoke-virtual {v0, v1}, Lcom/vungle/ads/BaseAd;->setAdListener(Lcom/vungle/ads/BaseAdListener;)V
 
-    iput-object v1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->interstitialAd:Lcom/vungle/ads/KLa;
+    iput-object v1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->interstitialAd:Lcom/vungle/ads/InterstitialAd;
 
     :cond_2
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->rewardedAd:Lcom/vungle/ads/Xo;
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->rewardedAd:Lcom/vungle/ads/RewardedAd;
 
     if-eqz v0, :cond_3
 
-    invoke-virtual {v0, v1}, Lcom/vungle/ads/q;->setAdListener(Lcom/vungle/ads/Ki;)V
+    invoke-virtual {v0, v1}, Lcom/vungle/ads/BaseAd;->setAdListener(Lcom/vungle/ads/BaseAdListener;)V
 
-    iput-object v1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->rewardedAd:Lcom/vungle/ads/Xo;
+    iput-object v1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->rewardedAd:Lcom/vungle/ads/RewardedAd;
 
     :cond_3
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->appOpenAd:Lcom/vungle/ads/KLa;
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->appOpenAd:Lcom/vungle/ads/InterstitialAd;
 
     if-eqz v0, :cond_4
 
-    invoke-virtual {v0, v1}, Lcom/vungle/ads/q;->setAdListener(Lcom/vungle/ads/Ki;)V
+    invoke-virtual {v0, v1}, Lcom/vungle/ads/BaseAd;->setAdListener(Lcom/vungle/ads/BaseAdListener;)V
 
-    iput-object v1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->appOpenAd:Lcom/vungle/ads/KLa;
+    iput-object v1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->appOpenAd:Lcom/vungle/ads/InterstitialAd;
 
     :cond_4
     return-void
 .end method
 
 .method public showAppOpenAd(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;Landroid/app/Activity;Lcom/applovin/mediation/adapter/listeners/MaxAppOpenAdapterListener;)V
-    .locals 3
+    .locals 2
 
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->appOpenAd:Lcom/vungle/ads/KLa;
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->appOpenAd:Lcom/vungle/ads/InterstitialAd;
 
     const-string v1, "..."
 
     if-eqz v0, :cond_0
 
-    invoke-virtual {v0}, Lcom/vungle/ads/q;->canPlayAd()Ljava/lang/Boolean;
+    invoke-virtual {v0}, Lcom/vungle/ads/BaseAd;->canPlayAd()Ljava/lang/Boolean;
 
     move-result-object v0
 
@@ -1323,11 +1615,9 @@
 
     new-instance p3, Ljava/lang/StringBuilder;
 
-    invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v0, "Showing app open ad for placement: "
 
-    invoke-virtual {p3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {p3, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-interface {p1}, Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;->getThirdPartyAdPlacementId()Ljava/lang/String;
 
@@ -1343,24 +1633,22 @@
 
     invoke-virtual {p0, p1}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->log(Ljava/lang/String;)V
 
-    iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->appOpenAd:Lcom/vungle/ads/KLa;
+    iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->appOpenAd:Lcom/vungle/ads/InterstitialAd;
 
     invoke-direct {p0, p2}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->getContext(Landroid/app/Activity;)Landroid/content/Context;
 
     move-result-object p2
 
-    invoke-virtual {p1, p2}, Lcom/vungle/ads/nn;->play(Landroid/content/Context;)V
+    invoke-virtual {p1, p2}, Lcom/vungle/ads/BaseFullscreenAd;->play(Landroid/content/Context;)V
 
     return-void
 
     :cond_0
     new-instance p2, Ljava/lang/StringBuilder;
 
-    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v0, "App open ad is not ready: "
 
-    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {p2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-interface {p1}, Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;->getThirdPartyAdPlacementId()Ljava/lang/String;
 
@@ -1378,15 +1666,19 @@
 
     new-instance p1, Lcom/applovin/mediation/adapter/MaxAdapterError;
 
-    const/4 p2, 0x0
+    sget-object p2, Lcom/applovin/mediation/adapter/MaxAdapterError;->AD_DISPLAY_FAILED:Lcom/applovin/mediation/adapter/MaxAdapterError;
 
-    const-string v0, "App open ad is not ready"
+    sget-object v0, Lcom/applovin/mediation/adapter/MaxAdapterError;->AD_NOT_READY:Lcom/applovin/mediation/adapter/MaxAdapterError;
 
-    const/16 v1, -0x106d
+    invoke-virtual {v0}, Lcom/applovin/impl/mediation/MaxErrorImpl;->getCode()I
 
-    const-string v2, "Ad Display Failed"
+    move-result v1
 
-    invoke-direct {p1, v1, v2, p2, v0}, Lcom/applovin/mediation/adapter/MaxAdapterError;-><init>(ILjava/lang/String;ILjava/lang/String;)V
+    invoke-virtual {v0}, Lcom/applovin/impl/mediation/MaxErrorImpl;->getMessage()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {p1, p2, v1, v0}, Lcom/applovin/mediation/adapter/MaxAdapterError;-><init>(Lcom/applovin/mediation/adapter/MaxAdapterError;ILjava/lang/String;)V
 
     invoke-interface {p3, p1}, Lcom/applovin/mediation/adapter/listeners/MaxAppOpenAdapterListener;->onAppOpenAdDisplayFailed(Lcom/applovin/mediation/adapter/MaxAdapterError;)V
 
@@ -1394,15 +1686,15 @@
 .end method
 
 .method public showInterstitialAd(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;Landroid/app/Activity;Lcom/applovin/mediation/adapter/listeners/MaxInterstitialAdapterListener;)V
-    .locals 3
+    .locals 2
 
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->interstitialAd:Lcom/vungle/ads/KLa;
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->interstitialAd:Lcom/vungle/ads/InterstitialAd;
 
     const-string v1, "..."
 
     if-eqz v0, :cond_0
 
-    invoke-virtual {v0}, Lcom/vungle/ads/q;->canPlayAd()Ljava/lang/Boolean;
+    invoke-virtual {v0}, Lcom/vungle/ads/BaseAd;->canPlayAd()Ljava/lang/Boolean;
 
     move-result-object v0
 
@@ -1414,11 +1706,9 @@
 
     new-instance p3, Ljava/lang/StringBuilder;
 
-    invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v0, "Showing interstitial ad for placement: "
 
-    invoke-virtual {p3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {p3, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-interface {p1}, Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;->getThirdPartyAdPlacementId()Ljava/lang/String;
 
@@ -1434,24 +1724,22 @@
 
     invoke-virtual {p0, p1}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->log(Ljava/lang/String;)V
 
-    iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->interstitialAd:Lcom/vungle/ads/KLa;
+    iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->interstitialAd:Lcom/vungle/ads/InterstitialAd;
 
     invoke-direct {p0, p2}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->getContext(Landroid/app/Activity;)Landroid/content/Context;
 
     move-result-object p2
 
-    invoke-virtual {p1, p2}, Lcom/vungle/ads/nn;->play(Landroid/content/Context;)V
+    invoke-virtual {p1, p2}, Lcom/vungle/ads/BaseFullscreenAd;->play(Landroid/content/Context;)V
 
     return-void
 
     :cond_0
     new-instance p2, Ljava/lang/StringBuilder;
 
-    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v0, "Interstitial ad is not ready: "
 
-    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {p2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-interface {p1}, Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;->getThirdPartyAdPlacementId()Ljava/lang/String;
 
@@ -1469,15 +1757,19 @@
 
     new-instance p1, Lcom/applovin/mediation/adapter/MaxAdapterError;
 
-    const/4 p2, 0x0
+    sget-object p2, Lcom/applovin/mediation/adapter/MaxAdapterError;->AD_DISPLAY_FAILED:Lcom/applovin/mediation/adapter/MaxAdapterError;
 
-    const-string v0, "Interstitial ad is not ready"
+    sget-object v0, Lcom/applovin/mediation/adapter/MaxAdapterError;->AD_NOT_READY:Lcom/applovin/mediation/adapter/MaxAdapterError;
 
-    const/16 v1, -0x106d
+    invoke-virtual {v0}, Lcom/applovin/impl/mediation/MaxErrorImpl;->getCode()I
 
-    const-string v2, "Ad Display Failed"
+    move-result v1
 
-    invoke-direct {p1, v1, v2, p2, v0}, Lcom/applovin/mediation/adapter/MaxAdapterError;-><init>(ILjava/lang/String;ILjava/lang/String;)V
+    invoke-virtual {v0}, Lcom/applovin/impl/mediation/MaxErrorImpl;->getMessage()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {p1, p2, v1, v0}, Lcom/applovin/mediation/adapter/MaxAdapterError;-><init>(Lcom/applovin/mediation/adapter/MaxAdapterError;ILjava/lang/String;)V
 
     invoke-interface {p3, p1}, Lcom/applovin/mediation/adapter/listeners/MaxInterstitialAdapterListener;->onInterstitialAdDisplayFailed(Lcom/applovin/mediation/adapter/MaxAdapterError;)V
 
@@ -1485,17 +1777,15 @@
 .end method
 
 .method public showRewardedAd(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;Landroid/app/Activity;Lcom/applovin/mediation/adapter/listeners/MaxRewardedAdapterListener;)V
-    .locals 3
+    .locals 2
 
-    iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->rewardedAd:Lcom/vungle/ads/Xo;
+    iget-object v0, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->rewardedAd:Lcom/vungle/ads/RewardedAd;
 
-    const/4 v1, 0x0
-
-    sget-object v1, LhZI/Qa/zNFTGVmSfnI;->ZKStoaqh:Ljava/lang/String;
+    const-string v1, "..."
 
     if-eqz v0, :cond_0
 
-    invoke-virtual {v0}, Lcom/vungle/ads/q;->canPlayAd()Ljava/lang/Boolean;
+    invoke-virtual {v0}, Lcom/vungle/ads/BaseAd;->canPlayAd()Ljava/lang/Boolean;
 
     move-result-object v0
 
@@ -1507,11 +1797,9 @@
 
     new-instance p3, Ljava/lang/StringBuilder;
 
-    invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v0, "Showing rewarded ad for placement: "
 
-    invoke-virtual {p3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {p3, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-interface {p1}, Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;->getThirdPartyAdPlacementId()Ljava/lang/String;
 
@@ -1529,24 +1817,22 @@
 
     invoke-virtual {p0, p1}, Lcom/applovin/mediation/adapters/MediationAdapterBase;->configureReward(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;)V
 
-    iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->rewardedAd:Lcom/vungle/ads/Xo;
+    iget-object p1, p0, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->rewardedAd:Lcom/vungle/ads/RewardedAd;
 
     invoke-direct {p0, p2}, Lcom/applovin/mediation/adapters/VungleMediationAdapter;->getContext(Landroid/app/Activity;)Landroid/content/Context;
 
     move-result-object p2
 
-    invoke-virtual {p1, p2}, Lcom/vungle/ads/nn;->play(Landroid/content/Context;)V
+    invoke-virtual {p1, p2}, Lcom/vungle/ads/BaseFullscreenAd;->play(Landroid/content/Context;)V
 
     return-void
 
     :cond_0
     new-instance p2, Ljava/lang/StringBuilder;
 
-    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v0, "Rewarded ad is not ready: "
 
-    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {p2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-interface {p1}, Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;->getThirdPartyAdPlacementId()Ljava/lang/String;
 
@@ -1564,15 +1850,19 @@
 
     new-instance p1, Lcom/applovin/mediation/adapter/MaxAdapterError;
 
-    const/4 p2, 0x0
+    sget-object p2, Lcom/applovin/mediation/adapter/MaxAdapterError;->AD_DISPLAY_FAILED:Lcom/applovin/mediation/adapter/MaxAdapterError;
 
-    const-string v0, "Rewarded ad is not ready"
+    sget-object v0, Lcom/applovin/mediation/adapter/MaxAdapterError;->AD_NOT_READY:Lcom/applovin/mediation/adapter/MaxAdapterError;
 
-    const/16 v1, -0x106d
+    invoke-virtual {v0}, Lcom/applovin/impl/mediation/MaxErrorImpl;->getCode()I
 
-    const-string v2, "Ad Display Failed"
+    move-result v1
 
-    invoke-direct {p1, v1, v2, p2, v0}, Lcom/applovin/mediation/adapter/MaxAdapterError;-><init>(ILjava/lang/String;ILjava/lang/String;)V
+    invoke-virtual {v0}, Lcom/applovin/impl/mediation/MaxErrorImpl;->getMessage()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {p1, p2, v1, v0}, Lcom/applovin/mediation/adapter/MaxAdapterError;-><init>(Lcom/applovin/mediation/adapter/MaxAdapterError;ILjava/lang/String;)V
 
     invoke-interface {p3, p1}, Lcom/applovin/mediation/adapter/listeners/MaxRewardedAdapterListener;->onRewardedAdDisplayFailed(Lcom/applovin/mediation/adapter/MaxAdapterError;)V
 

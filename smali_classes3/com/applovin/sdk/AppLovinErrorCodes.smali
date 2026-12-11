@@ -15,6 +15,8 @@
 
 .field public static final INVALID_AD_TOKEN:I = -0x8
 
+.field public static final INVALID_BODY:I = -0x3e8
+
 .field public static final INVALID_RESPONSE:I = -0x320
 
 .field public static final INVALID_URL:I = -0x384
@@ -26,6 +28,8 @@
 .field public static final NO_NETWORK:I = -0x3f1
 
 .field public static final SDK_DISABLED:I = -0x16
+
+.field public static final UNABLE_TO_PRECACHE_HTML_RESOURCES:I = -0xcb
 
 .field public static final UNABLE_TO_PRECACHE_IMAGE_RESOURCES:I = -0xc9
 

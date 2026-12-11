@@ -1,0 +1,206 @@
+ {
+	"mapping": [
+		{
+			"touchpoint": "default",
+			"screen": "default"
+		}
+	],
+	"screens": [
+		{
+			"screen_name": "default",
+			"close_button": {
+				"alignment": "left",
+				"show": true
+			},
+			"tabs": [
+				{
+					"id": "plus",
+					"selected": false,
+					"title": "Plus",
+					"badge": "__Essentials__",
+					"gradient_type": "gold"
+				},
+				{
+					"id": "pro",
+					"selected": true,
+					"title": "Pro",
+					"badge": "__More power__",
+					"gradient_type": "gold"
+				}
+			],
+			"plus_subscribed": {
+				"banner": {
+					"url": "https://cdn140.picsart.com/80251654523598324250.webp",
+					"type": "image"
+				},
+				"title": "__Increased access with Pro__",
+				"subtitle": "__Think bigger and design faster with increased access to all AI-powered tools and premium content.__",
+				"radio_buttons": {
+					"buttons": [
+						{
+							"right_text_second": "%s",
+							"right_text_first": "__Total__",
+							"had_right_text_second": "%s",
+							"had_right_text_first": "__Total__",
+							"selected": true,
+							"buy_button_text": "__Continue with 7-day free trial__",
+							"had_buy_button_text": "__Continue__",
+							"buy_button_sub_text": "",
+							"had_buy_button_sub_text": "blank",
+							"style": "fill",
+							"text_color": "#FFFFFF",
+							"bg_color": "#158380",
+							"package_id": "subscription_pro_yearly",
+							"sub_button_text": "__Renews automatically. Cancel anytime.__",
+							"sub_button_text_color": "#888888",
+							"title": "__12 Months: %m/mo__",
+							"had_title": "__12 Months: %m/mo__",
+							"had_subtitle": "blank",
+							"title_color": "#222222",
+							"disabled_text_color": "#222222"
+						},
+						{
+							"selected": false,
+							"buy_button_text": "__Continue__",
+							"style": "stroke",
+							"text_color": "#158380",
+							"bg_color": "#158380",
+							"second_package_id": "subscription_pro_monthly",
+							"package_id": "subscription_pro_monthly",
+							"sub_button_text": "__Renews automatically. Cancel anytime.__",
+							"sub_button_text_color": "#888888",
+							"title": "__1 Month: %s__",
+							"disabled_stroke_color": "#b0b0b0",
+							"title_color": "#222222",
+							"disabled_text_color": "#222222"
+						}
+					],
+					"continue_button_view": {
+						"text_color": "#FFFFFF",
+						"style": "fill",
+						"accent_colors": [
+							"#158380",
+							"#158380"
+						]
+					},
+					"purchase_on_select": false
+				}
+				
+			},
+			"plus": {
+				"banner": {
+					"url": "https://cdn140.picsart.com/80251654523598324250.webp",
+					"type": "image"
+				},
+				"title": "__Your starter-pack with Plus__",
+				"subtitle": "__Design effortlessly, with cutting-edge premium tools not available on the free plan.__",
+				"radio_buttons": {
+					"buttons": [
+						{
+							"right_text_second": "%s",
+							"right_text_first": "__Total__",
+							"had_right_text_second": "%s",
+							"had_right_text_first": "__Total__",
+							"selected": true,
+							"buy_button_text": "__Continue with 3-day free trial__",
+							"had_buy_button_text": "__Continue__",
+							"buy_button_sub_text": "",
+							"had_buy_button_sub_text": "blank",
+							"style": "fill",
+							"text_color": "#FFFFFF",
+							"bg_color": "#158380",
+							"package_id": "subscription_plus_tier_yearly",
+							"sub_button_text": "__Renews automatically. Cancel anytime.__",
+							"sub_button_text_color": "#888888",
+							"title": "__12 Months: %m/mo__",
+							"had_title": "__12 Months: %m/mo__",
+							"had_subtitle": "blank",
+							"title_color": "#222222",
+							"disabled_text_color": "#222222"
+						},
+						{
+							"selected": false,
+							"buy_button_text": "__Continue__",
+							"style": "stroke",
+							"text_color": "#158380",
+							"bg_color": "#158380",
+							"package_id": "subscription_plus_tier_monthly",
+							"sub_button_text": "__Renews automatically. Cancel anytime.__",
+							"sub_button_text_color": "#888888",
+							"title": "__1 Month: %s__",
+							"disabled_stroke_color": "#b0b0b0",
+							"title_color": "#222222",
+							"disabled_text_color": "#222222"
+						}
+					],
+					"continue_button_view": {
+						"text_color": "#FFFFFF",
+						"style": "fill",
+						"accent_colors": [
+							"#158380",
+							"#158380"
+						]
+					},
+					"purchase_on_select": false
+				}
+			},
+			"pro": {
+				"banner": {
+					"url": "https://cdn140.picsart.com/80251654523598324250.webp",
+					"type": "image"
+				},
+				"title": "__Increased access with Pro__",
+				"subtitle": "__Think bigger and design faster with increased access to all AI-powered tools and premium content.__",
+				"radio_buttons": {
+					"buttons": [
+						{
+							"right_text_second": "%s",
+							"right_text_first": "__Total__",
+							"had_right_text_second": "%s",
+							"had_right_text_first": "__Total__",
+							"selected": true,
+							"buy_button_text": "__Continue with 7-day free trial__",
+							"had_buy_button_text": "__Continue__",
+							"buy_button_sub_text": "",
+							"had_buy_button_sub_text": "blank",
+							"style": "fill",
+							"text_color": "#FFFFFF",
+							"bg_color": "#158380",
+							"package_id": "subscription_pro_yearly",
+							"sub_button_text": "__Renews automatically. Cancel anytime.__",
+							"sub_button_text_color": "#888888",
+							"title": "__12 Months: %m/mo__",
+							"had_title": "__12 Months: %m/mo__",
+							"had_subtitle": "blank",
+							"title_color": "#222222",
+							"disabled_text_color": "#222222"
+						},
+						{
+							"selected": false,
+							"buy_button_text": "__Continue__",
+							"style": "stroke",
+							"text_color": "#158380",
+							"bg_color": "#158380",
+							"package_id": "subscription_pro_monthly",
+							"sub_button_text": "__Renews automatically. Cancel anytime.__",
+							"sub_button_text_color": "#888888",
+							"title": "__1 Month: %s__",
+							"disabled_stroke_color": "#b0b0b0",
+							"title_color": "#222222",
+							"disabled_text_color": "#222222"
+						}
+					],
+					"continue_button_view": {
+						"text_color": "#FFFFFF",
+						"style": "fill",
+						"accent_colors": [
+							"#158380",
+							"#158380"
+						]
+					},
+					"purchase_on_select": false
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,9 @@
+{
+  "typing_on_try_photo": true,
+  "typing_on_try_video": true,
+  "character_limitation": 1000,
+  "enable_floating_cta": false,
+  "show_color_chooser": false,
+  "top_button_type": "alignment",
+  "ai_writer_ui": "none"
+}

@@ -1,0 +1,61 @@
+{
+  "version": 0,
+  "enabled": true,
+  "positions": [
+    {
+      "id": "default",
+      "center": {
+        "x": 100,
+        "y": 100
+      },
+      "padding": {
+        "x": 2,
+        "y": 2
+      },
+      "x_btn_position": "top_left"
+    },
+    {
+      "id": "story",
+      "center": {
+        "x": 100,
+        "y": 100
+      },
+      "padding": {
+        "x": 20,
+        "y": 2
+      },
+      "x_btn_position": "top_left"
+    }
+  ],
+  "presets": [
+    {
+      "theme": "default",
+      "styles": [
+        {
+          "url": "https://cdn140.picsart.com/39454503042444525668.svg",
+          "position_id": "default",
+          "min_ratio": 0,
+          "max_ratio": 0.56,
+          "scale": 0.2
+        },
+        {
+          "url": "https://cdn140.picsart.com/39454503042444525668.svg",
+          "position_id": "story",
+          "min_ratio": 0.56,
+          "max_ratio": 0.57,
+          "scale": 0.2
+        },
+        {
+          "url": "https://cdn140.picsart.com/39454503042444525668.svg",
+          "position_id": "default",
+          "min_ratio": 0.57,
+          "max_ratio": -1,
+          "scale": 0.2
+        }
+      ]
+    }
+  ]
+}
+
+
+

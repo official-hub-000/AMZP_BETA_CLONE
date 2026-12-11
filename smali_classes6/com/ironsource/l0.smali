@@ -1,0 +1,134 @@
+.class public final Lcom/ironsource/l0;
+.super Ljava/lang/Object;
+
+
+# static fields
+.field public static final a:Lcom/ironsource/l0;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Lcom/ironsource/l0;
+
+    invoke-direct {v0}, Lcom/ironsource/l0;-><init>()V
+
+    sput-object v0, Lcom/ironsource/l0;->a:Lcom/ironsource/l0;
+
+    return-void
+.end method
+
+.method private constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public static final a()I
+    .locals 3
+    .annotation build Landroid/annotation/SuppressLint;
+        value = {
+            "WrongConstant",
+            "NewApi"
+        }
+    .end annotation
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1e
+
+    const/4 v2, 0x0
+
+    if-ge v0, v1, :cond_0
+
+    return v2
+
+    :cond_0
+    const v0, 0xf4240
+
+    :try_start_0
+    invoke-static {v0}, Landroid/os/ext/SdkExtensions;->getExtensionVersion(I)I
+
+    move-result v0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    return v0
+
+    :catch_0
+    move-exception v0
+
+    invoke-static {}, Lcom/ironsource/n4;->d()Lcom/ironsource/n4;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v0}, Lcom/ironsource/n4;->a(Ljava/lang/Throwable;)V
+
+    return v2
+.end method
+
+.method public static final a(Landroid/content/Context;)Lmyobfuscated/c/a;
+    .locals 2
+    .annotation build Landroid/annotation/SuppressLint;
+        value = {
+            "NewApi"
+        }
+    .end annotation
+
+    const-string v0, "context"
+
+    invoke-static {p0, v0}, Lmyobfuscated/Rk0/j;->j(Ljava/lang/Object;Ljava/lang/String;)V
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1e
+
+    if-lt v0, v1, :cond_2
+
+    invoke-static {}, Lcom/ironsource/l0;->a()I
+
+    move-result v0
+
+    const/4 v1, 0x4
+
+    if-ge v0, v1, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    :try_start_0
+    const-class v0, Lmyobfuscated/c/a;
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    if-nez p0, :cond_1
+
+    goto :goto_0
+
+    :cond_1
+    new-instance p0, Ljava/lang/ClassCastException;
+
+    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
+
+    throw p0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    :cond_2
+    :goto_0
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method public static synthetic b()V
+    .locals 0
+
+    return-void
+.end method

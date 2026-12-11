@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:layout_gravity="center_horizontal" android:id="@id/ivIcon" android:layout_width="48.0dp" android:layout_height="48.0dp" app:srcCompat="@drawable/icon_assignment_turned_in" />
+    <com.ds.picsart.view.text.PicsartTextView android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/tvTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:contentDescription="privacy_req_terms_title" />
+</LinearLayout>

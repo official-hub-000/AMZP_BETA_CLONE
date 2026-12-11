@@ -1,0 +1,90 @@
+{
+    "graph": {
+        "castedBias": {
+            "inputs": {
+                "input": "params:bias.value"
+            },
+            "kernel": "Cast"
+        },
+        "castedScaleFactor": {
+            "inputs": {
+                "input": "params:scaleFactor.value"
+            },
+            "kernel": "Cast"
+        },
+        "effect": {
+            "inputs": {
+                "bias": "castedBias.output",
+                "scaleFactor": "castedScaleFactor.output",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "ConvolutionEffect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "effect.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "name": "Sharpen",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                1000
+            ],
+            "name": "bias",
+            "private": true,
+            "type": "int",
+            "value": 0
+        },
+        {
+            "min_max": [
+                1,
+                1000
+            ],
+            "name": "scaleFactor",
+            "private": true,
+            "type": "int",
+            "value": 1
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "fade": {
+                "param": {
+                    "auto_value": "(width*height - 3264*2448) * 70 / (512*384 - 3264*2448) + (width*height - 512*384) * 50 / (3264*2448 - 512*384)",
+                    "source": "inputs:input_image",
+                    "value": 25
+                }
+            },
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

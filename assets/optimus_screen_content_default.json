@@ -1,0 +1,238 @@
+[
+  {
+    "content_id": "default",
+    "title": {
+      "id": "title_pro_id",
+      "is_enabled": true
+    },
+    "subtitle": {
+      "id": "subtitle_pro_id",
+      "is_enabled": true
+    },
+    "close_button": {
+      "id": "close_button_id",
+      "is_enabled": true
+    },
+    "banner": {
+      "id": "creative_id",
+      "is_enabled": true
+    },
+    "radio_buttons": {
+      "buttons": [
+        {
+          "id": "pro_yearly_trial",
+          "is_selected": true,
+          "selected_bg_color": "backgroundColors.tint2",
+          "disabled_text_color": "textColors.tint3"
+        },
+        {
+          "id": "pro_monthly",
+          "is_selected": false,
+          "selected_bg_color": "backgroundColors.tint2",
+          "disabled_text_color": "textColors.tint3"
+        }
+      ],
+      "purchase_on_select": true
+    }
+  },
+  {
+    "content_id": "plus_tab_default",
+    "title": {
+      "id": "title_plus_id",
+      "is_enabled": true
+    },
+    "subtitle": {
+      "id": "subtitle_plus_id",
+      "is_enabled": true
+    },
+    "close_button": {
+      "id": "close_button_id",
+      "is_enabled": true
+    },
+    "banner": {
+      "id": "creative_id",
+      "is_enabled": true
+    },
+    "secondary_button": {
+      "id": "secondary_button_id",
+      "is_enabled": true
+    },
+    "radio_buttons": {
+      "buttons": [
+        {
+          "id": "plus_yearly_trial",
+          "is_selected": true,
+          "selected_bg_color": "backgroundColors.tint2",
+          "disabled_text_color": "textColors.tint3"
+        },
+        {
+          "id": "plus_monthly",
+          "is_selected": false,
+          "selected_bg_color": "backgroundColors.tint2",
+          "disabled_text_color": "textColors.tint3"
+        }
+      ],
+      "purchase_on_select": true
+    }
+  },
+  {
+    "content_id": "pro_tab_default",
+    "title": {
+      "id": "title_pro_id",
+      "is_enabled": true
+    },
+    "subtitle": {
+      "id": "subtitle_pro_id",
+      "is_enabled": false
+    },
+    "close_button": {
+      "id": "close_button_id",
+      "is_enabled": true
+    },
+    "banner": {
+      "id": "creative_id",
+      "is_enabled": true
+    },
+    "banner_placeholder": {
+      "id": "creative_id",
+      "is_enabled": true
+    },
+    "secondary_button": {
+      "id": "secondary_button_id",
+      "is_enabled": false
+    },
+    "radio_buttons": {
+      "buttons": [
+        {
+          "id": "pro_yearly_trial",
+          "is_selected": true,
+          "selected_bg_color": "backgroundColors.tint2",
+          "disabled_text_color": "textColors.tint3"
+        },
+        {
+          "id": "pro_monthly_goldie",
+          "is_selected": false,
+          "selected_bg_color": "backgroundColors.tint2",
+          "disabled_text_color": "textColors.tint3"
+        }
+      ],
+      "purchase_on_select": true
+    }
+  },
+  {
+    "content_id": "default_web",
+    "title": {
+      "id": "title_pro_id",
+      "is_enabled": true
+    },
+    "subtitle": {
+      "id": "subtitle_pro_id",
+      "is_enabled": true
+    },
+    "close_button": {
+      "id": "close_button_id",
+      "is_enabled": true
+    },
+    "banner": {
+      "id": "creative_id",
+      "is_enabled": true
+    },
+    "radio_buttons": {
+      "buttons": [
+        {
+          "id": "pro_yearly_trial_web",
+          "is_selected": true,
+          "selected_bg_color": "backgroundColors.tint2",
+          "disabled_text_color": "textColors.tint3"
+        },
+        {
+          "id": "pro_monthly_web",
+          "is_selected": false,
+          "selected_bg_color": "backgroundColors.tint2",
+          "disabled_text_color": "textColors.tint3"
+        }
+      ],
+      "purchase_on_select": true
+    }
+  },
+  {
+    "content_id": "plus_tab_default_web",
+    "title": {
+      "id": "title_plus_id",
+      "is_enabled": true
+    },
+    "subtitle": {
+      "id": "subtitle_plus_id",
+      "is_enabled": true
+    },
+    "close_button": {
+      "id": "close_button_id",
+      "is_enabled": true
+    },
+    "banner": {
+      "id": "creative_id",
+      "is_enabled": true
+    },
+    "secondary_button": {
+      "id": "secondary_button_id",
+      "is_enabled": true
+    },
+    "radio_buttons": {
+      "buttons": [
+        {
+          "id": "plus_yearly_trial_web",
+          "is_selected": true,
+          "selected_bg_color": "backgroundColors.tint2",
+          "disabled_text_color": "textColors.tint3"
+        },
+        {
+          "id": "plus_monthly_web",
+          "is_selected": false,
+          "selected_bg_color": "backgroundColors.tint2",
+          "disabled_text_color": "textColors.tint3"
+        }
+      ],
+      "purchase_on_select": true
+    }
+  },
+  {
+    "content_id": "pro_tab_default_web",
+    "title": {
+      "id": "title_pro_id",
+      "is_enabled": true
+    },
+    "subtitle": {
+      "id": "subtitle_pro_id",
+      "is_enabled": true
+    },
+    "close_button": {
+      "id": "close_button_id",
+      "is_enabled": true
+    },
+    "banner": {
+      "id": "creative_id",
+      "is_enabled": true
+    },
+    "secondary_button": {
+      "id": "secondary_button_id",
+      "is_enabled": true
+    },
+    "radio_buttons": {
+      "buttons": [
+        {
+          "id": "pro_yearly_trial_web",
+          "is_selected": true,
+          "selected_bg_color": "backgroundColors.tint2",
+          "disabled_text_color": "textColors.tint3"
+        },
+        {
+          "id": "pro_monthly_goldie_web",
+          "is_selected": false,
+          "selected_bg_color": "backgroundColors.tint2",
+          "disabled_text_color": "textColors.tint3"
+        }
+      ],
+      "purchase_on_select": true
+    }
+  }
+]

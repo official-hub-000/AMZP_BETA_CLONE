@@ -3,54 +3,51 @@
 
 # interfaces
 .implements Landroid/widget/Checkable;
-.implements LgN/Zv9;
+.implements Lmyobfuscated/Dh/y;
 
 
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Lcom/google/android/material/button/MaterialButton$SavedState;,
-        Lcom/google/android/material/button/MaterialButton$xfY;
+        Lcom/google/android/material/button/MaterialButton$SavedState;
     }
 .end annotation
 
 
 # static fields
-.field private static final F:[I
+.field public static final r:[I
 
-.field private static final cv:[I
-
-.field private static final d:I
+.field public static final s:[I
 
 
 # instance fields
-.field private E:Ljava/lang/String;
+.field public final d:Lmyobfuscated/jh/b;
 
-.field private final H:Ljava/util/LinkedHashSet;
+.field public final e:Ljava/util/LinkedHashSet;
 
-.field private K:Z
+.field public f:Lmyobfuscated/jh/a;
 
-.field private Q:I
+.field public g:Landroid/graphics/PorterDuff$Mode;
 
-.field private R:Z
+.field public h:Landroid/content/res/ColorStateList;
 
-.field private T:Lcom/google/android/material/button/MaterialButton$xfY;
+.field public i:Landroid/graphics/drawable/Drawable;
 
-.field private ah:I
+.field public j:Ljava/lang/String;
 
-.field private ak:I
+.field public k:I
 
-.field private db:Landroid/graphics/PorterDuff$Mode;
+.field public l:I
 
-.field private f:I
+.field public m:I
 
-.field private l:Landroid/graphics/drawable/Drawable;
+.field public n:I
 
-.field private final q:Lcom/google/android/material/button/xfY;
+.field public o:Z
 
-.field private w:Landroid/content/res/ColorStateList;
+.field public p:Z
 
-.field private z:I
+.field public q:I
 
 
 # direct methods
@@ -63,7 +60,7 @@
 
     move-result-object v0
 
-    sput-object v0, Lcom/google/android/material/button/MaterialButton;->cv:[I
+    sput-object v0, Lcom/google/android/material/button/MaterialButton;->r:[I
 
     const v0, 0x10100a0
 
@@ -71,388 +68,349 @@
 
     move-result-object v0
 
-    sput-object v0, Lcom/google/android/material/button/MaterialButton;->F:[I
-
-    sget v0, LsfJ/Enc;->IB:I
-
-    sput v0, Lcom/google/android/material/button/MaterialButton;->d:I
+    sput-object v0, Lcom/google/android/material/button/MaterialButton;->s:[I
 
     return-void
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .locals 1
+    .locals 8
 
-    sget v0, LsfJ/A;->LV:I
+    const v3, 0x7f0403c5
 
-    invoke-direct {p0, p1, p2, v0}, Lcom/google/android/material/button/MaterialButton;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+    const v6, 0x7f1505d0
 
-    return-void
-.end method
-
-.method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 6
-
-    sget v4, Lcom/google/android/material/button/MaterialButton;->d:I
-
-    invoke-static {p1, p2, p3, v4}, LpSR/xfY;->cD(Landroid/content/Context;Landroid/util/AttributeSet;II)Landroid/content/Context;
+    invoke-static {p1, p2, v3, v6}, Lmyobfuscated/Jh/a;->a(Landroid/content/Context;Landroid/util/AttributeSet;II)Landroid/content/Context;
 
     move-result-object p1
 
-    invoke-direct {p0, p1, p2, p3}, Landroidx/appcompat/widget/AppCompatButton;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+    invoke-direct {p0, p1, p2, v3}, Landroidx/appcompat/widget/AppCompatButton;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
 
     new-instance p1, Ljava/util/LinkedHashSet;
 
     invoke-direct {p1}, Ljava/util/LinkedHashSet;-><init>()V
 
-    iput-object p1, p0, Lcom/google/android/material/button/MaterialButton;->H:Ljava/util/LinkedHashSet;
+    iput-object p1, p0, Lcom/google/android/material/button/MaterialButton;->e:Ljava/util/LinkedHashSet;
 
     const/4 p1, 0x0
 
-    iput-boolean p1, p0, Lcom/google/android/material/button/MaterialButton;->K:Z
+    iput-boolean p1, p0, Lcom/google/android/material/button/MaterialButton;->o:Z
 
-    iput-boolean p1, p0, Lcom/google/android/material/button/MaterialButton;->R:Z
+    iput-boolean p1, p0, Lcom/google/android/material/button/MaterialButton;->p:Z
 
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
 
-    sget-object v2, LsfJ/F;->Pf:[I
+    const v4, 0x7f1505d0
 
     new-array v5, p1, [I
 
+    sget-object v2, Lmyobfuscated/ch/a;->w:[I
+
     move-object v1, p2
 
-    move v3, p3
-
-    invoke-static/range {v0 .. v5}, Lcom/google/android/material/internal/et;->ojl(Landroid/content/Context;Landroid/util/AttributeSet;[III[I)Landroid/content/res/TypedArray;
+    invoke-static/range {v0 .. v5}, Lmyobfuscated/vh/m;->m(Landroid/content/Context;Landroid/util/AttributeSet;[III[I)Landroid/content/res/TypedArray;
 
     move-result-object p2
 
-    sget p3, LsfJ/F;->mM:I
+    const/16 v2, 0xc
 
-    invoke-virtual {p2, p3, p1}, Landroid/content/res/TypedArray;->getDimensionPixelSize(II)I
+    invoke-virtual {p2, v2, p1}, Landroid/content/res/TypedArray;->getDimensionPixelSize(II)I
 
-    move-result p3
+    move-result v2
 
-    iput p3, p0, Lcom/google/android/material/button/MaterialButton;->f:I
+    iput v2, p0, Lcom/google/android/material/button/MaterialButton;->n:I
 
-    sget p3, LsfJ/F;->im:I
+    const/16 v2, 0xf
 
-    const/4 v2, -0x1
+    const/4 v4, -0x1
 
-    invoke-virtual {p2, p3, v2}, Landroid/content/res/TypedArray;->getInt(II)I
+    invoke-virtual {p2, v2, v4}, Landroid/content/res/TypedArray;->getInt(II)I
 
-    move-result p3
+    move-result v2
 
-    sget-object v2, Landroid/graphics/PorterDuff$Mode;->SRC_IN:Landroid/graphics/PorterDuff$Mode;
+    sget-object v5, Landroid/graphics/PorterDuff$Mode;->SRC_IN:Landroid/graphics/PorterDuff$Mode;
 
-    invoke-static {p3, v2}, Lcom/google/android/material/internal/MY;->X(ILandroid/graphics/PorterDuff$Mode;)Landroid/graphics/PorterDuff$Mode;
+    invoke-static {v2, v5}, Lmyobfuscated/vh/m;->n(ILandroid/graphics/PorterDuff$Mode;)Landroid/graphics/PorterDuff$Mode;
 
-    move-result-object p3
+    move-result-object v2
 
-    iput-object p3, p0, Lcom/google/android/material/button/MaterialButton;->db:Landroid/graphics/PorterDuff$Mode;
-
-    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
-
-    move-result-object p3
-
-    sget v2, LsfJ/F;->y:I
-
-    invoke-static {p3, p2, v2}, LE9/CU;->hUw(Landroid/content/Context;Landroid/content/res/TypedArray;I)Landroid/content/res/ColorStateList;
-
-    move-result-object p3
-
-    iput-object p3, p0, Lcom/google/android/material/button/MaterialButton;->w:Landroid/content/res/ColorStateList;
+    iput-object v2, p0, Lcom/google/android/material/button/MaterialButton;->g:Landroid/graphics/PorterDuff$Mode;
 
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
-    move-result-object p3
+    move-result-object v2
 
-    sget v2, LsfJ/F;->Sbn:I
+    const/16 v7, 0xe
 
-    invoke-static {p3, p2, v2}, LE9/CU;->x(Landroid/content/Context;Landroid/content/res/TypedArray;I)Landroid/graphics/drawable/Drawable;
+    invoke-static {v2, p2, v7}, Lmyobfuscated/zJ/d;->c(Landroid/content/Context;Landroid/content/res/TypedArray;I)Landroid/content/res/ColorStateList;
 
-    move-result-object p3
+    move-result-object v2
 
-    iput-object p3, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
+    iput-object v2, p0, Lcom/google/android/material/button/MaterialButton;->h:Landroid/content/res/ColorStateList;
 
-    sget p3, LsfJ/F;->ND:I
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
-    const/4 v2, 0x1
+    move-result-object v2
 
-    invoke-virtual {p2, p3, v2}, Landroid/content/res/TypedArray;->getInteger(II)I
+    const/16 v7, 0xa
 
-    move-result p3
+    invoke-static {v2, p2, v7}, Lmyobfuscated/zJ/d;->f(Landroid/content/Context;Landroid/content/res/TypedArray;I)Landroid/graphics/drawable/Drawable;
 
-    iput p3, p0, Lcom/google/android/material/button/MaterialButton;->z:I
+    move-result-object v2
 
-    sget p3, LsfJ/F;->Sr:I
+    iput-object v2, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
 
-    invoke-virtual {p2, p3, p1}, Landroid/content/res/TypedArray;->getDimensionPixelSize(II)I
+    const/16 v2, 0xb
 
-    move-result p3
+    const/4 v7, 0x1
 
-    iput p3, p0, Lcom/google/android/material/button/MaterialButton;->ah:I
+    invoke-virtual {p2, v2, v7}, Landroid/content/res/TypedArray;->getInteger(II)I
 
-    invoke-static {v0, v1, v3, v4}, LgN/Enc;->R6(Landroid/content/Context;Landroid/util/AttributeSet;II)LgN/Enc$A;
+    move-result v2
 
-    move-result-object p3
+    iput v2, p0, Lcom/google/android/material/button/MaterialButton;->q:I
 
-    invoke-virtual {p3}, LgN/Enc$A;->w()LgN/Enc;
+    const/16 v2, 0xd
 
-    move-result-object p3
+    invoke-virtual {p2, v2, p1}, Landroid/content/res/TypedArray;->getDimensionPixelSize(II)I
 
-    new-instance v0, Lcom/google/android/material/button/xfY;
+    move-result v2
 
-    invoke-direct {v0, p0, p3}, Lcom/google/android/material/button/xfY;-><init>(Lcom/google/android/material/button/MaterialButton;LgN/Enc;)V
+    iput v2, p0, Lcom/google/android/material/button/MaterialButton;->k:I
 
-    iput-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
-
-    invoke-virtual {v0, p2}, Lcom/google/android/material/button/xfY;->IB(Landroid/content/res/TypedArray;)V
-
-    invoke-virtual {p2}, Landroid/content/res/TypedArray;->recycle()V
-
-    iget p2, p0, Lcom/google/android/material/button/MaterialButton;->f:I
-
-    invoke-virtual {p0, p2}, Landroid/widget/TextView;->setCompoundDrawablePadding(I)V
-
-    iget-object p2, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
-
-    if-eqz p2, :cond_0
-
-    move p1, v2
-
-    :cond_0
-    invoke-direct {p0, p1}, Lcom/google/android/material/button/MaterialButton;->X(Z)V
-
-    return-void
-.end method
-
-.method private H()V
-    .locals 2
-
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->cD()Z
-
-    move-result v0
-
-    const/4 v1, 0x0
-
-    if-eqz v0, :cond_0
-
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
-
-    invoke-static {p0, v0, v1, v1, v1}, Landroidx/core/widget/D;->T(Landroid/widget/TextView;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
-
-    return-void
-
-    :cond_0
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->j()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_1
-
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
-
-    invoke-static {p0, v1, v1, v0, v1}, Landroidx/core/widget/D;->T(Landroid/widget/TextView;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
-
-    return-void
-
-    :cond_1
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->x()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_2
-
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
-
-    invoke-static {p0, v1, v0, v1, v1}, Landroidx/core/widget/D;->T(Landroid/widget/TextView;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
-
-    :cond_2
-    return-void
-.end method
-
-.method private R6()Z
-    .locals 2
-
-    invoke-static {p0}, Lw9w/Xo;->f(Landroid/view/View;)I
-
-    move-result v0
-
-    const/4 v1, 0x1
-
-    if-ne v0, v1, :cond_0
-
-    return v1
-
-    :cond_0
-    const/4 v0, 0x0
-
-    return v0
-.end method
-
-.method private X(Z)V
-    .locals 6
-
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
-
-    const/4 v1, 0x1
-
-    if-eqz v0, :cond_3
-
-    invoke-static {v0}, LAa/xfY;->IB(Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
+    invoke-static {v0, v1, v3, v6}, Lmyobfuscated/Dh/n;->b(Landroid/content/Context;Landroid/util/AttributeSet;II)Lmyobfuscated/Dh/m;
 
     move-result-object v0
 
-    invoke-virtual {v0}, Landroid/graphics/drawable/Drawable;->mutate()Landroid/graphics/drawable/Drawable;
+    invoke-virtual {v0}, Lmyobfuscated/Dh/m;->a()Lmyobfuscated/Dh/n;
 
     move-result-object v0
 
-    iput-object v0, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
+    new-instance v1, Lmyobfuscated/jh/b;
 
-    iget-object v2, p0, Lcom/google/android/material/button/MaterialButton;->w:Landroid/content/res/ColorStateList;
+    invoke-direct {v1, p0, v0}, Lmyobfuscated/jh/b;-><init>(Lcom/google/android/material/button/MaterialButton;Lmyobfuscated/Dh/n;)V
 
-    invoke-static {v0, v2}, LAa/xfY;->pM1(Landroid/graphics/drawable/Drawable;Landroid/content/res/ColorStateList;)V
+    iput-object v1, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->db:Landroid/graphics/PorterDuff$Mode;
+    invoke-virtual {p2, v7, p1}, Landroid/content/res/TypedArray;->getDimensionPixelOffset(II)I
 
-    if-eqz v0, :cond_0
+    move-result v0
 
-    iget-object v2, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
+    iput v0, v1, Lmyobfuscated/jh/b;->c:I
 
-    invoke-static {v2, v0}, LAa/xfY;->l(Landroid/graphics/drawable/Drawable;Landroid/graphics/PorterDuff$Mode;)V
+    const/4 v0, 0x2
+
+    invoke-virtual {p2, v0, p1}, Landroid/content/res/TypedArray;->getDimensionPixelOffset(II)I
+
+    move-result v0
+
+    iput v0, v1, Lmyobfuscated/jh/b;->d:I
+
+    const/4 v0, 0x3
+
+    invoke-virtual {p2, v0, p1}, Landroid/content/res/TypedArray;->getDimensionPixelOffset(II)I
+
+    move-result v0
+
+    iput v0, v1, Lmyobfuscated/jh/b;->e:I
+
+    const/4 v0, 0x4
+
+    invoke-virtual {p2, v0, p1}, Landroid/content/res/TypedArray;->getDimensionPixelOffset(II)I
+
+    move-result v0
+
+    iput v0, v1, Lmyobfuscated/jh/b;->f:I
+
+    const/16 v0, 0x8
+
+    invoke-virtual {p2, v0}, Landroid/content/res/TypedArray;->hasValue(I)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    invoke-virtual {p2, v0, v4}, Landroid/content/res/TypedArray;->getDimensionPixelSize(II)I
+
+    move-result v0
+
+    iput v0, v1, Lmyobfuscated/jh/b;->g:I
+
+    iget-object v2, v1, Lmyobfuscated/jh/b;->b:Lmyobfuscated/Dh/n;
+
+    int-to-float v0, v0
+
+    invoke-virtual {v2}, Lmyobfuscated/Dh/n;->e()Lmyobfuscated/Dh/m;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v0}, Lmyobfuscated/Dh/m;->b(F)V
+
+    invoke-virtual {v2}, Lmyobfuscated/Dh/m;->a()Lmyobfuscated/Dh/n;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Lmyobfuscated/jh/b;->c(Lmyobfuscated/Dh/n;)V
+
+    iput-boolean v7, v1, Lmyobfuscated/jh/b;->p:Z
 
     :cond_0
-    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->ah:I
+    const/16 v0, 0x14
 
-    if-eqz v0, :cond_1
+    invoke-virtual {p2, v0, p1}, Landroid/content/res/TypedArray;->getDimensionPixelSize(II)I
+
+    move-result v0
+
+    iput v0, v1, Lmyobfuscated/jh/b;->h:I
+
+    const/4 v0, 0x7
+
+    invoke-virtual {p2, v0, v4}, Landroid/content/res/TypedArray;->getInt(II)I
+
+    move-result v0
+
+    invoke-static {v0, v5}, Lmyobfuscated/vh/m;->n(ILandroid/graphics/PorterDuff$Mode;)Landroid/graphics/PorterDuff$Mode;
+
+    move-result-object v0
+
+    iput-object v0, v1, Lmyobfuscated/jh/b;->i:Landroid/graphics/PorterDuff$Mode;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    const/4 v2, 0x6
+
+    invoke-static {v0, p2, v2}, Lmyobfuscated/zJ/d;->c(Landroid/content/Context;Landroid/content/res/TypedArray;I)Landroid/content/res/ColorStateList;
+
+    move-result-object v0
+
+    iput-object v0, v1, Lmyobfuscated/jh/b;->j:Landroid/content/res/ColorStateList;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    const/16 v2, 0x13
+
+    invoke-static {v0, p2, v2}, Lmyobfuscated/zJ/d;->c(Landroid/content/Context;Landroid/content/res/TypedArray;I)Landroid/content/res/ColorStateList;
+
+    move-result-object v0
+
+    iput-object v0, v1, Lmyobfuscated/jh/b;->k:Landroid/content/res/ColorStateList;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    const/16 v2, 0x10
+
+    invoke-static {v0, p2, v2}, Lmyobfuscated/zJ/d;->c(Landroid/content/Context;Landroid/content/res/TypedArray;I)Landroid/content/res/ColorStateList;
+
+    move-result-object v0
+
+    iput-object v0, v1, Lmyobfuscated/jh/b;->l:Landroid/content/res/ColorStateList;
+
+    const/4 v0, 0x5
+
+    invoke-virtual {p2, v0, p1}, Landroid/content/res/TypedArray;->getBoolean(IZ)Z
+
+    move-result v0
+
+    iput-boolean v0, v1, Lmyobfuscated/jh/b;->q:Z
+
+    const/16 v0, 0x9
+
+    invoke-virtual {p2, v0, p1}, Landroid/content/res/TypedArray;->getDimensionPixelSize(II)I
+
+    move-result v0
+
+    iput v0, v1, Lmyobfuscated/jh/b;->t:I
+
+    const/16 v0, 0x15
+
+    invoke-virtual {p2, v0, v7}, Landroid/content/res/TypedArray;->getBoolean(IZ)Z
+
+    move-result v0
+
+    iput-boolean v0, v1, Lmyobfuscated/jh/b;->r:Z
+
+    sget-object v0, Lmyobfuscated/F1/h0;->a:Ljava/util/WeakHashMap;
+
+    invoke-virtual {p0}, Landroid/view/View;->getPaddingStart()I
+
+    move-result v0
+
+    invoke-virtual {p0}, Landroid/view/View;->getPaddingTop()I
+
+    move-result v2
+
+    invoke-virtual {p0}, Landroid/view/View;->getPaddingEnd()I
+
+    move-result v3
+
+    invoke-virtual {p0}, Landroid/view/View;->getPaddingBottom()I
+
+    move-result v4
+
+    invoke-virtual {p2, p1}, Landroid/content/res/TypedArray;->hasValue(I)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_1
+
+    iput-boolean v7, v1, Lmyobfuscated/jh/b;->o:Z
+
+    iget-object v5, v1, Lmyobfuscated/jh/b;->j:Landroid/content/res/ColorStateList;
+
+    invoke-virtual {p0, v5}, Lcom/google/android/material/button/MaterialButton;->setSupportBackgroundTintList(Landroid/content/res/ColorStateList;)V
+
+    iget-object v5, v1, Lmyobfuscated/jh/b;->i:Landroid/graphics/PorterDuff$Mode;
+
+    invoke-virtual {p0, v5}, Lcom/google/android/material/button/MaterialButton;->setSupportBackgroundTintMode(Landroid/graphics/PorterDuff$Mode;)V
 
     goto :goto_0
 
     :cond_1
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
-
-    invoke-virtual {v0}, Landroid/graphics/drawable/Drawable;->getIntrinsicWidth()I
-
-    move-result v0
+    invoke-virtual {v1}, Lmyobfuscated/jh/b;->e()V
 
     :goto_0
-    iget v2, p0, Lcom/google/android/material/button/MaterialButton;->ah:I
+    iget v5, v1, Lmyobfuscated/jh/b;->c:I
 
-    if-eqz v2, :cond_2
+    add-int/2addr v0, v5
 
-    goto :goto_1
-
-    :cond_2
-    iget-object v2, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
-
-    invoke-virtual {v2}, Landroid/graphics/drawable/Drawable;->getIntrinsicHeight()I
-
-    move-result v2
-
-    :goto_1
-    iget-object v3, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
-
-    iget v4, p0, Lcom/google/android/material/button/MaterialButton;->Q:I
-
-    iget v5, p0, Lcom/google/android/material/button/MaterialButton;->ak:I
-
-    add-int/2addr v0, v4
+    iget v5, v1, Lmyobfuscated/jh/b;->e:I
 
     add-int/2addr v2, v5
 
-    invoke-virtual {v3, v4, v5, v0, v2}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
+    iget v5, v1, Lmyobfuscated/jh/b;->d:I
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
+    add-int/2addr v3, v5
 
-    invoke-virtual {v0, v1, p1}, Landroid/graphics/drawable/Drawable;->setVisible(ZZ)Z
+    iget v1, v1, Lmyobfuscated/jh/b;->f:I
 
-    :cond_3
-    if-eqz p1, :cond_4
+    add-int/2addr v4, v1
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->H()V
+    invoke-virtual {p0, v0, v2, v3, v4}, Landroid/view/View;->setPaddingRelative(IIII)V
+
+    invoke-virtual {p2}, Landroid/content/res/TypedArray;->recycle()V
+
+    iget p2, p0, Lcom/google/android/material/button/MaterialButton;->n:I
+
+    invoke-virtual {p0, p2}, Landroid/widget/TextView;->setCompoundDrawablePadding(I)V
+
+    iget-object p2, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
+
+    if-eqz p2, :cond_2
+
+    move p1, v7
+
+    :cond_2
+    invoke-virtual {p0, p1}, Lcom/google/android/material/button/MaterialButton;->c(Z)V
 
     return-void
-
-    :cond_4
-    invoke-static {p0}, Landroidx/core/widget/D;->hUw(Landroid/widget/TextView;)[Landroid/graphics/drawable/Drawable;
-
-    move-result-object p1
-
-    const/4 v0, 0x0
-
-    aget-object v0, p1, v0
-
-    aget-object v1, p1, v1
-
-    const/4 v2, 0x2
-
-    aget-object p1, p1, v2
-
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->cD()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_5
-
-    iget-object v2, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
-
-    if-ne v0, v2, :cond_7
-
-    :cond_5
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->j()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_6
-
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
-
-    if-ne p1, v0, :cond_7
-
-    :cond_6
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->x()Z
-
-    move-result p1
-
-    if-eqz p1, :cond_8
-
-    iget-object p1, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
-
-    if-eq v1, p1, :cond_8
-
-    :cond_7
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->H()V
-
-    :cond_8
-    return-void
-.end method
-
-.method private cD()Z
-    .locals 3
-
-    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->z:I
-
-    const/4 v1, 0x1
-
-    if-eq v0, v1, :cond_1
-
-    const/4 v2, 0x2
-
-    if-ne v0, v2, :cond_0
-
-    goto :goto_0
-
-    :cond_0
-    const/4 v0, 0x0
-
-    return v0
-
-    :cond_1
-    :goto_0
-    return v1
 .end method
 
 .method private getActualTextAlignment()Landroid/text/Layout$Alignment;
@@ -595,13 +553,13 @@
 
     invoke-direct {v2}, Landroid/graphics/Rect;-><init>()V
 
+    const/4 v3, 0x0
+
     invoke-virtual {v1}, Ljava/lang/String;->length()I
 
-    move-result v3
+    move-result v4
 
-    const/4 v4, 0x0
-
-    invoke-virtual {v0, v1, v4, v3, v2}, Landroid/graphics/Paint;->getTextBounds(Ljava/lang/String;IILandroid/graphics/Rect;)V
+    invoke-virtual {v0, v1, v3, v4, v2}, Landroid/graphics/Paint;->getTextBounds(Ljava/lang/String;IILandroid/graphics/Rect;)V
 
     invoke-virtual {v2}, Landroid/graphics/Rect;->height()I
 
@@ -664,39 +622,253 @@
     return v0
 .end method
 
-.method private j()Z
-    .locals 2
 
-    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->z:I
+# virtual methods
+.method public final a()Z
+    .locals 1
 
-    const/4 v1, 0x3
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    if-eq v0, v1, :cond_1
+    if-eqz v0, :cond_0
 
-    const/4 v1, 0x4
+    iget-boolean v0, v0, Lmyobfuscated/jh/b;->o:Z
 
-    if-ne v0, v1, :cond_0
+    if-nez v0, :cond_0
 
-    goto :goto_0
+    const/4 v0, 0x1
+
+    return v0
 
     :cond_0
     const/4 v0, 0x0
 
     return v0
-
-    :cond_1
-    :goto_0
-    const/4 v0, 0x1
-
-    return v0
 .end method
 
-.method private ojl(II)V
-    .locals 5
+.method public final b()V
+    .locals 3
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
+    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->q:I
 
-    if-eqz v0, :cond_c
+    const/4 v1, 0x1
+
+    const/4 v2, 0x0
+
+    if-eq v0, v1, :cond_5
+
+    const/4 v1, 0x2
+
+    if-ne v0, v1, :cond_0
+
+    goto :goto_2
+
+    :cond_0
+    const/4 v1, 0x3
+
+    if-eq v0, v1, :cond_4
+
+    const/4 v1, 0x4
+
+    if-ne v0, v1, :cond_1
+
+    goto :goto_1
+
+    :cond_1
+    const/16 v1, 0x10
+
+    if-eq v0, v1, :cond_3
+
+    const/16 v1, 0x20
+
+    if-ne v0, v1, :cond_2
+
+    goto :goto_0
+
+    :cond_2
+    return-void
+
+    :cond_3
+    :goto_0
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
+
+    invoke-virtual {p0, v2, v0, v2, v2}, Landroid/widget/TextView;->setCompoundDrawablesRelative(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    return-void
+
+    :cond_4
+    :goto_1
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
+
+    invoke-virtual {p0, v2, v2, v0, v2}, Landroid/widget/TextView;->setCompoundDrawablesRelative(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    return-void
+
+    :cond_5
+    :goto_2
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
+
+    invoke-virtual {p0, v0, v2, v2, v2}, Landroid/widget/TextView;->setCompoundDrawablesRelative(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    return-void
+.end method
+
+.method public final c(Z)V
+    .locals 6
+
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
+
+    const/4 v1, 0x1
+
+    if-eqz v0, :cond_3
+
+    invoke-virtual {v0}, Landroid/graphics/drawable/Drawable;->mutate()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
+
+    iget-object v2, p0, Lcom/google/android/material/button/MaterialButton;->h:Landroid/content/res/ColorStateList;
+
+    invoke-static {v0, v2}, Lmyobfuscated/w1/a;->h(Landroid/graphics/drawable/Drawable;Landroid/content/res/ColorStateList;)V
+
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->g:Landroid/graphics/PorterDuff$Mode;
+
+    if-eqz v0, :cond_0
+
+    iget-object v2, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
+
+    invoke-static {v2, v0}, Lmyobfuscated/w1/a;->i(Landroid/graphics/drawable/Drawable;Landroid/graphics/PorterDuff$Mode;)V
+
+    :cond_0
+    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->k:I
+
+    if-eqz v0, :cond_1
+
+    goto :goto_0
+
+    :cond_1
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
+
+    invoke-virtual {v0}, Landroid/graphics/drawable/Drawable;->getIntrinsicWidth()I
+
+    move-result v0
+
+    :goto_0
+    iget v2, p0, Lcom/google/android/material/button/MaterialButton;->k:I
+
+    if-eqz v2, :cond_2
+
+    goto :goto_1
+
+    :cond_2
+    iget-object v2, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
+
+    invoke-virtual {v2}, Landroid/graphics/drawable/Drawable;->getIntrinsicHeight()I
+
+    move-result v2
+
+    :goto_1
+    iget-object v3, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
+
+    iget v4, p0, Lcom/google/android/material/button/MaterialButton;->l:I
+
+    iget v5, p0, Lcom/google/android/material/button/MaterialButton;->m:I
+
+    add-int/2addr v0, v4
+
+    add-int/2addr v2, v5
+
+    invoke-virtual {v3, v4, v5, v0, v2}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
+
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
+
+    invoke-virtual {v0, v1, p1}, Landroid/graphics/drawable/Drawable;->setVisible(ZZ)Z
+
+    :cond_3
+    if-eqz p1, :cond_4
+
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->b()V
+
+    return-void
+
+    :cond_4
+    invoke-virtual {p0}, Landroid/widget/TextView;->getCompoundDrawablesRelative()[Landroid/graphics/drawable/Drawable;
+
+    move-result-object p1
+
+    const/4 v0, 0x0
+
+    aget-object v0, p1, v0
+
+    aget-object v2, p1, v1
+
+    const/4 v3, 0x2
+
+    aget-object p1, p1, v3
+
+    iget v4, p0, Lcom/google/android/material/button/MaterialButton;->q:I
+
+    if-eq v4, v1, :cond_5
+
+    if-ne v4, v3, :cond_6
+
+    :cond_5
+    iget-object v1, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
+
+    if-ne v0, v1, :cond_c
+
+    :cond_6
+    const/4 v0, 0x3
+
+    if-eq v4, v0, :cond_7
+
+    const/4 v0, 0x4
+
+    if-ne v4, v0, :cond_8
+
+    :cond_7
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
+
+    if-ne p1, v0, :cond_c
+
+    :cond_8
+    const/16 p1, 0x10
+
+    if-eq v4, p1, :cond_a
+
+    const/16 p1, 0x20
+
+    if-ne v4, p1, :cond_9
+
+    goto :goto_2
+
+    :cond_9
+    return-void
+
+    :cond_a
+    :goto_2
+    iget-object p1, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
+
+    if-eq v2, p1, :cond_b
+
+    goto :goto_3
+
+    :cond_b
+    return-void
+
+    :cond_c
+    :goto_3
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->b()V
+
+    return-void
+.end method
+
+.method public final d(II)V
+    .locals 6
+
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
+
+    if-eqz v0, :cond_10
 
     invoke-virtual {p0}, Landroid/widget/TextView;->getLayout()Landroid/text/Layout;
 
@@ -704,60 +876,72 @@
 
     if-nez v0, :cond_0
 
-    goto/16 :goto_3
+    goto/16 :goto_5
 
     :cond_0
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->cD()Z
+    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->q:I
 
-    move-result v0
+    const/4 v1, 0x3
 
-    const/4 v1, 0x2
+    const/4 v2, 0x4
 
-    const/4 v2, 0x0
+    const/4 v3, 0x1
 
-    if-nez v0, :cond_4
+    const/4 v4, 0x2
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->j()Z
+    const/4 v5, 0x0
 
-    move-result v0
+    if-eq v0, v3, :cond_7
 
-    if-eqz v0, :cond_1
+    if-ne v0, v4, :cond_1
+
+    goto :goto_1
+
+    :cond_1
+    if-eq v0, v1, :cond_7
+
+    if-ne v0, v2, :cond_2
+
+    goto :goto_1
+
+    :cond_2
+    const/16 p1, 0x10
+
+    if-eq v0, p1, :cond_4
+
+    const/16 v1, 0x20
+
+    if-ne v0, v1, :cond_3
 
     goto :goto_0
 
-    :cond_1
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->x()Z
+    :cond_3
+    return-void
 
-    move-result p1
+    :cond_4
+    :goto_0
+    iput v5, p0, Lcom/google/android/material/button/MaterialButton;->l:I
 
-    if-eqz p1, :cond_c
+    if-ne v0, p1, :cond_5
 
-    iput v2, p0, Lcom/google/android/material/button/MaterialButton;->Q:I
+    iput v5, p0, Lcom/google/android/material/button/MaterialButton;->m:I
 
-    iget p1, p0, Lcom/google/android/material/button/MaterialButton;->z:I
-
-    const/16 v0, 0x10
-
-    if-ne p1, v0, :cond_2
-
-    iput v2, p0, Lcom/google/android/material/button/MaterialButton;->ak:I
-
-    invoke-direct {p0, v2}, Lcom/google/android/material/button/MaterialButton;->X(Z)V
+    invoke-virtual {p0, v5}, Lcom/google/android/material/button/MaterialButton;->c(Z)V
 
     return-void
 
-    :cond_2
-    iget p1, p0, Lcom/google/android/material/button/MaterialButton;->ah:I
+    :cond_5
+    iget p1, p0, Lcom/google/android/material/button/MaterialButton;->k:I
 
-    if-nez p1, :cond_3
+    if-nez p1, :cond_6
 
-    iget-object p1, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
+    iget-object p1, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
 
     invoke-virtual {p1}, Landroid/graphics/drawable/Drawable;->getIntrinsicHeight()I
 
     move-result p1
 
-    :cond_3
+    :cond_6
     invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->getTextHeight()I
 
     move-result v0
@@ -772,7 +956,7 @@
 
     sub-int/2addr p2, p1
 
-    iget p1, p0, Lcom/google/android/material/button/MaterialButton;->f:I
+    iget p1, p0, Lcom/google/android/material/button/MaterialButton;->n:I
 
     sub-int/2addr p2, p1
 
@@ -782,88 +966,84 @@
 
     sub-int/2addr p2, p1
 
-    div-int/2addr p2, v1
+    div-int/2addr p2, v4
 
-    invoke-static {v2, p2}, Ljava/lang/Math;->max(II)I
+    invoke-static {v5, p2}, Ljava/lang/Math;->max(II)I
 
     move-result p1
 
-    iget p2, p0, Lcom/google/android/material/button/MaterialButton;->ak:I
+    iget p2, p0, Lcom/google/android/material/button/MaterialButton;->m:I
 
-    if-eq p2, p1, :cond_c
+    if-eq p2, p1, :cond_10
 
-    iput p1, p0, Lcom/google/android/material/button/MaterialButton;->ak:I
+    iput p1, p0, Lcom/google/android/material/button/MaterialButton;->m:I
 
-    invoke-direct {p0, v2}, Lcom/google/android/material/button/MaterialButton;->X(Z)V
+    invoke-virtual {p0, v5}, Lcom/google/android/material/button/MaterialButton;->c(Z)V
 
     return-void
 
-    :cond_4
-    :goto_0
-    iput v2, p0, Lcom/google/android/material/button/MaterialButton;->ak:I
+    :cond_7
+    :goto_1
+    iput v5, p0, Lcom/google/android/material/button/MaterialButton;->m:I
 
     invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->getActualTextAlignment()Landroid/text/Layout$Alignment;
 
     move-result-object p2
 
-    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->z:I
+    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->q:I
 
-    const/4 v3, 0x1
+    if-eq v0, v3, :cond_f
 
-    if-eq v0, v3, :cond_b
+    if-eq v0, v1, :cond_f
 
-    const/4 v4, 0x3
-
-    if-eq v0, v4, :cond_b
-
-    if-ne v0, v1, :cond_5
+    if-ne v0, v4, :cond_8
 
     sget-object v1, Landroid/text/Layout$Alignment;->ALIGN_NORMAL:Landroid/text/Layout$Alignment;
 
-    if-eq p2, v1, :cond_b
+    if-eq p2, v1, :cond_f
 
-    :cond_5
-    const/4 v1, 0x4
-
-    if-ne v0, v1, :cond_6
+    :cond_8
+    if-ne v0, v2, :cond_9
 
     sget-object v0, Landroid/text/Layout$Alignment;->ALIGN_OPPOSITE:Landroid/text/Layout$Alignment;
 
-    if-ne p2, v0, :cond_6
+    if-ne p2, v0, :cond_9
 
-    goto :goto_2
+    goto :goto_4
 
-    :cond_6
-    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->ah:I
+    :cond_9
+    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->k:I
 
-    if-nez v0, :cond_7
+    if-nez v0, :cond_a
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
 
     invoke-virtual {v0}, Landroid/graphics/drawable/Drawable;->getIntrinsicWidth()I
 
     move-result v0
 
-    :cond_7
+    :cond_a
     invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->getTextLayoutWidth()I
 
-    move-result v4
+    move-result v1
 
-    sub-int/2addr p1, v4
+    sub-int/2addr p1, v1
 
-    invoke-static {p0}, Lw9w/Xo;->nvG(Landroid/view/View;)I
+    sget-object v1, Lmyobfuscated/F1/h0;->a:Ljava/util/WeakHashMap;
 
-    move-result v4
+    invoke-virtual {p0}, Landroid/view/View;->getPaddingEnd()I
 
-    sub-int/2addr p1, v4
+    move-result v1
 
-    sub-int/2addr p1, v0
-
-    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->f:I
+    sub-int/2addr p1, v1
 
     sub-int/2addr p1, v0
 
-    invoke-static {p0}, Lw9w/Xo;->Z5u(Landroid/view/View;)I
+    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->n:I
+
+    sub-int/2addr p1, v0
+
+    invoke-virtual {p0}, Landroid/view/View;->getPaddingStart()I
 
     move-result v0
 
@@ -871,107 +1051,65 @@
 
     sget-object v0, Landroid/text/Layout$Alignment;->ALIGN_CENTER:Landroid/text/Layout$Alignment;
 
-    if-ne p2, v0, :cond_8
+    if-ne p2, v0, :cond_b
 
     div-int/lit8 p1, p1, 0x2
 
-    :cond_8
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->R6()Z
+    :cond_b
+    invoke-virtual {p0}, Landroid/view/View;->getLayoutDirection()I
 
     move-result p2
 
-    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->z:I
+    if-ne p2, v3, :cond_c
 
-    if-ne v0, v1, :cond_9
+    move p2, v3
 
-    goto :goto_1
+    goto :goto_2
 
-    :cond_9
-    move v3, v2
+    :cond_c
+    move p2, v5
 
-    :goto_1
-    if-eq p2, v3, :cond_a
+    :goto_2
+    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->q:I
+
+    if-ne v0, v2, :cond_d
+
+    goto :goto_3
+
+    :cond_d
+    move v3, v5
+
+    :goto_3
+    if-eq p2, v3, :cond_e
 
     neg-int p1, p1
 
-    :cond_a
-    iget p2, p0, Lcom/google/android/material/button/MaterialButton;->Q:I
+    :cond_e
+    iget p2, p0, Lcom/google/android/material/button/MaterialButton;->l:I
 
-    if-eq p2, p1, :cond_c
+    if-eq p2, p1, :cond_10
 
-    iput p1, p0, Lcom/google/android/material/button/MaterialButton;->Q:I
+    iput p1, p0, Lcom/google/android/material/button/MaterialButton;->l:I
 
-    invoke-direct {p0, v2}, Lcom/google/android/material/button/MaterialButton;->X(Z)V
+    invoke-virtual {p0, v5}, Lcom/google/android/material/button/MaterialButton;->c(Z)V
 
     return-void
 
-    :cond_b
-    :goto_2
-    iput v2, p0, Lcom/google/android/material/button/MaterialButton;->Q:I
+    :cond_f
+    :goto_4
+    iput v5, p0, Lcom/google/android/material/button/MaterialButton;->l:I
 
-    invoke-direct {p0, v2}, Lcom/google/android/material/button/MaterialButton;->X(Z)V
+    invoke-virtual {p0, v5}, Lcom/google/android/material/button/MaterialButton;->c(Z)V
 
-    :cond_c
-    :goto_3
+    :cond_10
+    :goto_5
     return-void
 .end method
 
-.method private q()Z
+.method public getA11yClassName()Ljava/lang/String;
     .locals 1
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
-
-    if-eqz v0, :cond_0
-
-    invoke-virtual {v0}, Lcom/google/android/material/button/xfY;->pM1()Z
-
-    move-result v0
-
-    if-nez v0, :cond_0
-
-    const/4 v0, 0x1
-
-    return v0
-
-    :cond_0
-    const/4 v0, 0x0
-
-    return v0
-.end method
-
-.method private x()Z
-    .locals 2
-
-    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->z:I
-
-    const/16 v1, 0x10
-
-    if-eq v0, v1, :cond_1
-
-    const/16 v1, 0x20
-
-    if-ne v0, v1, :cond_0
-
-    goto :goto_0
-
-    :cond_0
-    const/4 v0, 0x0
-
-    return v0
-
-    :cond_1
-    :goto_0
-    const/4 v0, 0x1
-
-    return v0
-.end method
-
-
-# virtual methods
-.method getA11yClassName()Ljava/lang/String;
-    .locals 1
-
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->E:Ljava/lang/String;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->j:Ljava/lang/String;
 
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
@@ -979,14 +1117,16 @@
 
     if-nez v0, :cond_0
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->E:Ljava/lang/String;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->j:Ljava/lang/String;
 
     return-object v0
 
     :cond_0
-    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->hUw()Z
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    move-result v0
+    if-eqz v0, :cond_1
+
+    iget-boolean v0, v0, Lmyobfuscated/jh/b;->q:Z
 
     if-eqz v0, :cond_1
 
@@ -1028,17 +1168,15 @@
 .method public getCornerRadius()I
     .locals 1
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0}, Lcom/google/android/material/button/xfY;->j()I
-
-    move-result v0
+    iget v0, v0, Lmyobfuscated/jh/b;->g:I
 
     return v0
 
@@ -1051,7 +1189,7 @@
 .method public getIcon()Landroid/graphics/drawable/Drawable;
     .locals 1
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
 
     return-object v0
 .end method
@@ -1059,7 +1197,7 @@
 .method public getIconGravity()I
     .locals 1
 
-    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->z:I
+    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->q:I
 
     return v0
 .end method
@@ -1067,7 +1205,7 @@
 .method public getIconPadding()I
     .locals 1
 
-    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->f:I
+    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->n:I
 
     return v0
 .end method
@@ -1075,7 +1213,7 @@
 .method public getIconSize()I
     .locals 1
 
-    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->ah:I
+    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->k:I
 
     return v0
 .end method
@@ -1083,7 +1221,7 @@
 .method public getIconTint()Landroid/content/res/ColorStateList;
     .locals 1
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->w:Landroid/content/res/ColorStateList;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->h:Landroid/content/res/ColorStateList;
 
     return-object v0
 .end method
@@ -1091,7 +1229,7 @@
 .method public getIconTintMode()Landroid/graphics/PorterDuff$Mode;
     .locals 1
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->db:Landroid/graphics/PorterDuff$Mode;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->g:Landroid/graphics/PorterDuff$Mode;
 
     return-object v0
 .end method
@@ -1099,11 +1237,9 @@
 .method public getInsetBottom()I
     .locals 1
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0}, Lcom/google/android/material/button/xfY;->cD()I
-
-    move-result v0
+    iget v0, v0, Lmyobfuscated/jh/b;->f:I
 
     return v0
 .end method
@@ -1111,11 +1247,9 @@
 .method public getInsetTop()I
     .locals 1
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0}, Lcom/google/android/material/button/xfY;->x()I
-
-    move-result v0
+    iget v0, v0, Lmyobfuscated/jh/b;->e:I
 
     return v0
 .end method
@@ -1123,17 +1257,15 @@
 .method public getRippleColor()Landroid/content/res/ColorStateList;
     .locals 1
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0}, Lcom/google/android/material/button/xfY;->X()Landroid/content/res/ColorStateList;
-
-    move-result-object v0
+    iget-object v0, v0, Lmyobfuscated/jh/b;->l:Landroid/content/res/ColorStateList;
 
     return-object v0
 
@@ -1143,20 +1275,18 @@
     return-object v0
 .end method
 
-.method public getShapeAppearanceModel()LgN/Enc;
+.method public getShapeAppearanceModel()Lmyobfuscated/Dh/n;
     .locals 2
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0}, Lcom/google/android/material/button/xfY;->ojl()LgN/Enc;
-
-    move-result-object v0
+    iget-object v0, v0, Lmyobfuscated/jh/b;->b:Lmyobfuscated/Dh/n;
 
     return-object v0
 
@@ -1173,17 +1303,15 @@
 .method public getStrokeColor()Landroid/content/res/ColorStateList;
     .locals 1
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0}, Lcom/google/android/material/button/xfY;->uKP()Landroid/content/res/ColorStateList;
-
-    move-result-object v0
+    iget-object v0, v0, Lmyobfuscated/jh/b;->k:Landroid/content/res/ColorStateList;
 
     return-object v0
 
@@ -1196,17 +1324,15 @@
 .method public getStrokeWidth()I
     .locals 1
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0}, Lcom/google/android/material/button/xfY;->T()I
-
-    move-result v0
+    iget v0, v0, Lmyobfuscated/jh/b;->h:I
 
     return v0
 
@@ -1219,17 +1345,15 @@
 .method public getSupportBackgroundTintList()Landroid/content/res/ColorStateList;
     .locals 1
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0}, Lcom/google/android/material/button/xfY;->db()Landroid/content/res/ColorStateList;
-
-    move-result-object v0
+    iget-object v0, v0, Lmyobfuscated/jh/b;->j:Landroid/content/res/ColorStateList;
 
     return-object v0
 
@@ -1244,17 +1368,15 @@
 .method public getSupportBackgroundTintMode()Landroid/graphics/PorterDuff$Mode;
     .locals 1
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0}, Lcom/google/android/material/button/xfY;->w()Landroid/graphics/PorterDuff$Mode;
-
-    move-result-object v0
+    iget-object v0, v0, Lmyobfuscated/jh/b;->i:Landroid/graphics/PorterDuff$Mode;
 
     return-object v0
 
@@ -1266,87 +1388,66 @@
     return-object v0
 .end method
 
-.method public hUw()Z
+.method public final isChecked()Z
     .locals 1
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-boolean v0, p0, Lcom/google/android/material/button/MaterialButton;->o:Z
 
-    if-eqz v0, :cond_0
+    return v0
+.end method
 
-    invoke-virtual {v0}, Lcom/google/android/material/button/xfY;->l()Z
+.method public final onAttachedToWindow()V
+    .locals 2
+
+    invoke-super {p0}, Landroid/widget/Button;->onAttachedToWindow()V
+
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    const/4 v0, 0x1
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    return v0
+    const/4 v1, 0x0
 
-    :cond_0
-    const/4 v0, 0x0
-
-    return v0
-.end method
-
-.method public isChecked()Z
-    .locals 1
-
-    iget-boolean v0, p0, Lcom/google/android/material/button/MaterialButton;->K:Z
-
-    return v0
-.end method
-
-.method protected onAttachedToWindow()V
-    .locals 1
-
-    invoke-super {p0}, Landroid/view/View;->onAttachedToWindow()V
-
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
-
-    invoke-virtual {v0}, Lcom/google/android/material/button/xfY;->q()LgN/cY;
+    invoke-virtual {v0, v1}, Lmyobfuscated/jh/b;->b(Z)Lmyobfuscated/Dh/i;
 
     move-result-object v0
 
-    invoke-static {p0, v0}, LgN/c;->q(Landroid/view/View;LgN/cY;)V
+    invoke-static {p0, v0}, Lmyobfuscated/Ck0/l;->h0(Landroid/view/View;Lmyobfuscated/Dh/i;)V
 
     :cond_0
     return-void
 .end method
 
-.method protected onCreateDrawableState(I)[I
+.method public final onCreateDrawableState(I)[I
     .locals 1
 
     add-int/lit8 p1, p1, 0x2
 
-    invoke-super {p0, p1}, Landroid/view/View;->onCreateDrawableState(I)[I
+    invoke-super {p0, p1}, Landroid/widget/Button;->onCreateDrawableState(I)[I
 
     move-result-object p1
 
-    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->hUw()Z
-
-    move-result v0
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
     if-eqz v0, :cond_0
 
-    sget-object v0, Lcom/google/android/material/button/MaterialButton;->cv:[I
+    iget-boolean v0, v0, Lmyobfuscated/jh/b;->q:Z
+
+    if-eqz v0, :cond_0
+
+    sget-object v0, Lcom/google/android/material/button/MaterialButton;->r:[I
 
     invoke-static {p1, v0}, Landroid/view/View;->mergeDrawableStates([I[I)[I
 
     :cond_0
-    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->isChecked()Z
-
-    move-result v0
+    iget-boolean v0, p0, Lcom/google/android/material/button/MaterialButton;->o:Z
 
     if-eqz v0, :cond_1
 
-    sget-object v0, Lcom/google/android/material/button/MaterialButton;->F:[I
+    sget-object v0, Lcom/google/android/material/button/MaterialButton;->s:[I
 
     invoke-static {p1, v0}, Landroid/view/View;->mergeDrawableStates([I[I)[I
 
@@ -1354,7 +1455,7 @@
     return-object p1
 .end method
 
-.method public onInitializeAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V
+.method public final onInitializeAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V
     .locals 1
 
     invoke-super {p0, p1}, Landroidx/appcompat/widget/AppCompatButton;->onInitializeAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V
@@ -1365,16 +1466,14 @@
 
     invoke-virtual {p1, v0}, Landroid/view/accessibility/AccessibilityRecord;->setClassName(Ljava/lang/CharSequence;)V
 
-    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->isChecked()Z
-
-    move-result v0
+    iget-boolean v0, p0, Lcom/google/android/material/button/MaterialButton;->o:Z
 
     invoke-virtual {p1, v0}, Landroid/view/accessibility/AccessibilityRecord;->setChecked(Z)V
 
     return-void
 .end method
 
-.method public onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
+.method public final onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
     .locals 1
 
     invoke-super {p0, p1}, Landroidx/appcompat/widget/AppCompatButton;->onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
@@ -1385,15 +1484,25 @@
 
     invoke-virtual {p1, v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->setClassName(Ljava/lang/CharSequence;)V
 
-    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->hUw()Z
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    move-result v0
+    if-eqz v0, :cond_0
 
+    iget-boolean v0, v0, Lmyobfuscated/jh/b;->q:Z
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    :goto_0
     invoke-virtual {p1, v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->setCheckable(Z)V
 
-    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->isChecked()Z
-
-    move-result v0
+    iget-boolean v0, p0, Lcom/google/android/material/button/MaterialButton;->o:Z
 
     invoke-virtual {p1, v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->setChecked(Z)V
 
@@ -1406,7 +1515,7 @@
     return-void
 .end method
 
-.method protected onLayout(ZIIII)V
+.method public final onLayout(ZIIII)V
     .locals 0
 
     invoke-super/range {p0 .. p5}, Landroidx/appcompat/widget/AppCompatButton;->onLayout(ZIIII)V
@@ -1421,57 +1530,55 @@
 
     move-result p3
 
-    invoke-direct {p0, p2, p3}, Lcom/google/android/material/button/MaterialButton;->ojl(II)V
+    invoke-virtual {p0, p2, p3}, Lcom/google/android/material/button/MaterialButton;->d(II)V
 
     return-void
 .end method
 
-.method public onRestoreInstanceState(Landroid/os/Parcelable;)V
+.method public final onRestoreInstanceState(Landroid/os/Parcelable;)V
     .locals 1
 
     instance-of v0, p1, Lcom/google/android/material/button/MaterialButton$SavedState;
 
     if-nez v0, :cond_0
 
-    invoke-super {p0, p1}, Landroid/view/View;->onRestoreInstanceState(Landroid/os/Parcelable;)V
+    invoke-super {p0, p1}, Landroid/widget/Button;->onRestoreInstanceState(Landroid/os/Parcelable;)V
 
     return-void
 
     :cond_0
     check-cast p1, Lcom/google/android/material/button/MaterialButton$SavedState;
 
-    invoke-virtual {p1}, Landroidx/customview/view/AbsSavedState;->hUw()Landroid/os/Parcelable;
+    iget-object v0, p1, Landroidx/customview/view/AbsSavedState;->a:Landroid/os/Parcelable;
 
-    move-result-object v0
+    invoke-super {p0, v0}, Landroid/widget/Button;->onRestoreInstanceState(Landroid/os/Parcelable;)V
 
-    invoke-super {p0, v0}, Landroid/view/View;->onRestoreInstanceState(Landroid/os/Parcelable;)V
-
-    iget-boolean p1, p1, Lcom/google/android/material/button/MaterialButton$SavedState;->x:Z
+    iget-boolean p1, p1, Lcom/google/android/material/button/MaterialButton$SavedState;->c:Z
 
     invoke-virtual {p0, p1}, Lcom/google/android/material/button/MaterialButton;->setChecked(Z)V
 
     return-void
 .end method
 
-.method public onSaveInstanceState()Landroid/os/Parcelable;
+.method public final onSaveInstanceState()Landroid/os/Parcelable;
     .locals 2
 
-    invoke-super {p0}, Landroid/view/View;->onSaveInstanceState()Landroid/os/Parcelable;
+    invoke-super {p0}, Landroid/widget/Button;->onSaveInstanceState()Landroid/os/Parcelable;
 
     move-result-object v0
 
     new-instance v1, Lcom/google/android/material/button/MaterialButton$SavedState;
 
-    invoke-direct {v1, v0}, Lcom/google/android/material/button/MaterialButton$SavedState;-><init>(Landroid/os/Parcelable;)V
+    invoke-direct {v1, v0}, Landroidx/customview/view/AbsSavedState;-><init>(Landroid/os/Parcelable;)V
 
-    iget-boolean v0, p0, Lcom/google/android/material/button/MaterialButton;->K:Z
+    iget-boolean v0, p0, Lcom/google/android/material/button/MaterialButton;->o:Z
 
-    iput-boolean v0, v1, Lcom/google/android/material/button/MaterialButton$SavedState;->x:Z
+    iput-boolean v0, v1, Lcom/google/android/material/button/MaterialButton$SavedState;->c:Z
 
     return-object v1
 .end method
 
-.method protected onTextChanged(Ljava/lang/CharSequence;III)V
+.method public final onTextChanged(Ljava/lang/CharSequence;III)V
     .locals 0
 
     invoke-super {p0, p1, p2, p3, p4}, Landroidx/appcompat/widget/AppCompatButton;->onTextChanged(Ljava/lang/CharSequence;III)V
@@ -1484,38 +1591,36 @@
 
     move-result p2
 
-    invoke-direct {p0, p1, p2}, Lcom/google/android/material/button/MaterialButton;->ojl(II)V
+    invoke-virtual {p0, p1, p2}, Lcom/google/android/material/button/MaterialButton;->d(II)V
 
     return-void
 .end method
 
-.method public performClick()Z
+.method public final performClick()Z
     .locals 1
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0}, Lcom/google/android/material/button/xfY;->E()Z
-
-    move-result v0
+    iget-boolean v0, v0, Lmyobfuscated/jh/b;->r:Z
 
     if-eqz v0, :cond_0
 
     invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->toggle()V
 
     :cond_0
-    invoke-super {p0}, Landroid/view/View;->performClick()Z
+    invoke-super {p0}, Landroid/widget/Button;->performClick()Z
 
     move-result v0
 
     return v0
 .end method
 
-.method public refreshDrawableState()V
+.method public final refreshDrawableState()V
     .locals 2
 
-    invoke-super {p0}, Landroid/view/View;->refreshDrawableState()V
+    invoke-super {p0}, Landroid/widget/Button;->refreshDrawableState()V
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
 
     if-eqz v0, :cond_0
 
@@ -1523,7 +1628,7 @@
 
     move-result-object v0
 
-    iget-object v1, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
+    iget-object v1, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
 
     invoke-virtual {v1, v0}, Landroid/graphics/drawable/Drawable;->setState([I)Z
 
@@ -1537,10 +1642,10 @@
     return-void
 .end method
 
-.method setA11yClassName(Ljava/lang/String;)V
+.method public setA11yClassName(Ljava/lang/String;)V
     .locals 0
 
-    iput-object p1, p0, Lcom/google/android/material/button/MaterialButton;->E:Ljava/lang/String;
+    iput-object p1, p0, Lcom/google/android/material/button/MaterialButton;->j:Ljava/lang/String;
 
     return-void
 .end method
@@ -1554,30 +1659,43 @@
 .end method
 
 .method public setBackgroundColor(I)V
-    .locals 1
+    .locals 3
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0, p1}, Lcom/google/android/material/button/xfY;->FT(I)V
+    const/4 v1, 0x0
 
-    return-void
+    invoke-virtual {v0, v1}, Lmyobfuscated/jh/b;->b(Z)Lmyobfuscated/Dh/i;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_0
+
+    invoke-virtual {v0, v1}, Lmyobfuscated/jh/b;->b(Z)Lmyobfuscated/Dh/i;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Lmyobfuscated/Dh/i;->setTint(I)V
 
     :cond_0
-    invoke-super {p0, p1}, Landroid/view/View;->setBackgroundColor(I)V
+    return-void
+
+    :cond_1
+    invoke-super {p0, p1}, Landroid/widget/Button;->setBackgroundColor(I)V
 
     return-void
 .end method
 
 .method public setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
-    .locals 2
+    .locals 3
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
@@ -1595,9 +1713,21 @@
 
     invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    const/4 v0, 0x1
 
-    invoke-virtual {v0}, Lcom/google/android/material/button/xfY;->ah()V
+    iget-object v1, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
+
+    iput-boolean v0, v1, Lmyobfuscated/jh/b;->o:Z
+
+    iget-object v0, v1, Lmyobfuscated/jh/b;->a:Lcom/google/android/material/button/MaterialButton;
+
+    iget-object v2, v1, Lmyobfuscated/jh/b;->j:Landroid/content/res/ColorStateList;
+
+    invoke-virtual {v0, v2}, Lcom/google/android/material/button/MaterialButton;->setSupportBackgroundTintList(Landroid/content/res/ColorStateList;)V
+
+    iget-object v1, v1, Lmyobfuscated/jh/b;->i:Landroid/graphics/PorterDuff$Mode;
+
+    invoke-virtual {v0, v1}, Lcom/google/android/material/button/MaterialButton;->setSupportBackgroundTintMode(Landroid/graphics/PorterDuff$Mode;)V
 
     invoke-super {p0, p1}, Landroidx/appcompat/widget/AppCompatButton;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
@@ -1631,7 +1761,7 @@
 
     move-result-object v0
 
-    invoke-static {v0, p1}, LtIS/xfY;->j(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
+    invoke-static {v0, p1}, Lmyobfuscated/nd/k;->x(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
 
     move-result-object p1
 
@@ -1665,40 +1795,42 @@
 .method public setCheckable(Z)V
     .locals 1
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0, p1}, Lcom/google/android/material/button/xfY;->F0(Z)V
+    iput-boolean p1, v0, Lmyobfuscated/jh/b;->q:Z
 
     :cond_0
     return-void
 .end method
 
 .method public setChecked(Z)V
-    .locals 1
+    .locals 2
 
-    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->hUw()Z
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    move-result v0
+    if-eqz v0, :cond_4
 
-    if-eqz v0, :cond_3
+    iget-boolean v0, v0, Lmyobfuscated/jh/b;->q:Z
+
+    if-eqz v0, :cond_4
 
     invoke-virtual {p0}, Landroid/view/View;->isEnabled()Z
 
     move-result v0
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_4
 
-    iget-boolean v0, p0, Lcom/google/android/material/button/MaterialButton;->K:Z
+    iget-boolean v0, p0, Lcom/google/android/material/button/MaterialButton;->o:Z
 
-    if-eq v0, p1, :cond_3
+    if-eq v0, p1, :cond_4
 
-    iput-boolean p1, p0, Lcom/google/android/material/button/MaterialButton;->K:Z
+    iput-boolean p1, p0, Lcom/google/android/material/button/MaterialButton;->o:Z
 
     invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->refreshDrawableState()V
 
@@ -1708,7 +1840,7 @@
 
     instance-of p1, p1, Lcom/google/android/material/button/MaterialButtonToggleGroup;
 
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_1
 
     invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -1716,23 +1848,35 @@
 
     check-cast p1, Lcom/google/android/material/button/MaterialButtonToggleGroup;
 
-    iget-boolean v0, p0, Lcom/google/android/material/button/MaterialButton;->K:Z
+    iget-boolean v0, p0, Lcom/google/android/material/button/MaterialButton;->o:Z
 
-    invoke-virtual {p1, p0, v0}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->w(Lcom/google/android/material/button/MaterialButton;Z)V
+    iget-boolean v1, p1, Lcom/google/android/material/button/MaterialButtonToggleGroup;->f:Z
 
-    :cond_0
-    iget-boolean p1, p0, Lcom/google/android/material/button/MaterialButton;->R:Z
-
-    if-eqz p1, :cond_1
+    if-eqz v1, :cond_0
 
     goto :goto_0
 
+    :cond_0
+    invoke-virtual {p0}, Landroid/view/View;->getId()I
+
+    move-result v1
+
+    invoke-virtual {p1, v1, v0}, Lcom/google/android/material/button/MaterialButtonToggleGroup;->b(IZ)V
+
     :cond_1
+    :goto_0
+    iget-boolean p1, p0, Lcom/google/android/material/button/MaterialButton;->p:Z
+
+    if-eqz p1, :cond_2
+
+    goto :goto_1
+
+    :cond_2
     const/4 p1, 0x1
 
-    iput-boolean p1, p0, Lcom/google/android/material/button/MaterialButton;->R:Z
+    iput-boolean p1, p0, Lcom/google/android/material/button/MaterialButton;->p:Z
 
-    iget-object p1, p0, Lcom/google/android/material/button/MaterialButton;->H:Ljava/util/LinkedHashSet;
+    iget-object p1, p0, Lcom/google/android/material/button/MaterialButton;->e:Ljava/util/LinkedHashSet;
 
     invoke-virtual {p1}, Ljava/util/AbstractCollection;->iterator()Ljava/util/Iterator;
 
@@ -1742,51 +1886,76 @@
 
     move-result v0
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_3
 
     const/4 p1, 0x0
 
-    iput-boolean p1, p0, Lcom/google/android/material/button/MaterialButton;->R:Z
+    iput-boolean p1, p0, Lcom/google/android/material/button/MaterialButton;->p:Z
 
     return-void
 
-    :cond_2
-    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    :cond_3
+    invoke-static {p1}, Lmyobfuscated/k9/d;->i(Ljava/util/Iterator;)Ljava/lang/ClassCastException;
 
     move-result-object p1
 
-    invoke-static {p1}, Landroid/support/v4/media/session/A;->hUw(Ljava/lang/Object;)V
-
-    const/4 p1, 0x0
-
     throw p1
 
-    :cond_3
-    :goto_0
+    :cond_4
+    :goto_1
     return-void
 .end method
 
 .method public setCornerRadius(I)V
-    .locals 1
+    .locals 2
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0, p1}, Lcom/google/android/material/button/xfY;->jE(I)V
+    iget-boolean v1, v0, Lmyobfuscated/jh/b;->p:Z
+
+    if-eqz v1, :cond_0
+
+    iget v1, v0, Lmyobfuscated/jh/b;->g:I
+
+    if-eq v1, p1, :cond_1
 
     :cond_0
+    iput p1, v0, Lmyobfuscated/jh/b;->g:I
+
+    const/4 v1, 0x1
+
+    iput-boolean v1, v0, Lmyobfuscated/jh/b;->p:Z
+
+    iget-object v1, v0, Lmyobfuscated/jh/b;->b:Lmyobfuscated/Dh/n;
+
+    int-to-float p1, p1
+
+    invoke-virtual {v1}, Lmyobfuscated/Dh/n;->e()Lmyobfuscated/Dh/m;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p1}, Lmyobfuscated/Dh/m;->b(F)V
+
+    invoke-virtual {v1}, Lmyobfuscated/Dh/m;->a()Lmyobfuscated/Dh/n;
+
+    move-result-object p1
+
+    invoke-virtual {v0, p1}, Lmyobfuscated/jh/b;->c(Lmyobfuscated/Dh/n;)V
+
+    :cond_1
     return-void
 .end method
 
 .method public setCornerRadiusResource(I)V
     .locals 1
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
@@ -1807,23 +1976,25 @@
 .end method
 
 .method public setElevation(F)V
-    .locals 1
+    .locals 2
 
-    invoke-super {p0, p1}, Landroid/view/View;->setElevation(F)V
+    invoke-super {p0, p1}, Landroid/widget/Button;->setElevation(F)V
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0}, Lcom/google/android/material/button/xfY;->q()LgN/cY;
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Lmyobfuscated/jh/b;->b(Z)Lmyobfuscated/Dh/i;
 
     move-result-object v0
 
-    invoke-virtual {v0, p1}, LgN/cY;->w0(F)V
+    invoke-virtual {v0, p1}, Lmyobfuscated/Dh/i;->k(F)V
 
     :cond_0
     return-void
@@ -1832,15 +2003,15 @@
 .method public setIcon(Landroid/graphics/drawable/Drawable;)V
     .locals 1
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
 
     if-eq v0, p1, :cond_0
 
-    iput-object p1, p0, Lcom/google/android/material/button/MaterialButton;->l:Landroid/graphics/drawable/Drawable;
+    iput-object p1, p0, Lcom/google/android/material/button/MaterialButton;->i:Landroid/graphics/drawable/Drawable;
 
     const/4 p1, 0x1
 
-    invoke-direct {p0, p1}, Lcom/google/android/material/button/MaterialButton;->X(Z)V
+    invoke-virtual {p0, p1}, Lcom/google/android/material/button/MaterialButton;->c(Z)V
 
     invoke-virtual {p0}, Landroid/view/View;->getMeasuredWidth()I
 
@@ -1850,7 +2021,7 @@
 
     move-result v0
 
-    invoke-direct {p0, p1, v0}, Lcom/google/android/material/button/MaterialButton;->ojl(II)V
+    invoke-virtual {p0, p1, v0}, Lcom/google/android/material/button/MaterialButton;->d(II)V
 
     :cond_0
     return-void
@@ -1859,11 +2030,11 @@
 .method public setIconGravity(I)V
     .locals 1
 
-    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->z:I
+    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->q:I
 
     if-eq v0, p1, :cond_0
 
-    iput p1, p0, Lcom/google/android/material/button/MaterialButton;->z:I
+    iput p1, p0, Lcom/google/android/material/button/MaterialButton;->q:I
 
     invoke-virtual {p0}, Landroid/view/View;->getMeasuredWidth()I
 
@@ -1873,7 +2044,7 @@
 
     move-result v0
 
-    invoke-direct {p0, p1, v0}, Lcom/google/android/material/button/MaterialButton;->ojl(II)V
+    invoke-virtual {p0, p1, v0}, Lcom/google/android/material/button/MaterialButton;->d(II)V
 
     :cond_0
     return-void
@@ -1882,11 +2053,11 @@
 .method public setIconPadding(I)V
     .locals 1
 
-    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->f:I
+    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->n:I
 
     if-eq v0, p1, :cond_0
 
-    iput p1, p0, Lcom/google/android/material/button/MaterialButton;->f:I
+    iput p1, p0, Lcom/google/android/material/button/MaterialButton;->n:I
 
     invoke-virtual {p0, p1}, Landroid/widget/TextView;->setCompoundDrawablePadding(I)V
 
@@ -1903,7 +2074,7 @@
 
     move-result-object v0
 
-    invoke-static {v0, p1}, LtIS/xfY;->j(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
+    invoke-static {v0, p1}, Lmyobfuscated/nd/k;->x(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
 
     move-result-object p1
 
@@ -1923,15 +2094,15 @@
 
     if-ltz p1, :cond_1
 
-    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->ah:I
+    iget v0, p0, Lcom/google/android/material/button/MaterialButton;->k:I
 
     if-eq v0, p1, :cond_0
 
-    iput p1, p0, Lcom/google/android/material/button/MaterialButton;->ah:I
+    iput p1, p0, Lcom/google/android/material/button/MaterialButton;->k:I
 
     const/4 p1, 0x1
 
-    invoke-direct {p0, p1}, Lcom/google/android/material/button/MaterialButton;->X(Z)V
+    invoke-virtual {p0, p1}, Lcom/google/android/material/button/MaterialButton;->c(Z)V
 
     :cond_0
     return-void
@@ -1949,15 +2120,15 @@
 .method public setIconTint(Landroid/content/res/ColorStateList;)V
     .locals 1
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->w:Landroid/content/res/ColorStateList;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->h:Landroid/content/res/ColorStateList;
 
     if-eq v0, p1, :cond_0
 
-    iput-object p1, p0, Lcom/google/android/material/button/MaterialButton;->w:Landroid/content/res/ColorStateList;
+    iput-object p1, p0, Lcom/google/android/material/button/MaterialButton;->h:Landroid/content/res/ColorStateList;
 
     const/4 p1, 0x0
 
-    invoke-direct {p0, p1}, Lcom/google/android/material/button/MaterialButton;->X(Z)V
+    invoke-virtual {p0, p1}, Lcom/google/android/material/button/MaterialButton;->c(Z)V
 
     :cond_0
     return-void
@@ -1966,15 +2137,15 @@
 .method public setIconTintMode(Landroid/graphics/PorterDuff$Mode;)V
     .locals 1
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->db:Landroid/graphics/PorterDuff$Mode;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->g:Landroid/graphics/PorterDuff$Mode;
 
     if-eq v0, p1, :cond_0
 
-    iput-object p1, p0, Lcom/google/android/material/button/MaterialButton;->db:Landroid/graphics/PorterDuff$Mode;
+    iput-object p1, p0, Lcom/google/android/material/button/MaterialButton;->g:Landroid/graphics/PorterDuff$Mode;
 
     const/4 p1, 0x0
 
-    invoke-direct {p0, p1}, Lcom/google/android/material/button/MaterialButton;->X(Z)V
+    invoke-virtual {p0, p1}, Lcom/google/android/material/button/MaterialButton;->c(Z)V
 
     :cond_0
     return-void
@@ -1987,7 +2158,7 @@
 
     move-result-object v0
 
-    invoke-static {v0, p1}, LtIS/xfY;->hUw(Landroid/content/Context;I)Landroid/content/res/ColorStateList;
+    invoke-static {p1, v0}, Lmyobfuscated/s1/h;->b(ILandroid/content/Context;)Landroid/content/res/ColorStateList;
 
     move-result-object p1
 
@@ -1997,26 +2168,30 @@
 .end method
 
 .method public setInsetBottom(I)V
-    .locals 1
+    .locals 2
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0, p1}, Lcom/google/android/material/button/xfY;->LV(I)V
+    iget v1, v0, Lmyobfuscated/jh/b;->e:I
+
+    invoke-virtual {v0, v1, p1}, Lmyobfuscated/jh/b;->d(II)V
 
     return-void
 .end method
 
 .method public setInsetTop(I)V
-    .locals 1
+    .locals 2
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0, p1}, Lcom/google/android/material/button/xfY;->Q(I)V
+    iget v1, v0, Lmyobfuscated/jh/b;->f:I
+
+    invoke-virtual {v0, p1, v1}, Lmyobfuscated/jh/b;->d(II)V
 
     return-void
 .end method
 
-.method setInternalBackground(Landroid/graphics/drawable/Drawable;)V
+.method public setInternalBackground(Landroid/graphics/drawable/Drawable;)V
     .locals 0
 
     invoke-super {p0, p1}, Landroidx/appcompat/widget/AppCompatButton;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
@@ -2024,10 +2199,10 @@
     return-void
 .end method
 
-.method setOnPressedChangeListenerInternal(Lcom/google/android/material/button/MaterialButton$xfY;)V
+.method public setOnPressedChangeListenerInternal(Lmyobfuscated/jh/a;)V
     .locals 0
 
-    iput-object p1, p0, Lcom/google/android/material/button/MaterialButton;->T:Lcom/google/android/material/button/MaterialButton$xfY;
+    iput-object p1, p0, Lcom/google/android/material/button/MaterialButton;->f:Lmyobfuscated/jh/a;
 
     return-void
 .end method
@@ -2035,30 +2210,62 @@
 .method public setPressed(Z)V
     .locals 1
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->T:Lcom/google/android/material/button/MaterialButton$xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->f:Lmyobfuscated/jh/a;
 
     if-eqz v0, :cond_0
 
-    invoke-interface {v0, p0, p1}, Lcom/google/android/material/button/MaterialButton$xfY;->hUw(Lcom/google/android/material/button/MaterialButton;Z)V
+    check-cast v0, Lmyobfuscated/gg/b;
+
+    iget-object v0, v0, Lmyobfuscated/gg/b;->b:Ljava/lang/Object;
+
+    check-cast v0, Lcom/google/android/material/button/MaterialButtonToggleGroup;
+
+    invoke-virtual {v0}, Landroid/view/View;->invalidate()V
 
     :cond_0
-    invoke-super {p0, p1}, Landroid/view/View;->setPressed(Z)V
+    invoke-super {p0, p1}, Landroid/widget/Button;->setPressed(Z)V
 
     return-void
 .end method
 
 .method public setRippleColor(Landroid/content/res/ColorStateList;)V
-    .locals 1
+    .locals 3
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0, p1}, Lcom/google/android/material/button/xfY;->ak(Landroid/content/res/ColorStateList;)V
+    iget-object v1, v0, Lmyobfuscated/jh/b;->a:Lcom/google/android/material/button/MaterialButton;
+
+    iget-object v2, v0, Lmyobfuscated/jh/b;->l:Landroid/content/res/ColorStateList;
+
+    if-eq v2, p1, :cond_0
+
+    iput-object p1, v0, Lmyobfuscated/jh/b;->l:Landroid/content/res/ColorStateList;
+
+    invoke-virtual {v1}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    instance-of v0, v0, Landroid/graphics/drawable/RippleDrawable;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v1}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/graphics/drawable/RippleDrawable;
+
+    invoke-static {p1}, Lmyobfuscated/Ah/a;->b(Landroid/content/res/ColorStateList;)Landroid/content/res/ColorStateList;
+
+    move-result-object p1
+
+    invoke-virtual {v0, p1}, Landroid/graphics/drawable/RippleDrawable;->setColor(Landroid/content/res/ColorStateList;)V
 
     :cond_0
     return-void
@@ -2067,7 +2274,7 @@
 .method public setRippleColorResource(I)V
     .locals 1
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
@@ -2077,7 +2284,7 @@
 
     move-result-object v0
 
-    invoke-static {v0, p1}, LtIS/xfY;->hUw(Landroid/content/Context;I)Landroid/content/res/ColorStateList;
+    invoke-static {p1, v0}, Lmyobfuscated/s1/h;->b(ILandroid/content/Context;)Landroid/content/res/ColorStateList;
 
     move-result-object p1
 
@@ -2087,18 +2294,18 @@
     return-void
 .end method
 
-.method public setShapeAppearanceModel(LgN/Enc;)V
+.method public setShapeAppearanceModel(Lmyobfuscated/Dh/n;)V
     .locals 1
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0, p1}, Lcom/google/android/material/button/xfY;->f(LgN/Enc;)V
+    invoke-virtual {v0, p1}, Lmyobfuscated/jh/b;->c(Lmyobfuscated/Dh/n;)V
 
     return-void
 
@@ -2112,35 +2319,43 @@
     throw p1
 .end method
 
-.method setShouldDrawSurfaceColorStroke(Z)V
+.method public setShouldDrawSurfaceColorStroke(Z)V
     .locals 1
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0, p1}, Lcom/google/android/material/button/xfY;->K(Z)V
+    iput-boolean p1, v0, Lmyobfuscated/jh/b;->n:Z
+
+    invoke-virtual {v0}, Lmyobfuscated/jh/b;->f()V
 
     :cond_0
     return-void
 .end method
 
 .method public setStrokeColor(Landroid/content/res/ColorStateList;)V
-    .locals 1
+    .locals 2
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0, p1}, Lcom/google/android/material/button/xfY;->x1(Landroid/content/res/ColorStateList;)V
+    iget-object v1, v0, Lmyobfuscated/jh/b;->k:Landroid/content/res/ColorStateList;
+
+    if-eq v1, p1, :cond_0
+
+    iput-object p1, v0, Lmyobfuscated/jh/b;->k:Landroid/content/res/ColorStateList;
+
+    invoke-virtual {v0}, Lmyobfuscated/jh/b;->f()V
 
     :cond_0
     return-void
@@ -2149,7 +2364,7 @@
 .method public setStrokeColorResource(I)V
     .locals 1
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
@@ -2159,7 +2374,7 @@
 
     move-result-object v0
 
-    invoke-static {v0, p1}, LtIS/xfY;->hUw(Landroid/content/Context;I)Landroid/content/res/ColorStateList;
+    invoke-static {p1, v0}, Lmyobfuscated/s1/h;->b(ILandroid/content/Context;)Landroid/content/res/ColorStateList;
 
     move-result-object p1
 
@@ -2170,17 +2385,23 @@
 .end method
 
 .method public setStrokeWidth(I)V
-    .locals 1
+    .locals 2
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0, p1}, Lcom/google/android/material/button/xfY;->Bb(I)V
+    iget v1, v0, Lmyobfuscated/jh/b;->h:I
+
+    if-eq v1, p1, :cond_0
+
+    iput p1, v0, Lmyobfuscated/jh/b;->h:I
+
+    invoke-virtual {v0}, Lmyobfuscated/jh/b;->f()V
 
     :cond_0
     return-void
@@ -2189,7 +2410,7 @@
 .method public setStrokeWidthResource(I)V
     .locals 1
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
@@ -2210,42 +2431,88 @@
 .end method
 
 .method public setSupportBackgroundTintList(Landroid/content/res/ColorStateList;)V
-    .locals 1
+    .locals 2
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0, p1}, Lcom/google/android/material/button/xfY;->nvG(Landroid/content/res/ColorStateList;)V
+    iget-object v1, v0, Lmyobfuscated/jh/b;->j:Landroid/content/res/ColorStateList;
 
-    return-void
+    if-eq v1, p1, :cond_0
+
+    iput-object p1, v0, Lmyobfuscated/jh/b;->j:Landroid/content/res/ColorStateList;
+
+    const/4 p1, 0x0
+
+    invoke-virtual {v0, p1}, Lmyobfuscated/jh/b;->b(Z)Lmyobfuscated/Dh/i;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {v0, p1}, Lmyobfuscated/jh/b;->b(Z)Lmyobfuscated/Dh/i;
+
+    move-result-object p1
+
+    iget-object v0, v0, Lmyobfuscated/jh/b;->j:Landroid/content/res/ColorStateList;
+
+    invoke-static {p1, v0}, Lmyobfuscated/w1/a;->h(Landroid/graphics/drawable/Drawable;Landroid/content/res/ColorStateList;)V
 
     :cond_0
+    return-void
+
+    :cond_1
     invoke-super {p0, p1}, Landroidx/appcompat/widget/AppCompatButton;->setSupportBackgroundTintList(Landroid/content/res/ColorStateList;)V
 
     return-void
 .end method
 
 .method public setSupportBackgroundTintMode(Landroid/graphics/PorterDuff$Mode;)V
-    .locals 1
+    .locals 2
 
-    invoke-direct {p0}, Lcom/google/android/material/button/MaterialButton;->q()Z
+    invoke-virtual {p0}, Lcom/google/android/material/button/MaterialButton;->a()Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0, p1}, Lcom/google/android/material/button/xfY;->Z5u(Landroid/graphics/PorterDuff$Mode;)V
+    iget-object v1, v0, Lmyobfuscated/jh/b;->i:Landroid/graphics/PorterDuff$Mode;
 
-    return-void
+    if-eq v1, p1, :cond_0
+
+    iput-object p1, v0, Lmyobfuscated/jh/b;->i:Landroid/graphics/PorterDuff$Mode;
+
+    const/4 p1, 0x0
+
+    invoke-virtual {v0, p1}, Lmyobfuscated/jh/b;->b(Z)Lmyobfuscated/Dh/i;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_0
+
+    iget-object v1, v0, Lmyobfuscated/jh/b;->i:Landroid/graphics/PorterDuff$Mode;
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {v0, p1}, Lmyobfuscated/jh/b;->b(Z)Lmyobfuscated/Dh/i;
+
+    move-result-object p1
+
+    iget-object v0, v0, Lmyobfuscated/jh/b;->i:Landroid/graphics/PorterDuff$Mode;
+
+    invoke-static {p1, v0}, Lmyobfuscated/w1/a;->i(Landroid/graphics/drawable/Drawable;Landroid/graphics/PorterDuff$Mode;)V
 
     :cond_0
+    return-void
+
+    :cond_1
     invoke-super {p0, p1}, Landroidx/appcompat/widget/AppCompatButton;->setSupportBackgroundTintMode(Landroid/graphics/PorterDuff$Mode;)V
 
     return-void
@@ -2254,7 +2521,7 @@
 .method public setTextAlignment(I)V
     .locals 1
 
-    invoke-super {p0, p1}, Landroid/view/View;->setTextAlignment(I)V
+    invoke-super {p0, p1}, Landroid/widget/Button;->setTextAlignment(I)V
 
     invoke-virtual {p0}, Landroid/view/View;->getMeasuredWidth()I
 
@@ -2264,7 +2531,7 @@
 
     move-result v0
 
-    invoke-direct {p0, p1, v0}, Lcom/google/android/material/button/MaterialButton;->ojl(II)V
+    invoke-virtual {p0, p1, v0}, Lcom/google/android/material/button/MaterialButton;->d(II)V
 
     return-void
 .end method
@@ -2272,17 +2539,17 @@
 .method public setToggleCheckedStateOnClick(Z)V
     .locals 1
 
-    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->q:Lcom/google/android/material/button/xfY;
+    iget-object v0, p0, Lcom/google/android/material/button/MaterialButton;->d:Lmyobfuscated/jh/b;
 
-    invoke-virtual {v0, p1}, Lcom/google/android/material/button/xfY;->Jd(Z)V
+    iput-boolean p1, v0, Lmyobfuscated/jh/b;->r:Z
 
     return-void
 .end method
 
-.method public toggle()V
+.method public final toggle()V
     .locals 1
 
-    iget-boolean v0, p0, Lcom/google/android/material/button/MaterialButton;->K:Z
+    iget-boolean v0, p0, Lcom/google/android/material/button/MaterialButton;->o:Z
 
     xor-int/lit8 v0, v0, 0x1
 

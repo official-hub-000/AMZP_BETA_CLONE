@@ -1,0 +1,11 @@
+{
+  "type": "makeup",
+  "categories": [
+    {
+      "name": "Contour",
+      "effectName": "Contour12",
+      "fade": 12,
+      "color": "#000000"
+    }
+  ]
+}

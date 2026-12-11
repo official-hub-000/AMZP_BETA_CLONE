@@ -1,0 +1,98 @@
+{
+    "graph": {
+        "castedRadius": {
+            "inputs": {
+                "input": "params:radius.value"
+            },
+            "kernel": "Cast"
+        },
+        "point": {
+            "inputs": {
+                "point": "params:point.value"
+            },
+            "kernel": "NewPointFloat"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "swirled.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        },
+        "swirled": {
+            "inputs": {
+                "angle": "params:rotation.value",
+                "centerXInPercent": "point.x",
+                "centerYInPercent": "point.y",
+                "radiusInPercent": "castedRadius.output",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "SwirledEffect"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "name": "Swirled",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                -180,
+                180
+            ],
+            "name": "rotation",
+            "type": "int",
+            "value": 90
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "radius",
+            "type": "int",
+            "value": 50
+        },
+        {
+            "min_max": [
+                [
+                    0,
+                    0
+                ],
+                [
+                    100,
+                    100
+                ]
+            ],
+            "name": "point",
+            "type": "point",
+            "value": [
+                50,
+                50
+            ]
+        }
+    ],
+    "patches": [
+        {
+            "name": "blend",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

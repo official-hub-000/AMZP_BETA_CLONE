@@ -31,6 +31,8 @@
 .end method
 
 .method public abstract isAgeRestrictedUser()Ljava/lang/Boolean;
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 .end method
 
 .method public abstract isDoNotSell()Ljava/lang/Boolean;

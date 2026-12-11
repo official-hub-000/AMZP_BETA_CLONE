@@ -1,0 +1,143 @@
+digraph dependencies {
+	rankdir=LR
+	node[shape=box]
+	compound=true;
+	PreWarmAnalyticsSharedPreferencesInit [waitOnMainThread=false]
+	AuthCreativesInit [waitOnMainThread=false]
+	AuthCreativesInit -> EmptyInit
+	AuthCreativesInit -> SettingsInit
+	AuthCreativesInit -> KoinInit
+	AdjustInit [waitOnMainThread=false]
+	AdjustInit -> EmptyInit
+	AdjustInit -> KoinInit
+	AdjustInit -> SettingsInit
+	AppLaunchInfoInit [waitOnMainThread=true]
+	AppLaunchInfoInit -> CrashWrapperInit
+	KeyInitializerInit [waitOnMainThread=true]
+	KeyInitializerInit -> EmptyInit
+	MiniAppSdkInit [waitOnMainThread=true]
+	MiniAppSdkInit -> SettingsInit
+	MiniAppSdkInit -> KoinInit
+	HistoryActionResourceMethodsInit [waitOnMainThread=true]
+	HistoryActionResourceMethodsInit -> EmptyInit
+	HistoryActionResourceMethodsInit -> EditorWrappersInit
+	KoinMainInit [waitOnMainThread=true]
+	KoinMainInit -> KoinInit
+	MainTabConfigInit [waitOnMainThread=true]
+	MainTabConfigInit -> EmptyInit
+	MainTabConfigInit -> SettingsInit
+	BugsnagMetadataInit [waitOnMainThread=true]
+	BugsnagMetadataInit -> EmptyInit
+	BugsnagMetadataInit -> ContextsInit
+	FirebaseInit [waitOnMainThread=true]
+	FirebaseInit -> EmptyInit
+	DispatcherPrewarmInit [waitOnMainThread=false]
+	DispatcherPrewarmInit -> CrashWrapperInit
+	UserLogoutInit [waitOnMainThread=true]
+	UserLogoutInit -> EmptyInit
+	SoLoaderInit [waitOnMainThread=true]
+	UserInit [waitOnMainThread=true]
+	KoinInit [waitOnMainThread=true]
+	ActivityLifecycleInit [waitOnMainThread=true]
+	ActivityLifecycleInit -> EmptyInit
+	ActivityLifecycleInit -> KoinInit
+	KoinSocialInit [waitOnMainThread=true]
+	KoinSocialInit -> KoinMainInit
+	SettingsInit [waitOnMainThread=true]
+	SettingsInit -> EmptyInit
+	SettingsInit -> OkHttpInit
+	SettingsInit -> KoinInit
+	SettingsInit -> AppLaunchInfoInit
+	SettingsInit -> PreWarmAnalyticsSharedPreferencesInit
+	VkInit [waitOnMainThread=true]
+	VkInit -> EmptyInit
+	VkInit -> KoinInit
+	SettingsCallbackInit [waitOnMainThread=false]
+	SettingsCallbackInit -> EmptyInit
+	SettingsCallbackInit -> KoinMainInit
+	SettingsCallbackInit -> KoinSocialInit
+	SettingsCallbackInit -> EditorWrappersInit
+	SettingsCallbackInit -> SettingsInit
+	EthycaInit [waitOnMainThread=true]
+	EthycaInit -> EmptyInit
+	EthycaInit -> KoinInit
+	EthycaInit -> OkHttpInit
+	EthycaInit -> FirebaseInit
+	EditorWrappersInit [waitOnMainThread=true]
+	EditorWrappersInit -> EmptyInit
+	FrescoInit [waitOnMainThread=true]
+	FrescoInit -> EmptyInit
+	FrescoInit -> ContextsInit
+	FrescoInit -> OkHttpInit
+	FrescoInit -> SoLoaderInit
+	AnalyticUtilsInit [waitOnMainThread=true]
+	AnalyticUtilsInit -> EmptyInit
+	EmptyInit [waitOnMainThread=true]
+	EmptyInit -> CrashWrapperInit
+	EmptyInit -> KoinInit
+	EmptyInit -> UserInit
+	OkHttpInit [waitOnMainThread=true]
+	OkHttpInit -> CrashWrapperInit
+	SubscriptionPreloadPopupInit [waitOnMainThread=true]
+	SubscriptionPreloadPopupInit -> EmptyInit
+	SubscriptionPreloadPopupInit -> FrescoInit
+	KoinEditorInit [waitOnMainThread=true]
+	KoinEditorInit -> KoinMainInit
+	FacebookInit [waitOnMainThread=true]
+	FacebookInit -> EmptyInit
+	ContextsInit [waitOnMainThread=true]
+	ContextsInit -> EmptyInit
+	KoinEffectInit [waitOnMainThread=false]
+	KoinEffectInit -> KoinEditorInit
+	NativeLibsGeoCoreInit [waitOnMainThread=true]
+	NativeLibsGeoCoreInit -> EmptyInit
+	MiscItemsInit [waitOnMainThread=true]
+	MiscItemsInit -> EmptyInit
+	CrashWrapperInit [waitOnMainThread=true]
+	CrashWrapperInit -> SoLoaderInit
+	subgraph cluster_0 {
+		label = "Independent Items"
+		style = filled
+		color = lightgrey
+		PreWarmAnalyticsSharedPreferencesInit
+		SoLoaderInit
+		UserInit
+		KoinInit
+	}
+	subgraph cluster_1 {
+		label = "Dependent Items"
+		style = filled
+		color = lightgrey
+		AuthCreativesInit
+		AdjustInit
+		AppLaunchInfoInit
+		KeyInitializerInit
+		MiniAppSdkInit
+		HistoryActionResourceMethodsInit
+		KoinMainInit
+		MainTabConfigInit
+		BugsnagMetadataInit
+		FirebaseInit
+		DispatcherPrewarmInit
+		UserLogoutInit
+		ActivityLifecycleInit
+		KoinSocialInit
+		SettingsInit
+		VkInit
+		SettingsCallbackInit
+		EthycaInit
+		EditorWrappersInit
+		FrescoInit
+		AnalyticUtilsInit
+		EmptyInit
+		OkHttpInit
+		SubscriptionPreloadPopupInit
+		KoinEditorInit
+		FacebookInit
+		ContextsInit
+		KoinEffectInit
+		NativeLibsGeoCoreInit
+		MiscItemsInit
+		CrashWrapperInit
+	}
+}

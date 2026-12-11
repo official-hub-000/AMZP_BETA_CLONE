@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ViewStub android:id="@id/player_view_stub" android:visibility="visible" android:layout="@layout/cf_item_ai_media_player_stub" android:inflatedId="@id/player_view" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.facebook.drawee.view.SimpleDraweeView android:id="@id/sd_placeholder" android:layout_width="match_parent" android:layout_height="match_parent" />
+</merge>

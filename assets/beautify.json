@@ -1,0 +1,457 @@
+{
+  "tools_order": [
+    "beautify_auto",
+    "face_transformation",
+    "hd_portrait",
+    "smooth",
+    "eye_bag_removal",
+    "face_fix",
+    "try-on",
+    "hairstyle",
+    "makeup",
+    "blemish_fix",
+    "skin_tone",
+    "wrinkle_removal",
+    "hair_color",
+    "beautify_details",
+    "eye_color",
+    "teeth_whiten",
+    "reshape",
+    "red_eye_removal"
+  ],
+  "tools": [
+    {
+      "params": {
+        "auto_services": [
+          "blemishFix",
+          "smooth"
+        ]
+      },
+      "disable_feature": false,
+      "localization_key": "effect_auto",
+      "icon": "icon_auto",
+      "name": "beautify_auto",
+      "rendering_engine_auto_tool_type": "GPU"
+    },
+    {
+      "onboarding": {
+        "enable_tooltip": false,
+        "badge_url": "https://cdn140.picsart.com/88880974314811581859.png"
+      },
+      "tutorial": {
+        "aspect_ratio": 1.33,
+        "localization_title_key": "beautify_face",
+        "placeholderUrl": "https://pastatic.picsart.com/11503074960044126050.jpg",
+        "url": "https://pastatic.picsart.com/01633125926747327885.mp4"
+      },
+      "size": 1024,
+      "localization_key": "beautify_face",
+      "icon": "icon_face_tool",
+      "disable_feature": false,
+      "rendering_engine_type": "GPU",
+      "name": "face_transformation"
+    },
+    {
+      "disable_feature": false,
+      "localization_key": "beautify_hd_portrait",
+      "icon": "icon_hd_portrait",
+      "name": "hd_portrait",
+      "params": {
+        "sliderValues": {
+          "fade": 70
+        }
+      },
+      "onboarding": {
+        "enable_tooltip": true,
+        "onboarding_badge_url": "https://cdn140.picsart.com/24653897091394032545.png",
+        "badge_url": "https://cdn140.picsart.com/88880974314811581859.png"
+      }
+    },
+    {
+      "tutorial": {
+        "aspect_ratio": 1.33,
+        "localization_title_key": "effect_smooth",
+        "placeholderUrl": "https://pastatic.picsart.com/35320420823377112033.jpg",
+        "url": "https://pastatic.picsart.com/21216251569901970983.mp4"
+      },
+      "disable_feature": false,
+      "size": 1024,
+      "default_mode": "auto",
+      "localization_key": "effect_smooth",
+      "icon": "icon_smooth",
+      "rendering_engine_type": "GPU",
+      "rendering_engine_auto_tool_type": "GPU",
+      "name": "smooth"
+    },
+    {
+      "name": "try-on",
+      "localization_key": "Try On",
+      "icon": "icon_t_shirt",
+      "type": "miniapp",
+      "requires_login": true,
+      "params": {
+        "package_id": "com.picsart.edit.ai-try-on",
+        "data": {}
+      }
+    },
+    {
+      "onboarding": {
+        "enable_tooltip": false,
+        "badge_url": "https://cdn140.picsart.com/88880974314811581859.png"
+      },
+      "default_mode": "auto",
+      "disable_feature": false,
+      "localization_key": "beautify_eye_bag",
+      "icon": "icon_eye_bag",
+      "rendering_engine_type": "GPU",
+      "rendering_engine_auto_tool_type": "GPU",
+      "name": "eye_bag_removal"
+    },
+    {
+      "onboarding": {
+          "enable_tooltip": false,
+          "badge_url": "https://cdn140.picsart.com/76516333528233516818.png",
+          "default_premium_badge": "https://cdn140.picsart.com/88880974314811581859.png"
+      },
+      "size": 1024,
+      "license": "free",
+      "localization_key": "Hairstyles",
+      "icon": "icon_hair_style",
+      "requires_login": true,
+      "name": "hairstyle",
+      "enable_save_img": true
+    },
+    {
+      "tutorial": {
+        "aspect_ratio": 1.33,
+        "localization_title_key": "effect_face_fix",
+        "placeholderUrl": "https://pastatic.picsart.com/91932785900248204794.jpg",
+        "url": "https://pastatic.picsart.com/67015268436716473826.mp4"
+      },
+      "disable_feature": false,
+      "size": 1024,
+      "localization_key": "retouch_soft_blur_tool",
+      "icon": "icon_face_fix",
+      "rendering_engine_type": "GPU",
+      "name": "face_fix"
+    },
+    {
+      "onboarding": {
+        "enable_tooltip": true,
+        "onboarding_badge_url": "https://cdn140.picsart.com/24653897091394032545.png",
+        "badge_url": "https://cdn140.picsart.com/88880974314811581859.png"
+      },
+      "localization_key": "retouch_makeup",
+      "disable_feature": false,
+      "icon": "icon_makeup_main",
+      "rendering_engine_type": "GPU",
+      "name": "makeup"
+    },
+    {
+      "onboarding": {
+        "enable_tooltip": false,
+        "badge_url": "https://cdn140.picsart.com/88880974314811581859.png"
+      },
+      "tutorial": {
+        "aspect_ratio": 1.33,
+        "localization_title_key": "effect_blemish_fix",
+        "placeholderUrl": "https://pastatic.picsart.com/69408425972488404243.png",
+        "url": "https://pastatic.picsart.com/05439035913589274481.mp4"
+      },
+      "default_mode": "manual",
+      "disable_feature": false,
+      "localization_key": "effect_blemish_fix",
+      "icon": "icon_blemish_fix",
+      "rendering_engine_type": "GPU",
+      "rendering_engine_auto_tool_type": "GPU",
+      "name": "blemish_fix"
+    },
+    {
+      "tutorial": {
+        "aspect_ratio": 1.33,
+        "localization_title_key": "effect_skin_tone",
+        "placeholderUrl": "https://pastatic.picsart.com/40086234930724477895.jpg",
+        "url": "https://pastatic.picsart.com/29014053437646006534.mp4"
+      },
+      "default_mode": "manual",
+      "disable_feature": false,
+      "size": 1024,
+      "localization_key": "effect_skin_tone",
+      "icon": "icon_skin_tone",
+      "rendering_engine_type": "GPU",
+      "name": "skin_tone"
+    },
+    {
+      "onboarding": {
+        "enable_tooltip": false,
+        "badge_url": "https://cdn140.picsart.com/88880974314811581859.png"
+      },
+      "default_mode": "auto",
+      "disable_feature": false,
+      "localization_key": "beautify_tool_wrinkle",
+      "icon": "icon_wrinkle",
+      "rendering_engine_type": "GPU",
+      "rendering_engine_auto_tool_type": "GPU",
+      "name": "wrinkle_removal"
+    },
+    {
+      "params": {
+        "colors": [
+          "ffffff",
+          "000000",
+          "b85f6a",
+          "4c68a8",
+          "8968b5",
+          "81783e",
+          "f5a77e",
+          "e04501",
+          "a2c5c4",
+          "648f43",
+          "9e4a8c",
+          "cf7367",
+          "708266",
+          "b30303",
+          "ff7e00",
+          "7d1238",
+          "bd8f58"
+        ],
+        "selected_color_position": "3"
+      },
+      "onboarding": {
+        "enable_tooltip": false,
+        "badge_url": "https://cdn140.picsart.com/88880974314811581859.png"
+      },
+      "tutorial": {
+        "aspect_ratio": 1.33,
+        "localization_title_key": "effect_hair_color",
+        "placeholderUrl": "https://pastatic.picsart.com/46448469848777643030.jpg",
+        "url": "https://pastatic.picsart.com/04311907506881185815.mp4"
+      },
+      "default_mode": "auto",
+      "disable_feature": false,
+      "size": 1024,
+      "localization_key": "effect_hair_color",
+      "rendering_engine_type": "GPU",
+      "icon": "icon_hair",
+      "name": "hair_color"
+    },
+    {
+      "tutorial": {
+        "aspect_ratio": 1.33,
+        "localization_title_key": "effect_details",
+        "placeholderUrl": "https://pastatic.picsart.com/93973924453512171018.jpg",
+        "url": "https://pastatic.picsart.com/60930875947666335234.mp4"
+      },
+      "onboarding": {
+        "enable_tooltip": false,
+        "badge_url": "https://cdn140.picsart.com/76516333528233516818.png",
+        "default_premium_badge": "https://cdn140.picsart.com/88880974314811581859.png"
+      },
+      "size": 1024,
+      "localization_key": "effect_details",
+      "icon": "icon_diamond",
+      "rendering_engine_type": "GPU",
+      "name": "beautify_details"
+    },
+    {
+      "params": {
+        "lenses": [
+          {
+            "resource_url": "https://cdn130.picsart.com/19756026031653057017.png",
+            "blendmode": "multiply",
+            "hex_color": "00ff00",
+            "id": 25,
+            "icon_name": "spectrum_rect"
+          },
+          {
+            "resource_url": "https://cdn130.picsart.com/68914247795406490566.png",
+            "hex_color": "617aa8",
+            "id": 1,
+            "icon_name": "ic_thumb_1"
+          },
+          {
+            "resource_url": "https://cdn140.picsart.com/11893449127708693763.png",
+            "hex_color": "7ecac7",
+            "id": 2,
+            "icon_name": "ic_thumb_2"
+          },
+          {
+            "resource_url": "https://cdn140.picsart.com/32631652226774187795.png",
+            "hex_color": "9c7260",
+            "id": 3,
+            "icon_name": "ic_thumb_3"
+          },
+          {
+            "resource_url": "https://cdn140.picsart.com/51478672184704999541.png",
+            "hex_color": "0c4d1a",
+            "id": 4,
+            "icon_name": "ic_thumb_4"
+          },
+          {
+            "resource_url": "https://cdn130.picsart.com/95722098823809391344.png",
+            "hex_color": "fa2c48",
+            "id": 5,
+            "icon_name": "ic_thumb_5"
+          },
+          {
+            "resource_url": "https://cdn140.picsart.com/79887194658270926988.png",
+            "hex_color": "ac85f4",
+            "id": 6,
+            "icon_name": "ic_thumb_6"
+          },
+          {
+            "resource_url": "https://cdn140.picsart.com/06908643885015019360.png",
+            "hex_color": "ac85f4",
+            "id": 7,
+            "icon_name": "ic_thumb_7"
+          },
+          {
+            "resource_url": "https://cdn140.picsart.com/69758403684207598309.png",
+            "hex_color": "21c6cd",
+            "id": 8,
+            "icon_name": "ic_thumb_8"
+          },
+          {
+            "resource_url": "https://cdn140.picsart.com/44070839101663747839.png",
+            "hex_color": "3e8ddd",
+            "id": 9,
+            "icon_name": "ic_thumb_9"
+          },
+          {
+            "resource_url": "https://cdn130.picsart.com/86648397424328588265.png",
+            "hex_color": "f8dd5c",
+            "id": 10,
+            "icon_name": "ic_thumb_10"
+          },
+          {
+            "resource_url": "https://cdn140.picsart.com/83922781469343491638.png",
+            "hex_color": "fe016a",
+            "id": 11,
+            "icon_name": "ic_thumb_11"
+          },
+          {
+            "resource_url": "https://cdn140.picsart.com/17038220817187268396.png",
+            "hex_color": "ffa884",
+            "id": 12,
+            "icon_name": "ic_thumb_12"
+          },
+          {
+            "resource_url": "https://cdn130.picsart.com/90886573373916471072.png",
+            "hex_color": "d68b56",
+            "id": 13,
+            "icon_name": "ic_thumb_13"
+          },
+          {
+            "resource_url": "https://cdn130.picsart.com/70814775220319715277.png",
+            "hex_color": "9d64b4",
+            "id": 14,
+            "icon_name": "ic_thumb_14"
+          },
+          {
+            "resource_url": "https://cdn130.picsart.com/95422942486832747981.png",
+            "hex_color": "aa5f0d",
+            "id": 15,
+            "icon_name": "ic_thumb_15"
+          },
+          {
+            "resource_url": "https://cdn130.picsart.com/25687559024041191023.png",
+            "hex_color": "ad83d2",
+            "id": 16,
+            "icon_name": "ic_thumb_16"
+          },
+          {
+            "resource_url": "https://cdn140.picsart.com/81387279723503836287.png",
+            "hex_color": "94f2e0",
+            "id": 17,
+            "icon_name": "ic_thumb_17"
+          },
+          {
+            "resource_url": "https://cdn140.picsart.com/14533883766457246195.png",
+            "hex_color": "f074d3",
+            "id": 18,
+            "icon_name": "ic_thumb_18"
+          },
+          {
+            "resource_url": "https://cdn140.picsart.com/34813005525196959128.png",
+            "hex_color": "a7a7a7",
+            "id": 19,
+            "icon_name": "ic_thumb_19"
+          },
+          {
+            "resource_url": "https://cdn140.picsart.com/06879370952539180133.png",
+            "hex_color": "a3a3a3",
+            "id": 20,
+            "icon_name": "ic_thumb_20"
+          },
+          {
+            "resource_url": "https://cdn140.picsart.com/27301825823340970314.png",
+            "hex_color": "617080",
+            "id": 21,
+            "icon_name": "ic_thumb_21"
+          },
+          {
+            "resource_url": "https://cdn130.picsart.com/58415129468343302756.png",
+            "hex_color": "7cc6bf",
+            "id": 22,
+            "icon_name": "ic_thumb_22"
+          },
+          {
+            "resource_url": "https://cdn140.picsart.com/99639599613770279823.png",
+            "hex_color": "84c2db",
+            "id": 23,
+            "icon_name": "ic_thumb_23"
+          },
+          {
+            "resource_url": "https://cdn130.picsart.com/23759983237863393045.png",
+            "hex_color": "c3978b",
+            "id": 24,
+            "icon_name": "ic_thumb_24"
+          }
+        ],
+        "selected_lens_position": "2"
+      },
+      "tutorial": {
+        "aspect_ratio": 1.33,
+        "localization_title_key": "effect_eye_color",
+        "placeholderUrl": "https://pastatic.picsart.com/85479658875859871176.jpg",
+        "url": "https://pastatic.picsart.com/78623566339994942010.mp4"
+      },
+      "disable_feature": false,
+      "localization_key": "effect_eye_color",
+      "icon": "icon_eye_color",
+      "name": "eye_color"
+    },
+    {
+      "tutorial": {
+        "aspect_ratio": 1.33,
+        "localization_title_key": "effect_whiten_teeth",
+        "placeholderUrl": "https://pastatic.picsart.com/64688789287097174786.jpg",
+        "url": "https://pastatic.picsart.com/40063986159860067071.mp4"
+      },
+      "default_mode": "auto",
+      "localization_key": "effect_whiten_teeth",
+      "size": 1024,
+      "icon": "icon_teeth_outline",
+      "effect_name": "GraphNewTeethsWhitening",
+      "rendering_engine_type": "GPU",
+      "name": "teeth_whiten"
+    },
+    {
+      "disable_feature": false,
+      "size": 2048,
+      "localization_key": "beautify_reshape",
+      "icon": "icon_reshape_main",
+      "rendering_engine_type": "GPU",
+      "name": "reshape"
+    },
+    {
+      "disable_feature": false,
+      "localization_key": "effect_red_eye_removal",
+      "icon": "icon_red_eye_outline",
+      "rendering_engine_type": "GPU",
+      "name": "red_eye_removal"
+    }
+  ],
+  "newVersion": true,
+  "version": 6
+}

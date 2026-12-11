@@ -1,0 +1,33 @@
+{
+  "landing_preset": 0,
+  "presets": [
+    {
+      "premium_badge": "",
+      "is_premium": false,
+      "adjust_type": "none",
+      "adjust_name": "none",
+      "title": "__None__"
+    },
+    {
+      "premium_badge": "https://cdn140.picsart.com/44310354545108169560.png ",
+      "is_premium": true,
+      "adjust_type": "fx",
+      "adjust_name": "AdjustPreset1",
+      "title": "__Adjust 1__"
+    },
+    {
+      "premium_badge": "https://cdn140.picsart.com/44310354545108169560.png ",
+      "is_premium": false,
+      "adjust_type": "fx",
+      "adjust_name": "AdjustPreset2",
+      "title": "__Adjust 2__"
+    },
+    {
+      "premium_badge": "https://cdn140.picsart.com/44310354545108169560.png",
+      "is_premium": false,
+      "adjust_type": "fx",
+      "adjust_name": "AdjustPreset3",
+      "title": "__Adjust 3__"
+    }
+  ]
+}

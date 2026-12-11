@@ -1,0 +1,55 @@
+{
+    "colorEffectAlgorithm": "negative",
+    "graph": {
+        "effect": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "NegativeEffect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "effect.output"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "name": "Negative",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "patches": [
+        {
+            "blend": {
+                "param": {
+                    "private": true
+                }
+            },
+            "fade": {
+                "param": {
+                    "private": true
+                }
+            },
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

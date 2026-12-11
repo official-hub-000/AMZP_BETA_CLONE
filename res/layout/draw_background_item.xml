@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/root_view" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.drawee.view.SimpleDraweeView android:id="@id/image" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ImageView android:id="@id/selected_overlay" android:background="@color/draft_item_selected_color" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/icon_tick" android:scaleType="center" app:tint="@color/accent_blue" />
+</FrameLayout>

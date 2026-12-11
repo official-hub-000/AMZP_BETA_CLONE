@@ -1,0 +1,77 @@
+{
+    "graph": {
+        "castedAmount": {
+            "inputs": {
+                "input": "params:amount.value"
+            },
+            "kernel": "Cast"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "vintage.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        },
+        "vintage": {
+            "inputs": {
+                "amount": "castedAmount.output",
+                "mode": "params:mode.value",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "VintageEffect"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "name": "Vintage",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "amount",
+            "type": "int",
+            "value": 50
+        },
+        {
+            "name": "mode",
+            "type": "enum",
+            "value": 0,
+            "values": [
+                "Mode_1",
+                "Mode_2",
+                "Mode_3",
+                "Mode_4"
+            ]
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

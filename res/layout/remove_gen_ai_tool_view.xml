@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.ds.picsart.view.button.PicsartButton android:layout_gravity="end" android:id="@id/removeBtn" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <com.ds.picsart.view.editorbottomcontainer.PicsartEditorBottomContainer android:id="@id/bottomContainer" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/newGenAiContainer" android:layout_width="match_parent" android:layout_height="64.0dp">
+        <com.ds.picsart.view.text.PicsartTextView android:id="@id/name" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        <com.ds.picsart.view.text.PicsartTextView android:id="@id/description" android:paddingBottom="@dimen/margin_8" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/name" />
+        <com.ds.picsart.view.pswitch.PicsartSwitch android:id="@id/tglService" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

@@ -39,12 +39,6 @@
 .method public abstract onRewardedAdLoaded(Landroid/os/Bundle;)V
 .end method
 
-.method public abstract onRewardedAdVideoCompleted()V
-.end method
-
-.method public abstract onRewardedAdVideoStarted()V
-.end method
-
 .method public abstract onUserRewarded(Lcom/applovin/mediation/MaxReward;)V
 .end method
 

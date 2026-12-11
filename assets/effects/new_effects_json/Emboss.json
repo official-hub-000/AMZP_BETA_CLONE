@@ -1,0 +1,83 @@
+{
+    "graph": {
+        "castedBias": {
+            "inputs": {
+                "input": "params:bias.value"
+            },
+            "kernel": "Cast"
+        },
+        "castedScaleFactor": {
+            "inputs": {
+                "input": "params:scaleFactor.value"
+            },
+            "kernel": "Cast"
+        },
+        "emboss": {
+            "inputs": {
+                "bias": "castedBias.output",
+                "scaleFactor": "castedScaleFactor.output",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "EmbossEffect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "emboss.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "name": "Emboss",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                250
+            ],
+            "name": "bias",
+            "private": true,
+            "type": "int",
+            "value": 128
+        },
+        {
+            "min_max": [
+                1,
+                100
+            ],
+            "name": "scaleFactor",
+            "private": true,
+            "type": "int",
+            "value": 1
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

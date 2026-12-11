@@ -1,0 +1,33 @@
+.class public final Lcom/google/android/gms/common/internal/zzt;
+.super Lcom/google/android/gms/internal/common/zza;
+
+# interfaces
+.implements Lcom/google/android/gms/common/internal/IAccountAccessor;
+
+
+# virtual methods
+.method public final zzb()Landroid/accounts/Account;
+    .locals 2
+
+    const/4 v0, 0x2
+
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/common/zza;->zza()Landroid/os/Parcel;
+
+    move-result-object v1
+
+    invoke-virtual {p0, v0, v1}, Lcom/google/android/gms/internal/common/zza;->zzB(ILandroid/os/Parcel;)Landroid/os/Parcel;
+
+    move-result-object v0
+
+    sget-object v1, Landroid/accounts/Account;->CREATOR:Landroid/os/Parcelable$Creator;
+
+    invoke-static {v0, v1}, Lcom/google/android/gms/internal/common/zzc;->zzb(Landroid/os/Parcel;Landroid/os/Parcelable$Creator;)Landroid/os/Parcelable;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/accounts/Account;
+
+    invoke-virtual {v0}, Landroid/os/Parcel;->recycle()V
+
+    return-object v1
+.end method

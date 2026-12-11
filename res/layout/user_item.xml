@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="horizontal" android:padding="12.0dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fresco="http://schemas.android.com/apk/res-auto">
+    <com.facebook.drawee.view.SimpleDraweeView android:id="@id/avatar" fresco:actualImageScaleType="centerCrop" fresco:failureImage="@drawable/ic_default_avatar" fresco:placeholderImage="@drawable/ic_default_avatar" fresco:roundAsCircle="true" style="@style/Widget.Picsart.Avatar" />
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="8.0dp">
+        <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <com.ds.picsart.view.text.PicsartTextView android:ellipsize="end" android:id="@id/username" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" />
+            <com.facebook.drawee.view.SimpleDraweeView android:layout_gravity="center_vertical" android:id="@id/verified_badge" android:visibility="gone" android:layout_width="12.0dp" android:layout_height="12.0dp" android:layout_marginStart="8.0dp" fresco:placeholderImage="@drawable/ic_verified_badge" />
+        </LinearLayout>
+        <com.ds.picsart.view.text.PicsartTextView android:ellipsize="end" android:id="@id/display_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" />
+    </LinearLayout>
+    <com.ds.picsart.view.button.PicsartButton android:id="@id/btn_follow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4.0dp" />
+</LinearLayout>

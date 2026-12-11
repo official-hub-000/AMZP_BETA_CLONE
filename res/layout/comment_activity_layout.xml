@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@id/comments_root_layout" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.appbar.AppBarLayout android:id="@id/app_bar" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <androidx.appcompat.widget.Toolbar android:id="@id/toolbar" android:background="@color/primary_navigation" android:layout_width="match_parent" android:layout_height="?actionBarSize" />
+        <com.google.android.material.tabs.TabLayout android:id="@id/comments_activity_tab_layout" android:background="@color/canvas" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MaterialTabLayout" />
+        <View android:id="@id/toolbar_shadow" android:background="@drawable/gradient_action_bar_shadow" android:visibility="gone" android:layout_width="match_parent" android:layout_height="8.0dp" android:layout_marginTop="-4.0dp" />
+    </com.google.android.material.appbar.AppBarLayout>
+    <androidx.viewpager2.widget.ViewPager2 android:id="@id/comments_activity_view_pager" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+    <FrameLayout android:id="@id/empty_state_view" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

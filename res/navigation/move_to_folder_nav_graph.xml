@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation app:startDestination="@id/userFolders"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:name="com.picsart.userProjects.internal.files.folders.move.MoveToFolderFragment" android:id="@id/userFolders">
+        <action android:id="@id/open_folder" app:destination="@id/userFolders" />
+    </fragment>
+</navigation>

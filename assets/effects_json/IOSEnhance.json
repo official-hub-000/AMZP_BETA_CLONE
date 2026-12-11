@@ -1,0 +1,80 @@
+{
+    "name": "IOSEnhance",
+    "types": {
+        "amount0pType": {
+            "maxValue": 100,
+            "value": 100,
+            "minValue": 0,
+            "type": "Float"
+        },
+        "fade0pType" : {
+            "maxValue" : 100,
+            "value" : 0,
+            "parameterType" : "kParameterFade",
+            "type" : "Int",
+            "minValue" : 0
+        }
+    },
+    "mipmap": {
+        "large": [-1],
+        "medium": [-1],
+        "small": [-1]
+    },
+    "params": {
+        "enable_red_eye_corrections": {
+            "type":"Bool",
+            "value":true
+        },
+        "shadows": {
+            "base":"amount0pType",
+            "minValue": -100
+        },
+        "highlights": "amount0pType",     
+        "strengths": {
+            "base":"amount0pType",
+            "minValue": -100
+        },
+        "warmths": {
+            "base":"amount0pType",
+            "minValue": -100
+        },
+        "fade" : {
+            "private" : true,
+            "base" : "fade0pType"
+        },
+
+
+        "blendmode": {
+            "private": true,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ]
+        }
+    }
+}

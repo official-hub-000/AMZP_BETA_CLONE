@@ -1,0 +1,121 @@
+{
+    "name": "GradientFill",
+    "creator_name":"REffect",
+    "types": {
+        "fade0pType": {
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 0,
+            "parameterType": "kParameterFade",
+            "type": "Int",
+            "minValue": 0
+        }
+    },
+    "graph":{
+        "source":{
+            "kernel":"Image"
+        },
+        "colors":{
+            "kernel":"Buffer_ARGB_8888",
+            "set-inputs":{
+                "value":[[255,255,0,25],[255,5,20,217],[255,0,96,27]]
+            }
+        },
+        "points":{
+          "kernel":"Buffer_Float",
+            "set-inputs":{
+                "value":[0.0,0.5,1.0]
+            }
+        },
+        "gradient_type":{
+            "kernel":"Scaliar",
+            "set-inputs":{
+                "value":0
+            }
+        },
+        "angle":{
+            "kernel":"Scaliar",
+            "set-inputs":{
+                "value":90.0
+            }
+        },
+        "scale":{
+            "kernel":"Scaliar",
+            "set-inputs":{
+                "value":100.0
+            }
+        },
+        "offset_x":{
+            "kernel":"Scaliar",
+            "set-inputs":{
+                "value":0.0
+            }
+        },
+        "offset_y":{
+            "kernel":"Scaliar",
+            "set-inputs":{
+                "value":0.0
+            }
+        },
+        "gradient_size":{
+          "kernel":"ShapeOf",
+            "inputs":{
+                "input":"source.value:Image_ARGB_8888"
+            }
+        },
+        "gradient_fill":{
+            "kernel":"GradientFill",
+            "inputs": {
+                "colors":"colors.value",
+                "gradient_type":"gradient_type.value",
+                "angle":"angle.value",
+                "scale":"scale.value",
+                "offset_x":"offset_x.value",
+                "offset_y":"offset_y.value",
+                "size":"gradient_size.size",
+                "points":"points.value"
+            }
+        },
+        "destination":{
+            "kernel":"Image",
+            "inputs":{
+                "value":"gradient_fill.output"
+            }
+        }
+    },
+    "params": {
+        "fade": "fade0pType",
+        "blendmode": {
+            "priority": 1500,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ]
+        }
+    }
+}

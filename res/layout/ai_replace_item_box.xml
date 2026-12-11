@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="167.0dp" android:layout_height="212.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fresco="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/bg_patter_image" android:padding="57.0dp" android:layout_width="match_parent" android:layout_height="167.0dp" android:scaleType="fitCenter" fresco:layout_constraintStart_toStartOf="parent" fresco:layout_constraintTop_toTopOf="parent" />
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/btn_options" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/icon_more" fresco:layout_constraintEnd_toEndOf="parent" fresco:layout_constraintTop_toTopOf="parent" />
+    <ImageButton android:id="@id/saveBtn" android:layout_width="40.0dp" android:layout_height="20.0dp" android:layout_marginTop="10.0dp" android:paddingEnd="14.0dp" fresco:layout_constraintStart_toStartOf="parent" fresco:layout_constraintTop_toBottomOf="@id/bg_patter_image" style="@style/Widget.Picsart.ImageButton.Action.EditorToolbar" />
+    <com.ds.picsart.view.button.PicsartButton android:gravity="center" android:id="@id/editBtn" android:layout_width="88.0dp" android:layout_height="32.0dp" android:textAllCaps="false" fresco:layout_constraintEnd_toEndOf="parent" fresco:layout_constraintTop_toBottomOf="@id/bg_patter_image" />
+    <com.ds.picsart.view.button.PicsartButton android:gravity="center" android:id="@id/downloadBtn" android:layout_width="match_parent" android:layout_height="32.0dp" android:textAllCaps="false" fresco:layout_constraintEnd_toEndOf="parent" fresco:layout_constraintTop_toBottomOf="@id/bg_patter_image" />
+</androidx.constraintlayout.widget.ConstraintLayout>

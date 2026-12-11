@@ -1,0 +1,76 @@
+{
+    "name": "FaceFix",
+    "types": {
+        "int50pType": {
+            "maxValue": 100,
+            "value": 50,
+            "type": "Int",
+            "minValue": 0
+        },
+        "int25pType": {
+            "maxValue": 100,
+            "value": 25,
+            "type": "Int",
+            "minValue": 0
+        },
+        "fade0pType": {
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 0,
+            "parameterType": "kParameterFade",
+            "type": "Int",
+            "minValue": 0
+        }
+    },
+    "mipmap":{
+        "android-large":[1, 9],
+        "medium-ios-large":[1,7]
+    },
+    "params": {
+        "maxBlur": {
+            "base": "int25pType",
+			"priority": 800,
+			"auto-value" : "(w*h - 3264*2448) * 4 / (512*384 - 3264*2448) + (w*h - 512*384) * 25 / (3264*2448 - 512*384)"
+        },
+        "fade": {
+            "base": "fade0pType",
+            "private": true
+        },
+        "hardness": {
+            "base": "int50pType",
+            "private": true
+        },
+        "blendmode": {
+            "private": true,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ]
+        }
+    }
+}

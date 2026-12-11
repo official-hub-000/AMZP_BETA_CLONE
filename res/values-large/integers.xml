@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="integer" name="collection_title_end_guideline_percent" format="float">0.6666</item>
+    <item type="integer" name="collection_title_start_guideline_percent" format="float">0.3333</item>
+    <integer name="column_count_small">2</integer>
+    <integer name="grid_landscape_column_count">6</integer>
+    <integer name="grid_portrait_column_count">4</integer>
+    <integer name="info_dialog_text_max_lines">8</integer>
+    <integer name="shape_grid_column_count">6</integer>
+    <integer name="shape_grid_row_count">5</integer>
+    <integer name="staggered_landscape_column_count">4</integer>
+    <integer name="staggered_portrait_column_count">3</integer>
+    <item type="integer" name="verification_card_guideline_end_percent" format="float">0.6666</item>
+    <item type="integer" name="verification_card_guideline_start_percent" format="float">0.3333</item>
+</resources>

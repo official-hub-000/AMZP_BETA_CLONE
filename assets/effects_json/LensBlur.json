@@ -1,0 +1,106 @@
+{
+	"name": "LensBlur",
+	"memory": {
+		"rs": "4*s+4*s"
+	},
+    "mipmap": {
+        "android-small": [-1],
+        "android-medium": [-1],
+        "android-large": [9],
+        "low-ios-small": [-1],
+        "low-ios-medium": [4],
+        "low-ios-large": [6],
+        "medium-ios-small": [-1],
+        "medium-ios-medium": [-1],
+        "medium-ios-large": [6],
+        "high-ios-small": [-1],
+        "high-ios-medium": [-1],
+        "high-ios-large": [9]
+    },
+	"types": {
+		"int25pType": {
+			"maxValue": 100,
+			"value": 25,
+			"type": "Int",
+			"minValue": 0
+		},
+		"fade0pType": {
+			"maxValue": 100,
+			"value": 0,
+			"parameterType": "kParameterFade",
+			"type": "Int",
+			"minValue": 0
+		}
+	},
+	"params": {
+		"fade": {
+			"base": "fade0pType",
+			"private": true
+		},
+		"multi": {
+			"maxValue": 2147483647,
+			"value": 3,
+			"type": "Int",
+			"minValue": -2147483648,
+			"private": true
+		},
+		"threshold_rm": {
+			"maxValue": 2147483647,
+			"value": 0,
+			"type": "Int",
+			"minValue": -2147483648,
+			"private": true
+		},
+		"shape": {
+			"priority": 700,
+			"type": "Enum",
+			"value": 0,
+			"enumValues": [
+				"Octagon",
+				"Rhombus",
+				"Triangle"
+			]
+		},
+		"lightness": {
+			"base": "int25pType",
+			"priority": 900
+		},
+		"radius": {
+			"base": "int25pType",
+			"priority": 800,
+			"auto-value" : "(w*h - 3264*2448) * 20 / (512*384 - 3264*2448) + (w*h - 512*384) * 70 / (3264*2448 - 512*384)"
+		},
+		"blendmode": {
+			"priority": 1500,
+			"type": "Enum",
+			"value": 0,
+			"parameterType": "kParameterBlendMode",
+			"enumValues": [
+				"Normal",
+				"Multiply",
+				"Screen",
+				"Overlay",
+				"Darken",
+				"Lighten",
+				"ColorDodge",
+				"ColorBurn",
+				"SoftLight",
+				"HardLight",
+				"Difference",
+				"Exclusion",
+				"Clear",
+				"Copy",
+				"SourceIn",
+				"SourceOut",
+				"SourceAtop",
+				"DestinationOver",
+				"DestinationIn",
+				"DestinationOut",
+				"DestinationAtop",
+				"XOR",
+				"PlusDarker",
+				"PlusLighte"
+			]
+		}
+	}
+}

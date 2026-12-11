@@ -1,0 +1,30 @@
+{
+  "adjust_tools": [
+    {
+      "name": "brightness"
+    },
+    {
+      "title": "Contrast",
+      "name": "contrast"
+    },
+    {
+      "title": "Saturation",
+      "name": "saturation"
+    },
+    {
+      "title": "Hue",
+      "name": "hue"
+    },
+    {
+      "title": "Highlights",
+      "name": "highlights"
+    },
+    {
+      "title": "Shadows",
+      "name": "shadows"
+    },
+    {
+      "name": "temperature"
+    }
+  ]
+}

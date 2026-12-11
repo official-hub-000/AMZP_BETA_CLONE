@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/paging_fragment_root_layout" android:background="@color/canvas" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.picsart.studio.picsart.profile.view.PicsartSwipeRefreshLayout android:id="@id/swipe_refresh" android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/paging_recycler_view_id" android:scrollbars="horizontal|vertical" android:clipToPadding="false" android:descendantFocusability="blocksDescendants" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </com.picsart.studio.picsart.profile.view.PicsartSwipeRefreshLayout>
+    <androidx.appcompat.widget.AppCompatButton android:textSize="@dimen/textSize_12" android:textStyle="bold" android:textColor="@drawable/xml_ic_arrow_up" android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:id="@id/btn_goto_top" android:background="@drawable/rounded_background_white" android:paddingLeft="4.0dp" android:paddingRight="4.0dp" android:visibility="gone" android:layout_width="112.0dp" android:layout_height="36.0dp" android:layout_marginTop="@dimen/gototop_default_margin" android:foreground="?selectableItemBackgroundBorderless" android:text="@string/gen_go_to_top" android:drawableStart="@drawable/xml_ic_arrow_up" />
+    <RadioGroup android:gravity="center" android:layout_gravity="center|bottom" android:orientation="horizontal" android:id="@id/rg_view_selector" android:background="@drawable/rounded_background_white" android:layout_width="wrap_content" android:layout_height="36.0dp" android:layout_marginBottom="16.0dp">
+        <RadioButton android:id="@id/rb_grid_view" android:background="@drawable/xml_si_ui_action_grid_column3_change" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dp" android:layout_marginRight="4.0dp" android:checked="true" android:button="@null" />
+        <RadioButton android:id="@id/rb_staggered_view" android:background="@drawable/xml_si_ui_action_grid_column2_change" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dp" android:layout_marginRight="4.0dp" android:button="@null" />
+        <RadioButton android:id="@id/rb_card_view" android:background="@drawable/ic_grid_column1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dp" android:layout_marginRight="4.0dp" android:button="@null" />
+    </RadioGroup>
+    <FrameLayout android:id="@id/id_exceptional_view" android:background="@color/canvas" android:visibility="gone" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <FrameLayout android:id="@id/progress_view_container" android:visibility="gone" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.picsart.studio.views.PicsartProgressBar android:layout_gravity="center" android:id="@id/progress_view" android:layout_width="@dimen/progress_bar_small" android:layout_height="@dimen/progress_bar_small" />
+    </FrameLayout>
+    <LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:id="@id/bottom_container" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <FrameLayout android:id="@id/id_footer_view_container" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <include layout="@layout/fragment_paging_footer_normal" />
+        </FrameLayout>
+    </LinearLayout>
+    <FrameLayout android:id="@id/nested_frame" android:layout_width="match_parent" android:layout_height="match_parent" />
+</FrameLayout>

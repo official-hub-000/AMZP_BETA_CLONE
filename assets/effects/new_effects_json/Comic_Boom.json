@@ -1,0 +1,102 @@
+{
+    "graph": {
+        "castedBrightness": {
+            "inputs": {
+                "input": "params:brightness.value"
+            },
+            "kernel": "Cast"
+        },
+        "castedLines": {
+            "inputs": {
+                "input": "params:lines.value"
+            },
+            "kernel": "Cast"
+        },
+        "effect": {
+            "inputs": {
+                "brightness": "castedBrightness.output",
+                "lines": "castedLines.output",
+                "source": "inputs:input_image.value",
+                "texture": "resources:texture.value"
+            },
+            "kernel": "ComicBoomEffect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "effect.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "localized_name_key": "effect_commic",
+    "memory": {
+        "rs": "4*2048*2048+s"
+    },
+    "name": "Comic_Boom",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "auto_value": "(width * height - 3264*2448) * 35 / (512*384 - 3264*2448) + (width * height - 512*384) * 85 / (3264*2448 - 512*384)",
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "lines",
+            "source": "inputs:input_image",
+            "type": "int",
+            "value": 75
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "brightness",
+            "type": "int",
+            "value": 75
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "fade": {
+                "param": {
+                    "value": 25
+                }
+            },
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ],
+    "postLowMemoryNotification": true,
+    "resources": [
+        {
+            "exact_type": "ARGB",
+            "file_name": "texture_1_2048.jpg",
+            "name": "texture",
+            "type": "image"
+        }
+    ]
+}

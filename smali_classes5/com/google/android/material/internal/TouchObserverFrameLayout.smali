@@ -3,7 +3,7 @@
 
 
 # instance fields
-.field private j:Landroid/view/View$OnTouchListener;
+.field public a:Landroid/view/View$OnTouchListener;
 
 
 # direct methods
@@ -17,17 +17,17 @@
 
 
 # virtual methods
-.method public onInterceptTouchEvent(Landroid/view/MotionEvent;)Z
+.method public final onInterceptTouchEvent(Landroid/view/MotionEvent;)Z
     .locals 1
 
-    iget-object v0, p0, Lcom/google/android/material/internal/TouchObserverFrameLayout;->j:Landroid/view/View$OnTouchListener;
+    iget-object v0, p0, Lcom/google/android/material/internal/TouchObserverFrameLayout;->a:Landroid/view/View$OnTouchListener;
 
     if-eqz v0, :cond_0
 
     invoke-interface {v0, p0, p1}, Landroid/view/View$OnTouchListener;->onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
 
     :cond_0
-    invoke-super {p0, p1}, Landroid/view/ViewGroup;->onInterceptTouchEvent(Landroid/view/MotionEvent;)Z
+    invoke-super {p0, p1}, Landroid/widget/FrameLayout;->onInterceptTouchEvent(Landroid/view/MotionEvent;)Z
 
     move-result p1
 
@@ -37,7 +37,7 @@
 .method public setOnTouchListener(Landroid/view/View$OnTouchListener;)V
     .locals 0
 
-    iput-object p1, p0, Lcom/google/android/material/internal/TouchObserverFrameLayout;->j:Landroid/view/View$OnTouchListener;
+    iput-object p1, p0, Lcom/google/android/material/internal/TouchObserverFrameLayout;->a:Landroid/view/View$OnTouchListener;
 
     return-void
 .end method

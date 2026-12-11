@@ -1,0 +1,42 @@
+.class public abstract Lcom/google/android/gms/common/api/internal/DataHolderNotifier;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/google/android/gms/common/api/internal/ListenerHolder$Notifier;
+
+
+# annotations
+.annotation build Lcom/google/android/gms/common/annotation/KeepForSdk;
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<",
+        "L:Ljava/lang/Object;",
+        ">",
+        "Ljava/lang/Object;",
+        "Lcom/google/android/gms/common/api/internal/ListenerHolder$Notifier<",
+        "T",
+        "L;",
+        ">;"
+    }
+.end annotation
+
+
+# virtual methods
+.method public abstract a()V
+.end method
+
+.method public final notifyListener(Ljava/lang/Object;)V
+    .locals 0
+
+    invoke-virtual {p0}, Lcom/google/android/gms/common/api/internal/DataHolderNotifier;->a()V
+
+    return-void
+.end method
+
+.method public final onNotifyListenerFailed()V
+    .locals 0
+
+    return-void
+.end method

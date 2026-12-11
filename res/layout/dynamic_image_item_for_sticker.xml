@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/image_container" android:background="@color/canvas" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fresco="http://schemas.android.com/apk/res-auto">
+    <com.facebook.drawee.view.SimpleDraweeView android:layout_gravity="center" android:id="@id/zoomable_item_id" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" fresco:actualImageScaleType="fitCenter" fresco:fadeDuration="200" fresco:placeholderImage="@color/social_image_placeholder_color" />
+    <ImageView android:id="@id/double_tap_like" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <View android:id="@id/my_network_item_image_view_selector" android:background="?android:selectableItemBackground" android:focusable="true" android:visibility="gone" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <TextView android:textSize="12.0sp" android:textColor="@color/xml_username_link" android:ellipsize="end" android:gravity="center" android:layout_gravity="start|bottom" android:id="@id/item_dynamic_image_username" android:background="@color/black_transparent_80" android:padding="4.0dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="16.0dp" android:maxLength="18" />
+    <ImageView android:id="@id/item_challenge_voted_mark" android:background="@color/white" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_voted_star" />
+    <com.airbnb.lottie.LottieAnimationView android:layout_gravity="center" android:id="@id/double_tap_to_save" android:visibility="gone" android:layout_width="50.0dp" android:layout_height="50.0dp" fresco:lottie_rawRes="@raw/collection_save_anim" />
+</FrameLayout>

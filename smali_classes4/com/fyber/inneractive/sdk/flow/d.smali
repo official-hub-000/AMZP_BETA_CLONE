@@ -1,0 +1,98 @@
+.class public final Lcom/fyber/inneractive/sdk/flow/d;
+.super Ljava/lang/Object;
+
+
+# instance fields
+.field public a:Landroid/os/Handler;
+
+.field public final b:Lcom/fyber/inneractive/sdk/interfaces/b;
+
+.field public final c:Lcom/fyber/inneractive/sdk/flow/b;
+
+.field public final d:Lcom/fyber/inneractive/sdk/flow/c;
+
+
+# direct methods
+.method public constructor <init>(Lcom/fyber/inneractive/sdk/interfaces/b;)V
+    .locals 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    new-instance v0, Lcom/fyber/inneractive/sdk/flow/b;
+
+    invoke-direct {v0, p0}, Lcom/fyber/inneractive/sdk/flow/b;-><init>(Lcom/fyber/inneractive/sdk/flow/d;)V
+
+    iput-object v0, p0, Lcom/fyber/inneractive/sdk/flow/d;->c:Lcom/fyber/inneractive/sdk/flow/b;
+
+    new-instance v0, Lcom/fyber/inneractive/sdk/flow/c;
+
+    invoke-direct {v0, p0}, Lcom/fyber/inneractive/sdk/flow/c;-><init>(Lcom/fyber/inneractive/sdk/flow/d;)V
+
+    iput-object v0, p0, Lcom/fyber/inneractive/sdk/flow/d;->d:Lcom/fyber/inneractive/sdk/flow/c;
+
+    iput-object p1, p0, Lcom/fyber/inneractive/sdk/flow/d;->b:Lcom/fyber/inneractive/sdk/interfaces/b;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a()V
+    .locals 4
+
+    invoke-static {p0}, Lcom/fyber/inneractive/sdk/util/IAlog;->a(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    new-array v2, v1, [Ljava/lang/Object;
+
+    const/4 v3, 0x0
+
+    aput-object v0, v2, v3
+
+    const-string v0, "%s : ContentLoadTimeoutHandler destroying timeout handler"
+
+    invoke-static {v0, v2}, Lcom/fyber/inneractive/sdk/util/IAlog;->a(Ljava/lang/String;[Ljava/lang/Object;)V
+
+    iget-object v0, p0, Lcom/fyber/inneractive/sdk/flow/d;->a:Landroid/os/Handler;
+
+    if-eqz v0, :cond_1
+
+    invoke-static {p0}, Lcom/fyber/inneractive/sdk/util/IAlog;->a(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
+    new-array v1, v1, [Ljava/lang/Object;
+
+    aput-object v0, v1, v3
+
+    const-string v0, "%s : ContentLoadTimeoutHandler stopping timeout handler"
+
+    invoke-static {v0, v1}, Lcom/fyber/inneractive/sdk/util/IAlog;->a(Ljava/lang/String;[Ljava/lang/Object;)V
+
+    iget-object v0, p0, Lcom/fyber/inneractive/sdk/flow/d;->a:Landroid/os/Handler;
+
+    if-eqz v0, :cond_0
+
+    iget-object v1, p0, Lcom/fyber/inneractive/sdk/flow/d;->d:Lcom/fyber/inneractive/sdk/flow/c;
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    :cond_0
+    iget-object v0, p0, Lcom/fyber/inneractive/sdk/flow/d;->a:Landroid/os/Handler;
+
+    invoke-virtual {v0}, Landroid/os/Handler;->getLooper()Landroid/os/Looper;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/os/Looper;->quitSafely()V
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lcom/fyber/inneractive/sdk/flow/d;->a:Landroid/os/Handler;
+
+    :cond_1
+    return-void
+.end method

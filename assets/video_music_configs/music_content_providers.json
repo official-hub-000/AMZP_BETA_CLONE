@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "touchpoints": [
+    {
+      "name": "video_editor_add_music",
+      "items": [
+        {
+          "enabled": true,
+          "name": "epidemic",
+          "display_name": "__Moods__",
+          "button_end_color": "#C209C1",
+          "text_color": "#FFFFFF",
+          "button_start_color": "#C209C1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:background="@color/c2" android:layout_width="match_parent" android:layout_height="@dimen/color_promo_view_height"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:fresco="http://schemas.android.com/apk/res-auto">
+    <com.facebook.drawee.view.SimpleDraweeView android:id="@id/color_promo_imageView" android:layout_width="match_parent" android:layout_height="match_parent" fresco:actualImageScaleType="centerCrop" />
+    <com.ds.picsart.view.text.PicsartTextView android:id="@id/color_promo_title" android:layout_width="wrap_content" android:layout_height="wrap_content" fresco:layout_constraintEnd_toEndOf="parent" fresco:layout_constraintStart_toStartOf="parent" fresco:layout_constraintTop_toTopOf="parent" />
+    <com.ds.picsart.view.text.PicsartTextView android:gravity="center" android:id="@id/color_promo_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAlignment="center" fresco:layout_constraintEnd_toEndOf="parent" fresco:layout_constraintStart_toStartOf="parent" fresco:layout_constraintTop_toBottomOf="@id/color_promo_title" />
+    <com.ds.picsart.view.button.PicsartButton android:textSize="14.0sp" android:id="@id/color_upper_start_button" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/color_promo_button_top_margin" android:text="@string/deep_link_install_now" fresco:layout_constraintEnd_toEndOf="parent" fresco:layout_constraintStart_toStartOf="parent" fresco:layout_constraintTop_toBottomOf="@id/color_promo_text" />
+</androidx.constraintlayout.widget.ConstraintLayout>

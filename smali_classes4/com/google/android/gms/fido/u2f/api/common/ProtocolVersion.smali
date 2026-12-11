@@ -42,7 +42,7 @@
 
 .field public static final enum V2:Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;
 
-.field private static final synthetic zza:[Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;
+.field public static final synthetic a:[Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;
 
 
 # instance fields
@@ -51,47 +51,53 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 6
+    .locals 8
 
     new-instance v0, Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;
 
-    const/4 v1, 0x0
+    const-string v1, "UNKNOWN"
 
-    const-string v2, "UNKNOWN"
+    const/4 v2, 0x0
 
-    invoke-direct {v0, v2, v1, v2}, Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;-><init>(Ljava/lang/String;ILjava/lang/String;)V
+    invoke-direct {v0, v1, v2, v1}, Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;-><init>(Ljava/lang/String;ILjava/lang/String;)V
 
     sput-object v0, Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;->UNKNOWN:Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;
 
     new-instance v1, Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;
 
-    const-string v2, "V1"
+    const-string v3, "V1"
 
-    const/4 v3, 0x1
+    const/4 v4, 0x1
 
-    const-string v4, "U2F_V1"
+    const-string v5, "U2F_V1"
 
-    invoke-direct {v1, v2, v3, v4}, Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;-><init>(Ljava/lang/String;ILjava/lang/String;)V
+    invoke-direct {v1, v3, v4, v5}, Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;-><init>(Ljava/lang/String;ILjava/lang/String;)V
 
     sput-object v1, Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;->V1:Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;
 
-    new-instance v2, Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;
+    new-instance v3, Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;
 
-    const-string v3, "V2"
+    const-string v5, "V2"
 
-    const/4 v4, 0x2
+    const/4 v6, 0x2
 
-    const-string v5, "U2F_V2"
+    const-string v7, "U2F_V2"
 
-    invoke-direct {v2, v3, v4, v5}, Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;-><init>(Ljava/lang/String;ILjava/lang/String;)V
+    invoke-direct {v3, v5, v6, v7}, Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;-><init>(Ljava/lang/String;ILjava/lang/String;)V
 
-    sput-object v2, Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;->V2:Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;
+    sput-object v3, Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;->V2:Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;
 
-    filled-new-array {v0, v1, v2}, [Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;
+    const/4 v5, 0x3
 
-    move-result-object v0
+    new-array v5, v5, [Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;
 
-    sput-object v0, Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;->zza:[Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;
+    aput-object v0, v5, v2
+
+    aput-object v1, v5, v4
+
+    aput-object v3, v5, v6
+
+    sput-object v5, Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;->a:[Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;
 
     new-instance v0, Lcom/google/android/gms/fido/u2f/api/common/zzf;
 
@@ -102,7 +108,7 @@
     return-void
 .end method
 
-.method private constructor <init>(Ljava/lang/String;ILjava/lang/String;)V
+.method public constructor <init>(Ljava/lang/String;ILjava/lang/String;)V
     .locals 0
 
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
@@ -213,7 +219,7 @@
 .method public static values()[Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;
     .locals 1
 
-    sget-object v0, Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;->zza:[Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;
+    sget-object v0, Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;->a:[Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;
 
     invoke-virtual {v0}, [Lcom/google/android/gms/fido/u2f/api/common/ProtocolVersion;->clone()Ljava/lang/Object;
 

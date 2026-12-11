@@ -8,30 +8,30 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0xa
+    accessFlags = 0x9
     name = "b"
 .end annotation
 
 
 # instance fields
-.field final a:Landroid/content/IntentFilter;
+.field final a:Landroid/content/Intent;
 
-.field final b:Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;
+.field final b:Ljava/util/Map;
 
-.field c:Z
-
-.field d:Z
+.field final c:Ljava/util/List;
 
 
 # direct methods
-.method constructor <init>(Landroid/content/IntentFilter;Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;)V
+.method public constructor <init>(Landroid/content/Intent;Ljava/util/Map;Ljava/util/List;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;->a:Landroid/content/IntentFilter;
+    iput-object p1, p0, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;->a:Landroid/content/Intent;
 
-    iput-object p2, p0, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;->b:Lcom/applovin/impl/sdk/AppLovinBroadcastManager$Receiver;
+    iput-object p2, p0, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;->b:Ljava/util/Map;
+
+    iput-object p3, p0, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;->c:Ljava/util/List;
 
     return-void
 .end method

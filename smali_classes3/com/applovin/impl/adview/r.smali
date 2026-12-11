@@ -1,36 +1,63 @@
-.class public final Lcom/applovin/impl/adview/r;
-.super Lcom/applovin/impl/adview/j;
+.class public final synthetic Lcom/applovin/impl/adview/r;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic a:I
+
+.field public final synthetic b:Lcom/applovin/impl/adview/AppLovinWebVideoPlayerView$b;
 
 
 # direct methods
-.method public constructor <init>(Landroid/content/Context;)V
+.method public synthetic constructor <init>(Lcom/applovin/impl/adview/AppLovinWebVideoPlayerView$b;I)V
     .locals 0
 
-    invoke-direct {p0, p1}, Lcom/applovin/impl/adview/j;-><init>(Landroid/content/Context;)V
+    iput p2, p0, Lcom/applovin/impl/adview/r;->a:I
+
+    iput-object p1, p0, Lcom/applovin/impl/adview/r;->b:Lcom/applovin/impl/adview/AppLovinWebVideoPlayerView$b;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public a(I)V
+.method public final run()V
     .locals 1
 
-    int-to-float p1, p1
+    iget v0, p0, Lcom/applovin/impl/adview/r;->a:I
 
-    const/high16 v0, 0x41f00000    # 30.0f
+    packed-switch v0, :pswitch_data_0
 
-    div-float/2addr p1, v0
+    iget-object v0, p0, Lcom/applovin/impl/adview/r;->b:Lcom/applovin/impl/adview/AppLovinWebVideoPlayerView$b;
 
-    invoke-virtual {p0, p1}, Lcom/applovin/impl/adview/j;->setViewScale(F)V
+    invoke-static {v0}, Lcom/applovin/impl/adview/AppLovinWebVideoPlayerView$b;->d(Lcom/applovin/impl/adview/AppLovinWebVideoPlayerView$b;)V
 
     return-void
-.end method
 
-.method public getStyle()Lcom/applovin/impl/adview/j$a;
-    .locals 1
+    :pswitch_0
+    iget-object v0, p0, Lcom/applovin/impl/adview/r;->b:Lcom/applovin/impl/adview/AppLovinWebVideoPlayerView$b;
 
-    sget-object v0, Lcom/applovin/impl/adview/j$a;->c:Lcom/applovin/impl/adview/j$a;
+    invoke-static {v0}, Lcom/applovin/impl/adview/AppLovinWebVideoPlayerView$b;->b(Lcom/applovin/impl/adview/AppLovinWebVideoPlayerView$b;)V
 
-    return-object v0
+    return-void
+
+    :pswitch_1
+    iget-object v0, p0, Lcom/applovin/impl/adview/r;->b:Lcom/applovin/impl/adview/AppLovinWebVideoPlayerView$b;
+
+    invoke-static {v0}, Lcom/applovin/impl/adview/AppLovinWebVideoPlayerView$b;->a(Lcom/applovin/impl/adview/AppLovinWebVideoPlayerView$b;)V
+
+    return-void
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
 .end method

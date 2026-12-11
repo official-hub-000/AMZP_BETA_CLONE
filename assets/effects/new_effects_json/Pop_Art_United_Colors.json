@@ -1,0 +1,211 @@
+{
+    "graph": {
+        "effect": {
+            "inputs": {
+                "color11": "params:color11.value",
+                "color12": "params:color12.value",
+                "color21": "params:color21.value",
+                "color22": "params:color22.value",
+                "color31": "params:color31.value",
+                "color32": "params:color32.value",
+                "color41": "params:color41.value",
+                "color42": "params:color42.value",
+                "mode1": "params:mode1.value",
+                "mode2": "params:mode2.value",
+                "mode3": "params:mode3.value",
+                "mode4": "params:mode4.value",
+                "fade": "params:fade.value",
+                "blend": "params:blend.value",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "PopartUnitedColorsEffect"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "localized_name_key": "effect_popartcolors",
+    "name": "Pop_Art_United_Colors",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "effect.destination"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                3
+            ],
+            "name": "color41",
+            "private": true,
+            "type": "int",
+            "value": 3
+        },
+        {
+            "min_max": [
+                0,
+                3
+            ],
+            "name": "color21",
+            "private": true,
+            "type": "int",
+            "value": 1
+        },
+        {
+            "min_max": [
+                0,
+                3
+            ],
+            "name": "color32",
+            "private": true,
+            "type": "int",
+            "value": 2
+        },
+        {
+            "min_max": [
+                0,
+                3
+            ],
+            "name": "color42",
+            "private": true,
+            "type": "int",
+            "value": 3
+        },
+        {
+            "min_max": [
+                0,
+                3
+            ],
+            "name": "color31",
+            "private": true,
+            "type": "int",
+            "value": 2
+        },
+        {
+            "min_max": [
+                0,
+                3
+            ],
+            "name": "color11",
+            "private": true,
+            "type": "int",
+            "value": 0
+        },
+        {
+            "min_max": [
+                0,
+                3
+            ],
+            "name": "color12",
+            "private": true,
+            "type": "int",
+            "value": 0
+        },
+        {
+            "min_max": [
+                0,
+                3
+            ],
+            "name": "color22",
+            "private": true,
+            "type": "int",
+            "value": 1
+        },
+        {
+            "name": "mode1",
+            "private": true,
+            "type": "enum",
+            "value": 1,
+            "values": [
+                "STD",
+                "Red",
+                "Green",
+                "Blue"
+            ]
+        },
+        {
+            "name": "mode2",
+            "private": true,
+            "type": "enum",
+            "value": 1,
+            "values": [
+                "STD",
+                "Red",
+                "Green",
+                "Blue"
+            ]
+        },
+        {
+            "name": "mode3",
+            "private": true,
+            "type": "enum",
+            "value": 1,
+            "values": [
+                "STD",
+                "Red",
+                "Green",
+                "Blue"
+            ]
+        },
+        {
+            "name": "mode4",
+            "private": true,
+            "type": "enum",
+            "value": 1,
+            "values": [
+                "STD",
+                "Red",
+                "Green",
+                "Blue"
+            ]
+        },
+        {
+            "name": "fade",
+            "type": "int",
+            "value": 25,
+            "min_max": [0, 100]
+        },
+        {
+            "name": "blend",
+            "type": "enum",
+            "value": 0,
+            "values": [
+                "Normal",
+                "Multiply",
+                "Screen",
+                "Overlay",
+                "Darken",
+                "Lighten",
+                "ColorDodge",
+                "ColorBurn",
+                "SoftLight",
+                "HardLight",
+                "Difference",
+                "Exclusion",
+                "Clear",
+                "Copy",
+                "SourceIn",
+                "SourceOut",
+                "SourceAtop",
+                "DestinationOver",
+                "DestinationIn",
+                "DestinationOut",
+                "DestinationAtop",
+                "XOR",
+                "PlusDarker",
+                "PlusLighte"
+            ]
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        }
+    ]
+}

@@ -20,56 +20,17 @@
 .method public constructor <init>()V
     .locals 1
 
-    const/4 v0, 0x0
-
-    sget-object v0, Lcom/google/android/gms/dynamite/Odhl/VZkRyLTDbgTEV;->YPvHT:Ljava/lang/String;
+    const-string v0, "com.google.android.gms.dynamic.IFragmentWrapper"
 
     invoke-direct {p0, v0}, Lcom/google/android/gms/internal/common/zzb;-><init>(Ljava/lang/String;)V
 
     return-void
 .end method
 
-.method public static asInterface(Landroid/os/IBinder;)Lcom/google/android/gms/dynamic/IFragmentWrapper;
-    .locals 2
-
-    if-nez p0, :cond_0
-
-    const/4 p0, 0x0
-
-    return-object p0
-
-    :cond_0
-    const-string v0, "com.google.android.gms.dynamic.IFragmentWrapper"
-
-    invoke-interface {p0, v0}, Landroid/os/IBinder;->queryLocalInterface(Ljava/lang/String;)Landroid/os/IInterface;
-
-    move-result-object v0
-
-    instance-of v1, v0, Lcom/google/android/gms/dynamic/IFragmentWrapper;
-
-    if-eqz v1, :cond_1
-
-    check-cast v0, Lcom/google/android/gms/dynamic/IFragmentWrapper;
-
-    return-object v0
-
-    :cond_1
-    new-instance v0, Lcom/google/android/gms/dynamic/zza;
-
-    invoke-direct {v0, p0}, Lcom/google/android/gms/dynamic/zza;-><init>(Landroid/os/IBinder;)V
-
-    return-object v0
-.end method
-
 
 # virtual methods
-.method protected final zza(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
+.method public final zza(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
     .locals 0
-    .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Landroid/os/RemoteException;
-        }
-    .end annotation
 
     packed-switch p1, :pswitch_data_0
 
@@ -82,13 +43,13 @@
 
     move-result-object p1
 
-    invoke-static {p1}, Lcom/google/android/gms/dynamic/IObjectWrapper$Stub;->asInterface(Landroid/os/IBinder;)Lcom/google/android/gms/dynamic/IObjectWrapper;
+    invoke-static {p1}, Lcom/google/android/gms/dynamic/IObjectWrapper$Stub;->a0(Landroid/os/IBinder;)Lcom/google/android/gms/dynamic/IObjectWrapper;
 
     move-result-object p1
 
-    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zzb(Landroid/os/Parcel;)V
+    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zzf(Landroid/os/Parcel;)V
 
-    invoke-interface {p0, p1}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzr(Lcom/google/android/gms/dynamic/IObjectWrapper;)V
+    invoke-interface {p0, p1}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->w(Lcom/google/android/gms/dynamic/IObjectWrapper;)V
 
     invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V
 
@@ -97,7 +58,7 @@
     :pswitch_1
     sget-object p1, Landroid/content/Intent;->CREATOR:Landroid/os/Parcelable$Creator;
 
-    invoke-static {p2, p1}, Lcom/google/android/gms/internal/common/zzc;->zza(Landroid/os/Parcel;Landroid/os/Parcelable$Creator;)Landroid/os/Parcelable;
+    invoke-static {p2, p1}, Lcom/google/android/gms/internal/common/zzc;->zzb(Landroid/os/Parcel;Landroid/os/Parcelable$Creator;)Landroid/os/Parcelable;
 
     move-result-object p1
 
@@ -107,9 +68,9 @@
 
     move-result p4
 
-    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zzb(Landroid/os/Parcel;)V
+    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zzf(Landroid/os/Parcel;)V
 
-    invoke-interface {p0, p1, p4}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzq(Landroid/content/Intent;I)V
+    invoke-interface {p0, p1, p4}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->o(Landroid/content/Intent;I)V
 
     invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V
 
@@ -118,67 +79,67 @@
     :pswitch_2
     sget-object p1, Landroid/content/Intent;->CREATOR:Landroid/os/Parcelable$Creator;
 
-    invoke-static {p2, p1}, Lcom/google/android/gms/internal/common/zzc;->zza(Landroid/os/Parcel;Landroid/os/Parcelable$Creator;)Landroid/os/Parcelable;
+    invoke-static {p2, p1}, Lcom/google/android/gms/internal/common/zzc;->zzb(Landroid/os/Parcel;Landroid/os/Parcelable$Creator;)Landroid/os/Parcelable;
 
     move-result-object p1
 
     check-cast p1, Landroid/content/Intent;
 
-    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zzb(Landroid/os/Parcel;)V
+    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zzf(Landroid/os/Parcel;)V
 
-    invoke-interface {p0, p1}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzp(Landroid/content/Intent;)V
+    invoke-interface {p0, p1}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->R(Landroid/content/Intent;)V
 
     invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V
 
     goto/16 :goto_0
 
     :pswitch_3
-    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zzf(Landroid/os/Parcel;)Z
+    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zza(Landroid/os/Parcel;)Z
 
     move-result p1
 
-    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zzb(Landroid/os/Parcel;)V
+    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zzf(Landroid/os/Parcel;)V
 
-    invoke-interface {p0, p1}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzo(Z)V
+    invoke-interface {p0, p1}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->x(Z)V
 
     invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V
 
     goto/16 :goto_0
 
     :pswitch_4
-    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zzf(Landroid/os/Parcel;)Z
+    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zza(Landroid/os/Parcel;)Z
 
     move-result p1
 
-    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zzb(Landroid/os/Parcel;)V
+    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zzf(Landroid/os/Parcel;)V
 
-    invoke-interface {p0, p1}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzn(Z)V
+    invoke-interface {p0, p1}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzw(Z)V
 
     invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V
 
     goto/16 :goto_0
 
     :pswitch_5
-    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zzf(Landroid/os/Parcel;)Z
+    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zza(Landroid/os/Parcel;)Z
 
     move-result p1
 
-    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zzb(Landroid/os/Parcel;)V
+    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zzf(Landroid/os/Parcel;)V
 
-    invoke-interface {p0, p1}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzm(Z)V
+    invoke-interface {p0, p1}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->g(Z)V
 
     invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V
 
     goto/16 :goto_0
 
     :pswitch_6
-    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zzf(Landroid/os/Parcel;)Z
+    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zza(Landroid/os/Parcel;)Z
 
     move-result p1
 
-    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zzb(Landroid/os/Parcel;)V
+    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zzf(Landroid/os/Parcel;)V
 
-    invoke-interface {p0, p1}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzl(Z)V
+    invoke-interface {p0, p1}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzu(Z)V
 
     invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V
 
@@ -189,20 +150,20 @@
 
     move-result-object p1
 
-    invoke-static {p1}, Lcom/google/android/gms/dynamic/IObjectWrapper$Stub;->asInterface(Landroid/os/IBinder;)Lcom/google/android/gms/dynamic/IObjectWrapper;
+    invoke-static {p1}, Lcom/google/android/gms/dynamic/IObjectWrapper$Stub;->a0(Landroid/os/IBinder;)Lcom/google/android/gms/dynamic/IObjectWrapper;
 
     move-result-object p1
 
-    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zzb(Landroid/os/Parcel;)V
+    invoke-static {p2}, Lcom/google/android/gms/internal/common/zzc;->zzf(Landroid/os/Parcel;)V
 
-    invoke-interface {p0, p1}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzk(Lcom/google/android/gms/dynamic/IObjectWrapper;)V
+    invoke-interface {p0, p1}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzt(Lcom/google/android/gms/dynamic/IObjectWrapper;)V
 
     invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V
 
     goto/16 :goto_0
 
     :pswitch_8
-    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzA()Z
+    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzs()Z
 
     move-result p1
 
@@ -215,7 +176,7 @@
     goto/16 :goto_0
 
     :pswitch_9
-    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzz()Z
+    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzr()Z
 
     move-result p1
 
@@ -228,7 +189,7 @@
     goto/16 :goto_0
 
     :pswitch_a
-    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzy()Z
+    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzq()Z
 
     move-result p1
 
@@ -241,7 +202,7 @@
     goto/16 :goto_0
 
     :pswitch_b
-    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzx()Z
+    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzp()Z
 
     move-result p1
 
@@ -254,7 +215,7 @@
     goto/16 :goto_0
 
     :pswitch_c
-    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzw()Z
+    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzo()Z
 
     move-result p1
 
@@ -267,7 +228,7 @@
     goto/16 :goto_0
 
     :pswitch_d
-    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzv()Z
+    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzn()Z
 
     move-result p1
 
@@ -280,7 +241,7 @@
     goto/16 :goto_0
 
     :pswitch_e
-    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzu()Z
+    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzm()Z
 
     move-result p1
 
@@ -293,7 +254,7 @@
     goto/16 :goto_0
 
     :pswitch_f
-    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzi()Lcom/google/android/gms/dynamic/IObjectWrapper;
+    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzl()Lcom/google/android/gms/dynamic/ObjectWrapper;
 
     move-result-object p1
 
@@ -304,7 +265,7 @@
     goto/16 :goto_0
 
     :pswitch_10
-    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzt()Z
+    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzk()Z
 
     move-result p1
 
@@ -317,7 +278,7 @@
     goto :goto_0
 
     :pswitch_11
-    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzc()I
+    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzj()I
 
     move-result p1
 
@@ -328,7 +289,7 @@
     goto :goto_0
 
     :pswitch_12
-    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzf()Lcom/google/android/gms/dynamic/IFragmentWrapper;
+    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzi()Lcom/google/android/gms/dynamic/IFragmentWrapper;
 
     move-result-object p1
 
@@ -339,7 +300,7 @@
     goto :goto_0
 
     :pswitch_13
-    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzj()Ljava/lang/String;
+    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzh()Ljava/lang/String;
 
     move-result-object p1
 
@@ -350,7 +311,7 @@
     goto :goto_0
 
     :pswitch_14
-    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzs()Z
+    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzg()Z
 
     move-result p1
 
@@ -363,7 +324,7 @@
     goto :goto_0
 
     :pswitch_15
-    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzh()Lcom/google/android/gms/dynamic/IObjectWrapper;
+    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzf()Lcom/google/android/gms/dynamic/ObjectWrapper;
 
     move-result-object p1
 
@@ -385,7 +346,7 @@
     goto :goto_0
 
     :pswitch_17
-    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzb()I
+    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzd()I
 
     move-result p1
 
@@ -396,7 +357,7 @@
     goto :goto_0
 
     :pswitch_18
-    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzd()Landroid/os/Bundle;
+    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzc()Landroid/os/Bundle;
 
     move-result-object p1
 
@@ -407,7 +368,7 @@
     goto :goto_0
 
     :pswitch_19
-    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzg()Lcom/google/android/gms/dynamic/IObjectWrapper;
+    invoke-interface {p0}, Lcom/google/android/gms/dynamic/IFragmentWrapper;->zzb()Lcom/google/android/gms/dynamic/ObjectWrapper;
 
     move-result-object p1
 

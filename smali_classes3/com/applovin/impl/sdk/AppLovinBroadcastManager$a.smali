@@ -1,5 +1,5 @@
 .class Lcom/applovin/impl/sdk/AppLovinBroadcastManager$a;
-.super Ljava/lang/Object;
+.super Landroid/os/Handler;
 
 
 # annotations
@@ -8,60 +8,37 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0xa
-    name = "a"
+    accessFlags = 0x1
+    name = null
 .end annotation
 
 
-# instance fields
-.field final a:Landroid/content/Intent;
-
-.field final b:Ljava/util/Map;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Ljava/lang/Object;",
-            ">;"
-        }
-    .end annotation
-.end field
-
-.field final c:Ljava/util/List;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/List<",
-            "Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;",
-            ">;"
-        }
-    .end annotation
-.end field
-
-
 # direct methods
-.method constructor <init>(Landroid/content/Intent;Ljava/util/Map;Ljava/util/List;)V
+.method public constructor <init>(Landroid/os/Looper;)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Landroid/content/Intent;",
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Ljava/lang/Object;",
-            ">;",
-            "Ljava/util/List<",
-            "Lcom/applovin/impl/sdk/AppLovinBroadcastManager$b;",
-            ">;)V"
-        }
-    .end annotation
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    invoke-direct {p0, p1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
-    iput-object p1, p0, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$a;->a:Landroid/content/Intent;
+    return-void
+.end method
 
-    iput-object p2, p0, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$a;->b:Ljava/util/Map;
 
-    iput-object p3, p0, Lcom/applovin/impl/sdk/AppLovinBroadcastManager$a;->c:Ljava/util/List;
+# virtual methods
+.method public handleMessage(Landroid/os/Message;)V
+    .locals 2
+
+    iget v0, p1, Landroid/os/Message;->what:I
+
+    const/4 v1, 0x1
+
+    if-ne v0, v1, :cond_0
+
+    invoke-static {}, Lcom/applovin/impl/sdk/AppLovinBroadcastManager;->a()V
+
+    return-void
+
+    :cond_0
+    invoke-super {p0, p1}, Landroid/os/Handler;->handleMessage(Landroid/os/Message;)V
 
     return-void
 .end method

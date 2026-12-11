@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/shareFeedbackItem" android:background="@drawable/rounded_background_gry_ai" android:focusable="true" android:clickable="true" android:layout_width="320.0dp" android:layout_height="wrap_content" android:layout_marginLeft="20.0dp" android:layout_marginTop="@dimen/spacing_small" android:layout_marginRight="20.0dp" android:layout_marginBottom="@dimen/spacing_small" android:minHeight="44.0dp" android:layout_marginHorizontal="20.0dp" android:layout_marginVertical="@dimen/spacing_small"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.ds.picsart.view.checkbox.PicsartCheckBox android:layout_gravity="start|center" android:id="@id/answerCheckBox" android:focusable="false" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+</FrameLayout>

@@ -1,0 +1,43 @@
+{
+  "order": [
+    "layout",
+    "ratio",
+    "thickness",
+    "background"
+  ],
+  "landing_tool": "layout",
+  "items": [
+    {
+      "key": "layout",
+      "default_icon": "icon_layout_collage",
+      "localization": "__collage_layout__",
+      "is_premium": false,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "ratio",
+      "default_icon": "icon_ratio",
+      "localization": "__cm_ratio__",
+      "is_premium": false,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "thickness",
+      "default_icon": "icon_border",
+      "localization": "__gen_border__",
+      "is_premium": false,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "background",
+      "default_icon": "icon_background",
+      "localization": "__button_background__",
+      "is_premium": false,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    }
+  ]
+}

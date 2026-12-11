@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.picsart.studio.editor.tool.motion.MotionView android:id="@id/motionView" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <com.ds.picsart.view.editorprimaryactions.PicsartEditorPrimaryActions android:id="@id/topPanel" android:layout_width="0.0dp" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <com.picsart.editor.ui.Magnifier android:id="@id/magnifierView" android:visibility="gone" android:layout_width="@dimen/magnifier_size" android:layout_height="@dimen/magnifier_size" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintTop_toBottomOf="@id/topPanel" />
+    <com.ds.picsart.view.editorbottomcontainer.PicsartEditorBottomContainer android:id="@id/bottomContainer" android:layout_width="0.0dp" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

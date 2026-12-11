@@ -1,0 +1,73 @@
+{
+    "name": "ColorReplace",
+    "types": {
+        "int30pType": {
+            "maxValue": 80,
+            "value": 30,
+            "type": "Int",
+            "minValue": 0
+        },
+        "int80pType": {
+            "maxValue": 360,
+            "value": -1,
+            "type": "Int",
+            "minValue": -1
+        },
+        "int240pType":{
+            "maxValue": 360,
+            "value": 240,
+            "type": "Int",
+            "minValue": 0
+        }
+    },
+    "params" : {
+        "minHue1" :  {
+            "base": "int30pType",
+            "localizedNameKey" : "effect_param_minhue"
+        },
+        "maxHue1" : {
+            "base": "int30pType",
+            "localizedNameKey" : "effect_param_maxhue"
+        },
+        "selectedHue1" : {
+            "base": "int80pType",
+            "localizedNameKey" : "effect_param_selectedhue"
+        },
+        "replaceHue1" : {
+            "base": "int240pType",
+            "localizedNameKey" : "effect_param_replacehue"
+        },
+        "minHue2" : {
+            "base": "int30pType",
+            "localizedNameKey" : "effect_param_minhue"
+        },
+        "maxHue2" : {
+            "base": "int30pType",
+            "localizedNameKey" : "effect_param_maxhue"
+        },
+        "selectedHue2" : {
+            "base": "int80pType",
+            "localizedNameKey" : "effect_param_selectedhue"
+        },
+        "replaceHue2" : {
+            "base": "int240pType",
+            "localizedNameKey" : "effect_param_replacehue"
+        },
+        "minHue3" : {
+            "base": "int30pType",
+            "localizedNameKey" : "effect_param_minhue"
+        },
+        "maxHue3" : {
+            "base": "int30pType",
+            "localizedNameKey" : "effect_param_maxhue"
+        },
+        "selectedHue3" : {
+            "base": "int80pType",
+            "localizedNameKey" : "effect_param_selectedhue"
+        },
+        "replaceHue3" : {
+            "base": "int240pType",
+            "localizedNameKey" : "effect_param_replacehue"
+        }
+    }
+}

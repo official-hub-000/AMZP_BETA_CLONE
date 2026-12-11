@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_gravity="center" android:orientation="vertical" android:layout_width="66.0dp" android:layout_height="66.0dp" android:layout_marginTop="8.0dp" android:src="@drawable/il_trust_and_safety_warning" />
+    <com.ds.picsart.view.text.PicsartAnchorText android:gravity="center" android:id="@id/description" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>

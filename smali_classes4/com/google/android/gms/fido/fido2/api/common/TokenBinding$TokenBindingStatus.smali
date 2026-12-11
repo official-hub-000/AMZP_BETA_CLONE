@@ -42,7 +42,7 @@
 
 .field public static final enum SUPPORTED:Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;
 
-.field private static final synthetic zza:[Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;
+.field public static final synthetic a:[Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;
 
 
 # instance fields
@@ -51,7 +51,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 6
+    .locals 8
 
     new-instance v0, Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;
 
@@ -67,33 +67,39 @@
 
     new-instance v1, Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;
 
-    const-string v2, "SUPPORTED"
+    const-string v3, "SUPPORTED"
 
-    const/4 v3, 0x1
+    const/4 v4, 0x1
 
-    const-string v4, "supported"
+    const-string v5, "supported"
 
-    invoke-direct {v1, v2, v3, v4}, Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;-><init>(Ljava/lang/String;ILjava/lang/String;)V
+    invoke-direct {v1, v3, v4, v5}, Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;-><init>(Ljava/lang/String;ILjava/lang/String;)V
 
     sput-object v1, Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;->SUPPORTED:Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;
 
-    new-instance v2, Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;
+    new-instance v3, Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;
 
-    const-string v3, "NOT_SUPPORTED"
+    const-string v5, "NOT_SUPPORTED"
 
-    const/4 v4, 0x2
+    const/4 v6, 0x2
 
-    const-string v5, "not-supported"
+    const-string v7, "not-supported"
 
-    invoke-direct {v2, v3, v4, v5}, Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;-><init>(Ljava/lang/String;ILjava/lang/String;)V
+    invoke-direct {v3, v5, v6, v7}, Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;-><init>(Ljava/lang/String;ILjava/lang/String;)V
 
-    sput-object v2, Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;->NOT_SUPPORTED:Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;
+    sput-object v3, Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;->NOT_SUPPORTED:Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;
 
-    filled-new-array {v0, v1, v2}, [Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;
+    const/4 v5, 0x3
 
-    move-result-object v0
+    new-array v5, v5, [Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;
 
-    sput-object v0, Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;->zza:[Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;
+    aput-object v0, v5, v2
+
+    aput-object v1, v5, v4
+
+    aput-object v3, v5, v6
+
+    sput-object v5, Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;->a:[Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;
 
     new-instance v0, Lcom/google/android/gms/fido/fido2/api/common/zzat;
 
@@ -104,7 +110,7 @@
     return-void
 .end method
 
-.method private constructor <init>(Ljava/lang/String;ILjava/lang/String;)V
+.method public constructor <init>(Ljava/lang/String;ILjava/lang/String;)V
     .locals 0
 
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
@@ -175,7 +181,7 @@
 .method public static values()[Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;
     .locals 1
 
-    sget-object v0, Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;->zza:[Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;
+    sget-object v0, Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;->a:[Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;
 
     invoke-virtual {v0}, [Lcom/google/android/gms/fido/fido2/api/common/TokenBinding$TokenBindingStatus;->clone()Ljava/lang/Object;
 

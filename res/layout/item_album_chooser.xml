@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@color/light_canvas" android:addStatesFromChildren="true" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fresco="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:paddingLeft="12.0dp" android:paddingRight="12.0dp" android:layout_width="match_parent" android:layout_height="64.0dp" android:foreground="?selectableItemBackground" android:paddingHorizontal="12.0dp">
+        <com.facebook.drawee.view.SimpleDraweeView android:id="@id/albumImage" android:duplicateParentState="true" android:layout_width="64.0dp" android:layout_height="64.0dp" fresco:actualImageScaleType="centerCrop" />
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="16.0dp" android:layout_marginRight="16.0dp" android:layout_centerVertical="true" android:layout_toEndOf="@id/albumImage">
+            <TextView android:textSize="@dimen/textSize_14" android:textColor="@color/light_typography" android:id="@id/albumName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Medium Text" />
+            <TextView android:textSize="@dimen/textSize_12" android:textColor="@color/light_typography" android:id="@id/imagesCount" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <ImageView android:id="@id/selectedIndicator" android:visibility="gone" android:layout_width="44.0dp" android:layout_height="44.0dp" android:src="@drawable/ic_common_done_secondary_color_bounding" android:layout_centerVertical="true" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/subAlbumsContainer" android:background="@color/light_canvas" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>

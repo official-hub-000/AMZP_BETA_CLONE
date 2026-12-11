@@ -2,14 +2,6 @@
 .super Ljava/lang/Object;
 
 
-# static fields
-.field public static final MATCHER_PROTECTION_ON_CHIP:S = 0x4s
-
-.field public static final MATCHER_PROTECTION_SOFTWARE:S = 0x1s
-
-.field public static final MATCHER_PROTECTION_TEE:S = 0x2s
-
-
 # direct methods
 .method private constructor <init>()V
     .locals 0

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "1",
+    "type": "arc",
+    "amount": 25,
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/bb5c3584-6827-4c7a-9e84-1c422fa5af2f.png"
+  },
+  {
+    "id": "2",
+    "type": "sinusoidal",
+    "amount": 25,
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/8900590a-706e-4c32-91ec-831f78b5ad96.png"
+  },
+  {
+    "id": "3",
+    "type": "sigmoid",
+    "amount": 25,
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/069dc1a6-7883-4890-b0e7-ff4e3d60d848.png"
+  },
+  {
+    "id": "4",
+    "type": "spiral",
+    "amount": 25,
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/5b3e059a-7bd0-4359-a85e-cc0ca22f80cc.png"
+  },
+  {
+    "id": "5",
+    "type": "square",
+    "amount": 0,
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/7c5e5f7e-56cb-4f02-8527-dc11e80c307e.png"
+  },
+  {
+    "id": "6",
+    "type": "triangle",
+    "amount": 0,
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/a128b580-bf89-4e1c-9900-9c9af2ddb97d.png"
+  },
+  {
+    "id": "7",
+    "type": "oval",
+    "amount": 0,
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/ba55d651-f49c-4c25-afa2-4d7550182724.png"
+  },
+  {
+    "id": "8",
+    "type": "capsule",
+    "amount": 0,
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/de29970f-3ecd-4909-89da-132338a4fe40.png"
+  },
+  {
+    "id": "9",
+    "type": "arc_rectangle",
+    "amount": 0,
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/a61fe76b-4fe8-4b2d-a948-96c9fd7be30a.png"
+  },
+  {
+    "id": "11",
+    "type": "start_curve",
+    "amount": 25,
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/b6987fd1-1723-4d6c-9eca-7ddbcf068fa3.png"
+  },
+  {
+    "id": "10",
+    "type": "end_curve",
+    "amount": 25,
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/f4cc6d36-15ec-4ffd-9252-9d22b0b02d40.png"
+  },
+  {
+    "id": "12",
+    "type": "rectangle",
+    "amount": 0,
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/a708dfd9-1c9d-499a-beb4-bdd1fbbfc543.png"
+  },
+  {
+    "id": "13",
+    "type": "wave",
+    "amount": 25,
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/d9c2294e-19f9-41b6-9b82-d8031166b9bd.png"
+  }
+]

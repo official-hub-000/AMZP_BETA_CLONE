@@ -1,0 +1,115 @@
+{
+    "graph": {
+        "popart1": {
+            "inputs": {
+                "hue1": "params:hue1.value",
+                "hue2": "params:hue2.value",
+                "hue3": "params:hue3.value",
+                "hue4": "params:hue4.value",
+                "saturation": "params:saturation.value",
+                "source": "inputs:input_image.value",
+                "blendmode": "params:blend.value"
+            },
+            "kernel": "PopartEffect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "popart1.destination"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "localized_name_key": "effect_popart",
+    "name": "Popart1",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "saturation",
+            "type": "int",
+            "value": 50
+        },
+        {
+            "min_max": [
+                0,
+                360
+            ],
+            "name": "hue1",
+            "type": "int",
+            "value": 75
+        },
+        {
+            "min_max": [
+                0,
+                360
+            ],
+            "name": "hue2",
+            "type": "int",
+            "value": 150
+        },
+        {
+            "min_max": [
+                0,
+                360
+            ],
+            "name": "hue3",
+            "type": "int",
+            "value": 225
+        },
+        {
+            "min_max": [
+                0,
+                360
+            ],
+            "name": "hue4",
+            "type": "int",
+            "value": 300
+        },
+        {
+            "name": "blend",
+            "type": "enum",
+            "value": 0,
+            "values": [
+                "Normal",
+                "Multiply",
+                "Screen",
+                "Overlay",
+                "Darken",
+                "Lighten",
+                "ColorDodge",
+                "ColorBurn",
+                "SoftLight",
+                "HardLight",
+                "Difference",
+                "Exclusion",
+                "Clear",
+                "Copy",
+                "SourceIn",
+                "SourceOut",
+                "SourceAtop",
+                "DestinationOver",
+                "DestinationIn",
+                "DestinationOut",
+                "DestinationAtop",
+                "XOR",
+                "PlusDarker",
+                "PlusLighte"
+            ]
+        }
+    ]
+}

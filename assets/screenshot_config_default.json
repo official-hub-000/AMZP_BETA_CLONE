@@ -1,0 +1,12 @@
+{
+  "tools": [
+    "replace",
+    "effects",
+    "add_object",
+    "beautify",
+    "remove",
+    "remove_bg",
+    "ai_enhance"
+  ],
+  "enabled": true
+}
