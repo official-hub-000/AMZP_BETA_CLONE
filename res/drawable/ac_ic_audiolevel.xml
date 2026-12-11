@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Rounded-outline adaptation of Lucide audio-lines; see toolchain_local/icon_motion/LUCIDE_LICENSE. -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="12.0dp" android:width="15.0dp" android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#00000000" android:strokeColor="#ebf6ff" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M2 10v3" />
-    <path android:fillColor="#00000000" android:strokeColor="#ebf6ff" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M6 6v11" />
-    <path android:fillColor="#00000000" android:strokeColor="#ebf6ff" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M10 3v18" />
-    <path android:fillColor="#00000000" android:strokeColor="#ebf6ff" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M14 8v7" />
-    <path android:fillColor="#00000000" android:strokeColor="#ebf6ff" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M18 5v13" />
-    <path android:fillColor="#00000000" android:strokeColor="#ebf6ff" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M22 10v3" />
+<vector android:height="12.0dp" android:width="15.0dp" android:viewportWidth="62.0" android:viewportHeight="50.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="#ebf6ff" android:pathData="M12.5768,17.4224l-10.4064,0l0,15.1536l10.4064,0l19.4232,15.424l0,-46z" android:strokeColor="#ebf6ff" android:strokeWidth="4.0" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeAlpha="0.5" android:fillAlpha="0.5" android:fillType="evenOdd" />
+    <path android:fillColor="#00000000" android:pathData="M52,44C56.9426,39.1377 60,32.4199 60,25C60,17.5801 56.9426,10.8628 52,6" android:strokeColor="#ebf6ff" android:strokeWidth="4.0" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeAlpha="0.5" android:fillAlpha="0.5" android:fillType="evenOdd" />
+    <path android:fillColor="#00000000" android:pathData="M40,18C41.2355,19.6634 42,21.9619 42,24.4998C42,27.0386 41.2355,29.3366 40,31" android:strokeColor="#ebf6ff" android:strokeWidth="4.0" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeAlpha="0.5" android:fillAlpha="0.5" android:fillType="evenOdd" />
+    <path android:fillColor="#00000000" android:pathData="M46,39C49.7072,35.5451 52,30.772 52,25.4995C52,20.228 49.7072,15.4549 46,12" android:strokeColor="#ebf6ff" android:strokeWidth="4.0" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeAlpha="0.5" android:fillAlpha="0.5" android:fillType="evenOdd" />
 </vector>

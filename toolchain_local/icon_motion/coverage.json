@@ -1,6 +1,6 @@
 {
-  "source": "lucide-static 1.89.0 (ISC / Lucide license)",
-  "style": "iOS-inspired rounded outline; not Apple SF Symbols",
+  "source": "Legacy semantic alias index only; original v129 artwork restored",
+  "style": "Original app icons; no iOS/Lucide artwork replacement",
   "resources": [
     {
       "path": "res/drawable/abc_ic_ab_back_material.xml",

@@ -55,4 +55,5 @@ def main():
    changed.append({'path':str(file.relative_to(ROOT)),'glyph':mapping[base]})
  (HERE/'coverage.json').write_text(json.dumps({'source':'lucide-static 1.89.0 (ISC / Lucide license)','style':'iOS-inspired rounded outline; not Apple SF Symbols','resources':changed},indent=2)+'\n')
  print(f'Prepared {len(changed)} vector resources; partial coverage, not an all-icons claim.')
-if __name__=='__main__':main()
+if __name__=='__main__':
+ raise SystemExit('iOS restyling retired by user request. Artwork must remain original; run restore_original_icons.py --check. FAMILIES remain semantic motion aliases only.')

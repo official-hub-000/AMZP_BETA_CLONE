@@ -9,13 +9,14 @@ rows=json.loads((HERE/'coverage.json').read_text())['resources']
 old_rows=json.loads(subprocess.check_output(['git','show','578f0c08e:toolchain_local/icon_motion/coverage.json'],cwd=ROOT))['resources']
 assert {r['path'] for r in old_rows}<={r['path'] for r in rows}
 assert len(rows)==389
-for row in rows:
- current=ET.parse(ROOT/row['path']).getroot();old=ET.fromstring(subprocess.check_output(['git','show',f'{BASE}:{row["path"]}'],cwd=ROOT))
- assert current.tag==old.tag=='vector'
- for k in ('width','height','alpha','tint','tintMode','autoMirrored'):assert current.get(A+k)==old.get(A+k),(row['path'],k)
- assert current.get(A+'viewportWidth')==current.get(A+'viewportHeight')=='24'
- for node in current.iter('path'):assert node.get(A+'strokeLineCap')==node.get(A+'strokeLineJoin')=='round' and node.get(A+'strokeWidth')=='1.7' and node.get(A+'pathData')
-print('PASS all 389 rounded-outline resources retain intrinsic size/root tint/opacity/mirroring')
+originals=json.loads((HERE/'original_artwork.json').read_text())
+assert len(originals['resources'])==len(rows)
+for row in originals['resources']:
+ current=(ROOT/row['path']).read_bytes();old=subprocess.check_output(['git','show',f'{BASE}:{row["path"]}'],cwd=ROOT)
+ assert current==old,row['path']
+ import hashlib
+ assert hashlib.sha256(current).hexdigest()==row['sha256']
+print('PASS all 389 original icon resources byte-identical to approved v129; iOS artwork removed')
 rows=json.loads((HERE/'resource_hooks.json').read_text());assert len(rows)==37 and sum(r['sites'] for r in rows)==94
 dialog_paths={r['path'] for r in json.loads((HERE/'dialog_hooks_v131.json').read_text())}
 for row in rows:

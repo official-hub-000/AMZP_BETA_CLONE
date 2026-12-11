@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Rounded-outline adaptation of Lucide shapes; see toolchain_local/icon_motion/LUCIDE_LICENSE. -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="24.0dp" android:width="24.0dp" android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#00000000" android:strokeColor="#1d2138" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z" />
-    <path android:fillColor="#00000000" android:strokeColor="#1d2138" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M4.0,14.0h5.0a1.0,1.0 0 0,1 1.0,1.0v5.0a1.0,1.0 0 0,1 -1.0,1.0h-5.0a1.0,1.0 0 0,1 -1.0,-1.0v-5.0a1.0,1.0 0 0,1 1.0,-1.0Z" />
-    <path android:fillColor="#00000000" android:strokeColor="#1d2138" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M14.0,17.5a3.5,3.5 0 1,0 7.0,0a3.5,3.5 0 1,0 -7.0,0" />
+<vector android:height="24.0dp" android:width="24.0dp" android:viewportWidth="96.0" android:viewportHeight="96.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="#1d2138" android:pathData="M53,43L82.67,43C85.43,43 87.67,45.24 87.67,48C87.67,50.76 85.43,53 82.67,53L53,53L53,82.67C53,85.43 50.76,87.67 48,87.67C45.24,87.67 43,85.43 43,82.67L43,53L14,53C11.24,53 9,50.76 9,48C9,45.24 11.24,43 14,43L43,43L43,14C43,11.24 45.24,9 48,9C50.76,9 53,11.24 53,14L53,43Z" android:strokeColor="#00000000" android:strokeWidth="1.0" android:fillType="nonZero" />
 </vector>
