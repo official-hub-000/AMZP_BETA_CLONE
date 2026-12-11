@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_gravity="bottom"
+    android:orientation="vertical"
+    android:id="@+id/settings_panel"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <include
+        android:id="@+id/similar_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        layout="@layout/add_sticker_similar_panel"/>
+    <com.ds.picsart.view.button.PicsartButton
+        android:layout_gravity="end"
+        android:id="@+id/perspective_reset_button"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+    <com.ds.picsart.view.editorbottomcontainer.PicsartEditorBottomContainer
+        android:id="@+id/sub_tools_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</LinearLayout>

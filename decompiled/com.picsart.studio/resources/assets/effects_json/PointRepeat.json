@@ -1,0 +1,129 @@
+{
+    "name": "PointRepeat",
+    "creator_name": "REffect",
+    "mipmap": {
+        "small": [-1],
+        "medium": [-1],
+        "large": [-1]
+    },
+    "types": {
+        "fade0pType": {
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 0,
+            "parameterType": "kParameterFade",
+            "type": "Int",
+            "minValue": 0
+        },
+        "int0pType": {
+            "maxValue": 10000,
+            "value": 0,
+            "type": "Int",
+            "minValue": -10000
+        },
+        "pointX00pType": {
+            "maxValue": 100,
+            "value": 50,
+            "parameterType": "kParameterPointX",
+            "type": "Int",
+            "minValue": 0
+        }
+    },
+    "graph": {
+        "source": {
+            "kernel": "Image"
+        },
+        "left_point": {
+            "kernel": "Point",
+            "inputs": {
+                "x":{},
+                "y":{}
+            }
+        },
+        "right_point": {
+            "kernel": "Point",
+            "inputs": {
+                "x":{},
+                "y":{}
+            }
+        },
+        "left_limit_point": {
+            "kernel": "Point",
+            "inputs": {
+                "x":{},
+                "y":{}
+            }
+        },
+        "right_limit_point": {
+            "kernel": "Point",
+            "inputs": {
+                "x":{},
+                "y":{}
+            }
+        },
+        "pointRepeat": {
+            "kernel": "PointRepeat",
+            "inputs": {
+                "source": "source.value",
+                "left":  "left_point.point",
+                "right": "right_point.point",
+                "left_limit": "left_limit_point.point",
+                "right_limit": "right_limit_point.point",
+                "direction": {}
+            }
+        },
+        "destination": {
+            "kernel": "Image",
+            "inputs": {
+                "value": "pointRepeat.output"
+            }
+        }
+    },
+    "params": {
+        "fade": "fade0pType",
+        "left_x": {
+            "base":"int0pType",
+            "graphNode": "left_point->x"
+        },
+        "left_y": {
+            "base":"int0pType",
+            "graphNode": "left_point->y"
+        },
+        "right_x": {
+            "base":"int0pType",
+            "graphNode": "right_point->x"
+        },
+        "right_y": {
+            "base":"int0pType",
+            "graphNode": "right_point->y"
+        },
+        
+        "left_limit_x": {
+            "base":"int0pType",
+            "graphNode": "left_limit_point->x"
+        },
+        "left_limit_y": {
+            "base":"int0pType",
+            "graphNode": "left_limit_point->y"
+        },
+        "right_limit_x": {
+            "base":"int0pType",
+            "graphNode": "right_limit_point->x"
+        },
+        "right_limit_y": {
+            "base":"int0pType",
+            "graphNode": "right_limit_point->y"
+        },
+        "direction": {
+            "type": "Enum",
+            "value": 0,
+            "graphNode": "pointRepeat->direction",
+            "enumValues": [
+                           "Top",
+                           "Right",
+                           "Bottom",
+                           "Left"
+                           ]
+        }
+    }
+}

@@ -1,0 +1,68 @@
+{
+  "base_config": {
+    "long_image_message": "Oops… Looks like your text is too long, please try to rephrase it."
+  },
+  "onboarding_config": {
+    "page_title": "NEW!",
+    "media_url": "https://cdn140.picsart.com/08345015579072090470.jpeg",
+    "media_type": "photo",
+    "title": "AI Image Generator",
+    "description": "Convert your words into an image in seconds",
+    "button_title": "Try It out",
+    "limit": 1
+  },
+  "create_page_config": {
+    "title": "Explore AI-generated images",
+    "description_text": "Describe what’s on your mind. For best results, be specific.",
+    "placeholder": "Example: kangaroo carrying a corgi in a cartoon style.",
+    "suggestions_title": "Tip: Add an artistic style for visual interest.",
+    "button_title": "Generate image",
+    "suggestions": [
+      "Futuristic",
+      "Pointillism",
+      "Sketch",
+      "Digital Art",
+      "Line Drawing",
+      "Watercolor",
+      "Low poly",
+      "Photorealism",
+      "Hyperrealism",
+      "3D",
+      "Cartoon",
+      "Doodle",
+      "Van Gogh",
+      "Klimt",
+      "Monet",
+      "Vintage Poster",
+      "Cyberpunk"
+    ],
+    "restriction_config": {
+      "action": "https://picsart.com/community-guidelines",
+      "action_title": "Community Guidelines",
+      "text": "Some content related to your text input does not conform with our Community Guidelines. Picsart is committed to keeping our community safe, inclusive, and welcoming. For more information please review our %a."
+    },
+    "invalid_caption_text": "Reached the limit of words"
+  },
+  "results_page_config": {
+    "title_format": "“%@”",
+    "button_title": "Show more results",
+    "no_search_results": "No search results",
+    "info_text": "These AI generated images are #FreeToEdit, which allows other Picsart users to get creative by letting them Remix, edit or duplicate the images.",
+    "restriction_text": "Sensitive content hidden in line with our Community Guidelines",
+    "is_actions_hidden": true
+  },
+  "preview_config": {
+    "hint_text": "These AI generated images are #FreeToEdit, which allows other Picsart users to get creative by letting them Remix, edit, or duplicate the images.",
+    "download_button_title": "Download image",
+    "edit_button_title": "Edit image",
+    "needs_to_show_download_button": true
+  },
+  "daily_limit_popup_config": {
+    "title": "Daily limit reached",
+    "description": "Come back tomorrow to enjoy more of the AI Image Generator.",
+    "primary_button_title": "Close",
+    "limit": 10,
+    "expiration_time_interval": 86400,
+    "is_enabled": false
+  }
+}

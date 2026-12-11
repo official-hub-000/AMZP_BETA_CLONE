@@ -1,0 +1,140 @@
+{
+    "fade0pType": {
+        "maxValue": 100,
+        "value": 0,
+        "parameterType": "kParameterFade",
+        "type": "Int",
+        "minValue": 0
+    },
+    "fade25pType": {
+        "maxValue": 100,
+        "value": 25,
+        "parameterType": "kParameterFade",
+        "type": "Int",
+        "minValue": 0
+    },
+    "fade50pType": {
+        "maxValue": 100,
+        "value": 50,
+        "parameterType": "kParameterFade",
+        "type": "Int",
+        "minValue": 0
+    },
+    "fade75pType": {
+        "maxValue": 100,
+        "value": 75,
+        "parameterType": "kParameterFade",
+        "type": "Int",
+        "minValue": 0
+    },
+    "fade100pType": {
+        "maxValue": 100,
+        "value": 100,
+        "parameterType": "kParameterFade",
+        "type": "Int",
+        "minValue": 0
+    },
+    "hue0OptionType": {
+        "maxValue": 180,
+        "value": 0,
+        "parameterOptionName": "hue",
+        "parameterType": "kParameterPointFloatOption",
+        "type": "Float",
+        "minValue": -180
+    },
+    "highlights0OptionType": {
+        "maxValue": 100,
+        "value": 0,
+        "parameterOptionName": "highlights",
+        "parameterType": "kParameterPointFloatOption",
+        "type": "Float",
+        "minValue": -100
+    },
+    "temp0OptionType": {
+        "maxValue": 100,
+        "value": 0,
+        "parameterOptionName": "temp",
+        "parameterType": "kParameterPointFloatOption",
+        "type": "Float",
+        "minValue": -100
+    },
+    "pointX50pType": {
+        "maxValue": 100,
+        "value": 50,
+        "parameterType": "kParameterPointX",
+        "type": "Float",
+        "minValue": 0
+    },
+    "pointY50pType": {
+        "maxValue": 100,
+        "value": 50,
+        "parameterType": "kParameterPointY",
+        "type": "Float",
+        "minValue": 0
+    },
+    "brightnes0OptionType": {
+        "maxValue": 100,
+        "value": 0,
+        "parameterOptionName": "brightnes",
+        "parameterType": "kParameterPointFloatOption",
+        "type": "Float",
+        "minValue": -100
+    },
+    "saturation0OptionType": {
+        "maxValue": 100,
+        "value": 0,
+        "parameterOptionName": "saturation",
+        "parameterType": "kParameterPointFloatOption",
+        "type": "Float",
+        "minValue": -100
+    },
+    "radius0Type": {
+        "maxValue": 100,
+        "value": 0,
+        "parameterType": "kParameterPointRadius",
+        "type": "Float",
+        "minValue": -1
+    },
+    "contrast0OptionType": {
+        "maxValue": 100,
+        "value": 0,
+        "parameterOptionName": "contrast",
+        "parameterType": "kParameterPointFloatOption",
+        "type": "Float",
+        "minValue": -100
+    },
+    "shadows0OptionType": {
+        "maxValue": 100,
+        "value": 0,
+        "parameterOptionName": "shadows",
+        "parameterType": "kParameterPointFloatOption",
+        "type": "Float",
+        "minValue": -100
+    },
+    "int50pType" : {
+        "maxValue" : 100,
+        "value" : 50,
+        "type" : "Int",
+        "minValue" : 0
+    },
+    "int0pType" : {
+        "maxValue" : 100,
+        "value" : 0,
+        "type" : "Int",
+        "minValue" : 0
+    },
+    "int25pType" : {
+        "maxValue" : 100,
+        "value" : 25,
+        "type" : "Int",
+        "minValue" : 0
+    },
+    "true": {
+        "type":"Bool",
+        "value":true
+    },
+    "false": {
+        "type":"Bool",
+        "value":false
+    }
+}

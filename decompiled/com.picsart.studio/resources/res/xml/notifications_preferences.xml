@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <SwitchPreferenceCompat
+        app:defaultValue="false"
+        app:icon="@drawable/ic_notification"
+        app:key="mute"
+        app:title="@string/notifications_mute_all"/>
+    <Preference
+        android:fragment="com.picsart.notifications.settings.YourPostsFragment"
+        app:iconSpaceReserved="false"
+        app:key="your_posts"
+        app:title="@string/notifications_your_posts"
+        app:widgetLayout="@layout/settings_arrow"/>
+    <Preference
+        android:fragment="com.picsart.notifications.settings.SpacesFragment"
+        app:iconSpaceReserved="false"
+        app:key="spaces"
+        app:title="@string/spaces_spaces"
+        app:widgetLayout="@layout/settings_arrow"/>
+    <Preference
+        android:fragment="com.picsart.notifications.settings.FollowsMentionsFragment"
+        app:iconSpaceReserved="false"
+        app:key="follows_mentions"
+        app:title="@string/notifications_follows_mentions"
+        app:widgetLayout="@layout/settings_arrow"/>
+    <Preference
+        android:fragment="com.picsart.notifications.settings.FromPicsArtFragment"
+        app:iconSpaceReserved="false"
+        app:key="from_pa"
+        app:title="@string/notifications_from_picsart"
+        app:widgetLayout="@layout/settings_arrow"/>
+    <Preference
+        android:fragment="com.picsart.notifications.settings.EmailFragment"
+        app:iconSpaceReserved="false"
+        app:key="email"
+        app:title="@string/gen_email"
+        app:widgetLayout="@layout/settings_arrow"/>
+    <Preference
+        android:fragment="com.picsart.notifications.settings.EarnWithPicsartFragment"
+        app:iconSpaceReserved="false"
+        app:key="earn_with_picsart"
+        app:title="@string/earn_with_picsart"
+        app:widgetLayout="@layout/settings_arrow"/>
+</PreferenceScreen>

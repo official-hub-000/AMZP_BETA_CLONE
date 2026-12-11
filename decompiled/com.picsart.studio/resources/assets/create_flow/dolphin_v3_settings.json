@@ -1,0 +1,74 @@
+{
+  "enable": true,
+  "create_page_title": "growth_create",
+  "multiselect_sheet_title": "growth_selected_Items",
+  "multiselect_sheet_subtitle": "growth_items_selected",
+  "multiselect_button_title": "growth_next",
+  "multiselect_toast_message": "growth_item_limit",
+  "video_multiselect_enable": true,
+  "video_multiselect_limit": 10,
+  "empty_state_message_title": "growth_nothing_here",
+  "empty_state_message_general": "growth_try_editing",
+  "empty_state_message_picsartfolder": "growth_folder_empty",
+  "draw_modal_enable": false,
+  "draw_modal_title": "growth_size_background",
+  "draw_modal_main_button_text": "growth_get_started",
+  "main_tabs": [
+    {
+      "text": "growth_photos",
+      "tabId": "cards_create_flow_photo",
+      "need_separator": true,
+      "primary_button": {
+        "is_enabled": true
+      },
+      "albums": [
+        {
+          "title": "growth_all_albums",
+          "album_id": "all_albums"
+        },
+        {
+          "title": "growth_recent",
+          "album_id": "recent"
+        },
+        {
+          "title": "growth_videos",
+          "album_id": "videos"
+        },
+        {
+          "title": "growth_picsart",
+          "album_id": "picsart"
+        }
+      ]
+    },
+    {
+      "text": "growth_videos",
+      "tabId": "cards_create_flow_video",
+      "need_separator": true,
+      "albums": [
+        {
+          "title": "growth_all_albums",
+          "album_id": "all_albums"
+        },
+        {
+          "title": "growth_recent",
+          "album_id": "recent"
+        },
+        {
+          "title": "growth_picsart",
+          "album_id": "picsart"
+        }
+      ]
+    },
+    {
+      "text": "growth_templates",
+      "tabId": "pro_graphics",
+      "need_separator": false,
+      "cards": []
+    },
+    {
+      "text": "growth_draw_color",
+      "tabId": "draw_tab",
+      "need_separator": false
+    }
+  ]
+}

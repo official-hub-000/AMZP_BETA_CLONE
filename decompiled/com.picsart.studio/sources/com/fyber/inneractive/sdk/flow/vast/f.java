@@ -1,0 +1,21 @@
+package com.fyber.inneractive.sdk.flow.vast;
+
+/* JADX INFO: loaded from: classes4.dex */
+public final class f {
+    public final e a;
+    public final Object b;
+
+    public f(e eVar) {
+        this.a = eVar;
+        this.b = null;
+    }
+
+    public f(e eVar, Object obj) {
+        this.a = eVar;
+        this.b = obj;
+    }
+
+    public final String toString() {
+        return "Media File inc error::  type = " + this.a + " expected value = " + this.b;
+    }
+}

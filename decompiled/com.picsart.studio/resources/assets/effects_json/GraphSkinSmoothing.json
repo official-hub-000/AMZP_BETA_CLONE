@@ -1,0 +1,141 @@
+{
+    "name": "GraphSkinSmoothing",
+    "mipmap": {
+        "small": [-1],
+        "medium": [-1],
+        "large": [-1]
+    },
+    "creator_name": "REffect",
+    "types": {
+        "fadeInvert70Type": {
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 70,
+            "parameterType": "kParameterInvertFade",
+            "type": "Int",
+            "minValue": 0,
+            "localizedNameKey": "effect_param_smooth"
+        }
+    },
+    "graph": {
+        "source": {
+            "kernel": "Image"
+        },
+        "sourceSize": {
+            "kernel": "ShapeOf",
+            "inputs": {
+                "input": "source.value"
+            }
+        },
+        "scaleSize": {
+            "kernel": "ProportionalScaleSize",
+            "inputs": {
+                "size": "sourceSize.size",
+                "skip": {
+                    "value": 2
+                },
+                "maxEdgeSize" :{
+                    "value": 2000
+                }
+            }
+        },
+        "downscale": {
+            "kernel":"Resize",
+            "inputs":{
+                "input": "source.value",
+                "dimensions":"scaleSize.outputSize"
+            }
+        },
+        "lab": {
+            "kernel":"Convert",
+            "inputs": {
+                "input":"downscale.output"
+            }
+        },
+        "hSurfaceBlur": {
+            "kernel":"HorizontalSurfaceBlur",
+            "inputs": {
+                "source":"downscale.output",
+                "lab":"lab.output",
+                "kernel_size": {},
+                "threshold":{}
+            }
+        },
+        "vSurfaceBlur": {
+            "kernel":"VerticalSurfaceBlur",
+            "inputs": {
+                "source":"hSurfaceBlur.output",
+                "lab":"lab.output",
+                "kernel_size": {},
+                "threshold":{}
+            }
+        },
+        "fade":{
+            "kernel":"Fade",
+            "inputs": {
+                "bottom":"vSurfaceBlur.output",
+                "top":"downscale.output",
+                "fade":{
+                    "value":80
+                }
+            }
+        },
+        "highpass": {
+            "kernel":"HighPass",
+            "inputs": {
+                "source":"fade.output",
+                "radius":{}
+            }
+        },
+        "blend": {
+            "kernel":"PSBlend",
+            "inputs": {
+                "bottom":"highpass.output",
+                "top":"fade.output",
+                "blend_mode": {
+                    "value": 19
+                }
+            }
+        },
+        "upscale": {
+            "kernel":"Resize",
+            "inputs":{
+                "input": "blend.output",
+                "dimensions":"sourceSize.size"
+            }
+        },
+        "destination": {
+            "kernel": "Image",
+            "inputs": {
+                "value": "upscale.output"
+            }
+        }
+    },
+    "params": {
+        "smooth": "fadeInvert70Type",
+        "threshold": {
+            "priority": 1000,
+            "maxValue": 0.1,
+            "value": 0.03,
+            "type": "Float",
+            "minValue": 0,
+            "graphNodes": ["hSurfaceBlur->threshold", "vSurfaceBlur->threshold"]
+        },
+        "highpass": {
+            "priority": 1000,
+            "maxValue": 60,
+            "value": 3,
+            "type": "Int",
+            "minValue": 0,
+            "graphNode": "highpass->radius"
+        },
+        "radius": {
+            "priority": 1000,
+            "maxValue": 30,
+            "value": 19,
+            "type": "Int",
+            "minValue": 0,
+            "graphNodes": ["hSurfaceBlur->kernel_size", "vSurfaceBlur->kernel_size"]
+        }
+    }
+}

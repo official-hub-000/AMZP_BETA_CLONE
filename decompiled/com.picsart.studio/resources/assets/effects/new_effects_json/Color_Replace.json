@@ -1,0 +1,123 @@
+{
+    "name": "Color_Replace",
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "params": [
+        {
+            "name": "minHue1",
+            "type": "int",
+            "value": 30,
+            "min_max": [0, 80],
+            "localized_name_key" : "effect_param_minhue"
+        },
+        {
+            "name": "maxHue1",
+            "type": "int",
+            "value": 30,
+            "min_max": [0, 80],
+            "localized_name_key" : "effect_param_maxhue"
+        },
+        {
+            "name": "selectedHue1",
+            "type": "int",
+            "value": -1,
+            "min_max": [-1, 360],
+            "localized_name_key" : "effect_param_selectedhue"
+        },
+        {
+            "name": "replaceHue1",
+            "type": "int",
+            "value": 240,
+            "min_max": [0, 360],
+            "localized_name_key" : "effect_param_replacehue"
+        },
+        {
+            "name": "minHue2",
+            "type": "int",
+            "value": 30,
+            "min_max": [0, 80],
+            "localized_name_key": "effect_param_minhue"
+        },
+        {
+            "name": "maxHue2",
+            "type": "int",
+            "value": 30,
+            "min_max": [0, 80],
+            "localized_name_key" : "effect_param_maxhue"
+        },
+        {
+            "name": "selectedHue2",
+            "type": "int",
+            "value": -1,
+            "min_max": [-1, 360],
+            "localized_name_key" : "effect_param_selectedhue"
+        },
+        {
+            "name": "replaceHue2",
+            "type": "int",
+            "value": 240,
+            "min_max": [0, 360],
+            "localized_name_key" : "effect_param_replacehue"
+        },
+        {
+            "name": "minHue3",
+            "type": "int",
+            "value": 30,
+            "min_max": [0, 80],
+            "localized_name_key" : "effect_param_minhue"
+        },
+        {
+            "name": "maxHue3",
+            "type": "int",
+            "value": 30,
+            "min_max": [0, 80],
+            "localized_name_key" : "effect_param_maxhue"
+        },
+        {
+            "name": "selectedHue3",
+            "type": "int",
+            "value": -1,
+            "min_max": [-1, 360],
+            "localized_name_key" : "effect_param_selectedhue"
+        },
+        {
+            "name": "replaceHue3",
+            "type": "int",
+            "value": 240,
+            "min_max": [0, 360],
+            "localized_name_key" : "effect_param_replacehue"
+        }
+    ],
+    "graph": {
+        "effect": {
+            "kernel": "ColorReplaceEffect",
+            "inputs": {
+                "input": "inputs:input_image.value",
+                "minHue1": "params:minHue1.value",
+                "maxHue1": "params:maxHue1.value",
+                "selectedHue1": "params:selectedHue1.value",
+                "replaceHue1": "params:replaceHue1.value",
+                "minHue2": "params:minHue2.value",
+                "maxHue2": "params:maxHue2.value",
+                "selectedHue2": "params:selectedHue2.value",
+                "replaceHue2": "params:replaceHue2.value",
+                "minHue3": "params:minHue3.value",
+                "maxHue3": "params:maxHue3.value",
+                "selectedHue3": "params:selectedHue3.value",
+                "replaceHue3": "params:replaceHue3.value"
+            }
+        }
+    },
+    "outputs": [
+        {
+            "value": "effect.output",
+            "name": "output_image",
+            "type": "image"
+        }
+    ],
+    "icon": "effect_color_replace.png"
+}

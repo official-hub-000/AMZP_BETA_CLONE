@@ -1,0 +1,25 @@
+{
+    "name": "MaskC",
+    "localizedNameKey": "effect_maskC",
+    "invertMask" : true,
+    "mipmap": {
+        "small": [-1],
+        "medium": [-1],
+        "large": [-1]
+    },
+    "params": {
+        "color": {
+            "type": "Color",
+            "value": 16711680
+        },
+        "fade": {
+            "priority": 1000,
+            "private" : true,
+            "maxValue": 100,
+            "value": 50,
+            "parameterType": "kParameterFade",
+            "type": "Int",
+            "minValue": 0
+        }
+    }
+}

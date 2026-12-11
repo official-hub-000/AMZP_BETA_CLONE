@@ -1,0 +1,15 @@
+package com.google.android.gms.fido.fido2;
+
+import android.os.RemoteException;
+import com.google.android.gms.common.api.internal.RemoteCall;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import myobfuscated.p199Jg.b;
+
+/* JADX INFO: loaded from: classes4.dex */
+public final /* synthetic */ class zzp implements RemoteCall {
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // com.google.android.gms.common.api.internal.RemoteCall
+    public final void accept(Object obj, Object obj2) throws RemoteException {
+        ((com.google.android.gms.internal.fido.zzn) ((com.google.android.gms.internal.fido.zzk) obj).getService()).zzf(new b(1, (TaskCompletionSource) obj2));
+    }
+}

@@ -1,0 +1,1403 @@
+{
+  "tools": {
+    "categories": [
+      {
+        "effects": [
+          {
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge_url",
+            "license": "premium",
+            "effect_type": "makeup_default",
+            "json": "None",
+            "effect_name": "None",
+            "icon": "icon_none",
+            "title": ""
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "lips27_v1",
+            "license": "premium",
+            "effect_name": "Lips27_v1",
+            "icon": "https://pastatic.picsart.com/44525896641730928615.webp",
+            "title": "L001"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "lips28_v1",
+            "license": "premium",
+            "effect_name": "Lips28_v1",
+            "icon": "https://pastatic.picsart.com/94514337711879771524.webp",
+            "title": "L002"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "lips26_v1",
+            "license": "premium",
+            "effect_name": "Lips26_v1",
+            "icon": "https://pastatic.picsart.com/45551359218312862525.webp",
+            "title": "L003"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "lips32_v1",
+            "license": "premium",
+            "effect_name": "Lips32_v1",
+            "icon": "https://pastatic.picsart.com/34842062775029231940.webp",
+            "title": "L004"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "lips11_v1",
+            "license": "premium",
+            "effect_name": "Lips11_v1",
+            "icon": "https://pastatic.picsart.com/56193598863706694108.webp",
+            "title": "L005"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "lips9_v1",
+            "effect_name": "Lips9_v1",
+            "icon": "https://pastatic.picsart.com/97706636190075143712.webp",
+            "title": "L006"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "lips12_v1",
+            "license": "premium",
+            "effect_name": "Lips12_v1",
+            "icon": "https://pastatic.picsart.com/21828515645512021292.webp",
+            "title": "L007"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "lips15_v1",
+            "license": "premium",
+            "effect_name": "Lips15_v1",
+            "icon": "https://pastatic.picsart.com/24195669579763743975.webp",
+            "title": "L008"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "lips19_v1",
+            "license": "premium",
+            "effect_name": "Lips19_v1",
+            "icon": "https://pastatic.picsart.com/74508937404363063056.webp",
+            "title": "L009"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "lips20_v1",
+            "license": "premium",
+            "effect_name": "Lips20_v1",
+            "icon": "https://pastatic.picsart.com/66021302943788798883.webp",
+            "title": "L010"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "lips22_v1",
+            "license": "premium",
+            "effect_name": "Lips22_v1",
+            "icon": "https://pastatic.picsart.com/15140744124549738718.webp",
+            "title": "L011"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "lips29_v1",
+            "license": "premium",
+            "effect_name": "Lips29_v1",
+            "icon": "https://pastatic.picsart.com/35185222269126075997.webp",
+            "title": "L012"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "lips30_v1",
+            "license": "premium",
+            "effect_name": "Lips30_v1",
+            "icon": "https://pastatic.picsart.com/62753177891720212112.webp",
+            "title": "L013"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "lips31_v1",
+            "license": "premium",
+            "effect_name": "Lips31_v1",
+            "icon": "https://pastatic.picsart.com/96172392921465355185.webp",
+            "title": "L014"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "lips33_v1",
+            "license": "premium",
+            "effect_name": "Lips33_v1",
+            "icon": "https://pastatic.picsart.com/67518287150926073596.webp",
+            "title": "L015"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "lips36_v1",
+            "license": "premium",
+            "effect_name": "Lips36_v1",
+            "icon": "https://pastatic.picsart.com/82019751021411507385.webp",
+            "title": "L016"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "lips37_v1",
+            "license": "premium",
+            "effect_name": "Lips37_v1",
+            "icon": "https://pastatic.picsart.com/16802126151882719670.webp",
+            "title": "L017"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "lips38_v1",
+            "license": "premium",
+            "effect_name": "Lips38_v1",
+            "icon": "https://pastatic.picsart.com/41229406507277712173.webp",
+            "title": "L018"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "lips56",
+            "license": "premium",
+            "effect_name": "Lips56",
+            "icon": "https://pastatic.picsart.com/12475555225969621010.webp",
+            "title": "L019"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "lips54",
+            "license": "premium",
+            "effect_name": "Lips54",
+            "icon": "https://pastatic.picsart.com/81584619161128185702.webp",
+            "title": "HWL1"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "lips55",
+            "license": "premium",
+            "effect_name": "Lips55",
+            "icon": "https://pastatic.picsart.com/97220835263440026147.webp",
+            "title": "HWL2"
+          }
+        ],
+        "icon": "icon_lips_color",
+        "category_localized_key": "retouch_lipstick",
+        "category_id": "LipColor"
+      },
+      {
+        "effects": [
+          {
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge_url",
+            "license": "premium",
+            "effect_type": "makeup_default",
+            "json": "None",
+            "effect_name": "None",
+            "icon": "icon_none",
+            "title": ""
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "blush9_v1",
+            "license": "premium",
+            "effect_name": "Blush9_v1",
+            "icon": "https://pastatic.picsart.com/29033037294117664847.webp",
+            "title": "B001"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "blush15_v1",
+            "license": "premium",
+            "effect_name": "Blush15_v1",
+            "icon": "https://pastatic.picsart.com/68166947549171488796.webp",
+            "title": "B002"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "blush17_v1",
+            "effect_name": "Blush17_v1",
+            "icon": "https://pastatic.picsart.com/24434928062425147460.webp",
+            "title": "B003"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "blush16_v1",
+            "effect_name": "Blush16_v1",
+            "icon": "https://pastatic.picsart.com/71534019425938481345.webp",
+            "title": "B004"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "blush14_v1",
+            "effect_name": "Blush14_v1",
+            "icon": "https://pastatic.picsart.com/76430627860020147522.webp",
+            "title": "B005"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "blush31",
+            "effect_name": "Blush31",
+            "icon": "https://pastatic.picsart.com/cms-pastatic/6f8205ef-9c71-48b7-95b2-3ff11e3d0739.webp",
+            "title": "V001"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "blush32",
+            "effect_name": "Blush32",
+            "icon": "https://pastatic.picsart.com/cms-pastatic/fc192742-9301-4998-bb0b-d78127a20d00.webp",
+            "title": "V002"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "blush2_v1",
+            "effect_name": "Blush2_v1",
+            "icon": "https://pastatic.picsart.com/88844816168012051843.webp",
+            "title": "B006"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "blush11_v1",
+            "license": "premium",
+            "effect_name": "Blush11_v1",
+            "icon": "https://pastatic.picsart.com/50258021633774232791.webp",
+            "title": "B007"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "blush8_v1",
+            "effect_name": "Blush8_v1",
+            "icon": "https://pastatic.picsart.com/21636866929685488529.webp",
+            "title": "B008"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "blush5_v1",
+            "effect_name": "Blush5_v1",
+            "icon": "https://pastatic.picsart.com/18030114280060326989.webp",
+            "title": "B009"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "blush7_v1",
+            "effect_name": "Blush7_v1",
+            "icon": "https://pastatic.picsart.com/17843228699856471923.webp",
+            "title": "B010"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "blush3_v1",
+            "effect_name": "Blush3_v1",
+            "icon": "https://pastatic.picsart.com/08307861972689414232.webp",
+            "title": "B011"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "blush26",
+            "license": "premium",
+            "effect_name": "Blush26",
+            "icon": "https://pastatic.picsart.com/77887217002512843091.webp",
+            "title": "HWB1"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "blush27",
+            "license": "premium",
+            "effect_name": "Blush27",
+            "icon": "https://pastatic.picsart.com/70599871833086280054.webp",
+            "title": "HWB2"
+          }
+        ],
+        "icon": "icon_blush",
+        "category_localized_key": "retouch_blush",
+        "category_id": "Blush"
+      },
+      {
+        "effects": [
+          {
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge_url",
+            "license": "premium",
+            "effect_type": "makeup_default",
+            "json": "None",
+            "effect_name": "None",
+            "icon": "icon_none",
+            "title": ""
+          },
+          {
+            "mipmap": false,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "contour-shadow1",
+            "effect_name": "ContourShadow1",
+            "icon": "https://cdn140.picsart.com/18311376078024537919.webp",
+            "title": "C001"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "contour-shadow2",
+            "effect_name": "ContourShadow2",
+            "icon": "https://cdn140.picsart.com/53368290260374787441.webp",
+            "title": "C002"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "contour-shadow3_v1",
+            "license": "premium",
+            "effect_name": "ContourShadow3_v1",
+            "icon": "https://pastatic.picsart.com/17192750339221204867.webp",
+            "title": "C003"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "contour-shadow4_v1",
+            "license": "premium",
+            "effect_name": "ContourShadow4_v1",
+            "icon": "https://pastatic.picsart.com/74947148864877196983.webp",
+            "title": "C004"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "contour-shadow5_v1",
+            "license": "premium",
+            "effect_name": "ContourShadow5_v1",
+            "icon": "https://pastatic.picsart.com/83509075074184702198.webp",
+            "title": "C005"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "contour-shadow6_v1",
+            "license": "premium",
+            "effect_name": "ContourShadow6_v1",
+            "icon": "https://pastatic.picsart.com/67185142673062165578.webp",
+            "title": "C006"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "contour-shadow7_v1",
+            "license": "premium",
+            "effect_name": "ContourShadow7_v1",
+            "icon": "https://pastatic.picsart.com/24152217619709416473.webp",
+            "title": "C007"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "contour-shadow8_v1",
+            "license": "premium",
+            "effect_name": "ContourShadow8_v1",
+            "icon": "https://pastatic.picsart.com/94743816248164064790.webp",
+            "title": "C008"
+          }
+        ],
+        "icon": "icon_face_contour",
+        "category_localized_key": "retouch_contour",
+        "category_id": "Contour"
+      },
+      {
+        "effects": [
+          {
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge_url",
+            "license": "premium",
+            "effect_type": "makeup_default",
+            "json": "None",
+            "effect_name": "None",
+            "icon": "icon_none",
+            "title": ""
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeliner7",
+            "effect_name": "Eyeliner7",
+            "icon": "https://pastatic.picsart.com/20166049276805936812.webp",
+            "title": "E001"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeliner5",
+            "effect_name": "Eyeliner5",
+            "icon": "https://pastatic.picsart.com/76666873077117865487.webp",
+            "title": "E002"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeliner1",
+            "effect_name": "Eyeliner1",
+            "icon": "https://pastatic.picsart.com/03720254716271909277.webp",
+            "title": "E003"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeliner11",
+            "effect_name": "Eyeliner11",
+            "icon": "https://pastatic.picsart.com/49603818595278192314.webp",
+            "title": "E004"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeliner12",
+            "effect_name": "Eyeliner12",
+            "icon": "https://pastatic.picsart.com/39832628352701706874.webp",
+            "title": "E005"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeliner13",
+            "effect_name": "Eyeliner13",
+            "icon": "https://pastatic.picsart.com/21775813486384886188.webp",
+            "title": "E006"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeliner14",
+            "effect_name": "Eyeliner14",
+            "icon": "https://pastatic.picsart.com/51084470662747907426.webp",
+            "title": "E007"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeliner15",
+            "effect_name": "Eyeliner15",
+            "icon": "https://pastatic.picsart.com/66581148738286093717.webp",
+            "title": "E008"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeliner16",
+            "effect_name": "Eyeliner16",
+            "icon": "https://pastatic.picsart.com/93744897747233299375.webp",
+            "title": "E009"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeliner17",
+            "effect_name": "Eyeliner17",
+            "icon": "https://pastatic.picsart.com/47783698268097402927.webp",
+            "title": "E010"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeliner18",
+            "effect_name": "Eyeliner18",
+            "icon": "https://pastatic.picsart.com/93136800082592926079.webp",
+            "title": "E011"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeliner19",
+            "effect_name": "Eyeliner19",
+            "icon": "https://pastatic.picsart.com/57778162895083387572.webp",
+            "title": "E012"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeliner20",
+            "effect_name": "Eyeliner20",
+            "icon": "https://pastatic.picsart.com/11961758234925882442.webp",
+            "title": "E013"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeliner21",
+            "effect_name": "Eyeliner21",
+            "icon": "https://pastatic.picsart.com/57780968072599367045.webp",
+            "title": "E014"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeliner22",
+            "effect_name": "Eyeliner22",
+            "icon": "https://pastatic.picsart.com/32271956298213284074.webp",
+            "title": "E015"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeliner28",
+            "effect_name": "Eyeliner28",
+            "icon": "https://pastatic.picsart.com/48820858440023269707.webp",
+            "title": "HWE1"
+          }
+        ],
+        "icon": "icon_eye_liner",
+        "category_localized_key": "retouch_eyeliner",
+        "category_id": "Eyeliner"
+      },
+      {
+        "effects": [
+          {
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge_url",
+            "license": "premium",
+            "effect_type": "makeup_default",
+            "json": "None",
+            "effect_name": "None",
+            "icon": "icon_none",
+            "title": ""
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow26",
+            "effect_name": "Eyeshadow26",
+            "icon": "https://pastatic.picsart.com/98038957735190323278.webp",
+            "title": "S001"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow23_v1",
+            "effect_name": "Eyeshadow23_v1",
+            "icon": "https://pastatic.picsart.com/31665836422999522440.webp",
+            "title": "S002"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow30",
+            "effect_name": "Eyeshadow30",
+            "icon": "https://pastatic.picsart.com/26821385604900347219.webp",
+            "title": "S003"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow25",
+            "effect_name": "Eyeshadow25",
+            "icon": "https://pastatic.picsart.com/65800962223005356404.webp",
+            "title": "S004"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow42",
+            "effect_name": "Eyeshadow42",
+            "icon": "https://pastatic.picsart.com/05405286598703026125.webp",
+            "title": "S005"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow64",
+            "effect_name": "Eyeshadow64",
+            "icon": "https://pastatic.picsart.com/cms-pastatic/2d4f9684-e10c-41d9-b835-035bae582627.webp",
+            "title": "V001"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow65",
+            "effect_name": "Eyeshadow65",
+            "icon": "https://pastatic.picsart.com/cms-pastatic/71aafa4e-5c3d-49c8-a9cb-59a6e3a15e7b.webp",
+            "title": "V002"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow66",
+            "effect_name": "Eyeshadow66",
+            "icon": "https://pastatic.picsart.com/cms-pastatic/ef218ed5-e53d-4a8d-bf93-0fccdebea12f.webp",
+            "title": "V003"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow67",
+            "effect_name": "Eyeshadow67",
+            "icon": "https://pastatic.picsart.com/cms-pastatic/689ec393-7076-4750-bfb8-668d994c46c7.webp",
+            "title": "V004"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow43",
+            "effect_name": "Eyeshadow43",
+            "icon": "https://pastatic.picsart.com/87463958555611173871.webp",
+            "title": "S006"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow44",
+            "effect_name": "Eyeshadow44",
+            "icon": "https://pastatic.picsart.com/38664790860833691509.webp",
+            "title": "S007"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow45",
+            "effect_name": "Eyeshadow45",
+            "icon": "https://pastatic.picsart.com/84193970266962319287.webp",
+            "title": "S008"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow46",
+            "effect_name": "Eyeshadow46",
+            "icon": "https://pastatic.picsart.com/35947868218682690197.webp",
+            "title": "S009"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow47",
+            "effect_name": "Eyeshadow47",
+            "icon": "https://pastatic.picsart.com/91614663705182077440.webp",
+            "title": "S010"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow48",
+            "effect_name": "Eyeshadow48",
+            "icon": "https://pastatic.picsart.com/04627175395199784183.webp",
+            "title": "S0011"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow49",
+            "effect_name": "Eyeshadow49",
+            "icon": "https://pastatic.picsart.com/39570701282634589951.webp",
+            "title": "S012"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow41",
+            "effect_name": "Eyeshadow41",
+            "icon": "https://pastatic.picsart.com/38886476638287277649.webp",
+            "title": "S013"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow7",
+            "effect_name": "Eyeshadow7",
+            "icon": "https://pastatic.picsart.com/93749044335857241425.webp",
+            "title": "S014"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow33_v1",
+            "effect_name": "Eyeshadow33_v1",
+            "icon": "https://pastatic.picsart.com/76866221901463481511.webp",
+            "title": "S015"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow27_v1",
+            "effect_name": "Eyeshadow27_v1",
+            "icon": "https://pastatic.picsart.com/82047223606907462808.webp",
+            "title": "S016"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow40",
+            "effect_name": "Eyeshadow40",
+            "icon": "https://pastatic.picsart.com/75894669637381910393.webp",
+            "title": "S017"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow34_v1",
+            "effect_name": "Eyeshadow34_v1",
+            "icon": "https://pastatic.picsart.com/85346207546810343376.webp",
+            "title": "S018"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow36",
+            "effect_name": "Eyeshadow36",
+            "icon": "https://pastatic.picsart.com/04212446569899804055.webp",
+            "title": "S019"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow57",
+            "effect_name": "Eyeshadow57",
+            "icon": "https://pastatic.picsart.com/46516215898468100343.webp",
+            "title": "HWS1"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "eyeshadow58",
+            "effect_name": "Eyeshadow58",
+            "icon": "https://pastatic.picsart.com/21056792452605955183.webp",
+            "title": "HWS2"
+          }
+        ],
+        "icon": "icon_eyes_shadow",
+        "category_localized_key": "retouch_eyeshadow",
+        "category_id": "EyeShadow"
+      },
+      {
+        "effects": [
+          {
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge_url",
+            "license": "premium",
+            "effect_type": "makeup_default",
+            "json": "None",
+            "effect_name": "None",
+            "icon": "icon_none",
+            "title": ""
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "eyelashes11",
+            "license": "premium",
+            "effect_name": "Eyelashes11",
+            "icon": "https://pastatic.picsart.com/45240159259022860350.webp",
+            "title": "L001"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "eyelashes10",
+            "license": "premium",
+            "effect_name": "Eyelashes10",
+            "icon": "https://pastatic.picsart.com/45997781781703276200.webp",
+            "title": "L002"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "eyelashes8_v1",
+            "license": "premium",
+            "effect_name": "Eyelashes8_v1",
+            "icon": "https://pastatic.picsart.com/07862516877138619844.webp",
+            "title": "L003"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "eyelashes2_v1",
+            "license": "premium",
+            "effect_name": "Eyelashes2_v1",
+            "icon": "https://pastatic.picsart.com/84921687328668455969.webp",
+            "title": "L004"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "eyelashes12",
+            "license": "premium",
+            "effect_name": "Eyelashes12",
+            "icon": "https://pastatic.picsart.com/33683989494552415330.webp",
+            "title": "L005"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "eyelashes13",
+            "license": "premium",
+            "effect_name": "Eyelashes13",
+            "icon": "https://pastatic.picsart.com/03453639197919198471.webp",
+            "title": "L006"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "eyelashes14",
+            "license": "premium",
+            "effect_name": "Eyelashes14",
+            "icon": "https://pastatic.picsart.com/97198796474397840023.webp",
+            "title": "L007"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "eyelashes15",
+            "license": "premium",
+            "effect_name": "Eyelashes15",
+            "icon": "https://pastatic.picsart.com/79890435178545266547.webp",
+            "title": "L008"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "eyelashes16",
+            "license": "premium",
+            "effect_name": "Eyelashes16",
+            "icon": "https://pastatic.picsart.com/17183192861522134908.webp",
+            "title": "L009"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "eyelashes17",
+            "license": "premium",
+            "effect_name": "Eyelashes17",
+            "icon": "https://pastatic.picsart.com/27636054804963094664.webp",
+            "title": "L010"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "eyelashes18",
+            "license": "premium",
+            "effect_name": "Eyelashes18",
+            "icon": "https://pastatic.picsart.com/59064481576667818910.webp",
+            "title": "L011"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "eyelashes19",
+            "license": "premium",
+            "effect_name": "Eyelashes19",
+            "icon": "https://pastatic.picsart.com/82117522286072420769.webp",
+            "title": "L012"
+          }
+        ],
+        "icon": "icon_lashes",
+        "category_localized_key": "retouch_eyelashes",
+        "category_id": "Eyelashes"
+      },
+      {
+        "effects": [
+          {
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge_url",
+            "license": "premium",
+            "effect_type": "makeup_default",
+            "json": "None",
+            "effect_name": "None",
+            "icon": "icon_none",
+            "title": ""
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "contour-highlight2_v1",
+            "effect_name": "ContourHighlight2_v1",
+            "icon": "https://pastatic.picsart.com/63523724598863356099.webp",
+            "title": "H001"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "contour-highlight3_v1",
+            "effect_name": "ContourHighlight3_v1",
+            "icon": "https://pastatic.picsart.com/75871606552495593520.webp",
+            "title": "H002"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "effect_type": "makeup_main",
+            "json": "contour-highlight4_v1",
+            "license": "premium",
+            "effect_name": "ContourHighlight4_v1",
+            "icon": "https://pastatic.picsart.com/08500697618639388830.webp",
+            "title": "H003"
+          },
+          {
+            "mipmap": false,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "contour-highlight1_v1",
+            "effect_name": "ContourHighlight1_v1",
+            "icon": "https://pastatic.picsart.com/18328657908974618498.webp",
+            "title": "H004"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "contour-highlight7_v1",
+            "effect_name": "ContourHighlight7_v1",
+            "icon": "https://pastatic.picsart.com/17842529824690127187.webp",
+            "title": "H005"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "contour-highlight8_v1",
+            "effect_name": "ContourHighlight8_v1",
+            "icon": "https://pastatic.picsart.com/20120283751457089011.webp",
+            "title": "H006"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "contour-highlight5_v1",
+            "effect_name": "ContourHighlight5_v1",
+            "icon": "https://pastatic.picsart.com/18839914703096102891.webp",
+            "title": "H007"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "contour-highlight6_v1",
+            "effect_name": "ContourHighlight6_v1",
+            "icon": "https://pastatic.picsart.com/99025545148372510211.webp",
+            "title": "H008"
+          }
+        ],
+        "icon": "icon_face_highlight",
+        "category_localized_key": "retouch_highlight",
+        "category_id": "Highlight"
+      },
+      {
+        "effects": [
+          {
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge_url",
+            "license": "premium",
+            "effect_type": "makeup_default",
+            "json": "None",
+            "effect_name": "None",
+            "icon": "icon_none",
+            "title": ""
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "freckles10",
+            "effect_name": "Freckles10",
+            "icon": "https://cdn140.picsart.com/89010641766318198801.webp",
+            "title": "F001"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "freckles11",
+            "effect_name": "Freckles11",
+            "icon": "https://cdn140.picsart.com/81614891014980179931.webp",
+            "title": "F002"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "freckles12_v1",
+            "effect_name": "Freckles12_v1",
+            "icon": "https://pastatic.picsart.com/48859969431631900991.webp",
+            "title": "F003"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "freckles13_v1",
+            "effect_name": "Freckles13_v1",
+            "icon": "https://pastatic.picsart.com/76219010539911375746.webp",
+            "title": "F004"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "freckles16",
+            "effect_name": "Freckles16",
+            "icon": "https://pastatic.picsart.com/95260843050836369396.webp",
+            "title": "F005"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "freckles17",
+            "effect_name": "Freckles17",
+            "icon": "https://pastatic.picsart.com/32192165363971709353.webp",
+            "title": "F006"
+          },
+          {
+            "mipmap": true,
+            "new_badge": "new_badge",
+            "premium_badge": "premium_badge",
+            "license": "premium",
+            "effect_type": "makeup_main",
+            "json": "freckles18",
+            "effect_name": "Freckles18",
+            "icon": "https://pastatic.picsart.com/69820426717218303650.webp",
+            "title": "F007"
+          }
+        ],
+        "icon": "icon_freckles",
+        "category_localized_key": "retouch_freckles",
+        "category_id": "Freckles"
+      }
+    ],
+    "selected_category": "LipColor"
+  },
+  "settings": {
+    "tools": [
+      {
+        "colors": [
+          "#000000",
+          "#191919",
+          "#2F2F2F",
+          "#4C3229",
+          "#0F284A",
+          "#223B24"
+        ],
+        "selected_color_position": 0,
+        "category_id": "Eyeliner"
+      },
+      {
+        "colors": [
+          "#000000",
+          "#191919",
+          "#2F2F2F",
+          "#4C3229",
+          "#0F284A",
+          "#223B24"
+        ],
+        "selected_color_position": 0,
+        "category_id": "Eyelashes"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <stroke
+        android:width="@dimen/reg_email_pass_fields_stroke"
+        android:color="@color/gray_c"/>
+    <solid android:color="@color/backgroundTint1"/>
+    <corners android:radius="@dimen/dolphin_3_toggle_container_radius"/>
+    <padding
+        android:left="@dimen/reg_email_pass_fields_padding"
+        android:right="@dimen/reg_email_pass_fields_padding"/>
+</shape>

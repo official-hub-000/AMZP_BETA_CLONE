@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/video_settings_tool_graph"
+    app:startDestination="@+id/emptySettingsFragment">
+    <fragment
+        android:label="@string/fx_glitch_effect_settings_fragment"
+        android:name="com.socialin.android.photo.effectsnew.fragment.setting.GlitchEffectSettingsFragment"
+        android:id="@+id/fxGlitchEffectSettingsFragment"
+        app:launchSingleTop="true"
+        app:popUpToInclusive="true"/>
+    <fragment
+        android:label="@string/fx_effect_setting_fragment"
+        android:name="com.socialin.android.photo.effectsnew.fragment.setting.EffectSettingsFragment"
+        android:id="@+id/fxEffectSettingsFragment"
+        app:launchSingleTop="true"
+        app:popUpToInclusive="true"/>
+    <fragment
+        android:label="@string/fx_center_selected_effect_setting_fragment"
+        android:name="com.picsart.studio.editor.video.fx.CenterSelectedVideoEffectSettingsFragment"
+        android:id="@+id/fxCenterSelectedVideoEffectSettingsFragment"
+        app:launchSingleTop="true"
+        app:popUpToInclusive="true"/>
+    <fragment
+        android:label="@string/empty_settings_fragment"
+        android:name="androidx.fragment.app.Fragment"
+        android:id="@+id/emptySettingsFragment"
+        app:launchSingleTop="true"
+        app:popUpToInclusive="true"/>
+</navigation>

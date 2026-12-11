@@ -1,0 +1,86 @@
+{
+  "adjust_type": "new",
+  "landing_tool": "0",
+  "adjust_tools": [
+    {
+      "id": "brightness",
+      "title": "Brightness",
+      "sliders": [
+        {
+          "id": "brightness",
+          "title": "Amount"
+        }
+      ]
+    },
+    {
+      "id": "contrast",
+      "title": "Contrast",
+      "sliders": [
+        {
+          "id": "contrast",
+          "title": "Amount"
+        }
+      ]
+    },
+    {
+      "id": "clarity",
+      "title": "Clarity",
+      "sliders": [
+        {
+          "id": "clarity",
+          "title": "Amount"
+        }
+      ]
+    },
+    {
+      "id": "saturation",
+      "title": "Saturation",
+      "sliders": [
+        {
+          "id": "saturation",
+          "title": "Amount"
+        }
+      ]
+    },
+    {
+      "id": "hue",
+      "title": "Hue",
+      "sliders": [
+        {
+          "id": "hue",
+          "title": "Amount"
+        }
+      ]
+    },
+    {
+      "id": "highlights",
+      "title": "Highlights",
+      "sliders": [
+        {
+          "id": "highlights",
+          "title": "Amount"
+        }
+      ]
+    },
+    {
+      "id": "shadows",
+      "title": "Shadows",
+      "sliders": [
+        {
+          "id": "shadows",
+          "title": "Amount"
+        }
+      ]
+    },
+    {
+      "id": "temperature",
+      "title": "Temperature",
+      "sliders": [
+        {
+          "id": "temperature",
+          "title": "Amount"
+        }
+      ]
+    }
+  ]
+}

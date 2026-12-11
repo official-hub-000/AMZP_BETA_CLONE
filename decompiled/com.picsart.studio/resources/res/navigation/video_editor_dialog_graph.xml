@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/video_editor_dialog_graph">
+    <fragment
+        android:label="@string/font_chooser_fragment"
+        android:name="com.picsart.chooser.font.FontChooserFragment"
+        android:id="@+id/fontChooserFragment"/>
+    <fragment
+        android:label="@string/sticker_chooser_fragment"
+        android:name="com.picsart.chooser.sticker.presenter.StickerChooserFragment"
+        android:id="@+id/stickerChooserFragment"/>
+    <fragment
+        android:label="@string/music_chooser_fragment"
+        android:name="com.picsart.studio.editor.video.music.MusicChooserFragment"
+        android:id="@+id/musicChooserFragment">
+        <argument
+            android:name="argCoordinatorName"
+            android:defaultValue="com.picsart.studio.editor.video.music.MusicChooserNavCoordinatorImpl"
+            app:argType="string"
+            app:nullable="true"/>
+    </fragment>
+    <fragment
+        android:label="@string/effect_wrapper_fragment"
+        android:name="com.picsart.studio.editor.tool.effect.EffectWrapperFragment"
+        android:id="@+id/effectWrapperFragment"/>
+    <fragment
+        android:label="@string/crop_fragment"
+        android:name="com.picsart.studio.editor.tool.crop.CropFragment2"
+        android:id="@+id/cropFragment"/>
+    <fragment
+        android:label="@string/border_fragment"
+        android:name="com.picsart.studio.editor.tool.border.BorderFragment"
+        android:id="@+id/borderFragment"/>
+    <fragment
+        android:label="@string/cut_out_fragment"
+        android:name="com.picsart.studio.editor.tool.cutout.CutoutFragment2"
+        android:id="@+id/cutOutFragment"/>
+    <fragment
+        android:label="@string/frame_fragment"
+        android:name="com.picsart.studio.editor.tool.frame.FrameFragment"
+        android:id="@+id/frameFragment"/>
+</navigation>

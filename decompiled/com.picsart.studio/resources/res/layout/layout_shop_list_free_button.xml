@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/shop_btn_free"
+    android:background="@drawable/shop_button_blue_background_fill"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:minWidth="64dp"
+    android:minHeight="32dp">
+    <TextView
+        android:textSize="@dimen/textSize_14"
+        android:textColor="@color/white"
+        android:layout_gravity="center"
+        android:paddingLeft="8dp"
+        android:paddingTop="4dp"
+        android:paddingRight="8dp"
+        android:paddingBottom="4dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/shop_free"
+        android:textAllCaps="true"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"/>
+</FrameLayout>

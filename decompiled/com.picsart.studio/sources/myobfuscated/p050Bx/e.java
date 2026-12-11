@@ -1,0 +1,5 @@
+package myobfuscated.p050Bx;
+
+/* JADX INFO: loaded from: classes6.dex */
+public abstract class e {
+}

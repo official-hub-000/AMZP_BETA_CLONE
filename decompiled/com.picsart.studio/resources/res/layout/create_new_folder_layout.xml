@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/files_toolbar"/>
+    <com.ds.picsart.view.text.PicsartTextView
+        android:id="@+id/title_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/replay_new_folder"/>
+    <com.ds.picsart.view.text.PicsartTextField
+        android:id="@+id/folder_name_field"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+    <com.ds.picsart.view.text.PicsartTextView
+        android:id="@+id/description_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/challenges_description"/>
+    <com.ds.picsart.view.text.PicsartTextArea
+        android:gravity="start|top"
+        android:id="@+id/folder_description_field"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:maxHeight="100dp"/>
+    <com.ds.picsart.view.text.PicsartTextView
+        android:id="@+id/visibility_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/replay_visibility"/>
+    <include
+        android:id="@+id/about_visibility_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        layout="@layout/privacy_info_view"/>
+    <include
+        android:id="@+id/folder_visibility_layout"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        layout="@layout/folder_visibility_toggle_layout"/>
+</LinearLayout>

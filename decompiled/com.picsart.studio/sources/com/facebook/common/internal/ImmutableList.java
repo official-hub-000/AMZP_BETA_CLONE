@@ -1,0 +1,18 @@
+package com.facebook.common.internal;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/* JADX INFO: loaded from: classes4.dex */
+public class ImmutableList<E> extends ArrayList<E> {
+    public static <E> ImmutableList<E> copyOf(List<E> list) {
+        return new ImmutableList<>(list);
+    }
+
+    public static <E> ImmutableList<E> of(E... eArr) {
+        ImmutableList<E> immutableList = new ImmutableList<>(eArr.length);
+        Collections.addAll(immutableList, eArr);
+        return immutableList;
+    }
+}

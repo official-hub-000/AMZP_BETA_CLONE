@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/gray_fe">
+    <item android:id="@android:id/mask">
+        <shape
+            android:shape="ring"
+            android:thicknessRatio="1.9"
+            android:useLevel="false"
+            android:innerRadius="0dp">
+            <solid android:color="@color/icon_color"/>
+        </shape>
+    </item>
+    <item android:drawable="@drawable/ic_android_plus"/>
+</ripple>

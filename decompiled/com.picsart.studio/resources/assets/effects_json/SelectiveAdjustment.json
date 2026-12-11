@@ -1,0 +1,359 @@
+{
+	"name": "SelectiveAdjustment",
+	"mipmap": {
+		"large": [0, -1],
+		"medium": [0, -1],
+		"small": [0, -1]
+	},
+	"types": {
+		"contrast0OptionType": {
+			"maxValue": 100,
+			"value": 0,
+			"parameterOptionName": "contrast",
+			"parameterType": "kParameterPointFloatOption",
+			"type": "Float",
+			"minValue": -100
+		},
+		"shadows0OptionType": {
+			"maxValue": 100,
+			"value": 0,
+			"parameterOptionName": "shadows",
+			"parameterType": "kParameterPointFloatOption",
+			"type": "Float",
+			"minValue": -100
+		},
+		"false": {
+			"type": "Bool",
+			"value": false
+		},
+		"highlights0OptionType": {
+			"maxValue": 100,
+			"value": 0,
+			"parameterOptionName": "highlights",
+			"parameterType": "kParameterPointFloatOption",
+			"type": "Float",
+			"minValue": -100
+		},
+		"hue0OptionType": {
+			"maxValue": 180,
+			"value": 0,
+			"parameterOptionName": "hue",
+			"parameterType": "kParameterPointFloatOption",
+			"type": "Float",
+			"minValue": -180
+		},
+		"pointY50pType": {
+			"maxValue": 100,
+			"value": 50,
+			"parameterType": "kParameterPointY",
+			"type": "Float",
+			"minValue": 0
+		},
+		"radius0Type": {
+			"maxValue": 100,
+			"value": 0,
+			"parameterType": "kParameterPointRadius",
+			"type": "Float",
+			"minValue": -1
+		},
+		"int50pType": {
+			"maxValue": 100,
+			"value": 50,
+			"type": "Int",
+			"minValue": 0
+		},
+		"temp0OptionType": {
+			"maxValue": 100,
+			"value": 0,
+			"parameterOptionName": "temp",
+			"parameterType": "kParameterPointFloatOption",
+			"type": "Float",
+			"minValue": -100
+		},
+		"pointX50pType": {
+			"maxValue": 100,
+			"value": 50,
+			"parameterType": "kParameterPointX",
+			"type": "Float",
+			"minValue": 0
+		},
+		"brightnes0OptionType": {
+			"maxValue": 100,
+			"value": 0,
+			"parameterOptionName": "brightnes",
+			"parameterType": "kParameterPointFloatOption",
+			"type": "Float",
+			"minValue": -100
+		},
+		"saturation0OptionType": {
+			"maxValue": 100,
+			"value": 0,
+			"parameterOptionName": "saturation",
+			"parameterType": "kParameterPointFloatOption",
+			"type": "Float",
+			"minValue": -100
+		}
+	},
+	"params": {
+		"tollerance": {
+			"base": "int50pType",
+			"value": 45
+		},
+		"hue3": {
+			"base": "hue0OptionType",
+			"parameterGroupKey": "point3",
+			"localizedNameKey": "effect_param_hue"
+		},
+		"highlights3": {
+			"base": "highlights0OptionType",
+			"parameterGroupKey": "point3",
+			"localizedNameKey": "effect_param_highlights"
+		},
+		"temp0": {
+			"base": "temp0OptionType",
+			"parameterGroupKey": "point0",
+			"localizedNameKey": "effect_param_temp"
+		},
+		"centerX0": {
+			"base": "pointX50pType",
+			"parameterGroupKey": "point0",
+			"localizedNameKey": "effect_param_centerx"
+		},
+		"hue4": {
+			"base": "hue0OptionType",
+			"parameterGroupKey": "point4",
+			"localizedNameKey": "effect_param_hue"
+		},
+		"temp4": {
+			"base": "temp0OptionType",
+			"parameterGroupKey": "point4",
+			"localizedNameKey": "effect_param_temp"
+		},
+		"centerX1": {
+			"base": "pointX50pType",
+			"parameterGroupKey": "point1",
+			"localizedNameKey": "effect_param_centerx"
+		},
+		"highlights4": {
+			"base": "highlights0OptionType",
+			"parameterGroupKey": "point4",
+			"localizedNameKey": "effect_param_highlights"
+		},
+		"centerX2": {
+			"base": "pointX50pType",
+			"parameterGroupKey": "point2",
+			"localizedNameKey": "effect_param_centerx"
+		},
+		"brightnes0": {
+			"base": "brightnes0OptionType",
+			"parameterGroupKey": "point0",
+			"localizedNameKey": "effect_param_brightness"
+		},
+		"centerX3": {
+			"base": "pointX50pType",
+			"parameterGroupKey": "point3",
+			"localizedNameKey": "effect_param_centerx"
+		},
+		"centerY0": {
+			"base": "pointY50pType",
+			"parameterGroupKey": "point0",
+			"localizedNameKey": "effect_param_centery"
+		},
+		"centerX4": {
+			"base": "pointX50pType",
+			"parameterGroupKey": "point4",
+			"localizedNameKey": "effect_param_centerx"
+		},
+		"centerY1": {
+			"base": "pointY50pType",
+			"parameterGroupKey": "point1",
+			"localizedNameKey": "effect_param_centery"
+		},
+		"centerY2": {
+			"base": "pointY50pType",
+			"parameterGroupKey": "point2",
+			"localizedNameKey": "effect_param_centery"
+		},
+		"brightnes1": {
+			"base": "brightnes0OptionType",
+			"parameterGroupKey": "point1",
+			"localizedNameKey": "effect_param_brightness"
+		},
+		"contrast0": {
+			"base": "contrast0OptionType",
+			"parameterGroupKey": "point0",
+			"localizedNameKey": "effect_param_contrast"
+		},
+		"centerY3": {
+			"base": "pointY50pType",
+			"parameterGroupKey": "point3",
+			"localizedNameKey": "effect_param_centery"
+		},
+		"centerY4": {
+			"base": "pointY50pType",
+			"parameterGroupKey": "point4",
+			"localizedNameKey": "effect_param_centery"
+		},
+		"contrast1": {
+			"base": "contrast0OptionType",
+			"parameterGroupKey": "point1",
+			"localizedNameKey": "effect_param_contrast"
+		},
+		"brightnes2": {
+			"base": "brightnes0OptionType",
+			"parameterGroupKey": "point2",
+			"localizedNameKey": "effect_param_brightness"
+		},
+		"contrast2": {
+			"base": "contrast0OptionType",
+			"parameterGroupKey": "point2",
+			"localizedNameKey": "effect_param_contrast"
+		},
+		"temp1": {
+			"base": "temp0OptionType",
+			"parameterGroupKey": "point1",
+			"localizedNameKey": "effect_param_temp"
+		},
+		"saturation0": {
+			"base": "saturation0OptionType",
+			"parameterGroupKey": "point0",
+			"localizedNameKey": "effect_param_saturation"
+		},
+		"contrast3": {
+			"base": "contrast0OptionType",
+			"parameterGroupKey": "point3",
+			"localizedNameKey": "effect_param_contrast"
+		},
+		"radius0": {
+			"base": "radius0Type",
+			"parameterGroupKey": "point0",
+			"localizedNameKey": "effect_param_radius"
+		},
+		"brightnes3": {
+			"base": "brightnes0OptionType",
+			"parameterGroupKey": "point3",
+			"localizedNameKey": "effect_param_brightness"
+		},
+		"radius1": {
+			"base": "radius0Type",
+			"parameterGroupKey": "point1",
+			"localizedNameKey": "effect_param_radius"
+		},
+		"radius2": {
+			"base": "radius0Type",
+			"parameterGroupKey": "point2",
+			"localizedNameKey": "effect_param_radius"
+		},
+		"contrast4": {
+			"base": "contrast0OptionType",
+			"parameterGroupKey": "point4",
+			"localizedNameKey": "effect_param_contrast"
+		},
+		"radius3": {
+			"base": "radius0Type",
+			"parameterGroupKey": "point3",
+			"localizedNameKey": "effect_param_radius"
+		},
+		"radius4": {
+			"base": "radius0Type",
+			"parameterGroupKey": "point4",
+			"localizedNameKey": "effect_param_radius"
+		},
+		"brightnes4": {
+			"base": "brightnes0OptionType",
+			"parameterGroupKey": "point4",
+			"localizedNameKey": "effect_param_brightness"
+		},
+		"saturation1": {
+			"base": "saturation0OptionType",
+			"parameterGroupKey": "point1",
+			"localizedNameKey": "effect_param_saturation"
+		},
+		"hue0": {
+			"base": "hue0OptionType",
+			"parameterGroupKey": "point0",
+			"localizedNameKey": "effect_param_hue"
+		},
+		"temp2": {
+			"base": "temp0OptionType",
+			"parameterGroupKey": "point2",
+			"localizedNameKey": "effect_param_temp"
+		},
+		"highlights0": {
+			"base": "highlights0OptionType",
+			"parameterGroupKey": "point0",
+			"localizedNameKey": "effect_param_highlights"
+		},
+		"saturation2": {
+			"base": "saturation0OptionType",
+			"parameterGroupKey": "point2",
+			"localizedNameKey": "effect_param_saturation"
+		},
+		"hue1": {
+			"base": "hue0OptionType",
+			"parameterGroupKey": "point1",
+			"localizedNameKey": "effect_param_hue"
+		},
+		"highlights1": {
+			"base": "highlights0OptionType",
+			"parameterGroupKey": "point1",
+			"localizedNameKey": "effect_param_highlights"
+		},
+		"saturation3": {
+			"base": "saturation0OptionType",
+			"parameterGroupKey": "point3",
+			"localizedNameKey": "effect_param_saturation"
+		},
+		"shadows0": {
+			"base": "shadows0OptionType",
+			"parameterGroupKey": "point0",
+			"localizedNameKey": "effect_param_shadows"
+		},
+		"shadows1": {
+			"base": "shadows0OptionType",
+			"parameterGroupKey": "point1",
+			"localizedNameKey": "effect_param_shadows"
+		},
+		"activePoint": {
+			"type": "Enum",
+			"value": 0,
+			"parameterType": "kParameterActivePoint",
+			"enumValues": [
+				"point0",
+				"point1",
+				"point2",
+				"point3",
+				"point4"
+			]
+		},
+		"shadows2": {
+			"base": "shadows0OptionType",
+			"parameterGroupKey": "point2"
+		},
+		"hue2": {
+			"base": "hue0OptionType",
+			"parameterGroupKey": "point2"
+		},
+		"temp3": {
+			"base": "temp0OptionType",
+			"parameterGroupKey": "point3"
+		},
+		"shadows3": {
+			"base": "shadows0OptionType",
+			"parameterGroupKey": "point3"
+		},
+		"shadows4": {
+			"base": "shadows0OptionType",
+			"parameterGroupKey": "point4"
+		},
+		"highlights2": {
+			"base": "highlights0OptionType",
+			"parameterGroupKey": "point2"
+		},
+		"saturation4": {
+			"base": "saturation0OptionType",
+			"parameterGroupKey": "point4"
+		},
+		"radiusPreview": "false"
+	}
+}

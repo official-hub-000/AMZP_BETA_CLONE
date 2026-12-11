@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory>
+        <com.socialin.android.preference.CheckBoxPreferenceWithLongSummary
+            android:title="@string/profile_settings_contacts_sync"
+            android:key="enable_contacts_sync"
+            android:summary="@string/invite_friends_contacts_synced"/>
+    </PreferenceCategory>
+</PreferenceScreen>

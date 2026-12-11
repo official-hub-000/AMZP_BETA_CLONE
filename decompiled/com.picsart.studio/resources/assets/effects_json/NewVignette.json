@@ -1,0 +1,101 @@
+{
+    "name": "NewVignette",
+    "creator_name": "RXEffect",
+    "graph": {
+        "source": {
+            "kernel": "Image"
+        },
+        "centre": {
+            "kernel": "Point",
+            "inputs": {
+                "x": {},
+                "y": {
+                    "value": 127
+                }
+            }
+        },
+        "group": {
+            "kernel": "BufferFrom",
+            "inputs": {
+                "0": { "value:Point2i": [0, 0] },
+                "1": "centre.point",
+                "2": { "value:Point2i": [255, 255] }
+            }
+        },
+        "gradientBuffer": {
+            "kernel": "Curves",
+            "inputs": {
+                "r": "group.output:Buffer_Point2i"
+            }
+        },
+        "size": {
+            "kernel": "Point",
+            "inputs": {
+                "x": {
+                    "value": 256
+                },
+                "y": {
+                    "value": 1
+                }
+            }
+        },
+        "gradient": {
+            "kernel": "BufferToImage",
+            "inputs": {
+                "buffer": "gradientBuffer.red_lut:Buffer_8",
+                "size": "size.point"
+            }
+        },
+        "vignette": {
+            "kernel": "Vignette",
+            "inputs": {
+                "input": "source.value:Image_ARGB_8888",
+                "radius": {},
+                "gradient": "gradient.output:Image_8",
+                "color": {}
+            }
+        },
+        "destination": {
+            "kernel": "Image",
+            "inputs": {
+                "value": "vignette.output:Image_ARGB_8888"
+            }
+        }
+    },
+    "params": {
+        "fade": {
+            "priority": 1000,
+            "minValue": 0,
+            "maxValue": 100,
+            "value": 0,
+            "parameterType": "kParameterFade",
+            "type": "Int"
+        },
+        "radius": {
+            "priority": 1,
+            "minValue": 0,
+            "maxValue": 100,
+            "realMinValue": 0.15,
+            "realMaxValue": 0.5,
+            "value": 0.3,
+            "type": "Float",
+            "graphNode": "vignette->radius"
+        },
+        "color": {
+            "priority": 2,
+            "type": "Color",
+            "value": 4278190080,
+            "graphNode": "vignette->color"
+        },
+        "gradient centre": {
+            "priority": 3,
+            "type": "Int",
+            "minValue": 0,
+            "maxValue": 100,
+            "realMinValue": 70,
+            "realMaxValue": 254,
+            "value": 50,
+            "graphNode": "centre->x"
+        }
+    }
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@android:color/black"/>
+    <item
+        android:gravity="center"
+        android:height="288dp"
+        android:width="288dp"
+        android:drawable="@drawable/logo_picsart_foreground"/>
+    <item
+        android:gravity="bottom|center_horizontal"
+        android:bottom="48dp">
+        <bitmap
+            android:gravity="center"
+            android:src="@drawable/editors_choice"
+            android:alpha="0.7"/>
+    </item>
+</layer-list>

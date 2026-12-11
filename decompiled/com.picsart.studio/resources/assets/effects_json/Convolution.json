@@ -1,0 +1,89 @@
+{
+	"name": "Convolution",
+    "mipmap": {
+        "low-android-small": [-1],
+        "low-android-medium": [4],
+        "low-android-large": [4],
+        "medium-android-small": [-1],
+        "medium-android-medium": [-1],
+        "medium-android-large": [-1],
+        "high-android-small": [-1],
+        "high-android-medium": [-1],
+        "high-android-large": [-1],
+        "low-ios-small": [-1],
+        "low-ios-medium": [4],
+        "low-ios-large": [4],
+        "medium-ios-small": [-1],
+        "medium-ios-medium": [-1],
+        "medium-ios-large": [-1],
+        "high-ios-small": [-1],
+        "high-ios-medium": [-1],
+        "high-ios-large": [-1]
+    },
+	"types": {
+		"fade25pType": {
+			"priority": 1000,
+			"maxValue": 100,
+			"value": 25,
+			"parameterType": "kParameterFade",
+			"type": "Int",
+			"minValue": 0
+		},
+		"int0pType": {
+			"maxValue": 100,
+			"value": 0,
+			"type": "Int",
+			"minValue": 0
+		}
+	},
+	"params": {
+		"bias": {
+			"base": "int0pType",
+			"maxValue": 1000,
+			"private": true
+		},
+		"fade": {
+			"base" : "fade25pType",
+			"auto-value" : "(w*h - 3264*2448) * 70 / (512*384 - 3264*2448) + (w*h - 512*384) * 50 / (3264*2448 - 512*384)"
+		},
+		"scaleFactor": {
+			"maxValue": 1000,
+			"value": 1,
+			"type": "Int",
+			"minValue": 1,
+			"private": true
+		},
+		"blendmode": {
+			"priority": 1500,
+			"type": "Enum",
+			"value": 0,
+			"parameterType": "kParameterBlendMode",
+			"enumValues": [
+				"Normal",
+				"Multiply",
+				"Screen",
+				"Overlay",
+				"Darken",
+				"Lighten",
+				"ColorDodge",
+				"ColorBurn",
+				"SoftLight",
+				"HardLight",
+				"Difference",
+				"Exclusion",
+				"Clear",
+				"Copy",
+				"SourceIn",
+				"SourceOut",
+				"SourceAtop",
+				"DestinationOver",
+				"DestinationIn",
+				"DestinationOut",
+				"DestinationAtop",
+				"XOR",
+				"PlusDarker",
+				"PlusLighte"
+			]
+		}
+	}
+}

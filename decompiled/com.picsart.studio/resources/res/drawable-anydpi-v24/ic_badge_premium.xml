@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="36dp"
+    android:width="36dp"
+    android:viewportWidth="36"
+    android:viewportHeight="36">
+    <path
+        android:fillColor="@drawable/_ic_badge_premium__0_res_0x7f080023"
+        android:pathData="M21.2,16.06l-3,-2.91a0.56,0.56 0,0 0,-0.76 0l-3,2.91a0.58,0.58 0,0 1,-0.79 0l-2.67,-2.46A0.55,0.55 0,0 0,10 14v8a1,1 0,0 0,1 1h13.5a1,1 0,0 0,1 -1V14a0.55,0.55 0,0 0,-0.92 -0.4L22,16.07A0.57,0.57 0,0 1,21.2 16.06Z"/>
+</vector>

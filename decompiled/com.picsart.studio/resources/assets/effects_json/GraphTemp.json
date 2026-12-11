@@ -1,0 +1,73 @@
+{
+    "name": "GraphTemp",
+    "creator_name": "REffect",
+    "mipmap":{
+        "android-large":[1, 9],
+        "medium-ios-large":[1,7]
+    },
+    "graph": {
+        "source": {
+            "kernel": "Image"
+        },
+        
+        "PointSign": {
+            "kernel": "Point",
+            "inputs": {
+                "x": {"value" : 1.0},
+                "y": {}
+            }
+        },
+        
+        "div": {
+            "kernel": "/",
+            "inputs": {
+                "x": {},
+                "y": {"value" : 200.0}
+            }
+        },
+        
+        "PointAmount": {
+            "kernel": "Point",
+            "inputs": {
+                "x": {"value" : 0.0},
+                "y": "div.output"
+            }
+        },
+        
+        "shadow": {
+            "kernel": "Temperature",
+            "inputs": {
+                "image": "source.value",
+                "amount": "PointAmount.point",
+                "_sign": "PointSign.point"
+            }
+        },
+        "destination": {
+            "kernel": "Image",
+            "inputs": {
+                "value": "shadow.output"
+            }
+        }
+    },
+    "params": {
+        "amount": {
+            "priority": 1200,
+            "maxValue": 100,
+            "value": 43,
+            "type": "Int",
+            "minValue": 0,
+            "private": true,
+            "graphNode": "div->x"
+        },
+        "sign": {
+            "priority": 1300,
+            "maxValue": 1,
+            "value": 1,
+            "type": "Int",
+            "minValue": -1,
+            "private": true,
+            "graphNode": "PointSign->y"
+        }
+    }
+}
+

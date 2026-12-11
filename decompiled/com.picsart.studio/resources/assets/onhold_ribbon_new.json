@@ -1,0 +1,10 @@
+{
+  "text": {
+    "title": {
+      "color": "#FFFFFF",
+      "text": "__monetization_payment_issue__"
+    }
+  },
+  "action": "fix_payment",
+  "background_color": "#3495FF"
+}

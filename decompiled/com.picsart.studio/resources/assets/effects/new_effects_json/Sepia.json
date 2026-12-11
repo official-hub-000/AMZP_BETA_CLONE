@@ -1,0 +1,47 @@
+{
+    "graph": {
+        "effect": {
+            "inputs": {
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "SepiaEffect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "effect.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "name": "Sepia",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

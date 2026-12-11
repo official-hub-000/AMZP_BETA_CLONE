@@ -1,0 +1,122 @@
+{
+    "graph": {
+        "effect": {
+            "inputs": {
+                "color1": "params:color1.value",
+                "color2": "params:color2.value",
+                "magic1": "params:magic1.value",
+                "magic2": "params:magic2.value",
+                "mask1": "params:mask1.value",
+                "mask2": "params:mask2.value",
+                "mode": "params:mode.value",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "SketcherEffect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "effect.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "memory": {
+        "rs": "s+4*s+s"
+    },
+    "name": "Sketcher2",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "localized_name_key": "effect_param_mask1",
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "mask1",
+            "type": "int",
+            "value": 20
+        },
+        {
+            "localized_name_key": "effect_param_mask2",
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "mask2",
+            "type": "int",
+            "value": 0
+        },
+        {
+            "localized_name_key": "effect_param_magic1",
+            "min_max": [
+                0,
+                255
+            ],
+            "name": "magic1",
+            "type": "int",
+            "value": 128
+        },
+        {
+            "localized_name_key": "effect_param_magic2",
+            "min_max": [
+                0,
+                255
+            ],
+            "name": "magic2",
+            "type": "int",
+            "value": 255
+        },
+        {
+            "localized_name_key": "effect_param_color1",
+            "name": "color1",
+            "type": "color",
+            "value": 0
+        },
+        {
+            "localized_name_key": "effect_param_color2",
+            "name": "color2",
+            "type": "color",
+            "value": 16777215
+        },
+        {
+            "name": "mode",
+            "private": true,
+            "type": "enum",
+            "value": 0,
+            "values": [
+                "SKETCHER_MODE_1",
+                "SKETCHER_MODE_2"
+            ]
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ],
+    "postLowMemoryNotification": true
+}

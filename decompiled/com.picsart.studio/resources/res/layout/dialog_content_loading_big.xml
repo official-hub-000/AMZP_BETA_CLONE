@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_gravity="center"
+    android:orientation="vertical"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp">
+    <FrameLayout
+        android:layout_gravity="center_horizontal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <com.picsart.studio.reusableviews.lottie.PicsartBrandLottieAnimation
+            android:layout_gravity="center"
+            android:id="@+id/progress_bar"
+            android:visibility="visible"
+            android:layout_width="88dp"
+            android:layout_height="88dp"
+            android:indeterminate="true"/>
+    </FrameLayout>
+    <TextView
+        android:textSize="14sp"
+        android:textColor="@color/color_white"
+        android:ellipsize="marquee"
+        android:gravity="center_horizontal"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/progress_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:singleLine="true"/>
+</LinearLayout>

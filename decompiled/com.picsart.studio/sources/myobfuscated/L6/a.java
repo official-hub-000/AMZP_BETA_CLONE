@@ -1,0 +1,6 @@
+package myobfuscated.L6;
+
+/* JADX INFO: loaded from: classes4.dex */
+public abstract class a {
+    public static final myobfuscated.p147Go.a a = new myobfuscated.p147Go.a(19);
+}

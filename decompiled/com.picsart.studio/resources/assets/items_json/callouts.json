@@ -1,0 +1,380 @@
+[
+  {
+    "index": 0,
+    "name": "i_message_1",
+    "source_shape": "i_message_1",
+    "font": "Average Sans",
+    "font_color": "#000000",
+    "text": "Yes!",
+    "text_rect": {
+      "x": 24.41,
+      "y": 12.59,
+      "w": 61.12,
+      "h": 42.74
+    },
+    "color": [
+      "#E0DFE4"
+    ],
+    "width_to_height_scale": 1.43
+  },
+
+
+  {
+    "index": 3,
+    "name": "i_message_2",
+    "source_shape": "i_message_2",
+    "font": "Average Sans",
+    "font_color": "#ffffff",
+    "text": "OMG, I'm shocked!",
+    "text_rect": {
+      "x": 7.07,
+      "y": 8.29,
+      "w": 80.86,
+      "h": 17.97
+    },
+    "color": [
+      "#5396EA"
+    ],
+    "width_to_height_scale": 2.89
+  },
+
+
+  {
+    "index": 2,
+    "name": "i_message_3",
+    "source_shape": "i_message_3",
+    "font": "Average Sans",
+    "font_color": "#ffffff",
+    "text": "No!",
+    "text_rect": {
+      "x": 14.46,
+      "y": 12.59,
+      "w": 61.12,
+      "h": 42.74
+    },
+    "color": [
+      "#5396EA"
+    ],
+    "width_to_height_scale": 1.43
+  },
+
+  {
+    "index": 5,
+    "name": "i_message_4",
+    "source_shape": "i_message_4",
+    "font": "Average Sans",
+    "font_color": "#000000",
+    "text": "Yes, of course",
+    "text_rect": {
+      "x": 12.06,
+      "y": 8.29,
+      "w": 80.86,
+      "h": 17.97
+    },
+    "color": [
+      "#E0DFE4"
+    ],
+    "width_to_height_scale": 2.89
+  },
+
+  {
+    "index": 16,
+    "name": "valentine_1",
+    "source_shape": "valentine_red_heart",
+    "font": "Sigmar One",
+    "font_color": "#ffffff",
+    "text": "Love",
+    "text_rect": {
+      "x": 18,
+      "y": 24.35,
+      "w": 64.54,
+      "h": 38.65
+    },
+    "color": [
+      "#a137b7"
+    ],
+    "width_to_height_scale": 1.06
+  },
+  {
+    "index": 12,
+    "name": "valentine_2",
+    "source_shape": "valentine_cloud",
+    "dest_shape": "callout_dest_bubble",
+    "font": "Sniglet",
+    "font_color": "#000000",
+    "text": "meow",
+    "text_rect": {
+      "x": 13.31,
+      "y": 35.772,
+      "w": 68.125,
+      "h": 26.5
+    },
+    "color": [
+      "#ffffff"
+    ],
+    "overlay_shape": "valentine_cloud_overlay",
+    "overlay_color": "#000000",
+    "stroke_color": "#000000",
+    "stroke_thickness": 0.04,
+    "width_to_height_scale": 1.144,
+    "src_offset_x_from_dst": 0.56,
+    "src_offset_y_from_dst": 0.51
+  },
+  {
+    "index": 9,
+    "name": "callout_1",
+    "source_shape": "callout_round_rectangle",
+    "dest_shape": "callout_dest_triangle",
+    "font": "Sniglet",
+    "font_color": "#ffffff",
+    "text": "Hello!",
+    "text_rect": {
+      "x": 8.625,
+      "y": 9.031,
+      "w": 83,
+      "h": 46.476
+    },
+    "gradient_angle": 40.7,
+    "color": [
+      "#fc636b",
+      "#fd6d92",
+      "#ffb900"
+    ],
+    "stroke_color": "#ffffff",
+    "stroke_thickness": 0.07,
+    "width_to_height_scale": 1.55,
+    "src_offset_x_from_dst": -0.32,
+    "src_offset_y_from_dst": 0.45
+  },
+  {
+    "index": 6,
+    "name": "callout_2",
+    "source_shape": "callout_rectangle",
+    "font": "Unica One",
+    "font_color": "#000000",
+    "text": "EVENING",
+    "gradient_angle": 40.7,
+    "text_rect": {
+      "x": 7.25,
+      "y": 5.625,
+      "w": 85.75,
+      "h": 16.875
+    },
+    "color": [
+      "#ffffff"
+    ],
+    "width_to_height_scale": 3.42
+  },
+  {
+    "index": 10,
+    "name": "callout_4",
+    "source_shape": "callout_oval",
+    "dest_shape": "callout_dest_triangle",
+    "font": "Short Stack",
+    "font_color": "#000000",
+    "text": "Amazing",
+    "text_rect": {
+      "x": 8,
+      "y": 14.064,
+      "w": 84,
+      "h": 44.151
+    },
+    "color": [
+      "#ffffff"
+    ],
+    "stroke_color": "#000000",
+    "stroke_thickness": 0.02,
+    "width_to_height_scale": 1.374,
+    "src_offset_x_from_dst": -0.42,
+    "src_offset_y_from_dst": 0.45
+  },
+  {
+    "index": 11,
+    "name": "callout_5",
+    "source_shape": "callout_shape_4",
+    "font": "Just Another Hand",
+    "font_color": "#e9edff",
+    "text": "But why?",
+    "text_rect": {
+      "x": 7.327,
+      "y": 12.065,
+      "w": 85.421,
+      "h": 45.085
+    },
+    "color": [
+      "#c773d1"
+    ],
+    "shadow_color": "#7855a0",
+    "shadow_opacity": 100,
+    "shadow_offset_x": -0.015,
+    "shadow_offset_y": 0.05,
+    "width_to_height_scale": 1.12
+  },
+  {
+    "index": 8,
+    "name": "callout_6",
+    "source_shape": "callout_shape_6",
+    "font": "Orbitron-Black",
+    "font_color": "#000000",
+    "text": "have a nice day!",
+    "text_rect": {
+      "x": 5.749,
+      "y": 3.175,
+      "w": 88.75,
+      "h": 9.259
+    },
+    "color": [
+      "#ffffff"
+    ],
+    "stroke_color": "#000000",
+    "stroke_thickness": 0.07,
+    "shadow_color": "#000000",
+    "shadow_opacity": 50,
+    "shadow_offset_x": -0.02,
+    "shadow_offset_y": 0.03,
+    "width_to_height_scale": 4.06
+  },
+  {
+    "index": 13,
+    "name": "callout_7",
+    "source_shape": "callout_shape_5",
+    "overlay_shape": "callout_7_overlay",
+    "overlay_color": "#00e1ff",
+    "font": "Sigmar One",
+    "font_color": "#02ceff",
+    "text": "Awesome",
+    "text_rect": {
+      "x": 13.464,
+      "y": 14.567,
+      "w": 74.658,
+      "h": 23
+    },
+    "color": [
+      "#19199e"
+    ],
+    "width_to_height_scale": 1.67
+  },
+  {
+    "index": 7,
+    "name": "callout_8",
+    "source_shape": "callout_oval",
+    "dest_shape": "callout_dest_triangle",
+    "overlay_shape": "callout_8_overlay",
+    "overlay_color": "#ffffff",
+    "font": "Sigmar One",
+    "font_color": "#ffffff",
+    "text": "Maybe",
+    "text_rect": {
+      "x": 16.444,
+      "y": 16.015,
+      "w": 68.5,
+      "h": 40.25
+    },
+    "gradient_angle": 40.7,
+    "color": [
+      "#fc00ff",
+      "#00dbde"
+    ],
+    "stroke_color": "#ffffff",
+    "stroke_thickness": 0.05,
+    "width_to_height_scale": 1.374,
+    "src_offset_x_from_dst": -0.4,
+    "src_offset_y_from_dst": 0.45
+  },
+  {
+    "index": 1,
+    "name": "callout_9",
+    "source_shape": "callout_round_rectangle",
+    "dest_shape": "callout_dest_triangle",
+    "font": "Bunya Light",
+    "font_color": "#000000",
+    "text": "Hello!",
+    "text_rect": {
+      "x": 8.625,
+      "y": 9.031,
+      "w": 83,
+      "h": 46.476
+    },
+    "color": [
+      "#ffffff"
+    ],
+    "stroke_color": "#000000",
+    "stroke_thickness": 0.03,
+    "width_to_height_scale": 1.55,
+    "src_offset_x_from_dst": -0.32,
+    "src_offset_y_from_dst": 0.45
+  },
+  {
+    "index": 4,
+    "name": "callout_10",
+    "source_shape": "callout_shape_2",
+    "font": "Limelight",
+    "font_color": "#000000",
+    "text": "Maybe\nswearing\nwill help",
+    "text_rect": {
+      "x": 5.327,
+      "y": 12,
+      "w": 84.421,
+      "h": 47
+    },
+    "color": [
+      "#19d8dd"
+    ],
+    "stroke_offset_x": -0.04,
+    "stroke_offset_y": -0.045,
+    "stroke_color": "#000000",
+    "stroke_thickness": 0.01,
+    "stroke_on_top": true,
+    "width_to_height_scale": 1.14
+  },
+  {
+    "index": 15,
+    "name": "callout_11",
+    "source_shape": "callout_shape_1",
+    "shadow_shape": "callout_11_shadow",
+    "font": "Permanent Marker",
+    "font_color": "#ffffff",
+    "text": "Hello!",
+    "text_rect": {
+      "x": 14.002,
+      "y": 15.45,
+      "w": 72.25,
+      "h": 41.475
+    },
+    "color": [
+      "#21c5f3"
+    ],
+    "stroke_thickness": 0.03,
+    "stroke_color": "#0864ad",
+    "shadow_color": "#0864ad",
+    "shadow_opacity": 100,
+    "shadow_offset_x": -0.03,
+    "shadow_offset_y": -0.025,
+    "width_to_height_scale": 1.24
+  },
+  {
+    "index": 14,
+    "name": "callout_12",
+    "source_shape": "callout_cloud",
+    "dest_shape": "callout_dest_bubble",
+    "font": "Sniglet",
+    "font_color": "#000000",
+    "text": "Love is...",
+    "text_rect": {
+      "x": 21.75,
+      "y": 17.725,
+      "w": 56.125,
+      "h": 39.125
+    },
+    "color": [
+      "#ffffff"
+    ],
+    "shadow_color": "#000000",
+    "shadow_opacity": 100,
+    "shadow_offset_x": 0.02,
+    "shadow_offset_y": 0.04,
+    "width_to_height_scale": 1.47,
+    "src_offset_x_from_dst": -0.53,
+    "src_offset_y_from_dst": 0.54
+  }
+]

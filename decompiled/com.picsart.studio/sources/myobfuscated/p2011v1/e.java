@@ -1,0 +1,10 @@
+package myobfuscated.p2011v1;
+
+import android.graphics.Insets;
+
+/* JADX INFO: loaded from: classes3.dex */
+public abstract class e {
+    public static Insets a(int i, int i2, int i3, int i4) {
+        return Insets.of(i, i2, i3, i4);
+    }
+}

@@ -1,0 +1,228 @@
+{
+  "main_items": [
+    {
+      "icon": "icon_ratio",
+      "localization": "cm_ratio",
+      "id": "ratio"
+    },
+    {
+      "icon": "icon_color",
+      "localization": "gen_color",
+      "id": "color"
+    },
+    {
+      "icon": "icon_background",
+      "localization": "editor_auto_select_background",
+      "id": "background"
+    },
+    {
+      "icon": "icon_add_photo_outline",
+      "localization": "gen_image",
+      "id": "image"
+    },
+    {
+      "icon": "icon_shadow_out",
+      "localization": "add_text_shadow",
+      "id": "shadow"
+    }
+  ],
+  "ratios": [
+    {
+      "id": "original",
+      "image": "icon_custom_size",
+      "title": "gen_original",
+      "source": "original",
+      "ratio": 0
+    },
+    {
+      "id": "square",
+      "image": "icon_square",
+      "title": "square",
+      "source": "1:1",
+      "ratio": 1
+    },
+    {
+      "id": "three_four",
+      "image": "icon_3x4_portrait",
+      "title": "3:4",
+      "reverse_title": "4:3",
+      "source": "3:4",
+      "ratio": 1.33,
+      "reversible": true
+    },
+    {
+      "id": "three_two",
+      "image": "icon_3x2_landscape",
+      "title": "3:2",
+      "reverse_title": "2:3",
+      "source": "3:2",
+      "ratio": 0.66,
+      "reversible": true
+    },
+    {
+      "id": "sixteen_nine",
+      "image": "icon_16x9_landscape",
+      "title": "16:9",
+      "reverse_title": "9:16",
+      "source": "16:9",
+      "ratio": 0.562,
+      "reversible": true
+    },
+    {
+      "id": "crop_item_intsa_sqaure",
+      "image": "icon_crop_instagram_square",
+      "title": "square",
+      "source": "instagram_square",
+      "ratio": 1
+    },
+    {
+      "id": "crop_item_intsa_portrait",
+      "image": "icon_crop_instagram_portrait",
+      "title": "crop_portrait",
+      "source": "instagram_portrait",
+      "ratio": 1.25
+    },
+    {
+      "id": "crop_item_insta_story",
+      "image": "icon_crop_instagram_story",
+      "title": "crop_story",
+      "source": "instagram_story",
+      "ratio": 1.777
+    },
+    {
+      "id": "crop_item_fb_post",
+      "image": "icon_crop_facebook_post",
+      "title": "post",
+      "source": "fb_post",
+      "ratio": 0.524
+    },
+    {
+      "id": "crop_item_fb_cover",
+      "image": "icon_crop_facebook_cover",
+      "title": "gen_cover",
+      "source": "fb_cover",
+      "ratio": 0.378
+    },
+    {
+      "id": "crop_item_pinterest_post",
+      "image": "icon_crop_pinterest",
+      "title": "post",
+      "source": "pinterest_post",
+      "ratio": 1.501
+    },
+    {
+      "id": "crop_item_tw_post",
+      "image": "icon_crop_twitter_post",
+      "title": "post",
+      "source": "tw_post",
+      "ratio": 0.5
+    },
+    {
+      "id": "crop_item_tw_header",
+      "image": "icon_crop_twitter_header",
+      "title": "crop_header",
+      "source": "tw_header",
+      "ratio": 0.3333
+    },
+    {
+      "id": "crop_item_youtube_thumbnail",
+      "image": "icon_crop_youtube_thumbnail",
+      "title": "gen_youtube",
+      "source": "youtube_thumbnail",
+      "ratio": 0.562
+    },
+    {
+      "id": "tiktok_thumbnail",
+      "image": "icon_crop_tik_tok",
+      "title": "Tiktok",
+      "source": "tiktok_thumbnail",
+      "ratio": 1.333
+    },
+    {
+      "id": "ebay",
+      "image": "icon_ebay_square",
+      "title": "Ebay",
+      "source": "ebay",
+      "ratio": 1
+    },
+    {
+      "id": "poshmark",
+      "image": "icon_poshmark_square",
+      "title": "Poshmark",
+      "source": "poshmark",
+      "ratio": 1
+    },
+    {
+      "id": "etsy",
+      "image": "icon_etsy_square",
+      "title": "Etsy",
+      "source": "etsy",
+      "ratio": 0.75
+    },
+    {
+      "id": "depop",
+      "image": "icon_depop_square",
+      "title": "Depop",
+      "source": "depop",
+      "ratio": 1
+    },
+    {
+      "id": "shopify_square",
+      "image": "icon_shopify_square",
+      "title": "Shopify",
+      "source": "shopify_square",
+      "ratio": 1
+    },
+    {
+      "id": "shopify_landscape",
+      "image": "icon_shopify_landscape",
+      "title": "Shopify",
+      "source": "shopify_landscape",
+      "ratio": 0.9
+    },
+    {
+      "id": "shopify_portrait",
+      "image": "icon_shopify_portrait",
+      "title": "Shopify",
+      "source": "shopify_portrait",
+      "ratio": 1.25
+    },
+    {
+      "id": "amazon",
+      "image": "icon_amazon_square",
+      "title": "Amazon",
+      "source": "amazon",
+      "ratio": 1
+    },
+    {
+      "id": "shopee",
+      "image": "icon_shopee_square",
+      "title": "Shopee",
+      "source": "shopee",
+      "ratio": 1
+    },
+    {
+      "id": "facebook_marketplace",
+      "image": "icon_fb_marketplace_square",
+      "title": "Facebook",
+      "source": "facebook_marketplace",
+      "ratio": 1
+    },
+    {
+      "id": "linkedin_banner",
+      "image": "icon_linked_in_banner",
+      "title": "Linkedin",
+      "source": "linkedin_banner",
+      "ratio": 0.38
+    },
+    {
+      "id": "linkedin_profile_pic",
+      "image": "icon_linked_in_profile",
+      "title": "Linkedin",
+      "source": "linkedin_profile_pic",
+      "ratio": 1
+    }
+  ],
+  "expand_ratio_enabled": false,
+  "expand_ratio_text": "Expand placeHolder"
+}

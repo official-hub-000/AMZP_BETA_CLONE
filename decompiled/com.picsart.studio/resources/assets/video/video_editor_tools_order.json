@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "groups": {
+    "main": [
+      "crop",
+      "trim",
+      "adjust",
+      "music",
+      "effects",
+      "add_text",
+      "sticker",
+      "photo",
+      "square_fit"
+    ]
+  },
+  "items": [
+    {
+      "key": "crop",
+      "type": "tool",
+      "icon": "icon_crop",
+      "localization_key": "gen_crop"
+    },
+    {
+      "key": "trim",
+      "type": "tool",
+      "icon": "icon_edit_clip",
+      "localization_key": "cm_trim"
+    },
+    {
+      "key": "adjust",
+      "type": "tool",
+      "icon": "icon_adjust",
+      "localization_key": "tool_colorAdjustment"
+    },
+    {
+      "key": "music",
+      "type": "tool",
+      "icon": "icon_music",
+      "localization_key": "video_music_audio"
+    },
+    {
+      "key": "effects",
+      "type": "tool",
+      "localization_key": "effects",
+      "icon": "icon_effects"
+    },
+    {
+      "key": "add_text",
+      "type": "tool",
+      "icon": "icon_text",
+      "localization_key": "add_text"
+    },
+    {
+      "key": "sticker",
+      "type": "tool",
+      "localization_key": "gen_sticker",
+      "icon": "icon_sticker_outline"
+    },
+    {
+      "key": "photo",
+      "type": "tool",
+      "localization_key": "gen_add_photo",
+      "icon": "icon_add_photo_outline"
+    },
+    {
+      "key": "square_fit",
+      "type": "tool",
+      "localization_key": "square_fit",
+      "icon": "icon_fit_image"
+    }
+  ],
+  "badge_config": {
+    "session_count": 3
+  }
+}

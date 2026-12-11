@@ -1,0 +1,339 @@
+{
+  "version": 1,
+  "badge_config": {
+    "session_count": 3
+  },
+  "top_panel_config": {
+    "apply_button": {
+      "localization_key": "gen_save",
+      "icon": "icon_arrow_right"
+    }
+  },
+  "tooltip_type": "type",
+  "items": [
+    {
+      "group_id": "tools",
+      "localization_key": "tools",
+      "icon": "icon_crop",
+      "key": "TOOLS",
+      "type": "group"
+    },
+    {
+      "localization_key": "effects",
+      "icon": "icon_effects",
+      "analytics_source": "effects",
+      "type": "tool",
+      "key": "EFFECTS"
+    },
+    {
+      "is_subtool_premium": "true",
+      "badge_type": "DOT",
+      "localization_key": "beautify_retouch_new_name",
+      "icon": "icon_retouch",
+      "analytics_source": "beautify",
+      "type": "tool",
+      "key": "BEAUTIFY"
+    },
+    {
+      "localization_key": "add_objects_remove_bg",
+      "icon": "icon_background_remove",
+      "need_connection": "true",
+      "is_premium": "true",
+      "analytics_source": "tool_remove_bg",
+      "type": "tool",
+      "key": "REMOVE_BG"
+    },
+    {
+      "badge_type": "DOT",
+      "localization_key": "add_objects_collage",
+      "icon": "icon_layout_collage",
+      "analytics_source": "collage",
+      "type": "tool",
+      "key": "GRID"
+    },
+    {
+      "localization_key": "gen_sticker",
+      "icon": "icon_sticker_outline",
+      "analytics_source": "sticker",
+      "type": "tool",
+      "key": "STICKER"
+    },
+    {
+      "localization_key": "tool_cutout",
+      "icon": "icon_cutout",
+      "analytics_source": "tool_cutout",
+      "type": "tool",
+      "key": "CUTOUT_GROUP"
+    },
+    {
+      "localization_key": "gen_replay",
+      "icon": "icon_replay",
+      "key": "REPLAY",
+      "type": "tool"
+    },
+    {
+      "localization_key": "gen_text",
+      "icon": "icon_text",
+      "analytics_source": "text",
+      "type": "tool",
+      "key": "TEXT"
+    },
+    {
+      "localization_key": "gen_add_photo",
+      "icon": "icon_add_photo_outline",
+      "analytics_source": "add_photo",
+      "type": "tool",
+      "key": "PHOTO"
+    },
+    {
+      "localization_key": "editor_fit",
+      "icon": "icon_fit_image",
+      "analytics_source": "edit_square_fit",
+      "type": "tool",
+      "key": "SQUARE_FIT"
+    },
+    {
+      "localization_key": "draw_brushes",
+      "icon": "icon_artistic_brushes",
+      "analytics_source": "quick_brush",
+      "type": "tool",
+      "key": "BRUSHES"
+    },
+    {
+      "localization_key": "gen_border",
+      "icon": "icon_border",
+      "analytics_source": "border",
+      "type": "tool",
+      "key": "BORDER"
+    },
+    {
+      "localization_key": "gen_mask",
+      "icon": "icon_mask",
+      "analytics_source": "mask",
+      "type": "tool",
+      "key": "MASK"
+    },
+    {
+      "localization_key": "gen_draw",
+      "icon": "icon_brush",
+      "analytics_source": "drawing",
+      "type": "tool",
+      "key": "DRAW"
+    },
+    {
+      "localization_key": "gen_lensFlare",
+      "icon": "icon_lens_flare",
+      "analytics_source": "lensflare",
+      "type": "tool",
+      "key": "LENS_FLARE"
+    },
+    {
+      "icon": "icon_shapes",
+      "localization_key": "add_objects_layers_shape",
+      "type": "tool",
+      "key": "Shape"
+    },
+    {
+      "localization_key": "tool_shape_mask",
+      "icon": "icon_shape_mask",
+      "analytics_source": "shape_mask",
+      "type": "tool",
+      "key": "SHAPE_MASK"
+    },
+    {
+      "localization_key": "gen_frame",
+      "icon": "icon_frame",
+      "analytics_source": "frame",
+      "type": "tool",
+      "key": "FRAME"
+    },
+    {
+      "localization_key": "gen_callout",
+      "icon": "icon_callout",
+      "analytics_source": "callout",
+      "type": "tool",
+      "key": "CALLOUT"
+    },
+    {
+      "localization_key": "gen_crop",
+      "icon": "icon_crop",
+      "analytics_source": "tool_crop",
+      "type": "tool",
+      "key": "TRANSFORM"
+    },
+    {
+      "onboarding_item_key": "cutout_group",
+      "localization_key": "gen_free_crop",
+      "icon": "icon_free_crop",
+      "type": "tooltip",
+      "key": "FREE_CROP"
+    },
+    {
+      "onboarding_item_key": "cutout_group",
+      "localization_key": "tool_shape_crop",
+      "icon": "icon_shape_crop",
+      "type": "tooltip",
+      "key": "SHAPE_CROP"
+    },
+    {
+      "localization_key": "tool_dispersion",
+      "icon": "icon_dispersion",
+      "analytics_source": "tool_dispersion",
+      "type": "tool",
+      "key": "DISPERSION"
+    },
+    {
+      "localization_key": "tool_clone",
+      "icon": "icon_clone",
+      "analytics_source": "tool_clone",
+      "type": "tool",
+      "key": "CLONE"
+    },
+    {
+      "localization_key": "gen_remove",
+      "icon": "icon_remove",
+      "need_connection": "true",
+      "analytics_source": "tool_remove",
+      "is_premium": "true",
+      "type": "tool",
+      "key": "REMOVE"
+    },
+    {
+      "localization_key": "tool_stretch",
+      "icon": "icon_stretch_wrap",
+      "analytics_source": "tool_stretch",
+      "type": "tool",
+      "key": "STRETCH"
+    },
+    {
+      "localization_key": "tool_motion",
+      "icon": "icon_motion",
+      "analytics_source": "tool_motion",
+      "type": "tool",
+      "key": "MOTION"
+    },
+    {
+      "localization_key": "tool_selection",
+      "icon": "icon_selection_rectangle",
+      "analytics_source": "tool_selection",
+      "type": "tool",
+      "key": "SELECTION"
+    },
+    {
+      "localization_key": "tool_curves",
+      "icon": "icon_curves",
+      "analytics_source": "tool_curves",
+      "type": "tool",
+      "key": "CURVES"
+    },
+    {
+      "localization_key": "tool_colorAdjustment",
+      "icon": "icon_adjust",
+      "analytics_source": "tool_adjust",
+      "key": "ADJUST"
+    },
+    {
+      "localization_key": "tool_enhance",
+      "icon": "icon_enhance",
+      "analytics_source": "tool_enhance",
+      "key": "ENHANCE"
+    },
+    {
+      "localization_key": "tool_tilt_shift",
+      "icon": "icon_tilt_shift_linear",
+      "analytics_source": "tool_tilt_shift",
+      "key": "TILT_SHIFT"
+    },
+    {
+      "localization_key": "tool_perspective",
+      "icon": "icon_perspective_horizontal",
+      "onboarding_item_key": "transform",
+      "type": "tooltip",
+      "key": "PERSPECTIVE"
+    },
+    {
+      "localization_key": "tool_resize",
+      "icon": "icon_object_resize",
+      "analytics_source": "tool_resize",
+      "key": "RESIZE"
+    },
+    {
+      "localization_key": "AI Replace",
+      "icon": "icon_ai_replace",
+      "key": "AI_REPLACE",
+      "type": "tool",
+      "subscription_group_id": "pro",
+      "need_connection": "true",
+      "analytics_source": "ai_replace",
+      "badge_type": "AI_CIRCLE"
+    },
+    {
+      "is_premium": true,
+      "need_connection": true,
+      "subscription_group_id": "pro",
+      "localization_key": "ai_enhance",
+      "icon": "icon_ai_tools",
+      "key": "AI_ENHANCE"
+    },
+    {
+      "analytics_source": "miniapp_ai_expand",
+      "badge_type": "AI_CIRCLE",
+      "icon": "icon_frame_expand",
+      "key": "AI_EXPAND",
+      "localization_key": "tools_ai_expand",
+      "need_connection": "true",
+      "type": "tool"
+    },
+    {
+      "localization_key": "tool_flip_rotate",
+      "icon": "icon_rotate",
+      "onboarding_item_key": "transform",
+      "type": "tooltip",
+      "key": "FLIP_ROTATE"
+    }
+  ],
+  "groups": {
+    "tools": [
+      "TRANSFORM",
+      "FREE_CROP",
+      "SHAPE_CROP",
+      "DISPERSION",
+      "CLONE",
+      "AI_REPLACE",
+      "AI_ENHANCE",
+      "AI_EXPAND",
+      "STRETCH",
+      "MOTION",
+      "SELECTION",
+      "CURVES",
+      "ADJUST",
+      "ENHANCE",
+      "TILT_SHIFT",
+      "PERSPECTIVE",
+      "RESIZE",
+      "FLIP_ROTATE"
+    ],
+    "main": [
+      "TOOLS",
+      "EFFECTS",
+      "BEAUTIFY",
+      "REMOVE_BG",
+      "STICKER",
+      "CUTOUT_GROUP",
+      "REPLAY",
+      "TEXT",
+      "PHOTO",
+      "REMOVE",
+      "SQUARE_FIT",
+      "BRUSHES",
+      "BORDER",
+      "Shape",
+      "MASK",
+      "DRAW",
+      "LENS_FLARE",
+      "SHAPE_MASK",
+      "FRAME",
+      "CALLOUT"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.picsart.studio.editor.tool.frame.FrameEditorView
+        android:id="@+id/editor"
+        android:padding="@dimen/spacing_large"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+    <com.ds.picsart.view.editorprimaryactions.PicsartEditorPrimaryActions
+        android:id="@+id/top_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+    <com.ds.picsart.view.editorbottomcontainer.PicsartEditorBottomContainer
+        android:id="@+id/bottom_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"/>
+    <FrameLayout
+        android:id="@+id/brush_fragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+</RelativeLayout>

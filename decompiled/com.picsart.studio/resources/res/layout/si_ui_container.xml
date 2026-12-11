@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center"
+    android:layout_gravity="center_horizontal"
+    android:orientation="vertical"
+    android:id="@+id/si_ui_root"
+    android:background="@color/canvas"
+    android:layout_width="@dimen/dialog_width"
+    android:layout_height="match_parent">
+    <TextView
+        android:textColor="@color/typography"
+        android:gravity="center_horizontal"
+        android:id="@+id/custom_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="?android:attr/windowTitleStyle"/>
+    <FrameLayout
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/si_ui_container_id"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_large"/>
+    <LinearLayout
+        android:orientation="horizontal"
+        android:id="@+id/si_ui_button_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="?android:attr/buttonBarStyle">
+        <Button
+            android:id="@+id/social_connections_done_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/gen_done"
+            style="?android:attr/buttonBarButtonStyle"/>
+    </LinearLayout>
+</LinearLayout>

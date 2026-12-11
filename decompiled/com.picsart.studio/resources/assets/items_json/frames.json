@@ -1,0 +1,209 @@
+[
+  {
+    "name": "Birthday",
+    "category_id": "birthday",
+    "category_icon": "frame_category_birthday.png",
+    "background_color": "#F6F6F6",
+    "localized_package_name": "collage_frames_birthday",
+    "items": [
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/birthday/1024/frame_1.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/birthday/icons/i_frame_1.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/birthday/2048/frame_1.png",
+        "resource_id": "frame_1"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/birthday/1024/frame_2.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/birthday/icons/i_frame_2.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/birthday/2048/frame_2.png",
+        "resource_id": "frame_2"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/birthday/1024/frame_3.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/birthday/icons/i_frame_3.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/birthday/2048/frame_3.png",
+        "resource_id": "frame_3"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/birthday/1024/frame_4.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/birthday/icons/i_frame_4.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/birthday/2048/frame_4.png",
+        "resource_id": "frame_4"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/birthday/1024/frame_5.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/birthday/icons/i_frame_5.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/birthday/2048/frame_5.png",
+        "resource_id": "frame_5"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/birthday/1024/frame_6.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/birthday/icons/i_frame_6.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/birthday/2048/frame_6.png",
+        "resource_id": "frame_6"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/birthday/1024/frame_7.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/birthday/icons/i_frame_7.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/birthday/2048/frame_7.png",
+        "resource_id": "frame_7"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/birthday/1024/frame_8.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/birthday/icons/i_frame_8.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/birthday/2048/frame_8.png",
+        "resource_id": "frame_8"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/birthday/1024/frame_9.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/birthday/icons/i_frame_9.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/birthday/2048/frame_9.png",
+        "resource_id": "frame_9"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/birthday/1024/frame_10.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/birthday/icons/i_frame_10.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/birthday/2048/frame_10.png",
+        "resource_id": "frame_10"
+      }
+    ]
+  },
+  {
+    "name": "Colorful",
+    "category_id": "colorful",
+    "category_icon": "frame_category_colorful.png",
+    "background_color": "#F6F6F6",
+    "localized_package_name": "collage_frames_colorful",
+    "items": [
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/colorful/1024/frame_1.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/colorful/icons/i_frame_1.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/colorful/2048/frame_1.png",
+        "resource_id": "frame_1"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/colorful/1024/frame_2.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/colorful/icons/i_frame_2.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/colorful/2048/frame_2.png",
+        "resource_id": "frame_2"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/colorful/1024/frame_3.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/colorful/icons/i_frame_3.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/colorful/2048/frame_3.png",
+        "resource_id": "frame_3"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/colorful/1024/frame_4.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/colorful/icons/i_frame_4.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/colorful/2048/frame_4.png",
+        "resource_id": "frame_4"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/colorful/1024/frame_5.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/colorful/icons/i_frame_5.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/colorful/2048/frame_5.png",
+        "resource_id": "frame_5"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/colorful/1024/frame_6.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/colorful/icons/i_frame_6.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/colorful/2048/frame_6.png",
+        "resource_id": "frame_6"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/colorful/1024/frame_7.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/colorful/icons/i_frame_7.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/colorful/2048/frame_7.png",
+        "resource_id": "frame_7"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/colorful/1024/frame_8.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/colorful/icons/i_frame_8.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/colorful/2048/frame_8.png",
+        "resource_id": "frame_8"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/colorful/1024/frame_9.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/colorful/icons/i_frame_9.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/colorful/2048/frame_9.png",
+        "resource_id": "frame_9"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/colorful/1024/frame_10.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/colorful/icons/i_frame_10.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/colorful/2048/frame_10.png",
+        "resource_id": "frame_10"
+      }
+    ]
+  },
+  {
+    "name": "Love",
+    "category_id": "love",
+    "category_icon": "frame_category_love.png",
+    "background_color": "#F6F6F6",
+    "localized_package_name": "shop_love",
+    "items": [
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/love/1024/frame_1.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/love/icons/i_frame_1.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/love/2048/frame_1.png",
+        "resource_id": "frame_1"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/love/1024/frame_2.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/love/icons/i_frame_2.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/love/2048/frame_2.png",
+        "resource_id": "frame_2"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/love/1024/frame_3.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/love/icons/i_frame_3.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/love/2048/frame_3.png",
+        "resource_id": "frame_3"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/love/1024/frame_4.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/love/icons/i_frame_4.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/love/2048/frame_4.png",
+        "resource_id": "frame_4"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/love/1024/frame_5.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/love/icons/i_frame_5.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/love/2048/frame_5.png",
+        "resource_id": "frame_5"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/love/1024/frame_6.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/love/icons/i_frame_6.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/love/2048/frame_6.png",
+        "resource_id": "frame_6"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/love/1024/frame_7.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/love/icons/i_frame_7.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/love/2048/frame_7.png",
+        "resource_id": "frame_7"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/love/1024/frame_8.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/love/icons/i_frame_8.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/love/2048/frame_8.png",
+        "resource_id": "frame_8"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/love/1024/frame_9.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/love/icons/i_frame_9.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/love/2048/frame_9.png",
+        "resource_id": "frame_9"
+      },
+      {
+        "resource_url_1024": "https://pastatic.picsart.com/windows/frames_ver7/love/1024/frame_10.png",
+        "icon_url": "https://pastatic.picsart.com/windows/frames_ver7/love/icons/i_frame_10.png",
+        "resource_url_2048": "https://pastatic.picsart.com/windows/frames_ver7/love/2048/frame_10.png",
+        "resource_id": "frame_10"
+      }
+    ]
+  }
+]

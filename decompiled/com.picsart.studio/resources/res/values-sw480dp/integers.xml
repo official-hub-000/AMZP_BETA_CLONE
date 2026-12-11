@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="callout_preview_item_count">4</integer>
+    <integer name="find_friends_column_count_landscape">2</integer>
+    <integer name="sticker_column_count">4</integer>
+    <integer name="template_column_count">4</integer>
+    <integer name="template_column_count_from_hook">4</integer>
+</resources>

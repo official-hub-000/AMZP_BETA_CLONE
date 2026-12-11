@@ -1,0 +1,92 @@
+[
+	{
+		"id": "pro_yearly_trial",
+		"description_color": "textColors.tint2",
+		"cta": {
+			"title_color": "positiveColors.base.default",
+			"button_color": "premiumColors.base.default",
+			"subtitle_color": "positiveColors.base.default",
+			"style": "fill"
+		},
+		"main_button": {
+			"title_color": "textColors.base",
+			"button_color": "backgrounds.positive",
+			"subtitle_color": "textColors.base",
+			"promotional_text_color": "textColors.base",
+			"promotional_subtext_color": "textColors.base"
+		},
+		"package_info_id": "pro_yearly_trial"
+	},
+	{
+		"id": "pro_monthly",
+		"description_color": "textColors.tint2",
+		"cta": {
+			"title_color": "positiveColors.base.default",
+			"button_color": "premiumColors.base.default",
+			"subtitle_color": "positiveColors.base.default",
+			"style": "fill"
+		},
+		"main_button": {
+			"title_color": "textColors.base",
+			"button_color": "background.positive",
+			"subtitle_color": "textColors.base",
+			"promotional_text_color": "textColors.base",
+			"promotional_subtext_color": "textColors.base"
+		},
+		"package_info_id": "pro_monthly"
+	},
+	{
+		"id": "plus_yearly_trial",
+		"description_color": "textColors.tint2",
+		"cta": {
+			"title_color": "positiveColors.base.default",
+			"button_color": "premiumColors.base.default",
+			"subtitle_color": "positiveColors.base.default",
+			"style": "fill"
+		},
+		"main_button": {
+			"title_color": "textColors.base",
+			"button_color": "background.positive",
+			"subtitle_color": "textColors.base",
+			"promotional_text_color": "textColors.base",
+			"promotional_subtext_color": "textColors.base"
+		},
+		"package_info_id": "plus_yearly_trial"
+	},
+	{
+		"id": "plus_monthly",
+		"description_color": "textColors.tint2",
+		"cta": {
+			"title_color": "positiveColors.base.default",
+			"button_color": "premiumColors.base.default",
+			"subtitle_color": "positiveColors.base.default",
+			"style": "fill"
+		},
+		"main_button": {
+			"title_color": "textColors.base",
+			"button_color": "background.positive",
+			"subtitle_color": "textColors.base",
+			"promotional_text_color": "textColors.base",
+			"promotional_subtext_color": "textColors.base"
+		},
+		"package_info_id": "plus_monthly"
+	},
+	{
+		"id": "pro_monthly_goldie",
+		"description_color": "textColors.tint2",
+		"cta": {
+			"title_color": "positiveColors.base.default",
+			"button_color": "premiumColors.base.default",
+			"subtitle_color": "positiveColors.base.default",
+			"style": "fill"
+		},
+		"main_button": {
+			"title_color": "textColors.base",
+			"button_color": "background.positive",
+			"subtitle_color": "textColors.base",
+			"promotional_text_color": "textColors.base",
+			"promotional_subtext_color": "textColors.base"
+		},
+		"package_info_id": "pro_monthly_goldie"
+	}
+]

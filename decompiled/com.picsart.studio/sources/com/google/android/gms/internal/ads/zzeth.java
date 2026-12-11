@@ -1,0 +1,16 @@
+package com.google.android.gms.internal.ads;
+
+import android.os.RemoteException;
+
+/* JADX INFO: loaded from: classes5.dex */
+final /* synthetic */ class zzeth implements zzfhs {
+    static final /* synthetic */ zzeth zza = new zzeth();
+
+    private /* synthetic */ zzeth() {
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzfhs
+    public final /* synthetic */ void zza(Object obj) throws RemoteException {
+        ((com.google.android.gms.ads.internal.client.zzcs) obj).zzf();
+    }
+}

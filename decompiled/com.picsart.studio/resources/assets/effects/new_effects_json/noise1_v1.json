@@ -1,0 +1,63 @@
+{
+  "graph": {
+    "noise": {
+      "inputs": {
+        "image": "inputs:input_image.value",
+        "noise": "params:noise.value"
+      },
+      "kernel": "Noise"
+    },
+    "premultiplyDest": {
+      "inputs": {
+        "input": "noise.output"
+      },
+      "kernel": "Premultiply"
+    },
+    "premultiplySource": {
+      "inputs": {
+        "input": "inputs:input_image.value"
+      },
+      "kernel": "Premultiply"
+    }
+  },
+  "inputs": [
+    {
+      "name": "input_image",
+      "type": "image"
+    }
+  ],
+  "name": "noise1",
+  "outputs": [
+    {
+      "name": "output_image",
+      "type": "image",
+      "value": "premultiplyDest.output"
+    }
+  ],
+  "params": [
+    {
+      "internal_min_max": [
+        0,
+        50
+      ],
+      "min_max": [
+        0,
+        100
+      ],
+      "name": "noise",
+      "type": "int",
+      "value": 30
+    }
+  ],
+  "patches": [
+    {
+      "name": "cache"
+    },
+    {
+      "name": "blend_fade",
+      "param": {
+        "bottom": "premultiplySource.output"
+      }
+    }
+  ]
+}

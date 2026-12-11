@@ -1,0 +1,78 @@
+{
+  "name": "BWFilm",
+  "localizedNameKey" : "effect_filmbw",
+  "types": {
+	"true": {
+	  "type": "Bool",
+	  "value": true
+	},
+	"int50pType": {
+	  "maxValue": 100,
+	  "value": 50,
+	  "type": "Int",
+	  "minValue": 0
+	},
+	"fade0pType": {
+	  "priority": 1000,
+	  "maxValue": 100,
+	  "value": 0,
+	  "parameterType": "kParameterFade",
+	  "type": "Int",
+	  "minValue": 0
+	}
+  },
+  "params": {
+	"gamma": {
+	  "maxValue": 100,
+	  "value": 14.4,
+	  "type": "Float",
+	  "minValue": 0.1,
+	  "private": true
+	},
+	"outputShift": {
+	  "base": "int50pType",
+	  "priority": 900
+	},
+	"inputShift": {
+	  "base": "int50pType",
+	  "priority": 800
+	},
+	"fade": "fade0pType",
+	"desaturate": {
+	  "base": "true",
+	  "private": true
+	},
+	"blendmode": {
+	  "priority": 1500,
+	  "type": "Enum",
+	  "value": 0,
+	  "parameterType": "kParameterBlendMode",
+	  "enumValues": [
+		"Normal",
+		"Multiply",
+		"Screen",
+		"Overlay",
+		"Darken",
+		"Lighten",
+		"ColorDodge",
+		"ColorBurn",
+		"SoftLight",
+		"HardLight",
+		"Difference",
+		"Exclusion",
+		"Clear",
+		"Copy",
+		"SourceIn",
+		"SourceOut",
+		"SourceAtop",
+		"DestinationOver",
+		"DestinationIn",
+		"DestinationOut",
+		"DestinationAtop",
+		"XOR",
+		"PlusDarker",
+		"PlusLighte"
+	  ]
+	}
+  }
+}

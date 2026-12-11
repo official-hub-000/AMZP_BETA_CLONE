@@ -1,0 +1,148 @@
+{
+  "name": "BackgroundBlur",
+  "graph": {
+
+    "switch": {
+      "kernel": "Switch",
+      "inputs": {
+        "value": "params:blur_type.value",
+        "default_case": "lensBlur.destination",
+        "case0": "blur.destination",
+        "case1": "lensBlur.destination",
+        "case2": "motion.destination",
+        "case3": "radialBlur.destination"
+      }
+    },
+
+    "lensBlur": {
+      "inputs": {
+        "lightness": { "value": 25 },
+        "multi": { "value": 3 },
+        "radius": "params:radius.value",
+        "shape": { "value": 0 },
+        "source": "inputs:input_image.value",
+        "threshold_rm": { "value": 0 }
+      },
+      "kernel": "LensBlurEffect"
+    },
+
+    "motion": {
+      "inputs": {
+        "angle": { "value": 0 },
+        "distance": "params:distance.value",
+        "hue": { "value": 0 },
+        "noise": { "value": 0 },
+        "saturation": { "value": 30 },
+        "source": "inputs:input_image.value",
+        "value": { "value": 50 }
+      },
+      "kernel": "MotionBlurEffect"
+    },
+    "blur": {
+      "inputs": {
+        "blur": "params:gBlur.value",
+        "source": "inputs:input_image.value"
+      },
+      "kernel": "SoftenEffect"
+    },
+    "castedBlur": {
+      "inputs": {
+        "input": "params:radialBlur.value"
+      },
+      "kernel": "Cast"
+    },
+    "point": {
+      "inputs": {
+        "point": "params:point.value"
+      },
+      "kernel": "NewPointFloat"
+    },
+    "radialBlur": {
+      "inputs": {
+        "blur": "castedBlur.output",
+        "centerX": "point.x",
+        "centerY": "point.y",
+        "source": "inputs:input_image.value"
+      },
+      "kernel": "RadialBlurEffect"
+    },
+
+    "source_alpha": {
+      "inputs": {
+        "destination": "switch.output",
+        "source": "inputs:input_image.value"
+      },
+      "kernel": "CopySourceAlpha"
+    },
+    "premultiplyDest": {
+      "inputs": {
+        "input": "source_alpha.output"
+      },
+      "kernel": "Premultiply"
+    }
+  },
+  "inputs": [
+    {
+      "name": "input_image",
+      "type": "image"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "output_image",
+      "type": "image",
+      "value": "premultiplyDest.output"
+    }
+  ],
+  "params": [
+    {
+      "name": "blur_type",
+      "type": "enum",
+      "value": 0,
+      "values": [
+        "GBlur",
+        "LensBlur",
+        "MotionBlur",
+        "RadialBlur"
+      ]
+    },
+
+    {
+      "min_max": [0, 100],
+      "name": "gBlur",
+      "type": "int",
+      "value": 20
+    },
+
+    {
+      "auto_value": "(width*height - 3264*2448) * 20 / (512*384 - 3264*2448) + (width*height - 512*384) * 70 / (3264*2448 - 512*384)",
+      "min_max": [0, 100],
+      "name": "radius",
+      "source": "inputs:input_image",
+      "type": "int",
+      "value": 25
+    },
+
+    {
+      "min_max": [1, 100],
+      "name": "distance",
+      "type": "int",
+      "value": 50
+    },
+
+    {
+      "min_max": [0, 100],
+      "name": "radialBlur",
+      "type": "int",
+      "value": 20
+    },
+    {
+      "min_max": [[0, 0],
+        [100, 100]],
+      "private": false,
+      "name": "point",
+      "type": "point",
+      "value": [50, 50]
+    }
+  ]
+}

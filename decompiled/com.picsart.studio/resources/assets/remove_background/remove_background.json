@@ -1,0 +1,1443 @@
+{
+  "version": 1,
+  "save_as_a_sticker": true,
+  "my_photos_count": 15,
+  "main_items": [
+    {
+      "icon": "icon_color",
+      "localization": "gen_color",
+      "id": "color"
+    },
+    {
+      "icon": "icon_background",
+      "localization": "editor_auto_select_background",
+      "id": "background"
+    },
+    {
+      "icon": "icon_ratio",
+      "localization": "cm_ratio",
+      "id": "ratio"
+    }
+  ],
+  "gradient_list": [],
+  "watermark": {
+    "subtitle": {
+      "font_style": "regular",
+      "font_size": 15,
+      "color": "99ffffff",
+      "text": " "
+    },
+    "title": {
+      "font_style": "bold",
+      "font_size": 36,
+      "color": "ffffffff",
+      "text": " "
+    }
+  },
+  "object_settings_visibility_config": {
+    "tooltip_config": {
+      "limit": 3,
+      "text": "Tap object to change"
+    },
+    "settings_navigation_enabled": false
+  },
+  "categories": [
+    {
+      "items": [
+        {
+          "id": "Marble1",
+          "texture_url": "https://cdn140.picsart.com/63058043859584679829.jpg",
+          "title": "Marble1"
+        },
+        {
+          "id": "Marble2",
+          "texture_url": "https://cdn140.picsart.com/01410258914206732166.jpg",
+          "title": "Marble2"
+        },
+        {
+          "id": "Marble4",
+          "texture_url": "https://cdn140.picsart.com/07061016833032384736.jpg",
+          "title": "Marble4"
+        },
+        {
+          "id": "Marble5",
+          "texture_url": "https://cdn140.picsart.com/68569283014464788351.jpg",
+          "title": "Marble5"
+        },
+        {
+          "id": "Marble8",
+          "texture_url": "https://cdn140.picsart.com/98720178089568900499.jpg",
+          "title": "Marble8"
+        },
+        {
+          "id": "Marble10",
+          "texture_url": "https://cdn140.picsart.com/72046048077755114014.jpg",
+          "title": "Marble10"
+        },
+        {
+          "id": "Marble11",
+          "texture_url": "https://cdn140.picsart.com/85461551177539748552.jpg",
+          "title": "Marble11"
+        },
+        {
+          "id": "Marble13",
+          "texture_url": "https://cdn140.picsart.com/27910837055475356788.jpg",
+          "title": "Marble13"
+        },
+        {
+          "id": "Marble16",
+          "texture_url": "https://cdn140.picsart.com/91216351742388264389.jpg",
+          "title": "Marble16"
+        },
+        {
+          "id": "Marble17",
+          "texture_url": "https://cdn140.picsart.com/98300368101859495853.jpg",
+          "title": "Marble17"
+        },
+        {
+          "id": "Marble18",
+          "texture_url": "https://cdn140.picsart.com/27778206793532978644.jpg",
+          "title": "Marble18"
+        },
+        {
+          "id": "Marble19",
+          "texture_url": "https://cdn140.picsart.com/77156156065658413057.jpg",
+          "title": "Marble19"
+        },
+        {
+          "id": "Marble20",
+          "texture_url": "https://cdn140.picsart.com/21247814074330291585.jpg",
+          "title": "Marble20"
+        },
+        {
+          "id": "Marble21",
+          "texture_url": "https://cdn140.picsart.com/99777001977976145340.jpg",
+          "title": "Marble21"
+        },
+        {
+          "id": "Marble22",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/219a2247-776f-431f-bbb2-be8e24596de6.jpg",
+          "title": "Marble22"
+        }
+      ],
+      "title": "Marble",
+      "category_id": "Marble"
+    },
+    {
+      "items": [
+        {
+          "id": "Pink",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/96c7a89e-fa8a-4c28-86d1-d98798d9978b.jpg",
+          "title": "Pink"
+        },
+        {
+          "id": "Gradient",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/c4d4b8b2-357f-4df3-8e31-391ea274559e.jpg",
+          "title": "Gradient"
+        },
+        {
+          "id": "Grey",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/b12473d9-a006-4c2f-a0e1-361c41bb855b.jpg",
+          "title": "Grey"
+        },
+        {
+          "id": "Modern",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/7861800a-f3eb-4e50-b6a8-ff83c0e0d94e.jpg",
+          "title": "Modern"
+        },
+        {
+          "id": "Black",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/3ef51c61-db08-49e5-b951-36a2e3b1adf9.jpg",
+          "title": "Black"
+        },
+        {
+          "id": "Texture",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/bba04e15-c22e-4021-93a6-9739b937f7f0.jpg",
+          "title": "Texture"
+        },
+        {
+          "id": "Abstract",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/68b3315a-aaa3-4395-993d-a5effc43ba37.jpg",
+          "title": "Abstract"
+        },
+        {
+          "id": "Plant",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/757a1869-b89f-4fc9-a95f-40e0b19ab8b5.jpg",
+          "title": "Plant"
+        },
+        {
+          "id": "Office",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/60631a30-d5ea-4e6d-8137-8c50be6b186f.jpg",
+          "title": "Office"
+        }
+      ],
+      "title": "Profile Pictures",
+      "category_id": "profile_pictures"
+    },
+    {
+      "items": [
+        {
+          "id": "floral_photoshoot_1",
+          "texture_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/fe0cd3b0-e7f7-44c1-8d75-90e5a8a2ff48.jpg",
+          "title": "Floral Photoshoot"
+        },
+        {
+          "id": "floral_photoshoot_2",
+          "texture_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/a0d3c40e-0bcd-4b67-9e4f-2a353390c918.jpg",
+          "title": "Floral Photoshoot"
+        },
+        {
+          "id": "floral_photoshoot_3",
+          "texture_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/22bd6ce6-f23b-47dd-9da7-24292a71a980.jpg",
+          "title": "Floral Photoshoot"
+        },
+        {
+          "id": "floral_photoshoot_4",
+          "texture_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/ce47da7a-28ab-4248-b3a0-b14a47ef85c0.jpg",
+          "title": "Floral Photoshoot"
+        },
+        {
+          "id": "floral_photoshoot_5",
+          "texture_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/0b64d152-1a1b-4598-9466-3be24095bef9.jpg",
+          "title": "Floral Photoshoot"
+        },
+        {
+          "id": "floral_photoshoot_6",
+          "texture_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/e6d2194a-5968-474d-8699-ece07dbf662e.jpg",
+          "title": "Floral Photoshoot"
+        },
+        {
+          "id": "floral_photoshoot_7",
+          "texture_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/fca93243-603a-47e2-b22f-819ede39d680.jpg",
+          "title": "Floral Photoshoot"
+        },
+        {
+          "id": "floral_photoshoot_8",
+          "texture_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/b1e4f3b7-95c2-4c92-a0fd-6cd3901e37ea.jpg",
+          "title": "Floral Photoshoot"
+        },
+        {
+          "id": "floral_photoshoot_9",
+          "texture_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/c1c4a8ac-d784-47e4-892e-aabaa06961ec.jpg",
+          "title": "Floral Photoshoot"
+        },
+        {
+          "id": "floral_photoshoot_10",
+          "texture_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/ba978b56-ef06-42c9-b5ac-2d5f3bfa807b.jpg",
+          "title": "Floral Photoshoot"
+        },
+        {
+          "id": "floral_photoshoot_11",
+          "texture_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/d94f8dc2-3602-49bb-abaf-236c3097dc97.jpg",
+          "title": "Floral Photoshoot"
+        },
+        {
+          "id": "floral_photoshoot_12",
+          "texture_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/50277509-4c30-4a11-aac0-10c2eced0822.jpg",
+          "title": "Floral Photoshoot"
+        },
+        {
+          "id": "floral_photoshoot_13",
+          "texture_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/7c7311d6-a177-4f12-9e6b-1a65d9ecd601.jpg",
+          "title": "Floral Photoshoot"
+        },
+        {
+          "id": "floral_photoshoot_14",
+          "texture_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/c801990b-0bbc-45b6-9920-f696a9ab4205.jpg",
+          "title": "Floral Photoshoot"
+        },
+        {
+          "id": "floral_photoshoot_15",
+          "texture_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/51d391c9-15ff-4721-be9e-c8a7fafc48a4.jpg",
+          "title": "Floral Photoshoot"
+        },
+        {
+          "id": "floral_photoshoot_16",
+          "texture_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/70c637a7-4fa2-4d46-9eb7-a31226320965.jpg",
+          "title": "Floral Photoshoot"
+        },
+        {
+          "id": "floral_photoshoot_17",
+          "texture_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/265f9f60-a734-469d-b5fe-429873569eed.jpg",
+          "title": "Floral Photoshoot"
+        },
+        {
+          "id": "floral_photoshoot_18",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/1afa7fa3-c6d7-49aa-9e34-963a9afa64b2.jpg",
+          "title": "Floral Photoshoot"
+        }
+      ],
+      "title": "Floral Photoshoot",
+      "category_id": "floral_photoshoot"
+    },
+    {
+      "items": [
+        {
+          "id": "Sale1",
+          "texture_url": "https://cdn140.picsart.com/13015408498640351301.jpg",
+          "title": "Sale1"
+        },
+        {
+          "id": "Sale2",
+          "texture_url": "https://cdn140.picsart.com/58626109644320077886.jpg",
+          "title": "Sale2"
+        },
+        {
+          "id": "Sale4",
+          "texture_url": "https://cdn140.picsart.com/94789260589005649904.jpg",
+          "title": "Sale4"
+        },
+        {
+          "id": "Sale5",
+          "texture_url": "https://cdn140.picsart.com/06649087804655867392.jpg",
+          "title": "Sale5"
+        },
+        {
+          "id": "Sale8",
+          "texture_url": "https://cdn140.picsart.com/96771632610959512633.jpg",
+          "title": "Sale8"
+        },
+        {
+          "id": "Sale10",
+          "texture_url": "https://cdn140.picsart.com/70680661402875370630.jpg",
+          "title": "Sale10"
+        },
+        {
+          "id": "Sale11",
+          "texture_url": "https://cdn140.picsart.com/28084140325305874058.jpg",
+          "title": "Sale11"
+        },
+        {
+          "id": "Sale13",
+          "texture_url": "https://cdn140.picsart.com/37635034574649892454.jpg",
+          "title": "Sale13"
+        },
+        {
+          "id": "Sale16",
+          "texture_url": "https://cdn140.picsart.com/13380337099909445681.jpg",
+          "title": "Sale16"
+        },
+        {
+          "id": "Sale17",
+          "texture_url": "https://cdn140.picsart.com/06337468224703162015.jpg",
+          "title": "Sale17"
+        },
+        {
+          "id": "Sale18",
+          "texture_url": "https://cdn140.picsart.com/77289189097628536507.jpg",
+          "title": "Sale18"
+        },
+        {
+          "id": "Sale19",
+          "texture_url": "https://cdn140.picsart.com/54550433586349767666.jpg",
+          "title": "Sale19"
+        },
+        {
+          "id": "Sale20",
+          "texture_url": "https://cdn140.picsart.com/19030102263758493916.jpg",
+          "title": "Sale20"
+        }
+      ],
+      "title": "Sale",
+      "category_id": "Sale"
+    },
+    {
+      "items": [
+        {
+          "id": "Spring1",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/0681d8c2-0187-46fb-8175-598f37233e7a.jpg",
+          "title": "Spring1"
+        },
+        {
+          "id": "Spring2",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/f3af7d86-72d3-438e-8b90-e59db61319b0.jpg",
+          "title": "Spring2"
+        },
+        {
+          "id": "Spring3",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/9591fc17-d8bf-4867-a1fe-82ebd598d1d9.jpg",
+          "title": "Spring3"
+        },
+        {
+          "id": "Spring4",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/98a9ffae-6659-4095-af50-88d02a6b1e46.jpg",
+          "title": "Spring4"
+        },
+        {
+          "id": "Spring5",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/86368a72-c472-4127-8596-c0cfbaa2ee5c.jpg",
+          "title": "Spring5"
+        },
+        {
+          "id": "Spring6",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/26fc4faa-82ac-4448-96a7-918dbd9a11e6.jpg",
+          "title": "Spring6"
+        },
+        {
+          "id": "Spring7",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/adf9c692-6da2-483a-811c-d2f40020b3f3.jpg",
+          "title": "Spring7"
+        },
+        {
+          "id": "Spring8",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/731b9ac0-e064-4abf-97c8-431eb82a3e1a.jpg",
+          "title": "Spring8"
+        },
+        {
+          "id": "Spring9",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/4b9c6865-f96d-4ab4-ab44-b9c251f1d9fe.jpg",
+          "title": "Spring9"
+        },
+        {
+          "id": "Spring10",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/5ea543c4-ab0c-4d1b-b825-1392803754c3.jpg",
+          "title": "Spring10"
+        },
+        {
+          "id": "Spring11",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/b59890e9-c862-42b0-8295-6424a205eb81.jpg",
+          "title": "Spring11"
+        },
+        {
+          "id": "Spring12",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/718d610c-2050-40ad-8ddc-9c6659c255e2.jpg",
+          "title": "Spring12"
+        },
+        {
+          "id": "Spring13",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/cf8c4d46-b2ef-4bb5-bf05-db467b4d892d.jpg",
+          "title": "Spring13"
+        },
+        {
+          "id": "Spring14",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/1039417f-f9e5-4157-a885-4be1065e67a8.jpg",
+          "title": "Spring14"
+        },
+        {
+          "id": "Spring15",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/6df8d4f2-acb8-494a-861d-3c4c50434c5a.jpg",
+          "title": "Spring15"
+        }
+      ],
+      "title": "Spring",
+      "category_id": "Spring"
+    },
+    {
+      "items": [
+        {
+          "id": "Spring Sale1",
+          "texture_url": "https://cdn140.picsart.com/84591283503654744087.png",
+          "title": "Spring Sale1"
+        },
+        {
+          "id": "Spring Sale2",
+          "texture_url": "https://cdn140.picsart.com/61906304212669652078.png",
+          "title": "Spring Sale2"
+        },
+        {
+          "id": "Spring Sale3",
+          "texture_url": "https://cdn140.picsart.com/60860257213733673170.png",
+          "title": "Spring Sale3"
+        },
+        {
+          "id": "Spring Sale4",
+          "texture_url": "https://cdn140.picsart.com/26861410701754591655.png",
+          "title": "Spring Sale4"
+        },
+        {
+          "id": "Spring Sale5",
+          "texture_url": "https://cdn140.picsart.com/12549958950725070923.png",
+          "title": "Spring Sale5"
+        },
+        {
+          "id": "Spring Sale6",
+          "texture_url": "https://cdn140.picsart.com/98495195156141851427.png",
+          "title": "Spring Sale6"
+        },
+        {
+          "id": "Spring Sale7",
+          "texture_url": "https://cdn140.picsart.com/17103810141935904234.png",
+          "title": "Spring Sale7"
+        },
+        {
+          "id": "Spring Sale8",
+          "texture_url": "https://cdn140.picsart.com/87553116265598864888.png",
+          "title": "Spring Sale8"
+        }
+      ],
+      "title": "Spring Sale",
+      "category_id": "Spring Sale"
+    },
+    {
+      "items": [
+        {
+          "id": "Travel1",
+          "texture_url": "https://cdn140.picsart.com/7cb4c9.jpg",
+          "title": "Travel1"
+        },
+        {
+          "id": "Travel2",
+          "texture_url": "https://cdn140.picsart.com/8bc6d6.jpg",
+          "title": "Travel2"
+        },
+        {
+          "id": "Travel3",
+          "texture_url": "https://cdn140.picsart.com/8de6fb.jpg",
+          "title": "Travel3"
+        },
+        {
+          "id": "Travel4",
+          "texture_url": "https://cdn140.picsart.com/87abc9.jpg",
+          "title": "Travel4"
+        },
+        {
+          "id": "Travel5",
+          "texture_url": "https://cdn140.picsart.com/a2e2f9.jpg",
+          "title": "Travel5"
+        },
+        {
+          "id": "Travel6",
+          "texture_url": "https://cdn140.picsart.com/a9cbdc.jpg",
+          "title": "Travel6"
+        },
+        {
+          "id": "Travel7",
+          "texture_url": "https://cdn140.picsart.com/b6c1c9-.jpg",
+          "title": "Travel7"
+        },
+        {
+          "id": "Travel8",
+          "texture_url": "https://cdn140.picsart.com/b7dbe6.jpg",
+          "title": "Travel8"
+        },
+        {
+          "id": "Travel9",
+          "texture_url": "https://cdn140.picsart.com/bef4fb.jpg",
+          "title": "Travel9"
+        },
+        {
+          "id": "Travel10",
+          "texture_url": "https://cdn140.picsart.com/c1bbb6.jpg",
+          "title": "Travel10"
+        },
+        {
+          "id": "Travel11",
+          "texture_url": "https://cdn140.picsart.com/c1f1ff.jpg",
+          "title": "Travel11"
+        },
+        {
+          "id": "Travel12",
+          "texture_url": "https://cdn140.picsart.com/c7bbbc.jpg",
+          "title": "Travel12"
+        },
+        {
+          "id": "Travel13",
+          "texture_url": "https://cdn140.picsart.com/d2e0d4.jpg",
+          "title": "Travel13"
+        },
+        {
+          "id": "Travel14",
+          "texture_url": "https://cdn140.picsart.com/d5ecf3.jpg",
+          "title": "Travel14"
+        },
+        {
+          "id": "Travel15",
+          "texture_url": "https://cdn140.picsart.com/dac7c9.jpg",
+          "title": "Travel15"
+        },
+        {
+          "id": "Travel16",
+          "texture_url": "https://cdn140.picsart.com/dbecf7.jpg",
+          "title": "Travel16"
+        },
+        {
+          "id": "Travel17",
+          "texture_url": "https://cdn140.picsart.com/e8f6ff.jpg",
+          "title": "Travel17"
+        },
+        {
+          "id": "Travel18",
+          "texture_url": "https://cdn140.picsart.com/eef3f8.jpg",
+          "title": "Travel18"
+        },
+        {
+          "id": "Travel19",
+          "texture_url": "https://cdn140.picsart.com/efdfdb.jpg",
+          "title": "Travel19"
+        },
+        {
+          "id": "Travel20",
+          "texture_url": "https://cdn140.picsart.com/f9e3d6.jpg",
+          "title": "Travel20"
+        },
+        {
+          "id": "Travel21",
+          "texture_url": "https://cdn140.picsart.com/fff8c7.jpg",
+          "title": "Travel21"
+        }
+      ],
+      "title": "Landmarks",
+      "category_id": "Landmarks"
+    },
+    {
+      "items": [
+        {
+          "id": "Fabric11",
+          "texture_url": "https://cdn140.picsart.com/ceb9bb.jpg",
+          "title": "Fabric11"
+        },
+        {
+          "id": "Fabric14",
+          "texture_url": "https://cdn140.picsart.com/dad2c9.jpg",
+          "title": "Fabric14"
+        },
+        {
+          "id": "Fabric12",
+          "texture_url": "https://cdn140.picsart.com/d5c196.jpg",
+          "title": "Fabric12"
+        },
+        {
+          "id": "Fabric2",
+          "texture_url": "https://cdn140.picsart.com/7c756f.jpg",
+          "title": "Fabric2"
+        },
+        {
+          "id": "Fabric7",
+          "texture_url": "https://cdn140.picsart.com/ad89a0.jpg",
+          "title": "Fabric7"
+        },
+        {
+          "id": "Fabric8",
+          "texture_url": "https://cdn140.picsart.com/b6ecfc.jpg",
+          "title": "Fabric8"
+        },
+        {
+          "id": "Fabric15",
+          "texture_url": "https://cdn140.picsart.com/e5aab2.jpg",
+          "title": "Fabric15"
+        },
+        {
+          "id": "Fabric16",
+          "texture_url": "https://cdn140.picsart.com/e9eeee.jpg",
+          "title": "Fabric16"
+        },
+        {
+          "id": "Fabric17",
+          "texture_url": "https://cdn140.picsart.com/ebc7de.jpg",
+          "title": "Fabric17"
+        },
+        {
+          "id": "Fabric5",
+          "texture_url": "https://cdn140.picsart.com/98c9cf.jpg",
+          "title": "Fabric5"
+        }
+      ],
+      "title": "Fabric",
+      "category_id": "Fabric"
+    },
+    {
+      "items": [
+        {
+          "id": "Illusion4",
+          "texture_url": "https://cdn140.picsart.com/53125883666913228664.jpg",
+          "title": "Illusion4"
+        },
+        {
+          "id": "Illusion5",
+          "texture_url": "https://cdn140.picsart.com/29578166650757983777.jpg",
+          "title": "Illusion5"
+        },
+        {
+          "id": "Illusion6",
+          "texture_url": "https://cdn140.picsart.com/02463951147029301106.jpg",
+          "title": "Illusion6"
+        },
+        {
+          "id": "Illusion1",
+          "texture_url": "https://cdn140.picsart.com/19288320089899601517.jpg",
+          "title": "Illusion1"
+        },
+        {
+          "id": "Illusion2",
+          "texture_url": "https://cdn140.picsart.com/92008197495462895357.jpg",
+          "title": "Illusion2"
+        },
+        {
+          "id": "Illusion7",
+          "texture_url": "https://cdn140.picsart.com/02666029214370520657.jpg",
+          "title": "Illusion7"
+        },
+        {
+          "id": "Illusion8",
+          "texture_url": "https://cdn140.picsart.com/62232603240915919701.jpg",
+          "title": "Illusion8"
+        },
+        {
+          "id": "Illusion9",
+          "texture_url": "https://cdn140.picsart.com/71674801715970130964.jpg",
+          "title": "Illusion9"
+        },
+        {
+          "id": "Illusion10",
+          "texture_url": "https://cdn140.picsart.com/44123737016567927108.jpg",
+          "title": "Illusion10"
+        },
+        {
+          "id": "Illusion3",
+          "texture_url": "https://cdn140.picsart.com/10123234870687995764.jpg",
+          "title": "Illusion3"
+        },
+        {
+          "id": "Illusion11",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/7bf0215d-d632-4a57-a94e-6bfbec452e5c.jpg",
+          "title": "Illusion11"
+        }
+      ],
+      "title": "Illusion",
+      "category_id": "Illusion"
+    },
+    {
+      "items": [
+        {
+          "id": "Pink1",
+          "texture_url": "https://cdn140.picsart.com/97877916660800802159.jpg",
+          "title": "Pink1"
+        },
+        {
+          "id": "Pink2",
+          "texture_url": "https://cdn140.picsart.com/90816724927002457228.jpg",
+          "title": "Pink2"
+        },
+        {
+          "id": "Pink3",
+          "texture_url": "https://cdn140.picsart.com/02793962951309289831.jpg",
+          "title": "Pink3"
+        },
+        {
+          "id": "Pink4",
+          "texture_url": "https://cdn140.picsart.com/25837160357195400580.jpg",
+          "title": "Pink4"
+        },
+        {
+          "id": "Pink5",
+          "texture_url": "https://cdn140.picsart.com/01202722685286395020.jpg",
+          "title": "Pink5"
+        },
+        {
+          "id": "Pink6",
+          "texture_url": "https://cdn140.picsart.com/53206233481173300728.jpg",
+          "title": "Pink6"
+        },
+        {
+          "id": "Pink7",
+          "texture_url": "https://cdn140.picsart.com/96340049971218566886.jpg",
+          "title": "Pink7"
+        },
+        {
+          "id": "Pink8",
+          "texture_url": "https://cdn140.picsart.com/49999897653841749075.jpg",
+          "title": "Pink8"
+        },
+        {
+          "id": "Pink9",
+          "texture_url": "https://cdn140.picsart.com/03934451533684814674.jpg",
+          "title": "Pink9"
+        }
+      ],
+      "title": "Pink",
+      "category_id": "Pink"
+    },
+    {
+      "items": [
+        {
+          "id": "Shadow1",
+          "texture_url": "https://cdn140.picsart.com/36436035543540877014.jpg",
+          "title": "Shadow1"
+        },
+        {
+          "id": "Shadow2",
+          "texture_url": "https://cdn140.picsart.com/99371505254000359664.jpg",
+          "title": "Shadow2"
+        },
+        {
+          "id": "Shadow3",
+          "texture_url": "https://cdn140.picsart.com/69849012847605871248.jpg",
+          "title": "Shadow3"
+        },
+        {
+          "id": "Shadow4",
+          "texture_url": "https://cdn140.picsart.com/87356988996522030833.jpg",
+          "title": "Shadow4"
+        },
+        {
+          "id": "Shadow5",
+          "texture_url": "https://cdn140.picsart.com/32934186971050120299.jpg",
+          "title": "Shadow5"
+        },
+        {
+          "id": "Shadow6",
+          "texture_url": "https://cdn140.picsart.com/12824703513428290407.jpg",
+          "title": "Shadow6"
+        },
+        {
+          "id": "Shadow7",
+          "texture_url": "https://cdn140.picsart.com/32738146989630524377.jpg",
+          "title": "Shadow7"
+        },
+        {
+          "id": "Shadow8",
+          "texture_url": "https://cdn140.picsart.com/72937510010573758144.jpg",
+          "title": "Shadow8"
+        },
+        {
+          "id": "Shadow9",
+          "texture_url": "https://cdn140.picsart.com/14422173713090625931.jpg",
+          "title": "Shadow9"
+        }
+      ],
+      "title": "Shadow",
+      "category_id": "Shadow"
+    },
+    {
+      "items": [
+        {
+          "id": "Nature1",
+          "title": "Nature1",
+          "texture_url": "https://cdn140.picsart.com/4d8da3.jpg"
+        },
+        {
+          "id": "Nature2",
+          "texture_url": "https://cdn140.picsart.com/7ccaf9.jpg",
+          "title": "Nature2"
+        },
+        {
+          "id": "Nature3",
+          "texture_url": "https://cdn140.picsart.com/9cc4d2.jpg",
+          "title": "Nature3"
+        },
+        {
+          "id": "Nature4",
+          "texture_url": "https://cdn140.picsart.com/25b9bb.jpg",
+          "title": "Nature4"
+        },
+        {
+          "id": "Nature5",
+          "texture_url": "https://cdn140.picsart.com/72a1a3.jpg",
+          "title": "Nature5"
+        },
+        {
+          "id": "Nature6",
+          "texture_url": "https://cdn140.picsart.com/82bac7.jpg",
+          "title": "Nature6"
+        },
+        {
+          "id": "Nature7",
+          "texture_url": "https://cdn140.picsart.com/83a6ba.jpg",
+          "title": "Nature7"
+        },
+        {
+          "id": "Nature8",
+          "texture_url": "https://cdn140.picsart.com/757c87.jpg",
+          "title": "Nature8"
+        },
+        {
+          "id": "Nature9",
+          "texture_url": "https://cdn140.picsart.com/a6cfda.jpg",
+          "title": "Nature9"
+        },
+        {
+          "id": "Nature10",
+          "texture_url": "https://cdn140.picsart.com/a9d6db.jpg",
+          "title": "Nature10"
+        },
+        {
+          "id": "Nature11",
+          "texture_url": "https://cdn140.picsart.com/b8cde4.jpg",
+          "title": "Nature11"
+        },
+        {
+          "id": "Nature12",
+          "texture_url": "https://cdn140.picsart.com/bbd0d4.jpg",
+          "title": "Nature12"
+        },
+        {
+          "id": "Nature13",
+          "texture_url": "https://cdn140.picsart.com/c1cbd7.jpg",
+          "title": "Nature13"
+        },
+        {
+          "id": "Nature14",
+          "texture_url": "https://cdn140.picsart.com/c1d6d3.png",
+          "title": "Nature14"
+        },
+        {
+          "id": "Nature15",
+          "texture_url": "https://cdn140.picsart.com/c2d6e9.jpg",
+          "title": "Nature15"
+        },
+        {
+          "id": "Nature16",
+          "texture_url": "https://cdn140.picsart.com/c5b3a7.jpg",
+          "title": "Nature16"
+        },
+        {
+          "id": "Nature17",
+          "texture_url": "https://cdn140.picsart.com/c6d7db.jpg",
+          "title": "Nature17"
+        },
+        {
+          "id": "Nature18",
+          "texture_url": "https://cdn140.picsart.com/d27b7a.jpg",
+          "title": "Nature18"
+        },
+        {
+          "id": "Nature19",
+          "texture_url": "https://cdn140.picsart.com/dbd0cc.jpg",
+          "title": "Nature19"
+        },
+        {
+          "id": "Nature20",
+          "texture_url": "https://cdn140.picsart.com/dbd2ce-.jpg",
+          "title": "Nature20"
+        },
+        {
+          "id": "Nature21",
+          "texture_url": "https://cdn140.picsart.com/e8af8c.jpg",
+          "title": "Nature21"
+        }
+      ],
+      "title": "Nature",
+      "category_id": "Nature"
+    },
+    {
+      "items": [
+        {
+          "id": "Marble Mood1",
+          "texture_url": "https://cdn140.picsart.com/marrble-mood-04.jpg",
+          "title": "Marble Mood1"
+        },
+        {
+          "id": "Marble Mood2",
+          "texture_url": "https://cdn140.picsart.com/marrble-mood-02.jpg",
+          "title": "Marble Mood2"
+        },
+        {
+          "id": "Marble Mood3",
+          "texture_url": "https://cdn140.picsart.com/marrble-mood-03.jpg",
+          "title": "Marble Mood3"
+        },
+        {
+          "id": "marble_mood4",
+          "texture_url": "https://cdn140.picsart.com/marrble-mood-01.jpg",
+          "title": "Marble Mood4"
+        },
+        {
+          "id": "Marble Mood5",
+          "texture_url": "https://cdn140.picsart.com/marrble-mood-05.jpg",
+          "title": "Marble Mood5"
+        },
+        {
+          "id": "Marble Mood6",
+          "texture_url": "https://cdn140.picsart.com/marrble-mood-06.jpg",
+          "title": "Marble Mood6"
+        },
+        {
+          "id": "Marble Mood7",
+          "texture_url": "https://cdn140.picsart.com/marrble-mood-08.jpg",
+          "title": "Marble Mood7"
+        },
+        {
+          "id": "Marble Mood8",
+          "texture_url": "https://cdn140.picsart.com/marrble-mood-09.jpg",
+          "title": "Marble Mood8"
+        },
+        {
+          "id": "Marble Mood9",
+          "texture_url": "https://cdn140.picsart.com/marrble-mood-10.jpg",
+          "title": "Marble Mood9"
+        },
+        {
+          "id": "marble_mood10",
+          "texture_url": "https://cdn140.picsart.com/marrble-mood07.jpg",
+          "title": "Marble Mood10"
+        },
+        {
+          "id": "marble_mood11",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/9a4d7c4f-72e3-4212-a0f4-1a8698dbddae.jpg",
+          "title": "Marble15"
+        }
+      ],
+      "title": "Marble Mood",
+      "category_id": "marble_mood"
+    },
+    {
+      "items": [
+        {
+          "id": "Water3",
+          "texture_url": "https://cdn140.picsart.com/30185498814784326754.jpg",
+          "title": "Water3"
+        },
+        {
+          "id": "Water4",
+          "texture_url": "https://cdn140.picsart.com/42311416369857321002.jpg",
+          "title": "Water4"
+        },
+        {
+          "id": "Water1",
+          "texture_url": "https://cdn140.picsart.com/15038069646940276649.jpg",
+          "title": "Water1"
+        },
+        {
+          "id": "Water5",
+          "texture_url": "https://cdn140.picsart.com/32910193036941368135.jpg",
+          "title": "Water5"
+        },
+        {
+          "id": "Water9",
+          "texture_url": "https://cdn140.picsart.com/36397913295699476731.jpg",
+          "title": "Water9"
+        },
+        {
+          "id": "Water10",
+          "texture_url": "https://cdn140.picsart.com/49093100789787759424.jpg",
+          "title": "Water10"
+        },
+        {
+          "id": "Water6",
+          "texture_url": "https://cdn140.picsart.com/94214454627588512388.jpg",
+          "title": "Water6"
+        },
+        {
+          "id": "Water7",
+          "texture_url": "https://cdn140.picsart.com/46716221326848334602.jpg",
+          "title": "Water7"
+        },
+        {
+          "id": "Water2",
+          "texture_url": "https://cdn140.picsart.com/93992495291052740774.jpg",
+          "title": "Water2"
+        },
+        {
+          "id": "Water8",
+          "texture_url": "https://cdn140.picsart.com/13572704298455478963.jpg",
+          "title": "Water8"
+        }
+      ],
+      "title": "Water",
+      "category_id": "Water"
+    },
+    {
+      "items": [
+        {
+          "id": "Holo1",
+          "texture_url": "https://cdn140.picsart.com/pastel_holographic_0003s_0000_shutterstock_1082524589.jpg",
+          "title": "Holo1"
+        },
+        {
+          "id": "Holo3",
+          "texture_url": "https://cdn140.picsart.com/b2e2ef.png",
+          "title": "Holo3"
+        },
+        {
+          "id": "Holo4",
+          "texture_url": "https://cdn140.picsart.com/bbeed9.png",
+          "title": "Holo4"
+        },
+        {
+          "id": "Holo5",
+          "texture_url": "https://cdn140.picsart.com/c9bad1.png",
+          "title": "Holo5"
+        },
+        {
+          "id": "Holo6",
+          "texture_url": "https://cdn140.picsart.com/cbc8fb.png",
+          "title": "Holo6"
+        },
+        {
+          "id": "Holo9",
+          "texture_url": "https://cdn140.picsart.com/pastel_holographic_0001s_0000_shutterstock_1051557989.jpg",
+          "title": "Holo9"
+        },
+        {
+          "id": "Holo10",
+          "texture_url": "https://cdn140.picsart.com/pastel_holographic_0005s_0000_shutterstock_752422528.jpg",
+          "title": "Holo10"
+        },
+        {
+          "id": "Holo11",
+          "texture_url": "https://cdn140.picsart.com/pastel_holographic_0006s_0000_shutterstock_791841736.jpg",
+          "title": "Holo11"
+        },
+        {
+          "id": "Holo12",
+          "texture_url": "https://cdn140.picsart.com/pastel_holographic_0007s_0000_shutterstock_1035129559.jpg",
+          "title": "Holo12"
+        },
+        {
+          "id": "Holo13",
+          "texture_url": "https://cdn140.picsart.com/pastel_holographic_0008s_0000_shutterstock_1025740528.jpg",
+          "title": "Holo13"
+        },
+        {
+          "id": "Holo14",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/5fcceae3-ee10-4ece-8d9b-ceedb1d2599c.jpg",
+          "title": "Holo14"
+        }
+      ],
+      "title": "Holo",
+      "category_id": "Holo"
+    },
+    {
+      "items": [
+        {
+          "id": "Wood1",
+          "texture_url": "https://cdn140.picsart.com/79385905356325260157.jpg",
+          "title": "Wood1"
+        },
+        {
+          "id": "Wood4",
+          "texture_url": "https://cdn140.picsart.com/22372352881989504574.jpg",
+          "title": "Wood4"
+        },
+        {
+          "id": "Wood6",
+          "texture_url": "https://cdn140.picsart.com/00043548360292852486.jpg",
+          "title": "Wood6"
+        },
+        {
+          "id": "Wood7",
+          "texture_url": "https://cdn140.picsart.com/78850670673577886313.jpg",
+          "title": "Wood7"
+        },
+        {
+          "id": "Wood8",
+          "texture_url": "https://cdn140.picsart.com/82620160410838889225.jpg",
+          "title": "Wood8"
+        },
+        {
+          "id": "Wood9",
+          "texture_url": "https://cdn140.picsart.com/41473394987889583298.jpg",
+          "title": "Wood9"
+        },
+        {
+          "id": "Wood12",
+          "texture_url": "https://cdn140.picsart.com/00972903401731191363.jpg",
+          "title": "Wood12"
+        },
+        {
+          "id": "Wood13",
+          "texture_url": "https://cdn140.picsart.com/39512984160971159023.jpg",
+          "title": "Wood13"
+        }
+      ],
+      "title": "Wood",
+      "category_id": "Wood"
+    },
+    {
+      "items": [
+        {
+          "id": "Rainbow1",
+          "texture_url": "https://cdn140.picsart.com/rainbow-sky_12-6588a1.png",
+          "title": "Rainbow1"
+        },
+        {
+          "id": "Rainbow2",
+          "texture_url": "https://cdn140.picsart.com/rainbow-sky_11-9db2cc.jpg",
+          "title": "Rainbow2"
+        },
+        {
+          "id": "Rainbow3",
+          "texture_url": "https://cdn140.picsart.com/rainbow-sky_10-a4bcce.jpg",
+          "title": "Rainbow3"
+        },
+        {
+          "id": "Rainbow4",
+          "texture_url": "https://cdn140.picsart.com/rainbow-sky_7-7490ba.jpg",
+          "title": "Rainbow4"
+        },
+        {
+          "id": "Rainbow6",
+          "texture_url": "https://cdn140.picsart.com/rainbow-sky_3-8db4cb.jpg",
+          "title": "Rainbow6"
+        },
+        {
+          "id": "Sunset1",
+          "texture_url": "https://cdn140.picsart.com/sky-sunrise_sunset-22-c699bb.png",
+          "title": "Sunset1"
+        },
+        {
+          "id": "Sunset2",
+          "texture_url": "https://cdn140.picsart.com/sky-sunrise_sunset-19-4893bc.png",
+          "title": "Sunset2"
+        },
+        {
+          "id": "Sunset3",
+          "texture_url": "https://cdn140.picsart.com/sky-sunrise_sunset-18-fd8683.png",
+          "title": "Sunset3"
+        },
+        {
+          "id": "Sunset4",
+          "texture_url": "https://cdn140.picsart.com/sky-sunrise_sunset-17-9396b7.png",
+          "title": "Sunset4"
+        },
+        {
+          "id": "Sunset5",
+          "texture_url": "https://cdn140.picsart.com/sky-sunrise_sunset-12-827a9f.png",
+          "title": "Sunset5"
+        },
+        {
+          "id": "Sunset6",
+          "texture_url": "https://cdn140.picsart.com/sky-sunrise_sunset-8-8074ac.png",
+          "title": "Sunset6"
+        },
+        {
+          "id": "Sunset7",
+          "texture_url": "https://cdn140.picsart.com/sky-sunrise_sunset-6-8872aa.png",
+          "title": "Sunset7"
+        },
+        {
+          "id": "Sunset8",
+          "texture_url": "https://cdn140.picsart.com/sky-sunrise_sunset-5-8872aa.png",
+          "title": "Sunset8"
+        },
+        {
+          "id": "Sunset9",
+          "texture_url": "https://cdn140.picsart.com/sky-sunrise_sunset-2-fb886f.png",
+          "title": "Sunset9"
+        },
+        {
+          "id": "Sunset10",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/7b296118-2285-4453-9f7f-7c9e8bd5d070.jpg",
+          "title": "Sunset10"
+        },
+        {
+          "id": "Sunset14",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/81954270-6d5f-468c-adf6-8b0fc3aff663.png",
+          "title": "Sunset14"
+        },
+        {
+          "id": "Sunset11",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/cd4f8f5e-40ba-442e-9740-cffc3c4cb48a.jpg",
+          "title": "Sunset11"
+        },
+        {
+          "id": "Sunset12",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/0511150f-b54f-4888-97ee-3825c80bfd67.png",
+          "title": "Sunset12"
+        }
+      ],
+      "title": "Sky",
+      "category_id": "Sky"
+    },
+    {
+      "items": [
+        {
+          "id": "Heart1",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/117d9190-4db6-4db3-a87d-c195dc828bb0.jpg",
+          "title": "Heart1"
+        },
+        {
+          "id": "Heart2",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/5fa06971-c168-4c9c-b0b4-c07d000d648b.jpg",
+          "title": "Heart2"
+        },
+        {
+          "id": "Heart3",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/e1ef453b-508c-4eb3-b8c1-72d1ef79da30.jpg",
+          "title": "Heart3"
+        },
+        {
+          "id": "Heart4",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/28149b40-5ca7-45bd-b20b-f51e44a13c03.jpg",
+          "title": "Heart4"
+        },
+        {
+          "id": "Heart5",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/e00c8686-0d1f-4b6b-a5c5-e8edab6a03ea.jpg",
+          "title": "Heart5"
+        },
+        {
+          "id": "Heart6",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/ff042844-4fa1-48c1-8bdd-da57ba04af28.jpg",
+          "title": "Heart6"
+        },
+        {
+          "id": "Heart7",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/54b1af0d-86fe-423f-8d19-b8e0eb253351.jpg",
+          "title": "Heart7"
+        },
+        {
+          "id": "Heart8",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/3558a73c-3f2f-45d9-a352-2a4126595701.jpg",
+          "title": "Heart8"
+        },
+        {
+          "id": "Heart9",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/e679c3cf-db5e-479d-9d7d-134ad0166189.jpg",
+          "title": "Heart9"
+        },
+        {
+          "id": "Heart10",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/e5635c34-d573-4276-86b1-363f0aa6fbf6.jpg",
+          "title": "Heart10"
+        }
+      ],
+      "title": "Heart",
+      "category_id": "Heart"
+    },
+    {
+      "items": [
+        {
+          "id": "Love1",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/d3b54740-0438-4584-b7b7-ce972d62b32a.png",
+          "title": "Love1"
+        },
+        {
+          "id": "Love2",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/010642af-f820-4449-b034-e98b97f479dd.png",
+          "title": "Love2"
+        },
+        {
+          "id": "Love3",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/1e23d57e-8b1f-44bf-96b2-41d12f68331a.png",
+          "title": "Love3"
+        },
+        {
+          "id": "Love4",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/d423ce8d-d34c-402d-9ab3-1adca2622998.png",
+          "title": "Love4"
+        },
+        {
+          "id": "Love5",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/950eef5d-2f87-4544-98a5-b4141bbfde8f.png",
+          "title": "Love5"
+        },
+        {
+          "id": "Love6",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/fc8899b6-19da-4978-bad6-032878a1d34d.png",
+          "title": "Love6"
+        },
+        {
+          "id": "Love7",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/17ad1d7d-534c-42ee-b91e-bd7e5ad93881.png",
+          "title": "Love7"
+        },
+        {
+          "id": "Love8",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/d79694ce-9497-4805-9440-fe1381461b16.png",
+          "title": "Love8"
+        },
+        {
+          "id": "Love9",
+          "texture_url": "https://pastatic.picsart.com/cms-pastatic/430d46c3-2887-40ba-8a29-64e3c0dd865f.png",
+          "title": "Love9"
+        }
+      ],
+      "title": "Love",
+      "category_id": "Love"
+    }
+  ],
+  "ratios": [
+    {
+      "id": "original",
+      "image": "icon_custom_size",
+      "title": "gen_original",
+      "source": "original",
+      "ratio": 0
+    },
+    {
+      "id": "square",
+      "image": "icon_square",
+      "title": "square",
+      "source": "square",
+      "ratio": 1
+    },
+    {
+      "id": "crop_item_intsa_sqaure",
+      "image": "icon_crop_instagram_square",
+      "title": "square",
+      "source": "instagram_square",
+      "ratio": 1
+    },
+    {
+      "id": "crop_item_intsa_portrait",
+      "image": "icon_crop_instagram_portrait",
+      "title": "crop_portrait",
+      "source": "instagram_portrait",
+      "ratio": 1.25
+    },
+    {
+      "id": "crop_item_insta_story",
+      "image": "icon_crop_instagram_story",
+      "title": "crop_story",
+      "source": "instagram_story",
+      "ratio": 1.7777
+    },
+    {
+      "id": "three_four",
+      "image": "icon_3x4_portrait",
+      "title": "3:4",
+      "source": "3:4",
+      "ratio": 1.3333,
+      "reversible": true
+    },
+    {
+      "id": "three_two",
+      "image": "icon_3x2_landscape",
+      "title": "3:2",
+      "source": "3:2",
+      "ratio": 0.6666,
+      "reversible": true
+    },
+    {
+      "id": "sixteen_nine",
+      "image": "icon_16x9_landscape",
+      "title": "16:9",
+      "source": "16:9",
+      "ratio": 0.5625,
+      "reversible": true
+    },
+    {
+      "id": "crop_item_fb_post",
+      "image": "icon_crop_facebook_post",
+      "title": "post",
+      "source": "fb_post",
+      "ratio": 0.525
+    },
+    {
+      "id": "crop_item_fb_cover",
+      "image": "icon_crop_facebook_cover",
+      "title": "gen_cover",
+      "source": "fb_cover",
+      "ratio": 0.378
+    },
+    {
+      "id": "crop_item_pinterest_post",
+      "image": "icon_crop_pinterest",
+      "title": "post",
+      "source": "pinterest_post",
+      "ratio": 1.5
+    },
+    {
+      "id": "crop_item_tw_post",
+      "image": "icon_crop_twitter_post",
+      "title": "post",
+      "source": "tw_post",
+      "ratio": 0.5
+    },
+    {
+      "id": "crop_item_tw_header",
+      "image": "icon_crop_twitter_header",
+      "title": "crop_header",
+      "source": "tw_header",
+      "ratio": 0.3333
+    },
+    {
+      "id": "crop_item_youtube_thumbnail",
+      "image": "icon_crop_youtube_thumbnail",
+      "title": "gen_youtube",
+      "source": "youtube_thumbnail",
+      "ratio": 0.5625
+    }
+  ]
+}

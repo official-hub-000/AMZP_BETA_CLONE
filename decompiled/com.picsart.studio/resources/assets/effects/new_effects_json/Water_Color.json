@@ -1,0 +1,89 @@
+{
+    "graph": {
+        "effect": {
+            "inputs": {
+                "brightness": "params:brightness.value",
+                "contrast": "params:contrast.value",
+                "lines": "params:lines.value",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "AcquarellEffect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "effect.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "memory": {
+        "rs": "s+s+s"
+    },
+    "name": "Water_Color",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "auto_value": "(width * height - 3264*2448) * 20 / (512*384 - 3264*2448) + (width * height - 512*384) * 50 / (3264*2448 - 512*384)",
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "lines",
+            "source": "inputs:input_image",
+            "type": "int",
+            "value": 50
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "brightness",
+            "type": "int",
+            "value": 75
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "contrast",
+            "type": "int",
+            "value": 50
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "fade": {
+                "param": {
+                    "value": 25
+                }
+            },
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

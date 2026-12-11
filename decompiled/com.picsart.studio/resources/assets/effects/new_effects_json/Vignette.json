@@ -1,0 +1,78 @@
+{
+    "graph": {
+        "premultiplyDest": {
+            "inputs": {
+                "input": "vig.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        },
+        "vig": {
+            "inputs": {
+                "color": "params:color.value",
+                "mode": "params:mode.value",
+                "size": "params:size.value",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "VignetteEffect"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "name": "Vignette",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "size",
+            "type": "int",
+            "value": 25
+        },
+        {
+            "name": "color",
+            "type": "color",
+            "value": 0
+        },
+        {
+            "name": "mode",
+            "type": "enum",
+            "value": 4,
+            "values": [
+                "sqrt",
+                "linear",
+                "square",
+                "cube",
+                "sin"
+            ]
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

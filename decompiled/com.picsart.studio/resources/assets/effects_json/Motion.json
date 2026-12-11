@@ -1,0 +1,92 @@
+{
+  "name": "Motion",
+  "types": {
+	"int0pType": {
+	  "maxValue": 100,
+	  "value": 0,
+	  "type": "Int",
+	  "minValue": 0
+	},
+	"int50pType": {
+	  "maxValue": 100,
+	  "value": 50,
+	  "type": "Int",
+	  "minValue": 0
+	},
+	"fade25pType": {
+	  "priority": 1000,
+	  "maxValue": 100,
+	  "value": 25,
+	  "parameterType": "kParameterFade",
+	  "type": "Int",
+	  "minValue": 0
+	}
+  },
+  "params": {
+	"angle": {
+	  "priority": 800,
+	  "base": "int0pType",
+	  "value": 50,
+	  "maxValue": 180
+	},
+	"distance": {
+	  "priority": 700,
+	  "base": "int50pType",
+	  "value": 25,
+	  "minValue": 1
+	},
+	"saturation": {
+	  "base": "int50pType",
+	  "value": 30,
+	  "private": true
+	},
+	"value": {
+	  "base": "int50pType",
+	  "private": true
+	},
+	"fade": "fade25pType",
+	"noise": {
+	  "base": "int0pType",
+	  "priority": 900
+	},
+	"hue": {
+	  "priority": 600,
+	  "maxValue": 180,
+	  "value": 0,
+	  "type": "Int",
+	  "minValue": -180
+	},
+	"blendmode": {
+	  "priority": 1500,
+	  "type": "Enum",
+	  "value": 0,
+	  "parameterType": "kParameterBlendMode",
+	  "enumValues": [
+		"Normal",
+		"Multiply",
+		"Screen",
+		"Overlay",
+		"Darken",
+		"Lighten",
+		"ColorDodge",
+		"ColorBurn",
+		"SoftLight",
+		"HardLight",
+		"Difference",
+		"Exclusion",
+		"Clear",
+		"Copy",
+		"SourceIn",
+		"SourceOut",
+		"SourceAtop",
+		"DestinationOver",
+		"DestinationIn",
+		"DestinationOut",
+		"DestinationAtop",
+		"XOR",
+		"PlusDarker",
+		"PlusLighte"
+	  ]
+	}
+  }
+}

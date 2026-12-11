@@ -1,0 +1,11 @@
+[
+  {
+    "id": "creative_id",
+    "badge_url": "https://pastatic.picsart.com/cms-pastatic/e0acf027-e8fc-4eec-a28c-386c0d64970a.png",
+    "is_shadow_enabled": true,
+    "banner_placeholder": {
+      "text": "__Try for free__",
+      "color": "texts.positive"
+    }
+  }
+]

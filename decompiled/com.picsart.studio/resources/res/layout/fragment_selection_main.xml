@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.picsart.studio.editor.tool.selection.SelectionView
+        android:id="@+id/selectionView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+    <com.ds.picsart.view.editorprimaryactions.PicsartEditorPrimaryActions
+        android:id="@+id/addDrawableActionsContainer"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"/>
+    <com.ds.picsart.view.editorprimaryactions.PicsartEditorPrimaryActions
+        android:id="@+id/topPanelTest"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"/>
+    <com.ds.picsart.view.editoreditobject.PicsartEditorEditObject
+        android:id="@+id/editObjectBar"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/topPanelTest"/>
+    <com.ds.picsart.view.editorbottomcontainer.PicsartEditorBottomContainer
+        android:id="@+id/bottomContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"/>
+</RelativeLayout>

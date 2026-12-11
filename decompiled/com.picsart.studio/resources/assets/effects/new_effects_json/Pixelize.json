@@ -1,0 +1,59 @@
+{
+    "graph": {
+        "pixelize": {
+            "inputs": {
+                "amount": "params:amount.value",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "PixelizeEffect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "pixelize.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "name": "Pixelize",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "auto_value": "(width*height - 3264*2448) * 2 / (512*384 - 3264*2448) + (width*height - 512*384) * 5 / (3264*2448 - 512*384)",
+            "min_max": [
+                1,
+                20
+            ],
+            "name": "amount",
+            "source": "inputs:input_image",
+            "type": "int",
+            "value": 4
+        }
+    ],
+    "patches": [
+        {
+            "name": "blend",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ],
+    "postLowMemoryNotification": true
+}

@@ -1,0 +1,75 @@
+{
+    "graph": {
+        "lightcross": {
+            "inputs": {
+                "brightness": "params:brightness.value",
+                "contrast": "params:contrast.value",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "TranquilEffect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "lightcross.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "localized_name_key": "effect_lightcross",
+    "name": "Light_Cross",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "contrast",
+            "type": "int",
+            "value": 50
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "brightness",
+            "type": "int",
+            "value": 50
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "fade": {
+                "param": {
+                    "value": 25
+                }
+            },
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <SwitchPreferenceCompat
+        android:title="@string/pref_enable_like_notifications_title"
+        android:key="like_added"
+        android:summary="@string/notifications_someone_likes_posts"
+        android:defaultValue="true"
+        app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat
+        android:title="@string/pref_enable_comment_notifications_title"
+        android:key="comment_added"
+        android:summary="@string/notifications_someone_comments_posts"
+        android:defaultValue="true"
+        app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat
+        android:title="@string/profile_saves"
+        android:key="save_added"
+        android:summary="@string/notifications_someone_saves_posts"
+        android:defaultValue="true"
+        app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat
+        android:title="@string/pref_enable_remixes_notifications_title"
+        android:key="fte_used"
+        android:summary="@string/notifications_someone_uses_assets"
+        android:defaultValue="true"
+        app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat
+        android:title="@string/challenges"
+        android:key="challenges"
+        android:summary="@string/notifications_status_update_submissions"
+        android:defaultValue="true"
+        app:iconSpaceReserved="false"/>
+</PreferenceScreen>

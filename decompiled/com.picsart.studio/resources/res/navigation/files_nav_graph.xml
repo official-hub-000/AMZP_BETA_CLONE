@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/user_media_content"
+    app:startDestination="@+id/userFiles">
+    <fragment
+        android:name="com.picsart.userProjects.internal.files.UserFilesFragment"
+        android:id="@+id/userFiles">
+        <action
+            android:id="@+id/open_file"
+            app:destination="@+id/userFiles"/>
+        <action
+            android:id="@+id/open_storage_info"
+            app:destination="@+id/user_projects_storage_info"/>
+        <action
+            android:id="@+id/open_project_commenting"
+            app:destination="@+id/editorViewModeFragment"/>
+        <action
+            android:id="@+id/open_brand_kit_mini_app"
+            app:destination="@+id/brandKitMiniAppFragment"/>
+    </fragment>
+    <fragment
+        android:name="com.picsart.userProjects.internal.storageInfo.StorageInfoFragment"
+        android:id="@+id/user_projects_storage_info">
+        <action
+            android:id="@+id/open_user_files"
+            app:destination="@+id/userFiles"/>
+    </fragment>
+    <fragment
+        android:name="com.picsart.userProjects.internal.files.folders.create.CreateEditFolderFragment"
+        android:id="@+id/createNewFolderFragment"/>
+    <fragment
+        android:name="com.picsart.studio.editor.tools.layers.viewmode.LayersViewModeFragment"
+        android:id="@+id/editorViewModeFragment"/>
+    <fragment
+        android:name="com.picsart.drive.miniapp.brandkit.BrandKitMiniAppFragment"
+        android:id="@+id/brandKitMiniAppFragment"/>
+</navigation>

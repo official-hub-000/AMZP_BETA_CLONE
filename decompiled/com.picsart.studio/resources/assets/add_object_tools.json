@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "localization_key": "gen_sticker",
+      "icon": "icon_sticker_outline",
+      "analytics_source": "sticker",
+      "type": "tool",
+      "key": "STICKER"
+    },
+    {
+      "localization_key": "gen_text",
+      "icon": "icon_text",
+      "analytics_source": "text",
+      "type": "tool",
+      "key": "TEXT"
+    },
+    {
+      "localization_key": "gen_add_photo",
+      "icon": "icon_add_photo_outline",
+      "analytics_source": "add_photo",
+      "type": "tool",
+      "key": "PHOTO"
+    },
+    {
+      "localization_key": "gen_lensFlare",
+      "icon": "icon_lens_flare",
+      "analytics_source": "lensflare",
+      "type": "tool",
+      "key": "LENS_FLARE"
+    },
+    {
+      "localization_key": "add_objects_layers_shape",
+      "icon": "icon_shapes",
+      "analytics_source": "add_shape",
+      "type": "tool",
+      "key": "SHAPE"
+    },
+    {
+      "localization_key": "gen_callout",
+      "icon": "icon_callout",
+      "analytics_source": "callout",
+      "type": "tool",
+      "key": "CALLOUT"
+    },
+    {
+      "localization_key": "button_background",
+      "icon": "icon_background",
+      "analytics_source": "background",
+      "type": "tool",
+      "key": "BACKGROUND"
+    },
+    {
+      "localization_key": "collage_layout",
+      "icon": "icon_layout_collage",
+      "analytics_source": "layout",
+      "type": "tool",
+      "key": "LAYOUT"
+    }
+  ],
+  "groups": {
+    "main": [
+      "TEXT",
+      "STICKER",
+      "SHAPE",
+      "PHOTO",
+      "BACKGROUND",
+      "LAYOUT",
+      "LENS_FLARE",
+      "CALLOUT"
+    ]
+  }
+}

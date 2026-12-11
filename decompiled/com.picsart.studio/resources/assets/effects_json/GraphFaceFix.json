@@ -1,0 +1,96 @@
+{
+    "name": "GraphFaceFix",
+    "creator_name": "REffect",
+    "mipmap":{
+        "android-large":[1, 9],
+        "medium-ios-large":[1,7]
+    },
+    "graph": {
+        "source": {
+            "kernel": "Image"
+        },
+
+        "FaceFix": {
+            "kernel": "SmartBlur",
+            "inputs": {
+                "image": "source.value",
+                "max_blur": {},
+                "amount": {},
+                "fade": {
+                    "value": 0
+                },
+                "skip": {
+                    "value": 1
+                }
+            }
+        },
+        "destination": {
+            "kernel": "Image",
+            "inputs": {
+                "value": "FaceFix.output"
+            }
+        }
+    },
+    "params": {
+        "fade": {
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 70,
+            "type": "Int",
+            "minValue": 0,
+            "parameterType": "kParameterInvertFade",
+            "private": true
+        },
+        "fix": {
+            "priority": 1200,
+            "maxValue": 100,
+            "value": 30,
+            "type": "Int",
+            "minValue": 0,
+            "private": false,
+            "graphNode": "FaceFix->max_blur"
+        },
+        "hardness": {
+            "priority": 1300,
+            "maxValue": 100,
+            "value": 50,
+            "type": "Int",
+            "minValue": 0,
+            "private": true,
+            "graphNode": "FaceFix->amount"
+        },
+        "blendmode": {
+            "priority": 1300,
+            "private": true,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ]
+        }
+    }
+}

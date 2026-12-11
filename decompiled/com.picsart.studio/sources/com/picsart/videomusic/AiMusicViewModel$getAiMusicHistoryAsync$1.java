@@ -1,0 +1,71 @@
+package com.picsart.videomusic;
+
+import com.google.gson.Gson;
+import com.vungle.ads.internal.protos.Sdk;
+import java.util.ArrayList;
+import java.util.List;
+import kotlin.Metadata;
+import kotlin.coroutines.intrinsics.CoroutineSingletons;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import myobfuscated.Ck0.w;
+import myobfuscated.Qk0.e;
+import myobfuscated.Rk0.j;
+import myobfuscated.p581al0.q;
+import myobfuscated.p791dl0.A;
+
+/* JADX INFO: loaded from: classes9.dex */
+@Metadata(d1 = {"\u0000\u0010\n\u0002\u0018\u0002\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001*\u00020\u0000H\n¢\u0006\u0004\b\u0003\u0010\u0004"}, d2 = {"Lmyobfuscated/dl0/A;", "", "Lcom/picsart/videomusic/MusicItem;", "<anonymous>", "(Lmyobfuscated/dl0/A;)Ljava/util/List;"}, k = 3, mv = {2, 2, 0})
+@myobfuscated.Ik0.c(c = "com.picsart.videomusic.AiMusicViewModel$getAiMusicHistoryAsync$1", f = "AiMusicViewModel.kt", l = {Sdk.SDKError.Reason.CONFIG_REFRESH_FAILED_VALUE}, m = "invokeSuspend", v = 1)
+final class AiMusicViewModel$getAiMusicHistoryAsync$1 extends SuspendLambda implements e {
+    final /* synthetic */ String $videoSessionId;
+    int label;
+    final /* synthetic */ b this$0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public AiMusicViewModel$getAiMusicHistoryAsync$1(b bVar, String str, myobfuscated.Gk0.b<? super AiMusicViewModel$getAiMusicHistoryAsync$1> bVar2) {
+        super(2, bVar2);
+        this.this$0 = bVar;
+        this.$videoSessionId = str;
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final myobfuscated.Gk0.b<w> create(Object obj, myobfuscated.Gk0.b<?> bVar) {
+        return new AiMusicViewModel$getAiMusicHistoryAsync$1(this.this$0, this.$videoSessionId, bVar);
+    }
+
+    @Override // myobfuscated.Qk0.e
+    public final Object invoke(A a, myobfuscated.Gk0.b<? super List<MusicItem>> bVar) {
+        return ((AiMusicViewModel$getAiMusicHistoryAsync$1) create(a, bVar)).invokeSuspend(w.a);
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Object invokeSuspend(Object obj) {
+        CoroutineSingletons coroutineSingletons = CoroutineSingletons.COROUTINE_SUSPENDED;
+        int i = this.label;
+        if (i == 0) {
+            kotlin.b.b(obj);
+            b bVar = this.this$0;
+            String str = this.$videoSessionId;
+            this.label = 1;
+            if (b.p4(bVar, str, this) == coroutineSingletons) {
+                return coroutineSingletons;
+            }
+        } else {
+            if (i != 1) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            kotlin.b.b(obj);
+        }
+        List<String> listT1 = q.t1((String) ((myobfuscated.p695cT.a) this.this$0.e).d("ai_music_history", ""), new String[]{"\n"}, 0, 6);
+        ArrayList arrayList = new ArrayList();
+        Gson gson = new Gson();
+        for (String str2 : listT1) {
+            if (!q.Y0(str2)) {
+                Object objFromJson = gson.fromJson(str2, (Class<Object>) MusicItem.class);
+                j.i(objFromJson, "fromJson(...)");
+                arrayList.add(objFromJson);
+            }
+        }
+        return arrayList;
+    }
+}

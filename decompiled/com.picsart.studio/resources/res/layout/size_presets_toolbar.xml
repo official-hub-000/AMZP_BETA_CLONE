@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:id="@+id/toolbar_root_view"
+    android:layout_width="match_parent"
+    android:layout_height="56dp"
+    app:layout_scrollFlags="noScroll">
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/back"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/icon_chevron_left"
+        style="@style/Widget.AppCompat.ActionButton"/>
+    <com.ds.picsart.view.text.PicsartTextView
+        android:ellipsize="end"
+        android:layout_gravity="center"
+        android:id="@+id/title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:layout_weight="1"
+        android:textAllCaps="false"/>
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/search"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/icon_search"
+        style="@style/Widget.AppCompat.ActionButton"/>
+</LinearLayout>

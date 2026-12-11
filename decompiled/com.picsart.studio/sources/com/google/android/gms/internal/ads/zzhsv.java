@@ -1,0 +1,24 @@
+package com.google.android.gms.internal.ads;
+
+/* JADX INFO: loaded from: classes5.dex */
+public final class zzhsv extends zziej implements zziga {
+    private zzhsv() {
+        throw null;
+    }
+
+    public /* synthetic */ zzhsv(byte[] bArr) {
+        super(zzhsw.zze);
+    }
+
+    public final zzhsv zza(zzhsy zzhsyVar) {
+        zzbg();
+        ((zzhsw) this.zza).zzh(zzhsyVar);
+        return this;
+    }
+
+    public final zzhsv zzb(int i) {
+        zzbg();
+        ((zzhsw) this.zza).zzi(i);
+        return this;
+    }
+}

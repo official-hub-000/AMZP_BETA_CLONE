@@ -1,0 +1,8 @@
+package com.google.android.gms.internal.ads;
+
+import java.util.concurrent.Executor;
+
+/* JADX INFO: loaded from: classes5.dex */
+public interface zzacl extends Executor {
+    void zza();
+}

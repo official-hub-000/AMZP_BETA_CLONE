@@ -1,0 +1,120 @@
+{
+  "default_subtool": "ntrl1",
+  "effects": [
+    {
+      "identifier": "None",
+      "title": "None",
+      "thumbnail_url": ""
+    },
+    {
+      "identifier": "ntrl1",
+      "title": "__NTRL1__",
+      "effect_type": "json",
+      "json": "NTRL1_v1",
+      "license": "premium",
+      "params": {
+        "intensity": 10
+      },
+      "is_interactive": true
+    },
+    {
+      "identifier": "ntrl2",
+      "title": "__NTRL2__",
+      "effect_type": "json",
+      "json": "NTRL2_v1",
+      "license": "premium",
+      "params": {
+        "intensity": 5
+      },
+      "is_interactive": true
+    },
+    {
+      "identifier": "ntrl3",
+      "title": "__NTRL3__",
+      "effect_type": "json",
+      "json": "NTRL3",
+      "license": "premium",
+      "params": {
+        "intensity": 0
+      },
+      "is_interactive": true
+    },
+    {
+      "identifier": "TL1",
+      "title": "__TL1__",
+      "effect_type": "json",
+      "json": "TL1",
+      "license": "premium",
+      "params": {
+        "intensity": 15
+      },
+      "is_interactive": true
+    },
+    {
+      "identifier": "TL2",
+      "title": "__TL2__",
+      "effect_type": "json",
+      "json": "TL2",
+      "license": "premium",
+      "params": {
+        "intensity": 0
+      },
+      "is_interactive": true
+    },
+    {
+      "identifier": "CLN1_v1",
+      "title": "__CLN1__",
+      "effect_type": "json",
+      "json": "CLN1_v1",
+      "license": "premium",
+      "params": {
+        "intensity": 0
+      },
+      "is_interactive": true
+    },
+    {
+      "identifier": "sft1",
+      "title": "__SFT1__",
+      "effect_type": "json",
+      "json": "sft1",
+      "license": "premium",
+      "params": {
+        "intensity": 0
+      },
+      "is_interactive": true
+    },
+    {
+      "identifier": "sft2",
+      "title": "__SFT2__",
+      "effect_type": "json",
+      "json": "sft2",
+      "license": "premium",
+      "params": {
+        "intensity": 0
+      },
+      "is_interactive": true
+    },
+    {
+      "identifier": "COZY1_v1",
+      "title": "__COZY1__",
+      "effect_type": "json",
+      "json": "COZY1_v1",
+      "license": "premium",
+      "params": {
+        "intensity": 10
+      },
+      "is_interactive": true
+    },
+    {
+      "identifier": "COZY2_v1",
+      "title": "__COZY2__",
+      "effect_type": "json",
+      "json": "COZY2_v1",
+      "license": "premium",
+      "params": {
+        "intensity": 10
+      },
+      "is_interactive": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/similar_stickers_panel"
+    android:layout_width="match_parent"
+    android:layout_height="64dp">
+    <com.ds.picsart.view.loader.PicsartLoader
+        android:layout_gravity="center_vertical"
+        android:id="@+id/similar_loading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_small"
+        android:layout_marginEnd="@dimen/spacing_small"/>
+    <com.picsart.chooser.panel.similar.presenter.SimilarItemsListView
+        android:layout_gravity="center_vertical"
+        android:orientation="horizontal"
+        android:id="@+id/similar_stickers_list"
+        android:clipToPadding="false"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp"/>
+</FrameLayout>

@@ -1,0 +1,106 @@
+{
+    "name": "ColoredDots",
+    "mipmap": {
+      "large": [-1],
+      "medium": [-1],
+      "small": [-1]
+    },
+    "localizedNameKey" : "effect_colored_dots",
+    "types": {
+        "true": {
+            "type": "Bool",
+            "value": true
+        },
+        "int5pType": {
+            "type": "Int",
+            "minValue": 1,
+            "maxValue": 5,
+            "value": 2
+        },
+        "int100pType": {
+            "type": "Int",
+            "minValue": 0,
+            "maxValue": 100
+        },
+        "int180pType": {
+            "type": "Int",
+            "minValue": -180,
+            "maxValue": 180,
+            "value": 0
+        },
+        "fade0pType": {
+            "priority": 1000,
+            "parameterType": "kParameterFade",
+            "type": "Int",
+            "minValue": 0,
+            "maxValue": 100,
+            "value": 0
+        }
+    },
+    "params": {
+        "size": {
+            "base": "int5pType",
+          "priority": 10
+        },
+        "centerToImage": {
+            "base": "true",
+            "private": true
+        },
+        "hue": {
+            "base": "int180pType",
+          "priority": 20
+        },
+        "saturation": {
+            "base": "int100pType",
+            "value": 50,
+            "private": true
+        },
+        "screen": {
+            "base": "int100pType",
+            "value": 50,
+            "private": true
+        },
+        "backgroundColor": {
+            "type": "Color",
+            "value": 0,
+          "priority": 30,
+          "private":true
+        },
+        "fade": {
+          "base":"fade0pType",
+          "priority":40
+        },
+        "blendmode": {
+            "priority": 1500,
+            "type": "Enum",
+            "value": 3,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ]
+        }
+    }
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <selector>
+            <item
+                android:state_checked="true"
+                android:drawable="@drawable/share_instagram_fullsize_ic"/>
+            <item
+                android:state_checked="false"
+                android:drawable="@drawable/share_instagram_square_ic"/>
+        </selector>
+    </item>
+</layer-list>

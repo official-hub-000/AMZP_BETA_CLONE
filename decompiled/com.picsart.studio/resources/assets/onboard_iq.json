@@ -1,0 +1,618 @@
+{
+  "is_enabled": true,
+  "is_local": true,
+  "skip_text": "__gen_skip__",
+  "back_icon": "icon_chevron_left",
+  "show_count": 4,
+  "reset_flow_show_count": 2,
+  "screens": [
+    {
+      "id": "q4",
+      "title": "__growth_welcome_comfort_level__",
+      "description": "____",
+      "button_text": "__growth_next__",
+      "is_single_select": true,
+      "is_next_always_enabled": false,
+      "is_based_on_data": false,
+      "show_skip": true,
+      "show_back": false,
+      "column_count": 1,
+      "source_page": "proficiency"
+    },
+    {
+      "id": "q1",
+      "default_id": "def1",
+      "title": "__growth_what_brings_you__",
+      "description": "__growth_prioritize_relevant_tools__",
+      "button_text": "__growth_next__",
+      "is_next_always_enabled": false,
+      "is_based_on_data": false,
+      "show_skip": false,
+      "show_back": true,
+      "column_count": 1,
+      "shuffle_items": true,
+      "source_page": "segment"
+    },
+    {
+      "id": "q2",
+      "title": "__growth_what_you_create__",
+      "description": "__Pick as many as you want.__",
+      "button_text": "__growth_next__",
+      "is_next_always_enabled": false,
+      "is_based_on_data": true,
+      "show_skip": false,
+      "show_back": true,
+      "column_count": 2,
+      "shuffle_items": true,
+      "source_page": "content"
+    },
+    {
+      "id": "q3",
+      "default_id": "def3",
+      "title": "__growth_where_you_hear__",
+      "description": "__growth_select_all_apply__",
+      "button_text": "__growth_finish__",
+      "is_next_always_enabled": true,
+      "is_based_on_data": false,
+      "show_skip": false,
+      "show_back": true,
+      "column_count": 3,
+      "shuffle_items": true,
+      "source_page": "social"
+    }
+  ],
+  "items": [
+    {
+      "id": "q1_Fun_or_Artistic_expression",
+      "parent_id": "def1",
+      "priority": 1,
+      "text": "__growth_fun_art_expression__",
+      "icon_name": "icon_fun",
+      "image_url": "https://pastatic.picsart.com/cms-pastatic/9eb610f4-5436-4852-8c9e-6414e024dfdc.webp"
+    },
+    {
+      "id": "q1_Hobby",
+      "parent_id": "def1",
+      "priority": 2,
+      "text": "__growth_hobby__",
+      "icon_name": "icon_hobby",
+      "image_url": "https://pastatic.picsart.com/cms-pastatic/c2cf54df-3f28-42eb-bc9d-46525169ff53.webp"
+    },
+    {
+      "id": "q1_School/Uni",
+      "parent_id": "def1",
+      "priority": 3,
+      "text": "__growth_school_uni__",
+      "icon_name": "icon_school",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/f022f044-9cbb-4390-96cc-cff221c0a2c7.jpg"
+    },
+    {
+      "id": "q1_Side_Hustle",
+      "parent_id": "def1",
+      "priority": 4,
+      "text": "__growth_side_hustle__",
+      "icon_name": "icon_beginner",
+      "image_url": "https://pastatic.picsart.com/cms-pastatic/d849a7f5-2a01-43ef-a75d-fbd311549224.webp"
+    },
+    {
+      "id": "q1_Own_businness",
+      "parent_id": "def1",
+      "priority": 5,
+      "text": "__growth_own_business__",
+      "icon_name": "icon_advanced",
+      "image_url": "https://pastatic.picsart.com/cms-pastatic/e7b2e109-b654-4eed-a105-24317c5d1e91.webp"
+    },
+    {
+      "id": "q1_Full_time_job",
+      "parent_id": "def1",
+      "priority": 6,
+      "text": "__growth_full_time_job__",
+      "icon_name": "icon_job",
+      "image_url": "https://pastatic.picsart.com/cms-pastatic/c7641eaf-d6de-4697-aac0-31084660cbae.webp",
+      "option": {
+        "title": "__growth_size_of_company__",
+        "items": [
+          {
+            "id": "id1",
+            "title": "__growth_two_employees__"
+          },
+          {
+            "id": "id2",
+            "title": "__growth_eleven_employees__"
+          },
+          {
+            "id": "id3",
+            "title": "__growth_fifty_employees__"
+          },
+          {
+            "id": "id4",
+            "title": "__growth_more_employees__"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2_Fun_Selfie_editing",
+      "parent_id": "q1_Fun_or_Artistic_expression",
+      "text": "__growth_selfie_editing__",
+      "icon_name": "icon_edit_photo",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/375bccfe-d79e-4625-b7ea-43a6415b530e.png"
+    },
+    {
+      "id": "q2_Fun_Memes",
+      "parent_id": "q1_Fun_or_Artistic_expression",
+      "text": "__subscription_memes__",
+      "icon_name": "icon_emoji_like_outline",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/f82184e2-195a-42d5-910c-4f4cd902d33d.png"
+    },
+    {
+      "id": "q2_Fun_Social_media_content",
+      "parent_id": "q1_Fun_or_Artistic_expression",
+      "text": "__growth_soc_media__",
+      "icon_name": "icon_crop_instagram_portrait",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/ccd3cd22-b93c-4d0a-b964-24e7a26e1ba4.png"
+    },
+    {
+      "id": "q2_Fun_Scrapbooking/Collages",
+      "parent_id": "q1_Fun_or_Artistic_expression",
+      "text": "__growth_scrapbooking_collages__",
+      "icon_name": "icon_layout_collage",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/cf84d4dd-25cc-4fba-b4e7-45c80830929b.png"
+    },
+    {
+      "id": "q2_Fun_Video_editing",
+      "parent_id": "q1_Fun_or_Artistic_expression",
+      "text": "__growth_video_editing__",
+      "icon_name": "icon_video_editor",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/eb49ca9f-7ad7-4b2f-809d-86bc82a18592.png"
+    },
+    {
+      "id": "q2_Fun_Fan_art/art",
+      "parent_id": "q1_Fun_or_Artistic_expression",
+      "text": "__growth_fan_art__",
+      "icon_name": "icon_advanced",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/8c55808b-e6b3-43d5-a31c-2eb3ae51cba8.png"
+    },
+    {
+      "id": "q2_Fun_School_project",
+      "parent_id": "q1_Fun_or_Artistic_expression",
+      "text": "__growth_school_project__",
+      "icon_name": "icon_create",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/687ca62f-3b62-4bfc-9225-32854fe04cdb.png"
+    },
+    {
+      "id": "q2_Fun_Photo_touch-ups",
+      "parent_id": "q1_Fun_or_Artistic_expression",
+      "text": "__growth_photo_touchups__",
+      "icon_name": "icon_ai_tools",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/982049e0-6ee0-4d52-9cc9-aeeeb701d6ab.png"
+    },
+    {
+      "id": "q2_Fun_Drawings",
+      "parent_id": "q1_Fun_or_Artistic_expression",
+      "text": "__create_flow_drawings__",
+      "icon_name": "icon_sketch",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/dca7daf0-421d-41ed-b20f-74164c312a08.png"
+    },
+    {
+      "id": "q2_Fun_Just_exploring",
+      "parent_id": "q1_Fun_or_Artistic_expression",
+      "text": "__growth_just_exploring__",
+      "icon_name": "icon_discover_outline",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/bb94031c-99f1-47b1-a314-a02555a0c123.png"
+    },
+    {
+      "id": "q2_Hobby_Selfie_editing",
+      "parent_id": "q1_Hobby",
+      "text": "__growth_selfie_editing__",
+      "icon_name": "icon_edit_photo",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/375bccfe-d79e-4625-b7ea-43a6415b530e.png"
+    },
+    {
+      "id": "q2_Hobby_Memes",
+      "parent_id": "q1_Hobby",
+      "text": "__subscription_memes__",
+      "icon_name": "icon_emoji_like_outline",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/f82184e2-195a-42d5-910c-4f4cd902d33d.png"
+    },
+    {
+      "id": "q2_Hobby_Social_media_content",
+      "parent_id": "q1_Hobby",
+      "text": "__growth_soc_media__",
+      "icon_name": "icon_crop_instagram_portrait",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/ccd3cd22-b93c-4d0a-b964-24e7a26e1ba4.png"
+    },
+    {
+      "id": "q2_Hobby_Scrapbooking/Collages",
+      "parent_id": "q1_Hobby",
+      "text": "__growth_scrapbooking_collages__",
+      "icon_name": "icon_layout_collage",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/cf84d4dd-25cc-4fba-b4e7-45c80830929b.png"
+    },
+    {
+      "id": "q2_Hobby_Video_editing",
+      "parent_id": "q1_Hobby",
+      "text": "__growth_video_editing__",
+      "icon_name": "icon_video_editor",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/eb49ca9f-7ad7-4b2f-809d-86bc82a18592.png"
+    },
+    {
+      "id": "q2_Hobby_Fan_art/art",
+      "parent_id": "q1_Hobby",
+      "text": "__growth_fan_art__",
+      "icon_name": "icon_advanced",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/8c55808b-e6b3-43d5-a31c-2eb3ae51cba8.png"
+    },
+    {
+      "id": "q2_Hobby_School_project",
+      "parent_id": "q1_Hobby",
+      "text": "__growth_school_project__",
+      "icon_name": "icon_create",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/687ca62f-3b62-4bfc-9225-32854fe04cdb.png"
+    },
+    {
+      "id": "q2_Hobby_Photo_touch-ups",
+      "parent_id": "q1_Hobby",
+      "text": "__growth_photo_touchups__",
+      "icon_name": "icon_ai_tools",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/982049e0-6ee0-4d52-9cc9-aeeeb701d6ab.png"
+    },
+    {
+      "id": "q2_Hobby_Drawings",
+      "parent_id": "q1_Hobby",
+      "text": "__create_flow_drawings__",
+      "icon_name": "icon_sketch",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/dca7daf0-421d-41ed-b20f-74164c312a08.png"
+    },
+    {
+      "id": "q2_Hobby_Just_exploring",
+      "parent_id": "q1_Hobby",
+      "text": "__growth_just_exploring__",
+      "icon_name": "icon_discover_outline",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/bb94031c-99f1-47b1-a314-a02555a0c123.png"
+    },
+    {
+      "id": "q2_School/Uni_Selfie_editing",
+      "parent_id": "q1_School/Uni",
+      "text": "__growth_selfie_editing__",
+      "icon_name": "icon_edit_photo",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/375bccfe-d79e-4625-b7ea-43a6415b530e.png"
+    },
+    {
+      "id": "q2_School/Uni_Memes",
+      "parent_id": "q1_School/Uni",
+      "text": "__subscription_memes__",
+      "icon_name": "icon_emoji_like_outline",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/f82184e2-195a-42d5-910c-4f4cd902d33d.png"
+    },
+    {
+      "id": "q2_School/Uni_Social_media_content",
+      "parent_id": "q1_School/Uni",
+      "text": "__growth_soc_media__",
+      "icon_name": "icon_crop_instagram_portrait",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/ccd3cd22-b93c-4d0a-b964-24e7a26e1ba4.png"
+    },
+    {
+      "id": "q2_School/Uni_Scrapbooking/Collages",
+      "parent_id": "q1_School/Uni",
+      "text": "__growth_scrapbooking_collages__",
+      "icon_name": "icon_layout_collage",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/cf84d4dd-25cc-4fba-b4e7-45c80830929b.png"
+    },
+    {
+      "id": "q2_School/Uni_Video_editing",
+      "parent_id": "q1_School/Uni",
+      "text": "__growth_video_editing__",
+      "icon_name": "icon_video_editor",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/eb49ca9f-7ad7-4b2f-809d-86bc82a18592.png"
+    },
+    {
+      "id": "q2_School/Uni_Fan_art/art",
+      "parent_id": "q1_School/Uni",
+      "text": "__growth_fan_art__",
+      "icon_name": "icon_advanced",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/8c55808b-e6b3-43d5-a31c-2eb3ae51cba8.png"
+    },
+    {
+      "id": "q2_School/Uni_School_project",
+      "parent_id": "q1_School/Uni",
+      "text": "__growth_school_project__",
+      "icon_name": "icon_create",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/687ca62f-3b62-4bfc-9225-32854fe04cdb.png"
+    },
+    {
+      "id": "q2_School/Uni_Photo_touch-ups",
+      "parent_id": "q1_School/Uni",
+      "text": "__growth_photo_touchups__",
+      "icon_name": "icon_ai_tools",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/982049e0-6ee0-4d52-9cc9-aeeeb701d6ab.png"
+    },
+    {
+      "id": "q2_School/Uni_Drawings",
+      "parent_id": "q1_School/Uni",
+      "text": "__create_flow_drawings__",
+      "icon_name": "icon_sketch",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/dca7daf0-421d-41ed-b20f-74164c312a08.png"
+    },
+    {
+      "id": "q2_School/Uni_Just_exploring",
+      "parent_id": "q1_School/Uni",
+      "text": "__growth_just_exploring__",
+      "icon_name": "icon_discover_outline",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/bb94031c-99f1-47b1-a314-a02555a0c123.png"
+    },
+    {
+      "id": "q2_Side_Hustle_Photo_touchups",
+      "parent_id": "q1_Side_Hustle",
+      "text": "__growth_photo_touchup__",
+      "icon_name": "icon_edit_photo",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/0cb020b0-f176-4db3-9db8-c8099ae836be.png"
+    },
+    {
+      "id": "q2_Side_Hustle_Video_editing",
+      "parent_id": "q1_Side_Hustle",
+      "text": "__growth_video_editing__",
+      "icon_name": "icon_crop_instagram_portrait",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/a18d37e3-db8d-4cb2-889f-f7a118e52a63.png"
+    },
+    {
+      "id": "q2_Side_Hustle_Logos_and_graphics",
+      "parent_id": "q1_Side_Hustle",
+      "text": "__growth_logos_graphics__",
+      "icon_name": "icon_flash_on",
+      "image_url": "https://pastatic.picsart.com/cms-pastatic/2667c967-c917-4a71-b000-7f085fb38843.webp"
+    },
+    {
+      "id": "q2_Side_Hustle_Print_and_merch",
+      "parent_id": "q1_Side_Hustle",
+      "text": "__growth_print_merch__",
+      "icon_name": "icon_poster",
+      "image_url": "https://pastatic.picsart.com/cms-pastatic/69e7ded9-48ea-401e-8b8c-3b372b3cf93c.webp"
+    },
+    {
+      "id": "q2_Side_Hustle_Ads_and_promos",
+      "parent_id": "q1_Side_Hustle",
+      "text": "__growth_ads_promos__",
+      "icon_name": "icon_ads",
+      "image_url": "https://pastatic.picsart.com/cms-pastatic/e4b09e78-d2a9-4b09-9021-45214aad93f7.png"
+    },
+    {
+      "id": "q2_Side_Hustle_Product_shots",
+      "parent_id": "q1_Side_Hustle",
+      "text": "__growth_product_shots__",
+      "icon_name": "icon_advanced",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/f1995d09-fe9a-4c92-b13d-b645f48140a3.png"
+    },
+    {
+      "id": "q2_Side_Hustle_Events",
+      "parent_id": "q1_Side_Hustle",
+      "text": "__growth_events__",
+      "icon_name": "icon_fun",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/adcd0fee-5fb6-4d6f-b57e-b8b04bfbcfb6.png"
+    },
+    {
+      "id": "q2_Side_Hustle_Just exploring",
+      "parent_id": "q1_Side_Hustle",
+      "text": "__growth_just_exploring__",
+      "icon_name": "icon_discover_outline",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/bb94031c-99f1-47b1-a314-a02555a0c123.png"
+    },
+    {
+      "id": "q2_Businness_Photo_touchups",
+      "parent_id": "q1_Own_businness",
+      "text": "__growth_photo_touchup__",
+      "icon_name": "icon_edit_photo",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/0cb020b0-f176-4db3-9db8-c8099ae836be.png"
+    },
+    {
+      "id": "q2_Businness_Video_editing",
+      "parent_id": "q1_Own_businness",
+      "text": "__growth_video_editing__",
+      "icon_name": "icon_crop_instagram_portrait",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/a18d37e3-db8d-4cb2-889f-f7a118e52a63.png"
+    },
+    {
+      "id": "q2_Businness_Logos_and_graphics",
+      "parent_id": "q1_Own_businness",
+      "text": "__growth_logos_graphics__",
+      "icon_name": "icon_flash_on",
+      "image_url": "https://pastatic.picsart.com/cms-pastatic/2667c967-c917-4a71-b000-7f085fb38843.webp"
+    },
+    {
+      "id": "q2_Businness_Print_and_merch",
+      "parent_id": "q1_Own_businness",
+      "text": "__growth_print_merch__",
+      "icon_name": "icon_poster",
+      "image_url": "https://pastatic.picsart.com/cms-pastatic/69e7ded9-48ea-401e-8b8c-3b372b3cf93c.webp"
+    },
+    {
+      "id": "q2_Businness_Ads_and_promos",
+      "parent_id": "q1_Own_businness",
+      "text": "__growth_ads_promos__",
+      "icon_name": "icon_ads",
+      "image_url": "https://pastatic.picsart.com/cms-pastatic/e4b09e78-d2a9-4b09-9021-45214aad93f7.png"
+    },
+    {
+      "id": "q2_Businness_Product_shots",
+      "parent_id": "q1_Own_businness",
+      "text": "__growth_product_shots__",
+      "icon_name": "icon_advanced",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/f1995d09-fe9a-4c92-b13d-b645f48140a3.png"
+    },
+    {
+      "id": "q2_Businness_Events",
+      "parent_id": "q1_Own_businness",
+      "text": "__growth_events__",
+      "icon_name": "icon_fun",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/adcd0fee-5fb6-4d6f-b57e-b8b04bfbcfb6.png"
+    },
+    {
+      "id": "q2_Businness_Just exploring",
+      "parent_id": "q1_Own_businness",
+      "text": "__growth_just_exploring__",
+      "icon_name": "icon_discover_outline",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/bb94031c-99f1-47b1-a314-a02555a0c123.png"
+    },
+    {
+      "id": "q2_Job_Photo_touchups",
+      "parent_id": "q1_Full_time_job",
+      "text": "__growth_photo_touchup__",
+      "icon_name": "icon_edit_photo",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/0cb020b0-f176-4db3-9db8-c8099ae836be.png"
+    },
+    {
+      "id": "q2_Job_Video_editing",
+      "parent_id": "q1_Full_time_job",
+      "text": "__growth_video_editing__",
+      "icon_name": "icon_crop_instagram_portrait",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/a18d37e3-db8d-4cb2-889f-f7a118e52a63.png"
+    },
+    {
+      "id": "q2_Job_Logos_and_graphics",
+      "parent_id": "q1_Full_time_job",
+      "text": "__growth_logos_graphics__",
+      "icon_name": "icon_flash_on",
+      "image_url": "https://pastatic.picsart.com/cms-pastatic/2667c967-c917-4a71-b000-7f085fb38843.webp"
+    },
+    {
+      "id": "q2_Job_Print_and_merch",
+      "parent_id": "q1_Full_time_job",
+      "text": "__growth_print_merch__",
+      "icon_name": "icon_poster",
+      "image_url": "https://pastatic.picsart.com/cms-pastatic/69e7ded9-48ea-401e-8b8c-3b372b3cf93c.webp"
+    },
+    {
+      "id": "q2_Job_Ads_and_promos",
+      "parent_id": "q1_Full_time_job",
+      "text": "__growth_ads_promos__",
+      "icon_name": "icon_ads",
+      "image_url": "https://pastatic.picsart.com/cms-pastatic/e4b09e78-d2a9-4b09-9021-45214aad93f7.png"
+    },
+    {
+      "id": "q2_Job_Product_shots",
+      "parent_id": "q1_Full_time_job",
+      "text": "__growth_product_shots__",
+      "icon_name": "icon_advanced",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/f1995d09-fe9a-4c92-b13d-b645f48140a3.png"
+    },
+    {
+      "id": "q2_Job_Events",
+      "parent_id": "q1_Full_time_job",
+      "text": "__growth_events__",
+      "icon_name": "icon_fun",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/adcd0fee-5fb6-4d6f-b57e-b8b04bfbcfb6.png"
+    },
+    {
+      "id": "q2_Job_Just exploring",
+      "parent_id": "q1_Full_time_job",
+      "text": "__growth_just_exploring__",
+      "icon_name": "icon_discover_outline",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/bb94031c-99f1-47b1-a314-a02555a0c123.png"
+    },
+    {
+      "id": "q3_Friends_family",
+      "parent_id": "def3",
+      "text": "__growth_friends_family__",
+      "icon_name": "icon_influencer_filled",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/9634584e-3cc2-4c55-b8e7-25e4198f241b.png"
+    },
+    {
+      "id": "q3_Facebook",
+      "parent_id": "def3",
+      "text": "Facebook",
+      "icon_name": "icon_facebook",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/d2e5562f-bad0-43cb-9d83-6180ffdf8fdb.png"
+    },
+    {
+      "id": "q3_Instagram",
+      "parent_id": "def3",
+      "text": "Instagram",
+      "icon_name": "icon_instagram",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/8a4fbf51-5b3e-4632-8189-9986482e76c7.png"
+    },
+    {
+      "id": "q3_TikTok",
+      "parent_id": "def3",
+      "text": "TikTok",
+      "icon_name": "icon_tik_tok",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/38284959-5ad1-4e12-b94f-5435a4fcd062.png"
+    },
+    {
+      "id": "q3_YouTube",
+      "parent_id": "def3",
+      "text": "YouTube",
+      "icon_name": "icon_you_tube",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/5c4bd7c0-2c21-42c3-84aa-b9fa810065dc.png"
+    },
+    {
+      "id": "q3_Google",
+      "parent_id": "def3",
+      "text": "Google",
+      "icon_name": "icon_search",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/0b2ffcbb-4103-468a-aac1-cfe95d7c8ceb.png"
+    },
+    {
+      "id": "q3_Bing",
+      "parent_id": "def3",
+      "text": "Bing",
+      "icon_name": "icon_poster",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/99021f6e-b56d-4080-a0c4-80a8cf3b88f8.png"
+    },
+    {
+      "id": "q3_TV",
+      "parent_id": "def3",
+      "text": "TV",
+      "icon_name": "icon_home_outline",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/a8167e53-9f47-465b-9021-27e7c4b6c1f4.png"
+    },
+    {
+      "id": "q3_Billboards",
+      "parent_id": "def3",
+      "text": "Billboards",
+      "icon_name": "icon_ads",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/684662e7-4124-4b43-acb2-5b89d3b2a4a3.png"
+    },
+    {
+      "id": "q3_Event",
+      "parent_id": "def3",
+      "text": "Event",
+      "icon_name": "icon_fun",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/5af1a44e-bf81-4801-b224-33867b701917.png"
+    },
+    {
+      "id": "q3_AI_assistants",
+      "parent_id": "def3",
+      "text": "AI assistants",
+      "icon_name": "icon_discover_filled",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/4ee09061-85ba-4291-b4c8-699c2ff1b9d3.jpg"
+    },
+    {
+      "id": "q3_Other",
+      "parent_id": "def3",
+      "text": "Other",
+      "icon_name": "icon_bulk",
+      "image_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/e064ce82-9e37-47ce-a086-67cdc2da6d8d.png"
+    },
+    {
+      "id": "q4_Beginner",
+      "priority": 1,
+      "text": "__growth_im_new__",
+      "icon_name": "icon_beginner",
+      "image_url": "https://pastatic.picsart.com/cms-pastatic/713c4b25-8750-4392-a2e0-f7450fdac21d.png"
+    },
+    {
+      "id": "q4_Medium",
+      "priority": 2,
+      "text": "__growth_ive_got_basics__",
+      "icon_name": "icon_learn",
+      "image_url": "https://pastatic.picsart.com/cms-pastatic/eb267996-5b0e-4ab0-a8e3-d78def9da68a.png"
+    },
+    {
+      "id": "q4_Advanced",
+      "priority": 3,
+      "text": "__growth_know_doing__",
+      "icon_name": "icon_flash_on",
+      "image_url": "https://pastatic.picsart.com/cms-pastatic/88497420-f2a7-4ff8-9f19-d060fdac6419.png"
+    }
+  ]
+}

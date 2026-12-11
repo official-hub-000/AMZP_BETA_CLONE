@@ -1,0 +1,19 @@
+package myobfuscated.B1;
+
+import android.os.Process;
+
+/* JADX INFO: loaded from: classes3.dex */
+public final class m extends Thread {
+    public final int a;
+
+    public m(Runnable runnable) {
+        super(runnable, "fonts-androidx");
+        this.a = 10;
+    }
+
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        Process.setThreadPriority(this.a);
+        super.run();
+    }
+}

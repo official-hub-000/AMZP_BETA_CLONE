@@ -1,0 +1,68 @@
+package androidx.constraintlayout.widget;
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.util.AttributeSet;
+import android.view.View;
+import myobfuscated.p1440n1.f;
+
+/* JADX INFO: loaded from: classes.dex */
+public class Guideline extends View {
+    public boolean a;
+
+    public Guideline(Context context) {
+        super(context);
+        this.a = true;
+        super.setVisibility(8);
+    }
+
+    public Guideline(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet);
+        this.a = true;
+        super.setVisibility(8);
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(0, 0);
+    }
+
+    public void setFilterRedundantCalls(boolean z) {
+        this.a = z;
+    }
+
+    public void setGuidelineBegin(int i) {
+        f fVar = (f) getLayoutParams();
+        if (this.a && fVar.a == i) {
+            return;
+        }
+        fVar.a = i;
+        setLayoutParams(fVar);
+    }
+
+    public void setGuidelineEnd(int i) {
+        f fVar = (f) getLayoutParams();
+        if (this.a && fVar.b == i) {
+            return;
+        }
+        fVar.b = i;
+        setLayoutParams(fVar);
+    }
+
+    public void setGuidelinePercent(float f) {
+        f fVar = (f) getLayoutParams();
+        if (this.a && fVar.c == f) {
+            return;
+        }
+        fVar.c = f;
+        setLayoutParams(fVar);
+    }
+
+    @Override // android.view.View
+    public void setVisibility(int i) {
+    }
+}

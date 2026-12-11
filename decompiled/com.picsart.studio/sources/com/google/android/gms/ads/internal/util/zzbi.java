@@ -1,0 +1,12 @@
+package com.google.android.gms.ads.internal.util;
+
+import com.google.android.gms.internal.ads.zzatq;
+import com.google.android.gms.internal.ads.zzcgd;
+
+/* JADX INFO: loaded from: classes4.dex */
+final class zzbi extends zzcgd implements zzatq {
+    @Override // com.google.android.gms.internal.ads.zzatq
+    public final void zza(Object obj) {
+        zzc(obj);
+    }
+}

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "groups": {
+    "main": [
+      "fit",
+      "fill",
+      "split",
+      "crop",
+      "delete",
+      "project_volume",
+      "duplicate"
+    ]
+  },
+  "items": [
+    {
+      "key": "fill",
+      "type": "tool",
+      "localization_key": "gen_fill",
+      "icon": "icon_fill_new"
+    },
+    {
+      "key": "fit",
+      "type": "tool",
+      "localization_key": "editor_fit",
+      "icon": "icon_fit_image"
+    },
+    {
+      "key": "split",
+      "type": "tool",
+      "localization_key": "gen_split",
+      "icon": "icon_split"
+    },
+    {
+      "key": "crop",
+      "type": "tool",
+      "icon": "icon_crop",
+      "localization_key": "gen_crop"
+    },
+    {
+      "key": "delete",
+      "type": "tool",
+      "localization_key": "gen_delete",
+      "icon": "icon_delete"
+    },
+    {
+      "key": "project_volume",
+      "type": "tool",
+      "localization_key": "video_music_volume",
+      "icon": "icon_sound_on"
+    },
+    {
+      "key": "duplicate",
+      "type": "tool",
+      "localization_key": "gen_duplicate",
+      "icon": "icon_duplicate"
+    }
+  ],
+  "nexts": {
+    "fit": "fill",
+    "fill": "fit"
+  },
+  "badge_config": {
+    "session_count": 3
+  }
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fresco="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/tooltip_main_view"
+    android:paddingLeft="@dimen/tooltip_large_margin"
+    android:paddingRight="@dimen/tooltip_large_margin"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/tooltip_min_height">
+    <LinearLayout
+        android:orientation="vertical"
+        android:paddingRight="@dimen/tooltip_media_wight"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignTop="@+id/media_view"
+        android:layout_alignParentLeft="true"
+        android:layout_centerVertical="true"
+        android:layout_alignParentStart="true">
+        <include
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/tooltip_small_margin"
+            layout="@layout/tooltip_title_layout"/>
+        <include
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            layout="@layout/tooltip_subtitle_layout"/>
+    </LinearLayout>
+    <com.picsart.studio.reusableviews.mediaView.MediaView
+        android:id="@+id/media_view"
+        android:layout_width="80dp"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_alignParentEnd="true"
+        fresco:component="tooltip"/>
+</RelativeLayout>

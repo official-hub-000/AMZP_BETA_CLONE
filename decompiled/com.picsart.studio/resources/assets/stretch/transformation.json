@@ -1,0 +1,62 @@
+{
+  "graph": {
+	"projection": {
+	  "inputs": {
+		"bottom": "displayHeight.output",
+		"left": {"value":  0.0},
+		"right": "displayWidth.output",
+		"top": {"value": 0.0}
+	  },
+	  "kernel": "OrthoM"
+	},
+	"displaySize": {
+	  "kernel": "Point2i"
+	},
+	"displaySizeSplitted": {
+	  "kernel": "Point",
+	  "inputs": {
+		"point": "displaySize.value"
+	  }
+	},
+	"displayWidth": {
+	  "kernel": "Cast",
+	  "inputs": {
+		"input": "displaySizeSplitted.x"
+	  }
+	},
+	"displayHeight": {
+	  "kernel": "Cast",
+	  "inputs": {
+		"input": "displaySizeSplitted.y"
+	  }
+	},
+	"backgroundColor": {
+	  "kernel": "ARGB_8888",
+	  "set-inputs": {
+		"value": [
+		  255,
+		  20,
+		  20,
+		  20
+		]
+	  }
+	},
+	"projection_v": {
+	  "inputs": {
+		"value": "projection.output"
+	  },
+	  "kernel": "Buffer"
+	},
+	"target": {
+	  "inputs": {
+		"source": {},
+		"size": "displaySize.value",
+		"model": {},
+		"projection": "projection_v.value",
+		"color": "backgroundColor.value",
+		"vertices": {}
+	  },
+	  "kernel": "TransformationTarget"
+	}
+  }
+}

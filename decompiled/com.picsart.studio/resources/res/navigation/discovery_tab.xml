@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/discovery"
+    app:startDestination="@+id/discovery_fragment">
+    <fragment
+        android:name="com.picsart.discovery.impl.ui.main.DiscoveryFragment"
+        android:id="@+id/discovery_fragment"/>
+</navigation>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/light_canvas"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/pager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+    <FrameLayout
+        android:layout_gravity="bottom|center_horizontal"
+        android:id="@+id/tab_container"
+        android:background="@drawable/content_provider_tabs_bg"
+        android:padding="2dp"
+        android:visibility="gone"
+        android:clipToPadding="false"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/content_provider_tab_size"
+        android:layout_marginBottom="30dp"
+        android:translationY="66dp"
+        android:elevation="8dp"
+        app:layout_behavior="com.picsart.search.ui.util.BottomNavigationBehavior">
+        <View
+            android:layout_gravity="center_vertical"
+            android:id="@+id/indicator"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"/>
+        <com.google.android.material.tabs.TabLayout
+            android:layout_gravity="center_vertical"
+            android:id="@+id/content_provider_tabs"
+            android:background="@color/transparent"
+            android:visibility="visible"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            app:tabGravity="center"
+            app:tabIndicator="@null"
+            app:tabMaxWidth="0dp"
+            app:tabMode="fixed"
+            app:tabRippleColor="@null"
+            app:tabTextAppearance="@style/SearchContentProviderTabTheme"
+            app:tabTextColor="@color/light_typography"/>
+    </FrameLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

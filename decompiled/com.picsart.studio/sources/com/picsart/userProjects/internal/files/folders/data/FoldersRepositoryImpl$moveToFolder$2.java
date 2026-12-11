@@ -1,0 +1,59 @@
+package com.picsart.userProjects.internal.files.folders.data;
+
+import java.util.List;
+import kotlin.Metadata;
+import kotlin.coroutines.intrinsics.CoroutineSingletons;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import myobfuscated.Ck0.w;
+import myobfuscated.Gk0.b;
+import myobfuscated.Ik0.c;
+import myobfuscated.Qk0.e;
+import myobfuscated.SC.j;
+import myobfuscated.p791dl0.A;
+
+/* JADX INFO: loaded from: classes9.dex */
+@Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0006\u001a\u001a\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00040\u00030\u0002\u0012\u0004\u0012\u00020\u00050\u0001*\u00020\u0000H\n¢\u0006\u0004\b\u0006\u0010\u0007"}, d2 = {"Lmyobfuscated/dl0/A;", "Lmyobfuscated/SC/j;", "Lmyobfuscated/PM/b;", "", "Lmyobfuscated/Oi/j;", "Lmyobfuscated/PM/c;", "<anonymous>", "(Lmyobfuscated/dl0/A;)Lmyobfuscated/SC/j;"}, k = 3, mv = {2, 2, 0})
+@c(c = "com.picsart.userProjects.internal.files.folders.data.FoldersRepositoryImpl$moveToFolder$2", f = "FoldersRepositoryImpl.kt", l = {83}, m = "invokeSuspend", v = 1)
+final class FoldersRepositoryImpl$moveToFolder$2 extends SuspendLambda implements e {
+    final /* synthetic */ List<String> $fileIds;
+    final /* synthetic */ String $parentFolderId;
+    int label;
+    final /* synthetic */ a this$0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public FoldersRepositoryImpl$moveToFolder$2(a aVar, List<String> list, String str, b<? super FoldersRepositoryImpl$moveToFolder$2> bVar) {
+        super(2, bVar);
+        this.this$0 = aVar;
+        this.$fileIds = list;
+        this.$parentFolderId = str;
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final b<w> create(Object obj, b<?> bVar) {
+        return new FoldersRepositoryImpl$moveToFolder$2(this.this$0, this.$fileIds, this.$parentFolderId, bVar);
+    }
+
+    @Override // myobfuscated.Qk0.e
+    public final Object invoke(A a, b<? super j<myobfuscated.PM.b<List<myobfuscated.p294Oi.j>>, myobfuscated.PM.c>> bVar) {
+        return ((FoldersRepositoryImpl$moveToFolder$2) create(a, bVar)).invokeSuspend(w.a);
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Object invokeSuspend(Object obj) {
+        CoroutineSingletons coroutineSingletons = CoroutineSingletons.COROUTINE_SUSPENDED;
+        int i = this.label;
+        if (i != 0) {
+            if (i != 1) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            kotlin.b.b(obj);
+            return obj;
+        }
+        kotlin.b.b(obj);
+        FoldersApiService foldersApiService = this.this$0.c;
+        myobfuscated.p2343zd0.b bVar = new myobfuscated.p2343zd0.b(this.$fileIds, this.$parentFolderId);
+        this.label = 1;
+        Object objMoveToFolder = foldersApiService.moveToFolder(bVar, this);
+        return objMoveToFolder == coroutineSingletons ? coroutineSingletons : objMoveToFolder;
+    }
+}

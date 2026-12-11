@@ -1,0 +1,116 @@
+{
+    "graph": {
+        "max_angle": {
+            "inputs": {
+                "x": "params:amount.value",
+                "y": {
+                    "value": 0.9
+                }
+            },
+            "kernel": "Mul"
+        },
+        "oilpainting": {
+            "inputs": {
+                "max_angle": "max_angle.output",
+                "radius": "radius.output",
+                "sigma_d": "sigma_d.output",
+                "sigma_g": "sigma_g.output",
+                "sigma_t": "sigma_t.output",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "OilPainting"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "oilpainting.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        },
+        "radius": {
+            "inputs": {
+                "x": "params:amount.value",
+                "y": {
+                    "value": 0.2
+                }
+            },
+            "kernel": "Mul"
+        },
+        "sigma_d": {
+            "inputs": {
+                "x": "params:amount.value",
+                "y": {
+                    "value": 0.2
+                }
+            },
+            "kernel": "Mul"
+        },
+        "sigma_g": {
+            "inputs": {
+                "x": "sigma_d.output",
+                "y": {
+                    "value": 2.0
+                }
+            },
+            "kernel": "Div"
+        },
+        "sigma_t": {
+            "inputs": {
+                "x": "params:amount.value",
+                "y": {
+                    "value": 0.4
+                }
+            },
+            "kernel": "Mul"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "name": "Oil_Painting",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "auto_value": "(width*height - 3264*2448) * 14 / (512*384 - 3264*2448) + (width*height - 512*384) * 80 / (3264*2448 - 512*384)",
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "amount",
+            "source": "inputs:input_image",
+            "type": "int",
+            "value": 50
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "name": "blend",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        },
+        {
+            "name": "fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

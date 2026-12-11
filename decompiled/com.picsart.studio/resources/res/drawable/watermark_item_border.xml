@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="false">
+        <shape>
+            <corners android:radius="2dp"/>
+            <solid android:color="@color/canvas"/>
+            <stroke
+                android:width="0.5dp"
+                android:color="@color/gray_c"
+                android:dashWidth="4dp"
+                android:dashGap="4dp"/>
+            <padding
+                android:left="1dp"
+                android:top="1dp"
+                android:right="1dp"
+                android:bottom="1dp"/>
+        </shape>
+    </item>
+    <item android:state_selected="true">
+        <shape>
+            <corners android:radius="2dp"/>
+            <solid android:color="@color/canvas"/>
+            <stroke
+                android:width="2dp"
+                android:color="@color/invite_friends_light_blue"/>
+            <padding
+                android:left="1dp"
+                android:top="1dp"
+                android:right="1dp"
+                android:bottom="1dp"/>
+        </shape>
+    </item>
+</selector>

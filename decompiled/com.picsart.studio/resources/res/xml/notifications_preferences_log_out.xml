@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <Preference
+        android:fragment="com.picsart.notifications.settings.FromPicsArtFragment"
+        app:iconSpaceReserved="false"
+        app:key="from_pa"
+        app:title="@string/notifications_from_picsart"
+        app:widgetLayout="@layout/settings_arrow"/>
+</PreferenceScreen>

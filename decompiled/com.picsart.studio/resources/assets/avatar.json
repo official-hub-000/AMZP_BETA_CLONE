@@ -1,0 +1,1466 @@
+{
+  "version": 1,
+  "screens": {
+    "onBoardingPopup": {
+      "isEnabled": false,
+      "title": "retouch_create_avatars",
+      "subtitle": "retouch_explore_avatars",
+      "medias": [
+        {
+          "url": "https://pastatic.picsart.com/06973927438025956267.png",
+          "type": "photo",
+          "placeholder": null,
+          "isEnabled": false
+        },
+        {
+          "url": "https://pastatic.picsart.com/cms-pastatic/eb64a187-a9b7-43c1-addf-20324d5abba1.mp4",
+          "type": "video",
+          "placeholder": null,
+          "isEnabled": true
+        },
+        {
+          "url": "https://media.giphy.com/media/yaqESdFw0xfp0NDUrl/giphy.gif",
+          "type": "gif",
+          "placeholder": null,
+          "isEnabled": false
+        }
+      ]
+    },
+    "readyPopup": {
+      "image_url": "https://pastatic.picsart.com/06973927438025956267.png"
+    },
+    "collections": {
+      "tabName": "retouch_sets",
+      "tabIconResource": "resource_name_of_icon",
+      "setName": "retouch_avatar_set_name",
+      "addNewSet": "retouch_add_set",
+      "tooltipSubTitle": "retouch_new_avatar_gen_ten_mins",
+      "generationTime": 10,
+      "pendingStateText": "retouch_pending",
+      "errorStateText": "retouch_failed"
+    },
+    "progress": {
+      "generation": {
+        "supportUrl": "https://support.picsart.com/hc/en-us/categories/9341772365341",
+        "changingTextOne": "retouch_uploading_your_photos",
+        "changingTextTwo": "retouch_preparing_avatars",
+        "changingTextThree": "retouch_applying_styles",
+        "changingTextFour": "retouch_adding_touches",
+        "staticText": "retouch_check_later",
+        "notificationsOff": "retouch_turn_on_push",
+        "notificationsOn": "retouch_results_ready",
+        "failedUploadingDescription": "retouch_start_over_again",
+        "failedUploadingButton": "retouch_start"
+      },
+      "regeneration": {
+        "changingTextOne": "retouch_styling_your_snaps",
+        "changingTextTwo": "retouch_styling_your_snaps",
+        "changingTextThree": "retouch_styling_your_snaps",
+        "changingTextFour": "retouch_styling_your_snaps",
+        "staticText": "retouch_view_your_avatars",
+        "failedUploadingDescription": "retouch_start_over_again",
+        "failedUploadingButton": "retouch_start"
+      }
+    },
+    "faceDetection": {
+      "isEnabled": true,
+      "localization": {
+        "progressTitle": "retouch_importing",
+        "progressSubtitle": "retouch_dont_leave",
+        "invalidGroupTitle": "retouch_detection_unsuccessful",
+        "invalidGroupSubtitle": "retouch_replace_continue",
+        "validGroupTitle": "retouch_photos",
+        "replacePhotos": "retouch_replace_photos"
+      }
+    },
+    "avatarOptions": {
+      "title": "retouch_choose_avatar",
+      "items": [
+        {
+          "type": "individual",
+          "isEnabled": true,
+          "isSelected": true,
+          "touchPoint": "ai_avatar",
+          "validFacesCount": 1,
+          "min": 10,
+          "max": 30,
+          "title": "retouch_individual",
+          "image": "https://pastatic.picsart.com/cms-pastatic/08dbfe98-5479-4f19-964c-60bad3b5ca95.jpg",
+          "requirement": {
+            "legalInformation": {
+              "title": "retouch_you_agree",
+              "links": [
+                {
+                  "title": "retouch_terms",
+                  "url": "https://picsart.com/avatarterms"
+                }
+              ]
+            },
+            "title": "retouch_choose_photos",
+            "tooltip": "retouch_selection_helps",
+            "acceptablePhotosTitle": "retouch_try_mix_lighting",
+            "acceptablePhotos": [
+              "https://pastatic.picsart.com/cms-pastatic/4387c627-ff42-4f72-ac19-1bcbfa8df8f5.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/0bd975e4-52aa-4368-a33f-b6d052b96297.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/376ea185-12a2-4062-bd18-c41d4aee3a40.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/19f56fe8-55b7-4063-bae7-467380e895d7.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/1b5877ea-1c61-42a9-b8a9-8a8b029a0bb1.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/26553879-6852-4ad4-990e-10a7ec99f35a.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/2df9ab36-82f0-4c8b-b3b6-8e039830b298.jpg"
+            ],
+            "noAcceptablePhotosTitle": "retouch_no_nudity",
+            "noAcceptablePhotos": [
+              "https://pastatic.picsart.com/cms-pastatic/046633b4-7e2f-48ff-af09-62fa613b0b41.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/5ff126cf-62c8-4ee1-bdc7-fa719073cab6.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/ea16dbb0-7f24-4732-bac8-5cea3cdb0288.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/708c8376-add6-4181-96fc-ff3dd231eb16.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/af8aec91-7ab0-421b-92e9-9a9fa1b78640.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/b84d0d9a-f4cd-4639-a27a-b9892b99432e.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/1c606d80-40ba-4c72-8cdd-a2a5123d565c.jpg"
+            ]
+          },
+          "types": {
+            "title": "retouch_individual",
+            "items": [
+              {
+                "isEnabled": true,
+                "type": "male",
+                "title": "retouch_male",
+                "styles": {
+                  "title": "retouch_choose_avatar_styles",
+                  "description": "retouch_styles_influence",
+                  "maxCountToast": 10,
+                  "minCountToast": 1,
+                  "maxCountToastText": "retouch_maximum_styles",
+                  "minCountToastText": "retouch_must_select",
+                  "bottomText": "retouch_select_style",
+                  "singularBottomText": "retouch_style_selected",
+                  "pluralBottomText": "retouch_styles_selected",
+                  "items": [
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/ea639854-3b4a-4ca0-a6da-f0ed8ebe5d53.png",
+                      "style_id": "Doll",
+                      "isHot": "true",
+                      "name": "__Doll__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/6bd85fc2-7e07-4eb4-8c9f-87f009757df2.png",
+                      "style_id": "Artsy",
+                      "isHot": "true",
+                      "name": "__Artsy__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/38c68ca3-15dc-4cfd-9ca1-507019ce5661.png",
+                      "style_id": "Fantasy",
+                      "isHot": "false",
+                      "name": "__Fantasy__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/22748285-56af-44c1-9794-0b7750e9a4ce.png",
+                      "style_id": "Glowup",
+                      "isHot": "false",
+                      "name": "__Glow up__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/bf5908eb-42f1-4ce4-a228-40bdd98ca451.png",
+                      "style_id": "Superhero",
+                      "isHot": "true",
+                      "name": "__Superhero__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/f1e8af3f-65d4-4924-9509-1eb0ac832b3f.png",
+                      "style_id": "Astronaut",
+                      "isHot": "true",
+                      "name": "__Astronaut__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/04d473ee-2d4e-43fe-8f16-3974a63e38ae.png",
+                      "style_id": "Cyberpunk",
+                      "isHot": "false",
+                      "name": "__Cyberpunk__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/896858d6-5170-4f51-8173-ce4cd1d767da.png",
+                      "style_id": "PenandInk",
+                      "isHot": "true",
+                      "name": "__Pen and Ink__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/80fe5260-429f-4f3d-bc2b-9d0768277566.png",
+                      "style_id": "Photography",
+                      "isHot": "false",
+                      "name": "__Photography__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/ada88863-3e14-4ae9-89f0-5c681545916d.png",
+                      "style_id": "Watercolor",
+                      "isHot": "true",
+                      "name": "__Watercolor__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/9c6c5038-4d58-4db3-bb6a-b54b3945891b.png",
+                      "style_id": "MainCharacterEnergy",
+                      "isHot": "false",
+                      "name": "__Main Character Energy__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/d035c386-dfc0-49d8-ae68-d6d355a69b2c.png",
+                      "style_id": "Cartoon",
+                      "isHot": "true",
+                      "name": "__Cartoon__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/238ffad4-d5de-4bdf-9366-3dfd5960d764.png",
+                      "style_id": "Floral",
+                      "isHot": "false",
+                      "name": "__Floral__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/e3bd701d-bc92-4228-9322-090b9a7c13d4.png",
+                      "style_id": "Anime",
+                      "isHot": "true",
+                      "name": "__Anime__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/cb267e8d-40c1-4282-8be7-ac215a0d612c.png",
+                      "style_id": "Cinematic",
+                      "isHot": "false",
+                      "name": "__Cinematic__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/ff5f213a-83a4-4c50-961a-37c02d291e9c.png",
+                      "style_id": "Popart",
+                      "isHot": "false",
+                      "name": "__Pop art__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/f977ccf9-4e6d-43b5-a8da-1b21611588a4.png",
+                      "style_id": "Fashion",
+                      "isHot": "false",
+                      "name": "__Fashion__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/6a740575-fb6d-43eb-a670-5383827d28ff.png",
+                      "style_id": "Impression",
+                      "isHot": "false",
+                      "name": "__Impression__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/c3381454-e9e6-440f-9d61-82b82fde4575.png",
+                      "style_id": "Professional",
+                      "isHot": "false",
+                      "name": "__Professional__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/d5bf6587-b255-4574-a7b4-97b3b07d5885.png",
+                      "style_id": "Business",
+                      "isHot": "false",
+                      "name": "__Business__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/366191dd-206b-4afe-8992-d030751c1c6d.png",
+                      "style_id": "Bold",
+                      "isHot": "false",
+                      "name": "__Bold__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/9e55a69f-8f4b-4c36-9f3a-fb5af00ecf0c.png",
+                      "style_id": "AgeMe",
+                      "isHot": "false",
+                      "name": "__Age Me__"
+                    }
+                  ]
+                }
+              },
+              {
+                "isEnabled": true,
+                "type": "female",
+                "title": "retouch_female",
+                "styles": {
+                  "title": "retouch_choose_avatar_styles",
+                  "description": "retouch_styles_influence",
+                  "maxCountToast": 10,
+                  "minCountToast": 1,
+                  "maxCountToastText": "retouch_maximum_styles",
+                  "minCountToastText": "retouch_must_select",
+                  "bottomText": "retouch_select_style",
+                  "singularBottomText": "retouch_style_selected",
+                  "pluralBottomText": "retouch_styles_selected",
+                  "items": [
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/6a37be3c-3be1-4bef-ad26-8863a75851b3.png",
+                      "style_id": "Doll",
+                      "isHot": "true",
+                      "name": "__Doll__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/f1cfdc41-cf41-42ef-9b98-803bb5f4b46e.png",
+                      "style_id": "Artsy",
+                      "isHot": "false",
+                      "name": "__Artsy__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/c063bb1b-36fa-4cdd-8363-3a0dbe64d120.png",
+                      "style_id": "Fantasy",
+                      "isHot": "false",
+                      "name": "__Fantasy__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/e86f71f2-dc06-49a0-95de-24b6908c266c.png",
+                      "style_id": "Glowup",
+                      "isHot": "false",
+                      "name": "__Glow up__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/907d21b2-43d7-4ab4-881d-a88545885efd.png",
+                      "style_id": "Superhero",
+                      "isHot": "false",
+                      "name": "__Superhero__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/4a66c5b1-c9df-415e-b5e6-1ad28a4c5d45.png",
+                      "style_id": "Astronaut",
+                      "isHot": "false",
+                      "name": "__Astronaut__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/b50f7efc-6164-4392-a27e-c8d5718617f4.png",
+                      "style_id": "Cyberpunk",
+                      "isHot": "true",
+                      "name": "__Cyberpunk__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/26597c42-51ea-4b41-91ab-3f7aad544ffc.png",
+                      "style_id": "PenandInk",
+                      "isHot": "true",
+                      "name": "__Pen and Ink__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/47f3c1e3-8d3d-4fbd-a804-231d6d6c7834.png",
+                      "style_id": "Photography",
+                      "isHot": "false",
+                      "name": "__Photography__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/44ebfb26-a63d-419c-bdf5-3747d6655a72.png",
+                      "style_id": "Watercolor",
+                      "isHot": "false",
+                      "name": "__Watercolor__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/2565f1ad-5235-4e87-835b-b6928dfc8828.png",
+                      "style_id": "MainCharacterEnergy",
+                      "isHot": "false",
+                      "name": "__Main Character Energy__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/8ba18c7d-84ac-4b86-b47c-70012382ebaa.png",
+                      "style_id": "Cartoon",
+                      "isHot": "true",
+                      "name": "__Cartoon__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/46c4e930-48ac-4c10-9d93-a0f1d82ab3f9.png",
+                      "style_id": "Floral",
+                      "isHot": "false",
+                      "name": "__Floral__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/862e41ce-ecb2-479d-ad9d-94c359eee2e5.png",
+                      "style_id": "Anime",
+                      "isHot": "false",
+                      "name": "__Anime__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/5efa2c8d-d682-491f-af5a-9cddd9088426.png",
+                      "style_id": "Cinematic",
+                      "isHot": "false",
+                      "name": "__Cinematic__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/db564d46-f821-4165-aa4b-49bb3c12bddf.png",
+                      "style_id": "Popart",
+                      "isHot": "false",
+                      "name": "__Pop art__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/47924192-b907-4b65-952e-b18a4760c6a5.png",
+                      "style_id": "Fashion",
+                      "isHot": "false",
+                      "name": "__Fashion__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/793e6dc5-9e4b-4837-9a13-0a925ec35be5.png",
+                      "style_id": "Impression",
+                      "isHot": "false",
+                      "name": "__Impression__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/3655e276-ce8d-48b6-8c65-bad16ee2fea1.png",
+                      "style_id": "Professional",
+                      "isHot": "false",
+                      "name": "__Professional__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/cbe29548-2088-422a-8166-fc3ed1c9fc34.png",
+                      "style_id": "Monochrome",
+                      "isHot": "true",
+                      "name": "__Monochrome__"
+                    }
+                  ]
+                }
+              },
+              {
+                "isEnabled": true,
+                "type": "other",
+                "title": "__Prefer not to answer__"
+              }
+            ]
+          }
+        },
+        {
+          "type": "couple",
+          "isEnabled": true,
+          "isSelected": false,
+          "validFacesCount": 2,
+          "min": 10,
+          "max": 20,
+          "touchPoint": "ai_avatar_couple",
+          "title": "retouch_couple",
+          "image": "https://pastatic.picsart.com/cms-pastatic/505305a0-05de-4d9d-98a9-4729d6a4ec46.png",
+          "requirement": {
+            "legalInformation": {
+              "title": "retouch_you_agree",
+              "links": [
+                {
+                  "title": "retouch_terms",
+                  "url": "https://picsart.com/avatarterms"
+                }
+              ]
+            },
+            "title": "retouch_choose",
+            "tooltip": "retouch_results_imperfect",
+            "acceptablePhotosTitle": "retouch_close_up",
+            "acceptablePhotos": [
+              "https://pastatic.picsart.com/cms-pastatic/306825fd-f963-4f8a-8175-f82d1acee531.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/11a23a96-a27a-4189-9ee7-f26ff7106afc.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/b1400412-d6a5-4318-9f5f-63ea09a8e2c5.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/02ac98d5-64a0-4a48-95ef-b1f33d2f6d09.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/1fc60af5-381b-4b2f-b0a0-d79626c9b801.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/c7ea0e05-2117-4111-90be-e204bd6a9b60.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/745bc2ba-bf12-44d2-8bfb-640a6d71f241.jpg"
+            ],
+            "noAcceptablePhotosTitle": "retouch_no_sunglasses",
+            "noAcceptablePhotos": [
+              "https://pastatic.picsart.com/cms-pastatic/42819a6c-8d02-4a33-a5bd-dfbee5941b9b.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/80b89335-753c-469f-8350-2320c39a8a53.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/f9e7b41b-d524-42fc-b1e2-120b56d2d366.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/0c083d60-269a-4243-901b-5b6363e378c3.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/bd19c225-9549-42df-a6cb-9ed3efac1e42.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/55fac990-c627-494f-a6c8-4ab5caf82d9e.jpg",
+              "https://pastatic.picsart.com/cms-pastatic/e6dbca59-ef06-4088-bda6-db76890c5c3e.jpg"
+            ]
+          },
+          "types": {
+            "title": "",
+            "items": [
+              {
+                "isEnabled": true,
+                "type": "couple",
+                "title": "",
+                "styles": {
+                  "title": "retouch_choose_avatar_styles",
+                  "description": "retouch_styles_influence",
+                  "maxCountToast": 10,
+                  "minCountToast": 1,
+                  "maxCountToastText": "retouch_maximum_styles",
+                  "minCountToastText": "retouch_must_select",
+                  "bottomText": "retouch_select_style",
+                  "singularBottomText": "retouch_style_selected",
+                  "pluralBottomText": "retouch_styles_selected",
+                  "items": [
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/f5aa6357-fb6e-463c-8cef-df8967ed37b3.png",
+                      "style_id": "Popart",
+                      "isHot": "false",
+                      "name": "__Pop art__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/399bb806-8e1e-4224-a9be-8a5eef40bcc9.png",
+                      "style_id": "Cosmic",
+                      "isHot": "false",
+                      "name": "__Cosmic__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/99358755-11e4-45ec-8ecb-27a34da6ec8e.png",
+                      "style_id": "Cyberpunk",
+                      "isHot": "true",
+                      "name": "__Cyberpunk__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/e0f1a453-69e4-467e-91b9-63751a012879.png",
+                      "style_id": "Painting",
+                      "isHot": "true",
+                      "name": "__Painting__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/00a50df9-5b21-490d-8a35-c150cf8c06d4.png",
+                      "style_id": "MainCharacterEnergy",
+                      "isHot": "false",
+                      "name": "__Main Character Energy__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/e65e89ee-0b6a-444e-926f-b457fcd35a6a.png",
+                      "style_id": "FilmPoster",
+                      "isHot": "false",
+                      "name": "__Film Poster__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/d96f5bc9-9d28-4efa-8261-3d35c80e37f3.png",
+                      "style_id": "Illustration",
+                      "isHot": "true",
+                      "name": "__Illustration__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/bce6ada4-b10d-47d8-a9dd-b58b384cd439.png",
+                      "style_id": "Astronaut",
+                      "isHot": "true",
+                      "name": "__Astronaut__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/02223239-fdab-49a3-b286-d02c50329d8d.png",
+                      "style_id": "Fantasy",
+                      "isHot": "false",
+                      "name": "__Fantasy__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/81296a88-1056-4e31-a38b-6313685bcce3.png",
+                      "style_id": "Mystical",
+                      "isHot": "false",
+                      "name": "__Mystical__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/e4b6cd02-768f-4b9e-bf86-28a02a182c69.png",
+                      "style_id": "Bussiness",
+                      "isHot": "true",
+                      "name": "__Bussiness__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/faa77d40-f2e9-4aa7-a51f-7cdaf0be7844.png",
+                      "style_id": "Watercolor",
+                      "isHot": "false",
+                      "name": "__Watercolor__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/9611e0e3-5883-4b98-afa7-0d44fea76839.png",
+                      "style_id": "Sweet",
+                      "isHot": "false",
+                      "name": "__Sweet__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/4d4d9080-cb36-47fb-b767-29b48c2bc26b.png",
+                      "style_id": "Portrait",
+                      "isHot": "false",
+                      "name": "__Portrait__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/25d3f174-d738-478e-bc9e-41f78c28285a.png",
+                      "style_id": "PenandInk",
+                      "isHot": "false",
+                      "name": "__Pen and Ink__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/079fe2e0-8b29-43d3-81d3-eec1e0b817b3.png",
+                      "style_id": "Cosplay",
+                      "isHot": "false",
+                      "name": "__Cosplay__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/df0c24e6-1773-4cd9-b7e3-5b7cb9b618f2.png",
+                      "style_id": "Cartoon",
+                      "isHot": "true",
+                      "name": "__Cartoon__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/7615693f-9bd5-40c0-95a6-287e62c16ff2.jpeg",
+                      "style_id": "Luxury",
+                      "isHot": "false",
+                      "name": "__Luxury__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/5a8cb852-c7cc-4f70-b435-a66a6a448344.jpeg",
+                      "style_id": "Floral",
+                      "isHot": "false",
+                      "name": "__Floral__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/e8642fae-989a-48ee-af4c-ff06027e3fb5.jpeg",
+                      "style_id": "TimeTravel",
+                      "isHot": "true",
+                      "name": "__Time Travel__"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "pet",
+          "isEnabled": true,
+          "isSelected": false,
+          "touchPoint": "ai_avatar_pet",
+          "validFacesCount": -1,
+          "min": 10,
+          "max": 20,
+          "title": "retouch_pet",
+          "image": "https://pastatic.picsart.com/cms-pastatic/51d95678-fba1-446a-9710-00ed0a90beaf.png",
+          "requirement": {
+            "legalInformation": {
+              "title": "retouch_you_agree",
+              "links": [
+                {
+                  "title": "retouch_terms",
+                  "url": "https://picsart.com/avatarterms"
+                }
+              ]
+            },
+            "title": "retouch_choose_photos_pet",
+            "tooltip": "retouch_results_imperfect",
+            "acceptablePhotosTitle": "retouch_show_pet_body",
+            "acceptablePhotos": [
+              "https://pastatic.picsart.com/cms-pastatic/18feb1a3-2dd6-4551-af66-b49941f40057.png",
+              "https://pastatic.picsart.com/cms-pastatic/3d0a698e-8367-4e0b-8aca-a03193485606.png",
+              "https://pastatic.picsart.com/cms-pastatic/c80766c8-1fea-48c7-8be7-30b0881fcd82.png",
+              "https://pastatic.picsart.com/cms-pastatic/4813ce74-2360-43bc-8642-6b5a24c449f4.png",
+              "https://pastatic.picsart.com/cms-pastatic/22aaa0fd-4861-41bc-babc-e0bd12d12d69.png",
+              "https://pastatic.picsart.com/cms-pastatic/2d5303ed-576e-4088-80b3-7b63f95cb838.png",
+              "https://pastatic.picsart.com/cms-pastatic/e88c0374-055d-40ee-9a62-1dfb86d246f8.png"
+            ],
+            "noAcceptablePhotosTitle": "retouch_no_group",
+            "noAcceptablePhotos": [
+              "https://pastatic.picsart.com/cms-pastatic/442145eb-67c8-465b-a286-677539f0c7db.png",
+              "https://pastatic.picsart.com/cms-pastatic/5387435d-489e-43e2-a050-7d1fe6a2a7c2.png",
+              "https://pastatic.picsart.com/cms-pastatic/7901ff63-7f67-4a0b-8539-113b69ab6f3f.png",
+              "https://pastatic.picsart.com/cms-pastatic/5ffa5c9b-d0a2-46a4-88a5-66c3b09d0c08.png",
+              "https://pastatic.picsart.com/cms-pastatic/8ccb6a43-df95-4d6b-96f6-543af0e0fdb5.png",
+              "https://pastatic.picsart.com/cms-pastatic/83add311-676d-4044-80ef-aec802e2f75f.png",
+              "https://pastatic.picsart.com/cms-pastatic/77a0d015-2d40-4afb-a86d-b5183ff774c9.png"
+            ]
+          },
+          "types": {
+            "title": "retouch_pet",
+            "items": [
+              {
+                "isEnabled": true,
+                "type": "dog",
+                "title": "retouch_dog",
+                "styles": {
+                  "title": "retouch_choose_avatar_styles",
+                  "description": "retouch_styles_influence",
+                  "maxCountToast": 10,
+                  "minCountToast": 1,
+                  "maxCountToastText": "retouch_maximum_styles",
+                  "minCountToastText": "retouch_must_select",
+                  "bottomText": "retouch_select_style",
+                  "singularBottomText": "retouch_style_selected",
+                  "pluralBottomText": "retouch_styles_selected",
+                  "items": [
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/0b7f033e-33a0-4908-9397-c0fd7ba63652.png",
+                      "style_id": "Painting",
+                      "isHot": "false",
+                      "name": "__Painting__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/f0a7d8d1-98d6-4ff4-8528-a83678e64319.png",
+                      "style_id": "Astronaut",
+                      "isHot": "false",
+                      "name": "__Astronaut__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/b541e509-da76-4e4a-843d-daacac66a44e.png",
+                      "style_id": "Artsy",
+                      "isHot": "false",
+                      "name": "__Artsy__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/f9942ace-cac6-45ea-bae6-909f15c25e5c.png",
+                      "style_id": "Floral",
+                      "isHot": "false",
+                      "name": "__Floral__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/9e32966f-2ea0-4eec-b4f7-7f5b898df3b6.png",
+                      "style_id": "Royal",
+                      "isHot": "false",
+                      "name": "__Royal__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/f4e6c544-7b8d-4985-a127-4906b26dd9d7.png",
+                      "style_id": "Sporty",
+                      "isHot": "true",
+                      "name": "__Sporty__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/1b9743ec-0635-4801-beae-a52dfebffadd.png",
+                      "style_id": "Vivid",
+                      "isHot": "false",
+                      "name": "__Vivid__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/8d024f8f-e54f-495f-8eb6-b8967c4a7e07.png",
+                      "style_id": "Professional",
+                      "isHot": "false",
+                      "name": "__Professional__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/c44729a8-cabf-4c37-ae13-0a8d1fc42ee6.png",
+                      "style_id": "Magic",
+                      "isHot": "false",
+                      "name": "__Magic__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/f11dbeab-f4de-4945-96b4-dcc420cbe636.png",
+                      "style_id": "Cartoon",
+                      "isHot": "true",
+                      "name": "__Cartoon__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/63fa2fa0-672f-4433-a02e-8680e37f9d04.png",
+                      "style_id": "Business",
+                      "isHot": "false",
+                      "name": "__Business__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/3315659a-a152-4c12-849b-92b870b69a74.png",
+                      "style_id": "Seasonal",
+                      "isHot": "false",
+                      "name": "__Seasonal__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/275b4bd7-9b3b-4197-9af6-b48d7914897b.png",
+                      "style_id": "Cozy",
+                      "isHot": "true",
+                      "name": "__Cozy__"
+                    }
+                  ]
+                }
+              },
+              {
+                "isEnabled": true,
+                "type": "cat",
+                "title": "retouch_cat",
+                "styles": {
+                  "title": "retouch_choose_avatar_styles",
+                  "description": "retouch_styles_influence",
+                  "maxCountToast": 10,
+                  "minCountToast": 1,
+                  "maxCountToastText": "retouch_maximum_styles",
+                  "minCountToastText": "retouch_must_select",
+                  "bottomText": "retouch_select_style",
+                  "singularBottomText": "retouch_style_selected",
+                  "pluralBottomText": "retouch_styles_selected",
+                  "items": [
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/0b7f033e-33a0-4908-9397-c0fd7ba63652.png",
+                      "style_id": "Painting",
+                      "isHot": "false",
+                      "name": "__Painting__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/f0a7d8d1-98d6-4ff4-8528-a83678e64319.png",
+                      "style_id": "Astronaut",
+                      "isHot": "false",
+                      "name": "__Astronaut__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/b541e509-da76-4e4a-843d-daacac66a44e.png",
+                      "style_id": "Artsy",
+                      "isHot": "true",
+                      "name": "__Artsy__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/f9942ace-cac6-45ea-bae6-909f15c25e5c.png",
+                      "style_id": "Floral",
+                      "isHot": "false",
+                      "name": "__Floral__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/9e32966f-2ea0-4eec-b4f7-7f5b898df3b6.png",
+                      "style_id": "Royal",
+                      "isHot": "false",
+                      "name": "__Royal__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/f4e6c544-7b8d-4985-a127-4906b26dd9d7.png",
+                      "style_id": "Sporty",
+                      "isHot": "false",
+                      "name": "__Sporty__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/1b9743ec-0635-4801-beae-a52dfebffadd.png",
+                      "style_id": "Vivid",
+                      "isHot": "false",
+                      "name": "__Vivid__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/8d024f8f-e54f-495f-8eb6-b8967c4a7e07.png",
+                      "style_id": "Professional",
+                      "isHot": "false",
+                      "name": "__Professional__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/c44729a8-cabf-4c37-ae13-0a8d1fc42ee6.png",
+                      "style_id": "Magic",
+                      "isHot": "false",
+                      "name": "__Magic__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/f11dbeab-f4de-4945-96b4-dcc420cbe636.png",
+                      "style_id": "Cartoon",
+                      "isHot": "false",
+                      "name": "__Cartoon__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/63fa2fa0-672f-4433-a02e-8680e37f9d04.png",
+                      "style_id": "Business",
+                      "isHot": "true",
+                      "name": "__Business__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/3315659a-a152-4c12-849b-92b870b69a74.png",
+                      "style_id": "Seasonal",
+                      "isHot": "false",
+                      "name": "__Seasonal__"
+                    },
+                    {
+                      "imageUrl": "https://pastatic.picsart.com/cms-pastatic/275b4bd7-9b3b-4197-9af6-b48d7914897b.png",
+                      "style_id": "Cozy",
+                      "isHot": "true",
+                      "name": "__Cozy__"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "hotStyle": {
+      "isEnabled": false,
+      "tabName": "retouch_trending_styles",
+      "tabIconResource": "resource_name_of_icon",
+      "title": "retouch_pick_style",
+      "buttonText": "retouch_ten_avatars",
+      "hotStyleTabs": [
+        {
+          "title": "retouch_individual",
+          "optionType": "Individual",
+          "selectedIndex": 1,
+          "startOverAlert": {
+            "title": "retouch_stand_out",
+            "message": "retouch_just_one_person",
+            "buttonText": "retouch_upload_photos"
+          }
+        },
+        {
+          "title": "retouch_couple",
+          "optionType": "Couple",
+          "selectedIndex": 0,
+          "startOverAlert": {
+            "title": "retouch_share_spotlight",
+            "message": "retouch_upload_photos_same_ppl",
+            "buttonText": "retouch_upload_photos"
+          }
+        },
+        {
+          "title": "retouch_pet",
+          "optionType": "Pet",
+          "selectedIndex": 0,
+          "startOverAlert": {
+            "title": "retouch_pets_can_play",
+            "message": "retouch_photos_of_pets",
+            "buttonText": "retouch_upload_photos"
+          }
+        }
+      ]
+    },
+    "modelChooser": {
+      "title": "retouch_choose_face_to_style",
+      "subTitle": "retouch_select_face",
+      "buttonText": "retouch_ten_avatars",
+      "createNewButtonText": "color_create_new_2",
+      "startOverAlert": {
+        "title": "retouch_add_new_faces",
+        "message": "retouch_recreate_faces",
+        "buttonText": "retouch_upload_photos"
+      }
+    }
+  },
+  "aiAvatar": {
+    "endpoint": "editor-tools/avatars/v2/generation",
+    "params": {
+      "getCollectionEndpoint": "editor-tools/avatars/v2",
+      "getCollectionResultsEndpoint": "editor-tools/avatars/v2/images",
+      "collectionCreationEndpoint": "editor-tools/avatars/v2",
+      "getPaymentInfoEndpoint": "editor-tools/avatars/v2/payment-info",
+      "regenerationEndpoint": "editor-tools/avatars/v2/regeneration",
+      "prompts": {
+        "male": [
+          {
+            "categoryName": "Artsy",
+            "prompt": "sks man, Highly detailed portrait , centered figure, frontal close-up, Impressionism, 19th-century art movement, Oil on canvas, Trending on Artstation, Creative, Oil Painting, Artwork, highly detailed, Van Gogh style",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Artsy"
+          },
+          {
+            "categoryName": "Fantasy",
+            "prompt": "sks man painted portrait, god of electricity, fur coat, greek god, masculine, mature, handsome, muscular, hairy torso, fantasy, intricate, elegant, male, highly detailed, digital painting, artstation, concept art, smooth, sharp focus, illustration, art by gaston bussiere and alphonse mucha",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Fantasy"
+          },
+          {
+            "categoryName": "Glow up",
+            "prompt": "sks man glamorous portrait, instagram influencer style, male, full head, detailed face, smooth, gorgeous, 90s model, photography, biological human face, 8K",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Glowup"
+          },
+          {
+            "categoryName": "Superhero",
+            "prompt": "strong sks man with superpower handsome charming pin - up portrait, floating hair, full head, detailed face, male, matte navy blue and red and white bodysuit, red cape, intricate, elegant, 8k, highly detailed, digital painting, concept art, smooth, sharp focus, illustration, by artgerm greg rutkowski alphonse mucha loish wlop, 35mm footage, intricate, hyperrealism, octane render, de-noise, blender render",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Superhero"
+          },
+          {
+            "categoryName": "Astronaut",
+            "prompt": "sks man wearing a space suit like an astronaut, background with galaxy and stars, painted by Daniel F Gerhartz, portrait, male, close shot, Portra 400 high dpi film scan",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Astronaut"
+          },
+          {
+            "categoryName": "Cyberpunk",
+            "prompt": "sks man, male, front close shot, character centered, splash art by a stand in the crowded street of a cyberpunk city, neon background, by greg rutkowski, wlop, ilya kuvshinov, rossdraws, artgerm, octane render, liosh, mucha, character centered, full head, detailed face, 4k",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Cyberpunk"
+          },
+          {
+            "categoryName": "Pen and Ink",
+            "prompt": "sks man colorful painting by brandon woelfel, male, bold brush strokes, drip art, orange and blue, vivid, half painted, masterpiece, medium detailed",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "PenandInk"
+          },
+          {
+            "categoryName": "Photography",
+            "prompt": "a portrait of sks man in the communal apartment, 8K, ultra realistic, details anatomy, male, detailed face, center composition, cinematic lighting, photographic, Eastman Kodak Color Negative film 5251 50T shot on panavision super ps",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Photography"
+          },
+          {
+            "categoryName": "Watercolor",
+            "prompt": "sks man Artistic portrait, watercolor art, watercolor painting, aquarelle, fantasy, ultra detailed, color, watercolor painting, male, full head, center composition, illustration, vibrant colors, symmetrical highly detailed, digital painting, arstation, concept art, smooth, sharp focus, illustration, cinematic lighting art by Artgerm and Greg Turkowski and Alphonse Mucha",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Watercolor"
+          },
+          {
+            "categoryName": "Main Character Energy",
+            "prompt": "sks man Medieval fantasy portrait, stained glass by Guweiz, Greg Rutkowski, Laica Chrose, Artgerm, WLOP, Chengwei Pan, Raymond Swanland, pastels painting, male character design, male, full head, center composition, charming face, light freckles, smiling eyes, wearing a blause, wide angle shot, extremely detailed, intricate detailed, cinematic lighting, edge lighting, book art, Trending on Artstation, splatter dripping paper texture",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "MainCharacterEnergy"
+          },
+          {
+            "categoryName": "Cartoon",
+            "prompt": "sks man beautiful celestial upclose Disney Pixar portrait, portait, male, center composition, celestial, royal suits, cute glow eyes, deep look, in the style of Kazushi Hagiwara, Alphonse Mucha, Theodor Suess Geisel, Ilya Kuvshinov, Lisa Frank, Gil Elvgren, Trending on Artstation, ultra detailed",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Cartoon"
+          },
+          {
+            "categoryName": "Floral",
+            "prompt": "sks man, floral, hand-drawn watercolor, muted tones, flowers everywhere",
+            "negativePrompt": "frame, extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Floral"
+          },
+          {
+            "categoryName": "Anime",
+            "prompt": "a portrait of charming anime sks man dressing medieval cloths, male, dynamic pose, close shot, big and watery eyes, soft hair, digital art by rossdraws, brush strokes, painterly, impressionist style, half painted, full head, center composition, biological human face",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Anime"
+          },
+          {
+            "categoryName": "Cinematic",
+            "prompt": "sks man, male portrait, realistic, close-up front, centered, futuristic fashion, surreal landscape, photo in 90's fashion style, medium format, fuji superia 400, iso 400, cinematic, surrealistic, space planet",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Cinematic"
+          },
+          {
+            "categoryName": "Pop art",
+            "prompt": "sks man portrait by Mucha and Daniel F Gerhartz, vivid colors, splattered ink dots, male, realism, trending on artstation, 4k, realistic",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Popart"
+          },
+          {
+            "categoryName": "Fashion",
+            "prompt": "sks man portrait as natural highfashion model, with a natural clean face shot in the style of Vogue, highfashion editorial photography, black and white, male, dark studio photography, 8k, film noise quality like Polaroids, soft haze, natural look and feel, very pleasant",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Fashion"
+          },
+          {
+            "categoryName": "Impression",
+            "prompt": "portrait of sks man wearing a cowboy hat, male, Red Dead Redemption style, red and black and white, bold brush stroke, sketch, detailed face, 8k",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Impression"
+          },
+          {
+            "categoryName": "Professional",
+            "prompt": "High quality portrait photo of sks man, business dressed in a suit and tie, male, man, photography, biological human face, full head, detailed face, smooth, center composition, 4k, sharp eyes, looking at camera, photorealistic, soft lighting, head shot",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Professional"
+          },
+          {
+            "categoryName": "Business",
+            "prompt": "High quality portrait photo of sks man, business casual dressed, t shirt or polo or jeans, male, man, photography, biological human face, full head, detailed face, smooth, center composition, 4k, sharp eyes, looking at camera, photorealistic, soft lighting, head shot",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Business"
+          },
+          {
+            "categoryName": "Bold",
+            "prompt": "sks man, Pop art, electric colors, Realistic, abstract, loish, rhads, by makoto shinkai and lois van baarle and ilya kuvshinov, male, man, full head, center composition, black sunglasses, cinematic lighting, cool hair, fully realistic facial features, unreal engine, 4k, 8k, wlop",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Bold"
+          },
+          {
+            "categoryName": "Doll",
+            "prompt": "sks man as a male barbie doll, 3d rendering, muscle, wearing shirts, hyper realistic, detailed face, frontal shot, center composition, high definition, 4k, high detail, main street background, pastel colors",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Doll"
+          },
+          {
+            "categoryName": "Age Me",
+            "prompt": "60 years old sks man, detailed face, medium shot with upper body, center composition, 4k, hyper realistic",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "AgeMe"
+          }
+        ],
+        "female": [
+          {
+            "categoryName": "Artsy",
+            "prompt": "sks woman portrait, beautiful elegant, full head, female, detailed face, center composition, smooth, biological human face, dress clothings, very detailed, realistic, figurative painter, fine art, Oil painting on canvas, beautiful painting by Daniel F Gerhartz, ultra detailed, hyper detailed, sharp focus, 8K",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Artsy"
+          },
+          {
+            "categoryName": "Fantasy",
+            "prompt": "sks woman ultrarealistic portrait ethereal fantasy deity wearing beautiful gown, flowers, spirituality, 4k digital masterpiece by Anna Dittman and Alberto Seveso Ruan Jia, rossdraws, artgerm and greg rutkowski and alphonse mucha and loish and WLOP, female, full head, center composition, fantasycore, Hyperdetailed, realistic digital painting, soft lighting, featured on Artstation",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Fantasy"
+          },
+          {
+            "categoryName": "Glow up",
+            "prompt": "sks woman portrait as a kpop star singing on stage, female, detailed face, light smile, dynamic pose",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Glowup"
+          },
+          {
+            "categoryName": "Superhero",
+            "prompt": "sks woman as beautiful superhero fighting crime, illustration, portrait, female, full head, detailed face, center composition, smooth, biological human face, dress clothings, art by ilya kuvshinov and lois van baarle and alphonse mucha and ross tran and range murata and artgerm, digital art, highly detailed, intricate, sharp focus, trending on artstation, deviantart, pinterest, 8k uhd image",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Superhero"
+          },
+          {
+            "categoryName": "Astronaut",
+            "prompt": "sks woman wearing a space suit, female, background with galaxy and stars, portrait, close shot, Portra 400 high dpi film scan",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Astronaut"
+          },
+          {
+            "categoryName": "Cyberpunk",
+            "prompt": "sks woman Highly detailed closeup portrait of sewer punk, pretty and beautiful, white and blue hair, female, by atey ghailan, by greg rutkowski, by greg tocchini, by james gilleard, by joe fenton, by kaethe butcher, grunge aesthetic",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Cyberpunk"
+          },
+          {
+            "categoryName": "Pen and Ink",
+            "prompt": "Ink painting portrait of young sks woman, bold brush strokes, drip art, light colors, impressive, Trending on Artstation, medium detailed, female",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "PenandInk"
+          },
+          {
+            "categoryName": "Photography",
+            "prompt": "sks woman portrait cinematic medium shot of branches forming a human body, female, detailed face, center composition, flowers patterns, shallow depth of field, garden setting, photograph by steve mccurry",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Photography"
+          },
+          {
+            "categoryName": "Watercolor",
+            "prompt": "sks woman stunning young portrait, female, intricate abstract, illustration, watercolor, smooth, dress clothings, intricate artwork by tooth wu, wlop, beeple, dan mumford, octane render, trending on artstation, greg rutkowski very coherent symmetrical artwork. cinematic, hyper realism, 8 k, iridescent accents",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Watercolor"
+          },
+          {
+            "categoryName": "Main Character Energy",
+            "prompt": "sks woman as breathtaking baroque pirate beauty, portait, full head, center composition, smooth, female, dress clothings, Oval detailed baroque frame, Painted by artgerm, Alphonse Mucha, Akihiko yoshida, sakimichan, krenz cushart, hafl painted, HDR, 8k",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "MainCharacterEnergy"
+          },
+          {
+            "categoryName": "Cartoon",
+            "prompt": "sks woman cute and adorable young half body portrait, disney cartoon style, dreamy background, lantern, digital art by Jesper Ejsing and Daniel F Gerhartz, half painted, smooth, trendy on pivix, trendy on artstation, 2d, ultra detailed, maya, procreator, illustration, stylized, 8k, female",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Cartoon"
+          },
+          {
+            "categoryName": "Floral",
+            "prompt": "hand-drawn watercolor of sks woman, floral backgound and flower pin, muted tones, flowers everywhere",
+            "negativePrompt": "open mouth, big nose, frame, extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Floral"
+          },
+          {
+            "categoryName": "Anime",
+            "prompt": "sks woman beautiful anime portrait like a anime girl, cartoon, halo background, portrait, by Ross Tran and Krenz Cushart, illustration, trendy on artstation, female",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Anime"
+          },
+          {
+            "categoryName": "Cinematic",
+            "prompt": "sks woman in antique dresses at a tea party by Thomas Kinkade, young, female, top hat, Alice in Wonderland style, trending on Artstation, full head, detailed face, smooth, 4k",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Cinematic"
+          },
+          {
+            "categoryName": "Pop art",
+            "prompt": "sks woman, female, portrait, centered figure, frontal close-up, colorful paper, collage art, monorail, glowing lights, creative cutout, high fashion, and magic details, painted graffiti",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Popart"
+          },
+          {
+            "categoryName": "Fashion",
+            "prompt": "sks woman beautiful Portrait, headshot, black and white, female, high fashion, light and shadow, intricately detailed, model photography, fashion photography, photorealistic, studio photography, beautiful lighting, UHD 8K, sharp focus",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Fashion"
+          },
+          {
+            "categoryName": "Impression",
+            "prompt": "sks woman portrait as princess, female, woman, detailed face, medium shot, made by stanley artgerm lau, wlop, rossdraws, artstation, cgsociety, concept art, cgsociety, octane render, trending on artstation, artstationhd, artstationhq, unreal engine, 4 k, 8 k",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Impression"
+          },
+          {
+            "categoryName": "Professional",
+            "prompt": "High quality portrait photo of sks woman, portrait, full head, detailed face, center composition, smooth, biological human face, business dressed in a suit and tie, realistic photography, soft lighting, portrait, ultra detailed, hyper detailed, sharp focus, 8k",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Professional"
+          },
+          {
+            "categoryName": "Monochrome",
+            "prompt": "Portrait of beautiful sks woman, headshot, black and white, high fashion, light and shadow, intricately detailed, model photography, fashion photography, photorealistic, studio photography, beautiful lighting, UHD 8K, sharp focus",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Monochrome"
+          },
+          {
+            "categoryName": "Doll",
+            "prompt": "young sks woman as a barbie doll, 3d rendering, hyper realistic, detailed face, frontal shot, center composition, high definition, 4k, high detail, main street background, pastel colors",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Doll"
+          },
+          {
+            "categoryName": "Age Me",
+            "prompt": "60 years old sks woman, detailed face, medium shot with upper body, center composition, 4k, hyper realistic",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "AgeMe"
+          }
+        ],
+        "other": [
+          {
+            "categoryName": "Artsy",
+            "prompt": "sks dog, kaleidoscope, psychedelic, lsd, digital illustration, extreme detail, digital art, fantasy art, matte painting, hyperrealism, colorful",
+            "negativePrompt": "ugly, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, long neck",
+            "promptId": "Artsy"
+          }
+        ],
+        "dog": [
+          {
+            "categoryName": "Painting",
+            "prompt": "oil painting, surrounded by flowers and butterflies, a detailed portrait of sks dog with butterflies, art by Michael Garmash and Rembrandt and Leonardo da Vinci, soft light, dream, concept art, masterpiece, frontal, highly detailed, intricate",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Painting"
+          },
+          {
+            "categoryName": "Astronaut",
+            "prompt": "portrait of sks dog wearing astronaut helmet and spacesuit, star and nebula background, portrait by Greg Rutkowski and Sparth and Vincent Di Fate, head close-up, masterpiece, 8k",
+            "negativePrompt": "watermark, text, word, cut off, ugly, blurry, bad anatomy, blurred, grainy, signature, draft, long neck, human, people",
+            "promptId": "Astronaut"
+          },
+          {
+            "categoryName": "Artsy",
+            "prompt": "color line drawing of sks dog in night port, van gogh style painting",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Artsy"
+          },
+          {
+            "categoryName": "Floral",
+            "prompt": "Graphic design, a 2d portrait of sks dog surrounded by flowers, mid century modern flyer, flat vector 2d image of a hippie, groovy, garlands of lights and native plants, colors teal, purple, orange and white, head close-up, 2d, masterpiece, frontal, 8k",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Floral"
+          },
+          {
+            "categoryName": "Royal",
+            "prompt": "oil painting by Rembrandt, a royal sks dog wearing jewelry and diamond crown sleeping on a velvet pillow, medieval and royal family style, red, gold, groovy, garlands of lights and European royal buildings background, digital art, head close-up, masterpiece, frontal, 8k",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Royal"
+          },
+          {
+            "categoryName": "Sporty",
+            "prompt": "a skiing sks dog on the ski board, snow mountain and snowball background, skiing, snowboarding, portrait by Greg Rutkowski and Sparth and Vincent Di Fate, mute color, fantasy, head close-up, dream, groovy, soft light, masterpiece, frontal, 8k",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Sporty"
+          },
+          {
+            "categoryName": "Vivid",
+            "prompt": "sks dog, vibrant colors, palette knife oil painting, cassette futurism, abstract expressionistic, artwork, depth of field, bokeh. iridescent accents. vibrant. avant garde, modernist, colourful, wet oil paint, abstract, by francois nielly, by picasso, by Leonardo da Vinci, by andy warhol",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Vivid"
+          },
+          {
+            "categoryName": "Professional",
+            "prompt": "professional photography, portrait of a sks dog wearing  shirt and black frame glasses studying in the class, classroom background, school, highly detailed, professional lighting, masterpiece, head close-up, frontal, 8k",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Professional"
+          },
+          {
+            "categoryName": "Magic",
+            "prompt": "a detailed illustration portrait, surrounded by smoke and bats, a sks dog wearing witch hat, spooky forest background with moon, magic, muted colors, centered, digital painting, head close-up, concept art, sharp focus, frontal, 8k",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Magic"
+          },
+          {
+            "categoryName": "Cartoon",
+            "prompt": "Vintage 90's anime style of sks dog, frontal shot, face close-up, cluttered starship interior, by Hajime Sorayama and Greg Tocchini and Virgil Finlay, sci-fi, colors, line art",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Cartoon"
+          },
+          {
+            "categoryName": "Business",
+            "prompt": "sks dog wearing a black bow tie, black-rimmed glasses, in the office, muted color, digital art, portrait, masterpiece, 8k",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Business"
+          },
+          {
+            "categoryName": "Seasonal",
+            "prompt": "oil painting of a sks dog wearing a Wool cap, futuristic, gemstone effect on the face, snow, detailed, cinematic, hyper-realistic, octane, glitter lighting, snow falling",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Seasonal"
+          },
+          {
+            "categoryName": "Cozy",
+            "prompt": "a sks dog showering  in the tub with shampoo foam, sitting in the tub, surrounded by bubbles  and foam, shower, portrait by Greg Rutkowski and Sparth and Vincent Di Fate, soft color, fantasy, head close-up, dream, cozy, frontal, 8k",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Cozy"
+          }
+        ],
+        "cat": [
+          {
+            "categoryName": "Painting",
+            "prompt": "oil painting, surrounded by flowers and butterflies, a detailed portrait of sks cat, art by Michael Garmash and Rembrandt and Leonardo da Vinci, soft light, dream, concept art, masterpiece, frontal, highly detailed, intricate',snowy beach background with snowball around, portrait painting of sks cat wearing sunglasses and blue sequin hoodie, sunny winter, holding up  paws, frontal, sharp focus,  concept art, masterpiece, highly detailed, intricate. art by Mike Winkelmann and Jovana Rikalo and Jessica Rossier,blue color",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Painting"
+          },
+          {
+            "categoryName": "Astronaut",
+            "prompt": "portrait of sks cat wearing astronaut helmet and spacesuit, star and nebula background, portrait by Greg Rutkowski and Sparth and Vincent Di Fate, head close-up, masterpiece, 8k",
+            "negativePrompt": "watermark, text, word, cut off, ugly, blurry, bad anatomy, blurred, grainy, signature, draft, long neck, human, people",
+            "promptId": "Astronaut"
+          },
+          {
+            "categoryName": "Artsy",
+            "prompt": "color line drawing of sks cat in night port, van gogh style painting",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Artsy"
+          },
+          {
+            "categoryName": "Floral",
+            "prompt": "Graphic design, a 2d portrait of sks cat surrounded by flowers, mid century modern flyer, flat vector 2d image of a hippie, groovy, garlands of lights and native plants, colors teal, purple, orange and white, head close-up, 2d, masterpiece, frontal, 8k",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Floral"
+          },
+          {
+            "categoryName": "Royal",
+            "prompt": "oil painting by Rembrandt, a royal sks cat wearing diamond crown and princess dress sitting on a velvet pillow, medieval and royal family style, red, gold, groovy, royal palace background, digital art, head close-up, masterpiece, frontal, 8k",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Royal"
+          },
+          {
+            "categoryName": "Sporty",
+            "prompt": "surfing sks cat on surfboard, wave and sea background, portrait by Greg Rutkowski and Sparth and Vincent Di Fate, mute color, fantasy, head close-up, dream, groovy, moon light, masterpiece, frontal, 8k",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Sporty"
+          },
+          {
+            "categoryName": "Vivid",
+            "prompt": "sks cat, kaleidoscope, psychedelic, lsd, digital illustration, extreme detail, digital art, fantasy art, matte painting, hyperrealism, colorful",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Vivid"
+          },
+          {
+            "categoryName": "Professional",
+            "prompt": "professional photography, portrait of a sks cat wearing shirt and black frame glasses studying in the class, classroom background, school, highly detailed, professional lighting, masterpiece, head close-up, frontal, 8k",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Professional"
+          },
+          {
+            "categoryName": "Magic",
+            "prompt": "a detailed illustration portrait, surrounded by smoke and bats, a sks cat wearing witch hat, spooky forest background with moon, magic, muted colors, centered, digital painting, head close-up, concept art, sharp focus, frontal, 8k",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Magic"
+          },
+          {
+            "categoryName": "Cartoon",
+            "prompt": "Vintage 90's anime style painting of a sks cat wearing a beret, stylish, study, book, Colors, surreal",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Cartoon"
+          },
+          {
+            "categoryName": "Business",
+            "prompt": "sks cat wearing a black bow tie, black-rimmed glasses, in the office, muted color, digital art, portrait, masterpiece, 8k",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Business"
+          },
+          {
+            "categoryName": "Seasonal",
+            "prompt": "oil painting of a sks cat wearing a Wool cap, futuristic, gemstone effect on the face, snow, detailed, cinematic, hyper-realistic, octane, glitter lighting, snow falling",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Seasonal"
+          },
+          {
+            "categoryName": "Cozy",
+            "prompt": "a sks cat showering  in the tub with shampoo foam, sitting in the tub, surrounded by bubbles  and foam, shower, portrait by Greg Rutkowski and Sparth and Vincent Di Fate, soft color, fantasy, head close-up, dream, cozy, frontal, 8k",
+            "negativePrompt": "cut off, ugly, blurry, bad anatomy, blurred, watermark, text, word, grainy, signature, draft, long neck, human, people",
+            "promptId": "Cozy"
+          }
+        ],
+        "couple": [
+          {
+            "categoryName": "Pop art",
+            "prompt": "a Andy Warhol style color paiting of a couple consisting of sks person and sko person, Cartoon, Pop Art, beautiful, young, color pattern background, Digital art, master piece, medium shot",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Popart"
+          },
+          {
+            "categoryName": "Cosmic",
+            "prompt": "master piece watercolor painting of a couple consisting of sks person and sko person, galaxy and moon background, vivid, detailed face, young, aquarelle, fantasy, ultra detailed, vibrant colors, symmetrical highly detailed, gradient yellow, black, orange and magenta color scheme",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Fantasy"
+          },
+          {
+            "categoryName": "Cyberpunk",
+            "prompt": "cyberpunk illustration a couple consisting of sks person and sko person, character centered, medium shot, young, splash art by a stand in the crowded street of a cyberpunk city, by greg rutkowski and wlop and ilya kuvshinov and rossdraws and liosh and mucha, artgerm, octane render, detailed face, 4k, futuristic neon, illustrated, fine details, realistic shaded",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Cyberpunk"
+          },
+          {
+            "categoryName": "Painting",
+            "prompt": "Ink painting in the style of Red Dead Redemption, a couple consisting of sks person and sko person, bold brush stroke, painting by Yoji Shinkawa",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Painting"
+          },
+          {
+            "categoryName": "Main Character Energy",
+            "prompt": "sks woman wearing a space suit, female, background with galaxy and stars, portrait, close shot, Portra 400 high dpi film scan",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "MainCharacterEnergy"
+          },
+          {
+            "categoryName": "Film Poster",
+            "prompt": "in the art style of the movie Le fabuleux destin d'Amélie Poulain, a couple consisting of sks person and sko person, 1980's magazine cover painting, clear lines, medium shot, young, smooth",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "FilmPoster"
+          },
+          {
+            "categoryName": "Illustration",
+            "prompt": "concept art of a couple consisting of sks person and sko person in wooden room, intricate, beautiful, highly detailed, elegant, artstation, smooth and sharp focus, rpg artwork, illustration, painting by ilya kuvshinov and alphonse mucha and gaston bussiere and art adams and craig mullins and j. c. leyendecker and rene maritte and tian zi and wlop and alsphonse mucha, artgerm",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Illustration"
+          },
+          {
+            "categoryName": "Astronaut",
+            "prompt": "a couple consisting of sks person and sko person wearing astronaut costume, floating in space, character center, galaxy, nebula, blue sky, interstellar crossing, elements with stars bling, a medium shot, young, detail face, smooth",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Astronaut"
+          },
+          {
+            "categoryName": "Fantasy",
+            "prompt": "beautifully detailed magical cosmic ethereal painting of a couple consisting of sks person and sko person, medium shot, young, centered, futuristic fashion, surreal landscape, metal clothes, elegant, glowing lights, hight detailed, digital painting, artstation, concept art, smooth, illustration, realistic, face to the right, sharp focus, 8k high definition, incredibly detailed, intricate, art by stanley lau and artgerm",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm",
+            "promptId": "Fantasy"
+          },
+          {
+            "categoryName": "Mystical",
+            "prompt": "a couple consisting of sks person and sko person,a beautiful satanic black metal album cover of a sorcerer taming a dragon, intricate, sharp focus, illustration, full head,highly detailed, digital painting, concept art, matte, art by WLOP and Artgerm and Greg Rutkowski and Alphonse Mucha, masterpiece",
+            "negativePrompt": "disfigured,ugly,extra fingers, dragon on face,head cut off,extra arms, extra hands, text,out of frame, deformed,watermark, grainy, ugly teeth",
+            "promptId": "Mystical"
+          },
+          {
+            "categoryName": "Bussiness",
+            "prompt": "a couple consisting of sks person and sko person business dressed, waring suits in the office buiding, photography, young, full head, detailed face, smooth, center composition, 4k, sharp eyes, looking at camera, photorealistic, soft lighting",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm, weapon, gun",
+            "promptId": "Bussiness"
+          },
+          {
+            "categoryName": "Watercolor",
+            "prompt": "watercolor art, watercolor painting of a couple consisting of sks person and sko person, Artistic portrait, medium shot, young, aquarelle, fantasy, ultra detailed, color, watercolor painting, full head, center composition, illustration, vibrant colors, symmetrical highly detailed, digital painting, arstation, concept art, smooth, sharp focus, cinematic lighting art by Artgerm and Greg Turkowski and Alphonse Mucha",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm, weapon, gun",
+            "promptId": "Watercolor"
+          },
+          {
+            "categoryName": "Sweet",
+            "prompt": "background with hearts and balloons, a couple consisting of sks person and sko person, photography, detailed face, in delicate pink and turquoise colors, medium shot, young, neon lights, dotted decorations, glitter, glow hair",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm, weapon, gun",
+            "promptId": "Sweet"
+          },
+          {
+            "categoryName": "Portrait",
+            "prompt": "90s model style of a couple consisting of sks person and sko person realistic photo, real life photo, medium shot, young, detailed face, portrait, full head, center composition, biological human face",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm, weapon, gun",
+            "promptId": "Portrait"
+          },
+          {
+            "categoryName": "Pen and Ink",
+            "prompt": "ink draw painting, comics style of a couple consisting of sks person and sko person, painting, illustrated by Hergé and Charles Monroe Schulz, chaotic stunning background, center composition, full head, Vintage 90's anime style",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm, weapon, gun",
+            "promptId": "PenandInk"
+          },
+          {
+            "categoryName": "Cosplay",
+            "prompt": "a couple consisting of sks person and sko person as superheroes, in the cyberpunk style, extremely detailed painting, beautiful glowing, medium shot, young, intricate, detailed face, center composition, illustration, costume, elegant, glowing lights, hight detailed, digital painting, artstation, concept art, smooth, in the style of stefan kostic, realistic, face to the right, sharp focus, 8k high definition, art by stanley lau and artgerm",
+            "negativePrompt": "disfigured, ugly, too many fingers, extra arms, out of frame, cut off, extra hands, mutant face",
+            "promptId": "Cosplay"
+          },
+          {
+            "categoryName": "Cartoon",
+            "prompt": "pop art cartoon style a couple consisting of sks person and sko person, rainy day, medium shot, young, atmospheric, It has a cheerful & bright color scheme, with a mix of pastel blues, pinks, The background is a colorful, cartoon-like landscape, by atey ghailan, by eduard hopper, by greg tocchini, by james gilleard, pop art aesthetic graffiti, 8k, detailed face",
+            "negativePrompt": "extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, body out of frame, blurry, bad anatomy, blurred, watermark, text, grainy, signature, cut off, draft, cutoff head, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm, weapon, gun",
+            "promptId": "Cartoon"
+          },
+          {
+            "categoryName": "Luxury",
+            "prompt": "masterpiece painting by Daniel F Gerhartz, beautiful upper portrait of a couple consisting of sks person and sko person, royals holding big red pillows by greg rutkowski, artgerm, alphonse mucha, spike painting,full head, center composition",
+            "negativePrompt": "text, word, extra fingers, extra arms, extra hands, naked,poorly drawn face, cutoff head, extra limbs,disfigured, deformed, bad anatomy, blurred, watermark, grainy, draft, ugly teeth, turban",
+            "promptId": "Luxury"
+          },
+          {
+            "categoryName": "Floral",
+            "prompt": "beautiful oil painting, Surrounded by roses and flowers, upper portrait of a couple consisting of sks person and sko person, masterpiece, biological human face",
+            "negativePrompt": "illustration, oily skin, big nose, big mouth, blender render, extra fingers, cut off, golden face, body out of frame, deformed face, kiss, bloated, extra people, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn feet, poorly drawn face, out of frame , extra limbs, disfigured, deformed, blurry, bad anatomy, blurred, watermark, grainy, signature, draft",
+            "promptId": "Floral"
+          },
+          {
+            "categoryName": "Time Travel",
+            "prompt": "oil painting, beautiful a couple consisting of sks person and sko person wearing traditional Chines style clothes, trending on artstation, bamboo forest background, by illustrator greg rutkowski, beautiful, detailed face, fantasy, intricate, concept art, sharp focus, 4k, hyper detailed, intricate face detail",
+            "negativePrompt": "illustration, smile, open mouth, blender render, oily skin, extra fingers, extra arms, extra hands, ugly, tiling, poorly drawn hands, poorly drawn face, poorly drawn feet, out of frame, extra limbs, extra leg, disfigured, deformed, blurry, bad anatomy, blurred, watermark, text, grainy, signature, draft, ugly teeth, ugly mouth, mutant face, mutant hand, mutant arm, weapon, gun",
+            "promptId": "TimeTravel"
+          }
+        ]
+      }
+    }
+  }
+}

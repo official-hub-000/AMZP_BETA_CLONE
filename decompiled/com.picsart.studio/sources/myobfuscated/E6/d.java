@@ -1,0 +1,8 @@
+package myobfuscated.E6;
+
+import myobfuscated.p2166x6.e;
+
+/* JADX INFO: loaded from: classes4.dex */
+public interface d {
+    void d(e eVar);
+}

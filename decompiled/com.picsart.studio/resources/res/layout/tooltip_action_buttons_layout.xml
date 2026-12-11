@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <TextView
+        android:textAppearance="?android:attr/textAppearanceMedium"
+        android:textSize="@dimen/textSize_16"
+        android:textColor="@color/invite_friends_light_blue"
+        android:gravity="center"
+        android:id="@+id/tooltip_action_button"
+        android:paddingLeft="@dimen/tooltip_large_margin"
+        android:paddingTop="@dimen/tooltip_large_margin"
+        android:paddingRight="@dimen/tooltip_medium_margin"
+        android:paddingBottom="@dimen/tooltip_top_margin"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:foreground="?attr/selectableItemBackground"
+        android:minWidth="44dp"/>
+    <TextView
+        android:textAppearance="?android:attr/textAppearanceMedium"
+        android:textSize="@dimen/textSize_16"
+        android:textColor="@color/gray_8"
+        android:gravity="center"
+        android:id="@+id/tooltip_secondary_action_button"
+        android:paddingLeft="@dimen/tooltip_medium_margin"
+        android:paddingTop="@dimen/tooltip_large_margin"
+        android:paddingRight="@dimen/tooltip_large_margin"
+        android:paddingBottom="@dimen/tooltip_top_margin"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:foreground="?attr/selectableItemBackground"
+        android:minWidth="44dp"/>
+</LinearLayout>

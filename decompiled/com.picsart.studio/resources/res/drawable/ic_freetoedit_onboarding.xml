@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:left="10dp"
+        android:top="10dp"
+        android:right="10dp"
+        android:bottom="10dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="10dp"/>
+            <size
+                android:height="44dp"
+                android:width="44dp"/>
+            <gradient
+                android:startColor="#c209c1"
+                android:endColor="#c209c1"
+                android:angle="45"/>
+        </shape>
+    </item>
+    <item
+        android:drawable="@drawable/ic_fte_folder"
+        android:left="10dp"
+        android:top="10dp"
+        android:right="10dp"
+        android:bottom="10dp"/>
+</layer-list>

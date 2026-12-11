@@ -1,0 +1,14 @@
+package gatewayprotocol.v1;
+
+import com.google.protobuf.MapEntryLite;
+import com.google.protobuf.WireFormat;
+
+/* JADX INFO: loaded from: classes9.dex */
+public abstract class F {
+    public static final MapEntryLite a;
+
+    static {
+        WireFormat.FieldType fieldType = WireFormat.FieldType.STRING;
+        a = MapEntryLite.newDefaultInstance(fieldType, "", fieldType, "");
+    }
+}

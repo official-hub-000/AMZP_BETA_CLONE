@@ -1,0 +1,82 @@
+{
+	"name": "Shear",
+	"types": {
+		"int50pType": {
+			"maxValue": 100,
+			"value": 50,
+			"type": "Int",
+			"minValue": 0
+		}
+	},
+	"mipmap": {
+		"android-small": [-1],
+		"android-medium": [-1],
+		"android-large": [-1],
+		"medium-ios-large": [1, 11]
+	},
+	"params": {
+		"Size": {
+			"priority": 800,
+			"base": "int50pType",
+			"minValue": 10,
+			"auto-value" : "(w*h - 3264*2448) * 25 / (512*384 - 3264*2448) + (w*h - 512*384) * 30 / (3264*2448 - 512*384)"
+		},
+		"Shape": {
+			"priority": 700,
+			"type": "Enum",
+			"value": 0,
+			"enumValues": [
+				"Crosses",
+				"Lines",
+				"Circules",
+				"Squares",
+				"Random"
+			]
+		},
+		"Angle": {
+			"priority": 900,
+			"maxValue": 360,
+			"value": 45,
+			"type": "Int",
+			"minValue": 0
+		},
+		"ScaleFactor": {
+			"maxValue": 100,
+			"value": 1,
+			"type": "Float",
+			"minValue": 1
+		},
+		"blendmode": {
+			"priority": 1500,
+			"type": "Enum",
+			"value": 0,
+			"parameterType": "kParameterBlendMode",
+			"enumValues": [
+				"Normal",
+				"Multiply",
+				"Screen",
+				"Overlay",
+				"Darken",
+				"Lighten",
+				"ColorDodge",
+				"ColorBurn",
+				"SoftLight",
+				"HardLight",
+				"Difference",
+				"Exclusion",
+				"Clear",
+				"Copy",
+				"SourceIn",
+				"SourceOut",
+				"SourceAtop",
+				"DestinationOver",
+				"DestinationIn",
+				"DestinationOut",
+				"DestinationAtop",
+				"XOR",
+				"PlusDarker",
+				"PlusLighte"
+			]
+		}
+	}
+}

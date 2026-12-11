@@ -1,0 +1,62 @@
+
+{
+    "name": "GraphDuotone",
+    "creator_name": "REffect",
+    "graph": {
+        "source": {
+            "kernel": "Image"
+        },
+        "fade_value":{
+            "kernel":"Scaliar"
+        },
+        "lut1":{
+            "kernel":"LUT3D",
+            "inputs": {
+                "source":"source.value",
+                "path":{}
+            }
+        },
+        "lut2":{
+            "kernel":"LUT3D",
+            "inputs": {
+                "source":"source.value",
+                "path":{}
+            }
+        },
+        "fade":{
+            "kernel":"Fade",
+            "inputs":{
+                "top":"lut1.output",
+                "bottom":"lut2.output",
+                "fade":"fade_value.value"
+            }
+        },
+        "destination": {
+            "kernel": "Image",
+            "inputs": {
+                "value": "fade.output"
+            }
+        }
+    },
+    "params": {
+        "Duotone": {
+            "priority": 1,
+            "minValue": 0,
+            "value": 1,
+            "maxValue": 100,
+            "type": "Int",
+            "graphNode":"fade_value"
+        },
+        "Fade": "fade0pType"
+    },
+    "types": {
+        "fade0pType": {
+            "maxValue": 100,
+            "minValue": 0,
+            "parameterType": "kParameterFade",
+            "priority": 1000,
+            "type": "Int",
+            "value": 0
+        }
+    }
+}

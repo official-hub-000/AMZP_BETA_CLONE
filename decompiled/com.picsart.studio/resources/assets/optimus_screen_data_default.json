@@ -1,0 +1,36 @@
+[
+  {
+    "screen_name": "default",
+    "only_pro_content_id": "pro_tab_default",
+    "tabs": [
+      {
+        "visible": true,
+        "content_id": "pro_tab_default"
+      }
+    ]
+  },
+  {
+    "screen_name": "default_web",
+    "only_pro_content_id": "pro_tab_default_web",
+    "tabs": [
+      {
+        "visible": true,
+        "id": "plus",
+        "title": "Plus",
+        "selected": false,
+        "content_id": "plus_tab_default_web",
+        "badge": "__monetization_essentials__",
+        "gradient_type": "gold"
+      },
+      {
+        "visible": true,
+        "id": "pro",
+        "title": "Pro",
+        "content_id": "pro_tab_default_web",
+        "selected": true,
+        "badge": "__monetization_more_power__",
+        "gradient_type": "gold"
+      }
+    ]
+  }
+]

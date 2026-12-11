@@ -1,0 +1,76 @@
+{
+  "name": "Popart1",
+  "localizedNameKey" : "effect_popart",
+  "types": {
+	"int50pType": {
+	  "maxValue": 100,
+	  "value": 50,
+	  "type": "Int",
+	  "minValue": 0
+	}
+  },
+  "params": {
+	"hue1": {
+      "priority" : 600,
+	  "maxValue": 360,
+	  "value": 75,
+	  "type": "Int",
+	  "minValue": 0
+	},
+	"saturation": {
+	  "base": "int50pType"
+	},
+	"hue4": {
+      "priority" : 900,
+	  "maxValue": 360,
+	  "value": 300,
+	  "type": "Int",
+	  "minValue": 0
+	},
+	"hue2": {
+      "priority" : 700,
+	  "maxValue": 360,
+	  "value": 150,
+	  "type": "Int",
+	  "minValue": 0
+	},
+	"hue3": {
+      "priority" : 800,
+	  "maxValue": 360,
+	  "value": 225,
+	  "type": "Int",
+	  "minValue": 0
+	},
+	"blendmode": {
+	  "priority": 1500,
+	  "type": "Enum",
+	  "value": 0,
+	  "enumValues": [
+		"Normal",
+		"Multiply",
+		"Screen",
+		"Overlay",
+		"Darken",
+		"Lighten",
+		"ColorDodge",
+		"ColorBurn",
+		"SoftLight",
+		"HardLight",
+		"Difference",
+		"Exclusion",
+		"Clear",
+		"Copy",
+		"SourceIn",
+		"SourceOut",
+		"SourceAtop",
+		"DestinationOver",
+		"DestinationIn",
+		"DestinationOut",
+		"DestinationAtop",
+		"XOR",
+		"PlusDarker",
+		"PlusLighte"
+	  ]
+	}
+  }
+}

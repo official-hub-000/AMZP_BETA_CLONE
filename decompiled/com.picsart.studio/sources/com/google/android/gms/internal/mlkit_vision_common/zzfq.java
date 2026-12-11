@@ -1,0 +1,34 @@
+package com.google.android.gms.internal.mlkit_vision_common;
+
+import com.ironsource.mediationsdk.utils.IronSourceConstants;
+import java.io.IOException;
+import java.util.HashMap;
+import myobfuscated.Qb0.i;
+import myobfuscated.p2133wi.b;
+import myobfuscated.p2133wi.c;
+
+/* JADX INFO: loaded from: classes5.dex */
+final class zzfq implements c {
+    static final zzfq zza = new zzfq();
+    private static final b zzb;
+    private static final b zzc;
+
+    static {
+        zzai zzaiVarK = i.k(1);
+        HashMap map = new HashMap();
+        map.put(zzaiVarK.annotationType(), zzaiVarK);
+        zzb = new b("options", myobfuscated.T9.c.r(map));
+        zzai zzaiVarK2 = i.k(2);
+        HashMap map2 = new HashMap();
+        map2.put(zzaiVarK2.annotationType(), zzaiVarK2);
+        zzc = new b(IronSourceConstants.EVENTS_ERROR_CODE, myobfuscated.T9.c.r(map2));
+    }
+
+    private zzfq() {
+    }
+
+    @Override // myobfuscated.p2133wi.a
+    public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) throws IOException {
+        throw null;
+    }
+}

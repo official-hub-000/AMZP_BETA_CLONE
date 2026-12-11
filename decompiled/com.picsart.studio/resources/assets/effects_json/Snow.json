@@ -1,0 +1,83 @@
+{
+"name": "Snow",
+"localizedNameKey" : "effect_snow",
+"types": {
+"int100pType": {
+"maxValue": 100,
+"type": "Int",
+"minValue": 0
+},
+"fade0pType": {
+"priority": 1000,
+"maxValue": 100,
+"value": 0,
+"parameterType": "kParameterFade",
+"type": "Int",
+"minValue": 0
+}
+},
+"params": {
+"size": {
+"base": "int100pType",
+"value": 5,
+"maxValue": 10
+},
+"intensity": {
+"base": "int100pType",
+"value": 50
+},
+"time": {
+"base": "int100pType",
+"value": 20
+},
+"angle": {
+"base": "int100pType",
+"minValue": -45,
+"maxValue": 45,
+"value": 0
+},
+"lenght": {
+"base": "int100pType",
+"value": 50
+},
+"fade": "fade0pType",
+"blendmode": {
+"priority": 1500,
+"type": "Enum",
+"value": 0,
+"parameterType": "kParameterBlendMode",
+"enumValues": [
+"Normal",
+"Multiply",
+"Screen",
+"Overlay",
+"Darken",
+"Lighten",
+"ColorDodge",
+"ColorBurn",
+"SoftLight",
+"HardLight",
+"Difference",
+"Exclusion",
+"Clear",
+"Copy",
+"SourceIn",
+"SourceOut",
+"SourceAtop",
+"DestinationOver",
+"DestinationIn",
+"DestinationOut",
+"DestinationAtop",
+"XOR",
+"PlusDarker",
+"PlusLighte"
+]
+}
+},
+"sourceInARGB": false,
+"premultiplySource": false,
+"copySourceAlpha": false,
+"destInARGB": false,
+"premultiplyDest": false
+}
+

@@ -1,0 +1,48 @@
+{
+    "graph": {
+        "bandwlowcon": {
+            "inputs": {
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "Effect14"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "bandwlowcon.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "localized_name_key": "effect_bwlowcon",
+    "name": "BW_Lowcon",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

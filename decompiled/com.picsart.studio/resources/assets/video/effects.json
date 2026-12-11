@@ -1,0 +1,46 @@
+{
+  "effects": {
+    "@type": "GraphEffectFunction",
+    "identifier": "effects",
+    "inputNode": "look_up_img",
+    "inputNodeOutputName": "value",
+    "outputNode": "lookUpFade",
+    "outputNodeOutputName": "output",
+    "graph": {
+      "look_up_img": {
+        "kernel": "Image"
+      },
+      "lookUp": {
+        "kernel": "LUT3D",
+        "inputs": {
+          "source": "look_up_img.value",
+          "lutBuffer": {}
+        }
+      },
+      "lookUpFade": {
+        "kernel": "Fade",
+        "inputs": {
+          "fade": {},
+          "top": "lookUp.output",
+          "bottom": "look_up_img.value"
+        }
+      }
+    },
+    "params": [
+      {
+        "@type": "GraphEffectBufferParameter",
+        "localizedName": "buffer",
+        "graphNodeName": "lookUp->lutBuffer"
+      },
+      {
+        "@type": "GraphEffectNumberParameter",
+        "type": "int",
+        "localizedName": "fade",
+        "graphNodeName": "lookUpFade->fade",
+        "maxValue": 100,
+        "defaultValue": 0,
+        "minValue": 0
+      }
+    ]
+  }
+}

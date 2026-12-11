@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="cf_canvas_size_qualifier">
+        <item>low</item>
+    </array>
+    <array name="country_values">
+        <item>US</item>
+        <item>RU</item>
+        <item>DE</item>
+        <item>MX</item>
+        <item>BR</item>
+        <item>GB</item>
+        <item>IN</item>
+        <item>TH</item>
+        <item>ID</item>
+        <item>ES</item>
+        <item>FR</item>
+        <item>CA</item>
+        <item>KR</item>
+        <item>JP</item>
+        <item>MY</item>
+        <item>AU</item>
+        <item>IT</item>
+        <item>TR</item>
+        <item>SA</item>
+        <item>CN</item>
+        <item>AM</item>
+        <item>VN</item>
+        <item>SG</item>
+        <item>PH</item>
+    </array>
+    <array name="default_pallete_colors">
+        <item>@color/c1</item>
+        <item>@color/c2</item>
+        <item>@color/c3</item>
+        <item>@color/c4</item>
+        <item>@color/c5</item>
+        <item>@color/c6</item>
+        <item>@color/c7</item>
+        <item>@color/c8</item>
+        <item>@color/c9</item>
+        <item>@color/c10</item>
+        <item>@color/c11</item>
+        <item>@color/c12</item>
+        <item>@color/c13</item>
+        <item>@color/c14</item>
+    </array>
+    <array name="draw_canvas_ratio_array">
+        <item>1 : 1</item>
+        <item>4 : 3</item>
+        <item>3 : 2</item>
+        <item>16 : 9</item>
+        <item>16 : 10</item>
+        <item>5 : 4</item>
+    </array>
+    <array name="draw_canvas_size_array">
+        <item>1536 x 1536</item>
+        <item>2048 x 1536</item>
+        <item>1200 x 800</item>
+        <item>1920 x 1080</item>
+        <item>1680 x 1050</item>
+        <item>1280 x 1024</item>
+    </array>
+    <array name="exo_playback_speeds">
+        <item>0.25x</item>
+        <item>0.5x</item>
+        <item>0.75x</item>
+        <item>@string/exo_controls_playback_speed_normal</item>
+        <item>1.25x</item>
+        <item>1.5x</item>
+        <item>2x</item>
+    </array>
+    <array name="exo_speed_multiplied_by_100">
+        <item>25</item>
+        <item>50</item>
+        <item>75</item>
+        <item>100</item>
+        <item>125</item>
+        <item>150</item>
+        <item>200</item>
+    </array>
+    <array name="extinction_list">
+        <item>MP4</item>
+        <item>WEBM</item>
+    </array>
+    <array name="language_arrays">
+        <item>English</item>
+        <item>Russian</item>
+        <item>Armenian</item>
+        <item>Arabic</item>
+        <item>Bengali</item>
+        <item>German</item>
+        <item>Spanish</item>
+        <item>Persian</item>
+        <item>French</item>
+        <item>Hindi</item>
+        <item>Indonesian</item>
+        <item>Italian</item>
+        <item>Japanese</item>
+        <item>Korean</item>
+        <item>Polish</item>
+        <item>Portuguese</item>
+        <item>Thai</item>
+        <item>Turkish</item>
+        <item>Vietnamese</item>
+        <item>Chinese</item>
+        <item>Chinese Traditional</item>
+        <item>Albanian</item>
+        <item>Bosnian</item>
+        <item>Croatian</item>
+        <item>Czech</item>
+        <item>Hungarian</item>
+        <item>Greek</item>
+        <item>Macedonian</item>
+        <item>Romanian</item>
+        <item>Serbian</item>
+        <item>Slovak</item>
+        <item>Serbian Latin</item>
+        <item>Serbian (Montenegro)</item>
+    </array>
+    <array name="language_cod">
+        <item>en</item>
+        <item>ru</item>
+        <item>hy</item>
+        <item>ar</item>
+        <item>bn</item>
+        <item>de</item>
+        <item>es</item>
+        <item>fa</item>
+        <item>fr</item>
+        <item>hi</item>
+        <item>in</item>
+        <item>it</item>
+        <item>ja</item>
+        <item>ko</item>
+        <item>pl</item>
+        <item>pt</item>
+        <item>th</item>
+        <item>tr</item>
+        <item>vi</item>
+        <item>zh</item>
+        <item>zh-HK</item>
+        <item>sq-AL</item>
+        <item>bs-BA</item>
+        <item>hr</item>
+        <item>cs</item>
+        <item>hu</item>
+        <item>el</item>
+        <item>mk-MK</item>
+        <item>ro</item>
+        <item>sr</item>
+        <item>sk</item>
+        <item>sr-Latn</item>
+        <item>sr-ME</item>
+    </array>
+    <array name="language_nat_arrays">
+        <item>English</item>
+        <item>Русский</item>
+        <item>Հայերեն</item>
+        <item>عربى</item>
+        <item>বাংলা</item>
+        <item>Deutsche</item>
+        <item>Español</item>
+        <item>فارسی</item>
+        <item>Français</item>
+        <item>हिंदी</item>
+        <item>bahasa Indonesia</item>
+        <item>Italiano</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>Polskie</item>
+        <item>Português</item>
+        <item>ไทย</item>
+        <item>Türk</item>
+        <item>Tiếng Việt</item>
+        <item>中文</item>
+        <item>中國傳統的</item>
+        <item>Shqip</item>
+        <item>Bosanski</item>
+        <item>Hrvatski</item>
+        <item>Čeština</item>
+        <item>Magyar</item>
+        <item>Ελληνικά</item>
+        <item>Македонски</item>
+        <item>Română</item>
+        <item>Српски</item>
+        <item>Slovenský</item>
+        <item>Srpski (Latinica)</item>
+        <item>Srpski (Crna Gora)</item>
+    </array>
+    <array name="notifications_tab_titles">
+        <item>@string/gen_me</item>
+        <item>@string/social_following</item>
+    </array>
+    <array name="prefs_floating_button_position_entries">
+        <item>Auto</item>
+        <item>Floating</item>
+        <item>Top</item>
+        <item>Bottom</item>
+    </array>
+    <array name="prefs_floating_button_position_values">
+        <item>auto</item>
+        <item>floating</item>
+        <item>top_of_tools</item>
+        <item>bottom_of_tools</item>
+    </array>
+    <array name="prefs_preferred_editor">
+        <item>auto</item>
+        <item>native</item>
+        <item>web</item>
+    </array>
+    <array name="prefs_setting_entries">
+        <item>Auto</item>
+        <item>On</item>
+        <item>Off</item>
+    </array>
+    <array name="prefs_setting_values">
+        <item>auto</item>
+        <item>on</item>
+        <item>off</item>
+    </array>
+    <array name="resolution_list">
+        <item>1080p</item>
+        <item>720p</item>
+    </array>
+    <array name="snap_connect_scopes">
+        <item>https://auth.snapchat.com/oauth2/api/user.display_name</item>
+        <item>https://auth.snapchat.com/oauth2/api/user.bitmoji.avatar</item>
+    </array>
+    <array name="suggestion_tags_colors">
+        <item>#C209C1</item>
+        <item>#158380</item>
+        <item>#158380</item>
+        <item>#FFCF03</item>
+        <item>#C209C1</item>
+        <item>#C209C1</item>
+    </array>
+</resources>

@@ -1,0 +1,13 @@
+package myobfuscated.p670c4;
+
+import android.animation.ObjectAnimator;
+import android.animation.TypeConverter;
+import android.graphics.Path;
+import android.util.Property;
+
+/* JADX INFO: loaded from: classes3.dex */
+public abstract class L {
+    public static <T, V> ObjectAnimator a(T t, Property<T, V> property, Path path) {
+        return ObjectAnimator.ofObject(t, property, (TypeConverter) null, path);
+    }
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:state_enabled="true"
+        android:state_selected="false"
+        android:color="@color/iconTypographySecondary"/>
+    <item
+        android:state_enabled="false"
+        android:state_selected="true"
+        android:color="@color/iconTypographyDisabled"/>
+    <item
+        android:state_enabled="true"
+        android:state_selected="true"
+        android:color="@color/accent_blue"/>
+    <item
+        android:state_enabled="false"
+        android:state_selected="false"
+        android:color="@color/iconTypographyDisabled"/>
+</selector>

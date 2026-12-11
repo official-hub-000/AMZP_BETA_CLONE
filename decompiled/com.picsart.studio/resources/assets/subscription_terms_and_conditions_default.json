@@ -1,0 +1,12 @@
+{
+  "text": "__monetization_agree_privacy_terms__",
+  "text_color": "texts.tint1",
+  "%1$s": {
+    "text": "__subscription_terms_of_use__",
+    "action": "https://picsart.com/terms-of-use"
+  },
+  "%2$s": {
+    "text": "__subscription_privacy_policy__",
+    "action": "https://picsart.com/privacy-policy"
+  }
+}

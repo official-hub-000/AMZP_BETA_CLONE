@@ -1,0 +1,96 @@
+{
+    "name": "Dust",
+    "creator_name": "REffect",
+    "graph": {
+        "source": {
+            "kernel": "Image"
+        },
+        "texture": {
+            "kernel": "Image"
+        },
+        "temp":{
+            "kernel":"Image_ARGB_8888"
+        },
+        "lut": {
+            "kernel":"LUT3D",
+            "inputs": {
+                "source":"source.value",
+                "lutBuffer":"temp.value"
+            }
+        },
+        "shape": {
+            "kernel":"ShapeOf",
+            "inputs": {
+                "input":"source.value"
+            }
+        },
+        "resize": {
+            "kernel": "Resize",
+            "inputs": {
+                "input": "texture.value",
+                "dimensions": "shape.size"
+            }
+        },
+        "blend": {
+            "kernel": "Blend",
+            "inputs": {
+                "top": "lut.output",
+                "bottom": "resize.output",
+                "blend_mode": {
+                    "value": 2
+                }
+            }
+        },
+        "destination": {
+            "kernel": "Image",
+            "inputs": {
+                "value": "blend.output"
+            }
+        }
+    },
+    "params": {
+        "fade": "fade0pType",
+        "blendmode": {
+            "priority": 1500,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                "Normal",
+                "Multiply",
+                "Screen",
+                "Overlay",
+                "Darken",
+                "Lighten",
+                "ColorDodge",
+                "ColorBurn",
+                "SoftLight",
+                "HardLight",
+                "Difference",
+                "Exclusion",
+                "Clear",
+                "Copy",
+                "SourceIn",
+                "SourceOut",
+                "SourceAtop",
+                "DestinationOver",
+                "DestinationIn",
+                "DestinationOut",
+                "DestinationAtop",
+                "XOR",
+                "PlusDarker",
+                "PlusLighte"
+            ]
+        }
+    },
+    "types": {
+        "fade0pType": {
+            "maxValue": 100,
+            "minValue": 0,
+            "parameterType": "kParameterFade",
+            "priority": 1000,
+            "type": "Int",
+            "value": 0
+        }
+    }
+}

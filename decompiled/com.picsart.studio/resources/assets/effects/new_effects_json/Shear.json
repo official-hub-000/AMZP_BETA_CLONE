@@ -1,0 +1,103 @@
+{
+    "graph": {
+        "castedAngle": {
+            "inputs": {
+                "input": "params:Angle.value"
+            },
+            "kernel": "Cast"
+        },
+        "castedSize": {
+            "inputs": {
+                "input": "params:Size.value"
+            },
+            "kernel": "Cast"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "shear.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        },
+        "shear": {
+            "inputs": {
+                "angle": "castedAngle.output",
+                "distancePercent": "castedSize.output",
+                "scaleFactor": "params:ScaleFactor.value",
+                "shape": "params:Shape.value",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "ShearEffect"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "name": "Shear",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "auto_value": "(width*height - 3264*2448) * 25 / (512*384 - 3264*2448) + (width*height - 512*384) * 30 / (3264*2448 - 512*384)",
+            "min_max": [
+                10,
+                100
+            ],
+            "name": "Size",
+            "source": "inputs:input_image",
+            "type": "int",
+            "value": 50
+        },
+        {
+            "min_max": [
+                0,
+                360
+            ],
+            "name": "Angle",
+            "type": "int",
+            "value": 45
+        },
+        {
+            "min_max": [
+                1,
+                100
+            ],
+            "name": "ScaleFactor",
+            "type": "float",
+            "value": 1
+        },
+        {
+            "name": "Shape",
+            "type": "enum",
+            "value": 0,
+            "values": [
+                "Crosses",
+                "Lines",
+                "Circules",
+                "Squares",
+                "Random"
+            ]
+        }
+    ],
+    "patches": [
+        {
+            "name": "blend",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

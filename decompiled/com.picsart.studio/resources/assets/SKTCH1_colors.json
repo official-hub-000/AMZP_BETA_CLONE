@@ -1,0 +1,202 @@
+[
+  "#FFFFFF",
+  "#000000",
+  "#EBA7C2",
+  "#E4B6F3",
+  "#FFD85E",
+  {
+    "resource_url_1024" : "https://cdn140.picsart.com/42698135917684432394.jpg?r1024x1024",
+    "icon_url" : "https://cdn140.picsart.com/42698135917684432394.jpg?r480x480",
+    "resource_url_2048" : "https://cdn140.picsart.com/42698135917684432394.jpg",
+    "resource_id" : "Gradient_texture_1"
+  },
+  "#A2E3EC",
+  {
+    "resource_url_1024" : "https://cdn130.picsart.com/97141932976723494006.jpg?r1024x1024",
+    "icon_url" : "https://cdn130.picsart.com/97141932976723494006.jpg?r480x480",
+    "resource_url_2048" : "https://cdn130.picsart.com/97141932976723494006.jpg",
+    "resource_id" : "Space_texture_1"
+  },
+  "#A2A2A2",
+  {
+    "resource_url_1024" : "https://cdn140.picsart.com/28344565514588927933.jpg?r1024x1024",
+    "icon_url" : "https://cdn140.picsart.com/28344565514588927933.jpg?r480x480",
+    "resource_url_2048" : "https://cdn140.picsart.com/28344565514588927933.jpg",
+    "resource_id" : "Glitter_texture_1"
+  },
+  "#606060",
+  {
+    "resource_url_1024" : "https://cdn140.picsart.com/88879990936672259310.jpg?r1024x1024",
+    "icon_url" : "https://cdn140.picsart.com/88879990936672259310.jpg?r480x480",
+    "resource_url_2048" : "https://cdn140.picsart.com/88879990936672259310.jpg",
+    "resource_id" : "Color_texture_3"
+  },
+  "#FE5454",
+  {
+    "resource_url_1024" : "https://cdn130.picsart.com/49586938928644017118.jpg?r1024x1024",
+    "icon_url" : "https://cdn130.picsart.com/49586938928644017118.jpg?r480x480",
+    "resource_url_2048" : "https://cdn130.picsart.com/49586938928644017118.jpg",
+    "resource_id" : "Glitter_texture_2"
+  },
+  "#A3E6B1",
+  {
+    "resource_url_1024" : "https://cdn140.picsart.com/99657066631219842342.jpg?r1024x1024",
+    "icon_url" : "https://cdn140.picsart.com/99657066631219842342.jpg?r480x480",
+    "resource_url_2048" : "https://cdn140.picsart.com/99657066631219842342.jpg",
+    "resource_id" : "Space_texture_2"
+  },
+  "#EDB05E",
+  {
+    "resource_url_1024" : "https://cdn130.picsart.com/13250163812548141635.jpg?r1024x1024",
+    "icon_url" : "https://cdn130.picsart.com/13250163812548141635.jpg?r480x480",
+    "resource_url_2048" : "https://cdn130.picsart.com/13250163812548141635.jpg",
+    "resource_id" : "Gradient_texture_3"
+  },
+  "#5ECFED",
+  {
+    "resource_url_1024" : "https://cdn130.picsart.com/74643247950638977573.jpg?r1024x1024",
+    "icon_url" : "https://cdn130.picsart.com/74643247950638977573.jpg?r480x480",
+    "resource_url_2048" : "https://cdn130.picsart.com/74643247950638977573.jpg",
+    "resource_id" : "Glitter_texture_3"
+  },
+  "#00C8FF",
+  {
+    "resource_url_1024" : "https://cdn130.picsart.com/17012387577681846453.jpg?r1024x1024",
+    "icon_url" : "https://cdn130.picsart.com/17012387577681846453.jpg?r480x480",
+    "resource_url_2048" : "https://cdn130.picsart.com/17012387577681846453.jpg",
+    "resource_id" : "Color_texture_5"
+  },
+  "#E37373",
+  {
+    "resource_url_1024" : "https://cdn130.picsart.com/29710108049777756434.jpg?r1024x1024",
+    "icon_url" : "https://cdn130.picsart.com/29710108049777756434.jpg?r480x480",
+    "resource_url_2048" : "https://cdn130.picsart.com/29710108049777756434.jpg",
+    "resource_id" : "Space_texture_3"
+  },
+  "#FFE403",
+  {
+    "resource_url_1024" : "https://cdn130.picsart.com/01673112244311729603.jpg?r1024x1024",
+    "icon_url" : "https://cdn130.picsart.com/01673112244311729603.jpg?r480x480",
+    "resource_url_2048" : "https://cdn130.picsart.com/01673112244311729603.jpg",
+    "resource_id" : "Glitter_texture_4"
+  },
+  "#B591E2",
+  {
+    "resource_url_1024" : "https://cdn140.picsart.com/23559025444514075327.jpg?r1024x1024",
+    "icon_url" : "https://cdn140.picsart.com/23559025444514075327.jpg?r480x480",
+    "resource_url_2048" : "https://cdn140.picsart.com/23559025444514075327.jpg",
+    "resource_id" : "Color_texture_1"
+  },
+  "#F49DCD",
+  {
+    "resource_url_1024" : "https://cdn140.picsart.com/03137357667547117297.jpg?r1024x1024",
+    "icon_url" : "https://cdn140.picsart.com/03137357667547117297.jpg?r480x480",
+    "resource_url_2048" : "https://cdn140.picsart.com/03137357667547117297.jpg",
+    "resource_id" : "Gradient_texture_2"
+  },
+  "#FFE267",
+  {
+    "resource_url_1024" : "https://cdn140.picsart.com/14063898558400421092.jpg?r1024x1024",
+    "icon_url" : "https://cdn140.picsart.com/14063898558400421092.jpg?r480x480",
+    "resource_url_2048" : "https://cdn140.picsart.com/14063898558400421092.jpg",
+    "resource_id" : "Glitter_texture_7"
+  },
+  "#99ECFF",
+  {
+    "resource_url_1024" : "https://cdn130.picsart.com/65615629132556803372.jpg?r1024x1024",
+    "icon_url" : "https://cdn130.picsart.com/65615629132556803372.jpg?r480x480",
+    "resource_url_2048" : "https://cdn130.picsart.com/65615629132556803372.jpg",
+    "resource_id" : "Space_texture_7"
+  },
+  "#F961B5",
+  {
+    "resource_url_1024" : "https://cdn130.picsart.com/01329336623770346506.jpg?r1024x1024",
+    "icon_url" : "https://cdn130.picsart.com/01329336623770346506.jpg?r480x480",
+    "resource_url_2048" : "https://cdn130.picsart.com/01329336623770346506.jpg",
+    "resource_id" : "Color_texture_2"
+  },
+  "#FFF036",
+  {
+    "resource_url_1024" : "https://cdn140.picsart.com/33153172256431708292.jpg?r1024x1024",
+    "icon_url" : "https://cdn140.picsart.com/33153172256431708292.jpg?r480x480",
+    "resource_url_2048" : "https://cdn140.picsart.com/33153172256431708292.jpg",
+    "resource_id" : "Space_texture_5"
+  },
+  "#FF9F1F",
+  {
+    "resource_url_1024" : "https://cdn130.picsart.com/02581349926956242279.jpg?r1024x1024",
+    "icon_url" : "https://cdn130.picsart.com/02581349926956242279.jpg?r480x480",
+    "resource_url_2048" : "https://cdn130.picsart.com/02581349926956242279.jpg",
+    "resource_id" : "Color_texture_6"
+  },
+  "#FF99C2",
+  {
+    "resource_url_1024" : "https://cdn130.picsart.com/17160296957844795069.jpg?r1024x1024",
+    "icon_url" : "https://cdn130.picsart.com/17160296957844795069.jpg?r480x480",
+    "resource_url_2048" : "https://cdn130.picsart.com/17160296957844795069.jpg",
+    "resource_id" : "Glitter_texture_6"
+  },
+  "#FF6565",
+  {
+    "resource_url_1024" : "https://cdn130.picsart.com/33569830844630227448.jpg?r1024x1024",
+    "icon_url" : "https://cdn130.picsart.com/33569830844630227448.jpg?r480x480",
+    "resource_url_2048" : "https://cdn130.picsart.com/33569830844630227448.jpg",
+    "resource_id" : "Gradient_texture_4"
+  },
+  "#F3AB4A",
+  {
+    "resource_url_1024" : "https://cdn130.picsart.com/84060611906614884433.jpg?r1024x1024",
+    "icon_url" : "https://cdn130.picsart.com/84060611906614884433.jpg?r480x480",
+    "resource_url_2048" : "https://cdn130.picsart.com/84060611906614884433.jpg",
+    "resource_id" : "Color_texture_4"
+  },
+  "#EA6D6D",
+  {
+    "resource_url_1024" : "https://cdn130.picsart.com/32777256884465701955.jpg?r1024x1024",
+    "icon_url" : "https://cdn130.picsart.com/32777256884465701955.jpg?r480x480",
+    "resource_url_2048" : "https://cdn130.picsart.com/32777256884465701955.jpg",
+    "resource_id" : "Space_texture_4"
+  },
+  "#A76FEB",
+  {
+    "resource_url_1024" : "https://cdn140.picsart.com/94353002588049348569.jpg?r1024x1024",
+    "icon_url" : "https://cdn140.picsart.com/94353002588049348569.jpg?r480x480",
+    "resource_url_2048" : "https://cdn140.picsart.com/94353002588049348569.jpg",
+    "resource_id" : "Gradient_texture_5"
+  },
+  "#B8D92E",
+  {
+    "resource_url_1024" : "https://cdn130.picsart.com/04792140123819215445.jpg?r1024x1024",
+    "icon_url" : "https://cdn130.picsart.com/04792140123819215445.jpg?r480x480",
+    "resource_url_2048" : "https://cdn130.picsart.com/04792140123819215445.jpg",
+    "resource_id" : "Glitter_texture_5"
+  },
+  "#C86FEB",
+  {
+    "resource_url_1024" : "https://cdn140.picsart.com/60127890824196120399.jpg?r1024x1024",
+    "icon_url" : "https://cdn140.picsart.com/60127890824196120399.jpg?r480x480",
+    "resource_url_2048" : "https://cdn140.picsart.com/60127890824196120399.jpg",
+    "resource_id" : "Space_texture_6"
+  },
+  "#BAD05D",
+  {
+    "resource_url_1024" : "https://cdn140.picsart.com/56968816661188442963.jpg?r1024x1024",
+    "icon_url" : "https://cdn140.picsart.com/56968816661188442963.jpg?r480x480",
+    "resource_url_2048" : "https://cdn140.picsart.com/56968816661188442963.jpg",
+    "resource_id" : "Space_texture_8"
+  },
+  "#FFB757",
+  {
+    "resource_url_1024" : "https://cdn130.picsart.com/01375141752309333725.jpg?r1024x1024",
+    "icon_url" : "https://cdn130.picsart.com/01375141752309333725.jpg?r480x480",
+    "resource_url_2048" : "https://cdn130.picsart.com/01375141752309333725.jpg",
+    "resource_id" : "Color_texture_7"
+  },
+  "#D1E82D",
+  {
+    "resource_url_1024" : "https://cdn140.picsart.com/71691546353737611516.jpg?r1024x1024",
+    "icon_url" : "https://cdn140.picsart.com/71691546353737611516.jpg?r480x480",
+    "resource_url_2048" : "https://cdn140.picsart.com/71691546353737611516.jpg",
+    "resource_id" : "Space_texture_9"
+  }
+]

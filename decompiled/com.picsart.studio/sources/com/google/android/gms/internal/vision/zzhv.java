@@ -1,0 +1,22 @@
+package com.google.android.gms.internal.vision;
+
+import java.util.Map;
+
+/* JADX INFO: loaded from: classes5.dex */
+interface zzhv {
+    int zzb(int i, Object obj, Object obj2);
+
+    Object zzc(Object obj, Object obj2);
+
+    Map<?, ?> zzk(Object obj);
+
+    Map<?, ?> zzl(Object obj);
+
+    boolean zzm(Object obj);
+
+    Object zzn(Object obj);
+
+    Object zzo(Object obj);
+
+    zzht<?, ?> zzp(Object obj);
+}

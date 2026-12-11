@@ -1,0 +1,102 @@
+{
+    "name": "BlemishFixOld",
+    "creator_name": "BlemishFix",
+    "mipmap": {
+        "small": [1,5],
+        "medium": [1,5],
+        "large": [1,5]
+    },
+    "types": {
+        "amountArrayType": {
+            "defaultItemValue":70,
+            "maxItemValue": 100,
+            "minItemValue": 0,
+            "values": [],
+            "type": "Array"
+        },
+        "fade0pType": {
+            "private": true,
+            "maxValue": 100,
+            "value": 0,
+            "parameterType": "kParameterFade",
+            "type": "Int",
+            "minValue": 0
+        },
+        "pointArrayXType": {
+            "defaultItemValue":50,
+            "maxItemValue": 100,
+            "minItemValue": 0,
+            "values": [],
+            "parameterType": "kParameterPointX",
+            "type": "Array"
+        },
+        "pointArrayYType": {
+            "defaultItemValue":50,
+            "maxItemValue": 100,
+            "minItemValue": 0,
+            "values": [],
+            "parameterType": "kParameterPointY",
+            "type": "Array"
+        },
+        "radiusArrayType": {
+            "defaultItemValue":30,
+            "maxItemValue": 100,
+            "minItemValue": 5,
+            "values":[],
+            "parameterType": "kParameterPointRadius",
+            "type": "Array"
+        }
+    },
+    "params": {
+        "x": {
+            "base":"pointArrayXType",
+            "parameterGroupKey": "center"
+        },
+        "y": {
+            "base":"pointArrayYType",
+            "parameterGroupKey": "center"
+        },
+        "radius": {
+            "base": "radiusArrayType",
+            "parameterGroupKey": "center"
+        },
+        "amount": {
+            "base": "amountArrayType",
+            "private": true
+        },
+        "fade": "fade0pType",
+        "blendmode": {
+            "priority": 1500,
+            "private": true,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ]
+        }
+    }
+}

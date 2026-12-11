@@ -1,0 +1,88 @@
+{
+    "graph": {
+        "caricature": {
+            "inputs": {
+                "centerXInPercent": "point.x",
+                "centerYInPercent": "point.y",
+                "radiusInPercent": "castedRadius.output",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "CaricatureEffect"
+        },
+        "castedRadius": {
+            "inputs": {
+                "input": "params:radius.value"
+            },
+            "kernel": "Cast"
+        },
+        "point": {
+            "inputs": {
+                "point": "params:point.value"
+            },
+            "kernel": "NewPointFloat"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "caricature.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "name": "Caricature",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "radius",
+            "type": "int",
+            "value": 50
+        },
+        {
+            "min_max": [
+                [
+                    0,
+                    0
+                ],
+                [
+                    100,
+                    100
+                ]
+            ],
+            "name": "point",
+            "type": "point",
+            "value": [
+                50,
+                50
+            ]
+        }
+    ],
+    "patches": [
+        {
+            "name": "blend",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

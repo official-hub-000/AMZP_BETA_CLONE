@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <shape
+            android:shape="ring"
+            android:useLevel="false"
+            android:innerRadius="0dp"
+            android:thickness="4dp">
+            <solid android:color="@color/color_blue_007AFF_alpha_10"/>
+        </shape>
+    </item>
+    <item>
+        <shape
+            android:shape="ring"
+            android:useLevel="false"
+            android:innerRadius="0dp"
+            android:thickness="4dp">
+            <solid android:color="@color/white_transparent_40"/>
+        </shape>
+    </item>
+</selector>

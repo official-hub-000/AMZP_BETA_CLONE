@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <SwitchPreferenceCompat
+        android:title="@string/notifications_newsletter"
+        android:key="newsletter"
+        android:summary="@string/notifications_receive_emails"
+        android:defaultValue="true"
+        app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat
+        android:title="@string/push_notification_product_announcements"
+        android:key="email_announcements"
+        android:summary="@string/notifications_receive_emails_new"
+        android:defaultValue="true"
+        app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat
+        android:title="@string/notifications_special_offers"
+        android:key="special_offers"
+        android:summary="@string/notifications_receive_emails_discounts"
+        android:defaultValue="true"
+        app:iconSpaceReserved="false"/>
+</PreferenceScreen>

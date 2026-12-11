@@ -1,0 +1,47 @@
+[
+  {
+    "enabled": true,
+    "package": "subscription_plus_tier_monthly",
+    "period": "P1M"
+  },
+  {
+    "enabled": true,
+    "package": "subscription_plus_tier_yearly",
+    "period": "P1Y"
+  },
+  {
+    "enabled": true,
+    "package": "subscription_pro_monthly",
+    "period": "P1M"
+  },
+  {
+    "enabled": true,
+    "package": "subscription_pro_yearly",
+    "period": "P1Y"
+  },
+  {
+    "package": "consumable_ai_avatar_100_v5_one_time",
+    "enabled": true,
+    "scope": "one_time"
+  },
+  {
+    "package": "consumable_ai_avatar_200_v5_one_time",
+    "enabled": true,
+    "scope": "one_time"
+  },
+  {
+    "period": "P1Y",
+    "package": "subscription_pro_4_yearly",
+    "enabled": true
+  },
+  {
+    "enabled": true,
+    "package": "subscription_picsart_monthly_p7",
+    "period": "P1M"
+  },
+  {
+    "enabled": true,
+    "package": "subscription_picsart_p8_yearly",
+    "period": "P1Y"
+  }
+]

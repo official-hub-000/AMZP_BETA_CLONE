@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fresco="http://schemas.android.com/apk/res-auto"
+    android:background="@color/light_canvas"
+    android:layout_width="match_parent"
+    android:layout_height="64dp"
+    android:foreground="?attr/selectableItemBackground">
+    <com.facebook.drawee.view.SimpleDraweeView
+        android:id="@+id/image"
+        android:duplicateParentState="true"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        fresco:actualImageScaleType="centerCrop"
+        fresco:failureImage="@drawable/ic_dropbox_folder_onboarding"
+        fresco:layout_constraintBottom_toBottomOf="parent"
+        fresco:layout_constraintStart_toStartOf="parent"
+        fresco:layout_constraintTop_toTopOf="parent"
+        fresco:placeholderImage="@drawable/ic_dropbox_folder_onboarding"/>
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        fresco:layout_constraintBottom_toBottomOf="parent"
+        fresco:layout_constraintEnd_toStartOf="@+id/arrow"
+        fresco:layout_constraintStart_toEndOf="@+id/image"
+        fresco:layout_constraintTop_toTopOf="parent">
+        <TextView
+            android:textSize="@dimen/textSize_14"
+            android:textColor="@color/light_typography"
+            android:gravity="start|center_vertical"
+            android:id="@+id/albumName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Medium Text"/>
+        <TextView
+            android:textSize="@dimen/textSize_12"
+            android:textColor="@color/light_typography"
+            android:id="@+id/photoCount"
+            android:visibility="gone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Small Text"/>
+    </LinearLayout>
+    <ImageView
+        android:id="@+id/arrow"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:src="@drawable/ic_chevron_gray_right"
+        fresco:layout_constraintBottom_toBottomOf="parent"
+        fresco:layout_constraintEnd_toEndOf="parent"
+        fresco:layout_constraintTop_toTopOf="parent"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

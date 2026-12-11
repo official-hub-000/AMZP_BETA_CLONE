@@ -1,0 +1,74 @@
+{
+  "graph": {
+	"fit": {
+	  "inputs": {
+		"bounds": "displaySize.value",
+		"size": "compositionSize.value"
+	  },
+	  "kernel": "AspectFit"
+	},
+	"canvas": {
+	  "inputs": {
+		"image": "background.output"
+	  },
+	  "kernel": "Copy"
+	},
+	"projection": {
+	  "inputs": {
+		"bottom": "projectionScale.bottom",
+		"left": "projectionScale.left",
+		"right": "projectionScale.right",
+		"top": "projectionScale.top"
+	  },
+	  "kernel": "OrthoM"
+	},
+	"projectionScale": {
+	  "inputs": {
+		"destSize": "displaySize.value",
+		"inputSize": "compositionSize.value"
+	  },
+	  "kernel": "OrthoScaleFit"
+	},
+	"compositionSize": {
+	  "inputs": {
+		"value": "canvasFillShape.size"
+	  },
+	  "kernel": "Point2i"
+	},
+	"displaySize": {
+	  "kernel": "Scalar"
+	},
+	"backgroundColor": {
+	  "kernel": "ARGB_8888",
+	  "set-inputs": {
+		"value": [
+		  255,
+		  20,
+		  20,
+		  20
+		]
+	  }
+	},
+	"canvasFillShape": {
+	  "inputs": {
+		"input": "background.output"
+	  },
+	  "kernel": "ShapeOf"
+	},
+	"background": {
+	  "inputs": {
+		"color": "backgroundColor.value",
+		"size": "displaySize.value"
+	  },
+	  "kernel": "SolidColor"
+	},
+	"target": {
+	  "inputs": {
+		"source": "canvas.output",
+		"size": "displaySize.value",
+		"image_size": "fit.output"
+	  },
+	  "kernel": "Target"
+	}
+  }
+}

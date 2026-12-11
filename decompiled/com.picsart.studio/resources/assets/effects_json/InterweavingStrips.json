@@ -1,0 +1,79 @@
+{
+    "name": "InterweavingStrips",
+    "localizedNameKey" : "effect_interweaving_strips",
+    "mipmap": {
+      "large": [-1],
+      "medium": [-1],
+      "small": [-1]
+    },
+    "types": {
+        "int100pType": {
+          "maxValue": 100,
+          "type": "Int",
+          "minValue": 0
+        },
+        "int90pType": {
+            "maxValue": 90,
+            "value": 0,
+            "type": "Int",
+            "minValue": 0
+        },
+        "fade0pType": {
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 0,
+            "parameterType": "kParameterFade",
+            "type": "Int",
+            "minValue": 0
+        }
+    },
+    "params": {
+        "stripWidth": {
+            "base": "int100pType",
+            "value": 50
+        },
+        "gapWidth": {
+            "base": "int100pType",
+            "value": 25,
+            "private": true
+        },
+        "bgLightness": {
+            "base": "int100pType",
+            "value": 0
+        },
+        "angle": "int90pType",
+        "fade": "fade0pType",
+        "blendmode": {
+            "priority": 1500,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ]
+        }
+    }
+}

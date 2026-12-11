@@ -1,0 +1,45 @@
+package com.google.android.gms.signin.internal;
+
+import android.content.Intent;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Result;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
+import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
+import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
+
+/* JADX INFO: loaded from: classes5.dex */
+@SafeParcelable.Class
+public final class zaa extends AbstractSafeParcelable implements Result {
+    public static final Parcelable.Creator<zaa> CREATOR = new zab();
+    public final int a;
+    public final int b;
+    public final Intent c;
+
+    public zaa() {
+        this(2, 0, null);
+    }
+
+    public zaa(int i, int i2, Intent intent) {
+        this.a = i;
+        this.b = i2;
+        this.c = intent;
+    }
+
+    @Override // com.google.android.gms.common.api.Result
+    public final Status getStatus() {
+        return this.b == 0 ? Status.e : Status.i;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int iQ = SafeParcelWriter.q(parcel, 20293);
+        SafeParcelWriter.p(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        SafeParcelWriter.p(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        SafeParcelWriter.j(parcel, 3, this.c, i, false);
+        SafeParcelWriter.r(parcel, iQ);
+    }
+}

@@ -1,0 +1,81 @@
+{
+  "name": "Swirled",
+  "types": {
+	"pointX50pType": {
+	  "maxValue": 100,
+	  "value": 50,
+	  "parameterType": "kParameterPointX",
+	  "type": "Float",
+	  "minValue": 0
+	},
+	"pointY50pType": {
+	  "maxValue": 100,
+	  "value": 50,
+	  "parameterType": "kParameterPointY",
+	  "type": "Float",
+	  "minValue": 0
+	},
+	"radius50Type": {
+	  "maxValue": 100,
+	  "value": 50,
+	  "parameterType": "kParameterPointRadius",
+	  "type": "Int",
+	  "minValue": 0
+	}
+  },
+  "params": {
+	"x": {
+	  "base": "pointX50pType",
+	  "parameterGroupKey": "center"
+	},
+	"y": {
+	  "base": "pointY50pType",
+	  "parameterGroupKey": "center"
+	},
+	"radius": {
+	  "priority": 900,
+	  "base": "radius50Type",
+	  "parameterGroupKey": "center"
+	},
+	"rotation": {
+	  "priority": 800,
+	  "maxValue": 180,
+	  "value": 90,
+	  "type": "Int",
+	  "minValue": -180
+	},
+	"blendmode": {
+	  "private": false,
+	  "priority": 1500,
+	  "type": "Enum",
+	  "value": 0,
+	  "parameterType": "kParameterBlendMode",
+	  "enumValues": [
+		"Normal",
+		"Multiply",
+		"Screen",
+		"Overlay",
+		"Darken",
+		"Lighten",
+		"ColorDodge",
+		"ColorBurn",
+		"SoftLight",
+		"HardLight",
+		"Difference",
+		"Exclusion",
+		"Clear",
+		"Copy",
+		"SourceIn",
+		"SourceOut",
+		"SourceAtop",
+		"DestinationOver",
+		"DestinationIn",
+		"DestinationOut",
+		"DestinationAtop",
+		"XOR",
+		"PlusDarker",
+		"PlusLighte"
+	  ]
+	}
+  }
+}

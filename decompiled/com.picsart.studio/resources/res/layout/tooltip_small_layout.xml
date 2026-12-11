@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tooltip_main_view"
+    android:paddingLeft="@dimen/tooltip_large_margin"
+    android:paddingTop="@dimen/tooltip_top_margin"
+    android:paddingRight="@dimen/tooltip_large_margin"
+    android:paddingBottom="@dimen/tooltip_top_margin"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:minWidth="@dimen/tooltip_min_wight"
+    android:contentDescription="@string/tooltip_small">
+    <include layout="@layout/tooltip_subtitle_layout"/>
+</LinearLayout>

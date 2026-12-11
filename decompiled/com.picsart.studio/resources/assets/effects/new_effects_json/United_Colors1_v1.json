@@ -1,0 +1,90 @@
+{
+    "graph": {
+        "effect": {
+            "inputs": {
+                "color1": "params:color1.value",
+                "color2": "params:color2.value",
+                "mode": "params:mode.value",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "UnitedColors"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "effect.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "localized_name_key": "effect_colors1",
+    "name": "United_Colors1",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                3
+            ],
+            "name": "color2",
+            "private": true,
+            "type": "int",
+            "value": 0
+        },
+        {
+            "min_max": [
+                0,
+                3
+            ],
+            "name": "color1",
+            "private": true,
+            "type": "int",
+            "value": 0
+        },
+        {
+            "name": "mode",
+            "private": true,
+            "type": "enum",
+            "value": 1,
+            "values": [
+                "STD",
+                "Red",
+                "Green",
+                "Blue"
+            ]
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "fade": {
+                "param": {
+                    "value": 50
+                }
+            },
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

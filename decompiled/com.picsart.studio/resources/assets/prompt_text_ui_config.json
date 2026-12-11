@@ -1,0 +1,24 @@
+{
+  "prompt_text_touchpoint": [],
+  "prompt_text_button_title": "AI Writer",
+  "prompt_page_config": {
+    "title_text": "AI Writer",
+    "description_text": "Describe what kind of text you want to create. For better results, add detailed phrases.",
+    "prompt_placeholder": "Example: A short social media bio for travel blogger, expert advice about traveling on a budget",
+    "gen_button_title": "Generate Text",
+    "info_text": "Whip up any kind of text, such as: invitation wording, headlines, or even slogans.",
+    "letter_max_count": 1000,
+    "default_tone": "friendly"
+  },
+  "results_page_config": {
+    "title_text": "AI Writer",
+    "description_text": "AI-generated text",
+    "gen_button_title": "Generate More",
+    "use_button_title": "Add to canvas"
+  },
+  "daily_limitation": {
+    "limit": 20,
+    "error_title": "Daily limit reached",
+    "error_message": "Come back tomorrow to enjoy more of the AI Writer."
+  }
+}

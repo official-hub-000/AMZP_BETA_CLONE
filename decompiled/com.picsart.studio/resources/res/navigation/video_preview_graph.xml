@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/video_editor_main_graph"
+    app:startDestination="@+id/videoPreviewFragment">
+    <fragment
+        android:label="@string/video_preview_fragment"
+        android:name="com.picsart.studio.editor.video.previewnew.VideoPreviewFragment"
+        android:id="@+id/videoPreviewFragment">
+        <argument
+            android:name="argCoordinatorName"
+            android:defaultValue="com.picsart.studio.editor.video.previewnew.VideoPreviewNavCoordinatorImpl"
+            app:argType="string"
+            app:nullable="true"/>
+    </fragment>
+</navigation>

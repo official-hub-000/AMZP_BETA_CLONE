@@ -1,0 +1,34 @@
+package com.google.zxing.qrcode.decoder;
+
+/* JADX INFO: loaded from: classes4.dex */
+public enum ErrorCorrectionLevel {
+    L(1),
+    M(0),
+    Q(3),
+    H(2);
+
+    public static final ErrorCorrectionLevel[] a;
+    private final int bits;
+
+    static {
+        ErrorCorrectionLevel errorCorrectionLevel = L;
+        ErrorCorrectionLevel errorCorrectionLevel2 = M;
+        ErrorCorrectionLevel errorCorrectionLevel3 = Q;
+        a = new ErrorCorrectionLevel[]{errorCorrectionLevel2, errorCorrectionLevel, H, errorCorrectionLevel3};
+    }
+
+    ErrorCorrectionLevel(int i) {
+        this.bits = i;
+    }
+
+    public static ErrorCorrectionLevel forBits(int i) {
+        if (i < 0 || i >= 4) {
+            throw new IllegalArgumentException();
+        }
+        return a[i];
+    }
+
+    public int getBits() {
+        return this.bits;
+    }
+}

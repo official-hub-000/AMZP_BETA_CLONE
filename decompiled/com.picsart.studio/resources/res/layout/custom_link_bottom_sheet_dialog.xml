@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="8dp"
+    android:layout_marginBottom="8dp"
+    android:divider="@drawable/challenges_bottom_sheet_divider"
+    android:showDividers="middle">
+    <androidx.appcompat.widget.AppCompatTextView
+        android:textSize="20sp"
+        android:textColor="@color/typography"
+        android:gravity="center"
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="12dp"
+        android:text="Title"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"/>
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nested_scr_view"
+        android:paddingBottom="64dp"
+        android:scrollbars="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/title">
+        <LinearLayout
+            android:orientation="vertical"
+            android:id="@+id/nested_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/challenges_bottom_sheet_divider"
+            android:showDividers="middle"/>
+    </androidx.core.widget.NestedScrollView>
+    <com.picsart.studio.reusableviews.button.PicsartButton
+        android:id="@+id/cancel_btn"
+        android:visibility="visible"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:layout_alignBottom="@+id/nested_scr_view"
+        app:button_text="@string/gen_cancel"
+        app:button_type="large"
+        app:button_view_type="white"/>
+</RelativeLayout>

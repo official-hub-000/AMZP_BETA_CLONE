@@ -1,0 +1,47 @@
+package com.google.android.gms.internal.mlkit_vision_subject_segmentation;
+
+import java.util.AbstractMap;
+import java.util.Collection;
+import java.util.Set;
+
+/* JADX INFO: loaded from: classes5.dex */
+abstract class zzbg extends AbstractMap {
+    private transient Set zza;
+    private transient Set zzb;
+    private transient Collection zzc;
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final Set entrySet() {
+        Set set = this.zza;
+        if (set != null) {
+            return set;
+        }
+        Set setZza = zza();
+        this.zza = setZza;
+        return setZza;
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public Set keySet() {
+        Set set = this.zzb;
+        if (set != null) {
+            return set;
+        }
+        zzbe zzbeVar = new zzbe(this);
+        this.zzb = zzbeVar;
+        return zzbeVar;
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final Collection values() {
+        Collection collection = this.zzc;
+        if (collection != null) {
+            return collection;
+        }
+        zzbf zzbfVar = new zzbf(this);
+        this.zzc = zzbfVar;
+        return zzbfVar;
+    }
+
+    public abstract Set zza();
+}

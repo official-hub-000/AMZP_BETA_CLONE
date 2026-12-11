@@ -1,0 +1,86 @@
+{
+    "name": "ZoomEye",
+    "mipmap": {
+      "large": [-1],
+      "medium": [-1],
+      "small": [-1]
+    },
+    "types": {
+        "hue180Type": {
+            "maxValue": 360,
+            "value": 360,
+            "type": "Int",
+            "minValue": 0
+        },
+        "saturation70Type": {
+            "maxValue": 100,
+            "value": 100,
+            "type": "Int",
+            "minValue": 0
+        },
+        "pointArrayXType": {
+            "defaultItemValue":50,
+            "maxItemValue": 100,
+            "minItemValue": 0,
+            "values": [],
+            "parameterType": "kParameterPointX",
+            "type": "Array"
+        },
+        "pointArrayYType": {
+            "defaultItemValue":50,
+            "maxItemValue": 100,
+            "minItemValue": 0,
+            "values": [],
+            "parameterType": "kParameterPointY",
+            "type": "Array"
+        },
+        "widthArrayType": {
+            "defaultItemValue":25,
+            "maxItemValue": 100,
+            "minItemValue": 0,
+            "values": [],
+            "type": "Array"
+        },
+        "heightArrayType": {
+            "defaultItemValue":25,
+            "maxItemValue": 100,
+            "minItemValue": 0,
+            "values": [],
+            "type": "Array"
+        },
+        "rotationArrayType": {
+            "defaultItemValue": 0,
+            "maxItemValue": 180,
+            "minItemValue": 0,
+            "values": [],
+            "type": "Array"
+        },
+        "blurAmountType": {
+            "value":100,
+            "maxValue": 100,
+            "minValue": 0,
+            "type": "Int",
+            "private": true
+        }
+    },
+    "params": {
+        "hue" : "hue180Type",
+        "saturation" : "saturation70Type",
+        "x": "pointArrayXType",
+        "y": "pointArrayYType",
+        "width": "widthArrayType",
+        "height": "heightArrayType",
+        "rotation": "rotationArrayType",
+        "blurAmount": "blurAmountType",
+        "mode" : {
+            "private": true,
+            "type" : "Enum",
+            "value" : 2,
+            "enumValues" : [
+                            "Screen",
+                            "Linear Dodge",
+                            "Color Dodge"
+                            ]
+        }
+    }
+}

@@ -1,0 +1,109 @@
+{
+  "footer": [
+    {
+      "text_color": "#888888",
+      "action": "https://picsart.com/terms-and-conditions?hl=en",
+      "title": "Terms of Use"
+    },
+    {
+      "text_color": "#888888",
+      "action": "https://picsart.com/privacy-policy?hl=en",
+      "title": "Privacy Policy"
+    },
+    {
+      "text_color": "#888888",
+      "action": "picsart://subscription?type=restore",
+      "title": "Restore"
+    }
+  ],
+  "buttons": {
+    "gold_button": {
+      "style": "fill",
+      "text_color": "#FFFFFF",
+      "bg_color": "#158380",
+      "action": "action",
+      "package_id": "subscription_picsart_yearly_p5",
+      "sub_button_text_color": "#888888",
+      "sub_button_text": "Renews automatically. Cancel anytime.",
+      "subtitle": "Yearly %s (%m/mo)",
+      "title": "Start Free Trial"
+    },
+    "free_button": {
+      "style": "stroke",
+      "text_color": "#FFFFFF",
+      "bg_color": "#158380",
+      "title": "Continue Free"
+    }
+  },
+  "features": [
+    {
+      "new": false,
+      "is_free": true,
+      "text": "Editing Tools"
+    },
+    {
+      "new": false,
+      "is_free": true,
+      "text": "Community Stickers"
+    },
+    {
+      "new": false,
+      "is_free": true,
+      "text": "Cutout tool"
+    },
+    {
+      "new": false,
+      "is_free": true,
+      "text": "Magic effects"
+    },
+    {
+      "new": false,
+      "is_free": true,
+      "text": "Dispersion Tool"
+    },
+    {
+      "new": false,
+      "is_free": false,
+      "text": "Professional Templates"
+    },
+    {
+      "new": false,
+      "is_free": false,
+      "text": "1000+ Fonts"
+    },
+    {
+      "new": true,
+      "is_free": false,
+      "text": "Remove Tool"
+    },
+    {
+      "new": true,
+      "is_free": false,
+      "text": "Beautify Tool"
+    },
+    {
+      "new": false,
+      "is_free": false,
+      "text": "Trendy Filters"
+    },
+    {
+      "new": true,
+      "is_free": false,
+      "text": "Sketch Effect"
+    },
+    {
+      "new": false,
+      "is_free": false,
+      "text": "Brushes"
+    }
+  ],
+  "gold": {
+    "icon": "https://cdn140.picsart.com/57402505143351648077.png",
+    "title": "PicsArt Gold"
+  },
+  "free": {
+    "icon": "bla.png",
+    "title": "Free"
+  },
+  "title": "Choose Your Plan"
+}

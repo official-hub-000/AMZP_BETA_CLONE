@@ -1,0 +1,62 @@
+{
+  "name": "TintsAndTemperature",
+  "types": {
+	"fade0pType": {
+	  "priority": 1000,
+	  "maxValue": 100,
+	  "value": 0,
+	  "parameterType": "kParameterFade",
+	  "type": "Int",
+	  "minValue": 0
+	},
+	"int0pType": {
+	  "maxValue": 100,
+	  "value": 0,
+	  "type": "Int",
+	  "minValue": 0
+	}
+  },
+  "params": {
+	"tint": {
+	  "base": "int0pType",
+	  "minValue": -100
+	},
+	"fade": "fade0pType",
+	"temperature": {
+	  "base": "int0pType",
+	  "minValue": -100
+	},
+	"blendmode": {
+	  "priority": 1500,
+	  "type": "Enum",
+	  "value": 0,
+	  "parameterType": "kParameterBlendMode",
+	  "enumValues": [
+		"Normal",
+		"Multiply",
+		"Screen",
+		"Overlay",
+		"Darken",
+		"Lighten",
+		"ColorDodge",
+		"ColorBurn",
+		"SoftLight",
+		"HardLight",
+		"Difference",
+		"Exclusion",
+		"Clear",
+		"Copy",
+		"SourceIn",
+		"SourceOut",
+		"SourceAtop",
+		"DestinationOver",
+		"DestinationIn",
+		"DestinationOut",
+		"DestinationAtop",
+		"XOR",
+		"PlusDarker",
+		"PlusLighte"
+	  ]
+	}
+  }
+}

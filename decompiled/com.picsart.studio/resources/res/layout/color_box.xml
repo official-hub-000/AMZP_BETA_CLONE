@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_gravity="center"
+    android:id="@+id/color_container"
+    android:layout_width="@dimen/color_recycler_view_item_size"
+    android:layout_height="@dimen/color_recycler_view_item_size">
+    <com.facebook.drawee.view.SimpleDraweeView
+        android:layout_gravity="center"
+        android:id="@+id/simple_drawee_view"
+        android:visibility="visible"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        app:roundAsCircle="true"/>
+    <View
+        android:layout_gravity="end"
+        android:id="@+id/color_picker_new_badge"
+        android:background="@drawable/ic_new_circle_badge"
+        android:visibility="gone"
+        android:layout_width="18dp"
+        android:layout_height="18dp"/>
+    <FrameLayout
+        android:layout_gravity="center"
+        android:id="@+id/color_icon"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+    <ImageView
+        android:layout_gravity="center"
+        android:id="@+id/color_background"
+        android:layout_width="36dp"
+        android:layout_height="36dp"/>
+</FrameLayout>

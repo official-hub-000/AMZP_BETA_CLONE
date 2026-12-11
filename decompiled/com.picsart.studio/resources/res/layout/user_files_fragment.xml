@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/lightBackgroundMain"
+    android:focusable="true"
+    android:fitsSystemWindows="false"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/files_app_bar"
+        android:background="@color/lightBackgroundMain"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:elevation="0dp">
+        <include
+            android:id="@+id/toolbar"
+            layout="@layout/files_toolbar"/>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/filters_rv"
+            android:visibility="gone"
+            android:scrollbars="vertical|horizontal"
+            android:clipToPadding="false"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"/>
+    </com.google.android.material.appbar.AppBarLayout>
+    <include
+        android:id="@+id/files_content"
+        layout="@layout/user_files_content"/>
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:layout_gravity="end|bottom"
+        android:id="@+id/upload_fab"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+    <include
+        android:layout_gravity="bottom"
+        android:id="@+id/bottom_action_bar"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        layout="@layout/bottom_action_bar"/>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

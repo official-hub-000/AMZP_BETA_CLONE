@@ -1,0 +1,106 @@
+{
+    "graph": {
+        "channelShift": {
+            "inputs": {
+                "blueShift": "mode.blueShift",
+                "greenShift": "mode.greenShift",
+                "input": "inputs:input_image.value",
+                "redShift": "mode.redShift"
+            },
+            "kernel": "ChannelShift"
+        },
+        "mode": {
+            "inputs": {
+                "mode": "params:Mode.value",
+                "shift": "shift.point"
+            },
+            "kernel": "GlitchMode"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "channelShift.output"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        },
+        "shift": {
+            "inputs": {
+                "x": "shift->x.output",
+                "y": "shift->y.output"
+            },
+            "kernel": "Point"
+        },
+        "shift->x": {
+            "inputs": {
+                "input": "params:Horizontal.value"
+            },
+            "kernel": "Cast"
+        },
+        "shift->y": {
+            "inputs": {
+                "input": "params:Vertical.value"
+            },
+            "kernel": "Cast"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "name": "Glitch",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                -100,
+                100
+            ],
+            "name": "Horizontal",
+            "type": "int",
+            "value": 8
+        },
+        {
+            "min_max": [
+                -100,
+                100
+            ],
+            "name": "Vertical",
+            "type": "int",
+            "value": 4
+        },
+        {
+            "name": "Mode",
+            "type": "enum",
+            "value": 0,
+            "values": [
+                "RB",
+                "RG",
+                "GB",
+                "GP",
+                "YB",
+                "CR"
+            ]
+        }
+    ],
+    "patches": [
+        {
+            "name": "fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

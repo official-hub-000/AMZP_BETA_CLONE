@@ -1,0 +1,37 @@
+{
+  "order": [
+    "hue",
+    "opacity",
+    "blend"
+  ],
+  "landing_tool": "hue",
+  "items": [
+    {
+      "key": "hue",
+      "default_icon": "icon_hue",
+      "localization": "__gen_hue__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "opacity",
+      "default_icon": "icon_opacity",
+      "localization": "__gen_opacity__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "blend",
+      "default_icon": "icon_blending",
+      "localization": "__add_text_blend__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    }
+  ]
+}

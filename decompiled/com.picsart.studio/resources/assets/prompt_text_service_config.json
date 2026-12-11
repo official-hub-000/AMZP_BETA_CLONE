@@ -1,0 +1,15 @@
+{
+  "task_type": "openai_gpt3",
+  "ai_model": "text-davinci-002",
+  "service_base_url": "https://ai.picsart.com/gw1/text-to-text-middleware/",
+  "service_version": "v1",
+  "service_endpoint": "/completions",
+  "max_token": 100,
+  "temperature": 1,
+  "top_p": 1,
+  "response_text_count": 3,
+  "no_network_message": "No internet connection. Please check your network settings and try again.",
+  "timeout_message": "Something went wrong. Try again later.",
+  "forbidden_text_message": "Some content related to your text input does not conform with our Community Guidelines. Picsart is committed to keeping our community safe, inclusive, and welcoming. For more information, please review our Community Guidelines.",
+  "restricted_words_message": "Some results may contain sensitive content and have been removed in line with our Community Guidelines. Try adjusting your prompt."
+}

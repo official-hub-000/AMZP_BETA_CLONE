@@ -1,0 +1,93 @@
+{
+  "pills": [
+    {
+      "analytics_source": "discovery_hashtags",
+      "cell_type": "footer_title",
+      "feed_type": "grouped_feed",
+      "show": true,
+      "deeplink": "",
+      "query_params_values": [
+        {
+          "hashtag_discovery_content_variation": "hashtag_discovery_content_variation",
+          "default_value": "original"
+        },
+        {
+          "hashtag_popularity_type": "hashtag_popularity_type",
+          "default_value": "original"
+        }
+      ],
+      "api_url": "hashtags/discover",
+      "description": "See what’s trending right now.",
+      "icon": "https://cdn140.picsart.com/26605403024100077143.png",
+      "name": "Hashtags"
+    },
+    {
+      "analytics_source": "discovery_creators",
+      "cell_type": "header_title",
+      "feed_type": "grouped_feed",
+      "show": true,
+      "deeplink": "",
+      "query_params_values": [
+        {
+          "artist_discovery_content_variation": "artist_discovery_content_variation",
+          "default_value": "original"
+        }
+      ],
+      "api_url": "users/discover/artists",
+      "description": "Check out what top creators are making.",
+      "icon": "https://cdn140.picsart.com/13262312115274700283.png",
+      "name": "Creators"
+    },
+    {
+      "analytics_source": "discovery_replays",
+      "cell_type": "",
+      "feed_type": "regular_feed",
+      "show": true,
+      "deeplink": "",
+      "query_params_values": [
+        {
+          "history_view_type": "replay_variation_type_for_2_column_view",
+          "default_value": "original"
+        }
+      ],
+      "api_url": "v1/home-discovery/replays",
+      "description": "Recreate incredible edits in a few taps.",
+      "icon": "https://cdn140.picsart.com/94257836549986109954.png",
+      "name": "Replays"
+    },
+    {
+      "analytics_source": "discovery_images",
+      "cell_type": "",
+      "feed_type": "regular_feed",
+      "show": true,
+      "deeplink": "",
+      "api_url": "v1/home-discovery/images",
+      "description": "Inspiration to get your creativity going.",
+      "icon": "https://cdn140.picsart.com/82358486250223365546.png",
+      "name": "Images"
+    },
+    {
+      "analytics_source": "discovery_templates",
+      "cell_type": "",
+      "feed_type": "",
+      "show": true,
+      "deeplink": "picsart://template-chooser",
+      "api_url": "",
+      "description": "Start with a layout designed by a pro.",
+      "icon": "https://cdn140.picsart.com/37010659636257756581.png",
+      "name": "Templates"
+    },
+    {
+      "analytics_source": "discovery_stickers",
+      "cell_type": "",
+      "feed_type": "regular_feed",
+      "show": true,
+      "deeplink": "",
+      "api_url": "v1/home-discovery/stickers",
+      "description": "An easy way to add flair to your images.",
+      "icon": "https://cdn140.picsart.com/61120766383952484505.png",
+      "name": "Stickers"
+    }
+  ],
+  "taxonomy_enabled": true
+}

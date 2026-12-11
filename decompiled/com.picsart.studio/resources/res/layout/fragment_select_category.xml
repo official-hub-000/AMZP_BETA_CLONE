@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:id="@+id/category_list_root"
+    android:background="@color/canvas"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/categories_list"
+        android:scrollbars="vertical|horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/category_layout_height"
+        android:overScrollMode="never"
+        android:paddingStart="2dp"
+        android:layout_toStartOf="@+id/shop_more_icon"/>
+    <FrameLayout
+        android:id="@+id/shop_more_icon"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true">
+        <include layout="@layout/category_item_big"/>
+    </FrameLayout>
+</RelativeLayout>

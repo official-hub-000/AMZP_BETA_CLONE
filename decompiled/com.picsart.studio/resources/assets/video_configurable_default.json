@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_selectable": false,
+      "badge": "crown",
+      "is_premium": false,
+      "localization": "__Crop__",
+      "default_icon": "icon_crop",
+      "key": "crop"
+    },
+    {
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_premium": false,
+      "localization": "__Replace__",
+      "default_icon": "icon_replace",
+      "key": "replace"
+    },
+    {
+      "key": "trim",
+      "default_icon": "icon_frame_trim",
+      "localization": "Trim",
+      "is_premium": false,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "duplicate",
+      "default_icon": "icon_duplicate",
+      "localization": "__Duplicate__",
+      "is_premium": false,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "opacity",
+      "default_icon": "icon_opacity",
+      "localization": "__Opacity__",
+      "is_premium": false,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_premium": false,
+      "localization": "__Blend__",
+      "default_icon": "icon_blending",
+      "key": "blend"
+    },
+    {
+      "default_icon": "icon_animation_in",
+      "key": "animation",
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_premium": false,
+      "localization": "__Animation__"
+    }
+  ],
+  "landing_tool": "opacity",
+  "order": [
+    "replace",
+    "duplicate",
+    "trim",
+    "crop",
+    "animation",
+    "blend",
+    "opacity"
+  ]
+}

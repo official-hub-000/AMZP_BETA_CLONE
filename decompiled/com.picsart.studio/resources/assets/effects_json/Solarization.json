@@ -1,0 +1,35 @@
+{
+    "name": "Solarization",
+    "blendmode": {
+        "priority" : 1500,
+        "type": "Enum",
+        "value": 0,
+        "parameterType": "kParameterBlendMode",
+        "enumValues": [
+                       "Normal",
+                       "Multiply",
+                       "Screen",
+                       "Overlay",
+                       "Darken",
+                       "Lighten",
+                       "ColorDodge",
+                       "ColorBurn",
+                       "SoftLight",
+                       "HardLight",
+                       "Difference",
+                       "Exclusion",
+                       "Clear",
+                       "Copy",
+                       "SourceIn",
+                       "SourceOut",
+                       "SourceAtop",
+                       "DestinationOver",
+                       "DestinationIn",
+                       "DestinationOut",
+                       "DestinationAtop",
+                       "XOR",
+                       "PlusDarker",
+                       "PlusLighte"
+                       ]
+    }
+}

@@ -1,0 +1,10 @@
+package com.google.android.gms.internal.ads;
+
+/* JADX INFO: loaded from: classes5.dex */
+public final class zzjw {
+    public static final zzjw zza = new zzjw(-9223372036854775807L);
+    public final long zzb = -9223372036854775807L;
+
+    public zzjw(long j) {
+    }
+}

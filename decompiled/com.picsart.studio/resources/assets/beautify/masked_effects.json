@@ -1,0 +1,915 @@
+{
+  "effects": [
+    {
+      "effect_id": "digicam_1",
+      "backup_tool": {
+        "type": "effect",
+        "config": {
+          "name": "HDROne",
+          "json": "HDR1_v1",
+          "params": {
+            "blend": "Normal",
+            "blur": 50,
+            "unsharp": 25,
+            "saturation": 84
+          }
+        }
+      },
+      "tools": [
+        {
+          "type": "effect",
+          "config": {
+            "name": "BlacksLut",
+            "json": "BlacksLut",
+            "params": {
+              "amount": -47,
+              "blend": "Normal",
+              "name": "BlacksLut",
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "Exposure2",
+            "json": "Exposure2",
+            "params": {
+              "blend": "Normal",
+              "exposure_p": -0.4915887713432312,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "adjust",
+          "config": {
+            "name": "effect_adjust",
+            "json": "effect_adjust",
+            "params": {
+              "temperature": 10.399599075317383,
+              "saturation": 9.918133735656738
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "Exposure2",
+            "json": "Exposure2",
+            "params": {
+              "blend": "Normal",
+              "exposure_p": 0.3557632267475128,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "effect_id": "digicam_2",
+      "backup_tool": {
+        "type": "adjust",
+        "config": {
+          "name": "effect_adjust",
+          "json": "effect_adjust",
+          "params": {
+            "temperature": 7.799698829650879,
+            "saturation": 74.622049331665039,
+            "brightness": 72.806918144226074
+          }
+        }
+      },
+      "tools": [
+        {
+          "type": "effect",
+          "config": {
+            "name": "Tint",
+            "json": "Tint",
+            "params": {
+              "blend": "Normal",
+              "amount": -7,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "BlacksLut",
+            "json": "BlacksLut",
+            "params": {
+              "amount": -42,
+              "blend": "Normal",
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "Exposure2",
+            "json": "Exposure2",
+            "params": {
+              "blend": "Normal",
+              "exposure_p": -0.3545171320438385,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "Exposure2",
+            "json": "Exposure2",
+            "params": {
+              "exposure_p": 0.47414329648017883,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "adjust",
+          "config": {
+            "name": "effect_adjust",
+            "json": "effect_adjust",
+            "params": {
+              "temperature": 10.110722541809082,
+              "saturation": 10.592187881469727
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "effect_id": "digicam_3",
+      "backup_tool": {
+        "type": "effect",
+        "config": {
+          "name": "HDROne",
+          "json": "HDR1_v1",
+          "params": {
+            "blend": "Normal",
+            "blur": 50,
+            "unsharp": 25,
+            "saturation": 84
+          }
+        }
+      },
+      "tools": [
+        {
+          "type": "effect",
+          "config": {
+            "name": "Exposure2",
+            "json": "Exposure2",
+            "params": {
+              "blend": "Normal",
+              "exposure_p": 0.5052959322929382,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "Exposure2",
+            "json": "Exposure2",
+            "params": {
+              "blend": "Normal",
+              "exposure_p": -1.14579439163208,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "Tint",
+            "json": "Tint",
+            "params": {
+              "blend": "Normal",
+              "amount": 3,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "Tint",
+            "json": "Tint",
+            "params": {
+              "blend": "Normal",
+              "amount": 3,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "Vignette2",
+            "json": "Vignette2",
+            "params": {
+              "Amount": 54.3052978515625,
+              "BlackOrWhite": false,
+              "Gamma": 2,
+              "Centre2": 70,
+              "Centre1": 45
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "Vignette2",
+            "json": "Vignette2",
+            "params": {
+              "Amount": 54.3052978515625,
+              "BlackOrWhite": false,
+              "Gamma": 2,
+              "Centre2": 70,
+              "Centre1": 45
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "effect_id": "digicam_4",
+      "backup_tool": {
+        "type": "effect",
+        "config": {
+          "name": "HDROne",
+          "json": "HDR1_v1",
+          "params": {
+            "blend": "Normal",
+            "blur": 50,
+            "unsharp": 25,
+            "saturation": 84
+          }
+        }
+      },
+      "tools": [
+        {
+          "type": "effect",
+          "config": {
+            "name": "Exposure2",
+            "json": "Exposure2",
+            "params": {
+              "blend": "Normal",
+              "exposure_p": 0.5987538695335388,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "BlacksLut",
+            "json": "BlacksLut",
+            "params": {
+              "amount": -63,
+              "blend": "Normal",
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "Exposure2",
+            "json": "Exposure2",
+            "params": {
+              "blend": "Normal",
+              "exposure_p": -0.7096573114395142,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "adjust",
+          "config": {
+            "name": "effect_adjust",
+            "json": "effect_adjust",
+            "params": {
+              "temperature": 9.147796630859375
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "effect_id": "digicam_5",
+      "backup_tool": {
+        "type": "effect",
+        "config": {
+          "name": "HDROne",
+          "json": "HDR1_v1",
+          "params": {
+            "blend": "Normal",
+            "blur": 50,
+            "unsharp": 25,
+            "saturation": 84
+          }
+        }
+      },
+      "tools": [
+        {
+          "type": "effect",
+          "config": {
+            "name": "BlacksLut",
+            "json": "BlacksLut",
+            "params": {
+              "blend": "Normal",
+              "amount": -30,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "Exposure2",
+            "json": "Exposure2",
+            "params": {
+              "blend": "Normal",
+              "exposure_p": -0.24236759543418884,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "Exposure2",
+            "json": "Exposure2",
+            "params": {
+              "blend": "Normal",
+              "exposure_p": 0.4056074619293213,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "effect_id": "digicam_6",
+      "backup_tool": {
+        "type": "effect",
+        "config": {
+          "name": "HDROne",
+          "json": "HDR1_v1",
+          "params": {
+            "blend": "Normal",
+            "blur": 50,
+            "unsharp": 25,
+            "saturation": 84
+          }
+        }
+      },
+      "tools": [
+        {
+          "type": "effect",
+          "config": {
+            "name": "Exposure2",
+            "json": "Exposure2",
+            "params": {
+              "blend": "Normal",
+              "exposure_p": -1.8810718059539795,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "Exposure2",
+            "json": "Exposure2",
+            "params": {
+              "blend": "Normal",
+              "exposure_p": 0.42211055755615234,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "WhitesLut",
+            "json": "WhitesLut",
+            "params": {
+              "blend": "Normal",
+              "amount": 5,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "adjust",
+          "config": {
+            "name": "effect_adjust",
+            "json": "effect_adjust",
+            "params": {
+              "hue": 0.46036064624786377,
+              "saturation": 5.626598358154297,
+              "brightness": -0.12787723541259766,
+              "temperature": 20.33245086669922
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "adjust",
+          "config": {
+            "name": "effect_adjust",
+            "json": "effect_adjust",
+            "params": {
+              "hue": -0.23017637431621552,
+              "temperature": 8.056268692016602,
+              "saturation": 8.82357406616211
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "effect_id": "digicam_7",
+      "backup_tool": {
+        "type": "effect",
+        "config": {
+          "name": "HDROne",
+          "json": "HDR1_v1",
+          "params": {
+            "blend": "Normal",
+            "blur": 50,
+            "unsharp": 25,
+            "saturation": 84
+          }
+        }
+      },
+      "tools": [
+        {
+          "type": "effect",
+          "config": {
+            "name": "Exposure2",
+            "json": "Exposure2",
+            "params": {
+              "blend": "Normal",
+              "exposure_p": -40.461219787597656,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "adjust",
+          "config": {
+            "name": "effect_adjust",
+            "json": "effect_adjust",
+            "params": {
+              "temperature": 15.721412658691406
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "WhitesLut",
+            "json": "WhitesLut",
+            "params": {
+              "amount": 16,
+              "blend": "Normal",
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "adjust",
+          "config": {
+            "name": "effect_adjust",
+            "json": "effect_adjust",
+            "params": {
+              "saturation": 10
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "adjust",
+          "config": {
+            "name": "effect_adjust",
+            "json": "effect_adjust",
+            "params": {
+              "saturation": 10
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "effect_id": "digicam_8",
+      "backup_tool": {
+        "type": "effect",
+        "config": {
+          "name": "HDROne",
+          "json": "HDR1_v1",
+          "params": {
+            "blend": "Normal",
+            "blur": 50,
+            "unsharp": 25,
+            "saturation": 84
+          }
+        }
+      },
+      "tools": [
+        {
+          "type": "effect",
+          "config": {
+            "name": "BlacksLut",
+            "json": "BlacksLut",
+            "params": {
+              "blend": "Normal",
+              "amount": -65,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "Exposure2",
+            "json": "Exposure2",
+            "params": {
+              "blend": "Normal",
+              "exposure_p": -10.482182502746582,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "adjust",
+          "config": {
+            "name": "effect_adjust",
+            "json": "effect_adjust",
+            "params": {
+              "temperature": 15.85677719116211,
+              "saturation": 17.519176483154297
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "Exposure2",
+            "json": "Exposure2",
+            "params": {
+              "blend": "Normal",
+              "exposure_p": 7.756805419921875,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "effect_id": "digicam_9",
+      "backup_tool": {
+        "type": "effect",
+        "config": {
+          "name": "HDROne",
+          "json": "HDR1_v1",
+          "params": {
+            "blend": "Normal",
+            "blur": 50,
+            "unsharp": 25,
+            "saturation": 84
+          }
+        }
+      },
+      "tools": [
+        {
+          "type": "effect",
+          "config": {
+            "name": "BlacksLut",
+            "json": "BlacksLut",
+            "params": {
+              "amount": -92,
+              "blend": "Normal",
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "adjust",
+          "config": {
+            "name": "effect_adjust",
+            "json": "effect_adjust",
+            "params": {
+              "temperature": 12.806924819946289,
+              "saturation": -0.0963122621178627
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "WhitesLut",
+            "json": "WhitesLut",
+            "params": {
+              "amount": 27,
+              "blend": "Normal",
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "adjust",
+          "config": {
+            "name": "effect_adjust",
+            "json": "effect_adjust",
+            "params": {
+              "saturation": 12.421748161315918
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "Vignette2",
+            "json": "Vignette2",
+            "params": {
+              "Radius": 0,
+              "Amount": 12,
+              "BlackOrWhite": false,
+              "Gamma": 2,
+              "Centre2": 70,
+              "Centre1": 57
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "Vignette2",
+            "json": "Vignette2",
+            "params": {
+              "Radius": 0,
+              "Amount": 12,
+              "BlackOrWhite": false,
+              "Gamma": 2,
+              "Centre2": 70,
+              "Centre1": 57
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "effect_id": "digicam_10",
+      "backup_tool": {
+        "type": "effect",
+        "config": {
+          "name": "HDROne",
+          "json": "HDR1_v1",
+          "params": {
+            "blend": "Normal",
+            "blur": 50,
+            "unsharp": 25,
+            "saturation": 84
+          }
+        }
+      },
+      "tools": [
+        {
+          "type": "effect",
+          "config": {
+            "name": "Exposure2 ",
+            "json": "Exposure2 ",
+            "params": {
+              "blend": "Normal",
+              "exposure_p": -1.83082056045532,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "Exposure2 ",
+            "json": "Exposure2 ",
+            "params": {
+              "blend": "Normal",
+              "exposure_p": -1.83082056045532,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "adjust",
+          "config": {
+            "name": "effect_adjust",
+            "json": "effect_adjust",
+            "params": {
+              "temperature": 17.007652282714844,
+              "saturation": 11.636809349060059
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        },
+        {
+          "type": "effect",
+          "config": {
+            "name": "Exposure2 ",
+            "json": "Exposure2 ",
+            "params": {
+              "blend": "Normal",
+              "exposure_p": 0.463986605405807,
+              "fade": 0
+            },
+            "brush": {
+              "segment": "sod",
+              "inverted": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

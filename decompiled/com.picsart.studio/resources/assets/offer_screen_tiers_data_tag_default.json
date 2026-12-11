@@ -1,0 +1,316 @@
+ {
+	"mapping": [
+		{
+			"touchpoint": "add_on",
+			"screen": "add_on"
+		},
+		{
+			"touchpoint": "only_add_on",
+			"screen": "only_add_on"
+		}
+	],
+	"screens": [
+		{
+			"screen_name": "add_on",
+			"close_button": {
+				"alignment": "left",
+				"ic_url": "https://pastatic.picsart.com/cms-pastatic/4e57b328-c768-45bb-a67b-813361f6cb80.png",
+				"show": true
+			},
+			"tab_switcher": {
+				"bg_color": "#F0F0F0",
+				"tabs": [
+					{
+						"id": "gold",
+						"selected": false,
+						"main_color": "#158380",
+						"title": {
+							"text": "__Add ons__",
+							"color": "#5F5F5F"
+						}
+					},
+					{
+						"id": "pro",
+						"selected": true,
+						"main_color": "#158380",
+						"title": {
+                          "text": "__Pro__",
+							"color": "#5F5F5F"
+						}
+					}
+				]
+			},
+			"gold": {
+				"banner": {
+					"url": "https://cdn-cms-uploads.picsart.com/cms-uploads/d4139c6f-f8f2-44ad-ac04-de06655bf99c.mp4",
+					"placeholder": "https://cdn-cms-uploads.picsart.com/cms-uploads/48321c72-9c97-412c-9c86-ce2fcaa2b528.png",
+					"type": "video"
+				},
+				"title": {
+					"text": "__Add-on credits__",
+					"color": "#080808"
+				},
+				"radio_buttons": {
+					"selected_color": "#158380",
+					"deselected_color": "#B7B7B7",
+					"indicator_alignment": "none",
+					"text_color": "#000000",
+					"bg_color": "#FFFFFF",
+					"highlight_color": "#158380",
+					"buttons": [
+						{
+							"selected": false,
+							"title": "__%s:bigSize%s:bold%s:credits credits%s:bold%s:bigSize__",
+							"subtitle": "__%s__",
+							"had_subtitle": "__%s__",
+							"right_top_text": "__%s:bigSize%s:bold%s:cp / credit%s:bold%s:bigSize__",
+							"right_top_had_text": "__%s:bigSize%s:bold%s:cp / credit%s:bold%s:bigSize__",
+							"right_bottom_had_text": "",
+							"right_bottom_text": "",
+							"package_id": "consumable_ai_credits_one_time",
+							"action_button_text": "__Continue__",
+							"action_button_had_text": "__Continue__",
+							"description_text": {
+								"text": "__Buy credits to use with our generative AI tools. Add-on credits don’t renew or expire.__",
+								"color": "#080808",
+								"highlight_color": "#158380"
+							}
+						},
+						{
+							"selected": true,
+							"title": "__%s:bigSize%s:bold%s:credits credits%s:bold%s:bigSize__",
+							"subtitle": "__%s__",
+							"had_subtitle": "__%s__",
+							"package_id": "consumable_ai_credits_1_one_time",
+							"right_top_text": "__%s:bigSize%s:bold%s:cp / credit%s:bold%s:bigSize__",
+							"right_top_had_text": "__%s:bigSize%s:bold%s:cp / credit%s:bold%s:bigSize__",
+							"right_bottom_had_text": "",
+							"right_bottom_text": "",
+							"free_trial_text": "__Continue__",
+							"action_button_text": "__Continue__",
+							"action_button_had_text": "__Continue__",
+							"description_text": {
+								"text": "__Buy credits to use with our generative AI tools. Add-on credits don’t renew or expire.__",
+								"color": "#080808",
+								"highlight_color": "#158380"
+							},
+							
+							"badge": {
+								"text": "__Most popular__",
+								"color": "#FFFFFF"
+							},
+							"badge_gradient_type": "plus"
+						},
+						{
+							"selected": false,
+							"title": "__%s:bigSize%s:bold%s:credits credits%s:bold%s:bigSize__",
+							"subtitle": "__%s__",
+							"had_subtitle": "__%s__",
+							"package_id": "consumable_ai_credits_2_one_time",
+							"right_top_text": "__%s:bigSize%s:bold%s:cp / credit%s:bold%s:bigSize__",
+							"right_top_had_text": "__%s:bigSize%s:bold%s:cp / credit%s:bold%s:bigSize__",
+							"right_bottom_had_text": "",
+							"right_bottom_text": "",
+							"free_trial_text": "__Continue__",
+							"action_button_text": "__Continue__",
+							"action_button_had_text": "__Continue__",
+							"description_text": {
+								"text": "__Buy credits to use with our generative AI tools. Add-on credits don’t renew or expire.__",
+								"color": "#080808",
+								"highlight_color": "#158380"
+							}
+						}
+					],
+					"action_button": {
+						"text_color": "#FFFFFF",
+						"background_color": "#158380"
+					}
+				}
+			},
+			"pro": {
+				"banner": {
+					"url": "https://cdn-cms-uploads.picsart.com/cms-uploads/d4139c6f-f8f2-44ad-ac04-de06655bf99c.mp4",
+					"placeholder": "https://cdn-cms-uploads.picsart.com/cms-uploads/48321c72-9c97-412c-9c86-ce2fcaa2b528.png",
+					"type": "video"
+				},
+				"title": {
+					"text": "__Upgrade to get more credits__",
+					"color": "#080808"
+				},
+				"subtitle": {
+					"text": "__Think bigger and design faster with more credits for generative AI tools.__",
+					"color": "#158380"
+				},
+				"radio_buttons": {
+					"selected_color": "#158380",
+					"deselected_color": "#B7B7B7",
+					"indicator_alignment": "left",
+					"text_color": "#5F5F5F",
+					"bg_color": "#FFFFFF",
+					"highlight_color": "#080808",
+					"buttons": [
+						{
+							"selected": true,
+							"title": "__%m/month__",
+							"subtitle": "__%s billed yearly__",
+							"right_top_text": "+7-day",
+							"right_bottom_text": "free trial",
+							"package_id": "subscription_pro_yearly",
+							"replacement_mode": "IMMEDIATE_AND_CHARGE_FULL_PRICE",
+							"right_top_had_text": " ",
+							"right_bottom_had_text": " ",
+							"free_trial_days": 7,
+							"action_button_text": "__Continue__",
+							"action_button_had_text": "__Continue__",
+							"badge": {
+								"text": "__Best value__",
+								"color": "#FFFFFF"
+							},
+							"badge_gradient_type": "plus",
+							"description_text": {
+								"text": "__Think bigger and design faster, and enjoy 500 credits to use with generative AI tools.__",
+								"color": "#158380",
+								"highlight_color": "#158380"
+							}
+						},
+						{
+							"selected": false,
+							"title": "__%m/month__",
+							"package_id": "subscription_pro_monthly",
+							"replacement_mode": "IMMEDIATE_AND_CHARGE_FULL_PRICE",
+							"free_trial_text": "",
+							"action_button_text": "__Continue__",
+							"action_button_had_text": "__Continue__",
+							"description_text": {
+								"text": "__Think bigger and design faster, and enjoy 500 credits to use with generative AI tools.__",
+								"color": "#158380",
+								"highlight_color": "#158380"
+							}
+						}
+					],
+					"action_button": {
+						"text_color": "#FFFFFF",
+						"background_color": "#158380"
+					}
+				}
+			}
+		},
+		{
+			"screen_name": "only_add_on",
+			"close_button": {
+				"alignment": "left",
+				"ic_url": "https://pastatic.picsart.com/cms-pastatic/4e57b328-c768-45bb-a67b-813361f6cb80.png",
+				"show": true
+			},
+			"tab_switcher": {
+				"bg_color": "#F0F0F0",
+				"tabs": [
+					{
+						"id": "gold",
+						"selected": true,
+						"main_color": "#158380",
+						"title": {
+							"text": "__Add ons__",
+							"color": "#5F5F5F"
+						}
+					},
+					{
+						"id": "pro",
+						"selected": false,
+						"main_color": "#158380",
+						"title": {
+							"text": "__Pro__",
+							"color": "#5F5F5F"
+						}
+					}
+				]
+			},
+			"gold": {
+				"banner": {
+					"url": "https://cdn-cms-uploads.picsart.com/cms-uploads/d4139c6f-f8f2-44ad-ac04-de06655bf99c.mp4",
+					"placeholder": "https://cdn-cms-uploads.picsart.com/cms-uploads/48321c72-9c97-412c-9c86-ce2fcaa2b528.png",
+					"type": "video"
+				},
+				"title": {
+					"text": "__Add-on credits__",
+					"color": "#080808"
+				},
+				"radio_buttons": {
+					"selected_color": "#158380",
+					"deselected_color": "#B7B7B7",
+					"indicator_alignment": "none",
+					"text_color": "#000000",
+					"bg_color": "#FFFFFF",
+					"highlight_color": "#158380",
+					"buttons": [
+						{
+							"selected": false,
+							"title": "__%s:bigSize%s:bigSize%s:bold%s:credits credits%s:bold%s:bigSize%s:bigSize__",
+							"subtitle": "__%s__",
+							"had_subtitle": "__%s__",
+							"right_top_text": "__%s:bigSize%s:bold%s:cp / credit%s:bold%s:bigSize__",
+							"right_top_had_text": "__%s:bigSize%s:bold%s:cp / credit%s:bold%s:bigSize__",
+							"right_bottom_had_text": "",
+							"right_bottom_text": "",
+							"package_id": "consumable_ai_credits_one_time",
+							"action_button_text": "__Continue__",
+							"action_button_had_text": "__Continue__",
+							"description_text": {
+								"text": "__Buy credits to use with our generative AI tools. Add-on credits don’t renew or expire.__",
+								"color": "#080808",
+								"highlight_color": "#158380"
+							}
+						},
+						{
+							"selected": true,
+							"title": "__%s:bigSize%s:bigSize%s:bold%s:credits credits%s:bold%s:bigSize%s:bigSize__",
+							"subtitle": "__%s__",
+							"had_subtitle": "__%s__",
+							"right_top_text": "__%s:bigSize%s:bold%s:cp / credit%s:bold%s:bigSize__",
+							"right_top_had_text": "__%s:bigSize%s:bold%s:cp / credit%s:bold%s:bigSize__",
+							"package_id": "consumable_ai_credits_1_one_time",
+							"right_bottom_had_text": "",
+							"right_bottom_text": "",
+							"free_trial_text": "__Continue__",
+							"action_button_text": "__Continue__",
+							"action_button_had_text": "__Continue__",
+							"description_text": {
+								"text": "__Buy credits to use with our generative AI tools. Add-on credits don’t renew or expire.__",
+								"color": "#080808",
+								"highlight_color": "#158380"
+							},
+							"badge": {
+								"text": "__Most popular__",
+								"color": "#FFFFFF"
+							},
+							"badge_gradient_type": "plus"
+						},
+						{
+							"selected": false,
+							"title": "__%s:bigSize%s:bold%s:credits credits%s:bold%s:bigSize__",
+							"subtitle": "__%s__",
+							"had_subtitle": "__%s__",
+							"package_id": "consumable_ai_credits_2_one_time",
+							"right_top_text": "__%s:bigSize%s:bold%s:cp / credit%s:bold%s:bigSize__",
+							"right_top_had_text": "__%s:bigSize%s:bold%s:cp / credit%s:bold%s:bigSize__",
+							"right_bottom_had_text": "",
+							"right_bottom_text": "",
+							"free_trial_text": "__Continue__",
+							"action_button_text": "__Continue__",
+							"action_button_had_text": "__Continue__",
+							"description_text": {
+								"text": "__Buy credits to use with our generative AI tools. Add-on credits don’t renew or expire.__",
+								"color": "#080808",
+								"highlight_color": "#158380"
+							}
+						}
+					],
+					"action_button": {
+						"text_color": "#FFFFFF",
+						"background_color": "#158380"
+					}
+				}
+			}
+		}
+	]
+}

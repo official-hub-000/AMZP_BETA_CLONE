@@ -1,0 +1,57 @@
+{
+    "name": "ColorEye",
+    "types": {
+        "hue180Type": {
+            "maxValue": 360,
+            "value": 180,
+            "type": "Int",
+            "minValue": 0
+        },
+        "saturation70Type": {
+            "maxValue": 100,
+            "value": 70,
+            "type": "Int",
+            "minValue": 0
+        },
+        "pointArrayXType": {
+            "defaultItemValue":50,
+            "maxItemValue": 100,
+            "minItemValue": 0,
+            "values": [],
+            "parameterType": "kParameterPointX",
+            "type": "Array"
+        },
+        "pointArrayYType": {
+            "defaultItemValue":50,
+            "maxItemValue": 100,
+            "minItemValue": 0,
+            "values": [],
+            "parameterType": "kParameterPointY",
+            "type": "Array"
+        },
+        "radiusArrayType": {
+            "defaultItemValue":30,
+            "maxItemValue": 100,
+            "minItemValue": 5,
+            "values":[],
+            "parameterType": "kParameterPointRadius",
+            "type": "Array"
+        }
+    },
+    "params": {
+        "hue" : "hue180Type",
+        "saturation" : "saturation70Type",
+        "x": {
+            "base":"pointArrayXType",
+            "parameterGroupKey": "center"
+        },
+        "y": {
+            "base":"pointArrayYType",
+            "parameterGroupKey": "center"
+        },
+        "radius": {
+            "base": "radiusArrayType",
+            "parameterGroupKey": "center"
+        }
+    }
+}

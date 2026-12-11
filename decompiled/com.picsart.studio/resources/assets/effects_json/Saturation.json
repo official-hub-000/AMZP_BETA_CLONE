@@ -1,0 +1,57 @@
+{
+    "name": "Saturation",
+    "colorEffectAlgorithm" : "saturation",
+    "types": {
+        "fade0pType" : {
+            "private" : true,
+            "maxValue" : 100,
+            "value" : 0,
+            "parameterType" : "kParameterFade",
+            "type" : "Int",
+            "minValue" : 0
+        },
+        "amount100pType": {
+            "maxValue": 100,
+            "value": 70,
+            "minValue": 0,
+            "type": "Int"
+        }
+    },
+    
+    "params": {
+        "amount": "amount100pType",
+        "fade" : "fade0pType",
+        "blendmode": {
+            "priority" : 1500,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ]
+        }
+    }
+}

@@ -1,0 +1,93 @@
+{
+    "name": "ColorGrid",
+    "localizedNameKey" : "effect_color_grid",
+    "mipmap": {
+      "large": [-1],
+      "medium": [-1],
+      "small": [-1]
+    },
+    "types": {
+        "int10pType": {
+            "maxValue": 10,
+            "type": "Int",
+            "minValue": 1
+        },
+        "int100pType": {
+          "maxValue": 100,
+          "type": "Int",
+          "minValue": 0
+        },
+        "int180pType": {
+            "maxValue": 360,
+            "value": 180,
+            "type": "Int",
+            "minValue": 0
+        },
+        "fade0pType": {
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 0,
+            "parameterType": "kParameterFade",
+            "type": "Int",
+            "minValue": 0
+        }
+    },
+    "params": {
+        "size": {
+            "base": "int10pType",
+            "value": 5,
+            "priority" : 0
+        },
+        "hue": {
+          "base": "int180pType",
+          "value": 150,
+          "priority" : 10
+        },
+        "lineWidth": {
+            "base": "int100pType",
+            "value": 25,
+            "private": true
+        },
+        "dissolve": {
+            "base": "int100pType",
+            "value": 20,
+            "priority" : 40
+        },
+        "fade": {
+            "base":"fade0pType",
+            "priority": 100
+        },
+        "blendmode": {
+            "priority": 1500,
+            "type": "Enum",
+            "value": 3,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ]
+        }
+    }
+}

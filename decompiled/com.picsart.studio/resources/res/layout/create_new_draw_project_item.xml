@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:id="@+id/create_new"
+    android:background="@drawable/create_new_project_item_dotted_background_normal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <ImageView
+        android:layout_gravity="center"
+        android:id="@+id/create_new_icon"
+        android:focusable="false"
+        android:focusableInTouchMode="false"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@drawable/create_new_project_plus_item_selector"/>
+    <com.ds.picsart.view.text.PicsartTextView
+        android:layout_gravity="center"
+        android:id="@+id/create_new_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/draw_create_new"
+        android:textAlignment="center"/>
+</LinearLayout>

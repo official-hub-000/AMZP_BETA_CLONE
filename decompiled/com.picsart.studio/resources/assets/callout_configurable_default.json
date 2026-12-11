@@ -1,0 +1,57 @@
+{
+  "order": [
+    "fill",
+    "font",
+    "opacity",
+    "blend"
+  ],
+  "landing_tool": "fill",
+  "items": [
+    {
+      "key": "font",
+      "default_icon": "icon_fonts",
+      "localization": "__add_text_font__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "fill",
+      "default_icon": "icon_fill",
+      "localization": "__callouts_fill__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+
+    {
+      "key": "alignment",
+      "default_icon": "icon_alignment",
+      "localization": "__add_objects_alignment__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "opacity",
+      "default_icon": "icon_opacity",
+      "localization": "__gen_opacity__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "blend",
+      "default_icon": "icon_blending",
+      "localization": "__add_text_blend__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    }
+  ]
+}

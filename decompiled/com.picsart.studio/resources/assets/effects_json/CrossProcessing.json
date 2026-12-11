@@ -1,0 +1,72 @@
+{
+	"name": "CrossProcessing",
+	"localizedNameKey": "effect_cross_processing",
+	"types": {
+		"fade0pType": {
+			"priority": 1000,
+			"maxValue": 100,
+			"value": 0,
+			"parameterType": "kParameterFade",
+			"type": "Int",
+			"minValue": 0
+		}
+	},
+	"params": {
+		"amount": {
+			"priority": 900,
+			"maxValue": 100,
+			"value": 50,
+			"type": "Int",
+			"minValue": 0
+		},
+		"contrast": {
+			"priority": 800,
+			"maxValue": 100,
+			"value": 0,
+			"type": "Int",
+			"minValue": 0
+		},
+		"fade": "fade0pType",
+		"mode": {
+			"priority": 700,
+			"type": "Enum",
+			"value": 0,
+			"enumValues": [
+				"Mode1",
+				"Mode2"
+			]
+		},
+		"blendmode": {
+			"priority": 1500,
+			"type": "Enum",
+			"value": 0,
+			"parameterType": "kParameterBlendMode",
+			"enumValues": [
+				"Normal",
+				"Multiply",
+				"Screen",
+				"Overlay",
+				"Darken",
+				"Lighten",
+				"ColorDodge",
+				"ColorBurn",
+				"SoftLight",
+				"HardLight",
+				"Difference",
+				"Exclusion",
+				"Clear",
+				"Copy",
+				"SourceIn",
+				"SourceOut",
+				"SourceAtop",
+				"DestinationOver",
+				"DestinationIn",
+				"DestinationOut",
+				"DestinationAtop",
+				"XOR",
+				"PlusDarker",
+				"PlusLighte"
+			]
+		}
+	}
+}

@@ -1,0 +1,145 @@
+[
+  {
+    "id": "pro_yearly_trial",
+    "package_sku": "subscription_pro_yearly",
+    "button_texts": [
+      {
+        "promotion_type": "free_trial",
+        "android_offer_id": "subscription-pro-yearly-trial",
+        "title": "__monetization_months__",
+        "subtitle": "",
+        "short_text": "__monetization_total__",
+        "short_sub_text": "%s",
+        "cta_text": "__monetization_free_trial__",
+        "cta_sub_text": "",
+        "description": "__monetization_renews_automatically__"
+      },
+      {
+        "promotion_type": "default",
+        "title": "__monetization_months__",
+        "short_text": "__monetization_total__",
+        "short_sub_text": "%s",
+        "cta_text": "__monetization_continue__",
+        "cta_sub_text": "",
+        "description": "__monetization_renews_automatically__"
+      }
+    ]
+  },
+  {
+    "id": "pro_monthly_goldie",
+    "package_sku": "subscription_pro_monthly",
+    "button_texts": [
+      {
+        "promotion_type": "default",
+        "title": "__monetization_month__",
+        "cta_text": "__monetization_continue_no_trial__",
+        "cta_sub_text": "",
+        "description": "__monetization_renews_automatically__"
+      }
+    ]
+  },
+  {
+    "id": "pro_monthly",
+    "package_sku": "subscription_pro_monthly",
+    "button_texts": [
+      {
+        "promotion_type": "default",
+        "title": "__monetization_month__",
+        "cta_text": "__monetization_continue_no_trial__",
+        "cta_sub_text": "",
+        "description": "__monetization_renews_automatically__"
+      }
+    ]
+  },
+  {
+    "id": "pro_yearly_trial_web",
+    "package_sku": "web_pro_yearly",
+    "button_texts": [
+      {
+        "promotion_type": "free_trial",
+        "android_offer_id": "subscription-pro-yearly-trial",
+        "title": "__monetization_twelve_months__",
+        "subtitle": "",
+        "short_text": "",
+        "short_sub_text": "",
+        "cta_text": "__Continue with 7-day free trial__",
+        "cta_sub_text": "",
+        "description": "__monetization_renews_automatically__"
+      },
+      {
+        "promotion_type": "default",
+        "title": "__monetization_twelve_months__",
+        "short_text": "",
+        "short_sub_text": "",
+        "cta_text": "__monetization_continue__",
+        "cta_sub_text": "",
+        "description": "__monetization_renews_automatically__"
+      }
+    ]
+  },
+  {
+    "id": "pro_monthly_web",
+    "package_sku": "web_pro_monthly",
+    "button_texts": [
+      {
+        "promotion_type": "default",
+        "title": "__monetization_month__",
+        "cta_text": "__monetization_continue_no_trial__",
+        "cta_sub_text": "",
+        "description": "__monetization_renews_automatically__"
+      }
+    ]
+  },
+  {
+    "id": "plus_yearly_trial_web",
+    "package_sku": "web_plus_yearly",
+    "button_texts": [
+      {
+        "promotion_type": "free_trial",
+        "android_offer_id": "subscription-plus-tier-yearly-test",
+        "title": "__monetization_twelve_months__",
+        "subtitle": "",
+        "short_text": "",
+        "short_sub_text": "",
+        "cta_text": "__monetization_continue_3day_tria__",
+        "cta_sub_text": "",
+        "description": "__monetization_renews_automatically__"
+      },
+      {
+        "promotion_type": "default",
+        "title": "__monetization_twelve_months__",
+        "short_text": "",
+        "short_sub_text": "",
+        "cta_text": "__monetization_continue__",
+        "cta_sub_text": "",
+        "description": "__monetization_renews_automatically__"
+      }
+    ]
+  },
+  {
+    "id": "plus_monthly_web",
+    "package_sku": "web_plus_monthly",
+    "button_texts": [
+      {
+        "promotion_type": "default",
+        "title": "__monetization_month__",
+        "cta_text": "__monetization_continue__",
+        "cta_sub_text": "",
+        "description": "__monetization_renews_automatically__"
+      }
+    ]
+  },
+  {
+    "id": "pro_monthly_goldie_web",
+    "package_sku": "web_pro_monthly",
+    "button_texts": [
+      {
+        "promotion_type": "default",
+        "title": "__monetization_month__",
+        "cta_text": "__monetization_continue__",
+        "cta_sub_text": "",
+        "description": "__monetization_renews_automatically__"
+      }
+    ]
+  }
+]

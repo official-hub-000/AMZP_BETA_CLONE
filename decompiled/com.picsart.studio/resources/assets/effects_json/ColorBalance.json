@@ -1,0 +1,102 @@
+{
+    "name": "ColorBalance",
+    "creator_name": "REffect",
+    "types": {
+        "fade0pType": {
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 0,
+            "parameterType": "kParameterFade",
+            "type": "Int",
+            "minValue": 0
+        }
+    },
+    "graph":{
+        "source":{
+            "kernel":"Image"
+        },
+        "shadows":{
+            "kernel":"Buffer_Int",
+            "set-inputs":{
+                "value":[0,91,0]
+            }
+        },
+        "midtones":{
+            "kernel":"Buffer_Int",
+            "set-inputs":{
+                "value":[-50,100,0]
+            }
+        },
+        "highlights":{
+            "kernel":"Buffer_Int",
+            "set-inputs":{
+                "value":[45,-43,-61]
+            }
+        },
+        "preserve_luminosity":{
+            "kernel":"Scaliar",
+            "set-inputs":{
+                "value":1
+            }
+        },
+        "color_balance_lut":{
+            "kernel":"ColorBalance",
+            "inputs": {
+                "shadows":"shadows.value",
+                "midtones":"midtones.value",
+                "highlights":"highlights.value",
+                "preserve_luminosity":"preserve_luminosity.value"
+            }
+        },
+        "imageLUT":{
+            "kernel":"ImageTableLookUp",
+            "inputs": {
+                "source":"source.value",
+                "red":"color_balance_lut.red_lut",
+                "green":"color_balance_lut.green_lut",
+                "blue":"color_balance_lut.blue_lut"
+            }
+        },
+        "destination":{
+            "kernel":"Image",
+            "inputs":{
+                "value":"imageLUT.output"
+            }
+        }
+    },
+    "params": {
+        "fade": "fade0pType",
+        "blendmode": {
+            "priority": 1500,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ]
+        }
+    }
+}

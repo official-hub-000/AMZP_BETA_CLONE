@@ -1,0 +1,109 @@
+{
+    "graph": {
+        "lensBlur": {
+            "inputs": {
+                "lightness": "params:lightness.value",
+                "multi": "params:multi.value",
+                "radius": "params:radius.value",
+                "shape": "params:shape.value",
+                "source": "inputs:input_image.value",
+                "threshold_rm": "params:threshold_rm.value"
+            },
+            "kernel": "LensBlurEffect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "lensBlur.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "memory": {
+        "rs": "4*s+4*s"
+    },
+    "name": "Lens_Blur",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "auto_value": "(width*height - 3264*2448) * 20 / (512*384 - 3264*2448) + (width*height - 512*384) * 70 / (3264*2448 - 512*384)",
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "radius",
+            "source": "inputs:input_image",
+            "type": "int",
+            "value": 25
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "lightness",
+            "type": "int",
+            "value": 25
+        },
+        {
+            "min_max": [
+                -2147483648,
+                2147483647
+            ],
+            "name": "multi",
+            "private": true,
+            "type": "int",
+            "value": 3
+        },
+        {
+            "min_max": [
+                -2147483648,
+                2147483647
+            ],
+            "name": "threshold_rm",
+            "private": true,
+            "type": "int",
+            "value": 0
+        },
+        {
+            "name": "shape",
+            "type": "enum",
+            "value": 0,
+            "values": [
+                "Octagon",
+                "Rhombus",
+                "Triangle"
+            ]
+        }
+    ],
+    "patches": [
+        {
+            "fade": {
+                "param": {
+                    "private": true
+                }
+            },
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

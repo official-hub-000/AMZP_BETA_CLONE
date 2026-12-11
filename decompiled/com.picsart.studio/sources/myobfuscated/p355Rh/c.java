@@ -1,0 +1,6 @@
+package myobfuscated.p355Rh;
+
+/* JADX INFO: loaded from: classes.dex */
+public interface c {
+    Object zza();
+}

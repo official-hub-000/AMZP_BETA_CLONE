@@ -1,0 +1,371 @@
+{
+  "multi_face_enabled": true,
+  "multi_face_tooltip_text": "Tap a face or a chip to choose who to style",
+  "custom_style_upload": false,
+  "service": {
+    "endpoint": "workflows/hairstyles/",
+    "config_id": "pap-haircut-v2-default"
+  },
+  "loading": {
+    "primary_texts": [
+      "Detecting hair",
+      "Almost there"
+    ],
+    "secondary_text": "Our AI is analyzing your photo. This won't take long.",
+    "animation_url": "enhance_progress_dark.json",
+    "steps": [
+      {
+        "animation_url": "ai_enhance/ai_animation_fixing_details.json"
+      },
+      {
+        "animation_url": "ai_enhance/ai_animation_reducing_blur.json"
+      },
+      {
+        "animation_url": "ai_enhance/ai_animation_adding_pixels.json"
+      },
+      {
+        "animation_url": "ai_enhance/ai_animation_almost_there.json"
+      }
+    ]
+  },
+  "selected_category": "Natural",
+  "categories": [
+    {
+      "category_id": "Natural",
+      "category_localized_name": "Natural",
+      "presets": [
+        {
+          "localizedKey": "None",
+          "id": "none"
+        },
+        {
+          "icon": "https://pastatic.picsart.com/cms-pastatic/d4749a03-9770-4abd-8d99-3859b7c0dad6.jpeg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Wavy Hair",
+          "id": "wavy_hair"
+        },
+        {
+          "icon": "https://pastatic.picsart.com/cms-pastatic/d01d22ae-66bb-4a43-adaf-f7d7e8a87c81.jpeg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Straight Hair",
+          "id": "straight_hair"
+        },
+        {
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/6c88f123-7f16-4e9c-b80d-c40b1dc3b304.jpg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Classic Taper",
+          "params": {
+            "brush_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/c607d4cd-4ad0-4c04-8192-7739bfcfaa78.PNG"
+          },
+          "id": "classic_taper"
+        },
+        {
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/8998b80a-0c39-4a26-ac1d-1653b09164fa.jpg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Modern Waves",
+          "params": {
+            "brush_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/f1fce2ce-701c-44fb-a40b-968181ec3892.PNG"
+          },
+          "id": "modern_waves"
+        },
+        {
+          "icon": "https://pastatic.picsart.com/cms-pastatic/1ca4d08c-08d5-45f3-8e79-c5415a81d4f2.jpeg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Curly Hair",
+          "id": "curly_hair"
+        },
+        {
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/df632dc1-37cb-448f-814b-a6c372384193.jpg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Clean Crop",
+          "params": {
+            "brush_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/c607d4cd-4ad0-4c04-8192-7739bfcfaa78.PNG"
+          },
+          "id": "clean_crop"
+        },
+        {
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/50d55dcc-ebbf-4081-92a4-b4c41b703b83.jpg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Textured Waves",
+          "params": {
+            "brush_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/d2e49462-66a0-4dbd-b3b1-3e884a92d7a1.PNG"
+          },
+          "id": "textured_waves"
+        }
+      ]
+    },
+    {
+      "category_id": "Bangs",
+      "category_localized_name": "Bangs",
+      "presets": [
+        {
+          "localizedKey": "None",
+          "id": "none"
+        },
+        {
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/10e2c9bd-0cb5-43ba-910c-524f06313834.JPEG",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Side bangs 2",
+          "params": {
+            "brush_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/4eb40068-550d-4b93-bdba-5766ed5dac97.PNG"
+          },
+          "id": "Side_bangs_2"
+        },
+        {
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/1b4cb74c-b1f6-4c71-8f6a-a85ca1961a47.JPEG",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Side bangs 1",
+          "params": {
+            "brush_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/53f9eb3d-89d5-45f7-b4ed-2f8ad45f6e07.PNG"
+          },
+          "id": "Side_bangs_1"
+        },
+        {
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/f104d643-5d46-4e08-8896-cdd6ee73bb71.JPEG",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Curtain bangs 2",
+          "params": {
+            "brush_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/621beba4-aa23-41e8-83e2-c8ca0b0d4231.PNG"
+          },
+          "id": "Curtain_bangs_2"
+        },
+        {
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/696b79da-9fbd-46d6-b317-6da2ac70fa2f.JPEG",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Wispy bangs",
+          "params": {
+            "brush_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/26dd534c-7217-49a1-8488-461adf201bc2.PNG"
+          },
+          "id": "Wispy_bangs"
+        },
+        {
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/7a4c7e79-a617-4747-bb70-610c007eb759.JPEG",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Baby bangs",
+          "params": {
+            "brush_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/d5e4698b-2ea6-42a3-b7da-e65180c9a57c.PNG"
+          },
+          "id": "Baby_bangs"
+        },
+        {
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/6f2c10cb-92e3-4c7c-baf5-33f21bfa8c32.JPEG",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Curtain bangs 1",
+          "params": {
+            "brush_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/233c3782-49c5-4902-8262-de3033ef375f.PNG"
+          },
+          "id": "Curtain_bangs_1"
+        },
+        {
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/f78d9a76-4e82-452a-bde6-6f38c21ff965.JPEG",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Classic bangs",
+          "params": {
+            "brush_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/683bb4f8-1ca4-4c91-974b-215a3dcb4644.PNG"
+          },
+          "id": "Classic_bangs"
+        }
+      ]
+    },
+    {
+      "category_id": "Short Hair",
+      "category_localized_name": "Short Hair",
+      "presets": [
+        {
+          "localizedKey": "None",
+          "id": "none"
+        },
+        {
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/9a9d6e11-585d-4906-af37-f5527fd183fc.jpg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Classic Black Bob",
+          "params": {
+            "brush_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/43e66f2d-7b79-4102-85a0-c1b2192a8e3b.PNG"
+          },
+          "id": "classic_black_bob"
+        },
+        {
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/3401733a-e92d-4b60-8d7f-2f66bc7d9fb8.jpg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Blunt Bangs Bob",
+          "params": {
+            "brush_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/88af95e8-433a-4528-b97c-1b926a819e36.PNG"
+          },
+          "id": "blunt_bangs_bob"
+        },
+        {
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/18959559-5e1d-4f31-8809-b66ac864c8be.jpg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Classic Blonde Bob",
+          "params": {
+            "brush_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/43e66f2d-7b79-4102-85a0-c1b2192a8e3b.PNG"
+          },
+          "id": "classic_blonde_bob"
+        },
+        {
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/df9f30dd-9505-424c-b5a2-511192643b4b.jpg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Soft Bangs Bob",
+          "params": {
+            "brush_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/349feb9c-a9b8-44e0-8af0-181508289300.PNG"
+          },
+          "id": "soft_bangs_bob"
+        },
+        {
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/88487866-e038-45d6-a1ca-2e1032bd18f7.jpg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Classic Brown Bob",
+          "params": {
+            "brush_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/43e66f2d-7b79-4102-85a0-c1b2192a8e3b.PNG"
+          },
+          "id": "classic_brown_bob"
+        }
+      ]
+    },
+    {
+      "category_id": "Color",
+      "category_localized_name": "Color",
+      "presets": [
+        {
+          "localizedKey": "None",
+          "id": "none"
+        },
+        {
+          "icon": "https://pastatic.picsart.com/cms-pastatic/e933449e-268f-423b-b3c3-bba1874016d3.jpeg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Brown Hair",
+          "id": "brown_hair"
+        },
+        {
+          "icon": "https://pastatic.picsart.com/cms-pastatic/d59b56d4-055f-493a-9ecd-b79a2d32198e.jpeg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Black Hair",
+          "id": "black_hair"
+        },
+        {
+          "icon": "https://pastatic.picsart.com/cms-pastatic/253d7aeb-e984-477d-91ca-9b9cd03424c2.jpeg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Highlights",
+          "id": "highlights_hair"
+        },
+        {
+          "icon": "https://pastatic.picsart.com/cms-pastatic/8ab40430-2a3c-403a-b4eb-8c53bb790e79.jpeg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Rainbow Hair",
+          "id": "rainbow_hair"
+        },
+        {
+          "icon": "https://pastatic.picsart.com/cms-pastatic/fd47401b-8ab0-4321-967c-1bc38df84e3d.jpeg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Blond Hair",
+          "id": "blond_hair"
+        },
+        {
+          "icon": "https://pastatic.picsart.com/cms-pastatic/b611dda6-1a06-42e4-b81e-befcbf8f8ee5.jpeg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Pink Hair",
+          "id": "pink_hair"
+        },
+        {
+          "icon": "https://pastatic.picsart.com/cms-pastatic/df011c82-3c37-485b-8130-39b0cc8c8c40.jpeg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Red Hair",
+          "id": "red_hair"
+        },
+        {
+          "icon": "https://pastatic.picsart.com/cms-pastatic/8a856c43-4122-4041-832c-96503a25dc11.jpeg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Blue Hair",
+          "id": "blue_hair"
+        }
+      ]
+    },
+    {
+      "category_id": "Trendy",
+      "category_localized_name": "Trendy",
+      "presets": [
+        {
+          "localizedKey": "None",
+          "id": "none"
+        },
+        {
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/d64e5608-2644-44a3-a5bc-c464c371af29.jpg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Black Blunt Bangs",
+          "params": {
+            "brush_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/d5e4698b-2ea6-42a3-b7da-e65180c9a57c.PNG"
+          },
+          "id": "black_blunt_bangs"
+        },
+        {
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/e621c167-c3a2-47a3-acec-96e85dc37fd6.jpg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Brown Side Bangs",
+          "params": {
+            "brush_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/4eb40068-550d-4b93-bdba-5766ed5dac97.PNG"
+          },
+          "id": "brown_side_bangs"
+        },
+        {
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/63dfc9e5-2712-4dae-8143-55f8192fb9b3.jpg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Medium Curls",
+          "params": {
+            "brush_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/43e66f2d-7b79-4102-85a0-c1b2192a8e3b.PNG"
+          },
+          "id": "medium_curls"
+        },
+        {
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/85659e2f-cee7-42e1-9633-c907ff637b62.jpg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Pink Full Bangs",
+          "params": {
+            "brush_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/3f17dadb-5719-48ca-9c0b-a0ff2aaf8ec0.PNG"
+          },
+          "id": "pink_full_bangs"
+        },
+        {
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/21734a3f-d8ad-4c5d-850b-e1b00945e166.jpg",
+          "license": "free",
+          "premiumIcon": "https://pastatic.picsart.com/cms-pastatic/ac4f4c0a-b2a2-4748-a507-58521faf4ccf.png",
+          "localizedKey": "Medium Dark Curls",
+          "params": {
+            "brush_url": "https://cdn-cms-uploads.picsart.com/cms-uploads/43e66f2d-7b79-4102-85a0-c1b2192a8e3b.PNG"
+          },
+          "id": "medium_dark_curls"
+        }
+      ]
+    }
+  ]
+}

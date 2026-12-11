@@ -1,0 +1,79 @@
+{
+    "name": "Noise",
+    "creator_name": "REffect",
+    "types": {
+        "fade0pType": {
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 0,
+            "parameterType": "kParameterFade",
+            "type": "Int",
+            "minValue": 0
+        }
+    },
+    "graph": {
+        "source": {
+            "kernel": "Image"
+        },
+        
+        "noise": {
+            "kernel": "Noise",
+            "inputs": {
+                "image": "source.value",
+                "noise": {},
+                "skip": {
+                    "value": 1
+                }
+            }
+        },
+        "destination": {
+            "kernel": "Image",
+            "inputs": {
+                "value": "noise.output"
+            }
+        }
+    },
+    "params": {
+        "fade": "fade0pType",
+        "noise": {
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 0,
+            "type": "Int",
+            "minValue": 0,
+            "graphNode": "noise->noise"
+        },
+        "blendmode": {
+            "priority": 1500,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                           "Normal",
+                           "Multiply",
+                           "Screen",
+                           "Overlay",
+                           "Darken",
+                           "Lighten",
+                           "ColorDodge",
+                           "ColorBurn",
+                           "SoftLight",
+                           "HardLight",
+                           "Difference",
+                           "Exclusion",
+                           "Clear",
+                           "Copy",
+                           "SourceIn",
+                           "SourceOut",
+                           "SourceAtop",
+                           "DestinationOver",
+                           "DestinationIn",
+                           "DestinationOut",
+                           "DestinationAtop",
+                           "XOR",
+                           "PlusDarker",
+                           "PlusLighte"
+                           ]
+        }
+    }
+}

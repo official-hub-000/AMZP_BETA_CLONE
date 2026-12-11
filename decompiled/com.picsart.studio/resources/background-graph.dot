@@ -1,0 +1,66 @@
+digraph dependencies {
+	rankdir=LR
+	node[shape=box]
+	compound=true;
+	MiniAppModelPrefetcherItem [waitOnMainThread=false]
+	EditorComponentsInit [waitOnMainThread=false]
+	EditorComponentsInit -> NativeLibsPiLibsInit
+	SubscriptionsInit [waitOnMainThread=false]
+	FacebookAppLinkInit [waitOnMainThread=false]
+	UpdateDesignSystemConfigsInit [waitOnMainThread=false]
+	HapticInit [waitOnMainThread=false]
+	AdsWarmupInit [waitOnMainThread=false]
+	CleverTapInit [waitOnMainThread=false]
+	MiniAppSharedResourcesPreInstaller [waitOnMainThread=false]
+	PDSAnalyticsInit [waitOnMainThread=false]
+	DetectionInit [waitOnMainThread=false]
+	DetectionInit -> NativeLibsPiLibsInit
+	DetectionInit -> NativeLibsLogAttributesInit
+	PreWarmSharedPreferencesInit [waitOnMainThread=false]
+	TrackRetentionEventsInit [waitOnMainThread=false]
+	UpdateAdsUserDataInit [waitOnMainThread=false]
+	ShakeDetectionInit [waitOnMainThread=false]
+	DeviceInfoInit [waitOnMainThread=false]
+	PreloadCreateFlowInit [waitOnMainThread=false]
+	AgeRestrictionInit [waitOnMainThread=false]
+	PicsartCloudInit [waitOnMainThread=false]
+	PicsartCloudInit -> EditorComponentsInit
+	FontPreloadInit [waitOnMainThread=false]
+	NativeLibsLogAttributesInit [waitOnMainThread=false]
+	NativeLibsLogAttributesInit -> NativeLibsPiLibsInit
+	NativeLibsPiLibsInit [waitOnMainThread=false]
+	SignatureCheckInit [waitOnMainThread=false]
+	subgraph cluster_0 {
+		label = "Independent Items"
+		style = filled
+		color = lightgrey
+		MiniAppModelPrefetcherItem
+		SubscriptionsInit
+		FacebookAppLinkInit
+		UpdateDesignSystemConfigsInit
+		HapticInit
+		AdsWarmupInit
+		CleverTapInit
+		MiniAppSharedResourcesPreInstaller
+		PDSAnalyticsInit
+		PreWarmSharedPreferencesInit
+		TrackRetentionEventsInit
+		UpdateAdsUserDataInit
+		ShakeDetectionInit
+		DeviceInfoInit
+		PreloadCreateFlowInit
+		AgeRestrictionInit
+		FontPreloadInit
+		NativeLibsPiLibsInit
+		SignatureCheckInit
+	}
+	subgraph cluster_1 {
+		label = "Dependent Items"
+		style = filled
+		color = lightgrey
+		EditorComponentsInit
+		DetectionInit
+		PicsartCloudInit
+		NativeLibsLogAttributesInit
+	}
+}

@@ -1,0 +1,63 @@
+{
+    "graph": {
+        "premultiplyDest": {
+            "inputs": {
+                "input": "softenblur.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        },
+        "softenblur": {
+            "inputs": {
+                "blur": "params:blur.value",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "SoftenEffect"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "localized_name_key": "effect_blur",
+    "memory": {
+        "rs": "4*s+4*s+4*s"
+    },
+    "name": "Blur",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "blur",
+            "type": "int",
+            "value": 15
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="collection_remove_dialog_screen_percentage">50</integer>
+    <integer name="dashboard_tops_limit">8</integer>
+    <integer name="dashboard_tops_view_column_count">4</integer>
+    <integer name="hashtag_banner_text_width_percent">0.3</integer>
+</resources>

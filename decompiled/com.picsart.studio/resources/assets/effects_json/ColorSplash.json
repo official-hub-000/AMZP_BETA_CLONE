@@ -1,0 +1,64 @@
+{
+  "name": "ColorSplash",
+  "types": {
+    "int30pType": {
+      "maxValue": 80,
+      "value": 30,
+      "type": "Int",
+      "minValue": 0
+    },
+    "int80pType": {
+      "maxValue": 360,
+      "value": -1,
+      "type": "Int",
+      "minValue": -1,
+      "localizedNameKey" : "effect_param_mask"
+    }
+  },
+  "params" : {
+    "minHue1" : {
+      "base": "int30pType",
+      "localizedNameKey" : "effect_param_minhue"
+    },
+    "minHue2" :  {
+      "base": "int30pType",
+      "localizedNameKey" : "effect_param_minhue"
+    },
+    "minHue3" : {
+      "base": "int30pType",
+      "localizedNameKey" : "effect_param_minhue"
+    },
+    "maxHue1" : {
+      "base": "int30pType",
+      "localizedNameKey" : "effect_param_maxhue"
+    },
+    "maxHue2" :  {
+      "base": "int30pType",
+      "localizedNameKey" : "effect_param_maxhue"
+    },
+    "maxHue3" :  {
+      "base": "int30pType",
+      "localizedNameKey" : "effect_param_maxhue"
+    },
+    "selectedHue1" : {
+      "base": "int80pType",
+      "localizedNameKey" : "effect_param_selectedhue"
+    },
+    "selectedHue2" : {
+      "base": "int80pType",
+      "localizedNameKey" : "effect_param_selectedhue"
+    },
+    "selectedHue3" : {
+      "base": "int80pType",
+      "localizedNameKey" : "effect_param_selectedhue"
+    },
+    "mode" : {
+      "type" : "Enum",
+      "value" : 0,
+      "enumValues" : [
+        "grayscale",
+        "sepia"
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/image_group_avatars_root"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <com.facebook.drawee.view.SimpleDraweeView
+        android:id="@+id/third"
+        android:visibility="gone"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_marginStart="14dp"
+        app:failureImage="@drawable/ic_default_avatar"
+        app:layout_constraintLeft_toLeftOf="@+id/second"
+        app:layout_constraintRight_toRightOf="@+id/second"
+        app:layout_constraintTop_toTopOf="parent"
+        app:placeholderImage="@drawable/ic_default_avatar"
+        app:roundAsCircle="true"
+        app:roundingBorderColor="@color/color_white"
+        app:roundingBorderWidth="1dp"/>
+    <com.facebook.drawee.view.SimpleDraweeView
+        android:id="@+id/second"
+        android:visibility="gone"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_marginStart="14dp"
+        app:failureImage="@drawable/ic_default_avatar"
+        app:layout_constraintLeft_toLeftOf="@+id/first"
+        app:layout_constraintRight_toRightOf="@+id/first"
+        app:layout_constraintTop_toTopOf="parent"
+        app:placeholderImage="@drawable/ic_default_avatar"
+        app:roundAsCircle="true"
+        app:roundingBorderColor="@color/color_white"
+        app:roundingBorderWidth="1dp"/>
+    <com.facebook.drawee.view.SimpleDraweeView
+        android:id="@+id/first"
+        android:visibility="gone"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        app:failureImage="@drawable/ic_default_avatar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:placeholderImage="@drawable/ic_default_avatar"
+        app:roundAsCircle="true"
+        app:roundingBorderColor="@color/color_white"
+        app:roundingBorderWidth="1dp"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

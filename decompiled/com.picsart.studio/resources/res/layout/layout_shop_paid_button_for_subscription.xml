@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fresco="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/shop_item_buy_button_container"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:minWidth="64dp"
+    android:minHeight="32dp">
+    <com.facebook.drawee.view.SimpleDraweeView
+        android:layout_gravity="center"
+        android:id="@+id/shop_subscription_icon"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        fresco:actualImageScaleType="centerInside"/>
+</FrameLayout>

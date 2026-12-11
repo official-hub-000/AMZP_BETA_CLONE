@@ -1,0 +1,39 @@
+{
+    "name": "RotateImage",
+    "creator_name": "REffect",
+    "graph":{
+        "source":{
+            "kernel":"Image"
+        },
+        
+        "angle":{
+            "kernel":"Scaliar"
+        },
+        
+        "rotateImage":{
+            "kernel":"RotateImage",
+            "inputs":{
+                "input": "source.value",
+                "angle": "angle.value"
+            }
+        },
+        
+        "destination":{
+            "kernel":"Image",
+            "inputs":{
+                "value":"rotateImage.output"
+            }
+        }
+    },
+    "params": {
+        "Angle": {
+            "priority": 2,
+            "maxValue": 360,
+            "value": 0,
+            "type": "Int",
+            "minValue": 0,
+            "graphNode":"angle"
+        }
+    }
+}
+

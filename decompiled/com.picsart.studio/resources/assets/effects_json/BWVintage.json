@@ -1,0 +1,89 @@
+{
+  "name": "BWVintage",
+  "types": {
+	"fade0pType": {
+	  "maxValue": 100,
+	  "value": 0,
+	  "parameterType": "kParameterFade",
+	  "type": "Int",
+	  "minValue": 0
+	},
+	"int0pType": {
+	  "maxValue": 100,
+	  "value": 0,
+	  "type": "Int",
+	  "minValue": 0
+	}
+  },
+  "params": {
+	"amount": {
+	  "priority": 900,
+	  "maxValue": 100,
+	  "value": 25,
+	  "type": "Int",
+	  "minValue": 0
+	},
+	"fade": {
+	  "base": "fade0pType",
+	  "private": true
+	},
+	"bwFade": {
+	  "base": "int0pType",
+	  "private": true
+	},
+	"mode": {
+	  "private": true,
+	  "type": "Enum",
+	  "value": 0,
+	  "enumValues": [
+		"Mode_1",
+		"Mode_2",
+		"Mode_3",
+		"Mode_4"
+	  ]
+	},
+	"bwMode": {
+	  "type": "Enum",
+	  "private": true,
+	  "value": 1,
+	  "enumValues": [
+		"Default",
+		"Red",
+		"Green",
+		"Blue"
+	  ]
+	},
+	"blendmode": {
+	  "priority": 1500,
+	  "type": "Enum",
+	  "value": 0,
+	  "parameterType": "kParameterBlendMode",
+	  "enumValues": [
+		"Normal",
+		"Multiply",
+		"Screen",
+		"Overlay",
+		"Darken",
+		"Lighten",
+		"ColorDodge",
+		"ColorBurn",
+		"SoftLight",
+		"HardLight",
+		"Difference",
+		"Exclusion",
+		"Clear",
+		"Copy",
+		"SourceIn",
+		"SourceOut",
+		"SourceAtop",
+		"DestinationOver",
+		"DestinationIn",
+		"DestinationOut",
+		"DestinationAtop",
+		"XOR",
+		"PlusDarker",
+		"PlusLighte"
+	  ]
+	}
+  }
+}

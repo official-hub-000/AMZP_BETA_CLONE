@@ -1,0 +1,76 @@
+{
+  "name": "UnitedColors1",
+  "localizedNameKey" : "effect_colors1",
+  "types": {
+	"fade50pType": {
+	  "priority": 1000,
+	  "maxValue": 100,
+	  "value": 50,
+	  "parameterType": "kParameterFade",
+	  "type": "Int",
+	  "minValue": 0
+	},
+	"int0pType": {
+	  "maxValue": 100,
+	  "value": 0,
+	  "type": "Int",
+	  "minValue": 0
+	}
+  },
+  "params": {
+	"color2": {
+	  "private": true,
+	  "base": "int0pType",
+	  "maxValue": 3
+	},
+	"color1": {
+	  "private": true,
+	  "base": "int0pType",
+	  "maxValue": 3
+	},
+	"mode": {
+	  "private": true,
+	  "type": "Enum",
+	  "value": 1,
+	  "enumValues": [
+		"STD",
+		"Red",
+		"Green",
+		"Blue"
+	  ]
+	},
+	"fade": "fade50pType",
+	"blendmode": {
+	  "priority": 1500,
+	  "type": "Enum",
+	  "value": 0,
+	  "parameterType": "kParameterBlendMode",
+	  "enumValues": [
+		"Normal",
+		"Multiply",
+		"Screen",
+		"Overlay",
+		"Darken",
+		"Lighten",
+		"ColorDodge",
+		"ColorBurn",
+		"SoftLight",
+		"HardLight",
+		"Difference",
+		"Exclusion",
+		"Clear",
+		"Copy",
+		"SourceIn",
+		"SourceOut",
+		"SourceAtop",
+		"DestinationOver",
+		"DestinationIn",
+		"DestinationOut",
+		"DestinationAtop",
+		"XOR",
+		"PlusDarker",
+		"PlusLighte"
+	  ]
+	}
+  }
+}

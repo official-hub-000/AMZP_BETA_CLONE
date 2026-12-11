@@ -1,0 +1,21 @@
+package com.google.android.gms.internal.auth;
+
+import com.google.android.gms.auth.api.proxy.ProxyApi;
+import com.google.android.gms.auth.api.proxy.ProxyRequest;
+import com.google.android.gms.common.api.GoogleApiClient;
+import com.google.android.gms.common.api.PendingResult;
+import com.google.android.gms.common.internal.Preconditions;
+
+/* JADX INFO: loaded from: classes5.dex */
+public final class zzbt implements ProxyApi {
+    public final PendingResult<ProxyApi.SpatulaHeaderResult> getSpatulaHeader(GoogleApiClient googleApiClient) {
+        Preconditions.h(googleApiClient);
+        return googleApiClient.g(new zzbs(this, googleApiClient));
+    }
+
+    public final PendingResult<ProxyApi.ProxyResult> performProxyRequest(GoogleApiClient googleApiClient, ProxyRequest proxyRequest) {
+        Preconditions.h(googleApiClient);
+        Preconditions.h(proxyRequest);
+        return googleApiClient.g(new zzbq(this, googleApiClient, proxyRequest));
+    }
+}

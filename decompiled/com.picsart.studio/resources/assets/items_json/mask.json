@@ -1,0 +1,1311 @@
+[
+  {
+    "category_id": "dust",
+    "localized_package_name": "DUST",
+    "items": [
+      {
+        "title": "DST1",
+        "loc_key": "DST1",
+        "resource_id": "dust1",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/74438541160873883561.jpg",
+        "icon_url": "https://cdn140.picsart.com/95556657227670035780.jpg"
+      },
+      {
+        "title": "DST2",
+        "loc_key": "DST2",
+        "resource_id": "dust2",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/93901576890325414652.jpg",
+        "icon_url": "https://cdn130.picsart.com/44546435569431460395.jpg"
+      },
+      {
+        "title": "DST3",
+        "loc_key": "DST3",
+        "resource_id": "dust3",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/38363456988938381740.jpg",
+        "icon_url": "https://cdn140.picsart.com/54068103810632156986.jpg"
+      },
+      {
+        "title": "DST4",
+        "loc_key": "DST4",
+        "resource_id": "dust4",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/31505427210853501685.jpg",
+        "icon_url": "https://cdn140.picsart.com/14205573716328176800.jpg"
+      },
+      {
+        "title": "DST5",
+        "loc_key": "DST5",
+        "resource_id": "dust5",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/34215464491839292231.jpg",
+        "icon_url": "https://cdn130.picsart.com/03198173069453918311.jpg"
+      },
+      {
+        "title": "DST6",
+        "loc_key": "DST6",
+        "resource_id": "dust6",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/60728246723856979255.jpg",
+        "icon_url": "https://cdn130.picsart.com/39519951340023690110.jpg"
+      },
+      {
+        "title": "DST7",
+        "loc_key": "DST7",
+        "resource_id": "dust7",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/75658152406806718025.jpg",
+        "icon_url": "https://cdn130.picsart.com/27743191437678457339.jpg"
+      },
+      {
+        "title": "DST8",
+        "loc_key": "DST8",
+        "resource_id": "dust8",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/40010385763405025329.jpg",
+        "icon_url": "https://cdn130.picsart.com/13597180769173532942.jpg"
+      },
+      {
+        "title": "DST9",
+        "loc_key": "DST9",
+        "resource_id": "dust9",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/63676758624052561592.jpg",
+        "icon_url": "https://cdn140.picsart.com/61430324394498347092.jpg"
+      },
+      {
+        "title": "DST10",
+        "loc_key": "DST10",
+        "resource_id": "dust10",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/75005380480998890372.jpg",
+        "icon_url": "https://cdn130.picsart.com/95177799201223940519.jpg"
+      },
+      {
+        "title": "DST11",
+        "loc_key": "DST11",
+        "resource_id": "dust11",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/29224800648078928622.jpg",
+        "icon_url": "https://cdn140.picsart.com/20550246450564284086.jpg"
+      },
+      {
+        "title": "DST12",
+        "loc_key": "DST12",
+        "resource_id": "dust12",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/26324027729678342633.jpg",
+        "icon_url": "https://cdn130.picsart.com/06124774581109883500.jpg"
+      },
+      {
+        "title": "DST13",
+        "loc_key": "DST13",
+        "resource_id": "dust13",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/75510904166184935347.jpg",
+        "icon_url": "https://cdn140.picsart.com/75802374821544949372.jpg"
+      },
+      {
+        "title": "DST14",
+        "loc_key": "DST14",
+        "resource_id": "dust14",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/67182952069776169849.jpg",
+        "icon_url": "https://cdn140.picsart.com/05694020501209878166.jpg"
+      },
+      {
+        "title": "DST15",
+        "loc_key": "DST15",
+        "resource_id": "dust15",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/23483710674920391315.jpg",
+        "icon_url": "https://cdn140.picsart.com/48221297187668974084.jpg"
+      }
+    ]
+  },
+  {
+    "category_id": "shadow",
+    "localized_package_name": "SHADOW",
+    "items": [
+      {
+        "title": "LACE1",
+        "loc_key": "LACE1",
+        "resource_id": "lace1",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/45696996666514822417.jpg",
+        "icon_url": "https://cdn130.picsart.com/58505099259495203957.jpg"
+      },
+      {
+        "title": "LACE2",
+        "loc_key": "LACE2",
+        "resource_id": "lace2",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/09364297121819747546.jpg",
+        "icon_url": "https://cdn130.picsart.com/33467783321113986245"
+      },
+      {
+        "title": "LACE3",
+        "loc_key": "LACE3",
+        "resource_id": "lace3",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/34075557024102706191.jpg",
+        "icon_url": "https://cdn140.picsart.com/59304922472949836519.jpg"
+      },
+      {
+        "title": "LACE4",
+        "loc_key": "LACE4",
+        "resource_id": "lace4",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/99738008306404990848.jpg",
+        "icon_url": "https://cdn130.picsart.com/44299379360223731232.jpg"
+      },
+      {
+        "title": "LACE5",
+        "loc_key": "LACE5",
+        "resource_id": "lace5",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/45046295459199597114.jpg",
+        "icon_url": "https://cdn140.picsart.com/16176758551352289027"
+      },
+      {
+        "title": "SHDW1",
+        "loc_key": "SHDW1",
+        "resource_id": "shdw1",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/29797221155084200506",
+        "icon_url": "https://cdn140.picsart.com/38152036494155256523.jpg"
+      },
+      {
+        "title": "SHDW2",
+        "loc_key": "SHDW2",
+        "resource_id": "shdw2",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/70604810606914900621",
+        "icon_url": "https://cdn130.picsart.com/69540314763545143694.jpg"
+      },
+      {
+        "title": "SHDW3",
+        "loc_key": "SHDW3",
+        "resource_id": "shdw3",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/34110888923604444660.png",
+        "icon_url": "https://cdn140.picsart.com/37301208459167399097.jpg"
+      },
+      {
+        "title": "SHDW7",
+        "loc_key": "SHDW7",
+        "resource_id": "shdw7",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/05895213932277284749.png",
+        "icon_url": "https://cdn140.picsart.com/50326840830034975083.jpg"
+      },
+      {
+        "title": "SHDW8",
+        "loc_key": "SHDW8",
+        "resource_id": "shdw8",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/17541146428065021304.jpg",
+        "icon_url": "https://cdn130.picsart.com/75628219843688210926"
+      },
+      {
+        "title": "SHDW10",
+        "loc_key": "SHDW10",
+        "resource_id": "shdw10",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/91736164582314673311.png",
+        "icon_url": "https://cdn130.picsart.com/68640158191993502287.jpg"
+      },
+      {
+        "title": "SHDW11",
+        "loc_key": "SHDW11",
+        "resource_id": "shdw11",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/47534088275679016051.png",
+        "icon_url": "https://cdn140.picsart.com/61778123636252738053"
+      },
+      {
+        "title": "SHDW13",
+        "loc_key": "SHDW13",
+        "resource_id": "shdw13",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/36212448280401754301.png",
+        "icon_url": "https://cdn130.picsart.com/28868709412644310014.jpg"
+      },
+      {
+        "title": "SHDW15",
+        "loc_key": "SHDW15",
+        "resource_id": "shdw15",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/21809301257428776809",
+        "icon_url": "https://cdn130.picsart.com/87595622399687001883"
+      },
+      {
+        "title": "SHDW16",
+        "loc_key": "SHDW16",
+        "resource_id": "shdw16",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/97648499237642426804.jpg",
+        "icon_url": "https://cdn130.picsart.com/24678733637418542839.jpg"
+      },
+      {
+        "title": "SHDW17",
+        "loc_key": "SHDW17",
+        "resource_id": "shdw17",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/70122164219457362823",
+        "icon_url": "https://cdn140.picsart.com/22166894569607622078"
+      },
+      {
+        "title": "SHDW18",
+        "loc_key": "SHDW18",
+        "resource_id": "shdw18",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/54952051074983124873.jpg",
+        "icon_url": "https://cdn130.picsart.com/19641283506920553284.jpg"
+      }
+    ]
+  },
+  {
+    "category_id": "Ripple",
+    "localized_package_name": "RIPPLE",
+    "items": [
+      {
+        "title": "RPL1",
+        "loc_key": "RPL1",
+        "resource_id": "rpl1",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/08634203174283528655.jpg",
+        "icon_url": "https://cdn140.picsart.com/58190519954875371255.jpg"
+      },
+      {
+        "title": "RPL2",
+        "loc_key": "RPL2",
+        "resource_id": "rpl2",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/97460004258625664950.jpg",
+        "icon_url": "https://cdn130.picsart.com/79490770116066885655.jpg"
+      },
+      {
+        "title": "RPL3",
+        "loc_key": "RPL3",
+        "resource_id": "rpl3",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/45509808150214907246",
+        "icon_url": "https://cdn130.picsart.com/04127219126497176088"
+      },
+      {
+        "title": "RPL6",
+        "loc_key": "RPL6",
+        "resource_id": "rpl6",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/67881949092207784961",
+        "icon_url": "https://cdn130.picsart.com/57959190627615752444"
+      },
+      {
+        "title": "RPL7",
+        "loc_key": "RPL7",
+        "resource_id": "rpl7",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/98697848818501085829",
+        "icon_url": "https://cdn130.picsart.com/73333114709056370927"
+      },
+      {
+        "title": "RPL8",
+        "loc_key": "RPL8",
+        "resource_id": "rpl8",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/77585722907581541939",
+        "icon_url": "https://cdn140.picsart.com/15249303537520949029"
+      },
+      {
+        "title": "RPL9",
+        "loc_key": "RPL9",
+        "resource_id": "rpl9",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/79974568916163484071",
+        "icon_url": "https://cdn140.picsart.com/17260619151665514128"
+      },
+      {
+        "title": "RPL11",
+        "loc_key": "RPL11",
+        "resource_id": "rpl11",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/70332069481202273447",
+        "icon_url": "https://cdn130.picsart.com/13086402608206024514"
+      },
+      {
+        "title": "RPL12",
+        "loc_key": "RPL12",
+        "resource_id": "rpl12",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/61859037893700534933",
+        "icon_url": "https://cdn130.picsart.com/70375928698659015462"
+      },
+      {
+        "title": "RPL13",
+        "loc_key": "RPL13",
+        "resource_id": "rpl13",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/41194682514040542137",
+        "icon_url": "https://cdn130.picsart.com/70669218752873592457"
+      },
+      {
+        "title": "RPL17",
+        "loc_key": "RPL17",
+        "resource_id": "rpl17",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/70175262631710646306",
+        "icon_url": "https://cdn130.picsart.com/96265574018134979127"
+      },
+      {
+        "title": "RPL18",
+        "loc_key": "RPL18",
+        "resource_id": "rpl18",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/87521057678052991567.jpg",
+        "icon_url": "https://cdn130.picsart.com/40971314284553920162.jpg"
+      },
+      {
+        "title": "RPL19",
+        "loc_key": "RPL19",
+        "resource_id": "rpl19",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/41557278039333576531.jpg",
+        "icon_url": "https://cdn140.picsart.com/78206638206216566794.jpg"
+      }
+    ]
+  },
+  {
+    "category_id": "Prism",
+    "localized_package_name": "PRISM",
+    "items": [
+      {
+        "title": "PRSM1",
+        "loc_key": "PRSM1",
+        "resource_id": "prsm1",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/58190051852425951918.jpg",
+        "icon_url": "https://cdn140.picsart.com/38932763651770233417.jpg"
+      },
+      {
+        "title": "PRSM2",
+        "loc_key": "PRSM2",
+        "resource_id": "prsm2",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "license": "premium",
+        "premium_badge": "https://cdn140.picsart.com/62697438617367614633.png",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/01790221241560289808.jpg",
+        "icon_url": "https://cdn140.picsart.com/43422971087234928755.jpg"
+      },
+      {
+        "title": "PRSM3",
+        "loc_key": "PRSM3",
+        "resource_id": "prsm3",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/07188063182984029821.jpg",
+        "icon_url": "https://cdn140.picsart.com/80767289062900342664.jpg"
+      },
+      {
+        "title": "PRSM6",
+        "loc_key": "PRSM6",
+        "resource_id": "prsm6",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/32381541511899285708.jpg",
+        "icon_url": "https://cdn140.picsart.com/61754617985514489422.jpg"
+      },
+      {
+        "title": "PRSM7",
+        "loc_key": "PRSM7",
+        "resource_id": "prsm7",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/10877056739293690765.jpg",
+        "icon_url": "https://cdn140.picsart.com/91133228187935354255.jpg"
+      },
+      {
+        "title": "PRSM8",
+        "loc_key": "PRSM8",
+        "resource_id": "prsm8",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/55539425422903204255.jpg",
+        "icon_url": "https://cdn130.picsart.com/76326167769605612925.jpg"
+      },
+      {
+        "title": "PRSM9",
+        "loc_key": "PRSM9",
+        "resource_id": "prsm9",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/44624166206519702564.jpg",
+        "icon_url": "https://cdn130.picsart.com/84321070535864005233.jpg"
+      },
+      {
+        "title": "PRSM11",
+        "loc_key": "PRSM11",
+        "resource_id": "prsm11",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn130.picsart.com/46966532483624583933.jpg",
+        "icon_url": "https://cdn130.picsart.com/58075504757591015675.jpg"
+      },
+      {
+        "title": "PRSM13",
+        "loc_key": "PRSM13",
+        "resource_id": "prsm13",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/15936502099340727158.jpg",
+        "icon_url": "https://cdn130.picsart.com/15092230998444195332.jpg"
+      },
+      {
+        "title": "PRSM14",
+        "loc_key": "PRSM14",
+        "resource_id": "prsm14",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/08820651629259004794.jpg",
+        "icon_url": "https://cdn140.picsart.com/20094095149112823988.jpg"
+      },
+      {
+        "title": "PRSM15",
+        "loc_key": "PRSM15",
+        "resource_id": "prsm15",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/43834321366832783933.jpg",
+        "icon_url": "https://cdn140.picsart.com/36963615581849468621.jpg"
+      },
+      {
+        "title": "PRSM16",
+        "loc_key": "PRSM16",
+        "resource_id": "prsm16",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/77376457307629533278.jpg",
+        "icon_url": "https://cdn130.picsart.com/50819764477596183447.jpg"
+      },
+      {
+        "title": "PRSM18",
+        "loc_key": "PRSM18",
+        "resource_id": "prsm18",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+        "resource_url": "https://cdn140.picsart.com/84155766907548626005.jpg",
+        "icon_url": "https://cdn130.picsart.com/54097694899167938381.jpg"
+      }
+    ]
+  },
+  {
+    "category_id": "lights",
+    "localized_package_name": "LIGHTS",
+    "items": [
+      {
+        "title": "L1",
+        "loc_key": "L1",
+        "resource_id": "multi",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/89942408794381069923.jpg",
+        "icon_url": "https://cdn140.picsart.com/83307418443740768287.jpg"
+      },
+      {
+        "title": "L2",
+        "loc_key": "L2",
+        "resource_id": "swish",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/17147949283819946978.jpg",
+        "icon_url": "https://cdn130.picsart.com/03960566818468831608.jpg"
+      },
+      {
+        "title": "L3",
+        "loc_key": "L3",
+        "resource_id": "desert_light",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/23097786384730808257.jpg",
+        "icon_url": "https://cdn140.picsart.com/73765187039404787002.jpg"
+      },
+      {
+        "title": "L4",
+        "loc_key": "L4",
+        "resource_id": "red_haze",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/83107559443654106013.jpg",
+        "icon_url": "https://cdn130.picsart.com/60246993557596913576.jpg"
+      },
+      {
+        "title": "L5",
+        "resource_id": "230399904039900",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn111.picsart.com/230399889040900.png",
+        "icon_url": "https://cdn111.picsart.com/230399889024900.png"
+      },
+      {
+        "title": "L6",
+        "loc_key": "L6",
+        "resource_id": "neon_purple",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/51800392224429800066.jpg",
+        "icon_url": "https://cdn130.picsart.com/73788911387761038754.jpg"
+      },
+      {
+        "title": "L7",
+        "loc_key": "L7",
+        "resource_id": "red_hot",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/18249072919257199994.jpg",
+        "icon_url": "https://cdn140.picsart.com/86145964893053443610.jpg"
+      },
+      {
+        "title": "L8",
+        "loc_key": "L8",
+        "resource_id": "move",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/37285733847039690865.jpg",
+        "icon_url": "https://cdn130.picsart.com/09803374815998521403.jpg"
+      },
+      {
+        "title": "L9",
+        "loc_key": "L9",
+        "resource_id": "fire_storm",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/86885821727264216407.jpg",
+        "icon_url": "https://cdn130.picsart.com/10491199507583699666.jpg"
+      },
+      {
+        "title": "L10",
+        "loc_key": "L10",
+        "resource_id": "fine_burst",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/92693717078144615923.jpg",
+        "icon_url": "https://cdn140.picsart.com/05611426282217172276.jpg"
+      },
+      {
+        "title": "L11",
+        "loc_key": "L11",
+        "resource_id": "sunlight",
+        "blendMode": "overlay",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/52565831368662744883.jpg",
+        "icon_url": "https://cdn130.picsart.com/69184071712680977999.jpg"
+      },
+      {
+        "title": "L12",
+        "loc_key": "L12",
+        "resource_id": "santa_fe",
+        "blendMode": "overlay",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/18711604786153806677.png",
+        "icon_url": "https://cdn140.picsart.com/69885784454646233481.jpg"
+      },
+      {
+        "title": "L13",
+        "loc_key": "L13",
+        "resource_id": "takeoff",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/38175599632999346824.jpg",
+        "icon_url": "https://cdn140.picsart.com/99787622224673300024.jpg"
+      },
+      {
+        "title": "L14",
+        "loc_key": "L14",
+        "resource_id": "sunset",
+        "blendMode": "overlay",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/21163601247071519286.jpg",
+        "icon_url": "https://cdn130.picsart.com/68248663043867829037.jpg"
+      },
+      {
+        "title": "L15",
+        "loc_key": "L15",
+        "resource_id": "on_fire",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/93846958638680296962.jpg",
+        "icon_url": "https://cdn130.picsart.com/27089152626211284354.jpg"
+      },
+      {
+        "title": "L16",
+        "loc_key": "L16",
+        "resource_id": "burning_up",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/46822394405704352116.jpg",
+        "icon_url": "https://cdn140.picsart.com/66277923457834265383.jpg"
+      },
+      {
+        "title": "L17",
+        "loc_key": "L17",
+        "resource_id": "flame",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/30269767755155888136.jpg",
+        "icon_url": "https://cdn140.picsart.com/87277135512830199454.jpg"
+      },
+      {
+        "title": "L18",
+        "loc_key": "L18",
+        "resource_id": "red_glow",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/58883809915419975245.jpg",
+        "icon_url": "https://cdn140.picsart.com/63172404840440545985.jpg"
+      },
+      {
+        "title": "L19",
+        "loc_key": "L19",
+        "resource_id": "burning",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/68052961142897290025.jpg",
+        "icon_url": "https://cdn130.picsart.com/67799699307026750651.jpg"
+      },
+      {
+        "title": "L20",
+        "resource_id": "264670699025900",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/36059548411472853364.png",
+        "icon_url": "https://cdn130.picsart.com/57570033097073271031.png"
+      },
+      {
+        "title": "L21",
+        "resource_id": "236152485081900",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn111.picsart.com/236152481056900.png",
+        "icon_url": "https://cdn140.picsart.com/73181041413018581231.png"
+      },
+      {
+        "title": "L22",
+        "resource_id": "236152485083900",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn111.picsart.com/236152481054900.png",
+        "icon_url": "https://cdn130.picsart.com/46126486153504923729.png"
+      },
+      {
+        "title": "L23",
+        "resource_id": "264670699028900",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/59837108693349516008.png",
+        "icon_url": "https://cdn130.picsart.com/84556151977055649469.png"
+      }
+    ]
+  },
+  {
+    "category_id": "bokeh",
+    "localized_package_name": "BOKEH",
+    "items": [
+      {
+        "title": "BKH1",
+        "loc_key": "BKH1",
+        "resource_id": "dreamy",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/92756037003810732047.jpg",
+        "icon_url": "https://cdn140.picsart.com/21607044730351824268.jpg"
+      },
+      {
+        "title": "BKH2",
+        "loc_key": "BKH2",
+        "resource_id": "speed",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/81962334310364341460.jpg",
+        "icon_url": "https://cdn140.picsart.com/88646568614080930707.jpg"
+      },
+      {
+        "title": "BKH3",
+        "loc_key": "BKH3",
+        "resource_id": "twinkle_lights",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/88387423310218171285.jpg",
+        "icon_url": "https://cdn130.picsart.com/78477914939785545640.jpg"
+      },
+      {
+        "title": "BKH4",
+        "loc_key": "BKH4",
+        "resource_id": "double_haze",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/61442327960045453885.jpg",
+        "icon_url": "https://cdn140.picsart.com/62236217273534807112.jpg"
+      },
+      {
+        "title": "BKH5",
+        "loc_key": "BKH5",
+        "resource_id": "enter_in",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/05950680484404215394.jpg",
+        "icon_url": "https://cdn130.picsart.com/65964082165167990548.jpg"
+      },
+      {
+        "title": "BKH6",
+        "loc_key": "BKH6",
+        "resource_id": "fire_balls",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/24501350167563495906.jpg",
+        "icon_url": "https://cdn130.picsart.com/97290149027005992098.jpg"
+      },
+      {
+        "title": "BKH7",
+        "loc_key": "BKH7",
+        "resource_id": "copper",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/04317776775469728901.jpg",
+        "icon_url": "https://cdn130.picsart.com/14295600797880230249.jpg"
+      },
+      {
+        "title": "BKH8",
+        "loc_key": "BKH8",
+        "resource_id": "blue_magic",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/20667563912274340056.jpg",
+        "icon_url": "https://cdn130.picsart.com/75880902921758093119.jpg"
+      },
+      {
+        "title": "BKH9",
+        "loc_key": "BKH9",
+        "resource_id": "window_view",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/09957034225247478356.jpg",
+        "icon_url": "https://cdn140.picsart.com/25918925721777941307.jpg"
+      },
+      {
+        "title": "BKH10",
+        "loc_key": "BKH10",
+        "resource_id": "night_drive",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/93493011553554191225.jpg",
+        "icon_url": "https://cdn130.picsart.com/56171342239091380843.jpg"
+      },
+      {
+        "title": "BKH11",
+        "loc_key": "BKH11",
+        "resource_id": "that_night",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/78311093685199856869.jpg",
+        "icon_url": "https://cdn130.picsart.com/09793956180301444212.jpg"
+      },
+      {
+        "title": "BKH12",
+        "loc_key": "BKH12",
+        "resource_id": "gold_hearts",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/25802522604072738557.jpg",
+        "icon_url": "https://cdn130.picsart.com/86875776627052646269.jpg"
+      },
+      {
+        "title": "BKH13",
+        "loc_key": "BKH13",
+        "resource_id": "party",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/75719820183476780288.jpg",
+        "icon_url": "https://cdn140.picsart.com/12607175814173241220.jpg"
+      },
+      {
+        "title": "BKH14",
+        "loc_key": "BKH14",
+        "resource_id": "bronze",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/64934216653496235611.jpg",
+        "icon_url": "https://cdn130.picsart.com/52288753093364393729.jpg"
+      },
+      {
+        "title": "BKH15",
+        "loc_key": "BKH15",
+        "resource_id": "cluster",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/87562294009955673051.jpg",
+        "icon_url": "https://cdn130.picsart.com/03947174555930972091.jpg"
+      },
+      {
+        "title": "BKH16",
+        "loc_key": "BKH16",
+        "resource_id": "microscope",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/67896848504965194549.jpg",
+        "icon_url": "https://cdn130.picsart.com/31004702284515868019.jpg"
+      }
+    ]
+  },
+  {
+    "category_id": "border",
+    "localized_package_name": "BORDER",
+    "items": [
+      {
+        "title": "BRD1",
+        "loc_key": "BRD1",
+        "resource_id": "slate",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/02099290081391875228.jpg",
+        "icon_url": "https://cdn130.picsart.com/12145479894942437837.jpg"
+      },
+      {
+        "title": "BRD2",
+        "loc_key": "BRD2",
+        "resource_id": "eerie",
+        "blendMode": "normal",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/76058934410069589838.png",
+        "icon_url": "https://cdn130.picsart.com/13667668189919888233.jpg"
+      },
+      {
+        "title": "BRD3",
+        "loc_key": "BRD3",
+        "resource_id": "sunlight_brd",
+        "blendMode": "overlay",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/80095983290189727239.jpg",
+        "icon_url": "https://cdn140.picsart.com/35743884830916776082.jpg"
+      },
+      {
+        "title": "BRD4",
+        "loc_key": "BRD4",
+        "resource_id": "sunset_brd",
+        "blendMode": "normal",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/03309399468424902316.png",
+        "icon_url": "https://cdn140.picsart.com/16382479586975735407.jpg"
+      },
+      {
+        "title": "BRD5",
+        "loc_key": "BRD5",
+        "resource_id": "burning_up_brd",
+        "blendMode": "normal",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/33485109492104648539.png",
+        "icon_url": "https://cdn140.picsart.com/26385730603035741704.jpg"
+      },
+      {
+        "title": "BRD6",
+        "loc_key": "BRD6",
+        "resource_id": "lined",
+        "blendMode": "normal",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/92846057286833834894.png",
+        "icon_url": "https://cdn140.picsart.com/47952521118364283755.jpg"
+      },
+      {
+        "title": "BRD7",
+        "loc_key": "BRD7",
+        "resource_id": "overexposed",
+        "blendMode": "normal",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/67057641233035886180.png",
+        "icon_url": "https://cdn130.picsart.com/26944519934372406079.jpg"
+      },
+      {
+        "title": "BRD8",
+        "loc_key": "BRD8",
+        "resource_id": "film",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/09687248625409119065.jpg",
+        "icon_url": "https://cdn130.picsart.com/91242980665725845741.jpg"
+      },
+      {
+        "title": "BRD9",
+        "loc_key": "BRD9",
+        "resource_id": "white_out",
+        "blendMode": "normal",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/70939874429258321826.png",
+        "icon_url": "https://cdn140.picsart.com/62464476100603473459.jpg"
+      },
+      {
+        "title": "BRD10",
+        "loc_key": "BRD10",
+        "resource_id": "undeveloped",
+        "blendMode": "overlay",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/60068016319578112345.png",
+        "icon_url": "https://cdn140.picsart.com/90865700172682680381.jpg"
+      },
+      {
+        "title": "BRD11",
+        "loc_key": "BRD11",
+        "resource_id": "static",
+        "blendMode": "normal",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/82670309540486055988.png",
+        "icon_url": "https://cdn130.picsart.com/74134171361688279996.jpg"
+      },
+      {
+        "title": "BRD12",
+        "loc_key": "BRD12",
+        "resource_id": "fingerprints",
+        "blendMode": "normal",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/69770909832843797684.png",
+        "icon_url": "https://cdn130.picsart.com/36444701069027145417.jpg"
+      },
+      {
+        "title": "BRD13",
+        "loc_key": "BRD13",
+        "resource_id": "basic",
+        "blendMode": "normal",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/58765934121838477230.png",
+        "icon_url": "https://cdn130.picsart.com/18547617155583340509.jpg"
+      },
+      {
+        "title": "BRD14",
+        "loc_key": "BRD14",
+        "resource_id": "old_west",
+        "blendMode": "normal",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/01710682909495063439.png",
+        "icon_url": "https://cdn130.picsart.com/27601298439133081117.jpg"
+      },
+      {
+        "title": "BRD15",
+        "loc_key": "BRD15",
+        "resource_id": "ink",
+        "blendMode": "multiply",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/01526160825590897439.jpg",
+        "icon_url": "https://cdn130.picsart.com/38712711575527766018.jpg"
+      },
+      {
+        "title": "BRD16",
+        "loc_key": "BRD16",
+        "resource_id": "pink",
+        "blendMode": "normal",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/54933523679836535715.png",
+        "icon_url": "https://cdn140.picsart.com/37176771204688247703.jpg"
+      },
+      {
+        "title": "BRD17",
+        "loc_key": "BRD17",
+        "resource_id": "motion_picture",
+        "blendMode": "normal",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/15008112007686710675.png",
+        "icon_url": "https://cdn130.picsart.com/00324628730967760809.jpg"
+      },
+      {
+        "title": "BRD18",
+        "loc_key": "BRD18",
+        "resource_id": "skid",
+        "blendMode": "normal",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/14136952710829100886.png",
+        "icon_url": "https://cdn140.picsart.com/57650323996077359665.jpg"
+      },
+      {
+        "title": "BRD19",
+        "loc_key": "BRD19",
+        "resource_id": "mud",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/82914759441115369009.jpg",
+        "icon_url": "https://cdn130.picsart.com/03816963621298980732.jpg"
+      },
+      {
+        "title": "BRD20",
+        "loc_key": "BRD20",
+        "resource_id": "vintage_tv",
+        "blendMode": "overlay",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/75903851656866340903.jpg",
+        "icon_url": "https://cdn140.picsart.com/51430255282875564305.jpg"
+      },
+      {
+        "title": "BRD21",
+        "loc_key": "BRD21",
+        "resource_id": "purple",
+        "blendMode": "normal",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/59301163823689173666.png",
+        "icon_url": "https://cdn130.picsart.com/04193104635238636902.jpg"
+      },
+      {
+        "title": "BRD22",
+        "loc_key": "BRD22",
+        "resource_id": "tape",
+        "blendMode": "normal",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/77899509498672776089.png",
+        "icon_url": "https://cdn130.picsart.com/05670697449885708178.jpg"
+      }
+    ]
+  },
+  {
+    "category_id": "artistic",
+    "localized_package_name": "ARTISTIC",
+    "items": [
+      {
+        "title": "ART1",
+        "loc_key": "ART1",
+        "resource_id": "star_bright",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/74413601299677526870.jpg",
+        "icon_url": "https://cdn130.picsart.com/72685698486098729374.jpg"
+      },
+      {
+        "title": "ART2",
+        "loc_key": "ART2",
+        "resource_id": "twinkle",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/20929577689589764189.jpg",
+        "icon_url": "https://cdn130.picsart.com/99290791274765753320.jpg"
+      },
+      {
+        "title": "ART3",
+        "loc_key": "ART3",
+        "resource_id": "scribbles",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/85167054964764658949.jpg",
+        "icon_url": "https://cdn130.picsart.com/90080863448419556378.jpg"
+      },
+      {
+        "title": "ART4",
+        "loc_key": "ART4",
+        "resource_id": "starry_night",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/73457745162598696866.jpg",
+        "icon_url": "https://cdn130.picsart.com/11896909645270770343.jpg"
+      },
+      {
+        "title": "ART5",
+        "loc_key": "ART5",
+        "resource_id": "fire",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/24788269802704101540.jpg",
+        "icon_url": "https://cdn130.picsart.com/95520933067669529514.jpg"
+      },
+      {
+        "title": "ART6",
+        "loc_key": "ART6",
+        "resource_id": "dashes",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/14373498434263234271.jpg",
+        "icon_url": "https://cdn130.picsart.com/76295332043731165021.jpg"
+      },
+      {
+        "title": "ART7",
+        "loc_key": "ART7",
+        "resource_id": "light_trails",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/64397636491900549231.jpg",
+        "icon_url": "https://cdn140.picsart.com/24261350601693871630.jpg"
+      },
+      {
+        "title": "ART8",
+        "loc_key": "ART8",
+        "resource_id": "streaks",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/32243708263922627020.jpg",
+        "icon_url": "https://cdn130.picsart.com/00573370985818705421.jpg"
+      },
+      {
+        "title": "ART9",
+        "loc_key": "ART9",
+        "resource_id": "galactics",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/95531815417296084668.jpg",
+        "icon_url": "https://cdn140.picsart.com/26865164607053227371.jpg"
+      },
+      {
+        "title": "ART10",
+        "loc_key": "ART10",
+        "resource_id": "snow_flurries",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/02901742275443191631.jpg",
+        "icon_url": "https://cdn140.picsart.com/85060423628956550385.jpg"
+      },
+      {
+        "title": "ART11",
+        "loc_key": "ART11",
+        "resource_id": "horror",
+        "blendMode": "normal",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/22976402685099613213.png",
+        "icon_url": "https://cdn140.picsart.com/18189625465226405779.jpg"
+      },
+      {
+        "title": "ART12",
+        "loc_key": "ART12",
+        "resource_id": "chalkboard",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/60460867762148532747.jpg",
+        "icon_url": "https://cdn140.picsart.com/16200586688066497421.jpg"
+      },
+      {
+        "title": "ART13",
+        "loc_key": "ART13",
+        "resource_id": "stone",
+        "blendMode": "normal",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/40741950140176887146.png",
+        "icon_url": "https://cdn130.picsart.com/47347191076001611322.jpg"
+      },
+      {
+        "title": "ART14",
+        "loc_key": "ART14",
+        "resource_id": "sleet",
+        "blendMode": "screen",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn130.picsart.com/55654393472100524562.jpg",
+        "icon_url": "https://cdn130.picsart.com/17318549390010035469.jpg"
+      },
+      {
+        "title": "ART15",
+        "loc_key": "ART15",
+        "resource_id": "exposed",
+        "blendMode": "normal",
+        "mask_title_color": "99242424",
+        "resource_url": "https://cdn140.picsart.com/48738113922769074477.png",
+        "icon_url": "https://cdn130.picsart.com/77266365195932886379.jpg"
+      }
+    ]
+  }
+]

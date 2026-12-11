@@ -1,0 +1,99 @@
+{
+    "graph": {
+        "fattal1": {
+            "inputs": {
+                "alpha": "params:alpha.value",
+                "beta": "params:beta.value",
+                "noise": "params:noise.value",
+                "saturation": "params:saturation.value",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "Fattal1Effect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "fattal1.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "name": "Fattal1",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "noise",
+            "private": true,
+            "type": "float",
+            "value": 0
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "saturation",
+            "private": true,
+            "type": "float",
+            "value": 100
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "alpha",
+            "private": true,
+            "type": "float",
+            "value": 1
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "beta",
+            "private": true,
+            "type": "float",
+            "value": 80
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "fade": {
+                "param": {
+                    "value": 50
+                }
+            },
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ],
+    "postLowMemoryNotification": true
+}

@@ -1,0 +1,12 @@
+{
+  "bottomToolbarItems": [
+    "color_picker",
+    "brush",
+    "eraser",
+    "smudge",
+    "fill",
+    "shape",
+    "add_photo",
+    "add_clipart"
+  ]
+}

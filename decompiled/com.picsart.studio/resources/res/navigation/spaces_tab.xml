@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/spaces_tab"
+    app:startDestination="@+id/spaces_container_fragment">
+    <fragment
+        android:name="com.picsart.spaces.impl.presenter.spacespage.ContainerFragment"
+        android:id="@+id/spaces_container_fragment"/>
+</navigation>

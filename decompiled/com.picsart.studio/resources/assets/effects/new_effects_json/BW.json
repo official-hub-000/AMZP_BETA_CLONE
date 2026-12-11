@@ -1,0 +1,61 @@
+{
+    "graph": {
+        "blackandwhite": {
+            "inputs": {
+                "mode": "params:mode.value",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "BlackAndWhiteEffect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "blackandwhite.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "name": "BW",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "name": "mode",
+            "type": "enum",
+            "value": 0,
+            "values": [
+                "Default",
+                "Red",
+                "Green",
+                "Blue"
+            ]
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

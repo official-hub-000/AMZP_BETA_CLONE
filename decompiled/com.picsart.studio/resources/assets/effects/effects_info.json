@@ -1,0 +1,2124 @@
+{
+  "version": 6,
+  "first_category": "fx",
+  "recent_category": true,
+  "saved_config": {
+    "enabled": false,
+    "flow_variant": "control",
+    "empty_state_title": "No saved effects yet.",
+    "empty_state_description": "Select an effect, then tap Save to keep it here.",
+    "recent_empty_state_title": "No recent effects yet.",
+    "recent_empty_state_description": "Effects you apply or export show up here.",
+    "migration_popup_title": "Recents moved to Saved",
+    "migration_popup_description": "Your Recents are now in Saved.\nTap the bookmark on an effect to save more."
+  },
+  "lib_gpu_session": true,
+  "onboarding": {
+    "onboarded_category": "simple",
+    "version": 1
+  },
+  "new_badge": "https://cdn140.picsart.com/97781602566101201601.png",
+  "premium_badge": "https://cdn140.picsart.com/44310354545108169560.png",
+  "data": [
+    {
+      "effects": [
+        {
+          "json": "Dodger",
+          "effect_name": "SharpenDodger",
+          "effect_inapp_name": "Dodger"
+        },
+        {
+          "title": "BRL1",
+          "json": "BRL1_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99d3b582",
+          "effect_name": "BRL1"
+        },
+        {
+          "title": "BRL2",
+          "json": "BRL2_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "99d3b582",
+          "effect_name": "BRL2"
+        },
+        {
+          "title": "BRL3",
+          "json": "BRL3_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99d3b582",
+          "effect_name": "BRL3"
+        },
+        {
+          "title": "BRL4",
+          "json": "BRL4_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "99d3b582",
+          "effect_name": "BRL4"
+        },
+        {
+          "title": "Ivory1",
+          "json": "Ivory1",
+          "effect_name": "Ivory1",
+          "effect_inapp_name": "Ivory1"
+        },
+        {
+          "title": "Ivory2",
+          "json": "Ivory2",
+          "license": "premium",
+          "effect_name": "Ivory2",
+          "effect_inapp_name": "Ivory2"
+        },
+        {
+          "title": "NTRL1",
+          "json": "NTRL1_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99af7c45",
+          "effect_name": "ntrl1"
+        },
+        {
+          "title": "NTRL2",
+          "json": "NTRL2_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99af7c45",
+          "effect_name": "ntrl2"
+        },
+        {
+          "title": "NTRL3",
+          "json": "NTRL3",
+          "license": "premium",
+          "new_badge": true,
+          "effect_type": "json",
+          "effect_title_color": "99af7c45",
+          "effect_name": "ntrl3"
+        },
+        {
+          "title": "APR1",
+          "json": "APR1_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99ffba00",
+          "effect_name": "APR1"
+        },
+        {
+          "title": "APR2",
+          "json": "APR2_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "99ffba00",
+          "effect_name": "APR2"
+        },
+        {
+          "title": "APR3",
+          "json": "APR3_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99ffba00",
+          "effect_name": "APR3"
+        },
+        {
+          "title": "BRNZ1",
+          "json": "brnz1_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99C55F04",
+          "effect_name": "brnz1"
+        },
+        {
+          "title": "BRNZ2",
+          "json": "brnz2_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "99C55F04",
+          "effect_name": "brnz2"
+        },
+        {
+          "title": "BRNZ3",
+          "json": "brnz3",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99C55F04",
+          "effect_name": "brnz3"
+        },
+        {
+          "title": "BRNZ4",
+          "json": "brnz4_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "99C55F04",
+          "effect_name": "brnz4"
+        },
+        {
+          "title": "TL1",
+          "json": "TL1",
+          "prefetch_effect": true,
+          "new_badge": true,
+          "effect_type": "json",
+          "effect_title_color": "99af7c45",
+          "effect_name": "TL1"
+        },
+        {
+          "title": "TL2",
+          "json": "TL2",
+          "prefetch_effect": true,
+          "license": "premium",
+          "new_badge": true,
+          "effect_type": "json",
+          "effect_title_color": "99af7c45",
+          "effect_name": "TL2"
+        },
+        {
+          "title": "CLN1",
+          "json": "CLN1_v1",
+          "license": "premium",
+          "new_badge": true,
+          "effect_type": "json",
+          "effect_title_color": "9978ade4",
+          "effect_name": "cln1"
+        },
+        {
+          "title": "SFT1",
+          "json": "SFT1",
+          "prefetch_effect": true,
+          "new_badge": true,
+          "effect_type": "json",
+          "effect_title_color": "99d66c51",
+          "effect_name": "sft1"
+        },
+        {
+          "title": "SFT2",
+          "json": "SFT2",
+          "prefetch_effect": true,
+          "new_badge": true,
+          "effect_type": "json",
+          "effect_title_color": "99d66c51",
+          "effect_name": "sft2"
+        },
+        {
+          "title": "ISL1",
+          "json": "ISL1_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "9914b5d0",
+          "effect_name": "ISL1"
+        },
+        {
+          "title": "ISL2",
+          "json": "ISL2_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "9914b5d0",
+          "effect_name": "ISL2"
+        },
+        {
+          "title": "ISL3",
+          "json": "ISL3_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "9914b5d0",
+          "effect_name": "ISL3"
+        },
+        {
+          "title": "ISL4",
+          "json": "ISL4_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "9914b5d0",
+          "effect_name": "ISL4"
+        },
+        {
+          "title": "1970",
+          "json": "1970_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99ffba00",
+          "effect_name": "1970"
+        },
+        {
+          "title": "1971",
+          "json": "1971_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "99ffba00",
+          "effect_name": "1971"
+        },
+        {
+          "title": "1972",
+          "json": "1972_v2",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99ffba00",
+          "effect_name": "1972"
+        },
+        {
+          "title": "COZY1",
+          "json": "COZY1_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99BF0000",
+          "effect_name": "COZY1"
+        },
+        {
+          "title": "COZY2",
+          "json": "COZY2_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99BF0000",
+          "effect_name": "COZY2"
+        },
+        {
+          "title": "MV3",
+          "json": "mv3_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "99f5bf52",
+          "effect_name": "mv3"
+        },
+        {
+          "title": "MV4",
+          "json": "mv4_v1",
+          "license": "premium",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "99f5bf52",
+          "effect_name": "mv4"
+        },
+        {
+          "title": "ICY1",
+          "json": "ICY1_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "9978ade4",
+          "effect_name": "ICY1"
+        },
+        {
+          "title": "ICY2",
+          "json": "ICY2_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "9978ade4",
+          "effect_name": "ICY2"
+        },
+        {
+          "title": "ICY3",
+          "json": "ICY3_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "9978ade4",
+          "effect_name": "ICY3"
+        },
+        {
+          "title": "ICY4",
+          "json": "ICY4_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "9978ade4",
+          "effect_name": "ICY4"
+        },
+        {
+          "title": "SPC1",
+          "json": "spc1_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99d66c51",
+          "effect_name": "spc1"
+        },
+        {
+          "title": "SPC2",
+          "json": "spc2_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99d66c51",
+          "effect_name": "spc2"
+        },
+        {
+          "title": "SPC3",
+          "json": "spc3_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99d66c51",
+          "effect_name": "spc3"
+        },
+        {
+          "title": "VIN1",
+          "json": "vin1_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "99000000",
+          "effect_name": "vin1"
+        },
+        {
+          "title": "VIN2",
+          "json": "vin2_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "99000000",
+          "effect_name": "vin2"
+        },
+        {
+          "title": "VIN3",
+          "json": "vin3_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "99000000",
+          "effect_name": "vin3"
+        },
+        {
+          "title": "VIN4",
+          "json": "vin4_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "99000000",
+          "effect_name": "vin4"
+        },
+        {
+          "title": "MIL1",
+          "json": "mil1_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99b2de00",
+          "effect_name": "mil1"
+        },
+        {
+          "title": "MIL2",
+          "json": "mil2_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99b2de00",
+          "effect_name": "mil2"
+        },
+        {
+          "title": "MIL3",
+          "json": "mil3_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99b2de00",
+          "effect_name": "mil3"
+        },
+        {
+          "title": "MIL4",
+          "json": "mil4_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99b2de00",
+          "effect_name": "mil4"
+        },
+        {
+          "json": "Seafoam",
+          "title": "Seafoam",
+          "effect_name": "SeafoamLightCross",
+          "mipmap": true,
+          "effect_inapp_name": "Seafoam"
+        },
+        {
+          "json": "Drama_v1",
+          "effect_name": "Effect7",
+          "mipmap": true,
+          "effect_inapp_name": "Drama"
+        },
+        {
+          "json": "Cinerama_v1",
+          "mipmap": true,
+          "effect_name": "Cinerama"
+        },
+        {
+          "json": "Vintage_Ivory",
+          "effect_name": "VintageIvory",
+          "mipmap": true,
+          "title": "VintageIvory",
+          "effect_inapp_name": "Vintage_Ivory"
+        },
+        {
+          "json": "Warm_Color_v1",
+          "effect_name": "YesterColor",
+          "mipmap": true,
+          "effect_inapp_name": "Warm_Color"
+        },
+        {
+          "json": "Light_Cross",
+          "effect_name": "Tranquil",
+          "mipmap": true,
+          "effect_inapp_name": "Light_Cross"
+        },
+        {
+          "title": "SUN1",
+          "json": "sun1_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99fd7613",
+          "effect_name": "sun1"
+        },
+        {
+          "title": "SUN2",
+          "json": "sun2_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99fd7613",
+          "effect_name": "sun2"
+        },
+        {
+          "title": "SUN3",
+          "json": "sun3_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99fd7613",
+          "effect_name": "sun3"
+        },
+        {
+          "json": "Crisp",
+          "effect_name": "Effect4",
+          "mipmap": true,
+          "effect_inapp_name": "Crisp"
+        },
+        {
+          "json": "Sharpen",
+          "effect_name": "Convolution",
+          "effect_inapp_name": "Sharpen"
+        },
+        {
+          "json": "Vibrant_v1",
+          "effect_name": "Effect12",
+          "mipmap": true,
+          "effect_inapp_name": "Vibrant"
+        },
+        {
+          "json": "Retro",
+          "effect_name": "Effect24",
+          "mipmap": true,
+          "effect_inapp_name": "Retro"
+        },
+        {
+          "json": "Sunny",
+          "effect_name": "Effect40",
+          "mipmap": true,
+          "effect_inapp_name": "Sunny"
+        },
+        {
+          "title": "KPP1",
+          "json": "kpp1_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99f08e66",
+          "effect_name": "kpp1"
+        },
+        {
+          "title": "KPP2",
+          "json": "kpp2_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99f08e66",
+          "effect_name": "kpp2"
+        },
+        {
+          "json": "Vintage",
+          "mipmap": true,
+          "effect_name": "Vintage"
+        },
+        {
+          "title": "BLH1",
+          "json": "blh1_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99bc2861",
+          "effect_name": "blh1"
+        },
+        {
+          "title": "BLH2",
+          "json": "blh2_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99bc2861",
+          "effect_name": "blh2"
+        },
+        {
+          "title": "BLH3",
+          "json": "blh3_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99bc2861",
+          "effect_name": "blh3"
+        },
+        {
+          "json": "Twilight_v1",
+          "effect_name": "Dusk",
+          "mipmap": true,
+          "effect_inapp_name": "Twilight"
+        },
+        {
+          "json": "Sepia",
+          "mipmap": true,
+          "effect_name": "Sepia"
+        },
+        {
+          "json": "Saturation",
+          "mipmap": true,
+          "effect_name": "Saturation"
+        }
+      ],
+      "category_localized_key": "Simple",
+      "category_id": "simple"
+    },
+    {
+      "effects": [
+        {
+          "json": "HDR1_v1",
+          "mipmap": true,
+          "effect_name": "HDROne",
+          "effect_inapp_name": "HDR1"
+        },
+        {
+          "json": "noise1_v1",
+          "title": "Noise",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "99000000",
+          "effect_name": "noise1",
+          "effect_inapp_name": "Noise1"
+        },
+        {
+          "json": "Sharpen",
+          "effect_name": "Convolution",
+          "effect_inapp_name": "Sharpen"
+        },
+        {
+          "title": "Cinematic1",
+          "json": "Cinematic1_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_name": "Cinematic1"
+        },
+        {
+          "title": "Cinematic2",
+          "json": "Cinematic2",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_name": "Cinematic2"
+        },
+        {
+          "title": "Film2",
+          "json": "film2_v2",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_name": "film2"
+        },
+        {
+          "title": "Film3",
+          "json": "film3_v5",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_name": "film3"
+        },
+        {
+          "title": "Film4",
+          "json": "Film4",
+          "license": "premium",
+          "effect_name": "Film4",
+          "effect_inapp_name": "Film4"
+        },
+        {
+          "title": "Old Money",
+          "json": "OldMoney",
+          "license": "premium",
+          "effect_name": "Oldmoney",
+          "effect_inapp_name": "Oldmoney"
+        },
+        {
+          "title": "Venice Beach",
+          "json": "Honey",
+          "mipmap": true,
+          "new_badge": true,
+          "effect_name": "Honey",
+          "license": "premium"
+        },
+        {
+          "title": "Polaroid Cool",
+          "json": "Filmgrain",
+          "new_badge": true,
+          "mipmap": true,
+          "effect_name": "Filmgrain"
+        },
+        {
+          "title": "Velvet Noir",
+          "json": "Midnight",
+          "mipmap": true,
+          "new_badge": true,
+          "effect_name": "Midnight",
+          "effect_inapp_name": "Midnight",
+          "license": "premium"
+        },
+        {
+          "json": "MainCharacter",
+          "effect_name": "MainCharacter",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "Main Character"
+        },
+        {
+          "json": "BigShifts",
+          "effect_name": "BigShifts",
+          "license": "premium",
+          "prefetch_effect": true,
+          "title": "Big Shifts"
+        },
+        {
+          "json": "BurntOut",
+          "effect_name": "BurntOut",
+          "prefetch_effect": true,
+          "title": "Fashion"
+        },
+        {
+          "title": "Glitch",
+          "json": "Glitch",
+          "license": "premium",
+          "effect_title_color": "99E5515C",
+          "effect_name": "GraphGlitch",
+          "effect_inapp_name": "glitch"
+        },
+        {
+          "title": "GRNG",
+          "json": "grng_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99E5515C",
+          "effect_name": "grng"
+        },
+        {
+          "title": "GRNG2",
+          "json": "grng2_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99E5515C",
+          "effect_name": "grng2"
+        },
+        {
+          "title": "INDIE1",
+          "json": "Indie_Kid1_v1",
+          "new_badge": true,
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "99c84605",
+          "effect_name": "Indie_Kid1"
+        },
+        {
+          "title": "REC2",
+          "json": "vhs2_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99E5515C",
+          "effect_name": "vhs2"
+        },
+        {
+          "title": "REC3",
+          "json": "vhs3_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99E5515C",
+          "effect_name": "vhs3"
+        },
+        {
+          "title": "PLRD",
+          "json": "plrd_v2",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99E5515C",
+          "effect_name": "plrd"
+        },
+        {
+          "title": "PLRD3",
+          "json": "plrd3_v2",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99E5515C",
+          "effect_name": "plrd3"
+        },
+        {
+          "title": "PLRD4",
+          "json": "PLRD4",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_name": "PLRD4"
+        },
+        {
+          "title": "PRPL",
+          "json": "PRPL_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "999941fb",
+          "effect_name": "PRPL"
+        },
+        {
+          "title": "VNYL",
+          "json": "VNYL_v2",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "990B6623",
+          "effect_name": "VNYL"
+        },
+        {
+          "title": "VNYL3",
+          "json": "VNYL3_v2",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "990B6623",
+          "effect_name": "VNYL3"
+        },
+        {
+          "json": "Holgaart2",
+          "title": "Holga 2",
+          "mipmap": true,
+          "effect_name": "Holgaart2",
+          "effect_inapp_name": "Holgaart2"
+        },
+        {
+          "title": "REC1",
+          "json": "vhs_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99E5515C",
+          "effect_name": "vhs"
+        },
+        {
+          "title": "WAVE",
+          "json": "wave_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99E5515C",
+          "effect_name": "wave"
+        },
+        {
+          "title": "1991",
+          "json": "1991",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99a25eca",
+          "effect_name": "1991"
+        },
+        {
+          "title": "1992",
+          "json": "1992",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99a25eca",
+          "effect_name": "1992"
+        },
+        {
+          "title": "1993",
+          "json": "1993",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99a25eca",
+          "effect_name": "1993"
+        },
+        {
+          "title": "1994",
+          "json": "1994",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99a25eca",
+          "effect_name": "1994"
+        },
+        {
+          "title": "1995",
+          "json": "1995",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99a25eca",
+          "effect_name": "1995"
+        },
+        {
+          "title": "1996",
+          "json": "1996",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99a25eca",
+          "effect_name": "1996"
+        },
+        {
+          "json": "HDR2_v2",
+          "mipmap": true,
+          "effect_name": "HDRTwo",
+          "effect_inapp_name": "HDR2"
+        },
+        {
+          "json": "Vignette",
+          "mipmap": true,
+          "effect_name": "Vignette"
+        }
+      ],
+      "category_localized_key": "effect_category_fx",
+      "category_id": "fx"
+    },
+    {
+      "effects": [
+        {
+          "json": "BW",
+          "mipmap": true,
+          "effect_name": "BlackAndWhite",
+          "effect_inapp_name": "BW"
+        },
+        {
+          "json": "BW_Hicon_v1",
+          "effect_name": "Effect13",
+          "mipmap": true,
+          "effect_inapp_name": "BW_Hicon"
+        },
+        {
+          "title": "Photobooth",
+          "json": "Photobooth_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_name": "Photobooth"
+        },
+        {
+          "title": "SLVR1",
+          "json": "slvr1_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99E5515C",
+          "effect_name": "slvr1"
+        },
+        {
+          "title": "SLVR2",
+          "json": "slvr2_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99E5515C",
+          "effect_name": "slvr2"
+        },
+        {
+          "title": "SLVR3",
+          "json": "slvr3_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99E5515C",
+          "effect_name": "slvr3"
+        },
+        {
+          "json": "BW_Lowcon_v1",
+          "effect_name": "Effect14",
+          "mipmap": true,
+          "effect_inapp_name": "BW_Lowcon"
+        },
+        {
+          "json": "Film_BW",
+          "effect_name": "BWFilm",
+          "mipmap": true,
+          "effect_inapp_name": "Film_BW"
+        },
+        {
+          "title": "MNCH1",
+          "json": "mnch1_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99E5515C",
+          "effect_name": "mnch1"
+        },
+        {
+          "title": "MNCH2",
+          "json": "mnch2_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99E5515C",
+          "effect_name": "mnch2"
+        },
+        {
+          "title": "MNCH3",
+          "json": "mnch3_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99E5515C",
+          "effect_name": "mnch3"
+        },
+        {
+          "title": "1996",
+          "json": "1996",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99a25eca",
+          "effect_name": "1996"
+        },
+        {
+          "json": "BW_HDR",
+          "mipmap": true,
+          "effect_name": "BWHDR",
+          "effect_inapp_name": "BW_HDR"
+        },
+        {
+          "json": "BW_Cross",
+          "effect_name": "BWCross",
+          "mipmap": true,
+          "effect_inapp_name": "BW_Cross"
+        },
+        {
+          "json": "BW_Vintage",
+          "effect_name": "BWVintage",
+          "mipmap": true,
+          "effect_inapp_name": "BW_Vintage"
+        }
+      ],
+      "category_localized_key": "B&W",
+      "category_id": "bnw"
+    },
+    {
+      "effects": [
+        {
+          "json": "Blur_v2",
+          "mipmap": true,
+          "effect_name": "SoftenBlur",
+          "effect_inapp_name": "Blur"
+        },
+        {
+          "icon": "https://cdn140.picsart.com/55867107584153338073.png",
+          "title": "BG Blur",
+          "json": "BackgroundBlur",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "backgroundBlur",
+          "effect_title_color": "99E5515C",
+          "mipmap": true,
+          "effect_name": "bg_blur"
+        },
+        {
+          "json": "Focal_Zoom",
+          "mipmap": true,
+          "effect_name": "FocalZoom",
+          "effect_inapp_name": "Focal_Zoom"
+        },
+        {
+          "json": "Radial_Blur",
+          "mipmap": true,
+          "effect_name": "RadialBlur",
+          "effect_inapp_name": "Radial_Blur"
+        },
+        {
+          "json": "Pixelize",
+          "mipmap": true,
+          "effect_name": "Pixelize"
+        },
+        {
+          "json": "Lens_Blur",
+          "mipmap": true,
+          "effect_name": "LensBlur",
+          "effect_inapp_name": "Lens_Blur"
+        },
+        {
+          "json": "Smart_Blur_v1",
+          "mipmap": true,
+          "effect_name": "SmartBlur",
+          "effect_inapp_name": "Smart_Blur"
+        },
+        {
+          "json": "Motion_Blur_v2",
+          "mipmap": true,
+          "effect_name": "MotionBlur",
+          "effect_inapp_name": "Motion_Blur"
+        }
+      ],
+      "category_localized_key": "effect_category_blur",
+      "category_id": "blur"
+    },
+    {
+      "effects": [
+        {
+          "json": "Color_Splash",
+          "title": "Color Splash",
+          "icon": "effect_color_splash",
+          "effect_name": "ColorSplash",
+          "effect_inapp_name": "Color_Splash"
+        },
+        {
+          "json": "Color_Replace",
+          "icon": "effect_color_replace",
+          "effect_name": "ColorReplace",
+          "effect_inapp_name": "Color_Replace"
+        },
+        {
+          "json": "Negative",
+          "effect_name": "Negative"
+        },
+        {
+          "json": "Invert",
+          "effect_name": "Invert"
+        },
+        {
+          "json": "Color_Gradient",
+          "mipmap": true,
+          "effect_name": "ColorGradient",
+          "effect_inapp_name": "Color_Gradient"
+        },
+        {
+          "json": "Colorize_v1",
+          "effect_name": "Colorize"
+        },
+        {
+          "json": "United_Colors1_v1",
+          "effect_name": "UnitedColors1",
+          "effect_inapp_name": "United_Colors1"
+        },
+        {
+          "json": "United_Colors2_v1",
+          "effect_name": "UnitedColors2",
+          "mipmap": true,
+          "effect_inapp_name": "United_Colors2"
+        },
+        {
+          "json": "United_Colors3_v1",
+          "effect_name": "UnitedColors3",
+          "mipmap": true,
+          "effect_inapp_name": "United_Colors3"
+        },
+        {
+          "json": "United_Colors4_v1",
+          "effect_name": "UnitedColors4",
+          "mipmap": true,
+          "effect_inapp_name": "United_Colors4"
+        },
+        {
+          "json": "Hue",
+          "effect_name": "Hue"
+        },
+        {
+          "json": "BWColor",
+          "title": "BWColor",
+          "effect_name": "BWColor",
+          "effect_inapp_name": "BW_Color"
+        },
+        {
+          "json": "Solarization",
+          "mipmap": true,
+          "effect_name": "Solarization"
+        },
+        {
+          "json": "Brightness",
+          "mipmap": true,
+          "effect_name": "Brightness"
+        },
+        {
+          "json": "Contrast",
+          "mipmap": true,
+          "effect_name": "Contrast"
+        },
+        {
+          "title": "BRN",
+          "json": "brn_v1",
+          "prefetch_effect": true,
+          "license": "premium",
+          "effect_type": "json",
+          "effect_title_color": "99b2de00",
+          "effect_name": "brn"
+        },
+        {
+          "title": "DTN1",
+          "json": "dtn1_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "99115b8e",
+          "effect_name": "dtn1"
+        },
+        {
+          "title": "DTN2",
+          "json": "dtn2_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "99115b8e",
+          "effect_name": "dtn2"
+        },
+        {
+          "title": "DTN3",
+          "json": "dtn3_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "99115b8e",
+          "effect_name": "dtn3"
+        },
+        {
+          "title": "DTN4",
+          "json": "dtn4_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "99115b8e",
+          "effect_name": "dtn4"
+        },
+        {
+          "title": "DTN5",
+          "json": "dtn5_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "99115b8e",
+          "effect_name": "dtn5"
+        },
+        {
+          "json": "Color_Grid_v1",
+          "effect_name": "ColorGrid",
+          "effect_inapp_name": "Color_Grid"
+        },
+        {
+          "json": "Spotted",
+          "effect_name": "ColoredDots",
+          "effect_inapp_name": "Spotted"
+        },
+        {
+          "json": "Holgaart1_v1",
+          "title": "Holga 1",
+          "prefetch_effect": true,
+          "mipmap": true,
+          "effect_name": "Holgaart4",
+          "effect_inapp_name": "Holgaart1"
+        },
+        {
+          "json": "Popart1",
+          "mipmap": true,
+          "effect_name": "Popart1"
+        },
+        {
+          "json": "Popart2",
+          "mipmap": true,
+          "effect_name": "Popart2"
+        },
+        {
+          "title": "CYBR1",
+          "json": "CYBR1_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "99ee0086",
+          "effect_name": "CYBR1"
+        },
+        {
+          "title": "CYBR2",
+          "json": "CYBR2_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_title_color": "99ee0086",
+          "effect_name": "CYBR2"
+        }
+      ],
+      "category_localized_key": "effect_category_colors",
+      "category_id": "colors"
+    },
+    {
+      "category_localized_key": "AI",
+      "category_id": "ai",
+      "icon": "icon_lens_flare",
+      "effects": [
+        {
+          "title": "Fun frames",
+          "effect_name": "genai_polaroid",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": false,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/d690d719-f257-4588-8b3e-53027f17ae77.jpg"
+        },
+        {
+          "title": "Imaginary GF",
+          "new_badge": true,
+          "effect_name": "genai_fake_bf",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": false,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/e9159545-8794-4d7b-9ac4-d292e0ec2293.png"
+        },
+        {
+          "title": "Imaginary BF",
+          "new_badge": true,
+          "effect_name": "genai_together",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": false,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/10c32ffd-7c6b-4484-8f6d-a586dfc497e9.png"
+        },
+        {
+          "title": "Replica",
+          "new_badge": true,
+          "effect_name": "genai_replica",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": false,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/51954c48-9bb5-47a4-b539-840ff86ceef9.jpg"
+        },
+        {
+          "title": "Beach print",
+          "effect_name": "genai_beach_print",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/8445ea21-c137-4322-8026-199b19749b0b.jpg"
+        },
+        {
+          "title": "Throwback",
+          "new_badge": true,
+          "effect_name": "genai_throwback",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": false,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/953a707e-a172-47b4-8b8f-a57bdbc0046e.jpg"
+        },
+        {
+          "title": "Twins",
+          "effect_name": "genai_twins",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": false,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/a4044eba-7d21-4dd2-b856-052121a66762.jpg"
+        },
+        {
+          "title": "Radiant",
+          "effect_name": "genai_radiant",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": false,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/f499be5e-0f1a-44b7-b5df-07c9189094a5.jpg"
+        },
+        {
+          "title": "Smiley",
+          "effect_name": "genai_smiley",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/daf83a25-042e-4dfc-8867-85c7547f33d3.jpg"
+        },
+        {
+          "title": "Weepie",
+          "effect_name": "genai_weepie",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/2c5540a1-e314-48b5-83e7-9df8021256f3.jpg"
+        },
+        {
+          "title": "Momentum",
+          "effect_name": "genai_momentum",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/a8da4099-10dc-47b2-87ef-555c46ed6442.jpg"
+        },
+        {
+          "title": "Editorial",
+          "effect_name": "genai_editorial",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/7b77e2d5-7ac5-4302-9508-810e6eae411d.jpg"
+        },
+        {
+          "title": "Amalfi",
+          "effect_name": "genai_amalfi",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/60879a67-94b3-44ad-9ac4-1d4d3b1b49f2.jpg"
+        },
+        {
+          "title": "Aristocracy",
+          "effect_name": "genai_aristocracy",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/4757786c-ae46-4abb-953b-b28250bb744f.jpg"
+        },
+        {
+          "title": "Carnival",
+          "effect_name": "genai_carnival",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/0da9167a-30e4-4c41-9ef0-ad5ffd0df364.jpg"
+        },
+        {
+          "title": "Hero",
+          "effect_name": "genai_hero",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/ef5a7fa2-4810-4d70-8858-a872574bd9f8.jpg"
+        },
+        {
+          "title": "Formal",
+          "effect_name": "genai_prof_portrait",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/eba9d1dd-bec1-44ad-9de0-3aac33db2153.jpg"
+        },
+        {
+          "title": "Pixlet",
+          "effect_name": "genai_pixlet",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": false,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/aafe5c93-c51d-4827-948a-bd933feafec4.jpg"
+        },
+        {
+          "title": "Doodle",
+          "effect_name": "genai_sketchy",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": false,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/50b41feb-93a4-4814-b51e-3e1a7e34b11c.JPEG"
+        },
+        {
+          "title": "Funkid",
+          "effect_name": "genai_funkid",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/5b031cb5-000a-4179-88c0-eeff2cb41961.JPEG"
+        },
+        {
+          "title": "Glamora",
+          "effect_name": "genai_glamora",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/1e805e6d-a144-4de2-9d1b-02fa3ee49727.JPEG"
+        },
+        {
+          "title": "Furry friend",
+          "new_badge": true,
+          "effect_name": "genai_furry_animal",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/61f71c34-811d-431e-9412-b5ba8f44d4f3.jpg"
+        },
+        {
+          "title": "Urbanime",
+          "effect_name": "genai_urbanime",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/4f3fa051-1be8-4efb-ab45-62ebe9debfaf.jpg"
+        },
+        {
+          "title": "Angel or Demon",
+          "effect_name": "genai_angel_demon",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/cbc22d0f-c90a-44ac-ae2e-9ce35a23a666.jpg"
+        },
+        {
+          "title": "Dog or Cat",
+          "effect_name": "genai_dog_cat",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/da9cc358-7405-4d59-b64a-53d27c100688.jpg"
+        },
+        {
+          "title": "Avabot",
+          "effect_name": "genai_avabot",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/3365be53-035c-4f33-a53b-97f3daac9308.jpg"
+        },
+        {
+          "title": "Mermaid",
+          "effect_name": "genai_mermaid",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/d7dd1fd0-a2ed-459f-8b27-c6d7d4c76481.PNG"
+        },
+        {
+          "title": "Stonehenge",
+          "effect_name": "genai_stonehenge",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/ce51f1d6-613b-4b87-9811-9fede5ace6ab.PNG"
+        },
+        {
+          "title": "Chichen Itza",
+          "effect_name": "genai_chichenitza",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/dc7fbae1-b4b3-4fe4-ad67-8e8ed4eb507d.PNG"
+        },
+        {
+          "title": "Pyramids",
+          "effect_name": "genai_pyramids",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/5dae5017-b47f-4745-b7db-f8d61852c268.PNG"
+        },
+        {
+          "title": "Santorini",
+          "effect_name": "genai_santorini",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/7858bdf9-a889-4682-b87b-36ba578349cb.PNG"
+        },
+        {
+          "title": "Al-Siq",
+          "effect_name": "genai_alsiq",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/48401102-e4c6-424d-8c64-06928d7a6097.PNG"
+        },
+        {
+          "title": "Eiffel Tower",
+          "effect_name": "genai_eiffeltower",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/c3e8ca86-0d39-4af4-8418-dafe456d6896.PNG"
+        },
+        {
+          "title": "Colosseum",
+          "effect_name": "genai_colosseum",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/8412988a-af42-4895-90c0-12faebf891ad.PNG"
+        },
+        {
+          "title": "Gyeongbok",
+          "effect_name": "genai_gyeongbokgung",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/81ca8258-6cf7-4370-8550-2e713ff4286c.PNG"
+        },
+        {
+          "title": "Love bloom",
+          "effect_name": "genai_flowerish",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/b1e6e4ab-1855-47f6-bf50-a8f813414916.png"
+        },
+        {
+          "title": "Moonqueen",
+          "effect_name": "genai_sailormoon_girl",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/028445ce-2fdf-41b9-8617-ae309e347173.png"
+        },
+        {
+          "title": "Moonwarrior",
+          "effect_name": "genai_sailormoon_boy",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/6b285f4e-9de5-46f3-9263-e92cfaaf7b6f.png"
+        },
+        {
+          "title": "Hanami",
+          "effect_name": "genai_hanami",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/145ac36d-c4d1-4994-8a6c-17b81b39e3b6.png"
+        },
+        {
+          "title": "Stroll",
+          "effect_name": "genai_stroll",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/b342ac0f-6ba6-454a-804e-54c17875899d.png"
+        },
+        {
+          "title": "Kimono",
+          "effect_name": "genai_kimono",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/cb7846a8-236b-4c8f-b3c9-5a80a16f5a0d.png"
+        },
+        {
+          "title": "Ballad",
+          "effect_name": "genai_ballad",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/03e45365-ea79-49f4-884d-88b1dc4b3b4d.png"
+        },
+        {
+          "title": "Fairy Spring",
+          "effect_name": "genai_fairy_spring",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/73f111fd-2d49-4823-969c-099f25eedc22.jpg"
+        },
+        {
+          "title": "Neon dreams",
+          "effect_name": "genai_neon_dreams_2025",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/531b4e36-f73b-4667-8400-9ceb1eaa3e47.jpeg"
+        },
+        {
+          "title": "Stardust",
+          "effect_name": "genai_stardust",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/07f529fa-2b27-4bc5-b6dc-a1e146e0e9a9.jpg"
+        },
+        {
+          "title": "Steampunk",
+          "effect_name": "genai_steampunk",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://pastatic.picsart.com/cms-pastatic/82bca573-6065-418c-bdbc-fc5f3850e7f3.jpeg"
+        },
+        {
+          "title": "Cyberpunk",
+          "effect_name": "genai_cyberpunk",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://pastatic.picsart.com/cms-pastatic/4bae046e-5b65-4ebc-a2fd-db6a0b037bc9.jpeg"
+        },
+        {
+          "title": "K-Pop idol",
+          "effect_name": "genai_kpop",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://pastatic.picsart.com/cms-pastatic/056eb451-5818-4a13-9e02-ae6320c5e51f.jpeg"
+        },
+        {
+          "title": "Gamer",
+          "effect_name": "genai_gamer",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://pastatic.picsart.com/cms-pastatic/f5b0a5bf-51ab-4050-a786-c8592aa1c59c.jpeg"
+        },
+        {
+          "title": "Samurai",
+          "effect_name": "genai_samurai",
+          "effect_type": "gen_ai",
+          "json": "None",
+          "face_detection_enabled": true,
+          "icon": "https://pastatic.picsart.com/cms-pastatic/1c78db62-631d-4253-a489-87da936e16eb.jpeg"
+        },
+        {
+          "title": "Cartoon1",
+          "effect_name": "Cartoon1",
+          "effect_type": "cartoon",
+          "icon": "https://cdn140.picsart.com/86229812527416009889.png",
+          "effect_title_color": "99ffba00",
+          "json": "cartoon_v1"
+        },
+        {
+          "title": "Cartoon2",
+          "effect_name": "Cartoon2",
+          "effect_type": "cartoon",
+          "icon": "https://cdn140.picsart.com/56204228801272624259.png",
+          "effect_title_color": "99ffba00",
+          "json": "cartoon_v1"
+        },
+        {
+          "title": "SKTCH1",
+          "json": "Sketch_v1",
+          "icon": "https://cdn130.picsart.com/59516055092957864117",
+          "effect_type": "offline_sketch",
+          "effect_name": "Sketch"
+        },
+        {
+          "title": "SKTCH2",
+          "json": "SimpleSketch_v1",
+          "icon": "https://cdn140.picsart.com/33438790941811637409",
+          "license": "premium",
+          "effect_type": "offline_sketch",
+          "effect_title_color": "99FFA631",
+          "effect_name": "SimpleSketch"
+        },
+        {
+          "title": "SKTCH3",
+          "json": "DoubleSketch_v1",
+          "icon": "https://cdn140.picsart.com/47549827388566103404",
+          "license": "premium",
+          "effect_type": "offline_sketch",
+          "effect_title_color": "99FFA631",
+          "effect_name": "DoubleSketch"
+        },
+        {
+          "title": "SKTCH6",
+          "json": "BackgroundSketch_v2",
+          "icon": "https://cdn140.picsart.com/82576958037319289913.jpg",
+          "license": "premium",
+          "effect_type": "offline_sketch",
+          "effect_title_color": "99FFA631",
+          "effect_name": "BackgroundSketch"
+        },
+        {
+          "stamp_watermark": true,
+          "title": "CNV1",
+          "json": "Canvas1",
+          "icon": "https://cdn130.picsart.com/77134240075385235971.jpg",
+          "effect_type": "face_collage",
+          "effect_name": "Canvas1"
+        },
+        {
+          "title": "CNV4",
+          "json": "Canvas4_v1",
+          "prefetch_effect": true,
+          "icon": "https://cdn130.picsart.com/81780172534984075373.jpg",
+          "license": "premium",
+          "effect_type": "face_collage",
+          "effect_title_color": "99FFA631",
+          "effect_name": "Canvas4"
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "json": "Fattal1",
+          "effect_name": "Fattal1"
+        },
+        {
+          "json": "Fattal2",
+          "effect_name": "Fattal2"
+        },
+        {
+          "json": "Oil_Painting_v1",
+          "effect_name": "OilPainting",
+          "effect_inapp_name": "Oil_Painting"
+        },
+        {
+          "json": "Neon_Cola",
+          "effect_name": "NeonCola",
+          "effect_inapp_name": "Neon_Cola"
+        },
+        {
+          "json": "Sketcher1_v1",
+          "mipmap": true,
+          "effect_name": "Sketcher1"
+        },
+        {
+          "json": "Sketcher2_v1",
+          "mipmap": true,
+          "effect_name": "Sketcher2"
+        },
+        {
+          "json": "Water_Color_v1",
+          "effect_name": "WaterColor",
+          "effect_inapp_name": "Water_Color"
+        },
+        {
+          "json": "Comic_Boom",
+          "title": "Comic",
+          "prefetch_effect": true,
+          "mipmap": true,
+          "effect_inapp_name": "Comic_Boom",
+          "effect_name": "ComicBoom"
+        },
+        {
+          "json": "Polygon_v1",
+          "effect_name": "Polygonize",
+          "effect_inapp_name": "Polygon"
+        },
+        {
+          "json": "Posterize",
+          "mipmap": true,
+          "effect_name": "Posterize"
+        },
+        {
+          "json": "Halftone_Dots",
+          "mipmap": true,
+          "effect_name": "HalftoneDots",
+          "effect_inapp_name": "Halftone_Dots"
+        },
+        {
+          "json": "Cartoonizer_v1",
+          "mipmap": true,
+          "effect_name": "Cartoonizer"
+        },
+        {
+          "json": "Motion_v2",
+          "mipmap": true,
+          "effect_name": "Motion"
+        },
+        {
+          "json": "Shear_v1",
+          "effect_name": "Shear"
+        },
+        {
+          "json": "Tiny_Planet",
+          "effect_name": "TinyPlanet",
+          "effect_inapp_name": "Tiny_Planet"
+        },
+        {
+          "json": "Mirrors",
+          "effect_name": "Mirrors"
+        },
+        {
+          "json": "Caricature",
+          "mipmap": true,
+          "effect_name": "Caricature"
+        },
+        {
+          "json": "Fish_Eye",
+          "mipmap": true,
+          "effect_name": "FishEye",
+          "effect_inapp_name": "Fish_Eye"
+        },
+        {
+          "title": "Pastel",
+          "json": "PastelPerfect",
+          "prefetch_effect": true,
+          "effect_name": "PastelPerfect",
+          "effect_inapp_name": "Pastel"
+        },
+        {
+          "json": "Emboss",
+          "effect_name": "Emboss"
+        }
+      ],
+      "category_localized_key": "effect_category_artistic",
+      "category_id": "artistic"
+    },
+    {
+      "effects": [
+        {
+          "title": "Flora",
+          "json": "flora",
+          "icon": "https://cdn130.picsart.com/11325865014600624014.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "flora"
+        },
+        {
+          "title": "Feast",
+          "json": "feast",
+          "icon": "https://cdn140.picsart.com/32874755499154559668.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "feast"
+        },
+        {
+          "title": "Badlands",
+          "json": "badlands",
+          "icon": "https://cdn140.picsart.com/58782220760772275395.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "badlands"
+        },
+        {
+          "title": "Neo Pop",
+          "json": "neopop",
+          "icon": "https://pastatic.picsart.com/cms-pastatic/e89f30ff-51d4-4860-9ed3-deb7f35e9c49.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "neopop"
+        },
+        {
+          "title": "Sketchy",
+          "json": "sketchy",
+          "icon": "https://cdn130.picsart.com/11356239047944658550.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "sketchy"
+        },
+        {
+          "title": "Soul",
+          "json": "soul",
+          "icon": "https://cdn130.picsart.com/97803207824174789702.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "soul"
+        },
+        {
+          "title": "Plein Air",
+          "json": "pleinair34_120",
+          "icon": "https://cdn140.picsart.com/27571010551283184596.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "pleinair34_120"
+        },
+        {
+          "title": "Undead",
+          "json": "undead",
+          "icon": "https://cdn130.picsart.com/92602580059267181648.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "undead"
+        },
+        {
+          "title": "Moonlight",
+          "json": "moonlight",
+          "icon": "https://cdn130.picsart.com/27786425547889935666.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "moonlight"
+        },
+        {
+          "title": "Midnight",
+          "json": "midnight",
+          "icon": "https://cdn130.picsart.com/14034333098817536260.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "midnight"
+        },
+        {
+          "title": "White Ice",
+          "json": "whiteice",
+          "icon": "https://cdn130.picsart.com/93277759166955863890.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "whiteice"
+        },
+        {
+          "title": "Color Bright",
+          "json": "colorbright",
+          "icon": "https://cdn140.picsart.com/94329657117309774905.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "colorbright"
+        },
+        {
+          "title": "Haze",
+          "json": "haze",
+          "icon": "https://cdn130.picsart.com/72001323548264684603.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "haze"
+        },
+        {
+          "title": "Rose Gold",
+          "json": "rosegold",
+          "icon": "https://cdn130.picsart.com/61905856499291518076.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "rosegold"
+        },
+        {
+          "title": "Nightcore",
+          "json": "nightcore",
+          "icon": "https://cdn140.picsart.com/71137042239209834596.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "nightcore"
+        },
+        {
+          "title": "Geode",
+          "json": "geode",
+          "icon": "https://cdn140.picsart.com/33444598582284182952.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "geode"
+        },
+        {
+          "title": "Pow",
+          "json": "pow",
+          "icon": "https://cdn130.picsart.com/80895385655692395168.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "pow"
+        },
+        {
+          "title": "Stay Gold",
+          "json": "staygold",
+          "icon": "https://cdn130.picsart.com/10969660486325172775.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "staygold"
+        },
+        {
+          "title": "Shades of Gray",
+          "json": "shades_of_gray",
+          "icon": "https://cdn140.picsart.com/97969518831396364949.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "shades_of_gray"
+        },
+        {
+          "title": "Hint of Yellow",
+          "json": "hintofyellow",
+          "icon": "https://cdn130.picsart.com/19067855170618447680.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "hintofyellow"
+        },
+        {
+          "title": "Highlight",
+          "json": "highlight",
+          "icon": "https://cdn130.picsart.com/68217934630985691636.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "highlight"
+        },
+        {
+          "title": "Flare",
+          "json": "flare",
+          "icon": "https://cdn130.picsart.com/55756152507662027424.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "flare"
+        },
+        {
+          "title": "Galaxy",
+          "json": "galaxy",
+          "icon": "https://cdn140.picsart.com/95616687102767534073.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "galaxy"
+        },
+        {
+          "title": "Pastel",
+          "json": "pastel",
+          "icon": "https://cdn140.picsart.com/57410169666101783295.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "pastel"
+        },
+        {
+          "title": "Winter Blues",
+          "json": "winterblues_v2",
+          "icon": "https://cdn140.picsart.com/41431960318341267469.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "winterblues"
+        },
+        {
+          "title": "Let It Snow",
+          "json": "letitsnow",
+          "icon": "https://cdn140.picsart.com/99385961601308040579.jpg",
+          "prefetch_effect": false,
+          "effect_type": "magic",
+          "effect_name": "letitsnow"
+        }
+      ],
+      "category_localized_key": "effect_magic",
+      "category_id": "magic"
+    },
+    {
+      "effects": [
+        {
+          "title": "Stenciler 1",
+          "json": "stenciler1_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_name": "stenciler1"
+        },
+        {
+          "json": "Stenciler2_v1",
+          "prefetch_effect": true,
+          "mipmap": true,
+          "effect_name": "Stenciler2"
+        },
+        {
+          "title": "Stenciler 3",
+          "json": "stenciler3_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_name": "stenciler3"
+        },
+        {
+          "title": "Stenciler 4",
+          "json": "stenciler4_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_name": "stenciler4"
+        },
+        {
+          "json": "Stenciler5_v1",
+          "prefetch_effect": true,
+          "mipmap": true,
+          "effect_name": "Stenciler5"
+        },
+        {
+          "title": "Stenciler 6",
+          "json": "stenciler6_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_name": "stenciler6"
+        },
+        {
+          "title": "Stenciler 7",
+          "json": "stenciler7_v1",
+          "prefetch_effect": true,
+          "effect_type": "json",
+          "effect_name": "stenciler7"
+        },
+        {
+          "json": "Stenciler8_v1",
+          "prefetch_effect": true,
+          "mipmap": true,
+          "effect_name": "Stenciler8"
+        }
+      ],
+      "category_localized_key": "effect_category_paper",
+      "category_id": "paper"
+    }
+  ]
+}

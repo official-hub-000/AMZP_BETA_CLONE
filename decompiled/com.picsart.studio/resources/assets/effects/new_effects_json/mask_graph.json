@@ -1,0 +1,34 @@
+{
+    "graph": {
+        "mask": {
+            "inputs": {
+                "source": "inputs:input_image.value",
+                "image": "inputs:input_result.value",
+                "mask": "inputs:input_mask.value"
+            },
+            "kernel": "Mask"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        },
+        {
+            "name": "input_result",
+            "type": "image"
+        },
+        {
+            "name": "input_mask",
+            "type": "image"
+        }
+    ],
+    "name": "mask_effect",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "mask.output"
+        }
+    ]
+}

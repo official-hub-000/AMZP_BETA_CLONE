@@ -1,0 +1,38 @@
+package com.google.android.gms.ads.mediation.rtb;
+
+import android.content.Context;
+import android.os.Bundle;
+import com.google.android.gms.ads.AdSize;
+import com.google.android.gms.ads.mediation.MediationConfiguration;
+import java.util.List;
+
+/* JADX INFO: loaded from: classes4.dex */
+public class RtbSignalData {
+    public final Context a;
+    public final List b;
+    public final Bundle c;
+    public final AdSize d;
+
+    public RtbSignalData(Context context, List<MediationConfiguration> list, Bundle bundle, AdSize adSize) {
+        this.a = context;
+        this.b = list;
+        this.c = bundle;
+        this.d = adSize;
+    }
+
+    public AdSize getAdSize() {
+        return this.d;
+    }
+
+    public List<MediationConfiguration> getConfigurations() {
+        return this.b;
+    }
+
+    public Context getContext() {
+        return this.a;
+    }
+
+    public Bundle getNetworkExtras() {
+        return this.c;
+    }
+}

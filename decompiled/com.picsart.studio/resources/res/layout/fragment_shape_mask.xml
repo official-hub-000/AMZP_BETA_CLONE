@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.picsart.studio.editor.tool.shapemask.ShapeMaskView
+        android:id="@+id/shape_mask_image_view"
+        android:paddingTop="40dp"
+        android:paddingBottom="48dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+    <com.ds.picsart.view.editorprimaryactions.PicsartEditorPrimaryActions
+        android:id="@+id/top_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"/>
+    <com.ds.picsart.view.editorbottomcontainer.PicsartEditorBottomContainer
+        android:id="@+id/bottom_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"/>
+    <FrameLayout
+        android:id="@+id/brush_fragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+</RelativeLayout>

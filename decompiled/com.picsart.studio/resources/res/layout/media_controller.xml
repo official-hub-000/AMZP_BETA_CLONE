@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center_vertical"
+    android:id="@+id/media_controller_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.ds.picsart.view.button.PicsartButton
+        android:id="@+id/pause"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/icon_pause"/>
+    <SeekBar
+        android:id="@+id/mediacontroller_progress"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:minHeight="32dp"
+        android:layout_weight="1"
+        style="@style/Widget.AppCompat.SeekBar"/>
+    <com.ds.picsart.view.text.PicsartTextView
+        android:id="@+id/time_current"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:alpha="0.87"/>
+    <com.ds.picsart.view.text.PicsartTextView
+        android:id="@+id/time_separator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/slash"
+        android:alpha="0.87"/>
+    <com.ds.picsart.view.text.PicsartTextView
+        android:id="@+id/time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:alpha="0.87"/>
+</LinearLayout>

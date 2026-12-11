@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.ds.cascade.molecules.editorprimaryactions.EditorPrimaryActionsSectionLayout
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:id="@+id/leftSection"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+    <com.ds.cascade.molecules.editorprimaryactions.EditorPrimaryActionsSectionLayout
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:id="@+id/centerSection"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+    <FrameLayout
+        android:id="@+id/creditSection"
+        android:clipChildren="false"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/rightSection"
+        app:layout_constraintTop_toTopOf="parent"/>
+    <com.ds.cascade.molecules.editorprimaryactions.EditorPrimaryActionsSectionLayout
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:id="@+id/rightSection"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+</merge>

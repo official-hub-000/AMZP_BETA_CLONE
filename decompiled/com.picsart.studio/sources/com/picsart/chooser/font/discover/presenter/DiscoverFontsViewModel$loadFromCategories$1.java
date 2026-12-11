@@ -1,0 +1,32 @@
+package com.picsart.chooser.font.discover.presenter;
+
+import androidx.recyclerview.widget.RecyclerView;
+import kotlin.Metadata;
+import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import myobfuscated.Ik0.c;
+import myobfuscated.Yk0.p;
+
+/* JADX INFO: loaded from: classes6.dex */
+@Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
+@c(c = "com.picsart.chooser.font.discover.presenter.DiscoverFontsViewModel", f = "DiscoverFontsViewModel.kt", l = {83, 85}, m = "loadFromCategories", v = 1)
+final class DiscoverFontsViewModel$loadFromCategories$1 extends ContinuationImpl {
+    Object L$0;
+    int label;
+    /* synthetic */ Object result;
+    final /* synthetic */ b this$0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public DiscoverFontsViewModel$loadFromCategories$1(b bVar, myobfuscated.Gk0.b<? super DiscoverFontsViewModel$loadFromCategories$1> bVar2) {
+        super(bVar2);
+        this.this$0 = bVar;
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Object invokeSuspend(Object obj) {
+        this.result = obj;
+        this.label |= RecyclerView.UNDEFINED_DURATION;
+        b bVar = this.this$0;
+        p[] pVarArr = b.j0;
+        return bVar.O4(this);
+    }
+}

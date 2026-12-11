@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="cf_canvas_size_qualifier">
+        <item>high</item>
+    </array>
+    <array name="draw_canvas_size_array">
+        <item>2560 x 2560</item>
+        <item>2048 x 1536</item>
+        <item>3456 x 2304</item>
+        <item>3840 x 2160</item>
+        <item>2560 x 1600</item>
+        <item>2560 x 2048</item>
+    </array>
+</resources>

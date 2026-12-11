@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <PreferenceCategory
+        android:title="Editor"
+        android:key="pref_editor"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="true">
+        <ListPreference
+            android:entries="@array/prefs_setting_entries"
+            android:title="Layers panel"
+            android:key="pref_layers_panel"
+            android:summary="%s"
+            android:defaultValue="auto"
+            android:entryValues="@array/prefs_setting_values"
+            app:iconSpaceReserved="false"/>
+        <ListPreference
+            android:entries="@array/prefs_floating_button_position_entries"
+            android:title="AI Editor floating button position"
+            android:key="pref_editor_floating_button_position"
+            android:summary="%s"
+            android:defaultValue="auto"
+            android:entryValues="@array/prefs_floating_button_position_values"
+            app:iconSpaceReserved="false"/>
+        <EditTextPreference
+            android:title="Transition Preview Base URL"
+            android:key="pref_transition_preview_base_url"
+            android:defaultValue="https://picsart.com/transition-preview/master"
+            app:iconSpaceReserved="false"
+            app:useSimpleSummaryProvider="true"/>
+        <SwitchPreferenceCompat
+            android:title="Editor Dark Mode"
+            android:key="editor_dark_mode_dev"
+            android:defaultValue="true"
+            android:summaryOn="Editor DARK (default; turn off to QA light mode)"
+            android:summaryOff="Editor forced to LIGHT (dev QA only — prod is always dark)"
+            app:iconSpaceReserved="false"/>
+    </PreferenceCategory>
+    <PreferenceCategory
+        android:title="V3 replay"
+        android:key="pref_editor"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="true">
+        <ListPreference
+            android:entries="@array/prefs_setting_entries"
+            android:title="Projects support"
+            android:key="pref_enable_v3_local_projects"
+            android:summary="%s"
+            android:defaultValue="auto"
+            android:entryValues="@array/prefs_setting_values"
+            app:iconSpaceReserved="false"/>
+        <ListPreference
+            android:entries="@array/prefs_setting_entries"
+            android:title="Templates support"
+            android:key="pref_enable_v3_templates"
+            android:summary="%s"
+            android:defaultValue="auto"
+            android:entryValues="@array/prefs_setting_values"
+            app:iconSpaceReserved="false"/>
+        <ListPreference
+            android:entries="@array/prefs_setting_entries"
+            android:title="User replays support"
+            android:key="pref_enable_v3_replays"
+            android:summary="%s"
+            android:defaultValue="auto"
+            android:entryValues="@array/prefs_setting_values"
+            app:iconSpaceReserved="false"/>
+        <ListPreference
+            android:entries="@array/prefs_setting_entries"
+            android:title="Request headers"
+            android:key="pref_enable_v3_headers"
+            android:summary="%s"
+            android:defaultValue="auto"
+            android:entryValues="@array/prefs_setting_values"
+            app:iconSpaceReserved="false"/>
+        <ListPreference
+            android:entries="@array/prefs_preferred_editor"
+            android:title="Preferred editor"
+            android:key="pref_preferred_editor"
+            android:summary="%s"
+            android:defaultValue="auto"
+            android:entryValues="@array/prefs_preferred_editor"
+            app:iconSpaceReserved="false"/>
+    </PreferenceCategory>
+    <PreferenceCategory
+        android:title="Project"
+        android:key="pref_project"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="true">
+        <ListPreference
+            android:entries="@array/prefs_setting_entries"
+            android:title="Single file upload"
+            android:key="pref_single_file_upload"
+            android:summary="%s"
+            android:defaultValue="auto"
+            android:entryValues="@array/prefs_setting_values"
+            app:iconSpaceReserved="false"/>
+    </PreferenceCategory>
+    <PreferenceCategory
+        android:title="Compose"
+        android:key="pref_editor_compose"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="true">
+        <ListPreference
+            android:entries="@array/prefs_setting_entries"
+            android:title="Compose SubTool list for TEXT tool"
+            android:key="pref_enable_compose_for_text"
+            android:summary="%s"
+            android:defaultValue="auto"
+            android:entryValues="@array/prefs_setting_values"
+            app:iconSpaceReserved="false"/>
+        <ListPreference
+            android:entries="@array/prefs_setting_entries"
+            android:title="Compose SubTool list for SHAPE tool"
+            android:key="pref_enable_compose_for_shape"
+            android:summary="%s"
+            android:defaultValue="auto"
+            android:entryValues="@array/prefs_setting_values"
+            app:iconSpaceReserved="false"/>
+        <ListPreference
+            android:entries="@array/prefs_setting_entries"
+            android:title="Compose SubTool list for STICKER tool"
+            android:key="pref_enable_compose_for_sticker"
+            android:summary="%s"
+            android:defaultValue="auto"
+            android:entryValues="@array/prefs_setting_values"
+            app:iconSpaceReserved="false"/>
+        <ListPreference
+            android:entries="@array/prefs_setting_entries"
+            android:title="Compose SubTool list for LENS FLARE tool"
+            android:key="pref_enable_compose_for_lens_flare"
+            android:summary="%s"
+            android:defaultValue="auto"
+            android:entryValues="@array/prefs_setting_values"
+            app:iconSpaceReserved="false"/>
+        <ListPreference
+            android:entries="@array/prefs_setting_entries"
+            android:title="Compose SubTool list for CALLOUT tool"
+            android:key="pref_enable_compose_for_callout"
+            android:summary="%s"
+            android:defaultValue="auto"
+            android:entryValues="@array/prefs_setting_values"
+            app:iconSpaceReserved="false"/>
+        <ListPreference
+            android:entries="@array/prefs_setting_entries"
+            android:title="Compose SubTool list for PHOTO tool"
+            android:key="pref_enable_compose_for_photo"
+            android:summary="%s"
+            android:defaultValue="auto"
+            android:entryValues="@array/prefs_setting_values"
+            app:iconSpaceReserved="false"/>
+    </PreferenceCategory>
+</PreferenceScreen>

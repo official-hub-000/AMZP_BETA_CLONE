@@ -1,0 +1,109 @@
+{
+    "graph": {
+        "castedColor": {
+            "inputs": {
+                "input": "params:colors.value"
+            },
+            "kernel": "Cast"
+        },
+        "castedMaxColors": {
+            "inputs": {
+                "input": "params:maxColors.value"
+            },
+            "kernel": "Cast"
+        },
+        "castedMinColors": {
+            "inputs": {
+                "input": "params:minColors.value"
+            },
+            "kernel": "Cast"
+        },
+        "posterize": {
+            "inputs": {
+                "colors": "castedColor.output",
+                "details": "params:details.value",
+                "maxColors": "castedMaxColors.output",
+                "minColors": "castedMinColors.output",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "PosterizeEffect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "posterize.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "memory": {
+        "rs": "4*s+4*s"
+    },
+    "name": "Posterize",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "colors",
+            "type": "int",
+            "value": 50
+        },
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "details",
+            "type": "int",
+            "value": 50
+        },
+        {
+            "name": "minColors",
+            "private": true,
+            "type": "int",
+            "value": 0
+        },
+        {
+            "name": "maxColors",
+            "private": true,
+            "type": "int",
+            "value": 100
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "fade": {
+                "param": {
+                    "value": 25
+                }
+            },
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

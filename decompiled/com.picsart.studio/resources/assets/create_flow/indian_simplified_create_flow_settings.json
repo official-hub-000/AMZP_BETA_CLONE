@@ -1,0 +1,51 @@
+{
+  "create_flow_with_tools_v1": {
+    "tools": [
+      {
+        "source": "photo",
+        "hook": "picsart://editor?chooser=photo",
+        "icon": "icon_image_outline",
+        "title": "Edit a Photo",
+        "type": "create_flow_photo"
+      },
+      {
+        "source": "video",
+        "hook": "picsart://editor?directory=videos&chooser-media-type=1",
+        "icon": "icon_video_editor",
+        "title": "Edit a Video",
+        "type": "create_flow_video"
+      },
+      {
+        "source": "collage",
+        "hook": "picsart://collage",
+        "icon": "icon_layout_collage",
+        "title": "Make a Collage",
+        "type": "create_flow_collage"
+      },
+      {
+        "source": "photo",
+        "hook": "picsart://editor?chooser=background&category=shop",
+        "icon": "icon_background_remove",
+        "title": "Backgrounds",
+        "type": "create_flow_background"
+      },
+      {
+        "source": "photo",
+        "hook": "picsart://editor?component=effects&effect-category=fx",
+        "icon": "icon_effects",
+        "title": "Apply Effects",
+        "type": "create_flow_effect"
+      },
+      {
+        "source": "photo",
+        "hook": "picsart://editor?component=beautify",
+        "icon": "icon_retouch",
+        "title": "Retouch",
+        "type": "create_flow_beautify"
+      }
+    ],
+    "title": "What would you like to create?",
+    "flow_testing_days": 0,
+    "enable_test": true
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "is_enabled": true,
+  "is_simplified": false,
+  "is_template_print_priority": false,
+  "save_flow": "success",
+  "main": {
+    "title": "__Export options__",
+    "primary_button": {
+      "text": "__Download another copy__"
+    },
+    "secondary_button": {
+      "text": "__Done__"
+    }
+  },
+  "formats": [
+    {
+      "format": "__jpg__",
+      "is_premium_format": false,
+      "is_premium_option": true
+    },
+    {
+      "format": "__png__",
+      "is_premium_format": true,
+      "is_premium_option": true
+    },
+    {
+      "format": "__pdf__",
+      "is_premium_format": true,
+      "is_premium_option": true
+    },
+    {
+      "format": "__gif__",
+      "is_premium_format": true,
+      "is_premium_option": true
+    },
+    {
+      "format": "__mp4__",
+      "is_premium_format": true,
+      "is_premium_option": true
+    }
+  ],
+  "auto_save_settings": {
+    "is_enabled": true,
+    "title": "__Great edit 👏__",
+    "description": "__Saved to your device as a JPG__",
+    "auto_dismiss_delay": 3
+  },
+  "success_settings": {
+    "subscribed": {
+      "is_enabled": true,
+      "title": "__Edit saved 🎉 Keep flexing those creative muscles!__",
+      "description": "__Bring your selfies to life with personalized AI avatars.__",
+      "primary_button_text": "__Try AI Avatar__",
+      "secondary_button_text": "__Start a new edit__",
+      "image_name": "save_ai_avatar",
+      "deeplink": "picsart://apps?experience=growth&mapp=com.picsart.edit.ai_avatar",
+      "analytics_value": "ai_avatar"
+    },
+    "unsubscribed": {
+      "is_enabled": true,
+      "title": "__Edit saved 🎉 Keep flexing those creative muscles!__",
+      "description": "__Take your edits even further with the AI powered tools.__",
+      "primary_button_text": "__Try Pro for free__",
+      "secondary_button_text": "__Start a new edit__",
+      "image_name": "save_ai_default",
+      "analytics_value": "default"
+    }
+  },
+  "post_success_settings": {
+    "subscribed_success_settings": {
+      "is_enabled": true,
+      "title": "__Nice work sharing your creation on Picsart!🎉__",
+      "description": "__Bring your selfies to life with personalized AI avatars.__",
+      "primary_button_text": "__Try AI Avatar__",
+      "secondary_button_text": "View my post",
+      "image_name": "save_ai_avatar",
+      "deeplink": "picsart://apps?experience=growth&mapp=com.picsart.edit.ai_avatar",
+      "analytics_value": "ai_avatar"
+    },
+    "unsubscribed_success_settings": {
+      "is_enabled": true,
+      "title": "__Nice work sharing your creation on Picsart!🎉__",
+      "description": "__Take your edits even further with the AI powered tools.__",
+      "primary_button_text": "__Try Pro for free__",
+      "secondary_button_text": "View my post",
+      "image_name": "save_ai_default",
+      "analytics_value": "default"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_gravity="bottom"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:gravity="center"
+        android:orientation="vertical"
+        android:id="@+id/saved_empty_state"
+        android:paddingLeft="24dp"
+        android:paddingTop="16dp"
+        android:paddingRight="24dp"
+        android:paddingBottom="16dp"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="16dp">
+        <com.ds.picsart.view.text.PicsartTextView
+            android:gravity="center"
+            android:id="@+id/saved_empty_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+        <com.ds.picsart.view.text.PicsartTextView
+            android:gravity="center"
+            android:id="@+id/saved_empty_description"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+    </LinearLayout>
+    <com.ds.picsart.view.editorbottomcontainer.PicsartEditorBottomContainer
+        android:id="@+id/effects_bottom_panels"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</LinearLayout>

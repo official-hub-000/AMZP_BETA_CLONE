@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="cf_canvas_size_qualifier">
+        <item>low_med</item>
+    </array>
+    <array name="draw_canvas_size_array">
+        <item>2048 x 2048</item>
+        <item>2048 x 1536</item>
+        <item>1800 x 1200</item>
+        <item>2560 x 1440</item>
+        <item>2560 x 1600</item>
+        <item>1280 x 1024</item>
+    </array>
+</resources>

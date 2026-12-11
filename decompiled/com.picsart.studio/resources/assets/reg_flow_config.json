@@ -1,0 +1,219 @@
+{
+  "is_local": true,
+  "order": {
+    "welcome": "classic",
+    "auth": [
+      "steps"
+    ]
+  },
+  "welcome_classic": {
+    "use_circular_icons": false,
+    "accounts": {
+      "is_enabled": true,
+      "is_logo_enabled": true,
+      "skip_render_count": 5,
+      "max_accounts": 3,
+      "auth_button_prefix": "__activation_login_with__",
+      "button_title": "__growth_continue_with__",
+      "title_text": {
+        "text": "__growth_jump_back__",
+        "text_size": "t7",
+        "text_color": "text.positive",
+        "text_weight": "bold",
+        "text_underlined": false
+      },
+      "terms_and_privacy_text": {
+        "text": "__privacy_policy_register_agree__",
+        "text_size": "t4",
+        "text_color": "text.positive",
+        "text_weight": "regular",
+        "text_underlined": false,
+        "links": [
+          {
+            "text": "__growth_terms_ko__",
+            "text_size": "t4",
+            "text_color": "text.positive",
+            "text_weight": "regular",
+            "text_underlined": true,
+            "action": "terms"
+          },
+          {
+            "text": "__growth_privacy_ko__",
+            "text_size": "t4",
+            "text_color": "text.positive",
+            "text_weight": "regular",
+            "text_underlined": true,
+            "action": "privacy"
+          }
+        ]
+      }
+    },
+    "buttons": [
+      {
+        "type": "socials",
+        "order": [
+          "google",
+          "apple",
+          "vk",
+          "line",
+          "fb",
+          "snapchat",
+          "kakaoTalk",
+          "email"
+        ]
+      }
+    ],
+    "skip_button": {
+      "title": "__gen_skip__",
+      "title_color": "FFFFFF",
+      "render_count": 30
+    },
+    "sign_in_button": {
+      "title": "__btn_signin__",
+      "background_color": "C209C1",
+      "title_color": "FFFFFF"
+    },
+    "sign_up_link": {
+      "full_text": "__onboarding_have_an_account__",
+      "text_color": "FFFFFF",
+      "link_text": "__gen_register__",
+      "link_color": "72FFEA"
+    },
+    "sign_in_link": {
+      "full_text": "__onboarding_account_exists__",
+      "text_color": "FFFFFF",
+      "link_text": "__btn_signin__",
+      "link_color": "72FFEA"
+    },
+    "action_title_app_start": "__registration_create_an_account__",
+    "action_title_tabbar": "__registration_create_an_account__",
+    "terms_link_color": "FFFFFF",
+    "titleTouchpoint": {
+      "appStart": "",
+      "profile": "",
+      "like": "",
+      "save": "",
+      "comment": "",
+      "repost": "",
+      "follow": "",
+      "challenge": "",
+      "share": "",
+      "notifications": "",
+      "homeSignUp": "",
+      "messanger": "",
+      "other": ""
+    },
+    "need_logo_in_sign_up": true,
+    "need_logo_in_sign_in": true,
+    "logo_subtitle_text": ""
+  },
+  "reg_steps": {
+    "page_control_color": "C208C1",
+    "password_complexity_descriptions": [
+      "__growth_characters__",
+      "__growth_one_letter__",
+      "__growth_one_number__"
+    ],
+    "password_complexity_text": "__growth_password_must_contain__",
+    "validate_email": false,
+    "validate_button_text": "",
+    "force_skip": false,
+    "sign_in_button": {
+      "full_text": "__registration_email_in_use_sign_in__",
+      "link_text": "__btn_signin__",
+      "link_color": "C208C1"
+    },
+    "email_consent": {
+      "enabled": true,
+      "terms_of_use_text": "__growth_terms_of_use__",
+      "privacy_policy_text": "__growth_privacy_policy__",
+      "learn_more_text": "__growth_learn_more__",
+      "description": "__activation_terms_agreement__",
+      "check_box_checked": false,
+      "check_box_text": "__activation_news_and_offers__",
+      "consent_popup": {
+        "description": "__activation_privacy_policy_description__",
+        "privacy_policy_text": "__growth_privacy_policy__",
+        "action_button_text": "__retouch_return__"
+      }
+    },
+    "email_subscription_consent": {
+      "enabled": true,
+      "is_checked": false,
+      "check_box_text": "__growth_keep_updated__",
+      "description": "some description"
+    },
+    "biometrics_consent": {
+      "is_checked": false,
+      "is_required": true,
+      "text": "__growth_agree_policy__",
+      "text_size": "t4",
+      "text_color": "texts.base",
+      "text_weight": "regular",
+      "text_underlined": false,
+      "links": [
+        {
+          "text": "__growth_terms_ko__",
+          "text_size": "t4",
+          "text_color": "accents.primary.base.default",
+          "text_weight": "medium",
+          "text_underlined": true,
+          "action": "terms"
+        },
+        {
+          "text": "__growth_privacy_ko__",
+          "text_size": "t4",
+          "text_color": "accents.primary.base.default",
+          "text_weight": "medium",
+          "text_underlined": true,
+          "action": "privacy"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "type": "email",
+        "title": "__registration_hi_there__",
+        "subtitle": "__registration_enter_email_address__",
+        "main_button": {
+          "background_color": "C208C1",
+          "title_color": "FFFFFF",
+          "title": "__gen_next__"
+        },
+        "placeholder": "__registration_email__",
+        "page_control_color": "C208C1"
+      },
+      {
+        "type": "password",
+        "title": "__growth_secure_password__",
+        "main_button": {
+          "background_color": "C208C1",
+          "title_color": "FFFFFF",
+          "title": "__gen_next__"
+        },
+        "placeholder": "__growth_minimum_characters__",
+        "page_control_color": "C208C1"
+      },
+      {
+        "type": "username",
+        "title": "__registration_pick_you_username__",
+        "sub_title": "",
+        "main_button": {
+          "background_color": "C208C1",
+          "title_color": "FFFFFF",
+          "title": "__gen_complete__"
+        }
+      },
+      {
+        "type": "sso_username",
+        "title": "__registration_pick_you_username__",
+        "sub_title": "",
+        "main_button": {
+          "background_color": "C208C1",
+          "title_color": "FFFFFF",
+          "title": "Finish account set up"
+        }
+      }
+    ]
+  }
+}

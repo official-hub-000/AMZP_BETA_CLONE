@@ -1,0 +1,81 @@
+{
+  "settings": {
+    "onboarding_config": {
+      "title": "__Meet the digital you__",
+      "button_title": "__Try it out__",
+      "text1": "__Create stunning viral-ready selfies__",
+      "text2": "__Stay ahead of trends as they happen__",
+      "text3": "__Tell your story—your way__",
+      "attributed_text": {
+        "description_text": "__By proceeding, you agree to our Generative AI Terms of Use.__",
+        "action_text": "__Generative AI Terms of Use__",
+        "action_url": "https://picsart.com/genaitermsofuse/"
+      },
+      "imageUrl": "https://cdn-cms-uploads.picsart.com/cms-uploads/41654bb1-ccf9-40a8-abf7-6ec2ebb4547f.gif"
+    },
+    "loading": {
+      "title": "Good vibes loading",
+      "description": "The wait is short, but the glow-up will be major. Just a few moments more!",
+      "time": 10,
+      "url": "https://cdn-cms-uploads.picsart.com/cms-uploads/35906ffc-67e2-44ee-ab32-594db695d1a7.mp4"
+    },
+    "results_page_config": {
+      "button_title": "__Show more__",
+      "close_button_title": "__effects_close_be__",
+      "item_action_info": {
+        "action_text": "__Download__",
+        "icon_image": "feed_ic_save",
+        "icon_inactive_image": "ic_save_active"
+      },
+      "restriction_text": "__Sensitive content hidden in line with our Community Guidelines__"
+    },
+    "preview_config": {
+      "download_button_title": "__Download image__",
+      "edit_button_title": "__Edit__",
+      "needs_to_show_download_button": false
+    }
+  },
+  "face_detection_configuration": {
+    "must_display_success": true,
+    "image_is_not_valid_text": "__No face, or multiple faces, detected. Try again with a different image.__",
+    "image_is_valid_text": "__Face detection successful. You will be redirected shortly.__",
+    "face_detection_in_progress_text": "__Face detection in progress. This will only take a few seconds.__",
+    "is_enabled": true,
+    "service_path": "instant-personalized-inference/v1/check/face"
+  },
+  "ai_filters_workflow_config": {
+    "is_enabled": true,
+    "endpoint": "ai-filters/v2",
+    "configuration_id": "ai-filters-default",
+    "polling_config": {
+      "start_delay": 6000,
+      "timeout": 200000,
+      "skip_delay": 1000
+    }
+  },
+  "initial_results_config": {
+    "title": "__AI-generated effects__",
+    "limit_title": "__%d free generation(s) left for today__",
+    "show_more_button": "__Show more__",
+    "item_action_info": {
+      "action_text": "__Download__",
+      "icon_image": "feed_ic_save",
+      "icon_inactive_image": "ic_save_active"
+    },
+    "retry": {
+      "title": "__Couldn’t load the content.__",
+      "description": "__Tap Retry to try again, or check your connection.__"
+    },
+    "retry_no_credits": {
+      "title": "__You’re out of credits.__",
+      "description": "__Get more credits to keep generating, then tap Retry.__"
+    },
+    "loading_text_set": [
+      "__Making things extra special__",
+      "__Adding a little polish__",
+      "__Putting the pieces together__",
+      "__A few final touches__"
+    ],
+    "restriction_text": "__Sensitive content hidden in line with our Community Guidelines__"
+  }
+}

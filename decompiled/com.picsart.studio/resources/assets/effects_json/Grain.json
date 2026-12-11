@@ -1,0 +1,87 @@
+{
+    "name": "Grain",
+    "creator_name": "REffect",
+    "types": {
+        "noise30pType": {
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 30,
+            "type": "Int",
+            "minValue": 0
+        },
+        "fade0pType": {
+            "priority": 1000,
+            "maxValue": 100,
+            "value": 70,
+            "parameterType": "kParameterFade",
+            "type": "Int",
+            "minValue": 0
+        }
+    },
+    "params": {
+        "noise":{
+            "base":"noise30pType",
+            "graphNode": "noise->density"
+        },
+        "fade": "fade0pType",
+        "blendmode": {
+            "priority": 1500,
+            "type": "Enum",
+            "value": 0,
+            "parameterType": "kParameterBlendMode",
+            "enumValues": [
+                           "Normal"
+                          ]
+        }
+    },
+    "graph":{
+        "source":{
+            "kernel":"Image"
+        },
+        "source_size":{
+            "kernel":"ShapeOf",
+            "inputs":{
+                "input":"source.value"
+            }
+        },
+        "solid_color":{
+            "kernel":"SolidColor",
+            "inputs":{
+                "size":"source_size.size",
+                "color":{
+                    "value:ARGB_8888":[255, 0, 0, 0]
+                }
+            }
+        },
+        "noise":{
+            "kernel":"GaussNoise",
+            "inputs":{
+                "image":"solid_color.output",
+                "density":{}
+            }
+        },
+        "grain":{
+            "kernel":"Grain",
+            "inputs": {
+                "source":"source.value",
+                "noise":"noise.output"
+            }
+        },
+        "blend":{
+            "kernel":"Blend",
+            "inputs":{
+                "bottom":"source.value",
+                "top":"grain.output",
+                "blend_mode":{
+                    "value":7
+                }
+            }
+        },
+        "destination":{
+            "kernel":"Image",
+            "inputs":{
+                "value":"blend.output"
+            }
+        }
+    }
+}

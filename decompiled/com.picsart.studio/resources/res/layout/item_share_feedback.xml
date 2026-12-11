@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/shareFeedbackItem"
+    android:background="@drawable/rounded_background_gry_ai"
+    android:focusable="true"
+    android:clickable="true"
+    android:layout_width="320dp"
+    android:layout_height="wrap_content"
+    android:layout_marginLeft="20dp"
+    android:layout_marginTop="@dimen/spacing_small"
+    android:layout_marginRight="20dp"
+    android:layout_marginBottom="@dimen/spacing_small"
+    android:minHeight="44dp"
+    android:layout_marginHorizontal="20dp"
+    android:layout_marginVertical="@dimen/spacing_small">
+    <com.ds.picsart.view.checkbox.PicsartCheckBox
+        android:layout_gravity="start|center_vertical"
+        android:id="@+id/answerCheckBox"
+        android:focusable="false"
+        android:clickable="false"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+</FrameLayout>

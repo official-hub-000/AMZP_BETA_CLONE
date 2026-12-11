@@ -1,0 +1,298 @@
+{
+  "content_types": [
+    {
+      "content_type": "home_photo",
+      "title": "Images",
+      "orig_title": "images",
+      "result_endpoint": "search/home/photo/results",
+      "keywords_endpoint": "search/home/photo/suggestions/keywords",
+      "autocompletes_endpoint": "search/home/photo/autocompletes"
+    },
+    {
+      "content_type": "home_sticker",
+      "title": "Stickers",
+      "orig_title": "stickers",
+      "result_endpoint": "search/home/sticker/results",
+      "keywords_endpoint": "search/home/sticker/suggestions/keywords",
+      "autocompletes_endpoint": "search/home/sticker/autocompletes"
+    },
+    {
+      "content_type": "editor_sticker",
+      "title": "Stickers",
+      "orig_title": "stickers",
+      "result_endpoint": "search/editor/sticker/results",
+      "keywords_endpoint": "search/editor/sticker/suggestions/keywords",
+      "autocompletes_endpoint": "search/editor/sticker/autocompletes"
+    },
+    {
+      "content_type": "create_flow_sticker",
+      "title": "Stickers",
+      "orig_title": "stickers",
+      "result_endpoint": "search/create-flow/sticker/results",
+      "keywords_endpoint": "search/create-flow/sticker/suggestions/keywords",
+      "autocompletes_endpoint": "search/create-flow/sticker/autocompletes"
+    },
+    {
+      "content_type": "create_flow_photo",
+      "title": "Images",
+      "orig_title": "images",
+      "result_endpoint": "search/create-flow/photo/results",
+      "keywords_endpoint": "search/create-flow/photo/suggestions/keywords",
+      "autocompletes_endpoint": "search/create-flow/photo/autocompletes"
+    },
+    {
+      "content_type": "artist",
+      "title": "Artists",
+      "orig_title": "artists",
+      "result_endpoint": "search/home/artist/results",
+      "keywords_endpoint": "search/home/artist/suggestions"
+    },
+    {
+      "content_type": "font",
+      "title": "Fonts",
+      "orig_title": "fonts",
+      "result_endpoint": "search/editor/font/results",
+      "keywords_endpoint": "search/editor/font/suggestions/keywords",
+      "autocompletes_endpoint": "search/editor/font/autocompletes"
+    },
+    {
+      "content_type": "template",
+      "title": "Template",
+      "orig_title": "templates",
+      "result_endpoint": "search/create-flow/template/results",
+      "keywords_endpoint": "search/create-flow/template/suggestions/keywords",
+      "autocompletes_endpoint": "search/create-flow/template/autocompletes"
+    },
+    {
+      "content_type": "hashtag",
+      "title": "Hashtags",
+      "orig_title": "hashtags",
+      "result_endpoint": "search/home/hashtag/results",
+      "keywords_endpoint": "search/home/hashtag/suggestions/keywords",
+      "autocompletes_endpoint": "search/home/hashtag/autocompletes"
+    },
+    {
+      "content_type": "replay",
+      "title": "Replay",
+      "orig_title": "replays",
+      "result_endpoint": "search/editor/replay/results",
+      "keywords_endpoint": "search/editor/replay/suggestions/keywords",
+      "autocompletes_endpoint": "search/editor/replay/autocompletes"
+    },
+    {
+      "content_type": "frame",
+      "title": "Frame",
+      "orig_title": "stickers",
+      "result_endpoint": "search/editor/frame/results",
+      "keywords_endpoint": "search/editor/frame/suggestions/keywords",
+      "autocompletes_endpoint": "search/editor/frame/autocompletes"
+    },
+    {
+      "content_type": "background",
+      "title": "Background",
+      "orig_title": "images",
+      "result_endpoint": "search/editor/background/results",
+      "keywords_endpoint": "search/editor/background/suggestions/keywords",
+      "autocompletes_endpoint": "search/editor/background/autocompletes"
+    },
+    {
+      "content_type": "editor_effects",
+      "title": "Effects",
+      "orig_title": "effects",
+      "result_endpoint": "search/create-flow/effect/results",
+      "keywords_endpoint": "search/editor/effect/suggestions"
+    }
+  ],
+  "content_providers": [
+    {
+      "endpoint": "search/create-flow/photo/results",
+      "button_start_color": "accent_pink",
+      "content_provider": "picsart",
+      "request_order": "picsart,unsplash",
+      "button_end_color": "accent_pink",
+      "name": "Picsart"
+    },
+    {
+      "endpoint": "search/create-flow/unsplash-photo/results",
+      "button_start_color": "secondary_gradient_start_color",
+      "button_end_color": "secondary_gradient_end_color",
+      "toast_message": "Powered by Unsplash",
+      "content_provider": "unsplash",
+      "name": "Unsplash"
+    }
+  ],
+  "search_types": [
+    {
+      "search_type": "home_search",
+      "tabs": [
+        {
+          "content_type": "home_photo"
+        },
+        {
+          "content_type": "home_sticker"
+        },
+        {
+          "content_type": "artist"
+        }
+      ]
+    },
+    {
+      "search_type": "hashtag_search",
+      "tabs": [
+        {
+          "content_type": "hashtag"
+        }
+      ]
+    },
+    {
+      "search_type": "create_flow_search",
+      "tabs": [
+        {
+          "content_type": "create_flow_photo",
+          "include_premium": 1,
+          "content_providers": {
+            "request_order": "picsart,unsplash",
+            "providers": [
+              "picsart",
+              "unsplash"
+            ]
+          }
+        },
+        {
+          "content_type": "create_flow_sticker",
+          "include_premium": 1
+        }
+      ]
+    },
+    {
+      "search_type": "font_search",
+      "tabs": [
+        {
+          "content_type": "font",
+          "include_premium": 1
+        }
+      ]
+    },
+    {
+      "search_type": "replay_search",
+      "tabs": [
+        {
+          "content_type": "replay"
+        }
+      ]
+    },
+    {
+      "search_type": "frame_search",
+      "tabs": [
+        {
+          "content_type": "frame",
+          "include_premium": 1
+        }
+      ]
+    },
+    {
+      "search_type": "frame_collage_search",
+      "tabs": [
+        {
+          "content_type": "frame_collage",
+          "include_premium": 1
+        }
+      ]
+    },
+    {
+      "search_type": "background_search",
+      "tabs": [
+        {
+          "content_type": "background",
+          "include_premium": 1
+        }
+      ]
+    },
+    {
+      "search_type": "sticker_search",
+      "tabs": [
+        {
+          "content_type": "editor_sticker",
+          "include_premium": 1
+        }
+      ]
+    },
+    {
+      "search_type": "photo_search",
+      "tabs": [
+        {
+          "content_type": "create_flow_photo",
+          "include_premium": 1,
+          "content_providers": {
+            "request_order": "picsart,unsplash",
+            "providers": [
+              "picsart",
+              "unsplash"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "search_type": "fte_photo_search",
+      "tabs": [
+        {
+          "content_type": "create_flow_photo",
+          "content_providers": {
+            "request_order": "picsart,unsplash",
+            "providers": [
+              "picsart",
+              "unsplash"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "search_type": "fte_background_search",
+      "tabs": [
+        {
+          "content_type": "create_flow_photo"
+        }
+      ]
+    },
+    {
+      "search_type": "template_search",
+      "tabs": [
+        {
+          "content_type": "template",
+          "include_premium": 1
+        }
+      ]
+    },
+    {
+      "search_type": "create_flow_dolphin_search",
+      "tabs": [
+        {
+          "content_type": "create_flow_photo",
+          "include_premium": 1,
+          "content_providers": {
+            "request_order": "picsart,unsplash",
+            "providers": [
+              "picsart",
+              "unsplash"
+            ]
+          }
+        },
+        {
+          "content_type": "create_flow_sticker",
+          "include_premium": 1
+        }
+      ]
+    },
+    {
+      "search_type": "effect_search",
+      "tabs": [
+        {
+          "content_type": "editor_effects",
+          "include_premium": 1
+        }
+      ]
+    }
+  ]
+}

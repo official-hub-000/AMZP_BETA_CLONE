@@ -1,0 +1,159 @@
+{
+	"mapping": [
+		{
+			"touchpoint": "editor_main_toolbar",
+			"screen": "default"
+		}
+	],
+	"screens": [
+		{
+			"screen_name": "default",
+			"categories": [
+				{
+					"title": {
+						"text": "__monetization_trending_in_gold__",
+						"color": "#000000"
+					},
+					"id": "inside_box",
+					"cards": [
+						{
+							"card_type": "effect",
+							"category_name": {
+								"text": "__effects__",
+								"color": "#888888"
+							},
+							"data": {
+								"image_url": "https://cdn140.picsart.com/13637380032658609383.jpg",
+								"action": "picsart://editor?component=effects&dismiss-presented-controlers=false&effect-name=plrd",
+								"title": {
+									"text": "__filter_plrd__",
+									"color": "#222222"
+								},
+								"subtitle": {
+									"text": "__monetization_old_school_photo__",
+									"color": "#888888"
+								}
+							},
+							"cta": {
+								"title": "__monetization_try_now_uppercase__",
+								"background_color": "#E6F2FF",
+								"text_color": "#007AFF",
+								"action": "picsart://editor?component=effects&dismiss-presented-controlers=false&effect-name=plrd",
+								"style": "fill"
+							}
+						},
+						{
+							"card_type": "effect",
+							"category_name": {
+								"text": "__effects__",
+								"color": "#888888"
+							},
+							"data": {
+								"image_url": "https://cdn140.picsart.com/73303330813836674488.jpg",
+								"action": "picsart://editor?component=effects&dismiss-presented-controlers=false&effect-name=grng",
+								"title": {
+									"text": "__filter_grng__",
+									"color": "#222222"
+								},
+								"subtitle": {
+									"text": "__monetization_90s_look__",
+									"color": "#888888"
+								}
+							},
+							"cta": {
+								"title": "__monetization_try_now_uppercase__",
+								"background_color": "#E6F2FF",
+								"text_color": "#007AFF",
+								"action": "picsart://editor?component=effects&dismiss-presented-controlers=false&effect-name=grng",
+								"style": "fill"
+							}
+						},
+						{
+							"card_type": "effect",
+							"category_name": {
+								"text": "__effects__",
+								"color": "#888888"
+							},
+							"data": {
+								"image_url": "https://cdn140.picsart.com/94695889757832483263.jpg",
+								"action": "picsart://editor?component=effects&dismiss-presented-controlers=false&effect-name=glitch2",
+								"title": {
+									"text": "__filter_glitch__",
+									"color": "#222222"
+								},
+								"subtitle": {
+									"text": "__monetization_instant_awesome__",
+									"color": "#888888"
+								}
+							},
+							"cta": {
+								"title": "__monetization_try_now_uppercase__",
+								"background_color": "#E6F2FF",
+								"text_color": "#007AFF",
+								"action": "picsart://editor?component=effects&dismiss-presented-controlers=false&effect-name=glitch2",
+								"style": "fill"
+							}
+						},
+						{
+							"card_type": "fonts",
+							"category_name": {
+								"text": "__gen_text__",
+								"color": "#888888"
+							},
+							"data": {
+								"image_url": "https://cdn140.picsart.com/99553186270208778024.jpg",
+								"action": "picsart://editor?component=text&dismiss-presented-controlers=false&package-id=package_hipster_fonts",
+								"title": {
+									"text": "__subscription_premium_fonts__",
+									"color": "#222222"
+								},
+								"subtitle": {
+									"text": "__monetization_unique_fonts__",
+									"color": "#888888"
+								}
+							},
+							"cta": {
+								"title": "__monetization_try_now_uppercase__",
+								"background_color": "#E6F2FF",
+								"action": "picsart://editor?component=text&dismiss-presented-controlers=false&package-id=package_hipster_fonts",
+								"text_color": "#007AFF",
+								"style": "fill"
+							}
+						},
+						{
+							"card_type": "beautify",
+							"category_name": {
+								"text": "__beautify_retouch_new_name__",
+								"color": "#888888"
+							},
+							"data": {
+								"image_url": "https://cdn140.picsart.com/46171486358264951625.jpg",
+								"action": "picsart://editor?component=beautify&dismiss-presented-controlers=false&sub-tool=hair_color",
+								"title": {
+									"text": "__monetization_mint_selfies__",
+									"color": "#222222"
+								},
+								"subtitle": {
+									"text": "__monetization_no_bad_selfie__",
+									"color": "#888888"
+								}
+							},
+							"cta": {
+								"title": "__monetization_try_now_uppercase__",
+								"background_color": "#E6F2FF",
+								"text_color": "#007AFF",
+								"action": "picsart://editor?component=beautify&dismiss-presented-controlers=false&sub-tool=hair_color",
+								"style": "fill"
+							}
+						}
+					]
+				}
+			],
+			"support_url": "__monetization_gold_contact_support__",
+			"close_button": {
+				"show": true,
+				"alignment": "right"
+			}
+		}
+	]
+}

@@ -1,0 +1,91 @@
+{
+  "mapping": [
+
+    {
+      "touchpoint": "com.picsart.edit.ai_avatar_miniapp",
+      "screen": "ai_avatar_miniapp"
+    },
+    {
+      "touchpoint": "com.picsart.edit.ai_avatar_miniapp_subscribed",
+      "screen": "ai_avatar_miniapp"
+    }
+
+
+  ],
+  "screens": [
+    {
+      "screen_name": "ai_avatar_miniapp",
+      "close_button": {
+        "alignment": "left",
+        "show": true,
+        "badge_colors": [
+          "#F9AE4A",
+          "#C209C1"
+        ]
+      },
+      "banner": {
+        "items": [
+          {
+            "url": "https://pastatic.picsart.com/cms-pastatic/404f1d95-576e-4c6d-82eb-53b1424757ae.jpg"
+          }
+        ],
+        "point_color": "#158380",
+        "text_alignment": "bottom",
+        "type": "image"
+      },
+      "header": {
+        "title": {
+          "text": "__monetization_ai_avatar_paid__",
+          "color": "#080808"
+        },
+        "subtitle": {
+          "text": "__monetization_generating_avatars_technology__",
+          "color": "#080808"
+        }
+      },
+      "radio_buttons": {
+        "buttons": [
+
+          {
+            "selected": true,
+            "package_id": "consumable_ai_avatar_100_v5_one_time",
+            "buy_button_sub_text": "",
+            "buy_button_label_text": "__monetization_most_popular__",
+            "badge_colors": [
+              "#158380",
+              "#158380"
+            ],
+            "subtitle": "__monetization_ten_variations__",
+            "buy_button_text": "__monetization_confirm_purchase__",
+            "right_text_first": "__%s__",
+            "sub_button_text_color": "#5F5F5F",
+            "sub_button_text": "__monetization_one_time_payment__",
+            "title": "__monetization_hundred_unique_avatars__",
+            "title_color": "#080808"
+          },
+          {
+            "selected": false,
+            "package_id": "consumable_ai_avatar_200_v5_one_time",
+            "buy_button_sub_text": "",
+            "right_text_first": "__%s__",
+            "buy_button_text": "__monetization_confirm_purchase__",
+            "sub_button_text_color": "#5F5F5F",
+            "subtitle": "__monetization_twenty_variations__",
+            "sub_button_text": "__monetization_one_time_payment__",
+            "title": "__monetization_two_hundred_avatars__",
+            "title_color": "#080808"
+          }
+        ],
+        "continue_button_view": {
+          "text_color": "#FFFFFF",
+          "style": "fill",
+          "accent_colors": [
+            "#158380",
+            "#158380"
+          ]
+        },
+        "purchase_on_select": false
+      }
+    }
+  ]
+}

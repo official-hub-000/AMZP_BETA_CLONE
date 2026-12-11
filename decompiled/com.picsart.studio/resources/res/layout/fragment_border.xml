@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/border_fragment_root"
+    android:focusable="true"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.picsart.studio.editor.tool.border.BorderEditorView
+        android:id="@+id/editor"
+        android:padding="@dimen/spacing_large"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="48dp"
+        android:layout_marginBottom="48dp"/>
+    <com.ds.picsart.view.editorprimaryactions.PicsartEditorPrimaryActions
+        android:layout_gravity="top"
+        android:id="@+id/top_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+    <com.ds.picsart.view.editorbottomcontainer.PicsartEditorBottomContainer
+        android:layout_gravity="bottom"
+        android:id="@+id/bottom_panels_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</FrameLayout>

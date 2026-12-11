@@ -1,0 +1,2278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="993831206"
+    android:versionName="31.2.6"
+    android:installLocation="auto"
+    android:compileSdkVersion="36"
+    android:compileSdkVersionCodename="16"
+    package="com.picsart.studio"
+    platformBuildVersionCode="36"
+    platformBuildVersionName="16">
+    <uses-sdk
+        android:minSdkVersion="23"
+        android:targetSdkVersion="36"/>
+    <permission
+        android:name="com.picsart.studio.permission.MAPS_RECEIVE"
+        android:protectionLevel="signature"/>
+    <uses-permission android:name="android.permission.READ_CONTACTS"/>
+    <uses-permission android:name="com.picsart.studio.permission.MAPS_RECEIVE"/>
+    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="com.google.android.gms.permission.ACTIVITY_RECOGNITION"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
+    <uses-permission android:name="android.permission.BIND_WALLPAPER"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="com.android.vending.BILLING"/>
+    <uses-permission android:name="com.sec.android.iap.permission.BILLING"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="com.sec.android.provider.badge.permission.READ"/>
+    <uses-permission android:name="com.sec.android.provider.badge.permission.WRITE"/>
+    <uses-permission android:name="com.sonyericsson.home.permission.BROADCAST_BADGE"/>
+    <uses-permission android:name="com.htc.launcher.permission.READ_SETTINGS"/>
+    <uses-permission android:name="com.htc.launcher.permission.UPDATE_SHORTCUT"/>
+    <uses-permission android:name="com.anddoes.launcher.permission.UPDATE_COUNT"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+    <uses-permission android:name="android.permission.DETECT_SCREEN_CAPTURE"/>
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false"/>
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false"/>
+    <uses-feature
+        android:name="android.hardware.camera.flash"
+        android:required="false"/>
+    <uses-feature
+        android:name="android.software.live_wallpaper"
+        android:required="false"/>
+    <uses-feature
+        android:name="android.hardware.location"
+        android:required="false"/>
+    <uses-feature
+        android:name="android.hardware.location.network"
+        android:required="false"/>
+    <uses-feature
+        android:name="android.hardware.location.gps"
+        android:required="false"/>
+    <uses-feature
+        android:name="android.hardware.wifi"
+        android:required="false"/>
+    <uses-feature
+        android:name="android.hardware.type.pc"
+        android:required="false"/>
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false"/>
+    <supports-screens
+        android:anyDensity="true"
+        android:smallScreens="true"
+        android:normalScreens="true"
+        android:largeScreens="true"
+        android:xlargeScreens="true"/>
+    <queries>
+        <package android:name="com.facebook.orca"/>
+        <package android:name="com.facebook.katana"/>
+        <package android:name="com.instagram.android"/>
+        <package android:name="com.google.android.youtube"/>
+        <package android:name="com.google.android.apps.photos"/>
+        <package android:name="com.google.android.webview"/>
+        <package android:name="com.snapchat.android"/>
+        <package android:name="com.whatsapp"/>
+        <package android:name="com.tencent.mm"/>
+        <package android:name="com.tencent.mobileqq"/>
+        <package android:name="jp.naver.line.android"/>
+        <package android:name="com.pinterest"/>
+        <package android:name="com.ss.android.ugc.aweme"/>
+        <package android:name="com.zhiliaoapp.musically"/>
+        <package android:name="com.vkontakte.android"/>
+        <package android:name="com.picsart.draw"/>
+        <package android:name="com.discord"/>
+        <intent>
+            <action android:name="android.intent.action.SENDTO"/>
+            <data android:scheme="mailto"/>
+        </intent>
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <category android:name="android.intent.category.BROWSABLE"/>
+            <data android:scheme="https"/>
+        </intent>
+        <package android:name="com.kakao.talk"/>
+        <package android:name="com.kakao.talk.alpha"/>
+        <package android:name="com.kakao.talk.sandbox"/>
+        <package android:name="com.kakao.onetalk"/>
+        <intent>
+            <action android:name="androidx.browser.customtabs.CustomTabsService"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <category android:name="android.intent.category.BROWSABLE"/>
+            <data android:scheme="http"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="market"/>
+        </intent>
+        <intent>
+            <action android:name="com.android.vending.billing.InAppBillingService.BIND"/>
+        </intent>
+        <intent>
+            <action android:name="com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND"/>
+        </intent>
+        <intent>
+            <action android:name="com.attribution.REFERRAL_PROVIDER"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.INSERT"/>
+            <data android:mimeType="vnd.android.cursor.dir/event"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="sms"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.DIAL"/>
+            <data android:path="tel:"/>
+        </intent>
+        <intent>
+            <action android:name="com.vkontakte.android.action.SDK_AUTH"/>
+        </intent>
+        <intent>
+            <action android:name="com.digitalturbine.ignite.cl.IgniteRemoteService"/>
+        </intent>
+    </queries>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION"/>
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID"/>
+    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE"/>
+    <uses-feature
+        android:glEsVersion="0x30000"
+        android:required="true"/>
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_TOPICS"/>
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_CUSTOM_AUDIENCE"/>
+    <uses-permission android:name="com.amazon.privacypass.ATTEST"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <permission
+        android:name="com.picsart.studio.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        android:protectionLevel="signature"/>
+    <uses-permission android:name="com.picsart.studio.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+    <uses-permission android:name="android.permission.REORDER_TASKS"/>
+    <application
+        android:theme="@style/PicsartAppTheme"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:name="com.picsart.studio.SocialinApplication"
+        android:allowBackup="true"
+        android:hardwareAccelerated="true"
+        android:largeHeap="true"
+        android:supportsRtl="false"
+        android:fullBackupContent="@xml/backup_rules"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+        android:requestLegacyExternalStorage="true">
+        <provider
+            android:name="com.picsart.appLoad.AppLoadContentProvider"
+            android:exported="false"
+            android:authorities="com.picsart.studio.AppLoadContentProvider"
+            android:initOrder="2147483647"/>
+        <provider
+            android:name="com.picsart.appLoad.SettingsPreConnectContentProvider"
+            android:exported="false"
+            android:authorities="com.picsart.studio.analytics.SettingsPreConnectContentProvider"
+            android:initOrder="800"/>
+        <meta-data
+            android:name="com.picsart.analytics.app.load.exclude"
+            android:value="com.socialin.android.photo.picsinphoto.MainPagerActivity"/>
+        <meta-data
+            android:name="com.bugsnag.android.API_KEY"
+            android:value="1d6f7a7ea6858f535c5ee2303a19f040"/>
+        <meta-data
+            android:name="com.bugsnag.android.PROJECT_PACKAGES"
+            android:value="com.picsart, com.beautify, com.socialin"/>
+        <meta-data
+            android:name="com.crashlytics.ApiKey"
+            android:value="b54aaa54be28576eea7101f9a64e0cb4dd350945"/>
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-1876933753768597~4673452713"/>
+        <meta-data
+            android:name="firebase_crashlytics_collection_enabled"
+            android:value="true"/>
+        <meta-data
+            android:name="subscription_grace_period_activity"
+            android:value="com.picsart.subscription.grace.GraceOnHoldActivity"/>
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION"
+            android:value="true"/>
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_AD_LOADING"
+            android:value="true"/>
+        <meta-data
+            android:name="CLEVERTAP_INAPP_EXCLUDE"
+            android:value="@string/clevertap_inapp_blocklist"/>
+        <meta-data
+            android:name="CLEVERTAP_DEFAULT_CHANNEL_ID"
+            android:value="@string/clevertap_default_notification_channel"/>
+        <meta-data
+            android:name="CLEVERTAP_NOTIFICATION_ICON"
+            android:value="@string/clevertap_notification_icon"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent.FullScreen.Translucent"
+            android:name="com.picsart.deeplink.DeepLinkNativeActivity"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.NoActionBar"
+            android:name="com.picsart.embedded.editor.impl.WebEditorMainActivity"
+            android:configChanges="uiMode"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Startup"
+            android:name="com.picsart.deeplink.DeepLinkActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="picsart"/>
+                <data android:host="u"/>
+                <data android:host="device-notification-settings"/>
+                <data android:host="edit_profile"/>
+                <data android:host="profile_update"/>
+                <data android:host="notifications"/>
+                <data android:host="notification-settings"/>
+                <data android:host="explore"/>
+                <data android:host="open"/>
+                <data android:host="feed"/>
+                <data android:host="image_report"/>
+                <data android:host="fblogin"/>
+                <data android:host="open_component"/>
+                <data android:host="play-market-rate"/>
+                <data android:host="invite"/>
+                <data android:host="discoverartists"/>
+                <data android:host="findcontacts"/>
+                <data android:host="findfbfriends"/>
+                <data android:host="draw"/>
+                <data android:host="subscription"/>
+                <data android:host="settings"/>
+                <data android:host="comment"/>
+                <data android:host="camera"/>
+                <data android:host="create_flow"/>
+                <data android:host="magic_link"/>
+                <data android:host="suggested_edits"/>
+                <data android:host="onboard_iq"/>
+                <data android:host="search"/>
+                <data android:host="spaces"/>
+                <data android:host="tags"/>
+                <data android:host="users"/>
+                <data android:host="collections"/>
+                <data android:host="find_friends"/>
+                <data android:host="challenges"/>
+                <data android:host="shop"/>
+                <data android:host="photos"/>
+                <data android:host="activity"/>
+                <data android:host="sign-in"/>
+                <data android:host="sign-up"/>
+                <data android:host="video"/>
+                <data android:host="video-editor"/>
+                <data android:host="next-gen-video"/>
+                <data android:host="i"/>
+                <data android:host="mini_app/content"/>
+                <data android:host="mini_app/publish"/>
+                <data android:host="text_2_image"/>
+                <data android:host="hashtag"/>
+                <data android:host="editor"/>
+                <data android:host="frame"/>
+                <data android:host="frames"/>
+                <data android:host="replay"/>
+                <data android:host="template"/>
+                <data android:host="template-editor"/>
+                <data android:host="template-chooser"/>
+                <data android:host="freestyle"/>
+                <data android:host="grid"/>
+                <data android:host="collage"/>
+                <data android:host="collages"/>
+                <data android:host="collage-free-style"/>
+                <data android:host="apps"/>
+                <data android:host="blooper"/>
+                <data android:host="files"/>
+                <data android:host="miniapp_2_editor"/>
+                <data android:host="drive_storage"/>
+                <data android:host="home"/>
+                <data android:host="web-embedded"/>
+                <data android:host="prompt-rateus"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data
+                    android:scheme="picsart"
+                    android:host="share"/>
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="picsart.com"/>
+                <data android:host="www.picsart.com"/>
+                <data android:host="picsart.go.link"/>
+                <data android:pathPrefix="/hashtag"/>
+                <data android:pathPattern="/u/.*"/>
+                <data android:pathPattern="/i/.*"/>
+                <data android:pathPattern="/vi/.*"/>
+                <data android:pathPrefix="/activate"/>
+                <data android:path="/sign-up"/>
+                <data android:path="/sign-in"/>
+                <data android:path="/contest"/>
+                <data android:pathPrefix="/challenges"/>
+                <data android:path="/search"/>
+                <data android:path="/spaces"/>
+                <data android:path="/collage"/>
+                <data android:path="/edit_profile"/>
+                <data android:path="/messaginginvite"/>
+                <data android:path="/messaging"/>
+                <data android:path="/profile_update"/>
+                <data android:pathPrefix="/settings"/>
+                <data android:path="/notifications"/>
+                <data android:path="/open"/>
+                <data android:path="/feed"/>
+                <data android:path="/next-gen-video"/>
+                <data android:path="/image_report"/>
+                <data android:path="/fblogin"/>
+                <data android:path="/open_component"/>
+                <data android:path="/play-market-rate"/>
+                <data android:path="/invite"/>
+                <data android:path="/discoverartists"/>
+                <data android:path="/findcontacts"/>
+                <data android:path="/findfbfriends"/>
+                <data android:path="/draw"/>
+                <data android:path="/subscription"/>
+                <data android:path="/settings/.*"/>
+                <data android:path="/comment"/>
+                <data android:path="/camera"/>
+                <data android:path="/create_flow"/>
+                <data android:path="/search"/>
+                <data android:path="/tags"/>
+                <data android:path="/users"/>
+                <data android:path="/collections"/>
+                <data android:path="/find_friends"/>
+                <data android:path="/challenges"/>
+                <data android:path="/shop"/>
+                <data android:path="/photos"/>
+                <data android:path="/other/web_payment/success"/>
+                <data android:pathPrefix="/workspace"/>
+                <data android:pathPrefix="/spaces"/>
+                <data android:pathPrefix="/files"/>
+                <data android:pathPrefix="/drive_storage"/>
+                <data android:pathPrefix="/activity"/>
+                <data android:pathPrefix="/mini_app"/>
+                <data android:path="/apps"/>
+                <data android:scheme="http"/>
+                <data android:scheme="https"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/PicsartAppTheme.NoActionBar.FullScreen.WhiteSeekBar.EditorActivity"
+            android:name="com.picsart.studio.editor.video.VideoNewActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.NoActionBar.FullScreen.WhiteSeekBar.EditorActivity"
+            android:name="com.picsart.video.blooper.BlooperActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent"
+            android:name="com.picsart.editor.deeplink.CollageHandler"
+            android:launchMode="singleTask"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent"
+            android:name="com.socialin.android.preference.settings.ShowSettingsActivity"
+            android:exported="false"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent"
+            android:name="com.picsart.editor.deeplink.TemplateHandler"
+            android:launchMode="singleTask"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent"
+            android:name="com.picsart.editor.deeplink.EditorHandler"
+            android:launchMode="singleTask"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent"
+            android:name="com.picsart.editor.deeplink.FreestyleHandler"
+            android:launchMode="singleTask"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent"
+            android:name="com.picsart.editor.deeplink.GridHandler"
+            android:launchMode="singleTask"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent"
+            android:name="com.picsart.video.VideoHandler"
+            android:launchMode="singleTask"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent"
+            android:name="com.picsart.editor.deeplink.ReplayHandler"
+            android:launchMode="singleTask"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent"
+            android:name="com.socialin.android.photo.deeplinking.miniapps.MiniAppHandler"
+            android:launchMode="singleTask"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent"
+            android:name="com.socialin.android.photo.deeplinking.BlooperHandler"
+            android:launchMode="singleTask"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent"
+            android:name="com.socialin.android.photo.deeplinking.VideoShareHandler"
+            android:exported="true"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="video/*"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="video/*"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar.MainActivity"
+            android:name="com.socialin.android.photo.picsinphoto.MainActivity"
+            android:exported="true"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation"
+            android:windowSoftInputMode="adjustResize|stateAlwaysHidden"
+            android:hardwareAccelerated="true">
+            <meta-data
+                android:name="WindowManagerPreference:FreeformWindowSize"
+                android:value="[phone|tablet|maximize]"/>
+            <meta-data
+                android:name="WindowManagerPreference:FreeformWindowOrientation"
+                android:value="[portrait|landscape]"/>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="image/*"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="image/*"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.EDIT"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="image/*"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="vnd.android.cursor.dir/image"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="picsartphotostudio"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="image/*"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Startup"
+            android:name="com.socialin.android.photo.picsinphoto.MainPagerActivity"
+            android:exported="true"
+            android:screenOrientation="locked"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation"
+            android:hardwareAccelerated="true">
+            <layout
+                android:minWidth="320dp"
+                android:minHeight="480dp"/>
+            <meta-data
+                android:name="WindowManagerPreference:FreeformWindowSize"
+                android:value="[phone|tablet|maximize]"/>
+            <meta-data
+                android:name="WindowManagerPreference:FreeformWindowOrientation"
+                android:value="[portrait|landscape]"/>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.sec.android.airview.HOVER"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.sec.minimode.icon.portrait.normal"
+                android:resource="@mipmap/ic_launcher"/>
+            <meta-data
+                android:name="com.sec.minimode.icon.landscape.normal"
+                android:resource="@mipmap/ic_launcher"/>
+        </activity>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar"
+            android:name="com.picsart.ads.NativeInterstitialActivity"
+            android:configChanges="screenSize|uiMode|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar"
+            android:name="com.picsart.ads.FullscreenHouseAdActivity"
+            android:configChanges="screenSize|uiMode|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.NoActionBar.EditorActivity"
+            android:name="com.picsart.studio.editor.tools.addobjects.callout.AddEditCalloutActivity"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize|stateHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.NoActionBar.FullScreen.Editor"
+            android:name="com.socialin.android.photo.lensflare.SelectLensFlareActivity"
+            android:configChanges="uiMode"
+            android:windowSoftInputMode="adjustNothing|stateHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.NoActionBar.EditorActivity.TransparentSystemBars"
+            android:name="com.picsart.studio.editor.tools.addobjects.text.ui.activities.AddTextEditActivity"
+            android:configChanges="uiMode"
+            android:windowSoftInputMode="adjustResize|stateAlwaysVisible"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.Dialog.NoActionBar.NoBackground"
+            android:name="com.socialin.android.photo.tools.ResizeDialogActivity"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.Dialog.NoActionBar"
+            android:name="com.picsart.studio.dialog.CancelDialogActivity"
+            android:configChanges="uiMode|keyboardHidden"/>
+        <activity
+            android:theme="@style/PreferencesScreenTheme"
+            android:name="com.socialin.android.preference.PreferencesActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustNothing">
+            <intent-filter android:label="Picsart Social">
+                <action android:name="android.intent.action.VIEW"/>
+                <data
+                    android:scheme="picsartphotostudio"
+                    android:host="oauth-success"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/PreferencesScreenTheme"
+            android:name="com.socialin.android.preference.miniapp.LanguageChooserActivity"
+            android:exported="false"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.MainActivity.Settings"
+            android:name="com.picsart.notifications.settings.NotificationsPreferencesActivity"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustNothing"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.MainActivity"
+            android:name="com.socialin.android.preference.FBActionPreferencesActivity"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.MainActivity"
+            android:name="com.socialin.android.preference.OnBoardingPreferencesActivity"
+            android:launchMode="singleTask"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.MainActivity"
+            android:name="com.socialin.android.preference.chooser.ChooserPreferencesActivity"
+            android:launchMode="singleTask"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.MainActivity"
+            android:name="com.socialin.android.preference.editor.EditorPreferencesActivity"
+            android:launchMode="singleTask"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.MainActivity"
+            android:name="com.socialin.android.preference.AdsPreferenceActivity"
+            android:launchMode="singleTask"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustNothing"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.NoActionBar.FullScreen.WhiteSeekBar"
+            android:name="com.socialin.android.photo.draw.DrawingActivity"
+            android:configChanges="screenSize|uiMode|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustPan"
+            android:colorMode="wideColorGamut"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.NoActionBar.DrawingCreatePage"
+            android:name="com.socialin.android.photo.draw.DrawProjectsActivity"
+            android:configChanges="uiMode|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent.FullScreen.Translucent"
+            android:name="com.picsart.draw.DrawProjectSyncActivity"
+            android:configChanges="uiMode|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.NoActionBar.DrawingCreatePage"
+            android:name="com.socialin.android.photo.draw.background.DrawBackgroundsActivity"
+            android:configChanges="uiMode|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Dialog.NoActionBar.Bottom"
+            android:name="com.socialin.android.photo.picsinphoto.StudioActivity"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.NoActionBar.FullScreen.WhiteSeekBar"
+            android:name="com.socialin.android.photo.draw.VideoPreviewActivity"
+            android:configChanges="screenSize|uiMode|screenLayout|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.Dialog.NoActionBar.NoBackground.NewShapeChooser"
+            android:name="com.socialin.android.photo.draw.dialog.SelectShapeDialogNew"
+            android:configChanges="screenSize|uiMode|screenLayout|keyboardHidden"/>
+        <receiver
+            android:label="@string/gen_replay"
+            android:icon="@mipmap/ic_launcher"
+            android:name="com.picsart.studio.widget.ReplayWidgetProvider"
+            android:exported="false"
+            android:roundIcon="@mipmap/ic_launcher_round">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_ENABLED"/>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="android.appwidget.action.APPWIDGET_DISABLED"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/appwidget_info"/>
+        </receiver>
+        <activity
+            android:theme="@style/PicsartAppTheme.NoActionBar.FullScreen.Editor"
+            android:name="com.picsart.studio.editor.tool.gif.GifExportActivity"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation|keyboardHidden"/>
+        <activity
+            android:name="com.picsart.studio.widget.ReplayWidgetConfig"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.Dialog.NoActionBar"
+            android:name="com.picsart.studio.activity.InfoDialogActivity"
+            android:configChanges="uiMode"/>
+        <meta-data
+            android:name="com.facebook.sdk.ApplicationId"
+            android:value="@string/facebook_app_id"/>
+        <meta-data
+            android:name="com.facebook.sdk.AutoLogAppEventsEnabled"
+            android:value="false"/>
+        <meta-data
+            android:name="com.facebook.sdk.AdvertiserIDCollectionEnabled"
+            android:value="false"/>
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="@string/default_notification_channel_id"/>
+        <activity
+            android:theme="@style/Translucent"
+            android:label="@string/app_name"
+            android:name="com.facebook.FacebookActivity"
+            android:configChanges="screenSize|screenLayout|orientation|keyboardHidden|keyboard"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Dialog.NoActionBar.Transparent"
+            android:name="com.picsart.studio.facebook.activity.FacebookAdapterActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <provider
+            android:name="com.facebook.internal.FacebookInitProvider"
+            android:enabled="false"
+            android:exported="false"
+            android:authorities="com.picsart.studio.FacebookInitProvider"/>
+        <provider
+            android:name="com.google.firebase.provider.FirebaseInitProvider"
+            android:enabled="false"
+            android:exported="false"
+            android:authorities="com.picsart.studio.firebaseinitprovider"
+            android:initOrder="100"
+            android:directBootAware="true"/>
+        <activity
+            android:theme="@style/TransparentCompat"
+            android:name="com.kakao.sdk.auth.AuthCodeHandlerActivity"
+            android:exported="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="kakao1f43f170569b8e08b9fbdade822ddaf8"
+                    android:host="oauth"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/PicsartAppTheme.Dialog.NoActionBar.Transparent"
+            android:name="com.picsart.studio.vkontakte.VKAuthActivity"
+            android:exported="false"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Dialog.NoActionBar.Transparent"
+            android:name="com.picsart.studio.google.GoogleSignInActivity"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/Theme.PicsartAppTheme.TelekomSplash"
+            android:name="com.picsart.DeutscheTelekomActivity"
+            android:exported="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data
+                    android:scheme="picsart"
+                    android:host="telekom"
+                    android:pathPrefix="/app"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/PicsartAppTheme.Dialog.NoActionBar.Transparent"
+            android:name="com.picsart.studio.oauth2.google.GoogleOauth2Activity"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Transparent"
+            android:label="@string/app_name"
+            android:name="com.picsart.studio.dropbox.DropboxActivity"
+            android:configChanges="screenSize|screenLayout|orientation"/>
+        <activity
+            android:name="com.dropbox.core.android.AuthActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="screenLayout|orientation|keyboard">
+            <intent-filter>
+                <data android:scheme="db-qz0ubwmycfmwyj3"/>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.studio.picsart.profile.activity.GalleryItemShowActivity"
+            android:exported="false"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation|keyboardHidden"
+            android:hardwareAccelerated="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/AppTheme.Dialog.CommentsActivity"
+            android:name="com.picsart.studio.picsart.profile.activity.CommentsActivity"
+            android:configChanges="uiMode"
+            android:windowSoftInputMode="adjustResize|stateHidden"/>
+        <activity
+            android:theme="@style/AppTheme.Dialog.CommentsActivity"
+            android:name="com.picsart.studio.picsart.profile.activity.RepliesActivity"
+            android:configChanges="uiMode|orientation"
+            android:windowSoftInputMode="adjustResize|stateHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.NoActionBar.Panel"
+            android:name="com.picsart.studio.picsart.profile.activity.CommentImageZoomActivity"
+            android:configChanges="uiMode"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.studio.picsart.profile.activity.ProfileSettingsActivity"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize|stateHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Dialog.NoActionBar.Transparent"
+            android:name="com.picsart.studio.picsart.profile.activity.UserAvatarUploadActivity"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.studio.profile.view.ProfileActivity"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize|stateHidden"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.collections.CollectionActivity"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden"
+            android:hardwareAccelerated="true">
+            <meta-data
+                android:name="WindowManagerPreference:FreeformWindowSize"
+                android:value="[phone|tablet|maximize]"/>
+            <meta-data
+                android:name="WindowManagerPreference:FreeformWindowOrientation"
+                android:value="[portrait|landscape]"/>
+        </activity>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.studio.profile.collections.activity.UserCollectionsActivity"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden"
+            android:hardwareAccelerated="true">
+            <meta-data
+                android:name="WindowManagerPreference:FreeformWindowSize"
+                android:value="[phone|tablet|maximize]"/>
+            <meta-data
+                android:name="WindowManagerPreference:FreeformWindowOrientation"
+                android:value="[portrait|landscape]"/>
+        </activity>
+        <activity
+            android:theme="@style/AppTheme.Dialog.CreateCollectionActivity"
+            android:name="com.picsart.collections.CreateCollectionActivity"
+            android:screenOrientation="locked"
+            android:configChanges="screenSize|uiMode|orientation"
+            android:windowSoftInputMode="adjustResize|stateAlwaysVisible"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.studio.picsart.profile.activity.ProfileConnectionsActivity"
+            android:configChanges="screenSize|uiMode|screenLayout|keyboardHidden"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.Dialog.NoActionBar"
+            android:name="com.picsart.studio.social.activity.SocialConnectionsActivity"
+            android:configChanges="uiMode|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.MainActivity"
+            android:name="com.picsart.studio.picsart.profile.activity.WebViewActivity"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.NoActionBar.FullScreen"
+            android:name="com.picsart.studio.picsart.profile.activity.SimplePhotoActivity"
+            android:configChanges="uiMode|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.studio.picsart.profile.activity.FindFriendsActivity"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="com.socialin.android.photo.picsinphoto.MainActivity"/>
+        </activity>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar.MainActivity.SearchActivity"
+            android:label="Search"
+            android:name="com.picsart.search.ui.SearchActivity"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation"
+            android:hardwareAccelerated="true">
+            <meta-data
+                android:name="WindowManagerPreference:FreeformWindowSize"
+                android:value="[phone|tablet|maximize]"/>
+            <meta-data
+                android:name="WindowManagerPreference:FreeformWindowOrientation"
+                android:value="[portrait|landscape]"/>
+            <meta-data
+                android:name="android.app.searchable"
+                android:resource="@xml/searchable"/>
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="com.socialin.android.photo.picsinphoto.MainActivity"/>
+        </activity>
+        <activity
+            android:theme="@style/SharePlatformTheme"
+            android:name="com.picsart.profile.dialogs.imagereport.ReportMiniAppActivity"
+            android:configChanges="uiMode"
+            android:windowSoftInputMode="adjustResize"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.spaces.impl.presenter.spacespage.SpacesMiniappActivity"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation"
+            android:windowSoftInputMode="adjustResize|stateHidden"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.studio.profile.dashboard.activity.DashboardActivity"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.studio.profile.dashboard.activity.DashboardTopsActivity"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent.FullScreen.Translucent"
+            android:name="com.picsart.camera.CameraResultHandlerActivity"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.Dialog"
+            android:name="com.socialin.android_samsung_billing_lib.SamsungPurchaseActivity"
+            android:configChanges="uiMode"/>
+        <activity android:name="com.socialin.android_samsung_billing_lib.SamsungGetPricesActivity"/>
+        <activity
+            android:name="com.inmobi.androidsdk.IMBrowserActivity"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard"
+            android:hardwareAccelerated="true"/>
+        <service
+            android:name="com.inmobi.commons.internal.ActivityRecognitionManager"
+            android:enabled="true"/>
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:enabled="@bool/enable_system_foreground_service_default"
+            android:exported="false"
+            android:directBootAware="false"
+            android:foregroundServiceType="dataSync"/>
+        <activity
+            android:name="com.google.ads.AdActivity"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent"
+            android:name="com.google.android.gms.ads.AdActivity"
+            android:exported="false"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard"
+            android:enableOnBackInvokedCallback="false"/>
+        <activity
+            android:name="com.facebook.ads.InterstitialAdActivity"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard"/>
+        <activity
+            android:name="com.facebook.ads.VideoAdActivity"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard"/>
+        <service android:name="com.picsart.common.net.FileDownloadService"/>
+        <service android:name="com.picsart.studio.picsart.upload.AvatarUploadService"/>
+        <service android:name="com.appsee.AppseeBackgroundUploader"/>
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:exported="false"
+            android:authorities="com.picsart.studio.fileprovider"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths"/>
+        </provider>
+        <receiver
+            android:name="com.clevertap.android.sdk.pushnotification.CTPushNotificationReceiver"
+            android:enabled="true"
+            android:exported="false"/>
+        <service
+            android:name="com.google.android.fcm.PAFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+            </intent-filter>
+        </service>
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@mipmap/ic_launcher"/>
+        <service
+            android:name="com.google.android.fcm.PAFirebaseInstanceIDService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.INSTANCE_ID_EVENT"/>
+            </intent-filter>
+        </service>
+        <provider
+            android:name="com.facebook.FacebookContentProvider"
+            android:enabled="false"
+            android:exported="true"
+            android:authorities="com.facebook.app.FacebookContentProvider108569252539536"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.NoActionBar.FullScreen.WhiteSeekBar.EditorActivity"
+            android:name="com.picsart.studio.editor.main.EditorActivity"
+            android:configChanges="uiMode|screenLayout"
+            android:windowSoftInputMode="adjustResize|stateAlwaysHidden"
+            android:colorMode="wideColorGamut"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.EditorActivity.Transparent"
+            android:name="com.picsart.studio.editor.main.EditorAutoApplyActivity"
+            android:configChanges="uiMode|screenLayout"
+            android:windowSoftInputMode="adjustResize|stateAlwaysHidden"
+            android:colorMode="wideColorGamut"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.NoActionBar.FullScreen.Editor"
+            android:name="com.picsart.studio.editor.tool.crop.StandaloneCropToolActivity"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar.MainActivity.SecondaryColorMenuItem"
+            android:name="com.picsart.studio.profile.FindArtistsActivity"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar.MainActivity.SecondaryColorMenuItem"
+            android:name="com.picsart.studio.challenge.main.ChallengesMainActivity"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.studio.picsart.profile.activity.ContactsActivity"
+            android:screenOrientation="locked"
+            android:configChanges="screenSize|uiMode|screenLayout|keyboardHidden"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:theme="@style/CreateFlow"
+            android:name="com.picsart.createflow.view.CreateFlowActivity"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden">
+            <meta-data
+                android:name="WindowManagerPreference:FreeformWindowSize"
+                android:value="[phone|tablet|maximize]"/>
+            <meta-data
+                android:name="WindowManagerPreference:FreeformWindowOrientation"
+                android:value="[portrait|landscape]"/>
+        </activity>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent"
+            android:name="com.picsart.growth.terms.presenter.TermsAndConditionsActivity"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.InviteFriendsMainActivity"
+            android:name="com.picsart.studio.picsart.profile.activity.InviteFriendsMainActivity"
+            android:configChanges="uiMode"
+            android:windowSoftInputMode="adjustNothing"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.studio.profile.UserListActivity"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustNothing|stateHidden"/>
+        <activity
+            android:theme="@style/PreferencesScreenTheme"
+            android:name="com.socialin.android.preference.ContactSyncedActivity"
+            android:screenOrientation="locked"
+            android:configChanges="screenSize|screenLayout|keyboardHidden"
+            android:windowSoftInputMode="adjustNothing|stateHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.studio.picsart.profile.activity.InviteFriendsAdditionalActivity"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar"
+            android:name="com.picsart.auth.impl.PicsartAuthenticatorActivity"
+            android:configChanges="screenSize|uiMode|screenLayout"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.FullScreen"
+            android:name="com.picsart.auth.impl.privacy.presenter.signin.view.PrivacyActivity"
+            android:screenOrientation="locked"
+            android:configChanges="screenSize|uiMode|screenLayout"
+            android:windowSoftInputMode="adjustResize|stateHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar.MainActivity.BackButton"
+            android:name="com.picsart.studio.picsart.profile.activity.AllStickersActivity"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation"
+            android:hardwareAccelerated="true"/>
+        <uses-library
+            android:name="org.apache.http.legacy"
+            android:required="false"/>
+        <activity
+            android:theme="@style/SubscriptionOfferScreen"
+            android:name="com.picsart.shopNew.activity.SubscriptionContactUsActivity"
+            android:screenOrientation="locked"
+            android:configChanges="screenSize|uiMode|screenLayout"
+            android:windowSoftInputMode="adjustResize|stateHidden"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent"
+            android:name="com.picsart.payment.impl.subscription.ui.ShopSubscribeActivity"
+            android:configChanges="uiMode"/>
+        <meta-data
+            android:name="subscription_preferences_activity"
+            android:value="com.socialin.android.preference.SubscriptionPreferencesActivity"/>
+        <meta-data
+            android:name="subscription_subscribe_activity"
+            android:value="com.picsart.payment.impl.subscription.ui.ShopSubscribeActivity"/>
+        <meta-data
+            android:name="splash_house_ad_activity"
+            android:value="@string/splash_house_activity"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent"
+            android:name="com.picsart.shopNew.activity.ShopTransparentActivity"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent"
+            android:name="com.picsart.subscription.winback.WinbackTransparentActivity"/>
+        <activity
+            android:theme="@style/SubscriptionOfferScreen"
+            android:name="com.picsart.subscription.fakesubs.FakeSubscriptionActivity"/>
+        <activity
+            android:theme="@style/SubscriptionOfferScreen"
+            android:name="com.picsart.subscription.cancellation.CancellationFlowActivity"
+            android:windowSoftInputMode="adjustPan"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent"
+            android:name="com.picsart.shopNew.activity.SubscriptionTransparentActivity"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.MainActivity.Splash"
+            android:name="com.picsart.studio.ads.lib.AdPresentationActivity"
+            android:hardwareAccelerated="false"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar"
+            android:name="com.socialin.android.preference.SubscriptionPreferencesActivity"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/ShopPreviewDialog"
+            android:name="com.picsart.shopNew.activity.SubscriptionInviteFriendsActivity"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar"
+            android:name="com.picsart.shopNew.activity.IncentivisedInvitesThankYouActivity"/>
+        <activity
+            android:theme="@style/ShopPreviewDialog"
+            android:name="com.picsart.shopNew.activity.SubscriptionRegFlowFullScreenActivity"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.NoActionBar"
+            android:name="com.picsart.subscription.winback.SubscriptionStoreRedirectActivity"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.MainActivity.Splash"
+            android:name="com.picsart.ads.SplashHouseAdActivity"
+            android:screenOrientation="locked"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/SubscriptionOfferScreen"
+            android:name="com.picsart.subscription.grace.GraceOnHoldActivity"
+            android:launchMode="singleTask"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/SubscriptionOfferScreen"
+            android:name="com.picsart.subscription.grace.GraceScreenActivity"
+            android:launchMode="singleTask"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent.Fullscreen"
+            android:name="com.picsart.subscription.gold.SubGoldFAQActivity"
+            android:configChanges="uiMode"
+            android:windowSoftInputMode="adjustNothing"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent.Fullscreen"
+            android:name="com.picsart.subscription.goldnew.RetentionGoldPageActivity"
+            android:configChanges="screenSize|uiMode|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.FullScreen"
+            android:name="com.picsart.subscription.websubsmanagement.ui.WebSubscriptionManagementActivity"
+            android:exported="false"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent.Fullscreen.NoDim"
+            android:name="com.picsart.subscription.cancellationminiapp.SubscriptionCancellationMiniAppActivity"
+            android:exported="false"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent.NoDim"
+            android:name="com.picsart.subscription.credits.CreditsDragDropAnimationActivity"
+            android:exported="false"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.FullScreen"
+            android:name="com.picsart.subscription.teaser.ui.TeaserScreenActivity"
+            android:exported="false"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent"
+            android:name="com.picsart.subscription.upsell.ui.UpsellScreenActivity"
+            android:exported="false"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.FullScreen"
+            android:name="com.picsart.subscription.trialonboarding.ui.TrialOnboardingActivity"
+            android:exported="false"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.FullScreen"
+            android:name="com.picsart.subscription.trialcreditsinfo.ui.TrialCreditsInfoActivity"
+            android:exported="false"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/SubscriptionOfferScreen"
+            android:name="com.picsart.subscription.paymentthankyou.ui.PaymentThankYouActivity"
+            android:exported="false"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent"
+            android:name="com.picsart.subscription.credits.AiCreditInfoPageActivity"
+            android:exported="false"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar"
+            android:name="com.picsart.subscription.credits.CreditsHowItWorksActivity"
+            android:exported="false"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar"
+            android:name="com.picsart.subscription.credits.history.CreditHistoryActivity"
+            android:exported="false"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/ShopPreviewDialog"
+            android:name="com.picsart.subscription.bluefooted.SubscriptionBfbScreenActivity"
+            android:configChanges="screenSize|uiMode|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent.Fullscreen"
+            android:name="com.picsart.subscription.transformable.SubscriptionOfferHalfScreenActivity"
+            android:configChanges="screenSize|uiMode|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent.Fullscreen"
+            android:name="com.picsart.subscription.transformable.SubscriptionOfferTierHalfScreenActivity"
+            android:configChanges="screenSize|uiMode|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent.Fullscreen"
+            android:name="com.picsart.subscription.HalfOfferBaseActivity"
+            android:configChanges="screenSize|uiMode|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent.Fullscreen"
+            android:name="com.picsart.subscription.SubscriptionFullScreenVideoActivity"
+            android:configChanges="screenSize|uiMode|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.FullScreen"
+            android:name="com.picsart.subscription.SubscriptionOfferActivity"
+            android:configChanges="screenSize|uiMode|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.studio.profileminiapp.accountdetails.EditProfileDetailsMiniAppActivity"
+            android:configChanges="uiMode"
+            android:windowSoftInputMode="adjustResize"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar.MainActivity"
+            android:name="com.socialin.android.preference.miniapp.SettingsMiniAppActivity"
+            android:configChanges="screenSize|uiMode|screenLayout|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.shake.ShakeMiniAppActivity"
+            android:configChanges="screenSize|uiMode|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.FullScreen"
+            android:name="com.picsart.subscription.SubscriptionOfferMiniAppActivity"
+            android:configChanges="screenSize|uiMode|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.FullScreen"
+            android:name="com.picsart.subscription.SubscriptionPerksMiniAppActivity"
+            android:configChanges="screenSize|uiMode|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.FullScreen.SlideInOut"
+            android:name="com.picsart.subscription.SubscriptionReferralsMiniAppActivity"
+            android:configChanges="screenSize|uiMode|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent.FullScreen.Translucent"
+            android:name="com.picsart.ads.OfferReplaceInterstitialActivity"
+            android:configChanges="screenSize|uiMode|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/SubscriptionOfferScreen"
+            android:name="com.picsart.subscription.onboarding.PreSubscriptionActivity"
+            android:configChanges="screenSize|uiMode|orientation|keyboardHidden"/>
+        <activity
+            android:name="com.snapchat.kit.sdk.SnapKitActivity"
+            android:exported="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="picsart"
+                    android:host="snapchat"/>
+            </intent-filter>
+        </activity>
+        <meta-data
+            android:name="com.snapchat.kit.sdk.clientId"
+            android:value="@string/snapchat_kit_sdk_clientId"/>
+        <meta-data
+            android:name="com.snapchat.kit.sdk.redirectUrl"
+            android:value="picsart://snapchat"/>
+        <meta-data
+            android:name="com.snapchat.kit.sdk.scopes"
+            android:resource="@array/snap_connect_scopes"/>
+        <receiver
+            android:name="com.picsart.upload.receiver.NotificationBroadcastReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="upload.UPLOAD_CANCEL"/>
+                <action android:name="upload.UPLOAD_RETRY"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.picsart.userProjects.internal.upload.file.UploadNotificationBroadcastReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="upload.UPLOAD_CANCEL"/>
+                <action android:name="upload.UPLOAD_RETRY"/>
+            </intent-filter>
+        </receiver>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar.MainActivity"
+            android:name="com.social.hashtags.ui.main.HashtagActivity"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation"
+            android:windowSoftInputMode="adjustResize|stateHidden"
+            android:hardwareAccelerated="true">
+            <meta-data
+                android:name="WindowManagerPreference:FreeformWindowSize"
+                android:value="[phone|tablet|maximize]"/>
+            <meta-data
+                android:name="WindowManagerPreference:FreeformWindowOrientation"
+                android:value="[portrait|landscape]"/>
+        </activity>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.createflow.dolphin3.presenter.CFAlbumChooserActivity"
+            android:screenOrientation="locked"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar"
+            android:name="com.picsart.home.tutorial.HomeTutorialActivity"
+            android:screenOrientation="locked"
+            android:configChanges="screenSize|uiMode|orientation|keyboardHidden"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@style/SubscriptionOfferScreen"
+            android:name="com.picsart.subscription.onboarding.SubscriptionOnBoardingActivity"
+            android:launchMode="singleTask"
+            android:configChanges="screenSize|uiMode|keyboardHidden"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent.Fullscreen"
+            android:name="com.picsart.subscription.limitation.DeviceLimitationActivity"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|keyboardHidden"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.studio.editor.tool.text2image.Text2ImageActivity"
+            android:configChanges="uiMode"
+            android:windowSoftInputMode="adjustPan|stateHidden"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.studio.editor.tool.miniapp.miniappActivity.MiniAppActivity"
+            android:exported="false"
+            android:configChanges="uiMode"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.studio.editor.miniapp2editor.MiniApp2EditorActivity"
+            android:exported="false"
+            android:configChanges="uiMode"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar"
+            android:name="com.picsart.hop.impl.presentation.HopMiniappLauncherActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar"
+            android:name="com.picsart.growth.onboardiq.impl.presentation.OnboardIqActivity"
+            android:exported="false"
+            android:configChanges="uiMode"/>
+        <profileable android:shell="false"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent"
+            android:name="com.picsart.pinterest.PinterestAuthActivity"
+            android:exported="true"
+            android:launchMode="singleInstance">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data
+                    android:scheme="picsart"
+                    android:host="pinterest_oauth"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.discovery.impl.ui.pills.details.DiscoverPillDetailsActivity"
+            android:exported="false"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.home.SocialFeedActivity"
+            android:exported="false"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.home.simplefeed.SimpleFeedActivity"
+            android:exported="false"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.NoActionBar"
+            android:name="com.picsart.growth.onboardiq.impl.swipeexperience.SwipeVibeActivity"
+            android:exported="false"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar"
+            android:name="com.picsart.growth.featureonboarding.impl.FeatureOnboardingActivity"
+            android:exported="false"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.MainActivity"
+            android:name="com.picsart.detection.ui.info.DetectionInfoActivity"/>
+        <activity
+            android:theme="@style/SharePlatformTheme"
+            android:name="com.picsart.studio.share.SharePlatformActivity"
+            android:configChanges="screenSize|uiMode|orientation"
+            android:windowSoftInputMode="adjustResize"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@style/SharePlatformTheme"
+            android:name="com.picsart.studio.share.ShareMiniAppActivity"
+            android:configChanges="uiMode"
+            android:windowSoftInputMode="adjustResize"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@style/ShareActivity"
+            android:name="com.picsart.studio.share.watermark.SquareFitShareActivity"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.NoActionBar"
+            android:name="com.picsart.growth.intentonboarding.impl.presentation.IntentBasedOnboardingActivity"
+            android:exported="false"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent.Fullscreen.Selection"
+            android:name="com.picsart.create.selection.ui.SelectPackageActivity"
+            android:configChanges="uiMode"
+            android:windowSoftInputMode="adjustNothing"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@style/ShopPreviewDialog"
+            android:name="com.picsart.shopNew.activity.ShopItemPreviewDialogActivity"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.shopNew.activity.ShopItemListActivity"
+            android:screenOrientation="locked"
+            android:configChanges="screenSize|uiMode|screenLayout|keyboardHidden"
+            android:windowSoftInputMode="stateHidden"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.FullScreen"
+            android:name="com.picsart.shopNew.activity.ShopBrowseItemActivity"
+            android:screenOrientation="locked"
+            android:configChanges="uiMode"
+            android:windowSoftInputMode="stateHidden"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.userProjects.internal.UserProjectsActivity"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Material.Light.NoActionBar.MainActivity"
+            android:name="com.picsart.userProjects.internal.cloudProject.commenting.SharedWithMeItemActivity"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.FullScreen"
+            android:name="com.picsart.premium.packagelist.PremiumPackageListActivity"
+            android:configChanges="uiMode"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.FullScreen"
+            android:name="com.picsart.premium.preview.PremiumPackagePreviewActivity"
+            android:configChanges="uiMode"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar"
+            android:name="com.picsart.chooser.sizepresets.SizePresetsActivity"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar"
+            android:name="com.picsart.chooser.ChooserActivity"
+            android:configChanges="uiMode">
+            <meta-data
+                android:name="WindowManagerPreference:FreeformWindowSize"
+                android:value="[phone|tablet|maximize]"/>
+            <meta-data
+                android:name="WindowManagerPreference:FreeformWindowOrientation"
+                android:value="[portrait|landscape]"/>
+        </activity>
+        <activity
+            android:theme="@style/PicsartAppTheme.NoActionBar.HexCodeInsertionActivity"
+            android:name="com.picsart.colorPicker.HexCodeInsertionActivity"
+            android:configChanges="uiMode"
+            android:windowSoftInputMode="adjustResize|stateAlwaysVisible"/>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Transparent"
+            android:name="com.picsart.studio.instagram.connection.auth.InstagramAuthActivity"
+            android:exported="true"
+            android:launchMode="singleInstance">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data
+                    android:scheme="picsart"
+                    android:host="instagram_oauth"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/PicsartAppTheme.Light.NoActionBar.Startup"
+            android:name="com.picsart.growth.launchorder.impl.LaunchOrderActivity"
+            android:configChanges="screenSize|screenLayout"/>
+        <activity
+            android:theme="@style/AnalyticsSettingsTheme"
+            android:name="com.picsart.analytics.debug.components.experiments.AnalyticsSettingsActivity"
+            android:exported="false"/>
+        <activity
+            android:theme="@style/AnalyticsSettingsTheme"
+            android:name="com.picsart.analytics.debug.components.experiments.CountryCodeSelectionActivity"/>
+        <provider
+            android:name="com.picsart.analytics.debug.components.AnalyticsFileProvider"
+            android:exported="false"
+            android:authorities="com.picsart.studio.analytics.settings.provider"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/analytics_provider_paths"/>
+        </provider>
+        <activity
+            android:label="Deep Link Activity"
+            android:name="com.picsart.analytics.settings.preview.ui.PAPreviewActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="picsart"
+                    android:host="pulse"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/AppTheme.NoActionBar"
+            android:name="com.linecorp.linesdk.openchat.ui.CreateOpenChatActivity"/>
+        <activity
+            android:theme="@style/LineSdk_AuthenticationActivity"
+            android:name="com.linecorp.linesdk.auth.internal.LineAuthenticationActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity
+            android:name="com.linecorp.linesdk.auth.internal.LineAuthenticationCallbackActivity"
+            android:exported="true"
+            android:configChanges="screenSize|orientation|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="lineauth"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/TransparentCompat"
+            android:name="com.kakao.sdk.user.ShippingAddressesHandlerActivity"
+            android:launchMode="singleTask"/>
+        <activity
+            android:theme="@style/TransparentCompat"
+            android:name="com.kakao.sdk.auth.TalkAuthCodeActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:configChanges="screenSize|orientation|keyboardHidden"/>
+        <activity
+            android:theme="@style/TransparentCompat"
+            android:name="com.kakao.sdk.auth.AppsHandlerActivity"
+            android:launchMode="singleTask"/>
+        <activity
+            android:theme="@style/ExceptionActivityTheme"
+            android:name="com.picsart.studio.internal.ExceptionActivity"
+            android:configChanges="uiMode"/>
+        <provider
+            android:name="com.clevertap.android.sdk.CleverTapFileProvider"
+            android:exported="false"
+            android:authorities="com.picsart.studio.clevertap.fileprovider"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/clevertap_notification_file_paths"/>
+        </provider>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.clevertap.android.sdk.InAppNotificationActivity"
+            android:configChanges="keyboardHidden"/>
+        <activity
+            android:theme="@style/CTInboxActivityTheme"
+            android:name="com.clevertap.android.sdk.inbox.CTInboxActivity"
+            android:configChanges="keyboardHidden"/>
+        <activity android:name="com.facebook.CustomTabMainActivity"/>
+        <activity
+            android:name="com.facebook.CustomTabActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="fbconnect"
+                    android:host="cct.com.picsart.studio"/>
+            </intent-filter>
+        </activity>
+        <receiver
+            android:name="com.clevertap.android.pushtemplates.PTPushNotificationReceiver"
+            android:enabled="true"
+            android:exported="false"/>
+        <receiver
+            android:name="com.clevertap.android.pushtemplates.PushTemplateReceiver"
+            android:enabled="true"
+            android:exported="false"/>
+        <service
+            android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService"
+            android:exported="false"
+            android:directBootAware="true">
+            <meta-data
+                android:name="com.google.firebase.components:com.google.mlkit.vision.face.internal.FaceRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.mlkit.vision.segmentation.subject.internal.SubjectSegmentationRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+        </service>
+        <provider
+            android:name="com.google.mlkit.common.internal.MlKitInitProvider"
+            android:exported="false"
+            android:authorities="com.picsart.studio.mlkitinitprovider"
+            android:initOrder="99"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"/>
+        <service
+            android:name="com.google.android.gms.auth.api.signin.RevocationBoundService"
+            android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"
+            android:exported="true"
+            android:visibleToInstantApps="true"/>
+        <provider
+            android:name="com.applovin.sdk.AppLovinInitProvider"
+            android:exported="false"
+            android:authorities="com.picsart.studio.applovininitprovider"
+            android:initOrder="101"/>
+        <activity
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:name="com.applovin.adview.AppLovinFullscreenActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="behind"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard|locale"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@android:style/Theme.NoTitleBar"
+            android:name="com.applovin.adview.AppLovinFullscreenImmersiveActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard|locale"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:name="com.applovin.sdk.AppLovinWebViewActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard|locale"/>
+        <activity
+            android:theme="@style/com.applovin.mediation.MaxDebuggerActivity.Theme"
+            android:name="com.applovin.mediation.MaxDebuggerActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard|locale"/>
+        <activity
+            android:theme="@style/com.applovin.mediation.MaxDebuggerActivity.Theme"
+            android:name="com.applovin.mediation.MaxDebuggerDetailActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard|locale"/>
+        <activity
+            android:theme="@style/com.applovin.mediation.MaxDebuggerActivity.Theme"
+            android:name="com.applovin.mediation.MaxDebuggerMultiAdActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard|locale"/>
+        <activity
+            android:theme="@style/com.applovin.mediation.MaxDebuggerActivity.Theme"
+            android:name="com.applovin.mediation.MaxDebuggerAdUnitsListActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard|locale"/>
+        <activity
+            android:theme="@style/com.applovin.mediation.MaxDebuggerActivity.Theme"
+            android:name="com.applovin.mediation.MaxDebuggerAdUnitWaterfallsListActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard|locale"/>
+        <activity
+            android:theme="@style/com.applovin.mediation.MaxDebuggerActivity.Theme"
+            android:name="com.applovin.mediation.MaxDebuggerAdUnitDetailActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard|locale"/>
+        <activity
+            android:theme="@style/com.applovin.mediation.MaxDebuggerActivity.Theme"
+            android:name="com.applovin.mediation.MaxDebuggerCmpNetworksListActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard|locale"/>
+        <activity
+            android:theme="@style/com.applovin.mediation.MaxDebuggerActivity.Theme"
+            android:name="com.applovin.mediation.MaxDebuggerTcfConsentStatusesListActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard|locale"/>
+        <activity
+            android:theme="@style/com.applovin.mediation.MaxDebuggerActivity.Theme"
+            android:name="com.applovin.mediation.MaxDebuggerTcfInfoListActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard|locale"/>
+        <activity
+            android:theme="@style/com.applovin.mediation.MaxDebuggerActivity.Theme"
+            android:name="com.applovin.mediation.MaxDebuggerTcfStringActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard|locale"/>
+        <activity
+            android:theme="@style/com.applovin.mediation.MaxDebuggerActivity.Theme"
+            android:name="com.applovin.mediation.MaxDebuggerTestLiveNetworkActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard|locale"/>
+        <activity
+            android:theme="@style/com.applovin.mediation.MaxDebuggerActivity.Theme"
+            android:name="com.applovin.mediation.MaxDebuggerTestModeNetworkActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard|locale"/>
+        <activity
+            android:theme="@style/com.applovin.mediation.MaxDebuggerActivity.Theme"
+            android:name="com.applovin.mediation.MaxDebuggerUnifiedFlowActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard|locale"/>
+        <activity
+            android:theme="@style/com.applovin.mediation.MaxDebuggerActivity.Theme"
+            android:name="com.applovin.mediation.MaxDebuggerWaterfallSegmentsActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard|locale"/>
+        <activity
+            android:theme="@style/com.applovin.mediation.MaxDebuggerActivity.Theme"
+            android:name="com.applovin.mediation.MaxDebuggerAxonEventsListActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard|locale"/>
+        <activity
+            android:theme="@style/com.applovin.creative.CreativeDebuggerActivity.Theme"
+            android:name="com.applovin.creative.MaxCreativeDebuggerActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard|locale"/>
+        <activity
+            android:theme="@style/com.applovin.creative.CreativeDebuggerActivity.Theme"
+            android:name="com.applovin.creative.MaxCreativeDebuggerDisplayedAdActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard|locale"/>
+        <service
+            android:name="com.applovin.impl.adview.activity.FullscreenAdService"
+            android:exported="false"
+            android:stopWithTask="false"/>
+        <service
+            android:name="com.applovin.impl.adview.activity.AppRestartDuringAdDetectionService"
+            android:exported="false"/>
+        <activity
+            android:theme="@android:style/Theme.NoTitleBar"
+            android:name="com.inmobi.ads.rendering.InMobiAdActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard|locale"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.inmobi.ads.rendering.InMobiInAppBrowserActivity"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard|locale"
+            android:hardwareAccelerated="true"/>
+        <service
+            android:name="com.google.firebase.components.ComponentDiscoveryService"
+            android:exported="false"
+            android:directBootAware="true">
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.analytics.ktx.FirebaseAnalyticsLegacyRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.analytics.connector.internal.AnalyticsConnectorRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonLegacyRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+        </service>
+        <receiver
+            android:name="com.google.android.gms.measurement.AppMeasurementReceiver"
+            android:enabled="true"
+            android:exported="false"/>
+        <service
+            android:name="com.google.android.gms.measurement.AppMeasurementService"
+            android:enabled="true"
+            android:exported="false"/>
+        <service
+            android:name="com.google.android.gms.measurement.AppMeasurementJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:enabled="true"
+            android:exported="false"/>
+        <property
+            android:name="android.adservices.AD_SERVICES_CONFIG"
+            android:resource="@xml/ga_ad_services_config"/>
+        <receiver
+            android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver"
+            android:permission="com.google.android.c2dm.permission.SEND"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.c2dm.intent.RECEIVE"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.google.android.gms.cloudmessaging.FINISHED_AFTER_HANDLED"
+                android:value="true"/>
+        </receiver>
+        <service
+            android:name="com.google.firebase.messaging.FirebaseMessagingService"
+            android:exported="false"
+            android:directBootAware="true">
+            <intent-filter android:priority="-500">
+                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+            </intent-filter>
+        </service>
+        <meta-data
+            android:name="com.google.android.play.billingclient.version"
+            android:value="8.3.0"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.android.billingclient.api.ProxyBillingActivity"
+            android:exported="false"
+            android:configChanges="screenSize|screenLayout|orientation|keyboardHidden|keyboard"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.android.billingclient.api.ProxyBillingActivityV2"
+            android:exported="false"
+            android:configChanges="screenSize|screenLayout|orientation|keyboardHidden|keyboard"/>
+        <activity
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:name="com.unity3d.services.ads.adunit.AdUnitActivity"
+            android:exported="false"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|navigation|keyboardHidden|keyboard|touchscreen|locale|mnc|mcc"
+            android:hardwareAccelerated="true"
+            android:enableOnBackInvokedCallback="false"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"
+            android:name="com.unity3d.services.ads.adunit.AdUnitTransparentActivity"
+            android:exported="false"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|navigation|keyboardHidden|keyboard|touchscreen|locale|mnc|mcc"
+            android:hardwareAccelerated="true"
+            android:enableOnBackInvokedCallback="false"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"
+            android:name="com.unity3d.services.ads.adunit.AdUnitTransparentSoftwareActivity"
+            android:exported="false"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|navigation|keyboardHidden|keyboard|touchscreen|locale|mnc|mcc"
+            android:hardwareAccelerated="false"
+            android:enableOnBackInvokedCallback="false"/>
+        <activity
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:name="com.unity3d.services.ads.adunit.AdUnitSoftwareActivity"
+            android:exported="false"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|navigation|keyboardHidden|keyboard|touchscreen|locale|mnc|mcc"
+            android:hardwareAccelerated="false"
+            android:enableOnBackInvokedCallback="false"/>
+        <activity
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:name="com.unity3d.ads.adplayer.FullScreenWebViewDisplay"
+            android:exported="false"
+            android:configChanges="fontScale|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|navigation|keyboardHidden|keyboard|touchscreen|locale|mnc|mcc"
+            android:hardwareAccelerated="true"
+            android:enableOnBackInvokedCallback="false"/>
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:exported="false"
+            android:authorities="com.picsart.studio.androidx-startup">
+            <meta-data
+                android:name="androidx.p006lifecycle.ProcessLifecycleInitializer"
+                android:value="androidx.startup"/>
+            <meta-data
+                android:name="com.unity3d.services.core.configuration.AdsSdkInitializer"
+                android:value="androidx.startup"/>
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"/>
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                android:value="androidx.startup"/>
+            <meta-data
+                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+                android:value="androidx.startup"/>
+            <meta-data
+                android:name="okhttp3.internal.platform.PlatformInitializer"
+                android:value="androidx.startup"/>
+        </provider>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+            android:exported="false"/>
+        <provider
+            android:name="com.google.android.gms.ads.MobileAdsInitProvider"
+            android:exported="false"
+            android:authorities="com.picsart.studio.mobileadsinitprovider"
+            android:initOrder="100"/>
+        <service
+            android:name="com.google.android.gms.ads.AdService"
+            android:enabled="true"
+            android:exported="false"/>
+        <activity
+            android:name="com.google.android.gms.ads.OutOfContextTestingActivity"
+            android:exported="false"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.google.android.gms.ads.NotificationHandlerActivity"
+            android:exported="false"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"/>
+        <activity
+            android:theme="@style/VK.Transparent"
+            android:name="com.vk.api.sdk.ui.VKWebViewAuthActivity"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.vk.api.sdk.ui.VKCaptchaActivity"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.vk.api.sdk.ui.VKConfirmationActivity"/>
+        <provider
+            android:name="com.vk.api.sdk.internal.VKInitProvider"
+            android:enabled="@bool/com_vk_sdk_init_provider_enabled"
+            android:exported="false"
+            android:authorities="com.picsart.studio.VKInitProvider"/>
+        <meta-data
+            android:name="VKSdkVersion"
+            android:value="3.5.1"/>
+        <meta-data
+            android:name="VKSdkVersionCode"
+            android:value="31"/>
+        <service
+            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+            android:enabled="@bool/enable_system_alarm_service_default"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <service
+            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:enabled="@bool/enable_system_job_service_default"
+            android:exported="true"
+            android:directBootAware="false"/>
+        <receiver
+            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+            android:enabled="true"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED"/>
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BATTERY_OKAY"/>
+                <action android:name="android.intent.action.BATTERY_LOW"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.DEVICE_STORAGE_LOW"/>
+                <action android:name="android.intent.action.DEVICE_STORAGE_OK"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+            android:enabled="@bool/enable_system_alarm_service_default"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+            android:permission="android.permission.DUMP"
+            android:enabled="true"
+            android:exported="true"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.snapchat.kit.sdk.creative.internal.SnapCreativeShareResultHandler"
+            android:enabled="true"
+            android:exported="false"/>
+        <provider
+            android:name="com.snapchat.kit.sdk.SnapKitInitProvider"
+            android:exported="false"
+            android:authorities="com.picsart.studio.SnapKitInitProvider"/>
+        <receiver
+            android:name="com.facebook.CurrentAccessTokenExpirationBroadcastReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.facebook.sdk.ACTION_CURRENT_ACCESS_TOKEN_CHANGED"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.facebook.AuthenticationTokenManager$CurrentAuthenticationTokenChangedBroadcastReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.facebook.sdk.ACTION_CURRENT_AUTHENTICATION_TOKEN_CHANGED"/>
+            </intent-filter>
+        </receiver>
+        <activity
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:name="com.vungle.ads.internal.ui.VungleActivity"
+            android:launchMode="singleTop"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden"
+            android:hardwareAccelerated="true"/>
+        <provider
+            android:name="com.vungle.ads.VungleProvider"
+            android:exported="false"
+            android:authorities="com.picsart.studio.vungle-provider"
+            android:initOrder="102"/>
+        <uses-library
+            android:name="com.amazon.privacypass"
+            android:required="false"/>
+        <uses-library
+            android:name="android.ext.adservices"
+            android:required="false"/>
+        <meta-data
+            android:name="com.google.android.gms.ads.INTEGRATION_MANAGER"
+            android:value="webview"/>
+        <provider
+            android:name="com.picsart.jedi.download.JediFileProvider"
+            android:exported="false"
+            android:authorities="com.picsart.studio.jedi.fileprovider"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/jedi_file_paths"/>
+        </provider>
+        <activity
+            android:theme="@style/MiniAppActivityStyle"
+            android:name="com.picsart.jedi.presentation.deeplink.AuthActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="uiMode">
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data
+                    android:scheme="https"
+                    android:host="picsart.com"
+                    android:pathPattern="/mini_app/auth/callback"/>
+            </intent-filter>
+        </activity>
+        <uses-library
+            android:name="androidx.window.extensions"
+            android:required="false"/>
+        <uses-library
+            android:name="androidx.window.sidecar"
+            android:required="false"/>
+        <activity
+            android:theme="@style/WhiteBackgroundTheme"
+            android:name="androidx.test.core.app.InstrumentationActivityInvoker.BootstrapActivity"
+            android:exported="true">
+            <intent-filter android:priority="-100">
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/WhiteBackgroundTheme"
+            android:name="androidx.test.core.app.InstrumentationActivityInvoker.EmptyActivity"
+            android:exported="true">
+            <intent-filter android:priority="-100">
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/WhiteBackgroundDialogTheme"
+            android:name="androidx.test.core.app.InstrumentationActivityInvoker.EmptyFloatingActivity"
+            android:exported="true">
+            <intent-filter android:priority="-100">
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <receiver
+            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+            android:permission="android.permission.DUMP"
+            android:enabled="true"
+            android:exported="true"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SKIP_FILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="androidx.room.MultiInstanceInvalidationService"
+            android:exported="false"
+            android:directBootAware="true"/>
+        <activity
+            android:theme="@style/Theme.Play.AgeSignals.Transparent"
+            android:name="com.google.android.play.agesignals.AgeSharingConsentWrapperActivity"
+            android:exported="false"
+            android:stateNotNeeded="true"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.facebook.ads.AudienceNetworkActivity"
+            android:exported="false"
+            android:configChanges="smallestScreenSize|screenSize|screenLayout|orientation|keyboardHidden"/>
+        <provider
+            android:name="com.facebook.ads.AudienceNetworkContentProvider"
+            android:exported="false"
+            android:authorities="com.picsart.studio.AudienceNetworkContentProvider"/>
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version"/>
+        <provider
+            android:name="com.bugsnag.android.internal.BugsnagContentProvider"
+            android:exported="false"
+            android:authorities="com.picsart.studio.bugsnag-startup"
+            android:initOrder="9000"/>
+        <provider
+            android:name="com.squareup.picasso.PicassoProvider"
+            android:exported="false"
+            android:authorities="com.picsart.studio.com.squareup.picasso"/>
+        <activity
+            android:theme="@android:style/Theme.NoTitleBar"
+            android:name="com.ironsource.sdk.controller.ControllerActivity"
+            android:configChanges="screenSize|orientation"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.ironsource.sdk.controller.InterstitialActivity"
+            android:configChanges="screenSize|orientation"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.ironsource.sdk.controller.OpenUrlActivity"
+            android:configChanges="screenSize|orientation"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.unity3d.ironsourceads.internal.services.InlineStoreActivity"
+            android:configChanges="screenSize|orientation"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@android:style/Theme.NoTitleBar"
+            android:name="com.ironsource.mediationsdk.testSuite.TestSuiteActivity"
+            android:exported="false"
+            android:configChanges="screenSize|orientation"
+            android:hardwareAccelerated="true">
+            <meta-data
+                android:name="android.webkit.WebView.EnableSafeBrowsing"
+                android:value="true"/>
+        </activity>
+        <provider
+            android:name="com.ironsource.lifecycle.IronsourceLifecycleProvider"
+            android:exported="false"
+            android:authorities="com.picsart.studio.IronsourceLifecycleProvider"/>
+        <provider
+            android:name="com.ironsource.lifecycle.LevelPlayActivityLifecycleProvider"
+            android:exported="false"
+            android:authorities="com.picsart.studio.LevelPlayActivityLifecycleProvider"/>
+        <service
+            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+            android:exported="false">
+            <meta-data
+                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+                android:value="cct"/>
+        </service>
+        <service
+            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"/>
+        <receiver
+            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+            android:exported="false"/>
+        <meta-data
+            android:name="com.facebook.soloader.enabled"
+            android:value="false"/>
+        <activity
+            android:theme="@style/NoWindow"
+            android:name="com.amazon.aps.ads.activity.ApsInterstitialActivity"
+            android:exported="true"
+            android:configChanges="screenSize|orientation"/>
+        <activity
+            android:name="com.amazon.device.ads.DTBInterstitialActivity"
+            android:exported="true"
+            android:configChanges="screenSize|orientation"/>
+        <activity android:name="com.amazon.device.ads.DTBAdActivity"/>
+        <activity
+            android:theme="@style/Theme.PlayCore.Transparent"
+            android:name="com.google.android.play.core.common.PlayCoreDialogWrapperActivity"
+            android:exported="false"
+            android:stateNotNeeded="true"/>
+        <provider
+            android:name="com.adjust.sdk.SystemLifecycleContentProvider"
+            android:exported="false"
+            android:authorities="com.picsart.studio.adjust-lifecycle-provider"/>
+        <activity
+            android:name="com.fyber.inneractive.sdk.activities.InneractiveInternalBrowserActivity"
+            android:screenOrientation="fullUser"
+            android:configChanges="smallestScreenSize|screenSize|screenLayout|orientation|keyboardHidden"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:name="com.fyber.inneractive.sdk.activities.InneractiveFullscreenAdActivity"
+            android:configChanges="smallestScreenSize|screenSize|screenLayout|orientation|keyboardHidden"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:name="com.fyber.inneractive.sdk.activities.InneractiveRichMediaVideoPlayerActivityCore"
+            android:configChanges="smallestScreenSize|screenSize|screenLayout|orientation|keyboardHidden"
+            android:hardwareAccelerated="true"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.fyber.inneractive.sdk.activities.InternalStoreWebpageActivity"
+            android:excludeFromRecents="true"
+            android:screenOrientation="sensor"
+            android:configChanges="smallestScreenSize|screenSize|screenLayout|orientation|keyboardHidden"/>
+        <activity
+            android:name="com.fyber.inneractive.sdk.activities.FyberReportAdActivity"
+            android:screenOrientation="fullUser"
+            android:configChanges="smallestScreenSize|screenSize|screenLayout|orientation|keyboardHidden"
+            android:hardwareAccelerated="true"/>
+        <meta-data
+            android:name="com.bugsnag.android.BUILD_UUID"
+            android:value="35b48c84-38e6-4f6f-8e40-8b71e07cf6a1"/>
+        <meta-data
+            android:name="com.android.dynamic.apk.fused.modules"
+            android:value="base"/>
+    </application>
+</manifest>

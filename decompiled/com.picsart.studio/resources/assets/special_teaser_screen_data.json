@@ -1,0 +1,26 @@
+{
+	"mapping": [
+		{
+			"touchpoint": "default",
+			"screen": "default"
+		}
+	],
+	"screens": [
+		{
+			"screen_name": "default",
+			"title": "__monetization_claim_exclusive__",
+			"description": "__monetization_hurry_offer__",
+			"offer_end_date_milliseconds": 1735776000000,
+			"button_view": {
+				"title": "__monetization_exclusive_gift__",
+				"color": "accents.secondary",
+				"style": "filled"
+			},
+			"discount_card_data": {
+				"title": "__monetization_limited_offer__",
+				"discount_text": "__monetization_fifty_off__",
+				"plan_text": "Picsart Pro"
+			}
+		}
+	]
+}

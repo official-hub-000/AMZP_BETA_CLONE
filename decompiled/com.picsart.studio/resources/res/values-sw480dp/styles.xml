@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="PicsartAppTheme.Light.NoActionBar.BigDeviceDialogTheme" parent="@style/PicsartAppTheme.Light.Dialog.NoActionBar">
+    </style>
+    <style name="PicsartAppTheme.Light.NoActionBar.MainActivity.BigDeviceDialogTheme" parent="@style/PicsartAppTheme.Light.Dialog.NoActionBar">
+    </style>
+    <style name="ShareActivity" parent="@style/Base.Theme.AppCompat.Light.Dialog">
+        <item name="android:windowBackground">@null</item>
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="checkboxStyle">@style/CheckboxMagenta</item>
+        <item name="colorControlActivated">@color/blue_007AFF</item>
+        <item name="colorControlHighlight">@color/blue_007AFF</item>
+        <item name="colorControlNormal">@color/gray_c</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+</resources>

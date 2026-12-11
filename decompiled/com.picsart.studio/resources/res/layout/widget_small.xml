@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:id="@+id/widgetRoot"
+    android:background="@drawable/widget_white_background"
+    android:layout_width="180dp"
+    android:layout_height="220dp">
+    <ImageView
+        android:layout_width="104dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        android:src="@drawable/ic_picsart_logo_white_widget_new"
+        android:layout_marginStart="16dp"/>
+    <FrameLayout
+        android:layout_gravity="center"
+        android:background="@drawable/widget_background"
+        android:layout_width="148dp"
+        android:layout_height="148dp"
+        android:layout_marginBottom="16dp">
+        <ImageView
+            android:id="@+id/widget_image_1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/widget_placeholder_1"
+            android:scaleType="fitCenter"
+            android:outlineProvider="background"/>
+        <ImageView
+            android:layout_gravity="end|bottom"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_margin="6dp"
+            android:src="@drawable/ic_replay_widget"/>
+    </FrameLayout>
+</LinearLayout>

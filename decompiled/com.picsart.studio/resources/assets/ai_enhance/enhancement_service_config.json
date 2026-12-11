@@ -1,0 +1,16 @@
+{
+  "pluggable_api_config": {
+    "enabled": true,
+    "photo_upload_host": "https://ai.picsart.com/gw1",
+    "worker_host": "https://api.picsart.com/gw-v2",
+    "worker_path_component": "workflows/ai-enhance/diffbir",
+    "worker_x_config_id": "ai-enhance-diffbir-default",
+    "params": {
+      "preset": "default"
+    },
+    "polling_config": {
+      "delay_first_apply": 5,
+      "delay_apply": 1
+    }
+  }
+}

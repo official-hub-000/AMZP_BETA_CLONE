@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="PicsartAppTheme.Light.NoActionBar.Startup" parent="@style/PicsartAppTheme.Light.NoActionBar.MainActivity.Splash">
+        <item name="android:windowBackground">@drawable/splash</item>
+        <item name="android:background">@drawable/splash</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">1</item>
+        <item name="postSplashScreenTheme">@style/PicsartAppTheme.Light.NoActionBar.MainActivity.Splash</item>
+    </style>
+</resources>

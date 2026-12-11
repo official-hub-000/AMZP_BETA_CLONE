@@ -1,0 +1,81 @@
+{
+  "name": "Lomo",
+  "types": {
+	"fade0pType": {
+	  "priority": 1000,
+	  "maxValue": 100,
+	  "value": 0,
+	  "parameterType": "kParameterFade",
+	  "type": "Int",
+	  "minValue": 0
+	}
+  },
+  "params": {
+	"amount": {
+	  "priority": 800,
+	  "maxValue": 100,
+	  "value": 50,
+	  "type": "Int",
+	  "minValue": 0
+	},
+	"vignette": {
+	  "priority": 700,
+	  "maxValue": 100,
+	  "value": 25,
+	  "type": "Int",
+	  "minValue": 0
+	},
+	"contrast": {
+	  "priority": 900,
+	  "maxValue": 100,
+	  "value": 0,
+	  "type": "Int",
+	  "minValue": 0
+	},
+	"mode": {
+	  "priority": 600,
+	  "type": "Enum",
+	  "value": 0,
+	  "enumValues": [
+		"L1",
+		"L2",
+		"L3",
+		"L4",
+		"L5"
+	  ]
+	},
+	"fade": "fade0pType",
+	"blendmode": {
+	  "priority": 1500,
+	  "type": "Enum",
+	  "value": 0,
+	  "parameterType": "kParameterBlendMode",
+	  "enumValues": [
+		"Normal",
+		"Multiply",
+		"Screen",
+		"Overlay",
+		"Darken",
+		"Lighten",
+		"ColorDodge",
+		"ColorBurn",
+		"SoftLight",
+		"HardLight",
+		"Difference",
+		"Exclusion",
+		"Clear",
+		"Copy",
+		"SourceIn",
+		"SourceOut",
+		"SourceAtop",
+		"DestinationOver",
+		"DestinationIn",
+		"DestinationOut",
+		"DestinationAtop",
+		"XOR",
+		"PlusDarker",
+		"PlusLighte"
+	  ]
+	}
+  }
+}

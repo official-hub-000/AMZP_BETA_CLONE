@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fresco="http://schemas.android.com/apk/res-auto"
+    android:gravity="center"
+    android:id="@+id/parent_layout"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.picsart.studio.utils.DynamicHeightImageView
+        android:layout_gravity="center"
+        android:id="@+id/image"
+        android:padding="4dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        fresco:actualImageScaleType="fitCenter"/>
+    <com.picsart.studio.views.PicsartProgressBar
+        android:layout_gravity="center"
+        android:id="@+id/shop_item_progress_bar"
+        android:visibility="visible"
+        android:layout_width="24dp"
+        android:layout_height="24dp"/>
+    <TextView
+        android:textSize="@dimen/textSize_10"
+        android:textColor="@color/gray_8"
+        android:layout_gravity="center"
+        android:id="@+id/shop_item_legal_title"
+        android:paddingTop="24dp"
+        android:paddingBottom="24dp"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="legal title"/>
+</FrameLayout>

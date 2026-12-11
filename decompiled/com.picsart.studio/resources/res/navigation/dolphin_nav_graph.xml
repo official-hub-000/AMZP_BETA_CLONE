@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/hop_dolphin_nav_graph"
+    app:startDestination="@+id/create_flow_dolphin_fragment">
+    <fragment
+        android:name="com.picsart.createflow.dolphin3.presenter.DolphinContainerFragment"
+        android:id="@+id/create_flow_dolphin_fragment"/>
+</navigation>

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "groups": {
+    "main": [
+      "music_chooser",
+      "extract"
+    ]
+  },
+  "items": [
+    {
+      "key": "music_chooser",
+      "type": "tool",
+      "icon": "icon_music",
+      "localization_key": "video_editor_music"
+    },
+    {
+      "key": "extract",
+      "type": "tool",
+      "icon": "icon_audio_extract",
+      "localization_key": "video_music_extract"
+    },
+    {
+      "key": "import",
+      "type": "tool",
+      "icon": "icon_audio_extract",
+      "localization_key": "btn_import",
+      "badge": {
+        "version": 0,
+        "type": "new"
+      },
+      "is_premium": true
+    },
+    {
+      "key": "voiceover",
+      "type": "tool",
+      "icon": "icon_voiceover",
+      "localization_key": "video_music_voiceover"
+    },
+    {
+      "key": "aimusic",
+      "type": "tool",
+      "icon": "icon_ai_gen",
+      "localization_key": "video_editor_ai_music"
+    }
+  ],
+  "badge_config": {
+    "session_count": 3
+  }
+}

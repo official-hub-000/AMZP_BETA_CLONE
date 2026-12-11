@@ -1,0 +1,2040 @@
+[
+  {
+    "tab_id": "cards_create_flow_photo",
+    "cards": [
+      {
+        "type": "photo",
+        "items_count": 6,
+        "layout_style": "grid",
+        "more": {
+          "action": "picsart://editor?chooser=background&category=shop",
+          "text": "activation_see_all"
+        }
+      },
+      {
+        "type": "tools",
+        "items": [
+          {
+            "action": "picsart://editor?component=remove_background",
+            "icon_name": "icon_background_remove",
+            "text": "add_objects_remove_bg",
+            "type": "remove_bg"
+          },
+
+          {
+            "action": "picsart://editor?component=text",
+            "icon": "https://pastatic.picsart.com/cms-pastatic/6cebda42-aa2b-44b7-9e93-9c6130c09f12.png",
+            "text": "add_text",
+            "icon_name": "icon_text",
+            "type": "text",
+            "keep_original_color": true
+          },
+          {
+            "action": "picsart://collage",
+            "icon": "https://cdn140.picsart.com/60664645091664764685.png",
+            "text": "gen_collage",
+            "icon_name": "icon_layout_collage",
+            "type": "collage"
+          },
+          {
+            "action": "picsart://editor?component=remove",
+            "icon": "https://pastatic.picsart.com/cms-pastatic/3e21a948-6985-4e85-a5a9-4500f30fca35.png",
+            "icon_name": "icon_remove",
+            "text": "gen_remove",
+            "type": "tool_remove"
+          },
+          {
+            "action": "picsart://editor?component=effects&effect-category=simple",
+            "icon": "https://pastatic.picsart.com/cms-pastatic/665896d7-25f1-43b8-8bcf-ee26233b9460.png",
+            "icon_name": "icon_effects",
+            "text": "gen_effect",
+            "type": "effect"
+          },
+          {
+            "action": "picsart://collage-free-style",
+            "icon": "https://cdn140.picsart.com/69191223677088789783.png",
+            "text": "growth_freestyle_collage",
+            "icon_name": "icon_free_style",
+            "type": "collage_freestyle",
+            "keep_original_color": true
+          },
+          {
+            "action": "picsart://collage-free-style",
+            "icon": "https://cdn140.picsart.com/69191223677088789783.png",
+            "text": "effect_blemish_fix",
+            "icon_name": "icon_blemish_fix",
+            "type": "collage_freestyle"
+          },
+          {
+            "action": "picsart://editor?component=ai_enhance",
+            "icon": "https://pastatic.picsart.com/cms-pastatic/7d86eb2c-1655-409d-b939-f515a6aa9ce1.png",
+            "icon_name": "icon_ai_tools",
+            "text": "ai_enhance",
+            "type": "ai_enhance"
+          }
+        ]
+      },
+      {
+        "items": [
+          {
+            "text": "growth_ai_avatar",
+            "image": "https://pastatic.picsart.com/cms-pastatic/018b7ff2-01fa-4b22-bc99-ce53c40a27b6.png",
+            "action": "picsart://apps?experience=growth&mapp=com.picsart.edit.ai_avatar",
+            "type": "ai_avatar"
+          },
+          {
+            "text": "growth_text_image",
+            "image": "https://pastatic.picsart.com/cms-pastatic/e4e0d415-96a2-4714-8530-b27674e5102e.png",
+            "action": "picsart://text_2_image",
+            "type": "text_to_image"
+          },
+          {
+            "text": "drawing_aI_replace",
+            "image": "https://pastatic.picsart.com/cms-pastatic/332d8ef8-ac42-4a53-92cf-780db76ab164.png",
+            "action": "picsart://editor?component=ai_replace",
+            "type": "ai_replace"
+          },
+          {
+            "text": "tools_ai_expand",
+            "image": "https://pastatic.picsart.com/cms-pastatic/c2ee4b2d-c679-4287-949e-183e68df109f.jpg",
+            "action": "picsart://editor?component=ai_expand",
+            "type": "ai_expand"
+          },
+          {
+            "text": "growth_ai_gif_generator",
+            "image": "https://pastatic.picsart.com/cms-pastatic/a5cd76ef-efb8-46fa-93b6-4a51081b942e.webp",
+            "action": "picsart://apps?experience=default&mapp=com.picsart.ai.t2g&action_source=com.picsart.ai.t2g",
+            "type": "text_to_gif"
+          }
+        ],
+        "title": "growth_ai_tools",
+        "type": "gen_ai"
+      },
+      {
+        "title": "growth_mobile_trending_backgrounds",
+        "type": "trending_backgrounds",
+        "items": [
+          {
+            "action": "picsart://editor",
+            "text": "Blank",
+            "image": "https://pastatic.picsart.com/cms-pastatic/19e768b1-5529-49a5-b4ff-eb70bc414313.png",
+            "icon_name": "ic_menu_add_text",
+            "source": "create_flow",
+            "type": "transparent"
+          },
+          {
+            "text": "growth_mobile_color",
+            "image": "https://cdn140.picsart.com/65485768437233006843.png",
+            "items_count": 17,
+            "type": "color",
+            "extended_items": [
+              {
+                "color": "99edff"
+              },
+              {
+                "color": "00c9ff"
+              },
+              {
+                "color": "d1e82d"
+              },
+              {
+                "color": "8ed830"
+              },
+              {
+                "color": "0fa691"
+              },
+              {
+                "color": "ffed00"
+              },
+              {
+                "color": "fab226"
+              },
+              {
+                "color": "ff614f"
+              },
+              {
+                "color": "c970eb"
+              },
+              {
+                "color": "9611ff"
+              },
+              {
+                "color": "ff99c2"
+              },
+              {
+                "color": "f00a87"
+              },
+              {
+                "color": "ffa19e"
+              },
+              {
+                "color": "f73838"
+              },
+              {
+                "color": "000000"
+              }
+            ],
+            "license": "fte"
+          },
+          {
+            "text": "growth_mobile_patterns",
+            "license": "premium",
+            "type": "package",
+            "items_count": 10,
+            "package_id": "package_chinese_style_background",
+            "image": "https://pastatic.picsart.com/cms-pastatic/94e5a6b1-95e8-440d-b7a7-984e3ee309bc.jpg"
+          },
+          {
+            "text": "growth_mobile_vivid_fireworks",
+            "license": "fte",
+            "type": "package",
+            "items_count": 12,
+            "package_id": "package_fireworks_background_china",
+            "image": "https://cdn140.picsart.com/17871974503379424044.jpg"
+          },
+          {
+            "text": "growth_mobile_soft_glow",
+            "license": "premium",
+            "type": "package",
+            "items_count": 12,
+            "package_id": "package_glitter_bokeh",
+            "image": "https://cdn140.picsart.com/81083523611872709131.jpg"
+          },
+          {
+            "text": "growth_mobile_pastel_colours",
+            "license": "premium",
+            "type": "package",
+            "items_count": 30,
+            "package_id": "package_pastel_colours",
+            "image": "https://pastatic.picsart.com/cms-pastatic/195ab07a-25ea-4130-a28e-09aeba7a4e5e.jpg"
+          }
+        ],
+        "more": {
+          "action": "picsart://editor?chooser=background&category=shop",
+          "text": "activation_see_all"
+        }
+      },
+      {
+        "type": "remove_bg",
+        "title": "add_objects_remove_background",
+        "items": [
+          {
+            "action": "picsart://editor?component=remove_bg&main_tab_id=generate_bg",
+            "image": "https://pastatic.picsart.com/cms-pastatic/5e022a5a-732a-4dc4-b2d4-0fe48094a83b.png",
+            "text": "tools_smart_bg",
+            "type": "ai_background"
+          },
+          {
+            "action": "picsart://editor?component=remove_bg&main_tab_id=color&category_id=solid_color&colore&main_color=00000000",
+            "image": "https://pastatic.picsart.com/cms-pastatic/77c230bd-6a99-4380-be86-e661cbc85616.png",
+            "text": "background_transparent",
+            "type": "remove_bg"
+          },
+          {
+            "action": "picsart://editor?component=remove_bg&main_tab_id=color&category_id=solid_color&main_color=ffffff",
+            "image": "https://pastatic.picsart.com/cms-pastatic/331b07e9-c946-4ccf-954f-a524ec9588fa.png",
+            "text": "growth_minimal",
+            "type": "remove_bg"
+          },
+          {
+            "action": "picsart://editor?component=remove_bg&main_tab_id=background&category_id=Marble&item_id=Marble22",
+            "image": "https://pastatic.picsart.com/cms-pastatic/c7c36df7-91e9-441a-b1d0-9a6f16f2101c.png",
+            "text": "tools_marble",
+            "type": "remove_bg"
+          },
+          {
+            "action": "picsart://editor?component=remove_bg&main_tab_id=background&category_id=Shadow&item_id=Shadow3",
+            "image": "https://pastatic.picsart.com/cms-pastatic/09cabf6a-2297-4087-aa6f-a38321198e68.png",
+            "text": "tools_shadow",
+            "type": "remove_bg"
+          },
+          {
+            "action": "picsart://editor?component=remove_bg&main_tab_id=background&category_id=Sky&item_id=Sunset12",
+            "image": "https://pastatic.picsart.com/cms-pastatic/0d0188f6-691a-4f2b-8181-863757835e40.png",
+            "text": "masks_sunset",
+            "type": "remove_bg"
+          },
+          {
+            "action": "picsart://editor?component=remove_bg&main_tab_id=background&category_id=marble_mood&item_id=marble_mood11",
+            "image": "https://pastatic.picsart.com/cms-pastatic/b5cdda90-4e3a-4f1f-b296-0677c7dd85ff.png",
+            "text": "growth_marble_mood",
+            "type": "remove_bg"
+          },
+          {
+            "action": "picsart://editor?component=remove_bg&main_tab_id=background&category_id=Holo&item_id=Holo14",
+            "image": "https://pastatic.picsart.com/cms-pastatic/f48d27f7-c3f1-4d75-a719-1f02c064eb68.png",
+            "text": "growth_holo_fourteen",
+            "type": "remove_bg"
+          },
+          {
+            "action": "picsart://editor?component=remove_bg&main_tab_id=background&category_id=Sky&item_id=Sunset14",
+            "image": "https://pastatic.picsart.com/cms-pastatic/1ddaf932-0764-4b3d-8c82-b8619ebfe163.png",
+            "text": "tools_sky",
+            "type": "remove_bg"
+          },
+          {
+            "action": "picsart://editor?component=remove_bg&main_tab_id=background&category_id=Sky&item_id=Sunset11",
+            "image": "https://pastatic.picsart.com/cms-pastatic/abfa231a-bd06-4bad-bc50-fc86eb072ff8.png",
+            "text": "tools_sky",
+            "type": "remove_bg"
+          },
+          {
+            "action": "picsart://editor?component=remove_bg&main_tab_id=background&category_id=Sky&item_id=Sunset10",
+            "image": "https://pastatic.picsart.com/cms-pastatic/365ec2bf-79c6-4526-8cd7-2e4f56e0797d.png",
+            "text": "tools_sky",
+            "type": "remove_bg"
+          },
+          {
+            "action": "picsart://editor?component=remove_bg&main_tab_id=background&category_id=Illusion&item_id=Illusion11",
+            "image": "https://pastatic.picsart.com/cms-pastatic/0c995a1b-639e-4fcf-85aa-ecf10080b84c.png",
+            "text": "tools_illusion",
+            "type": "remove_bg"
+          },
+          {
+            "action": "picsart://editor?component=remove_bg&main_tab_id=background&category_id=marble_mood&item_id=marble_mood10",
+            "image": "https://pastatic.picsart.com/cms-pastatic/7ba07c59-faca-40f4-81d4-3cfb0e14f7d5.png",
+            "text": "growth_marble_mood",
+            "type": "remove_bg"
+          }
+        ]
+      },
+      {
+        "title": "growth_mobile_what_new",
+        "type": "banner",
+        "items": [
+          {
+            "action": "picsart://apps?experience=growth&mapp=com.picsart.edit.ai_avatar&analytic-source=default&analytic-origin=create_flow",
+            "text": "Major update\nCreate Avatars\nwith a single selfie",
+            "type": "ai_avatar",
+            "btn_text": "Meet the digital you",
+            "btn_color": "#FFFFFF",
+            "btn_text_color": "#000000",
+            "text_color": "#FFFFFF",
+            "btn_position": "left",
+            "image": "https://pastatic.picsart.com/cms-pastatic/cae68284-16e9-4f93-8c16-0bfbff174c52.png"
+          },
+          {
+            "action": "picsart://text_2_image",
+            "type": "text_to_image",
+            "text": "",
+            "btn_text": "growth_try_it_out",
+            "btn_color": "#C209C1",
+            "btn_text_color": "#F8F8F8",
+            "text_color": "#FFFFFF",
+            "btn_position": "left",
+            "image": "https://pastatic.picsart.com/cms-pastatic/0661f42e-57bd-4a27-a76b-1fb906211ad0.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tab_id": "cards_create_flow_video",
+    "cards": [
+      {
+        "type": "video",
+        "items_count": 9,
+        "multiselect_limit_text": "Limit is 10 photos and videos",
+        "more": {
+          "action": "picsart://editor?chooser=background&category=shop",
+          "text": "activation_see_all"
+        },
+        "id": "61151df77f48e30159fdedb6"
+      },
+      {
+        "id": "618159fe8c285d00728728a3",
+        "more": {
+          "action": "picsart://editor?chooser=video&directory=picsart_projects&chooser-media-type=1",
+          "text": "activation_see_all"
+        },
+        "title": "create_flow_my_projects",
+        "type": "video_projects"
+      }
+    ]
+  },
+  {
+    "tab_id": "pro_graphics",
+    "cards": [
+      {
+        "title": "growth_popular_sizes",
+        "type": "pro_graphics_template_sizes",
+        "size": 5,
+        "items": [
+          {
+            "icon": "icon_all_sizes",
+            "name": "All Sizes",
+            "action": "picsart://template-chooser?ratio-id=all_sizes",
+            "id": "all_sizes"
+          },
+          {
+            "icon": "icon_crop_instagram_square",
+            "name": "masks_square",
+            "action": "picsart://template-chooser?ratio-id=square",
+            "id": "square"
+          },
+          {
+            "icon": "icon_crop_instagram_portrait",
+            "name": "crop_portrait",
+            "action": "picsart://template-chooser?ratio-id=portrait",
+            "id": "portrait"
+          },
+          {
+            "icon": "icon_crop_instagram_story",
+            "name": "crop_story",
+            "action": "picsart://template-chooser?ratio-id=story",
+            "id": "story"
+          },
+          {
+            "icon": "icon_crop_facebook_post",
+            "name": "post",
+            "action": "picsart://template-chooser?ratio-id=fb_post",
+            "id": "fb_post"
+          },
+          {
+            "icon": "icon_crop_facebook_cover",
+            "name": "gen_cover",
+            "action": "picsart://template-chooser?ratio-id=fb_cover",
+            "id": "fb_cover"
+          },
+          {
+            "icon": "icon_crop_pinterest",
+            "name": "post",
+            "action": "picsart://template-chooser?ratio-id=pin_post",
+            "id": "pin_post"
+          },
+          {
+            "icon": "icon_crop_youtube_thumbnail",
+            "name": "gen_youtube",
+            "action": "picsart://template-chooser?ratio-id=youtube",
+            "id": "youtube"
+          }
+        ]
+      },
+      {
+        "items": [
+          {
+            "image": "https://pastatic.picsart.com/illustrator-template/81a72de990fe277cecf02e88d2848ad3.png",
+            "template_id": "5f4feb7d46b17e3d89862bcd",
+            "license": "fte",
+            "tag": "pinterestgraphic"
+          },
+          {
+            "image": "https://pastatic.picsart.com/AEc80r1TwQnkOadh8CNZt.jpg",
+            "template_id": "60ccb2d00095d1006abe64a8",
+            "license": "fte",
+            "tag": "pinterestgraphic"
+          },
+          {
+            "image": "https://pastatic.picsart.com/illustrator-template/91c77736bdfc73336b817e03246c47c2.png",
+            "template_id": "5f2d29c427539871b3d4d317",
+            "license": "premium",
+            "tag": "pinterestgraphic"
+          },
+          {
+            "image": "https://cdn130.picsart.com/73218465701529011449.png",
+            "template_id": "5f4131458427fd278bee74ba",
+            "license": "fte",
+            "tag": "pinterestgraphic"
+          },
+          {
+            "image": "https://pastatic.picsart.com/illustrator-template/715b5680818b4c4ce772fd0326f64079.png",
+            "template_id": "5f42d19855e95022c81f75d6",
+            "license": "premium",
+            "tag": "pinterestgraphic"
+          }
+        ],
+        "title": "growth_pin_post",
+        "type": "pro_graphics_square_posts",
+        "width": 1000,
+        "height": 1500,
+        "more": {
+          "action": "picsart://template-chooser?tag-id=pinterestgraphic&tag-title=Pin%20Post",
+          "text": "gen_more"
+        }
+      },
+      {
+        "items": [
+          {
+            "image": "https://pastatic.picsart.com/illustrator-template/342eb72769e03790a45cc4cd67db6da1.png",
+            "template_id": "5f42d6915e3690230cc275ec",
+            "license": "fte",
+            "tag": "emailheader"
+          },
+          {
+            "image": "https://pastatic.picsart.com/illustrator-template/dd61d0187cdf9c6155c7348f591bd8d4.png",
+            "template_id": "5f41470ed5dc30279c1ac22b",
+            "license": "fte",
+            "tag": "emailheader"
+          },
+          {
+            "image": "https://pastatic.picsart.com/illustrator-template/32fb569de792e4b40f80a5e1a9ba218c.png",
+            "template_id": "5f3d5fd89a70250fcef6ab0f",
+            "license": "fte",
+            "tag": "emailheader"
+          },
+          {
+            "image": "https://pastatic.picsart.com/illustrator-template/469268031f8714c02858fd4d0761de61.png",
+            "template_id": "5f37088913ce540e401502ca",
+            "license": "premium",
+            "tag": "emailheader"
+          },
+          {
+            "image": "https://pastatic.picsart.com/illustrator-template/01f79c449c1fc096b930923174e2b840.png",
+            "template_id": "5f3455c973b2ad72536f942d",
+            "license": "premium",
+            "tag": "emailheader"
+          }
+        ],
+        "title": "growth_email_header",
+        "type": "pro_graphics_square_posts",
+        "width": 600,
+        "height": 200,
+        "more": {
+          "action": "picsart://template-chooser?tag-id=emailheader&tag-title=Email%20Header",
+          "text": "gen_more"
+        }
+      },
+      {
+        "items": [
+          {
+            "image": "https://pastatic.picsart.com/illustrator-template/80ec4a054f01cfd84ecd1ced523ba5f3.png",
+            "template_id": "60a7692e40acce01b4d079ae",
+            "license": "fte",
+            "tag": "fbcover"
+          },
+          {
+            "image": "https://pastatic.picsart.com/illustrator-template/f40e02e3ac316842f651643d3dc84e23.png",
+            "template_id": "60a63c648b2ede005d80e771",
+            "license": "fte",
+            "tag": "fbcover"
+          },
+          {
+            "image": "https://pastatic.picsart.com/illustrator-template/d0c3e70f1df68421040479f3a9debfd1.png",
+            "template_id": "60a65c72aa9d020102e931fb",
+            "license": "premium",
+            "tag": "fbcover"
+          },
+          {
+            "image": "https://pastatic.picsart.com/illustrator-template/57fed491268f3f4280162955f876c5d1.png",
+            "template_id": "60a653e6d3df1a00abd145fa",
+            "license": "premium",
+            "tag": "fbcover"
+          },
+          {
+            "image": "https://pastatic.picsart.com/illustrator-template/37bdc09079a12d263d024e2f6b29d164.png",
+            "template_id": "60a667f758c8510096de8a50",
+            "license": "premium",
+            "tag": "fbcover"
+          }
+        ],
+        "title": "growth_facebook_cover",
+        "type": "pro_graphics_square_posts",
+        "width": 820,
+        "height": 360,
+        "more": {
+          "action": "picsart://template-chooser?tag-id=fbcover&tag-title=Facebook%20Cover",
+          "text": "gen_more"
+        }
+      },
+      {
+        "items": [
+          {
+            "image": "https://pastatic.picsart.com/illustrator-template/aca869517d75687878dcce8fd2707141.png",
+            "template_id": "60a780ff874335004e46ec0d",
+            "license": "fte",
+            "tag": "twitterpost"
+          },
+          {
+            "image": "https://pastatic.picsart.com/illustrator-template/7e1e0d7835cf236c56d9e5ff3bc92d2c.png",
+            "template_id": "5f331c1500dc7b749e5a4f39",
+            "license": "fte",
+            "tag": "twitterpost"
+          },
+          {
+            "image": "https://cdn130.picsart.com/35718458459414593711.png",
+            "template_id": "5f31557589fc153e2ba7e3a6",
+            "license": "premium",
+            "tag": "twitterpost"
+          },
+          {
+            "image": "https://pastatic.picsart.com/illustrator-template/529eb3205d8f237f1fba7b54939da8c4.png",
+            "template_id": "5f4e3714d26f7433db94cf4b",
+            "license": "premium",
+            "tag": "twitterpost"
+          },
+          {
+            "image": "https://pastatic.picsart.com/illustrator-template/f88f9d731bd63c7b151e04ca9468fd5a.png",
+            "template_id": "5f4f5a9d1c03bd3d612361b5",
+            "license": "premium",
+            "tag": "twitterpost"
+          }
+        ],
+        "title": "growth_twitter_post",
+        "type": "pro_graphics_square_posts",
+        "width": 1200,
+        "height": 628,
+        "more": {
+          "action": "picsart://template-chooser?tag-id=twitterpost&tag-title=Twitter%20Post",
+          "text": "gen_more"
+        }
+      }
+    ]
+  },
+  {
+    "tab_id": "draw_color",
+    "cards": [
+      {
+        "title": "growth_picsart_color",
+        "sub_title": "growth_drawing_suite",
+        "type": "color_app"
+      },
+      {
+        "items": [
+          {
+            "action": "picsart://draw?use-blank=true&canvas-size=recent&source=blank",
+            "text": "create_flow_create_new",
+            "type": "new_canvas"
+          },
+          {
+            "action": "picsart://draw?choose-background=true&source=create_flow",
+            "text": "growth_use_photo",
+            "type": "use_photo"
+          },
+          {
+            "action": "picsartdraw://",
+            "text": "growth_color_app",
+            "type": "color_app",
+            "keep_original_color": true
+          }
+        ],
+        "items_count": 10,
+        "show_blank_option": true,
+        "title": "create_flow_drawings",
+        "more": {
+          "action": "picsart://draw?source=create_flow",
+          "text": "gen_more"
+        },
+        "type": "draw_color_draw"
+      },
+      {
+        "title": "growth_popular_sizes",
+        "type": "draw_popular_sizes",
+        "size": 5,
+        "items": [
+          {
+            "icon": "icon_crop_instagram_square",
+            "text": "masks_square",
+            "id": "square",
+            "quality": {
+              "low": [
+                1024,
+                1024
+              ],
+              "medium": [
+                2048,
+                2048
+              ],
+              "high": [
+                2560,
+                2560
+              ]
+            }
+          },
+          {
+            "icon": "icon_crop_instagram_story",
+            "text": "crop_story",
+            "id": "ig_story",
+            "quality": {
+              "low": [
+                1080,
+                1920
+              ],
+              "medium": [
+                1080,
+                1920
+              ],
+              "high": [
+                1080,
+                1920
+              ]
+            }
+          },
+          {
+            "icon": "icon_crop_facebook_post",
+            "text": "post",
+            "id": "fb_post",
+            "quality": {
+              "low": [
+                1200,
+                630
+              ],
+              "medium": [
+                1200,
+                630
+              ],
+              "high": [
+                2048,
+                1536
+              ]
+            }
+          },
+          {
+            "icon": "icon_crop_facebook_cover",
+            "text": "gen_cover",
+            "id": "fb_cover",
+            "quality": {
+              "low": [
+                820,
+                312
+              ],
+              "medium": [
+                820,
+                312
+              ],
+              "high": [
+                820,
+                312
+              ]
+            }
+          },
+          {
+            "icon": "icon_crop_pinterest",
+            "text": "post",
+            "id": "pin_post",
+            "quality": {
+              "low": [
+                1000,
+                1500
+              ],
+              "medium": [
+                1000,
+                1500
+              ],
+              "high": [
+                1000,
+                1500
+              ]
+            }
+          },
+          {
+            "icon": "icon_crop_twitter_post",
+            "text": "post",
+            "id": "twitter_post",
+            "quality": {
+              "low": [
+                1200,
+                675
+              ],
+              "medium": [
+                1200,
+                675
+              ],
+              "high": [
+                1200,
+                675
+              ]
+            }
+          },
+          {
+            "icon": "icon_crop_twitter_header",
+            "text": "growth_header",
+            "id": "twitter_header",
+            "quality": {
+              "low": [
+                1500,
+                500
+              ],
+              "medium": [
+                1500,
+                500
+              ],
+              "high": [
+                1500,
+                500
+              ]
+            }
+          },
+          {
+            "icon": "icon_crop_youtube_thumbnail",
+            "text": "gen_youtube",
+            "id": "youtube",
+            "quality": {
+              "low": [
+                1546,
+                423
+              ],
+              "medium": [
+                1546,
+                423
+              ],
+              "high": [
+                1546,
+                423
+              ]
+            }
+          },
+          {
+            "icon": "icon_plus",
+            "text": "draw_custom_template",
+            "id": "custom_size",
+            "type": "custom"
+          }
+        ]
+      },
+      {
+        "type": "draw_color_bg_colors",
+        "section_title": "growth_trending_backgrounds",
+        "sub_title": "button_background",
+        "title": "growth_color_backgrounds",
+        "more": {
+          "text": "gen_more"
+        },
+        "show_transparent_color": true,
+        "items": [
+          {
+            "color": "99edff"
+          },
+          {
+            "color": "00c9ff"
+          },
+          {
+            "color": "d1e82d"
+          },
+          {
+            "color": "8ed830"
+          },
+          {
+            "color": "0fa691"
+          },
+          {
+            "color": "ffed00"
+          },
+          {
+            "color": "fab226"
+          },
+          {
+            "color": "ff614f"
+          },
+          {
+            "color": "c970eb"
+          },
+          {
+            "color": "9611ff"
+          },
+          {
+            "color": "ff99c2"
+          },
+          {
+            "color": "f00a87"
+          },
+          {
+            "color": "ffa19e"
+          },
+          {
+            "color": "f73838"
+          },
+          {
+            "color": "000000"
+          }
+        ]
+      },
+      {
+        "title": "growth_patterns",
+        "sub_title": "button_background",
+        "type": "draw_patterns",
+        "items": [
+          {
+            "text": "growth_use_photo",
+            "name": "growth_change_photo",
+            "icon": "dolphin_cf3_use_photo",
+            "type": "photo_picker"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_14.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_14.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_14.jpg",
+            "resource_id": "texture_14"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_15.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_15.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_15.jpg",
+            "resource_id": "texture_15"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_16.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_16.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_16.jpg",
+            "resource_id": "texture_16"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_17.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_17.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_17.jpg",
+            "resource_id": "texture_17"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_18.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_18.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_18.jpg",
+            "resource_id": "texture_18"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_19.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_19.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_19.jpg",
+            "resource_id": "texture_19"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_20.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_20.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_20.jpg",
+            "resource_id": "texture_20"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_21.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_21.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_21.jpg",
+            "resource_id": "texture_21"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_22.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_22.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_22.jpg",
+            "resource_id": "texture_22"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_23.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_23.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_23.jpg",
+            "resource_id": "texture_23"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_24.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_24.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_24.jpg",
+            "resource_id": "texture_24"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_25.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_25.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_25.jpg",
+            "resource_id": "texture_25"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_2.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_2.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_2.jpg",
+            "resource_id": "texture_2"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_26.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_26.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_26.jpg",
+            "resource_id": "texture_26"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_27.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_27.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_27.jpg",
+            "resource_id": "texture_27"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_28.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_28.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_28.jpg",
+            "resource_id": "texture_28"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_29.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_29.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_29.jpg",
+            "resource_id": "texture_29"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_30.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_30.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_30.jpg",
+            "resource_id": "texture_30"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_12.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_12.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_12.jpg",
+            "resource_id": "texture_12"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_31.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_31.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_31.jpg",
+            "resource_id": "texture_31"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_6.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_6.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_6.jpg",
+            "resource_id": "texture_6"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_13.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_13.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_13.jpg",
+            "resource_id": "texture_13"
+          },
+          {
+            "resource_url_1024": "https://pastatic.picsart.com/windows/drawing_texture/1024/texture_32.jpg",
+            "image": "https://pastatic.picsart.com/windows/drawing_texture/icons/240/i_texture_32.jpg",
+            "resource_url_2048": "https://pastatic.picsart.com/windows/drawing_texture/2048/texture_32.jpg",
+            "resource_id": "texture_32"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tab_id": "cards_create_flow_personalized",
+    "cards": [
+      {
+        "type": "header",
+        "title": "growth_your_interests"
+      },
+      {
+        "type": "restart_flow",
+        "items": [
+          {
+            "text": "growth_shape_experience",
+            "btn_text": "home_let_us_go"
+          }
+        ]
+      },
+      {
+        "type": "suggested_upload",
+        "items": [
+          {
+            "text": "growth_upload_to_refresh",
+            "icon_name": "icon_upload",
+            "btn_text": "growth_your_own_image"
+          }
+        ]
+      },
+      {
+        "type": "suggested_swap",
+        "items": [
+          {
+            "icon_name": "icon_replace",
+            "btn_text": "growth_swap_image"
+          }
+        ]
+      },
+      {
+        "type": "onboard_suggested_social_sizes",
+        "items": [
+          {
+            "name": "growth_swap_image",
+            "type": "swap",
+            "icon_name": "icon_replace"
+          },
+          {
+            "name": "growth_custom_size",
+            "type": "customsize",
+            "icon_name": "icon_customsize"
+          },
+          {
+            "name": "growth_square",
+            "text": "growth_1080x1080",
+            "type": "thumb",
+            "icon_name": "icon_instagram",
+            "image_ratio": 1
+          },
+          {
+            "name": "growth_portrait",
+            "text": "growth_1080x1350",
+            "type": "thumb",
+            "icon_name": "icon_crop_instagram_portrait",
+            "image_ratio": 1
+          },
+          {
+            "name": "growth_post",
+            "text": "growth_1200x630",
+            "type": "thumb",
+            "icon_name": "icon_crop_facebook_post",
+            "image_ratio": 1
+          },
+          {
+            "name": "growth_story",
+            "text": "growth_1080x1920",
+            "type": "thumb",
+            "icon_name": "icon_crop_facebook_post",
+            "image_ratio": 1
+          },
+          {
+            "name": "growth_profile_cover",
+            "text": "growth_820x312",
+            "type": "thumb",
+            "icon_name": "icon_crop_facebook_cover",
+            "image_ratio": 1
+          },
+          {
+            "name": "gen_profile",
+            "text": "growth_1080x1080",
+            "type": "thumb",
+            "icon_name": "icon_crop_facebook_post",
+            "image_ratio": 1
+          },
+          {
+            "name": "growth_event_cover",
+            "text": "growth_1920x1920",
+            "type": "thumb",
+            "icon_name": "icon_crop_facebook_post",
+            "image_ratio": 1
+          },
+          {
+            "name": "crop_thumbnail",
+            "text": "growth_1280x720",
+            "type": "thumb",
+            "icon_name": "icon_crop_youtube_thumbnail",
+            "image_ratio": 1
+          },
+          {
+            "name": "gen_profile",
+            "text": "growth_1080x1080",
+            "type": "thumb",
+            "icon_name": "icon_crop_youtube_thumbnail",
+            "image_ratio": 1
+          }
+        ]
+      },
+      {
+        "type": "suggested_social_sizes",
+        "id": "social_sizes",
+        "title": "growth_sm_layouts",
+        "sub_title": "",
+        "items": [
+          {
+            "type": "crop_story",
+            "name": "crop_story",
+            "icon_name": "icon_instagram",
+            "image_ratio": 0.56
+          },
+          {
+            "type": "crop_story",
+            "name": "growth_fb_story",
+            "icon_name": "icon_facebook",
+            "image_ratio": 0.56
+          },
+          {
+            "type": "post",
+            "name": "growth_pinterest_pin",
+            "icon_name": "icon_pinterest",
+            "image_ratio": 0.67
+          },
+          {
+            "type": "square",
+            "name": "growth_ig_portrait",
+            "icon_name": "icon_instagram",
+            "image_ratio": 0.8
+          },
+          {
+            "type": "square",
+            "name": "growth_ig_post",
+            "icon_name": "icon_instagram",
+            "image_ratio": 1
+          },
+          {
+            "type": "post",
+            "name": "growth_pinterest_profile",
+            "icon_name": "icon_pinterest",
+            "image_ratio": 1.78
+          },
+          {
+            "type": "post",
+            "name": "share_fb_post",
+            "icon_name": "icon_facebook",
+            "image_ratio": 2
+          },
+          {
+            "type": "crop",
+            "name": "growth_fbcover_photo",
+            "icon_name": "icon_facebook",
+            "image_ratio": 3.65
+          },
+          {
+            "type": "see_all",
+            "name": "onboarding_see_all",
+            "see_all_description": "growth_social_presets",
+            "action": "picsart://editor?component=square_fit"
+          }
+        ]
+      },
+      {
+        "type": "suggested_template",
+        "id": "template_sale",
+        "title": "growth_sm_templates",
+        "sub_title": "",
+        "items": [
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/81a8a024-ec6f-4965-b1a0-16e9b0a13de8.png",
+            "template_id": "4751697532410786",
+            "license": "premium"
+          },
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/e13c0f7b-e840-4625-a096-88b4843f7dc7.png",
+            "template_id": "8861697024104840",
+            "license": "premium"
+          },
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/55885499-13ad-4b80-9af1-1adba3e6a64c.png",
+            "template_id": "3971695990261396",
+            "license": "free"
+          },
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/c8a1401a-5252-42af-ab5d-aaadc92e5f2f.png",
+            "template_id": "399730681036700",
+            "license": "free"
+          },
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/643ced52-3c7a-4030-b18e-24e04a9b5dd4.png",
+            "template_id": "1211696505778203",
+            "license": "premium"
+          },
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/35d46d72-a514-4d0b-ae63-fcf1fb3134cc.png",
+            "template_id": "399730833005700",
+            "license": "free"
+          },
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/d30576d2-11d5-4205-b6a0-cb95b44d4d44.png",
+            "template_id": "3841697025889918",
+            "license": "premium"
+          },
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/9f142618-b471-4f6a-a3eb-e3777c768cde.png",
+            "template_id": "399798303006700"
+          },
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/8e7a19cc-0b0b-46bd-a6a6-c7497847cb2b.png",
+            "template_id": "5591695804409221",
+            "license": "free"
+          },
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/651400cb-416a-4bdd-9082-1712bb7ace0c.png",
+            "template_id": "3751695925488360"
+          },
+          {
+            "type": "see_all",
+            "name": "onboarding_see_all",
+            "see_all_description": "growth_promotional_templates",
+            "action": "picsart://template-chooser?tag-id=Socialmedia"
+          }
+        ]
+      },
+      {
+        "type": "suggested_sticker",
+        "id": "stickers",
+        "title": "growth_se_stickers",
+        "sub_title": "",
+        "items": [
+          {
+            "image": "https://pastatic.picsart.com/79952774339501631408.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=0.8&opacity=100&rotation=0"
+          },
+          {
+            "image": "https://pastatic.picsart.com/36071978260592389215.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=0.7&opacity=100&rotation=0"
+          },
+          {
+            "image": "https://pastatic.picsart.com/24699289627649428807.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=0.8&opacity=50&rotation=0"
+          },
+          {
+            "image": "https://pastatic.picsart.com/63078084125562723301.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=0.8&opacity=100&rotation=0"
+          },
+          {
+            "image": "https://cdn140.picsart.com/331712273006211.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=0.7&opacity=100&rotation=0"
+          },
+          {
+            "image": "https://pastatic.picsart.com/27312326706005117382.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=0.7&opacity=100&rotation=0"
+          },
+          {
+            "image": "https://pastatic.picsart.com/63253156921006051334.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=0.6&opacity=100&rotation=0"
+          },
+          {
+            "image": "https://pastatic.picsart.com/56197754662488902031.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=0.6&opacity=100&rotation=0"
+          },
+          {
+            "image": "https://cdn141.picsart.com/ba576a48-0b38-40ac-bd9a-faae1922b3e7/386663744047211.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=0.8&opacity=100&rotation=0"
+          },
+          {
+            "type": "see_all",
+            "name": "onboarding_see_all",
+            "see_all_description": "growth_see_stickers",
+            "action": "picsart://editor?component=sticker&search=socials"
+          }
+        ]
+      },
+      {
+        "type": "suggested_effect",
+        "id": "effects",
+        "title": "growth_subtle_filters",
+        "sub_title": "",
+        "items": [
+          {
+            "type": "PRPL",
+            "name": "PRPL",
+            "icon_name": "IconEffects",
+            "is_gold": true
+          },
+          {
+            "type": "HDROne",
+            "name": "HDROne",
+            "icon_name": "IconEffects"
+          },
+          {
+            "type": "Shadow2",
+            "name": "Shadow2",
+            "icon_name": "IconMask"
+          },
+          {
+            "type": "BlackAndWhite",
+            "name": "BlackAndWhite",
+            "icon_name": "IconEffects"
+          },
+          {
+            "type": "noise1",
+            "name": "noise1",
+            "icon_name": "IconEffects"
+          },
+          {
+            "type": "Saturation",
+            "name": "Saturation",
+            "icon_name": "IconEffects"
+          },
+          {
+            "type": "prl4",
+            "name": "prl4",
+            "icon_name": "IconMask",
+            "is_gold": true
+          },
+          {
+            "type": "plrd2",
+            "name": "plrd2",
+            "icon_name": "IconEffects",
+            "is_gold": true
+          },
+          {
+            "type": "shadow11",
+            "name": "shadow11",
+            "icon_name": "IconMask",
+            "is_gold": true
+          },
+          {
+            "type": "see_all",
+            "name": "onboarding_see_all",
+            "see_all_description": "growth_see_all_filters",
+            "action": "picsart://editor?component=effects"
+          }
+        ]
+      },
+      {
+        "type": "suggested_remove",
+        "id": "remove_bg_profile",
+        "title": "growth_product_listings",
+        "sub_title": "",
+        "need_transparent_item": true,
+        "items": [
+          {
+            "type": "Marble11",
+            "category_id": "Marble",
+            "image": "https://cdn140.picsart.com/85461551177539748552.jpg",
+            "is_gold": true
+          },
+          {
+            "type": "Water8",
+            "category_id": "Water",
+            "image": "https://cdn140.picsart.com/13572704298455478963.jpg",
+            "is_gold": true
+          },
+          {
+            "type": "Holo4",
+            "category_id": "Holo",
+            "image": "https://cdn140.picsart.com/bbeed9.png",
+            "is_gold": true
+          },
+          {
+            "type": "Holo6",
+            "category_id": "Holo",
+            "image": "https://cdn140.picsart.com/cbc8fb.png",
+            "is_gold": true
+          },
+          {
+            "type": "Rainbow6",
+            "category_id": "Sky",
+            "image": "https://cdn140.picsart.com/rainbow-sky_3-8db4cb.jpg",
+            "is_gold": true
+          },
+          {
+            "type": "Shadow9",
+            "category_id": "Shadow",
+            "image": "https://cdn140.picsart.com/14422173713090625931.jpg",
+            "is_gold": true
+          },
+          {
+            "type": "Marble1",
+            "category_id": "Marble",
+            "image": "https://cdn140.picsart.com/63058043859584679829.jpg",
+            "is_gold": true
+          },
+          {
+            "type": "Marble8",
+            "category_id": "Marble",
+            "image": "https://cdn140.picsart.com/98720178089568900499.jpg",
+            "is_gold": true
+          },
+          {
+            "type": "see_all",
+            "name": "onboarding_see_all",
+            "see_all_description": "growth_see_backgrounds",
+            "action": "picsart://editor?component=remove_background&main_tab_id=background"
+          }
+        ]
+      },
+      {
+        "type": "suggested_sticker",
+        "id": "stickers",
+        "title": "growth_product_listing_stickers",
+        "sub_title": "",
+        "items": [
+          {
+            "image": "https://cdn140.picsart.com/357965719029211.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=1&opacity=100&rotation=0"
+          },
+          {
+            "image": "https://cdn130.picsart.com/333153757036211.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=1&opacity=100&rotation=0"
+          },
+          {
+            "image": "https://pastatic.picsart.com/14283584490384004057.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=1&opacity=50&rotation=0"
+          },
+          {
+            "image": "https://cdn131.picsart.com/322341038114211.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=1&opacity=100&rotation=0"
+          },
+          {
+            "image": "https://pastatic.picsart.com/72249550791067725282.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=0.7&opacity=100&rotation=100"
+          },
+          {
+            "image": "https://pastatic.picsart.com/11250960544295377355.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=1&opacity=100&rotation=0"
+          },
+          {
+            "image": "https://cdn131.picsart.com/bca44bcc-8c63-44b1-89a6-80e22315d967/392891465012211.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=1&opacity=100&rotation=0"
+          },
+          {
+            "image": "https://pastatic.picsart.com/25195190150459293896.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=1&opacity=100&rotation=0"
+          },
+          {
+            "image": "https://cdn141.picsart.com/332039780041211.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=0.8&opacity=100&rotation=0"
+          },
+          {
+            "type": "see_all",
+            "name": "onboarding_see_all",
+            "see_all_description": "growth_see_stickers",
+            "action": "picsart://editor?component=sticker"
+          }
+        ]
+      },
+      {
+        "type": "suggested_template",
+        "id": "template_sale",
+        "title": "growth_etsy_shop",
+        "sub_title": "",
+        "items": [
+          {
+            "image": "https://pastatic.picsart.com/RD7rQUGcQWcnG7NmEqlVT.jpg",
+            "template_id": "388219683267700",
+            "image_ratio": 3
+          },
+          {
+            "image": "https://pastatic.picsart.com/illustrator-template/a98439628430bf6c719710d73706fc2a.png",
+            "template_id": "388219681155700",
+            "image_ratio": 3
+          },
+          {
+            "image": "https://pastatic.picsart.com/illustrator-template/5d5e60df34b54decde1d0b92d0e77ddd.png",
+            "template_id": "388219681169700",
+            "image_ratio": 3
+          },
+          {
+            "image": "https://pastatic.picsart.com/viVLTMTDSbMo3YxgJaPAM.jpg",
+            "template_id": "388219681160700",
+            "image_ratio": 3
+          },
+          {
+            "image": "https://cdn140.picsart.com/55690500331914733959.png",
+            "template_id": "388219681154700",
+            "image_ratio": 3
+          },
+          {
+            "image": "https://pastatic.picsart.com/illustrator-template/2a97503e0f8e50b707332d2830c0d0c9.png",
+            "template_id": "388219681158700",
+            "image_ratio": 3
+          },
+          {
+            "image": "https://cdn140.picsart.com/48897379045555053635.png",
+            "template_id": "388219681153700",
+            "image_ratio": 3
+          },
+          {
+            "image": "https://pastatic.picsart.com/4o7aw4BenC24c75mchm5H.jpg",
+            "template_id": "388219681166700",
+            "image_ratio": 3
+          },
+          {
+            "image": "https://cdn140.picsart.com/32848775420283246525.png",
+            "template_id": "388219681170700",
+            "image_ratio": 3
+          },
+          {
+            "image": "https://pastatic.picsart.com/illustrator-template/53c6cead05f2f92fd75a2f688e31652d.png",
+            "template_id": "388219681174700",
+            "image_ratio": 3
+          },
+          {
+            "type": "see_all",
+            "name": "onboarding_see_all",
+            "see_all_description": "growth_etsy_shop",
+            "action": "picsart://template-chooser?tag-id=Etsyshop"
+          }
+        ]
+      },
+      {
+        "type": "suggested_collage",
+        "id": "collage",
+        "title": "growth_collages",
+        "sub_title": "",
+        "items": [
+          {
+            "type": "custom_collage10",
+            "is_gold": false
+          },
+          {
+            "type": "S13.svg",
+            "is_gold": false
+          },
+          {
+            "type": "2_circle.svg",
+            "is_gold": true
+          },
+          {
+            "type": "S12_1.svg",
+            "is_gold": false
+          },
+          {
+            "type": "21_grid-collage.svg",
+            "is_gold": false
+          },
+          {
+            "type": "custom_collage49",
+            "is_gold": false
+          },
+          {
+            "type": "custom_collage42",
+            "is_gold": false
+          },
+          {
+            "type": "custom_collage26",
+            "is_gold": false
+          },
+          {
+            "type": "custom_collage47",
+            "is_gold": false
+          },
+          {
+            "type": "4_hearts.svg",
+            "is_gold": true
+          },
+          {
+            "type": "see_all",
+            "name": "onboarding_see_all",
+            "see_all_description": "growth_collage_layouts",
+            "action": "picsart://collage"
+          }
+        ]
+      },
+      {
+        "type": "suggested_template",
+        "id": "template_sale",
+        "title": "growth_promotional_materials",
+        "sub_title": "",
+        "items": [
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/85521024-202a-41be-ab82-9d89910dd28e.png",
+            "template_id": "5921696492508288",
+            "license": "premium",
+            "image_ratio": 0.65
+          },
+          {
+            "image": "https://cdn130.picsart.com/40530448240926571181.webp",
+            "template_id": "388219676016700",
+            "image_ratio": 0.65
+          },
+          {
+            "image": "https://pastatic.picsart.com/a2288ebd-0b1f-4e5c-88b3-e8aa2a56ab12.jpg",
+            "template_id": "391264553008700",
+            "image_ratio": 0.65
+          },
+          {
+            "image": "https://pastatic.picsart.com/0c6132e8-fc14-42a5-b652-ce53c8a79980.jpg",
+            "template_id": "391955499005700",
+            "image_ratio": 0.65
+          },
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/9121b502-b9a8-49e9-b152-87b5ea315611.png",
+            "template_id": "4181696493062262",
+            "image_ratio": 0.65
+          },
+          {
+            "image": "https://cdn130.picsart.com/40019555520854649530.jpg",
+            "template_id": "388219673136700",
+            "image_ratio": 0.65
+          },
+          {
+            "image": "https://pastatic.picsart.com/f0ea0684-336e-434a-8414-32b6d4e04043.jpg",
+            "template_id": "391955587025700",
+            "image_ratio": 0.65
+          },
+          {
+            "image": "https://cdn140.picsart.com/61540913541542014311.jpg",
+            "template_id": "388219674192700",
+            "image_ratio": 0.65
+          },
+          {
+            "image": "https://pastatic.picsart.com/66800c08-d853-4a98-992e-9bdfcde7950d.jpg",
+            "template_id": "399549238017700",
+            "is_gold": false,
+            "image_ratio": 0.65
+          },
+          {
+            "image": "https://pastatic.picsart.com/2b112f29-abf7-4e31-af53-76f8b6e1a5a6.jpg",
+            "template_id": "395017199027700",
+            "is_gold": false,
+            "image_ratio": 0.65
+          },
+          {
+            "type": "see_all",
+            "name": "onboarding_see_all",
+            "see_all_description": "growth_promotional_templates",
+            "action": "picsart://template-chooser?tag-id=promotion&tag-title=Promotion"
+          }
+        ]
+      },
+      {
+        "type": "suggested_sticker",
+        "id": "stickers",
+        "title": "growth_sale_stickers",
+        "sub_title": "",
+        "items": [
+          {
+            "image": "https://pastatic.picsart.com/90716968374206753498.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=0.8&opacity=-50&rotation=0"
+          },
+          {
+            "image": "https://pastatic.picsart.com/56663682867004476294.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=0.8&opacity=100&rotation=0"
+          },
+          {
+            "image": "https://cdn130.picsart.com/260553047012212.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=0.8&opacity=100&rotation=0"
+          },
+          {
+            "image": "https://pastatic.picsart.com/99057842304311755026.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=0.8&opacity=50&rotation=0"
+          },
+          {
+            "image": "https://pastatic.picsart.com/31583922130647650770.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=0.8&opacity=100&rotation=0"
+          },
+          {
+            "image": "https://pastatic.picsart.com/60582050075754088446.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=0.8&opacity=100&rotation=100"
+          },
+          {
+            "image": "https://pastatic.picsart.com/07259776998878703241.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=0.8&opacity=100&rotation=0"
+          },
+          {
+            "image": "https://pastatic.picsart.com/80241380068080517072.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=0.8&opacity=100&rotation=0"
+          },
+          {
+            "image": "https://pastatic.picsart.com/03670160996578149716.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=0.8&opacity=100&rotation=0"
+          },
+          {
+            "image": "https://pastatic.picsart.com/68033442492290015840.png",
+            "action": "picsart://editor?component=stickers&diagonal_scale=0.8&opacity=100&rotation=0"
+          },
+          {
+            "type": "see_all",
+            "name": "onboarding_see_all",
+            "see_all_description": "growth_see_stickers",
+            "action": "picsart://editor?component=sticker"
+          }
+        ]
+      },
+      {
+        "type": "suggested_template",
+        "id": "template_sale",
+        "title": "growth_logos_graphics",
+        "sub_title": "",
+        "items": [
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/41f7f163-dc9a-4d50-97ce-3cec5145bdf6.png",
+            "template_id": "412522115054700",
+            "image_ratio": 1
+          },
+          {
+            "image": "https://pastatic.picsart.com/9c618403-1e64-4550-9a59-c213314f6196.jpg",
+            "template_id": "400942203044700",
+            "image_ratio": 1
+          },
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/4897c619-a706-455e-a940-428c438b0fe9.png",
+            "template_id": "2751669030597877",
+            "image_ratio": 1
+          },
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/081d1e8e-1665-412d-8ce1-4e7494ff3b2d.png",
+            "template_id": "403103367021700",
+            "image_ratio": 1
+          },
+          {
+            "image": "https://pastatic.picsart.com/966be760-f062-40ff-8bc9-3c22fc5d539b.jpg",
+            "template_id": "403103359012700",
+            "image_ratio": 1
+          },
+          {
+            "image": "https://pastatic.picsart.com/441a3800-31a9-4316-b43b-2523833b7a7f.jpg",
+            "template_id": "401612876017700",
+            "image_ratio": 1
+          },
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/a86aaabb-7c5e-4ff7-a7fb-fe025f4ea830.png",
+            "template_id": "6231675186644811",
+            "image_ratio": 1
+          },
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/9adf6682-7bb4-4f81-94ee-e5ea63e5758a.png",
+            "template_id": "8781675076963814",
+            "image_ratio": 1
+          },
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/e65c1fa1-127e-437e-9d53-c1a97cf93195.png",
+            "template_id": "406381664036700",
+            "image_ratio": 1,
+            "is_gold": false
+          },
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/5cf93a35-cd3a-41f1-8575-60d7020c8e55.png",
+            "template_id": "403103572010700",
+            "is_gold": false,
+            "image_ratio": 1
+          },
+          {
+            "type": "see_all",
+            "name": "onboarding_see_all",
+            "see_all_description": "growth_logo_templates",
+            "action": "picsart://template-chooser?tag-id=Logos"
+          }
+        ]
+      },
+      {
+        "type": "suggested_template",
+        "id": "template_sale",
+        "title": "growth_flyers",
+        "sub_title": "",
+        "items": [
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/5f1f0047-b42d-46d9-81ee-ebc229719a37.png",
+            "template_id": "424361536125700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://cdn140.picsart.com/24813606853984495468.png",
+            "template_id": "388219686226700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://pastatic.picsart.com/BTsxXynit-IcuVZqxjrrw.jpg",
+            "template_id": "388219683136700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://pastatic.picsart.com/dacb23e8-bfdc-4011-8689-5a98c6702f59.jpg",
+            "template_id": "392560469026700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://pastatic.picsart.com/e0e5709c-f0ec-4c4f-8019-5e0b3ac0258d.jpg",
+            "template_id": "392559302039700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://pastatic.picsart.com/ad50b1fc-b5b3-4d1d-8d8b-e40e97647683.jpg",
+            "template_id": "392884520042700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://pastatic.picsart.com/6f6fbcb5-65b0-4973-84bc-1acf35b21b14.jpg",
+            "template_id": "391249429041700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://pastatic.picsart.com/11ff0bc1-8604-4f21-85f3-95df0f8f29eb.jpg",
+            "template_id": "392559331003700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://pastatic.picsart.com/e1f4472e-874c-4f12-b904-0718350f2e08.jpg",
+            "template_id": "392560518010700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/1b890ff5-24f2-4c35-85e9-780febee4644.png",
+            "template_id": "388219692194700",
+            "image_ratio": 0.7
+          },
+          {
+            "type": "see_all",
+            "name": "onboarding_see_all",
+            "see_all_description": "growth_etsy_shop",
+            "action": "picsart://template-chooser?tag-id=Flyers"
+          }
+        ]
+      },
+      {
+        "type": "suggested_template",
+        "id": "template_sale",
+        "title": "growth_posters",
+        "sub_title": "",
+        "items": [
+          {
+            "image": "https://pastatic.picsart.com/f49fb13b-0ba4-4cee-b29c-5cb3dbb8f2ed.jpg",
+            "template_id": "388219692095700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://pastatic.picsart.com/c44eddeb-8692-42dd-9f8b-715129cf4d52.jpg",
+            "template_id": "388219690106700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://pastatic.picsart.com/940590df-ca49-493f-9f25-b99091cfcd23.jpg",
+            "template_id": "388219690237700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/fc3147b5-d17f-4ed2-966c-e56ad64a6f3b.png",
+            "template_id": "391270856015700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://cdn130.picsart.com/40596352534176133166.webp",
+            "template_id": "388219675139700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://cdn140.picsart.com/80731593219197290500.jpg",
+            "template_id": "388219674193700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/4f455e3c-e828-466a-bd6b-2c32399ad065.png",
+            "template_id": "388219693017700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://pastatic.picsart.com/a52a6de0-70f7-46c2-a248-c25e4beb1098.jpg",
+            "template_id": "392907569028700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://pastatic.picsart.com/gc70okK7wuIsCD0OW9qy3.jpg",
+            "template_id": "388219683064700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://pastatic.picsart.com/hLvt4x_-1984F7nCM6ERM.jpg",
+            "template_id": "388219683007700",
+            "image_ratio": 0.7
+          },
+          {
+            "type": "see_all",
+            "name": "onboarding_see_all",
+            "see_all_description": "growth_promotional_templates",
+            "action": "picsart://template-chooser?tag-id=Posters"
+          }
+        ]
+      },
+      {
+        "type": "suggested_template",
+        "id": "template_sale",
+        "title": "growth_invitations_cards",
+        "sub_title": "",
+        "items": [
+          {
+            "image": "https://cdn140.picsart.com/56131009936963701366.webp",
+            "template_id": "388219675054700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://cdn140.picsart.com/38503222488546560383.webp",
+            "template_id": "388219675049700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://pastatic.picsart.com/857DtylEgSqFOFgEU_e-j.jpg",
+            "template_id": "388219690051700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://cdn130.picsart.com/48747947727250463852.webp",
+            "template_id": "388219675048700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/e954d5a2-a08d-4d73-8c35-c5c700ec33d6.png",
+            "template_id": "4161694678523406",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/cbb303a5-7acb-4942-a64f-223f6180def8.png",
+            "template_id": "3001694509134224",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://cdn-basic-content-api.picsart.io/p/4fbd2e8d-6a55-45b2-afa7-441ad791967e.png",
+            "template_id": "3361687264631592",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://pastatic.picsart.com/aec14993-7413-4809-a6a3-cee5c5ccad04.jpg",
+            "template_id": "389186831012700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://pastatic.picsart.com/4552345c-5ffa-448c-b34d-993a146bf842.jpg",
+            "template_id": "389186890016700",
+            "image_ratio": 0.7
+          },
+          {
+            "image": "https://cdn130.picsart.com/69393507316362706630.jpg",
+            "template_id": "388219672017700",
+            "image_ratio": 0.7
+          },
+          {
+            "type": "see_all",
+            "name": "onboarding_see_all",
+            "see_all_description": "growth_promotional_templates",
+            "action": "picsart://template-chooser?tag-id=Invitations"
+          }
+        ]
+      },
+      {
+        "type": "suggested_remove",
+        "id": "remove_bg",
+        "title": "growth_fresh_backgrounds",
+        "sub_title": "",
+        "need_transparent_item": false,
+        "items": [
+          {
+            "type": "Illusion7",
+            "category_id": "Illusion",
+            "image": "https://cdn140.picsart.com/02666029214370520657.jpg",
+            "is_gold": true
+          },
+          {
+            "type": "Pink9",
+            "category_id": "Pink",
+            "image": "https://cdn140.picsart.com/03934451533684814674.jpg",
+            "is_gold": true
+          },
+          {
+            "type": "Marble Mood3",
+            "category_id": "marble_mood",
+            "image": "https://cdn140.picsart.com/marrble-mood-03.jpg",
+            "is_gold": true
+          },
+          {
+            "type": "Holo11",
+            "category_id": "Holo",
+            "image": "https://cdn140.picsart.com/pastel_holographic_0006s_0000_shutterstock_791841736.jpg",
+            "is_gold": true
+          },
+          {
+            "type": "Marble5",
+            "category_id": "Marble",
+            "image": "https://cdn140.picsart.com/68569283014464788351.jpg",
+            "is_gold": true
+          },
+          {
+            "type": "Illusion4",
+            "category_id": "Illusion",
+            "image": "https://cdn140.picsart.com/53125883666913228664.jpg",
+            "is_gold": true
+          },
+          {
+            "type": "Pink7",
+            "category_id": "Pink",
+            "image": "https://cdn140.picsart.com/96340049971218566886.jpg",
+            "is_gold": true
+          },
+          {
+            "type": "Marble Mood4",
+            "category_id": "marble_mood",
+            "image": "https://cdn140.picsart.com/marrble-mood-01.jpg",
+            "is_gold": true
+          },
+          {
+            "type": "Holo1",
+            "category_id": "Holo",
+            "image": "https://cdn140.picsart.com/pastel_holographic_0003s_0000_shutterstock_1082524589.jpg",
+            "is_gold": true
+          },
+          {
+            "type": "Fabric5",
+            "category_id": "Fabric",
+            "image": "https://cdn140.picsart.com/98c9cf.jpg",
+            "is_gold": true
+          },
+          {
+            "type": "see_all",
+            "name": "onboarding_see_all",
+            "see_all_description": "__See the full range of backgrounds__",
+            "action": "picsart://editor?component=remove_background&main_tab_id=background"
+          }
+        ]
+      },
+      {
+        "type": "suggested_no_network",
+        "id": "no_network",
+        "items": [
+          {
+            "is_gold": true
+          }
+        ]
+      }
+    ]
+  }
+]

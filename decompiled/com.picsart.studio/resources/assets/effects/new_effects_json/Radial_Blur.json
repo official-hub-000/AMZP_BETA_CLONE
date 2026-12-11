@@ -1,0 +1,91 @@
+{
+    "graph": {
+        "castedBlur": {
+            "inputs": {
+                "input": "params:blur.value"
+            },
+            "kernel": "Cast"
+        },
+        "point": {
+            "inputs": {
+                "point": "params:point.value"
+            },
+            "kernel": "NewPointFloat"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "radialBlur.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        },
+        "radialBlur": {
+            "inputs": {
+                "blur": "castedBlur.output",
+                "centerX": "point.x",
+                "centerY": "point.y",
+                "source": "inputs:input_image.value"
+            },
+            "kernel": "RadialBlurEffect"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "name": "Radial_Blur",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "blur",
+            "type": "int",
+            "value": 20
+        },
+        {
+            "min_max": [
+                [
+                    0,
+                    0
+                ],
+                [
+                    100,
+                    100
+                ]
+            ],
+            "name": "point",
+            "type": "point",
+            "value": [
+                50,
+                50
+            ]
+        }
+    ],
+    "patches": [
+        {
+            "name": "cache"
+        },
+        {
+            "name": "blend",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

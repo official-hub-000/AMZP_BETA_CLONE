@@ -1,0 +1,52 @@
+package com.google.android.gms.internal.ads;
+
+/* JADX INFO: loaded from: classes5.dex */
+public final class zzrb {
+    private boolean zza;
+    private boolean zzb;
+    private boolean zzc;
+    private int zzd = 0;
+
+    public final zzrb zza(boolean z) {
+        this.zza = z;
+        return this;
+    }
+
+    public final zzrb zzb(boolean z) {
+        this.zzb = z;
+        return this;
+    }
+
+    public final zzrb zzc(boolean z) {
+        this.zzc = z;
+        return this;
+    }
+
+    public final zzrb zzd(int i) {
+        this.zzd = i;
+        return this;
+    }
+
+    public final zzrc zze() {
+        if (this.zza || !(this.zzb || this.zzc)) {
+            return new zzrc(this, null);
+        }
+        throw new IllegalStateException("Secondary offload attribute fields are true but primary isFormatSupportedForOffload is false");
+    }
+
+    public final /* synthetic */ boolean zzf() {
+        return this.zza;
+    }
+
+    public final /* synthetic */ boolean zzg() {
+        return this.zzb;
+    }
+
+    public final /* synthetic */ boolean zzh() {
+        return this.zzc;
+    }
+
+    public final /* synthetic */ int zzi() {
+        return this.zzd;
+    }
+}

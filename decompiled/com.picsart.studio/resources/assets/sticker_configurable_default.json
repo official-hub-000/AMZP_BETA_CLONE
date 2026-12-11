@@ -1,0 +1,155 @@
+{
+  "order": [
+    "opacity",
+    "adjust",
+    "effects",
+    "blend",
+    "flip_rotate",
+    "color",
+    "border",
+    "shadow"
+  ],
+  "enable_transparent_area_trimming": false,
+  "landing_tool": "opacity",
+  "items": [
+    {
+      "key": "similar",
+      "default_icon": "icon_hearts_similar",
+      "localization": "__stickers_similar__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false,
+      "editor": "photo"
+    },
+    {
+      "key": "adjust",
+      "default_icon": "icon_adjust",
+      "localization": "__tool_colorAdjustment__",
+      "is_premium": false,
+      "is_selectable": false,
+      "show_onboarding": false,
+      "subscription_on_try": false,
+      "editor": "photo"
+    },
+    {
+      "key": "effects",
+      "default_icon": "icon_effects",
+      "localization": "__effects__",
+      "is_premium": false,
+      "is_selectable": false,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "color",
+      "default_icon": "icon_color",
+      "localization": "__gen_color__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "alignment",
+      "default_icon": "icon_alignment",
+      "localization": "__add_objects_alignment__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false,
+      "editor": "photo"
+    },
+    {
+      "key": "border",
+      "default_icon": "icon_border",
+      "localization": "__gen_border__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false,
+      "specifications": {
+        "method" : "vectorizer"
+      }
+    },
+    {
+      "key": "opacity",
+      "default_icon": "icon_opacity",
+      "localization": "__gen_opacity__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "blend",
+      "default_icon": "icon_blending",
+      "localization": "__add_text_blend__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "flip_rotate",
+      "default_icon": "icon_rotate",
+      "localization": "__flip_rotate__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "shadow",
+      "default_icon": "icon_shadow_out",
+      "localization": "__add_text_shadow__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false,
+      "editor": "photo"
+    },
+    {
+      "key": "stretch",
+      "default_icon": "icon_stretch_wrap",
+      "localization": "__tool_stretch__",
+      "is_premium": false,
+      "is_selectable": false,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "beautify",
+      "default_icon": "icon_retouch",
+      "localization": "__beautify_retouch_new_name__",
+      "is_premium": false,
+      "is_selectable": false,
+      "show_onboarding": false,
+      "subscription_on_try": false,
+      "specifications": {
+        "subscription_on_parent_apply": false
+      }
+    },
+    {
+      "key": "tool_remove",
+      "default_icon": "icon_remove",
+      "localization": "__gen_remove__",
+      "subscription_on_try": false,
+      "is_premium" : true,
+      "is_selectable": false,
+      "badge": "crown",
+      "specifications": {
+        "subscription_on_parent_apply": false
+      }
+    },
+    {
+      "key": "crop",
+      "default_icon": "icon_crop",
+      "localization": "__gen_crop__",
+      "is_premium": false,
+      "is_selectable": false,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    }
+  ]
+}

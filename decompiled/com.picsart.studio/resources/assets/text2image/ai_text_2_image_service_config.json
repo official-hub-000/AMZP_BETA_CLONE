@@ -1,0 +1,6 @@
+{
+  "publicity_maker_config": {
+    "base_url": "https://ai.picsart.com/gw1/text-to-image-middleware/v3/",
+    "service_path": "photos/visibility"
+  }
+}

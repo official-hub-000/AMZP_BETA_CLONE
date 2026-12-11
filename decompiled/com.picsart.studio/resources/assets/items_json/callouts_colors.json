@@ -1,0 +1,1053 @@
+[
+  {
+    "name": "i_message_1",
+    "color": [
+      {
+        "color": [
+          "#E0DFE4"
+        ],
+        "font_color": "#000000"
+      },
+      {
+        "color": [
+          "#5396EA"
+        ],
+        "font_color": "#ffffff"
+      },
+      {
+        "color": [
+          "#262628"
+        ],
+        "font_color": "#ffffff"
+      },
+      {
+        "color": [
+          "#15C668"
+        ],
+        "font_color": "#ffffff"
+      }
+    ]
+  },
+
+  {
+    "name": "i_message_2",
+    "color": [
+      {
+        "color": [
+          "#5396EA"
+        ],
+        "font_color": "#ffffff"
+      },
+      {
+        "color": [
+          "#E0DFE4"
+        ],
+        "font_color": "#000000"
+      },
+      {
+        "color": [
+          "#262628"
+        ],
+        "font_color": "#ffffff"
+      },
+      {
+        "color": [
+          "#15C668"
+        ],
+        "font_color": "#ffffff"
+      }
+    ]
+  },
+
+
+
+  {
+    "name": "i_message_4",
+    "color": [
+      {
+        "color": [
+          "#E0DFE4"
+        ],
+        "font_color": "#000000"
+      },
+      {
+        "color": [
+          "#5396EA"
+        ],
+        "font_color": "#ffffff"
+      },
+      {
+        "color": [
+          "#262628"
+        ],
+        "font_color": "#ffffff"
+      },
+      {
+        "color": [
+          "#15C668"
+        ],
+        "font_color": "#ffffff"
+      }
+    ]
+  },
+
+  {
+    "name": "i_message_3",
+    "color": [
+      {
+        "color": [
+          "#5396EA"
+        ],
+        "font_color": "#ffffff"
+      },
+      {
+        "color": [
+          "#E0DFE4"
+        ],
+        "font_color": "#000000"
+      },
+      {
+        "color": [
+          "#262628"
+        ],
+        "font_color": "#ffffff"
+      },
+      {
+        "color": [
+          "#15C668"
+        ],
+        "font_color": "#ffffff"
+      }
+    ]
+  },
+
+
+  {
+    "name": "valentine_1",
+    "color": [
+      {
+        "color": [
+          "#a137b7"
+        ],
+        "font_color": "#ffffff"
+      },
+      {
+        "color": [
+          "#f92d63"
+        ],
+        "font_color": "#ffffff"
+      },
+      {
+        "color": [
+          "#f22a7b"
+        ],
+        "font_color": "#ffdcec"
+      },
+      {
+        "color": [
+          "#ffbc45"
+        ],
+        "font_color": "#0aa9b3"
+      },
+      {
+        "color": [
+          "#1eb465"
+        ],
+        "font_color": "#ffffff"
+      },
+      {
+        "color": [
+          "#0aa9b3"
+        ],
+        "font_color": "#ffc85a"
+      },
+      {
+        "color": [
+          "#19199e"
+        ],
+        "font_color": "#88eeff"
+      },
+      {
+        "color": [
+          "#000000"
+        ],
+        "font_color": "#ffffff"
+      }
+    ]
+  },
+  {
+    "name": "valentine_2",
+    "color": [
+      {
+        "color": [
+          "#ffffff"
+        ],
+        "font_color": "#000000",
+        "stroke_color": "#000000",
+        "overlay_color": "#000000"
+      },
+
+      {
+        "color": [
+          "#0aa9b3"
+        ],
+        "font_color": "#ffffff",
+        "stroke_color": "#ffffff",
+        "overlay_color": "#ffffff"
+      },
+      {
+        "color": [
+          "#668eff"
+        ],
+        "font_color": "#ffffff",
+        "stroke_color": "#ffffff",
+        "overlay_color": "#ffffff"
+      },
+      {
+        "color": [
+          "#ff64ab"
+        ],
+        "font_color": "#ffffff",
+        "stroke_color": "#ffffff",
+        "overlay_color": "#ffffff"
+      },
+      {
+        "color": [
+          "#5f2a77"
+        ],
+        "font_color": "#ffffff",
+        "stroke_color": "#ffffff",
+        "overlay_color": "#ffffff"
+      },
+      {
+        "color": [
+          "#ffbc00"
+        ],
+        "font_color": "#ffffff",
+        "stroke_color": "#ffffff",
+        "overlay_color": "#ffffff"
+      }
+    ]
+  },
+  {
+    "name": "valentine_3",
+    "color": [
+      {
+        "color": [
+          "#ff7dc4"
+        ],
+        "font_color": "#000000",
+        "overlay_color": "#000000"
+      },
+      {
+        "color": [
+          "#ff0043"
+        ],
+        "font_color": "#ffffff",
+        "overlay_color": "#000000"
+      },
+      {
+        "color": [
+          "#b342ce"
+        ],
+        "font_color": "#ffffff",
+        "overlay_color": "#000000"
+      },
+      {
+        "color": [
+          "#ffb600"
+        ],
+        "font_color": "#000000",
+        "overlay_color": "#000000"
+      },
+      {
+        "color": [
+          "#00c2d1"
+        ],
+        "font_color": "#ffffff",
+        "overlay_color": "#000000"
+      },
+      {
+        "color": [
+          "#00fff2"
+        ],
+        "font_color": "#000000",
+        "overlay_color": "#000000"
+      },
+      {
+        "color": [
+          "#bfb2d8"
+        ],
+        "font_color": "#000000",
+        "overlay_color": "#000000"
+      },
+      {
+        "color": [
+          "#ffffff"
+        ],
+        "font_color": "#000000",
+        "overlay_color": "#000000"
+      }
+    ]
+  },
+
+  {
+    "name":"callout_1",
+    "color":[
+      {
+        "color":[
+          "#fc636b",
+          "#fd6d92",
+          "#ffb900"
+        ]
+      },
+
+      {
+        "color":[
+          "#fc00ff",
+          "#00dbde"
+        ]
+      },
+
+      {
+        "color":[
+          "#00c8ff",
+          "#0200e7"
+        ]
+      },
+
+      {
+        "color":[
+          "#feed00",
+          "#fc8b22",
+          "#fa1c2f"
+        ]
+      },
+
+      {
+        "color":[
+          "#ec38bc",
+          "#4e03c0"
+        ]
+      },
+
+      {
+        "color":[
+          "#008b9d",
+          "#a0d33d"
+        ]
+      },
+
+      {
+        "color":[
+          "#ee0979",
+          "#ff6a00"
+        ]
+      },
+
+      {
+        "color":[
+          "#1f8dff",
+          "#12c5fa",
+          "#a6ff3d"
+        ]
+      }
+    ]
+  },
+
+  {
+    "name":"callout_2",
+    "color":[
+      {
+        "color":[
+          "#ffffff"
+        ],
+        "font_color":"#000000"
+      },
+
+      {
+        "color":[
+          "#ebe88b",
+          "#0292ff"
+        ],
+        "font_color":"#ffffff"
+      },
+
+      {
+        "color":[
+          "#fd6d9a",
+          "#eb636b",
+          "#d2b900"
+        ],
+        "font_color":"#ffffff"
+      },
+
+      {
+        "color":[
+          "#28bdc9",
+          "#c06fff",
+          "#fe4a85"
+        ],
+        "font_color":"#ffffff"
+      },
+
+      {
+        "color":[
+          "#00c8ff",
+          "#0200e7"
+        ],
+        "font_color":"#ffffff"
+      },
+
+      {
+        "color":[
+          "#65c9ba",
+          "#01adac",
+          "#16427c"
+        ],
+        "font_color":"#ffffff"
+      },
+
+      {
+        "color":["#ffce00"],
+        "font_color":"#000000"
+      },
+
+      {
+        "color":["#cc0070"],
+        "font_color":"#ffffff"
+      },
+
+      {
+        "color":["#6e2296"],
+        "font_color":"#ffffff"
+      },
+
+      {
+        "color":["#000000"],
+        "font_color":"#ffffff"
+      },
+
+      {
+        "color":["#bcbcbc"],
+        "font_color":"#ffffff",
+        "opacity":"50"
+      }
+    ]
+  },
+
+  {
+    "name":"callout_3",
+    "color":[
+      {
+        "color":[
+          "#612d90"
+        ],
+        "font_color":"#ffffff",
+        "stroke_color":"#32085e",
+        "overlay_color":"#32085e"
+      },
+
+      {
+        "color":[
+          "#acada3"
+        ],
+        "font_color":"#000000",
+        "stroke_color":"#000000",
+        "overlay_color":"#000000"
+      },
+
+      {
+        "color":[
+          "#bb2727"
+        ],
+        "font_color":"#ffffff",
+        "stroke_color":"#890000",
+        "overlay_color":"#890000"
+      },
+
+      {
+        "color":[
+          "#01adac"
+        ],
+        "font_color":"#ffffff",
+        "stroke_color":"#2b8986",
+        "overlay_color":"#2b8986"
+      },
+
+      {
+        "color":[
+          "#006db7"
+        ],
+        "font_color":"#ffffff",
+        "stroke_color":"#0864ad",
+        "overlay_color":"#0864ad"
+      },
+
+      {
+        "color":[
+          "#ffd200"
+        ],
+        "font_color":"#000000",
+        "stroke_color":"#000000",
+        "overlay_color":"#000000"
+      },
+
+      {
+        "color":[
+          "#e75180"
+        ],
+        "font_color":"#ffffff",
+        "stroke_color":"#bf0a4b",
+        "overlay_color":"#bf0a4b"
+      },
+
+      {
+        "color":[
+          "#b21b79"
+        ],
+        "font_color":"#ffffff",
+        "stroke_color":"#680447",
+        "overlay_color":"#680447"
+      }
+    ]
+  },
+
+  {
+    "name":"callout_4",
+    "color":[
+      {
+        "color":[
+          "#ffffff"
+        ],
+        "font_color":"#000000",
+        "stroke_color":"#000000"
+      },
+
+      {
+        "color":[
+          "#bd2727"
+        ],
+        "font_color":"#ffffff",
+        "stroke_color":"#ffffff"
+      },
+
+      {
+        "color":[
+          "#606060"
+        ],
+        "font_color":"#ffffff",
+        "stroke_color":"#ffffff"
+      },
+
+      {
+        "color":[
+          "#dd2a6b"
+        ],
+        "font_color":"#ffffff",
+        "stroke_color":"#ffffff"
+      },
+
+      {
+        "color":[
+          "#19199e"
+        ],
+        "font_color":"#ffffff",
+        "stroke_color":"#ffffff"
+      },
+
+      {
+        "color":[
+          "#5f2a77"
+        ],
+        "font_color":"#ffffff",
+        "stroke_color":"#ffffff"
+      },
+
+      {
+        "color":[
+          "#ff7300"
+        ],
+        "font_color":"#ffffff",
+        "stroke_color":"#ffffff"
+      },
+
+      {
+        "color":[
+          "#000000"
+        ],
+        "font_color":"#ffffff",
+        "stroke_color":"#ffffff"
+      }
+    ]
+  },
+
+  {
+    "name":"callout_5",
+    "color":[
+      {
+        "color":[
+          "#c773d1"
+        ],
+        "font_color":"#e9edff",
+        "shadow_color":"#7855a0"
+      },
+
+
+      {
+        "color":[
+          "#9ccd33"
+        ],
+        "font_color":"#ffffff",
+        "shadow_color":"#00aaa1"
+      },
+
+      {
+        "color":[
+          "#0aa9b3"
+        ],
+        "font_color":"#ffffff",
+        "shadow_color":"#f7a51b"
+      },
+
+      {
+        "color":[
+          "#0864ad"
+        ],
+        "font_color":"#ffffff",
+        "shadow_color":"#ff817b"
+      },
+
+      {
+        "color":[
+          "#fc4747"
+        ],
+        "font_color":"#ffffff",
+        "shadow_color":"#21c5f3"
+      },
+
+      {
+        "color":[
+          "#000000"
+        ],
+        "font_color":"#ffffff",
+        "shadow_color":"#ff00a4"
+      },
+
+      {
+        "color":[
+          "#ffce00"
+        ],
+        "font_color":"#f5792e",
+        "shadow_color":"#12acd0"
+      },
+
+      {
+        "color":[
+          "#ff6d2c"
+        ],
+        "font_color":"#ffec00",
+        "shadow_color":"#02ceff"
+      }
+    ]
+  },
+
+  {
+    "name":"callout_6",
+    "color":[
+      {
+        "color":[
+          "#ffffff"
+        ],
+        "font_color":"#000000",
+        "stroke_color":"#000000"
+      },
+
+      {
+        "color":[
+          "#00e5e5"
+        ],
+        "font_color":"#000000",
+        "stroke_color":"#000000"
+      },
+
+      {
+        "color":[
+          "#9ccd33"
+        ],
+        "font_color":"#000000",
+        "stroke_color":"#000000"
+      },
+
+      {
+        "color":[
+          "#ffd200"
+        ],
+        "font_color":"#000000",
+        "stroke_color":"#000000"
+      },
+
+      {
+        "color":[
+          "#000000"
+        ],
+        "font_color":"#ffffff",
+        "stroke_color":"#ffffff"
+      },
+
+      {
+        "color":[
+          "#ff3993"
+        ],
+        "font_color":"#000000",
+        "stroke_color":"#000000"
+      },
+
+      {
+        "color":[
+          "#612d90"
+        ],
+        "font_color":"#ffffff",
+        "stroke_color":"#000000"
+      },
+
+      {
+        "color":[
+          "#004ecc"
+        ],
+        "font_color":"#ffffff",
+        "stroke_color":"#000000"
+      }
+    ]
+  },
+
+  {
+    "name":"callout_7",
+    "color":[
+      {
+        "color":[
+          "#19199e"
+        ],
+        "font_color":"#02ceff",
+        "overlay_color":"#00e1ff"
+      },
+
+
+      {
+        "color":[
+          "#fcc808"
+        ],
+        "font_color":"#0090a3",
+        "overlay_color":"#ffec9c"
+      },
+
+      {
+        "color":[
+          "#5f2a77"
+        ],
+        "font_color":"#ffffff",
+        "overlay_color":"#995ee5"
+      },
+
+      {
+        "color":[
+          "#6873b4"
+        ],
+        "font_color":"#ffffff",
+        "overlay_color":"#a7b3d8"
+      },
+
+      {
+        "color":[
+          "#ed5754"
+        ],
+        "font_color":"#ffffff",
+        "overlay_color":"#f9af9d"
+      },
+
+      {
+        "color":[
+          "#5b5b50"
+        ],
+        "font_color":"#ffffff",
+        "overlay_color":"#d3d1d1"
+      },
+
+      {
+        "color":[
+          "#1eb465"
+        ],
+        "font_color":"#ffffff",
+        "overlay_color":"#abd8bd"
+      },
+
+      {
+        "color":[
+          "#ed96b5"
+        ],
+        "font_color":"#f22a7b",
+        "overlay_color":"#f9cade"
+      }
+    ]
+  },
+
+  {
+    "name":"callout_8",
+    "color":[
+      {
+        "color":[
+          "#fc00ff",
+          "#00dbde"
+        ]
+      },
+
+      {
+        "color":[
+          "#ee0979",
+          "#ff6a00"
+        ]
+      },
+
+      {
+        "color":[
+          "#00c8ff",
+          "#0200e7"
+        ]
+      },
+
+      {
+        "color":[
+          "#008b9b",
+          "#a0d33d"
+        ]
+      },
+
+      {
+        "color":[
+          "#fc636b",
+          "#fd6d92",
+          "#ffb900"
+        ]
+      },
+
+      {
+        "color":[
+          "#ec38bc",
+          "#4e03c0"
+        ]
+      },
+
+      {
+        "color":[
+          "#feed00",
+          "#fc8b22",
+          "#fa1c2f"
+        ]
+      },
+
+      {
+        "color":[
+          "#dce9ce",
+          "#01adac",
+          "#162e7c"
+        ]
+      }
+    ]
+  },
+
+  {
+    "name": "callout_9",
+    "color": [
+      {
+        "color": ["#ffffff"],
+        "font_color": "#000000",
+        "stroke_color": "#000000"
+      },
+
+      {
+        "color": ["#7b00fc"],
+        "font_color": "#ffffff",
+        "stroke_color": "#ffffff"
+      },
+
+      {
+        "color": ["#00e5e5"],
+        "font_color": "#000000",
+        "stroke_color": "#000000"
+      },
+
+      {
+        "color": ["#9ccd33"],
+        "font_color": "#000000",
+        "stroke_color": "#000000"
+      },
+
+      {
+        "color": ["#ff3993"],
+        "font_color": "#000000",
+        "stroke_color": "#000000"
+      },
+
+      {
+        "color": ["#000000"],
+        "font_color": "#ffffff",
+        "stroke_color": "#ffffff"
+      },
+
+      {
+        "color": ["#ffce00"],
+        "font_color": "#000000",
+        "stroke_color": "#000000"
+      },
+
+      {
+        "color": ["#ff7300"],
+        "font_color": "#ffffff",
+        "stroke_color": "#ffffff"
+      }
+    ]
+  },
+
+  {
+    "name": "callout_10",
+    "color": [
+      {
+        "color": ["#19d8dd"]
+      },
+
+      {
+        "color": ["#f99dc2"]
+      },
+
+      {
+        "color": ["#7855a0"]
+      },
+
+      {
+        "color": ["#ffffff"]
+      },
+
+      {
+        "color": ["#21f996"]
+      },
+
+      {
+        "color": ["#bab9b9"]
+      },
+
+      {
+        "color": ["#fece30"]
+      },
+
+      {
+        "color": ["#fc7644"]
+      }
+    ]
+  },
+
+  {
+    "name": "callout_11",
+    "color": [
+      {
+        "color": ["#21c5f3"],
+        "font_color": "#ffffff",
+        "stroke_color":"#0864ad",
+        "shadow_color": "#0864ad"
+      },
+
+      {
+        "color": ["#ffffff"],
+        "font_color": "#000000",
+        "stroke_color":"#000000",
+        "shadow_color": "#000000"
+      },
+
+      {
+        "color": ["#c773d1"],
+        "font_color": "#ffffff",
+        "stroke_color":"#7855a0",
+        "shadow_color": "#7855a0"
+      },
+
+      {
+        "color": ["#fece30"],
+        "font_color": "#f5792e",
+        "stroke_color":"#12acd0",
+        "shadow_color": "#12acd0"
+      },
+
+      {
+        "color": ["#9ccd33"],
+        "font_color": "#ffffff",
+        "stroke_color":"#00aaa1",
+        "shadow_color": "#00aaa1"
+      },
+
+      {
+        "color": ["#0aa9b3"],
+        "font_color": "#ffffff",
+        "stroke_color":"#f7a51b",
+        "shadow_color": "#f7a51b"
+      },
+
+      {
+        "color": ["#f95895"],
+        "font_color": "#ffffff",
+        "stroke_color":"#f9cade",
+        "shadow_color": "#f9cade"
+      },
+
+      {
+        "color": ["#000000"],
+        "font_color": "#ffffff",
+        "stroke_color":"#ffffff",
+        "shadow_color": "#ffffff"
+      }
+    ]
+  },
+
+  {
+    "name": "callout_12",
+    "color": [
+      {
+        "color": ["#ffffff"],
+        "font_color": "#000000"
+      },
+
+      {
+        "color": ["#00cfff"],
+        "font_color": "#000000"
+      },
+
+      {
+        "color": ["#008988"],
+        "font_color": "#ffffff"
+      },
+
+      {
+        "color": ["#ffc708"],
+        "font_color": "#000000"
+      },
+
+      {
+        "color": ["#ff3691"],
+        "font_color": "#000000"
+      },
+
+      {
+        "color": ["#818282"],
+        "font_color": "#ffffff"
+      },
+
+      {
+        "color": ["#612c90"],
+        "font_color": "#ffffff"
+      },
+
+      {
+        "color": ["#ff7300"],
+        "font_color": "#ffffff"
+      }
+    ]
+  }
+]

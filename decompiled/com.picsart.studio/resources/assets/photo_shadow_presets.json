@@ -1,0 +1,65 @@
+[
+  {
+    "id": "1",
+    "shadowOffsetX": 21,
+    "shadowOffsetY": 15,
+    "blur": 70,
+    "opacity": 70,
+    "color": "#000000",
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/0d77830e-c902-405e-ba8d-d024191f8c21.png"
+  },
+  {
+    "id": "2",
+    "shadowOffsetX": 0,
+    "shadowOffsetY": 15,
+    "blur": 70,
+    "opacity": 70,
+    "color": "#000000",
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/60ba97c0-2754-44b9-896f-35171629b5d1.png"
+  },
+  {
+    "id": "3",
+    "shadowOffsetX": -21,
+    "shadowOffsetY": 15,
+    "blur": 70,
+    "opacity": 70,
+    "color": "#000000",
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/e39b1306-94ed-45c9-b41c-2a169146fbe1.png"
+  },
+  {
+    "id": "4",
+    "shadowOffsetX": 21,
+    "shadowOffsetY": 0,
+    "blur": 70,
+    "opacity": 70,
+    "color": "#000000",
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/b5908ac1-c4df-4388-b443-bd52b7ab84f3.png"
+  },
+  {
+    "id": "5",
+    "shadowOffsetX": -21,
+    "shadowOffsetY": 0,
+    "blur": 70,
+    "opacity": 70,
+    "color": "#000000",
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/2f341446-2269-408d-af2e-5a4a6c3af76a.png"
+  },
+  {
+    "id": "6",
+    "shadowOffsetX": 0,
+    "shadowOffsetY": 0,
+    "blur": 100,
+    "opacity": 90,
+    "color": "#000000",
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/cae12362-1648-45c9-99b9-5424891c3202.png"
+  },
+  {
+    "id": "7",
+    "shadowOffsetX": 0,
+    "shadowOffsetY": 0,
+    "blur": 100,
+    "opacity": 90,
+    "color": "#FFFFFF",
+    "icon": "https://cdn-cms-uploads.picsart.com/cms-uploads/0e017dc2-33b2-41d6-bd36-0dd2203b7665.png"
+  }
+]

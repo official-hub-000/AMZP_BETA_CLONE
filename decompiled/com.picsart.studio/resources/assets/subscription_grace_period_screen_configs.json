@@ -1,0 +1,57 @@
+{
+  "period": 7,
+  "start": {
+    "enabled": true,
+    "title": "__monetization_oops__",
+    "sub_title": "__monetization_payment_failed__",
+    "icon": "https://cdn130.picsart.com/75221518015278216369.json",
+    "icon_type": "lottie",
+    "description": "__monetization_premium_access__",
+    "action_button": {
+      "title": "__monetization_fix_payment__",
+      "color": "#158380",
+      "action": "fix_payment",
+      "text_color": "#FFFFFF"
+    },
+    "skip_button": {
+      "title": "__gen_skip__",
+      "text_color": "#158380"
+    }
+  },
+  "middle": {
+    "enabled": true,
+    "title": "__monetization_oops__",
+    "sub_title": "__monetization_payment_failed__",
+    "icon": "https://cdn130.picsart.com/75221518015278216369.json",
+    "icon_type": "lottie",
+    "description": "__monetization_time_for_premium_features__",
+    "action_button": {
+      "title": "__monetization_fix_payment__",
+      "color": "#158380",
+      "action": "fix_payment",
+      "text_color": "#FFFFFF"
+    },
+    "skip_button": {
+      "title": "__gen_skip__",
+      "text_color": "#158380"
+    }
+  },
+  "end": {
+    "enabled": true,
+    "title": "__monetization_oops__",
+    "sub_title": "__monetization_payment_failed__",
+    "icon": "https://cdn130.picsart.com/75221518015278216369.json",
+    "icon_type": "lottie",
+    "description": "__monetization_hurry_up__",
+    "action_button": {
+      "title": "__monetization_fix_payment__",
+      "color": "#158380",
+      "action": "fix_payment",
+      "text_color": "#FFFFFF"
+    },
+    "skip_button": {
+      "title": "__gen_skip__",
+      "text_color": "#158380"
+    }
+  }
+}

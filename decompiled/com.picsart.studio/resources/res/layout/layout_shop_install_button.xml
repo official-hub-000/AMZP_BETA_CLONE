@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:id="@+id/shop_install_button_container"
+    android:background="@drawable/shop_button_blue_background_fill"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:foreground="?android:attr/selectableItemBackground">
+    <TextView
+        android:textSize="@dimen/textSize_18"
+        android:textColor="@color/white"
+        android:layout_gravity="center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/gen_install"
+        android:textAllCaps="true"
+        android:fontFamily="@font/medium"/>
+</FrameLayout>

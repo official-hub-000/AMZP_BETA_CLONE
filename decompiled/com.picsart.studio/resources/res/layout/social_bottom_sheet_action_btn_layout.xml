@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <View
+        android:id="@+id/bottom_divider"
+        android:background="#eeeeef"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"/>
+    <com.picsart.studio.reusableviews.button.PicsartButton
+        android:id="@+id/action_btn"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_margin="16dp"
+        app:button_text="@string/gen_done"
+        app:button_type="large"
+        app:button_view_type="blue"/>
+</LinearLayout>

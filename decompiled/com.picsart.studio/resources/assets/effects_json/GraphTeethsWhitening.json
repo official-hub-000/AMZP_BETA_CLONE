@@ -1,0 +1,93 @@
+{
+    "name": "GraphTeethsWhitening",
+    "mipmap": {
+        "large": [-1],
+        "medium": [-1],
+        "small": [-1]
+    },
+    "types": {
+        "arrayType": {
+            "values": [],
+            "type": "Array"
+        },
+        "fadeInvert50pType": {
+            "priority": 1000,
+            "maxValue": 70,
+            "value": 35,
+            "parameterType": "kParameterInvertFade",
+            "type": "Int",
+            "minValue": 0
+        }
+    },
+    "graph": {
+        "source": {
+            "kernel": "Image"
+        },
+        "mask": {
+            "kernel": "TeethMask",
+            "inputs": {
+                "source" : "source.value",
+                "rects": {},
+                "landmarks": {}
+            }
+        },
+        "maskBuffer": {
+            "kernel": "Image",
+            "inputs": {
+                "value": "mask.output"
+            }
+        },
+
+        "BrightnessContrast": {
+            "kernel": "BrightnessContrast",
+            "inputs": {
+                "brightness":{"value":41.0},
+                "contrast" : {"value":-9.0}
+            }
+        },
+        "ImageTableLookUp": {
+            "kernel": "ImageTableLookUp",
+            "inputs": {
+                "source":"source.value",
+                "rgb": "BrightnessContrast.lut"
+            }
+        },
+        "hsl" : {
+            "kernel": "HSL",
+            "inputs": {
+                "source": "ImageTableLookUp.output",
+                "hue": {"value": 0.469},
+                "saturation": {"value": 0.43},
+                "lightness": {"value": 0.625}
+
+            }
+        },
+        "destination": {
+            "kernel": "Image",
+            "inputs": {
+                "value": "hsl.output"
+            }
+        }
+    },
+    "params": {
+        "whiten": "fadeInvert50pType",
+        "faceRects": {
+            "base": "arrayType",
+            "graphNode": "mask->rects"
+        },
+        "facelandmarks": {
+            "base": "arrayType",
+            "graphNode": "mask->landmarks"
+        },
+        "brushMode": {
+            "type": "Enum",
+            "value": 1,
+            "parameterType": "kParameterMaskMode",
+            "enumValues": [
+                "Mask",
+                "Effect"
+            ],
+            "private": true
+        }
+    }
+}

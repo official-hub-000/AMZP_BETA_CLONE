@@ -1,0 +1,6 @@
+package myobfuscated.Te;
+
+/* JADX INFO: loaded from: classes.dex */
+public interface e {
+    Object apply(Object obj);
+}

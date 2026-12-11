@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="@drawable/toast_background"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:maxWidth="552dp"
+    android:elevation="4dp">
+    <TextView
+        android:textSize="@dimen/textSize_16"
+        android:textStyle="bold"
+        android:textColor="@color/toast_title_color"
+        android:id="@+id/toastTitle"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+    <TextView
+        android:textSize="@dimen/textSize_14"
+        android:textColor="@color/toast_body_color"
+        android:id="@+id/toastBody"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+</LinearLayout>

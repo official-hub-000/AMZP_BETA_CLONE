@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:minWidth="280dp">
+    <com.ds.picsart.view.text.PicsartTextView
+        android:gravity="center"
+        android:id="@+id/inputTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+    <com.ds.picsart.view.text.PicsartTextField
+        android:id="@+id/inputField"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+    <com.ds.picsart.view.button.PicsartButton
+        android:id="@+id/inputPositiveButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAllCaps="false"/>
+    <com.ds.picsart.view.button.PicsartButton
+        android:id="@+id/inputNegativeButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAllCaps="false"/>
+</LinearLayout>

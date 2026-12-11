@@ -1,0 +1,119 @@
+{
+  "name": "Dispersion",
+  "localizedNameKey": "effect_dispersion",
+  "disableMask": true,
+  "types": {
+    "int50pType": {
+      "maxValue": 100,
+      "value": 50,
+      "type": "Int",
+      "minValue": 0
+    },
+    "fade0pType": {
+      "priority": 1000,
+      "maxValue": 100,
+      "value": 0,
+      "parameterType": "kParameterFade",
+      "type": "Int",
+      "minValue": 0,
+      "private": false
+    }
+  },
+  "params": {
+    "fade": "fade0pType",
+    "stretch": {
+      "base":"int50pType",
+      "priority": 20
+    },
+    "rotatability": {
+      "base": "int50pType",
+      "value": 0,
+      "private":true,
+      "priority": 50
+    },
+    "direction": {
+      "base": "int50pType",
+      "value": 0,
+      "maxValue": 360,
+      "priority": 30
+    },
+    "size": {
+      "base": "int50pType",
+      "value": 25,
+      "priority": 10
+    },
+    "backgroundWidth": {
+      "base": "int50pType",
+      "private": true
+    },
+    "shape": {
+      "type": "Enum",
+      "value": 0,
+      "enumValues": [
+        "Pyramid",
+        "Cube"
+      ],
+      "private": true
+    },
+    "autoDirection": {
+      "type": "Bool",
+      "value": true,
+      "private": true
+    },
+    "brushMode": {
+      "type": "Enum",
+      "value": 0,
+      "parameterType": "kParameterMaskMode",
+      "enumValues": [
+        "Effect",
+        "Mask"
+      ],
+      "private": true
+    },
+    "maskColor": {
+      "type": "Color",
+      "value": 16711680,
+      "private":true
+    },
+    "maskOpacity": {
+      "maxValue": 100,
+      "value": 50,
+      "type": "Float",
+      "minValue": 0,
+      "private":true
+    },
+    "blendmode": {
+      "priority": 1500,
+      "type": "Enum",
+      "value": 0,
+      "parameterType": "kParameterBlendMode",
+      "enumValues": [
+        "Normal",
+        "Multiply",
+        "Screen",
+        "Overlay",
+        "Darken",
+        "Lighten",
+        "ColorDodge",
+        "ColorBurn",
+        "SoftLight",
+        "HardLight",
+        "Difference",
+        "Exclusion",
+        "Clear",
+        "Copy",
+        "SourceIn",
+        "SourceOut",
+        "SourceAtop",
+        "DestinationOver",
+        "DestinationIn",
+        "DestinationOut",
+        "DestinationAtop",
+        "XOR",
+        "PlusDarker",
+        "PlusLighte"
+      ],
+      "private": false
+    }
+  }
+}

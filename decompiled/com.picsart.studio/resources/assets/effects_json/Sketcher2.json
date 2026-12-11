@@ -1,0 +1,113 @@
+{
+	"name": "Sketcher2",
+	"memory": {
+		"rs": "s+4*s+s"
+	},
+	"types": {
+		"int0pType": {
+			"maxValue": 100,
+			"value": 0,
+			"type": "Int",
+			"minValue": 0
+		},
+		"int20pType": {
+			"maxValue": 100,
+			"value": 20,
+			"type": "Int",
+			"minValue": 0
+		},
+		"fade0pType": {
+			"priority": 1000,
+			"maxValue": 100,
+			"value": 0,
+			"parameterType": "kParameterFade",
+			"type": "Int",
+			"minValue": 0
+		}
+	},
+    "postLowMemoryNotification" : true,
+	"mipmap":{
+		"large":[0, 9],
+        "medium-ios-large":[1, 8]
+	},
+	"params": {
+		"color2": {
+			"type": "Color",
+			"value": 16777215,
+			"localizedNameKey": "effect_param_color2"
+		},
+		"magic1": {
+			"priority": 800,
+			"maxValue": 255,
+			"value": 128,
+			"type": "Int",
+			"minValue": 0,
+			"localizedNameKey": "effect_param_magic1"
+		},
+		"mask1": {
+			"priority": 600,
+			"base": "int20pType",
+			"localizedNameKey": "effect_param_mask1"
+		},
+		"magic2": {
+			"priority": 900,
+			"maxValue": 255,
+			"value": 255,
+			"type": "Int",
+			"minValue": 0,
+			"localizedNameKey": "effect_param_magic2"
+		},
+		"mode": {
+			"private": true,
+			"type": "Enum",
+			"value": 0,
+			"enumValues": [
+				"SKETCHER_MODE_1",
+				"SKETCHER_MODE_2"
+			]
+		},
+		"color1": {
+			"type": "Color",
+			"value": 0,
+			"localizedNameKey": "effect_param_color1"
+		},
+		"fade": "fade0pType",
+		"mask2": {
+			"base": "int0pType",
+			"priority": 700,
+			"localizedNameKey": "effect_param_mask2"
+		},
+		"blendmode": {
+			"priority": 1500,
+			"type": "Enum",
+			"value": 0,
+			"parameterType": "kParameterBlendMode",
+			"enumValues": [
+				"Normal",
+				"Multiply",
+				"Screen",
+				"Overlay",
+				"Darken",
+				"Lighten",
+				"ColorDodge",
+				"ColorBurn",
+				"SoftLight",
+				"HardLight",
+				"Difference",
+				"Exclusion",
+				"Clear",
+				"Copy",
+				"SourceIn",
+				"SourceOut",
+				"SourceAtop",
+				"DestinationOver",
+				"DestinationIn",
+				"DestinationOut",
+				"DestinationAtop",
+				"XOR",
+				"PlusDarker",
+				"PlusLighte"
+			]
+		}
+	}
+}

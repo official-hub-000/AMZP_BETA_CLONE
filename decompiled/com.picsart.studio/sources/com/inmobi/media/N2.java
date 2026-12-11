@@ -1,0 +1,48 @@
+package com.inmobi.media;
+
+import java.util.Map;
+
+/* JADX INFO: loaded from: classes6.dex */
+public final class N2 {
+    public final int a;
+    public final String b;
+    public final Map c;
+
+    public N2(int i, int i2, String str) {
+        str = (i2 & 2) != 0 ? null : str;
+        this.a = i;
+        this.b = str;
+        this.c = null;
+    }
+
+    public N2(int i, String str, Map map) {
+        this.a = i;
+        this.b = str;
+        this.c = map;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof N2)) {
+            return false;
+        }
+        N2 n2 = (N2) obj;
+        return this.a == n2.a && myobfuscated.Rk0.j.e(this.b, n2.b) && myobfuscated.Rk0.j.e(this.c, n2.c);
+    }
+
+    public final int hashCode() {
+        int i = this.a * 31;
+        String str = this.b;
+        int iHashCode = (i + (str == null ? 0 : str.hashCode())) * 31;
+        Map map = this.c;
+        return iHashCode + (map != null ? map.hashCode() : 0);
+    }
+
+    public final String toString() {
+        int i = this.a;
+        String str = this.b;
+        return myobfuscated.p1715qu.f.x(myobfuscated.p1715qu.f.B(i, "BusEvent(eventId=", ", eventMessage=", str, ", eventData="), this.c, ")");
+    }
+}

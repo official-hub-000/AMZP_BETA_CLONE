@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/video_editor_main_graph"
+    app:startDestination="@+id/blooperPreviewFragment">
+    <fragment
+        android:label="@string/blooper_preview_fragment"
+        android:name="com.picsart.video.blooper.blooperFragments.BlooperPreviewFragment"
+        android:id="@+id/blooperPreviewFragment">
+        <argument
+            android:name="argCoordinatorName"
+            android:defaultValue="com.picsart.video.blooper.BlooperPreviewCoordinatorImpl"
+            app:argType="string"
+            app:nullable="true"/>
+        <action
+            android:id="@+id/action_bEPreviewFragment_to_BEExportFragment"
+            app:destination="@+id/blooperExportFragment"/>
+    </fragment>
+    <fragment
+        android:label="@string/blooper_export_fragment"
+        android:name="com.picsart.video.blooper.blooperFragments.BlooperExportFragment"
+        android:id="@+id/blooperExportFragment">
+        <argument
+            android:name="argCoordinatorName"
+            android:defaultValue="com.picsart.video.blooper.BlooperExportNavCoordinatorImpl"
+            app:argType="string"
+            app:nullable="true"/>
+    </fragment>
+</navigation>

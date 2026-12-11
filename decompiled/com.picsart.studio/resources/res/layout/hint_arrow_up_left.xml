@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="start|top"
+    android:orientation="vertical"
+    android:background="@color/transparent"
+    android:paddingTop="@dimen/hint_view_container_padding"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <ImageView
+        android:id="@+id/arrow_image"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/hint_view_image_margin"
+        android:src="@drawable/ic_arrow_curve"
+        android:contentDescription="@null"
+        android:rotation="180"/>
+    <TextView
+        android:textSize="@dimen/textSize_20"
+        android:textColor="@color/hint_view_title_color"
+        android:ellipsize="end"
+        android:gravity="start"
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxWidth="@dimen/hint_view_title_max_width"
+        android:maxHeight="@dimen/hint_view_title_max_height"
+        android:text="shows the place"
+        android:maxLength="@integer/hint_view_title_max_length"
+        android:layout_marginStart="@dimen/hint_view_text_margin"/>
+    <TextView
+        android:textSize="@dimen/textSize_20"
+        android:textColor="@color/hint_view_body_color"
+        android:ellipsize="end"
+        android:gravity="start"
+        android:id="@+id/description"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxWidth="@dimen/hint_view_description_max_width"
+        android:maxHeight="@dimen/hint_view_description_max_height"
+        android:text="gets generated at the start of each"
+        android:maxLength="@integer/hint_view_description_max_length"
+        android:layout_marginStart="@dimen/hint_view_text_margin"/>
+</LinearLayout>

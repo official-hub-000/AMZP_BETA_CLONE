@@ -1,0 +1,68 @@
+{
+    "colorEffectAlgorithm": "saturation",
+    "graph": {
+        "cast_amount": {
+            "inputs": {
+                "input": "params:amount.value"
+            },
+            "kernel": "Cast"
+        },
+        "effect": {
+            "inputs": {
+                "input": "inputs:input_image.value",
+                "saturation": "cast_amount.output"
+            },
+            "kernel": "SaturationEffect"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "effect.output"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "name": "Saturation",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "amount",
+            "type": "int",
+            "value": 70
+        }
+    ],
+    "patches": [
+        {
+            "fade": {
+                "param": {
+                    "private": true
+                }
+            },
+            "name": "blend_fade",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

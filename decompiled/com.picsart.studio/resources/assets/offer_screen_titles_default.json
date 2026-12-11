@@ -1,0 +1,9 @@
+[
+	{
+		"id": "title_pro_id",
+		"title": {
+			"text": "__monetization_upgrade_pro__",
+			"color": "textColors.base"
+		}
+	}
+]

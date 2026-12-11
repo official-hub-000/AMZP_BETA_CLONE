@@ -1,0 +1,22 @@
+{
+  "enabled": true,
+  "title": "__monetization_payment_failed__",
+  "loading_message": "__subscription_take_few_seconds__",
+  "failure_message": "__subscription_try_again_later__",
+  "thank_you_popup_id": "subscription_thank_you",
+  "sub_title": "__monetization_regain_access_picsart_gold__",
+  "icon": "https://cdn130.picsart.com/75221518015278216369.json",
+  "icon_type": "lottie",
+  "description": "__monetization_regain_premium_access__",
+  "footer_text": "__monetization_regain_premium_access__",
+  "action_button": {
+    "title": "__monetization_fix_payment__",
+    "action": "fix_payment",
+    "color": "#158380",
+    "text_color": "#FFFFFF"
+  },
+  "skip_button": {
+    "title": "__gen_skip__",
+    "text_color": "#158380"
+  }
+}

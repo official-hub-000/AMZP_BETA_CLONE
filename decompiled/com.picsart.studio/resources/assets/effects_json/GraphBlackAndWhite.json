@@ -1,0 +1,77 @@
+{
+    "name": "GraphBlackAndWhite",
+    "creator_name": "REffect",
+    "types": {
+        "int50pType": {
+            "maxValue": 100,
+            "value": 0,
+            "type": "Int",
+            "minValue": -100
+        },
+        "int0pType": {
+            "maxValue": 100,
+            "value": 0,
+            "type": "Int",
+            "minValue": 0
+        }
+    },
+    "graph":{
+        "source":{
+            "kernel":"Image"
+        },
+        "blackAndWhite":{
+            "kernel":"BlackAndWhite",
+             "inputs": {
+                "source":"source.value",
+                "reds": {},
+                "oranges": {},
+                "yellows": {},
+                "greens": {},
+                "cyans": {},
+                "blues": {},
+                "purples": {},
+                "magentas": {}
+             }
+        },
+        "destination":{
+            "kernel":"Image",
+            "inputs":{
+                "value":"blackAndWhite.output"
+            }
+        }
+    },
+    "params": {
+        "reds": {
+            "base": "int50pType",
+            "graphNode": "blackAndWhite->reds"
+        },
+        "oranges": {
+            "base": "int50pType",
+            "graphNode": "blackAndWhite->oranges"
+        },
+        "yellows": {
+            "base": "int50pType",
+            "graphNode": "blackAndWhite->yellows"
+        },
+        "greens": {
+            "base": "int50pType",
+            "graphNode": "blackAndWhite->greens"
+        },
+        "cyans": {
+            "base": "int50pType",
+            "graphNode": "blackAndWhite->cyans"
+        },
+        "blues": {
+            "base": "int50pType",
+            "graphNode": "blackAndWhite->blues"
+        },
+        "purples": {
+            "base": "int50pType",
+            "graphNode": "blackAndWhite->purples"
+        },
+        "magentas": {
+            "base": "int50pType",
+            "graphNode": "blackAndWhite->magentas"
+        }
+    }
+}

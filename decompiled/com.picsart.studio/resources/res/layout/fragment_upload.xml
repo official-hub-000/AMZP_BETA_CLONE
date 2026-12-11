@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
+    <View
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bottom_sheet_drag_line_drawable"
+        android:layout_width="48dp"
+        android:layout_height="4dp"/>
+    <com.ds.picsart.view.text.PicsartTextView
+        android:id="@+id/fragment_upload_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/share_upload_files"
+        android:layout_marginStart="16dp"/>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/fragment_upload_recycler_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_large"/>
+    <View
+        android:background="@color/gray_ee"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"/>
+    <com.ds.picsart.view.button.PicsartButton
+        android:id="@+id/fragment_upload_done"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/spacing_large"
+        android:text="@string/gen_done"/>
+</LinearLayout>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fresco="http://schemas.android.com/apk/res-auto"
+    android:gravity="center"
+    android:id="@+id/parent"
+    android:layout_width="250dp"
+    android:layout_height="match_parent"
+    android:foreground="?attr/selectableItemBackground">
+    <com.facebook.drawee.view.SimpleDraweeView
+        android:layout_gravity="center"
+        android:id="@+id/thumbImage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        fresco:actualImageScaleType="centerCrop"
+        fresco:roundedCornerRadius="8dp"/>
+    <TextView
+        android:textSize="14sp"
+        android:textColor="@color/typography"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:layout_gravity="bottom"
+        android:id="@+id/descriptionTxtView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="8dp"
+        android:maxLines="2"
+        android:minEms="2"/>
+</FrameLayout>

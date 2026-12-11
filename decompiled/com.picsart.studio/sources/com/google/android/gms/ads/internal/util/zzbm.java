@@ -1,0 +1,40 @@
+package com.google.android.gms.ads.internal.util;
+
+import android.os.Parcel;
+import android.os.RemoteException;
+import com.google.android.gms.dynamic.IObjectWrapper;
+import com.google.android.gms.internal.ads.zzbel;
+import com.google.android.gms.internal.ads.zzben;
+
+/* JADX INFO: loaded from: classes4.dex */
+public final class zzbm extends zzbel implements zzbo {
+    @Override // com.google.android.gms.ads.internal.util.zzbo
+    public final boolean zze(IObjectWrapper iObjectWrapper, String str, String str2) throws RemoteException {
+        Parcel parcelZza = zza();
+        zzben.zze(parcelZza, iObjectWrapper);
+        parcelZza.writeString(str);
+        parcelZza.writeString(str2);
+        Parcel parcelZzcZ = zzcZ(1, parcelZza);
+        boolean zZza = zzben.zza(parcelZzcZ);
+        parcelZzcZ.recycle();
+        return zZza;
+    }
+
+    @Override // com.google.android.gms.ads.internal.util.zzbo
+    public final void zzf(IObjectWrapper iObjectWrapper) throws RemoteException {
+        Parcel parcelZza = zza();
+        zzben.zze(parcelZza, iObjectWrapper);
+        zzda(2, parcelZza);
+    }
+
+    @Override // com.google.android.gms.ads.internal.util.zzbo
+    public final boolean zzg(IObjectWrapper iObjectWrapper, com.google.android.gms.ads.internal.offline.buffering.zza zzaVar) throws RemoteException {
+        Parcel parcelZza = zza();
+        zzben.zze(parcelZza, iObjectWrapper);
+        zzben.zzc(parcelZza, zzaVar);
+        Parcel parcelZzcZ = zzcZ(3, parcelZza);
+        boolean zZza = zzben.zza(parcelZzcZ);
+        parcelZzcZ.recycle();
+        return zZza;
+    }
+}

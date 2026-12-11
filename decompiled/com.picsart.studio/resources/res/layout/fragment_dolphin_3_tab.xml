@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvCards"
+        android:scrollbars="vertical|horizontal"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+    <com.ds.picsart.view.loader.PicsartLoader
+        android:layout_gravity="center"
+        android:id="@+id/loading_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+    <include
+        android:id="@+id/multiSelect"
+        layout="@layout/fragment_dolphin_3_multi_select"/>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,42 @@
+{
+  "order": [
+    "layout",
+    "thickness",
+    "shadow"
+  ],
+  "landing_tool": "layout",
+  "items": [
+    {
+      "key": "layout",
+      "default_icon": "icon_layout_collage",
+      "localization": "__Layout__",
+      "is_premium": false,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "thickness",
+      "default_icon": "icon_border",
+      "localization": "__Border__",
+      "is_premium": false,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "stroke",
+      "default_icon": "icon_text_stroke",
+      "localization": "__Stroke__",
+      "is_premium": false,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "shadow",
+      "default_icon": "icon_shadow_out",
+      "localization": "__Shadow__",
+      "subscription_on_try": false,
+      "show_onboarding": false,
+      "is_premium": false
+    }
+  ]
+}

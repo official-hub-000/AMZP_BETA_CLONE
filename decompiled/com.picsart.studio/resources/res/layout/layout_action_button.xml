@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/canvas"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.picsart.studio.reusableviews.button.PicsartButton
+        android:layout_gravity="center"
+        android:id="@+id/action_button"
+        android:layout_width="232dp"
+        android:layout_height="36dp"
+        android:layout_marginTop="@dimen/profile_action_button_top_margin"
+        android:layout_marginBottom="16dp"
+        app:button_text_color="@color/white"
+        app:button_view_type="blue"/>
+</LinearLayout>

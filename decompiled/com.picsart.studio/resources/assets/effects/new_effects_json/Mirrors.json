@@ -1,0 +1,94 @@
+{
+    "graph": {
+        "mirror": {
+            "inputs": {
+                "flipMode": "params:flipMode.value",
+                "image": "inputs:input_image.value",
+                "mode": "params:mode.value",
+                "offset": "offsetPercent.output"
+            },
+            "kernel": "Mirror"
+        },
+        "offsetPercent": {
+            "inputs": {
+                "x": "offsetValue.output",
+                "y": {
+                    "value": 100.0
+                }
+            },
+            "kernel": "/"
+        },
+        "offsetValue": {
+            "inputs": {
+                "x": "params:offset.value:Int",
+                "y": {
+                    "value": 0.5
+                }
+            },
+            "kernel": "*"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "mirror.output"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "name": "Mirrors",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "name": "offset",
+            "type": "int",
+            "value": 25
+        },
+        {
+            "name": "flipMode",
+            "type": "enum",
+            "value": 0,
+            "values": [
+                "Horizontal",
+                "Vertical"
+            ]
+        },
+        {
+            "name": "mode",
+            "type": "enum",
+            "value": 0,
+            "values": [
+                "Mode1",
+                "Mode2"
+            ]
+        }
+    ],
+    "patches": [
+        {
+            "name": "blend",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

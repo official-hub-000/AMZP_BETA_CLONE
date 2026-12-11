@@ -1,0 +1,75 @@
+{
+    "graph_android": {
+        "unpremultiply": {
+            "kernel": "Unpremultiply",
+            "inputs": {
+                "input": "inputs:input_image.value"
+            }
+        },
+        "effect": {
+            "inputs": {
+                "source": "unpremultiply.output",
+                "amount": "params:amount.value"
+            },
+            "kernel": "BWColorEffect"
+        },
+        "premultiplyRes": {
+            "inputs": {
+                "input": "effect.destination"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplyDest": {
+            "inputs": {
+                "input": "premultiplyRes.output"
+            },
+            "kernel": "Premultiply"
+        },
+        "premultiplySource": {
+            "inputs": {
+                "input": "inputs:input_image.value"
+            },
+            "kernel": "Premultiply"
+        }
+    },
+    "inputs": [
+        {
+            "name": "input_image",
+            "type": "image"
+        }
+    ],
+    "localized_name_key": "effect_black_and_white",
+    "name": "BWColor",
+    "outputs": [
+        {
+            "name": "output_image",
+            "type": "image",
+            "value": "premultiplyDest.output"
+        }
+    ],
+    "params": [
+        {
+            "min_max": [
+                0,
+                100
+            ],
+            "centre": 50,
+            "internal_min_max": [
+                40,
+                255
+            ],
+            "internal_centre": 107.5,
+            "name": "amount",
+            "type": "int",
+            "value": 50
+        }
+    ],
+    "patches": [
+        {
+            "name": "blend",
+            "param": {
+                "bottom": "premultiplySource.output"
+            }
+        }
+    ]
+}

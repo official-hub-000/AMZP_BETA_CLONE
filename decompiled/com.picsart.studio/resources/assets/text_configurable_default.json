@@ -1,0 +1,166 @@
+{
+  "order": [
+    "font",
+    "color",
+    "highlight",
+    "stroke",
+    "spacing",
+    "opacity",
+    "blend",
+    "shadow",
+    "bend"
+  ],
+  "landing_tool": "font",
+  "items": [
+    {
+      "key": "font",
+      "default_icon": "icon_fonts",
+      "localization": "__add_text_font__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "mask",
+      "default_icon": "icon_text_mask",
+      "localization": "__gen_mask__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "rotate_3d",
+      "default_icon": "icon_3d_rotate",
+      "localization": "__add_objects_text_rotate__",
+      "is_premium": true,
+      "badge": "crown",
+      "is_selectable": true,
+      "show_onboarding": true,
+      "subscription_on_try": false
+    },
+    {
+      "key": "style",
+      "default_icon": "icon_text_styles",
+      "localization": "__add_objects_styles__",
+      "is_premium": true,
+      "is_selectable": true,
+      "badge": "crown",
+      "editor": "photo",
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "color",
+      "default_icon": "icon_color",
+      "localization": "__gen_color__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "highlight",
+      "default_icon": "icon_text_highlight",
+      "localization": "__add_objects_highlight__",
+      "is_premium": true,
+      "is_selectable": true,
+      "badge": "crown",
+      "show_onboarding": false,
+      "onboarding_key": "TEXT_HIGHLIGHT_BUTTON",
+      "subscription_on_try": false,
+      "specifications": {
+        "landing_setting": 1,
+        "radius": 7,
+        "is_rounded": true,
+        "show_shapes_new_design": false,
+        "show_shapes_second_page": false
+      },
+      "editor": "photo"
+    },
+    {
+      "key": "bend",
+      "default_icon": "icon_text_bend",
+      "localization": "__add_text_bend__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "format",
+      "default_icon": "icon_text_format",
+      "localization": "__add_objects_format__",
+      "is_premium": true,
+      "is_selectable": true,
+      "badge": "crown",
+      "editor": "photo",
+      "show_onboarding": false,
+      "subscription_on_try": false,
+      "specifications": {
+        "premium_type": true,
+        "premium_alignment": false,
+        "premium_caps": true
+      }
+    },
+    {
+      "key": "alignment",
+      "default_icon": "icon_alignment",
+      "localization": "__add_objects_alignment__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": true,
+      "editor": "photo"
+    },
+    {
+      "key": "stroke",
+      "default_icon": "icon_text_stroke",
+      "localization": "__add_text_stroke__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "opacity",
+      "default_icon": "icon_opacity",
+      "localization": "__gen_opacity__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "blend",
+      "default_icon": "icon_blending",
+      "localization": "__add_text_blend__",
+      "is_premium": false,
+      "is_selectable": true,
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "shadow",
+      "default_icon": "icon_shadow_out",
+      "localization": "__add_text_shadow__",
+      "is_premium": false,
+      "is_selectable": true,
+      "editor": "photo",
+      "show_onboarding": false,
+      "subscription_on_try": false
+    },
+    {
+      "key": "spacing",
+      "default_icon": "icon_spacing_vertical",
+      "localization": "__add_text_spacing__",
+      "is_premium": true,
+      "is_selectable": true,
+      "badge": "crown",
+      "show_onboarding": false,
+      "subscription_on_try": false,
+      "editor": "photo"
+    }
+  ]
+}
