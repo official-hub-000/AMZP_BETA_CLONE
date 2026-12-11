@@ -1,4 +1,4 @@
-# v133 work in progress — real Photo Tools and additional glyph surfaces
+# v133 published incomplete preview — real Photo Tools and additional glyph surfaces
 
 ## Active instruction
 The user again asked to complete all incomplete work. Do NOT call this fulfilled: all 15 EditorsHub editor-scope processing bridges are still missing. Keep the approved layout/features and existing Filters/Video Effects. The user already selected visual replacement with originals retained hidden/restorable; no further placement question is needed.
@@ -27,11 +27,16 @@ The user again asked to complete all incomplete work. Do NOT call this fulfilled
 - Normalizes only `.registers` to equivalent `.locals` for repository linters, without changing instructions/register totals. check_smali2 now correctly permits zero-width try labels between invoke and move-result; a negative-control regression rejects a real intervening instruction.
 - The application is STILL built/signed only by UTF-8 build_signed.sh, not by this compiler helper.
 
-## Final local artifact (not a release)
+## Published incomplete preview artifact
 - deliverables/AMZP_3dlabs_v133.apk: 104761267 bytes.
 - SHA256 a574110e7cce0d4472e398a194ac8a5e6843cf44ad1456980c5d857ecafd1230.
 - VersionName 10.0.1.1-v133 / versionCode 9999999. Signed/aligned via build_signed.sh.
-- No v133 release/download published; do not invent a release-asset URL. The APK remains ignored locally. Published v130 preview remains available; v129 is still the last user-approved full release.
+- User requested a download link after asking for completion again. The remaining work has NOT been completed; delivered explicitly as an incomplete preview, not a full finished release.
+- APK tracked/pushed in commit 6203e3d6bd242335d427a99b70d2b06b176358d2, tag amzp-v133-preview. No GitHub release asset: uses the established tag-pinned repository-APK fallback.
+- Download: https://github.com/official-hub-000/AMZP_BETA_CLONE/raw/amzp-v133-preview/deliverables/AMZP_3dlabs_v133.apk
+- Prerelease: https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/amzp-v133-preview
+- Downloaded back via GitHub contents API at the tag and verified SHA256 and byte-for-byte equality with the signed local artifact. v129 remains the last user-approved full release.
+- gh release create rejected the short target SHA with HTTP 422; full 40-character SHA succeeded. Use full SHAs for future release targets. Do not retry release-asset uploads known to fail EOF.
 
 ## Tests actually passed on final APK/source
 - check_v133: compiled IconExtras guards/compound reuse and role rebind/unknown cleanup with mocked framework APIs; final-DEX linkage/activity/import safety/no-stub checks. IconGlyph Canvas rendering itself is not executed on Android.
@@ -47,4 +52,4 @@ The user again asked to complete all incomplete work. Do NOT call this fulfilled
 ## Main EditorsHub investigation to resume
 Use existing read-only inspect_tool_routes.py to annotate protected calls; do not broadly modify np.protect. Full composition must be the rendered root over its full duration, not a picked source or selected layer. Local must not fall back to global. Per-request state only, never shared mxnl.pending for scope. The now-working Java compiler can be used for readable async bridges with compile-only ABI stubs, rather than hand-writing giant smali classes.
 
-Build-version check: 10.0.1.1-v133 / versionCode 9999999 (local WIP; request not fully complete).
+Build-version check: 10.0.1.1-v133 / versionCode 9999999 (published incomplete preview; request not fully complete).

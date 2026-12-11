@@ -1,5 +1,11 @@
 # v133 — Photo Tools and expanded icon surfaces (incomplete preview)
 
+## Download
+[Download the signed v133 APK](https://github.com/official-hub-000/AMZP_BETA_CLONE/raw/amzp-v133-preview/deliverables/AMZP_3dlabs_v133.apk)
+
+104761267 bytes. SHA256 `a574110e7cce0d4472e398a194ac8a5e6843cf44ad1456980c5d857ecafd1230`.
+The tag-pinned APK was downloaded back from GitHub and verified byte-identical to the signed, validated local build. It is stored in the tagged repository, not a GitHub release asset.
+
 ## Added
 - Separate Photo Tools still-image editor, accessible from Projects/home and the Tools page.
 - Crop, rotate/mirror, exposure, contrast, saturation, warmth, looks, drawing, caption, comparison, reset and bounded undo/redo.
