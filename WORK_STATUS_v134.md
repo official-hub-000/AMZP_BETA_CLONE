@@ -38,3 +38,6 @@ Inspect existing metadata-aware route annotations with `inspect_tool_routes.py`;
 Native exporter: SceneExporterSuspendKt.exportScene(Context,TV/n,Scene,File,ExportParams,g7/xfY,Function2,Continuation). EditActivity.b6s() supplies event logger. ExportParams primary constructor names/descriptor are in its Kotlin metadata; no need to keep guessing integer meanings: width,height,audioBitrate,videoBitrate,idrInterval,fphs,format,audio,video,startFrame,endFrame,videoMime,audioMime,audioSampleRate,audioChannelCount,startOfNoWatermarkPeriod,durationOfNoWatermarkPeriod,imageQuality,opaque. Native root publication/undo boundary already exists in ToolScope but Android rollback on partial setter throw remains unproven.
 
 Build-version check: **10.0.1.1-v134 / versionCode 9999999**; partial local implementation, request not completed.
+
+## Later correction
+See `WORK_STATUS_v135.md`: original artwork restored at user request, no-fade geometry motion and protected window/resource hooks. v134 is historical.

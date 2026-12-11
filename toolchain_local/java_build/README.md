@@ -17,3 +17,8 @@ Requires Python packages `jdk4py` and the existing apktool JAR; `gh` is used onl
 The successful compiler inputs are GitHub-hosted AOSP/Eclipse mirrors, not release assets: many indexed ecj/r8 paths are merely LFS pointer/symlink files and GitHub release-asset downloads have failed with EOF. Do not substitute those files or execute unverified downloads. No R8/JDK compiler installation is required.
 
 Tests of IconExtras use mocked Android view/drawable calls. PhotoState tests execute on the JVM. Neither substitutes for on-device Canvas, document-provider, EXIF, lifecycle, native undo, accessibility or performance validation.
+
+## v135 icon corrections
+Original artwork is restored by `icon_motion/restore_original_icons.py` from approved v129 and checked byte-for-byte. The retired iOS preparation script refuses to run; its alias data is only semantic metadata. `icon_motion/generate_geometry_motion.py` replaces only the 36 private motion methods in each existing engine. It does not regenerate legacy headers/ornament overlays. Translation is dimension-relative in both consumers, opacity stays authored, and scales never collapse. Use its `--check` option.
+
+`IconReflection` adds one class (27 generated helpers total). One exact Method.invoke choke-point forwards to it; the original invocation occurs once outside all optional-hook catches. Successful main-thread window shows and ImageView binds receive post-call bookkeeping. No protected dispatch tables/keys are regenerated. Compile-only IconWindows stub is not shipped. Test actual Java forwarding with `check_icon_reflection.py`; test compiled geometry/reflection/artwork with `icon_motion/check_v135.py APK`. Neither proves ART/device rendering or an Ai'sHub visual match.
