@@ -53,3 +53,6 @@ The user again asked to complete all incomplete work. Do NOT call this fulfilled
 Use existing read-only inspect_tool_routes.py to annotate protected calls; do not broadly modify np.protect. Full composition must be the rendered root over its full duration, not a picked source or selected layer. Local must not fall back to global. Per-request state only, never shared mxnl.pending for scope. The now-working Java compiler can be used for readable async bridges with compile-only ABI stubs, rather than hand-writing giant smali classes.
 
 Build-version check: 10.0.1.1-v133 / versionCode 9999999 (published incomplete preview; request not fully complete).
+
+## Later local work
+See `WORK_STATUS_v134.md` for the current partial implementation and remaining work. v133 publication facts above remain historical.
