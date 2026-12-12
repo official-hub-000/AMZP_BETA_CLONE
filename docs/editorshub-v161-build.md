@@ -54,3 +54,7 @@ The screenshot showing SFX Loading is not evidence of a resolved provider/networ
 No Android device, adb, emulator or KVM is available in this environment. These are implemented source-level corrections based on the supplied phone reports; the APK has not been installed or visually inspected here. Touch/IME/rotation, real edit/save/reopen/export, authentication/provider requests and exact whole-app mockup parity still require phone verification. Build/static/model success is not runtime or pixel acceptance.
 
 Back up projects, then install as an update without uninstalling first.
+
+## Publication confirmed
+
+GitHub Actions run `49013532833` completed successfully. The job verified the staged byte count and SHA256 before upload. An independent `gh release view` confirms a public prerelease targeting `90521b74e52931e61095bef778411ba71fbdda00`, uploaded asset `AMZP_3dlabs_v161.apk`, 94,174,585 bytes, and the direct download URL above. DEX-set comparison additionally confirms all **59,905** v160 class descriptors retained with three new presentation helper descriptors.
