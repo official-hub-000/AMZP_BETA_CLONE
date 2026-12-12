@@ -3,27 +3,17 @@
 .source "EditorsHubStudio.java"
 
 # interfaces
-.implements Ljava/util/Comparator;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubStudio;->refreshRecent()V
+    value = Lcom/nextmotion/EditorsHubStudio;->header(Landroid/widget/LinearLayout;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
     accessFlags = 0x0
     name = null
-.end annotation
-
-.annotation system Ldalvik/annotation/Signature;
-    value = {
-        "Ljava/lang/Object;",
-        "Ljava/util/Comparator",
-        "<",
-        "Lcom/alightcreative/app/motion/project/ProjectInfo$A;",
-        ">;"
-    }
 .end annotation
 
 
@@ -47,63 +37,16 @@
 
 
 # virtual methods
-.method public compare(Lcom/alightcreative/app/motion/project/ProjectInfo$A;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)I
-    .registers 7
+.method public run()V
+    .registers 3
 
     .prologue
-    .line 221
-    invoke-virtual {p1}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getLastModified()J
+    .line 220
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$16;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    move-result-wide v0
+    const/4 v1, 0x4
 
-    invoke-virtual {p2}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getLastModified()J
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubStudio;->access$8(Lcom/nextmotion/EditorsHubStudio;I)V
 
-    move-result-wide v2
-
-    cmp-long v0, v0, v2
-
-    if-nez v0, :cond_e
-
-    const/4 v0, 0x0
-
-    :goto_d
-    return v0
-
-    :cond_e
-    invoke-virtual {p1}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getLastModified()J
-
-    move-result-wide v0
-
-    invoke-virtual {p2}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getLastModified()J
-
-    move-result-wide v2
-
-    cmp-long v0, v0, v2
-
-    if-lez v0, :cond_1c
-
-    const/4 v0, -0x1
-
-    goto :goto_d
-
-    :cond_1c
-    const/4 v0, 0x1
-
-    goto :goto_d
-.end method
-
-.method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
-    .registers 4
-
-    .prologue
-    .line 1
-    check-cast p1, Lcom/alightcreative/app/motion/project/ProjectInfo$A;
-
-    check-cast p2, Lcom/alightcreative/app/motion/project/ProjectInfo$A;
-
-    invoke-virtual {p0, p1, p2}, Lcom/nextmotion/EditorsHubStudio$16;->compare(Lcom/alightcreative/app/motion/project/ProjectInfo$A;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)I
-
-    move-result v0
-
-    return v0
+    return-void
 .end method

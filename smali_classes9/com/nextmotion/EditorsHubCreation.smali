@@ -18,14 +18,14 @@
     .registers 3
 
     .prologue
-    .line 25
+    .line 26
     if-nez p0, :cond_3
 
-    .line 30
+    .line 31
     :cond_2
     return-void
 
-    .line 26
+    .line 27
     :cond_3
     instance-of v0, p0, Landroidx/cardview/widget/CardView;
 
@@ -39,7 +39,7 @@
 
     invoke-virtual {v0, v1}, Landroidx/cardview/widget/CardView;->setCardBackgroundColor(I)V
 
-    .line 27
+    .line 28
     :cond_10
     instance-of v0, p0, Landroid/widget/TextView;
 
@@ -53,7 +53,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 29
+    .line 30
     :cond_1d
     instance-of v0, p0, Landroid/view/ViewGroup;
 
@@ -90,16 +90,23 @@
     .line 13
     if-nez p0, :cond_4
 
-    .line 23
+    .line 24
     :cond_3
     :goto_3
     return-void
 
     .line 15
     :cond_4
+    :try_start_4
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubStudio;->creationOpened(Landroid/content/Context;)V
+
+    .line 16
     const/4 v2, 0x3
 
-    :try_start_5
     new-array v4, v2, [Ljava/lang/String;
 
     const/4 v2, 0x0
@@ -124,12 +131,12 @@
 
     move v3, v1
 
-    :goto_18
+    :goto_1f
     if-ge v3, v5, :cond_3
 
     aget-object v1, v4, v3
 
-    .line 16
+    .line 17
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v2
@@ -148,15 +155,15 @@
 
     move-result v1
 
-    .line 17
+    .line 18
     invoke-virtual {p0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v2
 
-    .line 18
+    .line 19
     instance-of v1, v2, Lcom/alightcreative/app/motion/activities/MfS;
 
-    if-eqz v1, :cond_40
+    if-eqz v1, :cond_47
 
     move-object v0, v2
 
@@ -168,22 +175,22 @@
 
     invoke-virtual {v1, v6}, Lcom/alightcreative/app/motion/activities/MfS;->setTextColor(I)V
 
-    .line 19
-    :cond_40
+    .line 20
+    :cond_47
     invoke-static {v2}, Lcom/nextmotion/EditorsHubCreation;->paintDropdown(Landroid/view/View;)V
-    :try_end_43
-    .catch Ljava/lang/RuntimeException; {:try_start_5 .. :try_end_43} :catch_47
-    .catch Ljava/lang/LinkageError; {:try_start_5 .. :try_end_43} :catch_50
+    :try_end_4a
+    .catch Ljava/lang/RuntimeException; {:try_start_4 .. :try_end_4a} :catch_4e
+    .catch Ljava/lang/LinkageError; {:try_start_4 .. :try_end_4a} :catch_57
 
-    .line 15
+    .line 16
     add-int/lit8 v1, v3, 0x1
 
     move v3, v1
 
-    goto :goto_18
+    goto :goto_1f
 
-    .line 21
-    :catch_47
+    .line 22
+    :catch_4e
     move-exception v1
 
     const-string v2, "EditorsHubCreation"
@@ -194,8 +201,8 @@
 
     goto :goto_3
 
-    .line 22
-    :catch_50
+    .line 23
+    :catch_57
     move-exception v1
 
     const-string v2, "EditorsHubCreation"

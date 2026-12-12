@@ -3,7 +3,7 @@
 .source "EditorsHubStudio.java"
 
 # interfaces
-.implements Landroid/view/View$OnApplyWindowInsetsListener;
+.implements Landroid/view/View$OnKeyListener;
 
 
 # annotations
@@ -29,7 +29,7 @@
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$5;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    .line 124
+    .line 155
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -37,83 +37,52 @@
 
 
 # virtual methods
-.method public onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
-    .registers 8
+.method public onKey(Landroid/view/View;ILandroid/view/KeyEvent;)Z
+    .registers 6
 
     .prologue
-    const/4 v3, 0x1
+    const/4 v0, 0x1
 
-    const/4 v4, 0x0
+    .line 156
+    const/4 v1, 0x4
 
-    .line 126
-    const/4 v0, 0x2
+    if-ne p2, v1, :cond_22
 
-    new-array v0, v0, [I
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->getLocationOnScreen([I)V
-
-    .line 127
-    invoke-virtual {p2}, Landroid/view/WindowInsets;->getSystemWindowInsetTop()I
+    invoke-virtual {p3}, Landroid/view/KeyEvent;->getAction()I
 
     move-result v1
 
-    aget v2, v0, v3
+    if-ne v1, v0, :cond_17
 
-    sub-int/2addr v1, v2
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$5;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v4, v1}, Ljava/lang/Math;->max(II)I
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubStudio;->access$10(Lcom/nextmotion/EditorsHubStudio;)I
 
     move-result v1
 
-    .line 128
-    iget-object v2, p0, Lcom/nextmotion/EditorsHubStudio$5;->this$0:Lcom/nextmotion/EditorsHubStudio;
+    if-eqz v1, :cond_18
 
-    invoke-static {v2}, Lcom/nextmotion/EditorsHubStudio;->access$0(Lcom/nextmotion/EditorsHubStudio;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$5;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    move-result-object v2
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubStudio;->access$11(Lcom/nextmotion/EditorsHubStudio;)V
 
-    invoke-virtual {v2}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->getResources()Landroid/content/res/Resources;
+    :cond_17
+    :goto_17
+    return v0
 
-    move-result-object v2
+    :cond_18
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$5;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubStudio;->access$0(Lcom/nextmotion/EditorsHubStudio;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
-    move-result-object v2
+    move-result-object v1
 
-    iget v2, v2, Landroid/util/DisplayMetrics;->heightPixels:I
+    invoke-virtual {v1, v0}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->moveTaskToBack(Z)Z
 
-    .line 129
-    aget v0, v0, v3
+    goto :goto_17
 
-    invoke-virtual {p1}, Landroid/view/View;->getHeight()I
+    :cond_22
+    const/4 v0, 0x0
 
-    move-result v3
-
-    add-int/2addr v0, v3
-
-    invoke-virtual {p2}, Landroid/view/WindowInsets;->getSystemWindowInsetBottom()I
-
-    move-result v3
-
-    sub-int/2addr v2, v3
-
-    sub-int/2addr v0, v2
-
-    invoke-static {v4, v0}, Ljava/lang/Math;->max(II)I
-
-    move-result v0
-
-    .line 130
-    invoke-virtual {p2}, Landroid/view/WindowInsets;->getSystemWindowInsetLeft()I
-
-    move-result v2
-
-    invoke-virtual {p2}, Landroid/view/WindowInsets;->getSystemWindowInsetRight()I
-
-    move-result v3
-
-    invoke-virtual {p1, v2, v1, v3, v0}, Landroid/view/View;->setPadding(IIII)V
-
-    .line 131
-    return-object p2
+    goto :goto_17
 .end method

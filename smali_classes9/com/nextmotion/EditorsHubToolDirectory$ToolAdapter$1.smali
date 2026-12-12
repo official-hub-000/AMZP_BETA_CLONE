@@ -33,7 +33,7 @@
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter$1;->val$tool:Lcom/nextmotion/ffrv;
 
-    .line 86
+    .line 109
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -45,7 +45,7 @@
     .registers 4
 
     .prologue
-    .line 87
+    .line 110
     :try_start_0
     iget-object v0, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter$1;->this$1:Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;
 
@@ -66,11 +66,11 @@
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_11} :catch_12
     .catch Ljava/lang/LinkageError; {:try_start_0 .. :try_end_11} :catch_1d
 
-    .line 89
+    .line 112
     :goto_11
     return-void
 
-    .line 88
+    .line 111
     :catch_12
     move-exception v0
 

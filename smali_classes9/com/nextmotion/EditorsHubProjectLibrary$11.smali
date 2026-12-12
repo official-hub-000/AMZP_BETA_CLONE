@@ -39,7 +39,7 @@
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$11;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
-    .line 114
+    .line 112
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -51,7 +51,7 @@
     .registers 13
 
     .prologue
-    .line 115
+    .line 113
     invoke-virtual {p1}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getTitle()Ljava/lang/String;
 
     move-result-object v1
@@ -78,7 +78,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$11;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$15(Lcom/nextmotion/EditorsHubProjectLibrary;)I
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$7(Lcom/nextmotion/EditorsHubProjectLibrary;)I
 
     move-result v9
 

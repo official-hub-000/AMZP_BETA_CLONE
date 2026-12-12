@@ -8,4 +8,6 @@ public class EditorsHubNativeBridge {
  public static void duplicate(MainActivity a,ProjectInfo.A p){}
  public static void delete(MainActivity a,ProjectInfo.A p){}
  public static void imports(MainActivity a){}
+ public static void clearExportCache(MainActivity a){}
+ public static String exportCacheSize(MainActivity a){return null;}
 }

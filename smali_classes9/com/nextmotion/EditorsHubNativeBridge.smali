@@ -74,3 +74,23 @@
     invoke-virtual {p0, v0, p1}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->Z5u(LQB/c;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
     return-void
 .end method
+
+# Exactly the native Settings cache callbacks (ok.N.d/nvG), not broad app storage deletion.
+.method public static clearExportCache(Lcom/alightcreative/app/motion/activities/main/MainActivity;)V
+    .locals 0
+    invoke-static {p0}, LGu5/Y;->LV(Landroid/content/Context;)V
+    invoke-static {p0}, LGu5/Y;->Q(Landroid/content/Context;)V
+    return-void
+.end method
+
+.method public static exportCacheSize(Lcom/alightcreative/app/motion/activities/main/MainActivity;)Ljava/lang/String;
+    .locals 4
+    invoke-static {p0}, LGu5/Y;->K(Landroid/app/Activity;)J
+    move-result-wide v0
+    invoke-static {p0}, LGu5/Y;->x1(Landroid/app/Activity;)J
+    move-result-wide v2
+    add-long/2addr v0, v2
+    invoke-static {v0, v1}, LFKt/bV;->x(J)Ljava/lang/String;
+    move-result-object v0
+    return-object v0
+.end method

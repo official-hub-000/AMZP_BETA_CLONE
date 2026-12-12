@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- View.setTag(int,Object) requires an APPLICATION resource ID, not android.R.id.*. -->
+    <item type="id" name="eh_studio_controller" />
+    <item type="id" name="eh_editor_controller" />
+</resources>

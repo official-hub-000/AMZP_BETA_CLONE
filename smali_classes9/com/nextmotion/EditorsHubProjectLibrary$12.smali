@@ -29,7 +29,7 @@
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$12;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
-    .line 122
+    .line 120
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,16 +41,16 @@
     .registers 4
 
     .prologue
-    .line 122
+    .line 120
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$12;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
-    invoke-static {v0, p2}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$16(Lcom/nextmotion/EditorsHubProjectLibrary;I)V
+    invoke-static {v0, p2}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$8(Lcom/nextmotion/EditorsHubProjectLibrary;I)V
 
     invoke-interface {p1}, Landroid/content/DialogInterface;->dismiss()V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$12;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$13(Lcom/nextmotion/EditorsHubProjectLibrary;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$5(Lcom/nextmotion/EditorsHubProjectLibrary;)V
 
     return-void
 .end method

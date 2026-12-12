@@ -173,13 +173,7 @@
     :nob65
 
 
-    # [DEFAULT TAB] The Home tab is gone; sync the native content to Projects
-    # on every main-screen resume (runs inside Activity.onResume, before the
-    # first frame) so the app always opens on the Projects tab. Idempotent -
-    # K is the same call the navbar tap makes.
-    sget-object v0, Lygp/cY;->db:Lygp/cY;
-
-    invoke-virtual {p0, v0}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->K(Lygp/cY;)V
+    # Studio owns the default destination; never force the old Projects tab on resume.
 
     invoke-static {p0}, Lcom/amzp/home/HomeCardController;->sanitizeTopBar(Landroid/app/Activity;)V
 
@@ -239,6 +233,14 @@
     .locals 8
 
     if-eqz p0, :ret
+    # Exempt the complete native Studio subtree from the historical badge geometry scrub.
+    invoke-virtual {p0}, Landroid/view/View;->getTag()Ljava/lang/Object;
+    move-result-object v0
+    const-string v1, "editorshub-native-studio"
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :ret
+
     invoke-virtual {p0}, Landroid/view/View;->getVisibility()I
     move-result v0
     if-nez v0, :ret
@@ -1307,6 +1309,8 @@
     invoke-static {p1}, Lcom/amzp/home/HomeCardController;->attach(Landroid/app/Activity;)V
 
     invoke-static {p1}, Lcom/nextmotion/EditorsHubStudio;->attach(Landroid/app/Activity;)V
+
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubEditor;->install(Landroid/app/Activity;)V
 
     return-void
 .end method

@@ -33,7 +33,7 @@
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
 
-    .line 125
+    .line 123
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -45,7 +45,7 @@
     .registers 5
 
     .prologue
-    .line 126
+    .line 124
     if-nez p2, :cond_13
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
@@ -54,7 +54,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$9(Lcom/nextmotion/EditorsHubProjectLibrary;)Lcom/nextmotion/EditorsHubProjectLibrary$Actions;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$2(Lcom/nextmotion/EditorsHubProjectLibrary;)Lcom/nextmotion/EditorsHubProjectLibrary$Actions;
 
     move-result-object v0
 
@@ -62,11 +62,11 @@
 
     invoke-interface {v0, v1}, Lcom/nextmotion/EditorsHubProjectLibrary$Actions;->open(Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
 
-    .line 130
+    .line 128
     :goto_12
     return-void
 
-    .line 127
+    .line 125
     :cond_13
     const/4 v0, 0x1
 
@@ -78,7 +78,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$9(Lcom/nextmotion/EditorsHubProjectLibrary;)Lcom/nextmotion/EditorsHubProjectLibrary$Actions;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$2(Lcom/nextmotion/EditorsHubProjectLibrary;)Lcom/nextmotion/EditorsHubProjectLibrary$Actions;
 
     move-result-object v0
 
@@ -88,7 +88,7 @@
 
     goto :goto_12
 
-    .line 128
+    .line 126
     :cond_27
     const/4 v0, 0x2
 
@@ -98,11 +98,11 @@
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$17(Lcom/nextmotion/EditorsHubProjectLibrary;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$9(Lcom/nextmotion/EditorsHubProjectLibrary;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
 
     goto :goto_12
 
-    .line 129
+    .line 127
     :cond_32
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
@@ -110,7 +110,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$9(Lcom/nextmotion/EditorsHubProjectLibrary;)Lcom/nextmotion/EditorsHubProjectLibrary$Actions;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$2(Lcom/nextmotion/EditorsHubProjectLibrary;)Lcom/nextmotion/EditorsHubProjectLibrary$Actions;
 
     move-result-object v0
 

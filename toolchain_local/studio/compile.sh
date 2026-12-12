@@ -19,7 +19,8 @@ mkdir -p "$DEST/classes" "$DEST/stubs" "$DEST/runner" "$DEST/smali"
  -bootclasspath .local/java_tools/android.jar -classpath toolchain_local/apktool.jar \
  -d "$DEST/runner" toolchain_local/intro/Disassemble.java
 "$JAVA" -cp "toolchain_local/apktool.jar:$DEST/runner" Disassemble "$DEST/studio.dex" "$DEST/smali"
-for family in EditorsHubStudio EditorsHubProjectLibrary EditorsHubProjectQuery EditorsHubCreation EditorsHubToolDirectory EditorsHubControlStyle; do
+for source in toolchain_local/studio/EditorsHub*.java; do
+ family=$(basename "$source" .java)
  rm -f smali_classes9/com/nextmotion/${family}*.smali
 done
 cp "$DEST"/smali/com/nextmotion/EditorsHub*.smali smali_classes9/com/nextmotion/

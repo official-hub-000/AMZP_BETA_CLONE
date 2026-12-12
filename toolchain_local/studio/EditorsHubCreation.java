@@ -12,6 +12,7 @@ public final class EditorsHubCreation {
     public static void style(View root){
         if(root==null)return;
         try{
+            EditorsHubStudio.creationOpened(root.getContext());
             for(String name:new String[]{"resolutionSpinner","frameRateSpinner","bgColorSpinner"}){
                 int id=root.getResources().getIdentifier(name,"id",root.getContext().getPackageName());
                 View dropdown=root.findViewById(id);

@@ -13999,4 +13999,11 @@
     <public type="color" name="eh_studio_surface" id="0x7f0604fc" />
     <public type="color" name="eh_studio_teal" id="0x7f0604fd" />
     <public type="color" name="eh_studio_text" id="0x7f0604fe" />
+    <public type="color" name="eh_studio_segment_text" id="0x7f060500" />
+    <public type="color" name="eh_studio_control_text" id="0x7f0604ff" />
+    <public type="drawable" name="eh_studio_sheet" id="0x7f0806b9" />
+    <public type="drawable" name="eh_studio_field" id="0x7f0806b6" />
+    <public type="drawable" name="eh_studio_primary" id="0x7f0806b7" />
+    <public type="drawable" name="eh_studio_segment" id="0x7f0806b8" />
+    <public type="drawable" name="eh_studio_tile" id="0x7f0806ba" />
 </resources>

@@ -4,12 +4,10 @@ import android.app.Dialog;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.res.ColorStateList;
-import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -82,7 +80,7 @@ public final class EditorsHubProjectLibrary {
         }
         root.addView(filters);summary=text("",12,MUTED,false);add(root,summary,12,8);
         FrameLayout listArea=new FrameLayout(owner);
-        ListView list=new ListView(owner);list.setDividerHeight(dp(8));list.setDivider(new android.graphics.drawable.ColorDrawable(BG));
+        ListView list=new ListView(owner);list.setDividerHeight(0);list.setDivider(new android.graphics.drawable.ColorDrawable(BG));
         list.setClipToPadding(false);list.setPadding(0,0,0,dp(12));adapter=new ProjectAdapter();list.setAdapter(adapter);
         TextView empty=text("No matching projects",14,MUTED,false);empty.setGravity(Gravity.CENTER);empty.setPadding(dp(20),dp(30),dp(20),dp(30));
         listArea.addView(list,new FrameLayout.LayoutParams(-1,-1));listArea.addView(empty,new FrameLayout.LayoutParams(-1,-1));list.setEmptyView(empty);
@@ -118,10 +116,10 @@ public final class EditorsHubProjectLibrary {
         for(int i=0;i<chips.size();i++){chips.get(i).setTextColor(i==filter?LIME:MUTED);chips.get(i).setBackground(ripple(i==filter?0xff2a3a16:HIGH,18));chips.get(i).setSelected(i==filter);}
         if(adapter!=null)adapter.notifyDataSetChanged();
     }
-    private void chooseSort(){new AlertDialog.Builder(owner).setTitle("Sort projects")
+    private void chooseSort(){new AlertDialog.Builder(owner,android.R.style.Theme_Material_Dialog_Alert).setTitle("Sort projects")
         .setSingleChoiceItems(new String[]{"Recently modified","Oldest first","Name A–Z"},sort,new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int which){sort=which;d.dismiss();apply();}}).setNegativeButton("Cancel",null).show();}
-    private void options(final ProjectInfo.A project){
-        new AlertDialog.Builder(owner).setTitle(EditorsHubProjectQuery.title(project.getTitle()))
+    public void options(final ProjectInfo.A project){
+        new AlertDialog.Builder(owner,android.R.style.Theme_Material_Dialog_Alert).setTitle(EditorsHubProjectQuery.title(project.getTitle()))
             .setItems(new String[]{"Open","Duplicate","Delete project","More project actions"},new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int which){
                 if(which==0){close();actions.open(project);}
                 else if(which==1){close();actions.duplicate(project);}
@@ -130,7 +128,7 @@ public final class EditorsHubProjectLibrary {
             }}).setNegativeButton("Cancel",null).show();
     }
     private void confirmDelete(final ProjectInfo.A project){
-        new AlertDialog.Builder(owner).setTitle("Delete project?").setMessage(EditorsHubProjectQuery.title(project.getTitle())+"\n\nThis uses the app's existing project deletion workflow.")
+        new AlertDialog.Builder(owner,android.R.style.Theme_Material_Dialog_Alert).setTitle("Delete project?").setMessage(EditorsHubProjectQuery.title(project.getTitle())+"\n\nThis uses the app's existing project deletion workflow.")
             .setNegativeButton("Cancel",null).setPositiveButton("Continue",new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int which){
                 close();actions.delete(project);
             }}).show();
@@ -141,16 +139,7 @@ public final class EditorsHubProjectLibrary {
         public long getItemId(int position){return position;}
         public View getView(int position,View recycled,ViewGroup parent){
             final ProjectInfo.A project=getItem(position);
-            LinearLayout item=row();item.setGravity(Gravity.CENTER_VERTICAL);item.setPadding(dp(10),dp(10),dp(2),dp(10));item.setBackground(shape(SURFACE,12));
-            // Native project format placeholder until the native thumbnail cache is connected.
-            TextView format=text(project.getWidth()+"\n× "+project.getHeight(),11,MUTED,false);format.setGravity(Gravity.CENTER);format.setBackground(shape(HIGH,10));
-            item.addView(format,new LinearLayout.LayoutParams(dp(76),dp(58)));
-            LinearLayout words=column();TextView title=text(EditorsHubProjectQuery.title(project.getTitle()),15,TEXT,true);title.setMaxLines(1);title.setEllipsize(TextUtils.TruncateAt.END);words.addView(title);
-            TextView detail=text((project.getType()==SceneType.ELEMENT?"Element":"Project")+" · "+project.getWidth()+" × "+project.getHeight(),11,MUTED,false);detail.setMaxLines(1);detail.setEllipsize(TextUtils.TruncateAt.END);add(words,detail,5,0);
-            LinearLayout.LayoutParams wp=new LinearLayout.LayoutParams(0,-2,1);wp.leftMargin=dp(12);item.addView(words,wp);
-            TextView more=button("⋯",new Runnable(){public void run(){options(project);}});more.setTextSize(24);more.setContentDescription("Options for "+EditorsHubProjectQuery.title(project.getTitle()));item.addView(more,new LinearLayout.LayoutParams(dp(48),dp(48)));
-            item.setOnClickListener(click(new Runnable(){public void run(){close();actions.open(project);}}));
-            item.setOnLongClickListener(new View.OnLongClickListener(){public boolean onLongClick(View v){options(project);return true;}});return item;
+            return EditorsHubProjectRow.build(owner,project,new Runnable(){public void run(){close();actions.open(project);}},new Runnable(){public void run(){options(project);}});
         }
     }
     private void failure(Throwable e){android.util.Log.e("EditorsHubProjects","Native project action failed",e);Toast.makeText(owner,"Project action unavailable. Use More project actions.",Toast.LENGTH_LONG).show();}
@@ -159,7 +148,7 @@ public final class EditorsHubProjectLibrary {
     private LinearLayout column(){LinearLayout l=new LinearLayout(owner);l.setOrientation(LinearLayout.VERTICAL);return l;}
     private LinearLayout.LayoutParams weight(int gap){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);p.leftMargin=dp(gap);return p;}
     private void add(LinearLayout l,View v,int top,int bottom){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.topMargin=dp(top);p.bottomMargin=dp(bottom);l.addView(v,p);}
-    private TextView text(String s,int size,int color,boolean bold){TextView t=new TextView(owner);t.setText(s);t.setTextSize(size);t.setTextColor(color);t.setTypeface(Typeface.create("sans-serif",bold?Typeface.BOLD:Typeface.NORMAL));t.setIncludeFontPadding(false);return t;}
+    private TextView text(String s,int size,int color,boolean bold){TextView t=new TextView(owner);t.setText(s);t.setTextSize(size);t.setTextColor(color);t.setTypeface(EditorsHubUi.font(owner,bold));t.setIncludeFontPadding(false);return t;}
     private TextView button(String label,Runnable action){TextView t=text(label,12,TEXT,true);t.setGravity(Gravity.CENTER);t.setMinHeight(dp(48));t.setPadding(dp(8),dp(8),dp(8),dp(8));t.setBackground(ripple(SURFACE,10));t.setOnClickListener(click(action));return t;}
     private View.OnClickListener click(final Runnable r){return new View.OnClickListener(){public void onClick(View v){r.run();}};}
     private GradientDrawable shape(int color,int radius){GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(dp(radius));return d;}

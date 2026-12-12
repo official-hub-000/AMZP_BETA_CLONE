@@ -33,7 +33,7 @@
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubProjectLibrary$ProjectAdapter$2;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
 
-    .line 152
+    .line 142
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -45,28 +45,16 @@
     .registers 3
 
     .prologue
-    .line 152
+    .line 142
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$ProjectAdapter$2;->this$1:Lcom/nextmotion/EditorsHubProjectLibrary$ProjectAdapter;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubProjectLibrary$ProjectAdapter;->access$2(Lcom/nextmotion/EditorsHubProjectLibrary$ProjectAdapter;)Lcom/nextmotion/EditorsHubProjectLibrary;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->close()V
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$ProjectAdapter$2;->this$1:Lcom/nextmotion/EditorsHubProjectLibrary$ProjectAdapter;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubProjectLibrary$ProjectAdapter;->access$2(Lcom/nextmotion/EditorsHubProjectLibrary$ProjectAdapter;)Lcom/nextmotion/EditorsHubProjectLibrary;
-
-    move-result-object v0
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$9(Lcom/nextmotion/EditorsHubProjectLibrary;)Lcom/nextmotion/EditorsHubProjectLibrary$Actions;
 
     move-result-object v0
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$ProjectAdapter$2;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
 
-    invoke-interface {v0, v1}, Lcom/nextmotion/EditorsHubProjectLibrary$Actions;->open(Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
+    invoke-virtual {v0, v1}, Lcom/nextmotion/EditorsHubProjectLibrary;->options(Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
 
     return-void
 .end method

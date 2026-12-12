@@ -1,7 +1,12 @@
 {
-  "status": "inspection-prerelease-incomplete",
+  "status": "device-rejected-migration-in-progress",
   "target": "Entire native app UI/layout matched against the validated mockup, preserving real editing behavior.",
   "acceptedOnDevice": false,
+  "deviceEvidence": {
+    "v153": "rejected: old Projects UI and editor arrangement shown in supplied Android screenshots",
+    "v154": "signed inspection build; not executed on Android; whole-app migration incomplete",
+    "source": "docs/editorshub-v154-inspection.md"
+  },
   "releaseGate": "Do not publish another partial UI pass as the completed redesign.",
   "knownBlockers": [
     "No Android device/emulator is available for rendering/gesture/engine acceptance.",
@@ -15,13 +20,13 @@
     {
       "name": "Home and main navigation",
       "designStatus": "in-progress",
-      "notes": "Native Home exists; full dock/templates/theme/profile presentation and return navigation still need migration.",
+      "notes": "v153 device inspection rejected the visible old UI. Invalid framework controller-tag key and hidden-shell/forced-Projects routing corrected in v154. All four tabs now use one native host; Home dock has Media/Import/3D Labs/Downloads. Full content, themes, transitions and device acceptance remain.",
       "deviceAccepted": false
     },
     {
       "name": "Project browser",
       "designStatus": "in-progress",
-      "notes": "New native list/search/sort/type filters/open/duplicate/delete adapters implemented. Native thumbnail cache, rename, folders, multi-select and package/export presentation remain.",
+      "notes": "Native list/search/sort/type filters/open/duplicate/delete adapters implemented; shared 92x58 reference-placeholder rows show real project dimensions/FPS and options. Native thumbnail cache, rename, folders, multi-select and package/export presentation remain.",
       "deviceAccepted": false
     },
     {
@@ -51,7 +56,7 @@
     {
       "name": "Editor shell and preview",
       "designStatus": "in-progress",
-      "notes": "Studio chrome now includes a 52dp title/navigation row. Full arrangement, gestures, preview sizing and safe areas still need migration.",
+      "notes": "v154 correction reflows native constraints and ports final mockup phone geometry using actual native scene dimensions. Header/mode strip/preview/transport/timeline surfaces and exact icon assets changed; actual phone screenshots, states, gestures and whole editor parity remain unaccepted.",
       "deviceAccepted": false
     },
     {
@@ -75,7 +80,7 @@
     {
       "name": "Tools directory and detail dialogs",
       "designStatus": "in-progress",
-      "notes": "Searchable native two-column registry-backed directory added with legacy fallback. Six original shared control factories receive presentation-only finishing; individual detail layouts still require migration and device checks.",
+      "notes": "Searchable native two-column registry-backed directory with category chips added with legacy fallback; only actual registry tools are launched. Six original shared control factories receive presentation-only finishing; individual detail layouts still require migration and device checks.",
       "deviceAccepted": false
     },
     {
@@ -117,7 +122,7 @@
     {
       "name": "Settings/themes/language/preferences",
       "designStatus": "in-progress",
-      "notes": "Settings header/surface themed; preference bodies, theme/language and persistence acceptance remain.",
+      "notes": "v154 Settings tab reads original preferences XML, arrays/defaults and AndroidX default store; switches/lists persist to original keys, cache action calls exact original export/share cleanup and size formatter. About tab uses installed version/device data with links to original notices/system details and bundled font licenses. Full reference layout, menus, themes/language and device persistence checks remain.",
       "deviceAccepted": false
     },
     {
