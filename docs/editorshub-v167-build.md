@@ -124,3 +124,11 @@ Back up projects and install as an update **without uninstalling or clearing dat
 
 GitHub publication is not confirmed until the workflow succeeds and its uploaded
 asset size/digest matches. See the subsequent publication confirmation below.
+
+### Publication confirmed
+
+- Source checkpoint: `2810c354c28a3693a7527240a939701153e501f9` on the current Arena branch.
+- Actions run `49038262832`: completed successfully, independently checking size/SHA256 before upload.
+- Public prerelease: https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-v167-full-app
+- **Direct APK:** https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v167-full-app/AMZP_3dlabs_v167.apk
+- Asset `872144892`: uploaded, 94,207,351 bytes. GitHub's digest is `sha256:a6c5efc87de4eb0b41c3072f6bac8173811c9ad86db8829bb51369bcd7743c94`, matching the signed local APK and Drive staging file.
