@@ -1,0 +1,53 @@
+name: Publish verified EditorsHub v157 APK
+
+on:
+  push:
+    branches: [arena/785fb032-amzp-beta-clone]
+    paths: [.github/workflows/publish-v157-apk.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: editorshub-v157-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/arena/785fb032-amzp-beta-clone'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Install download helper
+        run: python -m pip install --disable-pip-version-check gdown==5.2.0
+      - name: Download and verify the signed APK
+        run: |
+          gdown 'https://drive.google.com/uc?id=14XJjvfULU2_gFAKZ-ge2lY3_kTt3oIs4' -O AMZP_3dlabs_v157.apk
+          echo '463eee8f83d2c2ed7d37a2922b9a58165f956b0d0cc8397d01f36c8689b79022  AMZP_3dlabs_v157.apk' | sha256sum --check --strict
+          test "$(stat --format=%s AMZP_3dlabs_v157.apk)" = '93834194'
+      - name: Publish full APK as a GitHub prerelease asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cat > release-notes.md <<'NOTES'
+          ## Full installable EditorsHub APK — v157
+
+          Download AMZP_3dlabs_v157.apk below. This is the complete signed Android app containing all current changes, not a patch or standalone mockup.
+
+          Version: 10.0.1.1-v157. Size: 93,834,194 bytes. Android API24+, arm64.
+          SHA256: 463eee8f83d2c2ed7d37a2922b9a58165f956b0d0cc8397d01f36c8689b79022
+
+          Includes source-based creation layout and animated format preview, native resolution/FPS controls, editor geometry/chrome corrections, Home recent-project expansion and retained tab state, plus all preceding changes and original editing payloads.
+
+          Compilation, signature and package-integrity checks passed. The exact whole-app Aurea redesign is still unfinished and Android runtime/visual/end-to-end behavior is unverified. Community/Profile, themes, templates and detailed editing surfaces remain incomplete. This full-app inspection prerelease is not completed-clone certification.
+
+          Back up projects and install as an update without uninstalling first. See docs/editorshub-v157-aurea-source.md for details.
+          NOTES
+          if ! gh release view editorshub-v157-full-app >/dev/null 2>&1; then
+            gh release create editorshub-v157-full-app --target "$GITHUB_SHA" --draft --prerelease --title 'EditorsHub v157 — full app APK (design migration in progress)' --notes-file release-notes.md
+          fi
+          gh release upload editorshub-v157-full-app AMZP_3dlabs_v157.apk --clobber
+          gh release edit editorshub-v157-full-app --draft=false --prerelease --notes-file release-notes.md
+          gh release view editorshub-v157-full-app --json url,assets
