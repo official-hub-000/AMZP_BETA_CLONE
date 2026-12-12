@@ -1,5 +1,13 @@
 # EditorsHub v152 — first native mockup migration
 
+## Download
+
+[Download the signed EditorsHub v152 testing APK](https://drive.google.com/uc?id=1TWm-e9fu4BkfxyVfSpgOwSdNwx5o0PW8&export=download)
+
+[Google Drive file page](https://drive.google.com/file/d/1TWm-e9fu4BkfxyVfSpgOwSdNwx5o0PW8/view)
+
+Hosted on Drive because the GitHub binary asset upload failed. The uploaded file size and MD5 match the local signed APK. Link access is read-only and not discoverable in search.
+
 ## Deliverable
 
 - APK: `deliverables/AMZP_3dlabs_v152.apk`
