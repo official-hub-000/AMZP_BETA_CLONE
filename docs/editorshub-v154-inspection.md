@@ -16,6 +16,14 @@ The v153 phone inspection was rejected. This build fixes concrete attachment/rou
 
 Back up important projects using the existing app's export tools before installing. Android should offer an update over a compatible, same-signed build of the same package; this has not been tried on a phone. Do not uninstall the existing app to bypass an install error: uninstalling can remove app-private projects/data. Record the error instead.
 
+## Publication
+
+- Source/build commit pushed on `arena/785fb032-amzp-beta-clone`: `43f3580059a06b04f581e233b916f14d76a7b7ca`.
+- Published **prerelease**, not draft and not latest: https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-v154-native-corrections
+- APK download: https://drive.google.com/file/d/1mDPdhAROwrqfVL2BJvAwg21lCfIA-csF/view
+- GitHub's binary release upload failed with EOF; the alternate API route returned 404. The GitHub prerelease therefore has **no attached APK assets** and explicitly links the Drive download. No binary was added to Git history.
+- Drive upload succeeded at 93,341,932 bytes, MD5 `5dcda50053f39d2860341b0f3035b0ef`, matching the local signed APK. Reader-only link access was enabled with file discovery disabled.
+
 ## What changed
 
 ### Attachment and navigation corrections
