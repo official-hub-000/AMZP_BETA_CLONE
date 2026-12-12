@@ -51,19 +51,19 @@
 
     const/4 v1, 0x0
 
-    const v2, -0xedeae6
+    const/high16 v2, -0x1000000
 
-    const v3, -0xe8e3dd
+    const v3, -0xf5f5f6
 
-    const v4, -0xe1dbd2
+    const v4, -0xebebec    # -1.9683E38f
 
-    const v5, -0xd9d3ca
+    const v5, -0xdfdfe0
 
     const v6, -0x16120e
 
-    const v7, -0x746b5d
+    const v7, -0x5c5448
 
-    const v8, 0x14ffffff
+    const v8, 0x24ffffff
 
     const v9, -0x4700c3
 
@@ -94,15 +94,15 @@
 
     const v6, -0xebe8e4
 
-    const v7, -0x948d80
+    const v7, -0xa69d8d
 
     const/high16 v8, 0x14000000
 
-    const v9, -0x843d00
+    const v9, -0xb48a00
 
     const v11, -0x1c0a3e
 
-    const v12, -0xf05774
+    const v12, -0xf7859b
 
     const v13, -0x95b010
 

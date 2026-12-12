@@ -37,7 +37,7 @@
     .registers 7
 
     .prologue
-    .line 57
+    .line 59
     iget v0, p0, Lcom/nextmotion/EditorsHubUi$LineText;->lineHeight:F
 
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubUi$LineText;->getResources()Landroid/content/res/Resources;
@@ -52,7 +52,7 @@
 
     mul-float/2addr v0, v1
 
-    .line 58
+    .line 60
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubUi$LineText;->getPaint()Landroid/text/TextPaint;
 
     move-result-object v1
@@ -61,81 +61,30 @@
 
     move-result-object v1
 
-    iget v2, v1, Landroid/graphics/Paint$FontMetricsInt;->descent:I
+    .line 61
+    const/4 v2, 0x0
+
+    iget v3, v1, Landroid/graphics/Paint$FontMetricsInt;->descent:I
 
     iget v1, v1, Landroid/graphics/Paint$FontMetricsInt;->ascent:I
 
-    sub-int v1, v2, v1
+    sub-int v1, v3, v1
 
     int-to-float v1, v1
 
-    sub-float v1, v0, v1
+    sub-float/2addr v0, v1
 
-    const/high16 v2, 0x3f800000    # 1.0f
-
-    invoke-virtual {p0, v1, v2}, Lcom/nextmotion/EditorsHubUi$LineText;->setLineSpacing(FF)V
-
-    .line 59
-    invoke-super {p0, p1, p2}, Landroid/widget/TextView;->onMeasure(II)V
-
-    .line 60
-    const/4 v1, 0x1
-
-    invoke-virtual {p0}, Lcom/nextmotion/EditorsHubUi$LineText;->getMaxLines()I
-
-    move-result v2
-
-    invoke-virtual {p0}, Lcom/nextmotion/EditorsHubUi$LineText;->getLineCount()I
-
-    move-result v3
-
-    invoke-static {v2, v3}, Ljava/lang/Math;->min(II)I
-
-    move-result v2
-
-    invoke-static {v1, v2}, Ljava/lang/Math;->max(II)I
-
-    move-result v1
-
-    .line 61
-    invoke-virtual {p0}, Lcom/nextmotion/EditorsHubUi$LineText;->getMeasuredWidth()I
-
-    move-result v2
-
-    invoke-virtual {p0}, Lcom/nextmotion/EditorsHubUi$LineText;->getSuggestedMinimumHeight()I
-
-    move-result v3
-
-    int-to-float v1, v1
-
-    mul-float/2addr v0, v1
-
-    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+    invoke-static {v2, v0}, Ljava/lang/Math;->max(FF)F
 
     move-result v0
 
-    invoke-virtual {p0}, Lcom/nextmotion/EditorsHubUi$LineText;->getCompoundPaddingTop()I
+    const/high16 v1, 0x3f800000    # 1.0f
 
-    move-result v1
-
-    add-int/2addr v0, v1
-
-    invoke-virtual {p0}, Lcom/nextmotion/EditorsHubUi$LineText;->getCompoundPaddingBottom()I
-
-    move-result v1
-
-    add-int/2addr v0, v1
-
-    invoke-static {v3, v0}, Ljava/lang/Math;->max(II)I
-
-    move-result v0
-
-    invoke-static {v0, p2}, Lcom/nextmotion/EditorsHubUi$LineText;->resolveSize(II)I
-
-    move-result v0
-
-    invoke-virtual {p0, v2, v0}, Lcom/nextmotion/EditorsHubUi$LineText;->setMeasuredDimension(II)V
+    invoke-virtual {p0, v0, v1}, Lcom/nextmotion/EditorsHubUi$LineText;->setLineSpacing(FF)V
 
     .line 62
+    invoke-super {p0, p1, p2}, Landroid/widget/TextView;->onMeasure(II)V
+
+    .line 63
     return-void
 .end method

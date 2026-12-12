@@ -52,7 +52,7 @@
     .registers 2
 
     .prologue
-    .line 29
+    .line 25
     invoke-static {p0}, Lcom/nextmotion/EditorsHubTheme;->palette(Landroid/content/Context;)Lcom/nextmotion/EditorsHubPalette;
 
     move-result-object v0
@@ -221,7 +221,7 @@
 .end method
 
 .method public static window(Landroid/app/Activity;Lcom/nextmotion/EditorsHubPalette;)V
-    .registers 5
+    .registers 3
 
     .prologue
     .line 23
@@ -229,48 +229,8 @@
 
     move-result-object v0
 
-    iget v1, p1, Lcom/nextmotion/EditorsHubPalette;->bg:I
-
-    invoke-virtual {v0, v1}, Landroid/view/Window;->setStatusBarColor(I)V
-
-    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
-
-    move-result-object v0
-
-    iget v1, p1, Lcom/nextmotion/EditorsHubPalette;->bg:I
-
-    invoke-virtual {v0, v1}, Landroid/view/Window;->setNavigationBarColor(I)V
+    invoke-static {v0, p1}, Lcom/nextmotion/EditorsHubAppearance;->window(Landroid/view/Window;Lcom/nextmotion/EditorsHubPalette;)V
 
     .line 24
-    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/view/View;->getSystemUiVisibility()I
-
-    move-result v0
-
-    .line 25
-    iget-boolean v2, p1, Lcom/nextmotion/EditorsHubPalette;->light:Z
-
-    if-eqz v2, :cond_28
-
-    or-int/lit16 v0, v0, 0x2010
-
-    .line 27
-    :goto_24
-    invoke-virtual {v1, v0}, Landroid/view/View;->setSystemUiVisibility(I)V
-
-    .line 28
     return-void
-
-    .line 26
-    :cond_28
-    and-int/lit16 v0, v0, -0x2011
-
-    goto :goto_24
 .end method

@@ -75,7 +75,7 @@
     .registers 4
 
     .prologue
-    .line 135
+    .line 134
     const/4 v1, 0x0
 
     move v2, v1
@@ -89,14 +89,14 @@
 
     if-nez v0, :cond_b
 
-    .line 140
+    .line 139
     :cond_9
     const/4 v0, 0x0
 
     :goto_a
     return-object v0
 
-    .line 136
+    .line 135
     :cond_b
     instance-of v1, v0, Landroid/app/Activity;
 
@@ -106,7 +106,7 @@
 
     goto :goto_a
 
-    .line 137
+    .line 136
     :cond_12
     instance-of v1, v0, Landroid/content/ContextWrapper;
 
@@ -114,7 +114,7 @@
 
     move-object v1, v0
 
-    .line 138
+    .line 137
     check-cast v1, Landroid/content/ContextWrapper;
 
     invoke-virtual {v1}, Landroid/content/ContextWrapper;->getBaseContext()Landroid/content/Context;
@@ -123,7 +123,7 @@
 
     if-eq p0, v0, :cond_9
 
-    .line 135
+    .line 134
     add-int/lit8 v1, v2, 0x1
 
     move v2, v1
@@ -137,7 +137,7 @@
     .registers 2
 
     .prologue
-    .line 90
+    .line 91
     const-string v0, "home"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -148,12 +148,12 @@
 
     const-string p0, "house_fill"
 
-    .line 99
+    .line 100
     :cond_a
     :goto_a
     return-object p0
 
-    .line 91
+    .line 92
     :cond_b
     const-string v0, "tools"
 
@@ -167,7 +167,7 @@
 
     goto :goto_a
 
-    .line 92
+    .line 93
     :cond_16
     const-string v0, "settings"
 
@@ -181,7 +181,7 @@
 
     goto :goto_a
 
-    .line 93
+    .line 94
     :cond_21
     const-string v0, "projects"
 
@@ -195,7 +195,7 @@
 
     goto :goto_a
 
-    .line 94
+    .line 95
     :cond_2c
     const-string v0, "video"
 
@@ -209,7 +209,7 @@
 
     goto :goto_a
 
-    .line 95
+    .line 96
     :cond_37
     const-string v0, "audio"
 
@@ -223,7 +223,7 @@
 
     goto :goto_a
 
-    .line 96
+    .line 97
     :cond_42
     const-string v0, "photo"
 
@@ -237,7 +237,7 @@
 
     goto :goto_a
 
-    .line 97
+    .line 98
     :cond_4d
     const-string v0, "import"
 
@@ -251,7 +251,7 @@
 
     goto :goto_a
 
-    .line 98
+    .line 99
     :cond_58
     const-string v0, "chevron"
 
@@ -276,14 +276,14 @@
 
     const/high16 v1, 0x3f800000    # 1.0f
 
-    .line 118
+    .line 117
     invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 119
+    .line 118
     invoke-static {p0}, Lcom/nextmotion/EditorsHubUi;->motionEnabled(Landroid/view/View;)Z
 
     move-result v0
@@ -296,11 +296,11 @@
 
     invoke-virtual {p0, v1}, Landroid/view/View;->setAlpha(F)V
 
-    .line 122
+    .line 121
     :goto_1d
     return-void
 
-    .line 120
+    .line 119
     :cond_1e
     invoke-virtual {p0, v2}, Landroid/view/View;->setScaleX(F)V
 
@@ -310,7 +310,7 @@
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setAlpha(F)V
 
-    .line 121
+    .line 120
     invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
@@ -358,7 +358,7 @@
 
     const/4 v4, 0x0
 
-    .line 108
+    .line 107
     invoke-static {p0}, Lcom/nextmotion/EditorsHubUi;->motionEnabled(Landroid/view/View;)Z
 
     move-result v0
@@ -369,11 +369,11 @@
 
     invoke-virtual {p0, v5}, Landroid/view/View;->setAlpha(F)V
 
-    .line 111
+    .line 110
     :goto_f
     return-void
 
-    .line 109
+    .line 108
     :cond_10
     invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -401,7 +401,7 @@
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setAlpha(F)V
 
-    .line 110
+    .line 109
     invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
@@ -439,7 +439,7 @@
     .registers 4
 
     .prologue
-    .line 124
+    .line 123
     const/high16 v0, 0x3f800000    # 1.0f
 
     invoke-static {p0, p1, p2, v0}, Lcom/nextmotion/EditorsHubUi;->enterText(Landroid/view/View;JF)V
@@ -455,14 +455,14 @@
 
     const/4 v3, 0x0
 
-    .line 126
+    .line 125
     invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 127
+    .line 126
     invoke-static {p0}, Lcom/nextmotion/EditorsHubUi;->motionEnabled(Landroid/view/View;)Z
 
     move-result v0
@@ -473,11 +473,11 @@
 
     invoke-virtual {p0, p3}, Landroid/view/View;->setAlpha(F)V
 
-    .line 130
+    .line 129
     :goto_16
     return-void
 
-    .line 128
+    .line 127
     :cond_17
     const/high16 v0, 0x40a00000    # 5.0f
 
@@ -497,7 +497,7 @@
 
     invoke-virtual {p0, v3}, Landroid/view/View;->setAlpha(F)V
 
-    .line 129
+    .line 128
     invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
@@ -679,7 +679,7 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 72
+    .line 73
     invoke-virtual {p0}, Landroid/widget/TextView;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -692,7 +692,7 @@
 
     move-result v0
 
-    .line 73
+    .line 74
     if-nez v0, :cond_25
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
@@ -715,7 +715,7 @@
 
     throw v0
 
-    .line 74
+    .line 75
     :cond_25
     sget-object v1, Lcom/nextmotion/EditorsHubUi;->cupertino:Landroid/graphics/Typeface;
 
@@ -731,7 +731,7 @@
 
     invoke-virtual {p0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 75
+    .line 76
     int-to-float v0, p2
 
     invoke-virtual {p0, v0}, Landroid/widget/TextView;->setTextSize(F)V
@@ -742,14 +742,14 @@
 
     invoke-virtual {p0, v0}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 76
+    .line 77
     invoke-virtual {p0, v2}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
     const/4 v0, 0x2
 
     invoke-virtual {p0, v0}, Landroid/widget/TextView;->setImportantForAccessibility(I)V
 
-    .line 77
+    .line 78
     return-void
 .end method
 
@@ -757,7 +757,7 @@
     .registers 5
 
     .prologue
-    .line 67
+    .line 68
     :try_start_0
     invoke-virtual {p0}, Landroid/widget/ImageView;->getContext()Landroid/content/Context;
 
@@ -787,7 +787,7 @@
 
     move-result-object v1
 
-    .line 68
+    .line 69
     :try_start_1b
     const-string v0, "reference logo"
 
@@ -802,10 +802,10 @@
     :try_start_24
     invoke-virtual {v1}, Ljava/io/InputStream;->close()V
 
-    .line 70
+    .line 71
     return-void
 
-    .line 68
+    .line 69
     :catchall_28
     move-exception v0
 
@@ -815,7 +815,7 @@
     :try_end_2d
     .catch Ljava/io/IOException; {:try_start_24 .. :try_end_2d} :catch_2d
 
-    .line 69
+    .line 70
     :catch_2d
     move-exception v0
 
@@ -832,7 +832,7 @@
     .registers 5
 
     .prologue
-    .line 132
+    .line 131
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1138,7 +1138,7 @@
     .registers 2
 
     .prologue
-    .line 64
+    .line 65
     const-string v0, "logo.webp"
 
     invoke-static {p0, v0}, Lcom/nextmotion/EditorsHubUi;->image(Landroid/widget/ImageView;Ljava/lang/String;)V
@@ -1150,7 +1150,7 @@
     .registers 2
 
     .prologue
-    .line 65
+    .line 66
     const-string v0, "logo-glow.png"
 
     invoke-static {p0, v0}, Lcom/nextmotion/EditorsHubUi;->image(Landroid/widget/ImageView;Ljava/lang/String;)V
@@ -1164,7 +1164,7 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 113
+    .line 112
     :try_start_1
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
@@ -1190,17 +1190,17 @@
 
     if-lez v1, :cond_17
 
-    .line 114
+    .line 113
     :goto_16
     return v0
 
-    .line 113
+    .line 112
     :cond_17
     const/4 v0, 0x0
 
     goto :goto_16
 
-    .line 114
+    .line 113
     :catch_19
     move-exception v1
 
@@ -1211,7 +1211,7 @@
     .registers 7
 
     .prologue
-    .line 79
+    .line 80
     invoke-static {p0}, Lcom/nextmotion/EditorsHubUi;->load(Landroid/content/Context;)V
 
     invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -1224,7 +1224,7 @@
 
     move-result-object v1
 
-    .line 80
+    .line 81
     sget-object v0, Lcom/nextmotion/EditorsHubUi;->toolUtilities:Lorg/json/JSONObject;
 
     const-string v2, ""
@@ -1233,14 +1233,14 @@
 
     move-result-object v0
 
-    .line 81
+    .line 82
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v2
 
     if-lez v2, :cond_50
 
-    .line 82
+    .line 83
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -1255,7 +1255,7 @@
 
     move-result v1
 
-    .line 83
+    .line 84
     if-nez v1, :cond_40
 
     new-instance v1, Ljava/lang/IllegalStateException;
@@ -1278,7 +1278,7 @@
 
     throw v1
 
-    .line 84
+    .line 85
     :cond_40
     new-instance v0, Landroid/widget/ImageView;
 
@@ -1288,12 +1288,12 @@
 
     invoke-virtual {v0, p2}, Landroid/widget/ImageView;->setColorFilter(I)V
 
-    .line 85
+    .line 86
     const/4 v1, 0x2
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImportantForAccessibility(I)V
 
-    .line 87
+    .line 88
     :goto_4f
     return-object v0
 
@@ -1318,44 +1318,12 @@
 .end method
 
 .method public static window(Landroid/app/Activity;)V
-    .registers 3
+    .registers 1
 
     .prologue
-    const v1, -0xedeae6
-
-    .line 102
-    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v1}, Landroid/view/Window;->setStatusBarColor(I)V
-
-    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v1}, Landroid/view/Window;->setNavigationBarColor(I)V
-
     .line 103
-    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
-
-    move-result-object v0
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubTheme;->window(Landroid/app/Activity;)V
 
     .line 104
-    invoke-virtual {v0}, Landroid/view/View;->getSystemUiVisibility()I
-
-    move-result v1
-
-    and-int/lit16 v1, v1, -0x2001
-
-    and-int/lit8 v1, v1, -0x11
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setSystemUiVisibility(I)V
-
-    .line 105
     return-void
 .end method

@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 129
+    .line 128
     iput-object p1, p0, Lcom/nextmotion/EditorsHubUi$1;->val$view:Landroid/view/View;
 
     iput p2, p0, Lcom/nextmotion/EditorsHubUi$1;->val$restingOpacity:F
@@ -44,7 +44,7 @@
     .registers 3
 
     .prologue
-    .line 129
+    .line 128
     iget-object v0, p0, Lcom/nextmotion/EditorsHubUi$1;->val$view:Landroid/view/View;
 
     iget v1, p0, Lcom/nextmotion/EditorsHubUi$1;->val$restingOpacity:F

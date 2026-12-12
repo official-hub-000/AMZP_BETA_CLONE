@@ -235,7 +235,7 @@
 
     const/4 v2, 0x0
 
-    const/4 v3, -0x1
+    const/4 v3, -0x2
 
     const/high16 v4, 0x3f800000    # 1.0f
 
@@ -306,7 +306,7 @@
 .end method
 
 .method private render()V
-    .registers 6
+    .registers 7
 
     .prologue
     const/16 v2, 0x8
@@ -357,7 +357,7 @@
 
     move-result v3
 
-    if-ne v0, v3, :cond_42
+    if-ne v0, v3, :cond_4f
 
     const/4 v3, 0x1
 
@@ -370,34 +370,54 @@
 
     iget-object v4, p0, Lcom/nextmotion/EditorsHubSegments;->buttons:[Landroid/widget/TextView;
 
+    aget-object v5, v4, v0
+
+    if-eqz v3, :cond_51
+
+    iget-object v4, p0, Lcom/nextmotion/EditorsHubSegments;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    iget v4, v4, Lcom/nextmotion/EditorsHubPalette;->accent:I
+
+    :goto_38
+    invoke-direct {p0, v4, v2}, Lcom/nextmotion/EditorsHubSegments;->shape(II)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v4
+
+    invoke-virtual {v5, v4}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    iget-object v4, p0, Lcom/nextmotion/EditorsHubSegments;->buttons:[Landroid/widget/TextView;
+
     aget-object v4, v4, v0
 
-    if-eqz v3, :cond_44
+    if-eqz v3, :cond_53
 
     iget-object v3, p0, Lcom/nextmotion/EditorsHubSegments;->palette:Lcom/nextmotion/EditorsHubPalette;
 
-    iget v3, v3, Lcom/nextmotion/EditorsHubPalette;->bg:I
+    iget v3, v3, Lcom/nextmotion/EditorsHubPalette;->onAccent:I
 
-    :goto_38
-    invoke-direct {p0, v3, v2}, Lcom/nextmotion/EditorsHubSegments;->shape(II)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v3
-
-    invoke-virtual {v4, v3}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    :goto_49
+    invoke-virtual {v4, v3}, Landroid/widget/TextView;->setTextColor(I)V
 
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_16
 
-    :cond_42
+    :cond_4f
     move v3, v1
 
     goto :goto_27
 
-    :cond_44
-    move v3, v1
+    :cond_51
+    move v4, v1
 
     goto :goto_38
+
+    :cond_53
+    iget-object v3, p0, Lcom/nextmotion/EditorsHubSegments;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    iget v3, v3, Lcom/nextmotion/EditorsHubPalette;->text:I
+
+    goto :goto_49
 .end method
 
 .method private shape(II)Landroid/graphics/drawable/GradientDrawable;

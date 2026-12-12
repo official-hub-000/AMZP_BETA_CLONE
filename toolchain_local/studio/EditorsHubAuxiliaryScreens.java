@@ -24,7 +24,9 @@ public final class EditorsHubAuxiliaryScreens {
         root.post(new Runnable(){public void run(){
             EditorsHubUi.window(owner);root.setBackgroundColor(0xff12151a);
             if(auth){auth(root);if(owner.getActionBar()!=null)owner.getActionBar().setBackgroundDrawable(new ColorDrawable(0xff171c23));}
-            String key=notices?"applogo":"logo";View logo=find(owner,root,key);if(logo instanceof ImageView){EditorsHubUi.logo((ImageView)logo);logo.setContentDescription("EditorsHub");if(auth){ViewGroup.LayoutParams p=logo.getLayoutParams();p.width=dp(root,112);p.height=dp(root,112);logo.setLayoutParams(p);}}
+            if(notices)auth(root);
+            String key=notices?"applogo":"logo";View logo=find(owner,root,key);if(logo instanceof ImageView){EditorsHubUi.logo((ImageView)logo);logo.setContentDescription("EditorsHub");{ViewGroup.LayoutParams p=logo.getLayoutParams();p.width=dp(root,notices?88:112);p.height=dp(root,notices?88:112);logo.setLayoutParams(p);}}
+            EditorsHubAppearance.panel(root);EditorsHubTheme.window(owner);
         }});
     }
     private static void auth(View view){
@@ -38,7 +40,7 @@ public final class EditorsHubAuxiliaryScreens {
         if(dialog==null||dialog.getWindow()==null)return;
         android.view.Window window=dialog.getWindow();window.setStatusBarColor(0xff12151a);window.setNavigationBarColor(0xff12151a);
         View root=window.getDecorView();root.setSystemUiVisibility(root.getSystemUiVisibility() & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR & ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
-        EditorsHubDialogs.panel(root);
+        EditorsHubDialogs.panel(root);EditorsHubAppearance.window(window,EditorsHubTheme.palette(root.getContext()));
     }
     private static View find(Activity owner,View root,String key){return root.findViewById(owner.getResources().getIdentifier(key,"id",owner.getPackageName()));}
     private static int dp(View view,int n){return Math.round(n*view.getResources().getDisplayMetrics().density);}

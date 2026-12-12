@@ -22,13 +22,13 @@ public final class EditorsHubSegments extends LinearLayout {
             final int index=i;TextView button=EditorsHubUi.label(context,model.label(i),13,500,17,palette.text);button.setGravity(Gravity.CENTER);button.setMinHeight(dp(38));button.setMaxLines(2);button.setPadding(dp(4),dp(7),dp(4),dp(7));button.setFocusable(true);
             button.setContentDescription(title+": "+model.label(i));button.setOnClickListener(new View.OnClickListener(){public void onClick(View view){
                 if(model.selectedIndex()==index)return;model.select(index);render();if(listener!=null)listener.selected(model.value(index));
-            }});buttons[i]=button;addView(button,new LayoutParams(0,-1,1));
+            }});buttons[i]=button;addView(button,new LayoutParams(0,-2,1));
         }
         render();
     }
     public void setChoiceEnabled(int index,boolean enabled){if(index<0||index>=buttons.length)throw new IllegalArgumentException("Unknown choice");buttons[index].setEnabled(enabled);buttons[index].setAlpha(enabled?1:.38f);}
     public void setNonPresetNote(TextView note){nonPresetNote=note;render();}
-    private void render(){if(nonPresetNote!=null)nonPresetNote.setVisibility(model.selectedIndex()<0?View.VISIBLE:View.GONE);for(int i=0;i<buttons.length;i++){boolean selected=i==model.selectedIndex();buttons[i].setSelected(selected);buttons[i].setBackground(shape(selected?palette.bg:0,8));}}
+    private void render(){if(nonPresetNote!=null)nonPresetNote.setVisibility(model.selectedIndex()<0?View.VISIBLE:View.GONE);for(int i=0;i<buttons.length;i++){boolean selected=i==model.selectedIndex();buttons[i].setSelected(selected);buttons[i].setBackground(shape(selected?palette.accent:0,8));buttons[i].setTextColor(selected?palette.onAccent:palette.text);}}
     private GradientDrawable shape(int color,int radius){GradientDrawable shape=new GradientDrawable();shape.setColor(color);shape.setCornerRadius(dp(radius));return shape;}
     private int dp(float value){return Math.round(value*getResources().getDisplayMetrics().density);}
 }

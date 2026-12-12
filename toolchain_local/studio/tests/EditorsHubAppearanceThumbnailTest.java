@@ -12,7 +12,7 @@ public final class EditorsHubAppearanceThumbnailTest {
         }
         for(String mode:new String[]{"dark","light","system"})check(EditorsHubPalette.validMode(mode),"known mode accepted");
         for(String mode:new String[]{null,"","Dark","../system","true"})check(!EditorsHubPalette.validMode(mode),"unknown mode rejected");
-        check(EditorsHubPalette.DARK.bg==0xff12151a&&EditorsHubPalette.LIGHT.bg==0xfff4f5f7,"pinned source backgrounds");
+        check(EditorsHubPalette.DARK.bg==0xff000000&&EditorsHubPalette.LIGHT.bg==0xfff4f5f7,"AMOLED dark and light backgrounds");
         check(EditorsHubPalette.LIGHT.text==0xff14171c&&EditorsHubPalette.DARK.text==0xffe9edf2,"pinned source text");
         for(EditorsHubPalette palette:new EditorsHubPalette[]{EditorsHubPalette.DARK,EditorsHubPalette.LIGHT}){
             check(palette.alpha(palette.bg,0xb8)==(palette.bg&0xffffff|0xb8000000),"translucent nav uses actual palette background");

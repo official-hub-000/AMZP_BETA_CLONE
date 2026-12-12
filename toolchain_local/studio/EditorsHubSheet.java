@@ -20,7 +20,7 @@ public final class EditorsHubSheet {
     private final Activity owner;
     private final EditorsHubPalette palette;
     public EditorsHubSheet(Activity activity,String title,boolean editor){
-        owner=activity;palette=editor?EditorsHubPalette.DARK:EditorsHubTheme.palette(owner);
+        owner=activity;palette=EditorsHubTheme.palette(owner);
         dialog=new Dialog(owner,android.R.style.Theme_Material_NoActionBar);dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         LinearLayout frame=new LinearLayout(owner);frame.setOrientation(LinearLayout.VERTICAL);frame.setPadding(dp(20),dp(12),dp(20),dp(24));
         GradientDrawable background=new GradientDrawable();background.setColor(palette.surface);float r=dp(24);background.setCornerRadii(new float[]{r,r,r,r,0,0,0,0});frame.setBackground(background);frame.setClipToOutline(true);
@@ -30,7 +30,18 @@ public final class EditorsHubSheet {
         TextView label=EditorsHubUi.label(owner,title,22,700,27,palette.text);heading.addView(label,new LinearLayout.LayoutParams(0,-2,1));
         TextView close=new TextView(owner);EditorsHubUi.icon(close,"xmark",17,palette.muted);close.setContentDescription("Close "+title);close.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);close.setBackground(round(palette.chip,18));close.setOnClickListener(new View.OnClickListener(){public void onClick(View v){dialog.dismiss();}});
         LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(dp(36),dp(36));cp.leftMargin=dp(8);heading.addView(close,cp);frame.addView(heading);
-        final ScrollView scroll=new ScrollView(owner);scroll.setFillViewport(false);scroll.setClipToPadding(false);
+        final ScrollView scroll=new ScrollView(owner){
+            protected void onMeasure(int width,int height){
+                // Measure the complete body with an AT_MOST cap from the first pass.
+                // A post-layout one-way cap can strand actions below the viewport.
+                android.graphics.Rect visible=new android.graphics.Rect();owner.getWindow().getDecorView().getWindowVisibleDisplayFrame(visible);
+                int available=visible.height()>0?visible.height():getResources().getDisplayMetrics().heightPixels;
+                int maximum=Math.max(dp(80),(int)(available*.9f)-dp(140));
+                int size=MeasureSpec.getSize(height),mode=MeasureSpec.getMode(height);
+                if(mode!=MeasureSpec.UNSPECIFIED)maximum=Math.min(maximum,size);
+                super.onMeasure(width,MeasureSpec.makeMeasureSpec(maximum,MeasureSpec.AT_MOST));
+            }
+        };scroll.setFillViewport(false);scroll.setClipToPadding(false);
         body=new LinearLayout(owner);body.setOrientation(LinearLayout.VERTICAL);body.setPadding(0,dp(20),0,0);scroll.addView(body,new ScrollView.LayoutParams(-1,-2));
         LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-1,-2);frame.addView(scroll,sp);
         dialog.setContentView(frame);dialog.setCanceledOnTouchOutside(true);
@@ -39,17 +50,8 @@ public final class EditorsHubSheet {
             w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
             w.setNavigationBarColor(palette.surface);
         }
-        // Cap the scrolling body after the real window/insets are measured, not with a phone-size constant.
-        frame.addOnLayoutChangeListener(new View.OnLayoutChangeListener(){public void onLayoutChange(View v,int l,int t,int r,int b,int ol,int ot,int or,int ob){
-            int available=owner.getWindow().getDecorView().getHeight();
-            int maximum=Math.max(dp(80),(int)(available*.9f)-dp(130));
-            if(body.getMeasuredHeight()>maximum&&scrollHeight(v)!=maximum){
-                View child=((LinearLayout)v).getChildAt(2);android.view.ViewGroup.LayoutParams p=child.getLayoutParams();p.height=maximum;child.setLayoutParams(p);
-            }
-        }});
     }
-    private int scrollHeight(View frame){return ((LinearLayout)frame).getChildAt(2).getLayoutParams().height;}
-    public void show(){if(owner.isFinishing()||owner.isDestroyed())return;dialog.show();Window w=dialog.getWindow();if(w!=null)w.setLayout(-1,-2);}
+    public void show(){if(owner.isFinishing()||owner.isDestroyed())return;dialog.show();Window w=dialog.getWindow();if(w!=null){w.setLayout(-1,-2);EditorsHubTheme.window(owner);EditorsHubAppearance.window(w, palette);}}
     public TextView action(String title,String subtitle,final Runnable action){
         LinearLayout row=new LinearLayout(owner);row.setOrientation(LinearLayout.VERTICAL);row.setPadding(dp(16),dp(13),dp(16),dp(13));row.setMinimumHeight(dp(48));row.setBackground(round(palette.high,10));
         TextView text=EditorsHubUi.label(owner,title,15,500,20,palette.text);row.addView(text);

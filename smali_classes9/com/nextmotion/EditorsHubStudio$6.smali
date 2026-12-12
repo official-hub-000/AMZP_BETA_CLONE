@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 192
+    .line 195
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$6;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -42,7 +42,7 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 193
+    .line 196
     const/4 v1, 0x4
 
     if-ne p2, v1, :cond_22

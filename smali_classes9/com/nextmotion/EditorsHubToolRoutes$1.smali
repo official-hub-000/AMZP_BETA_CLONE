@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubToolRoutes;->open(Landroid/app/Activity;Ljava/lang/String;)V
+    value = Lcom/nextmotion/EditorsHubToolRoutes;->arrived(Lcom/alightcreative/app/motion/activities/EditActivity;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,16 +18,20 @@
 
 
 # instance fields
-.field private final synthetic val$owner:Landroid/app/Activity;
+.field private final synthetic val$owner:Lcom/alightcreative/app/motion/activities/EditActivity;
+
+.field private final synthetic val$title:Ljava/lang/String;
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;)V
-    .registers 2
+.method constructor <init>(Lcom/alightcreative/app/motion/activities/EditActivity;Ljava/lang/String;)V
+    .registers 3
 
     .prologue
-    .line 24
-    iput-object p1, p0, Lcom/nextmotion/EditorsHubToolRoutes$1;->val$owner:Landroid/app/Activity;
+    .line 18
+    iput-object p1, p0, Lcom/nextmotion/EditorsHubToolRoutes$1;->val$owner:Lcom/alightcreative/app/motion/activities/EditActivity;
+
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubToolRoutes$1;->val$title:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -37,41 +41,32 @@
 
 # virtual methods
 .method public run()V
-    .registers 5
+    .registers 3
 
     .prologue
-    .line 24
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubToolRoutes$1;->val$owner:Landroid/app/Activity;
+    .line 18
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubToolRoutes$1;->val$owner:Lcom/alightcreative/app/motion/activities/EditActivity;
 
-    instance-of v0, v0, Lcom/alightcreative/app/motion/activities/main/MainActivity;
+    invoke-virtual {v0}, Lcom/alightcreative/app/motion/activities/EditActivity;->isFinishing()Z
 
-    if-eqz v0, :cond_c
+    move-result v0
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubToolRoutes$1;->val$owner:Landroid/app/Activity;
+    if-nez v0, :cond_17
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->showProjects(Landroid/app/Activity;)V
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubToolRoutes$1;->val$owner:Lcom/alightcreative/app/motion/activities/EditActivity;
 
-    :goto_b
+    invoke-virtual {v0}, Lcom/alightcreative/app/motion/activities/EditActivity;->isDestroyed()Z
+
+    move-result v0
+
+    if-nez v0, :cond_17
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubToolRoutes$1;->val$owner:Lcom/alightcreative/app/motion/activities/EditActivity;
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubToolRoutes$1;->val$title:Ljava/lang/String;
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubToolRoutes;->open(Landroid/app/Activity;Ljava/lang/String;)V
+
+    :cond_17
     return-void
-
-    :cond_c
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubToolRoutes$1;->val$owner:Landroid/app/Activity;
-
-    new-instance v1, Landroid/content/Intent;
-
-    iget-object v2, p0, Lcom/nextmotion/EditorsHubToolRoutes$1;->val$owner:Landroid/app/Activity;
-
-    const-class v3, Lcom/alightcreative/app/motion/activities/main/MainActivity;
-
-    invoke-direct {v1, v2, v3}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
-
-    const/high16 v2, 0x24000000
-
-    invoke-virtual {v1, v2}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
-
-    goto :goto_b
 .end method

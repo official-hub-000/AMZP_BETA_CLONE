@@ -134,6 +134,9 @@ public final class EditorsHubStudio {
         Object controller=home.getTag(EditorsHubUi.key(home,"eh_studio_controller"));
         if(controller instanceof EditorsHubStudio)((EditorsHubStudio)controller).openLibrary();
     }
+    public static void openSection(Activity activity,int section){
+        show(activity);EditorsHubStudio studio=controller(activity);if(studio!=null)studio.route(section);
+    }
     public static void creationOpened(android.content.Context context){
         Activity activity=EditorsHubUi.activity(context);
         EditorsHubStudio studio=controller(activity);
@@ -172,7 +175,7 @@ public final class EditorsHubStudio {
             public void delete(ProjectInfo.A project){leave();try{EditorsHubNativeBridge.delete(owner,project);}catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}}
             public void create(){createProject();}
             public void imports(){route(1);}
-            public void legacy(){navigation.requestLegacy();leave();EditorsHubNativeBridge.projects(owner);}
+            public void legacy(){navigation.requestLegacy();leave();EditorsHubNativeBridge.projects(owner);EditorsHubLibraryChrome.install(owner);}
             public void tools(){route(3);}
             public void settings(){route(4);}
         });
@@ -192,17 +195,7 @@ public final class EditorsHubStudio {
         root.setOnKeyListener(new View.OnKeyListener(){public boolean onKey(View v,int key,KeyEvent e){
             if(key==KeyEvent.KEYCODE_BACK){if(e.getAction()==KeyEvent.ACTION_UP){if(activeTab!=0)showHome();else owner.moveTaskToBack(true);}return true;}return false;
         }});
-        // Parent content receives the activity's system-bar policy; apply only actual overlaps.
-        root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener(){
-            public WindowInsets onApplyWindowInsets(View v,WindowInsets insets){
-                int[] location=new int[2];v.getLocationOnScreen(location);
-                int top=Math.max(0,insets.getSystemWindowInsetTop()-location[1]);
-                int screen=owner.getResources().getDisplayMetrics().heightPixels;
-                int bottom=Math.max(0,location[1]+v.getHeight()-(screen-insets.getSystemWindowInsetBottom()));
-                v.setPadding(insets.getSystemWindowInsetLeft(),top,insets.getSystemWindowInsetRight(),bottom);
-                return insets;
-            }
-        });
+        EditorsHubInsets.install(owner,root);
         LinearLayout column=new LinearLayout(owner);column.setOrientation(LinearLayout.VERTICAL);
         root.addView(column,new FrameLayout.LayoutParams(-1,-1));
         homeList=new ListView(owner);homeList.setBackgroundColor(BG);homeList.setDivider(null);homeList.setDividerHeight(0);
@@ -249,7 +242,7 @@ public final class EditorsHubStudio {
         View divider=new View(owner);divider.setBackgroundColor(LINE);navFrame.addView(divider,new FrameLayout.LayoutParams(-1,Math.max(1,dp(.5f)),Gravity.TOP));
         root.addView(navFrame,new FrameLayout.LayoutParams(-1,dp(54),Gravity.BOTTOM));
         refreshRecent();
-        parent.addView(root,new ViewGroup.LayoutParams(-1,-1));root.requestApplyInsets();root.requestFocus();animateWelcome();
+        parent.addView(root,new ViewGroup.LayoutParams(-1,-1));root.requestApplyInsets();root.post(new Runnable(){public void run(){root.requestApplyInsets();}});root.requestFocus();animateWelcome();
     }
 
     private void header(LinearLayout body){
@@ -347,7 +340,7 @@ public final class EditorsHubStudio {
         LinearLayout item=new LinearLayout(owner);item.setOrientation(LinearLayout.VERTICAL);item.setGravity(Gravity.CENTER);
         item.addView(new Glyph(icon,selected?LIME:MUTED),new LinearLayout.LayoutParams(dp(24),dp(24)));
         TextView t=EditorsHubUi.label(owner,label,10.5f,500,12,selected?LIME:MUTED);t.setLetterSpacing(.1f/10.5f);add(item,t,3,0);
-        item.setBackground(ripple(BG,8));item.setContentDescription(label);item.setSelected(selected);
+        item.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(palette.alpha(LIME,0x25)),null,shape(0xffffffff,12)));item.setContentDescription(label);item.setSelected(selected);
         item.setOnClickListener(click(new Runnable(){public void run(){if((route==-1&&activeTab==0)||(route==3&&activeTab==1)||(route==4&&activeTab==2)||(route==5&&activeTab==3))return;vibrateTab();if(route==-1)showHome();else route(route);}}));
         nav.addView(item,new LinearLayout.LayoutParams(0,-1,1));
     }

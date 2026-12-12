@@ -9,6 +9,14 @@ import com.alightcreative.app.motion.activities.main.MainActivity;
 /** Named context routes supplement (never replace or invent IDs in) the live utility registry. */
 public final class EditorsHubToolRoutes {
     private EditorsHubToolRoutes(){}
+    private static String pending;
+    private static long pendingAt;
+    private static void request(String title){pending=title;pendingAt=android.os.SystemClock.elapsedRealtime();}
+    public static void arrived(final EditActivity owner){
+        final String title=pending;pending=null;
+        if(title==null||android.os.SystemClock.elapsedRealtime()-pendingAt>180000)return;
+        owner.getWindow().getDecorView().post(new Runnable(){public void run(){if(!owner.isFinishing()&&!owner.isDestroyed())open(owner,title);}});
+    }
     public static final String[] TITLES={"AMZP Tools","Video Background","Beat marking & audio","Speed Settings","Media Info","Preview Quality","Custom Effects","Beat Maker","Audio Keys","Audio Link","Timeline marks","Filters","Color Palette","Presets","Link Null / Camera","Shift Keyframes","Sequence","Duplicate Layers","Split Text","Reverse Keyframes","Adjustment Layer","Extend Layer","AI Frame Interpolation","3D Labs","3D Text","Camera","Materials","Textures","3D Graph","Video Effects","Effect Browser"};
     public static boolean needsEditor(String title){return !("AMZP Tools".equals(title)||"Speed Settings".equals(title)||"Custom Effects".equals(title)||"AI Frame Interpolation".equals(title)||isLabs(title));}
     private static boolean isLabs(String title){return "3D Labs".equals(title)||"3D Text".equals(title)||"Camera".equals(title)||"Materials".equals(title)||"Textures".equals(title)||"3D Graph".equals(title);}
@@ -21,7 +29,7 @@ public final class EditorsHubToolRoutes {
             if(isLabs(title)){owner.startActivity(new Intent().setClassName(owner,"com.amzp.labs.LabsHostActivity").putExtra("eh_labs_route",title));return;}
             if(!(owner instanceof EditActivity)){
                 EditorsHubSheet sheet=new EditorsHubSheet(owner,title,false);
-                sheet.action("Open a project","This tool uses your project's layers. Open a project, then choose "+title+" from the editor's Tools menu.",new Runnable(){public void run(){if(owner instanceof MainActivity)EditorsHubStudio.showProjects(owner);else owner.startActivity(new Intent(owner,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP));}});sheet.show();return;
+                sheet.action("Open a project","This tool uses your project's layers. Open a project, then choose "+title+" from the editor's Tools menu.",new Runnable(){public void run(){request(title);if(owner instanceof MainActivity)EditorsHubStudio.showProjects(owner);else owner.startActivity(new Intent(owner,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP));}});sheet.show();return;
             }
             View root=owner.getWindow().getDecorView();
             if("Media Info".equals(title)){((EditActivity)owner).d(0x7f0a008b);return;}

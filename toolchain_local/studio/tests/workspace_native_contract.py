@@ -35,8 +35,8 @@ targets={
  'com/nextmotion/rhyy':['add(Landroid/content/Context;Landroid/widget/LinearLayout;)V'],
  'com/nextmotion/vhsnz':['build(Landroid/content/Context;Landroid/widget/LinearLayout;Lcom/nextmotion/fcgk;)V'],
  'com/nextmotion/gezx':['settings(Landroid/app/Activity;)V'],
- 'com/nextmotion/ewygn':['attach(Landroid/app/Activity;)V','settings(Lcom/nextmotion/newv;)V'],
- 'com/nextmotion/ueeax':['mode(Landroid/content/Context;)I','fio(Landroid/content/Context;I)V','attach(Landroid/app/Activity;)V'],
+ 'com/nextmotion/ewygn':['settings(Lcom/nextmotion/newv;)V'],
+ 'com/nextmotion/newv':['<init>(Landroid/app/Activity;Landroid/widget/FrameLayout;)V'],
 }
 generated='\n'.join(p.read_text() for p in (ROOT/'smali_classes9/com/nextmotion').glob('EditorsHub*.smali'))
 for cls,signatures in targets.items():
@@ -78,5 +78,5 @@ for forbidden in ['java.net','FileOutputStream','getRealPath','MediaStore.Images
 preferences=(BASE/'EditorsHubPreferences.java').read_text()
 for route in ['speed','performance','patcher','features','floating','guide','theme']:
     check('"'+route+'"' in preferences,'native settings entry reachable: '+route)
-check('new String[]{"Dark","Light","System"}' not in preferences,'no substitute shell-only theme selector in native Settings')
+check('EditorsHubTheme.select(owner,value)' in (BASE/'EditorsHubNativeMenus.java').read_text(),'native Settings uses the actual shared appearance preference')
 print(f'PASS: {checks} native descriptors/grants/import-hook/thumbnail/settings contracts (NOT Android runtime tests)')

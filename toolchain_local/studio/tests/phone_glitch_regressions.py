@@ -17,7 +17,19 @@ def compact(s):return '\n'.join(l.strip() for l in s.splitlines() if l.strip() a
 paths=['smali_classes10/com/amzp/home/HomeCardController.smali','smali_classes10/com/amzp/labs/LabsHostActivity.smali']+['smali_classes9/com/nextmotion/'+n+'.smali' for n in ['cqva','scdf','fcgk','loz','ezfmv','mhpb']]
 for p in paths:
  s=text(p)
- s=re.sub(r'    invoke-static \{[pv]\d+\}, Lcom/nextmotion/(?:EditorsHubAuxiliaryScreens;->(?:attach\(Landroid/app/Activity;|browser\(Landroid/app/Dialog;)|EditorsHubUi;->window\(Landroid/app/Activity;)\)V\n','',s)
+ s=re.sub(r'    invoke-static \{[pv]\d+\}, Lcom/nextmotion/(?:EditorsHubAuxiliaryScreens;->(?:attach\(Landroid/app/Activity;|browser\(Landroid/app/Dialog;)|EditorsHubUi;->window\(Landroid/app/Activity;|EditorsHubAppearance;->attach\(Landroid/app/Activity;)\)V\n','',s)
+ if p.endswith('LabsHostActivity.smali'):
+  # Reviewed v162 replacement of decor-dimension guessing with Insets.install.
+  for sig in ['protected onCreate(Landroid/os/Bundle;)V','protected onResume()V']:
+   pattern=r'^\.method '+re.escape(sig)+r'\n.*?^\.end method'
+   original=re.search(pattern,old(p),re.M|re.S).group()
+   current=re.search(pattern,s,re.M|re.S).group()
+   check('Lcom/nextmotion/EditorsHubInsets;->install' in current,'Labs must use measured content insets')
+   before_prefix=original.split('    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()')[0]
+   after_prefix=current.split('    const v0, 0x1020002')[0]
+   # Ignore comments only, but keep every original lifecycle/route instruction.
+   check(compact(before_prefix)==compact(after_prefix),'Labs lifecycle/routing prefix changed')
+   s=re.sub(pattern,lambda m:original,s,flags=re.M|re.S)
  if p.endswith('loz.smali'):s=s.replace('    invoke-static {v3}, Lcom/nextmotion/EditorsHubDialogs;->style(Landroid/app/Dialog;)V','')
  if p.endswith('fcgk.smali'):s=s.replace('    iget-object v0, p0, Lcom/nextmotion/fcgk;->dialog:Landroid/app/Dialog;\n    invoke-static {v0}, Lcom/nextmotion/EditorsHubDialogs;->style(Landroid/app/Dialog;)V\n','')
  if p.endswith(('cqva.smali','scdf.smali')):

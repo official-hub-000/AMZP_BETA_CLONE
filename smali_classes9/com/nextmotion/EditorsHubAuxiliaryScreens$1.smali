@@ -49,10 +49,12 @@
 
 # virtual methods
 .method public run()V
-    .registers 5
+    .registers 7
 
     .prologue
     const/16 v3, 0x70
+
+    const/16 v2, 0x58
 
     .line 25
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAuxiliaryScreens$1;->val$owner:Landroid/app/Activity;
@@ -68,7 +70,7 @@
     .line 26
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubAuxiliaryScreens$1;->val$auth:Z
 
-    if-eqz v0, :cond_31
+    if-eqz v0, :cond_33
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAuxiliaryScreens$1;->val$root:Landroid/view/View;
 
@@ -80,7 +82,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_31
+    if-eqz v0, :cond_33
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAuxiliaryScreens$1;->val$owner:Landroid/app/Activity;
 
@@ -90,32 +92,42 @@
 
     new-instance v1, Landroid/graphics/drawable/ColorDrawable;
 
-    const v2, -0xe8e3dd
+    const v4, -0xe8e3dd
 
-    invoke-direct {v1, v2}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+    invoke-direct {v1, v4}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
 
     invoke-virtual {v0, v1}, Landroid/app/ActionBar;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
     .line 27
-    :cond_31
+    :cond_33
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubAuxiliaryScreens$1;->val$notices:Z
 
-    if-eqz v0, :cond_6a
+    if-eqz v0, :cond_3c
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubAuxiliaryScreens$1;->val$root:Landroid/view/View;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubAuxiliaryScreens;->access$0(Landroid/view/View;)V
+
+    .line 28
+    :cond_3c
+    iget-boolean v0, p0, Lcom/nextmotion/EditorsHubAuxiliaryScreens$1;->val$notices:Z
+
+    if-eqz v0, :cond_84
 
     const-string v0, "applogo"
 
-    :goto_37
+    :goto_42
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAuxiliaryScreens$1;->val$owner:Landroid/app/Activity;
 
-    iget-object v2, p0, Lcom/nextmotion/EditorsHubAuxiliaryScreens$1;->val$root:Landroid/view/View;
+    iget-object v4, p0, Lcom/nextmotion/EditorsHubAuxiliaryScreens$1;->val$root:Landroid/view/View;
 
-    invoke-static {v1, v2, v0}, Lcom/nextmotion/EditorsHubAuxiliaryScreens;->access$1(Landroid/app/Activity;Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
+    invoke-static {v1, v4, v0}, Lcom/nextmotion/EditorsHubAuxiliaryScreens;->access$1(Landroid/app/Activity;Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object v1
 
     instance-of v0, v1, Landroid/widget/ImageView;
 
-    if-eqz v0, :cond_69
+    if-eqz v0, :cond_79
 
     move-object v0, v1
 
@@ -127,39 +139,66 @@
 
     invoke-virtual {v1, v0}, Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    iget-boolean v0, p0, Lcom/nextmotion/EditorsHubAuxiliaryScreens$1;->val$auth:Z
-
-    if-eqz v0, :cond_69
-
     invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    move-result-object v0
+    move-result-object v4
 
-    iget-object v2, p0, Lcom/nextmotion/EditorsHubAuxiliaryScreens$1;->val$root:Landroid/view/View;
+    iget-object v5, p0, Lcom/nextmotion/EditorsHubAuxiliaryScreens$1;->val$root:Landroid/view/View;
 
-    invoke-static {v2, v3}, Lcom/nextmotion/EditorsHubAuxiliaryScreens;->access$2(Landroid/view/View;I)I
+    iget-boolean v0, p0, Lcom/nextmotion/EditorsHubAuxiliaryScreens$1;->val$notices:Z
 
-    move-result v2
+    if-eqz v0, :cond_87
 
-    iput v2, v0, Landroid/view/ViewGroup$LayoutParams;->width:I
+    move v0, v2
 
-    iget-object v2, p0, Lcom/nextmotion/EditorsHubAuxiliaryScreens$1;->val$root:Landroid/view/View;
+    :goto_64
+    invoke-static {v5, v0}, Lcom/nextmotion/EditorsHubAuxiliaryScreens;->access$2(Landroid/view/View;I)I
 
-    invoke-static {v2, v3}, Lcom/nextmotion/EditorsHubAuxiliaryScreens;->access$2(Landroid/view/View;I)I
+    move-result v0
 
-    move-result v2
+    iput v0, v4, Landroid/view/ViewGroup$LayoutParams;->width:I
 
-    iput v2, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubAuxiliaryScreens$1;->val$root:Landroid/view/View;
 
-    invoke-virtual {v1, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    iget-boolean v5, p0, Lcom/nextmotion/EditorsHubAuxiliaryScreens$1;->val$notices:Z
 
-    .line 28
-    :cond_69
+    if-eqz v5, :cond_89
+
+    :goto_70
+    invoke-static {v0, v2}, Lcom/nextmotion/EditorsHubAuxiliaryScreens;->access$2(Landroid/view/View;I)I
+
+    move-result v0
+
+    iput v0, v4, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {v1, v4}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 29
+    :cond_79
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubAuxiliaryScreens$1;->val$root:Landroid/view/View;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubAppearance;->panel(Landroid/view/View;)V
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubAuxiliaryScreens$1;->val$owner:Landroid/app/Activity;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubTheme;->window(Landroid/app/Activity;)V
+
+    .line 30
     return-void
 
-    .line 27
-    :cond_6a
+    .line 28
+    :cond_84
     const-string v0, "logo"
 
-    goto :goto_37
+    goto :goto_42
+
+    :cond_87
+    move v0, v3
+
+    goto :goto_64
+
+    :cond_89
+    move v2, v3
+
+    goto :goto_70
 .end method

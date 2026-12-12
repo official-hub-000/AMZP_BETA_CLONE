@@ -319,9 +319,19 @@
 
     invoke-static {p0, v0}, Lcom/nextmotion/EditorsHubNativeSurface;->walk(Landroid/view/View;Z)V
 
-    const v0, -0xedeae6
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubTheme;->palette(Landroid/content/Context;)Lcom/nextmotion/EditorsHubPalette;
+
+    move-result-object v0
+
+    iget v0, v0, Lcom/nextmotion/EditorsHubPalette;->bg:I
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setBackgroundColor(I)V
+
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubAppearance;->panel(Landroid/view/View;)V
 
     return-void
 .end method
@@ -334,6 +344,8 @@
     const/4 v0, 0x0
 
     invoke-static {p0, v0}, Lcom/nextmotion/EditorsHubNativeSurface;->walk(Landroid/view/View;Z)V
+
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubAppearance;->panel(Landroid/view/View;)V
 
     return-void
 .end method
@@ -406,7 +418,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_7d
+    if-eqz v0, :cond_81
 
     invoke-virtual {p0}, Landroid/widget/TextView;->getTypeface()Landroid/graphics/Typeface;
 
@@ -416,7 +428,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_7d
+    if-eqz v0, :cond_81
 
     move v0, v1
 
@@ -438,13 +450,18 @@
 
     const/4 v2, -0x1
 
-    if-ne v0, v2, :cond_80
+    if-eq v0, v2, :cond_43
 
+    const/high16 v2, -0x1000000
+
+    if-ne v0, v2, :cond_84
+
+    :cond_43
     invoke-virtual {p0, v3}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 31
-    :cond_42
-    :goto_42
+    :cond_46
+    :goto_46
     const-string v0, "3D Labs"
 
     invoke-virtual {p0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
@@ -455,7 +472,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_5e
+    if-eqz v0, :cond_62
 
     const/high16 v0, 0x41c00000    # 24.0f
 
@@ -472,7 +489,7 @@
     invoke-virtual {p0, v0}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
     .line 32
-    :cond_5e
+    :cond_62
     instance-of v0, p0, Landroid/widget/EditText;
 
     if-eqz v0, :cond_9
@@ -502,33 +519,33 @@
     goto :goto_9
 
     .line 29
-    :cond_7d
+    :cond_81
     const/16 v0, 0x190
 
     goto :goto_2d
 
     .line 30
-    :cond_80
+    :cond_84
     const v2, -0xd36b4
 
-    if-ne v0, v2, :cond_8c
+    if-ne v0, v2, :cond_90
 
     const v0, -0x4700c3
 
     invoke-virtual {p0, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    goto :goto_42
+    goto :goto_46
 
-    :cond_8c
+    :cond_90
     const v2, -0x857f90
 
-    if-ne v0, v2, :cond_42
+    if-ne v0, v2, :cond_46
 
     const v0, -0x746b5d
 
     invoke-virtual {p0, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    goto :goto_42
+    goto :goto_46
 .end method
 
 .method private static walk(Landroid/view/View;Z)V

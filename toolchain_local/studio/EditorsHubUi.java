@@ -54,11 +54,12 @@ public final class EditorsHubUi {
         private final float lineHeight;
         LineText(Context context,float height){super(context);lineHeight=height;}
         protected void onMeasure(int width,int height){
+            // Let TextView keep its own minimum height and font metrics. Forcing
+            // lines*CSS-height here clipped ascenders and discarded setMinHeight.
             float pixels=lineHeight*getResources().getDisplayMetrics().scaledDensity;
-            android.graphics.Paint.FontMetricsInt fm=getPaint().getFontMetricsInt();setLineSpacing(pixels-(fm.descent-fm.ascent),1);
+            android.graphics.Paint.FontMetricsInt fm=getPaint().getFontMetricsInt();
+            setLineSpacing(Math.max(0,pixels-(fm.descent-fm.ascent)),1);
             super.onMeasure(width,height);
-            int lines=Math.max(1,Math.min(getMaxLines(),getLineCount()));
-            setMeasuredDimension(getMeasuredWidth(),resolveSize(Math.max(getSuggestedMinimumHeight(),Math.round(lines*pixels)+getCompoundPaddingTop()+getCompoundPaddingBottom()),height));
         }
     }
     public static void logo(ImageView view){image(view,"logo.webp");}
@@ -99,9 +100,7 @@ public final class EditorsHubUi {
         return name;
     }
     public static void window(Activity owner){
-        owner.getWindow().setStatusBarColor(BG);owner.getWindow().setNavigationBarColor(BG);
-        View decor=owner.getWindow().getDecorView();
-        decor.setSystemUiVisibility(decor.getSystemUiVisibility() & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR & ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        EditorsHubTheme.window(owner);
     }
     /** Reference sheet-in animation: 30dp translation, 0.5 to 1 opacity, 200ms ease-out. */
     public static void enterSheet(View view){

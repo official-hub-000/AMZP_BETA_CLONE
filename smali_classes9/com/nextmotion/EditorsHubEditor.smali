@@ -403,14 +403,18 @@
     .line 36
     :cond_91
     invoke-static {p0}, Lcom/nextmotion/EditorsHubUi;->window(Landroid/app/Activity;)V
-    :try_end_94
-    .catch Ljava/lang/RuntimeException; {:try_start_11 .. :try_end_94} :catch_96
-    .catch Ljava/lang/LinkageError; {:try_start_11 .. :try_end_94} :catch_a0
+
+    check-cast p0, Lcom/alightcreative/app/motion/activities/EditActivity;
+
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubToolRoutes;->arrived(Lcom/alightcreative/app/motion/activities/EditActivity;)V
+    :try_end_99
+    .catch Ljava/lang/RuntimeException; {:try_start_11 .. :try_end_99} :catch_9b
+    .catch Ljava/lang/LinkageError; {:try_start_11 .. :try_end_99} :catch_a5
 
     goto/16 :goto_10
 
     .line 37
-    :catch_96
+    :catch_9b
     move-exception v1
 
     const-string v2, "EditorsHubEditor"
@@ -422,7 +426,7 @@
     goto/16 :goto_10
 
     .line 38
-    :catch_a0
+    :catch_a5
     move-exception v1
 
     const-string v2, "EditorsHubEditor"

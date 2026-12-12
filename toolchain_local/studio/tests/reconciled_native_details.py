@@ -15,6 +15,8 @@ def methods(text):return {m[1]:m[0] for m in re.finditer(r'^\.method ([^\n]+)\n.
 def displays(text):
  return re.sub(r'invoke-(?:virtual|static)(/range)? (\{[^}]+\}), L(?:android/app/(?:AlertDialog\$Builder|AlertDialog|Dialog)|com/nextmotion/EditorsHubDialogs);->show\([^)]*\)(?:Landroid/app/AlertDialog;|V)',r'DISPLAY\1 \2',text)
 allowed={
+ 'smali_classes9/com/nextmotion/ewygn.smali':{'static settings(Lcom/nextmotion/newv;)V'},
+ 'smali_classes9/com/nextmotion/ueeax.smali':{'static paint(Landroid/app/Activity;)V','public static rv(Landroid/view/View;)V','public static mn(Landroid/app/Activity;)V','static drop(Landroid/app/Activity;Landroid/view/View;)V'},
  'smali_classes10/com/amzp/home/HomeCardController.smali':{'public onActivityResumed(Landroid/app/Activity;)V'},
  'smali_classes10/com/amzp/labs/LabsHostActivity.smali':{'protected onCreate(Landroid/os/Bundle;)V','protected onResume()V'},
  'smali_classes9/com/nextmotion/cqva.smali':{'public static open(Landroid/app/Activity;)V','static row(Lcom/nextmotion/dwn;Lcom/nextmotion/bivd;)Landroid/view/View;'},

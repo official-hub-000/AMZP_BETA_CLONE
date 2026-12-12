@@ -14,21 +14,11 @@
     return-void
 .end method
 
-.method static synthetic access$0(Landroid/app/Activity;Ljava/lang/Throwable;)V
-    .registers 2
-
-    .prologue
-    .line 43
-    invoke-static {p0, p1}, Lcom/nextmotion/EditorsHubNativeMenus;->failure(Landroid/app/Activity;Ljava/lang/Throwable;)V
-
-    return-void
-.end method
-
 .method private static failure(Landroid/app/Activity;Ljava/lang/Throwable;)V
     .registers 4
 
     .prologue
-    .line 43
+    .line 45
     const-string v0, "EditorsHubNativeMenus"
 
     const-string v1, "Native menu unavailable"
@@ -52,18 +42,18 @@
     .registers 3
 
     .prologue
-    .line 29
+    .line 31
     instance-of v0, p0, Lcom/nextmotion/newv;
 
     if-eqz v0, :cond_7
 
     check-cast p0, Lcom/nextmotion/newv;
 
-    .line 31
+    .line 33
     :goto_6
     return-object p0
 
-    .line 30
+    .line 32
     :cond_7
     instance-of v0, p0, Landroid/view/ViewGroup;
 
@@ -80,13 +70,13 @@
 
     if-lt v0, v1, :cond_16
 
-    .line 31
+    .line 33
     :cond_14
     const/4 p0, 0x0
 
     goto :goto_6
 
-    .line 30
+    .line 32
     :cond_16
     invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
@@ -132,7 +122,7 @@
 
     invoke-static {v0}, Lcom/nextmotion/loz;->open(Landroid/view/View;)V
 
-    .line 27
+    .line 29
     :goto_13
     return-void
 
@@ -157,7 +147,7 @@
 
     goto :goto_13
 
-    .line 26
+    .line 28
     :catch_25
     move-exception v0
 
@@ -183,7 +173,7 @@
 
     goto :goto_13
 
-    .line 26
+    .line 28
     :catch_36
     move-exception v0
 
@@ -200,11 +190,9 @@
 
     move-result v0
 
-    if-eqz v0, :cond_60
+    if-eqz v0, :cond_5f
 
     .line 16
-    invoke-static {p0}, Lcom/nextmotion/ewygn;->attach(Landroid/app/Activity;)V
-
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
     move-result-object v0
@@ -217,39 +205,39 @@
 
     move-result-object v0
 
-    .line 17
-    if-nez v0, :cond_5c
+    .line 19
+    if-nez v0, :cond_5b
 
-    new-instance v0, Ljava/lang/IllegalStateException;
+    new-instance v0, Lcom/nextmotion/newv;
 
-    const-string v1, "Floating controller unavailable"
+    new-instance v1, Landroid/widget/FrameLayout;
 
-    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+    invoke-direct {v1, p0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    throw v0
+    invoke-direct {v0, p0, v1}, Lcom/nextmotion/newv;-><init>(Landroid/app/Activity;Landroid/widget/FrameLayout;)V
 
-    .line 18
-    :cond_5c
+    .line 20
+    :cond_5b
     invoke-static {v0}, Lcom/nextmotion/ewygn;->settings(Lcom/nextmotion/newv;)V
 
     goto :goto_13
 
-    .line 20
-    :cond_60
+    .line 22
+    :cond_5f
     const-string v0, "theme"
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_6c
+    if-eqz v0, :cond_6b
 
     invoke-static {p0}, Lcom/nextmotion/EditorsHubNativeMenus;->theme(Landroid/app/Activity;)V
 
     goto :goto_13
 
-    .line 21
-    :cond_6c
+    .line 23
+    :cond_6b
     new-instance v1, Lcom/nextmotion/EditorsHubSheet;
 
     const-string v0, "performance"
@@ -258,30 +246,30 @@
 
     move-result v0
 
-    if-eqz v0, :cond_92
+    if-eqz v0, :cond_91
 
     const-string v0, "Performance"
 
-    :goto_78
+    :goto_77
     const/4 v2, 0x0
 
     invoke-direct {v1, p0, v0, v2}, Lcom/nextmotion/EditorsHubSheet;-><init>(Landroid/app/Activity;Ljava/lang/String;Z)V
 
-    .line 22
+    .line 24
     const-string v0, "performance"
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_95
+    if-eqz v0, :cond_94
 
     iget-object v0, v1, Lcom/nextmotion/EditorsHubSheet;->body:Landroid/widget/LinearLayout;
 
     invoke-static {p0, v0}, Lcom/nextmotion/rhyy;->add(Landroid/content/Context;Landroid/widget/LinearLayout;)V
 
-    .line 25
-    :goto_89
+    .line 27
+    :goto_88
     iget-object v0, v1, Lcom/nextmotion/EditorsHubSheet;->body:Landroid/widget/LinearLayout;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubDialogs;->panel(Landroid/view/View;)V
@@ -290,21 +278,21 @@
 
     goto :goto_13
 
-    .line 21
-    :cond_92
+    .line 23
+    :cond_91
     const-string v0, "Feature Control"
 
-    goto :goto_78
+    goto :goto_77
 
-    .line 23
-    :cond_95
+    .line 25
+    :cond_94
     const-string v0, "features"
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_a8
+    if-eqz v0, :cond_a7
 
     iget-object v0, v1, Lcom/nextmotion/EditorsHubSheet;->body:Landroid/widget/LinearLayout;
 
@@ -314,10 +302,10 @@
 
     invoke-static {p0, v0, v2}, Lcom/nextmotion/vhsnz;->build(Landroid/content/Context;Landroid/widget/LinearLayout;Lcom/nextmotion/fcgk;)V
 
-    goto :goto_89
+    goto :goto_88
 
-    .line 24
-    :cond_a8
+    .line 26
+    :cond_a7
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "Unknown native menu"
@@ -325,84 +313,105 @@
     invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
     throw v0
-    :try_end_b0
-    .catch Ljava/lang/RuntimeException; {:try_start_3b .. :try_end_b0} :catch_25
-    .catch Ljava/lang/LinkageError; {:try_start_3b .. :try_end_b0} :catch_36
+    :try_end_af
+    .catch Ljava/lang/RuntimeException; {:try_start_3b .. :try_end_af} :catch_25
+    .catch Ljava/lang/LinkageError; {:try_start_3b .. :try_end_af} :catch_36
 .end method
 
 .method private static theme(Landroid/app/Activity;)V
-    .registers 8
+    .registers 10
 
     .prologue
+    const/4 v5, 0x3
+
+    const/4 v7, 0x2
+
+    const/4 v6, 0x1
+
     const/4 v0, 0x0
 
-    .line 34
+    .line 36
     new-instance v2, Lcom/nextmotion/EditorsHubSheet;
 
-    const-string v1, "Theme"
+    const-string v1, "Appearance"
 
     invoke-direct {v2, p0, v1, v0}, Lcom/nextmotion/EditorsHubSheet;-><init>(Landroid/app/Activity;Ljava/lang/String;Z)V
 
-    invoke-static {p0}, Lcom/nextmotion/ueeax;->mode(Landroid/content/Context;)I
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubTheme;->mode(Landroid/content/Context;)Ljava/lang/String;
 
-    move-result v3
+    move-result-object v3
 
-    .line 35
-    const/4 v1, 0x3
+    .line 37
+    new-array v4, v5, [Ljava/lang/String;
 
-    new-array v4, v1, [Ljava/lang/String;
-
-    const-string v1, "Original"
+    const-string v1, "Light"
 
     aput-object v1, v4, v0
 
-    const/4 v1, 0x1
+    const-string v1, "AMOLED dark"
 
-    const-string v5, "Dark"
+    aput-object v1, v4, v6
 
-    aput-object v5, v4, v1
+    const-string v1, "Use device setting"
 
-    const/4 v1, 0x2
+    aput-object v1, v4, v7
 
-    const-string v5, "Amoled"
+    new-array v5, v5, [Ljava/lang/String;
 
-    aput-object v5, v4, v1
+    const-string v1, "light"
 
-    .line 36
-    :goto_1d
+    aput-object v1, v5, v0
+
+    const-string v1, "dark"
+
+    aput-object v1, v5, v6
+
+    const-string v1, "system"
+
+    aput-object v1, v5, v7
+
+    .line 38
+    :goto_2b
     array-length v1, v4
 
-    if-lt v0, v1, :cond_24
+    if-lt v0, v1, :cond_32
 
-    .line 41
+    .line 43
     invoke-virtual {v2}, Lcom/nextmotion/EditorsHubSheet;->show()V
 
-    .line 42
+    .line 44
     return-void
 
-    .line 37
-    :cond_24
-    aget-object v5, v4, v0
+    .line 38
+    :cond_32
+    aget-object v6, v5, v0
 
-    if-ne v0, v3, :cond_35
+    .line 39
+    aget-object v7, v4, v0
+
+    invoke-virtual {v6, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_49
 
     const-string v1, "Selected"
 
-    :goto_2a
-    new-instance v6, Lcom/nextmotion/EditorsHubNativeMenus$1;
+    :goto_3e
+    new-instance v8, Lcom/nextmotion/EditorsHubNativeMenus$1;
 
-    invoke-direct {v6, p0, v0}, Lcom/nextmotion/EditorsHubNativeMenus$1;-><init>(Landroid/app/Activity;I)V
+    invoke-direct {v8, p0, v6}, Lcom/nextmotion/EditorsHubNativeMenus$1;-><init>(Landroid/app/Activity;Ljava/lang/String;)V
 
-    invoke-virtual {v2, v5, v1, v6}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
+    invoke-virtual {v2, v7, v1, v8}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
-    .line 36
+    .line 38
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_1d
+    goto :goto_2b
 
-    .line 37
-    :cond_35
+    .line 39
+    :cond_49
     const/4 v1, 0x0
 
-    goto :goto_2a
+    goto :goto_3e
 .end method

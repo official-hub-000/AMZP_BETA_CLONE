@@ -13,8 +13,10 @@ public final class EditorsHubNativeMenus {
             if("patcher".equals(menu)){new fcgk(owner).open();return;}
             if("guide".equals(menu)){gezx.settings(owner);return;}
             if("floating".equals(menu)){
-                ewygn.attach(owner);newv control=find(owner.getWindow().getDecorView());
-                if(control==null)throw new IllegalStateException("Floating controller unavailable");
+                newv control=find(owner.getWindow().getDecorView());
+                // Auto-attach is intentionally disabled in this app; settings can
+                // use a detached native controller without resurrecting the badge.
+                if(control==null)control=new newv(owner,new android.widget.FrameLayout(owner));
                 ewygn.settings(control);return;
             }
             if("theme".equals(menu)){theme(owner);return;}
@@ -31,11 +33,11 @@ public final class EditorsHubNativeMenus {
         return null;
     }
     private static void theme(final Activity owner){
-        EditorsHubSheet sheet=new EditorsHubSheet(owner,"Theme",false);final int selected=ueeax.mode(owner);
-        String[] titles={"Original","Dark","Amoled"};
-        for(int i=0;i<titles.length;i++){final int value=i;
-            sheet.action(titles[i],i==selected?"Selected":null,new Runnable(){public void run(){
-                try{ueeax.fio(owner,value);ueeax.attach(owner);}catch(RuntimeException error){failure(owner,error);}catch(LinkageError error){failure(owner,error);}
+        EditorsHubSheet sheet=new EditorsHubSheet(owner,"Appearance",false);final String selected=EditorsHubTheme.mode(owner);
+        String[] titles={"Light","AMOLED dark","Use device setting"};final String[] values={"light","dark","system"};
+        for(int i=0;i<titles.length;i++){final String value=values[i];
+            sheet.action(titles[i],value.equals(selected)?"Selected":null,new Runnable(){public void run(){
+                EditorsHubTheme.select(owner,value);
             }});
         }
         sheet.show();

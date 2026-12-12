@@ -11672,6 +11672,8 @@
 
     check-cast v1, Landroid/app/AlertDialog;
 
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubDialogs;->style(Landroid/app/Dialog;)V
+
     new-array v2, v2, [Ljava/lang/Object;
 
     new-instance v6, Lcom/nextmotion/amg;

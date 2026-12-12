@@ -27,7 +27,7 @@ public final class EditorsHubNativeSurface {
         if(!(view instanceof TextView))return;TextView text=(TextView)view;
         if("●".contentEquals(text.getText()))return;
         text.setTypeface(EditorsHubUi.font(text.getContext(),text.getTypeface()!=null&&text.getTypeface().isBold()?700:400));text.setIncludeFontPadding(false);
-        int ink=text.getCurrentTextColor();if(ink==0xffffffff)text.setTextColor(0xffe9edf2);else if(ink==0xfff2c94c)text.setTextColor(0xffb8ff3d);else if(ink==0xff7a8070)text.setTextColor(0xff8b94a3);
+        int ink=text.getCurrentTextColor();if(ink==0xffffffff||ink==0xff000000)text.setTextColor(0xffe9edf2);else if(ink==0xfff2c94c)text.setTextColor(0xffb8ff3d);else if(ink==0xff7a8070)text.setTextColor(0xff8b94a3);
         if("3D Labs".contentEquals(text.getText())){text.setTextSize(24);text.setTypeface(EditorsHubUi.font(text.getContext(),700));}
         if(text instanceof EditText){GradientDrawable bg=round(0xff262c36,7,text);bg.setStroke(dp(text,1),0x14ffffff);text.setBackground(bg);text.setTextColor(0xffe9edf2);}
     }
@@ -37,8 +37,8 @@ public final class EditorsHubNativeSurface {
         text.setTextColor(new ColorStateList(states,new int[]{0xff5e6877,0xffb8ff3d,0xffb8ff3d,0xffe9edf2}));
         StateListDrawable bg=new StateListDrawable();bg.addState(new int[]{android.R.attr.state_selected},round(0xff2a3a16,8,text));bg.addState(new int[]{android.R.attr.state_activated},round(0xff2a3a16,8,text));GradientDrawable normal=round(0xff262c36,8,text);normal.setStroke(dp(text,1),0x0dffffff);bg.addState(new int[]{},normal);text.setBackground(bg);
     }
-    public static void labs(View root){walk(root,true);root.setBackgroundColor(0xff12151a);}
-    public static void panel(View root){walk(root,false);}
+    public static void labs(View root){walk(root,true);root.setBackgroundColor(EditorsHubTheme.palette(root.getContext()).bg);EditorsHubAppearance.panel(root);}
+    public static void panel(View root){walk(root,false);EditorsHubAppearance.panel(root);}
     private static void walk(View view,boolean labs){
         String name=view.getClass().getName();
         if(name.equals("com.goldmotion.labs.GmLabsView")){

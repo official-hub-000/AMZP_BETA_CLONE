@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubToolRoutes;->quality(Lcom/alightcreative/app/motion/activities/EditActivity;)V
+    value = Lcom/nextmotion/EditorsHubToolRoutes;->marks(Lcom/alightcreative/app/motion/activities/EditActivity;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,20 +18,20 @@
 
 
 # instance fields
-.field private final synthetic val$index:I
+.field private final synthetic val$time:Ljava/lang/Integer;
 
-.field private final synthetic val$owner:Lcom/alightcreative/app/motion/activities/EditActivity;
+.field private final synthetic val$timeline:Landroidx/recyclerview/widget/RecyclerView;
 
 
 # direct methods
-.method constructor <init>(Lcom/alightcreative/app/motion/activities/EditActivity;I)V
+.method constructor <init>(Landroidx/recyclerview/widget/RecyclerView;Ljava/lang/Integer;)V
     .registers 3
 
     .prologue
-    .line 75
-    iput-object p1, p0, Lcom/nextmotion/EditorsHubToolRoutes$7;->val$owner:Lcom/alightcreative/app/motion/activities/EditActivity;
+    .line 80
+    iput-object p1, p0, Lcom/nextmotion/EditorsHubToolRoutes$7;->val$timeline:Landroidx/recyclerview/widget/RecyclerView;
 
-    iput p2, p0, Lcom/nextmotion/EditorsHubToolRoutes$7;->val$index:I
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubToolRoutes$7;->val$time:Ljava/lang/Integer;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -41,21 +41,19 @@
 
 # virtual methods
 .method public run()V
-    .registers 4
+    .registers 3
 
     .prologue
-    .line 75
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubToolRoutes$7;->val$owner:Lcom/alightcreative/app/motion/activities/EditActivity;
+    .line 80
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubToolRoutes$7;->val$timeline:Landroidx/recyclerview/widget/RecyclerView;
 
-    new-instance v1, Landroid/widget/ImageButton;
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubToolRoutes$7;->val$time:Ljava/lang/Integer;
 
-    iget-object v2, p0, Lcom/nextmotion/EditorsHubToolRoutes$7;->val$owner:Lcom/alightcreative/app/motion/activities/EditActivity;
+    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
 
-    invoke-direct {v1, v2}, Landroid/widget/ImageButton;-><init>(Landroid/content/Context;)V
+    move-result v1
 
-    iget v2, p0, Lcom/nextmotion/EditorsHubToolRoutes$7;->val$index:I
-
-    invoke-static {v0, v1, v2}, Lcom/nextmotion/kric;->select(Lcom/alightcreative/app/motion/activities/EditActivity;Landroid/widget/ImageButton;I)V
+    invoke-static {v0, v1}, Lcom/nextmotion/tpll;->show(Landroidx/recyclerview/widget/RecyclerView;I)V
 
     return-void
 .end method

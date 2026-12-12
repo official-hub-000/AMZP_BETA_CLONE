@@ -17,15 +17,9 @@
 .end method
 
 .method public static open(Lcom/alightcreative/app/motion/activities/main/MainActivity;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
-    .locals 6
-    # Exact existing project-row callback (MainActivity$CU.FT), including origin.
-    move-object v0, p0
-    move-object v1, p1
-    sget-object v2, LoqG/et;->q:LoqG/et;
-    const/4 v3, 0x0
-    const/4 v4, 0x4
-    const/4 v5, 0x0
-    invoke-static/range {v0 .. v5}, Lcom/alightcreative/app/motion/activities/main/EditorsHubProjectAccess;->open(Lcom/alightcreative/app/motion/activities/main/MainActivity;Lcom/alightcreative/app/motion/project/ProjectInfo$A;LoqG/et;Ljava/lang/Boolean;ILjava/lang/Object;)V
+    .locals 0
+    # Local project-row route (Fl.h.GO), NOT the cloud-overlay nA callback.
+    invoke-virtual {p0, p1}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->R6(Lcom/alightcreative/app/motion/project/ProjectInfo;)V
     return-void
 .end method
 

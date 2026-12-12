@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 394
+    .line 387
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$22;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 2
 
     .prologue
-    .line 395
+    .line 388
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$22;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$25(Lcom/nextmotion/EditorsHubStudio;)V
@@ -52,10 +52,10 @@
     .registers 2
 
     .prologue
-    .line 396
+    .line 389
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$22;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$32(Lcom/nextmotion/EditorsHubStudio;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$33(Lcom/nextmotion/EditorsHubStudio;)V
 
     return-void
 .end method
@@ -64,7 +64,7 @@
     .registers 2
 
     .prologue
-    .line 397
+    .line 390
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$22;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$3(Lcom/nextmotion/EditorsHubStudio;)Lcom/alightcreative/app/motion/activities/main/MainActivity;

@@ -31,7 +31,7 @@
     .registers 3
 
     .prologue
-    .line 111
+    .line 122
     invoke-static {p0, p1}, Lcom/nextmotion/EditorsHubLabsLayout;->dp(Landroid/view/View;F)I
 
     move-result v0
@@ -43,7 +43,7 @@
     .registers 18
 
     .prologue
-    .line 71
+    .line 82
     const/4 v1, 0x0
 
     move v7, v1
@@ -57,7 +57,7 @@
 
     if-lt v1, v2, :cond_13
 
-    .line 91
+    .line 102
     const/4 v1, 0x0
 
     move v2, v1
@@ -69,10 +69,10 @@
 
     if-lt v2, v1, :cond_1e2
 
-    .line 92
+    .line 103
     return-void
 
-    .line 72
+    .line 83
     :cond_13
     move-object/from16 v0, p0
 
@@ -120,7 +120,7 @@
 
     if-nez v1, :cond_45
 
-    .line 71
+    .line 82
     :cond_41
     :goto_41
     add-int/lit8 v1, v7, 0x1
@@ -129,7 +129,7 @@
 
     goto :goto_2
 
-    .line 73
+    .line 84
     :cond_45
     const/4 v1, 0x3
 
@@ -175,7 +175,7 @@
 
     aput-object v1, v9, v2
 
-    .line 74
+    .line 85
     new-instance v10, Landroid/widget/LinearLayout;
 
     invoke-virtual/range {p0 .. p0}, Landroid/view/ViewGroup;->getContext()Landroid/content/Context;
@@ -188,7 +188,7 @@
 
     invoke-virtual {v10, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 75
+    .line 86
     new-instance v11, Landroid/widget/LinearLayout;
 
     invoke-virtual/range {p0 .. p0}, Landroid/view/ViewGroup;->getContext()Landroid/content/Context;
@@ -201,7 +201,7 @@
 
     invoke-virtual {v11, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 76
+    .line 87
     new-instance v12, Landroid/widget/LinearLayout;
 
     invoke-virtual/range {p0 .. p0}, Landroid/view/ViewGroup;->getContext()Landroid/content/Context;
@@ -218,14 +218,14 @@
 
     invoke-virtual {v12, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 77
+    .line 88
     const/4 v1, 0x3
 
     new-array v13, v1, [I
 
     fill-array-data v13, :array_206
 
-    .line 78
+    .line 89
     const/4 v1, 0x0
 
     move v8, v1
@@ -235,7 +235,7 @@
 
     if-lt v8, v1, :cond_101
 
-    .line 87
+    .line 98
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v2, -0x1
@@ -246,7 +246,7 @@
 
     invoke-virtual {v10, v11, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 88
+    .line 99
     invoke-virtual/range {p0 .. p0}, Landroid/view/ViewGroup;->getContext()Landroid/content/Context;
 
     move-result-object v1
@@ -313,7 +313,7 @@
 
     invoke-virtual {v10, v12, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 89
+    .line 100
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v2, -0x1
@@ -328,7 +328,7 @@
 
     goto/16 :goto_41
 
-    .line 79
+    .line 90
     :cond_101
     aget-object v14, v9, v8
 
@@ -350,7 +350,7 @@
 
     check-cast v1, Landroid/widget/EditText;
 
-    .line 80
+    .line 91
     invoke-virtual {v14, v1}, Landroid/widget/LinearLayout;->removeView(Landroid/view/View;)V
 
     invoke-virtual {v14, v2}, Landroid/widget/LinearLayout;->removeView(Landroid/view/View;)V
@@ -359,7 +359,7 @@
 
     invoke-virtual {v0, v14}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
-    .line 81
+    .line 92
     new-instance v3, Landroid/widget/LinearLayout;
 
     invoke-virtual/range {p0 .. p0}, Landroid/view/ViewGroup;->getContext()Landroid/content/Context;
@@ -372,7 +372,7 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 82
+    .line 93
     aget v4, v13, v8
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextColor(I)V
@@ -403,7 +403,7 @@
 
     invoke-virtual {v3, v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 83
+    .line 94
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v5, 0x0
@@ -474,7 +474,7 @@
 
     invoke-virtual {v3, v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 84
+    .line 95
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v4, 0x0
@@ -498,7 +498,7 @@
     :cond_1a8
     invoke-virtual {v11, v3, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 85
+    .line 96
     invoke-virtual/range {p0 .. p0}, Landroid/view/ViewGroup;->getContext()Landroid/content/Context;
 
     move-result-object v1
@@ -549,14 +549,14 @@
 
     invoke-virtual {v12, v14, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 78
+    .line 89
     add-int/lit8 v1, v8, 0x1
 
     move v8, v1
 
     goto/16 :goto_a1
 
-    .line 91
+    .line 102
     :cond_1e2
     move-object/from16 v0, p0
 
@@ -595,7 +595,7 @@
 
     goto/16 :goto_c
 
-    .line 77
+    .line 88
     :array_206
     .array-data 4
         -0x1da4a5
@@ -612,7 +612,7 @@
 
     const/4 v1, 0x0
 
-    .line 93
+    .line 104
     instance-of v0, p0, Landroid/widget/LinearLayout;
 
     if-nez v0, :cond_8
@@ -705,12 +705,150 @@
     .registers 3
 
     .prologue
-    .line 111
+    .line 122
     invoke-static {p0, p1}, Lcom/nextmotion/EditorsHubDialogs;->dp(Landroid/view/View;F)I
 
     move-result v0
 
     return v0
+.end method
+
+.method private static expandHeader(Landroid/view/ViewGroup;)V
+    .registers 6
+
+    .prologue
+    const/4 v3, 0x0
+
+    .line 44
+    move v2, v3
+
+    :goto_2
+    invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v0
+
+    if-lt v2, v0, :cond_9
+
+    .line 52
+    return-void
+
+    .line 45
+    :cond_9
+    invoke-virtual {p0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v1
+
+    .line 46
+    instance-of v0, v1, Landroid/widget/TextView;
+
+    if-eqz v0, :cond_59
+
+    const-string v4, "3D Labs"
+
+    move-object v0, v1
+
+    check-cast v0, Landroid/widget/TextView;
+
+    invoke-virtual {v0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v0
+
+    invoke-virtual {v4, v0}, Ljava/lang/String;->contentEquals(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_59
+
+    move-object v0, v1
+
+    .line 47
+    check-cast v0, Landroid/widget/TextView;
+
+    const/4 v4, 0x1
+
+    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+
+    const/high16 v0, 0x42100000    # 36.0f
+
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubLabsLayout;->dp(Landroid/view/View;F)I
+
+    move-result v0
+
+    invoke-virtual {v1, v0}, Landroid/view/View;->setMinimumHeight(I)V
+
+    .line 48
+    invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_3c
+
+    const/4 v4, -0x2
+
+    iput v4, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {v1, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 49
+    :cond_3c
+    invoke-virtual {v1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    instance-of v0, v0, Landroid/widget/LinearLayout;
+
+    if-eqz v0, :cond_55
+
+    invoke-virtual {v1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/LinearLayout;
+
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setClipChildren(Z)V
+
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setClipToPadding(Z)V
+
+    const/16 v1, 0x30
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 44
+    :cond_55
+    :goto_55
+    add-int/lit8 v0, v2, 0x1
+
+    move v2, v0
+
+    goto :goto_2
+
+    .line 50
+    :cond_59
+    instance-of v0, v1, Landroid/view/ViewGroup;
+
+    if-eqz v0, :cond_55
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v4, "GmLabsView"
+
+    invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_55
+
+    check-cast v1, Landroid/view/ViewGroup;
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubLabsLayout;->expandHeader(Landroid/view/ViewGroup;)V
+
+    goto :goto_55
 .end method
 
 .method private static findRendererFrame(Landroid/view/View;)Landroid/view/View;
@@ -719,7 +857,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 110
+    .line 121
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
@@ -804,16 +942,16 @@
 
     const/high16 v12, 0x40800000    # 4.0f
 
-    .line 52
+    .line 63
     instance-of v0, p0, Landroid/widget/LinearLayout;
 
     if-nez v0, :cond_d
 
-    .line 66
+    .line 77
     :cond_c
     return-void
 
-    .line 52
+    .line 63
     :cond_d
     check-cast p0, Landroid/widget/LinearLayout;
 
@@ -821,7 +959,7 @@
 
     move v4, v5
 
-    .line 53
+    .line 64
     :goto_13
     invoke-virtual {p0}, Landroid/widget/LinearLayout;->getChildCount()I
 
@@ -829,7 +967,7 @@
 
     if-ge v4, v0, :cond_c
 
-    .line 54
+    .line 65
     invoke-virtual {p0, v4}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object v1
@@ -850,12 +988,12 @@
 
     invoke-virtual {v1, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 55
+    .line 66
     instance-of v0, v1, Landroid/widget/LinearLayout;
 
     if-nez v0, :cond_35
 
-    .line 53
+    .line 64
     :cond_31
     add-int/lit8 v0, v4, 0x1
 
@@ -866,10 +1004,10 @@
     :cond_35
     move-object v0, v1
 
-    .line 55
+    .line 66
     check-cast v0, Landroid/widget/LinearLayout;
 
-    .line 56
+    .line 67
     const v6, -0xe8e3dd
 
     const v3, 0xcffffff
@@ -917,7 +1055,7 @@
 
     move v6, v3
 
-    .line 57
+    .line 68
     :goto_6b
     const/16 v3, 0x8
 
@@ -967,7 +1105,7 @@
 
     move v6, v5
 
-    .line 58
+    .line 69
     :goto_9f
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
 
@@ -975,7 +1113,7 @@
 
     if-ge v6, v2, :cond_31
 
-    .line 59
+    .line 70
     invoke-virtual {v0, v6}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object v3
@@ -984,7 +1122,7 @@
 
     if-nez v2, :cond_b1
 
-    .line 58
+    .line 69
     :goto_ad
     add-int/lit8 v2, v6, 0x1
 
@@ -995,7 +1133,7 @@
     :cond_b1
     move-object v2, v3
 
-    .line 59
+    .line 70
     check-cast v2, Landroid/widget/TextView;
 
     invoke-static {v1, v14}, Lcom/nextmotion/EditorsHubLabsLayout;->dp(Landroid/view/View;F)I
@@ -1026,7 +1164,7 @@
 
     invoke-virtual {v2, v7, v9, v10, v11}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 60
+    .line 71
     new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
 
     if-ne v6, v8, :cond_101
@@ -1047,7 +1185,7 @@
 
     invoke-virtual {v3, v10}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 61
+    .line 72
     if-ne v6, v8, :cond_109
 
     const/high16 v3, 0x41400000    # 12.0f
@@ -1074,7 +1212,7 @@
 
     goto :goto_ad
 
-    .line 60
+    .line 71
     :cond_101
     invoke-static {v1, v14}, Lcom/nextmotion/EditorsHubLabsLayout;->dp(Landroid/view/View;F)I
 
@@ -1089,7 +1227,7 @@
 
     goto :goto_dc
 
-    .line 62
+    .line 73
     :cond_109
     if-nez v6, :cond_117
 
@@ -1103,7 +1241,7 @@
 
     goto :goto_ad
 
-    .line 63
+    .line 74
     :cond_117
     const v3, -0x9495
 
@@ -1134,7 +1272,7 @@
 
     if-nez v0, :cond_9
 
-    .line 40
+    .line 41
     :cond_8
     :goto_8
     return-object p0
@@ -1216,7 +1354,7 @@
 
     cmpg-float v1, v1, v5
 
-    if-gtz v1, :cond_194
+    if-gtz v1, :cond_197
 
     const/16 v1, 0xc8
 
@@ -1340,13 +1478,13 @@
     invoke-virtual {v9, p1, v1}, Lcom/nextmotion/EditorsHubLabsLayout$BoundedScroll;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 31
-    if-eqz v3, :cond_198
+    if-eqz v3, :cond_19b
 
     invoke-virtual {v3}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v1
 
-    if-ne v1, v7, :cond_198
+    if-ne v1, v7, :cond_19b
 
     invoke-virtual {v7}, Landroid/view/ViewGroup;->getChildCount()I
 
@@ -1510,15 +1648,18 @@
 
     .line 37
     :cond_167
-    invoke-static {p2}, Lcom/nextmotion/EditorsHubLabsLayout;->propertyHeader(Landroid/view/View;)V
+    invoke-static {v6}, Lcom/nextmotion/EditorsHubLabsLayout;->expandHeader(Landroid/view/ViewGroup;)V
 
     .line 38
-    invoke-static {v6}, Lcom/nextmotion/EditorsHubLabsLayout;->arrangeAxes(Landroid/view/ViewGroup;)V
+    invoke-static {p2}, Lcom/nextmotion/EditorsHubLabsLayout;->propertyHeader(Landroid/view/View;)V
 
     .line 39
-    invoke-static {v6}, Lcom/nextmotion/EditorsHubLabsLayout;->wrapToolbars(Landroid/view/ViewGroup;)V
+    invoke-static {v6}, Lcom/nextmotion/EditorsHubLabsLayout;->arrangeAxes(Landroid/view/ViewGroup;)V
 
     .line 40
+    invoke-static {v6}, Lcom/nextmotion/EditorsHubLabsLayout;->wrapToolbars(Landroid/view/ViewGroup;)V
+
+    .line 41
     new-instance p0, Landroid/widget/ScrollView;
 
     invoke-direct {p0, v0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
@@ -1552,12 +1693,12 @@
     goto/16 :goto_8
 
     .line 23
-    :cond_194
+    :cond_197
     const/16 v1, 0xe6
 
     goto/16 :goto_52
 
-    :cond_198
+    :cond_19b
     move v8, v2
 
     goto/16 :goto_db
@@ -1575,20 +1716,20 @@
 
     const/4 v4, 0x0
 
-    .line 43
+    .line 54
     instance-of v0, p0, Landroid/widget/LinearLayout;
 
     if-nez v0, :cond_9
 
-    .line 50
+    .line 61
     :cond_8
     return-void
 
-    .line 43
+    .line 54
     :cond_9
     check-cast p0, Landroid/widget/LinearLayout;
 
-    .line 44
+    .line 55
     invoke-virtual {p0}, Landroid/widget/LinearLayout;->getChildCount()I
 
     move-result v0
@@ -1603,7 +1744,7 @@
 
     if-eqz v0, :cond_8
 
-    .line 45
+    .line 56
     invoke-virtual {p0, v4}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object v0
@@ -1616,7 +1757,7 @@
 
     if-lt v1, v9, :cond_8
 
-    .line 46
+    .line 57
     invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object v3
@@ -1631,7 +1772,7 @@
 
     invoke-direct {v5, v1}, Lcom/nextmotion/EditorsHubLabsLayout$Flow;-><init>(Landroid/content/Context;)V
 
-    .line 47
+    .line 58
     :goto_35
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
 
@@ -1639,7 +1780,7 @@
 
     if-gtz v1, :cond_75
 
-    .line 48
+    .line 59
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
@@ -1656,7 +1797,7 @@
 
     invoke-virtual {v0, v5, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 49
+    .line 60
     instance-of v0, v3, Landroid/view/ViewGroup;
 
     if-eqz v0, :cond_8
@@ -1699,7 +1840,7 @@
 
     goto :goto_57
 
-    .line 47
+    .line 58
     :cond_75
     invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
@@ -1763,7 +1904,7 @@
     .prologue
     const/4 v3, 0x0
 
-    .line 68
+    .line 79
     invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v1
@@ -1815,7 +1956,7 @@
 
     const/4 v3, 0x0
 
-    .line 95
+    .line 106
     move v2, v3
 
     :goto_3
@@ -1825,16 +1966,16 @@
 
     if-lt v2, v0, :cond_a
 
-    .line 103
+    .line 114
     return-void
 
-    .line 96
+    .line 107
     :cond_a
     invoke-virtual {p0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v1
 
-    .line 97
+    .line 108
     instance-of v0, v1, Landroid/widget/HorizontalScrollView;
 
     if-eqz v0, :cond_5e
@@ -1863,7 +2004,7 @@
 
     if-eqz v0, :cond_5e
 
-    .line 98
+    .line 109
     check-cast v1, Landroid/widget/HorizontalScrollView;
 
     invoke-virtual {v1, v3}, Landroid/widget/HorizontalScrollView;->getChildAt(I)Landroid/view/View;
@@ -1880,7 +2021,7 @@
 
     invoke-direct {v1, v4}, Lcom/nextmotion/EditorsHubLabsLayout$Flow;-><init>(Landroid/content/Context;)V
 
-    .line 99
+    .line 110
     :goto_38
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
 
@@ -1888,7 +2029,7 @@
 
     if-gtz v4, :cond_4e
 
-    .line 100
+    .line 111
     invoke-virtual {p0, v2}, Landroid/view/ViewGroup;->removeViewAt(I)V
 
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
@@ -1899,7 +2040,7 @@
 
     invoke-virtual {p0, v1, v2, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
-    .line 95
+    .line 106
     :cond_4a
     :goto_4a
     add-int/lit8 v0, v2, 0x1
@@ -1908,7 +2049,7 @@
 
     goto :goto_3
 
-    .line 99
+    .line 110
     :cond_4e
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
@@ -1924,7 +2065,7 @@
 
     goto :goto_38
 
-    .line 101
+    .line 112
     :cond_5e
     instance-of v0, v1, Landroid/view/ViewGroup;
 

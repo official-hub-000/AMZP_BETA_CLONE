@@ -55,7 +55,7 @@ public final class EditorsHubToolDirectory {
     public static View content(Activity activity){
         EditorsHubToolDirectory page=new EditorsHubToolDirectory(activity);page.load();return page.buildContent(true);
     }
-    private void build(){EditorsHubTheme.window(owner);owner.setContentView(buildContent(false));}
+    private void build(){EditorsHubTheme.window(owner);owner.setContentView(buildContent(false));EditorsHubInsets.install(owner,owner.findViewById(android.R.id.content));}
     private View buildContent(boolean embedded){
         LinearLayout root=new LinearLayout(owner);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(BG);root.setPadding(dp(20),0,dp(20),0);
         ListView list=new ListView(owner);list.setDivider(null);list.setDividerHeight(0);list.setSelector(android.R.color.transparent);list.setClipToPadding(false);list.setPadding(0,0,0,dp(embedded?74:20));

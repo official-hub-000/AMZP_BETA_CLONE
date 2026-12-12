@@ -3,7 +3,7 @@
 .source "EditorsHubStudio.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/text/TextWatcher;
 
 
 # annotations
@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 232
+    .line 230
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$13;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -36,14 +36,38 @@
 
 
 # virtual methods
-.method public run()V
+.method public afterTextChanged(Landroid/text/Editable;)V
     .registers 2
 
     .prologue
-    .line 232
+    .line 230
+    return-void
+.end method
+
+.method public beforeTextChanged(Ljava/lang/CharSequence;III)V
+    .registers 5
+
+    .prologue
+    .line 230
+    return-void
+.end method
+
+.method public onTextChanged(Ljava/lang/CharSequence;III)V
+    .registers 7
+
+    .prologue
+    .line 230
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$13;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$26(Lcom/nextmotion/EditorsHubStudio;)V
+    invoke-interface {p1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubStudio;->access$27(Lcom/nextmotion/EditorsHubStudio;Ljava/lang/String;)V
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$13;->this$0:Lcom/nextmotion/EditorsHubStudio;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$28(Lcom/nextmotion/EditorsHubStudio;)V
 
     return-void
 .end method

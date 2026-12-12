@@ -20,11 +20,7 @@ public final class EditorsHubTheme {
     private static void contextStore(Context context,String value){context.getSharedPreferences(STORE,Context.MODE_PRIVATE).edit().putString(KEY,value).apply();}
     public static void window(Activity owner){window(owner,palette(owner));}
     public static void window(Activity owner,EditorsHubPalette palette){
-        owner.getWindow().setStatusBarColor(palette.bg);owner.getWindow().setNavigationBarColor(palette.bg);
-        View decor=owner.getWindow().getDecorView();int flags=decor.getSystemUiVisibility();
-        if(palette.light)flags|=View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-        else flags&=~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR&~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-        decor.setSystemUiVisibility(flags);
+        EditorsHubAppearance.window(owner.getWindow(),palette);
     }
     public static int dialogStyle(Context context){return palette(context).light?android.R.style.Theme_Material_Light_Dialog_Alert:android.R.style.Theme_Material_Dialog_Alert;}
 }

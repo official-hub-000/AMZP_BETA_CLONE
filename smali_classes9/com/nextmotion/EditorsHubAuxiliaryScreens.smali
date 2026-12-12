@@ -18,7 +18,7 @@
     .registers 1
 
     .prologue
-    .line 30
+    .line 32
     invoke-static {p0}, Lcom/nextmotion/EditorsHubAuxiliaryScreens;->auth(Landroid/view/View;)V
 
     return-void
@@ -28,7 +28,7 @@
     .registers 4
 
     .prologue
-    .line 43
+    .line 45
     invoke-static {p0, p1, p2}, Lcom/nextmotion/EditorsHubAuxiliaryScreens;->find(Landroid/app/Activity;Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object v0
@@ -40,7 +40,7 @@
     .registers 3
 
     .prologue
-    .line 44
+    .line 46
     invoke-static {p0, p1}, Lcom/nextmotion/EditorsHubAuxiliaryScreens;->dp(Landroid/view/View;I)I
 
     move-result v0
@@ -101,7 +101,7 @@
 
     if-nez v1, :cond_2e
 
-    .line 29
+    .line 31
     :cond_2b
     :goto_2b
     return-void
@@ -154,7 +154,7 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 31
+    .line 33
     instance-of v0, p0, Landroid/widget/TextView;
 
     if-eqz v0, :cond_51
@@ -194,7 +194,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setLinkTextColor(I)V
 
-    .line 32
+    .line 34
     instance-of v1, p0, Landroid/widget/Button;
 
     if-eqz v1, :cond_51
@@ -225,7 +225,7 @@
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setBackgroundTintList(Landroid/content/res/ColorStateList;)V
 
-    .line 34
+    .line 36
     :cond_51
     instance-of v0, p0, Landroid/view/ViewGroup;
 
@@ -271,17 +271,17 @@
 
     if-lt v1, v2, :cond_7e
 
-    .line 35
+    .line 37
     :cond_7a
     return-void
 
-    .line 31
+    .line 33
     :cond_7b
     const/16 v1, 0x190
 
     goto :goto_12
 
-    .line 34
+    .line 36
     :cond_7e
     invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
@@ -295,12 +295,12 @@
 .end method
 
 .method public static browser(Landroid/app/Dialog;)V
-    .registers 3
+    .registers 4
 
     .prologue
     const v1, -0xedeae6
 
-    .line 38
+    .line 40
     if-eqz p0, :cond_b
 
     invoke-virtual {p0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
@@ -309,12 +309,12 @@
 
     if-nez v0, :cond_c
 
-    .line 42
+    .line 44
     :cond_b
     :goto_b
     return-void
 
-    .line 39
+    .line 41
     :cond_c
     invoke-virtual {p0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
@@ -324,23 +324,33 @@
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->setNavigationBarColor(I)V
 
-    .line 40
+    .line 42
     invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
 
-    move-result-object v0
+    move-result-object v1
 
-    invoke-virtual {v0}, Landroid/view/View;->getSystemUiVisibility()I
+    invoke-virtual {v1}, Landroid/view/View;->getSystemUiVisibility()I
 
-    move-result v1
+    move-result v2
 
-    and-int/lit16 v1, v1, -0x2001
+    and-int/lit16 v2, v2, -0x2001
 
-    and-int/lit8 v1, v1, -0x11
+    and-int/lit8 v2, v2, -0x11
 
-    invoke-virtual {v0, v1}, Landroid/view/View;->setSystemUiVisibility(I)V
+    invoke-virtual {v1, v2}, Landroid/view/View;->setSystemUiVisibility(I)V
 
-    .line 41
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubDialogs;->panel(Landroid/view/View;)V
+    .line 43
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubDialogs;->panel(Landroid/view/View;)V
+
+    invoke-virtual {v1}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubTheme;->palette(Landroid/content/Context;)Lcom/nextmotion/EditorsHubPalette;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAppearance;->window(Landroid/view/Window;Lcom/nextmotion/EditorsHubPalette;)V
 
     goto :goto_b
 .end method
@@ -349,7 +359,7 @@
     .registers 4
 
     .prologue
-    .line 44
+    .line 46
     int-to-float v0, p1
 
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
@@ -375,7 +385,7 @@
     .registers 6
 
     .prologue
-    .line 43
+    .line 45
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0

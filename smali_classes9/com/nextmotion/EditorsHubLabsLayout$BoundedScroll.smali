@@ -19,7 +19,7 @@
     .registers 2
 
     .prologue
-    .line 112
+    .line 123
     invoke-direct {p0, p1}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
     return-void
@@ -31,7 +31,7 @@
     .registers 5
 
     .prologue
-    .line 112
+    .line 123
     const/high16 v0, 0x43480000    # 200.0f
 
     invoke-static {p0, v0}, Lcom/nextmotion/EditorsHubLabsLayout;->access$0(Landroid/view/View;F)I

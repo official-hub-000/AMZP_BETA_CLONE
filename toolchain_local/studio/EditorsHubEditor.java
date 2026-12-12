@@ -33,7 +33,7 @@ public final class EditorsHubEditor implements ViewTreeObserver.OnGlobalLayoutLi
             root.post(new Runnable(){public void run(){editor.onGlobalLayout();}});
             View title=editor.find("projectTitle");
             if(title instanceof android.widget.TextView)((android.widget.TextView)title).setTypeface(EditorsHubUi.font(activity,500));
-            EditorsHubUi.window(activity);
+            EditorsHubUi.window(activity);EditorsHubToolRoutes.arrived((EditActivity)activity);
         }catch(RuntimeException error){android.util.Log.e("EditorsHubEditor","Native layout retained",error);}
         catch(LinkageError error){android.util.Log.e("EditorsHubEditor","Native layout retained",error);}
     }

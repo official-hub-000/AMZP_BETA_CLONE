@@ -37,15 +37,17 @@
 
 # virtual methods
 .method public run()V
-    .registers 3
+    .registers 2
 
     .prologue
     .line 245
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$17;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    const/4 v1, 0x3
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$30(Lcom/nextmotion/EditorsHubStudio;)Landroid/widget/FrameLayout;
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubStudio;->access$21(Lcom/nextmotion/EditorsHubStudio;I)V
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->requestApplyInsets()V
 
     return-void
 .end method

@@ -316,7 +316,7 @@
 .end method
 
 .method private build()V
-    .registers 3
+    .registers 4
 
     .prologue
     .line 58
@@ -333,6 +333,18 @@
     move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/app/Activity;->setContentView(Landroid/view/View;)V
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubToolDirectory;->owner:Landroid/app/Activity;
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubToolDirectory;->owner:Landroid/app/Activity;
+
+    const v2, 0x1020002
+
+    invoke-virtual {v1, v2}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubInsets;->install(Landroid/app/Activity;Landroid/view/View;)V
 
     return-void
 .end method

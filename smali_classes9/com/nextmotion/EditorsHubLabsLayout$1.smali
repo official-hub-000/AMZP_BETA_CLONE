@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 88
+    .line 99
     iput-object p1, p0, Lcom/nextmotion/EditorsHubLabsLayout$1;->val$drag:Landroid/widget/LinearLayout;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -42,7 +42,7 @@
     .prologue
     const/16 v0, 0x8
 
-    .line 88
+    .line 99
     iget-object v1, p0, Lcom/nextmotion/EditorsHubLabsLayout$1;->val$drag:Landroid/widget/LinearLayout;
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubLabsLayout$1;->val$drag:Landroid/widget/LinearLayout;

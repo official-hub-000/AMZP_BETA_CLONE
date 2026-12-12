@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 57
+    .line 59
     iput-object p1, p0, Lcom/nextmotion/EditorsHubSheet$3;->this$0:Lcom/nextmotion/EditorsHubSheet;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubSheet$3;->val$action:Ljava/lang/Runnable;
@@ -44,7 +44,7 @@
     .registers 3
 
     .prologue
-    .line 57
+    .line 59
     iget-object v0, p0, Lcom/nextmotion/EditorsHubSheet$3;->this$0:Lcom/nextmotion/EditorsHubSheet;
 
     iget-object v0, v0, Lcom/nextmotion/EditorsHubSheet;->dialog:Landroid/app/Dialog;

@@ -34,11 +34,12 @@
     .line 23
     iput-object p1, p0, Lcom/nextmotion/EditorsHubSheet;->owner:Landroid/app/Activity;
 
-    if-eqz p3, :cond_1b3
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubSheet;->owner:Landroid/app/Activity;
 
-    sget-object v0, Lcom/nextmotion/EditorsHubPalette;->DARK:Lcom/nextmotion/EditorsHubPalette;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubTheme;->palette(Landroid/content/Context;)Lcom/nextmotion/EditorsHubPalette;
 
-    :goto_10
+    move-result-object v0
+
     iput-object v0, p0, Lcom/nextmotion/EditorsHubSheet;->palette:Lcom/nextmotion/EditorsHubPalette;
 
     .line 24
@@ -325,17 +326,18 @@
     invoke-virtual {v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 33
-    new-instance v0, Landroid/widget/ScrollView;
+    new-instance v0, Lcom/nextmotion/EditorsHubSheet$2;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubSheet;->owner:Landroid/app/Activity;
 
-    invoke-direct {v0, v1}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v0, p0, v1}, Lcom/nextmotion/EditorsHubSheet$2;-><init>(Lcom/nextmotion/EditorsHubSheet;Landroid/content/Context;)V
 
+    .line 44
     invoke-virtual {v0, v8}, Landroid/widget/ScrollView;->setFillViewport(Z)V
 
     invoke-virtual {v0, v8}, Landroid/widget/ScrollView;->setClipToPadding(Z)V
 
-    .line 34
+    .line 45
     new-instance v1, Landroid/widget/LinearLayout;
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubSheet;->owner:Landroid/app/Activity;
@@ -368,7 +370,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 35
+    .line 46
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v2, -0x1
@@ -379,7 +381,7 @@
 
     invoke-virtual {v6, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 36
+    .line 47
     iget-object v0, p0, Lcom/nextmotion/EditorsHubSheet;->dialog:Landroid/app/Dialog;
 
     invoke-virtual {v0, v6}, Landroid/app/Dialog;->setContentView(Landroid/view/View;)V
@@ -388,16 +390,16 @@
 
     invoke-virtual {v0, v9}, Landroid/app/Dialog;->setCanceledOnTouchOutside(Z)V
 
-    .line 37
+    .line 48
     iget-object v0, p0, Lcom/nextmotion/EditorsHubSheet;->dialog:Landroid/app/Dialog;
 
     invoke-virtual {v0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
     move-result-object v0
 
-    if-eqz v0, :cond_1aa
+    if-eqz v0, :cond_1ac
 
-    .line 38
+    .line 49
     new-instance v1, Landroid/graphics/drawable/ColorDrawable;
 
     invoke-direct {v1, v8}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
@@ -416,38 +418,21 @@
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->setGravity(I)V
 
-    .line 39
+    .line 50
     const/16 v1, 0x10
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->setSoftInputMode(I)V
 
-    .line 40
+    .line 51
     iget-object v1, p0, Lcom/nextmotion/EditorsHubSheet;->palette:Lcom/nextmotion/EditorsHubPalette;
 
     iget v1, v1, Lcom/nextmotion/EditorsHubPalette;->surface:I
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->setNavigationBarColor(I)V
 
-    .line 43
-    :cond_1aa
-    new-instance v0, Lcom/nextmotion/EditorsHubSheet$2;
-
-    invoke-direct {v0, p0}, Lcom/nextmotion/EditorsHubSheet$2;-><init>(Lcom/nextmotion/EditorsHubSheet;)V
-
-    invoke-virtual {v6, v0}, Landroid/widget/LinearLayout;->addOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
-
-    .line 50
+    .line 53
+    :cond_1ac
     return-void
-
-    .line 23
-    :cond_1b3
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubSheet;->owner:Landroid/app/Activity;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubTheme;->palette(Landroid/content/Context;)Lcom/nextmotion/EditorsHubPalette;
-
-    move-result-object v0
-
-    goto/16 :goto_10
 .end method
 
 .method static synthetic access$0(Lcom/nextmotion/EditorsHubSheet;)Landroid/app/Activity;
@@ -464,20 +449,8 @@
     .registers 3
 
     .prologue
-    .line 67
+    .line 69
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubSheet;->dp(F)I
-
-    move-result v0
-
-    return v0
-.end method
-
-.method static synthetic access$2(Lcom/nextmotion/EditorsHubSheet;Landroid/view/View;)I
-    .registers 3
-
-    .prologue
-    .line 51
-    invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubSheet;->scrollHeight(Landroid/view/View;)I
 
     move-result v0
 
@@ -488,7 +461,7 @@
     .registers 3
 
     .prologue
-    .line 67
+    .line 69
     iget-object v0, p0, Lcom/nextmotion/EditorsHubSheet;->owner:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
@@ -514,7 +487,7 @@
     .registers 5
 
     .prologue
-    .line 66
+    .line 68
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
@@ -534,28 +507,6 @@
     return-object v0
 .end method
 
-.method private scrollHeight(Landroid/view/View;)I
-    .registers 3
-
-    .prologue
-    .line 51
-    check-cast p1, Landroid/widget/LinearLayout;
-
-    const/4 v0, 0x2
-
-    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v0
-
-    iget v0, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
-
-    return v0
-.end method
-
 
 # virtual methods
 .method public action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
@@ -572,7 +523,7 @@
 
     const/high16 v3, 0x41500000    # 13.0f
 
-    .line 54
+    .line 56
     new-instance v6, Landroid/widget/LinearLayout;
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubSheet;->owner:Landroid/app/Activity;
@@ -619,7 +570,7 @@
 
     invoke-virtual {v6, v0}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 55
+    .line 57
     iget-object v0, p0, Lcom/nextmotion/EditorsHubSheet;->owner:Landroid/app/Activity;
 
     const/high16 v2, 0x41700000    # 15.0f
@@ -640,7 +591,7 @@
 
     invoke-virtual {v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 56
+    .line 58
     if-eqz p2, :cond_77
 
     invoke-virtual {p2}, Ljava/lang/String;->length()I
@@ -681,7 +632,7 @@
 
     invoke-virtual {v6, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 57
+    .line 59
     :cond_77
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -714,7 +665,7 @@
 
     invoke-virtual {v6, v0}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 58
+    .line 60
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v0, v9, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
@@ -733,7 +684,7 @@
 
     return-object v7
 
-    .line 57
+    .line 59
     :cond_ad
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -766,7 +717,7 @@
 
     const/high16 v2, 0x41800000    # 16.0f
 
-    .line 61
+    .line 63
     new-instance v6, Landroid/widget/LinearLayout;
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubSheet;->owner:Landroid/app/Activity;
@@ -815,7 +766,7 @@
 
     invoke-virtual {v6, v0}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 62
+    .line 64
     new-instance v0, Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubSheet;->owner:Landroid/app/Activity;
@@ -844,7 +795,7 @@
 
     invoke-virtual {v6, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 63
+    .line 65
     new-instance v7, Landroid/widget/LinearLayout;
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubSheet;->owner:Landroid/app/Activity;
@@ -929,7 +880,7 @@
 
     invoke-virtual {v6, v7, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 64
+    .line 66
     new-instance v0, Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubSheet;->owner:Landroid/app/Activity;
@@ -1014,7 +965,7 @@
 
     invoke-virtual {v1, v6, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 65
+    .line 67
     return-void
 .end method
 
@@ -1022,7 +973,7 @@
     .registers 4
 
     .prologue
-    .line 52
+    .line 54
     iget-object v0, p0, Lcom/nextmotion/EditorsHubSheet;->owner:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
@@ -1061,6 +1012,14 @@
     const/4 v2, -0x2
 
     invoke-virtual {v0, v1, v2}, Landroid/view/Window;->setLayout(II)V
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubSheet;->owner:Landroid/app/Activity;
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubTheme;->window(Landroid/app/Activity;)V
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubSheet;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAppearance;->window(Landroid/view/Window;Lcom/nextmotion/EditorsHubPalette;)V
 
     goto :goto_10
 .end method

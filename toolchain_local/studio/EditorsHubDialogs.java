@@ -31,19 +31,19 @@ public final class EditorsHubDialogs {
     public static void style(final Dialog dialog){
         if(dialog==null||dialog.getWindow()==null)return;
         try{
-            final Window window=dialog.getWindow();final View decor=window.getDecorView();
-            GradientDrawable sheet=round(decor,0xff171c23,24);float radius=dp(decor,24);sheet.setCornerRadii(new float[]{radius,radius,radius,radius,0,0,0,0});window.setBackgroundDrawable(sheet);window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+            final Window window=dialog.getWindow();final View decor=window.getDecorView();final EditorsHubPalette palette=EditorsHubTheme.palette(decor.getContext());
+            GradientDrawable sheet=round(decor,palette.surface,24);float radius=dp(decor,24);sheet.setCornerRadii(new float[]{radius,radius,radius,radius,0,0,0,0});window.setBackgroundDrawable(sheet);window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
             WindowManager.LayoutParams params=window.getAttributes();params.gravity=Gravity.BOTTOM|Gravity.CENTER_HORIZONTAL;params.dimAmount=.56f;
             params.width=Math.min(decor.getResources().getDisplayMetrics().widthPixels,dp(decor,600));window.setAttributes(params);
             window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
-            window.setNavigationBarColor(0xff171c23);window.setStatusBarColor(0xff12151a);decor.setSystemUiVisibility(decor.getSystemUiVisibility() & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR & ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+            EditorsHubAppearance.window(window,palette);
             if(!observed.containsKey(dialog)){observed.put(dialog,Boolean.TRUE);Observer observer=new Observer(decor);observer.scan(decor);decor.getViewTreeObserver().addOnGlobalLayoutListener(observer);decor.addOnAttachStateChangeListener(observer);}
             if(dialog instanceof AlertDialog){
                 AlertDialog alert=(AlertDialog)dialog;
                 for(int which=-3;which<=-1;which++){Button button=alert.getButton(which);if(button==null)continue;
                     boolean primary=which==AlertDialog.BUTTON_POSITIVE;
                     button.setAllCaps(false);button.setTextSize(15);button.setTypeface(EditorsHubUi.font(button.getContext(),500));button.setMinHeight(dp(button,48));
-                    button.setTextColor(primary?0xff0b0e12:0xffe9edf2);button.setBackground(round(button,primary?0xffb8ff3d:0xff262c36,10));
+                    button.setTextColor(primary?palette.onAccent:palette.text);button.setBackground(round(button,primary?palette.accent:palette.chip,10));
                     button.setPadding(dp(button,18),dp(button,10),dp(button,18),dp(button,10));
                     ViewGroup.LayoutParams raw=button.getLayoutParams();if(raw!=null){raw.height=ViewGroup.LayoutParams.WRAP_CONTENT;button.setLayoutParams(raw);}
                 }
@@ -78,6 +78,7 @@ public final class EditorsHubDialogs {
         if(view instanceof android.widget.Switch){android.widget.Switch toggle=(android.widget.Switch)view;int[][] states={new int[]{android.R.attr.state_checked},new int[]{}};toggle.setThumbTintList(new ColorStateList(states,new int[]{0xffb8ff3d,0xff8b94a3}));toggle.setTrackTintList(new ColorStateList(states,new int[]{0xff40552b,0xff262c36}));}
         Drawable gradient=view.getBackground();if(view instanceof ViewGroup&&gradient instanceof GradientDrawable){GradientDrawable shape=(GradientDrawable)gradient;ColorStateList colors=shape.getColor();if(colors!=null){int old=colors.getDefaultColor(),next=EditorsHubNativeSurface.color(old);if(old!=next){shape=(GradientDrawable)shape.mutate();shape.setColor(next);}}}
         Drawable bg=view.getBackground();if(view instanceof ViewGroup&&bg instanceof ColorDrawable){int old=((ColorDrawable)bg).getColor(),color=EditorsHubNativeSurface.color(old);if(old!=color)view.setBackgroundColor(color);}
+        EditorsHubAppearance.control(view);
     }
     public static void panel(View root){if(root==null)return;control(root);if(root instanceof ViewGroup){ViewGroup group=(ViewGroup)root;for(int i=0;i<group.getChildCount();i++)panel(group.getChildAt(i));}}
     private static String name(View view){try{return view.getId()==View.NO_ID?"":view.getResources().getResourceEntryName(view.getId());}catch(android.content.res.Resources.NotFoundException e){return "";}}

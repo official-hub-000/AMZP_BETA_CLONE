@@ -1,9 +1,6 @@
 .class Lcom/nextmotion/EditorsHubSheet$2;
-.super Ljava/lang/Object;
+.super Landroid/widget/ScrollView;
 .source "EditorsHubSheet.java"
-
-# interfaces
-.implements Landroid/view/View$OnLayoutChangeListener;
 
 
 # annotations
@@ -22,44 +19,58 @@
 
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubSheet;)V
-    .registers 2
+.method constructor <init>(Lcom/nextmotion/EditorsHubSheet;Landroid/content/Context;)V
+    .registers 3
 
     .prologue
-    .line 43
+    .line 33
     iput-object p1, p0, Lcom/nextmotion/EditorsHubSheet$2;->this$0:Lcom/nextmotion/EditorsHubSheet;
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    invoke-direct {p0, p2}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public onLayoutChange(Landroid/view/View;IIIIIIII)V
-    .registers 14
+.method protected onMeasure(II)V
+    .registers 7
 
     .prologue
-    .line 44
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubSheet$2;->this$0:Lcom/nextmotion/EditorsHubSheet;
+    .line 37
+    new-instance v0, Landroid/graphics/Rect;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubSheet;->access$0(Lcom/nextmotion/EditorsHubSheet;)Landroid/app/Activity;
+    invoke-direct {v0}, Landroid/graphics/Rect;-><init>()V
 
-    move-result-object v0
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubSheet$2;->this$0:Lcom/nextmotion/EditorsHubSheet;
 
-    invoke-virtual {v0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubSheet;->access$0(Lcom/nextmotion/EditorsHubSheet;)Landroid/app/Activity;
 
-    move-result-object v0
+    move-result-object v1
 
-    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    invoke-virtual {v1}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
-    move-result-object v0
+    move-result-object v1
 
-    invoke-virtual {v0}, Landroid/view/View;->getHeight()I
+    invoke-virtual {v1}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v0}, Landroid/view/View;->getWindowVisibleDisplayFrame(Landroid/graphics/Rect;)V
+
+    .line 38
+    invoke-virtual {v0}, Landroid/graphics/Rect;->height()I
+
+    move-result v1
+
+    if-lez v1, :cond_53
+
+    invoke-virtual {v0}, Landroid/graphics/Rect;->height()I
 
     move-result v0
 
-    .line 45
+    .line 39
+    :goto_20
     iget-object v1, p0, Lcom/nextmotion/EditorsHubSheet$2;->this$0:Lcom/nextmotion/EditorsHubSheet;
 
     const/high16 v2, 0x42a00000    # 80.0f
@@ -78,7 +89,7 @@
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubSheet$2;->this$0:Lcom/nextmotion/EditorsHubSheet;
 
-    const/high16 v3, 0x43020000    # 130.0f
+    const/high16 v3, 0x430c0000    # 140.0f
 
     invoke-static {v2, v3}, Lcom/nextmotion/EditorsHubSheet;->access$1(Lcom/nextmotion/EditorsHubSheet;F)I
 
@@ -90,43 +101,46 @@
 
     move-result v0
 
-    .line 46
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubSheet$2;->this$0:Lcom/nextmotion/EditorsHubSheet;
-
-    iget-object v1, v1, Lcom/nextmotion/EditorsHubSheet;->body:Landroid/widget/LinearLayout;
-
-    invoke-virtual {v1}, Landroid/widget/LinearLayout;->getMeasuredHeight()I
+    .line 40
+    invoke-static {p2}, Landroid/view/View$MeasureSpec;->getSize(I)I
 
     move-result v1
 
-    if-le v1, v0, :cond_4f
+    invoke-static {p2}, Landroid/view/View$MeasureSpec;->getMode(I)I
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubSheet$2;->this$0:Lcom/nextmotion/EditorsHubSheet;
+    move-result v2
 
-    invoke-static {v1, p1}, Lcom/nextmotion/EditorsHubSheet;->access$2(Lcom/nextmotion/EditorsHubSheet;Landroid/view/View;)I
+    .line 41
+    if-eqz v2, :cond_49
 
-    move-result v1
+    invoke-static {v0, v1}, Ljava/lang/Math;->min(II)I
 
-    if-eq v1, v0, :cond_4f
+    move-result v0
 
-    .line 47
-    check-cast p1, Landroid/widget/LinearLayout;
+    .line 42
+    :cond_49
+    const/high16 v1, -0x80000000
 
-    const/4 v1, 0x2
+    invoke-static {v0, v1}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
 
-    invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+    move-result v0
 
-    move-result-object v1
+    invoke-super {p0, p1, v0}, Landroid/widget/ScrollView;->onMeasure(II)V
 
-    invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v2
-
-    iput v0, v2, Landroid/view/ViewGroup$LayoutParams;->height:I
-
-    invoke-virtual {v1, v2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 49
-    :cond_4f
+    .line 43
     return-void
+
+    .line 38
+    :cond_53
+    invoke-virtual {p0}, Lcom/nextmotion/EditorsHubSheet$2;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v0
+
+    iget v0, v0, Landroid/util/DisplayMetrics;->heightPixels:I
+
+    goto :goto_20
 .end method

@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 351
+    .line 344
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$20;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     iput p2, p0, Lcom/nextmotion/EditorsHubStudio$20;->val$route:I
@@ -48,7 +48,7 @@
 
     const/4 v2, -0x1
 
-    .line 351
+    .line 344
     iget v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->val$route:I
 
     if-ne v0, v2, :cond_e
@@ -115,7 +115,7 @@
     :cond_37
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$31(Lcom/nextmotion/EditorsHubStudio;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$32(Lcom/nextmotion/EditorsHubStudio;)V
 
     iget v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->val$route:I
 

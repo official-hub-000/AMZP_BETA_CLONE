@@ -34,10 +34,21 @@ public final class EditorsHubLabsLayout {
             LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-1,-2);sp.bottomMargin=dp(root,18);parent.addView(section,index,sp);
         }
         if(properties!=null){properties.setBackground(EditorsHubDialogs.round(properties,0xff171c23,12));properties.setPadding(dp(root,14),dp(root,14),dp(root,14),dp(root,14));ViewGroup.LayoutParams p=properties.getLayoutParams();if(p instanceof LinearLayout.LayoutParams){((LinearLayout.LayoutParams)p).weight=0;p.height=-2;properties.setLayoutParams(p);}}
+        expandHeader(content);
         propertyHeader(properties);
         arrangeAxes(content);
         wrapToolbars(content);
         ScrollView page=new ScrollView(context);page.setTag(PAGE);page.setFillViewport(false);page.setClipToPadding(false);page.setBackgroundColor(0xff12151a);page.addView(content,new FrameLayout.LayoutParams(-1,-2));return page;
+    }
+    private static void expandHeader(ViewGroup root){
+        for(int i=0;i<root.getChildCount();i++){
+            View child=root.getChildAt(i);
+            if(child instanceof TextView&&"3D Labs".contentEquals(((TextView)child).getText())){
+                ((TextView)child).setIncludeFontPadding(true);child.setMinimumHeight(dp(child,36));
+                ViewGroup.LayoutParams p=child.getLayoutParams();if(p!=null){p.height=-2;child.setLayoutParams(p);}
+                if(child.getParent() instanceof LinearLayout){LinearLayout header=(LinearLayout)child.getParent();header.setClipChildren(false);header.setClipToPadding(false);header.setGravity(Gravity.TOP);}
+            }else if(child instanceof ViewGroup&&!child.getClass().getName().contains("GmLabsView"))expandHeader((ViewGroup)child);
+        }
     }
     private static void propertyHeader(View properties){
         if(!(properties instanceof LinearLayout))return;LinearLayout sheet=(LinearLayout)properties;
