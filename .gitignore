@@ -15,3 +15,8 @@ reference-checkpoints/
 # Private Drive provenance and backup IDs
 reference-analysis/drive-originals.json
 reference-analysis/drive-backup.json
+
+# Reproducible tool versions, but never generated Python bytecode
+!reference-analysis/native-requirements.lock
+__pycache__/
+*.pyc
