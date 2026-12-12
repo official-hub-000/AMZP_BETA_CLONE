@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mockup tokens, scoped to migrated surfaces; no timeline/marker/media colors. -->
+    <color name="eh_studio_background">#12151a</color>
+    <color name="eh_studio_surface">#171c23</color>
+    <color name="eh_studio_high">#1e242e</color>
+    <color name="eh_studio_text">#e9edf2</color>
+    <color name="eh_studio_muted">#8b94a3</color>
+    <color name="eh_studio_lime">#b8ff3d</color>
+    <color name="eh_studio_teal">#1ed6b1</color>
+    <color name="eh_studio_line">#14ffffff</color>
+</resources>

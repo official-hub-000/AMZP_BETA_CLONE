@@ -1304,6 +1304,8 @@
 
     invoke-static {p1}, Lcom/amzp/home/HomeCardController;->attach(Landroid/app/Activity;)V
 
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubStudio;->attach(Landroid/app/Activity;)V
+
     return-void
 .end method
 

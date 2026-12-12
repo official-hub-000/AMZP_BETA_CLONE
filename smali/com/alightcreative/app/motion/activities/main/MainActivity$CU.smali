@@ -79,6 +79,14 @@
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
+    # EditorsHub native Home. Retained Projects content stays underneath.
+    sget-object v0, Lygp/cY;->H:Lygp/cY;
+    if-ne p1, v0, :not_studio_home
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubStudio;->show(Landroid/app/Activity;)V
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+    return-object p0
+    :not_studio_home
+
     # [AMZP TOOLS] Labs tab replaced by Tools tab (gear icon) -> opens AmzpToolsPage
     sget-object v0, Lygp/cY;->LABS:Lygp/cY;
 
@@ -795,8 +803,8 @@
 
     move-result-object v1
 
-    # [TABS FIX v4] Home tab removed permanently. Both variants:
-    # [Projects, 3D Labs] - two tabs flank the centered + FAB (1/4, 1/2, 3/4).
+    # [EditorsHub v152] Native Home restored in the second navbar slot.
+    # Projects | Home | centered + | Import | Tools; 3D Labs lives on Home.
     # HomeCardController.attach syncs the native content to Projects on every
     # main-screen resume, so the app always opens on the Projects tab.
 
@@ -826,7 +834,8 @@
 
     aput-object v2, v1, v15
 
-    sget-object v2, Lygp/cY;->LAB3D:Lygp/cY;
+    # 3D Labs remains accessible from native Home.
+    sget-object v2, Lygp/cY;->H:Lygp/cY;
 
     const/4 v3, 0x1
 
@@ -858,7 +867,8 @@
 
     aput-object v2, v1, v15
 
-    sget-object v2, Lygp/cY;->LAB3D:Lygp/cY;
+    # 3D Labs remains accessible from native Home.
+    sget-object v2, Lygp/cY;->H:Lygp/cY;
 
     const/4 v3, 0x1
 

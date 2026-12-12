@@ -1,0 +1,9 @@
+package com.nextmotion;
+import com.alightcreative.app.motion.activities.main.MainActivity;
+import com.alightcreative.app.motion.project.ProjectInfo;
+public class EditorsHubNativeBridge {
+ public static void create(MainActivity a){}
+ public static void projects(MainActivity a){}
+ public static void open(MainActivity a,ProjectInfo.A p){}
+ public static void imports(MainActivity a){}
+}
