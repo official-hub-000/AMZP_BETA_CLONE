@@ -3,12 +3,12 @@
 .source "EditorsHubStudio.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubStudio;->click(Ljava/lang/Runnable;)Landroid/view/View$OnClickListener;
+    value = Lcom/nextmotion/EditorsHubStudio;->navItem(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;IZ)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,20 +20,20 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubStudio;
 
-.field private final synthetic val$r:Ljava/lang/Runnable;
+.field private final synthetic val$route:I
 
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubStudio;Ljava/lang/Runnable;)V
+.method constructor <init>(Lcom/nextmotion/EditorsHubStudio;I)V
     .registers 3
 
     .prologue
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$18;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubStudio$18;->val$r:Ljava/lang/Runnable;
+    iput p2, p0, Lcom/nextmotion/EditorsHubStudio$18;->val$route:I
 
-    .line 242
+    .line 259
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,14 +41,21 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
+.method public run()V
     .registers 3
 
     .prologue
-    .line 242
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$18;->val$r:Ljava/lang/Runnable;
+    .line 259
+    iget v0, p0, Lcom/nextmotion/EditorsHubStudio$18;->val$route:I
 
-    invoke-interface {v0}, Ljava/lang/Runnable;->run()V
+    if-ltz v0, :cond_b
 
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$18;->this$0:Lcom/nextmotion/EditorsHubStudio;
+
+    iget v1, p0, Lcom/nextmotion/EditorsHubStudio$18;->val$route:I
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubStudio;->access$6(Lcom/nextmotion/EditorsHubStudio;I)V
+
+    :cond_b
     return-void
 .end method

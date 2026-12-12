@@ -52,3 +52,25 @@
     invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
     return-void
 .end method
+
+.method public static duplicate(Lcom/alightcreative/app/motion/activities/main/MainActivity;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
+    .locals 1
+    # Explicit project counterpart of m9.cY$xfY.j (duplicateSelectedProjects).
+    invoke-virtual {p1}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getType()Lcom/alightcreative/app/motion/scene/SceneType;
+    move-result-object v0
+    invoke-virtual {p0, v0, p1}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->j(Lcom/alightcreative/app/motion/scene/SceneType;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
+    return-void
+.end method
+
+.method public static delete(Lcom/alightcreative/app/motion/activities/main/MainActivity;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
+    .locals 2
+    # Same key factory as MainActivity$CU.E, but use the explicit selected row.
+    invoke-virtual {p1}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getType()Lcom/alightcreative/app/motion/scene/SceneType;
+    move-result-object v0
+    invoke-virtual {p1}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->j()Ljava/lang/String;
+    move-result-object v1
+    invoke-static {v0, v1}, LQB/K;->hUw(Lcom/alightcreative/app/motion/scene/SceneType;Ljava/lang/String;)LQB/c;
+    move-result-object v0
+    invoke-virtual {p0, v0, p1}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->Z5u(LQB/c;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
+    return-void
+.end method

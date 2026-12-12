@@ -27,7 +27,7 @@
     .registers 6
 
     .prologue
-    .line 254
+    .line 288
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$Glyph;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-static {p1}, Lcom/nextmotion/EditorsHubStudio;->access$0(Lcom/nextmotion/EditorsHubStudio;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
@@ -36,7 +36,7 @@
 
     invoke-direct {p0, v0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 253
+    .line 287
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x3
@@ -86,7 +86,7 @@
     .registers 7
 
     .prologue
-    .line 269
+    .line 303
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
@@ -144,7 +144,7 @@
 
     const/high16 v1, 0x41400000    # 12.0f
 
-    .line 255
+    .line 289
     invoke-super {p0, p1}, Landroid/view/View;->onDraw(Landroid/graphics/Canvas;)V
 
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
@@ -173,7 +173,7 @@
 
     invoke-virtual {p1, v0, v3}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 256
+    .line 290
     const-string v0, "plus"
 
     iget-object v3, p0, Lcom/nextmotion/EditorsHubStudio$Glyph;->kind:Ljava/lang/String;
@@ -208,15 +208,15 @@
 
     invoke-virtual/range {v3 .. v8}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 267
+    .line 301
     :cond_42
     :goto_42
     invoke-virtual {p1, v9}, Landroid/graphics/Canvas;->restoreToCount(I)V
 
-    .line 268
+    .line 302
     return-void
 
-    .line 257
+    .line 291
     :cond_46
     const-string v0, "chevron"
 
@@ -238,7 +238,7 @@
 
     goto :goto_42
 
-    .line 258
+    .line 292
     :cond_5a
     const-string v0, "home"
 
@@ -268,7 +268,7 @@
 
     goto :goto_42
 
-    .line 259
+    .line 293
     :cond_78
     const-string v0, "audio"
 
@@ -350,7 +350,7 @@
 
     goto :goto_42
 
-    .line 260
+    .line 294
     :cond_c1
     const-string v0, "cube"
 
@@ -380,7 +380,7 @@
 
     goto/16 :goto_42
 
-    .line 261
+    .line 295
     :cond_e0
     const-string v0, "import"
 
@@ -418,7 +418,7 @@
 
     goto/16 :goto_42
 
-    .line 262
+    .line 296
     :cond_108
     const-string v0, "tools"
 
@@ -480,7 +480,7 @@
 
     goto/16 :goto_42
 
-    .line 263
+    .line 297
     :cond_143
     const-string v0, "settings"
 
@@ -537,7 +537,7 @@
 
     goto :goto_15b
 
-    .line 264
+    .line 298
     :cond_178
     const-string v0, "projects"
 
@@ -609,7 +609,7 @@
 
     goto/16 :goto_42
 
-    .line 265
+    .line 299
     :cond_1b7
     const-string v0, "photo"
 
@@ -655,7 +655,7 @@
 
     goto/16 :goto_42
 
-    .line 266
+    .line 300
     :cond_1e3
     const/high16 v3, 0x41b00000    # 22.0f
 
@@ -683,7 +683,7 @@
 
     goto/16 :goto_42
 
-    .line 257
+    .line 291
     :array_1fc
     .array-data 4
         0x41100000    # 9.0f
@@ -694,7 +694,7 @@
         0x41980000    # 19.0f
     .end array-data
 
-    .line 258
+    .line 292
     :array_20c
     .array-data 4
         0x40400000    # 3.0f
@@ -725,7 +725,7 @@
         0x41200000    # 10.0f
     .end array-data
 
-    .line 260
+    .line 294
     :array_240
     .array-data 4
         0x41400000    # 12.0f
@@ -758,7 +758,7 @@
         0x41b00000    # 22.0f
     .end array-data
 
-    .line 261
+    .line 295
     :array_278
     .array-data 4
         0x41400000    # 12.0f
@@ -789,7 +789,7 @@
         0x41800000    # 16.0f
     .end array-data
 
-    .line 262
+    .line 296
     :array_2a8
     .array-data 4
         0x40800000    # 4.0f
@@ -804,7 +804,7 @@
         0x41a00000    # 20.0f
     .end array-data
 
-    .line 265
+    .line 299
     :array_2c0
     .array-data 4
         0x40400000    # 3.0f
@@ -819,7 +819,7 @@
         0x41800000    # 16.0f
     .end array-data
 
-    .line 266
+    .line 300
     :array_2d8
     .array-data 4
         0x41200000    # 10.0f

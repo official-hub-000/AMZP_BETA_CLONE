@@ -28,6 +28,17 @@
 
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
+    # Install the native directory only after Activity initialization. Keep the original fallback.
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubToolDirectory;->install(Landroid/app/Activity;)Z
+
+    move-result v0
+
+    if-eqz v0, :editorshub_legacy_directory
+
+    return-void
+
+    :editorshub_legacy_directory
+
     :try_start_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_all
 

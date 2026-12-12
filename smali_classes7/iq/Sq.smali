@@ -4421,6 +4421,8 @@
 
     invoke-direct {p0}, Liq/Sq;->tEh()V
 
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubCreation;->style(Landroid/view/View;)V
+
     iget-object p1, p0, Liq/Sq;->cv:LVbv/HLZ;
 
     invoke-static {p1}, LVbv/Xo;->T(LVbv/HLZ;)V

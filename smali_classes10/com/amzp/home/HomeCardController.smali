@@ -1290,6 +1290,8 @@
 .method public onActivityDestroyed(Landroid/app/Activity;)V
     .locals 0
 
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubStudio;->destroy(Landroid/app/Activity;)V
+
     return-void
 .end method
 

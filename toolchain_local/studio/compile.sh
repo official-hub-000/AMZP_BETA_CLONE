@@ -13,11 +13,13 @@ mkdir -p "$DEST/classes" "$DEST/stubs" "$DEST/runner" "$DEST/smali"
  $(find toolchain_local/studio/stubs -name '*.java')
 "$JAVA" -jar .local/java_tools/ecj.jar -source 1.7 -target 1.7 -proc:none \
  -bootclasspath .local/java_tools/android.jar -classpath "$DEST/stubs" \
- -d "$DEST/classes" toolchain_local/studio/EditorsHubStudio.java
+ -d "$DEST/classes" toolchain_local/studio/EditorsHub*.java
 "$JAVA" -cp .local/java_tools/dx.jar com.android.dx.command.Main --dex --output="$DEST/studio.dex" "$DEST/classes"
 "$JAVA" -jar .local/java_tools/ecj.jar -source 1.7 -target 1.7 -proc:none \
  -bootclasspath .local/java_tools/android.jar -classpath toolchain_local/apktool.jar \
  -d "$DEST/runner" toolchain_local/intro/Disassemble.java
 "$JAVA" -cp "toolchain_local/apktool.jar:$DEST/runner" Disassemble "$DEST/studio.dex" "$DEST/smali"
-rm -f smali_classes9/com/nextmotion/EditorsHubStudio*.smali
-cp "$DEST"/smali/com/nextmotion/EditorsHubStudio*.smali smali_classes9/com/nextmotion/
+for family in EditorsHubStudio EditorsHubProjectLibrary EditorsHubProjectQuery EditorsHubCreation EditorsHubToolDirectory EditorsHubControlStyle; do
+ rm -f smali_classes9/com/nextmotion/${family}*.smali
+done
+cp "$DEST"/smali/com/nextmotion/EditorsHub*.smali smali_classes9/com/nextmotion/

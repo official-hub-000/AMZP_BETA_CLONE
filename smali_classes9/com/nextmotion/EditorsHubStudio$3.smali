@@ -1,9 +1,6 @@
 .class Lcom/nextmotion/EditorsHubStudio$3;
-.super Ljava/lang/Object;
+.super Landroid/widget/FrameLayout;
 .source "EditorsHubStudio.java"
-
-# interfaces
-.implements Landroid/view/View$OnKeyListener;
 
 
 # annotations
@@ -22,48 +19,58 @@
 
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubStudio;)V
-    .registers 2
+.method constructor <init>(Lcom/nextmotion/EditorsHubStudio;Landroid/content/Context;)V
+    .registers 3
 
     .prologue
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$3;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    .line 87
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    .line 111
+    invoke-direct {p0, p2}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public onKey(Landroid/view/View;ILandroid/view/KeyEvent;)Z
-    .registers 6
+.method public onWindowFocusChanged(Z)V
+    .registers 3
 
     .prologue
-    const/4 v0, 0x1
+    .line 113
+    invoke-super {p0, p1}, Landroid/widget/FrameLayout;->onWindowFocusChanged(Z)V
 
-    .line 88
-    const/4 v1, 0x4
+    .line 115
+    if-eqz p1, :cond_21
 
-    if-ne p2, v1, :cond_10
+    invoke-virtual {p0}, Lcom/nextmotion/EditorsHubStudio$3;->getVisibility()I
 
-    invoke-virtual {p3}, Landroid/view/KeyEvent;->getAction()I
+    move-result v0
 
-    move-result v1
+    if-nez v0, :cond_21
 
-    if-ne v1, v0, :cond_f
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$3;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$3;->this$0:Lcom/nextmotion/EditorsHubStudio;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$7(Lcom/nextmotion/EditorsHubStudio;)V
 
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubStudio;->access$4(Lcom/nextmotion/EditorsHubStudio;)V
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$3;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    :cond_f
-    :goto_f
-    return v0
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$8(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubProjectLibrary;
 
-    :cond_10
-    const/4 v0, 0x0
+    move-result-object v0
 
-    goto :goto_f
+    if-eqz v0, :cond_21
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$3;->this$0:Lcom/nextmotion/EditorsHubStudio;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$8(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubProjectLibrary;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->refresh()V
+
+    .line 116
+    :cond_21
+    return-void
 .end method

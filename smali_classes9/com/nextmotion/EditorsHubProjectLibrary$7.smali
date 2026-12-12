@@ -1,0 +1,50 @@
+.class Lcom/nextmotion/EditorsHubProjectLibrary$7;
+.super Ljava/lang/Object;
+.source "EditorsHubProjectLibrary.java"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/nextmotion/EditorsHubProjectLibrary;->show()V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x0
+    name = null
+.end annotation
+
+
+# instance fields
+.field final synthetic this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
+
+
+# direct methods
+.method constructor <init>(Lcom/nextmotion/EditorsHubProjectLibrary;)V
+    .registers 2
+
+    .prologue
+    .line 1
+    iput-object p1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$7;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
+
+    .line 93
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public run()V
+    .registers 2
+
+    .prologue
+    .line 93
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$7;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
+
+    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->close()V
+
+    return-void
+.end method

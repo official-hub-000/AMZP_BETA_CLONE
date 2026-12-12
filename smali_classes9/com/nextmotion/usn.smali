@@ -1154,6 +1154,8 @@
     goto/16 :goto_0
 
     :cond_2
+    invoke-static/range {v1 .. v1}, Lcom/nextmotion/EditorsHubControlStyle;->bed(Landroid/view/View;)V
+
     return-object v1
 .end method
 
@@ -1333,6 +1335,8 @@
     const/16 p1, 0x4cbf
 
     invoke-static {p1, v0, p0}, Lnp/protect/۟ۥۣ۠ۦ;->n(ILjava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-static/range {v3 .. v3}, Lcom/nextmotion/EditorsHubControlStyle;->body(Landroid/view/View;)V
 
     return-object v3
 .end method
@@ -2952,6 +2956,8 @@
 
     invoke-static {p0, v0, v2}, Lnp/protect/ۡ۟۠ۡ;->n(ILjava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
+    invoke-static/range {v0 .. v0}, Lcom/nextmotion/EditorsHubControlStyle;->head(Landroid/view/View;)V
+
     return-object v0
 .end method
 
@@ -3057,6 +3063,8 @@
     const/16 p0, 0x6470
 
     invoke-static {p0, v0, v2}, Lnp/protect/ۨۤۥۤ;->n(ILjava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-static/range {v0 .. v0}, Lcom/nextmotion/EditorsHubControlStyle;->note(Landroid/view/View;)V
 
     return-object v0
 .end method
@@ -7144,6 +7152,8 @@
 
     :catchall_0
     :cond_0
+    invoke-static/range {v0 .. v0}, Lcom/nextmotion/EditorsHubControlStyle;->slider(Landroid/view/View;)V
+
     return-object v0
 .end method
 
@@ -7460,6 +7470,8 @@
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     :catchall_0
+    invoke-static/range {p3 .. p3}, Lcom/nextmotion/EditorsHubControlStyle;->toggle(Landroid/view/View;)V
+
     return-object p3
 .end method
 

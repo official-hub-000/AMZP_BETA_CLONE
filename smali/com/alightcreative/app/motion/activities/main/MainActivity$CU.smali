@@ -87,6 +87,13 @@
     return-object p0
     :not_studio_home
 
+    sget-object v0, Lygp/cY;->db:Lygp/cY;
+    if-ne p1, v0, :not_studio_projects
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubStudio;->showProjects(Landroid/app/Activity;)V
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+    return-object p0
+    :not_studio_projects
+
     # [AMZP TOOLS] Labs tab replaced by Tools tab (gear icon) -> opens AmzpToolsPage
     sget-object v0, Lygp/cY;->LABS:Lygp/cY;
 

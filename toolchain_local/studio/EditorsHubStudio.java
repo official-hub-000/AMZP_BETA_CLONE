@@ -39,6 +39,7 @@ public final class EditorsHubStudio {
     private FrameLayout root;
     private LinearLayout recent;
     private TextView count;
+    private EditorsHubProjectLibrary library;
 
     private EditorsHubStudio(MainActivity activity){owner=activity;}
 
@@ -74,12 +75,44 @@ public final class EditorsHubStudio {
         catch(LinkageError error){Log.e("EditorsHubStudio","Home unavailable",error);}
     }
 
+    public static void showProjects(Activity activity){
+        show(activity);
+        View content=activity.findViewById(android.R.id.content);
+        View home=content==null?null:content.findViewWithTag(TAG);
+        if(home==null)return;
+        Object controller=home.getTag(android.R.id.custom);
+        if(controller instanceof EditorsHubStudio)((EditorsHubStudio)controller).openLibrary();
+    }
+    public static void destroy(Activity activity){
+        View content=activity.findViewById(android.R.id.content);
+        View home=content==null?null:content.findViewWithTag(TAG);
+        if(home==null)return;
+        Object controller=home.getTag(android.R.id.custom);
+        if(controller instanceof EditorsHubStudio){
+            EditorsHubProjectLibrary library=((EditorsHubStudio)controller).library;
+            if(library!=null)library.close();
+        }
+    }
+    private void openLibrary(){
+        if(library==null)library=new EditorsHubProjectLibrary(owner,new EditorsHubProjectLibrary.Actions(){
+            public void open(ProjectInfo.A project){leave();try{EditorsHubNativeBridge.open(owner,project);}catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}}
+            public void duplicate(ProjectInfo.A project){leave();try{EditorsHubNativeBridge.duplicate(owner,project);}catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}}
+            public void delete(ProjectInfo.A project){leave();try{EditorsHubNativeBridge.delete(owner,project);}catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}}
+            public void create(){createProject();}
+            public void imports(){route(1);}
+            public void legacy(){leave();EditorsHubNativeBridge.projects(owner);}
+            public void tools(){route(3);}
+            public void settings(){route(4);}
+        });
+        library.show();
+    }
+
     private void install(ViewGroup parent){
         root=new FrameLayout(owner){
             public void onWindowFocusChanged(boolean focused){
                 super.onWindowFocusChanged(focused);
                 // Reload after the startup intro, or after returning from an engine screen.
-                if(focused && getVisibility()==View.VISIBLE)refreshRecent();
+                if(focused && getVisibility()==View.VISIBLE){refreshRecent();if(library!=null)library.refresh();}
             }
         };root.setTag(TAG);root.setTag(android.R.id.custom,this);
         root.setBackgroundColor(BG);root.setClickable(true);root.setFocusableInTouchMode(true);
@@ -228,6 +261,7 @@ public final class EditorsHubStudio {
     }
     private void createProject(){leave();try{EditorsHubNativeBridge.create(owner);}catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}}
     private void route(int target){
+        if(target==0){openLibrary();return;}
         leave();try{
             if(target==0)EditorsHubNativeBridge.projects(owner);
             else if(target==1)EditorsHubNativeBridge.imports(owner);

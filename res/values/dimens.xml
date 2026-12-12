@@ -276,7 +276,7 @@
     <dimen name="editPointsStrokeBgWidth">2.0dp</dimen>
     <dimen name="editPointsStrokeFgWidth">1.0dp</dimen>
     <dimen name="edit_panel_half_height">100.0dp</dimen>
-    <dimen name="edit_panel_height">200.0dp</dimen>
+    <dimen name="edit_panel_height">250.0dp</dimen>
     <dimen name="edit_reward_tooltip_width">174.0dp</dimen>
     <dimen name="edit_timeline_height">280.0dp</dimen>
     <dimen name="effect_item_thumb_size">69.0dp</dimen>

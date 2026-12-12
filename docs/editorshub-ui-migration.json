@@ -1,0 +1,2066 @@
+{
+  "status": "inspection-prerelease-incomplete",
+  "target": "Entire native app UI/layout matched against the validated mockup, preserving real editing behavior.",
+  "acceptedOnDevice": false,
+  "releaseGate": "Do not publish another partial UI pass as the completed redesign.",
+  "knownBlockers": [
+    "No Android device/emulator is available for rendering/gesture/engine acceptance.",
+    "Protected native/Compose surfaces require screen-specific integration rather than indiscriminate resource recoloring."
+  ],
+  "sourceHashes": {
+    "full-audit.json": "2be8aa2db54731eee7cca70c789ba40db5872b87ab58db4717b91ceed3b60f36",
+    "detail-evidence.json": "5d7711eca39c526ab7f9e01e273a377afb366331bafc34eef3020b0162b61ff7"
+  },
+  "surfaces": [
+    {
+      "name": "Home and main navigation",
+      "designStatus": "in-progress",
+      "notes": "Native Home exists; full dock/templates/theme/profile presentation and return navigation still need migration.",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Project browser",
+      "designStatus": "in-progress",
+      "notes": "New native list/search/sort/type filters/open/duplicate/delete adapters implemented. Native thumbnail cache, rename, folders, multi-select and package/export presentation remain.",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Video project creation",
+      "designStatus": "in-progress",
+      "notes": "Native layout actually reflowed into a scrollable sheet, retaining all 36 binding IDs and native resolution/FPS/background controls. No device rendering acceptance yet.",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Audio project creation",
+      "designStatus": "pending",
+      "notes": "Implement the distinct source-backed audio setup, not a Video alias or browser simulation.",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Photo project creation",
+      "designStatus": "pending",
+      "notes": "Implement transparent/color/gallery paths over native scene and image import.",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Media library and pickers",
+      "designStatus": "pending",
+      "notes": "Preserve system media/permission handling and metadata.",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Editor shell and preview",
+      "designStatus": "in-progress",
+      "notes": "Studio chrome now includes a 52dp title/navigation row. Full arrangement, gestures, preview sizing and safe areas still need migration.",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Timeline and transport",
+      "designStatus": "pending",
+      "notes": "Retain native timing, snapping, undo/redo, layer operations and playback.",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Layer/context panels",
+      "designStatus": "in-progress",
+      "notes": "Native three-column context grid resized to 70dp cards and 48dp quick actions in a 250dp panel; settings tabs and properties surfaces themed. Native constraints/ranges retained; full mockup arrangement and device comparison remain.",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Add-layer/object/element panels",
+      "designStatus": "pending",
+      "notes": "Retain paging, scope and vector/media/text/object engine actions.",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Tools directory and detail dialogs",
+      "designStatus": "in-progress",
+      "notes": "Searchable native two-column registry-backed directory added with legacy fallback. Six original shared control factories receive presentation-only finishing; individual detail layouts still require migration and device checks.",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Filters/video effects catalogs",
+      "designStatus": "in-progress",
+      "notes": "Native catalog, tabs, effect rows and add action use Studio surfaces/text/accent. Original effect bindings and scope retained; full layout parity remains unaccepted.",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Manual timeline marks",
+      "designStatus": "pending",
+      "notes": "Keep mark editing/colors/labels and long-press behavior independent of audio analysis.",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Beat Maker",
+      "designStatus": "pending",
+      "notes": "Retain native analysis plus sensitivity/range/interval/colors/preview/clear controls.",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Audio Keys and Audio Link",
+      "designStatus": "pending",
+      "notes": "Migrate their separate parameter/transform workflows; never replace with marker placement.",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Text/font/drawing/vector workflows",
+      "designStatus": "pending",
+      "notes": "Retain native editable content, font management and import/export.",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Keyframes/easing/graph editor",
+      "designStatus": "pending",
+      "notes": "Retain native curves, interpolation, selections and timeline bindings.",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Settings/themes/language/preferences",
+      "designStatus": "in-progress",
+      "notes": "Settings header/surface themed; preference bodies, theme/language and persistence acceptance remain.",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Project settings/background/quality",
+      "designStatus": "in-progress",
+      "notes": "Project sheet and numeric/dropdown fields styled while preserving swatches/defaults; full reflow and runtime dropdown checks remain.",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Export/share/package/template dialogs",
+      "designStatus": "in-progress",
+      "notes": "Export options, quality/frame-rate controls, prepare/progress surfaces themed using native widgets. Encoder/share/error handling unchanged; complete arrangement and export runtime checks remain.",
+      "deviceAccepted": false
+    },
+    {
+      "name": "3D Labs",
+      "designStatus": "pending",
+      "notes": "Retain the renderer and native 3D project operations.",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Account/help/download/import surfaces",
+      "designStatus": "pending",
+      "notes": "Do not invent service implementations; retain existing routes and error behavior.",
+      "deviceAccepted": false
+    }
+  ],
+  "toolInventory": [
+    {
+      "id": "ipwh.mnv",
+      "name": "ipwh.mnv",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/ipwh.smali",
+        "method": "mnv",
+        "line": 2252
+      },
+      "controls": [
+        "Audio Source",
+        "Effect / Parameter",
+        "Frequency Range",
+        "Gain",
+        "Smoothing",
+        "Threshold",
+        "Min Value",
+        "Max Value",
+        "Key Every"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "lyq.dialog",
+      "name": "Audio Link",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/lyq.smali",
+        "method": "dialog",
+        "line": 4248
+      },
+      "controls": [
+        "Audio Source",
+        "Property",
+        "Frequency Range",
+        "Gain",
+        "Threshold",
+        "Smoothing",
+        "Key Every",
+        "Delay Per Layer",
+        "Keep Existing Animation"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "mhpb.ga",
+      "name": "mhpb.ga",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/mhpb.smali",
+        "method": "ga",
+        "line": 2240
+      },
+      "controls": [
+        "Duration Per Layer",
+        "Frame Gap",
+        "Start At",
+        "Layer Size",
+        "Order"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "ixvj.open",
+      "name": "Depth Map Generator",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/ixvj.smali",
+        "method": "open",
+        "line": 792
+      },
+      "controls": [
+        "Near Is",
+        "Edge Smooth",
+        "Video Frame Rate",
+        "Video Max Size",
+        "Stable Depth"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "dmez.open",
+      "name": "Background Remover",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/dmez.smali",
+        "method": "open",
+        "line": 2263
+      },
+      "controls": [
+        "Mode",
+        "Output",
+        "Refine Edges",
+        "Edge Shift",
+        "Edge Softness",
+        "Video Background",
+        "Video Frame Rate",
+        "Video Max Size",
+        "Stable Mask"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "qnx.open",
+      "name": "AI Upscale",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/qnx.smali",
+        "method": "open",
+        "line": 2926
+      },
+      "controls": [
+        "Model",
+        "Scale",
+        "Video Frame Rate",
+        "Video Output Size"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "aej.open",
+      "name": "Vector To XML",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/aej.smali",
+        "method": "open",
+        "line": 3946
+      },
+      "controls": [
+        "Show Part Borders",
+        "Split By",
+        "Layer Count (0 = Auto)",
+        "Merge Similar Colors",
+        "Colors (Photo / JPG)",
+        "Ignore Small",
+        "Edge Detail",
+        "Skip Background",
+        "Close Gaps",
+        "SVG Lines",
+        "Layer Length (Sec)"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "elty.open",
+      "name": "Raster To Vector",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/elty.smali",
+        "method": "open",
+        "line": 2585
+      },
+      "controls": [
+        "Noise Removal",
+        "Max Colors",
+        "Merge Similar Colors",
+        "Color Detail",
+        "Remove Halos",
+        "Keep Background",
+        "Edge Detail",
+        "Smoothness",
+        "Sharp Corners",
+        "Ignore Small",
+        "Output Size",
+        "Format"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "clr.open",
+      "name": "Dead Frame Remover",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/clr.smali",
+        "method": "open",
+        "line": 6115
+      },
+      "controls": [
+        "Dead Frame Threshold (0 = Auto)",
+        "Frame Rate",
+        "Fill The Gaps",
+        "Even Timing",
+        "Max Size"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "fnlp.open",
+      "name": "Smart Motion Blur",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/fnlp.smali",
+        "method": "open",
+        "line": 4988
+      },
+      "controls": [
+        "Preview Frame (%)",
+        "Blur Amount (%)",
+        "Max Blur (Px)",
+        "Motion Sensitivity",
+        "Vector Smoothing",
+        "Foreground / Background",
+        "Invert Matte",
+        "Quality",
+        "Show",
+        "Max Size"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "zyam.open",
+      "name": "Stabilizer",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/zyam.smali",
+        "method": "open",
+        "line": 6005
+      },
+      "controls": [
+        "Auto Replace Layer",
+        "Result",
+        "Smoothness (%)",
+        "Readout (%)",
+        "Rolling Shutter Fix",
+        "Max Zoom (%)",
+        "Auto Crop",
+        "Max Size"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "lqin.open",
+      "name": "TikTok Anti Compress",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/lqin.smali",
+        "method": "open",
+        "line": 2383
+      },
+      "controls": [
+        "Color Tag BT.709",
+        "Clean Metadata",
+        "iPhone Device Tag",
+        "Fresh Date",
+        "Resolution Tag",
+        "Bitrate Tag",
+        "Ghost Audio Track"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "wln.open",
+      "name": "Audio Converter",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/wln.smali",
+        "method": "open",
+        "line": 1730
+      },
+      "controls": [
+        "Format",
+        "Bitrate",
+        "Sample Rate",
+        "Channels",
+        "Start",
+        "End",
+        "Volume %",
+        "Fade In (Ms)",
+        "Fade Out (Ms)",
+        "Denoise Strength %",
+        "Noise Reduction"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "taik.open",
+      "name": "Twixtor",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/taik.smali",
+        "method": "open",
+        "line": 2564
+      },
+      "controls": [
+        "Mode",
+        "Speed",
+        "Output Frame Rate",
+        "Frame Method",
+        "Flow Quality",
+        "Audio",
+        "Max Size"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "xljv.open",
+      "name": "Audio Denoise",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/xljv.smali",
+        "method": "open",
+        "line": 1053
+      },
+      "controls": [
+        "Strength %",
+        "Output"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "xckd.open",
+      "name": "GIF / WebP Maker",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/xckd.smali",
+        "method": "open",
+        "line": 3298
+      },
+      "controls": [
+        "Format",
+        "Dither",
+        "WebP Quality",
+        "Lossless",
+        "Frame Rate",
+        "Max Size (Long Side)",
+        "Loop",
+        "Start",
+        "End",
+        "Output (Many Files)"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "ihmv.open",
+      "name": "ihmv.open",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/ihmv.smali",
+        "method": "open",
+        "line": 1552
+      },
+      "controls": [
+        "Resolution",
+        "Quality",
+        "Codec",
+        "Bitrate"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "ufmg.dialog",
+      "name": "Convert Video",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/ufmg.smali",
+        "method": "dialog",
+        "line": 4171
+      },
+      "controls": [
+        "Range",
+        "Resolution",
+        "Quality",
+        "Codec",
+        "Bitrate"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "czq.open",
+      "name": "AI Frame Interpolation",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/czq.smali",
+        "method": "open",
+        "line": 2108
+      },
+      "controls": [
+        "Output Frame Rate",
+        "AI Detail",
+        "Max Size"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "bwpb.qzd",
+      "name": "Beat Maker",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/bwpb.smali",
+        "method": "qzd",
+        "line": 5116
+      },
+      "controls": [
+        "Sensitivity",
+        "Min Interval",
+        "Clear Previous Beat Marks",
+        "Only Inside Start/End Preview",
+        "Frequency Range",
+        "Mark Color"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    }
+  ],
+  "uiGroupInventory": [
+    {
+      "id": "aej.open",
+      "name": "Vector To XML",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/aej.smali",
+        "method": "open",
+        "line": 3946
+      },
+      "controls": [
+        "Show Part Borders",
+        "Split By",
+        "Layer Count (0 = Auto)",
+        "Merge Similar Colors",
+        "Colors (Photo / JPG)",
+        "Ignore Small",
+        "Edge Detail",
+        "Skip Background",
+        "Close Gaps",
+        "SVG Lines",
+        "Layer Length (Sec)"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "bwpb.qzd",
+      "name": "bwpb.qzd",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/bwpb.smali",
+        "method": "qzd",
+        "line": 5116
+      },
+      "controls": [
+        "Sensitivity",
+        "Min Interval",
+        "Clear Previous Beat Marks",
+        "Only Inside Start/End Preview",
+        "Frequency Range",
+        "Mark Color"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "clr.open",
+      "name": "Dead Frame Remover",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/clr.smali",
+        "method": "open",
+        "line": 6115
+      },
+      "controls": [
+        "Dead Frame Threshold (0 = Auto)",
+        "Frame Rate",
+        "Fill The Gaps",
+        "Even Timing",
+        "Max Size"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "czq.open",
+      "name": "AI Frame Interpolation",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/czq.smali",
+        "method": "open",
+        "line": 2108
+      },
+      "controls": [
+        "Output Frame Rate",
+        "AI Detail",
+        "Max Size"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "czys.build",
+      "name": "czys.build",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/czys.smali",
+        "method": "build",
+        "line": 818
+      },
+      "controls": [
+        "Icon Only Editor Buttons",
+        "Auto Adjust Space"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "dmez.open",
+      "name": "Background Remover",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/dmez.smali",
+        "method": "open",
+        "line": 2263
+      },
+      "controls": [
+        "Mode",
+        "Output",
+        "Refine Edges",
+        "Edge Shift",
+        "Edge Softness",
+        "Video Background",
+        "Video Frame Rate",
+        "Video Max Size",
+        "Stable Mask"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "dsdo.open",
+      "name": "dsdo.open",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/dsdo.smali",
+        "method": "open",
+        "line": 6815
+      },
+      "controls": [
+        "Mode",
+        "Output",
+        "Size"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "elty.open",
+      "name": "Raster To Vector",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/elty.smali",
+        "method": "open",
+        "line": 2585
+      },
+      "controls": [
+        "Noise Removal",
+        "Max Colors",
+        "Merge Similar Colors",
+        "Color Detail",
+        "Remove Halos",
+        "Keep Background",
+        "Edge Detail",
+        "Smoothness",
+        "Sharp Corners",
+        "Ignore Small",
+        "Output Size",
+        "Format"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "ewygn.settings",
+      "name": "Floating Button",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/ewygn.smali",
+        "method": "settings",
+        "line": 11176
+      },
+      "controls": [
+        "Size",
+        "Opacity"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "fcgk.open",
+      "name": "fcgk.open",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/fcgk.smali",
+        "method": "open",
+        "line": 26304
+      },
+      "controls": [
+        "Pin Project",
+        "Select All Project Title",
+        "Text Stroke Overlap",
+        "Media Preview Checkerboard",
+        "WebP Export Settings",
+        "GIF Export Warning Tweak",
+        "Link Downloader Cooldown",
+        "Warp Editor Smear AE & Liquify",
+        "Import Package LUT",
+        "WebP Import Animation",
+        "Preview Drag Snap",
+        "Speed Ramp",
+        "IOS Styles",
+        "Rebranding After Motion Z",
+        "AmzTools Icon",
+        "Rebrand Save Folders",
+        "NM UI Gray Colors",
+        "Dark Dialog Colors",
+        "Hide Feed Home",
+        "Easing Copy Closed Panel Fix",
+        "Media Thumbnail Open Fix",
+        "Photo Picker Media Size Fix",
+        "Sign In Screen Fix",
+        "Paste Color Opacity Fix",
+        "Player Release Decoder Fix",
+        "Panel Close Background Fix",
+        "Account Empty Email Fix",
+        "Audio Browser Close Crash Fix",
+        "Media Open Crash Fix",
+        "Save Illegal Character Fix",
+        "Missing Element Group Fix",
+        "Effect Name Line Fix",
+        "Upright Phone Video Import",
+        "Spinner Undo Fix",
+        "Fix Stroke Alpha",
+        "Clean Layer Edges",
+        "Accurate Effect Preview",
+        "Fixed Export After Ratio Change",
+        "Timeline Thumb Stretch",
+        "Tutorial Card Text Fix",
+        "Font Stroke Gap Fix",
+        "Direct Effect Choice",
+        "Effect Preview Dim",
+        "Thumbnail Frame on Export",
+        "Advanced Export Screen",
+        "Project Analysis Before Export",
+        "HEX Color Code",
+        "Increase Max Alpha Shadow",
+        "Confirm Before Leaving Editor",
+        "Paste Style Category First",
+        "Low Quality Preview Button",
+        "Lock Preview Button",
+        "Smooth End Replay Audio",
+        "Lock Camera View While Playing",
+        "Frame Rate & Default Layer",
+        "Custom Background Color"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "fnlp.open",
+      "name": "Smart Motion Blur",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/fnlp.smali",
+        "method": "open",
+        "line": 4988
+      },
+      "controls": [
+        "Preview Frame (%)",
+        "Blur Amount (%)",
+        "Max Blur (Px)",
+        "Motion Sensitivity",
+        "Vector Smoothing",
+        "Foreground / Background",
+        "Invert Matte",
+        "Quality",
+        "Show",
+        "Max Size"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "gezx.settings",
+      "name": "Guide Overlay",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/gezx.smali",
+        "method": "settings",
+        "line": 3638
+      },
+      "controls": [
+        "Rule Of Thirds",
+        "Center Cross",
+        "Safe Areas"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "gwx.build",
+      "name": "gwx.build",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/gwx.smali",
+        "method": "build",
+        "line": 517
+      },
+      "controls": [
+        "Disable ADTracker"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "ibbg.build",
+      "name": "ibbg.build",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/ibbg.smali",
+        "method": "build",
+        "line": 642
+      },
+      "controls": [
+        "Include In Other Folder",
+        "Include In Fx Category"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "ihmv.open",
+      "name": "ihmv.open",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/ihmv.smali",
+        "method": "open",
+        "line": 1552
+      },
+      "controls": [
+        "Resolution",
+        "Quality",
+        "Codec",
+        "Bitrate"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "ipwh.mnv",
+      "name": "ipwh.mnv",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/ipwh.smali",
+        "method": "mnv",
+        "line": 2252
+      },
+      "controls": [
+        "Audio Source",
+        "Effect / Parameter",
+        "Frequency Range",
+        "Gain",
+        "Smoothing",
+        "Threshold",
+        "Min Value",
+        "Max Value",
+        "Key Every"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "ixvj.open",
+      "name": "Depth Map Generator",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/ixvj.smali",
+        "method": "open",
+        "line": 792
+      },
+      "controls": [
+        "Near Is",
+        "Edge Smooth",
+        "Video Frame Rate",
+        "Video Max Size",
+        "Stable Depth"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "jpxp.open",
+      "name": "Send Feedback",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/jpxp.smali",
+        "method": "open",
+        "line": 2730
+      },
+      "controls": [
+        "Type",
+        "Include Device Info"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "kzqam.row",
+      "name": "kzqam.row",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/kzqam.smali",
+        "method": "row",
+        "line": 3272
+      },
+      "controls": [
+        "AMZ Splash Screen"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "kzqdx.row",
+      "name": "kzqdx.row",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/kzqdx.smali",
+        "method": "row",
+        "line": 2835
+      },
+      "controls": [
+        "Startup Disclaimer"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "lcsj.dialog",
+      "name": "lcsj.dialog",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/lcsj.smali",
+        "method": "dialog",
+        "line": 401
+      },
+      "controls": [
+        "Save To",
+        "Extract Images"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "loz.open",
+      "name": "Speed Settings",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/loz.smali",
+        "method": "open",
+        "line": 1723
+      },
+      "controls": [
+        "Audio Follows Speed",
+        "Speed Curve Fixed",
+        "Smooth Slow Motion"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "lqin.open",
+      "name": "TikTok Anti Compress",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/lqin.smali",
+        "method": "open",
+        "line": 2383
+      },
+      "controls": [
+        "Color Tag BT.709",
+        "Clean Metadata",
+        "iPhone Device Tag",
+        "Fresh Date",
+        "Resolution Tag",
+        "Bitrate Tag",
+        "Ghost Audio Track"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "lyq.dialog",
+      "name": "Audio Link",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/lyq.smali",
+        "method": "dialog",
+        "line": 4248
+      },
+      "controls": [
+        "Audio Source",
+        "Property",
+        "Frequency Range",
+        "Gain",
+        "Threshold",
+        "Smoothing",
+        "Key Every",
+        "Delay Per Layer",
+        "Keep Existing Animation"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "mhpb.ga",
+      "name": "mhpb.ga",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/mhpb.smali",
+        "method": "ga",
+        "line": 2240
+      },
+      "controls": [
+        "Duration Per Layer",
+        "Frame Gap",
+        "Start At",
+        "Layer Size",
+        "Order"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "mxnl.open",
+      "name": "Depth Map Generator",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/mxnl.smali",
+        "method": "open",
+        "line": 1900
+      },
+      "controls": [
+        "Edge Smooth",
+        "Stable Depth"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "qdpr.build",
+      "name": "qdpr.build",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/qdpr.smali",
+        "method": "build",
+        "line": 704
+      },
+      "controls": [
+        "3D Effect On Bottom",
+        "Remove [Z+] Prefix"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "qly.open",
+      "name": "Edit Which Warp?",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/qly.smali",
+        "method": "open",
+        "line": 2681
+      },
+      "controls": [
+        "Options"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "qnx.open",
+      "name": "AI Upscale",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/qnx.smali",
+        "method": "open",
+        "line": 2926
+      },
+      "controls": [
+        "Model",
+        "Scale",
+        "Video Frame Rate",
+        "Video Output Size"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "rdmj.ask",
+      "name": "LUT Loader",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/rdmj.smali",
+        "method": "ask",
+        "line": 244
+      },
+      "controls": [
+        "Intensity"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "rhyy.add",
+      "name": "rhyy.add",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/rhyy.smali",
+        "method": "add",
+        "line": 1721
+      },
+      "controls": [
+        "Skip Late Frames",
+        "Cap Preview FPS",
+        "Preview FPS Cap",
+        "Light UI While Playing",
+        "Frame Cache",
+        "Frame Cache Size (MB)",
+        "Auto Fill Frame Cache"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "taik.open",
+      "name": "Twixtor",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/taik.smali",
+        "method": "open",
+        "line": 2564
+      },
+      "controls": [
+        "Mode",
+        "Speed",
+        "Output Frame Rate",
+        "Frame Method",
+        "Flow Quality",
+        "Audio",
+        "Max Size"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "tdh.dialog",
+      "name": "Auto Scroll Up",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/tdh.smali",
+        "method": "dialog",
+        "line": 1269
+      },
+      "controls": [
+        "Only While Playing",
+        "Start From Bottom",
+        "Loop"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "uae.st",
+      "name": "uae.st",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/uae.smali",
+        "method": "st",
+        "line": 207
+      },
+      "controls": [
+        "Show Number Labels Only"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "ufmg.dialog",
+      "name": "Convert Video",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/ufmg.smali",
+        "method": "dialog",
+        "line": 4171
+      },
+      "controls": [
+        "Range",
+        "Resolution",
+        "Quality",
+        "Codec",
+        "Bitrate"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "vhsnz.build",
+      "name": "vhsnz.build",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/vhsnz.smali",
+        "method": "build",
+        "line": 1942
+      },
+      "controls": [
+        "Show Selection Layer",
+        "Quick Bar",
+        "Add Effect Expand Button",
+        "Folder Effect",
+        "SVG Shape Import"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "wln.open",
+      "name": "Audio Converter",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/wln.smali",
+        "method": "open",
+        "line": 1730
+      },
+      "controls": [
+        "Format",
+        "Bitrate",
+        "Sample Rate",
+        "Channels",
+        "Start",
+        "End",
+        "Volume %",
+        "Fade In (Ms)",
+        "Fade Out (Ms)",
+        "Denoise Strength %",
+        "Noise Reduction"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "xckd.open",
+      "name": "GIF / WebP Maker",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/xckd.smali",
+        "method": "open",
+        "line": 3298
+      },
+      "controls": [
+        "Format",
+        "Dither",
+        "WebP Quality",
+        "Lossless",
+        "Frame Rate",
+        "Max Size (Long Side)",
+        "Loop",
+        "Start",
+        "End",
+        "Output (Many Files)"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "xljv.open",
+      "name": "Audio Denoise",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/xljv.smali",
+        "method": "open",
+        "line": 1053
+      },
+      "controls": [
+        "Strength %",
+        "Output"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "yjke.dialog",
+      "name": "Extend Layer",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/yjke.smali",
+        "method": "dialog",
+        "line": 938
+      },
+      "controls": [
+        "Stretch Keyframes"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    },
+    {
+      "id": "zyam.open",
+      "name": "Stabilizer",
+      "source": {
+        "path": "smali_classes9/com/nextmotion/zyam.smali",
+        "method": "open",
+        "line": 6005
+      },
+      "controls": [
+        "Auto Replace Layer",
+        "Result",
+        "Smoothness (%)",
+        "Readout (%)",
+        "Rolling Shutter Fix",
+        "Max Zoom (%)",
+        "Auto Crop",
+        "Max Size"
+      ],
+      "designStatus": "pending",
+      "nativeEngine": "retained",
+      "deviceAccepted": false
+    }
+  ],
+  "featureInventory": [
+    {
+      "name": "Theme switcher on Home",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Language picker in the side menu (19 languages, apply now or restart)",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Side menu with a foldable Official Info section, confirmation before Demo Mode and Restart",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Import Template Via Link",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Project Search Bar and a loading skeleton for the project list",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Multi project import",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Import Package and Export Package (project with its video, image, audio and font files)",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "XML export with the system Save dialog (last folder remembered) and neatly indented XML",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Faster, safer startup",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Video Codec Evaluation with a Minimize button and a result card (max resolution, layers, HEVC / H.264)",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Select All Project Title",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Frame Rate & Default Layer duration in one row, Custom Background Color (HEX) in New Project and Composition Settings",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Hide Feed Home",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Import From Link Downloader with a short cooldown between downloads, and \"(Support Alight Link)\" hint",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Media Preview Checkerboard",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Template Replace Media is saved right away",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Advanced Palette Presets",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Palette pages of 14 slots with dot indicators, long press to remove a color",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "HEX color dialog",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "AI Palette Prompt button",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "HEX Color Code",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Increase Max Alpha Shadow",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Low Quality Preview",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Lock Preview",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Reset View button when the canvas is zoomed or moved",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Lock Camera View While Playing",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Preview Drag Snap",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Smooth End Replay Audio",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Confirm Before Leaving Editor, and Back inside a group only leaves the group",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Easing Graph Editor",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Numeric keypad fix, text panel follows the keyboard, styled confirm dialogs",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Media Info",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Text Stroke Overlap for Text Evolution, Text Wiggle and Text Animator",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Auto Rename Text Layer",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Clear / Hide All Effects of a layer (undoable)",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Copy / Paste Style by category, Paste Style Category First and Clear Style",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Selection bar",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Taskbar tools",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Extra tools",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Speed Settings gear in the Speed panel with three switches",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Audio Follows Speed",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Speed Curve Fixed",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Smooth Slow Motion",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Speed Ramp",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Speed Control Audio",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Speed slider in the original colors, never below 0.05x",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Timeline marks drawn as colored labeled tags with an Edit Mark dialog",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Beat waveform",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Song search in the music list",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "SFX Download from Myinstants on the Audio page",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Dafont in the Font Browser",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Font import checks the files and shows progress, Delete All Imported Fonts in the Font Browser",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Advanced Export Screen",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Thumbnail Frame on Export",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Override Save Path",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Image Sequence export with a Save dialog",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "GIF Export Warning in a cleaner dialog",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Effect folders",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Sort Effects (Default, Name, Recently Used, Recently Added) and search inside a category",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Search upgrade",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Animated or still effect thumbnails (button in the Effect Browser header)",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Archive folder for older effects, 3D effects kept at the bottom",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Effect names without the [Z+] prefix",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Effect Preview Dim",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Advance Stroke button and Advance Stroke vector render",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "NmTools opens from the Preset button of the add-layer bar, with Smart Sorting of its tiles",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Tiles",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Adjustment Layer also in the Add menu",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "NmLabs floating button on every screen",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Long press the NmLabs button for Settings (button size and opacity) or Hide For Now",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Tools",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "iOS Styles",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "AmzTools icon and Amz save folders",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "AMZ Splash Screen",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Dark / Amoled",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Pill style toasts everywhere",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Skip Late Frames",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Frame Cache",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Disable ADTracker",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Easing Copy Closed Panel Fix",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Media Thumbnail Open Fix",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Photo Picker Media Size Fix",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Sign In Screen Fix",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Paste Color Opacity Fix",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Player Release Decoder Fix",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Panel Close Background Fix",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Account Empty Email Fix",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Audio Browser Close Crash Fix",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Media Open Crash Fix",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Save Illegal Character Fix",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Missing Element Group Fix",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Effect Name Line Fix",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Upright Phone Video Import",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Spinner Undo Fix",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Fix Stroke Alpha",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Clean Layer Edges",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Accurate Effect Preview",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Stable Heavy Export",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Fixed Export After Ratio Change",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Timeline Thumb Stretch for slow-motion clips",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Tutorial Card Text Fix",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Font Stroke Gap Fix",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Dark startup intro with sound",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "AMZP Tools: 4 columns × 2 rows",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Object / Element utility tools",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Full-composition Filters and Video Effects",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Layer-only Filters and Video Effects",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "3D Labs",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "Custom Effects XML",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "FxPack Filters",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    },
+    {
+      "name": "FxPack Video Effects",
+      "designStatus": "pending",
+      "nativeBehavior": "retained; not newly runtime-verified",
+      "deviceAccepted": false
+    }
+  ],
+  "acceptanceGates": [
+    "Compare actual Android screenshots against the mockup, not browser screenshots against the mockup.",
+    "Check 320/360/430dp phones, large fonts, keyboard, system bars, RTL, rotation and Back gestures.",
+    "Exercise each original route/control and verify save/reopen behavior.",
+    "Run a real edit/import/beat/keyframe/export round trip without data loss.",
+    "Resolve pending/in-progress surfaces and detailed inventory entries; counts never imply completion."
+  ]
+}

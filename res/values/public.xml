@@ -13991,4 +13991,12 @@
     <public type="string" name="amzp_tab_tools" id="0x7f140d4b" />
     <public type="string" name="amzp_tab_spacer" id="0x7f140d4c" />
     <public type="string" name="amzp_tab_download" id="0x7f140d4d" />
+    <public type="color" name="eh_studio_background" id="0x7f0604f7" />
+    <public type="color" name="eh_studio_high" id="0x7f0604f8" />
+    <public type="color" name="eh_studio_lime" id="0x7f0604f9" />
+    <public type="color" name="eh_studio_line" id="0x7f0604fa" />
+    <public type="color" name="eh_studio_muted" id="0x7f0604fb" />
+    <public type="color" name="eh_studio_surface" id="0x7f0604fc" />
+    <public type="color" name="eh_studio_teal" id="0x7f0604fd" />
+    <public type="color" name="eh_studio_text" id="0x7f0604fe" />
 </resources>
