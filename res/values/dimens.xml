@@ -93,9 +93,9 @@
     <dimen name="add_popup_height">251.0dp</dimen>
     <dimen name="add_popup_small_radius">13.5dp</dimen>
     <dimen name="add_popup_tab_indicator_size">5.5dp</dimen>
-    <dimen name="add_shape_margin">9.0dp</dimen>
+    <dimen name="add_shape_margin">6.0dp</dimen>
     <dimen name="add_shape_size">48.0dp</dimen>
-    <dimen name="add_shape_thumb_size">40.0dp</dimen>
+    <dimen name="add_shape_thumb_size">32.0dp</dimen>
     <dimen name="addableKnotRadius">3.0dp</dimen>
     <dimen name="al_exo_error_message_height">32.0dp</dimen>
     <dimen name="al_exo_error_message_margin_bottom">64.0dp</dimen>

@@ -23,7 +23,7 @@
     .registers 2
 
     .prologue
-    .line 96
+    .line 102
     iput-object p1, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
 
     invoke-direct {p0}, Landroid/widget/BaseAdapter;-><init>()V
@@ -35,29 +35,29 @@
     .registers 3
 
     .prologue
-    .line 96
+    .line 102
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;-><init>(Lcom/nextmotion/EditorsHubToolDirectory;)V
 
     return-void
 .end method
 
-.method static synthetic access$2(Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;)Lcom/nextmotion/EditorsHubToolDirectory;
+
+# virtual methods
+.method public areAllItemsEnabled()Z
     .registers 2
 
     .prologue
-    .line 96
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
+    .line 106
+    const/4 v0, 0x0
 
-    return-object v0
+    return v0
 .end method
 
-
-# virtual methods
 .method public getCount()I
     .registers 2
 
     .prologue
-    .line 97
+    .line 103
     iget-object v0, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubToolDirectory;->access$0(Lcom/nextmotion/EditorsHubToolDirectory;)Ljava/util/ArrayList;
@@ -71,11 +71,11 @@
     return v0
 .end method
 
-.method public getItem(I)Lcom/nextmotion/ffrv;
+.method public getItem(I)Lcom/nextmotion/EditorsHubToolDirectory$DirectoryRow;
     .registers 3
 
     .prologue
-    .line 98
+    .line 104
     iget-object v0, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubToolDirectory;->access$0(Lcom/nextmotion/EditorsHubToolDirectory;)Ljava/util/ArrayList;
@@ -86,7 +86,7 @@
 
     move-result-object v0
 
-    check-cast v0, Lcom/nextmotion/ffrv;
+    check-cast v0, Lcom/nextmotion/EditorsHubToolDirectory$DirectoryRow;
 
     return-object v0
 .end method
@@ -96,7 +96,7 @@
 
     .prologue
     .line 1
-    invoke-virtual {p0, p1}, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->getItem(I)Lcom/nextmotion/ffrv;
+    invoke-virtual {p0, p1}, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->getItem(I)Lcom/nextmotion/EditorsHubToolDirectory$DirectoryRow;
 
     move-result-object v0
 
@@ -107,235 +107,276 @@
     .registers 4
 
     .prologue
-    .line 99
-    invoke-virtual {p0, p1}, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->getItem(I)Lcom/nextmotion/ffrv;
+    .line 105
+    int-to-long v0, p1
+
+    return-wide v0
+.end method
+
+.method public getItemViewType(I)I
+    .registers 3
+
+    .prologue
+    .line 109
+    invoke-virtual {p0, p1}, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->getItem(I)Lcom/nextmotion/EditorsHubToolDirectory$DirectoryRow;
 
     move-result-object v0
 
-    iget v0, v0, Lcom/nextmotion/ffrv;->id:I
+    iget-object v0, v0, Lcom/nextmotion/EditorsHubToolDirectory$DirectoryRow;->heading:Ljava/lang/String;
 
-    int-to-long v0, v0
+    if-nez v0, :cond_a
 
-    return-wide v0
+    const/4 v0, 0x1
+
+    :goto_9
+    return v0
+
+    :cond_a
+    const/4 v0, 0x0
+
+    goto :goto_9
 .end method
 
 .method public getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;
     .registers 14
 
     .prologue
-    const/16 v9, 0x11
+    const/high16 v9, 0x40800000    # 4.0f
 
-    const/4 v8, 0x1
+    const/high16 v8, 0x3f800000    # 1.0f
 
-    const/high16 v7, 0x41e00000    # 28.0f
+    const/4 v7, -0x1
 
-    const/high16 v6, 0x41400000    # 12.0f
+    const/4 v6, 0x0
 
-    .line 102
-    invoke-virtual {p0, p1}, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->getItem(I)Lcom/nextmotion/ffrv;
+    .line 111
+    invoke-virtual {p0, p1}, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->getItem(I)Lcom/nextmotion/EditorsHubToolDirectory$DirectoryRow;
+
+    move-result-object v2
+
+    .line 112
+    iget-object v0, v2, Lcom/nextmotion/EditorsHubToolDirectory$DirectoryRow;->heading:Ljava/lang/String;
+
+    if-eqz v0, :cond_4a
+
+    .line 113
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubToolDirectory;->access$1(Lcom/nextmotion/EditorsHubToolDirectory;)Landroid/app/Activity;
+
+    move-result-object v0
+
+    iget-object v1, v2, Lcom/nextmotion/EditorsHubToolDirectory$DirectoryRow;->heading:Ljava/lang/String;
+
+    const/high16 v2, 0x41880000    # 17.0f
+
+    const/16 v3, 0x258
+
+    const/high16 v4, 0x41b00000    # 22.0f
+
+    iget-object v5, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
+
+    invoke-static {v5}, Lcom/nextmotion/EditorsHubToolDirectory;->access$2(Lcom/nextmotion/EditorsHubToolDirectory;)I
+
+    move-result v5
+
+    invoke-static/range {v0 .. v5}, Lcom/nextmotion/EditorsHubUi;->label(Landroid/content/Context;Ljava/lang/String;FIFI)Landroid/widget/TextView;
 
     move-result-object v1
 
-    .line 103
-    new-instance v2, Landroid/widget/LinearLayout;
+    .line 114
+    iget-object v2, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
+    if-nez p1, :cond_47
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubToolDirectory;->access$1(Lcom/nextmotion/EditorsHubToolDirectory;)Landroid/app/Activity;
+    move v0, v6
 
-    move-result-object v0
+    :goto_2b
+    int-to-float v0, v0
 
-    invoke-direct {v2, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-static {v2, v0}, Lcom/nextmotion/EditorsHubToolDirectory;->access$3(Lcom/nextmotion/EditorsHubToolDirectory;F)I
 
-    invoke-virtual {v2, v8}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    move-result v0
 
-    invoke-virtual {v2, v9}, Landroid/widget/LinearLayout;->setGravity(I)V
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
+    iget-object v2, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
 
     const/high16 v3, 0x41200000    # 10.0f
 
-    invoke-static {v0, v3}, Lcom/nextmotion/EditorsHubToolDirectory;->access$2(Lcom/nextmotion/EditorsHubToolDirectory;F)I
+    invoke-static {v2, v3}, Lcom/nextmotion/EditorsHubToolDirectory;->access$3(Lcom/nextmotion/EditorsHubToolDirectory;F)I
 
-    move-result v0
+    move-result v2
 
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
+    invoke-virtual {v1, v6, v0, v6, v2}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    invoke-static {v3, v6}, Lcom/nextmotion/EditorsHubToolDirectory;->access$2(Lcom/nextmotion/EditorsHubToolDirectory;F)I
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    move-result v3
+    const/16 v2, 0x1c
 
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
+    if-lt v0, v2, :cond_45
 
-    const/high16 v5, 0x41000000    # 8.0f
+    const/4 v0, 0x1
 
-    invoke-static {v4, v5}, Lcom/nextmotion/EditorsHubToolDirectory;->access$2(Lcom/nextmotion/EditorsHubToolDirectory;F)I
+    invoke-virtual {v1, v0}, Landroid/widget/TextView;->setAccessibilityHeading(Z)V
 
-    move-result v4
+    :cond_45
+    move-object v0, v1
 
-    iget-object v5, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
+    .line 124
+    :goto_46
+    return-object v0
 
-    invoke-static {v5, v6}, Lcom/nextmotion/EditorsHubToolDirectory;->access$2(Lcom/nextmotion/EditorsHubToolDirectory;F)I
+    .line 114
+    :cond_47
+    const/16 v0, 0x10
 
-    move-result v5
+    goto :goto_2b
 
-    invoke-virtual {v2, v0, v3, v4, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    .line 117
+    :cond_4a
+    new-instance v1, Landroid/widget/LinearLayout;
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
-
-    const/high16 v3, 0x42960000    # 75.0f
-
-    invoke-static {v0, v3}, Lcom/nextmotion/EditorsHubToolDirectory;->access$2(Lcom/nextmotion/EditorsHubToolDirectory;F)I
-
-    move-result v0
-
-    invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
-
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
-
-    invoke-static {v3}, Lcom/nextmotion/EditorsHubToolDirectory;->access$3(Lcom/nextmotion/EditorsHubToolDirectory;)I
-
-    move-result v3
-
-    const/16 v4, 0xa
-
-    invoke-static {v0, v3, v4}, Lcom/nextmotion/EditorsHubToolDirectory;->access$4(Lcom/nextmotion/EditorsHubToolDirectory;II)Landroid/graphics/drawable/RippleDrawable;
-
-    move-result-object v0
-
-    invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 104
     iget-object v0, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubToolDirectory;->access$1(Lcom/nextmotion/EditorsHubToolDirectory;)Landroid/app/Activity;
 
     move-result-object v0
 
-    iget-object v3, v1, Lcom/nextmotion/ffrv;->title:Ljava/lang/String;
+    invoke-direct {v1, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
+    invoke-virtual {v1, v6}, Landroid/widget/LinearLayout;->setBaselineAligned(Z)V
 
-    invoke-static {v4}, Lcom/nextmotion/EditorsHubToolDirectory;->access$5(Lcom/nextmotion/EditorsHubToolDirectory;)I
-
-    move-result v4
-
-    invoke-static {v0, v3, v4}, Lcom/nextmotion/EditorsHubUi;->toolIcon(Landroid/content/Context;Ljava/lang/String;I)Landroid/view/View;
-
-    move-result-object v0
-
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
-
-    invoke-static {v4, v7}, Lcom/nextmotion/EditorsHubToolDirectory;->access$2(Lcom/nextmotion/EditorsHubToolDirectory;F)I
-
-    move-result v4
-
-    iget-object v5, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
-
-    invoke-static {v5, v7}, Lcom/nextmotion/EditorsHubToolDirectory;->access$2(Lcom/nextmotion/EditorsHubToolDirectory;F)I
-
-    move-result v5
-
-    invoke-direct {v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v2, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 105
     iget-object v0, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
 
-    iget-object v3, v1, Lcom/nextmotion/ffrv;->title:Ljava/lang/String;
+    const/high16 v3, 0x41000000    # 8.0f
 
-    const/16 v4, 0xd
+    invoke-static {v0, v3}, Lcom/nextmotion/EditorsHubToolDirectory;->access$3(Lcom/nextmotion/EditorsHubToolDirectory;F)I
 
-    iget-object v5, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
+    move-result v0
 
-    invoke-static {v5}, Lcom/nextmotion/EditorsHubToolDirectory;->access$5(Lcom/nextmotion/EditorsHubToolDirectory;)I
+    invoke-virtual {v1, v6, v6, v6, v0}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    move-result v5
+    .line 118
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-static {v0, v3, v4, v5, v8}, Lcom/nextmotion/EditorsHubToolDirectory;->access$6(Lcom/nextmotion/EditorsHubToolDirectory;Ljava/lang/String;IIZ)Landroid/widget/TextView;
+    invoke-direct {v3, v6, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    move-result-object v0
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
 
-    invoke-virtual {v0, v9}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-static {v0, v9}, Lcom/nextmotion/EditorsHubToolDirectory;->access$3(Lcom/nextmotion/EditorsHubToolDirectory;F)I
 
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
+    move-result v0
 
-    const/4 v4, 0x7
+    iput v0, v3, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    const/4 v5, 0x0
+    .line 119
+    iget-object v4, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
 
-    invoke-static {v3, v2, v0, v4, v5}, Lcom/nextmotion/EditorsHubToolDirectory;->access$7(Lcom/nextmotion/EditorsHubToolDirectory;Landroid/widget/LinearLayout;Landroid/view/View;II)V
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
 
-    .line 107
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    iget-object v0, v1, Lcom/nextmotion/ffrv;->title:Ljava/lang/String;
-
-    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubToolDirectory;->access$4(Lcom/nextmotion/EditorsHubToolDirectory;)Ljava/util/ArrayList;
 
     move-result-object v0
 
-    invoke-direct {v3, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    iget v5, v2, Lcom/nextmotion/EditorsHubToolDirectory$DirectoryRow;->left:I
 
-    iget-object v0, v1, Lcom/nextmotion/ffrv;->desc:Ljava/lang/String;
-
-    if-nez v0, :cond_bc
-
-    const-string v0, ""
-
-    :goto_a8
-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v5}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    check-cast v0, Lcom/nextmotion/EditorsHubToolDirectory$DirectoryTool;
+
+    invoke-static {v4, v0}, Lcom/nextmotion/EditorsHubToolDirectory;->access$5(Lcom/nextmotion/EditorsHubToolDirectory;Lcom/nextmotion/EditorsHubToolDirectory$DirectoryTool;)Landroid/view/View;
 
     move-result-object v0
 
-    invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
+    invoke-virtual {v1, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 108
-    new-instance v0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter$1;
+    .line 120
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v0, p0, v1}, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter$1;-><init>(Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;Lcom/nextmotion/ffrv;)V
+    invoke-direct {v3, v6, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
 
-    .line 112
-    return-object v2
+    invoke-static {v0, v9}, Lcom/nextmotion/EditorsHubToolDirectory;->access$3(Lcom/nextmotion/EditorsHubToolDirectory;F)I
 
-    .line 107
-    :cond_bc
-    new-instance v0, Ljava/lang/StringBuilder;
+    move-result v0
 
-    const-string v4, ". "
+    iput v0, v3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    invoke-direct {v0, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    .line 121
+    iget v0, v2, Lcom/nextmotion/EditorsHubToolDirectory$DirectoryRow;->right:I
 
-    iget-object v4, v1, Lcom/nextmotion/ffrv;->desc:Ljava/lang/String;
+    if-ltz v0, :cond_ba
 
-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iget-object v4, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
 
-    move-result-object v0
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
 
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubToolDirectory;->access$4(Lcom/nextmotion/EditorsHubToolDirectory;)Ljava/util/ArrayList;
 
     move-result-object v0
 
-    goto :goto_a8
+    iget v2, v2, Lcom/nextmotion/EditorsHubToolDirectory$DirectoryRow;->right:I
+
+    invoke-virtual {v0, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/nextmotion/EditorsHubToolDirectory$DirectoryTool;
+
+    invoke-static {v4, v0}, Lcom/nextmotion/EditorsHubToolDirectory;->access$5(Lcom/nextmotion/EditorsHubToolDirectory;Lcom/nextmotion/EditorsHubToolDirectory$DirectoryTool;)Landroid/view/View;
+
+    move-result-object v0
+
+    :goto_ac
+    invoke-virtual {v1, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 123
+    new-instance v0, Landroid/widget/AbsListView$LayoutParams;
+
+    const/4 v2, -0x2
+
+    invoke-direct {v0, v7, v2}, Landroid/widget/AbsListView$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    move-object v0, v1
+
+    .line 124
+    goto :goto_46
+
+    .line 121
+    :cond_ba
+    new-instance v0, Landroid/view/View;
+
+    iget-object v2, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
+
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubToolDirectory;->access$1(Lcom/nextmotion/EditorsHubToolDirectory;)Landroid/app/Activity;
+
+    move-result-object v2
+
+    invoke-direct {v0, v2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    goto :goto_ac
 .end method
 
-.method public hasStableIds()Z
+.method public getViewTypeCount()I
     .registers 2
 
     .prologue
-    .line 100
-    const/4 v0, 0x1
+    .line 108
+    const/4 v0, 0x2
+
+    return v0
+.end method
+
+.method public isEnabled(I)Z
+    .registers 3
+
+    .prologue
+    .line 107
+    const/4 v0, 0x0
 
     return v0
 .end method

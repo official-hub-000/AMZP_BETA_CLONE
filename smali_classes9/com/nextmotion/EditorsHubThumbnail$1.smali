@@ -32,7 +32,6 @@
     .line 25
     invoke-direct {p0, p1}, Landroid/util/LruCache;-><init>(I)V
 
-    .line 1
     return-void
 .end method
 

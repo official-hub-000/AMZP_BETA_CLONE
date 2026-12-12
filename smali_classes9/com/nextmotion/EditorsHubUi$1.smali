@@ -28,12 +28,11 @@
     .registers 3
 
     .prologue
-    .line 1
+    .line 129
     iput-object p1, p0, Lcom/nextmotion/EditorsHubUi$1;->val$view:Landroid/view/View;
 
     iput p2, p0, Lcom/nextmotion/EditorsHubUi$1;->val$restingOpacity:F
 
-    .line 129
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void

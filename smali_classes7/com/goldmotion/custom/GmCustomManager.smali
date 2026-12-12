@@ -1240,5 +1240,7 @@
 
     invoke-virtual {v0, p0}, Landroid/widget/TextView;->setTextColor(I)V
 
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubNativeSurface;->text(Landroid/view/View;)V
+
     return-object v0
 .end method

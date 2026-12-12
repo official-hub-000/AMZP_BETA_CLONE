@@ -26,10 +26,9 @@
     .registers 2
 
     .prologue
-    .line 1
+    .line 69
     iput-object p1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$3;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
-    .line 69
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void

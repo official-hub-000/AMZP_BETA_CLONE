@@ -28,12 +28,11 @@
     .registers 3
 
     .prologue
-    .line 1
+    .line 110
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPreferences$6;->this$0:Lcom/nextmotion/EditorsHubPreferences;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubPreferences$6;->val$nativeStore:Lcom/alightcreative/app/motion/persist/xfY;
 
-    .line 97
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -45,7 +44,7 @@
     .registers 4
 
     .prologue
-    .line 97
+    .line 110
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPreferences$6;->val$nativeStore:Lcom/alightcreative/app/motion/persist/xfY;
 
     invoke-static {p1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I

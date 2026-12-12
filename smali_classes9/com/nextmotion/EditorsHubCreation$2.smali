@@ -30,14 +30,13 @@
     .registers 4
 
     .prologue
-    .line 1
+    .line 84
     iput-object p1, p0, Lcom/nextmotion/EditorsHubCreation$2;->this$0:Lcom/nextmotion/EditorsHubCreation;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubCreation$2;->val$nativeView:Lcom/alightcreative/app/motion/activities/MfS;
 
     iput p3, p0, Lcom/nextmotion/EditorsHubCreation$2;->val$value:I
 
-    .line 84
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void

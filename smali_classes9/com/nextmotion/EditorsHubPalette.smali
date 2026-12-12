@@ -116,7 +116,6 @@
 
     sput-object v0, Lcom/nextmotion/EditorsHubPalette;->LIGHT:Lcom/nextmotion/EditorsHubPalette;
 
-    .line 4
     return-void
 .end method
 

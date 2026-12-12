@@ -22,7 +22,7 @@ def ids(root):
             result[key]=view.tag
     return result
 
-for name in ['create_project_fragment','activity_edit','activity_edit_navbar']:
+for name in ['create_project_fragment','activity_edit','activity_edit_navbar','activity_edit_addpopup']:
     baseline=E.fromstring(subprocess.check_output(['git','show','40e23b2e2:res/layout/'+name+'.xml'],cwd=ROOT))
     current=E.parse(ROOT/'res/layout'/f'{name}.xml').getroot()
     before,after=ids(baseline),ids(current)
@@ -37,9 +37,11 @@ check([v.get(A+'id').split('/')[-1] for v in ratio if v.tag=='ImageButton']==['a
 check(tags['eh_aurea_creation_advanced'].get(A+'visibility')=='gone','additional original native features retained off primary form')
 check('widthField' in ids(tags['eh_aurea_creation_advanced']),'custom size remains accessible')
 editor=E.parse(ROOT/'res/layout/activity_edit.xml').getroot()
-check(not any('modebar' in v.get(A+'id','') for v in editor.iter()),'invented browser modebar removed')
+modebar=next(v for v in editor if v.get(A+'id')=='@id/eh_editor_modebar')
+check(modebar.get(A+'layout_height')=='28dp','final mockup modebar height')
+check(modebar.get(P+'layout_constraintTop_toBottomOf')=='@id/navBar','modebar below header')
 preview=next(v for v in editor if v.get(A+'id')=='@id/previewGuide')
-check(preview.get(P+'layout_constraintTop_toBottomOf')=='@id/navBar','preview below real source header')
+check(preview.get(P+'layout_constraintTop_toBottomOf')=='@id/eh_editor_modebar','preview below final mockup modebar')
 bridge=(ROOT/'smali_classes9/com/nextmotion/EditorsHubNativeBridge.smali').read_text()
 selection=bridge.split('.method public static selectCreationValue',1)[1]
 for native in ['FpsDropdown','ResolutionDropdown']:

@@ -12,6 +12,7 @@ public final class EditorsHubEditor implements ViewTreeObserver.OnGlobalLayoutLi
     private final EditActivity owner;
     private final View root,preview,timeline,sheet,add,large,full;
     private boolean applying;
+    private EditorsHubEditorBar modeBar;
     private EditorsHubEditor(EditActivity a,View r){
         owner=a;root=r;preview=find("previewGuide");timeline=find("timeline");sheet=find("elementFragmentHolder");
         add=find("addPopup");large=find("elementLargeFragmentHolder");full=find("fullScreenPlayer");
@@ -25,6 +26,8 @@ public final class EditorsHubEditor implements ViewTreeObserver.OnGlobalLayoutLi
             if(root.getTag(EditorsHubUi.key(root,"eh_editor_controller")) instanceof EditorsHubEditor)return;
             final EditorsHubEditor editor=new EditorsHubEditor((EditActivity)activity,root);
             if(editor.preview==null||editor.timeline==null)return;
+            View holder=editor.find("eh_editor_modebar");
+            if(holder instanceof android.widget.FrameLayout)editor.modeBar=new EditorsHubEditorBar((EditActivity)activity,(android.widget.FrameLayout)holder);
             root.setTag(EditorsHubUi.key(root,"eh_editor_controller"),editor);root.addOnAttachStateChangeListener(editor);
             root.getViewTreeObserver().addOnGlobalLayoutListener(editor);
             root.post(new Runnable(){public void run(){editor.onGlobalLayout();}});
@@ -36,6 +39,7 @@ public final class EditorsHubEditor implements ViewTreeObserver.OnGlobalLayoutLi
     }
     public void onGlobalLayout(){
         if(applying||owner.isFinishing()||root.getWidth()==0||root.getHeight()==0)return;
+        if(modeBar!=null)modeBar.refresh();
         if(visible(full)||hasVisibleChild(large))return; // Native immersive/specialized editors retain ownership.
         // Wide split-pane migration is separate: never apply a phone layout to a tablet/landscape surface.
         float density=root.getResources().getDisplayMetrics().density;
@@ -43,6 +47,7 @@ public final class EditorsHubEditor implements ViewTreeObserver.OnGlobalLayoutLi
         try{
             Scene scene=owner.q().getScene();
             if(scene==null||scene.getWidth()<=0||scene.getHeight()<=0)return;
+            EditorsHubEditorMedia.initial(owner);
             boolean adding=visible(add);
             boolean context=hasVisibleChild(sheet)||adding;
             EditorsHubEditorGeometry layout=EditorsHubEditorGeometry.phone(root.getWidth()/density,root.getHeight()/density,(float)scene.getWidth()/scene.getHeight(),context,adding);
@@ -77,6 +82,7 @@ public final class EditorsHubEditor implements ViewTreeObserver.OnGlobalLayoutLi
     public void onViewAttachedToWindow(View view){}
     public void onViewDetachedFromWindow(View view){
         if(root.getViewTreeObserver().isAlive())root.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+        if(modeBar!=null)modeBar.close();
         root.removeOnAttachStateChangeListener(this);root.setTag(EditorsHubUi.key(root,"eh_editor_controller"),null);
     }
 }

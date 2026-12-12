@@ -26,10 +26,9 @@
     .registers 2
 
     .prologue
-    .line 1
+    .line 33
     iput-object p1, p0, Lcom/nextmotion/EditorsHubEditor$1;->val$editor:Lcom/nextmotion/EditorsHubEditor;
 
-    .line 30
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,7 +40,7 @@
     .registers 2
 
     .prologue
-    .line 30
+    .line 33
     iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor$1;->val$editor:Lcom/nextmotion/EditorsHubEditor;
 
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubEditor;->onGlobalLayout()V

@@ -78,7 +78,6 @@
 
     sput-object v0, Lcom/nextmotion/EditorsHubControlStyle;->ACCENT:Landroid/content/res/ColorStateList;
 
-    .line 18
     return-void
 
     .line 21

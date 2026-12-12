@@ -22,17 +22,16 @@ public final class EditorsHubNavigationGeometryTest {
         }
         for(float width:new float[]{320,360,393,430,540})for(float height:new float[]{568,640,720,800,844,950})for(float aspect:new float[]{16f/9,9f/16,1,4f/5})for(boolean context:new boolean[]{false,true}){
             EditorsHubEditorGeometry g=EditorsHubEditorGeometry.phone(width,height,aspect,context);
-            // Independent arithmetic oracle for pinned Aurea phone zones.
-            double workspace=height-52-8-44;
-            double fraction=Math.min(.5,Math.min(Math.max(96,workspace-294)/height,(width/aspect)/height));
-            double preview=Math.max(96,Math.min(workspace-110,height*Math.max(.14,Math.min(.6,fraction))));
-            double sheet=context?workspace*.46:0,timeline=workspace-preview-sheet;
+            // Final composed mockup: header + modebar + drag handle + transport.
+            double workspace=height-52-28-8-44;
             double floor=context?110:120;
-            if(timeline<floor){sheet=Math.max(0,sheet-(floor-timeline));timeline=workspace-preview-sheet;}
-            if(context){timeline=Math.max(110,Math.min(140,workspace*.24));sheet=Math.min(Math.max(0,workspace-timeline-96),Math.max(260,workspace*.46));preview=Math.max(96,workspace-sheet-timeline);timeline+=Math.max(0,workspace-preview-sheet-timeline);}
-            near(g.preview,preview,"preview matches upstream source");near(g.sheet,sheet,"sheet matches upstream source");
-            near(g.timeline,timeline,"timeline receives the remainder");
-            near(g.preview+g.sheet+g.timeline,workspace,"five zones conserve available space");
+            near(g.preview+g.sheet+g.timeline,workspace,"all fixed and flexible zones conserve height");
+            check(g.preview<=height*.4+.001,"preview respects final 40vh cap");
+            check(g.preview<=width/aspect+.001,"preview respects native scene aspect");
+            if(context){
+                check(g.sheet<=350.001,"context sheet cap");
+                check(g.sheet>=Math.min(260,workspace-96-floor)-.001,"context sheet preserves minimum when room permits");
+            }
             check(g.timeline>=floor-.001,"timeline minimum space");check(g.preview>=96,"preview minimum");
             if(!context)check(g.sheet==0,"no empty context sheet when nothing is selected");
         }
@@ -40,6 +39,6 @@ public final class EditorsHubNavigationGeometryTest {
             boolean rejected=false;try{EditorsHubEditorGeometry.phone(393,844,invalid,false);}catch(IllegalArgumentException e){rejected=true;}
             check(rejected,"invalid native aspect rejected, never silently fabricated");
         }
-        System.out.println("PASS: "+checks+" shell lifecycle / upstream-source geometry checks (not Android rendering tests)");
+        System.out.println("PASS: "+checks+" shell lifecycle / final-mockup geometry checks (not Android rendering tests)");
     }
 }

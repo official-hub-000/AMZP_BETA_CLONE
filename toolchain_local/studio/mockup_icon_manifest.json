@@ -1,6 +1,15 @@
 {
   "fontSha256": "67c44fe9183b002e79dde7f6977e2988661c9a3e4a3c5fce968787efdbed823c",
   "outputs": {
+    "res/drawable/ic_add_object.xml": "square_on_circle",
+    "res/drawable/ic_add_imagevideo.xml": "photo_on_rectangle",
+    "res/drawable/ic_add_audio.xml": "music_note_2",
+    "res/drawable/ic_add_object_element.xml": "circle_grid_hex",
+    "res/drawable/ic_add_templates.xml": "rectangle_split_3x1",
+    "res/drawable/ic_add_freehanddrawing.xml": "scribble",
+    "res/drawable/ic_add_vectordrawing.xml": "pencil_outline",
+    "res/drawable/ic_add_text.xml": "textformat",
+    "res/drawable/ic_button_close_add.xml": "xmark",
     "res/drawable/eh_editor_plus.xml": "plus",
     "res/drawable/ic_exitproject.xml": "chevron_left",
     "res/drawable/ac_ic_settings.xml": "gear",

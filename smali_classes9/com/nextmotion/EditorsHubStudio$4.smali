@@ -26,10 +26,9 @@
     .registers 2
 
     .prologue
-    .line 1
+    .line 169
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$4;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    .line 168
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,7 +40,7 @@
     .registers 2
 
     .prologue
-    .line 172
+    .line 173
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$4;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$20(Lcom/nextmotion/EditorsHubStudio;)V
@@ -53,7 +52,7 @@
     .registers 4
 
     .prologue
-    .line 171
+    .line 172
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$4;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$7(Lcom/nextmotion/EditorsHubStudio;)V
@@ -96,7 +95,7 @@
     .registers 4
 
     .prologue
-    .line 170
+    .line 171
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$4;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$7(Lcom/nextmotion/EditorsHubStudio;)V
@@ -139,7 +138,7 @@
     .registers 3
 
     .prologue
-    .line 173
+    .line 174
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$4;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     const/4 v1, 0x1
@@ -153,7 +152,7 @@
     .registers 2
 
     .prologue
-    .line 174
+    .line 175
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$4;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$11(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubNavigationState;
@@ -181,7 +180,7 @@
     .registers 4
 
     .prologue
-    .line 169
+    .line 170
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$4;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$7(Lcom/nextmotion/EditorsHubStudio;)V
@@ -224,7 +223,7 @@
     .registers 3
 
     .prologue
-    .line 176
+    .line 177
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$4;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     const/4 v1, 0x4
@@ -238,7 +237,7 @@
     .registers 3
 
     .prologue
-    .line 175
+    .line 176
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$4;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     const/4 v1, 0x3

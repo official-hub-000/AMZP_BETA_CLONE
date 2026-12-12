@@ -30,14 +30,13 @@
     .registers 4
 
     .prologue
-    .line 1
+    .line 70
     iput-object p1, p0, Lcom/nextmotion/EditorsHubCreation$1;->this$0:Lcom/nextmotion/EditorsHubCreation;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubCreation$1;->val$options:Landroid/view/View;
 
     iput-object p3, p0, Lcom/nextmotion/EditorsHubCreation$1;->val$more:Landroid/widget/TextView;
 
-    .line 70
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void

@@ -2666,6 +2666,8 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
+    invoke-static/range {v1 .. v1}, Lcom/nextmotion/EditorsHubNativeSurface;->labs(Landroid/view/View;)V
+
     return-object v1
 .end method
 
@@ -4219,6 +4221,8 @@
     move-result-object p0
 
     invoke-virtual {v0, p0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    invoke-static/range {v0 .. v0}, Lcom/nextmotion/EditorsHubNativeSurface;->chip(Landroid/view/View;)V
 
     return-object v0
 .end method
@@ -6209,6 +6213,8 @@
 
     invoke-virtual {v0, p1, p0, p2, p2}, Landroid/widget/TextView;->setPadding(IIII)V
 
+    invoke-static/range {v0 .. v0}, Lcom/nextmotion/EditorsHubNativeSurface;->text(Landroid/view/View;)V
+
     return-object v0
 .end method
 
@@ -6250,6 +6256,8 @@
     const/4 p1, 0x0
 
     invoke-virtual {v0, p1, p2, p1, p0}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    invoke-static/range {v0 .. v0}, Lcom/nextmotion/EditorsHubNativeSurface;->text(Landroid/view/View;)V
 
     return-object v0
 .end method
@@ -6297,6 +6305,8 @@
     const/4 v2, 0x0
 
     invoke-virtual {v0, p1, v1, v2, p0}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    invoke-static/range {v0 .. v0}, Lcom/nextmotion/EditorsHubNativeSurface;->text(Landroid/view/View;)V
 
     return-object v0
 .end method
@@ -9642,6 +9652,11 @@
 
 .method private static round(Landroid/app/Activity;IIF)Landroid/graphics/drawable/GradientDrawable;
     .locals 2
+
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubNativeSurface;->color(I)I
+    move-result p1
+    invoke-static {p2}, Lcom/nextmotion/EditorsHubNativeSurface;->color(I)I
+    move-result p2
 
     .line 3315
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
@@ -13661,5 +13676,87 @@
     .line 2760
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
+    return-void
+.end method
+
+# Named Studio directory routes use the retained scene, selection and dialogs.
+.method public static studioRoute(Landroid/app/Activity;Ljava/lang/String;)V
+    .locals 4
+
+    const-string v0, "3D Text"
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-eqz v0, :studio_material
+    invoke-static {p0}, Lcom/goldmotion/labs/GmLabsPage;->addTextDialog(Landroid/app/Activity;)V
+    return-void
+
+    :studio_material
+    const-string v0, "Materials"
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-eqz v0, :studio_graph
+    invoke-static {p0}, Lcom/goldmotion/labs/GmLabsPage;->materialEditor(Landroid/app/Activity;)V
+    return-void
+
+    :studio_graph
+    const-string v0, "3D Graph"
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-eqz v0, :studio_texture
+    invoke-static {p0}, Lcom/goldmotion/labs/GmLabsPage;->showKeyframeGraph(Landroid/app/Activity;)V
+    return-void
+
+    :studio_texture
+    const-string v0, "Textures"
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-eqz v0, :studio_camera
+    invoke-static {}, Lcom/goldmotion/labs/GmLabsPage;->sel()Lcom/goldmotion/labs/GmObject;
+    move-result-object v0
+    if-eqz v0, :studio_empty
+    invoke-static {p0, v0}, Lcom/goldmotion/labs/GmLabsPage;->pickTexture(Landroid/app/Activity;Lcom/goldmotion/labs/GmObject;)V
+    return-void
+
+    :studio_camera
+    sget-object v0, Lcom/goldmotion/labs/GmLabsPage;->sView:Lcom/goldmotion/labs/GmLabsView;
+    if-eqz v0, :studio_empty
+    const-string v1, "Add Camera"
+    invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-eqz v1, :studio_find_camera
+    const-string v1, "camera"
+    invoke-virtual {v0, v1}, Lcom/goldmotion/labs/GmLabsView;->addObject(Ljava/lang/String;)Lcom/goldmotion/labs/GmObject;
+    move-result-object v1
+    if-eqz v1, :studio_empty
+    invoke-virtual {v0, v1}, Lcom/goldmotion/labs/GmLabsView;->select(Lcom/goldmotion/labs/GmObject;)V
+    return-void
+
+    :studio_find_camera
+    invoke-virtual {v0}, Lcom/goldmotion/labs/GmLabsView;->scene()Ljava/util/List;
+    move-result-object v1
+    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    move-result-object v1
+    :studio_loop
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+    move-result v2
+    if-eqz v2, :studio_no_camera
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object v2
+    check-cast v2, Lcom/goldmotion/labs/GmObject;
+    iget-object v3, v2, Lcom/goldmotion/labs/GmObject;->type:Ljava/lang/String;
+    const-string p1, "camera"
+    invoke-virtual {p1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v3
+    if-eqz v3, :studio_loop
+    invoke-virtual {v0, v2}, Lcom/goldmotion/labs/GmLabsView;->select(Lcom/goldmotion/labs/GmObject;)V
+    return-void
+
+    :studio_no_camera
+    const-string v0, "No camera in this scene. Use Add camera."
+    invoke-static {p0, v0}, Lcom/goldmotion/labs/GmLabsPage;->toast(Landroid/app/Activity;Ljava/lang/String;)V
+    return-void
+    :studio_empty
+    const-string v0, "Select an object first"
+    invoke-static {p0, v0}, Lcom/goldmotion/labs/GmLabsPage;->toast(Landroid/app/Activity;Ljava/lang/String;)V
     return-void
 .end method

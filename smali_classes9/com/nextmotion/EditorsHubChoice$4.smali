@@ -28,12 +28,11 @@
     .registers 3
 
     .prologue
-    .line 1
+    .line 55
     iput-object p1, p0, Lcom/nextmotion/EditorsHubChoice$4;->this$0:Lcom/nextmotion/EditorsHubChoice;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubChoice$4;->val$window:Landroid/widget/ListPopupWindow;
 
-    .line 55
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void

@@ -28,12 +28,11 @@
     .registers 3
 
     .prologue
-    .line 1
+    .line 267
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$18;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubStudio$18;->val$title:Landroid/widget/TextView;
 
-    .line 266
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -45,7 +44,7 @@
     .registers 19
 
     .prologue
-    .line 267
+    .line 268
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$18;->val$title:Landroid/widget/TextView;
 
     invoke-virtual {v0}, Landroid/widget/TextView;->getWidth()I
@@ -78,7 +77,7 @@
 
     iget-object v5, p0, Lcom/nextmotion/EditorsHubStudio$18;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v5}, Lcom/nextmotion/EditorsHubStudio;->access$28(Lcom/nextmotion/EditorsHubStudio;)I
+    invoke-static {v5}, Lcom/nextmotion/EditorsHubStudio;->access$30(Lcom/nextmotion/EditorsHubStudio;)I
 
     move-result v5
 
@@ -105,11 +104,11 @@
 
     invoke-virtual {v8, v0}, Landroid/text/TextPaint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 268
+    .line 269
     :cond_38
     return-void
 
-    .line 267
+    .line 268
     :cond_39
     const v6, -0x2b1f13
 

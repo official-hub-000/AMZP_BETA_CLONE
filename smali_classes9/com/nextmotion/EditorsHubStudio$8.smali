@@ -26,10 +26,9 @@
     .registers 2
 
     .prologue
-    .line 1
+    .line 220
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$8;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    .line 219
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,7 +40,7 @@
     .registers 2
 
     .prologue
-    .line 219
+    .line 220
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$8;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$20(Lcom/nextmotion/EditorsHubStudio;)V

@@ -6,6 +6,8 @@ public final class xfY {
  public void setNewProjectAspect(String value){}
  public int getNewProjectRes(){return 0;}
  public void setNewProjectRes(int value){}
+ public int getProjectsCreated(){return 0;}
+ public void setProjectsCreated(int value){}
  public int getNewProjectFps(){return 0;}
  public void setNewProjectFps(int value){}
  public int getMaxRes(){return 0;}

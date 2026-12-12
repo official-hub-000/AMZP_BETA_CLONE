@@ -45,6 +45,7 @@ public final class EditorsHubStudio {
     private TextView count;
     private FrameLayout pages;
     private View homePage,toolsPage,settingsPage,aboutPage;
+    private EditorsHubWorkspace mediaWorkspace,downloadWorkspace;
     private TextView recentToggle;
     private boolean recentExpanded;
     private LinearLayout mainNav;
@@ -101,7 +102,7 @@ public final class EditorsHubStudio {
         catch(LinkageError error){if(next.root!=null&&next.root.getParent()==parent)parent.removeView(next.root);EditorsHubTheme.window(owner,palette);Log.e("EditorsHubTheme","Previous shell retained",error);return;}
         parent.removeView(root);
         next.projectSearch.setText(next.recentQuery);
-        if(tab==1)next.showTools();else if(tab==2)next.showSettings();else if(tab==3)next.showAbout();
+        if(tab==1)next.showTools();else if(tab==2)next.showSettings();else if(tab==3)next.showAbout();else if(tab==6)next.showWorkspace(false);else if(tab==7)next.showWorkspace(true);
         next.root.post(new Runnable(){public void run(){
             next.homeList.setSelectionFromTop(position,offset);
             View page=tab==2?next.settingsPage:tab==3?next.aboutPage:null;if(page!=null)page.scrollTo(0,scrollY);
@@ -183,7 +184,7 @@ public final class EditorsHubStudio {
             public void onWindowFocusChanged(boolean focused){
                 super.onWindowFocusChanged(focused);
                 // Reload after the startup intro, or after returning from an engine screen.
-                if(focused && getVisibility()==View.VISIBLE){refreshRecent();if(library!=null)library.refresh();}
+                if(focused && getVisibility()==View.VISIBLE){refreshRecent();if(library!=null)library.refresh();if(activeTab==6&&mediaWorkspace!=null)mediaWorkspace.refresh();if(activeTab==7&&downloadWorkspace!=null)downloadWorkspace.refresh();}
             }
         };root.setTag(TAG);root.setTag(EditorsHubUi.key(root,"eh_studio_controller"),this);
         root.setBackgroundColor(BG);root.setClickable(true);root.setFocusableInTouchMode(true);
@@ -269,7 +270,7 @@ public final class EditorsHubStudio {
         LinearLayout.LayoutParams tp=new LinearLayout.LayoutParams(-1,-2);tp.topMargin=dp(2);words.addView(title,tp);
         LinearLayout.LayoutParams wp=new LinearLayout.LayoutParams(0,-2,1);wp.leftMargin=dp(14);wp.rightMargin=dp(14);header.addView(words,wp);welcomeWords=words;
         welcome.addView(header);
-        TextView subtitle=EditorsHubUi.label(owner,"Animation, video and real-time 3D studio.",12.5f,400,18,MUTED);subtitle.setAlpha(.85f);subtitle.setLetterSpacing(.1f/12.5f);
+        TextView subtitle=EditorsHubUi.label(owner,"Your video, audio and photo studio.",12.5f,400,18,MUTED);subtitle.setAlpha(.85f);subtitle.setLetterSpacing(.1f/12.5f);
         add(welcome,subtitle,6,0);welcomeSubtitle=subtitle;body.addView(welcome);
     }
     private void animateWelcome(){
@@ -386,12 +387,41 @@ public final class EditorsHubStudio {
         try{if(aboutPage==null)aboutPage=EditorsHubAbout.content(owner);selectPage(3,aboutPage);}
         catch(RuntimeException error){failure(error);}catch(LinkageError error){failure(error);}
     }
-    private void createProject(){leave();try{EditorsHubNativeBridge.create(owner);}catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}}
+    private void showWorkspace(boolean downloads){
+        try{
+            EditorsHubWorkspace page=downloads?downloadWorkspace:mediaWorkspace;
+            if(page==null){
+                page=new EditorsHubWorkspace(owner,downloads,new EditorsHubWorkspace.Actions(){
+                    public void home(){showHome();}
+                    public void imports(){showImports();}
+                    public void links(){EditorsHubImports.link(owner);}
+                });
+                if(downloads)downloadWorkspace=page;else mediaWorkspace=page;
+            }
+            page.refresh();selectPage(downloads?7:6,page.view);
+        }catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}
+    }
+    private void showImports(){
+        EditorsHubImports.show(owner,new EditorsHubImports.Actions(){
+            public void media(){showWorkspace(false);}
+            public void project(){openLibrary();}
+        });
+    }
+    private void createProject(){
+        final EditorsHubSheet sheet=new EditorsHubSheet(owner,"New project",false);
+        sheet.option("videocam","Video","Create a video or motion design",new Runnable(){public void run(){leave();try{EditorsHubNativeBridge.create(owner);}catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}}});
+        sheet.option("waveform","Audio","Edit music, voice and sound",new Runnable(){public void run(){EditorsHubNewMediaActivity.open(owner,"Audio");}});
+        sheet.option("photo","Photo","Edit a photo or create a canvas",new Runnable(){public void run(){EditorsHubNewMediaActivity.open(owner,"Photo");}});
+        sheet.show();
+    }
     private void route(int target){
         if(target==0){openLibrary();return;}
         if(target==3){showTools();return;}
         if(target==4){showSettings();return;}
         if(target==5){showAbout();return;}
+        if(target==1){showImports();return;}
+        if(target==6){showWorkspace(false);return;}
+        if(target==7){showWorkspace(true);return;}
         leave();try{
             if(target==0)EditorsHubNativeBridge.projects(owner);
             else if(target==1)EditorsHubNativeBridge.imports(owner);

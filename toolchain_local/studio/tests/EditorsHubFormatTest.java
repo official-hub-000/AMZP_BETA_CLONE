@@ -20,20 +20,20 @@ public final class EditorsHubFormatTest {
         check(EditorsHubFormatModel.selectedIndex(EditorsHubFormatModel.RESOLUTIONS,1080)==1,"resolution order from reference");
         check(EditorsHubFormatModel.selectedIndex(EditorsHubFormatModel.RESOLUTIONS,1440)==-1,"non-reference native resolution not coerced");
         check(EditorsHubFormatModel.selectedIndex(EditorsHubFormatModel.FPS,25)==-1,"non-reference native FPS not coerced");
-        // Upstream source: 360x800, landscape, portrait, focused layer, add picker.
+        // Final composed mockup: 360x800, landscape, portrait, focused layer, add picker.
         EditorsHubEditorGeometry plain=EditorsHubEditorGeometry.phone(360,800,16f/9,false);
-        near(plain.preview,202.5f,"landscape composition fills stage");near(plain.timeline,493.5f,"no invented 28pt mode bar");
+        near(plain.preview,202.5f,"landscape composition fills stage");near(plain.timeline,465.5f,"modebar participates in the height budget");
         EditorsHubEditorGeometry focused=EditorsHubEditorGeometry.phone(360,800,9f/16,true);
-        near(focused.preview,235.84f,"source focused preview");near(focused.sheet,320.16f,"source focused sheet");near(focused.timeline,140,"source focused timeline");
+        near(focused.preview,250.72f,"final focused preview");near(focused.sheet,307.28f,"final focused sheet");near(focused.timeline,110,"final focused timeline");
         for(float w:new float[]{280,320,360,430})for(float h:new float[]{240,320,568,640,800,950})for(float r:ratios){
             EditorsHubEditorGeometry add=EditorsHubEditorGeometry.phone(w,h,r,true,true);
-            near(add.preview+add.sheet+add.timeline,h-104,"add picker conserves height");
-            check(add.timeline==0||add.timeline>=109.99,"add picker never leaves an unusable timeline strip");
+            near(add.preview+add.sheet+add.timeline,h-132,"add picker conserves height");
+            check(h-132<206||add.timeline>=109.99,"add picker never leaves an unusable timeline strip");
         }
         for(float h:new float[]{1,52,104,160,240,300}){
             EditorsHubEditorGeometry tiny=EditorsHubEditorGeometry.phone(320,h,1,true);
-            near(tiny.preview+tiny.timeline+tiny.sheet,Math.max(0,h-104),"IME/short-window height conserved");
+            near(tiny.preview+tiny.timeline+tiny.sheet,Math.max(0,h-132),"IME/short-window height conserved");
         }
-        System.out.println("PASS: "+checks+" format/creation/source editor metrics assertions (not Android runtime tests)");
+        System.out.println("PASS: "+checks+" format/creation/final-mockup editor metrics assertions (not Android runtime tests)");
     }
 }

@@ -23,10 +23,9 @@
     .registers 2
 
     .prologue
-    .line 1
+    .line 33
     iput-object p1, p0, Lcom/nextmotion/EditorsHubFormatPreview$2;->this$0:Lcom/nextmotion/EditorsHubFormatPreview;
 
-    .line 33
     invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
 
     return-void

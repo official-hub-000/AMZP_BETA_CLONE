@@ -28,12 +28,11 @@
     .registers 3
 
     .prologue
-    .line 1
+    .line 336
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter$1;->this$1:Lcom/nextmotion/EditorsHubStudio$HomeAdapter;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter$1;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
 
-    .line 335
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -45,7 +44,7 @@
     .registers 3
 
     .prologue
-    .line 336
+    .line 337
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter$1;->this$1:Lcom/nextmotion/EditorsHubStudio$HomeAdapter;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio$HomeAdapter;->access$1(Lcom/nextmotion/EditorsHubStudio$HomeAdapter;)Lcom/nextmotion/EditorsHubStudio;
@@ -72,11 +71,11 @@
     .catch Ljava/lang/RuntimeException; {:try_start_9 .. :try_end_18} :catch_19
     .catch Ljava/lang/LinkageError; {:try_start_9 .. :try_end_18} :catch_24
 
-    .line 337
+    .line 338
     :goto_18
     return-void
 
-    .line 336
+    .line 337
     :catch_19
     move-exception v0
 

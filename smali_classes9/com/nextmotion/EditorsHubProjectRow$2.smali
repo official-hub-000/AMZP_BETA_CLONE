@@ -26,10 +26,9 @@
     .registers 2
 
     .prologue
-    .line 1
+    .line 39
     iput-object p1, p0, Lcom/nextmotion/EditorsHubProjectRow$2;->val$options:Ljava/lang/Runnable;
 
-    .line 39
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void

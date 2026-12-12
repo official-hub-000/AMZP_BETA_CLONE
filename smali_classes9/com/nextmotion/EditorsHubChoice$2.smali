@@ -23,10 +23,9 @@
     .registers 2
 
     .prologue
-    .line 1
+    .line 41
     iput-object p1, p0, Lcom/nextmotion/EditorsHubChoice$2;->this$0:Lcom/nextmotion/EditorsHubChoice;
 
-    .line 41
     invoke-direct {p0}, Landroid/widget/BaseAdapter;-><init>()V
 
     return-void

@@ -26,10 +26,9 @@
     .registers 2
 
     .prologue
-    .line 1
+    .line 68
     iput-object p1, p0, Lcom/nextmotion/EditorsHubToolDirectory$2;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
 
-    .line 61
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,7 +40,7 @@
     .registers 2
 
     .prologue
-    .line 61
+    .line 68
     return-void
 .end method
 
@@ -49,7 +48,7 @@
     .registers 5
 
     .prologue
-    .line 61
+    .line 68
     return-void
 .end method
 
@@ -57,24 +56,24 @@
     .registers 7
 
     .prologue
-    .line 61
+    .line 68
     iget-object v0, p0, Lcom/nextmotion/EditorsHubToolDirectory$2;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
 
     invoke-interface {p1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubToolDirectory;->access$9(Lcom/nextmotion/EditorsHubToolDirectory;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubToolDirectory;->access$6(Lcom/nextmotion/EditorsHubToolDirectory;Ljava/lang/String;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubToolDirectory$2;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubToolDirectory$2;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
 
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubToolDirectory;->access$10(Lcom/nextmotion/EditorsHubToolDirectory;)Ljava/lang/String;
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubToolDirectory;->access$7(Lcom/nextmotion/EditorsHubToolDirectory;)Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubToolDirectory;->access$11(Lcom/nextmotion/EditorsHubToolDirectory;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubToolDirectory;->access$8(Lcom/nextmotion/EditorsHubToolDirectory;Ljava/lang/String;)V
 
     return-void
 .end method

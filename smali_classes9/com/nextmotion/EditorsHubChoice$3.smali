@@ -16,13 +16,6 @@
     name = null
 .end annotation
 
-.annotation system Ldalvik/annotation/Signature;
-    value = {
-        "Ljava/lang/Object;",
-        "Landroid/widget/AdapterView$OnItemClickListener;"
-    }
-.end annotation
-
 
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubChoice;
@@ -35,12 +28,11 @@
     .registers 3
 
     .prologue
-    .line 1
+    .line 51
     iput-object p1, p0, Lcom/nextmotion/EditorsHubChoice$3;->this$0:Lcom/nextmotion/EditorsHubChoice;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubChoice$3;->val$window:Landroid/widget/ListPopupWindow;
 
-    .line 51
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void

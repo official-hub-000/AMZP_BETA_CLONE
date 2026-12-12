@@ -58,7 +58,6 @@
 
     sput-object v0, Lcom/nextmotion/EditorsHubUi;->weights:Landroid/util/SparseArray;
 
-    .line 17
     return-void
 .end method
 

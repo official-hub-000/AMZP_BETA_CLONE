@@ -24,6 +24,8 @@
 
     invoke-static {p0}, Lcom/goldmotion/labs/GmLabsPage;->install(Landroid/app/Activity;)V
 
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubLabsRoutes;->arrived(Landroid/app/Activity;)V
+
     # [STATUS + NAV PAD] Inset the decor below the status bar and above the
     # nav/gesture bar so the labs UI never draws underneath either edge.
     # Runs after install() so nothing can re-reset it.

@@ -12,24 +12,28 @@ import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.EditText;
 import android.widget.FrameLayout;
-import android.widget.GridView;
+import android.widget.ListView;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.Locale;
 
 /** Native mockup-style directory. The original runtime registry owns every tool/action. */
 public final class EditorsHubToolDirectory {
     private final EditorsHubPalette palette;
     private final int BG,SURFACE,HIGH,TEXT,MUTED,LIME;
     private final Activity owner;
-    private final ArrayList<ffrv> tools=new ArrayList<ffrv>(),visible=new ArrayList<ffrv>();
+    private static final class DirectoryTool {
+        final String title,desc;final ffrv nativeTool;
+        DirectoryTool(ffrv tool){nativeTool=tool;title=tool.title.replace("GIF / WebP","GIF/WebP");desc=tool.desc;}
+        DirectoryTool(String route){nativeTool=null;title=route;desc=EditorsHubToolRoutes.needsEditor(route)?"Project and layer workspace tool":"Native studio tool";}
+    }
+    private final ArrayList<DirectoryTool> tools=new ArrayList<DirectoryTool>();
+    private final ArrayList<DirectoryRow> rows=new ArrayList<DirectoryRow>();
     private final ToolAdapter adapter=new ToolAdapter();
-    private TextView count,empty;
-    private String query="",category="All";
+        private String query="",category="All";
     private final ArrayList<TextView> categories=new ArrayList<TextView>();
     private EditorsHubToolDirectory(Activity activity){owner=activity;palette=EditorsHubTheme.palette(owner);BG=palette.bg;SURFACE=palette.surface;HIGH=palette.high;TEXT=palette.text;MUTED=palette.muted;LIME=palette.accent;}
 
@@ -44,73 +48,93 @@ public final class EditorsHubToolDirectory {
         ffrv[] registry=ewygn.items();
         if(registry==null||registry.length==0)throw new IllegalStateException("Tool registry is not ready");
         HashSet<Integer> ids=new HashSet<Integer>();
-        for(ffrv tool:registry)if(tool!=null&&tool.title!=null&&tool.title.trim().length()>0&&ids.add(Integer.valueOf(tool.id)))tools.add(tool);
+        for(ffrv tool:registry)if(tool!=null&&tool.title!=null&&tool.title.trim().length()>0&&ids.add(Integer.valueOf(tool.id)))tools.add(new DirectoryTool(tool));
         if(tools.isEmpty())throw new IllegalStateException("No usable registry entries");
+        for(String route:EditorsHubToolRoutes.TITLES){boolean found=false;for(DirectoryTool tool:tools)if(route.equalsIgnoreCase(tool.title)){found=true;break;}if(!found)tools.add(new DirectoryTool(route));}
     }
     public static View content(Activity activity){
         EditorsHubToolDirectory page=new EditorsHubToolDirectory(activity);page.load();return page.buildContent(true);
     }
     private void build(){EditorsHubTheme.window(owner);owner.setContentView(buildContent(false));}
     private View buildContent(boolean embedded){
-        LinearLayout root=new LinearLayout(owner);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(BG);root.setPadding(dp(20),dp(12),dp(20),dp(embedded?66:12));
+        LinearLayout root=new LinearLayout(owner);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(BG);root.setPadding(dp(20),0,dp(20),0);
+        ListView list=new ListView(owner);list.setDivider(null);list.setDividerHeight(0);list.setSelector(android.R.color.transparent);list.setClipToPadding(false);list.setPadding(0,0,0,dp(embedded?74:20));
+        LinearLayout intro=new LinearLayout(owner);intro.setOrientation(LinearLayout.VERTICAL);intro.setPadding(0,dp(12),0,0);
         LinearLayout header=new LinearLayout(owner);header.setGravity(Gravity.CENTER_VERTICAL);
         TextView heading=text("Tools",34,TEXT,true);header.addView(heading,new LinearLayout.LayoutParams(0,-2,1));
-        TextView close=text("Close",13,MUTED,true);close.setGravity(Gravity.CENTER);close.setMinimumHeight(dp(48));close.setPadding(dp(12),0,dp(12),0);close.setBackground(ripple(SURFACE,10));close.setOnClickListener(new View.OnClickListener(){public void onClick(View v){owner.finish();}});if(!embedded)header.addView(close);root.addView(header);
-        TextView caption=text("Your creative toolkit",13,MUTED,false);add(root,caption,8,18);
-        EditText search=new EditText(owner);search.setSingleLine(true);search.setTextSize(14);search.setTextColor(TEXT);search.setHintTextColor(MUTED);search.setHint("Search all tools");search.setContentDescription("Search available tools");search.setPadding(dp(12),dp(12),dp(12),dp(12));search.setBackground(shape(HIGH,10));
-        search.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int start,int count,int after){}public void onTextChanged(CharSequence s,int start,int before,int count){query=s.toString();filter(query);}public void afterTextChanged(Editable e){}});add(root,search,0,12);
+        TextView close=text("Close",13,MUTED,true);close.setGravity(Gravity.CENTER);close.setMinimumHeight(dp(48));close.setPadding(dp(12),0,dp(12),0);close.setBackground(ripple(SURFACE,10));close.setOnClickListener(new View.OnClickListener(){public void onClick(View v){owner.finish();}});if(!embedded)header.addView(close);intro.addView(header);
+        TextView caption=text("Your creative toolkit",13,MUTED,false);add(intro,caption,8,18);
+        EditText search=new EditText(owner);search.setSingleLine(true);search.setTextSize(16);search.setTextColor(TEXT);search.setHintTextColor(MUTED);search.setHint("Search all tools");search.setContentDescription("Search available tools");search.setPadding(dp(12),dp(12),dp(12),dp(12));search.setBackground(shape(HIGH,10));
+        search.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int start,int count,int after){}public void onTextChanged(CharSequence s,int start,int before,int count){query=s.toString();filter(query);}public void afterTextChanged(Editable e){}});add(intro,search,0,12);
         HorizontalScrollView categoryScroll=new HorizontalScrollView(owner);categoryScroll.setHorizontalScrollBarEnabled(false);
         LinearLayout categoryRow=new LinearLayout(owner);categoryScroll.addView(categoryRow);categories.clear();
-        for(final String label:new String[]{"All","Video","Audio","Photo","Animation","3D","Effects"}){
+        for(final String label:EditorsHubToolGroups.CATEGORIES){
             TextView chip=text(label,11,MUTED,false);chip.setGravity(Gravity.CENTER);chip.setPadding(dp(12),dp(8),dp(12),dp(8));chip.setMinimumHeight(dp(40));
             chip.setOnClickListener(new View.OnClickListener(){public void onClick(View view){category=label;filter(query);}});
             LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(-2,-2);cp.rightMargin=dp(6);categoryRow.addView(chip,cp);categories.add(chip);
         }
-        add(root,categoryScroll,2,14);
-        count=text("",12,MUTED,false);add(root,count,0,12);
+        add(intro,categoryScroll,2,14);
+        list.addHeaderView(intro,null,false);list.setAdapter(adapter);
         FrameLayout area=new FrameLayout(owner);
-        GridView grid=new GridView(owner);grid.setNumColumns(2);grid.setHorizontalSpacing(dp(8));grid.setVerticalSpacing(dp(8));grid.setStretchMode(GridView.STRETCH_COLUMN_WIDTH);grid.setClipToPadding(false);grid.setPadding(0,0,0,dp(16));grid.setAdapter(adapter);
-        empty=text("No matching tools",14,MUTED,false);empty.setGravity(Gravity.CENTER);area.addView(grid,new FrameLayout.LayoutParams(-1,-1));area.addView(empty,new FrameLayout.LayoutParams(-1,-1));grid.setEmptyView(empty);
+        area.addView(list,new FrameLayout.LayoutParams(-1,-1));
+        // Keep search/category controls usable when there are no matching native entries.
         root.addView(area,new LinearLayout.LayoutParams(-1,0,1));
         filter(query);
         EditorsHubTheme.window(owner,palette);
         return root;
     }
     private void filter(String query){
-        String q=query.trim().toLowerCase(Locale.ROOT);visible.clear();
-        for(ffrv tool:tools)if(inCategory(tool.title)&& (tool.title+" "+(tool.desc==null?"":tool.desc)).toLowerCase(Locale.ROOT).contains(q))visible.add(tool);
+        String[] titles=new String[tools.size()],descriptions=new String[tools.size()];
+        for(int i=0;i<tools.size();i++){titles[i]=tools.get(i).title;descriptions[i]=tools.get(i).desc;}
+        rows.clear();
+        for(EditorsHubToolGroups.Section section:EditorsHubToolGroups.sections(titles,descriptions,category,query)){
+            rows.add(new DirectoryRow(section.title,-1,-1));
+            for(int i=0;i<section.indices.length;i+=2)rows.add(new DirectoryRow(null,section.indices[i],i+1<section.indices.length?section.indices[i+1]:-1));
+        }
+        if(rows.isEmpty())rows.add(new DirectoryRow("No matching tools",-1,-1));
         for(TextView chip:categories){boolean selected=category.contentEquals(chip.getText());chip.setSelected(selected);chip.setTextColor(selected?LIME:MUTED);chip.setBackground(ripple(selected?palette.accentDim:HIGH,18));}
-        if(count!=null)count.setText(visible.size()+" of "+tools.size()+" tools");adapter.notifyDataSetChanged();
+        adapter.notifyDataSetChanged();
     }
-    /** Classification only filters actual registry entries; it never invents executable tools. */
-    private boolean inCategory(String title){
-        if("All".equals(category))return true;
-        String name=title.toLowerCase(Locale.ROOT);
-        if("Audio".equals(category))return name.contains("audio")||name.contains("beat")||name.contains("voice");
-        if("Photo".equals(category))return name.contains("background")||name.contains("upscale")||name.contains("vector")||name.contains("depth")||name.contains("gif")||name.contains("palette");
-        if("Effects".equals(category))return name.contains("effect")||name.contains("filter");
-        if("3D".equals(category))return name.contains("3d")||name.contains("depth");
-        if("Animation".equals(category))return name.contains("keyframe")||name.contains("sequence")||name.contains("interpolation")||name.contains("twixtor");
-        return name.contains("video")||name.contains("frame")||name.contains("blur")||name.contains("stabiliz")||name.contains("compress")||name.contains("twixtor");
+    private static final class DirectoryRow {
+        final String heading;final int left,right;
+        DirectoryRow(String h,int l,int r){heading=h;left=l;right=r;}
     }
     private final class ToolAdapter extends BaseAdapter {
-        public int getCount(){return visible.size();}
-        public ffrv getItem(int position){return visible.get(position);}
-        public long getItemId(int position){return getItem(position).id;}
-        public boolean hasStableIds(){return true;}
+        public int getCount(){return rows.size();}
+        public DirectoryRow getItem(int position){return rows.get(position);}
+        public long getItemId(int position){return position;}
+        public boolean areAllItemsEnabled(){return false;}
+        public boolean isEnabled(int position){return false;}
+        public int getViewTypeCount(){return 2;}
+        public int getItemViewType(int position){return getItem(position).heading==null?1:0;}
         public View getView(int position,View recycled,ViewGroup parent){
-            final ffrv tool=getItem(position);
-            LinearLayout tile=new LinearLayout(owner);tile.setOrientation(LinearLayout.VERTICAL);tile.setGravity(Gravity.CENTER);tile.setPadding(dp(10),dp(12),dp(8),dp(12));tile.setMinimumHeight(dp(75));tile.setBackground(ripple(HIGH,10));
-            tile.addView(EditorsHubUi.toolIcon(owner,tool.title,TEXT),new LinearLayout.LayoutParams(dp(28),dp(28)));
-            TextView title=text(tool.title,13,TEXT,true);title.setGravity(Gravity.CENTER);add(tile,title,7,0);
-
-            tile.setContentDescription(tool.title+(tool.desc==null?"":". "+tool.desc));
-            tile.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
-                try{ewygn.launch(owner,tool.id);}
-                catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}
-            }});
-            return tile;
+            DirectoryRow row=getItem(position);
+            if(row.heading!=null){
+                TextView title=EditorsHubUi.label(owner,row.heading,17,600,22,TEXT);
+                title.setPadding(0,dp(position==0?0:16),0,dp(10));if(android.os.Build.VERSION.SDK_INT>=28)title.setAccessibilityHeading(true);
+                return title;
+            }
+            LinearLayout pair=new LinearLayout(owner);pair.setBaselineAligned(false);pair.setPadding(0,0,0,dp(8));
+            LinearLayout.LayoutParams left=new LinearLayout.LayoutParams(0,-1,1);left.rightMargin=dp(4);
+            pair.addView(tile(tools.get(row.left)),left);
+            LinearLayout.LayoutParams right=new LinearLayout.LayoutParams(0,-1,1);right.leftMargin=dp(4);
+            pair.addView(row.right>=0?tile(tools.get(row.right)):new View(owner),right);
+            // Both tiles stretch to the taller multiline title without clipping larger fonts.
+            pair.setLayoutParams(new android.widget.AbsListView.LayoutParams(-1,-2));
+            return pair;
         }
+    }
+    private View tile(final DirectoryTool tool){
+        LinearLayout tile=new LinearLayout(owner);tile.setOrientation(LinearLayout.VERTICAL);tile.setGravity(Gravity.CENTER);
+        tile.setPadding(dp(8),dp(12),dp(8),dp(12));tile.setMinimumHeight(dp(75));tile.setBackground(ripple(palette.chip,10));
+        View icon=EditorsHubUi.toolIcon(owner,tool.title,TEXT);if(icon instanceof TextView)((TextView)icon).setTextSize(23);
+        tile.addView(icon,new LinearLayout.LayoutParams(dp(23),dp(23)));
+        TextView title=EditorsHubUi.label(owner,tool.title,11.5f,500,15,TEXT);title.setGravity(Gravity.CENTER);add(tile,title,7,0);
+        tile.setContentDescription(tool.title+(tool.desc==null?"":". "+tool.desc));
+        tile.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
+            try{if(tool.nativeTool!=null)ewygn.launch(owner,tool.nativeTool.id);else EditorsHubToolRoutes.open(owner,tool.title);}catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}
+        }});
+        return tile;
     }
     private void failure(Throwable e){android.util.Log.e("EditorsHubDirectory","Native tool launch failed",e);Toast.makeText(owner,"This native tool could not be opened.",Toast.LENGTH_LONG).show();}
     private int dp(float n){return Math.round(n*owner.getResources().getDisplayMetrics().density);}

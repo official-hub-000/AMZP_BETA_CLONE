@@ -29,10 +29,6 @@ public final class EditorsHubPreferences {
         LinearLayout page=column();page.setPadding(dp(20),dp(12),dp(20),dp(120));scroll.addView(page);
         TextView heading=label("Settings",34,700,37.4f,palette.text);heading.setLetterSpacing(-.8f/34);add(page,heading,0,0);
         defaults(page);
-        section(page,"Appearance");
-        LinearLayout appearance=group(page);
-        EditorsHubSegments theme=new EditorsHubSegments(owner,"Theme",new String[]{"Dark","Light","System"},new String[]{"dark","light","system"},EditorsHubTheme.mode(owner),new EditorsHubChoice.Listener(){public void selected(String value){EditorsHubTheme.select(owner,value);}});
-        segmentRow(appearance,"Theme",theme,null);
         section(page,"Editing preferences");
         LinearLayout group=column();group.setPadding(dp(14),0,dp(14),0);group.setBackground(shape(palette.surface,14));group.setClipToOutline(true);page.addView(group);
         int resource=owner.getResources().getIdentifier("preferences","xml",owner.getPackageName());
@@ -83,7 +79,24 @@ public final class EditorsHubPreferences {
         }catch(java.io.IOException error){throw new IllegalStateException(error);}
         catch(org.xmlpull.v1.XmlPullParserException error){throw new IllegalStateException(error);}
         finally{xml.close();}
+        section(page,"Native menus");
+        LinearLayout menus=group(page);
+        nativeMenu(menus,"Speed Settings","speedometer","speed");divider(menus);
+        nativeMenu(menus,"Performance","waveform","performance");divider(menus);
+        nativeMenu(menus,"Patcher Menu","slider_horizontal_3","patcher");divider(menus);
+        nativeMenu(menus,"Feature Control","square_grid_2x2","features");divider(menus);
+        nativeMenu(menus,"Floating Button","move","floating");divider(menus);
+        nativeMenu(menus,"Guide Overlay","viewfinder","guide");
+        section(page,"Appearance");
+        nativeMenu(group(page),"Theme","paintbrush","theme");
         return scroll;
+    }
+    private void nativeMenu(LinearLayout parent,String title,String icon,final String route){
+        LinearLayout row=new LinearLayout(owner);row.setGravity(Gravity.CENTER_VERTICAL);row.setMinimumHeight(dp(52));row.setPadding(0,dp(12),0,dp(12));
+        TextView glyph=new TextView(owner);EditorsHubUi.icon(glyph,icon,22,palette.accent);row.addView(glyph,new LinearLayout.LayoutParams(dp(24),dp(24)));
+        LinearLayout.LayoutParams words=new LinearLayout.LayoutParams(0,-2,1);words.leftMargin=dp(12);words.rightMargin=dp(8);row.addView(label(title,15,400,21,palette.text),words);
+        TextView arrow=new TextView(owner);EditorsHubUi.icon(arrow,"chevron_right",16,palette.muted);row.addView(arrow,new LinearLayout.LayoutParams(dp(18),dp(24)));
+        row.setFocusable(true);row.setContentDescription(title);row.setOnClickListener(new View.OnClickListener(){public void onClick(View v){EditorsHubNativeMenus.open(owner,route);}});parent.addView(row,new LinearLayout.LayoutParams(-1,-2));
     }
     private void defaults(LinearLayout page){
         section(page,"New project defaults");

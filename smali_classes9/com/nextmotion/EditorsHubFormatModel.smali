@@ -142,10 +142,8 @@
 
     sput-object v0, Lcom/nextmotion/EditorsHubFormatModel;->FPS:[I
 
-    .line 5
     return-void
 
-    .line 10
     :array_6e
     .array-data 4
         0x2d0

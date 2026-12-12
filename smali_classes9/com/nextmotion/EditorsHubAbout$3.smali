@@ -28,12 +28,11 @@
     .registers 3
 
     .prologue
-    .line 1
+    .line 62
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAbout$3;->this$0:Lcom/nextmotion/EditorsHubAbout;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubAbout$3;->val$action:Ljava/lang/Runnable;
 
-    .line 62
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void

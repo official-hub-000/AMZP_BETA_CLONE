@@ -20,6 +20,10 @@ font=TTFont(REF/'assets/CupertinoIcons.ttf');glyphset=font.getGlyphSet();cmap=fo
 glyphs=json.loads((ROOT/'assets/editorshub_ui/glyphs.json').read_text())
 # This mapping changes artwork only, never a view's ID, listener, hit target or native function.
 MAPPING={
+ 'ic_add_object':'square_on_circle','ic_add_imagevideo':'photo_on_rectangle',
+ 'ic_add_audio':'music_note_2','ic_add_object_element':'circle_grid_hex',
+ 'ic_add_templates':'rectangle_split_3x1','ic_add_freehanddrawing':'scribble',
+ 'ic_add_vectordrawing':'pencil_outline','ic_add_text':'textformat','ic_button_close_add':'xmark',
  'eh_editor_plus':'plus','ic_exitproject':'chevron_left','ac_ic_settings':'gear','ac_ic_share':'arrow_up',
  'ic_edit_undo':'arrow_uturn_left','ic_edit_redo':'arrow_uturn_right',
  'ic_edit_prevframe':'backward_end','ic_edit_nextframe':'forward_end',

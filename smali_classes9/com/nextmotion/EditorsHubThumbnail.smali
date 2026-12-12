@@ -115,7 +115,6 @@
 
     sput-object v1, Lcom/nextmotion/EditorsHubThumbnail;->WORKERS:Ljava/util/concurrent/ThreadPoolExecutor;
 
-    .line 24
     return-void
 .end method
 

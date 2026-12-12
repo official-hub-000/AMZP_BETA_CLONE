@@ -36,7 +36,7 @@
     .registers 7
 
     .prologue
-    .line 1
+    .line 106
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$2;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubStudio$2;->val$next:Lcom/nextmotion/EditorsHubStudio;
@@ -49,7 +49,6 @@
 
     iput p6, p0, Lcom/nextmotion/EditorsHubStudio$2;->val$scrollY:I
 
-    .line 105
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -61,7 +60,7 @@
     .registers 4
 
     .prologue
-    .line 106
+    .line 107
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$2;->val$next:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$17(Lcom/nextmotion/EditorsHubStudio;)Landroid/widget/ListView;
@@ -74,7 +73,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/ListView;->setSelectionFromTop(II)V
 
-    .line 107
+    .line 108
     iget v0, p0, Lcom/nextmotion/EditorsHubStudio$2;->val$tab:I
 
     const/4 v1, 0x2
@@ -96,11 +95,11 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/view/View;->scrollTo(II)V
 
-    .line 108
+    .line 109
     :cond_20
     return-void
 
-    .line 107
+    .line 108
     :cond_21
     iget v0, p0, Lcom/nextmotion/EditorsHubStudio$2;->val$tab:I
 

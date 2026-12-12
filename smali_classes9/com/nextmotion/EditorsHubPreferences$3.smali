@@ -3,7 +3,7 @@
 .source "EditorsHubPreferences.java"
 
 # interfaces
-.implements Lcom/nextmotion/EditorsHubChoice$Listener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -22,78 +22,99 @@
 
 .field private final synthetic val$description:Landroid/widget/TextView;
 
-.field private final synthetic val$entries:[Ljava/lang/String;
-
-.field private final synthetic val$key:Ljava/lang/String;
-
-.field private final synthetic val$summary:Ljava/lang/String;
-
-.field private final synthetic val$values:[Ljava/lang/String;
+.field private final synthetic val$title:Ljava/lang/String;
 
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubPreferences;Ljava/lang/String;Landroid/widget/TextView;Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;)V
-    .registers 7
+.method constructor <init>(Lcom/nextmotion/EditorsHubPreferences;Ljava/lang/String;Landroid/widget/TextView;)V
+    .registers 4
 
     .prologue
-    .line 1
+    .line 63
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPreferences$3;->this$0:Lcom/nextmotion/EditorsHubPreferences;
 
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubPreferences$3;->val$key:Ljava/lang/String;
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubPreferences$3;->val$title:Ljava/lang/String;
 
     iput-object p3, p0, Lcom/nextmotion/EditorsHubPreferences$3;->val$description:Landroid/widget/TextView;
 
-    iput-object p4, p0, Lcom/nextmotion/EditorsHubPreferences$3;->val$summary:Ljava/lang/String;
-
-    iput-object p5, p0, Lcom/nextmotion/EditorsHubPreferences$3;->val$entries:[Ljava/lang/String;
-
-    iput-object p6, p0, Lcom/nextmotion/EditorsHubPreferences$3;->val$values:[Ljava/lang/String;
-
-    .line 60
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
-
-# virtual methods
-.method public selected(Ljava/lang/String;)V
-    .registers 8
+.method static synthetic access$0(Lcom/nextmotion/EditorsHubPreferences$3;)Lcom/nextmotion/EditorsHubPreferences;
+    .registers 2
 
     .prologue
-    .line 61
+    .line 63
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPreferences$3;->this$0:Lcom/nextmotion/EditorsHubPreferences;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPreferences;->access$1(Lcom/nextmotion/EditorsHubPreferences;)Landroid/content/SharedPreferences;
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public onClick(Landroid/view/View;)V
+    .registers 6
+
+    .prologue
+    .line 64
+    new-instance v0, Landroid/app/AlertDialog$Builder;
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubPreferences$3;->this$0:Lcom/nextmotion/EditorsHubPreferences;
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubPreferences;->access$2(Lcom/nextmotion/EditorsHubPreferences;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lcom/nextmotion/EditorsHubPreferences$3;->this$0:Lcom/nextmotion/EditorsHubPreferences;
+
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubPreferences;->access$2(Lcom/nextmotion/EditorsHubPreferences;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
+
+    move-result-object v2
+
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubTheme;->dialogStyle(Landroid/content/Context;)I
+
+    move-result v2
+
+    invoke-direct {v0, v1, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;I)V
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubPreferences$3;->val$title:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
-    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+    const-string v1, "Clear the app\'s temporary export cache?"
+
+    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubPreferences$3;->val$key:Ljava/lang/String;
+    .line 65
+    const/high16 v1, 0x1040000
 
-    invoke-interface {v0, v1, p1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
-    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+    const-string v1, "Clear"
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPreferences$3;->this$0:Lcom/nextmotion/EditorsHubPreferences;
+    new-instance v2, Lcom/nextmotion/EditorsHubPreferences$3$1;
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubPreferences$3;->val$description:Landroid/widget/TextView;
+    iget-object v3, p0, Lcom/nextmotion/EditorsHubPreferences$3;->val$description:Landroid/widget/TextView;
 
-    iget-object v2, p0, Lcom/nextmotion/EditorsHubPreferences$3;->val$summary:Ljava/lang/String;
+    invoke-direct {v2, p0, v3}, Lcom/nextmotion/EditorsHubPreferences$3$1;-><init>(Lcom/nextmotion/EditorsHubPreferences$3;Landroid/widget/TextView;)V
 
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubPreferences$3;->val$entries:[Ljava/lang/String;
+    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
-    iget-object v5, p0, Lcom/nextmotion/EditorsHubPreferences$3;->val$values:[Ljava/lang/String;
+    move-result-object v0
 
-    move-object v3, p1
+    .line 69
+    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    invoke-static/range {v0 .. v5}, Lcom/nextmotion/EditorsHubPreferences;->access$2(Lcom/nextmotion/EditorsHubPreferences;Landroid/widget/TextView;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;)V
-
-    .line 62
+    .line 70
     return-void
 .end method
