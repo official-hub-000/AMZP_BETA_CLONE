@@ -53,4 +53,7 @@ check('setOnItemSelectedListener' not in java,'do not replace original model lis
 check('removeOnGlobalLayoutListener(this)' in java,'creation observer cleanup')
 check('new AlertDialog.Builder' not in (ROOT/'toolchain_local/studio/EditorsHubStudio.java').read_text(),'placeholder mode dialogs removed')
 check('pages.removeAllViews()' not in (ROOT/'toolchain_local/studio/EditorsHubStudio.java').read_text(),'tabs retain native view state like IndexedStack')
+shell=(ROOT/'toolchain_local/studio/EditorsHubStudio.java').read_text()
+check('MyAccountActivity' not in shell,'no new Profile/account entry in shell')
+check('\"Profile\"' not in shell and '\"Community\"' not in shell,'user-excluded tabs/actions absent')
 print(f'PASS: {checks} native bindings/source hierarchy/callback checks; not Android rendering or behavioral acceptance')

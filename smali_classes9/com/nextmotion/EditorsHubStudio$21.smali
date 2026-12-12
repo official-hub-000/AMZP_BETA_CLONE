@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubStudio;->navItem(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;IZ)V
+    value = Lcom/nextmotion/EditorsHubStudio;->showSettings()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,7 +20,7 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubStudio;
 
-.field private final synthetic val$route:I
+.field private final synthetic val$scroll:I
 
 
 # direct methods
@@ -31,9 +31,9 @@
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$21;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    iput p2, p0, Lcom/nextmotion/EditorsHubStudio$21;->val$route:I
+    iput p2, p0, Lcom/nextmotion/EditorsHubStudio$21;->val$scroll:I
 
-    .line 355
+    .line 381
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -42,98 +42,30 @@
 
 # virtual methods
 .method public run()V
-    .registers 5
+    .registers 4
 
     .prologue
-    const/4 v3, 0x3
+    .line 381
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$21;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    const/4 v2, -0x1
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$18(Lcom/nextmotion/EditorsHubStudio;)Landroid/view/View;
 
-    .line 355
-    iget v0, p0, Lcom/nextmotion/EditorsHubStudio$21;->val$route:I
+    move-result-object v0
 
-    if-ne v0, v2, :cond_e
+    if-eqz v0, :cond_14
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$21;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$22(Lcom/nextmotion/EditorsHubStudio;)I
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$18(Lcom/nextmotion/EditorsHubStudio;)Landroid/view/View;
 
-    move-result v0
+    move-result-object v0
 
-    if-eqz v0, :cond_36
+    const/4 v1, 0x0
 
-    :cond_e
-    iget v0, p0, Lcom/nextmotion/EditorsHubStudio$21;->val$route:I
+    iget v2, p0, Lcom/nextmotion/EditorsHubStudio$21;->val$scroll:I
 
-    if-ne v0, v3, :cond_1b
+    invoke-virtual {v0, v1, v2}, Landroid/view/View;->scrollTo(II)V
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$21;->this$0:Lcom/nextmotion/EditorsHubStudio;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$22(Lcom/nextmotion/EditorsHubStudio;)I
-
-    move-result v0
-
-    const/4 v1, 0x1
-
-    if-eq v0, v1, :cond_36
-
-    :cond_1b
-    iget v0, p0, Lcom/nextmotion/EditorsHubStudio$21;->val$route:I
-
-    const/4 v1, 0x4
-
-    if-ne v0, v1, :cond_29
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$21;->this$0:Lcom/nextmotion/EditorsHubStudio;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$22(Lcom/nextmotion/EditorsHubStudio;)I
-
-    move-result v0
-
-    const/4 v1, 0x2
-
-    if-eq v0, v1, :cond_36
-
-    :cond_29
-    iget v0, p0, Lcom/nextmotion/EditorsHubStudio$21;->val$route:I
-
-    const/4 v1, 0x5
-
-    if-ne v0, v1, :cond_37
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$21;->this$0:Lcom/nextmotion/EditorsHubStudio;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$22(Lcom/nextmotion/EditorsHubStudio;)I
-
-    move-result v0
-
-    if-ne v0, v3, :cond_37
-
-    :cond_36
-    :goto_36
+    :cond_14
     return-void
-
-    :cond_37
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$21;->this$0:Lcom/nextmotion/EditorsHubStudio;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$30(Lcom/nextmotion/EditorsHubStudio;)V
-
-    iget v0, p0, Lcom/nextmotion/EditorsHubStudio$21;->val$route:I
-
-    if-ne v0, v2, :cond_46
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$21;->this$0:Lcom/nextmotion/EditorsHubStudio;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$23(Lcom/nextmotion/EditorsHubStudio;)V
-
-    goto :goto_36
-
-    :cond_46
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$21;->this$0:Lcom/nextmotion/EditorsHubStudio;
-
-    iget v1, p0, Lcom/nextmotion/EditorsHubStudio$21;->val$route:I
-
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubStudio;->access$21(Lcom/nextmotion/EditorsHubStudio;I)V
-
-    goto :goto_36
 .end method

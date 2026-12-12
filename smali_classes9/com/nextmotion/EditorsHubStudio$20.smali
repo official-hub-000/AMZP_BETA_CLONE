@@ -3,12 +3,12 @@
 .source "EditorsHubStudio.java"
 
 # interfaces
-.implements Ljava/util/Comparator;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubStudio;->refreshRecent()V
+    value = Lcom/nextmotion/EditorsHubStudio;->navItem(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;IZ)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -16,30 +16,24 @@
     name = null
 .end annotation
 
-.annotation system Ldalvik/annotation/Signature;
-    value = {
-        "Ljava/lang/Object;",
-        "Ljava/util/Comparator",
-        "<",
-        "Lcom/alightcreative/app/motion/project/ProjectInfo$A;",
-        ">;"
-    }
-.end annotation
-
 
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubStudio;
 
+.field private final synthetic val$route:I
+
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubStudio;)V
-    .registers 2
+.method constructor <init>(Lcom/nextmotion/EditorsHubStudio;I)V
+    .registers 3
 
     .prologue
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$20;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    .line 311
+    iput p2, p0, Lcom/nextmotion/EditorsHubStudio$20;->val$route:I
+
+    .line 350
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -47,56 +41,99 @@
 
 
 # virtual methods
-.method public compare(Lcom/alightcreative/app/motion/project/ProjectInfo$A;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)I
-    .registers 13
+.method public run()V
+    .registers 5
 
     .prologue
-    .line 312
-    invoke-virtual {p1}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getTitle()Ljava/lang/String;
+    const/4 v3, 0x3
 
-    move-result-object v1
+    const/4 v2, -0x1
 
-    invoke-virtual {p1}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getLastModified()J
+    .line 350
+    iget v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->val$route:I
 
-    move-result-wide v2
+    if-ne v0, v2, :cond_e
 
-    invoke-virtual {p1}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getId()Ljava/lang/String;
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    move-result-object v4
-
-    invoke-virtual {p2}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getTitle()Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-virtual {p2}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getLastModified()J
-
-    move-result-wide v6
-
-    invoke-virtual {p2}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getId()Ljava/lang/String;
-
-    move-result-object v8
-
-    const/4 v9, 0x0
-
-    invoke-static/range {v1 .. v9}, Lcom/nextmotion/EditorsHubProjectQuery;->compare(Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;JLjava/lang/String;I)I
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$22(Lcom/nextmotion/EditorsHubStudio;)I
 
     move-result v0
 
-    return v0
-.end method
+    if-eqz v0, :cond_36
 
-.method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
-    .registers 4
+    :cond_e
+    iget v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->val$route:I
 
-    .prologue
-    .line 1
-    check-cast p1, Lcom/alightcreative/app/motion/project/ProjectInfo$A;
+    if-ne v0, v3, :cond_1b
 
-    check-cast p2, Lcom/alightcreative/app/motion/project/ProjectInfo$A;
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-virtual {p0, p1, p2}, Lcom/nextmotion/EditorsHubStudio$20;->compare(Lcom/alightcreative/app/motion/project/ProjectInfo$A;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)I
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$22(Lcom/nextmotion/EditorsHubStudio;)I
 
     move-result v0
 
-    return v0
+    const/4 v1, 0x1
+
+    if-eq v0, v1, :cond_36
+
+    :cond_1b
+    iget v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->val$route:I
+
+    const/4 v1, 0x4
+
+    if-ne v0, v1, :cond_29
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->this$0:Lcom/nextmotion/EditorsHubStudio;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$22(Lcom/nextmotion/EditorsHubStudio;)I
+
+    move-result v0
+
+    const/4 v1, 0x2
+
+    if-eq v0, v1, :cond_36
+
+    :cond_29
+    iget v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->val$route:I
+
+    const/4 v1, 0x5
+
+    if-ne v0, v1, :cond_37
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->this$0:Lcom/nextmotion/EditorsHubStudio;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$22(Lcom/nextmotion/EditorsHubStudio;)I
+
+    move-result v0
+
+    if-ne v0, v3, :cond_37
+
+    :cond_36
+    :goto_36
+    return-void
+
+    :cond_37
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->this$0:Lcom/nextmotion/EditorsHubStudio;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$29(Lcom/nextmotion/EditorsHubStudio;)V
+
+    iget v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->val$route:I
+
+    if-ne v0, v2, :cond_46
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->this$0:Lcom/nextmotion/EditorsHubStudio;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$23(Lcom/nextmotion/EditorsHubStudio;)V
+
+    goto :goto_36
+
+    :cond_46
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->this$0:Lcom/nextmotion/EditorsHubStudio;
+
+    iget v1, p0, Lcom/nextmotion/EditorsHubStudio$20;->val$route:I
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubStudio;->access$21(Lcom/nextmotion/EditorsHubStudio;I)V
+
+    goto :goto_36
 .end method

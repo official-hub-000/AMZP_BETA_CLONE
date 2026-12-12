@@ -268,12 +268,7 @@ public final class EditorsHubStudio {
         }});
         LinearLayout.LayoutParams tp=new LinearLayout.LayoutParams(-1,-2);tp.topMargin=dp(2);words.addView(title,tp);
         LinearLayout.LayoutParams wp=new LinearLayout.LayoutParams(0,-2,1);wp.leftMargin=dp(14);wp.rightMargin=dp(14);header.addView(words,wp);welcomeWords=words;
-        LinearLayout profile=row();profile.setGravity(Gravity.CENTER_VERTICAL);profile.setPadding(dp(10),dp(6),dp(10),dp(6));profile.setMinimumHeight(dp(44));profile.setBackground(ripple(SURFACE,24));
-        TextView avatar=EditorsHubUi.label(owner,"?",11,700,14,0xff0b0e12);avatar.setGravity(Gravity.CENTER);avatar.setBackground(shape(palette.alpha(MUTED,0x66),11));profile.addView(avatar,new LinearLayout.LayoutParams(dp(22),dp(22)));
-        TextView profileText=EditorsHubUi.label(owner,"Profile",12,600,15,MUTED);LinearLayout.LayoutParams profileLabel=new LinearLayout.LayoutParams(-2,-2);profileLabel.leftMargin=dp(6);profile.addView(profileText,profileLabel);
-        profile.setContentDescription("Open EditorsHub account");profile.setOnClickListener(click(new Runnable(){public void run(){
-            try{launch("com.alightcreative.app.motion.activities.MyAccountActivity");}catch(RuntimeException error){failure(error);}catch(LinkageError error){failure(error);}
-        }}));header.addView(profile,new LinearLayout.LayoutParams(-2,-2));welcome.addView(header);
+        welcome.addView(header);
         TextView subtitle=EditorsHubUi.label(owner,"Animation, video and real-time 3D studio.",12.5f,400,18,MUTED);subtitle.setAlpha(.85f);subtitle.setLetterSpacing(.1f/12.5f);
         add(welcome,subtitle,6,0);welcomeSubtitle=subtitle;body.addView(welcome);
     }

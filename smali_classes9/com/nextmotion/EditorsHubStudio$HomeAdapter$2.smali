@@ -33,7 +33,7 @@
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter$2;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
 
-    .line 342
+    .line 337
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -45,7 +45,7 @@
     .registers 3
 
     .prologue
-    .line 342
+    .line 337
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter$2;->this$1:Lcom/nextmotion/EditorsHubStudio$HomeAdapter;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio$HomeAdapter;->access$1(Lcom/nextmotion/EditorsHubStudio$HomeAdapter;)Lcom/nextmotion/EditorsHubStudio;

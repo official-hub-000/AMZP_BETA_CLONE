@@ -75,10 +75,9 @@
     "sourceRecentLimit": 6,
     "nativeTabState": "Keep native tab views attached, switch visibility immediately, preserve Home scroll/query state.",
     "removed": "Non-source Video/Audio/Photo placeholder dialogs and the theme-looking control that actually opened Settings.",
-    "profile": "Profile pill opens existing EditorsHub account activity; no Aurea service account is fabricated."
+    "profile": "Removed at explicit user request; no Community/Profile tabs or account entry are added to the shell."
   },
   "notCompleted": [
-    "Reference five-tab Community/Profile implementation and services; native tab strip still Home/Tools/Settings/About.",
     "Source home templates, missing-thumbnail renderer integration and Android preview/scroll verification.",
     "Complete original native-surface theme integration and Android light/dark/system visual/persistence acceptance; owned shell palette implementation is not whole-app completion.",
     "Complete source transport/keyframe/duplicate/split arrangement and detailed editing panels.",
@@ -94,5 +93,10 @@
     "appearance": "Owned shell/creation surfaces now resolve Dark/Light/System semantic palettes; editor remains dark. Full native-surface parity not accepted.",
     "defaults": "New-project default segments use original native preference API, retain unusual values and native resolution caps.",
     "thumbnails": "Read-only asynchronous adapter for original QB.CU disk cache, not a replacement renderer; missing cached previews stay placeholders."
-  }
+  },
+  "excludedByUser": [
+    "Community",
+    "Profile"
+  ],
+  "buildDirection": "Use current GitHub repository and publish the full current APK to GitHub as explicitly requested; do not block packaging on missing Community/Profile backend or source upload."
 }

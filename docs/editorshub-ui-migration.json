@@ -1,21 +1,25 @@
 {
   "status": "user-rejected-partial-handoff-migration-in-progress",
-  "target": "Entire native EditorsHub app matched to pinned ruanpablo9928-sys/aurea source, retaining EditorsHub identity, original projects and real engines.",
+  "target": "Native EditorsHub design based on pinned ruanpablo9928-sys/aurea source, excluding Community/Profile at user request; retain EditorsHub identity, original projects and real engines.",
   "designDirection": "Latest user instruction names the Aurea repository as direct clone reference. Its pinned source takes precedence over the previous HTML adaptation where different; do not substitute Flutter Aurea for the existing EditorsHub app.",
   "acceptedOnDevice": false,
+  "excludedByUser": [
+    "Community",
+    "Profile"
+  ],
   "deviceEvidence": {
     "v153": "rejected: old Projects UI and editor arrangement shown in supplied Android screenshots",
     "v154": "user rejected the incomplete handoff; no Android device acceptance",
     "source": "docs/editorshub-v154-inspection.md"
   },
-  "releaseGate": "A completed-redesign release remains blocked until whole-app implementation and acceptance. A current-state inspection APK may be delivered only upon explicit user request, as with v155; it is not completion.",
+  "releaseGate": "Latest user explicitly requests building from the current GitHub repository and providing a GitHub APK link, excluding Community/Profile. Publish the full current package for inspection; do not claim unfinished whole-app parity or Android acceptance.",
   "unpublishedWork": "docs/editorshub-post-v157-unfinished-work.md",
   "referenceContract": "toolchain_local/studio/reference/aurea-native-contract.json",
   "knownBlockers": [
     "No Android device/emulator is available for rendering/gesture/engine acceptance.",
     "Checkout is a decompiled APK, not the original editable Android/Gradle source project. Key MainActivity routes are protected public native methods with no editable smali implementation.",
     "Protected native/Compose surfaces require screen-specific integration rather than indiscriminate resource recoloring.",
-    "Aurea Community/Profile depends on its production account/feed service; an EditorsHub-owned service configuration/deployment has not been supplied."
+    "Community/Profile are excluded by user instruction and are not build blockers."
   ],
   "sourceHashes": {
     "full-audit.json": "2be8aa2db54731eee7cca70c789ba40db5872b87ab58db4717b91ceed3b60f36",
@@ -25,7 +29,7 @@
     {
       "name": "Home and main navigation",
       "designStatus": "in-progress",
-      "notes": "v153 device inspection rejected the visible old UI. Invalid framework controller-tag key and hidden-shell/forced-Projects routing corrected in v154. All four tabs now use one native host; Home dock has Media/Import/3D Labs/Downloads. Unpublished follow-up now uses the final composed Home measurements, actual font-weight instances/logo/shadow, source entrance animations, virtualized complete project rows and search; substitute lower cards removed. Latest direct-source follow-up removes non-source placeholder mode cards, adds native-account profile pill and six-recent/show-all control, retains tab views/scroll state like IndexedStack. Five-tab Community/Profile migration, templates, thumbnails, themes and Android acceptance remain incomplete.",
+      "notes": "v153 device inspection rejected the visible old UI. Invalid framework controller-tag key and hidden-shell/forced-Projects routing corrected in v154. All four tabs now use one native host; Home dock has Media/Import/3D Labs/Downloads. Unpublished follow-up now uses the final composed Home measurements, actual font-weight instances/logo/shadow, source entrance animations, virtualized complete project rows and search; substitute lower cards removed. Latest direct-source follow-up removes non-source placeholder mode cards, adds six-recent/show-all control, retains tab views/scroll state like IndexedStack. The Home Profile pill is removed and Community/Profile are excluded by latest user instruction. Templates, full native themes and Android acceptance remain incomplete.",
       "deviceAccepted": false
     },
     {
@@ -149,9 +153,9 @@
       "deviceAccepted": false
     },
     {
-      "name": "Account/help/download/import surfaces",
+      "name": "Help/download/import surfaces",
       "designStatus": "pending",
-      "notes": "Do not invent service implementations; retain existing routes and error behavior.",
+      "notes": "Retain existing routes and error behavior. Community/Profile additions are explicitly excluded by the user.",
       "deviceAccepted": false
     }
   ],

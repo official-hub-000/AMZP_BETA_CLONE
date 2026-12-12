@@ -3,12 +3,12 @@
 .source "EditorsHubStudio.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubStudio;->showSettings()V
+    value = Lcom/nextmotion/EditorsHubStudio;->click(Ljava/lang/Runnable;)Landroid/view/View$OnClickListener;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,20 +20,20 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubStudio;
 
-.field private final synthetic val$scroll:I
+.field private final synthetic val$r:Ljava/lang/Runnable;
 
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubStudio;I)V
+.method constructor <init>(Lcom/nextmotion/EditorsHubStudio;Ljava/lang/Runnable;)V
     .registers 3
 
     .prologue
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$22;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    iput p2, p0, Lcom/nextmotion/EditorsHubStudio$22;->val$scroll:I
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubStudio$22;->val$r:Ljava/lang/Runnable;
 
-    .line 386
+    .line 407
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,31 +41,14 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 4
+.method public onClick(Landroid/view/View;)V
+    .registers 3
 
     .prologue
-    .line 386
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$22;->this$0:Lcom/nextmotion/EditorsHubStudio;
+    .line 407
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$22;->val$r:Ljava/lang/Runnable;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$18(Lcom/nextmotion/EditorsHubStudio;)Landroid/view/View;
+    invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
-    move-result-object v0
-
-    if-eqz v0, :cond_14
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$22;->this$0:Lcom/nextmotion/EditorsHubStudio;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$18(Lcom/nextmotion/EditorsHubStudio;)Landroid/view/View;
-
-    move-result-object v0
-
-    const/4 v1, 0x0
-
-    iget v2, p0, Lcom/nextmotion/EditorsHubStudio$22;->val$scroll:I
-
-    invoke-virtual {v0, v1, v2}, Landroid/view/View;->scrollTo(II)V
-
-    :cond_14
     return-void
 .end method
