@@ -26,7 +26,7 @@
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$4;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    .line 146
+    .line 156
     invoke-direct {p0, p2}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
     return-void
@@ -38,10 +38,10 @@
     .registers 3
 
     .prologue
-    .line 148
+    .line 158
     invoke-super {p0, p1}, Landroid/widget/FrameLayout;->onWindowFocusChanged(Z)V
 
-    .line 150
+    .line 160
     if-eqz p1, :cond_21
 
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubStudio$4;->getVisibility()I
@@ -52,7 +52,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$4;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$2(Lcom/nextmotion/EditorsHubStudio;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$11(Lcom/nextmotion/EditorsHubStudio;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$4;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
@@ -70,7 +70,7 @@
 
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->refresh()V
 
-    .line 151
+    .line 161
     :cond_21
     return-void
 .end method

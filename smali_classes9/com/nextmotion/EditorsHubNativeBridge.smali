@@ -94,3 +94,72 @@
     move-result-object v0
     return-object v0
 .end method
+
+# Read existing creation choices without modifying native defaults or listeners.
+.method public static creationValue(Lcom/alightcreative/app/motion/activities/MfS;I)I
+    .locals 2
+    if-eqz p0, :missing
+    if-ltz p1, :missing
+    invoke-virtual {p0}, Lcom/alightcreative/app/motion/activities/MfS;->getItems()Ljava/util/List;
+    move-result-object v0
+    invoke-interface {v0}, Ljava/util/List;->size()I
+    move-result v1
+    if-ge p1, v1, :missing
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    move-result-object v0
+    instance-of v1, v0, Ljava/lang/Integer;
+    if-eqz v1, :resolution
+    check-cast v0, Ljava/lang/Integer;
+    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
+    move-result v0
+    return v0
+    :resolution
+    instance-of v1, v0, Lcom/alightcreative/app/motion/activities/as;
+    if-eqz v1, :missing
+    check-cast v0, Lcom/alightcreative/app/motion/activities/as;
+    invoke-virtual {v0}, Lcom/alightcreative/app/motion/activities/as;->cD()I
+    move-result v0
+    return v0
+    :missing
+    const/4 v0, -0x1
+    return v0
+.end method
+
+# Explicit user tap only. Execute the exact callbacks used by native popup items.
+# Setting only selectedIndex would update the label but NOT the native model.
+.method public static selectCreationValue(Lcom/alightcreative/app/motion/activities/MfS;I)Z
+    .locals 4
+    if-eqz p0, :missing
+    invoke-virtual {p0}, Lcom/alightcreative/app/motion/activities/MfS;->getItems()Ljava/util/List;
+    move-result-object v0
+    const/4 v1, 0x0
+    :loop
+    invoke-interface {v0}, Ljava/util/List;->size()I
+    move-result v2
+    if-ge v1, v2, :missing
+    invoke-static {p0, v1}, Lcom/nextmotion/EditorsHubNativeBridge;->creationValue(Lcom/alightcreative/app/motion/activities/MfS;I)I
+    move-result v2
+    if-eq v2, p1, :found
+    add-int/lit8 v1, v1, 0x1
+    goto :loop
+    :found
+    instance-of v2, p0, Lcom/alightcreative/app/motion/activities/FpsDropdown;
+    if-eqz v2, :resolution
+    check-cast p0, Lcom/alightcreative/app/motion/activities/FpsDropdown;
+    invoke-static {p0, v1, p1}, Lcom/alightcreative/app/motion/activities/FpsDropdown;->z(Lcom/alightcreative/app/motion/activities/FpsDropdown;II)Lkotlin/Unit;
+    goto :success
+    :resolution
+    instance-of v2, p0, Lcom/alightcreative/app/motion/activities/ResolutionDropdown;
+    if-eqz v2, :missing
+    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    move-result-object v3
+    check-cast v3, Lcom/alightcreative/app/motion/activities/as;
+    check-cast p0, Lcom/alightcreative/app/motion/activities/ResolutionDropdown;
+    invoke-static {p0, v1, v3}, Lcom/alightcreative/app/motion/activities/ResolutionDropdown;->z(Lcom/alightcreative/app/motion/activities/ResolutionDropdown;ILcom/alightcreative/app/motion/activities/as;)Lkotlin/Unit;
+    :success
+    const/4 v0, 0x1
+    return v0
+    :missing
+    const/4 v0, 0x0
+    return v0
+.end method

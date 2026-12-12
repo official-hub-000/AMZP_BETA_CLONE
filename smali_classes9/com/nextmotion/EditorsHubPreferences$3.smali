@@ -37,7 +37,7 @@
 
     iput-object p3, p0, Lcom/nextmotion/EditorsHubPreferences$3;->val$description:Landroid/widget/TextView;
 
-    .line 69
+    .line 61
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -47,7 +47,7 @@
     .registers 2
 
     .prologue
-    .line 69
+    .line 61
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPreferences$3;->this$0:Lcom/nextmotion/EditorsHubPreferences;
 
     return-object v0
@@ -59,12 +59,12 @@
     .registers 6
 
     .prologue
-    .line 70
+    .line 62
     new-instance v0, Landroid/app/AlertDialog$Builder;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubPreferences$3;->this$0:Lcom/nextmotion/EditorsHubPreferences;
 
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubPreferences;->access$1(Lcom/nextmotion/EditorsHubPreferences;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubPreferences;->access$2(Lcom/nextmotion/EditorsHubPreferences;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
     move-result-object v1
 
@@ -84,6 +84,7 @@
 
     move-result-object v0
 
+    .line 63
     const/high16 v1, 0x1040000
 
     const/4 v2, 0x0
@@ -104,9 +105,9 @@
 
     move-result-object v0
 
-    .line 74
+    .line 67
     invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    .line 75
+    .line 68
     return-void
 .end method

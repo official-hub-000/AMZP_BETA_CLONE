@@ -29,7 +29,7 @@
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$5;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    .line 155
+    .line 165
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -43,7 +43,7 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 156
+    .line 166
     const/4 v1, 0x4
 
     if-ne p2, v1, :cond_22
@@ -56,7 +56,7 @@
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$5;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubStudio;->access$10(Lcom/nextmotion/EditorsHubStudio;)I
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubStudio;->access$16(Lcom/nextmotion/EditorsHubStudio;)I
 
     move-result v1
 
@@ -64,7 +64,7 @@
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$5;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubStudio;->access$11(Lcom/nextmotion/EditorsHubStudio;)V
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubStudio;->access$17(Lcom/nextmotion/EditorsHubStudio;)V
 
     :cond_17
     :goto_17
@@ -73,7 +73,7 @@
     :cond_18
     iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$5;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubStudio;->access$0(Lcom/nextmotion/EditorsHubStudio;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubStudio;->access$3(Lcom/nextmotion/EditorsHubStudio;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
     move-result-object v1
 

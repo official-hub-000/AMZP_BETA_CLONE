@@ -317,27 +317,32 @@
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubToolDirectory;->dp(F)I
 
-    move-result v0
-
-    const/high16 v2, 0x41a00000    # 20.0f
-
-    invoke-direct {p0, v2}, Lcom/nextmotion/EditorsHubToolDirectory;->dp(F)I
-
     move-result v2
 
-    const/high16 v3, 0x41a00000    # 20.0f
+    const/high16 v0, 0x41400000    # 12.0f
 
-    invoke-direct {p0, v3}, Lcom/nextmotion/EditorsHubToolDirectory;->dp(F)I
+    invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubToolDirectory;->dp(F)I
 
     move-result v3
 
-    const/high16 v4, 0x41400000    # 12.0f
+    const/high16 v0, 0x41a00000    # 20.0f
 
-    invoke-direct {p0, v4}, Lcom/nextmotion/EditorsHubToolDirectory;->dp(F)I
+    invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubToolDirectory;->dp(F)I
 
     move-result v4
 
-    invoke-virtual {v1, v0, v2, v3, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    if-eqz p1, :cond_21e
+
+    const/16 v0, 0x42
+
+    :goto_27
+    int-to-float v0, v0
+
+    invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubToolDirectory;->dp(F)I
+
+    move-result v0
+
+    invoke-virtual {v1, v2, v3, v4, v0}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 56
     new-instance v0, Landroid/widget/LinearLayout;
@@ -434,11 +439,11 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    if-nez p1, :cond_94
+    if-nez p1, :cond_97
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    :cond_94
+    :cond_97
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 59
@@ -615,8 +620,8 @@
 
     const/4 v0, 0x0
 
-    :goto_147
-    if-lt v0, v5, :cond_21b
+    :goto_14a
+    if-lt v0, v5, :cond_222
 
     .line 69
     const/4 v0, 0x2
@@ -828,8 +833,14 @@
     .line 78
     return-object v1
 
+    .line 55
+    :cond_21e
+    const/16 v0, 0xc
+
+    goto/16 :goto_27
+
     .line 64
-    :cond_21b
+    :cond_222
     aget-object v6, v4, v0
 
     .line 65
@@ -914,7 +925,7 @@
     .line 64
     add-int/lit8 v0, v0, 0x1
 
-    goto/16 :goto_147
+    goto/16 :goto_14a
 .end method
 
 .method public static content(Landroid/app/Activity;)Landroid/view/View;

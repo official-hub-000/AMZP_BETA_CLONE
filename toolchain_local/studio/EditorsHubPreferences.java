@@ -4,21 +4,18 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.SharedPreferences;
-import android.content.res.ColorStateList;
 import android.content.res.XmlResourceParser;
 import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.View;
-import android.widget.CompoundButton;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-import android.widget.Switch;
 import android.widget.TextView;
 import com.alightcreative.app.motion.activities.main.MainActivity;
 import org.xmlpull.v1.XmlPullParser;
 
-/** Native Settings tab, driven by the original preferences XML and the original AndroidX store.
- * No guessed preferences, defaults, enum values or simulated toggles.
+/** Reference field layout over the original preference schema/store and cache callbacks.
+ * No invented values, native defaults, development preferences or replacement processing.
  */
 public final class EditorsHubPreferences {
     private static final String A="http://schemas.android.com/apk/res/android";
@@ -28,53 +25,54 @@ public final class EditorsHubPreferences {
     public static View content(MainActivity owner){return new EditorsHubPreferences(owner).build();}
     private View build(){
         ScrollView scroll=new ScrollView(owner);scroll.setFillViewport(true);scroll.setBackgroundColor(EditorsHubUi.BG);
-        LinearLayout page=column();page.setPadding(dp(20),dp(20),dp(20),dp(24));scroll.addView(page);
-        add(page,text("Settings",34,EditorsHubUi.TEXT,true),0,18);
-        add(page,text("Editing preferences",13,EditorsHubUi.MUTED,true),0,10);
-        LinearLayout group=column();group.setBackground(shape(EditorsHubUi.SURFACE,12));page.addView(group);
+        LinearLayout page=column();page.setPadding(dp(20),dp(12),dp(20),dp(120));scroll.addView(page);
+        TextView heading=label("Settings",34,700,37.4f,EditorsHubUi.TEXT);heading.setLetterSpacing(-.8f/34);add(page,heading,0,0);
+        add(page,label("Editing preferences",13,400,18.2f,EditorsHubUi.MUTED),13,13);
+        LinearLayout group=column();group.setPadding(dp(14),0,dp(14),0);group.setBackground(shape(EditorsHubUi.SURFACE,14));group.setClipToOutline(true);page.addView(group);
         int resource=owner.getResources().getIdentifier("preferences","xml",owner.getPackageName());
         XmlResourceParser xml=owner.getResources().getXml(resource);
         try{
             while(xml.next()!=XmlPullParser.END_DOCUMENT){
                 if(xml.getEventType()!=XmlPullParser.START_TAG)continue;
-                String kind=xml.getName(),key=xml.getAttributeValue(A,"key");
-                if(key==null||"com.alightcreative.motion.watermark".equals(key))continue; // Same removal as ok.N.nvG.
+                String kind=xml.getName();final String key=xml.getAttributeValue(A,"key");
+                if(key==null||"com.alightcreative.motion.watermark".equals(key))continue; // Native ok.N removes this entry.
                 final String title=value(xml,"title"),summary=value(xml,"summary");
-                LinearLayout row=new LinearLayout(owner);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(dp(16),dp(14),dp(16),dp(14));row.setMinimumHeight(dp(64));
-                LinearLayout labels=column();labels.addView(text(title,14,EditorsHubUi.TEXT,false));
-                final TextView description=text(summary,12,EditorsHubUi.MUTED,false);add(labels,description,5,0);
-                row.addView(labels,new LinearLayout.LayoutParams(0,-2,1));
+                LinearLayout field=column();field.setPadding(0,dp(13),0,dp(13));
+                add(field,label(title,13,400,19.5f,EditorsHubUi.TEXT),0,9);
+                final TextView description=label(summary,11,400,18.7f,EditorsHubUi.MUTED);
                 if("SwitchPreference".equals(kind)){
-                    final String nativeKey=key;boolean fallback=xml.getAttributeBooleanValue(A,"defaultValue",false);
-                    Switch toggle=new Switch(owner);toggle.setChecked(store.getBoolean(nativeKey,fallback));toggle.setContentDescription(title);
-                    toggle.setThumbTintList(ColorStateList.valueOf(EditorsHubUi.TEXT));
-                    toggle.setTrackTintList(new ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[]{}},new int[]{EditorsHubUi.TEAL,0xff343c48}));
-                    toggle.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener(){public void onCheckedChanged(CompoundButton button,boolean checked){store.edit().putBoolean(nativeKey,checked).apply();}});
-                    LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-2,-2);p.leftMargin=dp(12);row.addView(toggle,p);
+                    boolean fallback=xml.getAttributeBooleanValue(A,"defaultValue",false);
+                    // The FINAL reference uses On/Off choices, not the old generic switch rows.
+                    field.addView(new EditorsHubChoice(owner,title,new String[]{"On","Off"},new String[]{"true","false"},Boolean.toString(store.getBoolean(key,fallback)),new EditorsHubChoice.Listener(){
+                        public void selected(String value){store.edit().putBoolean(key,Boolean.parseBoolean(value)).apply();}
+                    }),new LinearLayout.LayoutParams(-1,-2));
                 }else if("ListPreference".equals(kind)){
-                    final String nativeKey=key,fallback=value(xml,"defaultValue");
+                    final String fallback=value(xml,"defaultValue");
                     final String[] entries=owner.getResources().getStringArray(xml.getAttributeResourceValue(A,"entries",0));
                     final String[] values=owner.getResources().getStringArray(xml.getAttributeResourceValue(A,"entryValues",0));
-                    if(entries.length!=values.length)throw new IllegalStateException("Native preference enum mismatch");
-                    describe(description,summary,store.getString(nativeKey,fallback),entries,values);
-                    row.setOnClickListener(new View.OnClickListener(){public void onClick(View view){
-                        String current=store.getString(nativeKey,fallback);int selected=-1;for(int i=0;i<values.length;i++)if(values[i].equals(current))selected=i;
-                        new AlertDialog.Builder(owner,android.R.style.Theme_Material_Dialog_Alert).setTitle(title).setSingleChoiceItems(entries,selected,new DialogInterface.OnClickListener(){public void onClick(DialogInterface dialog,int which){
-                            store.edit().putString(nativeKey,values[which]).apply();describe(description,summary,values[which],entries,values);dialog.dismiss();
-                        }}).setNegativeButton(android.R.string.cancel,null).show();
-                    }});
-                    TextView arrow=new TextView(owner);EditorsHubUi.icon(arrow,"chevron_right",15,EditorsHubUi.MUTED);row.addView(arrow,new LinearLayout.LayoutParams(dp(30),dp(40)));
+                    String current=store.getString(key,fallback);describe(description,summary,current,entries,values);
+                    field.addView(new EditorsHubChoice(owner,title,entries,values,current,new EditorsHubChoice.Listener(){public void selected(String selected){
+                        store.edit().putString(key,selected).apply();describe(description,summary,selected,entries,values);
+                    }}),new LinearLayout.LayoutParams(-1,-2));
                 }else if("com.alightcreative.motion.prefbutton.clearExportCache".equals(key)){
                     cacheDescription(description);
-                    row.setOnClickListener(new View.OnClickListener(){public void onClick(View view){
-                        new AlertDialog.Builder(owner,android.R.style.Theme_Material_Dialog_Alert).setTitle(title).setMessage("Clear the app's temporary export cache?").setNegativeButton(android.R.string.cancel,null).setPositiveButton("Clear",new DialogInterface.OnClickListener(){public void onClick(DialogInterface dialog,int which){
-                            try{EditorsHubNativeBridge.clearExportCache(owner);cacheDescription(description);}
-                            catch(RuntimeException error){android.widget.Toast.makeText(owner,"Could not clear export cache",1).show();}
-                            catch(LinkageError error){android.widget.Toast.makeText(owner,"Could not clear export cache",1).show();}
-                        }}).show();
+                    TextView clear=label(title,12,500,18,EditorsHubUi.TEXT);clear.setGravity(Gravity.CENTER);clear.setPadding(dp(12),dp(10),dp(12),dp(10));clear.setMinimumHeight(dp(40));
+                    GradientDrawable outline=shape(EditorsHubUi.HIGH,8);outline.setStroke(Math.max(1,dp(1)),0x28ffffff);clear.setBackground(outline);
+                    clear.setOnClickListener(new View.OnClickListener(){public void onClick(View view){
+                        new AlertDialog.Builder(owner,android.R.style.Theme_Material_Dialog_Alert).setTitle(title).setMessage("Clear the app's temporary export cache?")
+                            .setNegativeButton(android.R.string.cancel,null).setPositiveButton("Clear",new DialogInterface.OnClickListener(){public void onClick(DialogInterface dialog,int which){
+                                try{EditorsHubNativeBridge.clearExportCache(owner);cacheDescription(description);}
+                                catch(RuntimeException error){android.widget.Toast.makeText(owner,"Could not clear export cache",1).show();}
+                                catch(LinkageError error){android.widget.Toast.makeText(owner,"Could not clear export cache",1).show();}
+                            }}).show();
                     }});
+                    field.addView(clear,new LinearLayout.LayoutParams(-1,-2));
+                }else{
+                    throw new IllegalStateException("Unmapped native preference: "+key);
                 }
-                group.addView(row);View line=new View(owner);line.setBackgroundColor(0x14ffffff);group.addView(line,new LinearLayout.LayoutParams(-1,dp(1)));
+                if(description.length()>0)add(field,description,11,11);
+                group.addView(field,new LinearLayout.LayoutParams(-1,-2));
+                View divider=new View(owner);divider.setBackgroundColor(0x0cffffff);group.addView(divider,new LinearLayout.LayoutParams(-1,Math.max(1,dp(1))));
             }
         }catch(java.io.IOException error){throw new IllegalStateException(error);}
         catch(org.xmlpull.v1.XmlPullParserException error){throw new IllegalStateException(error);}
@@ -83,14 +81,15 @@ public final class EditorsHubPreferences {
     }
     private void cacheDescription(TextView target){target.setText("(Currently "+EditorsHubNativeBridge.exportCacheSize(owner)+")");}
     private void describe(TextView target,String summary,String selected,String[] entries,String[] values){
-        if(!summary.contains("%s"))return;
-        for(int i=0;i<values.length;i++)if(values[i].equals(selected)){target.setText(summary.replace("%s",entries[i]));return;}
-        target.setText(summary.replace("%s",selected));
+        if(entries.length!=values.length)throw new IllegalStateException("Native preference enum mismatch");
+        String selectedLabel=selected;
+        for(int i=0;i<values.length;i++)if(values[i].equals(selected)){selectedLabel=entries[i];break;}
+        target.setText(summary.replaceAll("%(?:\\d+\\$)?s",java.util.regex.Matcher.quoteReplacement(selectedLabel==null?"":selectedLabel)));
     }
     private String value(XmlResourceParser xml,String name){int id=xml.getAttributeResourceValue(A,name,0);if(id!=0)return owner.getResources().getString(id);String value=xml.getAttributeValue(A,name);return value==null?"":value;}
     private LinearLayout column(){LinearLayout view=new LinearLayout(owner);view.setOrientation(LinearLayout.VERTICAL);return view;}
-    private TextView text(String value,int size,int color,boolean bold){TextView view=new TextView(owner);view.setText(value);view.setTextSize(size);view.setTextColor(color);view.setTypeface(EditorsHubUi.font(owner,bold));return view;}
+    private TextView label(String text,float size,int weight,float height,int color){return EditorsHubUi.label(owner,text,size,weight,height,color);}
     private void add(LinearLayout parent,View child,int top,int bottom){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.topMargin=dp(top);p.bottomMargin=dp(bottom);parent.addView(child,p);}
     private GradientDrawable shape(int color,int radius){GradientDrawable shape=new GradientDrawable();shape.setColor(color);shape.setCornerRadius(dp(radius));return shape;}
-    private int dp(int value){return Math.round(value*owner.getResources().getDisplayMetrics().density);}
+    private int dp(float value){return Math.round(value*owner.getResources().getDisplayMetrics().density);}
 }

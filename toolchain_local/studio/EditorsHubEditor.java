@@ -28,13 +28,8 @@ public final class EditorsHubEditor implements ViewTreeObserver.OnGlobalLayoutLi
             root.setTag(EditorsHubUi.key(root,"eh_editor_controller"),editor);root.addOnAttachStateChangeListener(editor);
             root.getViewTreeObserver().addOnGlobalLayoutListener(editor);
             root.post(new Runnable(){public void run(){editor.onGlobalLayout();}});
-            View tools=editor.find("eh_editor_tools");
-            if(tools!=null)tools.setOnClickListener(new View.OnClickListener(){public void onClick(View view){
-                editor.owner.startActivity(new android.content.Intent().setClassName(editor.owner,"com.nextmotion.AmzpToolsPage"));
-                editor.owner.overridePendingTransition(0,0);
-            }});
             View title=editor.find("projectTitle");
-            if(title instanceof android.widget.TextView)((android.widget.TextView)title).setTypeface(EditorsHubUi.font(activity,false));
+            if(title instanceof android.widget.TextView)((android.widget.TextView)title).setTypeface(EditorsHubUi.font(activity,500));
             EditorsHubUi.window(activity);
         }catch(RuntimeException error){android.util.Log.e("EditorsHubEditor","Native layout retained",error);}
         catch(LinkageError error){android.util.Log.e("EditorsHubEditor","Native layout retained",error);}
@@ -48,8 +43,9 @@ public final class EditorsHubEditor implements ViewTreeObserver.OnGlobalLayoutLi
         try{
             Scene scene=owner.q().getScene();
             if(scene==null||scene.getWidth()<=0||scene.getHeight()<=0)return;
-            boolean context=hasVisibleChild(sheet)||visible(add);
-            EditorsHubEditorGeometry layout=EditorsHubEditorGeometry.phone(root.getWidth()/density,root.getHeight()/density,(float)scene.getWidth()/scene.getHeight(),context);
+            boolean adding=visible(add);
+            boolean context=hasVisibleChild(sheet)||adding;
+            EditorsHubEditorGeometry layout=EditorsHubEditorGeometry.phone(root.getWidth()/density,root.getHeight()/density,(float)scene.getWidth()/scene.getHeight(),context,adding);
             applying=true;
             height(preview,Math.round(layout.preview*density));
             height(timeline,Math.round((layout.timeline+layout.sheet)*density));

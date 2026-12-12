@@ -29,7 +29,7 @@
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$14;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    .line 200
+    .line 216
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,12 +41,30 @@
     .registers 3
 
     .prologue
-    .line 200
+    .line 216
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$14;->this$0:Lcom/nextmotion/EditorsHubStudio;
+
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$14;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    const/4 v1, 0x2
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$0(Lcom/nextmotion/EditorsHubStudio;)Z
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubStudio;->access$8(Lcom/nextmotion/EditorsHubStudio;I)V
+    move-result v0
+
+    if-eqz v0, :cond_14
+
+    const/4 v0, 0x0
+
+    :goto_b
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubStudio;->access$21(Lcom/nextmotion/EditorsHubStudio;Z)V
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$14;->this$0:Lcom/nextmotion/EditorsHubStudio;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$20(Lcom/nextmotion/EditorsHubStudio;)V
 
     return-void
+
+    :cond_14
+    const/4 v0, 0x1
+
+    goto :goto_b
 .end method

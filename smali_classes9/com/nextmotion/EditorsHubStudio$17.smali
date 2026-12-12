@@ -3,12 +3,12 @@
 .source "EditorsHubStudio.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnLayoutChangeListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubStudio;->mode(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    value = Lcom/nextmotion/EditorsHubStudio;->header(Landroid/widget/LinearLayout;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,143 +20,73 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubStudio;
 
-.field private final synthetic val$name:Ljava/lang/String;
+.field private final synthetic val$title:Landroid/widget/TextView;
 
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubStudio;Ljava/lang/String;)V
+.method constructor <init>(Lcom/nextmotion/EditorsHubStudio;Landroid/widget/TextView;)V
     .registers 3
 
     .prologue
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$17;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubStudio$17;->val$name:Ljava/lang/String;
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubStudio$17;->val$title:Landroid/widget/TextView;
 
-    .line 231
+    .line 240
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
-.method static synthetic access$0(Lcom/nextmotion/EditorsHubStudio$17;)Lcom/nextmotion/EditorsHubStudio;
-    .registers 2
-
-    .prologue
-    .line 231
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$17;->this$0:Lcom/nextmotion/EditorsHubStudio;
-
-    return-object v0
-.end method
-
 
 # virtual methods
-.method public run()V
-    .registers 5
+.method public onLayoutChange(Landroid/view/View;IIIIIIII)V
+    .registers 19
 
     .prologue
-    .line 232
-    const-string v0, "Video"
+    .line 241
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$17;->val$title:Landroid/widget/TextView;
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$17;->val$name:Ljava/lang/String;
-
-    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v0}, Landroid/widget/TextView;->getWidth()I
 
     move-result v0
 
-    if-eqz v0, :cond_10
+    if-lez v0, :cond_26
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$17;->this$0:Lcom/nextmotion/EditorsHubStudio;
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$17;->val$title:Landroid/widget/TextView;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$7(Lcom/nextmotion/EditorsHubStudio;)V
+    invoke-virtual {v0}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
 
-    .line 238
-    :goto_f
-    return-void
+    move-result-object v8
 
-    .line 233
-    :cond_10
-    const-string v0, "Audio"
+    new-instance v0, Landroid/graphics/LinearGradient;
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$17;->val$name:Ljava/lang/String;
-
-    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_5d
-
-    .line 234
-    const-string v0, "Create a native project, then add audio from Media. Your existing beat tools, Audio Keys and Audio Link remain in the editor. A separate audio-only setup screen has not been migrated yet."
-
-    .line 236
-    :goto_1c
-    new-instance v1, Landroid/app/AlertDialog$Builder;
-
-    iget-object v2, p0, Lcom/nextmotion/EditorsHubStudio$17;->this$0:Lcom/nextmotion/EditorsHubStudio;
-
-    invoke-static {v2}, Lcom/nextmotion/EditorsHubStudio;->access$0(Lcom/nextmotion/EditorsHubStudio;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
-
-    move-result-object v2
-
-    const v3, 0x1030226
-
-    invoke-direct {v1, v2, v3}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;I)V
-
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubStudio$17;->val$name:Ljava/lang/String;
-
-    invoke-static {v3}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    const-string v3, " workflow"
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object v1
-
-    invoke-virtual {v1, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object v0
-
-    .line 237
-    const-string v1, "Cancel"
+    const/4 v1, 0x0
 
     const/4 v2, 0x0
 
-    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    iget-object v3, p0, Lcom/nextmotion/EditorsHubStudio$17;->val$title:Landroid/widget/TextView;
 
-    move-result-object v0
+    invoke-virtual {v3}, Landroid/widget/TextView;->getWidth()I
 
-    const-string v1, "New project"
+    move-result v3
 
-    new-instance v2, Lcom/nextmotion/EditorsHubStudio$17$1;
+    int-to-float v3, v3
 
-    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubStudio$17$1;-><init>(Lcom/nextmotion/EditorsHubStudio$17;)V
+    const/4 v4, 0x0
 
-    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    const/4 v5, -0x1
 
-    move-result-object v0
+    const v6, -0x2b1f13
 
-    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    sget-object v7, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
-    goto :goto_f
+    invoke-direct/range {v0 .. v7}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
 
-    .line 235
-    :cond_5d
-    const-string v0, "Create a native project, then add your photo from Media. Existing image, layer and effect tools remain in the editor. A separate photo-only setup screen has not been migrated yet."
+    invoke-virtual {v8, v0}, Landroid/text/TextPaint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    goto :goto_1c
+    .line 242
+    :cond_26
+    return-void
 .end method

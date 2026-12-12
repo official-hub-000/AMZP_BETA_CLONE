@@ -52,7 +52,7 @@ public final class EditorsHubToolDirectory {
     }
     private void build(){EditorsHubUi.window(owner);owner.setContentView(buildContent(false));}
     private View buildContent(boolean embedded){
-        LinearLayout root=new LinearLayout(owner);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(BG);root.setPadding(dp(20),dp(20),dp(20),dp(12));
+        LinearLayout root=new LinearLayout(owner);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(BG);root.setPadding(dp(20),dp(12),dp(20),dp(embedded?66:12));
         LinearLayout header=new LinearLayout(owner);header.setGravity(Gravity.CENTER_VERTICAL);
         TextView heading=text("Tools",34,TEXT,true);header.addView(heading,new LinearLayout.LayoutParams(0,-2,1));
         TextView close=text("Close",13,MUTED,true);close.setGravity(Gravity.CENTER);close.setMinimumHeight(dp(48));close.setPadding(dp(12),0,dp(12),0);close.setBackground(ripple(SURFACE,10));close.setOnClickListener(new View.OnClickListener(){public void onClick(View v){owner.finish();}});if(!embedded)header.addView(close);root.addView(header);

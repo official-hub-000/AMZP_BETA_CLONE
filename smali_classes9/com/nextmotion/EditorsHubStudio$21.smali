@@ -3,12 +3,12 @@
 .source "EditorsHubStudio.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubStudio;->navItem(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;IZ)V
+    value = Lcom/nextmotion/EditorsHubStudio;->click(Ljava/lang/Runnable;)Landroid/view/View$OnClickListener;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,20 +20,20 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubStudio;
 
-.field private final synthetic val$route:I
+.field private final synthetic val$r:Ljava/lang/Runnable;
 
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubStudio;I)V
+.method constructor <init>(Lcom/nextmotion/EditorsHubStudio;Ljava/lang/Runnable;)V
     .registers 3
 
     .prologue
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$21;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    iput p2, p0, Lcom/nextmotion/EditorsHubStudio$21;->val$route:I
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubStudio$21;->val$r:Ljava/lang/Runnable;
 
-    .line 295
+    .line 380
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,30 +41,14 @@
 
 
 # virtual methods
-.method public run()V
+.method public onClick(Landroid/view/View;)V
     .registers 3
 
     .prologue
-    .line 295
-    iget v0, p0, Lcom/nextmotion/EditorsHubStudio$21;->val$route:I
+    .line 380
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$21;->val$r:Ljava/lang/Runnable;
 
-    const/4 v1, -0x1
+    invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
-    if-ne v0, v1, :cond_b
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$21;->this$0:Lcom/nextmotion/EditorsHubStudio;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$11(Lcom/nextmotion/EditorsHubStudio;)V
-
-    :goto_a
     return-void
-
-    :cond_b
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$21;->this$0:Lcom/nextmotion/EditorsHubStudio;
-
-    iget v1, p0, Lcom/nextmotion/EditorsHubStudio$21;->val$route:I
-
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubStudio;->access$8(Lcom/nextmotion/EditorsHubStudio;I)V
-
-    goto :goto_a
 .end method

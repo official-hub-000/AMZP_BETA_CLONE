@@ -1,7 +1,6 @@
 package com.nextmotion;
 
 import android.content.res.ColorStateList;
-import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.util.Log;
 import android.view.View;
@@ -35,7 +34,7 @@ public final class EditorsHubControlStyle {
             walk(root);
             if(root instanceof TextView){
                 TextView text=(TextView)root;
-                if(kind==1){text.setTextSize(18);text.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));}
+                if(kind==1){text.setTextSize(18);text.setTypeface(EditorsHubUi.font(text.getContext(),600));}
                 if(kind==2){text.setTextColor(MUTED);text.setTextSize(12);}
             }
         }catch(RuntimeException e){Log.w("EditorsHubControls","Retaining native control",e);}
@@ -43,7 +42,7 @@ public final class EditorsHubControlStyle {
     }
     private static void walk(View view){
         if(view instanceof TextView){
-            TextView text=(TextView)view;text.setTextColor(INK);
+            TextView text=(TextView)view;text.setTextColor(INK);text.setTypeface(EditorsHubUi.font(view.getContext(),400));text.setIncludeFontPadding(false);
             if(view instanceof EditText){
                 GradientDrawable field=new GradientDrawable();field.setColor(HIGH);field.setCornerRadius(dp(view,8));field.setStroke(dp(view,1),0xff343c48);
                 view.setBackground(field);text.setHintTextColor(MUTED);

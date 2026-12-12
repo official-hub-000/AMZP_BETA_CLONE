@@ -23,7 +23,7 @@ public final class EditorsHubAbout {
     public static View content(Activity activity){return new EditorsHubAbout(activity).build();}
     private View build(){
         ScrollView scroll=new ScrollView(owner);scroll.setFillViewport(true);scroll.setBackgroundColor(EditorsHubUi.BG);
-        LinearLayout page=column();page.setPadding(dp(20),dp(20),dp(20),dp(24));scroll.addView(page);
+        LinearLayout page=column();page.setPadding(dp(20),dp(12),dp(20),dp(120));scroll.addView(page);
         add(page,text("About",34,EditorsHubUi.TEXT,true),0,24);
         ImageView logo=new ImageView(owner);logo.setImageResource(owner.getApplicationInfo().icon);logo.setContentDescription("EditorsHub");logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
         LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(72),dp(72));lp.gravity=Gravity.CENTER_HORIZONTAL;page.addView(logo,lp);

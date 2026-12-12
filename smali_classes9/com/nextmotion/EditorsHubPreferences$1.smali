@@ -3,7 +3,7 @@
 .source "EditorsHubPreferences.java"
 
 # interfaces
-.implements Landroid/widget/CompoundButton$OnCheckedChangeListener;
+.implements Lcom/nextmotion/EditorsHubChoice$Listener;
 
 
 # annotations
@@ -20,7 +20,7 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubPreferences;
 
-.field private final synthetic val$nativeKey:Ljava/lang/String;
+.field private final synthetic val$key:Ljava/lang/String;
 
 
 # direct methods
@@ -31,9 +31,9 @@
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPreferences$1;->this$0:Lcom/nextmotion/EditorsHubPreferences;
 
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubPreferences$1;->val$nativeKey:Ljava/lang/String;
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubPreferences$1;->val$key:Ljava/lang/String;
 
-    .line 52
+    .line 46
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,11 +41,11 @@
 
 
 # virtual methods
-.method public onCheckedChanged(Landroid/widget/CompoundButton;Z)V
+.method public selected(Ljava/lang/String;)V
     .registers 5
 
     .prologue
-    .line 52
+    .line 47
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPreferences$1;->this$0:Lcom/nextmotion/EditorsHubPreferences;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubPreferences;->access$0(Lcom/nextmotion/EditorsHubPreferences;)Landroid/content/SharedPreferences;
@@ -56,9 +56,13 @@
 
     move-result-object v0
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubPreferences$1;->val$nativeKey:Ljava/lang/String;
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubPreferences$1;->val$key:Ljava/lang/String;
 
-    invoke-interface {v0, v1, p2}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+    invoke-static {p1}, Ljava/lang/Boolean;->parseBoolean(Ljava/lang/String;)Z
+
+    move-result v2
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
     move-result-object v0
 

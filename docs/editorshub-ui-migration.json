@@ -1,13 +1,16 @@
 {
-  "status": "device-rejected-migration-in-progress",
-  "target": "Entire native app UI/layout matched against the validated mockup, preserving real editing behavior.",
+  "status": "user-rejected-partial-handoff-migration-in-progress",
+  "target": "Entire native EditorsHub app matched to pinned ruanpablo9928-sys/aurea source, retaining EditorsHub identity, original projects and real engines.",
+  "designDirection": "Latest user instruction names the Aurea repository as direct clone reference. Its pinned source takes precedence over the previous HTML adaptation where different; do not substitute Flutter Aurea for the existing EditorsHub app.",
   "acceptedOnDevice": false,
   "deviceEvidence": {
     "v153": "rejected: old Projects UI and editor arrangement shown in supplied Android screenshots",
-    "v154": "signed inspection build; not executed on Android; whole-app migration incomplete",
+    "v154": "user rejected the incomplete handoff; no Android device acceptance",
     "source": "docs/editorshub-v154-inspection.md"
   },
-  "releaseGate": "Do not publish another partial UI pass as the completed redesign.",
+  "releaseGate": "A completed-redesign release remains blocked until whole-app implementation and acceptance. A current-state inspection APK may be delivered only upon explicit user request, as with v155; it is not completion.",
+  "unpublishedWork": "docs/editorshub-unpublished-parity-work.md",
+  "referenceContract": "toolchain_local/studio/reference/aurea-native-contract.json",
   "knownBlockers": [
     "No Android device/emulator is available for rendering/gesture/engine acceptance.",
     "Protected native/Compose surfaces require screen-specific integration rather than indiscriminate resource recoloring."
@@ -20,7 +23,7 @@
     {
       "name": "Home and main navigation",
       "designStatus": "in-progress",
-      "notes": "v153 device inspection rejected the visible old UI. Invalid framework controller-tag key and hidden-shell/forced-Projects routing corrected in v154. All four tabs now use one native host; Home dock has Media/Import/3D Labs/Downloads. Full content, themes, transitions and device acceptance remain.",
+      "notes": "v153 device inspection rejected the visible old UI. Invalid framework controller-tag key and hidden-shell/forced-Projects routing corrected in v154. All four tabs now use one native host; Home dock has Media/Import/3D Labs/Downloads. Unpublished follow-up now uses the final composed Home measurements, actual font-weight instances/logo/shadow, source entrance animations, virtualized complete project rows and search; substitute lower cards removed. Latest direct-source follow-up removes non-source placeholder mode cards, adds native-account profile pill and six-recent/show-all control, retains tab views/scroll state like IndexedStack. Five-tab Community/Profile migration, templates, thumbnails, themes and Android acceptance remain incomplete.",
       "deviceAccepted": false
     },
     {
@@ -32,7 +35,7 @@
     {
       "name": "Video project creation",
       "designStatus": "in-progress",
-      "notes": "Native layout actually reflowed into a scrollable sheet, retaining all 36 binding IDs and native resolution/FPS/background controls. No device rendering acceptance yet.",
+      "notes": "Reflowed directly from Aurea new_project_sheet.dart: animated true-aspect preview, source four-format order, name, resolution/FPS segments and 52dp action. All 36 original binding IDs retained. Explicit segment selection calls exact native popup callbacks; Element/custom/background/additional formats remain under More options. No device acceptance.",
       "deviceAccepted": false
     },
     {
@@ -56,7 +59,7 @@
     {
       "name": "Editor shell and preview",
       "designStatus": "in-progress",
-      "notes": "v154 correction reflows native constraints and ports final mockup phone geometry using actual native scene dimensions. Header/mode strip/preview/transport/timeline surfaces and exact icon assets changed; actual phone screenshots, states, gestures and whole editor parity remain unaccepted.",
+      "notes": "Direct-source follow-up removes invented browser mode strip, follows Aurea five-zone phone metrics using actual scene aspect and separate adding/focused states, changes title weight/export surface and teal outlined FAB. Native renderers retained. Full transport/panels, wide modes and Android screenshots remain unaccepted.",
       "deviceAccepted": false
     },
     {
@@ -122,7 +125,7 @@
     {
       "name": "Settings/themes/language/preferences",
       "designStatus": "in-progress",
-      "notes": "v154 Settings tab reads original preferences XML, arrays/defaults and AndroidX default store; switches/lists persist to original keys, cache action calls exact original export/share cleanup and size formatter. About tab uses installed version/device data with links to original notices/system details and bundled font licenses. Full reference layout, menus, themes/language and device persistence checks remain.",
+      "notes": "Unpublished Settings reflow now uses full-width reference choice fields (including On/Off), actual font weights and stacked descriptions; tab reads original preferences XML, arrays/defaults and AndroidX default store; switches/lists persist to original keys, cache action calls exact original export/share cleanup and size formatter. About tab uses installed version/device data with links to original notices/system details and bundled font licenses. Full reference layout, menus, themes/language and device persistence checks remain.",
       "deviceAccepted": false
     },
     {

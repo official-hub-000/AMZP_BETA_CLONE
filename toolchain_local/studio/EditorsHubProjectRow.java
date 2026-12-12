@@ -16,19 +16,22 @@ import com.alightcreative.app.motion.scene.SceneType;
 public final class EditorsHubProjectRow {
     private EditorsHubProjectRow(){}
     public static View build(final Context context,ProjectInfo.A project,final Runnable open,final Runnable options){
-        LinearLayout row=new LinearLayout(context);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(0,dp(context,7),0,dp(context,7));
+        return build(context,project,open,options,false);
+    }
+    public static View build(final Context context,ProjectInfo.A project,final Runnable open,final Runnable options,boolean fullBleed){
+        LinearLayout row=new LinearLayout(context);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(fullBleed?dp(context,20):0,dp(context,7),fullBleed?dp(context,6):0,dp(context,7));
         LinearLayout body=new LinearLayout(context);body.setGravity(Gravity.CENTER_VERTICAL);
         row.addView(body,new LinearLayout.LayoutParams(0,-2,1));
         TextView placeholder=new TextView(context);EditorsHubUi.icon(placeholder,"videocam",24,EditorsHubUi.MUTED);
         placeholder.setBackground(shape(context,EditorsHubUi.HIGH));body.addView(placeholder,new LinearLayout.LayoutParams(dp(context,92),dp(context,58)));
         LinearLayout words=new LinearLayout(context);words.setOrientation(LinearLayout.VERTICAL);
-        TextView title=text(context,EditorsHubProjectQuery.title(project.getTitle()),14,EditorsHubUi.TEXT,true);title.setMaxLines(1);title.setEllipsize(TextUtils.TruncateAt.END);words.addView(title);
+        TextView title=text(context,EditorsHubProjectQuery.title(project.getTitle()),15,EditorsHubUi.TEXT,true);title.setMaxLines(1);title.setEllipsize(TextUtils.TruncateAt.END);words.addView(title);
         String kind=project.getType()==SceneType.ELEMENT?"Element":"Video";
         String dimensions=project.getWidth()+" × "+project.getHeight();
         // Native fphs uses hundredths of a frame per second (SceneSerializerKt.fpsStringFromFPHS).
         String fps=java.math.BigDecimal.valueOf(project.getFphs(),2).stripTrailingZeros().toPlainString();
-        TextView detail=text(context,kind+" · "+dimensions+(project.getFphs()>0?" · "+fps+" fps":""),11,EditorsHubUi.MUTED,false);detail.setMaxLines(2);detail.setEllipsize(TextUtils.TruncateAt.END);
-        LinearLayout.LayoutParams sub=new LinearLayout.LayoutParams(-1,-2);sub.topMargin=dp(context,5);words.addView(detail,sub);
+        TextView detail=text(context,kind+" · "+dimensions+(project.getFphs()>0?" · "+fps+" fps":""),12,EditorsHubUi.MUTED,false);detail.setMaxLines(2);detail.setEllipsize(TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams sub=new LinearLayout.LayoutParams(-1,-2);sub.topMargin=dp(context,3);words.addView(detail,sub);
         LinearLayout.LayoutParams wp=new LinearLayout.LayoutParams(0,-2,1);wp.leftMargin=dp(context,14);body.addView(words,wp);
         body.setContentDescription("Open "+EditorsHubProjectQuery.title(project.getTitle()));
         body.setOnClickListener(new View.OnClickListener(){public void onClick(View view){open.run();}});
@@ -36,10 +39,10 @@ public final class EditorsHubProjectRow {
         TextView more=new TextView(context);EditorsHubUi.icon(more,"ellipsis",22,EditorsHubUi.MUTED);more.setContentDescription("Options for "+EditorsHubProjectQuery.title(project.getTitle()));
         more.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33b8ff3d),null,shape(context,0xffffffff)));
         more.setOnClickListener(new View.OnClickListener(){public void onClick(View view){options.run();}});
-        row.addView(more,new LinearLayout.LayoutParams(dp(context,48),dp(context,48)));
+        LinearLayout.LayoutParams mp=new LinearLayout.LayoutParams(dp(context,44),dp(context,44));mp.leftMargin=dp(context,14);row.addView(more,mp);
         return row;
     }
-    private static TextView text(Context context,String text,int size,int color,boolean bold){TextView view=new TextView(context);view.setText(text);view.setTextSize(size);view.setTextColor(color);view.setTypeface(EditorsHubUi.font(context,bold));view.setIncludeFontPadding(false);return view;}
+    private static TextView text(Context context,String text,int size,int color,boolean bold){TextView view=new TextView(context);view.setText(text);view.setTextSize(size);view.setTextColor(color);view.setTypeface(EditorsHubUi.font(context,bold?600:400));view.setIncludeFontPadding(false);return view;}
     private static GradientDrawable shape(Context context,int color){GradientDrawable shape=new GradientDrawable();shape.setColor(color);shape.setCornerRadius(dp(context,10));return shape;}
     private static int dp(Context context,int n){return Math.round(n*context.getResources().getDisplayMetrics().density);}
 }

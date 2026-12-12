@@ -33,7 +33,7 @@
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubPreferences$3$1;->val$description:Landroid/widget/TextView;
 
-    .line 70
+    .line 63
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -47,7 +47,7 @@
     .prologue
     const/4 v2, 0x1
 
-    .line 71
+    .line 64
     :try_start_1
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPreferences$3$1;->this$1:Lcom/nextmotion/EditorsHubPreferences$3;
 
@@ -55,7 +55,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPreferences;->access$1(Lcom/nextmotion/EditorsHubPreferences;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPreferences;->access$2(Lcom/nextmotion/EditorsHubPreferences;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
     move-result-object v0
 
@@ -74,11 +74,11 @@
     .catch Ljava/lang/RuntimeException; {:try_start_1 .. :try_end_19} :catch_1a
     .catch Ljava/lang/LinkageError; {:try_start_1 .. :try_end_19} :catch_2f
 
-    .line 74
+    .line 67
     :goto_19
     return-void
 
-    .line 72
+    .line 65
     :catch_1a
     move-exception v0
 
@@ -88,7 +88,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPreferences;->access$1(Lcom/nextmotion/EditorsHubPreferences;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPreferences;->access$2(Lcom/nextmotion/EditorsHubPreferences;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
     move-result-object v0
 
@@ -102,7 +102,7 @@
 
     goto :goto_19
 
-    .line 73
+    .line 66
     :catch_2f
     move-exception v0
 
@@ -112,7 +112,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPreferences;->access$1(Lcom/nextmotion/EditorsHubPreferences;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPreferences;->access$2(Lcom/nextmotion/EditorsHubPreferences;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
     move-result-object v0
 

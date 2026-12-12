@@ -3,7 +3,7 @@
 .source "EditorsHubStudio.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Ljava/util/Comparator;
 
 
 # annotations
@@ -16,24 +16,30 @@
     name = null
 .end annotation
 
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Ljava/util/Comparator",
+        "<",
+        "Lcom/alightcreative/app/motion/project/ProjectInfo$A;",
+        ">;"
+    }
+.end annotation
+
 
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubStudio;
 
-.field private final synthetic val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
-
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubStudio;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
-    .registers 3
+.method constructor <init>(Lcom/nextmotion/EditorsHubStudio;)V
+    .registers 2
 
     .prologue
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$19;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubStudio$19;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
-
-    .line 267
+    .line 285
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,49 +47,56 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 3
+.method public compare(Lcom/alightcreative/app/motion/project/ProjectInfo$A;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)I
+    .registers 13
 
     .prologue
-    .line 268
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$19;->this$0:Lcom/nextmotion/EditorsHubStudio;
+    .line 286
+    invoke-virtual {p1}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getTitle()Ljava/lang/String;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$5(Lcom/nextmotion/EditorsHubStudio;)V
+    move-result-object v1
 
-    :try_start_5
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$19;->this$0:Lcom/nextmotion/EditorsHubStudio;
+    invoke-virtual {p1}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getLastModified()J
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$0(Lcom/nextmotion/EditorsHubStudio;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
+    move-result-wide v2
 
-    move-result-object v0
+    invoke-virtual {p1}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getId()Ljava/lang/String;
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$19;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
+    move-result-object v4
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNativeBridge;->open(Lcom/alightcreative/app/motion/activities/main/MainActivity;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
-    :try_end_10
-    .catch Ljava/lang/RuntimeException; {:try_start_5 .. :try_end_10} :catch_11
-    .catch Ljava/lang/LinkageError; {:try_start_5 .. :try_end_10} :catch_18
+    invoke-virtual {p2}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getTitle()Ljava/lang/String;
 
-    .line 269
-    :goto_10
-    return-void
+    move-result-object v5
 
-    .line 268
-    :catch_11
-    move-exception v0
+    invoke-virtual {p2}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getLastModified()J
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$19;->this$0:Lcom/nextmotion/EditorsHubStudio;
+    move-result-wide v6
 
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubStudio;->access$6(Lcom/nextmotion/EditorsHubStudio;Ljava/lang/Throwable;)V
+    invoke-virtual {p2}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getId()Ljava/lang/String;
 
-    goto :goto_10
+    move-result-object v8
 
-    :catch_18
-    move-exception v0
+    const/4 v9, 0x0
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$19;->this$0:Lcom/nextmotion/EditorsHubStudio;
+    invoke-static/range {v1 .. v9}, Lcom/nextmotion/EditorsHubProjectQuery;->compare(Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;JLjava/lang/String;I)I
 
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubStudio;->access$6(Lcom/nextmotion/EditorsHubStudio;Ljava/lang/Throwable;)V
+    move-result v0
 
-    goto :goto_10
+    return v0
+.end method
+
+.method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
+    .registers 4
+
+    .prologue
+    .line 1
+    check-cast p1, Lcom/alightcreative/app/motion/project/ProjectInfo$A;
+
+    check-cast p2, Lcom/alightcreative/app/motion/project/ProjectInfo$A;
+
+    invoke-virtual {p0, p1, p2}, Lcom/nextmotion/EditorsHubStudio$19;->compare(Lcom/alightcreative/app/motion/project/ProjectInfo$A;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)I
+
+    move-result v0
+
+    return v0
 .end method

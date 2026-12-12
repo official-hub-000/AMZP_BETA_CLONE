@@ -33,7 +33,7 @@
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubStudio$2;->val$studio:Lcom/nextmotion/EditorsHubStudio;
 
-    .line 109
+    .line 119
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -45,7 +45,7 @@
     .registers 2
 
     .prologue
-    .line 110
+    .line 120
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$2;->val$activity:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
@@ -64,7 +64,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$2;->val$studio:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$1(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubNavigationState;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$10(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubNavigationState;
 
     move-result-object v0
 
@@ -78,7 +78,7 @@
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->show(Landroid/app/Activity;)V
 
-    .line 111
+    .line 121
     :cond_21
     return-void
 .end method

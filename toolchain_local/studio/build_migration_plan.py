@@ -9,13 +9,13 @@ reference=root/'design-proposals/aurea-reference'
 audit=json.loads((reference/'full-audit.json').read_text())
 detail=json.loads((reference/'detail-evidence.json').read_text())
 surfaces=[
- ('Home and main navigation','in-progress','v153 device inspection rejected the visible old UI. Invalid framework controller-tag key and hidden-shell/forced-Projects routing corrected in v154. All four tabs now use one native host; Home dock has Media/Import/3D Labs/Downloads. Full content, themes, transitions and device acceptance remain.'),
+ ('Home and main navigation','in-progress','v153 device inspection rejected the visible old UI. Invalid framework controller-tag key and hidden-shell/forced-Projects routing corrected in v154. All four tabs now use one native host; Home dock has Media/Import/3D Labs/Downloads. Unpublished follow-up now uses the final composed Home measurements, actual font-weight instances/logo/shadow, source entrance animations, virtualized complete project rows and search; substitute lower cards removed. Latest direct-source follow-up removes non-source placeholder mode cards, adds native-account profile pill and six-recent/show-all control, retains tab views/scroll state like IndexedStack. Five-tab Community/Profile migration, templates, thumbnails, themes and Android acceptance remain incomplete.'),
  ('Project browser','in-progress','Native list/search/sort/type filters/open/duplicate/delete adapters implemented; shared 92x58 reference-placeholder rows show real project dimensions/FPS and options. Native thumbnail cache, rename, folders, multi-select and package/export presentation remain.'),
- ('Video project creation','in-progress','Native layout actually reflowed into a scrollable sheet, retaining all 36 binding IDs and native resolution/FPS/background controls. No device rendering acceptance yet.'),
+ ('Video project creation','in-progress','Reflowed directly from Aurea new_project_sheet.dart: animated true-aspect preview, source four-format order, name, resolution/FPS segments and 52dp action. All 36 original binding IDs retained. Explicit segment selection calls exact native popup callbacks; Element/custom/background/additional formats remain under More options. No device acceptance.'),
  ('Audio project creation','pending','Implement the distinct source-backed audio setup, not a Video alias or browser simulation.'),
  ('Photo project creation','pending','Implement transparent/color/gallery paths over native scene and image import.'),
  ('Media library and pickers','pending','Preserve system media/permission handling and metadata.'),
- ('Editor shell and preview','in-progress','v154 correction reflows native constraints and ports final mockup phone geometry using actual native scene dimensions. Header/mode strip/preview/transport/timeline surfaces and exact icon assets changed; actual phone screenshots, states, gestures and whole editor parity remain unaccepted.'),
+ ('Editor shell and preview','in-progress','Direct-source follow-up removes invented browser mode strip, follows Aurea five-zone phone metrics using actual scene aspect and separate adding/focused states, changes title weight/export surface and teal outlined FAB. Native renderers retained. Full transport/panels, wide modes and Android screenshots remain unaccepted.'),
  ('Timeline and transport','pending','Retain native timing, snapping, undo/redo, layer operations and playback.'),
  ('Layer/context panels','in-progress','Native three-column context grid resized to 70dp cards and 48dp quick actions in a 250dp panel; settings tabs and properties surfaces themed. Native constraints/ranges retained; full mockup arrangement and device comparison remain.'),
  ('Add-layer/object/element panels','pending','Retain paging, scope and vector/media/text/object engine actions.'),
@@ -26,18 +26,21 @@ surfaces=[
  ('Audio Keys and Audio Link','pending','Migrate their separate parameter/transform workflows; never replace with marker placement.'),
  ('Text/font/drawing/vector workflows','pending','Retain native editable content, font management and import/export.'),
  ('Keyframes/easing/graph editor','pending','Retain native curves, interpolation, selections and timeline bindings.'),
- ('Settings/themes/language/preferences','in-progress','v154 Settings tab reads original preferences XML, arrays/defaults and AndroidX default store; switches/lists persist to original keys, cache action calls exact original export/share cleanup and size formatter. About tab uses installed version/device data with links to original notices/system details and bundled font licenses. Full reference layout, menus, themes/language and device persistence checks remain.'),
+ ('Settings/themes/language/preferences','in-progress','Unpublished Settings reflow now uses full-width reference choice fields (including On/Off), actual font weights and stacked descriptions; tab reads original preferences XML, arrays/defaults and AndroidX default store; switches/lists persist to original keys, cache action calls exact original export/share cleanup and size formatter. About tab uses installed version/device data with links to original notices/system details and bundled font licenses. Full reference layout, menus, themes/language and device persistence checks remain.'),
  ('Project settings/background/quality','in-progress','Project sheet and numeric/dropdown fields styled while preserving swatches/defaults; full reflow and runtime dropdown checks remain.'),
  ('Export/share/package/template dialogs','in-progress','Export options, quality/frame-rate controls, prepare/progress surfaces themed using native widgets. Encoder/share/error handling unchanged; complete arrangement and export runtime checks remain.'),
  ('3D Labs','pending','Retain the renderer and native 3D project operations.'),
  ('Account/help/download/import surfaces','pending','Do not invent service implementations; retain existing routes and error behavior.'),
 ]
 plan={
- 'status':'device-rejected-migration-in-progress',
- 'target':'Entire native app UI/layout matched against the validated mockup, preserving real editing behavior.',
+ 'status':'user-rejected-partial-handoff-migration-in-progress',
+ 'target':'Entire native EditorsHub app matched to pinned ruanpablo9928-sys/aurea source, retaining EditorsHub identity, original projects and real engines.',
+ 'designDirection':'Latest user instruction names the Aurea repository as direct clone reference. Its pinned source takes precedence over the previous HTML adaptation where different; do not substitute Flutter Aurea for the existing EditorsHub app.',
  'acceptedOnDevice':False,
- 'deviceEvidence':{'v153':'rejected: old Projects UI and editor arrangement shown in supplied Android screenshots','v154':'signed inspection build; not executed on Android; whole-app migration incomplete','source':'docs/editorshub-v154-inspection.md'},
- 'releaseGate':'Do not publish another partial UI pass as the completed redesign.',
+ 'deviceEvidence':{'v153':'rejected: old Projects UI and editor arrangement shown in supplied Android screenshots','v154':'user rejected the incomplete handoff; no Android device acceptance','source':'docs/editorshub-v154-inspection.md'},
+ 'releaseGate':'A completed-redesign release remains blocked until whole-app implementation and acceptance. A current-state inspection APK may be delivered only upon explicit user request, as with v155; it is not completion.',
+ 'unpublishedWork':'docs/editorshub-unpublished-parity-work.md',
+ 'referenceContract':'toolchain_local/studio/reference/aurea-native-contract.json',
  'knownBlockers':['No Android device/emulator is available for rendering/gesture/engine acceptance.','Protected native/Compose surfaces require screen-specific integration rather than indiscriminate resource recoloring.'],
  'sourceHashes':{name:hashlib.sha256((reference/name).read_bytes()).hexdigest() for name in ('full-audit.json','detail-evidence.json')},
  'surfaces':[{'name':name,'designStatus':status,'notes':notes,'deviceAccepted':False} for name,status,notes in surfaces],
@@ -50,7 +53,8 @@ assert len(plan['toolInventory'])==20 and len(plan['uiGroupInventory'])==41 and 
 out=root/'docs/editorshub-ui-migration.json'
 out.write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n')
 lines=['# EditorsHub whole-app UI migration — work in progress','',
- '**v153 rejected in device inspection; migration in progress, not completed design parity.** The target is the complete native app layout/design, not a Home overlay or a WebView mockup.','',
+ '**v153 rejected in device inspection; v154 rejected as an incomplete handoff. Further partial publication is blocked; whole-app parity remains unfinished.** The target is the complete native app layout/design, not a Home overlay or a WebView mockup.','',
+ 'See `editorshub-unpublished-parity-work.md` for unpublished work. No new APK/release is offered as completion.','',
  '## Screen-level work','', '| Surface | Design state | Remaining work / evidence |','| --- | --- | --- |']
 for name,state,notes in surfaces:lines.append(f'| {name} | {state} | {notes} |')
 lines+=['','## Detail-level tracking','',

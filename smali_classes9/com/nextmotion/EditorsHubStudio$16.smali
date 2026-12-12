@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubStudio;->header(Landroid/widget/LinearLayout;)V
+    value = Lcom/nextmotion/EditorsHubStudio;->install(Landroid/view/ViewGroup;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -29,7 +29,7 @@
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$16;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    .line 220
+    .line 218
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,12 +41,12 @@
     .registers 3
 
     .prologue
-    .line 220
+    .line 218
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$16;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    const/4 v1, 0x4
+    const/4 v1, 0x3
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubStudio;->access$8(Lcom/nextmotion/EditorsHubStudio;I)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubStudio;->access$15(Lcom/nextmotion/EditorsHubStudio;I)V
 
     return-void
 .end method

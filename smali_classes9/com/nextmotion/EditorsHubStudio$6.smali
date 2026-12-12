@@ -29,7 +29,7 @@
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$6;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    .line 159
+    .line 169
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -45,14 +45,14 @@
 
     const/4 v4, 0x0
 
-    .line 161
+    .line 171
     const/4 v0, 0x2
 
     new-array v0, v0, [I
 
     invoke-virtual {p1, v0}, Landroid/view/View;->getLocationOnScreen([I)V
 
-    .line 162
+    .line 172
     invoke-virtual {p2}, Landroid/view/WindowInsets;->getSystemWindowInsetTop()I
 
     move-result v1
@@ -65,10 +65,10 @@
 
     move-result v1
 
-    .line 163
+    .line 173
     iget-object v2, p0, Lcom/nextmotion/EditorsHubStudio$6;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v2}, Lcom/nextmotion/EditorsHubStudio;->access$0(Lcom/nextmotion/EditorsHubStudio;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubStudio;->access$3(Lcom/nextmotion/EditorsHubStudio;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
     move-result-object v2
 
@@ -82,7 +82,7 @@
 
     iget v2, v2, Landroid/util/DisplayMetrics;->heightPixels:I
 
-    .line 164
+    .line 174
     aget v0, v0, v3
 
     invoke-virtual {p1}, Landroid/view/View;->getHeight()I
@@ -103,7 +103,7 @@
 
     move-result v0
 
-    .line 165
+    .line 175
     invoke-virtual {p2}, Landroid/view/WindowInsets;->getSystemWindowInsetLeft()I
 
     move-result v2
@@ -114,6 +114,6 @@
 
     invoke-virtual {p1, v2, v1, v3, v0}, Landroid/view/View;->setPadding(IIII)V
 
-    .line 166
+    .line 176
     return-object p2
 .end method
