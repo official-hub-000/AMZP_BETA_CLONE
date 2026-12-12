@@ -127,7 +127,7 @@ public final class EditorsHubProjectLibrary {
             sheet.action(labels[i],filter==i?"Selected":null,new Runnable(){public void run(){filter=value;apply();}});
         }
         sheet.option("plus","New project","Choose project settings",new Runnable(){public void run(){close();actions.create();}});
-        sheet.option("square_and_arrow_down","Import project","Import a project ZIP or link",new Runnable(){public void run(){close();actions.imports();}});
+        sheet.option("arrow_down_doc","Import project","Import a project ZIP or link",new Runnable(){public void run(){close();actions.imports();}});
         sheet.show();
     }
     private void details(final ProjectInfo.A project){

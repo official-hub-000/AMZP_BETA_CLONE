@@ -56,6 +56,8 @@ public final class EditorsHubNewMediaActivity extends Activity {
     }
     private void photo(){
         transition();begin("New photo project");text("How would you like to start?",13,p.muted,0,16);
+        if(EditorsHubPhotoActivity.hasDraft(this))choice("Resume photo draft","Continue your last saved offline photo edit","clock",new Runnable(){public void run(){transition();EditorsHubPhotoActivity.resume(EditorsHubNewMediaActivity.this);finish();}});
+        if(EditorsHubPhotoActivity.hasDraft(this))choice("Saved photo drafts","Browse earlier photo edits saved on this device","folder",new Runnable(){public void run(){EditorsHubPhotoActivity.showDrafts(EditorsHubNewMediaActivity.this);}});
         choice("Transparent background","Start with an empty canvas","square_on_square",new Runnable(){public void run(){selected=null;mime=null;launch(1080,1080,Color.TRANSPARENT);}});
         choice("Color background","Choose a solid background color","paintbrush",new Runnable(){public void run(){selected=null;mime=null;colors();}});
         choice("Choose from gallery","Start with a photo from your device","photo_on_rectangle",new Runnable(){public void run(){pick("image/*");}});sheet.show();
@@ -93,7 +95,7 @@ public final class EditorsHubNewMediaActivity extends Activity {
     }
     private void launch(int width,int height,int background){
         if(opening)return;
-        try{EditorsHubProjectStart.start(this,mode,selected==null?"Untitled photo":baseName(name),width,height,background,selected,mime);opening=true;transition();finish();}catch(RuntimeException error){failure(error);}catch(LinkageError error){failure(error);}
+        try{if("Photo".equals(mode))EditorsHubPhotoActivity.open(this,selected,width,height,background);else EditorsHubProjectStart.start(this,mode,baseName(name),width,height,background,selected,mime);opening=true;transition();finish();}catch(RuntimeException error){failure(error);}catch(LinkageError error){failure(error);}
     }
     private static String baseName(String value){int dot=value.lastIndexOf('.');return dot>0?value.substring(0,dot):value;}
     private void choice(String title,String subtitle,String icon,final Runnable run){

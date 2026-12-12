@@ -3,12 +3,12 @@
 .source "EditorsHubNewMediaActivity.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubNewMediaActivity;->colors()V
+    value = Lcom/nextmotion/EditorsHubNewMediaActivity;->photo()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,22 +20,14 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
-.field private final synthetic val$hex:Landroid/widget/EditText;
-
-.field private final synthetic val$value:Ljava/lang/String;
-
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Landroid/widget/EditText;Ljava/lang/String;)V
-    .registers 4
+.method constructor <init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    .registers 2
 
     .prologue
-    .line 67
+    .line 62
     iput-object p1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$10;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
-
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$10;->val$hex:Landroid/widget/EditText;
-
-    iput-object p3, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$10;->val$value:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,22 +36,24 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .registers 5
+.method public run()V
+    .registers 3
 
     .prologue
-    .line 67
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$10;->val$hex:Landroid/widget/EditText;
+    const/4 v1, 0x0
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$10;->val$value:Ljava/lang/String;
+    .line 62
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$10;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
-    sget-object v2, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$6(Lcom/nextmotion/EditorsHubNewMediaActivity;Landroid/net/Uri;)V
 
-    invoke-virtual {v1, v2}, Ljava/lang/String;->toUpperCase(Ljava/util/Locale;)Ljava/lang/String;
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$10;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
-    move-result-object v1
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$7(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
 
-    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$10;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$10(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
 
     return-void
 .end method

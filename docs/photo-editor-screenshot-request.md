@@ -1,5 +1,9 @@
 # Photo editor follow-up — user screenshot requirements
 
+**Follow-up:** the user selected the app theme and working offline tools first.
+The initial investigation below is retained as history; the implemented v167
+subset, remaining tools, limits and verification are in `editorshub-v167-build.md`.
+
 ## User-reported regressions
 
 - Tapping More project options shows the old home screen.

@@ -126,6 +126,7 @@
         <activity android:exported="false" android:name="com.nextmotion.AmzpToolsPage" android:launchMode="singleTop" android:screenOrientation="portrait" android:theme="@style/AppTheme.NoActionBar" android:windowSoftInputMode="adjustResize"/>
         <activity android:name="com.nextmotion.EditorsHubEffectActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <activity android:name="com.nextmotion.EditorsHubNewMediaActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.nextmotion.EditorsHubPhotoActivity" android:exported="false" android:screenOrientation="portrait" android:theme="@android:style/Theme.Material.NoActionBar" android:windowSoftInputMode="adjustResize" />
         <activity android:name="com.nextmotion.EditorsHubFilePicker" android:exported="false" android:theme="@android:style/Theme.Material.NoActionBar" />
         <activity android:label="@string/title_activity_edit" android:name="com.alightcreative.app.motion.activities.EditActivity" android:parentActivityName="com.alightcreative.app.motion.activities.main.MainActivity" android:screenOrientation="portrait" android:theme="@style/AppTheme.NoActionBar" android:windowSoftInputMode="adjustPan">
             <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".activities.main.MainActivity"/>

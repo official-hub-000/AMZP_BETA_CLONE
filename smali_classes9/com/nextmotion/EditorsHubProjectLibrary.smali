@@ -1149,7 +1149,7 @@
     invoke-virtual {v2, v0, v1, v3, v4}, Lcom/nextmotion/EditorsHubSheet;->option(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
     .line 130
-    const-string v0, "square_and_arrow_down"
+    const-string v0, "arrow_down_doc"
 
     const-string v1, "Import project"
 

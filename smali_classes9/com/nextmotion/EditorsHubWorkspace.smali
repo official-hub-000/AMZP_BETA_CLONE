@@ -1923,22 +1923,46 @@
 .end method
 
 .method private open(Landroid/net/Uri;Ljava/lang/String;)V
-    .registers 6
+    .registers 7
 
     .prologue
     .line 109
-    :try_start_0
+    if-eqz p2, :cond_15
+
+    :try_start_2
+    const-string v0, "image/"
+
+    invoke-virtual {p2, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_15
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubWorkspace;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
+
+    const/16 v1, 0x438
+
+    const/16 v2, 0x438
+
+    const/4 v3, 0x0
+
+    invoke-static {v0, p1, v1, v2, v3}, Lcom/nextmotion/EditorsHubPhotoActivity;->open(Landroid/app/Activity;Landroid/net/Uri;III)V
+
+    :goto_14
+    return-void
+
+    :cond_15
     new-instance v0, Landroid/content/Intent;
 
     const-string v1, "android.intent.action.VIEW"
 
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    if-nez p2, :cond_b
+    if-nez p2, :cond_20
 
     const-string p2, "*/*"
 
-    :cond_b
+    :cond_20
     invoke-virtual {v0, p1, p2}, Landroid/content/Intent;->setDataAndType(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/Intent;
 
     move-result-object v0
@@ -1958,18 +1982,17 @@
     move-result-object v0
 
     invoke-virtual {v1, v0}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->startActivity(Landroid/content/Intent;)V
-    :try_end_1f
-    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_1f} :catch_20
+    :try_end_34
+    .catch Ljava/lang/RuntimeException; {:try_start_2 .. :try_end_34} :catch_35
 
-    :goto_1f
-    return-void
+    goto :goto_14
 
-    :catch_20
+    :catch_35
     move-exception v0
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubWorkspace;->error(Ljava/lang/Throwable;)V
 
-    goto :goto_1f
+    goto :goto_14
 .end method
 
 .method private primary(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/view/View;
