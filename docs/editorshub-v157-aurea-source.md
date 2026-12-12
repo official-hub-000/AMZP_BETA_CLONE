@@ -26,7 +26,11 @@ A signed local development APK was built to validate the complete package, not p
 - Version `10.0.1.1-v157`; 93,834,194 bytes; existing package/signing identity retained.
 - SHA256 of requested rebuild/upload: `463eee8f83d2c2ed7d37a2922b9a58165f956b0d0cc8397d01f36c8689b79022`
 - MD5: `4fc8abc9f26785286ebf286cc343cce0`
-- Download: https://drive.google.com/file/d/14XJjvfULU2_gFAKZ-ge2lY3_kTt3oIs4/view
+- GitHub direct download: https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v157-full-app/AMZP_3dlabs_v157.apk
+- GitHub prerelease: https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-v157-full-app
+- GitHub asset ID `870931055`, state `uploaded`, size 93,834,194 bytes; GitHub-reported SHA256 matches the local signed APK above.
+- Source changes pushed on the active branch at `d554a7456d9dac92752df10d91d38145b433519f`. Sandbox upload endpoint returned EOF; `.github/workflows/publish-v157-apk.yml` (commit `953e2e083`) downloaded the existing signed APK from the user-requested Drive mirror, verified its size/SHA256, and uploaded it from GitHub Actions. Run `48999857380` completed successfully and the release is published, not a draft. Release remains a prerelease because exact design migration/device acceptance is unfinished.
+- Drive mirror: https://drive.google.com/file/d/14XJjvfULU2_gFAKZ-ge2lY3_kTt3oIs4/view
 - Following the user's explicit request for a full-app download link, recompiled and rebuilt all current changes as v157, reran the release-integrity probe successfully, uploaded the complete APK to Drive and enabled reader-only link access with discovery disabled. Uploaded size and MD5 match local bytes. This is current-state inspection delivery, not completed design acceptance. Rebuild packaging changed the earlier local artifact's SHA256; use the hash above for the delivered file.
 - Compilation, signed rebuild, signature check and release-integrity probe: PASS.
 - classes7=2142; classes9=2383; protection classes=371. ZIP CRCs, DEX checksums, unique classes, alignment, version and arm64 checks passed.
