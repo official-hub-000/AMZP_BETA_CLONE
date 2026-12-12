@@ -1688,7 +1688,9 @@
 
     const/4 v1, 0x0
 
-    invoke-static {v0, v1, v2}, Lnp/protect/۟ۦ۠ۢۦ;->n(ILjava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    move-object/from16 v0, p0
+    move-object/from16 v1, p1
+    invoke-static {v0, v1, v5}, Lcom/nextmotion/EditorsHubTools;->objectLayout(Landroid/content/Context;Landroid/view/ViewGroup;[Landroid/view/View;)V
 
     return-void
 .end method

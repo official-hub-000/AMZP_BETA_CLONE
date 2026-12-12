@@ -27908,6 +27908,8 @@
 
     invoke-virtual {v1, v2, v0}, Landroid/view/Window;->setLayout(II)V
 
+    iget-object v0, p0, Lcom/nextmotion/fcgk;->dialog:Landroid/app/Dialog;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDialogs;->style(Landroid/app/Dialog;)V
     return-void
 .end method
 

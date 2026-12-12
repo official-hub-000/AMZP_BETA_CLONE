@@ -85,6 +85,8 @@
 
     invoke-virtual {v0, v1, v5, v1, v4}, Landroid/view/View;->setPadding(IIII)V
 
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubUi;->window(Landroid/app/Activity;)V
+
     return-void
 .end method
 
@@ -186,6 +188,8 @@
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1, v5, v1, v4}, Landroid/view/View;->setPadding(IIII)V
+
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubUi;->window(Landroid/app/Activity;)V
 
     return-void
 .end method

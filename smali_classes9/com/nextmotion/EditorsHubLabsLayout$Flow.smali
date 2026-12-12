@@ -23,7 +23,7 @@
 
     const/high16 v1, 0x40c00000    # 6.0f
 
-    .line 95
+    .line 105
     invoke-direct {p0, p1}, Landroid/view/ViewGroup;-><init>(Landroid/content/Context;)V
 
     invoke-static {p0, v1}, Lcom/nextmotion/EditorsHubLabsLayout;->access$0(Landroid/view/View;F)I
@@ -47,7 +47,7 @@
     .prologue
     const/4 v1, -0x2
 
-    .line 98
+    .line 108
     new-instance v0, Landroid/view/ViewGroup$MarginLayoutParams;
 
     invoke-direct {v0, v1, v1}, Landroid/view/ViewGroup$MarginLayoutParams;-><init>(II)V
@@ -59,7 +59,7 @@
     .registers 17
 
     .prologue
-    .line 97
+    .line 107
     const/4 v3, 0x0
 
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubLabsLayout$Flow;->getPaddingTop()I
@@ -152,7 +152,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 96
+    .line 106
     invoke-static {p1}, Landroid/view/View$MeasureSpec;->getSize(I)I
 
     move-result v5

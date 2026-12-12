@@ -820,7 +820,7 @@
 
     move-result-object v0
 
-    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
 
     .line 56
     return-void

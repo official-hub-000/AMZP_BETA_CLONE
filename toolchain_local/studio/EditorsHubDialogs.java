@@ -36,7 +36,7 @@ public final class EditorsHubDialogs {
             WindowManager.LayoutParams params=window.getAttributes();params.gravity=Gravity.BOTTOM|Gravity.CENTER_HORIZONTAL;params.dimAmount=.56f;
             params.width=Math.min(decor.getResources().getDisplayMetrics().widthPixels,dp(decor,600));window.setAttributes(params);
             window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
-            window.setNavigationBarColor(0xff171c23);
+            window.setNavigationBarColor(0xff171c23);window.setStatusBarColor(0xff12151a);decor.setSystemUiVisibility(decor.getSystemUiVisibility() & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR & ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
             if(!observed.containsKey(dialog)){observed.put(dialog,Boolean.TRUE);Observer observer=new Observer(decor);observer.scan(decor);decor.getViewTreeObserver().addOnGlobalLayoutListener(observer);decor.addOnAttachStateChangeListener(observer);}
             if(dialog instanceof AlertDialog){
                 AlertDialog alert=(AlertDialog)dialog;
@@ -63,6 +63,10 @@ public final class EditorsHubDialogs {
             TextView text=(TextView)view;CharSequence words=text.getText();boolean letters=false;for(int i=0;i<words.length();i++)if(Character.isLetterOrDigit(words.charAt(i))){letters=true;break;}
             // Do not replace icon-font glyphs, font previews or model color swatches.
             if(letters||view instanceof EditText){Typeface face=text.getTypeface();text.setTypeface(EditorsHubUi.font(view.getContext(),face!=null&&face.isBold()?700:400));text.setIncludeFontPadding(false);}
+            if(letters&&!(view instanceof EditText)&&!(view instanceof Button)){
+                float original=text.getTextSize()/view.getResources().getDisplayMetrics().scaledDensity;
+                text.setTextSize(original>=22?22:Math.min(original,15));
+            }
             int ink=text.getCurrentTextColor();if(ink==0xffffffff||ink==0xff000000||ink==0xffeeeeee)text.setTextColor(0xffe9edf2);
             else if(ink==0xff00ffa8||ink==0xfff2c94c)text.setTextColor(0xff1ed6b1);
             String resource=name(view);if("alertTitle".equals(resource)||"title".equals(resource)){text.setTextSize(22);text.setTypeface(EditorsHubUi.font(view.getContext(),700));}
@@ -71,8 +75,11 @@ public final class EditorsHubDialogs {
         }
         if(view instanceof SeekBar){SeekBar bar=(SeekBar)view;bar.setThumbTintList(ColorStateList.valueOf(0xff1ed6b1));bar.setProgressTintList(ColorStateList.valueOf(0xff1ed6b1));bar.setProgressBackgroundTintList(ColorStateList.valueOf(0xff262c36));}
         if(view instanceof CompoundButton)((CompoundButton)view).setButtonTintList(new ColorStateList(new int[][]{new int[]{-android.R.attr.state_enabled},new int[]{android.R.attr.state_checked},new int[]{}},new int[]{0xff5e6877,0xffb8ff3d,0xff8b94a3}));
+        if(view instanceof android.widget.Switch){android.widget.Switch toggle=(android.widget.Switch)view;int[][] states={new int[]{android.R.attr.state_checked},new int[]{}};toggle.setThumbTintList(new ColorStateList(states,new int[]{0xffb8ff3d,0xff8b94a3}));toggle.setTrackTintList(new ColorStateList(states,new int[]{0xff40552b,0xff262c36}));}
+        Drawable gradient=view.getBackground();if(view instanceof ViewGroup&&gradient instanceof GradientDrawable){GradientDrawable shape=(GradientDrawable)gradient;ColorStateList colors=shape.getColor();if(colors!=null){int old=colors.getDefaultColor(),next=EditorsHubNativeSurface.color(old);if(old!=next){shape=(GradientDrawable)shape.mutate();shape.setColor(next);}}}
         Drawable bg=view.getBackground();if(view instanceof ViewGroup&&bg instanceof ColorDrawable){int old=((ColorDrawable)bg).getColor(),color=EditorsHubNativeSurface.color(old);if(old!=color)view.setBackgroundColor(color);}
     }
+    public static void panel(View root){if(root==null)return;control(root);if(root instanceof ViewGroup){ViewGroup group=(ViewGroup)root;for(int i=0;i<group.getChildCount();i++)panel(group.getChildAt(i));}}
     private static String name(View view){try{return view.getId()==View.NO_ID?"":view.getResources().getResourceEntryName(view.getId());}catch(android.content.res.Resources.NotFoundException e){return "";}}
     static GradientDrawable round(View view,int color,int radius){GradientDrawable shape=new GradientDrawable();shape.setColor(color);shape.setCornerRadius(dp(view,radius));return shape;}
     static int dp(View view,float value){return Math.round(value*view.getResources().getDisplayMetrics().density);}

@@ -34,9 +34,19 @@ public final class EditorsHubLabsLayout {
             LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-1,-2);sp.bottomMargin=dp(root,18);parent.addView(section,index,sp);
         }
         if(properties!=null){properties.setBackground(EditorsHubDialogs.round(properties,0xff171c23,12));properties.setPadding(dp(root,14),dp(root,14),dp(root,14),dp(root,14));ViewGroup.LayoutParams p=properties.getLayoutParams();if(p instanceof LinearLayout.LayoutParams){((LinearLayout.LayoutParams)p).weight=0;p.height=-2;properties.setLayoutParams(p);}}
+        propertyHeader(properties);
         arrangeAxes(content);
         wrapToolbars(content);
         ScrollView page=new ScrollView(context);page.setTag(PAGE);page.setFillViewport(false);page.setClipToPadding(false);page.setBackgroundColor(0xff12151a);page.addView(content,new FrameLayout.LayoutParams(-1,-2));return page;
+    }
+    private static void propertyHeader(View properties){
+        if(!(properties instanceof LinearLayout))return;LinearLayout sheet=(LinearLayout)properties;
+        if(sheet.getChildCount()==0||!(sheet.getChildAt(0) instanceof LinearLayout))return;
+        LinearLayout header=(LinearLayout)sheet.getChildAt(0);if(header.getChildCount()<2)return;
+        View title=header.getChildAt(0);header.removeView(title);Flow actions=new Flow(header.getContext());
+        while(header.getChildCount()>0){View action=header.getChildAt(0);header.removeView(action);if(action instanceof TextView&&"●".contentEquals(((TextView)action).getText())){((TextView)action).setText("Color");((TextView)action).setTextSize(12);action.setContentDescription("Choose object color");}actions.addView(action,new ViewGroup.MarginLayoutParams(-2,-2));}
+        header.setOrientation(LinearLayout.VERTICAL);header.addView(title,new LinearLayout.LayoutParams(-1,-2));header.addView(actions,new LinearLayout.LayoutParams(-1,-2));
+        if(title instanceof ViewGroup){ViewGroup group=(ViewGroup)title;for(int i=0;i<group.getChildCount();i++)if(group.getChildAt(i) instanceof TextView){TextView text=(TextView)group.getChildAt(i);text.setSingleLine(false);text.setMaxLines(2);}}
     }
     public static void outliner(View root){
         if(!(root instanceof LinearLayout))return;LinearLayout list=(LinearLayout)root;list.setOrientation(LinearLayout.VERTICAL);

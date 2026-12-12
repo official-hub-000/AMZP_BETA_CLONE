@@ -1312,6 +1312,8 @@
 
     invoke-static {p1}, Lcom/nextmotion/EditorsHubEditor;->install(Landroid/app/Activity;)V
 
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubAuxiliaryScreens;->attach(Landroid/app/Activity;)V
+
     return-void
 .end method
 

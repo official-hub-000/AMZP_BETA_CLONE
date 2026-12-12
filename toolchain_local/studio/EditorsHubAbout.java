@@ -52,7 +52,7 @@ public final class EditorsHubAbout {
             }
         }catch(java.io.IOException error){throw new IllegalStateException(error);}
         ScrollView scroll=new ScrollView(owner);TextView content=text(copy.toString(),12,palette.text,false);content.setPadding(dp(20),dp(12),dp(20),dp(20));content.setTextIsSelectable(true);scroll.setBackgroundColor(palette.bg);scroll.addView(content);
-        new AlertDialog.Builder(owner,EditorsHubTheme.dialogStyle(owner)).setTitle("Font licenses").setView(scroll).setPositiveButton(android.R.string.ok,null).show();
+        EditorsHubDialogs.show(new AlertDialog.Builder(owner,EditorsHubTheme.dialogStyle(owner)).setTitle("Font licenses").setView(scroll).setPositiveButton(android.R.string.ok,null));
     }
     private View button(String title,String icon,final Runnable action){
         LinearLayout row=new LinearLayout(owner);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(dp(14),dp(12),dp(14),dp(12));row.setMinimumHeight(dp(56));row.setBackground(shape());

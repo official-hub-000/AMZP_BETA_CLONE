@@ -38,17 +38,17 @@
     .prologue
     const/4 v7, 0x0
 
-    .line 237
+    .line 272
     invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
 
-    .line 234
+    .line 269
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubTools$Badge;->paths:Ljava/util/ArrayList;
 
-    .line 235
+    .line 270
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -57,12 +57,12 @@
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubTools$Badge;->paint:Landroid/graphics/Paint;
 
-    .line 236
+    .line 271
     const/16 v0, 0xff
 
     iput v0, p0, Lcom/nextmotion/EditorsHubTools$Badge;->alpha:I
 
-    .line 238
+    .line 273
     invoke-static {p1}, Lcom/nextmotion/EditorsHubTools;->iconPaths(I)Ljava/lang/String;
 
     move-result-object v0
@@ -80,14 +80,14 @@
     :goto_23
     if-lt v9, v11, :cond_26
 
-    .line 250
+    .line 285
     return-void
 
-    .line 238
+    .line 273
     :cond_26
     aget-object v1, v10, v9
 
-    .line 239
+    .line 274
     new-instance v0, Landroid/graphics/Path;
 
     invoke-direct {v0}, Landroid/graphics/Path;-><init>()V
@@ -104,31 +104,31 @@
 
     move v1, v7
 
-    .line 240
+    .line 275
     :goto_38
     array-length v2, v12
 
     if-lt v1, v2, :cond_44
 
-    .line 248
+    .line 283
     iget-object v1, p0, Lcom/nextmotion/EditorsHubTools$Badge;->paths:Ljava/util/ArrayList;
 
     invoke-virtual {v1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 238
+    .line 273
     add-int/lit8 v0, v9, 0x1
 
     move v9, v0
 
     goto :goto_23
 
-    .line 240
+    .line 275
     :cond_44
     add-int/lit8 v2, v1, 0x1
 
     aget-object v1, v12, v1
 
-    .line 241
+    .line 276
     const-string v3, "M"
 
     invoke-virtual {v3, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -157,7 +157,7 @@
 
     goto :goto_38
 
-    .line 242
+    .line 277
     :cond_64
     const-string v3, "L"
 
@@ -187,7 +187,7 @@
 
     goto :goto_38
 
-    .line 243
+    .line 278
     :cond_80
     const-string v3, "Q"
 
@@ -233,7 +233,7 @@
 
     goto :goto_38
 
-    .line 244
+    .line 279
     :cond_ac
     const-string v3, "C"
 
@@ -297,7 +297,7 @@
 
     goto/16 :goto_38
 
-    .line 245
+    .line 280
     :cond_ea
     const-string v3, "O"
 
@@ -337,7 +337,7 @@
 
     goto/16 :goto_38
 
-    .line 246
+    .line 281
     :cond_111
     const-string v3, "Z"
 
@@ -371,7 +371,7 @@
 
     const/high16 v5, 0x40000000    # 2.0f
 
-    .line 252
+    .line 287
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubTools$Badge;->getBounds()Landroid/graphics/Rect;
 
     move-result-object v0
@@ -394,7 +394,7 @@
 
     move-result v2
 
-    .line 253
+    .line 288
     invoke-virtual {v0}, Landroid/graphics/Rect;->exactCenterX()F
 
     move-result v3
@@ -419,7 +419,7 @@
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 254
+    .line 289
     iget-object v0, p0, Lcom/nextmotion/EditorsHubTools$Badge;->paint:Landroid/graphics/Paint;
 
     const/4 v1, -0x1
@@ -454,7 +454,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
 
-    .line 255
+    .line 290
     iget-object v0, p0, Lcom/nextmotion/EditorsHubTools$Badge;->paths:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
@@ -470,10 +470,10 @@
 
     invoke-virtual {p1, v2}, Landroid/graphics/Canvas;->restoreToCount(I)V
 
-    .line 256
+    .line 291
     return-void
 
-    .line 255
+    .line 290
     :cond_67
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -492,7 +492,7 @@
     .registers 2
 
     .prologue
-    .line 261
+    .line 296
     const/16 v0, 0x20
 
     return v0
@@ -502,7 +502,7 @@
     .registers 2
 
     .prologue
-    .line 260
+    .line 295
     const/16 v0, 0x20
 
     return v0
@@ -512,7 +512,7 @@
     .registers 2
 
     .prologue
-    .line 259
+    .line 294
     const/4 v0, -0x3
 
     return v0
@@ -522,7 +522,7 @@
     .registers 2
 
     .prologue
-    .line 257
+    .line 292
     iput p1, p0, Lcom/nextmotion/EditorsHubTools$Badge;->alpha:I
 
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubTools$Badge;->invalidateSelf()V
@@ -534,7 +534,7 @@
     .registers 3
 
     .prologue
-    .line 258
+    .line 293
     iget-object v0, p0, Lcom/nextmotion/EditorsHubTools$Badge;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;

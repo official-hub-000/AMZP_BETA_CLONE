@@ -208,6 +208,41 @@ public final class EditorsHubTools {
         }catch(Exception error){for(View tile:created)detach(tile);Log.e("EditorsHubTools","Keeping original object menu",error);return originals;}
         catch(LinkageError error){for(View tile:created)detach(tile);Log.e("EditorsHubTools","Keeping original object menu dependencies",error);return originals;}
     }
+    /** Single responsive Object/Element grid; original views/actions are retained.
+     * Separate from complete(), which owns the editor utility pager. */
+    public static void objectLayout(Context context,ViewGroup parent,View[] inventory){
+        if(parent==null||inventory==null||parent instanceof ObjectGrid)return;
+        ArrayList<View> cells=new ArrayList<View>();HashSet<String> keys=new HashSet<String>();
+        for(View tile:inventory)if(tile!=null)keep(tile,cells,keys);
+        collect(parent,cells,keys);
+        if(cells.size()<4)return;
+        ObjectGrid grid=new ObjectGrid(context);
+        for(View tile:cells){detach(tile);tile.setVisibility(View.VISIBLE);tile.setTranslationX(0);tile.setTranslationY(0);tile.setPadding(dp(context,6),dp(context,8),dp(context,6),dp(context,8));
+            android.graphics.drawable.GradientDrawable bg=new android.graphics.drawable.GradientDrawable();bg.setColor(0xff0d0e12);bg.setCornerRadius(dp(context,12));tile.setBackground(bg);tile.setMinimumWidth(0);tile.setMinimumHeight(0);formatObject(tile);grid.addView(tile,new ViewGroup.LayoutParams(-1,-2));}
+        parent.removeAllViews();parent.setPadding(dp(context,6),dp(context,6),dp(context,6),dp(context,12));parent.addView(grid,new ViewGroup.LayoutParams(-1,-2));
+        ViewGroup.LayoutParams lp=parent.getLayoutParams();if(lp!=null){lp.width=-1;lp.height=-2;parent.setLayoutParams(lp);}
+    }
+    private static void keep(View tile,ArrayList<View> cells,HashSet<String> keys){String k=key(tile);if(k.length()>0&&!"back".equals(k)&&keys.add(k))cells.add(tile);}
+    private static void collect(View view,ArrayList<View> cells,HashSet<String> keys){
+        if(!(view instanceof ViewGroup))return;
+        if(view.isClickable()&&label(view)!=null){keep(view,cells,keys);return;}
+        ViewGroup group=(ViewGroup)view;for(int i=0;i<group.getChildCount();i++)collect(group.getChildAt(i),cells,keys);
+    }
+    private static void formatObject(View view){
+        if(view instanceof TextView){TextView text=(TextView)view;text.setTextSize(12);text.setTextColor(0xffe9edf2);text.setGravity(Gravity.CENTER);text.setMaxLines(3);text.setMaxWidth(Integer.MAX_VALUE);text.setIncludeFontPadding(false);text.setPadding(0,0,0,0);}
+        if(view instanceof ImageView){ViewGroup.LayoutParams p=view.getLayoutParams();if(p!=null){p.width=dp(view.getContext(),38);p.height=dp(view.getContext(),38);view.setLayoutParams(p);}((ImageView)view).setScaleType(ImageView.ScaleType.FIT_CENTER);}
+        if(view instanceof LinearLayout)((LinearLayout)view).setGravity(Gravity.CENTER);
+        if(view instanceof ViewGroup){ViewGroup g=(ViewGroup)view;for(int i=0;i<g.getChildCount();i++)formatObject(g.getChildAt(i));}
+    }
+    private static final class ObjectGrid extends ViewGroup {
+        ObjectGrid(Context context){super(context);}
+        protected void onMeasure(int width,int height){int w=MeasureSpec.getSize(width),gap=dp(getContext(),8),cell=Math.max(1,(w-gap)/2),row=Math.max(dp(getContext(),104),Math.round(cell/1.55f));
+            for(int i=0;i<getChildCount();i++){View child=getChildAt(i);child.measure(MeasureSpec.makeMeasureSpec(cell,MeasureSpec.EXACTLY),MeasureSpec.makeMeasureSpec(0,MeasureSpec.UNSPECIFIED));row=Math.max(row,child.getMeasuredHeight());}
+            for(int i=0;i<getChildCount();i++)getChildAt(i).measure(MeasureSpec.makeMeasureSpec(cell,MeasureSpec.EXACTLY),MeasureSpec.makeMeasureSpec(row,MeasureSpec.EXACTLY));
+            int rows=(getChildCount()+1)/2;setMeasuredDimension(w,rows*row+Math.max(0,rows-1)*gap);}
+        protected void onLayout(boolean changed,int l,int t,int r,int b){int gap=dp(getContext(),8);for(int i=0;i<getChildCount();i++){View child=getChildAt(i);int x=(i%2)*(child.getMeasuredWidth()+gap),y=(i/2)*(child.getMeasuredHeight()+gap);child.layout(x,y,x+child.getMeasuredWidth(),y+child.getMeasuredHeight());}}
+        protected LayoutParams generateDefaultLayoutParams(){return new LayoutParams(-1,-2);}
+    }
     private static TextView findText(View view){if(view instanceof TextView)return (TextView)view;if(view instanceof ViewGroup){ViewGroup g=(ViewGroup)view;for(int i=0;i<g.getChildCount();i++){TextView text=findText(g.getChildAt(i));if(text!=null)return text;}}return null;}
     private static void labels(LinearLayout tile){
         for(int i=0;i<tile.getChildCount();i++){

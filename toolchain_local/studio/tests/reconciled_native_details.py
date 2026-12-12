@@ -15,6 +15,14 @@ def methods(text):return {m[1]:m[0] for m in re.finditer(r'^\.method ([^\n]+)\n.
 def displays(text):
  return re.sub(r'invoke-(?:virtual|static)(/range)? (\{[^}]+\}), L(?:android/app/(?:AlertDialog\$Builder|AlertDialog|Dialog)|com/nextmotion/EditorsHubDialogs);->show\([^)]*\)(?:Landroid/app/AlertDialog;|V)',r'DISPLAY\1 \2',text)
 allowed={
+ 'smali_classes10/com/amzp/home/HomeCardController.smali':{'public onActivityResumed(Landroid/app/Activity;)V'},
+ 'smali_classes10/com/amzp/labs/LabsHostActivity.smali':{'protected onCreate(Landroid/os/Bundle;)V','protected onResume()V'},
+ 'smali_classes9/com/nextmotion/cqva.smali':{'public static open(Landroid/app/Activity;)V','static row(Lcom/nextmotion/dwn;Lcom/nextmotion/bivd;)Landroid/view/View;'},
+ 'smali_classes9/com/nextmotion/scdf.smali':{'public static open(Landroid/app/Activity;)V'},
+ 'smali_classes9/com/nextmotion/fcgk.smali':{'open()V'},
+ 'smali_classes9/com/nextmotion/loz.smali':{'public static open(Landroid/view/View;)V'},
+ 'smali_classes9/com/nextmotion/ezfmv.smali':{'public static oo(Landroid/content/Context;Landroid/view/ViewGroup;[Landroid/view/View;)V'},
+ 'smali_classes9/com/nextmotion/mhpb.smali':{'public static attachAddMenu(Landroid/view/View;)V'},
  'smali_classes7/com/alightcreative/app/motion/activities/edit/widgets/TimelineLayoutManager.smali':{'private final '+n+'()'+t for n,t in [('yQ','Landroid/graphics/Paint;'),('xIG','Landroid/graphics/Paint;'),('ed','Landroid/graphics/Paint;'),('UU','Landroid/graphics/Paint;'),('BCj','I'),('X8','I')]},
  'smali_classes10/com/goldmotion/labs/GmLabsPage.smali':{'private static build(Landroid/app/Activity;)Landroid/view/View;','private static syncOutliner(Landroid/app/Activity;)V','private static openAddMenu(Landroid/app/Activity;Landroid/view/View;)V'},
  'smali_classes10/com/goldmotion/labs/GmLabsPage$MaxScrollView.smali':{'protected onMeasure(II)V'},

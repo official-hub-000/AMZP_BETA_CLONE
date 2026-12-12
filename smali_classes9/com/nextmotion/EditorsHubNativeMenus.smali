@@ -258,7 +258,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_8d
+    if-eqz v0, :cond_92
 
     const-string v0, "Performance"
 
@@ -274,7 +274,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_90
+    if-eqz v0, :cond_95
 
     iget-object v0, v1, Lcom/nextmotion/EditorsHubSheet;->body:Landroid/widget/LinearLayout;
 
@@ -282,25 +282,29 @@
 
     .line 25
     :goto_89
+    iget-object v0, v1, Lcom/nextmotion/EditorsHubSheet;->body:Landroid/widget/LinearLayout;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDialogs;->panel(Landroid/view/View;)V
+
     invoke-virtual {v1}, Lcom/nextmotion/EditorsHubSheet;->show()V
 
     goto :goto_13
 
     .line 21
-    :cond_8d
+    :cond_92
     const-string v0, "Feature Control"
 
     goto :goto_78
 
     .line 23
-    :cond_90
+    :cond_95
     const-string v0, "features"
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_a3
+    if-eqz v0, :cond_a8
 
     iget-object v0, v1, Lcom/nextmotion/EditorsHubSheet;->body:Landroid/widget/LinearLayout;
 
@@ -313,7 +317,7 @@
     goto :goto_89
 
     .line 24
-    :cond_a3
+    :cond_a8
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "Unknown native menu"
@@ -321,9 +325,9 @@
     invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
     throw v0
-    :try_end_ab
-    .catch Ljava/lang/RuntimeException; {:try_start_3b .. :try_end_ab} :catch_25
-    .catch Ljava/lang/LinkageError; {:try_start_3b .. :try_end_ab} :catch_36
+    :try_end_b0
+    .catch Ljava/lang/RuntimeException; {:try_start_3b .. :try_end_b0} :catch_25
+    .catch Ljava/lang/LinkageError; {:try_start_3b .. :try_end_b0} :catch_36
 .end method
 
 .method private static theme(Landroid/app/Activity;)V

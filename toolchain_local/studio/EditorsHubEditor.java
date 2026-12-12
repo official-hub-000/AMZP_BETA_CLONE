@@ -53,7 +53,7 @@ public final class EditorsHubEditor implements ViewTreeObserver.OnGlobalLayoutLi
             EditorsHubEditorGeometry layout=EditorsHubEditorGeometry.phone(root.getWidth()/density,root.getHeight()/density,(float)scene.getWidth()/scene.getHeight(),context,adding);
             applying=true;
             height(preview,Math.round(layout.preview*density));
-            height(timeline,Math.round((layout.timeline+layout.sheet)*density));
+            height(timeline,0); // MATCH_CONSTRAINT between transport and bottom; never shift ruler above transport
             if(context){
                 View target=visible(add)?add:sheet;
                 height(target,Math.round(layout.sheet*density));
@@ -67,7 +67,7 @@ public final class EditorsHubEditor implements ViewTreeObserver.OnGlobalLayoutLi
         finally{applying=false;}
     }
     private static void height(View view,int value){
-        if(view==null||value<=0)return;
+        if(view==null||value<0)return;
         ViewGroup.LayoutParams p=view.getLayoutParams();
         if(p!=null&&Math.abs(p.height-value)>1){p.height=value;view.setLayoutParams(p);}
     }

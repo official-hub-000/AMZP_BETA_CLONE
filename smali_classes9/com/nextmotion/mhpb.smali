@@ -878,7 +878,7 @@
 
     invoke-static {v0, v2, v5}, Lcom/nextmotion/ezfmv;->oo(Landroid/content/Context;Landroid/view/ViewGroup;[Landroid/view/View;)V
 
-    invoke-static {v2}, Lcom/nextmotion/rhdij;->room(Landroid/view/ViewGroup;)V
+    # ObjectGrid measures its own two-column tile heights; do not apply the legacy 4-column shrink pass.
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_2
 

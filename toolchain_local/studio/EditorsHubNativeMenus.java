@@ -22,7 +22,7 @@ public final class EditorsHubNativeMenus {
             if("performance".equals(menu))rhyy.add(owner,sheet.body);
             else if("features".equals(menu))vhsnz.build(owner,sheet.body,new fcgk(owner));
             else throw new IllegalArgumentException("Unknown native menu");
-            sheet.show();
+            EditorsHubDialogs.panel(sheet.body);sheet.show();
         }catch(RuntimeException error){failure(owner,error);}catch(LinkageError error){failure(owner,error);}
     }
     private static newv find(View view){
