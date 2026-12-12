@@ -1,0 +1,19 @@
+{
+  "app": "aurea",
+  "tool": "JADX 1.1.0",
+  "jobs": {
+    "classes.dex": {
+      "status": "finished_with_errors",
+      "startedEpoch": 1797114620.0831752,
+      "inputSha256": "d3f9c1bbf347fc35cb2290531f5fe179f700536bd1ff26059dc36cccf817d7e9",
+      "output": ".local/reference_recovery/aurea/java/classes",
+      "exitCode": 0,
+      "javaFiles": 12383,
+      "endedEpoch": 1797114695.4250689,
+      "errorLogEntries": 6,
+      "reportedJadxErrors": 118,
+      "checkpoint": "reference-checkpoints/aurea-java-classes.zip"
+    }
+  },
+  "fullRecoveryVerified": false
+}

@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubProjectLibrary;->chooseSort()V
+    value = Lcom/nextmotion/EditorsHubProjectLibrary;->projectOptions()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,18 +20,14 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
-.field private final synthetic val$index:I
-
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubProjectLibrary;I)V
-    .registers 3
+.method constructor <init>(Lcom/nextmotion/EditorsHubProjectLibrary;)V
+    .registers 2
 
     .prologue
-    .line 124
+    .line 123
     iput-object p1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$12;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
-
-    iput p2, p0, Lcom/nextmotion/EditorsHubProjectLibrary$12;->val$index:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -41,19 +37,13 @@
 
 # virtual methods
 .method public run()V
-    .registers 3
+    .registers 2
 
     .prologue
-    .line 124
+    .line 123
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$12;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
-    iget v1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$12;->val$index:I
-
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$8(Lcom/nextmotion/EditorsHubProjectLibrary;I)V
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$12;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$5(Lcom/nextmotion/EditorsHubProjectLibrary;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$3(Lcom/nextmotion/EditorsHubProjectLibrary;)V
 
     return-void
 .end method

@@ -1,0 +1,132 @@
+{
+  "app": "aurea",
+  "tool": "angr 9.2.213",
+  "jobs": {
+    ".local/reference_recovery/aurea/native/lib/arm64-v8a/libsurface_util_jni.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797114669.997896,
+      "inputSha256": "ee3f0d56f81cc0a301db32dc4fd51274c3216733b4c40172768e38bc5049a265",
+      "output": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libsurface_util_jni.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libsurface_util_jni.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797114671.2956462,
+        "discoveredFunctions": 8,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797114671.7922082,
+      "checkpoint": "reference-checkpoints/aurea-arm64-v8a-libsurface_util_jni.so.zip"
+    },
+    ".local/reference_recovery/aurea/native/lib/arm64-v8a/libandroidx.graphics.path.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797114671.7926881,
+      "inputSha256": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+      "output": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libandroidx.graphics.path.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libandroidx.graphics.path.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797114673.3674738,
+        "discoveredFunctions": 22,
+        "processed": 22,
+        "recovered": 21,
+        "failed": 1,
+        "updatedEpoch": 1797114686.702838,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797114687.7847555,
+      "checkpoint": "reference-checkpoints/aurea-arm64-v8a-libandroidx.graphics.path.so.zip"
+    },
+    ".local/reference_recovery/aurea/native/lib/arm64-v8a/libimage_processing_util_jni.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797114687.7853274,
+      "inputSha256": "3e0071afcdc7e321f839e196d266014182f18d0988e4455acc9857a085b2184e",
+      "output": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libimage_processing_util_jni.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libimage_processing_util_jni.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797114690.0131721,
+        "discoveredFunctions": 53,
+        "processed": 53,
+        "recovered": 45,
+        "failed": 8,
+        "updatedEpoch": 1797114765.8063512,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797114767.088362,
+      "checkpoint": "reference-checkpoints/aurea-arm64-v8a-libimage_processing_util_jni.so.zip"
+    },
+    ".local/reference_recovery/aurea/native/lib/arm64-v8a/libarcore_sdk_c.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797114795.7611158,
+      "inputSha256": "28b4651be4dd0682fc8ab424759c2043cfbb6e62e8ecf9a8cc348c4e3d145af3",
+      "output": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libarcore_sdk_c.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libarcore_sdk_c.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797114796.4583008,
+        "discoveredFunctions": 361,
+        "processed": 361,
+        "recovered": 361,
+        "failed": 0,
+        "updatedEpoch": 1797114832.365141,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797114833.040832,
+      "checkpoint": "reference-checkpoints/aurea-arm64-v8a-libarcore_sdk_c.so.zip"
+    },
+    ".local/reference_recovery/aurea/native/lib/arm64-v8a/libarcore_sdk_jni.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797114833.044951,
+      "inputSha256": "a4f04022337ae3cda065864868408326d1a36070cff6d9dd7171f9b292900b52",
+      "output": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libarcore_sdk_jni.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libarcore_sdk_jni.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797114834.4375098,
+        "discoveredFunctions": 347,
+        "processed": 347,
+        "recovered": 347,
+        "failed": 0,
+        "updatedEpoch": 1797114957.1395376,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797114959.8995042,
+      "checkpoint": "reference-checkpoints/aurea-arm64-v8a-libarcore_sdk_jni.so.zip"
+    },
+    ".local/reference_recovery/aurea/native/lib/arm64-v8a/libc++_shared.so": {
+      "status": "incomplete",
+      "startedEpoch": 1797114624.9706979,
+      "inputSha256": "cd61762848882a16c8244c964a6f396c0caa0b440588a210ce9cc4ab0e6d9f0c",
+      "output": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libc++_shared.so.analysis",
+      "exitCode": 1,
+      "endedEpoch": 1797114625.7053747
+    },
+    ".local/reference_recovery/aurea/native/lib/arm64-v8a/libxeno_native.so": {
+      "status": "incomplete",
+      "startedEpoch": 1797114625.706512,
+      "inputSha256": "c0b36a1083803fcc7f7ade803120eb76e34eb2df07cf6af91ddbe25db400e2e2",
+      "output": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libxeno_native.so.analysis",
+      "exitCode": 1,
+      "endedEpoch": 1797114626.63614
+    },
+    ".local/reference_recovery/aurea/native/lib/arm64-v8a/libaurea.so": {
+      "status": "incomplete",
+      "startedEpoch": 1797114626.6371152,
+      "inputSha256": "dff46412a1f953790d93daef773fe17f730ab3da7d5fea4a6696651915043589",
+      "output": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libaurea.so.analysis",
+      "exitCode": 1,
+      "endedEpoch": 1797114627.3657787
+    }
+  },
+  "fullRecoveryVerified": false
+}

@@ -34,7 +34,6 @@ public final class EditorsHubProjectLibrary {
         void delete(ProjectInfo.A project);
         void create();
         void imports();
-        void legacy();
         void tools();
         void settings();
     }
@@ -83,8 +82,8 @@ public final class EditorsHubProjectLibrary {
         TextView empty=text("No matching projects",14,MUTED,false);empty.setGravity(Gravity.CENTER);empty.setPadding(dp(20),dp(30),dp(20),dp(30));
         listArea.addView(list,new FrameLayout.LayoutParams(-1,-1));listArea.addView(empty,new FrameLayout.LayoutParams(-1,-1));list.setEmptyView(empty);
         root.addView(listArea,new LinearLayout.LayoutParams(-1,0,1));
-        TextView manage=button("More project actions",new Runnable(){public void run(){close();actions.legacy();}});
-        manage.setContentDescription("Open retained project manager for folders, rename, selection and export");add(root,manage,4,8);
+        TextView manage=button("More project options",new Runnable(){public void run(){projectOptions();}});
+        manage.setContentDescription("Project options: sort, filter, create and import without leaving Projects");add(root,manage,4,8);
         LinearLayout nav=row();
         nav.addView(button("Home",new Runnable(){public void run(){close();}}),weight(0));
         TextView selected=button("Projects",new Runnable(){public void run(){refresh();}});selected.setTextColor(LIME);selected.setSelected(true);nav.addView(selected,weight(2));
@@ -119,6 +118,25 @@ public final class EditorsHubProjectLibrary {
         if(actionSheet!=null)actionSheet.dialog.dismiss();
         actionSheet=new EditorsHubSheet(owner,title,false);return actionSheet;
     }
+    private void projectOptions(){
+        final EditorsHubSheet sheet=menu("Project options");
+        sheet.option("slider_horizontal_3","Sort projects","Recently modified, oldest first or name",new Runnable(){public void run(){chooseSort();}});
+        String[] labels={"Show all","Show projects","Show elements"};
+        for(int i=0;i<labels.length;i++){
+            final int value=i;
+            sheet.action(labels[i],filter==i?"Selected":null,new Runnable(){public void run(){filter=value;apply();}});
+        }
+        sheet.option("plus","New project","Choose project settings",new Runnable(){public void run(){close();actions.create();}});
+        sheet.option("square_and_arrow_down","Import project","Import a project ZIP or link",new Runnable(){public void run(){close();actions.imports();}});
+        sheet.show();
+    }
+    private void details(final ProjectInfo.A project){
+        final EditorsHubSheet sheet=menu("Project details");
+        String modified=java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM,java.text.DateFormat.SHORT).format(new java.util.Date(project.getLastModified()));
+        TextView description=EditorsHubUi.label(owner,EditorsHubProjectQuery.title(project.getTitle())+"\n\n"+project.getWidth()+" × "+project.getHeight()+" px · "+java.math.BigDecimal.valueOf(project.getFphs(),2).stripTrailingZeros().toPlainString()+" fps\nModified "+modified,14,400,22,palette.text);
+        description.setTextIsSelectable(true);sheet.body.addView(description);
+        sheet.action("Back to project actions",null,new Runnable(){public void run(){options(project);}});sheet.show();
+    }
     private void chooseSort(){
         final EditorsHubSheet sheet=menu("Sort projects");String[] labels={"Recently modified","Oldest first","Name A–Z"};
         for(int i=0;i<labels.length;i++){final int index=i;sheet.action(labels[i],i==sort?"Selected":null,new Runnable(){public void run(){sort=index;apply();}});}sheet.show();
@@ -127,7 +145,7 @@ public final class EditorsHubProjectLibrary {
         EditorsHubSheet sheet=menu(EditorsHubProjectQuery.title(project.getTitle()));
         sheet.option("play_fill","Open","Continue editing this project",new Runnable(){public void run(){close();actions.open(project);}});
         sheet.option("square_on_square","Duplicate","Create a separate copy",new Runnable(){public void run(){close();actions.duplicate(project);}});
-        sheet.option("slider_horizontal_3","More project actions","Folders, selection and export",new Runnable(){public void run(){close();actions.legacy();}});
+        sheet.option("info_circle","Project details","Dimensions, frame rate and last modified",new Runnable(){public void run(){details(project);}});
         TextView delete=sheet.action("Delete project","Confirmation required",new Runnable(){public void run(){confirmDelete(project);}});delete.setTextColor(palette.danger);
         sheet.show();
     }

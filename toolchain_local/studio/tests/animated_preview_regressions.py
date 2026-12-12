@@ -30,7 +30,7 @@ for path in paths:
   offset+=8+size+(size&1)
  check(animated and frames>=2,'not an animated demo: '+path)
 for token in ['new AlertDialog.Builder','setItems(','setSingleChoiceItems(']:check(token not in menus,'old owned project popup survives: '+token)
-for token in ['new EditorsHubSheet(owner,title,false)','actions.open(project)','actions.duplicate(project)','confirmDelete(project)','actions.legacy()','actions.delete(project)','Continue to delete','Keep project','actionSheet.dialog.dismiss()']:
+for token in ['new EditorsHubSheet(owner,title,false)','actions.open(project)','actions.duplicate(project)','confirmDelete(project)','projectOptions()','details(project)','actions.delete(project)','Continue to delete','Keep project','actionSheet.dialog.dismiss()']:
  check(token in menus,'project menu native callback/confirmation: '+token)
 for token in ['setBackgroundDrawable(new ColorDrawable(palette.bg))','root.setBackgroundColor(palette.bg)','owner instanceof com.alightcreative.app.motion.activities.main.MainActivity','owner instanceof com.alightcreative.app.motion.activities.EditActivity','statusBarBackground','navigationBarBackground','if(flags!=desired)']:
  check(token in chrome,'bar backing/ownership/idempotence: '+token)

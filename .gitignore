@@ -5,3 +5,13 @@ toolchain_local/ref_classes7.dex
 # Local validation runtimes and scratch artifacts
 .local/
 .venv/
+
+# Local worker locks (status JSON files are durable checkpoints)
+reference-analysis/*.lock
+
+# Private generated decompilation text archives (not application source)
+reference-checkpoints/
+
+# Private Drive provenance and backup IDs
+reference-analysis/drive-originals.json
+reference-analysis/drive-backup.json

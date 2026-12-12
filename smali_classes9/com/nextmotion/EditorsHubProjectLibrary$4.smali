@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 72
+    .line 71
     iput-object p1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$4;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 2
 
     .prologue
-    .line 72
+    .line 71
     return-void
 .end method
 
@@ -48,7 +48,7 @@
     .registers 5
 
     .prologue
-    .line 72
+    .line 71
     return-void
 .end method
 
@@ -56,7 +56,7 @@
     .registers 7
 
     .prologue
-    .line 72
+    .line 71
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$4;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
     invoke-interface {p1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;

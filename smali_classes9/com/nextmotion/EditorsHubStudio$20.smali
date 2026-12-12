@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 349
+    .line 348
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$20;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     iput p2, p0, Lcom/nextmotion/EditorsHubStudio$20;->val$route:I
@@ -48,14 +48,14 @@
 
     const/4 v2, -0x1
 
-    .line 349
+    .line 348
     iget v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->val$route:I
 
     if-ne v0, v2, :cond_e
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$22(Lcom/nextmotion/EditorsHubStudio;)I
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$21(Lcom/nextmotion/EditorsHubStudio;)I
 
     move-result v0
 
@@ -68,7 +68,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$22(Lcom/nextmotion/EditorsHubStudio;)I
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$21(Lcom/nextmotion/EditorsHubStudio;)I
 
     move-result v0
 
@@ -85,7 +85,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$22(Lcom/nextmotion/EditorsHubStudio;)I
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$21(Lcom/nextmotion/EditorsHubStudio;)I
 
     move-result v0
 
@@ -102,7 +102,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$22(Lcom/nextmotion/EditorsHubStudio;)I
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$21(Lcom/nextmotion/EditorsHubStudio;)I
 
     move-result v0
 
@@ -115,7 +115,7 @@
     :cond_37
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$32(Lcom/nextmotion/EditorsHubStudio;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$31(Lcom/nextmotion/EditorsHubStudio;)V
 
     iget v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->val$route:I
 
@@ -123,7 +123,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$20;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$25(Lcom/nextmotion/EditorsHubStudio;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$24(Lcom/nextmotion/EditorsHubStudio;)V
 
     goto :goto_36
 

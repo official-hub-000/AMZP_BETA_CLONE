@@ -140,42 +140,6 @@
     return-void
 .end method
 
-.method public legacy()V
-    .registers 2
-
-    .prologue
-    .line 179
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$4;->this$0:Lcom/nextmotion/EditorsHubStudio;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$10(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubNavigationState;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubNavigationState;->requestLegacy()V
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$4;->this$0:Lcom/nextmotion/EditorsHubStudio;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$3(Lcom/nextmotion/EditorsHubStudio;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
-
-    move-result-object v0
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubLibraryChrome;->install(Lcom/alightcreative/app/motion/activities/main/MainActivity;)V
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$4;->this$0:Lcom/nextmotion/EditorsHubStudio;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$3(Lcom/nextmotion/EditorsHubStudio;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
-
-    move-result-object v0
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubNativeBridge;->projects(Lcom/alightcreative/app/motion/activities/main/MainActivity;)V
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$4;->this$0:Lcom/nextmotion/EditorsHubStudio;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$21(Lcom/nextmotion/EditorsHubStudio;)V
-
-    return-void
-.end method
-
 .method public open(Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
     .registers 4
 
@@ -227,7 +191,7 @@
     .registers 3
 
     .prologue
-    .line 181
+    .line 180
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$4;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     const/4 v1, 0x4
@@ -241,7 +205,7 @@
     .registers 3
 
     .prologue
-    .line 180
+    .line 179
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$4;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     const/4 v1, 0x3

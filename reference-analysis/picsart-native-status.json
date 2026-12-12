@@ -1,0 +1,37 @@
+{
+  "app": "picsart",
+  "tool": "angr 9.2.213",
+  "jobs": {
+    ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libbugsnag-root-detection.so": {
+      "status": "incomplete",
+      "startedEpoch": 1797114627.3665743,
+      "inputSha256": "be7f38a6a03eb090dacb478715b6abde83c0054a493fe169008fa497a4d10878",
+      "output": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libbugsnag-root-detection.so.analysis",
+      "exitCode": 1,
+      "endedEpoch": 1797114627.9554498
+    },
+    ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libgecore.so": {
+      "status": "incomplete",
+      "startedEpoch": 1797114627.9558644,
+      "inputSha256": "93d32a3b1c8a50f9f9fe7730401050fe0a0c833be4f4fb36eac5c9e97cf673d6",
+      "output": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libgecore.so.analysis",
+      "exitCode": 1,
+      "endedEpoch": 1797114628.8870192
+    },
+    ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libsmudgetool.so": {
+      "status": "incomplete",
+      "startedEpoch": 1797114628.8875241,
+      "inputSha256": "96af4595cfbec6d05bd318ac3ebcccfd1955f111768a62b77b4f23e8a287d10c",
+      "output": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libsmudgetool.so.analysis",
+      "exitCode": 1,
+      "endedEpoch": 1797114629.6665022
+    },
+    ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libbucketfill.so": {
+      "status": "running",
+      "startedEpoch": 1797114629.6670377,
+      "inputSha256": "10b5dac06e8de76e3a48b2cfcc86973ab4fd9659ebbd7e12a8b5a83bbdbc994f",
+      "output": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libbucketfill.so.analysis"
+    }
+  },
+  "fullRecoveryVerified": false
+}

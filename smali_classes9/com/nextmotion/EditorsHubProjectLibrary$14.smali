@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubProjectLibrary;->options(Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
+    value = Lcom/nextmotion/EditorsHubProjectLibrary;->projectOptions()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,18 +20,14 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
-.field private final synthetic val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
-
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubProjectLibrary;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
-    .registers 3
+.method constructor <init>(Lcom/nextmotion/EditorsHubProjectLibrary;)V
+    .registers 2
 
     .prologue
     .line 129
     iput-object p1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$14;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
-
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubProjectLibrary$14;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -41,7 +37,7 @@
 
 # virtual methods
 .method public run()V
-    .registers 3
+    .registers 2
 
     .prologue
     .line 129
@@ -55,9 +51,7 @@
 
     move-result-object v0
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$14;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
-
-    invoke-interface {v0, v1}, Lcom/nextmotion/EditorsHubProjectLibrary$Actions;->duplicate(Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
+    invoke-interface {v0}, Lcom/nextmotion/EditorsHubProjectLibrary$Actions;->create()V
 
     return-void
 .end method

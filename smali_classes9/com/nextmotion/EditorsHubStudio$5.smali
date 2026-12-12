@@ -23,7 +23,7 @@
     .registers 3
 
     .prologue
-    .line 187
+    .line 186
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$5;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-direct {p0, p2}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
@@ -37,10 +37,10 @@
     .registers 4
 
     .prologue
-    .line 189
+    .line 188
     invoke-super {p0, p1}, Landroid/widget/FrameLayout;->onWindowFocusChanged(Z)V
 
-    .line 191
+    .line 190
     if-eqz p1, :cond_55
 
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubStudio$5;->getVisibility()I
@@ -72,7 +72,7 @@
     :cond_21
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$5;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$22(Lcom/nextmotion/EditorsHubStudio;)I
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$21(Lcom/nextmotion/EditorsHubStudio;)I
 
     move-result v0
 
@@ -82,7 +82,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$5;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$23(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubWorkspace;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$22(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubWorkspace;
 
     move-result-object v0
 
@@ -90,7 +90,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$5;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$23(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubWorkspace;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$22(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubWorkspace;
 
     move-result-object v0
 
@@ -99,7 +99,7 @@
     :cond_3b
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$5;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$22(Lcom/nextmotion/EditorsHubStudio;)I
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$21(Lcom/nextmotion/EditorsHubStudio;)I
 
     move-result v0
 
@@ -109,7 +109,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$5;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$24(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubWorkspace;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$23(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubWorkspace;
 
     move-result-object v0
 
@@ -117,13 +117,13 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$5;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$24(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubWorkspace;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$23(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubWorkspace;
 
     move-result-object v0
 
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubWorkspace;->refresh()V
 
-    .line 192
+    .line 191
     :cond_55
     return-void
 .end method

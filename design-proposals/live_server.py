@@ -28,7 +28,7 @@ def ledger(path):
   for line in lines:
    try:r=json.loads(line)
    except ValueError:continue
-   addr=r.get('address');success=r.get('status')=='decompiled';c['rows'][addr]=r.get('status')
+   addr=r.get('address');success=r.get('status') in ('decompiled','recovered');c['rows'][addr]=r.get('status')
    if success:c['recovered'].add(addr)
    c['recent'].append({'function':str(r.get('name','unknown'))[:150],'address':hex(addr) if isinstance(addr,int) else str(addr),'status':'Recovered' if success else 'Needs review','seconds':r.get('seconds')})
   c['recent']=c['recent'][-6:]
@@ -46,7 +46,41 @@ def active_jobs():
   except OSError:pass
  return result
 
+def recovery_data(name):
+ inventory=read_json(REPO/f'reference-analysis/{name}-inventory.json',{}) or {}
+ native=read_json(REPO/f'reference-analysis/{name}-native-status.json',{}) or {}
+ java=read_json(REPO/f'reference-analysis/{name}-java-status.json',{}) or {}
+ live_native=live_java=False;queue_live=False
+ for process in Path('/proc').iterdir():
+  if not process.name.isdigit():continue
+  try:
+   args=[v.decode(errors='replace') for v in (process/'cmdline').read_bytes().split(b'\0') if v]
+   if not args:continue
+   if 'python' in Path(args[0]).name:
+    if any(v.endswith('run_native.py') for v in args[1:]):queue_live=True
+    if any(v.endswith('native_library.py') for v in args[1:]) and any('/reference_recovery/'+name+'/' in v for v in args):live_native=True
+   if Path(args[0]).name=='java' and 'jadx.cli.JadxCLI' in args and any('/reference_recovery/'+name+'/' in v for v in args):live_java=True
+  except OSError:pass
+ total=attempted=recovered=failed=completed=0;last=None;details=[];recent=[]
+ for library in inventory.get('libraries',[]):
+  path=REPO/library['path'];folder=path.parent/(path.name+'.analysis')
+  progress=read_json(folder/'progress.json',{}) or {};stats=ledger(folder/'functions.jsonl')
+  count=progress.get('discoveredFunctions',0);total+=count;attempted+=stats['attempted'];recovered+=stats['recovered'];failed+=stats['failed']
+  if progress.get('complete'):completed+=1
+  stamp=stats['updated']
+  if stamp and (last is None or stamp>last):last=stamp;recent=stats['recent']
+  job=native.get('jobs',{}).get(library['path'],{})
+  details.append({'name':path.name+' ('+library['abi']+')','total':count,'attempted':stats['attempted'],'recovered':stats['recovered'],'failed':stats['failed'],'state':progress.get('phase',job.get('status','queued'))})
+ if live_native:state='Running';phase='Native C-like recovery (angr)'
+ elif live_java:state='Running';phase='DEX to Java recovery (JADX)'
+ elif completed==len(details) and details:state='Needs review';phase='Discovered native set processed; not verified original source'
+ elif native.get('jobs') and not any(j.get('status')=='running' for j in native['jobs'].values()):state='Needs review';phase='Incomplete native attempts; queued retry' if queue_live else 'Incomplete native attempts; worker inactive'
+ elif queue_live:state='Queued';phase='Native queue: Aurea → PicsArt → Lightroom'
+ else:state='Worker inactive';phase='Recovered inputs; workers inactive'
+ return {'id':name,'name':{'aurea':'Aurea','picsart':'PicsArt','lightroom':'Lightroom'}[name],'state':state,'phase':phase,'knownFunctions':total,'attempted':attempted,'recovered':recovered,'failed':failed,'libraries':len(details),'completedLibraries':completed,'lastWrite':last,'bytecodeDecoded':False,'nativeDisassembly':False,'recent':recent,'libraryDetails':details,'nativeWorkerDetected':live_native,'queued':not live_native and not live_java and queue_live,'javaStatus':java,'originalSourceRecovered':False}
+
 def app_data(name,jobs):
+ if (REPO/f'reference-analysis/{name}-inventory.json').exists():return recovery_data(name)
  root=REPO/'.local'/('aurea_re' if name=='aurea' else 'reference_apps/'+name)
  native=root/'full/native';inventory=read_json(native/'inventory.json',[]) or []
  queue=read_json(root/'native_queue_status.json',{}) or {}
@@ -88,7 +122,7 @@ class Handler(SimpleHTTPRequestHandler):
    try:body=json.dumps(snapshot()).encode();code=200
    except Exception:body=json.dumps({'error':'Progress snapshot unavailable; retrying does not change jobs.'}).encode();code=503
    self.send_response(code);self.send_header('Content-Type','application/json');self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body);return
-  if self.path.split('?')[0] in ('/','/index'):self.path='/studio.html'
+  if self.path.split('?')[0] in ('/','/index'):self.path='/progress.html'
   super().do_GET()
  def end_headers(self):
   self.send_header('X-Content-Type-Options','nosniff');self.send_header('Cache-Control','no-store');super().end_headers()
