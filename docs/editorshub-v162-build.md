@@ -41,3 +41,10 @@ Back up projects, then install as an update without uninstalling first.
 No adb, Android emulator or KVM device is available in this environment. No physical or emulated tap-through occurred. Source/model tests do not prove Android layout, animation, tool execution, project save/reopen, exports, online providers, keyboard behavior, or visual parity across every native screen. Existing batch/folder-manager content, editor/3D details and all online/native workflows remain retained, not replaced by a new implementation. This release must not be described as deletion of every old layout, pixel-perfect whole-app completion, or an exhaustive button audit.
 
 Package evidence: `docs/editorshub-v162-package-validation.json`.
+
+## Publication confirmed
+
+- GitHub Actions run `49017015293`: success; download checksum/size verification and release upload completed.
+- Release tag: `editorshub-v162-full-app`, public prerelease, target `a1d59eef13acbb9094893491ceacbadcc7d723a3`.
+- Asset: `AMZP_3dlabs_v162.apk`, 94,174,584 bytes.
+- Direct download: https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v162-full-app/AMZP_3dlabs_v162.apk
