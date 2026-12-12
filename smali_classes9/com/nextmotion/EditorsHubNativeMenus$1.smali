@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 39
+    .line 41
     iput-object p1, p0, Lcom/nextmotion/EditorsHubNativeMenus$1;->val$owner:Landroid/app/Activity;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubNativeMenus$1;->val$value:Ljava/lang/String;
@@ -44,13 +44,13 @@
     .registers 3
 
     .prologue
-    .line 40
+    .line 42
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNativeMenus$1;->val$owner:Landroid/app/Activity;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubNativeMenus$1;->val$value:Ljava/lang/String;
 
     invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubTheme;->select(Landroid/app/Activity;Ljava/lang/String;)V
 
-    .line 41
+    .line 43
     return-void
 .end method

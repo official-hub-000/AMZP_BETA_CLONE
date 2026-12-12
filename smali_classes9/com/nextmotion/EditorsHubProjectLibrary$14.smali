@@ -3,12 +3,12 @@
 .source "EditorsHubProjectLibrary.java"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubProjectLibrary;->confirmDelete(Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
+    value = Lcom/nextmotion/EditorsHubProjectLibrary;->options(Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 132
+    .line 129
     iput-object p1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$14;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubProjectLibrary$14;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
@@ -40,11 +40,11 @@
 
 
 # virtual methods
-.method public onClick(Landroid/content/DialogInterface;I)V
-    .registers 5
+.method public run()V
+    .registers 3
 
     .prologue
-    .line 133
+    .line 129
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$14;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->close()V
@@ -57,8 +57,7 @@
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$14;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
 
-    invoke-interface {v0, v1}, Lcom/nextmotion/EditorsHubProjectLibrary$Actions;->delete(Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
+    invoke-interface {v0, v1}, Lcom/nextmotion/EditorsHubProjectLibrary$Actions;->duplicate(Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
 
-    .line 134
     return-void
 .end method

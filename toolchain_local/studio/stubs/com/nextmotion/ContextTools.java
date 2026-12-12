@@ -10,7 +10,7 @@ final class lyq {static void open(View view){}}
 final class srpi {public static void open(View view){}}
 final class yjke {static void open(View view){}}
 final class scl {public static void show(View view){}}
-final class FxPack {public static void showFilters(Activity owner){}public static void showVideoFx(Activity owner){}}
+
 final class tpll {public static void show(androidx.recyclerview.widget.RecyclerView view,int time){}}
 final class epwe {public static String label(int time){return null;}public static void clearAll(){}}
 

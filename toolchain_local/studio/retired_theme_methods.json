@@ -1,0 +1,30 @@
+{
+  "class": "com/nextmotion/ueeax",
+  "presentationOnlyMethods": [
+    "public static al(I)I",
+    "public static bk(I)I",
+    "public static chj(I)I",
+    "public static d(I)I",
+    "public static m(I)I",
+    "public static ik(Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;",
+    "public static wrap(Landroid/content/Context;)Landroid/content/Context;",
+    "public static rv(Landroid/view/View;)V",
+    "static lc(Landroid/view/View;)V",
+    "public static field(Landroid/view/View;)V",
+    "static sh(Landroid/graphics/drawable/Drawable;)V",
+    "static wyg(Landroidx/appcompat/app/CU;I)V",
+    "public static mn(Landroid/app/Activity;)V",
+    "public static attach(Landroid/app/Activity;)V",
+    "static paint(Landroid/app/Activity;)V",
+    "static tku(Landroid/app/Activity;)V",
+    "static over(Landroid/app/Activity;)V",
+    "public static scp(Landroid/app/Activity;)V",
+    "public static kf(Landroidx/appcompat/app/CU;)V",
+    "public static init(Landroid/content/Context;)V",
+    "public static mode(Landroid/content/Context;)I",
+    "public static lof(Landroid/content/Context;)Z",
+    "public static fio(Landroid/content/Context;I)V",
+    "public static set(Landroid/content/Context;Z)V"
+  ],
+  "reason": "Retire grayscale/AMOLED mutation and automatic chooser regression; keep native signatures. lime/matte/model methods untouched."
+}

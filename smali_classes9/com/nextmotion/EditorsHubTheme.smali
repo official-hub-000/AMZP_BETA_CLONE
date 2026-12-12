@@ -24,7 +24,7 @@
     .registers 4
 
     .prologue
-    .line 20
+    .line 26
     const-string v0, "editorshub_interface"
 
     const/4 v1, 0x0
@@ -48,11 +48,35 @@
     return-void
 .end method
 
+.method public static dark(Landroid/content/Context;)Z
+    .registers 2
+
+    .prologue
+    .line 20
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubTheme;->palette(Landroid/content/Context;)Lcom/nextmotion/EditorsHubPalette;
+
+    move-result-object v0
+
+    iget-boolean v0, v0, Lcom/nextmotion/EditorsHubPalette;->light:Z
+
+    if-eqz v0, :cond_a
+
+    const/4 v0, 0x0
+
+    :goto_9
+    return v0
+
+    :cond_a
+    const/4 v0, 0x1
+
+    goto :goto_9
+.end method
+
 .method public static dialogStyle(Landroid/content/Context;)I
     .registers 2
 
     .prologue
-    .line 25
+    .line 31
     invoke-static {p0}, Lcom/nextmotion/EditorsHubTheme;->palette(Landroid/content/Context;)Lcom/nextmotion/EditorsHubPalette;
 
     move-result-object v0
@@ -72,11 +96,70 @@
     goto :goto_b
 .end method
 
+.method public static legacyMode(Landroid/content/Context;)I
+    .registers 2
+
+    .prologue
+    .line 21
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubTheme;->dark(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_8
+
+    const/4 v0, 0x2
+
+    :goto_7
+    return v0
+
+    :cond_8
+    const/4 v0, 0x0
+
+    goto :goto_7
+.end method
+
+.method public static legacySelect(Landroid/content/Context;I)V
+    .registers 4
+
+    .prologue
+    .line 23
+    if-nez p1, :cond_e
+
+    const-string v0, "light"
+
+    :goto_4
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubUi;->activity(Landroid/content/Context;)Landroid/app/Activity;
+
+    move-result-object v1
+
+    .line 24
+    if-eqz v1, :cond_11
+
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubTheme;->select(Landroid/app/Activity;Ljava/lang/String;)V
+
+    .line 25
+    :goto_d
+    return-void
+
+    .line 23
+    :cond_e
+    const-string v0, "dark"
+
+    goto :goto_4
+
+    .line 24
+    :cond_11
+    invoke-static {p0, v0}, Lcom/nextmotion/EditorsHubTheme;->contextStore(Landroid/content/Context;Ljava/lang/String;)V
+
+    goto :goto_d
+.end method
+
 .method public static mode(Landroid/content/Context;)Ljava/lang/String;
-    .registers 3
+    .registers 4
 
     .prologue
     .line 13
+    :try_start_0
     const-string v0, "editorshub_interface"
 
     const/4 v1, 0x0
@@ -85,41 +168,37 @@
 
     move-result-object v0
 
-    invoke-interface {v0}, Landroid/content/SharedPreferences;->getAll()Ljava/util/Map;
-
-    move-result-object v0
-
     const-string v1, "appearance"
 
-    invoke-interface {v0, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    const-string v2, "dark"
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    :try_end_e
+    .catch Ljava/lang/ClassCastException; {:try_start_0 .. :try_end_e} :catch_16
 
     move-result-object v0
 
-    instance-of v1, v0, Ljava/lang/String;
-
-    if-eqz v1, :cond_1e
-
-    check-cast v0, Ljava/lang/String;
-
-    :goto_17
+    :goto_f
     invoke-static {v0}, Lcom/nextmotion/EditorsHubPalette;->validMode(Ljava/lang/String;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_21
+    if-eqz v1, :cond_1a
 
-    :goto_1d
+    :goto_15
     return-object v0
 
-    :cond_1e
+    :catch_16
+    move-exception v0
+
     const-string v0, "dark"
 
-    goto :goto_17
+    goto :goto_f
 
-    :cond_21
+    :cond_1a
     const-string v0, "dark"
 
-    goto :goto_1d
+    goto :goto_15
 .end method
 
 .method public static palette(Landroid/content/Context;)Lcom/nextmotion/EditorsHubPalette;
@@ -191,26 +270,30 @@
 
     move-result v0
 
-    if-eqz v0, :cond_19
+    if-eqz v0, :cond_1c
+
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubAppearance;->refresh(Landroid/app/Activity;)V
 
     .line 19
-    :goto_18
+    :goto_1b
     return-void
 
     .line 18
-    :cond_19
+    :cond_1c
     invoke-static {p0, p1}, Lcom/nextmotion/EditorsHubTheme;->contextStore(Landroid/content/Context;Ljava/lang/String;)V
 
     invoke-static {p0}, Lcom/nextmotion/EditorsHubStudio;->appearanceChanged(Landroid/app/Activity;)V
 
-    goto :goto_18
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubAppearance;->refresh(Landroid/app/Activity;)V
+
+    goto :goto_1b
 .end method
 
 .method public static window(Landroid/app/Activity;)V
     .registers 2
 
     .prologue
-    .line 21
+    .line 27
     invoke-static {p0}, Lcom/nextmotion/EditorsHubTheme;->palette(Landroid/content/Context;)Lcom/nextmotion/EditorsHubPalette;
 
     move-result-object v0
@@ -224,13 +307,13 @@
     .registers 3
 
     .prologue
-    .line 23
+    .line 29
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
     move-result-object v0
 
     invoke-static {v0, p1}, Lcom/nextmotion/EditorsHubAppearance;->window(Landroid/view/Window;Lcom/nextmotion/EditorsHubPalette;)V
 
-    .line 24
+    .line 30
     return-void
 .end method

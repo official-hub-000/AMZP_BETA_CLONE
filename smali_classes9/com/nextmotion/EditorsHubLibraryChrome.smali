@@ -198,23 +198,16 @@
 .end method
 
 .method public static install(Lcom/alightcreative/app/motion/activities/main/MainActivity;)V
-    .registers 3
+    .registers 2
 
     .prologue
     .line 17
-    invoke-virtual {p0}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->getWindow()Landroid/view/Window;
+    new-instance v0, Lcom/nextmotion/EditorsHubLibraryChrome$1;
 
-    move-result-object v0
+    invoke-direct {v0, p0}, Lcom/nextmotion/EditorsHubLibraryChrome$1;-><init>(Lcom/alightcreative/app/motion/activities/main/MainActivity;)V
 
-    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
-
-    move-result-object v0
-
-    new-instance v1, Lcom/nextmotion/EditorsHubLibraryChrome$1;
-
-    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubLibraryChrome$1;-><init>(Lcom/alightcreative/app/motion/activities/main/MainActivity;)V
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
+    .line 39
+    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubLibraryChrome$1;->run()V
 
     .line 40
     return-void

@@ -37,6 +37,7 @@ public final class EditorsHubControlStyle {
                 if(kind==1){text.setTextSize(18);text.setTypeface(EditorsHubUi.font(text.getContext(),600));}
                 if(kind==2){text.setTextColor(MUTED);text.setTextSize(12);}
             }
+            EditorsHubAppearance.panel(root);
         }catch(RuntimeException e){Log.w("EditorsHubControls","Retaining native control",e);}
         catch(LinkageError e){Log.w("EditorsHubControls","Retaining native control",e);}
     }

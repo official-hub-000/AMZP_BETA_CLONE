@@ -1,0 +1,41 @@
+package com.nextmotion;
+
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+public final class EditorsHubFxCatalogTest {
+    private static int checks;
+    private static void check(boolean value,String message){checks++;if(!value)throw new AssertionError(message);}
+    public static void main(String[] args)throws Exception{
+        String source=new String(Files.readAllBytes(Paths.get("smali_classes9/com/nextmotion/FxPack.smali")),StandardCharsets.UTF_8);
+        Matcher paths=Pattern.compile("const-string v2, \"(amzp_fx/[^\"]+\\.xml)\"").matcher(source);int total=0;
+        while(paths.find()){
+            String path=paths.group(1);String preview=EditorsHubFxCatalog.previewPath(path);total++;
+            check(preview!=null,"missing mapping: "+path);
+            check(!preview.contains(".xml")&&preview.endsWith(".webp"),"retained XML suffix: "+preview);
+            check(Files.isRegularFile(Paths.get("assets",path)),"missing native XML: "+path);
+            check(Files.isRegularFile(Paths.get("assets",preview)),"missing packaged thumbnail: "+preview);
+            byte[] bytes=Files.readAllBytes(Paths.get("assets",preview));check(bytes.length>12&&bytes[0]=='R'&&bytes[1]=='I'&&bytes[2]=='F'&&bytes[8]=='W'&&bytes[9]=='E'&&bytes[10]=='B'&&bytes[11]=='P',"invalid WebP header: "+preview);
+        }
+        check(total==230,"native catalogue membership changed: "+total);
+        for(String invalid:new String[]{null,"","warm.xml","amzp_fx/.xml","amzp_fx/../warm.xml","amzp_fx/Warm.xml","amzp_fx/warm.xml.png","file:///tmp/warm.xml","amzp_fx/a/b.xml"})check(EditorsHubFxCatalog.previewPath(invalid)==null,"unsafe/noncatalogue path accepted: "+invalid);
+        String[] labels={"Warm","Vivid","Film","Ice Bloom"},groups={"Basic","Basic","Film","Glow"};
+        check(EditorsHubFxCatalog.matches(labels,groups,"",null).size()==4,"all items");
+        check(EditorsHubFxCatalog.matches(labels,groups,"", "Basic").size()==2,"category filtering");
+        check(EditorsHubFxCatalog.matches(labels,groups,"   ",null).size()==4,"empty query trimmed");
+        check(EditorsHubFxCatalog.matches(labels,groups,"BASIC",null).size()==2,"category text searchable");
+        check(EditorsHubFxCatalog.matches(labels,groups,"film","Basic").isEmpty(),"combined filters");
+        check(EditorsHubFxCatalog.matches(labels,groups,"not found",null).isEmpty(),"empty state");
+        Locale before=Locale.getDefault();try{Locale.setDefault(new Locale("tr","TR"));check(EditorsHubFxCatalog.matches(labels,groups,"VIVID",null).get(0)==1,"locale-neutral search");}finally{Locale.setDefault(before);}
+        for(int size=0;size<240;size++){
+            String[] names=new String[size],categories=new String[size];for(int i=0;i<size;i++){names[i]="Effect "+i;categories[i]=i%2==0?"A":"B";}
+            ArrayList<Integer> found=EditorsHubFxCatalog.matches(names,categories,"",null);check(found.size()==size,"catalogue cardinality");for(int i=0;i<found.size();i++)check(found.get(i)==i,"index mapping must preserve native apply identity");
+        }
+        System.out.println("PASS: "+checks+" catalogue/path/search/native-index checks; all 230 native XML and WebP paths present (not Android rendering/apply tests)");
+    }
+}

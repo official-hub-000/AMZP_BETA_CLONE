@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 329
+    .line 334
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter$1;->this$1:Lcom/nextmotion/EditorsHubStudio$HomeAdapter;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter$1;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
@@ -44,16 +44,8 @@
     .registers 3
 
     .prologue
-    .line 330
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter$1;->this$1:Lcom/nextmotion/EditorsHubStudio$HomeAdapter;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio$HomeAdapter;->access$1(Lcom/nextmotion/EditorsHubStudio$HomeAdapter;)Lcom/nextmotion/EditorsHubStudio;
-
-    move-result-object v0
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$7(Lcom/nextmotion/EditorsHubStudio;)V
-
-    :try_start_9
+    .line 335
+    :try_start_0
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter$1;->this$1:Lcom/nextmotion/EditorsHubStudio$HomeAdapter;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio$HomeAdapter;->access$1(Lcom/nextmotion/EditorsHubStudio$HomeAdapter;)Lcom/nextmotion/EditorsHubStudio;
@@ -67,16 +59,28 @@
     iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter$1;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
 
     invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNativeBridge;->open(Lcom/alightcreative/app/motion/activities/main/MainActivity;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
-    :try_end_18
-    .catch Ljava/lang/RuntimeException; {:try_start_9 .. :try_end_18} :catch_19
-    .catch Ljava/lang/LinkageError; {:try_start_9 .. :try_end_18} :catch_24
 
-    .line 331
-    :goto_18
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter$1;->this$1:Lcom/nextmotion/EditorsHubStudio$HomeAdapter;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio$HomeAdapter;->access$1(Lcom/nextmotion/EditorsHubStudio$HomeAdapter;)Lcom/nextmotion/EditorsHubStudio;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$3(Lcom/nextmotion/EditorsHubStudio;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubMotion;->opened(Landroid/app/Activity;)V
+    :try_end_1c
+    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_1c} :catch_1d
+    .catch Ljava/lang/LinkageError; {:try_start_0 .. :try_end_1c} :catch_28
+
+    .line 336
+    :goto_1c
     return-void
 
-    .line 330
-    :catch_19
+    .line 335
+    :catch_1d
     move-exception v0
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter$1;->this$1:Lcom/nextmotion/EditorsHubStudio$HomeAdapter;
@@ -85,11 +89,11 @@
 
     move-result-object v1
 
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubStudio;->access$8(Lcom/nextmotion/EditorsHubStudio;Ljava/lang/Throwable;)V
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubStudio;->access$7(Lcom/nextmotion/EditorsHubStudio;Ljava/lang/Throwable;)V
 
-    goto :goto_18
+    goto :goto_1c
 
-    :catch_24
+    :catch_28
     move-exception v0
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter$1;->this$1:Lcom/nextmotion/EditorsHubStudio$HomeAdapter;
@@ -98,7 +102,7 @@
 
     move-result-object v1
 
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubStudio;->access$8(Lcom/nextmotion/EditorsHubStudio;Ljava/lang/Throwable;)V
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubStudio;->access$7(Lcom/nextmotion/EditorsHubStudio;Ljava/lang/Throwable;)V
 
-    goto :goto_18
+    goto :goto_1c
 .end method

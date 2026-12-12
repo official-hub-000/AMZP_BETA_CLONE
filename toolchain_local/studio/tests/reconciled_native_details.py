@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Protect engine/model code while checking the dialog/timeline/Labs reconciliation."""
 from pathlib import Path
-import subprocess,re,xml.etree.ElementTree as E
+import subprocess,re,json,xml.etree.ElementTree as E
 ROOT=Path(__file__).resolve().parents[3]
 BASE='e64070c1a';checks=0
 
@@ -30,6 +30,12 @@ allowed={
  'smali_classes10/com/goldmotion/labs/GmLabsPage$MaxScrollView.smali':{'protected onMeasure(II)V'},
  'smali_classes9/com/nextmotion/jrul.smali':{'public static style(Landroid/app/AlertDialog;)V'}
 }
+retired=json.loads((ROOT/'toolchain_local/studio/retired_theme_methods.json').read_text())['presentationOnlyMethods']
+allowed['smali_classes9/com/nextmotion/ueeax.smali'].update(retired)
+allowed['smali_classes10/com/amzp/home/HomeCardController.smali'].update({'private static attach(Landroid/app/Activity;)V','public onActivityCreated(Landroid/app/Activity;Landroid/os/Bundle;)V'})
+allowed['smali_classes9/com/nextmotion/AmzpToolsPage.smali']={'protected onCreate(Landroid/os/Bundle;)V'}
+# v165 replaces only effect catalogue presentation/path lookup; native apply/parser data stay exact.
+allowed['smali_classes9/com/nextmotion/FxPack.smali']={'private static show(Landroid/app/Activity;I)V','static thumbPath(Ljava/lang/String;)Ljava/lang/String;'}
 changed=subprocess.check_output(['git','diff','--name-only',BASE],cwd=ROOT,text=True).splitlines()
 for name in changed:
  if not name.endswith('.smali') or '/EditorsHub' in name:continue

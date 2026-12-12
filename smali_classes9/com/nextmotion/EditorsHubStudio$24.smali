@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 405
+    .line 412
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$24;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,10 +40,10 @@
     .registers 3
 
     .prologue
-    .line 405
+    .line 412
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$24;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$7(Lcom/nextmotion/EditorsHubStudio;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$21(Lcom/nextmotion/EditorsHubStudio;)V
 
     :try_start_5
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$24;->this$0:Lcom/nextmotion/EditorsHubStudio;
@@ -65,7 +65,7 @@
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$24;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubStudio;->access$8(Lcom/nextmotion/EditorsHubStudio;Ljava/lang/Throwable;)V
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubStudio;->access$7(Lcom/nextmotion/EditorsHubStudio;Ljava/lang/Throwable;)V
 
     goto :goto_e
 
@@ -74,7 +74,7 @@
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$24;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubStudio;->access$8(Lcom/nextmotion/EditorsHubStudio;Ljava/lang/Throwable;)V
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubStudio;->access$7(Lcom/nextmotion/EditorsHubStudio;Ljava/lang/Throwable;)V
 
     goto :goto_e
 .end method

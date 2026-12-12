@@ -3,7 +3,7 @@
 .source "EditorsHubProjectLibrary.java"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
@@ -20,14 +20,18 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
+.field private final synthetic val$index:I
+
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubProjectLibrary;)V
-    .registers 2
+.method constructor <init>(Lcom/nextmotion/EditorsHubProjectLibrary;I)V
+    .registers 3
 
     .prologue
-    .line 120
+    .line 124
     iput-object p1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$12;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
+
+    iput p2, p0, Lcom/nextmotion/EditorsHubProjectLibrary$12;->val$index:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,16 +40,16 @@
 
 
 # virtual methods
-.method public onClick(Landroid/content/DialogInterface;I)V
-    .registers 4
+.method public run()V
+    .registers 3
 
     .prologue
-    .line 120
+    .line 124
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$12;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
-    invoke-static {v0, p2}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$8(Lcom/nextmotion/EditorsHubProjectLibrary;I)V
+    iget v1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$12;->val$index:I
 
-    invoke-interface {p1}, Landroid/content/DialogInterface;->dismiss()V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$8(Lcom/nextmotion/EditorsHubProjectLibrary;I)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$12;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 

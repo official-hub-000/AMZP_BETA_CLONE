@@ -14,7 +14,7 @@ import com.alightcreative.app.motion.activities.main.MainActivity;
 public final class EditorsHubLibraryChrome {
     private EditorsHubLibraryChrome(){}
     public static void install(final MainActivity owner){
-        owner.getWindow().getDecorView().post(new Runnable(){public void run(){
+        new Runnable(){public void run(){
             int id=owner.getResources().getIdentifier("composableMainContent","id",owner.getPackageName());
             View old=owner.findViewById(id);if(old==null||!(old.getParent() instanceof ViewGroup))return;
             ViewGroup parent=(ViewGroup)old.getParent();
@@ -36,7 +36,7 @@ public final class EditorsHubLibraryChrome {
             old.setVisibility(View.GONE);holder.addView(old,new FrameLayout.LayoutParams(-1,-2));
             holder.addView(nav,new FrameLayout.LayoutParams(-1,-2));
             parent.addView(holder,index,params);EditorsHubTheme.window(owner);
-        }});
+        }}.run();
     }
     private static void entry(LinearLayout nav,Activity owner,EditorsHubPalette p,String glyph,String title,boolean selected,final Runnable action){
         LinearLayout item=new LinearLayout(owner);item.setGravity(Gravity.CENTER);item.setOrientation(LinearLayout.VERTICAL);item.setMinimumHeight(dp(owner,52));

@@ -41,8 +41,14 @@ public final class EditorsHubToolDirectory {
     public static boolean install(Activity activity){
         if(activity==null||activity.isFinishing()||activity.isDestroyed())return false;
         try{EditorsHubToolDirectory page=new EditorsHubToolDirectory(activity);page.load();page.build();return true;}
-        catch(RuntimeException e){android.util.Log.e("EditorsHubDirectory","Keeping original tools page",e);return false;}
-        catch(LinkageError e){android.util.Log.e("EditorsHubDirectory","Keeping original tools page",e);return false;}
+        catch(RuntimeException e){unavailable(activity,e);return true;}
+        catch(LinkageError e){unavailable(activity,e);return true;}
+    }
+    private static void unavailable(final Activity owner,Throwable error){
+        android.util.Log.e("EditorsHubDirectory","Tool registry unavailable",error);EditorsHubPalette p=EditorsHubTheme.palette(owner);
+        LinearLayout root=new LinearLayout(owner);root.setOrientation(LinearLayout.VERTICAL);root.setGravity(Gravity.CENTER);root.setPadding(32,32,32,32);root.setBackgroundColor(p.bg);
+        root.addView(EditorsHubUi.label(owner,"Tools",28,700,36,p.text));root.addView(EditorsHubUi.label(owner,"The tool registry could not be loaded.",14,400,22,p.muted));
+        TextView retry=EditorsHubUi.label(owner,"Retry",16,600,24,p.accent);retry.setPadding(24,24,24,24);retry.setOnClickListener(new View.OnClickListener(){public void onClick(View v){install(owner);}});root.addView(retry);owner.setContentView(root);EditorsHubInsets.install(owner,owner.findViewById(android.R.id.content));
     }
     private void load(){
         ffrv[] registry=ewygn.items();
@@ -58,7 +64,7 @@ public final class EditorsHubToolDirectory {
     private void build(){EditorsHubTheme.window(owner);owner.setContentView(buildContent(false));EditorsHubInsets.install(owner,owner.findViewById(android.R.id.content));}
     private View buildContent(boolean embedded){
         LinearLayout root=new LinearLayout(owner);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(BG);root.setPadding(dp(20),0,dp(20),0);
-        ListView list=new ListView(owner);list.setDivider(null);list.setDividerHeight(0);list.setSelector(android.R.color.transparent);list.setClipToPadding(false);list.setPadding(0,0,0,dp(embedded?74:20));
+        ListView list=new ListView(owner);list.setDivider(null);list.setDividerHeight(0);list.setSelector(android.R.color.transparent);list.setClipToPadding(false);list.setPadding(0,0,0,dp(20));
         LinearLayout intro=new LinearLayout(owner);intro.setOrientation(LinearLayout.VERTICAL);intro.setPadding(0,dp(12),0,0);
         LinearLayout header=new LinearLayout(owner);header.setGravity(Gravity.CENTER_VERTICAL);
         TextView heading=text("Tools",34,TEXT,true);header.addView(heading,new LinearLayout.LayoutParams(0,-2,1));
@@ -110,7 +116,7 @@ public final class EditorsHubToolDirectory {
         public View getView(int position,View recycled,ViewGroup parent){
             DirectoryRow row=getItem(position);
             if(row.heading!=null){
-                TextView title=EditorsHubUi.label(owner,row.heading,17,600,22,TEXT);
+                TextView title=EditorsHubUi.label(owner,"AMZP Tools".equals(row.heading)?"Featured tools":row.heading,17,600,22,TEXT);
                 title.setPadding(0,dp(position==0?0:16),0,dp(10));if(android.os.Build.VERSION.SDK_INT>=28)title.setAccessibilityHeading(true);
                 return title;
             }
@@ -129,7 +135,7 @@ public final class EditorsHubToolDirectory {
         tile.setPadding(dp(8),dp(12),dp(8),dp(12));tile.setMinimumHeight(dp(75));tile.setBackground(ripple(palette.chip,10));
         View icon=EditorsHubUi.toolIcon(owner,tool.title,TEXT);if(icon instanceof TextView)((TextView)icon).setTextSize(23);
         tile.addView(icon,new LinearLayout.LayoutParams(dp(23),dp(23)));
-        TextView title=EditorsHubUi.label(owner,tool.title,11.5f,500,15,TEXT);title.setGravity(Gravity.CENTER);add(tile,title,7,0);
+        TextView title=EditorsHubUi.label(owner,"AMZP Tools".equals(tool.title)?"Native toolkit":tool.title,11.5f,500,15,TEXT);title.setGravity(Gravity.CENTER);add(tile,title,7,0);
         tile.setContentDescription(tool.title+(tool.desc==null?"":". "+tool.desc));
         tile.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
             try{if(tool.nativeTool!=null)ewygn.launch(owner,tool.nativeTool.id);else EditorsHubToolRoutes.open(owner,tool.title);}catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}

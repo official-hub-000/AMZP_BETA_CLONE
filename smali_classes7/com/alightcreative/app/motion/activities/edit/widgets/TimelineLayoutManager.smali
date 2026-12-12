@@ -1122,7 +1122,9 @@
 
     move-result v0
 
-    const v0, -0xedeae6
+    iget-object v0, p0, Lcom/alightcreative/app/motion/activities/edit/widgets/TimelineLayoutManager;->FT:Landroid/content/Context;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubTimelineStyle;->background(Landroid/content/Context;)I
+    move-result v0
     return v0
 .end method
 
@@ -1710,7 +1712,9 @@
 
     move-result v0
 
-    const v0, -0xedeae6
+    iget-object v0, p0, Lcom/alightcreative/app/motion/activities/edit/widgets/TimelineLayoutManager;->FT:Landroid/content/Context;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubTimelineStyle;->background(Landroid/content/Context;)I
+    move-result v0
     return v0
 .end method
 

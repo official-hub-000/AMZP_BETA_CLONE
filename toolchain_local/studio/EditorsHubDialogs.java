@@ -37,7 +37,8 @@ public final class EditorsHubDialogs {
             params.width=Math.min(decor.getResources().getDisplayMetrics().widthPixels,dp(decor,600));window.setAttributes(params);
             window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
             EditorsHubAppearance.window(window,palette);
-            if(!observed.containsKey(dialog)){observed.put(dialog,Boolean.TRUE);Observer observer=new Observer(decor);observer.scan(decor);decor.getViewTreeObserver().addOnGlobalLayoutListener(observer);decor.addOnAttachStateChangeListener(observer);}
+            EditorsHubAppearance.observe(EditorsHubUi.activity(decor.getContext()),decor);
+            if(!observed.containsKey(dialog)){observed.put(dialog,Boolean.TRUE);Observer observer=new Observer(decor);observer.scan(decor);decor.getViewTreeObserver().addOnGlobalLayoutListener(observer);decor.addOnAttachStateChangeListener(observer);EditorsHubMotion.sheet(dialog);}
             if(dialog instanceof AlertDialog){
                 AlertDialog alert=(AlertDialog)dialog;
                 for(int which=-3;which<=-1;which++){Button button=alert.getButton(which);if(button==null)continue;

@@ -1,0 +1,52 @@
+{
+  "artifact": "deliverables/AMZP_3dlabs_v165.apk",
+  "bytes": 94182777,
+  "sha256": "948fefcd6406adea0e1687222137f229c8750db5a67d8ef2e21fae2f23583f32",
+  "dexClassCounts": {
+    "classes.dex": 7417,
+    "classes10.dex": 179,
+    "classes2.dex": 10380,
+    "classes3.dex": 9704,
+    "classes4.dex": 10891,
+    "classes5.dex": 7929,
+    "classes6.dex": 8622,
+    "classes7.dex": 2142,
+    "classes8.dex": 133,
+    "classes9.dex": 2543
+  },
+  "helperClassCount": 269,
+  "duplicateClassDescriptors": 0,
+  "nativeLibrariesVerifiedAgainstSource": 15,
+  "stablePublicResourceIds": 14007,
+  "retainedV162SourceDescriptors": 59423,
+  "removedHelperDescriptors": [
+    "Lcom/nextmotion/EditorsHubAppearance$1;"
+  ],
+  "removedEngineDescriptors": 0,
+  "automaticActivityThemeHooksVerifiedInBuiltDex": 6,
+  "dialogHookVerifiedInBuiltDex": 1,
+  "argumentAssignability": "31 source forwarding arguments plus all 7 packaged theme hooks; exact v163 bad-call mutation rejected",
+  "retiredGlobalColorFiltersVerifiedInBuiltDex": 5,
+  "zipAndAlignment": "pass",
+  "validationScope": "Package/DEX/source/model only. No Android device, emulator, taps, pixel checks or edit/export runtime tests.",
+  "changedZipEntriesVsV164": [
+    "AndroidManifest.xml",
+    "classes9.dex",
+    "META-INF/AMZP.SF",
+    "META-INF/AMZP.RSA",
+    "META-INF/MANIFEST.MF"
+  ],
+  "signatureSchemes": [
+    "v2",
+    "v3"
+  ],
+  "signerSha256": "c13de7f41ee931447e1469cff7740505aa8fe74ef306eecb5a1ff1c3cc6b47c1",
+  "nativeEffectXmlAndPreviewPairsVerified": 230,
+  "nativeEffectPreviewFirstFramesDecodedWith": "Pillow; not Android BitmapFactory",
+  "catalogueModelAssertions": 30087,
+  "newUiPerformanceSourceAssertions": 565,
+  "driveFileId": "1EWmgazpxFOM6tE-wmLWU4BJjKU8s3d97",
+  "driveSizeVerified": true,
+  "driveMd5Verified": "c3ef9f81aceb17e2381fb48a4d6bb881",
+  "publicAccess": "anyoneWithLink reader; not discoverable"
+}

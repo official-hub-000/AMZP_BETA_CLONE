@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 63
+    .line 64
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$1;->val$activity:Landroid/app/Activity;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubStudio$1;->val$content:Landroid/view/View;
@@ -44,7 +44,7 @@
     .registers 5
 
     .prologue
-    .line 64
+    .line 65
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$1;->val$activity:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
@@ -61,12 +61,12 @@
 
     if-eqz v0, :cond_11
 
-    .line 84
+    .line 85
     :cond_10
     :goto_10
     return-void
 
-    .line 65
+    .line 66
     :cond_11
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$1;->val$content:Landroid/view/View;
 
@@ -76,10 +76,10 @@
 
     move-result-object v1
 
-    .line 66
+    .line 67
     if-eqz v1, :cond_55
 
-    .line 67
+    .line 68
     const-string v0, "eh_studio_controller"
 
     invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubUi;->key(Landroid/view/View;Ljava/lang/String;)I
@@ -90,16 +90,16 @@
 
     move-result-object v0
 
-    .line 68
+    .line 69
     instance-of v2, v0, Lcom/nextmotion/EditorsHubStudio;
 
     if-eqz v2, :cond_10
 
-    .line 69
+    .line 70
     check-cast v0, Lcom/nextmotion/EditorsHubStudio;
 
-    .line 70
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$11(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubNavigationState;
+    .line 71
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$10(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubNavigationState;
 
     move-result-object v2
 
@@ -109,8 +109,8 @@
 
     if-eqz v2, :cond_10
 
-    .line 71
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$12(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubPalette;
+    .line 72
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$11(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubPalette;
 
     move-result-object v2
 
@@ -122,11 +122,11 @@
 
     if-eq v2, v3, :cond_45
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$13(Lcom/nextmotion/EditorsHubStudio;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$12(Lcom/nextmotion/EditorsHubStudio;)V
 
     goto :goto_10
 
-    .line 72
+    .line 73
     :cond_45
     const/4 v2, 0x0
 
@@ -134,16 +134,16 @@
 
     invoke-virtual {v1}, Landroid/view/View;->bringToFront()V
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$14(Lcom/nextmotion/EditorsHubStudio;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$13(Lcom/nextmotion/EditorsHubStudio;)V
 
-    .line 73
+    .line 74
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$1;->val$activity:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubTheme;->window(Landroid/app/Activity;)V
 
     goto :goto_10
 
-    .line 79
+    .line 80
     :cond_55
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$1;->val$activity:Landroid/app/Activity;
 
@@ -151,7 +151,7 @@
 
     move-result-object v0
 
-    .line 80
+    .line 81
     if-eqz v0, :cond_7b
 
     invoke-virtual {v0}, Landroid/content/Intent;->getData()Landroid/net/Uri;
@@ -184,7 +184,7 @@
 
     if-nez v0, :cond_10
 
-    .line 81
+    .line 82
     :cond_7b
     :try_start_7b
     new-instance v1, Lcom/nextmotion/EditorsHubStudio;
@@ -201,14 +201,14 @@
 
     check-cast v0, Landroid/view/ViewGroup;
 
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubStudio;->access$16(Lcom/nextmotion/EditorsHubStudio;Landroid/view/ViewGroup;)V
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubStudio;->access$15(Lcom/nextmotion/EditorsHubStudio;Landroid/view/ViewGroup;)V
     :try_end_8c
     .catch Ljava/lang/RuntimeException; {:try_start_7b .. :try_end_8c} :catch_8d
     .catch Ljava/lang/LinkageError; {:try_start_7b .. :try_end_8c} :catch_97
 
     goto :goto_10
 
-    .line 82
+    .line 83
     :catch_8d
     move-exception v0
 
@@ -220,7 +220,7 @@
 
     goto/16 :goto_10
 
-    .line 83
+    .line 84
     :catch_97
     move-exception v0
 

@@ -36,7 +36,7 @@
     .registers 7
 
     .prologue
-    .line 106
+    .line 107
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$2;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubStudio$2;->val$next:Lcom/nextmotion/EditorsHubStudio;
@@ -60,10 +60,10 @@
     .registers 4
 
     .prologue
-    .line 107
+    .line 108
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$2;->val$next:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$17(Lcom/nextmotion/EditorsHubStudio;)Landroid/widget/ListView;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$16(Lcom/nextmotion/EditorsHubStudio;)Landroid/widget/ListView;
 
     move-result-object v0
 
@@ -73,7 +73,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/ListView;->setSelectionFromTop(II)V
 
-    .line 108
+    .line 109
     iget v0, p0, Lcom/nextmotion/EditorsHubStudio$2;->val$tab:I
 
     const/4 v1, 0x2
@@ -82,7 +82,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$2;->val$next:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$18(Lcom/nextmotion/EditorsHubStudio;)Landroid/view/View;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$17(Lcom/nextmotion/EditorsHubStudio;)Landroid/view/View;
 
     move-result-object v0
 
@@ -95,11 +95,11 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/view/View;->scrollTo(II)V
 
-    .line 109
+    .line 110
     :cond_20
     return-void
 
-    .line 108
+    .line 109
     :cond_21
     iget v0, p0, Lcom/nextmotion/EditorsHubStudio$2;->val$tab:I
 
@@ -109,7 +109,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$2;->val$next:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$19(Lcom/nextmotion/EditorsHubStudio;)Landroid/view/View;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$18(Lcom/nextmotion/EditorsHubStudio;)Landroid/view/View;
 
     move-result-object v0
 

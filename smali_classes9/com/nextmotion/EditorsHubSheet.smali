@@ -18,7 +18,7 @@
     .registers 16
 
     .prologue
-    const/high16 v11, 0x42100000    # 36.0f
+    const/4 v11, -0x2
 
     const/high16 v10, 0x41a00000    # 20.0f
 
@@ -43,15 +43,22 @@
     iput-object v0, p0, Lcom/nextmotion/EditorsHubSheet;->palette:Lcom/nextmotion/EditorsHubPalette;
 
     .line 24
-    new-instance v0, Landroid/app/Dialog;
+    new-instance v1, Landroid/app/Dialog;
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubSheet;->owner:Landroid/app/Activity;
+    iget-object v2, p0, Lcom/nextmotion/EditorsHubSheet;->owner:Landroid/app/Activity;
 
-    const v2, 0x103022e
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubSheet;->palette:Lcom/nextmotion/EditorsHubPalette;
 
-    invoke-direct {v0, v1, v2}, Landroid/app/Dialog;-><init>(Landroid/content/Context;I)V
+    iget-boolean v0, v0, Lcom/nextmotion/EditorsHubPalette;->light:Z
 
-    iput-object v0, p0, Lcom/nextmotion/EditorsHubSheet;->dialog:Landroid/app/Dialog;
+    if-eqz v0, :cond_1be
+
+    const v0, 0x1030241
+
+    :goto_20
+    invoke-direct {v1, v2, v0}, Landroid/app/Dialog;-><init>(Landroid/content/Context;I)V
+
+    iput-object v1, p0, Lcom/nextmotion/EditorsHubSheet;->dialog:Landroid/app/Dialog;
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubSheet;->dialog:Landroid/app/Dialog;
 
@@ -185,7 +192,9 @@
     .line 28
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {p0, v11}, Lcom/nextmotion/EditorsHubSheet;->dp(F)I
+    const/high16 v2, 0x42100000    # 36.0f
+
+    invoke-direct {p0, v2}, Lcom/nextmotion/EditorsHubSheet;->dp(F)I
 
     move-result v2
 
@@ -237,13 +246,19 @@
 
     move-result-object v0
 
+    const/4 v1, 0x2
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setMaxLines(I)V
+
+    sget-object v1, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v2, -0x2
+    const/high16 v2, 0x3f800000    # 1.0f
 
-    const/high16 v3, 0x3f800000    # 1.0f
-
-    invoke-direct {v1, v8, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v1, v8, v11, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     invoke-virtual {v7, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -303,11 +318,15 @@
     .line 32
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {p0, v11}, Lcom/nextmotion/EditorsHubSheet;->dp(F)I
+    const/high16 v2, 0x42300000    # 44.0f
+
+    invoke-direct {p0, v2}, Lcom/nextmotion/EditorsHubSheet;->dp(F)I
 
     move-result v2
 
-    invoke-direct {p0, v11}, Lcom/nextmotion/EditorsHubSheet;->dp(F)I
+    const/high16 v3, 0x42300000    # 44.0f
+
+    invoke-direct {p0, v3}, Lcom/nextmotion/EditorsHubSheet;->dp(F)I
 
     move-result v3
 
@@ -364,9 +383,7 @@
 
     const/4 v3, -0x1
 
-    const/4 v4, -0x2
-
-    invoke-direct {v2, v3, v4}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v2, v3, v11}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -375,9 +392,7 @@
 
     const/4 v2, -0x1
 
-    const/4 v3, -0x2
-
-    invoke-direct {v1, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v1, v2, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v6, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -397,7 +412,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_1ac
+    if-eqz v0, :cond_1bd
 
     .line 49
     new-instance v1, Landroid/graphics/drawable/ColorDrawable;
@@ -431,8 +446,14 @@
     invoke-virtual {v0, v1}, Landroid/view/Window;->setNavigationBarColor(I)V
 
     .line 53
-    :cond_1ac
+    :cond_1bd
     return-void
+
+    .line 24
+    :cond_1be
+    const v0, 0x103022e
+
+    goto/16 :goto_20
 .end method
 
 .method static synthetic access$0(Lcom/nextmotion/EditorsHubSheet;)Landroid/app/Activity;
@@ -1005,7 +1026,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_10
+    if-eqz v0, :cond_2d
 
     const/4 v1, -0x1
 
@@ -1020,6 +1041,11 @@
     iget-object v1, p0, Lcom/nextmotion/EditorsHubSheet;->palette:Lcom/nextmotion/EditorsHubPalette;
 
     invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAppearance;->window(Landroid/view/Window;Lcom/nextmotion/EditorsHubPalette;)V
+
+    :cond_2d
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubSheet;->dialog:Landroid/app/Dialog;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubMotion;->sheet(Landroid/app/Dialog;)V
 
     goto :goto_10
 .end method

@@ -17,6 +17,20 @@ def compact(s):return '\n'.join(l.strip() for l in s.splitlines() if l.strip() a
 paths=['smali_classes10/com/amzp/home/HomeCardController.smali','smali_classes10/com/amzp/labs/LabsHostActivity.smali']+['smali_classes9/com/nextmotion/'+n+'.smali' for n in ['cqva','scdf','fcgk','loz','ezfmv','mhpb']]
 for p in paths:
  s=text(p)
+ if p.endswith('HomeCardController.smali'):
+  for signature in ['public onActivityPostCreated(Landroid/app/Activity;Landroid/os/Bundle;)V','public onActivityPostResumed(Landroid/app/Activity;)V']:
+   pattern=r'^\.method '+re.escape(signature)+r'\n.*?^\.end method'
+   hook=re.search(pattern,s,re.M|re.S).group()
+   check('EditorsHubStudio;->attach' in hook and 'EditorsHubAppearance;->refresh' in hook,'post-lifecycle hook must synchronously install new chrome')
+   s=re.sub(pattern,'',s,flags=re.M|re.S)
+  # v163 removes old visual schedule/sun attachment; other lifecycle callbacks remain exact.
+  for signature in ['private static attach(Landroid/app/Activity;)V','public onActivityCreated(Landroid/app/Activity;Landroid/os/Bundle;)V']:
+   pattern=r'^\.method '+re.escape(signature)+r'\n.*?^\.end method'
+   original=re.search(pattern,old(p),re.M|re.S).group()
+   current=re.search(pattern,s,re.M|re.S).group()
+   check('EditorsHubStudio;->attach' in current,'new shell must be installed during creation/native attach')
+   check('EditorsHubAppearance;->refresh' in current,'new appearance must be synchronous')
+   s=re.sub(pattern,lambda m:original,s,flags=re.M|re.S)
  s=re.sub(r'    invoke-static \{[pv]\d+\}, Lcom/nextmotion/(?:EditorsHubAuxiliaryScreens;->(?:attach\(Landroid/app/Activity;|browser\(Landroid/app/Dialog;)|EditorsHubUi;->window\(Landroid/app/Activity;|EditorsHubAppearance;->attach\(Landroid/app/Activity;)\)V\n','',s)
  if p.endswith('LabsHostActivity.smali'):
   # Reviewed v162 replacement of decor-dimension guessing with Insets.install.

@@ -1,8 +1,6 @@
 package com.nextmotion;
 
 import android.app.Dialog;
-import android.app.AlertDialog;
-import android.content.DialogInterface;
 import android.content.res.ColorStateList;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
@@ -55,7 +53,7 @@ public final class EditorsHubProjectLibrary {
 
     public EditorsHubProjectLibrary(MainActivity a,Actions callback){owner=a;actions=callback;palette=EditorsHubTheme.palette(owner);BG=palette.bg;SURFACE=palette.surface;HIGH=palette.high;TEXT=palette.text;MUTED=palette.muted;LIME=palette.accent;}
     public boolean isShowing(){return dialog!=null&&dialog.isShowing();}
-    public void close(){if(dialog!=null){dialog.dismiss();dialog=null;}}
+    public void close(){if(actionSheet!=null){actionSheet.dialog.dismiss();actionSheet=null;}if(dialog!=null){dialog.dismiss();dialog=null;}}
     public void show(){
         if(owner.isFinishing()||owner.isDestroyed()||isShowing())return;
         dialog=new Dialog(owner,palette.light?android.R.style.Theme_Material_Light_NoActionBar:android.R.style.Theme_Material_NoActionBar);
@@ -116,22 +114,28 @@ public final class EditorsHubProjectLibrary {
         for(int i=0;i<chips.size();i++){chips.get(i).setTextColor(i==filter?LIME:MUTED);chips.get(i).setBackground(ripple(i==filter?palette.accentDim:HIGH,18));chips.get(i).setSelected(i==filter);}
         if(adapter!=null)adapter.notifyDataSetChanged();
     }
-    private void chooseSort(){new AlertDialog.Builder(owner,EditorsHubTheme.dialogStyle(owner)).setTitle("Sort projects")
-        .setSingleChoiceItems(new String[]{"Recently modified","Oldest first","Name A–Z"},sort,new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int which){sort=which;d.dismiss();apply();}}).setNegativeButton("Cancel",null).show();}
+    private EditorsHubSheet actionSheet;
+    private EditorsHubSheet menu(String title){
+        if(actionSheet!=null)actionSheet.dialog.dismiss();
+        actionSheet=new EditorsHubSheet(owner,title,false);return actionSheet;
+    }
+    private void chooseSort(){
+        final EditorsHubSheet sheet=menu("Sort projects");String[] labels={"Recently modified","Oldest first","Name A–Z"};
+        for(int i=0;i<labels.length;i++){final int index=i;sheet.action(labels[i],i==sort?"Selected":null,new Runnable(){public void run(){sort=index;apply();}});}sheet.show();
+    }
     public void options(final ProjectInfo.A project){
-        new AlertDialog.Builder(owner,EditorsHubTheme.dialogStyle(owner)).setTitle(EditorsHubProjectQuery.title(project.getTitle()))
-            .setItems(new String[]{"Open","Duplicate","Delete project","More project actions"},new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int which){
-                if(which==0){close();actions.open(project);}
-                else if(which==1){close();actions.duplicate(project);}
-                else if(which==2)confirmDelete(project);
-                else{close();actions.legacy();}
-            }}).setNegativeButton("Cancel",null).show();
+        EditorsHubSheet sheet=menu(EditorsHubProjectQuery.title(project.getTitle()));
+        sheet.option("play_fill","Open","Continue editing this project",new Runnable(){public void run(){close();actions.open(project);}});
+        sheet.option("square_on_square","Duplicate","Create a separate copy",new Runnable(){public void run(){close();actions.duplicate(project);}});
+        sheet.option("slider_horizontal_3","More project actions","Folders, selection and export",new Runnable(){public void run(){close();actions.legacy();}});
+        TextView delete=sheet.action("Delete project","Confirmation required",new Runnable(){public void run(){confirmDelete(project);}});delete.setTextColor(palette.danger);
+        sheet.show();
     }
     private void confirmDelete(final ProjectInfo.A project){
-        new AlertDialog.Builder(owner,EditorsHubTheme.dialogStyle(owner)).setTitle("Delete project?").setMessage(EditorsHubProjectQuery.title(project.getTitle())+"\n\nThis uses the app's existing project deletion workflow.")
-            .setNegativeButton("Cancel",null).setPositiveButton("Continue",new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int which){
-                close();actions.delete(project);
-            }}).show();
+        final EditorsHubSheet sheet=menu("Delete project?");
+        TextView description=EditorsHubUi.label(owner,EditorsHubProjectQuery.title(project.getTitle())+"\n\nContinue to the app's existing project deletion workflow.",14,400,21,palette.muted);sheet.body.addView(description);
+        TextView proceed=sheet.action("Continue to delete",null,new Runnable(){public void run(){close();actions.delete(project);}});proceed.setTextColor(palette.danger);
+        sheet.action("Keep project",null,new Runnable(){public void run(){}});sheet.show();
     }
     private final class ProjectAdapter extends BaseAdapter {
         public int getCount(){return visible.size();}

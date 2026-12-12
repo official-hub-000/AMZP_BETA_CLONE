@@ -136,62 +136,10 @@
 .end method
 
 .method private static attach(Landroid/app/Activity;)V
-    .locals 4
-
-        # [AMZP v62] the SID floating badge follows the user across every
-    # screen, so the scrub (identity + signature kills only) must run for
-    # ALL activities. The main-only work (Projects sync, greeting, sun)
-    # stays gated below.
-    invoke-static {p0}, Lcom/amzp/home/HomeCardController;->sanitizeTopBar(Landroid/app/Activity;)V
-
-    invoke-static {p0}, Lcom/amzp/home/HomeCardController;->scheduleSweep(Landroid/app/Activity;)V
-
-    instance-of v0, p0, Lcom/alightcreative/app/motion/activities/main/MainActivity;
-
-    if-nez v0, :cond_0
-
-    return-void
-
-    :cond_0
-    check-cast p0, Lcom/alightcreative/app/motion/activities/main/MainActivity;
-
-    # [AMZP v65] belt: force the home top bar hidden on every resume,
-    # independent of the sweep and of sMain (v64 sweep kill alone was
-    # not enough on device).
-    const v0, 0x7f0a0891    # topBar
-
-    invoke-virtual {p0, v0}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
-
-    move-result-object v0
-
-    if-eqz v0, :nob65
-
-    const/16 v1, 0x8
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
-
-    :nob65
-
-
-    # Studio owns the default destination; never force the old Projects tab on resume.
-
-    invoke-static {p0}, Lcom/amzp/home/HomeCardController;->sanitizeTopBar(Landroid/app/Activity;)V
-
-    invoke-static {p0}, Lcom/amzp/home/HomeCardController;->scheduleSweep(Landroid/app/Activity;)V
-    # [AMZP v61] theme toggle belongs to Projects only
-    invoke-static {p0}, Lcom/amzp/home/HomeCardController;->addSun(Landroid/app/Activity;)V
-
-    invoke-static {p0}, Lcom/amzp/home/HomeCardController;->contentOf(Landroid/app/Activity;)Landroid/view/ViewGroup;
-
-    move-result-object v0
-
-    if-nez v0, :cond_1
-
-    return-void
-
-    :cond_1
-    invoke-static {p0}, Lcom/amzp/home/HomeCardController;->refreshGreeting(Landroid/app/Activity;)V
-
+    .locals 0
+    # New Studio replaces the old sun/greeting/scheduled visual scrubbers.
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubStudio;->attach(Landroid/app/Activity;)V
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubAppearance;->refresh(Landroid/app/Activity;)V
     return-void
 .end method
 
@@ -1285,7 +1233,9 @@
 # virtual methods
 .method public onActivityCreated(Landroid/app/Activity;Landroid/os/Bundle;)V
     .locals 0
-
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubStudio;->attach(Landroid/app/Activity;)V
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubEditor;->install(Landroid/app/Activity;)V
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubAppearance;->refresh(Landroid/app/Activity;)V
     return-void
 .end method
 
@@ -1334,5 +1284,23 @@
 .method public onActivityStopped(Landroid/app/Activity;)V
     .locals 0
 
+    return-void
+.end method
+
+.method public onActivityPostCreated(Landroid/app/Activity;Landroid/os/Bundle;)V
+    .locals 0
+    # API29+ callback after native setup: new chrome owns the first rendered frame.
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubStudio;->attach(Landroid/app/Activity;)V
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubEditor;->install(Landroid/app/Activity;)V
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubAppearance;->refresh(Landroid/app/Activity;)V
+    return-void
+.end method
+
+.method public onActivityPostResumed(Landroid/app/Activity;)V
+    .locals 0
+    # API29+ callback after native setup: new chrome owns the first rendered frame.
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubStudio;->attach(Landroid/app/Activity;)V
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubEditor;->install(Landroid/app/Activity;)V
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubAppearance;->refresh(Landroid/app/Activity;)V
     return-void
 .end method

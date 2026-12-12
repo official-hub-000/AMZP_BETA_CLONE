@@ -1,0 +1,21 @@
+package com.nextmotion;
+
+import java.util.ArrayList;
+import java.util.Locale;
+
+/** Read-only catalogue presentation helpers. Effect XML/application stays native. */
+public final class EditorsHubFxCatalog {
+    private EditorsHubFxCatalog(){}
+    public static String previewPath(String asset){
+        if(asset==null||!asset.startsWith("amzp_fx/")||!asset.endsWith(".xml"))return null;
+        String name=asset.substring(8,asset.length()-4);
+        if(name.length()==0)return null;
+        for(int i=0;i<name.length();i++){char c=name.charAt(i);if(!((c>='a'&&c<='z')||(c>='0'&&c<='9')||c=='_'))return null;}
+        return "effects/thumb/amzp_"+name+".webp";
+    }
+    public static ArrayList<Integer> matches(String[] labels,String[] groups,String query,String category){
+        ArrayList<Integer> found=new ArrayList<Integer>();String q=query==null?"":query.trim().toLowerCase(Locale.ROOT);
+        for(int i=0;i<labels.length;i++)if((category==null||category.equals(groups[i]))&&(q.length()==0||labels[i].toLowerCase(Locale.ROOT).contains(q)||groups[i].toLowerCase(Locale.ROOT).contains(q)))found.add(i);
+        return found;
+    }
+}

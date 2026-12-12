@@ -39,17 +39,17 @@
     .registers 3
 
     .prologue
-    .line 55
+    .line 56
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 54
+    .line 55
     new-instance v0, Ljava/util/WeakHashMap;
 
     invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubDialogs$Observer;->styled:Ljava/util/WeakHashMap;
 
-    .line 55
+    .line 56
     iput-object p1, p0, Lcom/nextmotion/EditorsHubDialogs$Observer;->root:Landroid/view/View;
 
     return-void
@@ -61,7 +61,7 @@
     .registers 2
 
     .prologue
-    .line 57
+    .line 58
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDialogs$Observer;->root:Landroid/view/View;
 
     invoke-virtual {p0, v0}, Lcom/nextmotion/EditorsHubDialogs$Observer;->scan(Landroid/view/View;)V
@@ -73,7 +73,7 @@
     .registers 2
 
     .prologue
-    .line 58
+    .line 59
     return-void
 .end method
 
@@ -81,7 +81,7 @@
     .registers 3
 
     .prologue
-    .line 59
+    .line 60
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDialogs$Observer;->root:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
@@ -118,7 +118,7 @@
     .registers 4
 
     .prologue
-    .line 56
+    .line 57
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDialogs$Observer;->styled:Ljava/util/WeakHashMap;
 
     invoke-virtual {v0, p1}, Ljava/util/WeakHashMap;->containsKey(Ljava/lang/Object;)Z

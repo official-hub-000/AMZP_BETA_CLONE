@@ -21,8 +21,9 @@ for value in ['light','dark','system']:check('"'+value+'"' in menus,'appearance 
 check('new newv(owner,new android.widget.FrameLayout(owner))' in menus,'settings must not depend on disabled auto-attach')
 check('ewygn.attach(owner)' not in menus,'no resurrected floating SID on every settings tap')
 ue=(R/'smali_classes9/com/nextmotion/ueeax.smali').read_text()
-for sig in ['public static mn(Landroid/app/Activity;)V','static drop(Landroid/app/Activity;Landroid/view/View;)V']:
+for sig in ['static drop(Landroid/app/Activity;Landroid/view/View;)V']:
  check('EditorsHubNativeMenus;->open' in method(ue,sig),'native nested Theme entry must use same chooser')
+check('EditorsHubNativeMenus;->open' not in method(ue,'public static mn(Landroid/app/Activity;)V'),'automatic mn callback must NEVER show the chooser')
 ui=source('EditorsHubUi');label=ui.split('class LineText',1)[1].split('public static void logo',1)[0]
 check('setMeasuredDimension' not in label and 'super.onMeasure(width,height)' in label,'do not discard Android font/minimum-height measurement')
 segments=source('EditorsHubSegments')

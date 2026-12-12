@@ -1,0 +1,30 @@
+{
+  "artifact": "deliverables/AMZP_3dlabs_v163.apk",
+  "bytes": 94174590,
+  "sha256": "f9660b09295503e4debfcfb0dccffc5868d30c4d729386174ddc3f6edc81e659",
+  "dexClassCounts": {
+    "classes.dex": 7417,
+    "classes10.dex": 179,
+    "classes2.dex": 10380,
+    "classes3.dex": 9704,
+    "classes4.dex": 10891,
+    "classes5.dex": 7929,
+    "classes6.dex": 8622,
+    "classes7.dex": 2142,
+    "classes8.dex": 133,
+    "classes9.dex": 2528
+  },
+  "helperClassCount": 254,
+  "duplicateClassDescriptors": 0,
+  "nativeLibrariesVerifiedAgainstSource": 15,
+  "stablePublicResourceIds": 14007,
+  "retainedV162SourceDescriptors": 59423,
+  "removedHelperDescriptors": [
+    "Lcom/nextmotion/EditorsHubAppearance$1;"
+  ],
+  "removedEngineDescriptors": 0,
+  "automaticThemeHooksVerifiedInBuiltDex": 7,
+  "retiredGlobalColorFiltersVerifiedInBuiltDex": 5,
+  "zipAndAlignment": "pass",
+  "validationScope": "Package/DEX/source/model only. No Android device, emulator, taps, pixel checks or edit/export runtime tests."
+}

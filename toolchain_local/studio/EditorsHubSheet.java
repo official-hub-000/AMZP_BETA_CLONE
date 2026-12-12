@@ -21,15 +21,15 @@ public final class EditorsHubSheet {
     private final EditorsHubPalette palette;
     public EditorsHubSheet(Activity activity,String title,boolean editor){
         owner=activity;palette=EditorsHubTheme.palette(owner);
-        dialog=new Dialog(owner,android.R.style.Theme_Material_NoActionBar);dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog=new Dialog(owner,palette.light?android.R.style.Theme_Material_Light_NoActionBar:android.R.style.Theme_Material_NoActionBar);dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         LinearLayout frame=new LinearLayout(owner);frame.setOrientation(LinearLayout.VERTICAL);frame.setPadding(dp(20),dp(12),dp(20),dp(24));
         GradientDrawable background=new GradientDrawable();background.setColor(palette.surface);float r=dp(24);background.setCornerRadii(new float[]{r,r,r,r,0,0,0,0});frame.setBackground(background);frame.setClipToOutline(true);
         View handle=new View(owner);GradientDrawable pill=new GradientDrawable();pill.setColor(palette.alpha(palette.text,0x33));pill.setCornerRadius(dp(3));handle.setBackground(pill);
         LinearLayout.LayoutParams hp=new LinearLayout.LayoutParams(dp(36),dp(5));hp.gravity=Gravity.CENTER_HORIZONTAL;hp.bottomMargin=dp(20);frame.addView(handle,hp);
         LinearLayout heading=new LinearLayout(owner);heading.setGravity(Gravity.CENTER_VERTICAL);
-        TextView label=EditorsHubUi.label(owner,title,22,700,27,palette.text);heading.addView(label,new LinearLayout.LayoutParams(0,-2,1));
+        TextView label=EditorsHubUi.label(owner,title,22,700,27,palette.text);label.setMaxLines(2);label.setEllipsize(android.text.TextUtils.TruncateAt.END);heading.addView(label,new LinearLayout.LayoutParams(0,-2,1));
         TextView close=new TextView(owner);EditorsHubUi.icon(close,"xmark",17,palette.muted);close.setContentDescription("Close "+title);close.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);close.setBackground(round(palette.chip,18));close.setOnClickListener(new View.OnClickListener(){public void onClick(View v){dialog.dismiss();}});
-        LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(dp(36),dp(36));cp.leftMargin=dp(8);heading.addView(close,cp);frame.addView(heading);
+        LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(dp(44),dp(44));cp.leftMargin=dp(8);heading.addView(close,cp);frame.addView(heading);
         final ScrollView scroll=new ScrollView(owner){
             protected void onMeasure(int width,int height){
                 // Measure the complete body with an AT_MOST cap from the first pass.
@@ -51,7 +51,7 @@ public final class EditorsHubSheet {
             w.setNavigationBarColor(palette.surface);
         }
     }
-    public void show(){if(owner.isFinishing()||owner.isDestroyed())return;dialog.show();Window w=dialog.getWindow();if(w!=null){w.setLayout(-1,-2);EditorsHubTheme.window(owner);EditorsHubAppearance.window(w, palette);}}
+    public void show(){if(owner.isFinishing()||owner.isDestroyed())return;dialog.show();Window w=dialog.getWindow();if(w!=null){w.setLayout(-1,-2);EditorsHubTheme.window(owner);EditorsHubAppearance.window(w, palette);}EditorsHubMotion.sheet(dialog);}
     public TextView action(String title,String subtitle,final Runnable action){
         LinearLayout row=new LinearLayout(owner);row.setOrientation(LinearLayout.VERTICAL);row.setPadding(dp(16),dp(13),dp(16),dp(13));row.setMinimumHeight(dp(48));row.setBackground(round(palette.high,10));
         TextView text=EditorsHubUi.label(owner,title,15,500,20,palette.text);row.addView(text);

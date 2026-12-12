@@ -3,12 +3,12 @@
 .source "EditorsHubProjectLibrary.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubProjectLibrary;->click(Ljava/lang/Runnable;)Landroid/view/View$OnClickListener;
+    value = Lcom/nextmotion/EditorsHubProjectLibrary;->options(Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,18 +20,14 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
-.field private final synthetic val$r:Ljava/lang/Runnable;
-
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubProjectLibrary;Ljava/lang/Runnable;)V
-    .registers 3
+.method constructor <init>(Lcom/nextmotion/EditorsHubProjectLibrary;)V
+    .registers 2
 
     .prologue
-    .line 153
+    .line 130
     iput-object p1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$15;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
-
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubProjectLibrary$15;->val$r:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -40,14 +36,22 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .registers 3
+.method public run()V
+    .registers 2
 
     .prologue
-    .line 153
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$15;->val$r:Ljava/lang/Runnable;
+    .line 130
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$15;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
-    invoke-interface {v0}, Ljava/lang/Runnable;->run()V
+    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->close()V
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$15;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$2(Lcom/nextmotion/EditorsHubProjectLibrary;)Lcom/nextmotion/EditorsHubProjectLibrary$Actions;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Lcom/nextmotion/EditorsHubProjectLibrary$Actions;->legacy()V
 
     return-void
 .end method

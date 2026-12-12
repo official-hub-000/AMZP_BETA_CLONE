@@ -48,6 +48,7 @@ public final class EditorsHubStudio {
     private EditorsHubWorkspace mediaWorkspace,downloadWorkspace;
     private TextView recentToggle;
     private boolean recentExpanded;
+    private String recentSignature;
     private LinearLayout mainNav;
     private int activeTab;
     private EditorsHubProjectLibrary library;
@@ -60,7 +61,7 @@ public final class EditorsHubStudio {
         if(!(activity instanceof MainActivity)||activity.isFinishing()||activity.isDestroyed())return;
         final View content=activity.findViewById(android.R.id.content);
         if(!(content instanceof ViewGroup))return;
-        content.post(new Runnable(){public void run(){
+        new Runnable(){public void run(){
             if(activity.isFinishing()||activity.isDestroyed())return;
             View existing=content.findViewWithTag(TAG);
             if(existing!=null){
@@ -81,7 +82,7 @@ public final class EditorsHubStudio {
             try{new EditorsHubStudio((MainActivity)activity).install((ViewGroup)content);}
             catch(RuntimeException error){Log.e("EditorsHubStudio","Home attach failed; native Projects retained",error);}
             catch(LinkageError error){Log.e("EditorsHubStudio","Home linkage failed; native Projects retained",error);}
-        }});
+        }}.run();
     }
 
     /** Recreate only our shell views; never Activity.recreate or the native engine.
@@ -170,12 +171,12 @@ public final class EditorsHubStudio {
     private void openLibrary(){ensureLibrary();library.show();}
     private void ensureLibrary(){
         if(library==null)library=new EditorsHubProjectLibrary(owner,new EditorsHubProjectLibrary.Actions(){
-            public void open(ProjectInfo.A project){leave();try{EditorsHubNativeBridge.open(owner,project);}catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}}
-            public void duplicate(ProjectInfo.A project){leave();try{EditorsHubNativeBridge.duplicate(owner,project);}catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}}
-            public void delete(ProjectInfo.A project){leave();try{EditorsHubNativeBridge.delete(owner,project);}catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}}
+            public void open(ProjectInfo.A project){try{EditorsHubNativeBridge.open(owner,project);EditorsHubMotion.opened(owner);}catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}}
+            public void duplicate(ProjectInfo.A project){try{EditorsHubNativeBridge.duplicate(owner,project);}catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}}
+            public void delete(ProjectInfo.A project){try{EditorsHubNativeBridge.delete(owner,project);}catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}}
             public void create(){createProject();}
             public void imports(){route(1);}
-            public void legacy(){navigation.requestLegacy();leave();EditorsHubNativeBridge.projects(owner);EditorsHubLibraryChrome.install(owner);}
+            public void legacy(){navigation.requestLegacy();EditorsHubLibraryChrome.install(owner);EditorsHubNativeBridge.projects(owner);leave();}
             public void tools(){route(3);}
             public void settings(){route(4);}
         });
@@ -202,14 +203,14 @@ public final class EditorsHubStudio {
         homeList.setClipToPadding(false);homeList.setScrollBarSize(dp(4));
         pages=new FrameLayout(owner);homePage=homeList;
         pages.addView(homeList,new FrameLayout.LayoutParams(-1,-1));
-        column.addView(pages,new LinearLayout.LayoutParams(-1,-1));
+        column.addView(pages,new LinearLayout.LayoutParams(-1,0,1));
         LinearLayout body=new LinearLayout(owner);body.setOrientation(LinearLayout.VERTICAL);body.setClipChildren(false);body.setPadding(0,dp(10),0,0);
         header(body);
         LinearLayout create=row();create.setGravity(Gravity.CENTER);create.setBackground(ripple(LIME,14));
         create.setPadding(dp(20),dp(14),dp(20),dp(14));create.setMinimumHeight(dp(52));
-        create.addView(new Glyph("plus",0xff0b0e12,19),new LinearLayout.LayoutParams(dp(19),dp(19)));
+        create.addView(new Glyph("plus",palette.onAccent,19),new LinearLayout.LayoutParams(dp(19),dp(19)));
         LinearLayout.LayoutParams createLabel=new LinearLayout.LayoutParams(-2,-2);createLabel.leftMargin=dp(8);
-        create.addView(EditorsHubUi.label(owner,"New project",17,600,20,0xff0b0e12),createLabel);
+        create.addView(EditorsHubUi.label(owner,"New project",17,600,20,palette.onAccent),createLabel);
         create.setOnClickListener(click(new Runnable(){public void run(){createProject();}}));
         inset(body,create,12,0);
         LinearLayout dock=row();dock.setBaselineAligned(false);dock.setClipChildren(false);
@@ -231,16 +232,16 @@ public final class EditorsHubStudio {
         FrameLayout searchFrame=new FrameLayout(owner);searchFrame.addView(projectSearch,new FrameLayout.LayoutParams(-1,-2));searchArea=searchFrame;
         inset(body,searchFrame,12,12);
         homeList.addHeaderView(body,null,false);
-        LinearLayout footer=new LinearLayout(owner);footer.setOrientation(LinearLayout.VERTICAL);footer.setPadding(0,0,0,dp(120));
+        LinearLayout footer=new LinearLayout(owner);footer.setOrientation(LinearLayout.VERTICAL);footer.setPadding(0,0,0,dp(20));
         recentToggle=EditorsHubUi.label(owner,"",15,400,20,LIME);recentToggle.setPadding(dp(20),dp(12),dp(20),dp(12));recentToggle.setMinimumHeight(dp(44));
         recentToggle.setOnClickListener(click(new Runnable(){public void run(){recentExpanded=!recentExpanded;filterRecent();}}));footer.addView(recentToggle);
         footer.addView(listRow("AMZP Tools","wand_stars","All pages · eight slots per page",new Runnable(){public void run(){route(3);}}));
         footer.addView(listRow("Filters & Video Effects","sparkles","Selected layer or full composition",new Runnable(){public void run(){route(3);}}));
         homeList.addFooterView(footer,null,false);homeAdapter=new HomeAdapter();homeList.setAdapter(homeAdapter);
-        mainNav=row();mainNav.setBackgroundColor(palette.alpha(BG,0xb8));navigationItems();
+        mainNav=row();mainNav.setBackgroundColor(BG);navigationItems();
         FrameLayout navFrame=new FrameLayout(owner);navFrame.addView(mainNav,new FrameLayout.LayoutParams(-1,-1));
         View divider=new View(owner);divider.setBackgroundColor(LINE);navFrame.addView(divider,new FrameLayout.LayoutParams(-1,Math.max(1,dp(.5f)),Gravity.TOP));
-        root.addView(navFrame,new FrameLayout.LayoutParams(-1,dp(54),Gravity.BOTTOM));
+        column.addView(navFrame,new LinearLayout.LayoutParams(-1,dp(54)));
         refreshRecent();
         parent.addView(root,new ViewGroup.LayoutParams(-1,-1));root.requestApplyInsets();root.post(new Runnable(){public void run(){root.requestApplyInsets();}});root.requestFocus();animateWelcome();
     }
@@ -295,13 +296,17 @@ public final class EditorsHubStudio {
     private void refreshRecent(){
         if(homeAdapter==null)return;
         try{
-            List<ProjectInfo.A> source=owner.nvG();homeProjects.clear();
+            List<ProjectInfo.A> source=owner.nvG();
+            StringBuilder signature=new StringBuilder();
+            if(source!=null)for(ProjectInfo.A item:source)if(item!=null){String id=item.getId(),title=item.getTitle();signature.append(id==null?-1:id.length()).append(':').append(id).append('|').append(title==null?-1:title.length()).append(':').append(title).append('|').append(item.getLastModified()).append('|').append(item.getWidth()).append('x').append(item.getHeight()).append('|').append(item.getFphs()).append('|').append(item.getType()).append(';');}
+            String nextSignature=signature.toString();if(nextSignature.equals(recentSignature))return;
+            homeProjects.clear();
             if(source!=null)for(ProjectInfo.A p:source)if(p!=null)homeProjects.add(p);
             Collections.sort(homeProjects,new Comparator<ProjectInfo.A>(){public int compare(ProjectInfo.A a,ProjectInfo.A b){
                 return EditorsHubProjectQuery.compare(a.getTitle(),a.getLastModified(),a.getId(),b.getTitle(),b.getLastModified(),b.getId(),0);
             }});
             count.setText(homeProjects.isEmpty()?"":homeProjects.size()+(homeProjects.size()==1?" project":" projects"));
-            searchArea.setVisibility(homeProjects.isEmpty()?View.GONE:View.VISIBLE);filterRecent();
+            searchArea.setVisibility(homeProjects.isEmpty()?View.GONE:View.VISIBLE);filterRecent();recentSignature=nextSignature;
         }catch(RuntimeException e){recentFallback(e);}catch(LinkageError e){recentFallback(e);}
     }
     private void filterRecent(){
@@ -327,7 +332,7 @@ public final class EditorsHubStudio {
             }
             final ProjectInfo.A project=matchingProjects.get(position);
             return EditorsHubProjectRow.build(owner,project,new Runnable(){public void run(){
-                leave();try{EditorsHubNativeBridge.open(owner,project);}catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}
+                try{EditorsHubNativeBridge.open(owner,project);EditorsHubMotion.opened(owner);}catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}
             }},new Runnable(){public void run(){ensureLibrary();library.options(project);}},true);
         }
     }
@@ -352,13 +357,15 @@ public final class EditorsHubStudio {
         navItem(mainNav,"slider_horizontal_3","Settings",4,activeTab==2);
         navItem(mainNav,activeTab==3?"info_circle_fill":"info_circle","About",5,activeTab==3);
     }
-    /** The reference replaces tab content immediately; no invented page slide/fade. */
+    /** Immediate routing with short, cancellable incoming chrome motion. */
     private void selectPage(int tab,View page){
         if(page.getParent()!=pages){
             if(page.getParent() instanceof ViewGroup)((ViewGroup)page.getParent()).removeView(page);
             pages.addView(page,new FrameLayout.LayoutParams(-1,-1));
         }
-        for(int i=0;i<pages.getChildCount();i++)pages.getChildAt(i).setVisibility(pages.getChildAt(i)==page?View.VISIBLE:View.GONE);
+        boolean changed=activeTab!=tab;int direction=tab>=activeTab?1:-1;
+        for(int i=0;i<pages.getChildCount();i++){View child=pages.getChildAt(i);EditorsHubMotion.settle(child);child.setVisibility(child==page?View.VISIBLE:View.GONE);}
+        if(changed)EditorsHubMotion.page(page,direction);
         activeTab=tab;navigationItems();root.requestFocus();
     }
     private void showHome(){if(pages==null)return;selectPage(0,homePage);refreshRecent();}
@@ -415,7 +422,7 @@ public final class EditorsHubStudio {
         if(target==1){showImports();return;}
         if(target==6){showWorkspace(false);return;}
         if(target==7){showWorkspace(true);return;}
-        leave();try{
+        try{
             if(target==0)EditorsHubNativeBridge.projects(owner);
             else if(target==1)EditorsHubNativeBridge.imports(owner);
             else if(target==2)launch("com.amzp.labs.LabsHostActivity");
@@ -424,7 +431,7 @@ public final class EditorsHubStudio {
             else if(target==7)owner.startActivity(new Intent(android.app.DownloadManager.ACTION_VIEW_DOWNLOADS));
         }catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}
     }
-    private void launch(String name){owner.startActivity(new Intent().setClassName(owner,name));}
+    private void launch(String name){owner.startActivity(new Intent().setClassName(owner,name));EditorsHubMotion.opened(owner);}
     private void leave(){root.setVisibility(View.GONE);root.clearFocus();}
     private void failure(Throwable error){Log.e("EditorsHubStudio","Native workflow unavailable",error);Toast.makeText(owner,"Please use the existing Projects controls for this action.",Toast.LENGTH_LONG).show();}
     private View.OnClickListener click(final Runnable r){return new View.OnClickListener(){public void onClick(View v){r.run();}};}

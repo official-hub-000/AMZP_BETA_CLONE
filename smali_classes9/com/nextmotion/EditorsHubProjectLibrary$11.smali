@@ -36,7 +36,7 @@
     .registers 2
 
     .prologue
-    .line 112
+    .line 110
     iput-object p1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$11;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -50,7 +50,7 @@
     .registers 13
 
     .prologue
-    .line 113
+    .line 111
     invoke-virtual {p1}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getTitle()Ljava/lang/String;
 
     move-result-object v1

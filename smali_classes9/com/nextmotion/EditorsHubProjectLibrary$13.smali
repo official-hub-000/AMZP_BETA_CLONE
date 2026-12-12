@@ -3,7 +3,7 @@
 .source "EditorsHubProjectLibrary.java"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 123
+    .line 128
     iput-object p1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
@@ -40,13 +40,11 @@
 
 
 # virtual methods
-.method public onClick(Landroid/content/DialogInterface;I)V
-    .registers 5
+.method public run()V
+    .registers 3
 
     .prologue
-    .line 124
-    if-nez p2, :cond_13
-
+    .line 128
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->close()V
@@ -61,59 +59,5 @@
 
     invoke-interface {v0, v1}, Lcom/nextmotion/EditorsHubProjectLibrary$Actions;->open(Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
 
-    .line 128
-    :goto_12
     return-void
-
-    .line 125
-    :cond_13
-    const/4 v0, 0x1
-
-    if-ne p2, v0, :cond_27
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
-
-    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->close()V
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$2(Lcom/nextmotion/EditorsHubProjectLibrary;)Lcom/nextmotion/EditorsHubProjectLibrary$Actions;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
-
-    invoke-interface {v0, v1}, Lcom/nextmotion/EditorsHubProjectLibrary$Actions;->duplicate(Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
-
-    goto :goto_12
-
-    .line 126
-    :cond_27
-    const/4 v0, 0x2
-
-    if-ne p2, v0, :cond_32
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
-
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
-
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$9(Lcom/nextmotion/EditorsHubProjectLibrary;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
-
-    goto :goto_12
-
-    .line 127
-    :cond_32
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
-
-    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->close()V
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$2(Lcom/nextmotion/EditorsHubProjectLibrary;)Lcom/nextmotion/EditorsHubProjectLibrary$Actions;
-
-    move-result-object v0
-
-    invoke-interface {v0}, Lcom/nextmotion/EditorsHubProjectLibrary$Actions;->legacy()V
-
-    goto :goto_12
 .end method

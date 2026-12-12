@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubToolDirectory;->buildContent(Z)Landroid/view/View;
+    value = Lcom/nextmotion/EditorsHubToolDirectory;->unavailable(Landroid/app/Activity;Ljava/lang/Throwable;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,16 +18,16 @@
 
 
 # instance fields
-.field final synthetic this$0:Lcom/nextmotion/EditorsHubToolDirectory;
+.field private final synthetic val$owner:Landroid/app/Activity;
 
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubToolDirectory;)V
+.method constructor <init>(Landroid/app/Activity;)V
     .registers 2
 
     .prologue
-    .line 65
-    iput-object p1, p0, Lcom/nextmotion/EditorsHubToolDirectory$1;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
+    .line 51
+    iput-object p1, p0, Lcom/nextmotion/EditorsHubToolDirectory$1;->val$owner:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -40,14 +40,10 @@
     .registers 3
 
     .prologue
-    .line 65
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubToolDirectory$1;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
+    .line 51
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubToolDirectory$1;->val$owner:Landroid/app/Activity;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubToolDirectory;->access$1(Lcom/nextmotion/EditorsHubToolDirectory;)Landroid/app/Activity;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/app/Activity;->finish()V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubToolDirectory;->install(Landroid/app/Activity;)Z
 
     return-void
 .end method
