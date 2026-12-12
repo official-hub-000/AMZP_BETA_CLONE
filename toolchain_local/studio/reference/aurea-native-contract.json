@@ -79,13 +79,20 @@
   },
   "notCompleted": [
     "Reference five-tab Community/Profile implementation and services; native tab strip still Home/Tools/Settings/About.",
-    "Source home templates and native thumbnail integration.",
-    "Theme switching/light/system palettes across the app.",
+    "Source home templates, missing-thumbnail renderer integration and Android preview/scroll verification.",
+    "Complete original native-surface theme integration and Android light/dark/system visual/persistence acceptance; owned shell palette implementation is not whole-app completion.",
     "Complete source transport/keyframe/duplicate/split arrangement and detailed editing panels.",
     "Source import/export/template format adapters; no cross-format compatibility claim.",
     "Separate creation/media flows, 3D, tools and all feature-level acceptance.",
     "Android runtime/screenshots/gestures/persistence and real edit/export round-trip."
   ],
   "androidRuntimeVerified": false,
-  "exactCloneCompleted": false
+  "exactCloneCompleted": false,
+  "postV157Work": {
+    "status": "unpublished; device-unverified; whole-app completion blocked",
+    "notes": "docs/editorshub-post-v157-unfinished-work.md",
+    "appearance": "Owned shell/creation surfaces now resolve Dark/Light/System semantic palettes; editor remains dark. Full native-surface parity not accepted.",
+    "defaults": "New-project default segments use original native preference API, retain unusual values and native resolution caps.",
+    "thumbnails": "Read-only asynchronous adapter for original QB.CU disk cache, not a replacement renderer; missing cached previews stay placeholders."
+  }
 }

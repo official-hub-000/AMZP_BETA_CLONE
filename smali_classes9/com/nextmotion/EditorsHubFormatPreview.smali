@@ -12,6 +12,8 @@
 
 .field private final paint:Landroid/graphics/Paint;
 
+.field private final palette:Lcom/nextmotion/EditorsHubPalette;
+
 .field private ratio:F
 
 .field private targetRatio:F
@@ -24,10 +26,10 @@
     .prologue
     const/high16 v2, 0x3f800000    # 1.0f
 
-    .line 21
+    .line 22
     invoke-direct {p0, p1, p2}, Landroid/view/View;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
 
-    .line 16
+    .line 17
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -36,24 +38,30 @@
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubFormatPreview;->paint:Landroid/graphics/Paint;
 
-    .line 17
+    .line 18
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubFormatPreview;->frame:Landroid/graphics/RectF;
 
-    .line 18
+    .line 19
     iput v2, p0, Lcom/nextmotion/EditorsHubFormatPreview;->ratio:F
 
     iput v2, p0, Lcom/nextmotion/EditorsHubFormatPreview;->targetRatio:F
 
-    .line 19
+    .line 20
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/nextmotion/EditorsHubFormatPreview;->index:I
 
-    .line 21
+    .line 22
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubTheme;->palette(Landroid/content/Context;)Lcom/nextmotion/EditorsHubPalette;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/nextmotion/EditorsHubFormatPreview;->palette:Lcom/nextmotion/EditorsHubPalette;
+
     return-void
 .end method
 
@@ -61,7 +69,7 @@
     .registers 2
 
     .prologue
-    .line 18
+    .line 19
     iput p1, p0, Lcom/nextmotion/EditorsHubFormatPreview;->ratio:F
 
     return-void
@@ -71,7 +79,7 @@
     .registers 2
 
     .prologue
-    .line 20
+    .line 21
     iput-object p1, p0, Lcom/nextmotion/EditorsHubFormatPreview;->animator:Landroid/animation/ValueAnimator;
 
     return-void
@@ -83,7 +91,7 @@
     .registers 2
 
     .prologue
-    .line 49
+    .line 50
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFormatPreview;->animator:Landroid/animation/ValueAnimator;
 
     if-eqz v0, :cond_c
@@ -103,7 +111,7 @@
 .end method
 
 .method protected onDraw(Landroid/graphics/Canvas;)V
-    .registers 15
+    .registers 16
 
     .prologue
     const/4 v6, 0x1
@@ -112,22 +120,22 @@
 
     const/4 v3, 0x0
 
-    const/high16 v12, 0x41400000    # 12.0f
+    const/high16 v13, 0x41400000    # 12.0f
 
-    const/high16 v11, 0x40000000    # 2.0f
+    const/high16 v12, 0x40000000    # 2.0f
 
-    .line 36
+    .line 37
     invoke-super {p0, p1}, Landroid/view/View;->onDraw(Landroid/graphics/Canvas;)V
 
     iget v0, p0, Lcom/nextmotion/EditorsHubFormatPreview;->index:I
 
     if-gez v0, :cond_f
 
-    .line 48
+    .line 49
     :goto_e
     return-void
 
-    .line 37
+    .line 38
     :cond_f
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubFormatPreview;->getResources()Landroid/content/res/Resources;
 
@@ -149,14 +157,14 @@
 
     iget v9, v0, Landroid/util/DisplayMetrics;->scaledDensity:F
 
-    .line 38
+    .line 39
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubFormatPreview;->getWidth()I
 
     move-result v0
 
     int-to-float v0, v0
 
-    mul-float v1, v11, v8
+    mul-float v1, v12, v8
 
     sub-float/2addr v0, v1
 
@@ -170,7 +178,7 @@
 
     int-to-float v1, v1
 
-    mul-float v2, v11, v8
+    mul-float v2, v12, v8
 
     sub-float/2addr v1, v2
 
@@ -184,7 +192,7 @@
 
     move-result-object v0
 
-    .line 39
+    .line 40
     iget-object v1, p0, Lcom/nextmotion/EditorsHubFormatPreview;->frame:Landroid/graphics/RectF;
 
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubFormatPreview;->getWidth()I
@@ -197,7 +205,7 @@
 
     sub-float/2addr v2, v3
 
-    div-float/2addr v2, v11
+    div-float/2addr v2, v12
 
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubFormatPreview;->getHeight()I
 
@@ -209,7 +217,7 @@
 
     sub-float/2addr v3, v4
 
-    div-float/2addr v3, v11
+    div-float/2addr v3, v12
 
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubFormatPreview;->getWidth()I
 
@@ -221,7 +229,7 @@
 
     add-float/2addr v4, v5
 
-    div-float/2addr v4, v11
+    div-float/2addr v4, v12
 
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubFormatPreview;->getHeight()I
 
@@ -233,11 +241,11 @@
 
     add-float/2addr v0, v5
 
-    div-float/2addr v0, v11
+    div-float/2addr v0, v12
 
     invoke-virtual {v1, v2, v3, v4, v0}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 40
+    .line 41
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFormatPreview;->paint:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
@@ -264,9 +272,29 @@
 
     iget v4, v4, Landroid/graphics/RectF;->bottom:F
 
-    const v5, 0x38b8ff3d
+    iget-object v5, p0, Lcom/nextmotion/EditorsHubFormatPreview;->palette:Lcom/nextmotion/EditorsHubPalette;
 
-    const v6, 0xfb8ff3d
+    iget-object v6, p0, Lcom/nextmotion/EditorsHubFormatPreview;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    iget v6, v6, Lcom/nextmotion/EditorsHubPalette;->accent:I
+
+    const/16 v7, 0x38
+
+    invoke-virtual {v5, v6, v7}, Lcom/nextmotion/EditorsHubPalette;->alpha(II)I
+
+    move-result v5
+
+    iget-object v6, p0, Lcom/nextmotion/EditorsHubFormatPreview;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    iget-object v7, p0, Lcom/nextmotion/EditorsHubFormatPreview;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    iget v7, v7, Lcom/nextmotion/EditorsHubPalette;->accent:I
+
+    const/16 v11, 0xf
+
+    invoke-virtual {v6, v7, v11}, Lcom/nextmotion/EditorsHubPalette;->alpha(II)I
+
+    move-result v6
 
     sget-object v7, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
@@ -274,12 +302,12 @@
 
     invoke-virtual {v10, v0}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 41
+    .line 42
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFormatPreview;->frame:Landroid/graphics/RectF;
 
-    mul-float v1, v12, v8
+    mul-float v1, v13, v8
 
-    mul-float v2, v12, v8
+    mul-float v2, v13, v8
 
     iget-object v3, p0, Lcom/nextmotion/EditorsHubFormatPreview;->paint:Landroid/graphics/Paint;
 
@@ -291,7 +319,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 42
+    .line 43
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFormatPreview;->paint:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
@@ -308,21 +336,31 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFormatPreview;->paint:Landroid/graphics/Paint;
 
-    const v1, -0x664700c3
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubFormatPreview;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    iget-object v2, p0, Lcom/nextmotion/EditorsHubFormatPreview;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    iget v2, v2, Lcom/nextmotion/EditorsHubPalette;->accent:I
+
+    const/16 v3, 0x99
+
+    invoke-virtual {v1, v2, v3}, Lcom/nextmotion/EditorsHubPalette;->alpha(II)I
+
+    move-result v1
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFormatPreview;->frame:Landroid/graphics/RectF;
 
-    mul-float v1, v12, v8
+    mul-float v1, v13, v8
 
-    mul-float v2, v12, v8
+    mul-float v2, v13, v8
 
     iget-object v3, p0, Lcom/nextmotion/EditorsHubFormatPreview;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 43
+    .line 44
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFormatPreview;->paint:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
@@ -359,11 +397,13 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFormatPreview;->paint:Landroid/graphics/Paint;
 
-    const v1, -0x16120e
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubFormatPreview;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    iget v1, v1, Lcom/nextmotion/EditorsHubPalette;->text:I
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 44
+    .line 45
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
     move-result v0
@@ -378,9 +418,9 @@
 
     int-to-float v1, v1
 
-    div-float/2addr v1, v11
+    div-float/2addr v1, v12
 
-    .line 45
+    .line 46
     sget-object v2, Lcom/nextmotion/EditorsHubFormatModel;->LABELS:[Ljava/lang/String;
 
     iget v3, p0, Lcom/nextmotion/EditorsHubFormatPreview;->index:I
@@ -393,9 +433,9 @@
 
     int-to-float v3, v3
 
-    div-float/2addr v3, v11
+    div-float/2addr v3, v12
 
-    mul-float v4, v11, v8
+    mul-float v4, v12, v8
 
     sub-float v4, v1, v4
 
@@ -403,7 +443,7 @@
 
     invoke-virtual {p1, v2, v3, v4, v5}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 46
+    .line 47
     iget-object v2, p0, Lcom/nextmotion/EditorsHubFormatPreview;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubFormatPreview;->getContext()Landroid/content/Context;
@@ -420,17 +460,19 @@
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubFormatPreview;->paint:Landroid/graphics/Paint;
 
-    mul-float v3, v12, v9
+    mul-float v3, v13, v9
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setTextSize(F)V
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubFormatPreview;->paint:Landroid/graphics/Paint;
 
-    const v3, -0x746b5d
+    iget-object v3, p0, Lcom/nextmotion/EditorsHubFormatPreview;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    iget v3, v3, Lcom/nextmotion/EditorsHubPalette;->muted:I
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 47
+    .line 48
     sget-object v2, Lcom/nextmotion/EditorsHubFormatModel;->HINTS:[Ljava/lang/String;
 
     iget v3, p0, Lcom/nextmotion/EditorsHubFormatPreview;->index:I
@@ -443,7 +485,7 @@
 
     int-to-float v3, v3
 
-    div-float/2addr v3, v11
+    div-float/2addr v3, v12
 
     const/high16 v4, 0x41880000    # 17.0f
 
@@ -464,7 +506,7 @@
     .registers 10
 
     .prologue
-    .line 23
+    .line 24
     if-ltz p1, :cond_7
 
     sget-object v0, Lcom/nextmotion/EditorsHubFormatModel;->IDS:[Ljava/lang/String;
@@ -473,18 +515,18 @@
 
     if-lt p1, v0, :cond_8
 
-    .line 34
+    .line 35
     :cond_7
     :goto_7
     return-void
 
-    .line 24
+    .line 25
     :cond_8
     invoke-static {p1, p2, p3}, Lcom/nextmotion/EditorsHubFormatModel;->ratio(III)F
 
     move-result v0
 
-    .line 25
+    .line 26
     iget v1, p0, Lcom/nextmotion/EditorsHubFormatPreview;->index:I
 
     if-ne v1, p1, :cond_18
@@ -497,13 +539,13 @@
 
     if-nez v1, :cond_7
 
-    .line 26
+    .line 27
     :cond_18
     iput p1, p0, Lcom/nextmotion/EditorsHubFormatPreview;->index:I
 
     iput v0, p0, Lcom/nextmotion/EditorsHubFormatPreview;->targetRatio:F
 
-    .line 27
+    .line 28
     iget-object v1, p0, Lcom/nextmotion/EditorsHubFormatPreview;->animator:Landroid/animation/ValueAnimator;
 
     if-eqz v1, :cond_28
@@ -516,7 +558,7 @@
 
     iput-object v1, p0, Lcom/nextmotion/EditorsHubFormatPreview;->animator:Landroid/animation/ValueAnimator;
 
-    .line 28
+    .line 29
     :cond_28
     invoke-static {p0}, Lcom/nextmotion/EditorsHubUi;->motionEnabled(Landroid/view/View;)Z
 
@@ -537,7 +579,7 @@
 
     goto :goto_7
 
-    .line 29
+    .line 30
     :cond_3a
     const/4 v1, 0x2
 
@@ -565,7 +607,7 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
 
-    .line 30
+    .line 31
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFormatPreview;->animator:Landroid/animation/ValueAnimator;
 
     new-instance v1, Landroid/view/animation/PathInterpolator;
@@ -582,7 +624,7 @@
 
     invoke-virtual {v0, v1}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 31
+    .line 32
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFormatPreview;->animator:Landroid/animation/ValueAnimator;
 
     new-instance v1, Lcom/nextmotion/EditorsHubFormatPreview$1;
@@ -591,7 +633,7 @@
 
     invoke-virtual {v0, v1}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 32
+    .line 33
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFormatPreview;->animator:Landroid/animation/ValueAnimator;
 
     new-instance v1, Lcom/nextmotion/EditorsHubFormatPreview$2;
@@ -600,7 +642,7 @@
 
     invoke-virtual {v0, v1}, Landroid/animation/ValueAnimator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
 
-    .line 33
+    .line 34
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFormatPreview;->animator:Landroid/animation/ValueAnimator;
 
     invoke-virtual {v0}, Landroid/animation/ValueAnimator;->start()V

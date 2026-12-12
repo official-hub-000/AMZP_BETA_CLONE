@@ -12,32 +12,33 @@ import android.widget.TextView;
 import com.alightcreative.app.motion.project.ProjectInfo;
 import com.alightcreative.app.motion.scene.SceneType;
 
-/** Reference 92x58 placeholder row over real project data; no fabricated thumbnail/mode. */
+/** Source 92x58 project row with read-only native-cache preview and real project metadata. */
 public final class EditorsHubProjectRow {
     private EditorsHubProjectRow(){}
     public static View build(final Context context,ProjectInfo.A project,final Runnable open,final Runnable options){
         return build(context,project,open,options,false);
     }
     public static View build(final Context context,ProjectInfo.A project,final Runnable open,final Runnable options,boolean fullBleed){
+        EditorsHubPalette palette=EditorsHubTheme.palette(context);
         LinearLayout row=new LinearLayout(context);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(fullBleed?dp(context,20):0,dp(context,7),fullBleed?dp(context,6):0,dp(context,7));
         LinearLayout body=new LinearLayout(context);body.setGravity(Gravity.CENTER_VERTICAL);
         row.addView(body,new LinearLayout.LayoutParams(0,-2,1));
-        TextView placeholder=new TextView(context);EditorsHubUi.icon(placeholder,"videocam",24,EditorsHubUi.MUTED);
-        placeholder.setBackground(shape(context,EditorsHubUi.HIGH));body.addView(placeholder,new LinearLayout.LayoutParams(dp(context,92),dp(context,58)));
+        EditorsHubThumbnail thumbnail=new EditorsHubThumbnail(context,project.getId(),project.getLastModified(),project.getType()==SceneType.ELEMENT);
+        body.addView(thumbnail,new LinearLayout.LayoutParams(dp(context,92),dp(context,58)));
         LinearLayout words=new LinearLayout(context);words.setOrientation(LinearLayout.VERTICAL);
-        TextView title=text(context,EditorsHubProjectQuery.title(project.getTitle()),15,EditorsHubUi.TEXT,true);title.setMaxLines(1);title.setEllipsize(TextUtils.TruncateAt.END);words.addView(title);
+        TextView title=text(context,EditorsHubProjectQuery.title(project.getTitle()),15,palette.text,true);title.setMaxLines(1);title.setEllipsize(TextUtils.TruncateAt.END);words.addView(title);
         String kind=project.getType()==SceneType.ELEMENT?"Element":"Video";
         String dimensions=project.getWidth()+" × "+project.getHeight();
         // Native fphs uses hundredths of a frame per second (SceneSerializerKt.fpsStringFromFPHS).
         String fps=java.math.BigDecimal.valueOf(project.getFphs(),2).stripTrailingZeros().toPlainString();
-        TextView detail=text(context,kind+" · "+dimensions+(project.getFphs()>0?" · "+fps+" fps":""),12,EditorsHubUi.MUTED,false);detail.setMaxLines(2);detail.setEllipsize(TextUtils.TruncateAt.END);
+        TextView detail=text(context,kind+" · "+dimensions+(project.getFphs()>0?" · "+fps+" fps":""),12,palette.muted,false);detail.setMaxLines(2);detail.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams sub=new LinearLayout.LayoutParams(-1,-2);sub.topMargin=dp(context,3);words.addView(detail,sub);
         LinearLayout.LayoutParams wp=new LinearLayout.LayoutParams(0,-2,1);wp.leftMargin=dp(context,14);body.addView(words,wp);
         body.setContentDescription("Open "+EditorsHubProjectQuery.title(project.getTitle()));
         body.setOnClickListener(new View.OnClickListener(){public void onClick(View view){open.run();}});
         body.setOnLongClickListener(new View.OnLongClickListener(){public boolean onLongClick(View view){options.run();return true;}});
-        TextView more=new TextView(context);EditorsHubUi.icon(more,"ellipsis",22,EditorsHubUi.MUTED);more.setContentDescription("Options for "+EditorsHubProjectQuery.title(project.getTitle()));
-        more.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33b8ff3d),null,shape(context,0xffffffff)));
+        TextView more=new TextView(context);EditorsHubUi.icon(more,"ellipsis",22,palette.muted);more.setContentDescription("Options for "+EditorsHubProjectQuery.title(project.getTitle()));
+        more.setBackground(new RippleDrawable(ColorStateList.valueOf(palette.alpha(palette.accent,0x33)),null,shape(context,0xffffffff)));
         more.setOnClickListener(new View.OnClickListener(){public void onClick(View view){options.run();}});
         LinearLayout.LayoutParams mp=new LinearLayout.LayoutParams(dp(context,44),dp(context,44));mp.leftMargin=dp(context,14);row.addView(more,mp);
         return row;

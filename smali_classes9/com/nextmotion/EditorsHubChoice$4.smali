@@ -33,7 +33,7 @@
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubChoice$4;->val$window:Landroid/widget/ListPopupWindow;
 
-    .line 54
+    .line 55
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -45,10 +45,10 @@
     .registers 3
 
     .prologue
-    .line 54
+    .line 55
     iget-object v0, p0, Lcom/nextmotion/EditorsHubChoice$4;->this$0:Lcom/nextmotion/EditorsHubChoice;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubChoice;->access$6(Lcom/nextmotion/EditorsHubChoice;)Landroid/widget/ListPopupWindow;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubChoice;->access$7(Lcom/nextmotion/EditorsHubChoice;)Landroid/widget/ListPopupWindow;
 
     move-result-object v0
 
@@ -60,7 +60,7 @@
 
     const/4 v1, 0x0
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubChoice;->access$7(Lcom/nextmotion/EditorsHubChoice;Landroid/widget/ListPopupWindow;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubChoice;->access$8(Lcom/nextmotion/EditorsHubChoice;Landroid/widget/ListPopupWindow;)V
 
     :cond_10
     return-void

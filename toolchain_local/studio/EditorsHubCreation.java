@@ -23,13 +23,14 @@ import com.alightcreative.app.motion.activities.MfS;
  * selection callback as a native dropdown item. Opening/rendering never writes. */
 public final class EditorsHubCreation implements ViewTreeObserver.OnGlobalLayoutListener,View.OnAttachStateChangeListener {
     private final View root;
+    private final EditorsHubPalette palette;
     private final EditorsHubFormatPreview preview;
     private final View[] aspects=new View[EditorsHubFormatModel.IDS.length];
     private final MfS resolution,fps;
     private final TextView[] resolutionButtons=new TextView[3],fpsButtons=new TextView[3];
     private int lastAspect=-1,lastWidth=-1,lastHeight=-1,lastResolution=-2,lastFps=-2;
     private EditorsHubCreation(View view){
-        root=view;preview=(EditorsHubFormatPreview)root.findViewWithTag("eh_aurea_format_preview");
+        root=view;palette=EditorsHubTheme.palette(view.getContext());preview=(EditorsHubFormatPreview)root.findViewWithTag("eh_aurea_format_preview");
         resolution=(MfS)find("resolutionSpinner");fps=(MfS)find("frameRateSpinner");
     }
     public static void style(View root){
@@ -45,7 +46,9 @@ public final class EditorsHubCreation implements ViewTreeObserver.OnGlobalLayout
         catch(LinkageError e){android.util.Log.w("EditorsHubCreation","Native form retained",e);}
     }
     private void install(){
+        GradientDrawable sheetBackground=new GradientDrawable();sheetBackground.setColor(palette.surface);sheetBackground.setCornerRadii(new float[]{dp(24),dp(24),dp(24),dp(24),0,0,0,0});root.setBackground(sheetBackground);
         paintDropdown(root);
+        View handle=root.findViewWithTag("eh_aurea_sheet_handle");if(handle!=null){GradientDrawable shape=new GradientDrawable();shape.setColor(palette.alpha(palette.text,0x2e));shape.setCornerRadius(dp(3));handle.setBackground(shape);}
         for(int i=0;i<aspects.length;i++){
             View view=find(EditorsHubFormatModel.IDS[i]);aspects[i]=view;
             if(view instanceof ImageButton){
@@ -55,6 +58,8 @@ public final class EditorsHubCreation implements ViewTreeObserver.OnGlobalLayout
                 view.setBackgroundColor(android.graphics.Color.TRANSPARENT);
             }
         }
+        for(String name:new String[]{"buttonCancel","clearProjectNameButton","buttonSizeLink"}){View button=find(name);if(button instanceof android.widget.ImageView)((android.widget.ImageView)button).setImageTintList(android.content.res.ColorStateList.valueOf(palette.muted));}
+        View create=find("buttonCreateProject");if(create!=null){GradientDrawable background=new GradientDrawable();background.setColor(palette.accent);background.setCornerRadius(dp(14));create.setBackground(background);if(create instanceof TextView)((TextView)create).setTextColor(0xff0b0e12);}
         textStyle(find("projectName"),17,400);textStyle(find("buttonCreateProject"),17,600);
         textStyle(root.findViewWithTag("eh_aurea_creation_title"),22,700);
         makeSegments("eh_aurea_resolution_segments",resolution,EditorsHubFormatModel.RESOLUTIONS,new String[]{"HD 720p","Full HD 1080p","4K 2160p"},resolutionButtons);
@@ -74,7 +79,7 @@ public final class EditorsHubCreation implements ViewTreeObserver.OnGlobalLayout
         LinearLayout row=(LinearLayout)root.findViewWithTag(tag);if(row==null||nativeView==null)return;
         row.removeAllViews();
         for(int i=0;i<values.length;i++){
-            final int value=values[i];TextView button=EditorsHubUi.label(root.getContext(),labels[i],13,500,17,EditorsHubUi.TEXT);
+            final int value=values[i];TextView button=EditorsHubUi.label(root.getContext(),labels[i],13,500,17,palette.text);
             button.setGravity(Gravity.CENTER);button.setMaxLines(2);button.setContentDescription(labels[i]);
             button.setOnClickListener(new View.OnClickListener(){public void onClick(View view){
                 try{EditorsHubNativeBridge.selectCreationValue(nativeView,value);root.requestLayout();}
@@ -109,7 +114,7 @@ public final class EditorsHubCreation implements ViewTreeObserver.OnGlobalLayout
     private void updateSegments(TextView[] buttons,int[] values,int current){
         for(int i=0;i<buttons.length;i++)if(buttons[i]!=null){
             TextView button=buttons[i];boolean selected=values[i]==current;button.setSelected(selected);
-            GradientDrawable background=new GradientDrawable();background.setColor(selected?EditorsHubUi.BG:android.graphics.Color.TRANSPARENT);background.setCornerRadius(dp(8));button.setBackground(background);
+            GradientDrawable background=new GradientDrawable();background.setColor(selected?palette.bg:android.graphics.Color.TRANSPARENT);background.setCornerRadius(dp(8));button.setBackground(background);
             button.setAlpha(button.isEnabled()?1:.38f);
         }
     }
@@ -119,9 +124,13 @@ public final class EditorsHubCreation implements ViewTreeObserver.OnGlobalLayout
     private static void textStyle(View view,int size,int weight){if(view instanceof TextView){TextView text=(TextView)view;text.setTextSize(size);text.setTypeface(EditorsHubUi.font(view.getContext(),weight));text.setIncludeFontPadding(false);}}
     private static void paintDropdown(View view){
         if(view==null)return;
-        if(view instanceof MfS)((MfS)view).setTextColor(EditorsHubUi.TEXT);
-        if(view instanceof CardView)((CardView)view).setCardBackgroundColor(EditorsHubUi.HIGH);
-        if(view instanceof TextView){TextView text=(TextView)view;text.setTypeface(EditorsHubUi.font(view.getContext(),text.getLetterSpacing()>=.049f?500:400));}
+        EditorsHubPalette palette=EditorsHubTheme.palette(view.getContext());
+        if(view instanceof MfS)((MfS)view).setTextColor(palette.text);
+        if(view instanceof CardView)((CardView)view).setCardBackgroundColor(palette.high);
+        if(view instanceof TextView){TextView text=(TextView)view;text.setTypeface(EditorsHubUi.font(view.getContext(),text.getLetterSpacing()>=.049f?500:400));int original=text.getCurrentTextColor();text.setTextColor(original==EditorsHubUi.MUTED?palette.muted:palette.text);if(view instanceof android.widget.EditText){text.setHintTextColor(palette.muted);GradientDrawable field=new GradientDrawable();field.setColor(palette.high);field.setCornerRadius(12*view.getResources().getDisplayMetrics().density);view.setBackground(field);}}
+        if(view instanceof android.widget.Button){
+            TextView text=(TextView)view;text.setTextColor(new android.content.res.ColorStateList(new int[][]{new int[]{android.R.attr.state_activated},new int[]{}},new int[]{palette.accent,palette.text}));
+        }
         // Swatches/images are not tinted: background-color state remains truthful.
         if(view instanceof ViewGroup){ViewGroup group=(ViewGroup)view;for(int i=0;i<group.getChildCount();i++)paintDropdown(group.getChildAt(i));}
     }
@@ -132,21 +141,21 @@ public final class EditorsHubCreation implements ViewTreeObserver.OnGlobalLayout
     }
     /** Full tile artwork attached to the ORIGINAL ImageButton; original listener and activated state survive. */
     private static final class FormatIcon extends Drawable {
-        private final View owner;private final int index;private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
-        FormatIcon(View view,int i){owner=view;index=i;}
+        private final View owner;private final EditorsHubPalette palette;private final int index;private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
+        FormatIcon(View view,int i){owner=view;palette=EditorsHubTheme.palette(view.getContext());index=i;}
         public boolean isStateful(){return true;}
         protected boolean onStateChange(int[] state){invalidateSelf();return true;}
         public void draw(Canvas canvas){
             Rect bounds=getBounds();float d=owner.getResources().getDisplayMetrics().density,s=owner.getResources().getDisplayMetrics().scaledDensity;
-            boolean selected=owner.isActivated();int color=selected?EditorsHubUi.LIME:EditorsHubUi.MUTED;
+            boolean selected=owner.isActivated();int color=selected?palette.accent:palette.muted;
             float r=EditorsHubFormatModel.ratio(index,1,1);float[] size=EditorsHubFormatModel.fit(28*d,28*d,r);
             float cx=bounds.exactCenterX(),cy=bounds.top+20*d;
             RectF box=new RectF(cx-size[0]/2,cy-size[1]/2,cx+size[0]/2,cy+size[1]/2);
-            paint.setStyle(Paint.Style.FILL);paint.setColor(selected?0x33b8ff3d:0);canvas.drawRoundRect(box,4*d,4*d,paint);
+            paint.setStyle(Paint.Style.FILL);paint.setColor(selected?palette.alpha(palette.accent,0x33):0);canvas.drawRoundRect(box,4*d,4*d,paint);
             paint.setStyle(Paint.Style.STROKE);paint.setColor(color);paint.setStrokeWidth((selected?2:1.2f)*d);canvas.drawRoundRect(box,4*d,4*d,paint);
-            paint.setStyle(Paint.Style.FILL);paint.setTypeface(EditorsHubUi.font(owner.getContext(),600));paint.setTextSize(12.5f*s);paint.setColor(selected?EditorsHubUi.LIME:EditorsHubUi.TEXT);paint.setTextAlign(Paint.Align.CENTER);
+            paint.setStyle(Paint.Style.FILL);paint.setTypeface(EditorsHubUi.font(owner.getContext(),600));paint.setTextSize(12.5f*s);paint.setColor(selected?palette.accent:palette.text);paint.setTextAlign(Paint.Align.CENTER);
             canvas.drawText(EditorsHubFormatModel.LABELS[index],cx,bounds.top+54*d,paint);
-            paint.setTypeface(EditorsHubUi.font(owner.getContext(),400));paint.setTextSize(10*s);paint.setColor(EditorsHubUi.MUTED);
+            paint.setTypeface(EditorsHubUi.font(owner.getContext(),400));paint.setTextSize(10*s);paint.setColor(palette.muted);
             int save=canvas.save();canvas.clipRect(bounds);canvas.drawText(EditorsHubFormatModel.HINTS[index],cx,bounds.top+68*d,paint);canvas.restoreToCount(save);
         }
         public void setAlpha(int alpha){paint.setAlpha(alpha);}

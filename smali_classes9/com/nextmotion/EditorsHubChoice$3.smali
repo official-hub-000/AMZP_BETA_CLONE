@@ -40,7 +40,7 @@
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubChoice$3;->val$window:Landroid/widget/ListPopupWindow;
 
-    .line 50
+    .line 51
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -61,7 +61,7 @@
     .end annotation
 
     .prologue
-    .line 51
+    .line 52
     iget-object v0, p0, Lcom/nextmotion/EditorsHubChoice$3;->this$0:Lcom/nextmotion/EditorsHubChoice;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubChoice;->access$1(Lcom/nextmotion/EditorsHubChoice;)Lcom/nextmotion/EditorsHubChoiceModel;
@@ -72,7 +72,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubChoice$3;->this$0:Lcom/nextmotion/EditorsHubChoice;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubChoice;->access$3(Lcom/nextmotion/EditorsHubChoice;)Landroid/widget/TextView;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubChoice;->access$4(Lcom/nextmotion/EditorsHubChoice;)Landroid/widget/TextView;
 
     move-result-object v0
 
@@ -90,16 +90,16 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubChoice$3;->this$0:Lcom/nextmotion/EditorsHubChoice;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubChoice;->access$4(Lcom/nextmotion/EditorsHubChoice;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubChoice;->access$5(Lcom/nextmotion/EditorsHubChoice;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubChoice$3;->val$window:Landroid/widget/ListPopupWindow;
 
     invoke-virtual {v0}, Landroid/widget/ListPopupWindow;->dismiss()V
 
-    .line 52
+    .line 53
     iget-object v0, p0, Lcom/nextmotion/EditorsHubChoice$3;->this$0:Lcom/nextmotion/EditorsHubChoice;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubChoice;->access$5(Lcom/nextmotion/EditorsHubChoice;)Lcom/nextmotion/EditorsHubChoice$Listener;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubChoice;->access$6(Lcom/nextmotion/EditorsHubChoice;)Lcom/nextmotion/EditorsHubChoice$Listener;
 
     move-result-object v0
 
@@ -107,7 +107,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubChoice$3;->this$0:Lcom/nextmotion/EditorsHubChoice;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubChoice;->access$5(Lcom/nextmotion/EditorsHubChoice;)Lcom/nextmotion/EditorsHubChoice$Listener;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubChoice;->access$6(Lcom/nextmotion/EditorsHubChoice;)Lcom/nextmotion/EditorsHubChoice$Listener;
 
     move-result-object v0
 
@@ -123,7 +123,7 @@
 
     invoke-interface {v0, v1}, Lcom/nextmotion/EditorsHubChoice$Listener;->selected(Ljava/lang/String;)V
 
-    .line 53
+    .line 54
     :cond_41
     return-void
 .end method

@@ -16,6 +16,8 @@
 
 .field private final listener:Lcom/nextmotion/EditorsHubChoice$Listener;
 
+.field private final palette:Lcom/nextmotion/EditorsHubPalette;
+
 .field private popup:Landroid/widget/ListPopupWindow;
 
 .field private final title:Ljava/lang/String;
@@ -36,8 +38,14 @@
 
     const/high16 v2, 0x41400000    # 12.0f
 
-    .line 25
+    .line 26
     invoke-direct {p0, p1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubTheme;->palette(Landroid/content/Context;)Lcom/nextmotion/EditorsHubPalette;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/nextmotion/EditorsHubChoice;->palette:Lcom/nextmotion/EditorsHubPalette;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubChoice;->title:Ljava/lang/String;
 
@@ -49,7 +57,7 @@
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubChoice;->choices:Lcom/nextmotion/EditorsHubChoiceModel;
 
-    .line 26
+    .line 27
     invoke-virtual {p0, v6}, Lcom/nextmotion/EditorsHubChoice;->setOrientation(I)V
 
     const/16 v0, 0x10
@@ -82,10 +90,14 @@
 
     invoke-virtual {p0, v0}, Lcom/nextmotion/EditorsHubChoice;->setMinimumHeight(I)V
 
-    .line 27
-    const v0, -0xe1dbd2
+    .line 28
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubChoice;->palette:Lcom/nextmotion/EditorsHubPalette;
 
-    const v1, 0x16ffffff
+    iget v0, v0, Lcom/nextmotion/EditorsHubPalette;->high:I
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubChoice;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    iget v1, v1, Lcom/nextmotion/EditorsHubPalette;->hairline:I
 
     invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubChoice;->shape(II)Landroid/graphics/drawable/GradientDrawable;
 
@@ -97,7 +109,7 @@
 
     invoke-virtual {p0, v7}, Lcom/nextmotion/EditorsHubChoice;->setClickable(Z)V
 
-    .line 28
+    .line 29
     iget-object v0, p0, Lcom/nextmotion/EditorsHubChoice;->choices:Lcom/nextmotion/EditorsHubChoiceModel;
 
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubChoiceModel;->displayLabel()Ljava/lang/String;
@@ -106,7 +118,9 @@
 
     const/16 v3, 0x190
 
-    const v5, -0x16120e
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubChoice;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    iget v5, v0, Lcom/nextmotion/EditorsHubPalette;->text:I
 
     move-object v0, p1
 
@@ -122,7 +136,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setImportantForAccessibility(I)V
 
-    .line 29
+    .line 30
     iget-object v0, p0, Lcom/nextmotion/EditorsHubChoice;->value:Landroid/widget/TextView;
 
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
@@ -135,7 +149,7 @@
 
     invoke-virtual {p0, v0, v1}, Lcom/nextmotion/EditorsHubChoice;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 30
+    .line 31
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
@@ -144,11 +158,13 @@
 
     const/16 v2, 0xc
 
-    const v3, -0x746b5d
+    iget-object v3, p0, Lcom/nextmotion/EditorsHubChoice;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    iget v3, v3, Lcom/nextmotion/EditorsHubPalette;->muted:I
 
     invoke-static {v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubUi;->icon(Landroid/widget/TextView;Ljava/lang/String;II)V
 
-    .line 31
+    .line 32
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p0, v4}, Lcom/nextmotion/EditorsHubChoice;->dp(F)I
@@ -173,14 +189,14 @@
 
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubChoice;->describe()V
 
-    .line 32
+    .line 33
     new-instance v0, Lcom/nextmotion/EditorsHubChoice$1;
 
     invoke-direct {v0, p0}, Lcom/nextmotion/EditorsHubChoice$1;-><init>(Lcom/nextmotion/EditorsHubChoice;)V
 
     invoke-virtual {p0, v0}, Lcom/nextmotion/EditorsHubChoice;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 33
+    .line 34
     return-void
 .end method
 
@@ -188,7 +204,7 @@
     .registers 1
 
     .prologue
-    .line 35
+    .line 36
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubChoice;->open()V
 
     return-void
@@ -198,17 +214,27 @@
     .registers 2
 
     .prologue
-    .line 19
+    .line 20
     iget-object v0, p0, Lcom/nextmotion/EditorsHubChoice;->choices:Lcom/nextmotion/EditorsHubChoiceModel;
 
     return-object v0
 .end method
 
-.method static synthetic access$2(Lcom/nextmotion/EditorsHubChoice;F)I
+.method static synthetic access$2(Lcom/nextmotion/EditorsHubChoice;)Lcom/nextmotion/EditorsHubPalette;
+    .registers 2
+
+    .prologue
+    .line 18
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubChoice;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    return-object v0
+.end method
+
+.method static synthetic access$3(Lcom/nextmotion/EditorsHubChoice;F)I
     .registers 3
 
     .prologue
-    .line 61
+    .line 62
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubChoice;->dp(F)I
 
     move-result v0
@@ -216,51 +242,51 @@
     return v0
 .end method
 
-.method static synthetic access$3(Lcom/nextmotion/EditorsHubChoice;)Landroid/widget/TextView;
+.method static synthetic access$4(Lcom/nextmotion/EditorsHubChoice;)Landroid/widget/TextView;
     .registers 2
 
     .prologue
-    .line 20
+    .line 21
     iget-object v0, p0, Lcom/nextmotion/EditorsHubChoice;->value:Landroid/widget/TextView;
 
     return-object v0
 .end method
 
-.method static synthetic access$4(Lcom/nextmotion/EditorsHubChoice;)V
+.method static synthetic access$5(Lcom/nextmotion/EditorsHubChoice;)V
     .registers 1
 
     .prologue
-    .line 34
+    .line 35
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubChoice;->describe()V
 
     return-void
 .end method
 
-.method static synthetic access$5(Lcom/nextmotion/EditorsHubChoice;)Lcom/nextmotion/EditorsHubChoice$Listener;
+.method static synthetic access$6(Lcom/nextmotion/EditorsHubChoice;)Lcom/nextmotion/EditorsHubChoice$Listener;
     .registers 2
 
     .prologue
-    .line 22
+    .line 23
     iget-object v0, p0, Lcom/nextmotion/EditorsHubChoice;->listener:Lcom/nextmotion/EditorsHubChoice$Listener;
 
     return-object v0
 .end method
 
-.method static synthetic access$6(Lcom/nextmotion/EditorsHubChoice;)Landroid/widget/ListPopupWindow;
+.method static synthetic access$7(Lcom/nextmotion/EditorsHubChoice;)Landroid/widget/ListPopupWindow;
     .registers 2
 
     .prologue
-    .line 23
+    .line 24
     iget-object v0, p0, Lcom/nextmotion/EditorsHubChoice;->popup:Landroid/widget/ListPopupWindow;
 
     return-object v0
 .end method
 
-.method static synthetic access$7(Lcom/nextmotion/EditorsHubChoice;Landroid/widget/ListPopupWindow;)V
+.method static synthetic access$8(Lcom/nextmotion/EditorsHubChoice;Landroid/widget/ListPopupWindow;)V
     .registers 2
 
     .prologue
-    .line 23
+    .line 24
     iput-object p1, p0, Lcom/nextmotion/EditorsHubChoice;->popup:Landroid/widget/ListPopupWindow;
 
     return-void
@@ -270,7 +296,7 @@
     .registers 3
 
     .prologue
-    .line 34
+    .line 35
     new-instance v0, Ljava/lang/StringBuilder;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubChoice;->title:Ljava/lang/String;
@@ -310,7 +336,7 @@
     .registers 3
 
     .prologue
-    .line 61
+    .line 62
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubChoice;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -334,7 +360,7 @@
     .registers 4
 
     .prologue
-    .line 36
+    .line 37
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubChoice;->isEnabled()Z
 
     move-result v0
@@ -351,12 +377,12 @@
 
     if-eqz v0, :cond_11
 
-    .line 56
+    .line 57
     :cond_10
     :goto_10
     return-void
 
-    .line 37
+    .line 38
     :cond_11
     new-instance v0, Landroid/widget/ListPopupWindow;
 
@@ -368,7 +394,7 @@
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubChoice;->popup:Landroid/widget/ListPopupWindow;
 
-    .line 38
+    .line 39
     invoke-virtual {v0, p0}, Landroid/widget/ListPopupWindow;->setAnchorView(Landroid/view/View;)V
 
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubChoice;->getWidth()I
@@ -381,14 +407,18 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ListPopupWindow;->setModal(Z)V
 
-    .line 39
+    .line 40
     const/4 v1, 0x2
 
     invoke-virtual {v0, v1}, Landroid/widget/ListPopupWindow;->setInputMethodMode(I)V
 
-    const v1, -0xe1dbd2
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubChoice;->palette:Lcom/nextmotion/EditorsHubPalette;
 
-    const v2, 0x16ffffff
+    iget v1, v1, Lcom/nextmotion/EditorsHubPalette;->high:I
+
+    iget-object v2, p0, Lcom/nextmotion/EditorsHubChoice;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    iget v2, v2, Lcom/nextmotion/EditorsHubPalette;->hairline:I
 
     invoke-direct {p0, v1, v2}, Lcom/nextmotion/EditorsHubChoice;->shape(II)Landroid/graphics/drawable/GradientDrawable;
 
@@ -396,28 +426,28 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ListPopupWindow;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 40
+    .line 41
     new-instance v1, Lcom/nextmotion/EditorsHubChoice$2;
 
     invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubChoice$2;-><init>(Lcom/nextmotion/EditorsHubChoice;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/ListPopupWindow;->setAdapter(Landroid/widget/ListAdapter;)V
 
-    .line 50
+    .line 51
     new-instance v1, Lcom/nextmotion/EditorsHubChoice$3;
 
     invoke-direct {v1, p0, v0}, Lcom/nextmotion/EditorsHubChoice$3;-><init>(Lcom/nextmotion/EditorsHubChoice;Landroid/widget/ListPopupWindow;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/ListPopupWindow;->setOnItemClickListener(Landroid/widget/AdapterView$OnItemClickListener;)V
 
-    .line 54
+    .line 55
     new-instance v1, Lcom/nextmotion/EditorsHubChoice$4;
 
     invoke-direct {v1, p0, v0}, Lcom/nextmotion/EditorsHubChoice$4;-><init>(Lcom/nextmotion/EditorsHubChoice;Landroid/widget/ListPopupWindow;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/ListPopupWindow;->setOnDismissListener(Landroid/widget/PopupWindow$OnDismissListener;)V
 
-    .line 55
+    .line 56
     invoke-virtual {v0}, Landroid/widget/ListPopupWindow;->show()V
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubChoice;->choices:Lcom/nextmotion/EditorsHubChoiceModel;
@@ -443,7 +473,7 @@
     .registers 6
 
     .prologue
-    .line 60
+    .line 61
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
@@ -483,7 +513,7 @@
     .registers 2
 
     .prologue
-    .line 57
+    .line 58
     const-string v0, "android.widget.Spinner"
 
     return-object v0
@@ -493,7 +523,7 @@
     .registers 2
 
     .prologue
-    .line 59
+    .line 60
     iget-object v0, p0, Lcom/nextmotion/EditorsHubChoice;->popup:Landroid/widget/ListPopupWindow;
 
     if-eqz v0, :cond_c
@@ -516,7 +546,7 @@
     .registers 3
 
     .prologue
-    .line 58
+    .line 59
     invoke-super {p0, p1}, Landroid/widget/LinearLayout;->onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
 
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubChoice;->getAccessibilityClassName()Ljava/lang/CharSequence;

@@ -3,7 +3,7 @@
 .source "EditorsHubStudio.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnLayoutChangeListener;
 
 
 # annotations
@@ -20,16 +20,20 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubStudio;
 
+.field private final synthetic val$title:Landroid/widget/TextView;
+
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubStudio;)V
-    .registers 2
+.method constructor <init>(Lcom/nextmotion/EditorsHubStudio;Landroid/widget/TextView;)V
+    .registers 3
 
     .prologue
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$18;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    .line 248
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubStudio$18;->val$title:Landroid/widget/TextView;
+
+    .line 266
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -37,41 +41,77 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 3
+.method public onLayoutChange(Landroid/view/View;IIIIIIII)V
+    .registers 19
 
     .prologue
-    .line 249
-    :try_start_0
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$18;->this$0:Lcom/nextmotion/EditorsHubStudio;
+    .line 267
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$18;->val$title:Landroid/widget/TextView;
 
-    const-string v1, "com.alightcreative.app.motion.activities.MyAccountActivity"
+    invoke-virtual {v0}, Landroid/widget/TextView;->getWidth()I
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubStudio;->access$22(Lcom/nextmotion/EditorsHubStudio;Ljava/lang/String;)V
-    :try_end_7
-    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_7} :catch_8
-    .catch Ljava/lang/LinkageError; {:try_start_0 .. :try_end_7} :catch_f
+    move-result v0
 
-    .line 250
-    :goto_7
+    if-lez v0, :cond_38
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$18;->val$title:Landroid/widget/TextView;
+
+    invoke-virtual {v0}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
+
+    move-result-object v8
+
+    new-instance v0, Landroid/graphics/LinearGradient;
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    iget-object v3, p0, Lcom/nextmotion/EditorsHubStudio$18;->val$title:Landroid/widget/TextView;
+
+    invoke-virtual {v3}, Landroid/widget/TextView;->getWidth()I
+
+    move-result v3
+
+    int-to-float v3, v3
+
+    const/4 v4, 0x0
+
+    iget-object v5, p0, Lcom/nextmotion/EditorsHubStudio$18;->this$0:Lcom/nextmotion/EditorsHubStudio;
+
+    invoke-static {v5}, Lcom/nextmotion/EditorsHubStudio;->access$28(Lcom/nextmotion/EditorsHubStudio;)I
+
+    move-result v5
+
+    iget-object v6, p0, Lcom/nextmotion/EditorsHubStudio$18;->this$0:Lcom/nextmotion/EditorsHubStudio;
+
+    invoke-static {v6}, Lcom/nextmotion/EditorsHubStudio;->access$12(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubPalette;
+
+    move-result-object v6
+
+    iget-boolean v6, v6, Lcom/nextmotion/EditorsHubPalette;->light:Z
+
+    if-eqz v6, :cond_39
+
+    iget-object v6, p0, Lcom/nextmotion/EditorsHubStudio$18;->this$0:Lcom/nextmotion/EditorsHubStudio;
+
+    invoke-static {v6}, Lcom/nextmotion/EditorsHubStudio;->access$5(Lcom/nextmotion/EditorsHubStudio;)I
+
+    move-result v6
+
+    :goto_30
+    sget-object v7, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+
+    invoke-direct/range {v0 .. v7}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
+
+    invoke-virtual {v8, v0}, Landroid/text/TextPaint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    .line 268
+    :cond_38
     return-void
 
-    .line 249
-    :catch_8
-    move-exception v0
+    .line 267
+    :cond_39
+    const v6, -0x2b1f13
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$18;->this$0:Lcom/nextmotion/EditorsHubStudio;
-
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubStudio;->access$7(Lcom/nextmotion/EditorsHubStudio;Ljava/lang/Throwable;)V
-
-    goto :goto_7
-
-    :catch_f
-    move-exception v0
-
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$18;->this$0:Lcom/nextmotion/EditorsHubStudio;
-
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubStudio;->access$7(Lcom/nextmotion/EditorsHubStudio;Ljava/lang/Throwable;)V
-
-    goto :goto_7
+    goto :goto_30
 .end method

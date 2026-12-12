@@ -12,21 +12,19 @@
 .end annotation
 
 
-# static fields
-.field private static final BG:I = -0xedeae6
-
-.field private static final HIGH:I = -0xd9d3ca
-
-.field private static final LIME:I = -0x4700c3
-
-.field private static final MUTED:I = -0x746b5d
-
-.field private static final SURFACE:I = -0xe8e3dd
-
-.field private static final TEXT:I = -0x16120e
-
-
 # instance fields
+.field private final BG:I
+
+.field private final HIGH:I
+
+.field private final LIME:I
+
+.field private final MUTED:I
+
+.field private final SURFACE:I
+
+.field private final TEXT:I
+
 .field private final actions:Lcom/nextmotion/EditorsHubProjectLibrary$Actions;
 
 .field private adapter:Lcom/nextmotion/EditorsHubProjectLibrary$ProjectAdapter;
@@ -58,6 +56,8 @@
 .field private filter:I
 
 .field private final owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
+
+.field private final palette:Lcom/nextmotion/EditorsHubPalette;
 
 .field private query:Ljava/lang/String;
 
@@ -122,6 +122,50 @@
     iput-object p1, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->actions:Lcom/nextmotion/EditorsHubProjectLibrary$Actions;
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubTheme;->palette(Landroid/content/Context;)Lcom/nextmotion/EditorsHubPalette;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    iget v0, v0, Lcom/nextmotion/EditorsHubPalette;->bg:I
+
+    iput v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->BG:I
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    iget v0, v0, Lcom/nextmotion/EditorsHubPalette;->surface:I
+
+    iput v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->SURFACE:I
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    iget v0, v0, Lcom/nextmotion/EditorsHubPalette;->high:I
+
+    iput v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->HIGH:I
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    iget v0, v0, Lcom/nextmotion/EditorsHubPalette;->text:I
+
+    iput v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->TEXT:I
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    iget v0, v0, Lcom/nextmotion/EditorsHubPalette;->muted:I
+
+    iput v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->MUTED:I
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    iget v0, v0, Lcom/nextmotion/EditorsHubPalette;->accent:I
+
+    iput v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->LIME:I
 
     return-void
 .end method
@@ -443,9 +487,9 @@
 
     if-ne v1, v3, :cond_d3
 
-    const v3, -0x4700c3
+    iget v3, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->LIME:I
 
-    :goto_a3
+    :goto_a2
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setTextColor(I)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->chips:Ljava/util/ArrayList;
@@ -458,9 +502,11 @@
 
     iget v3, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->filter:I
 
-    if-ne v1, v3, :cond_d7
+    if-ne v1, v3, :cond_d6
 
-    const v3, -0xd5c5ea
+    iget-object v3, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    iget v3, v3, Lcom/nextmotion/EditorsHubPalette;->accentDim:I
 
     :goto_b5
     const/16 v5, 0x12
@@ -481,7 +527,7 @@
 
     iget v3, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->filter:I
 
-    if-ne v1, v3, :cond_db
+    if-ne v1, v3, :cond_d9
 
     move v3, v4
 
@@ -495,16 +541,16 @@
     goto/16 :goto_50
 
     :cond_d3
-    const v3, -0x746b5d
+    iget v3, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->MUTED:I
 
-    goto :goto_a3
+    goto :goto_a2
 
-    :cond_d7
-    const v3, -0xd9d3ca
+    :cond_d6
+    iget v3, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->HIGH:I
 
     goto :goto_b5
 
-    :cond_db
+    :cond_d9
     move v3, v2
 
     goto :goto_cb
@@ -519,7 +565,7 @@
     .line 152
     const/16 v0, 0xc
 
-    const v1, -0x16120e
+    iget v1, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->TEXT:I
 
     const/4 v2, 0x1
 
@@ -557,7 +603,7 @@
 
     invoke-virtual {v0, v1, v2, v3, v4}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    const v1, -0xe8e3dd
+    iget v1, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->SURFACE:I
 
     const/16 v2, 0xa
 
@@ -585,7 +631,11 @@
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
-    const v2, 0x1030226
+    iget-object v2, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
+
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubTheme;->dialogStyle(Landroid/content/Context;)I
+
+    move-result v2
 
     invoke-direct {v0, v1, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;I)V
 
@@ -680,7 +730,11 @@
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
-    const v2, 0x1030226
+    iget-object v2, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
+
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubTheme;->dialogStyle(Landroid/content/Context;)I
+
+    move-result v2
 
     invoke-direct {v0, v1, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;I)V
 
@@ -988,7 +1042,11 @@
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
-    const v2, 0x1030226
+    iget-object v2, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
+
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubTheme;->dialogStyle(Landroid/content/Context;)I
+
+    move-result v2
 
     invoke-direct {v0, v1, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;I)V
 
@@ -1147,7 +1205,7 @@
     .registers 12
 
     .prologue
-    const v10, -0xedeae6
+    const/4 v10, 0x1
 
     const/high16 v8, 0x41a00000    # 20.0f
 
@@ -1164,7 +1222,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_1f
+    if-nez v0, :cond_1d
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
@@ -1172,30 +1230,37 @@
 
     move-result v0
 
-    if-nez v0, :cond_1f
+    if-nez v0, :cond_1d
 
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubProjectLibrary;->isShowing()Z
 
     move-result v0
 
-    if-eqz v0, :cond_20
+    if-eqz v0, :cond_1e
 
     .line 99
-    :cond_1f
-    :goto_1f
+    :cond_1d
+    :goto_1d
     return-void
 
     .line 61
-    :cond_20
-    new-instance v0, Landroid/app/Dialog;
+    :cond_1e
+    new-instance v2, Landroid/app/Dialog;
 
-    iget-object v2, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
+    iget-object v3, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
-    const v3, 0x103022e
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->palette:Lcom/nextmotion/EditorsHubPalette;
 
-    invoke-direct {v0, v2, v3}, Landroid/app/Dialog;-><init>(Landroid/content/Context;I)V
+    iget-boolean v0, v0, Lcom/nextmotion/EditorsHubPalette;->light:Z
 
-    iput-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->dialog:Landroid/app/Dialog;
+    if-eqz v0, :cond_254
+
+    const v0, 0x1030241
+
+    :goto_2b
+    invoke-direct {v2, v3, v0}, Landroid/app/Dialog;-><init>(Landroid/content/Context;I)V
+
+    iput-object v2, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->dialog:Landroid/app/Dialog;
 
     .line 62
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->dialog:Landroid/app/Dialog;
@@ -1213,7 +1278,9 @@
 
     move-result-object v3
 
-    invoke-virtual {v3, v10}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+    iget v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->BG:I
+
+    invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
     invoke-direct {p0, v8}, Lcom/nextmotion/EditorsHubProjectLibrary;->dp(F)I
 
@@ -1243,11 +1310,9 @@
 
     const/16 v4, 0x22
 
-    const v5, -0x16120e
+    iget v5, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->TEXT:I
 
-    const/4 v6, 0x1
-
-    invoke-direct {p0, v2, v4, v5, v6}, Lcom/nextmotion/EditorsHubProjectLibrary;->text(Ljava/lang/String;IIZ)Landroid/widget/TextView;
+    invoke-direct {p0, v2, v4, v5, v10}, Lcom/nextmotion/EditorsHubProjectLibrary;->text(Ljava/lang/String;IIZ)Landroid/widget/TextView;
 
     move-result-object v2
 
@@ -1331,19 +1396,17 @@
 
     invoke-direct {v0, v2}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
 
-    const/4 v2, 0x1
-
-    invoke-virtual {v0, v2}, Landroid/widget/EditText;->setSingleLine(Z)V
+    invoke-virtual {v0, v10}, Landroid/widget/EditText;->setSingleLine(Z)V
 
     const/high16 v2, 0x41600000    # 14.0f
 
     invoke-virtual {v0, v2}, Landroid/widget/EditText;->setTextSize(F)V
 
-    const v2, -0x16120e
+    iget v2, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->TEXT:I
 
     invoke-virtual {v0, v2}, Landroid/widget/EditText;->setTextColor(I)V
 
-    const v2, -0x746b5d
+    iget v2, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->MUTED:I
 
     invoke-virtual {v0, v2}, Landroid/widget/EditText;->setHintTextColor(I)V
 
@@ -1357,7 +1420,7 @@
     invoke-virtual {v0, v2}, Landroid/widget/EditText;->setContentDescription(Ljava/lang/CharSequence;)V
 
     .line 73
-    const v2, -0xd9d3ca
+    iget v2, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->HIGH:I
 
     const/16 v4, 0xa
 
@@ -1416,7 +1479,7 @@
     :goto_111
     const/4 v0, 0x3
 
-    if-lt v2, v0, :cond_243
+    if-lt v2, v0, :cond_259
 
     .line 81
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
@@ -1425,7 +1488,7 @@
 
     const/16 v2, 0xc
 
-    const v4, -0x746b5d
+    iget v4, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->MUTED:I
 
     invoke-direct {p0, v0, v2, v4, v1}, Lcom/nextmotion/EditorsHubProjectLibrary;->text(Ljava/lang/String;IIZ)Landroid/widget/TextView;
 
@@ -1459,7 +1522,9 @@
 
     new-instance v4, Landroid/graphics/drawable/ColorDrawable;
 
-    invoke-direct {v4, v10}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+    iget v5, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->BG:I
+
+    invoke-direct {v4, v5}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
 
     invoke-virtual {v2, v4}, Landroid/widget/ListView;->setDivider(Landroid/graphics/drawable/Drawable;)V
 
@@ -1489,7 +1554,7 @@
 
     const/16 v5, 0xe
 
-    const v6, -0x746b5d
+    iget v6, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->MUTED:I
 
     invoke-direct {p0, v4, v5, v6, v1}, Lcom/nextmotion/EditorsHubProjectLibrary;->text(Ljava/lang/String;IIZ)Landroid/widget/TextView;
 
@@ -1585,81 +1650,79 @@
 
     invoke-direct {p0, v1}, Lcom/nextmotion/EditorsHubProjectLibrary;->weight(I)Landroid/widget/LinearLayout$LayoutParams;
 
-    move-result-object v1
+    move-result-object v4
 
-    invoke-virtual {v0, v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 92
-    const-string v1, "Projects"
+    const-string v2, "Projects"
 
-    new-instance v2, Lcom/nextmotion/EditorsHubProjectLibrary$8;
+    new-instance v4, Lcom/nextmotion/EditorsHubProjectLibrary$8;
 
-    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubProjectLibrary$8;-><init>(Lcom/nextmotion/EditorsHubProjectLibrary;)V
+    invoke-direct {v4, p0}, Lcom/nextmotion/EditorsHubProjectLibrary$8;-><init>(Lcom/nextmotion/EditorsHubProjectLibrary;)V
 
-    invoke-direct {p0, v1, v2}, Lcom/nextmotion/EditorsHubProjectLibrary;->button(Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
-
-    move-result-object v1
-
-    const v2, -0x4700c3
-
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
-
-    const/4 v2, 0x1
-
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setSelected(Z)V
-
-    const/4 v2, 0x2
-
-    invoke-direct {p0, v2}, Lcom/nextmotion/EditorsHubProjectLibrary;->weight(I)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {p0, v2, v4}, Lcom/nextmotion/EditorsHubProjectLibrary;->button(Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
     move-result-object v2
 
-    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    iget v4, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->LIME:I
+
+    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextColor(I)V
+
+    invoke-virtual {v2, v10}, Landroid/widget/TextView;->setSelected(Z)V
+
+    const/4 v4, 0x2
+
+    invoke-direct {p0, v4}, Lcom/nextmotion/EditorsHubProjectLibrary;->weight(I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 93
-    const-string v1, "Tools"
+    const-string v2, "Tools"
 
-    new-instance v2, Lcom/nextmotion/EditorsHubProjectLibrary$9;
+    new-instance v4, Lcom/nextmotion/EditorsHubProjectLibrary$9;
 
-    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubProjectLibrary$9;-><init>(Lcom/nextmotion/EditorsHubProjectLibrary;)V
+    invoke-direct {v4, p0}, Lcom/nextmotion/EditorsHubProjectLibrary$9;-><init>(Lcom/nextmotion/EditorsHubProjectLibrary;)V
 
-    invoke-direct {p0, v1, v2}, Lcom/nextmotion/EditorsHubProjectLibrary;->button(Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
-
-    move-result-object v1
-
-    const/4 v2, 0x2
-
-    invoke-direct {p0, v2}, Lcom/nextmotion/EditorsHubProjectLibrary;->weight(I)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {p0, v2, v4}, Lcom/nextmotion/EditorsHubProjectLibrary;->button(Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
     move-result-object v2
 
-    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    const/4 v4, 0x2
+
+    invoke-direct {p0, v4}, Lcom/nextmotion/EditorsHubProjectLibrary;->weight(I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 94
-    const-string v1, "Settings"
+    const-string v2, "Settings"
 
-    new-instance v2, Lcom/nextmotion/EditorsHubProjectLibrary$10;
+    new-instance v4, Lcom/nextmotion/EditorsHubProjectLibrary$10;
 
-    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubProjectLibrary$10;-><init>(Lcom/nextmotion/EditorsHubProjectLibrary;)V
+    invoke-direct {v4, p0}, Lcom/nextmotion/EditorsHubProjectLibrary$10;-><init>(Lcom/nextmotion/EditorsHubProjectLibrary;)V
 
-    invoke-direct {p0, v1, v2}, Lcom/nextmotion/EditorsHubProjectLibrary;->button(Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
-
-    move-result-object v1
-
-    const/4 v2, 0x2
-
-    invoke-direct {p0, v2}, Lcom/nextmotion/EditorsHubProjectLibrary;->weight(I)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {p0, v2, v4}, Lcom/nextmotion/EditorsHubProjectLibrary;->button(Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
     move-result-object v2
 
-    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    const/4 v4, 0x2
+
+    invoke-direct {p0, v4}, Lcom/nextmotion/EditorsHubProjectLibrary;->weight(I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 95
-    const/4 v1, 0x4
+    const/4 v2, 0x4
 
-    const/16 v2, 0x8
+    const/16 v4, 0x8
 
-    invoke-direct {p0, v3, v0, v1, v2}, Lcom/nextmotion/EditorsHubProjectLibrary;->add(Landroid/widget/LinearLayout;Landroid/view/View;II)V
+    invoke-direct {p0, v3, v0, v2, v4}, Lcom/nextmotion/EditorsHubProjectLibrary;->add(Landroid/widget/LinearLayout;Landroid/view/View;II)V
 
     .line 96
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->dialog:Landroid/app/Dialog;
@@ -1673,37 +1736,62 @@
     move-result-object v0
 
     .line 97
-    if-eqz v0, :cond_234
+    if-eqz v0, :cond_245
 
-    const v1, 0x106000d
+    const v2, 0x106000d
 
-    invoke-virtual {v0, v1}, Landroid/view/Window;->setBackgroundDrawableResource(I)V
+    invoke-virtual {v0, v2}, Landroid/view/Window;->setBackgroundDrawableResource(I)V
 
-    invoke-virtual {v0, v10}, Landroid/view/Window;->setStatusBarColor(I)V
+    iget v2, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->BG:I
 
-    invoke-virtual {v0, v10}, Landroid/view/Window;->setNavigationBarColor(I)V
+    invoke-virtual {v0, v2}, Landroid/view/Window;->setStatusBarColor(I)V
+
+    iget v2, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->BG:I
+
+    invoke-virtual {v0, v2}, Landroid/view/Window;->setNavigationBarColor(I)V
+
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v2
+
+    iget-object v3, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    iget-boolean v3, v3, Lcom/nextmotion/EditorsHubPalette;->light:Z
+
+    if-eqz v3, :cond_23d
+
+    const/16 v1, 0x2010
+
+    :cond_23d
+    invoke-virtual {v2, v1}, Landroid/view/View;->setSystemUiVisibility(I)V
 
     const/16 v1, 0x13
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->setSoftInputMode(I)V
 
     .line 98
-    :cond_234
+    :cond_245
     iget-object v1, p0, Lcom/nextmotion/EditorsHubProjectLibrary;->dialog:Landroid/app/Dialog;
 
     invoke-virtual {v1}, Landroid/app/Dialog;->show()V
 
-    if-eqz v0, :cond_23e
+    if-eqz v0, :cond_24f
 
     invoke-virtual {v0, v9, v9}, Landroid/view/Window;->setLayout(II)V
 
-    :cond_23e
+    :cond_24f
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubProjectLibrary;->refresh()V
 
-    goto/16 :goto_1f
+    goto/16 :goto_1d
+
+    .line 61
+    :cond_254
+    const v0, 0x103022e
+
+    goto/16 :goto_2b
 
     .line 78
-    :cond_243
+    :cond_259
     const/4 v0, 0x3
 
     new-array v0, v0, [Ljava/lang/String;
@@ -1712,11 +1800,9 @@
 
     aput-object v5, v0, v1
 
-    const/4 v5, 0x1
+    const-string v5, "Projects"
 
-    const-string v6, "Projects"
-
-    aput-object v6, v0, v5
+    aput-object v5, v0, v10
 
     const/4 v5, 0x2
 
@@ -1739,11 +1825,11 @@
 
     invoke-virtual {v0, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    if-nez v2, :cond_273
+    if-nez v2, :cond_288
 
     move v0, v1
 
-    :goto_267
+    :goto_27c
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->weight(I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v0
@@ -1758,8 +1844,8 @@
     goto/16 :goto_111
 
     .line 79
-    :cond_273
+    :cond_288
     const/4 v0, 0x6
 
-    goto :goto_267
+    goto :goto_27c
 .end method

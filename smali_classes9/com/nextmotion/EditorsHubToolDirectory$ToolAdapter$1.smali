@@ -33,7 +33,7 @@
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter$1;->val$tool:Lcom/nextmotion/ffrv;
 
-    .line 109
+    .line 108
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -45,7 +45,7 @@
     .registers 4
 
     .prologue
-    .line 110
+    .line 109
     :try_start_0
     iget-object v0, p0, Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter$1;->this$1:Lcom/nextmotion/EditorsHubToolDirectory$ToolAdapter;
 
@@ -66,11 +66,11 @@
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_11} :catch_12
     .catch Ljava/lang/LinkageError; {:try_start_0 .. :try_end_11} :catch_1d
 
-    .line 112
+    .line 111
     :goto_11
     return-void
 
-    .line 111
+    .line 110
     :catch_12
     move-exception v0
 
@@ -80,7 +80,7 @@
 
     move-result-object v1
 
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubToolDirectory;->access$6(Lcom/nextmotion/EditorsHubToolDirectory;Ljava/lang/Throwable;)V
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubToolDirectory;->access$8(Lcom/nextmotion/EditorsHubToolDirectory;Ljava/lang/Throwable;)V
 
     goto :goto_11
 
@@ -93,7 +93,7 @@
 
     move-result-object v1
 
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubToolDirectory;->access$6(Lcom/nextmotion/EditorsHubToolDirectory;Ljava/lang/Throwable;)V
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubToolDirectory;->access$8(Lcom/nextmotion/EditorsHubToolDirectory;Ljava/lang/Throwable;)V
 
     goto :goto_11
 .end method

@@ -18,17 +18,23 @@ import org.xmlpull.v1.XmlPullParser;
  * No invented values, native defaults, development preferences or replacement processing.
  */
 public final class EditorsHubPreferences {
+    private final EditorsHubPalette palette;
     private static final String A="http://schemas.android.com/apk/res/android";
     private final MainActivity owner;
     private final SharedPreferences store;
-    private EditorsHubPreferences(MainActivity activity){owner=activity;store=owner.getSharedPreferences(owner.getPackageName()+"_preferences",Context.MODE_PRIVATE);}
+    private EditorsHubPreferences(MainActivity activity){owner=activity;palette=EditorsHubTheme.palette(activity);store=owner.getSharedPreferences(owner.getPackageName()+"_preferences",Context.MODE_PRIVATE);}
     public static View content(MainActivity owner){return new EditorsHubPreferences(owner).build();}
     private View build(){
-        ScrollView scroll=new ScrollView(owner);scroll.setFillViewport(true);scroll.setBackgroundColor(EditorsHubUi.BG);
+        ScrollView scroll=new ScrollView(owner);scroll.setFillViewport(true);scroll.setBackgroundColor(palette.bg);
         LinearLayout page=column();page.setPadding(dp(20),dp(12),dp(20),dp(120));scroll.addView(page);
-        TextView heading=label("Settings",34,700,37.4f,EditorsHubUi.TEXT);heading.setLetterSpacing(-.8f/34);add(page,heading,0,0);
-        add(page,label("Editing preferences",13,400,18.2f,EditorsHubUi.MUTED),13,13);
-        LinearLayout group=column();group.setPadding(dp(14),0,dp(14),0);group.setBackground(shape(EditorsHubUi.SURFACE,14));group.setClipToOutline(true);page.addView(group);
+        TextView heading=label("Settings",34,700,37.4f,palette.text);heading.setLetterSpacing(-.8f/34);add(page,heading,0,0);
+        defaults(page);
+        section(page,"Appearance");
+        LinearLayout appearance=group(page);
+        EditorsHubSegments theme=new EditorsHubSegments(owner,"Theme",new String[]{"Dark","Light","System"},new String[]{"dark","light","system"},EditorsHubTheme.mode(owner),new EditorsHubChoice.Listener(){public void selected(String value){EditorsHubTheme.select(owner,value);}});
+        segmentRow(appearance,"Theme",theme,null);
+        section(page,"Editing preferences");
+        LinearLayout group=column();group.setPadding(dp(14),0,dp(14),0);group.setBackground(shape(palette.surface,14));group.setClipToOutline(true);page.addView(group);
         int resource=owner.getResources().getIdentifier("preferences","xml",owner.getPackageName());
         XmlResourceParser xml=owner.getResources().getXml(resource);
         try{
@@ -38,8 +44,8 @@ public final class EditorsHubPreferences {
                 if(key==null||"com.alightcreative.motion.watermark".equals(key))continue; // Native ok.N removes this entry.
                 final String title=value(xml,"title"),summary=value(xml,"summary");
                 LinearLayout field=column();field.setPadding(0,dp(13),0,dp(13));
-                add(field,label(title,13,400,19.5f,EditorsHubUi.TEXT),0,9);
-                final TextView description=label(summary,11,400,18.7f,EditorsHubUi.MUTED);
+                add(field,label(title,13,400,19.5f,palette.text),0,9);
+                final TextView description=label(summary,11,400,18.7f,palette.muted);
                 if("SwitchPreference".equals(kind)){
                     boolean fallback=xml.getAttributeBooleanValue(A,"defaultValue",false);
                     // The FINAL reference uses On/Off choices, not the old generic switch rows.
@@ -56,10 +62,10 @@ public final class EditorsHubPreferences {
                     }}),new LinearLayout.LayoutParams(-1,-2));
                 }else if("com.alightcreative.motion.prefbutton.clearExportCache".equals(key)){
                     cacheDescription(description);
-                    TextView clear=label(title,12,500,18,EditorsHubUi.TEXT);clear.setGravity(Gravity.CENTER);clear.setPadding(dp(12),dp(10),dp(12),dp(10));clear.setMinimumHeight(dp(40));
-                    GradientDrawable outline=shape(EditorsHubUi.HIGH,8);outline.setStroke(Math.max(1,dp(1)),0x28ffffff);clear.setBackground(outline);
+                    TextView clear=label(title,12,500,18,palette.text);clear.setGravity(Gravity.CENTER);clear.setPadding(dp(12),dp(10),dp(12),dp(10));clear.setMinimumHeight(dp(40));
+                    GradientDrawable outline=shape(palette.high,8);outline.setStroke(Math.max(1,dp(1)),palette.hairline);clear.setBackground(outline);
                     clear.setOnClickListener(new View.OnClickListener(){public void onClick(View view){
-                        new AlertDialog.Builder(owner,android.R.style.Theme_Material_Dialog_Alert).setTitle(title).setMessage("Clear the app's temporary export cache?")
+                        new AlertDialog.Builder(owner,EditorsHubTheme.dialogStyle(owner)).setTitle(title).setMessage("Clear the app's temporary export cache?")
                             .setNegativeButton(android.R.string.cancel,null).setPositiveButton("Clear",new DialogInterface.OnClickListener(){public void onClick(DialogInterface dialog,int which){
                                 try{EditorsHubNativeBridge.clearExportCache(owner);cacheDescription(description);}
                                 catch(RuntimeException error){android.widget.Toast.makeText(owner,"Could not clear export cache",1).show();}
@@ -72,12 +78,44 @@ public final class EditorsHubPreferences {
                 }
                 if(description.length()>0)add(field,description,11,11);
                 group.addView(field,new LinearLayout.LayoutParams(-1,-2));
-                View divider=new View(owner);divider.setBackgroundColor(0x0cffffff);group.addView(divider,new LinearLayout.LayoutParams(-1,Math.max(1,dp(1))));
+                View divider=new View(owner);divider.setBackgroundColor(palette.hairline);group.addView(divider,new LinearLayout.LayoutParams(-1,Math.max(1,dp(1))));
             }
         }catch(java.io.IOException error){throw new IllegalStateException(error);}
         catch(org.xmlpull.v1.XmlPullParserException error){throw new IllegalStateException(error);}
         finally{xml.close();}
         return scroll;
+    }
+    private void defaults(LinearLayout page){
+        section(page,"New project defaults");
+        LinearLayout group=group(page);
+        try{
+            final com.alightcreative.app.motion.persist.xfY nativeStore=com.alightcreative.app.motion.persist.xfY.INSTANCE;
+            String aspect=nativeStore.getNewProjectAspect();
+            segmentRow(group,"Aspect ratio",new EditorsHubSegments(owner,"Default aspect ratio",new String[]{"16:9","9:16","1:1","4:5"},new String[]{"16:9","9:16","1:1","4:5"},aspect,new EditorsHubChoice.Listener(){public void selected(String value){nativeStore.setNewProjectAspect(value);}}),aspect);
+            divider(group);
+            int resolution=nativeStore.getNewProjectRes();
+            EditorsHubSegments resolutionChoices=new EditorsHubSegments(owner,"Default resolution",new String[]{"720p","1080p","4K"},new String[]{"720","1080","2160"},Integer.toString(resolution),new EditorsHubChoice.Listener(){public void selected(String value){nativeStore.setNewProjectRes(Integer.parseInt(value));}});
+            int max=Math.min(nativeStore.getMaxRes(),nativeStore.getMaxResWithVideo());
+            for(int i=0;i<EditorsHubFormatModel.RESOLUTIONS.length;i++)resolutionChoices.setChoiceEnabled(i,EditorsHubFormatModel.RESOLUTIONS[i]<=max);
+            segmentRow(group,"Resolution",resolutionChoices,Integer.toString(resolution));
+            divider(group);
+            int fps=nativeStore.getNewProjectFps();
+            segmentRow(group,"Frames per second",new EditorsHubSegments(owner,"Default frame rate",new String[]{"24","30","60"},new String[]{"24","30","60"},Integer.toString(fps),new EditorsHubChoice.Listener(){public void selected(String value){nativeStore.setNewProjectFps(Integer.parseInt(value));}}),Integer.toString(fps));
+        }catch(RuntimeException error){add(group,label("Native project defaults are currently unavailable.",12,400,18,palette.muted),8,8);}
+        catch(LinkageError error){add(group,label("Native project defaults are currently unavailable.",12,400,18,palette.muted),8,8);}
+    }
+    private void section(LinearLayout page,String title){TextView text=label(title.toUpperCase(java.util.Locale.ROOT),12,500,16,palette.muted);text.setLetterSpacing(.6f/12);text.setPadding(dp(16),0,0,0);add(page,text,26,8);}
+    private LinearLayout group(LinearLayout page){LinearLayout group=column();group.setPadding(dp(16),0,dp(16),0);group.setBackground(shape(palette.surface,14));page.addView(group);return group;}
+    private void divider(LinearLayout group){View line=new View(owner);line.setBackgroundColor(palette.hairline);group.addView(line,new LinearLayout.LayoutParams(-1,Math.max(1,dp(.5f))));}
+    private void segmentRow(LinearLayout group,String title,View segments,String current){
+        LinearLayout row=column();row.setPadding(0,dp(14),0,dp(14));add(row,label(title,15,400,20,palette.text),0,8);row.addView(segments,new LinearLayout.LayoutParams(-1,dp(44)));
+        // A native non-preset value remains visible, never silently reset by opening Settings.
+        if(current!=null){
+            String[] values="Aspect ratio".equals(title)?new String[]{"16:9","9:16","1:1","4:5"}:"Resolution".equals(title)?new String[]{"720","1080","2160"}:new String[]{"24","30","60"};
+            boolean known=false;for(String value:values)if(value.equals(current))known=true;
+            if(!known){TextView note=label("Current native value: "+current,12,400,17,palette.muted);add(row,note,8,0);if(segments instanceof EditorsHubSegments)((EditorsHubSegments)segments).setNonPresetNote(note);}
+        }
+        group.addView(row);
     }
     private void cacheDescription(TextView target){target.setText("(Currently "+EditorsHubNativeBridge.exportCacheSize(owner)+")");}
     private void describe(TextView target,String summary,String selected,String[] entries,String[] values){

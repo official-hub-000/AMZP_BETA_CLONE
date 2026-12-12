@@ -9,11 +9,13 @@
     "source": "docs/editorshub-v154-inspection.md"
   },
   "releaseGate": "A completed-redesign release remains blocked until whole-app implementation and acceptance. A current-state inspection APK may be delivered only upon explicit user request, as with v155; it is not completion.",
-  "unpublishedWork": "docs/editorshub-unpublished-parity-work.md",
+  "unpublishedWork": "docs/editorshub-post-v157-unfinished-work.md",
   "referenceContract": "toolchain_local/studio/reference/aurea-native-contract.json",
   "knownBlockers": [
     "No Android device/emulator is available for rendering/gesture/engine acceptance.",
-    "Protected native/Compose surfaces require screen-specific integration rather than indiscriminate resource recoloring."
+    "Checkout is a decompiled APK, not the original editable Android/Gradle source project. Key MainActivity routes are protected public native methods with no editable smali implementation.",
+    "Protected native/Compose surfaces require screen-specific integration rather than indiscriminate resource recoloring.",
+    "Aurea Community/Profile depends on its production account/feed service; an EditorsHub-owned service configuration/deployment has not been supplied."
   ],
   "sourceHashes": {
     "full-audit.json": "2be8aa2db54731eee7cca70c789ba40db5872b87ab58db4717b91ceed3b60f36",
@@ -29,7 +31,7 @@
     {
       "name": "Project browser",
       "designStatus": "in-progress",
-      "notes": "Native list/search/sort/type filters/open/duplicate/delete adapters implemented; shared 92x58 reference-placeholder rows show real project dimensions/FPS and options. Native thumbnail cache, rename, folders, multi-select and package/export presentation remain.",
+      "notes": "Native list/search/sort/type filters/open/duplicate/delete adapters implemented; shared 92x58 reference-placeholder rows show real project dimensions/FPS and options. Post-v157 adds bounded asynchronous read-only previews from the original native disk cache. Missing-preview generation, rename, folders, multi-select and package/export presentation and all device acceptance remain.",
       "deviceAccepted": false
     },
     {
@@ -125,7 +127,7 @@
     {
       "name": "Settings/themes/language/preferences",
       "designStatus": "in-progress",
-      "notes": "Unpublished Settings reflow now uses full-width reference choice fields (including On/Off), actual font weights and stacked descriptions; tab reads original preferences XML, arrays/defaults and AndroidX default store; switches/lists persist to original keys, cache action calls exact original export/share cleanup and size formatter. About tab uses installed version/device data with links to original notices/system details and bundled font licenses. Full reference layout, menus, themes/language and device persistence checks remain.",
+      "notes": "Unpublished Settings reflow now uses full-width reference choice fields (including On/Off), actual font weights and stacked descriptions; tab reads original preferences XML, arrays/defaults and AndroidX default store; switches/lists persist to original keys, cache action calls exact original export/share cleanup and size formatter. About tab uses installed version/device data with links to original notices/system details and bundled font licenses. Post-v157 adds Dark/Light/System semantic appearance across owned shell/creation views and native-store new-project default segments with resolution caps and unknown-value preservation. Remaining full native surfaces, language, visual/persistence/default-propagation checks are unfinished.",
       "deviceAccepted": false
     },
     {

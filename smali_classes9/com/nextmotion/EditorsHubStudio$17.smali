@@ -3,12 +3,12 @@
 .source "EditorsHubStudio.java"
 
 # interfaces
-.implements Landroid/view/View$OnLayoutChangeListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubStudio;->header(Landroid/widget/LinearLayout;)V
+    value = Lcom/nextmotion/EditorsHubStudio;->install(Landroid/view/ViewGroup;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,20 +20,16 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubStudio;
 
-.field private final synthetic val$title:Landroid/widget/TextView;
-
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubStudio;Landroid/widget/TextView;)V
-    .registers 3
+.method constructor <init>(Lcom/nextmotion/EditorsHubStudio;)V
+    .registers 2
 
     .prologue
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$17;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubStudio$17;->val$title:Landroid/widget/TextView;
-
-    .line 240
+    .line 244
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,52 +37,16 @@
 
 
 # virtual methods
-.method public onLayoutChange(Landroid/view/View;IIIIIIII)V
-    .registers 19
+.method public run()V
+    .registers 3
 
     .prologue
-    .line 241
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$17;->val$title:Landroid/widget/TextView;
+    .line 244
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$17;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-virtual {v0}, Landroid/widget/TextView;->getWidth()I
+    const/4 v1, 0x3
 
-    move-result v0
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubStudio;->access$21(Lcom/nextmotion/EditorsHubStudio;I)V
 
-    if-lez v0, :cond_26
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$17;->val$title:Landroid/widget/TextView;
-
-    invoke-virtual {v0}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
-
-    move-result-object v8
-
-    new-instance v0, Landroid/graphics/LinearGradient;
-
-    const/4 v1, 0x0
-
-    const/4 v2, 0x0
-
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubStudio$17;->val$title:Landroid/widget/TextView;
-
-    invoke-virtual {v3}, Landroid/widget/TextView;->getWidth()I
-
-    move-result v3
-
-    int-to-float v3, v3
-
-    const/4 v4, 0x0
-
-    const/4 v5, -0x1
-
-    const v6, -0x2b1f13
-
-    sget-object v7, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
-
-    invoke-direct/range {v0 .. v7}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
-
-    invoke-virtual {v8, v0}, Landroid/text/TextPaint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
-
-    .line 242
-    :cond_26
     return-void
 .end method

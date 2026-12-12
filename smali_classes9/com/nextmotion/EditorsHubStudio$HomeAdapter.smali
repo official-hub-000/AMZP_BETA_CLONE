@@ -23,7 +23,7 @@
     .registers 2
 
     .prologue
-    .line 300
+    .line 326
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-direct {p0}, Landroid/widget/BaseAdapter;-><init>()V
@@ -35,7 +35,7 @@
     .registers 3
 
     .prologue
-    .line 300
+    .line 326
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubStudio$HomeAdapter;-><init>(Lcom/nextmotion/EditorsHubStudio;)V
 
     return-void
@@ -45,7 +45,7 @@
     .registers 2
 
     .prologue
-    .line 300
+    .line 326
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     return-object v0
@@ -57,7 +57,7 @@
     .registers 2
 
     .prologue
-    .line 306
+    .line 332
     const/4 v0, 0x0
 
     return v0
@@ -67,7 +67,7 @@
     .registers 4
 
     .prologue
-    .line 301
+    .line 327
     const/4 v1, 0x1
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter;->this$0:Lcom/nextmotion/EditorsHubStudio;
@@ -136,7 +136,7 @@
     .registers 3
 
     .prologue
-    .line 302
+    .line 328
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$2(Lcom/nextmotion/EditorsHubStudio;)Ljava/util/ArrayList;
@@ -174,7 +174,7 @@
     .registers 4
 
     .prologue
-    .line 303
+    .line 329
     int-to-long v0, p1
 
     return-wide v0
@@ -184,7 +184,7 @@
     .registers 3
 
     .prologue
-    .line 305
+    .line 331
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$2(Lcom/nextmotion/EditorsHubStudio;)Ljava/util/ArrayList;
@@ -214,7 +214,7 @@
     .prologue
     const/high16 v6, 0x41a00000    # 20.0f
 
-    .line 309
+    .line 335
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$2(Lcom/nextmotion/EditorsHubStudio;)Ljava/util/ArrayList;
@@ -225,9 +225,9 @@
 
     move-result v0
 
-    if-eqz v0, :cond_52
+    if-eqz v0, :cond_55
 
-    .line 310
+    .line 336
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$3(Lcom/nextmotion/EditorsHubStudio;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
@@ -244,7 +244,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_4f
+    if-eqz v1, :cond_52
 
     const-string v1, "Your projects appear here with a preview of your work."
 
@@ -255,16 +255,20 @@
 
     const/high16 v4, 0x41980000    # 19.0f
 
-    const v5, -0x746b5d
+    iget-object v5, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter;->this$0:Lcom/nextmotion/EditorsHubStudio;
+
+    invoke-static {v5}, Lcom/nextmotion/EditorsHubStudio;->access$5(Lcom/nextmotion/EditorsHubStudio;)I
+
+    move-result v5
 
     invoke-static/range {v0 .. v5}, Lcom/nextmotion/EditorsHubUi;->label(Landroid/content/Context;Ljava/lang/String;FIFI)Landroid/widget/TextView;
 
     move-result-object v0
 
-    .line 311
+    .line 337
     iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v1, v6}, Lcom/nextmotion/EditorsHubStudio;->access$5(Lcom/nextmotion/EditorsHubStudio;F)I
+    invoke-static {v1, v6}, Lcom/nextmotion/EditorsHubStudio;->access$6(Lcom/nextmotion/EditorsHubStudio;F)I
 
     move-result v1
 
@@ -272,13 +276,13 @@
 
     const/high16 v3, 0x41200000    # 10.0f
 
-    invoke-static {v2, v3}, Lcom/nextmotion/EditorsHubStudio;->access$5(Lcom/nextmotion/EditorsHubStudio;F)I
+    invoke-static {v2, v3}, Lcom/nextmotion/EditorsHubStudio;->access$6(Lcom/nextmotion/EditorsHubStudio;F)I
 
     move-result v2
 
     iget-object v3, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v3, v6}, Lcom/nextmotion/EditorsHubStudio;->access$5(Lcom/nextmotion/EditorsHubStudio;F)I
+    invoke-static {v3, v6}, Lcom/nextmotion/EditorsHubStudio;->access$6(Lcom/nextmotion/EditorsHubStudio;F)I
 
     move-result v3
 
@@ -286,24 +290,24 @@
 
     const/high16 v5, 0x40c00000    # 6.0f
 
-    invoke-static {v4, v5}, Lcom/nextmotion/EditorsHubStudio;->access$5(Lcom/nextmotion/EditorsHubStudio;F)I
+    invoke-static {v4, v5}, Lcom/nextmotion/EditorsHubStudio;->access$6(Lcom/nextmotion/EditorsHubStudio;F)I
 
     move-result v4
 
     invoke-virtual {v0, v1, v2, v3, v4}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 314
-    :goto_4e
+    .line 340
+    :goto_51
     return-object v0
 
-    .line 310
-    :cond_4f
+    .line 336
+    :cond_52
     const-string v1, "No matching projects"
 
     goto :goto_22
 
-    .line 313
-    :cond_52
+    .line 339
+    :cond_55
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$2(Lcom/nextmotion/EditorsHubStudio;)Ljava/util/ArrayList;
@@ -316,7 +320,7 @@
 
     check-cast v0, Lcom/alightcreative/app/motion/project/ProjectInfo$A;
 
-    .line 314
+    .line 340
     iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-static {v1}, Lcom/nextmotion/EditorsHubStudio;->access$3(Lcom/nextmotion/EditorsHubStudio;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
@@ -327,26 +331,26 @@
 
     invoke-direct {v2, p0, v0}, Lcom/nextmotion/EditorsHubStudio$HomeAdapter$1;-><init>(Lcom/nextmotion/EditorsHubStudio$HomeAdapter;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
 
-    .line 316
+    .line 342
     new-instance v3, Lcom/nextmotion/EditorsHubStudio$HomeAdapter$2;
 
     invoke-direct {v3, p0, v0}, Lcom/nextmotion/EditorsHubStudio$HomeAdapter$2;-><init>(Lcom/nextmotion/EditorsHubStudio$HomeAdapter;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
 
     const/4 v4, 0x1
 
-    .line 314
+    .line 340
     invoke-static {v1, v0, v2, v3, v4}, Lcom/nextmotion/EditorsHubProjectRow;->build(Landroid/content/Context;Lcom/alightcreative/app/motion/project/ProjectInfo$A;Ljava/lang/Runnable;Ljava/lang/Runnable;Z)Landroid/view/View;
 
     move-result-object v0
 
-    goto :goto_4e
+    goto :goto_51
 .end method
 
 .method public getViewTypeCount()I
     .registers 2
 
     .prologue
-    .line 304
+    .line 330
     const/4 v0, 0x2
 
     return v0
@@ -356,7 +360,7 @@
     .registers 3
 
     .prologue
-    .line 307
+    .line 333
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$2(Lcom/nextmotion/EditorsHubStudio;)Ljava/util/ArrayList;

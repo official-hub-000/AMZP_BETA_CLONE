@@ -42,7 +42,7 @@
 
 # virtual methods
 .method public run()V
-    .registers 4
+    .registers 5
 
     .prologue
     .line 63
@@ -62,7 +62,7 @@
 
     if-eqz v0, :cond_11
 
-    .line 82
+    .line 83
     :cond_10
     :goto_10
     return-void
@@ -78,7 +78,7 @@
     move-result-object v1
 
     .line 65
-    if-eqz v1, :cond_45
+    if-eqz v1, :cond_55
 
     .line 66
     const-string v0, "eh_studio_controller"
@@ -100,7 +100,7 @@
     check-cast v0, Lcom/nextmotion/EditorsHubStudio;
 
     .line 69
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$10(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubNavigationState;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$11(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubNavigationState;
 
     move-result-object v2
 
@@ -111,31 +111,49 @@
     if-eqz v2, :cond_10
 
     .line 70
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$12(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubPalette;
+
+    move-result-object v2
+
+    iget-object v3, p0, Lcom/nextmotion/EditorsHubStudio$1;->val$activity:Landroid/app/Activity;
+
+    invoke-static {v3}, Lcom/nextmotion/EditorsHubTheme;->palette(Landroid/content/Context;)Lcom/nextmotion/EditorsHubPalette;
+
+    move-result-object v3
+
+    if-eq v2, v3, :cond_45
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$13(Lcom/nextmotion/EditorsHubStudio;)V
+
+    goto :goto_10
+
+    .line 71
+    :cond_45
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
     invoke-virtual {v1}, Landroid/view/View;->bringToFront()V
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$11(Lcom/nextmotion/EditorsHubStudio;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$14(Lcom/nextmotion/EditorsHubStudio;)V
 
-    .line 71
+    .line 72
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$1;->val$activity:Landroid/app/Activity;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubUi;->window(Landroid/app/Activity;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubTheme;->window(Landroid/app/Activity;)V
 
     goto :goto_10
 
-    .line 77
-    :cond_45
+    .line 78
+    :cond_55
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$1;->val$activity:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
 
     move-result-object v0
 
-    .line 78
-    if-eqz v0, :cond_6b
+    .line 79
+    if-eqz v0, :cond_7b
 
     invoke-virtual {v0}, Landroid/content/Intent;->getData()Landroid/net/Uri;
 
@@ -167,9 +185,9 @@
 
     if-nez v0, :cond_10
 
-    .line 79
-    :cond_6b
-    :try_start_6b
+    .line 80
+    :cond_7b
+    :try_start_7b
     new-instance v1, Lcom/nextmotion/EditorsHubStudio;
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$1;->val$activity:Landroid/app/Activity;
@@ -184,15 +202,15 @@
 
     check-cast v0, Landroid/view/ViewGroup;
 
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubStudio;->access$13(Lcom/nextmotion/EditorsHubStudio;Landroid/view/ViewGroup;)V
-    :try_end_7c
-    .catch Ljava/lang/RuntimeException; {:try_start_6b .. :try_end_7c} :catch_7d
-    .catch Ljava/lang/LinkageError; {:try_start_6b .. :try_end_7c} :catch_86
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubStudio;->access$16(Lcom/nextmotion/EditorsHubStudio;Landroid/view/ViewGroup;)V
+    :try_end_8c
+    .catch Ljava/lang/RuntimeException; {:try_start_7b .. :try_end_8c} :catch_8d
+    .catch Ljava/lang/LinkageError; {:try_start_7b .. :try_end_8c} :catch_97
 
     goto :goto_10
 
-    .line 80
-    :catch_7d
+    .line 81
+    :catch_8d
     move-exception v0
 
     const-string v1, "EditorsHubStudio"
@@ -201,10 +219,10 @@
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    goto :goto_10
+    goto/16 :goto_10
 
-    .line 81
-    :catch_86
+    .line 82
+    :catch_97
     move-exception v0
 
     const-string v1, "EditorsHubStudio"
@@ -213,5 +231,5 @@
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    goto :goto_10
+    goto/16 :goto_10
 .end method

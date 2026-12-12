@@ -37,7 +37,7 @@
 
     iput p3, p0, Lcom/nextmotion/EditorsHubCreation$2;->val$value:I
 
-    .line 79
+    .line 84
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -49,7 +49,7 @@
     .registers 5
 
     .prologue
-    .line 80
+    .line 85
     :try_start_0
     iget-object v0, p0, Lcom/nextmotion/EditorsHubCreation$2;->val$nativeView:Lcom/alightcreative/app/motion/activities/MfS;
 
@@ -68,11 +68,11 @@
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_10} :catch_11
     .catch Ljava/lang/LinkageError; {:try_start_0 .. :try_end_10} :catch_1a
 
-    .line 83
+    .line 88
     :goto_10
     return-void
 
-    .line 81
+    .line 86
     :catch_11
     move-exception v0
 
@@ -84,7 +84,7 @@
 
     goto :goto_10
 
-    .line 82
+    .line 87
     :catch_1a
     move-exception v0
 

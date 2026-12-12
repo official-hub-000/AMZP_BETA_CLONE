@@ -31,8 +31,8 @@ import java.util.List;
 /** Native presentation only. All editing, import and project IO stays in the retained app. */
 public final class EditorsHubStudio {
     private static final String TAG = "editorshub-native-studio";
-    private static final int BG=0xff12151a, SURFACE=0xff171c23;
-    private static final int TEXT=0xffe9edf2, MUTED=0xff8b94a3, LIME=0xffb8ff3d, LINE=0x14ffffff;
+    private final EditorsHubPalette palette;
+    private final int BG,SURFACE,HIGH,TEXT,MUTED,LIME,LINE;
     private final MainActivity owner;
     private FrameLayout root;
     private ListView homeList;
@@ -52,7 +52,7 @@ public final class EditorsHubStudio {
     private EditorsHubProjectLibrary library;
     private final EditorsHubNavigationState navigation=new EditorsHubNavigationState();
 
-    private EditorsHubStudio(MainActivity activity){owner=activity;}
+    private EditorsHubStudio(MainActivity activity){owner=activity;palette=EditorsHubTheme.palette(owner);BG=palette.bg;SURFACE=palette.surface;HIGH=palette.high;TEXT=palette.text;MUTED=palette.muted;LIME=palette.accent;LINE=palette.hairline;}
 
     /** Called after the existing resume hook; a posted view remains BELOW the intro Dialog. */
     public static void attach(final Activity activity){
@@ -67,8 +67,9 @@ public final class EditorsHubStudio {
                 if(value instanceof EditorsHubStudio){
                     EditorsHubStudio studio=(EditorsHubStudio)value;
                     if(studio.navigation.restoreOnResume()){
+                        if(studio.palette!=EditorsHubTheme.palette(activity)){studio.retheme();return;}
                         existing.setVisibility(View.VISIBLE);existing.bringToFront();studio.refreshRecent();
-                        EditorsHubUi.window(activity);
+                        EditorsHubTheme.window(activity);
                     }
                 }
                 return;
@@ -82,6 +83,31 @@ public final class EditorsHubStudio {
         }});
     }
 
+    /** Recreate only our shell views; never Activity.recreate or the native engine.
+     * Theme changes preserve the current tab and Home search/expansion/scroll. */
+    public static void appearanceChanged(Activity activity){
+        EditorsHubStudio studio=controller(activity);if(studio!=null)studio.retheme();
+    }
+    private void retheme(){
+        if(owner.isFinishing()||owner.isDestroyed()||!(root.getParent() instanceof ViewGroup))return;
+        final ViewGroup parent=(ViewGroup)root.getParent();
+        final int tab=activeTab,position=homeList.getFirstVisiblePosition();
+        final int offset=homeList.getChildCount()==0?0:homeList.getChildAt(0).getTop();
+        final int scrollY=pages.getChildCount()==0?0:(tab==2&&settingsPage!=null?settingsPage.getScrollY():tab==3&&aboutPage!=null?aboutPage.getScrollY():0);
+        final EditorsHubStudio next=new EditorsHubStudio(owner);next.recentQuery=recentQuery;next.recentExpanded=recentExpanded;
+        if(library!=null)library.close();
+        // Install before removing the old shell: a failed build must not leave an empty screen.
+        try{next.install(parent);}catch(RuntimeException error){if(next.root!=null&&next.root.getParent()==parent)parent.removeView(next.root);EditorsHubTheme.window(owner,palette);Log.e("EditorsHubTheme","Previous shell retained",error);return;}
+        catch(LinkageError error){if(next.root!=null&&next.root.getParent()==parent)parent.removeView(next.root);EditorsHubTheme.window(owner,palette);Log.e("EditorsHubTheme","Previous shell retained",error);return;}
+        parent.removeView(root);
+        next.projectSearch.setText(next.recentQuery);
+        if(tab==1)next.showTools();else if(tab==2)next.showSettings();else if(tab==3)next.showAbout();
+        next.root.post(new Runnable(){public void run(){
+            next.homeList.setSelectionFromTop(position,offset);
+            View page=tab==2?next.settingsPage:tab==3?next.aboutPage:null;if(page!=null)page.scrollTo(0,scrollY);
+        }});
+    }
+
     /** Explicit Home navbar entry, including re-entry after a deep link. */
     public static void show(Activity activity){
         if(!(activity instanceof MainActivity)||activity.isFinishing()||activity.isDestroyed())return;
@@ -90,8 +116,8 @@ public final class EditorsHubStudio {
         View existing=content.findViewWithTag(TAG);
         if(existing!=null){
             Object controller=existing.getTag(EditorsHubUi.key(existing,"eh_studio_controller"));
-            if(controller instanceof EditorsHubStudio){((EditorsHubStudio)controller).navigation.showStudio();((EditorsHubStudio)controller).refreshRecent();}
-            EditorsHubUi.window(activity);
+            if(controller instanceof EditorsHubStudio){EditorsHubStudio studio=(EditorsHubStudio)controller;studio.navigation.showStudio();if(studio.palette!=EditorsHubTheme.palette(activity)){studio.retheme();return;}studio.refreshRecent();}
+            EditorsHubTheme.window(activity);
             existing.setVisibility(View.VISIBLE);existing.bringToFront();existing.requestFocus();return;
         }
         try{new EditorsHubStudio((MainActivity)activity).install((ViewGroup)content);}
@@ -152,7 +178,7 @@ public final class EditorsHubStudio {
     }
 
     private void install(ViewGroup parent){
-        EditorsHubUi.window(owner);
+        EditorsHubTheme.window(owner);
         root=new FrameLayout(owner){
             public void onWindowFocusChanged(boolean focused){
                 super.onWindowFocusChanged(focused);
@@ -206,7 +232,7 @@ public final class EditorsHubStudio {
         inset(body,heading,26,4);
         projectSearch=new EditText(owner);projectSearch.setSingleLine(true);projectSearch.setTextSize(13);projectSearch.setTypeface(EditorsHubUi.font(owner,400));
         projectSearch.setIncludeFontPadding(false);projectSearch.setTextColor(TEXT);projectSearch.setHintTextColor(MUTED);projectSearch.setHint("Search projects");projectSearch.setContentDescription("Search projects");
-        projectSearch.setPadding(dp(12),dp(10),dp(12),dp(10));projectSearch.setBackground(shape(EditorsHubUi.HIGH,12));
+        projectSearch.setPadding(dp(12),dp(10),dp(12),dp(10));projectSearch.setBackground(shape(HIGH,12));
         projectSearch.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence t,int start,int count,int after){}public void afterTextChanged(Editable e){}public void onTextChanged(CharSequence t,int start,int before,int count){recentQuery=t.toString();filterRecent();}});
         FrameLayout searchFrame=new FrameLayout(owner);searchFrame.addView(projectSearch,new FrameLayout.LayoutParams(-1,-2));searchArea=searchFrame;
         inset(body,searchFrame,12,12);
@@ -217,7 +243,7 @@ public final class EditorsHubStudio {
         footer.addView(listRow("AMZP Tools","wand_stars","All pages · eight slots per page",new Runnable(){public void run(){route(3);}}));
         footer.addView(listRow("Filters & Video Effects","sparkles","Selected layer or full composition",new Runnable(){public void run(){route(3);}}));
         homeList.addFooterView(footer,null,false);homeAdapter=new HomeAdapter();homeList.setAdapter(homeAdapter);
-        mainNav=row();mainNav.setBackgroundColor(0xb812151a);navigationItems();
+        mainNav=row();mainNav.setBackgroundColor(palette.alpha(BG,0xb8));navigationItems();
         FrameLayout navFrame=new FrameLayout(owner);navFrame.addView(mainNav,new FrameLayout.LayoutParams(-1,-1));
         View divider=new View(owner);divider.setBackgroundColor(LINE);navFrame.addView(divider,new FrameLayout.LayoutParams(-1,Math.max(1,dp(.5f)),Gravity.TOP));
         root.addView(navFrame,new FrameLayout.LayoutParams(-1,dp(54),Gravity.BOTTOM));
@@ -236,14 +262,14 @@ public final class EditorsHubStudio {
         glow.addView(logo,new FrameLayout.LayoutParams(dp(40),dp(40),Gravity.CENTER));header.addView(glow,new LinearLayout.LayoutParams(dp(44),dp(44)));welcomeLogo=glow;
         LinearLayout words=new LinearLayout(owner);words.setOrientation(LinearLayout.VERTICAL);
         TextView greeting=EditorsHubUi.label(owner,"Welcome to",13,500,17,MUTED);greeting.setLetterSpacing(.2f/13);words.addView(greeting);
-        final TextView title=EditorsHubUi.label(owner,"EditorsHub",24,800,29,0xffffffff);title.setLetterSpacing(-.6f/24);
+        final TextView title=EditorsHubUi.label(owner,"EditorsHub",24,800,29,TEXT);title.setLetterSpacing(-.6f/24);
         title.addOnLayoutChangeListener(new View.OnLayoutChangeListener(){public void onLayoutChange(View v,int l,int t,int r,int b,int ol,int ot,int or,int ob){
-            if(title.getWidth()>0)title.getPaint().setShader(new android.graphics.LinearGradient(0,0,title.getWidth(),0,0xffffffff,0xffd4e0ed,android.graphics.Shader.TileMode.CLAMP));
+            if(title.getWidth()>0)title.getPaint().setShader(new android.graphics.LinearGradient(0,0,title.getWidth(),0,TEXT,palette.light?MUTED:0xffd4e0ed,android.graphics.Shader.TileMode.CLAMP));
         }});
         LinearLayout.LayoutParams tp=new LinearLayout.LayoutParams(-1,-2);tp.topMargin=dp(2);words.addView(title,tp);
         LinearLayout.LayoutParams wp=new LinearLayout.LayoutParams(0,-2,1);wp.leftMargin=dp(14);wp.rightMargin=dp(14);header.addView(words,wp);welcomeWords=words;
         LinearLayout profile=row();profile.setGravity(Gravity.CENTER_VERTICAL);profile.setPadding(dp(10),dp(6),dp(10),dp(6));profile.setMinimumHeight(dp(44));profile.setBackground(ripple(SURFACE,24));
-        TextView avatar=EditorsHubUi.label(owner,"?",11,700,14,0xff0b0e12);avatar.setGravity(Gravity.CENTER);avatar.setBackground(shape(0x668b94a3,11));profile.addView(avatar,new LinearLayout.LayoutParams(dp(22),dp(22)));
+        TextView avatar=EditorsHubUi.label(owner,"?",11,700,14,0xff0b0e12);avatar.setGravity(Gravity.CENTER);avatar.setBackground(shape(palette.alpha(MUTED,0x66),11));profile.addView(avatar,new LinearLayout.LayoutParams(dp(22),dp(22)));
         TextView profileText=EditorsHubUi.label(owner,"Profile",12,600,15,MUTED);LinearLayout.LayoutParams profileLabel=new LinearLayout.LayoutParams(-2,-2);profileLabel.leftMargin=dp(6);profile.addView(profileText,profileLabel);
         profile.setContentDescription("Open EditorsHub account");profile.setOnClickListener(click(new Runnable(){public void run(){
             try{launch("com.alightcreative.app.motion.activities.MyAccountActivity");}catch(RuntimeException error){failure(error);}catch(LinkageError error){failure(error);}
@@ -352,7 +378,13 @@ public final class EditorsHubStudio {
         catch(RuntimeException error){failure(error);}catch(LinkageError error){failure(error);}
     }
     private void showSettings(){
-        try{if(settingsPage==null)settingsPage=EditorsHubPreferences.content(owner);selectPage(2,settingsPage);}
+        try{
+            final int scroll=settingsPage==null?0:settingsPage.getScrollY();
+            View next=EditorsHubPreferences.content(owner);
+            if(settingsPage!=null&&settingsPage.getParent()==pages)pages.removeView(settingsPage);
+            settingsPage=next;selectPage(2,settingsPage);
+            next.post(new Runnable(){public void run(){if(settingsPage!=null)settingsPage.scrollTo(0,scroll);}});
+        }
         catch(RuntimeException error){failure(error);}catch(LinkageError error){failure(error);}
     }
     private void showAbout(){
@@ -383,7 +415,7 @@ public final class EditorsHubStudio {
     private LinearLayout.LayoutParams weighted(int left){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-1,1);p.leftMargin=dp(left);return p;}
     private void add(LinearLayout parent,View child,int top,int bottom){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.topMargin=dp(top);p.bottomMargin=dp(bottom);parent.addView(child,p);}
     private GradientDrawable shape(int color,int radius){GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(dp(radius));d.setStroke(dp(1),LINE);return d;}
-    private RippleDrawable ripple(int color,int radius){return new RippleDrawable(ColorStateList.valueOf(0x33b8ff3d),shape(color,radius),shape(0xffffffff,radius));}
+    private RippleDrawable ripple(int color,int radius){return new RippleDrawable(ColorStateList.valueOf(palette.alpha(LIME,0x33)),shape(color,radius),shape(0xffffffff,radius));}
 
     /** Small scalable line icons; no webfonts, emoji, bitmap downloads or WebView. */
     private final class Glyph extends TextView {

@@ -26,7 +26,7 @@
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubFormatPreview$2;->this$0:Lcom/nextmotion/EditorsHubFormatPreview;
 
-    .line 32
+    .line 33
     invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
 
     return-void
@@ -38,7 +38,7 @@
     .registers 4
 
     .prologue
-    .line 32
+    .line 33
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFormatPreview$2;->this$0:Lcom/nextmotion/EditorsHubFormatPreview;
 
     const/4 v1, 0x0

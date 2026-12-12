@@ -26,7 +26,7 @@
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubChoice$2;->this$0:Lcom/nextmotion/EditorsHubChoice;
 
-    .line 40
+    .line 41
     invoke-direct {p0}, Landroid/widget/BaseAdapter;-><init>()V
 
     return-void
@@ -38,7 +38,7 @@
     .registers 2
 
     .prologue
-    .line 41
+    .line 42
     iget-object v0, p0, Lcom/nextmotion/EditorsHubChoice$2;->this$0:Lcom/nextmotion/EditorsHubChoice;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubChoice;->access$1(Lcom/nextmotion/EditorsHubChoice;)Lcom/nextmotion/EditorsHubChoiceModel;
@@ -56,7 +56,7 @@
     .registers 3
 
     .prologue
-    .line 42
+    .line 43
     iget-object v0, p0, Lcom/nextmotion/EditorsHubChoice$2;->this$0:Lcom/nextmotion/EditorsHubChoice;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubChoice;->access$1(Lcom/nextmotion/EditorsHubChoice;)Lcom/nextmotion/EditorsHubChoiceModel;
@@ -74,7 +74,7 @@
     .registers 4
 
     .prologue
-    .line 43
+    .line 44
     int-to-long v0, p1
 
     return-wide v0
@@ -86,7 +86,7 @@
     .prologue
     const/high16 v2, 0x41400000    # 12.0f
 
-    .line 45
+    .line 46
     iget-object v0, p0, Lcom/nextmotion/EditorsHubChoice$2;->this$0:Lcom/nextmotion/EditorsHubChoice;
 
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubChoice;->getContext()Landroid/content/Context;
@@ -117,37 +117,43 @@
 
     move-result v5
 
-    if-ne p1, v5, :cond_62
+    if-ne p1, v5, :cond_6c
 
-    const v5, -0x4700c3
+    iget-object v5, p0, Lcom/nextmotion/EditorsHubChoice$2;->this$0:Lcom/nextmotion/EditorsHubChoice;
 
-    :goto_25
+    invoke-static {v5}, Lcom/nextmotion/EditorsHubChoice;->access$2(Lcom/nextmotion/EditorsHubChoice;)Lcom/nextmotion/EditorsHubPalette;
+
+    move-result-object v5
+
+    iget v5, v5, Lcom/nextmotion/EditorsHubPalette;->accent:I
+
+    :goto_2a
     invoke-static/range {v0 .. v5}, Lcom/nextmotion/EditorsHubUi;->label(Landroid/content/Context;Ljava/lang/String;FIFI)Landroid/widget/TextView;
 
     move-result-object v0
 
-    .line 46
+    .line 47
     iget-object v1, p0, Lcom/nextmotion/EditorsHubChoice$2;->this$0:Lcom/nextmotion/EditorsHubChoice;
 
-    invoke-static {v1, v2}, Lcom/nextmotion/EditorsHubChoice;->access$2(Lcom/nextmotion/EditorsHubChoice;F)I
+    invoke-static {v1, v2}, Lcom/nextmotion/EditorsHubChoice;->access$3(Lcom/nextmotion/EditorsHubChoice;F)I
 
     move-result v1
 
     iget-object v3, p0, Lcom/nextmotion/EditorsHubChoice$2;->this$0:Lcom/nextmotion/EditorsHubChoice;
 
-    invoke-static {v3, v2}, Lcom/nextmotion/EditorsHubChoice;->access$2(Lcom/nextmotion/EditorsHubChoice;F)I
+    invoke-static {v3, v2}, Lcom/nextmotion/EditorsHubChoice;->access$3(Lcom/nextmotion/EditorsHubChoice;F)I
 
     move-result v3
 
     iget-object v4, p0, Lcom/nextmotion/EditorsHubChoice$2;->this$0:Lcom/nextmotion/EditorsHubChoice;
 
-    invoke-static {v4, v2}, Lcom/nextmotion/EditorsHubChoice;->access$2(Lcom/nextmotion/EditorsHubChoice;F)I
+    invoke-static {v4, v2}, Lcom/nextmotion/EditorsHubChoice;->access$3(Lcom/nextmotion/EditorsHubChoice;F)I
 
     move-result v4
 
     iget-object v5, p0, Lcom/nextmotion/EditorsHubChoice$2;->this$0:Lcom/nextmotion/EditorsHubChoice;
 
-    invoke-static {v5, v2}, Lcom/nextmotion/EditorsHubChoice;->access$2(Lcom/nextmotion/EditorsHubChoice;F)I
+    invoke-static {v5, v2}, Lcom/nextmotion/EditorsHubChoice;->access$3(Lcom/nextmotion/EditorsHubChoice;F)I
 
     move-result v2
 
@@ -157,13 +163,13 @@
 
     const/high16 v2, 0x42300000    # 44.0f
 
-    invoke-static {v1, v2}, Lcom/nextmotion/EditorsHubChoice;->access$2(Lcom/nextmotion/EditorsHubChoice;F)I
+    invoke-static {v1, v2}, Lcom/nextmotion/EditorsHubChoice;->access$3(Lcom/nextmotion/EditorsHubChoice;F)I
 
     move-result v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setMinimumHeight(I)V
 
-    .line 47
+    .line 48
     iget-object v1, p0, Lcom/nextmotion/EditorsHubChoice$2;->this$0:Lcom/nextmotion/EditorsHubChoice;
 
     invoke-static {v1}, Lcom/nextmotion/EditorsHubChoice;->access$1(Lcom/nextmotion/EditorsHubChoice;)Lcom/nextmotion/EditorsHubChoiceModel;
@@ -174,18 +180,30 @@
 
     move-result v1
 
-    if-ne p1, v1, :cond_61
+    if-ne p1, v1, :cond_6b
 
-    const v1, -0xd5c5ea
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubChoice$2;->this$0:Lcom/nextmotion/EditorsHubChoice;
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubChoice;->access$2(Lcom/nextmotion/EditorsHubChoice;)Lcom/nextmotion/EditorsHubPalette;
+
+    move-result-object v1
+
+    iget v1, v1, Lcom/nextmotion/EditorsHubPalette;->accentDim:I
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setBackgroundColor(I)V
 
-    :cond_61
+    :cond_6b
     return-object v0
 
-    .line 45
-    :cond_62
-    const v5, -0x16120e
+    .line 46
+    :cond_6c
+    iget-object v5, p0, Lcom/nextmotion/EditorsHubChoice$2;->this$0:Lcom/nextmotion/EditorsHubChoice;
 
-    goto :goto_25
+    invoke-static {v5}, Lcom/nextmotion/EditorsHubChoice;->access$2(Lcom/nextmotion/EditorsHubChoice;)Lcom/nextmotion/EditorsHubPalette;
+
+    move-result-object v5
+
+    iget v5, v5, Lcom/nextmotion/EditorsHubPalette;->text:I
+
+    goto :goto_2a
 .end method

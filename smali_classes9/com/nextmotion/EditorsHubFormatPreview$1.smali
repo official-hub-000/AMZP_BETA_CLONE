@@ -29,7 +29,7 @@
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubFormatPreview$1;->this$0:Lcom/nextmotion/EditorsHubFormatPreview;
 
-    .line 31
+    .line 32
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,7 +41,7 @@
     .registers 4
 
     .prologue
-    .line 31
+    .line 32
     iget-object v1, p0, Lcom/nextmotion/EditorsHubFormatPreview$1;->this$0:Lcom/nextmotion/EditorsHubFormatPreview;
 
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedValue()Ljava/lang/Object;

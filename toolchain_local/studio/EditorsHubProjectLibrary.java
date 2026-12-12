@@ -40,8 +40,8 @@ public final class EditorsHubProjectLibrary {
         void tools();
         void settings();
     }
-    private static final int BG=0xff12151a,SURFACE=0xff171c23,HIGH=0xff262c36;
-    private static final int TEXT=0xffe9edf2,MUTED=0xff8b94a3,LIME=0xffb8ff3d;
+    private final EditorsHubPalette palette;
+    private final int BG,SURFACE,HIGH,TEXT,MUTED,LIME;
     private final MainActivity owner;
     private final Actions actions;
     private Dialog dialog;
@@ -53,12 +53,12 @@ public final class EditorsHubProjectLibrary {
     private final ArrayList<ProjectInfo.A> visible=new ArrayList<ProjectInfo.A>();
     private final ArrayList<TextView> chips=new ArrayList<TextView>();
 
-    public EditorsHubProjectLibrary(MainActivity a,Actions callback){owner=a;actions=callback;}
+    public EditorsHubProjectLibrary(MainActivity a,Actions callback){owner=a;actions=callback;palette=EditorsHubTheme.palette(owner);BG=palette.bg;SURFACE=palette.surface;HIGH=palette.high;TEXT=palette.text;MUTED=palette.muted;LIME=palette.accent;}
     public boolean isShowing(){return dialog!=null&&dialog.isShowing();}
     public void close(){if(dialog!=null){dialog.dismiss();dialog=null;}}
     public void show(){
         if(owner.isFinishing()||owner.isDestroyed()||isShowing())return;
-        dialog=new Dialog(owner,android.R.style.Theme_Material_NoActionBar);
+        dialog=new Dialog(owner,palette.light?android.R.style.Theme_Material_Light_NoActionBar:android.R.style.Theme_Material_NoActionBar);
         dialog.setOwnerActivity(owner);dialog.setCanceledOnTouchOutside(false);
         LinearLayout root=column();root.setBackgroundColor(BG);root.setPadding(dp(20),dp(20),dp(20),0);
         LinearLayout top=row();top.setGravity(Gravity.CENTER_VERTICAL);
@@ -94,7 +94,7 @@ public final class EditorsHubProjectLibrary {
         nav.addView(button("Settings",new Runnable(){public void run(){close();actions.settings();}}),weight(2));
         add(root,nav,4,8);
         dialog.setContentView(root);Window window=dialog.getWindow();
-        if(window!=null){window.setBackgroundDrawableResource(android.R.color.transparent);window.setStatusBarColor(BG);window.setNavigationBarColor(BG);window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE|WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);}
+        if(window!=null){window.setBackgroundDrawableResource(android.R.color.transparent);window.setStatusBarColor(BG);window.setNavigationBarColor(BG);window.getDecorView().setSystemUiVisibility(palette.light?View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR:0);window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE|WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);}
         dialog.show();if(window!=null)window.setLayout(-1,-1);refresh();
     }
     public void refresh(){
@@ -113,13 +113,13 @@ public final class EditorsHubProjectLibrary {
             return EditorsHubProjectQuery.compare(a.getTitle(),a.getLastModified(),a.getId(),b.getTitle(),b.getLastModified(),b.getId(),sort);
         }});
         if(summary!=null)summary.setText(visible.size()+" of "+all.size()+" projects");
-        for(int i=0;i<chips.size();i++){chips.get(i).setTextColor(i==filter?LIME:MUTED);chips.get(i).setBackground(ripple(i==filter?0xff2a3a16:HIGH,18));chips.get(i).setSelected(i==filter);}
+        for(int i=0;i<chips.size();i++){chips.get(i).setTextColor(i==filter?LIME:MUTED);chips.get(i).setBackground(ripple(i==filter?palette.accentDim:HIGH,18));chips.get(i).setSelected(i==filter);}
         if(adapter!=null)adapter.notifyDataSetChanged();
     }
-    private void chooseSort(){new AlertDialog.Builder(owner,android.R.style.Theme_Material_Dialog_Alert).setTitle("Sort projects")
+    private void chooseSort(){new AlertDialog.Builder(owner,EditorsHubTheme.dialogStyle(owner)).setTitle("Sort projects")
         .setSingleChoiceItems(new String[]{"Recently modified","Oldest first","Name A–Z"},sort,new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int which){sort=which;d.dismiss();apply();}}).setNegativeButton("Cancel",null).show();}
     public void options(final ProjectInfo.A project){
-        new AlertDialog.Builder(owner,android.R.style.Theme_Material_Dialog_Alert).setTitle(EditorsHubProjectQuery.title(project.getTitle()))
+        new AlertDialog.Builder(owner,EditorsHubTheme.dialogStyle(owner)).setTitle(EditorsHubProjectQuery.title(project.getTitle()))
             .setItems(new String[]{"Open","Duplicate","Delete project","More project actions"},new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int which){
                 if(which==0){close();actions.open(project);}
                 else if(which==1){close();actions.duplicate(project);}
@@ -128,7 +128,7 @@ public final class EditorsHubProjectLibrary {
             }}).setNegativeButton("Cancel",null).show();
     }
     private void confirmDelete(final ProjectInfo.A project){
-        new AlertDialog.Builder(owner,android.R.style.Theme_Material_Dialog_Alert).setTitle("Delete project?").setMessage(EditorsHubProjectQuery.title(project.getTitle())+"\n\nThis uses the app's existing project deletion workflow.")
+        new AlertDialog.Builder(owner,EditorsHubTheme.dialogStyle(owner)).setTitle("Delete project?").setMessage(EditorsHubProjectQuery.title(project.getTitle())+"\n\nThis uses the app's existing project deletion workflow.")
             .setNegativeButton("Cancel",null).setPositiveButton("Continue",new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int which){
                 close();actions.delete(project);
             }}).show();

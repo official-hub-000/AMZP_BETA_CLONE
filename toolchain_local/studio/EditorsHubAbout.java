@@ -18,17 +18,18 @@ import java.io.InputStream;
 
 /** Shared-shell About page. Reports installed/device values, never mockup sample data. */
 public final class EditorsHubAbout {
+    private final EditorsHubPalette palette;
     private final Activity owner;
-    private EditorsHubAbout(Activity activity){owner=activity;}
+    private EditorsHubAbout(Activity activity){owner=activity;palette=EditorsHubTheme.palette(activity);}
     public static View content(Activity activity){return new EditorsHubAbout(activity).build();}
     private View build(){
-        ScrollView scroll=new ScrollView(owner);scroll.setFillViewport(true);scroll.setBackgroundColor(EditorsHubUi.BG);
+        ScrollView scroll=new ScrollView(owner);scroll.setFillViewport(true);scroll.setBackgroundColor(palette.bg);
         LinearLayout page=column();page.setPadding(dp(20),dp(12),dp(20),dp(120));scroll.addView(page);
-        add(page,text("About",34,EditorsHubUi.TEXT,true),0,24);
-        ImageView logo=new ImageView(owner);logo.setImageResource(owner.getApplicationInfo().icon);logo.setContentDescription("EditorsHub");logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        add(page,text("About",34,palette.text,true),0,24);
+        ImageView logo=new ImageView(owner);EditorsHubUi.logo(logo);logo.setContentDescription("EditorsHub");logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
         LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(72),dp(72));lp.gravity=Gravity.CENTER_HORIZONTAL;page.addView(logo,lp);
-        TextView name=text("EditorsHub",25,EditorsHubUi.TEXT,true);name.setGravity(Gravity.CENTER);add(page,name,12,6);
-        TextView caption=text("Video, audio & photo studio",13,EditorsHubUi.MUTED,false);caption.setGravity(Gravity.CENTER);add(page,caption,0,24);
+        TextView name=text("EditorsHub",25,palette.text,true);name.setGravity(Gravity.CENTER);add(page,name,12,6);
+        TextView caption=text("Video, audio & photo studio",13,palette.muted,false);caption.setGravity(Gravity.CENTER);add(page,caption,0,24);
         LinearLayout details=column();details.setPadding(dp(16),dp(4),dp(16),dp(4));details.setBackground(shape());page.addView(details);
         try{
             PackageInfo info=owner.getPackageManager().getPackageInfo(owner.getPackageName(),0);
@@ -50,22 +51,22 @@ public final class EditorsHubAbout {
                 copy.append(name).append("\n\n").append(new String(data.toByteArray(),"UTF-8")).append("\n\n");
             }
         }catch(java.io.IOException error){throw new IllegalStateException(error);}
-        ScrollView scroll=new ScrollView(owner);TextView content=text(copy.toString(),12,EditorsHubUi.TEXT,false);content.setPadding(dp(20),dp(12),dp(20),dp(20));content.setTextIsSelectable(true);scroll.setBackgroundColor(EditorsHubUi.BG);scroll.addView(content);
-        new AlertDialog.Builder(owner,android.R.style.Theme_Material_Dialog_Alert).setTitle("Font licenses").setView(scroll).setPositiveButton(android.R.string.ok,null).show();
+        ScrollView scroll=new ScrollView(owner);TextView content=text(copy.toString(),12,palette.text,false);content.setPadding(dp(20),dp(12),dp(20),dp(20));content.setTextIsSelectable(true);scroll.setBackgroundColor(palette.bg);scroll.addView(content);
+        new AlertDialog.Builder(owner,EditorsHubTheme.dialogStyle(owner)).setTitle("Font licenses").setView(scroll).setPositiveButton(android.R.string.ok,null).show();
     }
     private View button(String title,String icon,final Runnable action){
         LinearLayout row=new LinearLayout(owner);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(dp(14),dp(12),dp(14),dp(12));row.setMinimumHeight(dp(56));row.setBackground(shape());
-        TextView glyph=new TextView(owner);EditorsHubUi.icon(glyph,icon,22,EditorsHubUi.MUTED);row.addView(glyph,new LinearLayout.LayoutParams(dp(26),dp(26)));
-        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);lp.leftMargin=dp(12);row.addView(text(title,14,EditorsHubUi.TEXT,false),lp);
-        TextView arrow=new TextView(owner);EditorsHubUi.icon(arrow,"chevron_right",14,EditorsHubUi.MUTED);row.addView(arrow,new LinearLayout.LayoutParams(dp(20),dp(24)));
+        TextView glyph=new TextView(owner);EditorsHubUi.icon(glyph,icon,22,palette.muted);row.addView(glyph,new LinearLayout.LayoutParams(dp(26),dp(26)));
+        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);lp.leftMargin=dp(12);row.addView(text(title,14,palette.text,false),lp);
+        TextView arrow=new TextView(owner);EditorsHubUi.icon(arrow,"chevron_right",14,palette.muted);row.addView(arrow,new LinearLayout.LayoutParams(dp(20),dp(24)));
         row.setOnClickListener(new View.OnClickListener(){public void onClick(View view){action.run();}});return row;
     }
     private void field(LinearLayout parent,String title,String value){
-        LinearLayout row=column();row.setPadding(0,dp(12),0,dp(12));row.addView(text(title,11,EditorsHubUi.MUTED,false));add(row,text(value==null?"Unavailable":value,14,EditorsHubUi.TEXT,false),5,0);parent.addView(row);
+        LinearLayout row=column();row.setPadding(0,dp(12),0,dp(12));row.addView(text(title,11,palette.muted,false));add(row,text(value==null?"Unavailable":value,14,palette.text,false),5,0);parent.addView(row);
     }
     private LinearLayout column(){LinearLayout view=new LinearLayout(owner);view.setOrientation(LinearLayout.VERTICAL);return view;}
     private TextView text(String value,int size,int color,boolean bold){TextView view=new TextView(owner);view.setText(value);view.setTextSize(size);view.setTextColor(color);view.setTypeface(EditorsHubUi.font(owner,bold));view.setIncludeFontPadding(false);return view;}
     private void add(LinearLayout parent,View view,int top,int bottom){LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.topMargin=dp(top);lp.bottomMargin=dp(bottom);parent.addView(view,lp);}
-    private GradientDrawable shape(){GradientDrawable shape=new GradientDrawable();shape.setColor(EditorsHubUi.SURFACE);shape.setCornerRadius(dp(12));return shape;}
+    private GradientDrawable shape(){GradientDrawable shape=new GradientDrawable();shape.setColor(palette.surface);shape.setCornerRadius(dp(12));return shape;}
     private int dp(int n){return Math.round(n*owner.getResources().getDisplayMetrics().density);}
 }

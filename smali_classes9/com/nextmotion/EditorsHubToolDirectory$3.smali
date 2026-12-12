@@ -50,17 +50,17 @@
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubToolDirectory$3;->val$label:Ljava/lang/String;
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubToolDirectory;->access$10(Lcom/nextmotion/EditorsHubToolDirectory;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubToolDirectory;->access$12(Lcom/nextmotion/EditorsHubToolDirectory;Ljava/lang/String;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubToolDirectory$3;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubToolDirectory$3;->this$0:Lcom/nextmotion/EditorsHubToolDirectory;
 
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubToolDirectory;->access$8(Lcom/nextmotion/EditorsHubToolDirectory;)Ljava/lang/String;
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubToolDirectory;->access$10(Lcom/nextmotion/EditorsHubToolDirectory;)Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubToolDirectory;->access$9(Lcom/nextmotion/EditorsHubToolDirectory;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubToolDirectory;->access$11(Lcom/nextmotion/EditorsHubToolDirectory;Ljava/lang/String;)V
 
     return-void
 .end method

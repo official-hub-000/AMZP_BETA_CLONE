@@ -23,15 +23,15 @@ import java.util.Locale;
 
 /** Native mockup-style directory. The original runtime registry owns every tool/action. */
 public final class EditorsHubToolDirectory {
-    private static final int BG=0xff12151a,SURFACE=0xff171c23,HIGH=0xff262c36;
-    private static final int TEXT=0xffe9edf2,MUTED=0xff8b94a3;
+    private final EditorsHubPalette palette;
+    private final int BG,SURFACE,HIGH,TEXT,MUTED,LIME;
     private final Activity owner;
     private final ArrayList<ffrv> tools=new ArrayList<ffrv>(),visible=new ArrayList<ffrv>();
     private final ToolAdapter adapter=new ToolAdapter();
     private TextView count,empty;
     private String query="",category="All";
     private final ArrayList<TextView> categories=new ArrayList<TextView>();
-    private EditorsHubToolDirectory(Activity activity){owner=activity;}
+    private EditorsHubToolDirectory(Activity activity){owner=activity;palette=EditorsHubTheme.palette(owner);BG=palette.bg;SURFACE=palette.surface;HIGH=palette.high;TEXT=palette.text;MUTED=palette.muted;LIME=palette.accent;}
 
     /** Returning false retains the original Tools page's complete fallback path. */
     public static boolean install(Activity activity){
@@ -50,7 +50,7 @@ public final class EditorsHubToolDirectory {
     public static View content(Activity activity){
         EditorsHubToolDirectory page=new EditorsHubToolDirectory(activity);page.load();return page.buildContent(true);
     }
-    private void build(){EditorsHubUi.window(owner);owner.setContentView(buildContent(false));}
+    private void build(){EditorsHubTheme.window(owner);owner.setContentView(buildContent(false));}
     private View buildContent(boolean embedded){
         LinearLayout root=new LinearLayout(owner);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(BG);root.setPadding(dp(20),dp(12),dp(20),dp(embedded?66:12));
         LinearLayout header=new LinearLayout(owner);header.setGravity(Gravity.CENTER_VERTICAL);
@@ -73,14 +73,13 @@ public final class EditorsHubToolDirectory {
         empty=text("No matching tools",14,MUTED,false);empty.setGravity(Gravity.CENTER);area.addView(grid,new FrameLayout.LayoutParams(-1,-1));area.addView(empty,new FrameLayout.LayoutParams(-1,-1));grid.setEmptyView(empty);
         root.addView(area,new LinearLayout.LayoutParams(-1,0,1));
         filter(query);
-        owner.getWindow().setStatusBarColor(BG);owner.getWindow().setNavigationBarColor(BG);
-        owner.getWindow().getDecorView().setSystemUiVisibility(owner.getWindow().getDecorView().getSystemUiVisibility() & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR & ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        EditorsHubTheme.window(owner,palette);
         return root;
     }
     private void filter(String query){
         String q=query.trim().toLowerCase(Locale.ROOT);visible.clear();
         for(ffrv tool:tools)if(inCategory(tool.title)&& (tool.title+" "+(tool.desc==null?"":tool.desc)).toLowerCase(Locale.ROOT).contains(q))visible.add(tool);
-        for(TextView chip:categories){boolean selected=category.contentEquals(chip.getText());chip.setSelected(selected);chip.setTextColor(selected?EditorsHubUi.LIME:MUTED);chip.setBackground(ripple(selected?0xff2a3a16:HIGH,18));}
+        for(TextView chip:categories){boolean selected=category.contentEquals(chip.getText());chip.setSelected(selected);chip.setTextColor(selected?LIME:MUTED);chip.setBackground(ripple(selected?palette.accentDim:HIGH,18));}
         if(count!=null)count.setText(visible.size()+" of "+tools.size()+" tools");adapter.notifyDataSetChanged();
     }
     /** Classification only filters actual registry entries; it never invents executable tools. */
@@ -118,5 +117,5 @@ public final class EditorsHubToolDirectory {
     private TextView text(String s,int size,int color,boolean bold){TextView t=new TextView(owner);t.setText(s);t.setTextSize(size);t.setTextColor(color);t.setTypeface(EditorsHubUi.font(owner,bold));t.setIncludeFontPadding(false);return t;}
     private void add(LinearLayout parent,View child,int top,int bottom){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.topMargin=dp(top);p.bottomMargin=dp(bottom);parent.addView(child,p);}
     private GradientDrawable shape(int color,int radius){GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(dp(radius));return d;}
-    private RippleDrawable ripple(int color,int radius){return new RippleDrawable(ColorStateList.valueOf(0x33b8ff3d),shape(color,radius),shape(0xffffffff,radius));}
+    private RippleDrawable ripple(int color,int radius){return new RippleDrawable(ColorStateList.valueOf(palette.alpha(LIME,0x33)),shape(color,radius),shape(0xffffffff,radius));}
 }

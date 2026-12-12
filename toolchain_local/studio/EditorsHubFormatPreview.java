@@ -13,12 +13,13 @@ import android.view.animation.PathInterpolator;
 
 /** Native rendering of Aurea's animated _Moldura. No WebView or sample media. */
 public final class EditorsHubFormatPreview extends View {
+    private final EditorsHubPalette palette;
     private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF frame=new RectF();
     private float ratio=1,targetRatio=1;
     private int index=-1;
     private ValueAnimator animator;
-    public EditorsHubFormatPreview(Context context,AttributeSet attrs){super(context,attrs);}
+    public EditorsHubFormatPreview(Context context,AttributeSet attrs){super(context,attrs);palette=EditorsHubTheme.palette(context);}
     public void showFormat(int selected,int width,int height){
         if(selected<0||selected>=EditorsHubFormatModel.IDS.length)return;
         final float target=EditorsHubFormatModel.ratio(selected,width,height);
@@ -37,13 +38,13 @@ public final class EditorsHubFormatPreview extends View {
         float d=getResources().getDisplayMetrics().density,s=getResources().getDisplayMetrics().scaledDensity;
         float[] size=EditorsHubFormatModel.fit(Math.max(0,getWidth()-2*d),Math.max(0,getHeight()-2*d),ratio);
         frame.set((getWidth()-size[0])/2,(getHeight()-size[1])/2,(getWidth()+size[0])/2,(getHeight()+size[1])/2);
-        paint.setStyle(Paint.Style.FILL);paint.setShader(new LinearGradient(frame.left,frame.top,frame.right,frame.bottom,0x38b8ff3d,0x0fb8ff3d,Shader.TileMode.CLAMP));
+        paint.setStyle(Paint.Style.FILL);paint.setShader(new LinearGradient(frame.left,frame.top,frame.right,frame.bottom,palette.alpha(palette.accent,0x38),palette.alpha(palette.accent,0x0f),Shader.TileMode.CLAMP));
         canvas.drawRoundRect(frame,12*d,12*d,paint);paint.setShader(null);
-        paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(1.2f*d);paint.setColor(0x99b8ff3d);canvas.drawRoundRect(frame,12*d,12*d,paint);
-        paint.setStyle(Paint.Style.FILL);paint.setTextAlign(Paint.Align.CENTER);paint.setTypeface(EditorsHubUi.font(getContext(),700));paint.setTextSize(22*s);paint.setColor(EditorsHubUi.TEXT);
+        paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(1.2f*d);paint.setColor(palette.alpha(palette.accent,0x99));canvas.drawRoundRect(frame,12*d,12*d,paint);
+        paint.setStyle(Paint.Style.FILL);paint.setTextAlign(Paint.Align.CENTER);paint.setTypeface(EditorsHubUi.font(getContext(),700));paint.setTextSize(22*s);paint.setColor(palette.text);
         int save=canvas.save();canvas.clipRect(frame);float center=getHeight()/2f;
         canvas.drawText(EditorsHubFormatModel.LABELS[index],getWidth()/2f,center-2*d,paint);
-        paint.setTypeface(EditorsHubUi.font(getContext(),400));paint.setTextSize(12*s);paint.setColor(EditorsHubUi.MUTED);
+        paint.setTypeface(EditorsHubUi.font(getContext(),400));paint.setTextSize(12*s);paint.setColor(palette.muted);
         canvas.drawText(EditorsHubFormatModel.HINTS[index],getWidth()/2f,center+17*d,paint);canvas.restoreToCount(save);
     }
     protected void onDetachedFromWindow(){if(animator!=null){animator.cancel();animator=null;}super.onDetachedFromWindow();}

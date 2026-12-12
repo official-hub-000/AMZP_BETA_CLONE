@@ -10,7 +10,7 @@ audit=json.loads((reference/'full-audit.json').read_text())
 detail=json.loads((reference/'detail-evidence.json').read_text())
 surfaces=[
  ('Home and main navigation','in-progress','v153 device inspection rejected the visible old UI. Invalid framework controller-tag key and hidden-shell/forced-Projects routing corrected in v154. All four tabs now use one native host; Home dock has Media/Import/3D Labs/Downloads. Unpublished follow-up now uses the final composed Home measurements, actual font-weight instances/logo/shadow, source entrance animations, virtualized complete project rows and search; substitute lower cards removed. Latest direct-source follow-up removes non-source placeholder mode cards, adds native-account profile pill and six-recent/show-all control, retains tab views/scroll state like IndexedStack. Five-tab Community/Profile migration, templates, thumbnails, themes and Android acceptance remain incomplete.'),
- ('Project browser','in-progress','Native list/search/sort/type filters/open/duplicate/delete adapters implemented; shared 92x58 reference-placeholder rows show real project dimensions/FPS and options. Native thumbnail cache, rename, folders, multi-select and package/export presentation remain.'),
+ ('Project browser','in-progress','Native list/search/sort/type filters/open/duplicate/delete adapters implemented; shared 92x58 reference-placeholder rows show real project dimensions/FPS and options. Post-v157 adds bounded asynchronous read-only previews from the original native disk cache. Missing-preview generation, rename, folders, multi-select and package/export presentation and all device acceptance remain.'),
  ('Video project creation','in-progress','Reflowed directly from Aurea new_project_sheet.dart: animated true-aspect preview, source four-format order, name, resolution/FPS segments and 52dp action. All 36 original binding IDs retained. Explicit segment selection calls exact native popup callbacks; Element/custom/background/additional formats remain under More options. No device acceptance.'),
  ('Audio project creation','pending','Implement the distinct source-backed audio setup, not a Video alias or browser simulation.'),
  ('Photo project creation','pending','Implement transparent/color/gallery paths over native scene and image import.'),
@@ -26,7 +26,7 @@ surfaces=[
  ('Audio Keys and Audio Link','pending','Migrate their separate parameter/transform workflows; never replace with marker placement.'),
  ('Text/font/drawing/vector workflows','pending','Retain native editable content, font management and import/export.'),
  ('Keyframes/easing/graph editor','pending','Retain native curves, interpolation, selections and timeline bindings.'),
- ('Settings/themes/language/preferences','in-progress','Unpublished Settings reflow now uses full-width reference choice fields (including On/Off), actual font weights and stacked descriptions; tab reads original preferences XML, arrays/defaults and AndroidX default store; switches/lists persist to original keys, cache action calls exact original export/share cleanup and size formatter. About tab uses installed version/device data with links to original notices/system details and bundled font licenses. Full reference layout, menus, themes/language and device persistence checks remain.'),
+ ('Settings/themes/language/preferences','in-progress','Unpublished Settings reflow now uses full-width reference choice fields (including On/Off), actual font weights and stacked descriptions; tab reads original preferences XML, arrays/defaults and AndroidX default store; switches/lists persist to original keys, cache action calls exact original export/share cleanup and size formatter. About tab uses installed version/device data with links to original notices/system details and bundled font licenses. Post-v157 adds Dark/Light/System semantic appearance across owned shell/creation views and native-store new-project default segments with resolution caps and unknown-value preservation. Remaining full native surfaces, language, visual/persistence/default-propagation checks are unfinished.'),
  ('Project settings/background/quality','in-progress','Project sheet and numeric/dropdown fields styled while preserving swatches/defaults; full reflow and runtime dropdown checks remain.'),
  ('Export/share/package/template dialogs','in-progress','Export options, quality/frame-rate controls, prepare/progress surfaces themed using native widgets. Encoder/share/error handling unchanged; complete arrangement and export runtime checks remain.'),
  ('3D Labs','pending','Retain the renderer and native 3D project operations.'),
@@ -39,9 +39,9 @@ plan={
  'acceptedOnDevice':False,
  'deviceEvidence':{'v153':'rejected: old Projects UI and editor arrangement shown in supplied Android screenshots','v154':'user rejected the incomplete handoff; no Android device acceptance','source':'docs/editorshub-v154-inspection.md'},
  'releaseGate':'A completed-redesign release remains blocked until whole-app implementation and acceptance. A current-state inspection APK may be delivered only upon explicit user request, as with v155; it is not completion.',
- 'unpublishedWork':'docs/editorshub-unpublished-parity-work.md',
+ 'unpublishedWork':'docs/editorshub-post-v157-unfinished-work.md',
  'referenceContract':'toolchain_local/studio/reference/aurea-native-contract.json',
- 'knownBlockers':['No Android device/emulator is available for rendering/gesture/engine acceptance.','Protected native/Compose surfaces require screen-specific integration rather than indiscriminate resource recoloring.'],
+ 'knownBlockers':['No Android device/emulator is available for rendering/gesture/engine acceptance.','Checkout is a decompiled APK, not the original editable Android/Gradle source project. Key MainActivity routes are protected public native methods with no editable smali implementation.','Protected native/Compose surfaces require screen-specific integration rather than indiscriminate resource recoloring.','Aurea Community/Profile depends on its production account/feed service; an EditorsHub-owned service configuration/deployment has not been supplied.'],
  'sourceHashes':{name:hashlib.sha256((reference/name).read_bytes()).hexdigest() for name in ('full-audit.json','detail-evidence.json')},
  'surfaces':[{'name':name,'designStatus':status,'notes':notes,'deviceAccepted':False} for name,status,notes in surfaces],
  'toolInventory':[{'id':x['id'],'name':x['title'],'source':x['source'],'controls':[c['label'] for c in x['controls']],'designStatus':'pending','nativeEngine':'retained','deviceAccepted':False} for x in audit['tools']],
@@ -54,7 +54,7 @@ out=root/'docs/editorshub-ui-migration.json'
 out.write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n')
 lines=['# EditorsHub whole-app UI migration — work in progress','',
  '**v153 rejected in device inspection; v154 rejected as an incomplete handoff. Further partial publication is blocked; whole-app parity remains unfinished.** The target is the complete native app layout/design, not a Home overlay or a WebView mockup.','',
- 'See `editorshub-unpublished-parity-work.md` for unpublished work. No new APK/release is offered as completion.','',
+ 'See `editorshub-post-v157-unfinished-work.md` for current unpublished work, checks and confirmed blockers. An internal v158-dev validation APK is not a completed redesign and has not been published.','',
  '## Screen-level work','', '| Surface | Design state | Remaining work / evidence |','| --- | --- | --- |']
 for name,state,notes in surfaces:lines.append(f'| {name} | {state} | {notes} |')
 lines+=['','## Detail-level tracking','',

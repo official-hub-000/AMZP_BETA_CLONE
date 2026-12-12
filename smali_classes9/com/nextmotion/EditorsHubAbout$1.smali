@@ -29,7 +29,7 @@
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAbout$1;->this$0:Lcom/nextmotion/EditorsHubAbout;
 
-    .line 40
+    .line 41
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,7 +41,7 @@
     .registers 5
 
     .prologue
-    .line 40
+    .line 41
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAbout$1;->this$0:Lcom/nextmotion/EditorsHubAbout;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubAbout;->access$0(Lcom/nextmotion/EditorsHubAbout;)Landroid/app/Activity;

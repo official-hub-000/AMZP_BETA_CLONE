@@ -20,20 +20,16 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubPreferences;
 
-.field private final synthetic val$key:Ljava/lang/String;
-
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubPreferences;Ljava/lang/String;)V
-    .registers 3
+.method constructor <init>(Lcom/nextmotion/EditorsHubPreferences;)V
+    .registers 2
 
     .prologue
     .line 1
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPreferences$1;->this$0:Lcom/nextmotion/EditorsHubPreferences;
 
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubPreferences$1;->val$key:Ljava/lang/String;
-
-    .line 46
+    .line 34
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -42,31 +38,17 @@
 
 # virtual methods
 .method public selected(Ljava/lang/String;)V
-    .registers 5
+    .registers 3
 
     .prologue
-    .line 47
+    .line 34
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPreferences$1;->this$0:Lcom/nextmotion/EditorsHubPreferences;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPreferences;->access$0(Lcom/nextmotion/EditorsHubPreferences;)Landroid/content/SharedPreferences;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPreferences;->access$0(Lcom/nextmotion/EditorsHubPreferences;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
     move-result-object v0
 
-    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubPreferences$1;->val$key:Ljava/lang/String;
-
-    invoke-static {p1}, Ljava/lang/Boolean;->parseBoolean(Ljava/lang/String;)Z
-
-    move-result v2
-
-    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
-
-    move-result-object v0
-
-    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+    invoke-static {v0, p1}, Lcom/nextmotion/EditorsHubTheme;->select(Landroid/app/Activity;Ljava/lang/String;)V
 
     return-void
 .end method

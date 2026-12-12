@@ -33,7 +33,7 @@
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter$2;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
 
-    .line 316
+    .line 342
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -45,14 +45,14 @@
     .registers 3
 
     .prologue
-    .line 316
+    .line 342
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter$2;->this$1:Lcom/nextmotion/EditorsHubStudio$HomeAdapter;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio$HomeAdapter;->access$1(Lcom/nextmotion/EditorsHubStudio$HomeAdapter;)Lcom/nextmotion/EditorsHubStudio;
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$8(Lcom/nextmotion/EditorsHubStudio;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$9(Lcom/nextmotion/EditorsHubStudio;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter$2;->this$1:Lcom/nextmotion/EditorsHubStudio$HomeAdapter;
 
@@ -60,7 +60,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$9(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubProjectLibrary;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$10(Lcom/nextmotion/EditorsHubStudio;)Lcom/nextmotion/EditorsHubProjectLibrary;
 
     move-result-object v0
 
