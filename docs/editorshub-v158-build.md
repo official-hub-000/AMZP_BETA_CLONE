@@ -33,3 +33,15 @@ The signed APK is staged through the connected Drive for GitHub Actions transfer
 Community/Profile are excluded, not unfinished requirements. Remaining native-screen/design work and Android behavioral/visual acceptance are not represented as complete. This release packages the full current repository implementation at the user's explicit request.
 
 Back up important projects, install as an update, and do not uninstall to bypass an installation error.
+
+### Confirmed publication
+
+GitHub Actions run `49002248989`, job `150721494237`, succeeded. GitHub prerelease is published (not draft):
+
+https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-v158-full-app
+
+Direct APK:
+
+https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v158-full-app/AMZP_3dlabs_v158.apk
+
+Release asset `871017186` is uploaded; GitHub reports size `93842386` and digest `sha256:22a4a78e21e1f20ddfe9d0798d97ed20897d05f36e869bfe41350b7e3dc39718`, exactly matching the locally probed final signed APK. Release source commit: `2cdcf00f1`.
