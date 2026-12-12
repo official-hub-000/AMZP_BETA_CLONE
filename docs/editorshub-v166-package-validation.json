@@ -48,5 +48,15 @@
   "driveFileId": "1GMevQVaUiVnfPFp3Zjzf3ttssNbOgHSj",
   "driveSizeVerified": true,
   "driveMd5Verified": "6f03d68d807da20b40a85c0afa79eb7a",
-  "publicAccess": "anyoneWithLink reader; not discoverable"
+  "publicAccess": "anyoneWithLink reader; not discoverable",
+  "sourceCommit": "7ceed69a254dcb716d08b6956458765478b0fd9b",
+  "githubActionsRun": "49030636548",
+  "githubActionsConclusion": "success",
+  "githubReleaseTag": "editorshub-v166-full-app",
+  "githubAssetId": 871918471,
+  "githubAssetState": "uploaded",
+  "githubAssetBytes": 94186872,
+  "githubAssetDigest": "sha256:54220092bde87dc6d323527aa854470e219e4019efe67aab71fadbb7f8f79f61",
+  "githubAssetDigestMatchesLocal": true,
+  "githubDownloadUrl": "https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v166-full-app/AMZP_3dlabs_v166.apk"
 }

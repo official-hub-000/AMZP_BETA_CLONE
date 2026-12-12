@@ -44,3 +44,11 @@ Back up projects, then install as an update **without uninstalling or clearing a
 ## Publication
 
 GitHub publication is performed by `.github/workflows/publish-v166-apk.yml` on the current Arena branch. The workflow downloads the staged APK, checks its exact size and SHA256, then uploads it as a public prerelease asset. Publication status and final link are recorded below only after confirmation.
+
+### Publication confirmed
+
+- Source checkpoint: `7ceed69a254dcb716d08b6956458765478b0fd9b`, current Arena branch.
+- Actions run `49030636548`: completed successfully, including independent APK size/SHA256 verification and upload.
+- Public prerelease: https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-v166-full-app
+- **Direct APK:** https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v166-full-app/AMZP_3dlabs_v166.apk
+- GitHub asset `871918471`: uploaded, 94,186,872 bytes; GitHub-reported digest `sha256:54220092bde87dc6d323527aa854470e219e4019efe67aab71fadbb7f8f79f61`, matching the locally verified APK.
