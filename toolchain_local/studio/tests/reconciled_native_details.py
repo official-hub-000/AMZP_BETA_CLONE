@@ -58,4 +58,7 @@ for path in [ROOT/'smali_classes9/com/nextmotion',ROOT/'smali_classes10/com/gold
  for p in path.glob('*.smali'):
   if p.stem.startswith('EditorsHub') or p.stem=='jrul':continue
   check('Landroid/app/AlertDialog$Builder;->show()' not in p.read_text(),'unreconciled direct dialog: '+str(p))
+for name in ['GmLabsView','GmLabsPage$Tick']:
+ source=(ROOT/('smali_classes10/com/goldmotion/labs/'+name+'.smali')).read_text()
+ check('requestDisallowInterceptTouchEvent(Z)V' in source,'native GL/drag gestures must prevent outer-scroll interception: '+name)
 print(f'PASS: {checks} retained-method, binding/state, dialog scope and timeline/Labs layout assertions (not Android runtime/visual acceptance)')

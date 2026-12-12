@@ -58,3 +58,9 @@ All earlier source/model suites pass, plus:
 This implements a source-level reconciliation pass across the listed remaining areas. It is **not** proof that every screen is an exact visual clone. No Android device, adb, emulator or KVM is available here. Installation, real touch/keyboard behavior, rotation, accessibility scaling, project edit/save/reopen, exports and pixel comparisons have not been executed. Native programmatic/conditional screens can only be accepted visually after running them; neither these tests nor a successful APK build establish that all whole-app discrepancies are gone.
 
 Back up projects and install as an update without uninstalling first.
+
+## Publication confirmed
+
+GitHub Actions run `49010626553`, job `150748662797`, succeeded. The job independently verified the staged SHA256/byte count before publishing the public GitHub asset. The release targets commit `80bb6d0bfd535f184ee3b3679d9cd68091be109b`; GitHub confirms asset name `AMZP_3dlabs_v160.apk` and size 94,170,488 bytes.
+
+Additional gesture checks confirm both the retained renderer and draggable Tick controls already call `requestDisallowInterceptTouchEvent`, so their native gesture ownership is preserved within the scrolling Labs page. With those assertions the new preservation suite has 5,906 checks.
