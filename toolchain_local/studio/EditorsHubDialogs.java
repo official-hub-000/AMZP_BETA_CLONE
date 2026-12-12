@@ -1,0 +1,79 @@
+package com.nextmotion;
+
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.content.res.ColorStateList;
+import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.Button;
+import android.widget.CompoundButton;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.SeekBar;
+import android.widget.TextView;
+import java.util.WeakHashMap;
+
+/** First-party dialog presentation only. Never replaces content, callbacks, input or state.
+ * Explicit call-site hooks, not a global WindowManager/third-party/permission-dialog hook. */
+public final class EditorsHubDialogs {
+    private static final WeakHashMap<Dialog,Boolean> observed=new WeakHashMap<Dialog,Boolean>();
+    private EditorsHubDialogs(){}
+    public static AlertDialog show(AlertDialog.Builder builder){AlertDialog dialog=builder.show();style(dialog);return dialog;}
+    public static void show(Dialog dialog){dialog.show();style(dialog);}
+    public static void style(final Dialog dialog){
+        if(dialog==null||dialog.getWindow()==null)return;
+        try{
+            final Window window=dialog.getWindow();final View decor=window.getDecorView();
+            GradientDrawable sheet=round(decor,0xff171c23,24);float radius=dp(decor,24);sheet.setCornerRadii(new float[]{radius,radius,radius,radius,0,0,0,0});window.setBackgroundDrawable(sheet);window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+            WindowManager.LayoutParams params=window.getAttributes();params.gravity=Gravity.BOTTOM|Gravity.CENTER_HORIZONTAL;params.dimAmount=.56f;
+            params.width=Math.min(decor.getResources().getDisplayMetrics().widthPixels,dp(decor,600));window.setAttributes(params);
+            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+            window.setNavigationBarColor(0xff171c23);
+            if(!observed.containsKey(dialog)){observed.put(dialog,Boolean.TRUE);Observer observer=new Observer(decor);observer.scan(decor);decor.getViewTreeObserver().addOnGlobalLayoutListener(observer);decor.addOnAttachStateChangeListener(observer);}
+            if(dialog instanceof AlertDialog){
+                AlertDialog alert=(AlertDialog)dialog;
+                for(int which=-3;which<=-1;which++){Button button=alert.getButton(which);if(button==null)continue;
+                    boolean primary=which==AlertDialog.BUTTON_POSITIVE;
+                    button.setAllCaps(false);button.setTextSize(15);button.setTypeface(EditorsHubUi.font(button.getContext(),500));button.setMinHeight(dp(button,48));
+                    button.setTextColor(primary?0xff0b0e12:0xffe9edf2);button.setBackground(round(button,primary?0xffb8ff3d:0xff262c36,10));
+                    button.setPadding(dp(button,18),dp(button,10),dp(button,18),dp(button,10));
+                    ViewGroup.LayoutParams raw=button.getLayoutParams();if(raw!=null){raw.height=ViewGroup.LayoutParams.WRAP_CONTENT;button.setLayoutParams(raw);}
+                }
+            }
+        }catch(RuntimeException error){android.util.Log.w("EditorsHubDialogs","Retaining native dialog",error);}
+    }
+    private static final class Observer implements ViewTreeObserver.OnGlobalLayoutListener,View.OnAttachStateChangeListener {
+        private final View root;private final WeakHashMap<View,Boolean> styled=new WeakHashMap<View,Boolean>();
+        Observer(View view){root=view;}
+        void scan(View view){if(!styled.containsKey(view)){styled.put(view,Boolean.TRUE);control(view);}if(view instanceof ViewGroup){ViewGroup group=(ViewGroup)view;for(int i=0;i<group.getChildCount();i++)scan(group.getChildAt(i));}}
+        public void onGlobalLayout(){scan(root);}
+        public void onViewAttachedToWindow(View view){}
+        public void onViewDetachedFromWindow(View view){if(root.getViewTreeObserver().isAlive())root.getViewTreeObserver().removeOnGlobalLayoutListener(this);root.removeOnAttachStateChangeListener(this);styled.clear();}
+    }
+    static void control(View view){
+        if(view instanceof TextView){
+            TextView text=(TextView)view;CharSequence words=text.getText();boolean letters=false;for(int i=0;i<words.length();i++)if(Character.isLetterOrDigit(words.charAt(i))){letters=true;break;}
+            // Do not replace icon-font glyphs, font previews or model color swatches.
+            if(letters||view instanceof EditText){Typeface face=text.getTypeface();text.setTypeface(EditorsHubUi.font(view.getContext(),face!=null&&face.isBold()?700:400));text.setIncludeFontPadding(false);}
+            int ink=text.getCurrentTextColor();if(ink==0xffffffff||ink==0xff000000||ink==0xffeeeeee)text.setTextColor(0xffe9edf2);
+            else if(ink==0xff00ffa8||ink==0xfff2c94c)text.setTextColor(0xff1ed6b1);
+            String resource=name(view);if("alertTitle".equals(resource)||"title".equals(resource)){text.setTextSize(22);text.setTypeface(EditorsHubUi.font(view.getContext(),700));}
+            if(view instanceof EditText){text.setTextSize(13);text.setHintTextColor(0xff8b94a3);text.setTextColor(0xffe9edf2);text.setBackground(round(view,0xff262c36,8));text.setMinHeight(dp(view,44));text.setPadding(dp(view,11),dp(view,10),dp(view,11),dp(view,10));}
+            if(view instanceof Button){((Button)view).setAllCaps(false);text.setMinHeight(dp(view,44));}
+        }
+        if(view instanceof SeekBar){SeekBar bar=(SeekBar)view;bar.setThumbTintList(ColorStateList.valueOf(0xff1ed6b1));bar.setProgressTintList(ColorStateList.valueOf(0xff1ed6b1));bar.setProgressBackgroundTintList(ColorStateList.valueOf(0xff262c36));}
+        if(view instanceof CompoundButton)((CompoundButton)view).setButtonTintList(new ColorStateList(new int[][]{new int[]{-android.R.attr.state_enabled},new int[]{android.R.attr.state_checked},new int[]{}},new int[]{0xff5e6877,0xffb8ff3d,0xff8b94a3}));
+        Drawable bg=view.getBackground();if(view instanceof ViewGroup&&bg instanceof ColorDrawable){int old=((ColorDrawable)bg).getColor(),color=EditorsHubNativeSurface.color(old);if(old!=color)view.setBackgroundColor(color);}
+    }
+    private static String name(View view){try{return view.getId()==View.NO_ID?"":view.getResources().getResourceEntryName(view.getId());}catch(android.content.res.Resources.NotFoundException e){return "";}}
+    static GradientDrawable round(View view,int color,int radius){GradientDrawable shape=new GradientDrawable();shape.setColor(color);shape.setCornerRadius(dp(view,radius));return shape;}
+    static int dp(View view,float value){return Math.round(value*view.getResources().getDisplayMetrics().density);}
+}

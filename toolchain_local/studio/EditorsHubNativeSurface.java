@@ -25,8 +25,9 @@ public final class EditorsHubNativeSurface {
     }
     public static void text(View view){
         if(!(view instanceof TextView))return;TextView text=(TextView)view;
-        text.setTypeface(EditorsHubUi.font(text.getContext(),400));text.setIncludeFontPadding(false);
-        int ink=text.getCurrentTextColor();if(ink==0xffffffff)text.setTextColor(0xffe9edf2);else if(ink==0xfff2c94c)text.setTextColor(0xffb8ff3d);
+        text.setTypeface(EditorsHubUi.font(text.getContext(),text.getTypeface()!=null&&text.getTypeface().isBold()?700:400));text.setIncludeFontPadding(false);
+        int ink=text.getCurrentTextColor();if(ink==0xffffffff)text.setTextColor(0xffe9edf2);else if(ink==0xfff2c94c)text.setTextColor(0xffb8ff3d);else if(ink==0xff7a8070)text.setTextColor(0xff8b94a3);
+        if("3D Labs".contentEquals(text.getText())){text.setTextSize(24);text.setTypeface(EditorsHubUi.font(text.getContext(),700));}
         if(text instanceof EditText){GradientDrawable bg=round(0xff262c36,7,text);bg.setStroke(dp(text,1),0x14ffffff);text.setBackground(bg);text.setTextColor(0xffe9edf2);}
     }
     public static void chip(View view){

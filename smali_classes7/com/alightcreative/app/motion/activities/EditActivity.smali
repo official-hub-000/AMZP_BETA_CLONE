@@ -2904,7 +2904,7 @@
 
     move-result-object p0
 
-    invoke-virtual {p0}, Landroid/app/Dialog;->show()V
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     return-void
 .end method
@@ -6064,7 +6064,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->show()V
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     const v1, 0x7f0a0362
 
@@ -16345,7 +16345,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->show()V
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     return-void
 
@@ -19105,7 +19105,7 @@
 
     move-result-object p0
 
-    invoke-virtual {p0}, Landroid/app/Dialog;->show()V
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     :cond_0
     return-void
@@ -21571,7 +21571,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->show()V
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     return-void
 
@@ -21638,7 +21638,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->show()V
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     return-void
 
@@ -21693,7 +21693,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->show()V
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     return-void
 
@@ -27987,7 +27987,7 @@
 
     move-result-object v0
 
-    invoke-virtual {v0}, Landroid/app/Dialog;->show()V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     invoke-virtual {v0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
@@ -28153,7 +28153,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->show()V
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/Dialog;)V
 
     return-void
 .end method

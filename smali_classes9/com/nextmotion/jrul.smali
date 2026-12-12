@@ -126,6 +126,8 @@
 
     invoke-static {p0}, Lcom/nextmotion/ehyx;->hook(Landroid/app/AlertDialog;)V
 
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubDialogs;->style(Landroid/app/Dialog;)V
+
     return-void
 .end method
 

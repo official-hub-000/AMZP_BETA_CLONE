@@ -1324,7 +1324,7 @@
     move-result-object p0
 
     .line 1754
-    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -2668,6 +2668,10 @@
 
     invoke-static/range {v1 .. v1}, Lcom/nextmotion/EditorsHubNativeSurface;->labs(Landroid/view/View;)V
 
+    sget-object v2, Lcom/goldmotion/labs/GmLabsPage;->sOutliner:Landroid/widget/LinearLayout;
+    sget-object v3, Lcom/goldmotion/labs/GmLabsPage;->sSheet:Landroid/widget/LinearLayout;
+    invoke-static {v1, v2, v3}, Lcom/nextmotion/EditorsHubLabsLayout;->page(Landroid/view/View;Landroid/view/View;Landroid/view/View;)Landroid/view/View;
+    move-result-object v1
     return-object v1
 .end method
 
@@ -4702,7 +4706,7 @@
 
     move-result-object p0
 
-    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -4845,7 +4849,7 @@
     move-result-object p0
 
     .line 1792
-    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -5024,7 +5028,7 @@
     move-result-object p0
 
     .line 2649
-    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
 
     return-void
 .end method
@@ -5383,7 +5387,7 @@
     move-result-object p0
 
     .line 2024
-    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -5755,7 +5759,7 @@
     move-result-object p0
 
     .line 2207
-    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
 
     move-result-object p0
 
@@ -7583,7 +7587,7 @@
 
     move-result-object p0
 
-    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -7849,7 +7853,7 @@
     move-result-object p0
 
     .line 1852
-    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -7877,130 +7881,8 @@
 .end method
 
 .method private static openAddMenu(Landroid/app/Activity;Landroid/view/View;)V
-    .locals 7
-
-    .line 1695
-    :try_start_0
-    new-instance v0, Landroid/widget/PopupMenu;
-
-    invoke-direct {v0, p0, p1}, Landroid/widget/PopupMenu;-><init>(Landroid/content/Context;Landroid/view/View;)V
-
-    const/4 p1, 0x0
-
-    move v1, p1
-
-    .line 1696
-    :goto_0
-    sget-object v2, Lcom/goldmotion/labs/GmLabsPage;->PRIMS:[Ljava/lang/String;
-
-    array-length v3, v2
-
-    const/4 v4, 0x1
-
-    if-ge v1, v3, :cond_0
-
-    .line 1697
-    aget-object v2, v2, v1
-
-    .line 1698
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v2, p1}, Ljava/lang/String;->charAt(I)C
-
-    move-result v5
-
-    invoke-static {v5}, Ljava/lang/Character;->toUpperCase(C)C
-
-    move-result v5
-
-    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2, v4}, Ljava/lang/String;->substring(I)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    .line 1699
-    invoke-virtual {v0}, Landroid/widget/PopupMenu;->getMenu()Landroid/view/Menu;
-
-    move-result-object v3
-
-    invoke-interface {v3, p1, v1, v1, v2}, Landroid/view/Menu;->add(IIILjava/lang/CharSequence;)Landroid/view/MenuItem;
-
-    add-int/lit8 v1, v1, 0x1
-
-    goto :goto_0
-
-    .line 1701
-    :cond_0
-    invoke-virtual {v0}, Landroid/widget/PopupMenu;->getMenu()Landroid/view/Menu;
-
-    move-result-object v1
-
-    array-length v3, v2
-
-    array-length v5, v2
-
-    const-string v6, "3D Text"
-
-    invoke-interface {v1, p1, v3, v5, v6}, Landroid/view/Menu;->add(IIILjava/lang/CharSequence;)Landroid/view/MenuItem;
-
-    .line 1702
-    invoke-virtual {v0}, Landroid/widget/PopupMenu;->getMenu()Landroid/view/Menu;
-
-    move-result-object v1
-
-    array-length v3, v2
-
-    add-int/2addr v3, v4
-
-    array-length v2, v2
-
-    add-int/2addr v2, v4
-
-    const-string v4, "Camera"
-
-    invoke-interface {v1, p1, v3, v2, v4}, Landroid/view/Menu;->add(IIILjava/lang/CharSequence;)Landroid/view/MenuItem;
-
-    .line 1703
-    new-instance p1, Lcom/goldmotion/labs/GmLabsPage$56;
-
-    invoke-direct {p1, p0}, Lcom/goldmotion/labs/GmLabsPage$56;-><init>(Landroid/app/Activity;)V
-
-    invoke-virtual {v0, p1}, Landroid/widget/PopupMenu;->setOnMenuItemClickListener(Landroid/widget/PopupMenu$OnMenuItemClickListener;)V
-
-    .line 1722
-    invoke-virtual {v0}, Landroid/widget/PopupMenu;->show()V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    return-void
-
-    :catchall_0
-    move-exception p0
-
-    .line 1724
-    new-instance p1, Ljava/lang/StringBuilder;
-
-    const-string v0, "add menu: "
-
-    invoke-direct {p1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-static {p0}, Lcom/goldmotion/labs/GmLabsPage;->log(Ljava/lang/String;)V
-
+    .locals 0
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubLabsMenus;->add(Landroid/app/Activity;)V
     return-void
 .end method
 
@@ -8973,7 +8855,7 @@
     move-result-object p0
 
     .line 2394
-    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -9348,7 +9230,7 @@
     move-result-object p0
 
     .line 1828
-    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -10281,7 +10163,7 @@
     move-result-object p0
 
     .line 1944
-    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -11456,7 +11338,7 @@
 
     move-result-object p0
 
-    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
 
     return-void
 .end method
@@ -11612,7 +11494,7 @@
     move-result-object p2
 
     .line 2059
-    invoke-virtual {p2}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    invoke-static {p2}, Lcom/nextmotion/EditorsHubDialogs;->show(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
 
     move-result-object p2
 
@@ -12603,6 +12485,8 @@
 
     :cond_8
     :goto_7
+    sget-object v0, Lcom/goldmotion/labs/GmLabsPage;->sOutliner:Landroid/widget/LinearLayout;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubLabsLayout;->outliner(Landroid/view/View;)V
     return-void
 .end method
 
@@ -13758,5 +13642,26 @@
     :studio_empty
     const-string v0, "Select an object first"
     invoke-static {p0, v0}, Lcom/goldmotion/labs/GmLabsPage;->toast(Landroid/app/Activity;Ljava/lang/String;)V
+    return-void
+.end method
+
+.method public static studioPrimitives()[Ljava/lang/String;
+    .locals 1
+    sget-object v0, Lcom/goldmotion/labs/GmLabsPage;->PRIMS:[Ljava/lang/String;
+    invoke-virtual {v0}, [Ljava/lang/String;->clone()Ljava/lang/Object;
+    move-result-object v0
+    check-cast v0, [Ljava/lang/String;
+    return-object v0
+.end method
+
+.method public static studioAdd(Landroid/app/Activity;Ljava/lang/String;)V
+    .locals 1
+    sget-object v0, Lcom/goldmotion/labs/GmLabsPage;->sView:Lcom/goldmotion/labs/GmLabsView;
+    if-eqz v0, :studio_add_done
+    invoke-virtual {v0, p1}, Lcom/goldmotion/labs/GmLabsView;->addObject(Ljava/lang/String;)Lcom/goldmotion/labs/GmObject;
+    move-result-object p1
+    if-eqz p1, :studio_add_done
+    invoke-virtual {v0, p1}, Lcom/goldmotion/labs/GmLabsView;->select(Lcom/goldmotion/labs/GmObject;)V
+    :studio_add_done
     return-void
 .end method

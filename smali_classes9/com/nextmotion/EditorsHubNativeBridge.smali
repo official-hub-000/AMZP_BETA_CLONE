@@ -25,7 +25,7 @@
     const/4 v3, 0x0
     const/4 v4, 0x4
     const/4 v5, 0x0
-    invoke-static/range {v0 .. v5}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->nA(Lcom/alightcreative/app/motion/activities/main/MainActivity;Lcom/alightcreative/app/motion/project/ProjectInfo$A;LoqG/et;Ljava/lang/Boolean;ILjava/lang/Object;)V
+    invoke-static/range {v0 .. v5}, Lcom/alightcreative/app/motion/activities/main/EditorsHubProjectAccess;->open(Lcom/alightcreative/app/motion/activities/main/MainActivity;Lcom/alightcreative/app/motion/project/ProjectInfo$A;LoqG/et;Ljava/lang/Boolean;ILjava/lang/Object;)V
     return-void
 .end method
 

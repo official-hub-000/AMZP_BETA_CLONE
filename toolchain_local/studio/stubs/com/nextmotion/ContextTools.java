@@ -17,3 +17,5 @@ final class epwe {public static String label(int time){return null;}public stati
 final class yhnh {public static void rhv(View view){}}
 final class roj {public roj(int mode){}public void onClick(View view){}}
 final class ljcr {public static void ask(View view,int categories){}}
+
+final class ngbm {public static boolean on(int option){return false;}public static void toggle(int option){}}

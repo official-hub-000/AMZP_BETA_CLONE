@@ -218,6 +218,44 @@
     return-void
 .end method
 
+.method static synthetic access$0(Lcom/alightcreative/app/motion/activities/EditActivity;)V
+    .registers 1
+
+    .prologue
+    .line 64
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubToolRoutes;->marks(Lcom/alightcreative/app/motion/activities/EditActivity;)V
+
+    return-void
+.end method
+
+.method private static background(Landroid/app/Activity;)V
+    .registers 3
+
+    .prologue
+    .line 52
+    const-string v0, "projectSettings"
+
+    invoke-static {p0, v0}, Lcom/nextmotion/EditorsHubToolRoutes;->click(Landroid/app/Activity;Ljava/lang/String;)V
+
+    .line 53
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v0
+
+    new-instance v1, Lcom/nextmotion/EditorsHubToolRoutes$2;
+
+    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubToolRoutes$2;-><init>(Landroid/app/Activity;)V
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
+
+    .line 57
+    return-void
+.end method
+
 .method private static beats(Landroid/app/Activity;)V
     .registers 9
 
@@ -232,14 +270,14 @@
 
     const/4 v0, 0x0
 
-    .line 52
+    .line 59
     new-instance v1, Lcom/nextmotion/EditorsHubSheet;
 
     const-string v2, "Beat marking & audio"
 
     invoke-direct {v1, p0, v2, v5}, Lcom/nextmotion/EditorsHubSheet;-><init>(Landroid/app/Activity;Ljava/lang/String;Z)V
 
-    .line 53
+    .line 60
     new-array v2, v4, [Ljava/lang/String;
 
     const-string v3, "Timeline marks"
@@ -258,7 +296,7 @@
 
     aput-object v3, v2, v7
 
-    .line 54
+    .line 61
     new-array v3, v4, [Ljava/lang/String;
 
     const-string v4, "Place at the playhead \u00b7 rename \u00b7 color \u00b7 visibility"
@@ -277,7 +315,7 @@
 
     aput-object v4, v3, v7
 
-    .line 55
+    .line 62
     :goto_30
     array-length v4, v2
 
@@ -285,18 +323,18 @@
 
     invoke-virtual {v1}, Lcom/nextmotion/EditorsHubSheet;->show()V
 
-    .line 56
+    .line 63
     return-void
 
-    .line 55
+    .line 62
     :cond_37
     aget-object v4, v2, v0
 
     aget-object v5, v3, v0
 
-    new-instance v6, Lcom/nextmotion/EditorsHubToolRoutes$2;
+    new-instance v6, Lcom/nextmotion/EditorsHubToolRoutes$3;
 
-    invoke-direct {v6, p0, v4}, Lcom/nextmotion/EditorsHubToolRoutes$2;-><init>(Landroid/app/Activity;Ljava/lang/String;)V
+    invoke-direct {v6, p0, v4}, Lcom/nextmotion/EditorsHubToolRoutes$3;-><init>(Landroid/app/Activity;Ljava/lang/String;)V
 
     invoke-virtual {v1, v4, v5, v6}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -309,7 +347,7 @@
     .registers 5
 
     .prologue
-    .line 68
+    .line 76
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -360,7 +398,7 @@
     .registers 4
 
     .prologue
-    .line 69
+    .line 77
     const-string v0, "EditorsHubTools"
 
     const-string v1, "Native context route failed"
@@ -450,7 +488,9 @@
     .prologue
     const/4 v14, 0x1
 
-    .line 58
+    const/4 v4, 0x0
+
+    .line 65
     invoke-virtual {p0}, Lcom/alightcreative/app/motion/activities/EditActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -471,10 +511,10 @@
 
     move-result-object v0
 
-    .line 59
+    .line 66
     instance-of v1, v0, Landroidx/recyclerview/widget/RecyclerView;
 
-    if-nez v1, :cond_21
+    if-nez v1, :cond_22
 
     new-instance v0, Ljava/lang/IllegalStateException;
 
@@ -484,36 +524,44 @@
 
     throw v0
 
-    .line 60
-    :cond_21
+    .line 67
+    :cond_22
     check-cast v0, Landroidx/recyclerview/widget/RecyclerView;
 
-    .line 61
-    new-instance v3, Lcom/nextmotion/EditorsHubSheet;
+    .line 68
+    new-instance v5, Lcom/nextmotion/EditorsHubSheet;
 
     const-string v1, "Timeline marks"
 
-    invoke-direct {v3, p0, v1, v14}, Lcom/nextmotion/EditorsHubSheet;-><init>(Landroid/app/Activity;Ljava/lang/String;Z)V
+    invoke-direct {v5, p0, v1, v14}, Lcom/nextmotion/EditorsHubSheet;-><init>(Landroid/app/Activity;Ljava/lang/String;Z)V
 
-    .line 62
+    move v3, v4
+
+    .line 69
+    :goto_2c
+    const/4 v1, 0x2
+
+    if-lt v3, v1, :cond_60
+
+    .line 70
     const-string v1, "Add mark at playhead"
 
     const/4 v2, 0x0
 
-    new-instance v4, Lcom/nextmotion/EditorsHubToolRoutes$3;
+    new-instance v3, Lcom/nextmotion/EditorsHubToolRoutes$5;
 
-    invoke-direct {v4, p0, v0}, Lcom/nextmotion/EditorsHubToolRoutes$3;-><init>(Lcom/alightcreative/app/motion/activities/EditActivity;Landroidx/recyclerview/widget/RecyclerView;)V
+    invoke-direct {v3, p0, v0}, Lcom/nextmotion/EditorsHubToolRoutes$5;-><init>(Lcom/alightcreative/app/motion/activities/EditActivity;Landroidx/recyclerview/widget/RecyclerView;)V
 
-    invoke-virtual {v3, v1, v2, v4}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
+    invoke-virtual {v5, v1, v2, v3}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
-    .line 63
+    .line 71
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-virtual {p0}, Lcom/alightcreative/app/motion/activities/EditActivity;->q()Lcom/alightcreative/app/motion/scene/SceneHolder;
 
     move-result-object v2
 
-    invoke-virtual {v2}, Lcom/alightcreative/app/motion/scene/SceneHolder;->getScene()Lcom/alightcreative/app/motion/scene/Scene;
+    invoke-interface {v2}, Lcom/alightcreative/app/motion/scene/SceneHolder;->getScene()Lcom/alightcreative/app/motion/scene/Scene;
 
     move-result-object v2
 
@@ -529,27 +577,65 @@
 
     invoke-static {v1}, Ljava/util/Collections;->sort(Ljava/util/List;)V
 
-    .line 64
+    .line 72
     invoke-virtual {v1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
-    move-result-object v4
+    move-result-object v3
 
-    :goto_51
-    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+    :goto_56
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-nez v1, :cond_5b
+    if-nez v1, :cond_7e
 
-    .line 65
-    invoke-virtual {v3}, Lcom/nextmotion/EditorsHubSheet;->show()V
+    .line 73
+    invoke-virtual {v5}, Lcom/nextmotion/EditorsHubSheet;->show()V
 
-    .line 66
+    .line 74
     return-void
 
-    .line 64
-    :cond_5b
-    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    .line 69
+    :cond_60
+    if-nez v3, :cond_78
+
+    const-string v1, "Show labels"
+
+    :goto_64
+    invoke-static {v3}, Lcom/nextmotion/ngbm;->on(I)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_7b
+
+    const-string v2, "Hidden"
+
+    :goto_6c
+    new-instance v6, Lcom/nextmotion/EditorsHubToolRoutes$4;
+
+    invoke-direct {v6, v3, v0, p0}, Lcom/nextmotion/EditorsHubToolRoutes$4;-><init>(ILandroidx/recyclerview/widget/RecyclerView;Lcom/alightcreative/app/motion/activities/EditActivity;)V
+
+    invoke-virtual {v5, v1, v2, v6}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
+
+    add-int/lit8 v1, v3, 0x1
+
+    move v3, v1
+
+    goto :goto_2c
+
+    :cond_78
+    const-string v1, "Show marks"
+
+    goto :goto_64
+
+    :cond_7b
+    const-string v2, "Visible"
+
+    goto :goto_6c
+
+    .line 72
+    :cond_7e
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v1
 
@@ -563,25 +649,23 @@
 
     move-result-object v2
 
-    if-eqz v2, :cond_71
+    if-eqz v2, :cond_94
 
     invoke-virtual {v2}, Ljava/lang/String;->length()I
 
-    move-result v5
+    move-result v6
 
-    if-nez v5, :cond_73
+    if-nez v6, :cond_96
 
-    :cond_71
+    :cond_94
     const-string v2, "Mark"
 
-    :cond_73
-    sget-object v5, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+    :cond_96
+    sget-object v6, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
-    const-string v6, "%.3f s"
+    const-string v7, "%.3f s"
 
-    new-array v7, v14, [Ljava/lang/Object;
-
-    const/4 v8, 0x0
+    new-array v8, v14, [Ljava/lang/Object;
 
     invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
 
@@ -597,19 +681,19 @@
 
     move-result-object v9
 
-    aput-object v9, v7, v8
+    aput-object v9, v8, v4
 
-    invoke-static {v5, v6, v7}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v6, v7, v8}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
-    move-result-object v5
+    move-result-object v6
 
-    new-instance v6, Lcom/nextmotion/EditorsHubToolRoutes$4;
+    new-instance v7, Lcom/nextmotion/EditorsHubToolRoutes$6;
 
-    invoke-direct {v6, v0, v1}, Lcom/nextmotion/EditorsHubToolRoutes$4;-><init>(Landroidx/recyclerview/widget/RecyclerView;Ljava/lang/Integer;)V
+    invoke-direct {v7, v0, v1}, Lcom/nextmotion/EditorsHubToolRoutes$6;-><init>(Landroidx/recyclerview/widget/RecyclerView;Ljava/lang/Integer;)V
 
-    invoke-virtual {v3, v2, v5, v6}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
+    invoke-virtual {v5, v2, v6, v7}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
-    goto :goto_51
+    goto :goto_56
 .end method
 
 .method public static needsEditor(Ljava/lang/String;)Z
@@ -1036,23 +1120,21 @@
 
     move-result v2
 
-    if-eqz v2, :cond_149
+    if-eqz v2, :cond_147
 
-    const-string v1, "projectSettings"
-
-    invoke-static {p0, v1}, Lcom/nextmotion/EditorsHubToolRoutes;->click(Landroid/app/Activity;Ljava/lang/String;)V
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubToolRoutes;->background(Landroid/app/Activity;)V
 
     goto/16 :goto_b
 
     .line 40
-    :cond_149
+    :cond_147
     const-string v2, "Preview Quality"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_15a
+    if-eqz v2, :cond_158
 
     move-object v0, p0
 
@@ -1065,14 +1147,14 @@
     goto/16 :goto_b
 
     .line 41
-    :cond_15a
+    :cond_158
     const-string v2, "Effect Browser"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_16e
+    if-eqz v2, :cond_16c
 
     move-object v0, p0
 
@@ -1087,28 +1169,28 @@
     goto/16 :goto_b
 
     .line 42
-    :cond_16e
+    :cond_16c
     const-string v2, "Link Null / Camera"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_17b
+    if-eqz v2, :cond_179
 
     invoke-static {v1}, Lcom/nextmotion/yhnh;->rhv(Landroid/view/View;)V
 
     goto/16 :goto_b
 
     .line 43
-    :cond_17b
+    :cond_179
     const-string v2, "Shift Keyframes"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_18e
+    if-eqz v2, :cond_18c
 
     new-instance v2, Lcom/nextmotion/roj;
 
@@ -1121,14 +1203,14 @@
     goto/16 :goto_b
 
     .line 44
-    :cond_18e
+    :cond_18c
     const-string v2, "Sequence"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_1a1
+    if-eqz v2, :cond_19f
 
     new-instance v2, Lcom/nextmotion/roj;
 
@@ -1141,14 +1223,14 @@
     goto/16 :goto_b
 
     .line 45
-    :cond_1a1
+    :cond_19f
     const-string v2, "Split Text"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_1b4
+    if-eqz v2, :cond_1b2
 
     new-instance v2, Lcom/nextmotion/roj;
 
@@ -1161,14 +1243,14 @@
     goto/16 :goto_b
 
     .line 46
-    :cond_1b4
+    :cond_1b2
     const-string v2, "Reverse Keyframes"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_1c3
+    if-eqz v2, :cond_1c1
 
     const/16 v2, 0x2f
 
@@ -1177,14 +1259,14 @@
     goto/16 :goto_b
 
     .line 47
-    :cond_1c3
+    :cond_1c1
     const-string v2, "Adjustment Layer"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_1d6
+    if-eqz v2, :cond_1d4
 
     new-instance v2, Lcom/nextmotion/roj;
 
@@ -1197,7 +1279,7 @@
     goto/16 :goto_b
 
     .line 48
-    :cond_1d6
+    :cond_1d4
     new-instance v1, Ljava/lang/IllegalArgumentException;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -1217,9 +1299,9 @@
     invoke-direct {v1, v2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
     throw v1
-    :try_end_1eb
-    .catch Ljava/lang/RuntimeException; {:try_start_30 .. :try_end_1eb} :catch_18
-    .catch Ljava/lang/LinkageError; {:try_start_30 .. :try_end_1eb} :catch_2b
+    :try_end_1e9
+    .catch Ljava/lang/RuntimeException; {:try_start_30 .. :try_end_1e9} :catch_18
+    .catch Ljava/lang/LinkageError; {:try_start_30 .. :try_end_1e9} :catch_2b
 .end method
 
 .method private static quality(Lcom/alightcreative/app/motion/activities/EditActivity;)V
@@ -1230,7 +1312,7 @@
 
     const/4 v0, 0x0
 
-    .line 67
+    .line 75
     new-instance v1, Lcom/nextmotion/EditorsHubSheet;
 
     const-string v2, "Preview quality"
@@ -1287,9 +1369,9 @@
 
     const/4 v4, 0x0
 
-    new-instance v5, Lcom/nextmotion/EditorsHubToolRoutes$5;
+    new-instance v5, Lcom/nextmotion/EditorsHubToolRoutes$7;
 
-    invoke-direct {v5, p0, v0}, Lcom/nextmotion/EditorsHubToolRoutes$5;-><init>(Lcom/alightcreative/app/motion/activities/EditActivity;I)V
+    invoke-direct {v5, p0, v0}, Lcom/nextmotion/EditorsHubToolRoutes$7;-><init>(Lcom/alightcreative/app/motion/activities/EditActivity;I)V
 
     invoke-virtual {v1, v3, v4, v5}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 

@@ -18,20 +18,24 @@
 
 
 # instance fields
-.field private final synthetic val$time:Ljava/lang/Integer;
+.field private final synthetic val$option:I
+
+.field private final synthetic val$owner:Lcom/alightcreative/app/motion/activities/EditActivity;
 
 .field private final synthetic val$timeline:Landroidx/recyclerview/widget/RecyclerView;
 
 
 # direct methods
-.method constructor <init>(Landroidx/recyclerview/widget/RecyclerView;Ljava/lang/Integer;)V
-    .registers 3
+.method constructor <init>(ILandroidx/recyclerview/widget/RecyclerView;Lcom/alightcreative/app/motion/activities/EditActivity;)V
+    .registers 4
 
     .prologue
-    .line 64
-    iput-object p1, p0, Lcom/nextmotion/EditorsHubToolRoutes$4;->val$timeline:Landroidx/recyclerview/widget/RecyclerView;
+    .line 69
+    iput p1, p0, Lcom/nextmotion/EditorsHubToolRoutes$4;->val$option:I
 
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubToolRoutes$4;->val$time:Ljava/lang/Integer;
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubToolRoutes$4;->val$timeline:Landroidx/recyclerview/widget/RecyclerView;
+
+    iput-object p3, p0, Lcom/nextmotion/EditorsHubToolRoutes$4;->val$owner:Lcom/alightcreative/app/motion/activities/EditActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -41,19 +45,21 @@
 
 # virtual methods
 .method public run()V
-    .registers 3
+    .registers 2
 
     .prologue
-    .line 64
+    .line 69
+    iget v0, p0, Lcom/nextmotion/EditorsHubToolRoutes$4;->val$option:I
+
+    invoke-static {v0}, Lcom/nextmotion/ngbm;->toggle(I)V
+
     iget-object v0, p0, Lcom/nextmotion/EditorsHubToolRoutes$4;->val$timeline:Landroidx/recyclerview/widget/RecyclerView;
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubToolRoutes$4;->val$time:Ljava/lang/Integer;
+    invoke-virtual {v0}, Landroidx/recyclerview/widget/RecyclerView;->invalidate()V
 
-    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubToolRoutes$4;->val$owner:Lcom/alightcreative/app/motion/activities/EditActivity;
 
-    move-result v1
-
-    invoke-static {v0, v1}, Lcom/nextmotion/tpll;->show(Landroidx/recyclerview/widget/RecyclerView;I)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubToolRoutes;->access$0(Lcom/alightcreative/app/motion/activities/EditActivity;)V
 
     return-void
 .end method

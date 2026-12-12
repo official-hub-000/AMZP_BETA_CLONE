@@ -51,3 +51,5 @@ Exact whole-app parity is **not certified or finished**. The native timeline, ne
 ## Publication confirmation
 
 GitHub Actions run `49008959519`, job `150743190625`, completed successfully: downloaded the signed package, independently checked its SHA256/size and published the release asset. GitHub reports the public asset as `AMZP_3dlabs_v159.apk`, 94,039,431 bytes. Release target commit: `0b2cbfaf8f9274318efb87d618f23fc9c39bde26`.
+
+Superseded by [v160 native-details reconciliation](editorshub-v160-build.md), which implements the dialog/timeline/Labs pass and fixes adapter linkage issues found during its validation.

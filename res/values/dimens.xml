@@ -1241,9 +1241,9 @@
     <dimen name="timeline_cts_text_topmargin">19.0dp</dimen>
     <dimen name="timeline_element_trim_grip_size">30.0dp</dimen>
     <dimen name="timeline_grip_width">35.0dp</dimen>
-    <dimen name="timeline_header_width_expanded">70.0dp</dimen>
+    <dimen name="timeline_header_width_expanded">65.0dp</dimen>
     <dimen name="timeline_item_corner_rad">1.5dp</dimen>
-    <dimen name="timeline_row_height">28.0dp</dimen>
+    <dimen name="timeline_row_height">38.0dp</dimen>
     <dimen name="timeline_scroll_margin">38.0dp</dimen>
     <dimen name="timeline_scroll_per_second">120.0dp</dimen>
     <dimen name="timeline_tick_frame">5.0dp</dimen>

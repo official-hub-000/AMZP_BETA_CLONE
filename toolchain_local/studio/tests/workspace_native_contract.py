@@ -64,7 +64,7 @@ for token in ['->getData()','android.intent.extra.STREAM','->getType()','->l(Lan
     check(token in importer,'retained importer consumes forwarded document intent: '+token)
 editor=native('com/alightcreative/app/motion/activities/EditActivity')
 result=editor.split('.method protected onActivityResult(IILandroid/content/Intent;)V',1)[1].split('.end method',1)[0]
-original=__import__('subprocess').check_output(['git','show','HEAD:smali_classes7/com/alightcreative/app/motion/activities/EditActivity.smali'],cwd=ROOT,text=True).split('.method protected onActivityResult(IILandroid/content/Intent;)V',1)[1].split('.end method',1)[0]
+original=__import__('subprocess').check_output(['git','show','bdf7432d3:smali_classes7/com/alightcreative/app/motion/activities/EditActivity.smali'],cwd=ROOT,text=True).split('.method protected onActivityResult(IILandroid/content/Intent;)V',1)[1].split('.end method',1)[0]
 hook=result.split('    :eh_original_activity_result',1)[1]
 check(hook.strip()==original.split('.locals 24',1)[1].strip(),'original activity-result dispatch preserved byte-for-byte after dedicated hook')
 check('EditorsHubEditorMedia;->result' in result,'dedicated result hook installed')

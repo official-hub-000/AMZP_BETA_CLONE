@@ -1122,6 +1122,7 @@
 
     move-result v0
 
+    const v0, -0xedeae6
     return v0
 .end method
 
@@ -1674,7 +1675,7 @@
 .end method
 
 .method private final UU()Landroid/graphics/Paint;
-    .locals 1
+    .locals 3
 
     iget-object v0, p0, Lcom/alightcreative/app/motion/activities/edit/widgets/TimelineLayoutManager;->If:Lkotlin/Lazy;
 
@@ -1684,6 +1685,9 @@
 
     check-cast v0, Landroid/graphics/Paint;
 
+    iget-object v1, p0, Lcom/alightcreative/app/motion/activities/edit/widgets/TimelineLayoutManager;->FT:Landroid/content/Context;
+    const/4 v2, 0x3
+    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubTimelineStyle;->paint(Landroid/graphics/Paint;Landroid/content/Context;I)V
     return-object v0
 .end method
 
@@ -1706,6 +1710,7 @@
 
     move-result v0
 
+    const v0, -0xedeae6
     return v0
 .end method
 
@@ -2447,7 +2452,7 @@
 .end method
 
 .method private final ed()Landroid/graphics/Paint;
-    .locals 1
+    .locals 3
 
     iget-object v0, p0, Lcom/alightcreative/app/motion/activities/edit/widgets/TimelineLayoutManager;->Z:Lkotlin/Lazy;
 
@@ -2457,6 +2462,9 @@
 
     check-cast v0, Landroid/graphics/Paint;
 
+    iget-object v1, p0, Lcom/alightcreative/app/motion/activities/edit/widgets/TimelineLayoutManager;->FT:Landroid/content/Context;
+    const/4 v2, 0x2
+    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubTimelineStyle;->paint(Landroid/graphics/Paint;Landroid/content/Context;I)V
     return-object v0
 .end method
 
@@ -2818,7 +2826,7 @@
 .end method
 
 .method private final xIG()Landroid/graphics/Paint;
-    .locals 1
+    .locals 3
 
     iget-object v0, p0, Lcom/alightcreative/app/motion/activities/edit/widgets/TimelineLayoutManager;->Zk:Lkotlin/Lazy;
 
@@ -2828,11 +2836,14 @@
 
     check-cast v0, Landroid/graphics/Paint;
 
+    iget-object v1, p0, Lcom/alightcreative/app/motion/activities/edit/widgets/TimelineLayoutManager;->FT:Landroid/content/Context;
+    const/4 v2, 0x1
+    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubTimelineStyle;->paint(Landroid/graphics/Paint;Landroid/content/Context;I)V
     return-object v0
 .end method
 
 .method private final yQ()Landroid/graphics/Paint;
-    .locals 1
+    .locals 3
 
     iget-object v0, p0, Lcom/alightcreative/app/motion/activities/edit/widgets/TimelineLayoutManager;->hP:Lkotlin/Lazy;
 
@@ -2842,6 +2853,9 @@
 
     check-cast v0, Landroid/graphics/Paint;
 
+    iget-object v1, p0, Lcom/alightcreative/app/motion/activities/edit/widgets/TimelineLayoutManager;->FT:Landroid/content/Context;
+    const/4 v2, 0x0
+    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubTimelineStyle;->paint(Landroid/graphics/Paint;Landroid/content/Context;I)V
     return-object v0
 .end method
 

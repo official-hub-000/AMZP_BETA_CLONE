@@ -36,7 +36,7 @@ public final class EditorsHubToolRoutes {
             if("Color Palette".equals(title)){scl.show(root);return;}
             if("Filters".equals(title)){FxPack.showFilters(owner);return;}
             if("Video Effects".equals(title)){FxPack.showVideoFx(owner);return;}
-            if("Video Background".equals(title)){click(owner,"projectSettings");return;}
+            if("Video Background".equals(title)){background(owner);return;}
             if("Preview Quality".equals(title)){quality((EditActivity)owner);return;}
             if("Effect Browser".equals(title)){((EditActivity)owner).d(0x7f0a0079);return;}
             if("Link Null / Camera".equals(title)){yhnh.rhv(root);return;}
@@ -47,6 +47,13 @@ public final class EditorsHubToolRoutes {
             if("Adjustment Layer".equals(title)){new roj(4).onClick(root);return;}
             throw new IllegalArgumentException("Unknown tool: "+title);
         }catch(RuntimeException error){failure(owner,error);}catch(LinkageError error){failure(owner,error);}
+    }
+    private static void background(final Activity owner){
+        click(owner,"projectSettings");
+        owner.getWindow().getDecorView().post(new Runnable(){public void run(){
+            View field=owner.findViewById(owner.getResources().getIdentifier("bgColorSpinner","id",owner.getPackageName()));
+            if(field!=null&&field.isShown())field.performClick();
+        }});
     }
     private static void beats(final Activity owner){
         EditorsHubSheet sheet=new EditorsHubSheet(owner,"Beat marking & audio",true);
@@ -59,6 +66,7 @@ public final class EditorsHubToolRoutes {
         if(!(view instanceof androidx.recyclerview.widget.RecyclerView))throw new IllegalStateException("Timeline unavailable");
         final androidx.recyclerview.widget.RecyclerView timeline=(androidx.recyclerview.widget.RecyclerView)view;
         EditorsHubSheet sheet=new EditorsHubSheet(owner,"Timeline marks",true);
+        for(int i=0;i<2;i++){final int option=i;sheet.action(i==0?"Show labels":"Show marks",ngbm.on(i)?"Hidden":"Visible",new Runnable(){public void run(){ngbm.toggle(option);timeline.invalidate();marks(owner);}});}
         sheet.action("Add mark at playhead",null,new Runnable(){public void run(){if(owner.q().getScene().getBookmarks().containsKey(Integer.valueOf(owner.getCurrentTime()))){tpll.show(timeline,owner.getCurrentTime());return;}View bookmark=owner.findViewById(owner.getResources().getIdentifier("buttonBookmark","id",owner.getPackageName()));if(bookmark!=null)bookmark.performClick();else android.widget.Toast.makeText(owner,"Use the native timeline's bookmark control to place a mark.",1).show();}});
         java.util.ArrayList<Integer> times=new java.util.ArrayList<Integer>(owner.q().getScene().getBookmarks().keySet());java.util.Collections.sort(times);
         for(final Integer time:times){String name=epwe.label(time.intValue());sheet.action(name==null||name.length()==0?"Mark":name,String.format(java.util.Locale.ROOT,"%.3f s",time.intValue()/1000d),new Runnable(){public void run(){tpll.show(timeline,time.intValue());}});}

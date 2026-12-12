@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Protect engine/model code while checking the dialog/timeline/Labs reconciliation."""
+from pathlib import Path
+import subprocess,re,xml.etree.ElementTree as E
+ROOT=Path(__file__).resolve().parents[3]
+BASE='e64070c1a';checks=0
+
+def check(value,why):
+ global checks
+ checks+=1
+ assert value,why
+
+def old(path):return subprocess.check_output(['git','show',BASE+':'+path],cwd=ROOT,text=True)
+def methods(text):return {m[1]:m[0] for m in re.finditer(r'^\.method ([^\n]+)\n.*?^\.end method',text,re.M|re.S)}
+def displays(text):
+ return re.sub(r'invoke-(?:virtual|static)(/range)? (\{[^}]+\}), L(?:android/app/(?:AlertDialog\$Builder|AlertDialog|Dialog)|com/nextmotion/EditorsHubDialogs);->show\([^)]*\)(?:Landroid/app/AlertDialog;|V)',r'DISPLAY\1 \2',text)
+allowed={
+ 'smali_classes7/com/alightcreative/app/motion/activities/edit/widgets/TimelineLayoutManager.smali':{'private final '+n+'()'+t for n,t in [('yQ','Landroid/graphics/Paint;'),('xIG','Landroid/graphics/Paint;'),('ed','Landroid/graphics/Paint;'),('UU','Landroid/graphics/Paint;'),('BCj','I'),('X8','I')]},
+ 'smali_classes10/com/goldmotion/labs/GmLabsPage.smali':{'private static build(Landroid/app/Activity;)Landroid/view/View;','private static syncOutliner(Landroid/app/Activity;)V','private static openAddMenu(Landroid/app/Activity;Landroid/view/View;)V'},
+ 'smali_classes10/com/goldmotion/labs/GmLabsPage$MaxScrollView.smali':{'protected onMeasure(II)V'},
+ 'smali_classes9/com/nextmotion/jrul.smali':{'public static style(Landroid/app/AlertDialog;)V'}
+}
+changed=subprocess.check_output(['git','diff','--name-only',BASE],cwd=ROOT,text=True).splitlines()
+for name in changed:
+ if not name.endswith('.smali') or '/EditorsHub' in name:continue
+ before,after=methods(old(name)),methods((ROOT/name).read_text())
+ check(before.keys()<=after.keys(),'retained methods removed: '+name)
+ for signature,body in before.items():
+  if signature in allowed.get(name,set()):continue
+  check(displays(body)==displays(after[signature]),'non-presentation method changed: '+name+' '+signature)
+# Scope: SDK/advertising and renderer/mesh/model data paths must not change.
+for name in changed:
+ if not name.endswith('.smali') or '/EditorsHub' in name:continue
+ check(any('/'+part+'/' in name for part in ['com/alightcreative','com/nextmotion','com/amzp','com/goldmotion']), 'non-first-party change: '+name)
+ check(not re.search(r'/Gm(?:LabsView|Object|Mesh|Material|TimelineView|GraphView)\b',name),'renderer/model class changed: '+name)
+A='{http://schemas.android.com/apk/res/android}';P='{http://schemas.android.com/apk/res-auto}'
+for name in changed:
+ if not name.startswith('res/layout/') or not name.endswith('.xml'):continue
+ before,after=E.fromstring(old(name)),E.parse(ROOT/name).getroot()
+ bid={v.get(A+'id'):v.tag for v in before.iter() if v.get(A+'id')};aid={v.get(A+'id'):v.tag for v in after.iter() if v.get(A+'id')}
+ check(bid==aid,'binding ID/widget type changed: '+name)
+ for b,a in zip(before.iter(),after.iter()):
+  for prop in ['text','inputType','imeOptions','visibility','checked','min','max','progress','onClick']:
+   check(b.get(A+prop)==a.get(A+prop),'native state/callback changed: '+name+' '+prop)
+root=E.parse(ROOT/'res/layout/activity_edit.xml').getroot()
+timeline=next(v for v in root if v.get(A+'id')=='@id/timeline')
+check(timeline.get(P+'rowHeight')=='@dimen/timeline_row_height','timeline row geometry must share the native dimension')
+dimens={v.get('name'):v.text for v in E.parse(ROOT/'res/values/dimens.xml').getroot()}
+check(dimens['timeline_row_height']=='38.0dp','38dp timeline row')
+check(dimens['timeline_header_width_expanded']=='65.0dp','65dp native header/ruler geometry')
+page=(ROOT/'toolchain_local/studio/EditorsHubLabsLayout.java').read_text()
+for token in ['LinearLayout.VERTICAL','makeMeasureSpec(dp(this,200)','PAGE.equals','new Flow','parent.indexOfChild(stage)+2','new FrameLayout.LayoutParams(-1,-2)']:
+ check(token in page,'missing reachable/responsive Labs layout: '+token)
+dialogs=(ROOT/'toolchain_local/studio/EditorsHubDialogs.java').read_text()
+for forbidden in ['setOnClickListener','setOnCheckedChangeListener','setInputType','setProgress(','setChecked(','setText(']:check(forbidden not in dialogs,'dialog adapter must not mutate model/callback/input: '+forbidden)
+check('WeakHashMap' in dialogs and 'removeOnGlobalLayoutListener(this)' in dialogs,'dynamic dialog observation must detach')
+for path in [ROOT/'smali_classes9/com/nextmotion',ROOT/'smali_classes10/com/goldmotion/labs',ROOT/'smali_classes7/com/goldmotion/custom']:
+ for p in path.glob('*.smali'):
+  if p.stem.startswith('EditorsHub') or p.stem=='jrul':continue
+  check('Landroid/app/AlertDialog$Builder;->show()' not in p.read_text(),'unreconciled direct dialog: '+str(p))
+print(f'PASS: {checks} retained-method, binding/state, dialog scope and timeline/Labs layout assertions (not Android runtime/visual acceptance)')
