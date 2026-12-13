@@ -173,7 +173,9 @@ Future<void> captureFlutter(
       // The test runner uninstalls its APK on exit; transport synthetic captures
       // through test stdout instead of trying to read the removed app cache.
       // ignore: avoid_print
-      print('MOCKUP:$name:$i:$count:${encoded.substring(i * 600, end < encoded.length ? end : encoded.length)}');
+      print(
+        'MOCKUP:$name:$i:$count:${encoded.substring(i * 600, end < encoded.length ? end : encoded.length)}',
+      );
     }
   } finally {
     image.dispose();

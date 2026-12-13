@@ -10,9 +10,11 @@ is **EditorsHub Next**. It can coexist with the legacy app.
 
 ## Implemented in source
 
-- Flutter Material 3 interface, system/light/dark themes, contrast-paired controls,
-  lightweight gradient cards (no screenshot blur), safe-area-aware navigation,
-  scrollable creation and inspector forms. No Patcher menu or unimplemented AI cards.
+- Mobile mockup-aligned Home/Tools/Settings/About navigation, graphite/lime/teal/
+  violet theme, light/dark appearance (session-only), contrast-paired controls,
+  restrained glass-style cards, rendered scene thumbnails, compact graphite editor,
+  preview lock and scrollable creation/inspector forms. Unsupported Audio/3D/
+  Downloads entries are visibly Planned and disabled; no fake AI workflows.
 - Create, search, rename, delete and reopen locally persisted scene documents.
   Android writes JSON through a serialized worker and atomic file rename. Errors
   are surfaced. Unknown schemas/corrupt documents are never silently rewritten.
@@ -40,7 +42,7 @@ A full replacement needs substantial additional development: video and audio
 source tracks, waveform/scrubbing/audio synchronization, audio mixing/export,
 advanced effects/masks/blending, easing graph editing, text shaping controls and
 fonts, vector import, 3D, AI tools, legacy project conversion, media relinking,
-portable project import/export, thumbnails, persistent theme preferences,
+portable project import/export, persistent theme preferences,
 production signing/release engineering, accessibility/device/performance coverage.
 No existing Alight Motion/AMZP project compatibility is implied. The original app
 and data must be kept intact. No uninstall or data-clearing migration is needed.
@@ -80,3 +82,11 @@ several sizes. Native codec integration needs separate Android runtime testing.
 Do not confuse a successful build or mocked method channel with a phone-verified
 save/import/render/export result. Never publish the user's screenshots or personal
 project names as test fixtures.
+
+## Mobile mockup alignment (0.2.0)
+
+The selected reference is `design-proposals/studio.html`, not the desktop gallery.
+See `docs/flutter-mockup-alignment.md` at repository root for the screen mapping,
+intentional accessibility differences and visual-validation boundaries. Android
+integration tests capture synthetic dark/light Home and editor surfaces. These
+are review evidence, not approved goldens or physical-device acceptance.
