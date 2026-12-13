@@ -980,7 +980,7 @@ class _StudioHomeState extends State<StudioHome> {
               ),
               SizedBox(height: 6),
               Text(
-                'NEXT · FLUTTER PREVIEW 0.3.0',
+                'NEXT · FLUTTER PREVIEW 0.4.0',
                 style: TextStyle(
                   color: c.primary,
                   fontSize: 11,
@@ -1018,7 +1018,7 @@ class _StudioHomeState extends State<StudioHome> {
               ),
               SizedBox(height: 10),
               Text(
-                'Source video/audio tracks, sound export, advanced effects, masks, 3D, AI processing and legacy conversion remain unfinished. Planned controls are labelled and disabled. No cloud services are connected.',
+                'Source video/audio tracks, sound export, advanced effects, freeform masks, 3D, AI processing and legacy conversion remain unfinished. Planned controls are labelled and disabled. No cloud services are connected.',
               ),
               SizedBox(height: 12),
               Text(

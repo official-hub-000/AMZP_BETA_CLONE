@@ -3,6 +3,24 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 enum LayerKind { rectangle, ellipse, text, image }
+enum LayerBlend { normal, multiply, screen, overlay, add }
+enum LayerMask { none, ellipse, roundedRectangle }
+enum SegmentEasing { linear, easeIn, easeOut, easeInOut, hold }
+
+T _enumValue<T extends Enum>(List<T> values, dynamic value, T fallback) =>
+    value == null ? fallback : values.firstWhere((item) => item.name == value,
+      orElse: () => throw FormatException('Unsupported enum value: $value'));
+
+double easeSegment(SegmentEasing easing, double position) {
+  final t = position.clamp(0.0, 1.0);
+  return switch (easing) {
+    SegmentEasing.linear => t,
+    SegmentEasing.easeIn => t * t,
+    SegmentEasing.easeOut => 1 - (1 - t) * (1 - t),
+    SegmentEasing.easeInOut => t * t * (3 - 2 * t),
+    SegmentEasing.hold => t < 1 ? 0 : 1,
+  };
+}
 
 class Pose {
   const Pose({
@@ -68,10 +86,17 @@ class SceneLayer {
     this.path,
     this.hidden = false,
     this.locked = false,
+    this.blend = LayerBlend.normal,
+    this.mask = LayerMask.none,
+    this.brightness = 0,
+    this.contrast = 1,
+    this.saturation = 1,
+    Map<int, SegmentEasing>? easing,
     Pose? pose,
     Map<int, Pose>? keys,
   }) : pose = pose ?? const Pose(),
-       keys = keys ?? {};
+       keys = keys ?? {},
+       easing = easing ?? {};
   final String id;
   final LayerKind kind;
   String name, text;
@@ -80,6 +105,10 @@ class SceneLayer {
   double width, height;
   Color color;
   bool hidden, locked;
+  LayerBlend blend;
+  LayerMask mask;
+  double brightness, contrast, saturation;
+  final Map<int, SegmentEasing> easing;
   Pose pose;
   final Map<int, Pose> keys;
   bool visibleAt(int frame) => !hidden && frame >= start && frame < end;
@@ -91,7 +120,7 @@ class SceneLayer {
     for (var i = 1; i < times.length; i++) {
       if (frame <= times[i]) {
         final a = times[i - 1], b = times[i];
-        return Pose.lerp(keys[a]!, keys[b]!, (frame - a) / (b - a));
+        return Pose.lerp(keys[a]!, keys[b]!, easeSegment(easing[a] ?? SegmentEasing.linear, (frame - a) / (b - a)));
       }
     }
     return pose;
@@ -118,6 +147,12 @@ class SceneLayer {
     'color': color.toARGB32(),
     'hidden': hidden,
     'locked': locked,
+    'blend': blend.name,
+    'mask': mask.name,
+    'brightness': brightness,
+    'contrast': contrast,
+    'saturation': saturation,
+    'easing': easing.map((frame, curve) => MapEntry('$frame', curve.name)),
     'pose': pose.toJson(),
     'keys': keys.map((k, v) => MapEntry('$k', v.toJson())),
   };
@@ -145,6 +180,16 @@ class SceneLayer {
       color: Color(_i(j['color'], 0xff6d5dfc)),
       hidden: j['hidden'] == true,
       locked: j['locked'] == true,
+      blend: _enumValue(LayerBlend.values, j['blend'], LayerBlend.normal),
+      mask: _enumValue(LayerMask.values, j['mask'], LayerMask.none),
+      brightness: _d(j['brightness'], 0).clamp(-1, 1),
+      contrast: _d(j['contrast'], 1).clamp(0, 2),
+      saturation: _d(j['saturation'], 1).clamp(0, 2),
+      easing: (j['easing'] as Map? ?? {}).map((frame, value) {
+        final index = int.tryParse('$frame');
+        if (index == null || index < 0) throw FormatException('Invalid easing frame');
+        return MapEntry(index, _enumValue(SegmentEasing.values, value, SegmentEasing.linear));
+      }),
       pose: Pose.fromJson(Map<String, dynamic>.from(j['pose'] as Map? ?? {})),
       keys: keys,
     );
@@ -169,7 +214,7 @@ class StudioProject {
   Color background;
   final List<SceneLayer> layers;
   Map<String, dynamic> toJson() => {
-    'schema': 1,
+    'schema': 2,
     'id': id,
     'name': name,
     'width': width,
@@ -182,7 +227,7 @@ class StudioProject {
   String encode() => jsonEncode(toJson());
   factory StudioProject.decode(String source) {
     final j = jsonDecode(source) as Map<String, dynamic>;
-    if (j['schema'] != 1)
+    if (j['schema'] != 1 && j['schema'] != 2)
       throw FormatException(
         'Unsupported project version; original saved file was not changed',
       );

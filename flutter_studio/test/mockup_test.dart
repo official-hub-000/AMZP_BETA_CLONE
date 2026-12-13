@@ -91,7 +91,7 @@ void main() {
         expect(find.text('Your local profile'), findsOneWidget);
         await tester.tap(find.byKey(ValueKey('nav-4')));
         await tester.pumpAndSettle();
-        expect(find.text('NEXT · FLUTTER PREVIEW 0.3.0'), findsOneWidget);
+        expect(find.text('NEXT · FLUTTER PREVIEW 0.4.0'), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     }

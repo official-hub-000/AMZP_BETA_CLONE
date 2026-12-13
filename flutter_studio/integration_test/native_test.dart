@@ -31,6 +31,10 @@ void main() {
           name: 'Animated',
           end: 8,
           keys: {0: Pose(x: .2), 7: Pose(x: .8)},
+          easing: {0: SegmentEasing.easeInOut},
+          mask: LayerMask.ellipse,
+          brightness: -.1, contrast: 1.1, saturation: .8,
+          blend: LayerBlend.screen,
         ),
       ],
     );
