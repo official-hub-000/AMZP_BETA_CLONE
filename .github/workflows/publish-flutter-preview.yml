@@ -35,6 +35,8 @@ jobs:
           assert r['path']=='.github/workflows/flutter-studio.yml'
           with open(os.environ['GITHUB_ENV'],'a') as f:f.write('SOURCE_SHA='+r['head_sha']+'\n')
           PY
+      - name: Require application sources identical to tested commit
+        run: |
           gh api "repos/$GH_REPO/compare/$SOURCE_SHA...$GITHUB_SHA" --jq '.files[].filename' > changed-paths.txt
           if grep '^flutter_studio/' changed-paths.txt; then
             echo 'Application sources differ from the tested build; publish the newer validated run instead.' >&2
