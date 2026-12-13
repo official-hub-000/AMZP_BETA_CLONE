@@ -1,0 +1,132 @@
+{
+  "app": "aurea",
+  "unitCount": 9,
+  "fullRecoveryVerified": false,
+  "units": [
+    {
+      "name": "classes.dex",
+      "kind": "java",
+      "status": "finished_with_errors",
+      "inputSha256": "d3f9c1bbf347fc35cb2290531f5fe179f700536bd1ff26059dc36cccf817d7e9",
+      "inputMatchesRecordedHash": true,
+      "javaFiles": 12383,
+      "reportedJadxErrors": 118,
+      "originalSourceCorrectnessVerified": false,
+      "checkpointPresent": true,
+      "checkpointCrcValid": true
+    },
+    {
+      "name": "libandroidx.graphics.path.so",
+      "kind": "native",
+      "status": "discovered_set_processed",
+      "inputSha256": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+      "inputMatchesRecordedHash": true,
+      "functionResults": {
+        "recovered": 21,
+        "no_pseudocode": 1
+      },
+      "processedFunctions": 22,
+      "nonemptyPseudocode": 21,
+      "allOriginalFunctionsVerified": false,
+      "checkpointPresent": true,
+      "checkpointCrcValid": true
+    },
+    {
+      "name": "libarcore_sdk_c.so",
+      "kind": "native",
+      "status": "discovered_set_processed",
+      "inputSha256": "28b4651be4dd0682fc8ab424759c2043cfbb6e62e8ecf9a8cc348c4e3d145af3",
+      "inputMatchesRecordedHash": true,
+      "functionResults": {
+        "recovered": 361
+      },
+      "processedFunctions": 361,
+      "nonemptyPseudocode": 361,
+      "allOriginalFunctionsVerified": false,
+      "checkpointPresent": true,
+      "checkpointCrcValid": true
+    },
+    {
+      "name": "libarcore_sdk_jni.so",
+      "kind": "native",
+      "status": "discovered_set_processed",
+      "inputSha256": "a4f04022337ae3cda065864868408326d1a36070cff6d9dd7171f9b292900b52",
+      "inputMatchesRecordedHash": true,
+      "functionResults": {
+        "recovered": 347
+      },
+      "processedFunctions": 347,
+      "nonemptyPseudocode": 347,
+      "allOriginalFunctionsVerified": false,
+      "checkpointPresent": true,
+      "checkpointCrcValid": true
+    },
+    {
+      "name": "libaurea.so",
+      "kind": "native",
+      "status": "incomplete",
+      "inputSha256": "dff46412a1f953790d93daef773fe17f730ab3da7d5fea4a6696651915043589",
+      "inputMatchesRecordedHash": true,
+      "functionResults": {},
+      "processedFunctions": 0,
+      "nonemptyPseudocode": 0,
+      "allOriginalFunctionsVerified": false,
+      "checkpointPresent": false
+    },
+    {
+      "name": "libc++_shared.so",
+      "kind": "native",
+      "status": "incomplete",
+      "inputSha256": "cd61762848882a16c8244c964a6f396c0caa0b440588a210ce9cc4ab0e6d9f0c",
+      "inputMatchesRecordedHash": true,
+      "functionResults": {},
+      "processedFunctions": 0,
+      "nonemptyPseudocode": 0,
+      "allOriginalFunctionsVerified": false,
+      "checkpointPresent": false
+    },
+    {
+      "name": "libimage_processing_util_jni.so",
+      "kind": "native",
+      "status": "discovered_set_processed",
+      "inputSha256": "3e0071afcdc7e321f839e196d266014182f18d0988e4455acc9857a085b2184e",
+      "inputMatchesRecordedHash": true,
+      "functionResults": {
+        "recovered": 45,
+        "no_pseudocode": 8
+      },
+      "processedFunctions": 53,
+      "nonemptyPseudocode": 45,
+      "allOriginalFunctionsVerified": false,
+      "checkpointPresent": true,
+      "checkpointCrcValid": true
+    },
+    {
+      "name": "libsurface_util_jni.so",
+      "kind": "native",
+      "status": "discovered_set_processed",
+      "inputSha256": "ee3f0d56f81cc0a301db32dc4fd51274c3216733b4c40172768e38bc5049a265",
+      "inputMatchesRecordedHash": true,
+      "functionResults": {
+        "recovered": 8
+      },
+      "processedFunctions": 8,
+      "nonemptyPseudocode": 8,
+      "allOriginalFunctionsVerified": false,
+      "checkpointPresent": true,
+      "checkpointCrcValid": true
+    },
+    {
+      "name": "libxeno_native.so",
+      "kind": "native",
+      "status": "incomplete",
+      "inputSha256": "c0b36a1083803fcc7f7ade803120eb76e34eb2df07cf6af91ddbe25db400e2e2",
+      "inputMatchesRecordedHash": true,
+      "functionResults": {},
+      "processedFunctions": 0,
+      "nonemptyPseudocode": 0,
+      "allOriginalFunctionsVerified": false,
+      "checkpointPresent": false
+    }
+  ]
+}

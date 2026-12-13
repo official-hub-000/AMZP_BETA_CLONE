@@ -3,20 +3,46 @@
   "tool": "angr 9.2.213",
   "jobs": {
     ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libbugsnag-root-detection.so": {
-      "status": "incomplete",
-      "startedEpoch": 1797114627.3665743,
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797179118.8589349,
       "inputSha256": "be7f38a6a03eb090dacb478715b6abde83c0054a493fe169008fa497a4d10878",
       "output": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libbugsnag-root-detection.so.analysis",
-      "exitCode": 1,
-      "endedEpoch": 1797114627.9554498
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libbugsnag-root-detection.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797179120.5969017,
+        "discoveredFunctions": 21,
+        "processed": 21,
+        "recovered": 21,
+        "failed": 0,
+        "updatedEpoch": 1797179122.1341379,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797179122.3732553,
+      "checkpoint": "reference-checkpoints/picsart-armeabi-v7a-libbugsnag-root-detection.so.zip"
     },
     ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libgecore.so": {
-      "status": "incomplete",
-      "startedEpoch": 1797114627.9558644,
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797179122.3756104,
       "inputSha256": "93d32a3b1c8a50f9f9fe7730401050fe0a0c833be4f4fb36eac5c9e97cf673d6",
       "output": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libgecore.so.analysis",
-      "exitCode": 1,
-      "endedEpoch": 1797114628.8870192
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libgecore.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797179123.207838,
+        "discoveredFunctions": 43,
+        "processed": 43,
+        "recovered": 42,
+        "failed": 1,
+        "updatedEpoch": 1797179127.2314973,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797179127.5446568,
+      "checkpoint": "reference-checkpoints/picsart-armeabi-v7a-libgecore.so.zip"
     },
     ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libsmudgetool.so": {
       "status": "incomplete",
@@ -27,11 +53,14 @@
       "endedEpoch": 1797114629.6665022
     },
     ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libbucketfill.so": {
-      "status": "running",
+      "status": "interrupted",
       "startedEpoch": 1797114629.6670377,
       "inputSha256": "10b5dac06e8de76e3a48b2cfcc86973ab4fd9659ebbd7e12a8b5a83bbdbc994f",
-      "output": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libbucketfill.so.analysis"
+      "output": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libbucketfill.so.analysis",
+      "interruptionReason": "No native worker remains alive; stale running state reconciled during review"
     }
   },
-  "fullRecoveryVerified": false
+  "fullRecoveryVerified": false,
+  "queueState": "paused",
+  "pauseReason": "Worker stopped at free disk below 600 MiB safety threshold; native tool installation removed to recover space, reinstall from lock before restart"
 }

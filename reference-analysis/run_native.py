@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Sequential, resource-limited native queue; resumes per-function checkpoints."""
-import fcntl,json,os,resource,shutil,subprocess,sys,time
+import argparse,fcntl,json,os,resource,shutil,subprocess,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 from checkpoint import checkpoint
@@ -13,12 +13,15 @@ def limits():
     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--apps', nargs='+', choices=['aurea','picsart','lightroom'], default=['aurea','picsart','lightroom'], help='Apps to process in priority order; existing library checkpoints are retained')
+    args=parser.parse_args()
     lock=(ROOT/'reference-analysis/native.lock').open('w');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     # Fail fast on tool/dependency incompatibility instead of failing every library.
     env=dict(os.environ,PYTHONPATH=str(ROOT/'.local/re_python'),OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1')
     subprocess.run([sys.executable,'-c','import angr; print(angr.__version__)'],env=env,check=True)
     # Smallest libraries first within each app to produce early verifiable results.
-    for app in ['aurea','picsart','lightroom']:
+    for app in dict.fromkeys(args.apps):
         inv=json.loads((ROOT/f'reference-analysis/{app}-inventory.json').read_text());statusfile=ROOT/f'reference-analysis/{app}-native-status.json'
         state=json.loads(statusfile.read_text()) if statusfile.exists() else {'app':app,'tool':'angr 9.2.213','jobs':{},'fullRecoveryVerified':False}
         for lib in sorted(inv['libraries'],key=lambda x:x['bytes']):

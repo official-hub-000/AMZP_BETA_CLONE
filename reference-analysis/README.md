@@ -3,6 +3,11 @@
 This is a **new recovery run**, not verification of the missing historical run.
 Nothing here changes the EditorsHub APK or publishes third-party packages.
 
+**Latest reviewed status:** see [`CURRENT-REVIEW.md`](CURRENT-REVIEW.md) and
+`aurea-review.json`. PicsArt now has all nine root DEX attempts; Lightroom has
+three of seven. Both workers have exited at storage safety limits; saved job
+records are not evidence that anything is still running.
+
 ## Inputs verified
 
 All three assembled outer archives passed a full ZIP CRC test. Aurea's three

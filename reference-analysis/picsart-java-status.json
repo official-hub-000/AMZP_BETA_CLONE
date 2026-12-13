@@ -89,6 +89,17 @@
       "javaFiles": 10459,
       "endedEpoch": 1797114950.2139678,
       "checkpoint": "reference-checkpoints/picsart-java-classes8.zip"
+    },
+    "classes9.dex": {
+      "status": "finished_with_errors",
+      "startedEpoch": 1797179047.9431193,
+      "inputSha256": "a9115062541fdf3c10a369df32abf9331c7f5cc4c98a2c8f230e16a7df6064f8",
+      "output": ".local/reference_recovery/picsart/java/classes9",
+      "exitCode": 0,
+      "errorLogEntries": 9,
+      "javaFiles": 6699,
+      "endedEpoch": 1797179071.0365477,
+      "checkpoint": "reference-checkpoints/picsart-java-classes9.zip"
     }
   },
   "fullRecoveryVerified": false
