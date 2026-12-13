@@ -1,0 +1,23 @@
+{
+  "version": "v174",
+  "baseline": "v166 cad737e78, restored by 669d9c737; not v173",
+  "implementationCommit": "c7f75e495610bde17174675f22e48a8b0b578124",
+  "workflowCommit": "a5d78e0b42482e5df138f05689a9ed8f4e38108d",
+  "workflowRunId": 49121526317,
+  "workflowConclusion": "success",
+  "releaseId": 480494730,
+  "tag": "editorshub-v174-v166-glass-repairs",
+  "releaseDraft": false,
+  "prerelease": true,
+  "assetId": 874943399,
+  "assetState": "uploaded",
+  "bytes": 94186871,
+  "sha256": "80c595043e25fc3c6ab170d90c06ca94847bcf22eb00bd155bdecc81733a46a9",
+  "githubAssetDigestVerified": true,
+  "downloadUrl": "https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v174-v166-glass-repairs/AMZP_3dlabs_v174.apk",
+  "driveStagingFileId": "1Xmio_nO143yeLaYdv72R6wOJ1YxzJw2f",
+  "driveStagingAccess": "anyone-with-link reader; not discoverable",
+  "md5": "48d76ef54ef9eeb29c19985217414ee1",
+  "androidAcceptance": "not executed; startup, real-device visuals, native operations, lifecycle, performance and upgrade remain unverified",
+  "notes": "Screenshot-specific UI repair on v166 plus lightweight glass-inspired styling (not live blur); rolled-back v167\u2013v173 workspaces/recorder remain absent. Private screenshots and reports excluded."
+}
