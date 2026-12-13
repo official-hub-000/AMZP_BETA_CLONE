@@ -1,0 +1,21 @@
+{
+  "version": "10.0.1.1-v168",
+  "implementationCommit": "0036438f2589608d9078181e4ab4503085054fb2",
+  "publicationWorkflowCommit": "ca959189c12aa581987bdc0845aa5f1e2be4a55d",
+  "workflowRun": 49075747932,
+  "workflowConclusion": "success",
+  "releaseId": 480143869,
+  "releaseTag": "editorshub-v168-full-app",
+  "draft": false,
+  "prerelease": true,
+  "assetId": 873341310,
+  "assetName": "AMZP_3dlabs_v168.apk",
+  "bytes": 94231934,
+  "sha256": "831ef51bb35fcc27acadd75a4a820934a324ed35e98dfed3f17ef88b376237e9",
+  "githubAssetDigestMatchesLocal": true,
+  "downloadUrl": "https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v168-full-app/AMZP_3dlabs_v168.apk",
+  "signatureSchemesVerifiedLocally": ["v2", "v3"],
+  "signerSha256": "c13de7f41ee931447e1469cff7740505aa8fe74ef306eecb5a1ff1c3cc6b47c1",
+  "scope": "First editable photo layer foundation, not all nine reference apps.",
+  "androidRuntimeAcceptance": "Not executed: no Android device/emulator available."
+}
