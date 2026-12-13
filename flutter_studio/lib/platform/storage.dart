@@ -65,9 +65,14 @@ class StudioStorage {
     }
     var document = bytes;
     if (bytes.length >= 4 && bytes[0] == 0x50 && bytes[1] == 0x4b) {
-      final files = await channel.invokeMapMethod<String, Uint8List>('unpackProjectArchive', {'bytes': bytes});
+      final files = await channel.invokeMapMethod<String, Uint8List>(
+        'unpackProjectArchive',
+        {'bytes': bytes},
+      );
       if (files == null || files.length != 1) {
-        throw const FormatException('This ZIP importer accepts one EditorsHub Next portable scene. Multi-project and legacy ZIP conversion are not implemented yet.');
+        throw const FormatException(
+          'This ZIP importer accepts one EditorsHub Next portable scene. Multi-project and legacy ZIP conversion are not implemented yet.',
+        );
       }
       document = files.values.single;
     }

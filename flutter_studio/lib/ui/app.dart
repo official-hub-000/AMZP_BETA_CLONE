@@ -352,7 +352,6 @@ class _StudioHomeState extends State<StudioHome> {
                     onTap: importing ? null : restoreProject,
                   ),
                 ),
-
               ],
             ),
           ),

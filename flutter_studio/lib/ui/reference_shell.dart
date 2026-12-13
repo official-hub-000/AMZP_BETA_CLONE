@@ -170,7 +170,6 @@ class ReferenceWelcomeHeader extends StatelessWidget {
                   ],
                 ),
               ),
-
             ],
           ),
           const SizedBox(height: 6),

@@ -190,29 +190,66 @@ void main() {
       }
     },
   );
-  testWidgets('native ZIP import rejects unsafe and corrupt archives without touching drafts', (tester) async {
-    final storage = StudioStorage();
-    final scene = StudioProject(id: '999000113', name: 'ZIP fixture');
-    final bytes = PortableScene.encode(scene, {});
-    final originalCount = (await storage.loadProjects()).length;
-    final valid = projectZip([('folder/scene.ehproject', bytes)]);
-    final restored = await storage.restorePortableBytes(valid);
-    try {
-      expect(restored.id, isNot(scene.id));
-      expect(restored.name, scene.name);
-      expect((await storage.loadProjects()).length, originalCount + 1);
-      for (final path in ['../scene.ehproject', '/outside.ehproject', r'C:\outside.ehproject', 'folder/../../outside', './scene.ehproject']) {
-        await expectLater(storage.restorePortableBytes(projectZip([(path, bytes)])), throwsA(isA<PlatformException>()));
+  testWidgets(
+    'native ZIP import rejects unsafe and corrupt archives without touching drafts',
+    (tester) async {
+      final storage = StudioStorage();
+      final scene = StudioProject(id: '999000113', name: 'ZIP fixture');
+      final bytes = PortableScene.encode(scene, {});
+      final originalCount = (await storage.loadProjects()).length;
+      final valid = projectZip([('folder/scene.ehproject', bytes)]);
+      final restored = await storage.restorePortableBytes(valid);
+      try {
+        expect(restored.id, isNot(scene.id));
+        expect(restored.name, scene.name);
+        expect((await storage.loadProjects()).length, originalCount + 1);
+        for (final path in [
+          '../scene.ehproject',
+          '/outside.ehproject',
+          r'C:\outside.ehproject',
+          'folder/../../outside',
+          './scene.ehproject',
+        ]) {
+          await expectLater(
+            storage.restorePortableBytes(projectZip([(path, bytes)])),
+            throwsA(isA<PlatformException>()),
+          );
+        }
+        await expectLater(
+          storage.restorePortableBytes(
+            projectZip([
+              ('SCENE.ehproject', bytes),
+              ('scene.ehproject', bytes),
+            ]),
+          ),
+          throwsA(isA<PlatformException>()),
+        );
+        await expectLater(
+          storage.restorePortableBytes(
+            projectZip([('one.ehproject', bytes), ('two.ehproject', bytes)]),
+          ),
+          throwsFormatException,
+        );
+        final corrupt = projectZip([('scene.ehproject', bytes)]);
+        corrupt[30 + 'scene.ehproject'.length] ^= 1;
+        await expectLater(
+          storage.restorePortableBytes(corrupt),
+          throwsA(isA<PlatformException>()),
+        );
+        await expectLater(
+          storage.restorePortableBytes(
+            projectZip([
+              ('legacy.xml', Uint8List.fromList(utf8.encode('<scene/>'))),
+            ]),
+          ),
+          throwsFormatException,
+        );
+        expect((await storage.loadProjects()).length, originalCount + 1);
+      } finally {
+        await storage.delete(restored.id);
       }
-      await expectLater(storage.restorePortableBytes(projectZip([('SCENE.ehproject', bytes), ('scene.ehproject', bytes)])), throwsA(isA<PlatformException>()));
-      await expectLater(storage.restorePortableBytes(projectZip([('one.ehproject', bytes), ('two.ehproject', bytes)])), throwsFormatException);
-      final corrupt = projectZip([('scene.ehproject', bytes)]);
-      corrupt[30 + 'scene.ehproject'.length] ^= 1;
-      await expectLater(storage.restorePortableBytes(corrupt), throwsA(isA<PlatformException>()));
-      await expectLater(storage.restorePortableBytes(projectZip([('legacy.xml', Uint8List.fromList(utf8.encode('<scene/>')))])), throwsFormatException);
-      expect((await storage.loadProjects()).length, originalCount + 1);
-    } finally { await storage.delete(restored.id); }
-  });
+    },
+  );
   testWidgets(
     'real Flutter create, add layer, close and reopen persisted scene',
     (tester) async {

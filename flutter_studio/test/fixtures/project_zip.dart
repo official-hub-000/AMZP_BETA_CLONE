@@ -44,5 +44,9 @@ Uint8List projectZip(List<(String, Uint8List)> entries) {
   end.setUint16(10, entries.length, Endian.little);
   end.setUint32(12, central.length, Endian.little);
   end.setUint32(16, local.length, Endian.little);
-  return (BytesBuilder()..add(local.takeBytes())..add(central.takeBytes())..add(end.buffer.asUint8List())).takeBytes();
+  return (BytesBuilder()
+        ..add(local.takeBytes())
+        ..add(central.takeBytes())
+        ..add(end.buffer.asUint8List()))
+      .takeBytes();
 }

@@ -1,7 +1,8 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 
-/// Local-only identity and appearance. Never a remote login or credential store.
+/// Appearance plus a retained legacy displayName field for lossless migration.
+/// No Profile route, account service or credential store is exposed.
 class StudioPreferences {
   const StudioPreferences({this.displayName = '', this.mode = ThemeMode.dark});
   final String displayName;

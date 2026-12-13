@@ -1,3 +1,8 @@
+> **Updated user decision:** the main/Home layout remains Aurea-based, but the
+> editor must match **EditorsHub v174**. Community/Profile are removed. See
+> `import-and-layout-contract.md`; earlier whole-app editor targets below are
+> historical, not the current acceptance contract.
+
 # Updated UI target: linked Aurea Flutter repository
 
 ## User direction

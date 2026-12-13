@@ -57,40 +57,63 @@ void main() {
     );
   });
 
-  testWidgets('appearance survives remount without exposing Community or Profile', (tester) async {
-    savedPreferences = const StudioPreferences(displayName: 'Retained legacy preference').encode();
-    await tester.pumpWidget(const StudioApp());
-    await tester.pumpAndSettle();
-    expect(find.text('Community'), findsNothing);
-    expect(find.text('Profile'), findsNothing);
-    expect(find.text('Feed'), findsNothing);
-    expect(find.byKey(const ValueKey('header-profile')), findsNothing);
-    expect(find.byKey(const ValueKey('edit-profile')), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('nav-1')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Light'));
-    await tester.pumpAndSettle();
-    expect(StudioPreferences.decode(savedPreferences!).mode, ThemeMode.light);
-    expect(StudioPreferences.decode(savedPreferences!).displayName, 'Retained legacy preference');
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pumpAndSettle();
-    await tester.pumpWidget(const StudioApp());
-    await tester.pumpAndSettle();
-    expect(Theme.of(tester.element(find.byKey(const ValueKey('new-project')))).brightness, Brightness.light);
-    expect(find.textContaining('Retained legacy preference'), findsNothing);
-  });
+  testWidgets(
+    'appearance survives remount without exposing Community or Profile',
+    (tester) async {
+      savedPreferences = const StudioPreferences(
+        displayName: 'Retained legacy preference',
+      ).encode();
+      await tester.pumpWidget(const StudioApp());
+      await tester.pumpAndSettle();
+      expect(find.text('Community'), findsNothing);
+      expect(find.text('Profile'), findsNothing);
+      expect(find.text('Feed'), findsNothing);
+      expect(find.byKey(const ValueKey('header-profile')), findsNothing);
+      expect(find.byKey(const ValueKey('edit-profile')), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('nav-1')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Light'));
+      await tester.pumpAndSettle();
+      expect(StudioPreferences.decode(savedPreferences!).mode, ThemeMode.light);
+      expect(
+        StudioPreferences.decode(savedPreferences!).displayName,
+        'Retained legacy preference',
+      );
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+      await tester.pumpWidget(const StudioApp());
+      await tester.pumpAndSettle();
+      expect(
+        Theme.of(
+          tester.element(find.byKey(const ValueKey('new-project'))),
+        ).brightness,
+        Brightness.light,
+      );
+      expect(find.textContaining('Retained legacy preference'), findsNothing);
+    },
+  );
 
-  testWidgets('unreadable preferences are surfaced without overwriting stored data', (tester) async {
-    savedPreferences = '{"schema":999}';
-    await tester.pumpWidget(const StudioApp());
-    await tester.pumpAndSettle();
-    expect(find.textContaining('Could not read local settings'), findsOneWidget);
-    expect(savedPreferences, '{"schema":999}');
-    expect(find.byKey(const ValueKey('edit-profile')), findsNothing);
-  });
+  testWidgets(
+    'unreadable preferences are surfaced without overwriting stored data',
+    (tester) async {
+      savedPreferences = '{"schema":999}';
+      await tester.pumpWidget(const StudioApp());
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('Could not read local settings'),
+        findsOneWidget,
+      );
+      expect(savedPreferences, '{"schema":999}');
+      expect(find.byKey(const ValueKey('edit-profile')), findsNothing);
+    },
+  );
 
-  testWidgets('failed appearance writes leave previous preferences intact', (tester) async {
-    savedPreferences = const StudioPreferences(displayName: 'Original').encode();
+  testWidgets('failed appearance writes leave previous preferences intact', (
+    tester,
+  ) async {
+    savedPreferences = const StudioPreferences(
+      displayName: 'Original',
+    ).encode();
     final before = savedPreferences;
     await tester.pumpWidget(const StudioApp());
     await tester.pumpAndSettle();

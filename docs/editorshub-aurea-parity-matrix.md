@@ -1,17 +1,19 @@
 # EditorsHub functionality × Aurea source layout
 
-## Contract
+## Current contract
 
-- **Functionality:** all existing EditorsHub features in the active v166-based
-  v174 native app. Preserve the original app and projects throughout the rewrite.
-- **Appearance:** linked Aurea source, pinned at
-  `1c226f827db2231a1adee9f041e0b713c780cb2c`, translated to English with
-  EditorsHub name/icon. User authorized reuse of that source/assets.
-- **Architecture:** retain the user's chosen independent Flutter/new-engine app,
-  `com.editorshub.flutterstudio`. Do not quietly bridge back into the old editor.
-- **Not automatically included:** every Aurea feature, PicsArt/Lightroom feature,
-  online community backend, rejected v167–v173 additions, or the full historical
-  professional-editor wishlist. Those require a separate scope decision.
+See `import-and-layout-contract.md` for the latest explicit decisions and traced
+importer evidence. It supersedes earlier whole-app-Aurea assumptions:
+
+- All existing **v174** EditorsHub features; preserve the original app/projects.
+- **GitHub Aurea main/Home layout; v174 EditorsHub editor layout**, English and
+  EditorsHub branding. Authorized Aurea source is pinned at
+  `1c226f827db2231a1adee9f041e0b713c780cb2c`.
+- Community/Profile/Feed/avatar routes are removed, not a promised social service.
+- Explicit additional scope: Aurea/Nova multi-app project import, exact v174
+  Alight Motion link/ZIP workflows, all Nova effects with categories, and 3D.
+- Independent Flutter/new-engine package `com.editorshub.flutterstudio`; no quiet
+  bridge back into the legacy editor. No project samples/links are available yet.
 
 This is the initial workstream/screen matrix, not an exhaustive native command
 inventory or an acceptance checklist with all rows completed. The historical
@@ -24,10 +26,13 @@ per-command tracing under the baseline above.
 
 | EditorsHub workflow | Aurea reference destination | Current independent Flutter status / next acceptance gate |
 | --- | --- | --- |
-| Home/project library | ProjectsTab, welcome header, compact recents | Create/open/delete/search and actual thumbnails exist. 0.3.0 source adopts header/dock and five-tab shell; no exact whole-screen parity claim. |
+| Home/project library | ProjectsTab, welcome header, compact recents | Create/open/delete/search and actual thumbnails exist. Aurea source header/dock retained; 0.6 uses the requested three-tab shell; no exact whole-screen parity claim. |
 | Project duplicate/rename | Project options action sheet/menu | Added real duplicate/rename with unique document IDs and preserved layer/keyframe state; must pass UI/native-save tests. Current popup remains Material rather than source Cupertino sheet. |
 | Advanced project selection/folders/sharing | Project library menus | Not implemented. Need explicit multi-selection/folder model and portable format, not a decorative menu. |
 | New project/aspect/resolution/fps | NewProjectSheet | Current aspect/background/duration/fps controls work within engine limits. 0.4.0 uses a keyboard-aware bottom sheet; internal source form fidelity and capability-qualified resolutions/fps remain open. |
+| Alight Motion project links | v174 Import template via link | Exact native entry traced; independent resolver/conversion not reimplemented. No generic downloader passed off as the same feature. |
+| Legacy XML/ZIP/RAR project packages | v174 SAF/native importers | Open. 0.6 ZIP shortcut supports one new-engine portable scene only; it does not establish legacy ZIP/XML compatibility. |
+| AE/AEPX/Blurrr and other Nova importers | Source-specific converters | Static format evidence and models found; conversion/runtime acceptance remains open. |
 | Video source import/decode | Media shortcut / editor add layer | Missing. Current media import accepts photos only and says so. Establish source-PTS trim, decoding and resource lifecycle first. |
 | Timeline video editing | EditorScreen / TimelineView | Current scene-layer trim/order/seek/playback are a foundation, not video clip parity. Split/ripple/multiclip/audio-sync still missing. |
 | Audio source tracks and sound export | Audio layer inspector / transport | Missing. Silent MP4 is explicitly labelled; no pretend waveform/mute/mix controls. |
@@ -42,16 +47,16 @@ per-command tracing under the baseline above.
 | Export/save destinations | Export sheets | Real PNG and silent H264 MP4 exist; source dialog parity, audio/video inputs, device capability negotiation and long export stress remain open. |
 | Portable backup/restore / legacy projects | Project import/export | 0.5.0 implements self-contained .ehproject photo-scene bundles and restore to a new ID/private media. This is a bounded independent-engine format, not legacy conversion. Picker/provider and large-backup device qualification remain open. Never overwrite original project data. |
 | Settings/theme | SettingsTab | 0.3.0 adds private local persistence for appearance. Remaining original settings need semantic audit; do not add fake switches. |
-| Local profile | UserTab | Local display name is editable/persisted in 0.3.0; explicitly not a login. No account credentials or remote service configured. |
+| Profile | Removed by user request | No Profile tab, avatar route or edit-profile screen in 0.6. Existing stored preference values are retained but not shown as a profile. |
 | About | AboutTab | EditorsHub identity/limits present; full source layout/notice/license presentation still open. |
-| Community reference position | CommunityTab | Five-tab location retained with explicit disconnected screen. No feed, sample accounts, uploads or upstream backend impersonation. Not an added promise to operate a social service. |
+| Community / Feed | Removed by user request | Community tab/screen and Feed shortcut removed in 0.6. Main navigation is Home, Settings, About. |
 | Existing Tools access | Home extension action | Implemented motion/photo/text starters and real filtering retained as a separate route, not deleted to make room for reference navigation. |
 
 ## Validation gates
 
 1. Preserve current engine regression coverage; explicitly test renamed/duplicated
    document identity, keys, local media references and write failures.
-2. Test all five tabs on phone/landscape and at large text. Test preferences
+2. Test all three retained tabs on phone/landscape and at large text. Test preferences
    corruption/failure without silently overwriting stored data.
 3. Exercise real Android preferences and project save/reopen; capture dark/light
    Home and editor from synthetic fixtures.

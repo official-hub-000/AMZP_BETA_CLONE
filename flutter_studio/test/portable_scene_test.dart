@@ -179,33 +179,50 @@ void main() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(StudioStorage.channel, null);
   });
-  test('ZIP import restores the decoded portable scene through the same validated transaction', () async {
-    final calls = <String>[];
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(StudioStorage.channel, (call) async {
-      calls.add(call.method);
-      if(call.method == 'unpackProjectArchive') return {'folder/scene.ehproject': encoded()};
-      if(call.method == 'restoreProjectBundle') {
-        final map = jsonDecode((call.arguments as Map)['json'] as String) as Map<String, dynamic>;
-        map['id'] = '777';
-        return jsonEncode(map);
-      }
-      return null;
-    });
-    final restored = await StudioStorage().restorePortableBytes(Uint8List.fromList([0x50,0x4b,3,4]));
-    expect(restored.id, '777');
-    expect(calls, ['unpackProjectArchive','restoreProjectBundle']);
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(StudioStorage.channel, null);
-  });
+  test(
+    'ZIP import restores the decoded portable scene through the same validated transaction',
+    () async {
+      final calls = <String>[];
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(StudioStorage.channel, (call) async {
+            calls.add(call.method);
+            if (call.method == 'unpackProjectArchive')
+              return {'folder/scene.ehproject': encoded()};
+            if (call.method == 'restoreProjectBundle') {
+              final map =
+                  jsonDecode((call.arguments as Map)['json'] as String)
+                      as Map<String, dynamic>;
+              map['id'] = '777';
+              return jsonEncode(map);
+            }
+            return null;
+          });
+      final restored = await StudioStorage().restorePortableBytes(
+        Uint8List.fromList([0x50, 0x4b, 3, 4]),
+      );
+      expect(restored.id, '777');
+      expect(calls, ['unpackProjectArchive', 'restoreProjectBundle']);
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(StudioStorage.channel, null);
+    },
+  );
   test('ambiguous ZIP is rejected without writing any project', () async {
     var writes = 0;
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(StudioStorage.channel, (call) async {
-      if(call.method == 'unpackProjectArchive') return {'one.ehproject': encoded(), 'two.ehproject': encoded()};
-      if(call.method == 'restoreProjectBundle') writes++;
-      return null;
-    });
-    await expectLater(StudioStorage().restorePortableBytes(Uint8List.fromList([0x50,0x4b,3,4])), throwsFormatException);
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(StudioStorage.channel, (call) async {
+          if (call.method == 'unpackProjectArchive')
+            return {'one.ehproject': encoded(), 'two.ehproject': encoded()};
+          if (call.method == 'restoreProjectBundle') writes++;
+          return null;
+        });
+    await expectLater(
+      StudioStorage().restorePortableBytes(
+        Uint8List.fromList([0x50, 0x4b, 3, 4]),
+      ),
+      throwsFormatException,
+    );
     expect(writes, 0);
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(StudioStorage.channel, null);
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(StudioStorage.channel, null);
   });
-
 }

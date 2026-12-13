@@ -10,13 +10,12 @@ is **EditorsHub Next**. It can coexist with the legacy app.
 
 ## Implemented in source
 
-- Authorized Aurea-source Home shell with five tabs (Home / Community / Settings /
-  Profile / About), Cupertino icon font, translucent navigation, compact shortcuts,
+- Authorized Aurea-source Home shell with three retained tabs (Home / Settings / About), Cupertino icon font, translucent navigation, compact shortcuts,
   EditorsHub branding and English labels. Existing Tools are a separate Home route.
   This is the first source-alignment slice, not exact full-screen parity.
-- Persisted local display name and appearance through Android private preferences.
-  Profile is device-local, not a sign-in. Community has no configured backend;
-  XML/template import controls are visibly planned and disabled.
+- Persisted appearance through Android private preferences. Profile/Community and
+  their avatar/Feed routes are removed; old preferences are preserved, not wiped.
+  XML conversion remains explicitly planned; the ZIP shortcut is labelled for scene backups.
 - Create, search, duplicate, rename, delete and reopen locally persisted scenes,
   with actual scene thumbnails. Duplicate IDs are distinct; layer/keyframe data
   is retained, while imported photo paths still reference shared app-private media.
@@ -137,3 +136,12 @@ Android storage and picker bridge is still separate from the original app.
 See `docs/flutter-studio-0.5.0-validation.md` for exact executed acceptance and
 remaining limits. Video/audio editing and complete legacy/Aurea parity are not
 implemented by this increment.
+
+## 0.6.0 scope correction
+
+The confirmed visual contract is now **Aurea main/Home + v174 EditorsHub editor**,
+without Community/Profile. The current editor is not yet exact v174 parity.
+ZIP importing in this increment is a bounded single portable-scene transport,
+not v174 XML/ZIP/RAR or Alight Motion link conversion. See
+`docs/import-and-layout-contract.md` for the separate requested AE/Blurrr import,
+Nova effects/categories and 3D workstreams. Those are not advertised as working.
