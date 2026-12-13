@@ -43,7 +43,7 @@ public final class EditorsHubNewMediaActivity extends Activity {
     }
     private void transition(){if(sheet!=null){sheet.dialog.setOnDismissListener(null);sheet.dialog.dismiss();sheet=null;}}
     private void audio(){
-        transition();begin("New audio project");choice("Audio waveform studio","Offline trim, gain, fades, reverse and WAV export · saved drafts", "music_note",new Runnable(){public void run(){transition();EditorsHubAudioActivity.open(EditorsHubNewMediaActivity.this);finish();}});text("Choose an audio file to start editing.",13,p.muted,0,18);
+        transition();begin("New audio project");choice("Audio waveform studio · multitrack","Disk-backed clips, timeline mixing and extended WAV formats", "music_note",new Runnable(){public void run(){transition();EditorsHubAudioActivity.open(EditorsHubNewMediaActivity.this);finish();}});text("Choose an audio file to start editing.",13,p.muted,0,18);
         if(selected==null){
             LinearLayout choice=column();choice.setGravity(Gravity.CENTER);choice.setPadding(dp(16),dp(24),dp(16),dp(24));choice.setBackground(round(p.high,14));
             TextView icon=new TextView(this);EditorsHubUi.icon(icon,"music_note",30,p.keyframe);choice.addView(icon,new LinearLayout.LayoutParams(dp(38),dp(38)));choice.addView(label("Choose audio file",16,600,p.text));choice.addView(label("From your device",12,400,p.muted));choice.setFocusable(true);choice.setContentDescription("Choose audio file from your device");choice.setOnClickListener(new View.OnClickListener(){public void onClick(View v){pick("audio/*");}});sheet.body.addView(choice,new LinearLayout.LayoutParams(-1,-2));

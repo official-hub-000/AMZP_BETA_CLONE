@@ -34,7 +34,7 @@ completion percentage. Older baseline statuses are not current phone-test result
 | RAW / photo library | Existing media browser | RAW decode/demosaic, lens/color pipeline, nondestructive recipes, ratings/metadata/collections, batch processing |
 | Video | Retained native timeline/effects/keyframes/export routes | Audit actual render/trim behavior, source monitor, region trim modes, proxies, captions/subtitles, interchange, compositing/render jobs, current-composition effect thumbnails |
 | Motion / VFX | Retained native motion tools, effect definitions | Expressions, graph/deformers, tracking/roto, deterministic render queue and external project/plugin compatibility |
-| Audio | Retained native timeline audio; v169 separate single-clip PCM workspace | Long-file streaming, waveform region split/move, multitrack sessions, recording, EQ/dynamics chains, routing/sends/buses, automation, MIDI/piano roll, tempo/meter, LUFS/meters, stems and interchange |
+| Audio | Retained native timeline audio; v170 disk-backed 16-clip multitrack waveform/mix workspace | Drag-region editing, recording, EQ/dynamics chains, routing/sends/buses, automation, MIDI/piano roll, tempo/meter, LUFS/meters, stems and interchange |
 | Vector | Existing native shapes/conversion routes, not professional parity | Vector document/artboards, editable paths/nodes/booleans, appearances, gradients, snapping, SVG/PDF round-trip and prepress |
 | Page design | No reviewed publication system | Multipage model, layout/text frames, threaded typesetting, styles/tables, linked media, preflight, EPUB/print/interchange |
 | 3D / texture | Retained Labs/camera/material/texture entry points | Mesh-surface painting, UV/UDIM, multichannel material layers, masks, baking and packed PBR export; verify native tools first |
@@ -61,14 +61,18 @@ completion percentage. Older baseline statuses are not current phone-test result
   checks and runtime limits are recorded in `editorshub-v169-build.md`. This is
   not a full DAW, pitch-preserving time stretch or universal audio converter.
 
+- **v170:** disk-backed multitrack audio sessions, longer-file WAV processing,
+  broader rate/channel/bit-depth support, split/offset/mute/solo and actual mixed
+  export. Not a full DAW or video/3D completion. See `editorshub-v170-build.md`.
+
 ## Next priority after this increment
 
 - Phone acceptance of upgrades, new audio decode/preview/export and photo layers;
   fix reported failures before claiming those workflows reliable.
 - Map retained video trim/render/audio capabilities to the audited checklist;
   establish frame/audio-sync export fixtures before broad video UI changes.
-- Add photo selection/adjustment architecture and long-file/multitrack audio
-  storage incrementally, rather than adding more disabled buttons.
+- Add photo selection/adjustment architecture and further multitrack buses,
+  recording and audio DSP incrementally, rather than adding disabled buttons.
 
 Third-party source licenses and Android portability must be checked before reuse.
 Online AI is a separate explicit integration decision, not a placeholder feature.

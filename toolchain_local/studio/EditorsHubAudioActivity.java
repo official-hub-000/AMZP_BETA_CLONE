@@ -28,7 +28,7 @@ public final class EditorsHubAudioActivity extends Activity {
     private final ArrayList<View> controls=new ArrayList<View>();
     private boolean busy,destroyed,foreground;private Uri pendingUri;private int pendingRequest;
     private MediaPlayer player;private File preview;private Bundle restored;private String projectId;private int previewGeneration;
-    public static void open(Activity owner){owner.startActivity(new Intent(owner,EditorsHubAudioActivity.class));}
+    public static void open(Activity owner){EditorsHubAudioSessionActivity.open(owner);}
     private static File root(Activity a){return new File(a.getFilesDir(),"audio-drafts");}
     private static boolean validId(String id){try{return UUID.fromString(id).toString().equals(id);}catch(RuntimeException e){return false;}}
     private static File[] drafts(Activity a){File[] files=root(a).listFiles(new FileFilter(){public boolean accept(File f){return f.isDirectory()&&validId(f.getName())&&new File(f,"settings.txt").isFile();}});if(files==null)return new File[0];Arrays.sort(files,new Comparator<File>(){public int compare(File a,File b){return Long.valueOf(new File(b,"settings.txt").lastModified()).compareTo(new File(a,"settings.txt").lastModified());}});return files;}

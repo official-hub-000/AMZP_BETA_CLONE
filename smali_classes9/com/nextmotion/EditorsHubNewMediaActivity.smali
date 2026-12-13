@@ -240,9 +240,9 @@
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->begin(Ljava/lang/String;)V
 
-    const-string v0, "Audio waveform studio"
+    const-string v0, "Audio waveform studio \u00b7 multitrack"
 
-    const-string v1, "Offline trim, gain, fades, reverse and WAV export \u00b7 saved drafts"
+    const-string v1, "Disk-backed clips, timeline mixing and extended WAV formats"
 
     const-string v2, "music_note"
 
