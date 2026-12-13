@@ -2,5 +2,5 @@
 .packages
 .flutter-plugins*
 build/
-android/
+/android/
 coverage/
