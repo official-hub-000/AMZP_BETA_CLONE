@@ -64,7 +64,15 @@ void main() {
       final boxes = <String>[];
       var offset = 0;
       while (offset + 8 <= video.length) {
-        final size = ByteData.sublistView(video).getUint32(offset);
+        var size = ByteData.sublistView(video).getUint32(offset);
+        if (size == 1) {
+          expect(offset + 16, lessThanOrEqualTo(video.length));
+          size = ByteData.sublistView(video).getUint64(offset + 8);
+        } else if (size == 0) {
+          size = video.length - offset;
+        }
+        expect(size, greaterThanOrEqualTo(8));
+        expect(offset + size, lessThanOrEqualTo(video.length));
         boxes.add(ascii.decode(video.sublist(offset + 4, offset + 8)));
         if (size < 8) break;
         offset += size;

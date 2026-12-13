@@ -35,6 +35,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           cache-read-only: false
+      - name: Prefer official Maven Central mirror on shared runners
+        run: |
+          mkdir -p "$HOME/.gradle/init.d"
+          cp tool/central_mirror.init.gradle "$HOME/.gradle/init.d/central-mirror.gradle"
       - run: flutter pub get
       - run: ./tool/ci_command.sh dart format lib test integration_test
       - name: Expose formatted source through Checks API

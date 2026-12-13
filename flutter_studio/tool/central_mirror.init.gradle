@@ -1,0 +1,22 @@
+// Official Google-hosted Maven Central mirror first, normal repositories remain
+// as fallbacks. Avoid shared-runner Maven Central HTTP 429s; no dependency changes.
+gradle.beforeSettings { settings ->
+    settings.pluginManagement.repositories.maven {
+        name = 'CentralMirror'
+        url = uri('https://maven-central.storage-download.googleapis.com/maven2')
+    }
+    settings.dependencyResolutionManagement.repositories.maven {
+        name = 'CentralMirror'
+        url = uri('https://maven-central.storage-download.googleapis.com/maven2')
+    }
+}
+gradle.beforeProject { project ->
+    project.buildscript.repositories.maven {
+        name = 'CentralMirror'
+        url = uri('https://maven-central.storage-download.googleapis.com/maven2')
+    }
+    project.repositories.maven {
+        name = 'CentralMirror'
+        url = uri('https://maven-central.storage-download.googleapis.com/maven2')
+    }
+}
