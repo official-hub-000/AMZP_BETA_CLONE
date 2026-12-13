@@ -368,24 +368,23 @@ class _StudioHomeState extends State<StudioHome> {
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton.icon(
-                key: const ValueKey('open-tools'),
-                onPressed: openTools,
-                icon: const Icon(CupertinoIcons.square_grid_2x2, size: 18),
-                label: const Text('EditorsHub tools'),
-              ),
+            child: Wrap(
+              spacing: 4,
+              children: [
+                TextButton.icon(
+                  key: const ValueKey('open-tools'),
+                  onPressed: openTools,
+                  icon: const Icon(CupertinoIcons.square_grid_2x2, size: 18),
+                  label: const Text('EditorsHub tools'),
+                ),
+                TextButton.icon(
+                  key: const ValueKey('restore-project'),
+                  onPressed: importing ? null : restoreProject,
+                  icon: const Icon(Icons.restore_page_outlined, size: 18),
+                  label: const Text('Restore scene backup'),
+                ),
+              ],
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Align(alignment: Alignment.centerLeft, child: TextButton.icon(
-              key: const ValueKey('restore-project'),
-              onPressed: importing ? null : restoreProject,
-              icon: const Icon(Icons.restore_page_outlined, size: 18),
-              label: const Text('Restore scene backup'),
-            )),
           ),
           if (widget.preferencesError != null)
             Padding(

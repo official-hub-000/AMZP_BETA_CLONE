@@ -41,14 +41,19 @@ class StudioStorage {
   Future<Uint8List> portableBackup(StudioProject project) async {
     final files = <String, Uint8List>{};
     var total = 0;
-    for (final layer in project.layers.where((l) => l.kind == LayerKind.image)) {
+    for (final layer in project.layers.where(
+      (l) => l.kind == LayerKind.image,
+    )) {
       final path = layer.path;
       if (path == null) throw const FormatException('Missing source photo');
       if (files.containsKey(path)) continue;
-      final bytes = await channel.invokeMethod<Uint8List>('readImageBytes', {'path': path});
+      final bytes = await channel.invokeMethod<Uint8List>('readImageBytes', {
+        'path': path,
+      });
       if (bytes == null) throw const FormatException('Missing source photo');
       total += bytes.length;
-      if (total > PortableScene.maxMediaBytes) throw const FormatException('Backup exceeds 40 MiB of photos');
+      if (total > PortableScene.maxMediaBytes)
+        throw const FormatException('Backup exceeds 40 MiB of photos');
       files[path] = bytes;
     }
     return PortableScene.encode(project, files);
@@ -57,7 +62,8 @@ class StudioStorage {
   Future<StudioProject> restorePortableBytes(Uint8List bytes) async {
     final bundle = PortableScene.decode(bytes);
     final json = await channel.invokeMethod<String>('restoreProjectBundle', {
-      'json': bundle.project.encode(), 'media': bundle.media,
+      'json': bundle.project.encode(),
+      'media': bundle.media,
     });
     if (json == null) throw StateError('Restore did not create a project');
     return StudioProject.decode(json);

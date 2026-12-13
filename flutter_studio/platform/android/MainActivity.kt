@@ -106,6 +106,11 @@ class MainActivity : FlutterActivity() {
                             val bounds=BitmapFactory.Options().apply { inJustDecodeBounds=true }
                             BitmapFactory.decodeByteArray(bytes,0,bytes.size,bounds)
                             require(bounds.outWidth>0 && bounds.outHeight>0 && bounds.outWidth.toLong()*bounds.outHeight<=100_000_000L) { "Unsupported or oversized photo" }
+                            val decode=BitmapFactory.Options().apply { inSampleSize=1 }
+                            while(bounds.outWidth/decode.inSampleSize>2048 || bounds.outHeight/decode.inSampleSize>2048) decode.inSampleSize*=2
+                            val bitmap=BitmapFactory.decodeByteArray(bytes,0,bytes.size,decode)
+                                ?: error("Photo cannot be decoded")
+                            bitmap.recycle()
                             val file=File(folder,token.substringAfter('/')+".image")
                             file.outputStream().use { it.write(bytes);it.fd.sync() }
                         }

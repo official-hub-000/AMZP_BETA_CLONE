@@ -101,51 +101,94 @@ void main() {
       false,
     );
   });
-  testWidgets('portable photo backup restores new private media without overwriting drafts', (tester) async {
-    final storage = StudioStorage();
-    final recorder = ui.PictureRecorder();
-    Canvas(recorder).drawColor(const Color(0xffff0000), BlendMode.src);
-    final picture = recorder.endRecording();
-    final image = await picture.toImage(16, 16);
-    picture.dispose();
-    final photo = Uint8List.sublistView((await image.toByteData(format: ui.ImageByteFormat.png))!);
-    image.dispose();
-    final original = StudioProject(id: '999000112', name: 'Portable test', width: 64, height: 64, layers: [
-      SceneLayer(id: '1', kind: LayerKind.image, name: 'Photo', path: '/synthetic/source.png',
-        mask: LayerMask.ellipse, blend: LayerBlend.screen, saturation: .5,
-        keys: {0: const Pose(x: .2), 7: const Pose(x: .8)}, easing: {0: SegmentEasing.easeIn}),
-    ]);
-    final originalJson = original.encode();
-    final bundle = PortableScene.encode(original, {'/synthetic/source.png': photo});
-    final created = <String>[];
-    try {
-      await storage.save(original);
-      for (var i = 0; i < 2; i++) {
-        final restored = await storage.restorePortableBytes(bundle);
-        created.add(restored.id);
-        expect(restored.id, isNot(original.id));
-        expect(created.toSet().length, i + 1);
-        expect(restored.layers.single.path, isNot('/synthetic/source.png'));
-        expect(restored.layers.single.mask, LayerMask.ellipse);
-        expect(restored.layers.single.easing[0], SegmentEasing.easeIn);
-        final secondBackup = PortableScene.decode(await storage.portableBackup(restored));
-        expect(secondBackup.media.values.single, photo);
-        final codec = await ui.instantiateImageCodec(await File(restored.layers.single.path!).readAsBytes());
-        final frame = await codec.getNextFrame();
-        expect(frame.image.width, 16);
-        frame.image.dispose();codec.dispose();
+  testWidgets(
+    'portable photo backup restores new private media without overwriting drafts',
+    (tester) async {
+      final storage = StudioStorage();
+      final recorder = ui.PictureRecorder();
+      Canvas(recorder).drawColor(const Color(0xffff0000), BlendMode.src);
+      final picture = recorder.endRecording();
+      final image = await picture.toImage(16, 16);
+      picture.dispose();
+      final photo = Uint8List.sublistView(
+        (await image.toByteData(format: ui.ImageByteFormat.png))!,
+      );
+      image.dispose();
+      final original = StudioProject(
+        id: '999000112',
+        name: 'Portable test',
+        width: 64,
+        height: 64,
+        layers: [
+          SceneLayer(
+            id: '1',
+            kind: LayerKind.image,
+            name: 'Photo',
+            path: '/synthetic/source.png',
+            mask: LayerMask.ellipse,
+            blend: LayerBlend.screen,
+            saturation: .5,
+            keys: {0: const Pose(x: .2), 7: const Pose(x: .8)},
+            easing: {0: SegmentEasing.easeIn},
+          ),
+        ],
+      );
+      final originalJson = original.encode();
+      final bundle = PortableScene.encode(original, {
+        '/synthetic/source.png': photo,
+      });
+      final created = <String>[];
+      try {
+        await storage.save(original);
+        for (var i = 0; i < 2; i++) {
+          final restored = await storage.restorePortableBytes(bundle);
+          created.add(restored.id);
+          expect(restored.id, isNot(original.id));
+          expect(created.toSet().length, i + 1);
+          expect(restored.layers.single.path, isNot('/synthetic/source.png'));
+          expect(restored.layers.single.mask, LayerMask.ellipse);
+          expect(restored.layers.single.easing[0], SegmentEasing.easeIn);
+          final secondBackup = PortableScene.decode(
+            await storage.portableBackup(restored),
+          );
+          expect(secondBackup.media.values.single, photo);
+          final codec = await ui.instantiateImageCodec(
+            await File(restored.layers.single.path!).readAsBytes(),
+          );
+          final frame = await codec.getNextFrame();
+          expect(frame.image.width, 16);
+          frame.image.dispose();
+          codec.dispose();
+        }
+        final before = (await storage.loadProjects()).length;
+        final invalid = PortableScene.encode(original, {
+          '/synthetic/source.png': Uint8List.fromList([1, 2, 3]),
+        });
+        await expectLater(
+          storage.restorePortableBytes(invalid),
+          throwsA(isA<PlatformException>()),
+        );
+        expect((await storage.loadProjects()).length, before);
+        expect(
+          (await storage.loadProjects())
+              .firstWhere((p) => p.id == original.id)
+              .encode(),
+          originalJson,
+        );
+        await expectLater(
+          StudioStorage.channel.invokeMethod<Uint8List>('readImageBytes', {
+            'path': '/etc/passwd',
+          }),
+          throwsA(isA<PlatformException>()),
+        );
+      } finally {
+        for (final id in created) {
+          await storage.delete(id);
+        }
+        await storage.delete(original.id);
       }
-      final before = (await storage.loadProjects()).length;
-      final invalid = PortableScene.encode(original, {'/synthetic/source.png': Uint8List.fromList([1,2,3])});
-      await expectLater(storage.restorePortableBytes(invalid), throwsA(isA<PlatformException>()));
-      expect((await storage.loadProjects()).length, before);
-      expect((await storage.loadProjects()).firstWhere((p) => p.id == original.id).encode(), originalJson);
-      await expectLater(StudioStorage.channel.invokeMethod<Uint8List>('readImageBytes', {'path': '/etc/passwd'}), throwsA(isA<PlatformException>()));
-    } finally {
-      for (final id in created) { await storage.delete(id); }
-      await storage.delete(original.id);
-    }
-  });
+    },
+  );
   testWidgets(
     'real Flutter create, add layer, close and reopen persisted scene',
     (tester) async {

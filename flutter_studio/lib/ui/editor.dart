@@ -773,7 +773,9 @@ class _StudioEditorState extends State<_StudioEditorSession>
             ListTile(
               leading: Icon(Icons.backup_outlined),
               title: Text('Portable scene backup'),
-              subtitle: Text('Includes original photos · up to 40 MiB of media'),
+              subtitle: Text(
+                'Includes original photos · up to 40 MiB of media',
+              ),
               onTap: () => Navigator.pop(c, 'ehproject'),
             ),
             ListTile(

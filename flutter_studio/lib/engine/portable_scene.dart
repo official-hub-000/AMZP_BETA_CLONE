@@ -35,7 +35,9 @@ class PortableScene {
       if (!tokens.containsKey(path)) {
         total += bytes.length;
         if (total > maxMediaBytes || tokens.length >= maxAssets) {
-          throw const FormatException('Backup exceeds the 40 MiB / 128 photo limit');
+          throw const FormatException(
+            'Backup exceeds the 40 MiB / 128 photo limit',
+          );
         }
         final token = 'media/${tokens.length}';
         tokens[path] = token;
@@ -43,12 +45,16 @@ class PortableScene {
       }
       layer['path'] = tokens[path];
     }
-    final result = Uint8List.fromList(utf8.encode(jsonEncode({
-      'format': 'editorshub-portable-scene',
-      'version': 1,
-      'scene': scene,
-      'media': assets,
-    })));
+    final result = Uint8List.fromList(
+      utf8.encode(
+        jsonEncode({
+          'format': 'editorshub-portable-scene',
+          'version': 1,
+          'scene': scene,
+          'media': assets,
+        }),
+      ),
+    );
     if (result.length > maxBundleBytes) {
       throw const FormatException('Backup exceeds 60 MiB');
     }
@@ -61,20 +67,24 @@ class PortableScene {
     }
     final raw = jsonDecode(utf8.decode(bytes));
     if (raw is! Map<String, dynamic> ||
-        raw['format'] != 'editorshub-portable-scene' || raw['version'] != 1) {
+        raw['format'] != 'editorshub-portable-scene' ||
+        raw['version'] != 1) {
       throw const FormatException('Not a supported EditorsHub portable scene');
     }
     final scene = raw['scene'];
     final assets = raw['media'];
-    if (scene is! Map<String, dynamic> || scene['layers'] is! List ||
+    if (scene is! Map<String, dynamic> ||
+        scene['layers'] is! List ||
         (scene['layers'] as List).length > maxLayers ||
-        assets is! Map<String, dynamic> || assets.length > maxAssets) {
+        assets is! Map<String, dynamic> ||
+        assets.length > maxAssets) {
       throw const FormatException('Invalid or oversized portable scene');
     }
     final media = <String, Uint8List>{};
     var total = 0;
     for (final entry in assets.entries) {
-      if (!RegExp(r'^media/[0-9]{1,3}$').hasMatch(entry.key) || entry.value is! String) {
+      if (!RegExp(r'^media/[0-9]{1,3}$').hasMatch(entry.key) ||
+          entry.value is! String) {
         throw const FormatException('Invalid photo reference');
       }
       final value = base64Decode(entry.value as String);

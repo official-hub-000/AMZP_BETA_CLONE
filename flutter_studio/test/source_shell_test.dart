@@ -174,7 +174,12 @@ void main() {
           .firstWhere((p) => p.id != original.id);
       expect(copy.name, 'Original scene (copy)');
       expect(copy.layers.single.toJson(), original.layers.single.toJson());
-      await tester.tap(find.byTooltip('Options for Original scene (copy)'));
+      await tester.scrollUntilVisible(
+        find.byTooltip('Options for Original scene (copy)').hitTestable(),
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.byTooltip('Options for Original scene (copy)').hitTestable());
       await tester.pumpAndSettle();
       await tester.tap(find.text('Rename project'));
       await tester.pumpAndSettle();
