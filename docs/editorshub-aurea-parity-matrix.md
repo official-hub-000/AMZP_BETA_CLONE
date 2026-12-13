@@ -40,7 +40,7 @@ per-command tracing under the baseline above.
 | 3D/Labs/camera/material workflows | Scene3D and layer inspectors | Not implemented. No source templates imported that depend on unsupported render types. |
 | Undo/redo and draft persistence | Editor command bar and controller | Scene snapshots/autosave/private atomic project storage exist. Native format conversion and process-death recovery need qualification. |
 | Export/save destinations | Export sheets | Real PNG and silent H264 MP4 exist; source dialog parity, audio/video inputs, device capability negotiation and long export stress remain open. |
-| Portable backup/restore / legacy projects | Project import/export | JSON export is not a portable media bundle; restore/conversion missing. Never overwrite original project data. |
+| Portable backup/restore / legacy projects | Project import/export | 0.5.0 implements self-contained .ehproject photo-scene bundles and restore to a new ID/private media. This is a bounded independent-engine format, not legacy conversion. Picker/provider and large-backup device qualification remain open. Never overwrite original project data. |
 | Settings/theme | SettingsTab | 0.3.0 adds private local persistence for appearance. Remaining original settings need semantic audit; do not add fake switches. |
 | Local profile | UserTab | Local display name is editable/persisted in 0.3.0; explicitly not a login. No account credentials or remote service configured. |
 | About | AboutTab | EditorsHub identity/limits present; full source layout/notice/license presentation still open. |

@@ -20,3 +20,6 @@ reference-analysis/drive-backup.json
 !reference-analysis/native-requirements.lock
 __pycache__/
 *.pyc
+
+# Private external recovery file IDs
+reference-analysis/recovery-private.json

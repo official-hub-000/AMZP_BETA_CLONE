@@ -43,9 +43,15 @@ is **EditorsHub Next**. It can coexist with the legacy app.
   or semiplanar YUV420, and muxes real MP4. Codec failures/cancellation are reported;
   validates frame count, timestamps, dimensions and actual first-frame decoding;
   no success message before the destination picker finishes writing.
+- Portable scene backup (`.ehproject`, versioned JSON) includes original photo
+  bytes with deduplicated media references. Restore from Home creates a unique
+  new document ID and app-private media, never overwrites an existing draft, and
+  rejects missing/external media or unsupported versions. Native staging rolls
+  back on failure. Bounds: 40 MiB total photos, 60 MiB bundle, 128 unique photos,
+  1,000 layers. This does not convert legacy/native projects. Keep backups in a
+  user-chosen external location; app-private storage alone is not a backup.
 - JSON document export for inspecting/backing up the scene model. **Not a portable
-  project bundle:** photos are device-local paths; JSON restore/import and media
-  bundling are not implemented yet. Do not use this as the only backup of media.
+  project bundle:** photos are device-local paths; Use Portable scene backup instead when you need a self-contained copy.
 
 ## Not implemented
 
@@ -53,7 +59,7 @@ A full replacement needs substantial additional development: video and audio
 source tracks, waveform/scrubbing/audio synchronization, audio mixing/export,
 advanced effects/freeform masks, easing graph editing, text shaping controls and
 fonts, vector import, 3D, AI tools, legacy project conversion, media relinking,
-portable project import/export,
+broader portable formats/media relinking,
 production signing/release engineering, accessibility/device/performance coverage.
 No existing Alight Motion/AMZP project compatibility is implied. The original app
 and data must be kept intact. No uninstall or data-clearing migration is needed.
@@ -123,3 +129,11 @@ controls, plus a keyboard-aware creation bottom sheet. This does not complete
 video/audio source editing, advanced effects, original project conversion or
 exact Aurea screen parity. See `docs/flutter-studio-0.4.0-validation.md` for the
 exact tested source/run and limitations. The original app and drafts are intact.
+
+## 0.5.0 portable scene increment
+
+Adds self-contained photo-scene backup/restore to the independent engine. The
+Android storage and picker bridge is still separate from the original app.
+See `docs/flutter-studio-0.5.0-validation.md` for exact executed acceptance and
+remaining limits. Video/audio editing and complete legacy/Aurea parity are not
+implemented by this increment.

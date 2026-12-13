@@ -179,7 +179,9 @@ void main() {
         100,
         scrollable: find.byType(Scrollable).first,
       );
-      await tester.tap(find.byTooltip('Options for Original scene (copy)').hitTestable());
+      await tester.tap(
+        find.byTooltip('Options for Original scene (copy)').hitTestable(),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Rename project'));
       await tester.pumpAndSettle();
