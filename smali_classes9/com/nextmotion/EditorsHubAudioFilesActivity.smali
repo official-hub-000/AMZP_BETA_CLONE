@@ -232,6 +232,14 @@
 
     .prologue
     .line 33
+    const-string v0, "all_files_open"
+
+    const-string v1, "Launching Android picker; external window not captured"
+
+    const/4 v2, 0x0
+
+    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
     new-instance v0, Landroid/content/Intent;
 
     const-string v1, "android.intent.action.OPEN_DOCUMENT"
@@ -266,15 +274,15 @@
 
     const/16 v1, 0x20
 
-    :try_start_23
+    :try_start_2b
     invoke-virtual {p0, v0, v1}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->startActivityForResult(Landroid/content/Intent;I)V
-    :try_end_26
-    .catch Ljava/lang/RuntimeException; {:try_start_23 .. :try_end_26} :catch_27
+    :try_end_2e
+    .catch Ljava/lang/RuntimeException; {:try_start_2b .. :try_end_2e} :catch_2f
 
-    :goto_26
+    :goto_2e
     return-void
 
-    :catch_27
+    :catch_2f
     move-exception v0
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioFilesActivity;->status:Landroid/widget/TextView;
@@ -283,7 +291,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    goto :goto_26
+    goto :goto_2e
 .end method
 
 .method private button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)V
@@ -383,10 +391,53 @@
 .end method
 
 .method private choose(Landroid/net/Uri;I)V
-    .registers 5
+    .registers 7
 
     .prologue
+    const/4 v1, 0x1
+
     .line 35
+    const-string v2, "recording_selected"
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v3, "scheme="
+
+    invoke-direct {v0, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p1}, Landroid/net/Uri;->getScheme()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v3, "; readFlag="
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    and-int/lit8 v0, p2, 0x1
+
+    if-eqz v0, :cond_3b
+
+    move v0, v1
+
+    :goto_1d
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v3, 0x0
+
+    invoke-static {v2, v0, v3}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
     invoke-virtual {p1}, Landroid/net/Uri;->toString()Ljava/lang/String;
 
     move-result-object v0
@@ -395,7 +446,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_12
+    if-nez v0, :cond_3d
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioFilesActivity;->status:Landroid/widget/TextView;
 
@@ -403,25 +454,30 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    :goto_11
+    :goto_3a
     return-void
 
-    :cond_12
+    :cond_3b
+    const/4 v0, 0x0
+
+    goto :goto_1d
+
+    :cond_3d
     and-int/lit8 v0, p2, 0x1
 
-    if-eqz v0, :cond_1d
+    if-eqz v0, :cond_48
 
-    :try_start_16
+    :try_start_41
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->getContentResolver()Landroid/content/ContentResolver;
 
-    move-result-object v1
+    move-result-object v2
 
-    invoke-virtual {v1, p1, v0}, Landroid/content/ContentResolver;->takePersistableUriPermission(Landroid/net/Uri;I)V
-    :try_end_1d
-    .catch Ljava/lang/SecurityException; {:try_start_16 .. :try_end_1d} :catch_45
+    invoke-virtual {v2, p1, v0}, Landroid/content/ContentResolver;->takePersistableUriPermission(Landroid/net/Uri;I)V
+    :try_end_48
+    .catch Ljava/lang/SecurityException; {:try_start_41 .. :try_end_48} :catch_6f
 
-    :cond_1d
-    :goto_1d
+    :cond_48
+    :goto_48
     new-instance v0, Landroid/content/Intent;
 
     invoke-direct {v0}, Landroid/content/Intent;-><init>()V
@@ -429,8 +485,6 @@
     invoke-virtual {v0, p1}, Landroid/content/Intent;->setData(Landroid/net/Uri;)Landroid/content/Intent;
 
     move-result-object v0
-
-    const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
@@ -446,25 +500,25 @@
 
     and-int/lit8 v1, p2, 0x40
 
-    if-eqz v1, :cond_3d
+    if-eqz v1, :cond_67
 
     const/16 v1, 0x40
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    :cond_3d
+    :cond_67
     const/4 v1, -0x1
 
     invoke-virtual {p0, v1, v0}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->setResult(ILandroid/content/Intent;)V
 
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->finish()V
 
-    goto :goto_11
+    goto :goto_3a
 
-    :catch_45
+    :catch_6f
     move-exception v0
 
-    goto :goto_1d
+    goto :goto_48
 .end method
 
 .method private dp(F)I
@@ -709,27 +763,71 @@
 
 # virtual methods
 .method protected onActivityResult(IILandroid/content/Intent;)V
-    .registers 6
+    .registers 8
 
     .prologue
+    const/16 v3, 0x20
+
     .line 34
     invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onActivityResult(IILandroid/content/Intent;)V
 
-    const/16 v0, 0x20
+    if-ne p1, v3, :cond_2f
 
-    if-ne p1, v0, :cond_1d
+    const-string v1, "all_files_result"
 
-    const/4 v0, -0x1
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    if-ne p2, v0, :cond_1d
+    const-string v2, "result="
 
-    if-eqz p3, :cond_1d
+    invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, "; hasData="
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    if-eqz p3, :cond_48
 
     invoke-virtual {p3}, Landroid/content/Intent;->getData()Landroid/net/Uri;
 
     move-result-object v0
 
-    if-eqz v0, :cond_1d
+    if-eqz v0, :cond_48
+
+    const/4 v0, 0x1
+
+    :goto_23
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v2, 0x0
+
+    invoke-static {v1, v0, v2}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    :cond_2f
+    if-ne p1, v3, :cond_47
+
+    const/4 v0, -0x1
+
+    if-ne p2, v0, :cond_47
+
+    if-eqz p3, :cond_47
+
+    invoke-virtual {p3}, Landroid/content/Intent;->getData()Landroid/net/Uri;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_47
 
     invoke-virtual {p3}, Landroid/content/Intent;->getData()Landroid/net/Uri;
 
@@ -741,8 +839,13 @@
 
     invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->choose(Landroid/net/Uri;I)V
 
-    :cond_1d
+    :cond_47
     return-void
+
+    :cond_48
+    const/4 v0, 0x0
+
+    goto :goto_23
 .end method
 
 .method protected onCreate(Landroid/os/Bundle;)V
@@ -1087,7 +1190,7 @@
 .end method
 
 .method public onRequestPermissionsResult(I[Ljava/lang/String;[I)V
-    .registers 6
+    .registers 7
 
     .prologue
     .line 32
@@ -1101,17 +1204,41 @@
     return-void
 
     :cond_8
+    const-string v0, "audio_permission"
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "granted="
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-direct {p0}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->granted()Z
+
+    move-result v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->granted()Z
 
     move-result v0
 
-    if-eqz v0, :cond_12
+    if-eqz v0, :cond_2b
 
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->load()V
 
     goto :goto_7
 
-    :cond_12
+    :cond_2b
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioFilesActivity;->status:Landroid/widget/TextView;
 
     const-string v1, "Audio permission denied. Use Browse ALL files, or allow Audio in App settings. Recorder-private files require Share/Export."

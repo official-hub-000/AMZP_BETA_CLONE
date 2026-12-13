@@ -1554,17 +1554,23 @@
 
     .prologue
     .line 55
+    const-string v0, "audio_session_error"
+
+    const-string v1, "Operation failed"
+
+    invoke-static {v0, v1, p1}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->status:Landroid/widget/TextView;
 
     invoke-virtual {p1}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
 
     move-result-object v0
 
-    if-nez v0, :cond_1c
+    if-nez v0, :cond_23
 
     const-string v0, "Audio operation failed"
 
-    :goto_a
+    :goto_11
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->status:Landroid/widget/TextView;
@@ -1583,12 +1589,12 @@
 
     return-void
 
-    :cond_1c
+    :cond_23
     invoke-virtual {p1}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
 
     move-result-object v0
 
-    goto :goto_a
+    goto :goto_11
 .end method
 
 .method private export(Landroid/net/Uri;)V
@@ -1893,13 +1899,24 @@
 .end method
 
 .method private importAudio(Landroid/net/Uri;Ljava/io/File;)V
-    .registers 5
+    .registers 6
 
     .prologue
     .line 70
+    const-string v1, "session_import_requested"
+
+    if-nez p2, :cond_19
+
+    const-string v0, "Selected provider recording"
+
+    :goto_6
+    const/4 v2, 0x0
+
+    invoke-static {v1, v0, v2}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->session:Lcom/nextmotion/EditorsHubAudioSession;
 
-    if-nez v0, :cond_f
+    if-nez v0, :cond_1c
 
     new-instance v0, Ljava/io/IOException;
 
@@ -1909,10 +1926,15 @@
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->error(Ljava/lang/Exception;)V
 
-    :goto_e
+    :goto_18
     return-void
 
-    :cond_f
+    :cond_19
+    const-string v0, "Legacy draft"
+
+    goto :goto_6
+
+    :cond_1c
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->state:Lcom/nextmotion/EditorsHubAudioSession$State;
 
     iget-object v0, v0, Lcom/nextmotion/EditorsHubAudioSession$State;->tracks:Ljava/util/ArrayList;
@@ -1923,7 +1945,7 @@
 
     const/16 v1, 0x10
 
-    if-lt v0, v1, :cond_26
+    if-lt v0, v1, :cond_33
 
     new-instance v0, Ljava/io/IOException;
 
@@ -1933,9 +1955,9 @@
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->error(Ljava/lang/Exception;)V
 
-    goto :goto_e
+    goto :goto_18
 
-    :cond_26
+    :cond_33
     const/4 v0, 0x1
 
     const-string v1, "Importing to disk\u2026"
@@ -1950,7 +1972,7 @@
 
     invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
-    goto :goto_e
+    goto :goto_18
 .end method
 
 .method private label(Ljava/lang/String;II)Landroid/widget/TextView;

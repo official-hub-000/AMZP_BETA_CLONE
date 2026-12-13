@@ -23,7 +23,7 @@
     .end annotation
 
     .prologue
-    .line 61
+    .line 79
     const/16 v0, 0x1f40
 
     if-lt p0, v0, :cond_f
@@ -1085,8 +1085,8 @@
     goto/16 :goto_14b
 .end method
 
-.method public static decodeTo(Landroid/content/Context;Landroid/net/Uri;Ljava/io/File;Lcom/nextmotion/EditorsHubAudioStream$Progress;)V
-    .registers 30
+.method private static decodeLocal(Ljava/io/File;Ljava/io/File;Lcom/nextmotion/EditorsHubAudioStream$Progress;)V
+    .registers 29
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/io/IOException;
@@ -1094,36 +1094,21 @@
     .end annotation
 
     .prologue
-    .line 42
-    invoke-virtual/range {p0 .. p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
-
-    move-result-object v4
-
-    move-object/from16 v0, p1
-
-    invoke-virtual {v4, v0}, Landroid/content/ContentResolver;->openInputStream(Landroid/net/Uri;)Ljava/io/InputStream;
-
-    move-result-object v4
-
-    if-nez v4, :cond_14
-
-    new-instance v4, Ljava/io/IOException;
-
-    const-string v5, "Cannot read audio document"
-
-    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
-
-    throw v4
-
-    :cond_14
+    .line 55
     new-instance v5, Ljava/io/BufferedInputStream;
+
+    new-instance v4, Ljava/io/FileInputStream;
+
+    move-object/from16 v0, p0
+
+    invoke-direct {v4, v0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
 
     invoke-direct {v5, v4}, Ljava/io/BufferedInputStream;-><init>(Ljava/io/InputStream;)V
 
-    .line 43
+    .line 56
     const/16 v4, 0xc
 
-    :try_start_1b
+    :try_start_e
     invoke-virtual {v5, v4}, Ljava/io/BufferedInputStream;->mark(I)V
 
     const/16 v4, 0xc
@@ -1132,10 +1117,10 @@
 
     const/4 v4, 0x0
 
-    :goto_23
+    :goto_16
     const/16 v7, 0xc
 
-    if-ge v4, v7, :cond_2f
+    if-ge v4, v7, :cond_22
 
     rsub-int/lit8 v7, v4, 0xc
 
@@ -1143,50 +1128,106 @@
 
     move-result v7
 
-    if-gtz v7, :cond_46
+    if-gtz v7, :cond_47
 
-    :cond_2f
+    :cond_22
     invoke-virtual {v5}, Ljava/io/BufferedInputStream;->reset()V
 
     invoke-static {v6, v4}, Lcom/nextmotion/EditorsHubAudioStream;->waveHeader([BI)Z
 
     move-result v4
 
-    if-eqz v4, :cond_4d
+    if-eqz v4, :cond_5d
 
-    move-object/from16 v0, p2
+    .line 57
+    const-string v4, "wave_inspect"
 
-    move-object/from16 v1, p3
+    const-string v6, "WAV/RF64 header detected"
+
+    const/4 v7, 0x0
+
+    invoke-static {v4, v6, v7}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+    :try_end_33
+    .catchall {:try_start_e .. :try_end_33} :catchall_4f
+
+    .line 58
+    const/4 v4, 0x1
+
+    :try_start_34
+    invoke-static/range {p0 .. p0}, Lcom/nextmotion/EditorsHubAudioStream;->inspect(Ljava/io/File;)Lcom/nextmotion/EditorsHubAudioStream$Info;
+    :try_end_37
+    .catch Ljava/io/IOException; {:try_start_34 .. :try_end_37} :catch_49
+    .catchall {:try_start_34 .. :try_end_37} :catchall_4f
+
+    .line 60
+    :goto_37
+    if-eqz v4, :cond_5d
+
+    :try_start_39
+    move-object/from16 v0, p1
+
+    move-object/from16 v1, p2
 
     invoke-static {v5, v0, v1}, Lcom/nextmotion/EditorsHubAudioStream;->copy(Ljava/io/InputStream;Ljava/io/File;Lcom/nextmotion/EditorsHubAudioStream$Progress;)V
 
-    invoke-static/range {p2 .. p2}, Lcom/nextmotion/EditorsHubAudioStream;->inspect(Ljava/io/File;)Lcom/nextmotion/EditorsHubAudioStream$Info;
-    :try_end_42
-    .catchall {:try_start_1b .. :try_end_42} :catchall_48
+    invoke-static/range {p1 .. p1}, Lcom/nextmotion/EditorsHubAudioStream;->inspect(Ljava/io/File;)Lcom/nextmotion/EditorsHubAudioStream$Info;
+    :try_end_43
+    .catchall {:try_start_39 .. :try_end_43} :catchall_4f
 
+    .line 61
     invoke-virtual {v5}, Ljava/io/BufferedInputStream;->close()V
 
-    .line 60
-    :goto_45
+    .line 78
+    :goto_46
     return-void
 
-    .line 43
-    :cond_46
+    .line 56
+    :cond_47
     add-int/2addr v4, v7
 
-    goto :goto_23
+    goto :goto_16
 
-    :catchall_48
+    .line 59
+    :catch_49
+    move-exception v6
+
+    :try_start_4a
+    instance-of v4, v6, Ljava/io/InterruptedIOException;
+
+    if-eqz v4, :cond_54
+
+    throw v6
+    :try_end_4f
+    .catchall {:try_start_4a .. :try_end_4f} :catchall_4f
+
+    .line 61
+    :catchall_4f
     move-exception v4
 
     invoke-virtual {v5}, Ljava/io/BufferedInputStream;->close()V
 
     throw v4
 
-    :cond_4d
+    .line 59
+    :cond_54
+    const/4 v4, 0x0
+
+    :try_start_55
+    const-string v7, "wave_platform_fallback"
+
+    const-string v8, "Trying Android codec for WAV encoding unsupported by direct reader"
+
+    invoke-static {v7, v8, v6}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+    :try_end_5c
+    .catchall {:try_start_55 .. :try_end_5c} :catchall_4f
+
+    goto :goto_37
+
+    .line 61
+    :cond_5d
     invoke-virtual {v5}, Ljava/io/BufferedInputStream;->close()V
 
-    .line 44
+    .line 62
     new-instance v21, Landroid/media/MediaExtractor;
 
     invoke-direct/range {v21 .. v21}, Landroid/media/MediaExtractor;-><init>()V
@@ -1197,17 +1238,23 @@
 
     const/4 v5, 0x0
 
-    .line 45
-    const/4 v4, 0x0
+    .line 63
+    :try_start_68
+    const-string v4, "extractor_open"
 
-    :try_start_59
+    const-string v6, "Reading staged local file (pipe/unknown length safe)"
+
+    const/4 v8, 0x0
+
+    invoke-static {v4, v6, v8}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    invoke-virtual/range {p0 .. p0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v4
+
     move-object/from16 v0, v21
 
-    move-object/from16 v1, p0
-
-    move-object/from16 v2, p1
-
-    invoke-virtual {v0, v1, v2, v4}, Landroid/media/MediaExtractor;->setDataSource(Landroid/content/Context;Landroid/net/Uri;Ljava/util/Map;)V
+    invoke-virtual {v0, v4}, Landroid/media/MediaExtractor;->setDataSource(Ljava/lang/String;)V
 
     const/4 v6, 0x0
 
@@ -1215,17 +1262,17 @@
 
     move v8, v4
 
-    :goto_65
+    :goto_7c
     invoke-virtual/range {v21 .. v21}, Landroid/media/MediaExtractor;->getTrackCount()I
 
     move-result v4
 
-    if-lt v8, v4, :cond_96
+    if-lt v8, v4, :cond_ad
 
     move-object v4, v6
 
-    :goto_6c
-    if-nez v4, :cond_c3
+    :goto_83
+    if-nez v4, :cond_da
 
     new-instance v4, Ljava/io/IOException;
 
@@ -1234,19 +1281,19 @@
     invoke-direct {v4, v6}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw v4
-    :try_end_76
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_59 .. :try_end_76} :catch_76
-    .catch Ljava/lang/IllegalStateException; {:try_start_59 .. :try_end_76} :catch_b2
-    .catchall {:try_start_59 .. :try_end_76} :catchall_2fa
+    :try_end_8d
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_68 .. :try_end_8d} :catch_8d
+    .catch Ljava/lang/IllegalStateException; {:try_start_68 .. :try_end_8d} :catch_c9
+    .catchall {:try_start_68 .. :try_end_8d} :catchall_345
 
-    .line 58
-    :catch_76
+    .line 76
+    :catch_8d
     move-exception v4
 
     move v6, v5
 
-    :goto_78
-    :try_start_78
+    :goto_8f
+    :try_start_8f
     new-instance v5, Ljava/io/IOException;
 
     const-string v8, "Unsupported audio format"
@@ -1254,52 +1301,52 @@
     invoke-direct {v5, v8, v4}, Ljava/io/IOException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     throw v5
-    :try_end_80
-    .catchall {:try_start_78 .. :try_end_80} :catchall_80
+    :try_end_97
+    .catchall {:try_start_8f .. :try_end_97} :catchall_97
 
-    .line 59
-    :catchall_80
+    .line 77
+    :catchall_97
     move-exception v4
 
     move v12, v6
 
     move-object v13, v7
 
-    :goto_83
-    if-eqz v11, :cond_88
+    :goto_9a
+    if-eqz v11, :cond_9f
 
-    :try_start_85
+    :try_start_9c
     invoke-virtual {v11}, Lcom/nextmotion/EditorsHubAudioStream$Sink;->close()V
-    :try_end_88
-    .catch Ljava/io/IOException; {:try_start_85 .. :try_end_88} :catch_2eb
+    :try_end_9f
+    .catch Ljava/io/IOException; {:try_start_9c .. :try_end_9f} :catch_336
 
-    :cond_88
-    :goto_88
-    if-eqz v13, :cond_92
+    :cond_9f
+    :goto_9f
+    if-eqz v13, :cond_a9
 
-    if-eqz v12, :cond_8f
+    if-eqz v12, :cond_a6
 
-    :try_start_8c
+    :try_start_a3
     invoke-virtual {v13}, Landroid/media/MediaCodec;->stop()V
-    :try_end_8f
-    .catch Ljava/lang/RuntimeException; {:try_start_8c .. :try_end_8f} :catch_2ee
+    :try_end_a6
+    .catch Ljava/lang/RuntimeException; {:try_start_a3 .. :try_end_a6} :catch_339
 
-    :cond_8f
-    :goto_8f
-    :try_start_8f
+    :cond_a6
+    :goto_a6
+    :try_start_a6
     invoke-virtual {v13}, Landroid/media/MediaCodec;->release()V
-    :try_end_92
-    .catch Ljava/lang/RuntimeException; {:try_start_8f .. :try_end_92} :catch_2f1
+    :try_end_a9
+    .catch Ljava/lang/RuntimeException; {:try_start_a6 .. :try_end_a9} :catch_33c
 
-    :cond_92
-    :goto_92
+    :cond_a9
+    :goto_a9
     invoke-virtual/range {v21 .. v21}, Landroid/media/MediaExtractor;->release()V
 
     throw v4
 
-    .line 45
-    :cond_96
-    :try_start_96
+    .line 63
+    :cond_ad
+    :try_start_ad
     move-object/from16 v0, v21
 
     invoke-virtual {v0, v8}, Landroid/media/MediaExtractor;->getTrackFormat(I)Landroid/media/MediaFormat;
@@ -1312,7 +1359,7 @@
 
     move-result-object v9
 
-    if-eqz v9, :cond_bf
+    if-eqz v9, :cond_d6
 
     const-string v10, "audio/"
 
@@ -1320,28 +1367,28 @@
 
     move-result v9
 
-    if-eqz v9, :cond_bf
+    if-eqz v9, :cond_d6
 
     move-object/from16 v0, v21
 
     invoke-virtual {v0, v8}, Landroid/media/MediaExtractor;->selectTrack(I)V
-    :try_end_b1
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_96 .. :try_end_b1} :catch_76
-    .catch Ljava/lang/IllegalStateException; {:try_start_96 .. :try_end_b1} :catch_b2
-    .catchall {:try_start_96 .. :try_end_b1} :catchall_2fa
+    :try_end_c8
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_ad .. :try_end_c8} :catch_8d
+    .catch Ljava/lang/IllegalStateException; {:try_start_ad .. :try_end_c8} :catch_c9
+    .catchall {:try_start_ad .. :try_end_c8} :catchall_345
 
-    goto :goto_6c
+    goto :goto_83
 
-    .line 58
-    :catch_b2
+    .line 76
+    :catch_c9
     move-exception v4
 
     move v12, v5
 
     move-object v13, v7
 
-    :goto_b5
-    :try_start_b5
+    :goto_cc
+    :try_start_cc
     new-instance v5, Ljava/io/IOException;
 
     const-string v6, "Platform audio decoder failed"
@@ -1349,25 +1396,25 @@
     invoke-direct {v5, v6, v4}, Ljava/io/IOException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     throw v5
-    :try_end_bd
-    .catchall {:try_start_b5 .. :try_end_bd} :catchall_bd
+    :try_end_d4
+    .catchall {:try_start_cc .. :try_end_d4} :catchall_d4
 
-    .line 59
-    :catchall_bd
+    .line 77
+    :catchall_d4
     move-exception v4
 
-    goto :goto_83
+    goto :goto_9a
 
-    .line 45
-    :cond_bf
+    .line 63
+    :cond_d6
     add-int/lit8 v4, v8, 0x1
 
     move v8, v4
 
-    goto :goto_65
+    goto :goto_7c
 
-    :cond_c3
-    :try_start_c3
+    :cond_da
+    :try_start_da
     const-string v6, "sample-rate"
 
     invoke-virtual {v4, v6}, Landroid/media/MediaFormat;->getInteger(Ljava/lang/String;)I
@@ -1386,7 +1433,57 @@
 
     invoke-static {v10, v9, v6}, Lcom/nextmotion/EditorsHubAudioStream;->format(III)V
 
-    .line 46
+    .line 64
+    const-string v6, "codec_configure"
+
+    new-instance v12, Ljava/lang/StringBuilder;
+
+    const-string v13, "mime"
+
+    invoke-virtual {v4, v13}, Landroid/media/MediaFormat;->getString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v13
+
+    invoke-static {v13}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v13
+
+    invoke-direct {v12, v13}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    const-string v13, " / "
+
+    invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v12
+
+    invoke-virtual {v12, v10}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v12
+
+    const-string v13, " Hz / "
+
+    invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v12
+
+    invoke-virtual {v12, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v12
+
+    const-string v13, " channels"
+
+    invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v12
+
+    invoke-virtual {v12}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v12
+
+    const/4 v13, 0x0
+
+    invoke-static {v6, v12, v13}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
     const-string v6, "mime"
 
     invoke-virtual {v4, v6}, Landroid/media/MediaFormat;->getString(Ljava/lang/String;)Ljava/lang/String;
@@ -1394,10 +1491,10 @@
     move-result-object v6
 
     invoke-static {v6}, Landroid/media/MediaCodec;->createDecoderByType(Ljava/lang/String;)Landroid/media/MediaCodec;
-    :try_end_de
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_c3 .. :try_end_de} :catch_76
-    .catch Ljava/lang/IllegalStateException; {:try_start_c3 .. :try_end_de} :catch_b2
-    .catchall {:try_start_c3 .. :try_end_de} :catchall_2fa
+    :try_end_128
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_da .. :try_end_128} :catch_8d
+    .catch Ljava/lang/IllegalStateException; {:try_start_da .. :try_end_128} :catch_c9
+    .catchall {:try_start_da .. :try_end_128} :catchall_345
 
     move-result-object v13
 
@@ -1407,14 +1504,14 @@
 
     const/4 v12, 0x0
 
-    :try_start_e2
+    :try_start_12c
     invoke-virtual {v13, v4, v6, v7, v12}, Landroid/media/MediaCodec;->configure(Landroid/media/MediaFormat;Landroid/view/Surface;Landroid/media/MediaCrypto;I)V
 
     invoke-virtual {v13}, Landroid/media/MediaCodec;->start()V
-    :try_end_e8
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_e2 .. :try_end_e8} :catch_30f
-    .catch Ljava/lang/IllegalStateException; {:try_start_e2 .. :try_end_e8} :catch_307
-    .catchall {:try_start_e2 .. :try_end_e8} :catchall_2ff
+    :try_end_132
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_12c .. :try_end_132} :catch_35a
+    .catch Ljava/lang/IllegalStateException; {:try_start_12c .. :try_end_132} :catch_352
+    .catchall {:try_start_12c .. :try_end_132} :catchall_34a
 
     const/4 v12, 0x1
 
@@ -1422,7 +1519,7 @@
 
     const/4 v6, 0x0
 
-    :try_start_eb
+    :try_start_135
     new-instance v22, Landroid/media/MediaCodec$BufferInfo;
 
     invoke-direct/range {v22 .. v22}, Landroid/media/MediaCodec$BufferInfo;-><init>()V
@@ -1447,13 +1544,13 @@
 
     move/from16 v20, v10
 
-    .line 47
-    :cond_103
-    :goto_103
-    if-eqz v15, :cond_114
+    .line 65
+    :cond_14d
+    :goto_14d
+    if-eqz v15, :cond_15e
 
-    .line 57
-    if-nez v11, :cond_2d6
+    .line 75
+    if-nez v11, :cond_321
 
     new-instance v4, Ljava/io/IOException;
 
@@ -1463,18 +1560,18 @@
 
     throw v4
 
-    .line 58
-    :catch_10f
+    .line 76
+    :catch_159
     move-exception v4
 
     move v6, v12
 
     move-object v7, v13
 
-    goto/16 :goto_78
+    goto/16 :goto_8f
 
-    .line 47
-    :cond_114
+    .line 65
+    :cond_15e
     invoke-static {}, Lcom/nextmotion/EditorsHubAudioStream;->cancel()V
 
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
@@ -1487,7 +1584,7 @@
 
     cmp-long v4, v4, v6
 
-    if-lez v4, :cond_12d
+    if-lez v4, :cond_178
 
     new-instance v4, Ljava/io/IOException;
 
@@ -1497,15 +1594,15 @@
 
     throw v4
 
-    .line 58
-    :catch_12b
+    .line 76
+    :catch_175
     move-exception v4
 
-    goto :goto_b5
+    goto/16 :goto_cc
 
-    .line 48
-    :cond_12d
-    if-nez v14, :cond_15c
+    .line 66
+    :cond_178
+    if-nez v14, :cond_1a7
 
     const-wide/16 v4, 0x2710
 
@@ -1513,13 +1610,13 @@
 
     move-result v5
 
-    if-ltz v5, :cond_15c
+    if-ltz v5, :cond_1a7
 
     invoke-virtual {v13, v5}, Landroid/media/MediaCodec;->getInputBuffer(I)Ljava/nio/ByteBuffer;
 
     move-result-object v4
 
-    if-nez v4, :cond_145
+    if-nez v4, :cond_190
 
     new-instance v4, Ljava/io/IOException;
 
@@ -1529,7 +1626,7 @@
 
     throw v4
 
-    :cond_145
+    :cond_190
     invoke-virtual {v4}, Ljava/nio/ByteBuffer;->clear()Ljava/nio/Buffer;
 
     const/4 v6, 0x0
@@ -1540,7 +1637,7 @@
 
     move-result v7
 
-    if-gez v7, :cond_19a
+    if-gez v7, :cond_1e5
 
     const/4 v6, 0x0
 
@@ -1558,9 +1655,9 @@
 
     move v14, v4
 
-    .line 49
-    :cond_15c
-    :goto_15c
+    .line 67
+    :cond_1a7
+    :goto_1a7
     const-wide/16 v4, 0x2710
 
     move-object/from16 v0, v22
@@ -1569,12 +1666,12 @@
 
     move-result v24
 
-    .line 50
+    .line 68
     const/4 v4, -0x2
 
     move/from16 v0, v24
 
-    if-ne v0, v4, :cond_1d0
+    if-ne v0, v4, :cond_21b
 
     invoke-virtual {v13}, Landroid/media/MediaCodec;->getOutputFormat()Landroid/media/MediaFormat;
 
@@ -1598,7 +1695,7 @@
 
     move-result v7
 
-    if-eqz v7, :cond_1b0
+    if-eqz v7, :cond_1fb
 
     const-string v7, "pcm-encoding"
 
@@ -1606,18 +1703,18 @@
 
     move-result v4
 
-    :goto_187
+    :goto_1d2
     const/16 v7, 0x10
 
     invoke-static {v6, v5, v7}, Lcom/nextmotion/EditorsHubAudioStream;->format(III)V
 
     const/4 v7, 0x2
 
-    if-eq v4, v7, :cond_1b2
+    if-eq v4, v7, :cond_1fd
 
     const/4 v7, 0x4
 
-    if-eq v4, v7, :cond_1b2
+    if-eq v4, v7, :cond_1fd
 
     new-instance v4, Ljava/io/IOException;
 
@@ -1627,8 +1724,8 @@
 
     throw v4
 
-    .line 48
-    :cond_19a
+    .line 66
+    :cond_1e5
     const/4 v6, 0x0
 
     const-wide/16 v8, 0x0
@@ -1651,30 +1748,30 @@
 
     invoke-virtual/range {v21 .. v21}, Landroid/media/MediaExtractor;->advance()Z
 
-    goto :goto_15c
+    goto :goto_1a7
 
-    .line 50
-    :cond_1b0
+    .line 68
+    :cond_1fb
     const/4 v4, 0x2
 
-    goto :goto_187
+    goto :goto_1d2
 
-    :cond_1b2
-    if-eqz v11, :cond_1c8
+    :cond_1fd
+    if-eqz v11, :cond_213
 
     move/from16 v0, v20
 
-    if-ne v6, v0, :cond_1c0
+    if-ne v6, v0, :cond_20b
 
     move/from16 v0, v19
 
-    if-ne v5, v0, :cond_1c0
+    if-ne v5, v0, :cond_20b
 
     move/from16 v0, v18
 
-    if-eq v4, v0, :cond_1c8
+    if-eq v4, v0, :cond_213
 
-    :cond_1c0
+    :cond_20b
     new-instance v4, Ljava/io/IOException;
 
     const-string v5, "Changing stream format not supported"
@@ -1682,30 +1779,30 @@
     invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw v4
-    :try_end_1c8
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_eb .. :try_end_1c8} :catch_10f
-    .catch Ljava/lang/IllegalStateException; {:try_start_eb .. :try_end_1c8} :catch_12b
-    .catchall {:try_start_eb .. :try_end_1c8} :catchall_bd
+    :try_end_213
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_135 .. :try_end_213} :catch_159
+    .catch Ljava/lang/IllegalStateException; {:try_start_135 .. :try_end_213} :catch_175
+    .catchall {:try_start_135 .. :try_end_213} :catchall_d4
 
-    :cond_1c8
+    :cond_213
     move/from16 v18, v4
 
     move/from16 v19, v5
 
     move/from16 v20, v6
 
-    goto/16 :goto_103
+    goto/16 :goto_14d
 
-    .line 51
-    :cond_1d0
-    if-ltz v24, :cond_103
+    .line 69
+    :cond_21b
+    if-ltz v24, :cond_14d
 
-    :try_start_1d2
+    :try_start_21d
     move-object/from16 v0, v22
 
     iget v4, v0, Landroid/media/MediaCodec$BufferInfo;->size:I
 
-    if-lez v4, :cond_31a
+    if-lez v4, :cond_365
 
     move-object/from16 v0, v22
 
@@ -1713,7 +1810,7 @@
 
     and-int/lit8 v4, v4, 0x2
 
-    if-nez v4, :cond_31a
+    if-nez v4, :cond_365
 
     move/from16 v0, v24
 
@@ -1721,13 +1818,13 @@
 
     move-result-object v6
 
-    if-eqz v6, :cond_1fd
+    if-eqz v6, :cond_248
 
     move-object/from16 v0, v22
 
     iget v4, v0, Landroid/media/MediaCodec$BufferInfo;->offset:I
 
-    if-ltz v4, :cond_1fd
+    if-ltz v4, :cond_248
 
     move-object/from16 v0, v22
 
@@ -1743,9 +1840,9 @@
 
     sub-int/2addr v5, v7
 
-    if-le v4, v5, :cond_214
+    if-le v4, v5, :cond_25f
 
-    :cond_1fd
+    :cond_248
     new-instance v4, Ljava/io/IOException;
 
     const-string v5, "Invalid audio decoder buffer"
@@ -1753,31 +1850,31 @@
     invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw v4
-    :try_end_205
-    .catchall {:try_start_1d2 .. :try_end_205} :catchall_205
+    :try_end_250
+    .catchall {:try_start_21d .. :try_end_250} :catchall_250
 
-    .line 56
-    :catchall_205
+    .line 74
+    :catchall_250
     move-exception v4
 
     move-object v5, v11
 
-    :goto_207
+    :goto_252
     const/4 v6, 0x0
 
-    :try_start_208
+    :try_start_253
     move/from16 v0, v24
 
     invoke-virtual {v13, v0, v6}, Landroid/media/MediaCodec;->releaseOutputBuffer(IZ)V
 
     throw v4
-    :try_end_20e
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_208 .. :try_end_20e} :catch_20e
-    .catch Ljava/lang/IllegalStateException; {:try_start_208 .. :try_end_20e} :catch_30b
-    .catchall {:try_start_208 .. :try_end_20e} :catchall_303
+    :try_end_259
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_253 .. :try_end_259} :catch_259
+    .catch Ljava/lang/IllegalStateException; {:try_start_253 .. :try_end_259} :catch_356
+    .catchall {:try_start_253 .. :try_end_259} :catchall_34e
 
-    .line 58
-    :catch_20e
+    .line 76
+    :catch_259
     move-exception v4
 
     move v6, v12
@@ -1786,27 +1883,27 @@
 
     move-object v7, v13
 
-    goto/16 :goto_78
+    goto/16 :goto_8f
 
-    .line 51
-    :cond_214
-    if-nez v11, :cond_317
+    .line 69
+    :cond_25f
+    if-nez v11, :cond_362
 
-    :try_start_216
+    :try_start_261
     new-instance v10, Lcom/nextmotion/EditorsHubAudioStream$Sink;
 
-    move-object/from16 v0, p2
+    move-object/from16 v0, p1
 
     move/from16 v1, v20
 
     move/from16 v2, v19
 
     invoke-direct {v10, v0, v1, v2}, Lcom/nextmotion/EditorsHubAudioStream$Sink;-><init>(Ljava/io/File;II)V
-    :try_end_221
-    .catchall {:try_start_216 .. :try_end_221} :catchall_205
+    :try_end_26c
+    .catchall {:try_start_261 .. :try_end_26c} :catchall_250
 
-    :goto_221
-    :try_start_221
+    :goto_26c
+    :try_start_26c
     move-object/from16 v0, v22
 
     iget v4, v0, Landroid/media/MediaCodec$BufferInfo;->offset:I
@@ -1829,27 +1926,27 @@
 
     invoke-virtual {v6, v4}, Ljava/nio/ByteBuffer;->order(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
 
-    .line 52
+    .line 70
     const/4 v4, 0x2
 
     move/from16 v0, v18
 
-    if-ne v0, v4, :cond_28b
+    if-ne v0, v4, :cond_2d6
 
-    :goto_23e
+    :goto_289
     invoke-virtual {v6}, Ljava/nio/ByteBuffer;->hasRemaining()Z
 
     move-result v4
 
-    if-nez v4, :cond_26f
+    if-nez v4, :cond_2ba
 
-    .line 54
-    :goto_244
+    .line 72
+    :goto_28f
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v16
 
-    if-eqz p3, :cond_257
+    if-eqz p2, :cond_2a2
 
     const-string v5, "Decoding to disk"
 
@@ -1859,44 +1956,44 @@
 
     const-wide/16 v8, 0x0
 
-    move-object/from16 v4, p3
+    move-object/from16 v4, p2
 
     invoke-interface/range {v4 .. v9}, Lcom/nextmotion/EditorsHubAudioStream$Progress;->update(Ljava/lang/String;JJ)V
-    :try_end_257
-    .catchall {:try_start_221 .. :try_end_257} :catchall_287
+    :try_end_2a2
+    .catchall {:try_start_26c .. :try_end_2a2} :catchall_2d2
 
-    :cond_257
+    :cond_2a2
     move-wide/from16 v6, v16
 
     move-object v5, v10
 
-    .line 55
-    :goto_25a
-    :try_start_25a
+    .line 73
+    :goto_2a5
+    :try_start_2a5
     move-object/from16 v0, v22
 
     iget v4, v0, Landroid/media/MediaCodec$BufferInfo;->flags:I
-    :try_end_25e
-    .catchall {:try_start_25a .. :try_end_25e} :catchall_314
+    :try_end_2a9
+    .catchall {:try_start_2a5 .. :try_end_2a9} :catchall_35f
 
     and-int/lit8 v4, v4, 0x4
 
-    if-eqz v4, :cond_2d4
+    if-eqz v4, :cond_31f
 
     const/4 v4, 0x1
 
-    .line 56
-    :goto_263
+    .line 74
+    :goto_2ae
     const/4 v8, 0x0
 
-    :try_start_264
+    :try_start_2af
     move/from16 v0, v24
 
     invoke-virtual {v13, v0, v8}, Landroid/media/MediaCodec;->releaseOutputBuffer(IZ)V
-    :try_end_269
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_264 .. :try_end_269} :catch_20e
-    .catch Ljava/lang/IllegalStateException; {:try_start_264 .. :try_end_269} :catch_30b
-    .catchall {:try_start_264 .. :try_end_269} :catchall_303
+    :try_end_2b4
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_2af .. :try_end_2b4} :catch_259
+    .catch Ljava/lang/IllegalStateException; {:try_start_2af .. :try_end_2b4} :catch_356
+    .catchall {:try_start_2af .. :try_end_2b4} :catchall_34e
 
     move-wide/from16 v16, v6
 
@@ -1904,11 +2001,11 @@
 
     move-object v11, v5
 
-    goto/16 :goto_103
+    goto/16 :goto_14d
 
-    .line 52
-    :cond_26f
-    :try_start_26f
+    .line 70
+    :cond_2ba
+    :try_start_2ba
     move-object/from16 v0, v23
 
     array-length v4, v0
@@ -1933,25 +2030,25 @@
 
     invoke-virtual {v10, v0, v5, v4}, Lcom/nextmotion/EditorsHubAudioStream$Sink;->write([BII)V
 
-    goto :goto_23e
+    goto :goto_289
 
-    .line 56
-    :catchall_287
+    .line 74
+    :catchall_2d2
     move-exception v4
 
     move-object v5, v10
 
-    goto/16 :goto_207
+    goto/16 :goto_252
 
-    .line 53
-    :cond_28b
+    .line 71
+    :cond_2d6
     invoke-virtual {v6}, Ljava/nio/ByteBuffer;->remaining()I
 
     move-result v4
 
     rem-int/lit8 v4, v4, 0x4
 
-    if-eqz v4, :cond_2b0
+    if-eqz v4, :cond_2fb
 
     new-instance v4, Ljava/io/IOException;
 
@@ -1961,17 +2058,17 @@
 
     throw v4
 
-    :cond_29b
+    :cond_2e6
     const/4 v4, 0x0
 
     move v5, v4
 
-    :goto_29d
+    :goto_2e8
     invoke-virtual {v6}, Ljava/nio/ByteBuffer;->hasRemaining()Z
 
     move-result v4
 
-    if-eqz v4, :cond_2aa
+    if-eqz v4, :cond_2f5
 
     add-int/lit8 v4, v5, 0x2
 
@@ -1979,25 +2076,25 @@
 
     array-length v7, v0
 
-    if-le v4, v7, :cond_2b7
+    if-le v4, v7, :cond_302
 
-    :cond_2aa
+    :cond_2f5
     const/4 v4, 0x0
 
     move-object/from16 v0, v23
 
     invoke-virtual {v10, v0, v4, v5}, Lcom/nextmotion/EditorsHubAudioStream$Sink;->write([BII)V
 
-    :cond_2b0
+    :cond_2fb
     invoke-virtual {v6}, Ljava/nio/ByteBuffer;->hasRemaining()Z
 
     move-result v4
 
-    if-nez v4, :cond_29b
+    if-nez v4, :cond_2e6
 
-    goto :goto_244
+    goto :goto_28f
 
-    :cond_2b7
+    :cond_302
     invoke-virtual {v6}, Ljava/nio/ByteBuffer;->getFloat()F
 
     move-result v4
@@ -2006,18 +2103,18 @@
 
     move-result v7
 
-    if-nez v7, :cond_2c7
+    if-nez v7, :cond_312
 
     invoke-static {v4}, Ljava/lang/Float;->isInfinite(F)Z
 
     move-result v7
 
-    if-eqz v7, :cond_2c8
+    if-eqz v7, :cond_313
 
-    :cond_2c7
+    :cond_312
     const/4 v4, 0x0
 
-    :cond_2c8
+    :cond_313
     float-to-double v8, v4
 
     const/16 v4, 0x10
@@ -2025,8 +2122,8 @@
     move-object/from16 v0, v23
 
     invoke-static {v8, v9, v0, v5, v4}, Lcom/nextmotion/EditorsHubAudioStream;->encode(D[BII)I
-    :try_end_2d0
-    .catchall {:try_start_26f .. :try_end_2d0} :catchall_287
+    :try_end_31b
+    .catchall {:try_start_2ba .. :try_end_31b} :catchall_2d2
 
     move-result v4
 
@@ -2034,144 +2131,413 @@
 
     move v5, v4
 
-    goto :goto_29d
+    goto :goto_2e8
 
-    .line 55
-    :cond_2d4
+    .line 73
+    :cond_31f
     const/4 v4, 0x0
 
-    goto :goto_263
+    goto :goto_2ae
 
-    .line 57
-    :cond_2d6
-    :try_start_2d6
+    .line 75
+    :cond_321
+    :try_start_321
     invoke-virtual {v11}, Lcom/nextmotion/EditorsHubAudioStream$Sink;->finish()V
-    :try_end_2d9
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_2d6 .. :try_end_2d9} :catch_10f
-    .catch Ljava/lang/IllegalStateException; {:try_start_2d6 .. :try_end_2d9} :catch_12b
-    .catchall {:try_start_2d6 .. :try_end_2d9} :catchall_bd
+    :try_end_324
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_321 .. :try_end_324} :catch_159
+    .catch Ljava/lang/IllegalStateException; {:try_start_321 .. :try_end_324} :catch_175
+    .catchall {:try_start_321 .. :try_end_324} :catchall_d4
 
-    .line 59
-    if-eqz v11, :cond_2de
+    .line 77
+    if-eqz v11, :cond_329
 
-    :try_start_2db
+    :try_start_326
     invoke-virtual {v11}, Lcom/nextmotion/EditorsHubAudioStream$Sink;->close()V
-    :try_end_2de
-    .catch Ljava/io/IOException; {:try_start_2db .. :try_end_2de} :catch_2f4
+    :try_end_329
+    .catch Ljava/io/IOException; {:try_start_326 .. :try_end_329} :catch_33f
 
-    :cond_2de
-    :goto_2de
-    if-eqz v13, :cond_2e6
+    :cond_329
+    :goto_329
+    if-eqz v13, :cond_331
 
-    :try_start_2e0
+    :try_start_32b
     invoke-virtual {v13}, Landroid/media/MediaCodec;->stop()V
-    :try_end_2e3
-    .catch Ljava/lang/RuntimeException; {:try_start_2e0 .. :try_end_2e3} :catch_2f6
+    :try_end_32e
+    .catch Ljava/lang/RuntimeException; {:try_start_32b .. :try_end_32e} :catch_341
 
-    :goto_2e3
-    :try_start_2e3
+    :goto_32e
+    :try_start_32e
     invoke-virtual {v13}, Landroid/media/MediaCodec;->release()V
-    :try_end_2e6
-    .catch Ljava/lang/RuntimeException; {:try_start_2e3 .. :try_end_2e6} :catch_2f8
+    :try_end_331
+    .catch Ljava/lang/RuntimeException; {:try_start_32e .. :try_end_331} :catch_343
 
-    :cond_2e6
-    :goto_2e6
+    :cond_331
+    :goto_331
     invoke-virtual/range {v21 .. v21}, Landroid/media/MediaExtractor;->release()V
 
-    goto/16 :goto_45
+    goto/16 :goto_46
 
-    :catch_2eb
+    :catch_336
     move-exception v5
 
-    goto/16 :goto_88
+    goto/16 :goto_9f
 
-    :catch_2ee
+    :catch_339
     move-exception v5
 
-    goto/16 :goto_8f
+    goto/16 :goto_a6
 
-    :catch_2f1
+    :catch_33c
     move-exception v5
 
-    goto/16 :goto_92
+    goto/16 :goto_a9
 
-    :catch_2f4
+    :catch_33f
     move-exception v4
 
-    goto :goto_2de
+    goto :goto_329
 
-    :catch_2f6
+    :catch_341
     move-exception v4
 
-    goto :goto_2e3
+    goto :goto_32e
 
-    :catch_2f8
+    :catch_343
     move-exception v4
 
-    goto :goto_2e6
+    goto :goto_331
 
-    :catchall_2fa
+    :catchall_345
     move-exception v4
 
     move v12, v5
 
     move-object v13, v7
 
-    goto/16 :goto_83
+    goto/16 :goto_9a
 
-    :catchall_2ff
+    :catchall_34a
     move-exception v4
 
     move v12, v5
 
-    goto/16 :goto_83
+    goto/16 :goto_9a
 
-    :catchall_303
+    :catchall_34e
     move-exception v4
 
     move-object v11, v5
 
-    goto/16 :goto_83
+    goto/16 :goto_9a
 
-    .line 58
-    :catch_307
+    .line 76
+    :catch_352
     move-exception v4
 
     move v12, v5
 
-    goto/16 :goto_b5
+    goto/16 :goto_cc
 
-    :catch_30b
+    :catch_356
     move-exception v4
 
     move-object v11, v5
 
-    goto/16 :goto_b5
+    goto/16 :goto_cc
 
-    :catch_30f
+    :catch_35a
     move-exception v4
 
     move v6, v5
 
     move-object v7, v13
 
-    goto/16 :goto_78
+    goto/16 :goto_8f
 
-    .line 56
-    :catchall_314
+    .line 74
+    :catchall_35f
     move-exception v4
 
-    goto/16 :goto_207
+    goto/16 :goto_252
 
-    :cond_317
+    :cond_362
     move-object v10, v11
 
-    goto/16 :goto_221
+    goto/16 :goto_26c
 
-    :cond_31a
+    :cond_365
     move-wide/from16 v6, v16
 
     move-object v5, v11
 
-    goto/16 :goto_25a
+    goto/16 :goto_2a5
+.end method
+
+.method public static decodeTo(Landroid/content/Context;Landroid/net/Uri;Ljava/io/File;Lcom/nextmotion/EditorsHubAudioStream$Progress;)V
+    .registers 12
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    .prologue
+    .line 42
+    const-string v0, "eh-recording-"
+
+    const-string v1, ".input"
+
+    invoke-virtual {p0}, Landroid/content/Context;->getCacheDir()Ljava/io/File;
+
+    move-result-object v2
+
+    invoke-static {v0, v1, v2}, Ljava/io/File;->createTempFile(Ljava/lang/String;Ljava/lang/String;Ljava/io/File;)Ljava/io/File;
+
+    move-result-object v3
+
+    const/4 v2, 0x0
+
+    const-string v1, "provider_open"
+
+    .line 44
+    :try_start_f
+    const-string v0, "Opening selected recording; URI and filename omitted"
+
+    const/4 v4, 0x0
+
+    invoke-static {v1, v0, v4}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    .line 45
+    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Landroid/content/ContentResolver;->openInputStream(Landroid/net/Uri;)Ljava/io/InputStream;
+
+    move-result-object v4
+
+    if-nez v4, :cond_3f
+
+    new-instance v0, Ljava/io/IOException;
+
+    const-string v4, "Recording provider returned no readable stream"
+
+    invoke-direct {v0, v4}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+    :try_end_27
+    .catch Ljava/lang/SecurityException; {:try_start_f .. :try_end_27} :catch_27
+    .catch Ljava/io/IOException; {:try_start_f .. :try_end_27} :catch_7a
+    .catch Ljava/lang/RuntimeException; {:try_start_f .. :try_end_27} :catch_a3
+    .catchall {:try_start_f .. :try_end_27} :catchall_35
+
+    .line 49
+    :catch_27
+    move-exception v0
+
+    :try_start_28
+    const-string v4, "Read grant denied/revoked"
+
+    invoke-static {v1, v4, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    new-instance v1, Ljava/io/IOException;
+
+    const-string v4, "Recording access denied. Share it again from the recorder or choose its exported file."
+
+    invoke-direct {v1, v4, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw v1
+    :try_end_35
+    .catchall {:try_start_28 .. :try_end_35} :catchall_35
+
+    .line 52
+    :catchall_35
+    move-exception v0
+
+    invoke-virtual {v3}, Ljava/io/File;->delete()Z
+
+    if-nez v2, :cond_3e
+
+    invoke-virtual {p2}, Ljava/io/File;->delete()Z
+
+    :cond_3e
+    throw v0
+
+    .line 46
+    :cond_3f
+    :try_start_3f
+    const-string v1, "provider_copy"
+
+    const-string v0, "Copying once to private seekable storage"
+
+    const/4 v5, 0x0
+
+    invoke-static {v1, v0, v5}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    invoke-static {v4, v3, p3}, Lcom/nextmotion/EditorsHubAudioStaging;->copy(Ljava/io/InputStream;Ljava/io/File;Lcom/nextmotion/EditorsHubAudioStream$Progress;)J
+    :try_end_4a
+    .catchall {:try_start_3f .. :try_end_4a} :catchall_75
+
+    move-result-wide v6
+
+    :try_start_4b
+    invoke-virtual {v4}, Ljava/io/InputStream;->close()V
+
+    .line 47
+    const-string v0, "provider_copy_complete"
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    const-string v5, "bytes="
+
+    invoke-direct {v4, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v4, v6, v7}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    const/4 v5, 0x0
+
+    invoke-static {v0, v4, v5}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    const-string v1, "decode_local"
+
+    .line 48
+    invoke-static {v3, p2, p3}, Lcom/nextmotion/EditorsHubAudioDecoder;->decodeLocal(Ljava/io/File;Ljava/io/File;Lcom/nextmotion/EditorsHubAudioStream$Progress;)V
+
+    const/4 v2, 0x1
+
+    const-string v0, "decode_complete"
+
+    const-string v4, "Decoded local recording to disk"
+
+    const/4 v5, 0x0
+
+    invoke-static {v0, v4, v5}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+    :try_end_71
+    .catch Ljava/lang/SecurityException; {:try_start_4b .. :try_end_71} :catch_27
+    .catch Ljava/io/IOException; {:try_start_4b .. :try_end_71} :catch_7a
+    .catch Ljava/lang/RuntimeException; {:try_start_4b .. :try_end_71} :catch_a3
+    .catchall {:try_start_4b .. :try_end_71} :catchall_35
+
+    .line 52
+    invoke-virtual {v3}, Ljava/io/File;->delete()Z
+
+    .line 53
+    return-void
+
+    .line 46
+    :catchall_75
+    move-exception v0
+
+    :try_start_76
+    invoke-virtual {v4}, Ljava/io/InputStream;->close()V
+
+    throw v0
+    :try_end_7a
+    .catch Ljava/lang/SecurityException; {:try_start_76 .. :try_end_7a} :catch_27
+    .catch Ljava/io/IOException; {:try_start_76 .. :try_end_7a} :catch_7a
+    .catch Ljava/lang/RuntimeException; {:try_start_76 .. :try_end_7a} :catch_a3
+    .catchall {:try_start_76 .. :try_end_7a} :catchall_35
+
+    .line 50
+    :catch_7a
+    move-exception v0
+
+    :try_start_7b
+    const-string v4, "Import failed"
+
+    invoke-static {v1, v4, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    new-instance v4, Ljava/io/IOException;
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    const-string v6, "Audio import failed at "
+
+    invoke-direct {v5, v6}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v5, ": "
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v0}, Ljava/io/IOException;->getMessage()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {v4, v1, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw v4
+
+    .line 51
+    :catch_a3
+    move-exception v0
+
+    const-string v4, "Android provider/decoder failure"
+
+    invoke-static {v1, v4, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    new-instance v4, Ljava/io/IOException;
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    const-string v6, "Audio import failed at "
+
+    invoke-direct {v5, v6}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v5, " ("
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v5, "). Export WAV/M4A from the recorder and retry."
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {v4, v1, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw v4
+    :try_end_d6
+    .catchall {:try_start_7b .. :try_end_d6} :catchall_35
 .end method

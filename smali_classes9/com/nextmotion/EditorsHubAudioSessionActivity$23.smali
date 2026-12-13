@@ -60,6 +60,8 @@
     .prologue
     const/16 v0, 0x20
 
+    const/4 v2, 0x0
+
     .line 70
     new-instance v3, Ljava/io/File;
 
@@ -71,42 +73,40 @@
 
     iget-object v1, v1, Lcom/nextmotion/EditorsHubAudioSession;->folder:Ljava/io/File;
 
-    new-instance v2, Ljava/lang/StringBuilder;
+    new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
 
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/util/UUID;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-static {v5}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-direct {v4, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    const-string v5, ".wav"
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
     move-result-object v4
 
-    invoke-virtual {v4}, Ljava/util/UUID;->toString()Ljava/lang/String;
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v4
 
-    invoke-static {v4}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-direct {v2, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    const-string v4, ".wav"
-
-    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-direct {v3, v1, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+    invoke-direct {v3, v1, v4}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
     const/4 v1, 0x0
-
-    const/4 v2, 0x0
 
     :try_start_2c
     iget-object v4, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$23;->val$legacy:Ljava/io/File;
 
-    if-nez v4, :cond_f2
+    if-nez v4, :cond_102
 
     iget-object v4, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$23;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
@@ -121,6 +121,14 @@
     invoke-static {v4, v5, v3, v6}, Lcom/nextmotion/EditorsHubAudioDecoder;->decodeTo(Landroid/content/Context;Landroid/net/Uri;Ljava/io/File;Lcom/nextmotion/EditorsHubAudioStream$Progress;)V
 
     :goto_3d
+    const-string v4, "waveform_build"
+
+    const-string v5, "Decoded source; scanning peaks"
+
+    const/4 v6, 0x0
+
+    invoke-static {v4, v5, v6}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
     invoke-static {v3}, Lcom/nextmotion/EditorsHubAudioStream;->inspect(Ljava/io/File;)Lcom/nextmotion/EditorsHubAudioStream$Info;
 
     move-result-object v4
@@ -179,7 +187,7 @@
 
     iput-object v8, v7, Lcom/nextmotion/EditorsHubAudioSession$Track;->name:Ljava/lang/String;
 
-    if-eqz v2, :cond_be
+    if-eqz v2, :cond_c6
 
     invoke-virtual {v2}, Lcom/nextmotion/EditorsHubAudioProject;->recipe()Lcom/nextmotion/EditorsHubAudioPcm$Recipe;
 
@@ -253,14 +261,14 @@
 
     iput-object v2, v7, Lcom/nextmotion/EditorsHubAudioSession$Track;->name:Ljava/lang/String;
 
-    :cond_be
+    :cond_c6
     iget-object v2, v6, Lcom/nextmotion/EditorsHubAudioSession$State;->tracks:Ljava/util/ArrayList;
 
     invoke-virtual {v2}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v2
 
-    if-eqz v2, :cond_d8
+    if-eqz v2, :cond_e0
 
     iget v2, v4, Lcom/nextmotion/EditorsHubAudioStream$Info;->rate:I
 
@@ -274,15 +282,15 @@
 
     const/16 v8, 0x8
 
-    if-ne v2, v8, :cond_125
+    if-ne v2, v8, :cond_135
 
     const/16 v0, 0x10
 
-    :cond_d6
-    :goto_d6
+    :cond_de
+    :goto_de
     iput v0, v6, Lcom/nextmotion/EditorsHubAudioSession$State;->bits:I
 
-    :cond_d8
+    :cond_e0
     iget-object v0, v6, Lcom/nextmotion/EditorsHubAudioSession$State;->tracks:Ljava/util/ArrayList;
 
     invoke-virtual {v0, v7}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
@@ -297,6 +305,14 @@
 
     const/4 v1, 0x1
 
+    const-string v0, "session_import_committed"
+
+    const-string v2, "Track saved to session"
+
+    const/4 v4, 0x0
+
+    invoke-static {v0, v2, v4}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$23;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     new-instance v2, Lcom/nextmotion/EditorsHubAudioSessionActivity$23$1;
@@ -305,10 +321,10 @@
 
     invoke-static {v0, v2}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->access$4(Lcom/nextmotion/EditorsHubAudioSessionActivity;Ljava/lang/Runnable;)V
 
-    :goto_f1
+    :goto_101
     return-void
 
-    :cond_f2
+    :cond_102
     iget-object v2, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$23;->val$legacy:Ljava/io/File;
 
     invoke-static {v2}, Lcom/nextmotion/EditorsHubAudioProject;->load(Ljava/io/File;)Lcom/nextmotion/EditorsHubAudioProject;
@@ -326,10 +342,10 @@
     invoke-direct {v5, v6, v7}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
     invoke-direct {v4, v5}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
-    :try_end_106
-    .catch Ljava/lang/Exception; {:try_start_2c .. :try_end_106} :catch_114
+    :try_end_116
+    .catch Ljava/lang/Exception; {:try_start_2c .. :try_end_116} :catch_124
 
-    :try_start_106
+    :try_start_116
     iget-object v5, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$23;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     invoke-static {v5}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->access$22(Lcom/nextmotion/EditorsHubAudioSessionActivity;)Lcom/nextmotion/EditorsHubAudioStream$Progress;
@@ -337,46 +353,46 @@
     move-result-object v5
 
     invoke-static {v4, v3, v5}, Lcom/nextmotion/EditorsHubAudioStream;->copy(Ljava/io/InputStream;Ljava/io/File;Lcom/nextmotion/EditorsHubAudioStream$Progress;)V
-    :try_end_10f
-    .catchall {:try_start_106 .. :try_end_10f} :catchall_120
+    :try_end_11f
+    .catchall {:try_start_116 .. :try_end_11f} :catchall_130
 
-    :try_start_10f
+    :try_start_11f
     invoke-virtual {v4}, Ljava/io/InputStream;->close()V
-    :try_end_112
-    .catch Ljava/lang/Exception; {:try_start_10f .. :try_end_112} :catch_114
+    :try_end_122
+    .catch Ljava/lang/Exception; {:try_start_11f .. :try_end_122} :catch_124
 
     goto/16 :goto_3d
 
-    :catch_114
+    :catch_124
     move-exception v0
 
-    if-nez v1, :cond_11a
+    if-nez v1, :cond_12a
 
     invoke-virtual {v3}, Ljava/io/File;->delete()Z
 
-    :cond_11a
+    :cond_12a
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$23;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->access$21(Lcom/nextmotion/EditorsHubAudioSessionActivity;Ljava/lang/Exception;)V
 
-    goto :goto_f1
+    goto :goto_101
 
-    :catchall_120
+    :catchall_130
     move-exception v0
 
-    :try_start_121
+    :try_start_131
     invoke-virtual {v4}, Ljava/io/InputStream;->close()V
 
     throw v0
 
-    :cond_125
+    :cond_135
     iget v2, v4, Lcom/nextmotion/EditorsHubAudioStream$Info;->bits:I
 
-    if-eq v2, v0, :cond_d6
+    if-eq v2, v0, :cond_de
 
     iget v0, v4, Lcom/nextmotion/EditorsHubAudioStream$Info;->bits:I
-    :try_end_12b
-    .catch Ljava/lang/Exception; {:try_start_121 .. :try_end_12b} :catch_114
+    :try_end_13b
+    .catch Ljava/lang/Exception; {:try_start_131 .. :try_end_13b} :catch_124
 
-    goto :goto_d6
+    goto :goto_de
 .end method

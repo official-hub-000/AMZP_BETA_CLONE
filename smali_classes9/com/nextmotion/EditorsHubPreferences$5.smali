@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 107
+    .line 109
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPreferences$5;->this$0:Lcom/nextmotion/EditorsHubPreferences;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubPreferences$5;->val$nativeStore:Lcom/alightcreative/app/motion/persist/xfY;
@@ -44,7 +44,7 @@
     .registers 3
 
     .prologue
-    .line 107
+    .line 109
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPreferences$5;->val$nativeStore:Lcom/alightcreative/app/motion/persist/xfY;
 
     invoke-virtual {v0, p1}, Lcom/alightcreative/app/motion/persist/xfY;->setNewProjectAspect(Ljava/lang/String;)V

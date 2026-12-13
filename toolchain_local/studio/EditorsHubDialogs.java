@@ -31,7 +31,7 @@ public final class EditorsHubDialogs {
     public static void style(final Dialog dialog){
         if(dialog==null||dialog.getWindow()==null)return;
         try{
-            final Window window=dialog.getWindow();final View decor=window.getDecorView();final EditorsHubPalette palette=EditorsHubTheme.palette(decor.getContext());
+            final Window window=dialog.getWindow();EditorsHubDiagnostics.window(window);final View decor=window.getDecorView();final EditorsHubPalette palette=EditorsHubTheme.palette(decor.getContext());
             GradientDrawable sheet=round(decor,palette.surface,24);float radius=dp(decor,24);sheet.setCornerRadii(new float[]{radius,radius,radius,radius,0,0,0,0});window.setBackgroundDrawable(sheet);window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
             WindowManager.LayoutParams params=window.getAttributes();params.gravity=Gravity.BOTTOM|Gravity.CENTER_HORIZONTAL;params.dimAmount=.56f;
             params.width=Math.min(decor.getResources().getDisplayMetrics().widthPixels,dp(decor,600));window.setAttributes(params);

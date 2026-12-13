@@ -55,18 +55,22 @@
 
 # virtual methods
 .method public run()V
-    .registers 9
+    .registers 11
 
     .prologue
+    const/4 v8, 0x0
+
+    const/4 v7, 0x1
+
     const/4 v6, 0x0
 
     .line 37
-    new-instance v7, Ljava/util/ArrayList;
+    new-instance v9, Ljava/util/ArrayList;
 
-    invoke-direct {v7}, Ljava/util/ArrayList;-><init>()V
+    invoke-direct {v9}, Ljava/util/ArrayList;-><init>()V
 
     .line 38
-    :try_start_6
+    :try_start_8
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioFilesActivity$7;->val$page:J
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubAudioFilesActivity$7;->val$filter:Ljava/lang/String;
@@ -112,7 +116,7 @@
 
     const/16 v1, 0x1a
 
-    if-lt v0, v1, :cond_7a
+    if-lt v0, v1, :cond_a1
 
     new-instance v0, Landroid/os/Bundle;
 
@@ -149,61 +153,98 @@
     const/4 v4, 0x0
 
     invoke-virtual {v1, v3, v2, v0, v4}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Landroid/os/Bundle;Landroid/os/CancellationSignal;)Landroid/database/Cursor;
-    :try_end_58
-    .catch Ljava/lang/Exception; {:try_start_6 .. :try_end_58} :catch_f2
-    .catchall {:try_start_6 .. :try_end_58} :catchall_e7
+    :try_end_5a
+    .catch Ljava/lang/Exception; {:try_start_8 .. :try_end_5a} :catch_123
+    .catchall {:try_start_8 .. :try_end_5a} :catchall_116
 
-    move-result-object v0
+    move-result-object v1
 
     .line 40
-    :goto_59
-    if-eqz v0, :cond_69
-
     :goto_5b
-    :try_start_5b
-    invoke-virtual {v7}, Ljava/util/ArrayList;->size()I
+    if-eqz v1, :cond_6b
 
-    move-result v1
+    :goto_5d
+    :try_start_5d
+    invoke-virtual {v9}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
 
     const/16 v2, 0x64
 
-    if-ge v1, v2, :cond_69
+    if-ge v0, v2, :cond_6b
 
-    invoke-interface {v0}, Landroid/database/Cursor;->moveToNext()Z
-    :try_end_66
-    .catch Ljava/lang/Exception; {:try_start_5b .. :try_end_66} :catch_cb
-    .catchall {:try_start_5b .. :try_end_66} :catchall_ef
+    invoke-interface {v1}, Landroid/database/Cursor;->moveToNext()Z
+    :try_end_68
+    .catch Ljava/lang/Exception; {:try_start_5d .. :try_end_68} :catch_f3
+    .catchall {:try_start_5d .. :try_end_68} :catchall_120
 
-    move-result v1
+    move-result v0
 
-    if-nez v1, :cond_89
+    if-nez v0, :cond_b0
 
     .line 41
-    :cond_69
-    if-eqz v0, :cond_6e
+    :cond_6b
+    if-eqz v1, :cond_70
 
-    invoke-interface {v0}, Landroid/database/Cursor;->close()V
+    invoke-interface {v1}, Landroid/database/Cursor;->close()V
 
-    :cond_6e
+    :cond_70
     move-object v0, v6
 
-    :cond_6f
-    :goto_6f
+    :cond_71
+    :goto_71
+    const-string v2, "audio_library_result"
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v3, "count="
+
+    invoke-direct {v1, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v9}, Ljava/util/ArrayList;->size()I
+
+    move-result v3
+
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v3, "; failed="
+
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    if-eqz v0, :cond_11d
+
+    move v1, v7
+
+    :goto_8b
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v2, v1, v6}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAudioFilesActivity$7;->this$0:Lcom/nextmotion/EditorsHubAudioFilesActivity;
 
     new-instance v2, Lcom/nextmotion/EditorsHubAudioFilesActivity$7$1;
 
-    invoke-direct {v2, p0, v0, v7}, Lcom/nextmotion/EditorsHubAudioFilesActivity$7$1;-><init>(Lcom/nextmotion/EditorsHubAudioFilesActivity$7;Ljava/lang/String;Ljava/util/ArrayList;)V
+    invoke-direct {v2, p0, v0, v9}, Lcom/nextmotion/EditorsHubAudioFilesActivity$7$1;-><init>(Lcom/nextmotion/EditorsHubAudioFilesActivity$7;Ljava/lang/String;Ljava/util/ArrayList;)V
 
     invoke-virtual {v1, v2}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    :cond_79
-    :goto_79
+    :cond_a0
+    :goto_a0
     return-void
 
     .line 39
-    :cond_7a
-    :try_start_7a
+    :cond_a1
+    :try_start_a1
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioFilesActivity$7;->this$0:Lcom/nextmotion/EditorsHubAudioFilesActivity;
 
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->getContentResolver()Landroid/content/ContentResolver;
@@ -215,173 +256,182 @@
     const-string v5, "_id DESC LIMIT 100"
 
     invoke-virtual/range {v0 .. v5}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
-    :try_end_87
-    .catch Ljava/lang/Exception; {:try_start_7a .. :try_end_87} :catch_f2
-    .catchall {:try_start_7a .. :try_end_87} :catchall_e7
-
-    move-result-object v0
-
-    goto :goto_59
-
-    .line 40
-    :cond_89
-    :try_start_89
-    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
+    :try_end_ae
+    .catch Ljava/lang/Exception; {:try_start_a1 .. :try_end_ae} :catch_123
+    .catchall {:try_start_a1 .. :try_end_ae} :catchall_116
 
     move-result-object v1
 
-    invoke-virtual {v1}, Ljava/lang/Thread;->isInterrupted()Z
-    :try_end_90
-    .catch Ljava/lang/Exception; {:try_start_89 .. :try_end_90} :catch_cb
-    .catchall {:try_start_89 .. :try_end_90} :catchall_ef
-
-    move-result v1
-
-    if-eqz v1, :cond_99
-
-    .line 41
-    if-eqz v0, :cond_79
-
-    invoke-interface {v0}, Landroid/database/Cursor;->close()V
-
-    goto :goto_79
+    goto :goto_5b
 
     .line 40
-    :cond_99
-    :try_start_99
+    :cond_b0
+    :try_start_b0
+    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Thread;->isInterrupted()Z
+    :try_end_b7
+    .catch Ljava/lang/Exception; {:try_start_b0 .. :try_end_b7} :catch_f3
+    .catchall {:try_start_b0 .. :try_end_b7} :catchall_120
+
+    move-result v0
+
+    if-eqz v0, :cond_c0
+
+    .line 41
+    if-eqz v1, :cond_a0
+
+    invoke-interface {v1}, Landroid/database/Cursor;->close()V
+
+    goto :goto_a0
+
+    .line 40
+    :cond_c0
+    :try_start_c0
     new-instance v4, Lcom/nextmotion/EditorsHubAudioFilesActivity$Item;
 
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
-    invoke-direct {v4, v1}, Lcom/nextmotion/EditorsHubAudioFilesActivity$Item;-><init>(Lcom/nextmotion/EditorsHubAudioFilesActivity$Item;)V
+    invoke-direct {v4, v0}, Lcom/nextmotion/EditorsHubAudioFilesActivity$Item;-><init>(Lcom/nextmotion/EditorsHubAudioFilesActivity$Item;)V
 
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
-    invoke-interface {v0, v1}, Landroid/database/Cursor;->getLong(I)J
+    invoke-interface {v1, v0}, Landroid/database/Cursor;->getLong(I)J
 
     move-result-wide v2
 
     iput-wide v2, v4, Lcom/nextmotion/EditorsHubAudioFilesActivity$Item;->id:J
 
-    const/4 v1, 0x1
+    const/4 v0, 0x1
 
-    invoke-interface {v0, v1}, Landroid/database/Cursor;->isNull(I)Z
+    invoke-interface {v1, v0}, Landroid/database/Cursor;->isNull(I)Z
 
-    move-result v1
+    move-result v0
 
-    if-eqz v1, :cond_d5
+    if-eqz v0, :cond_104
 
-    const-string v1, "Audio recording"
+    const-string v0, "Audio recording"
 
-    :goto_af
-    iput-object v1, v4, Lcom/nextmotion/EditorsHubAudioFilesActivity$Item;->name:Ljava/lang/String;
+    :goto_d6
+    iput-object v0, v4, Lcom/nextmotion/EditorsHubAudioFilesActivity$Item;->name:Ljava/lang/String;
 
-    const/4 v1, 0x2
+    const/4 v0, 0x2
 
-    invoke-interface {v0, v1}, Landroid/database/Cursor;->isNull(I)Z
+    invoke-interface {v1, v0}, Landroid/database/Cursor;->isNull(I)Z
 
-    move-result v1
+    move-result v0
 
-    if-eqz v1, :cond_db
+    if-eqz v0, :cond_10a
 
     const-wide/16 v2, 0x0
 
-    :goto_ba
+    :goto_e1
     iput-wide v2, v4, Lcom/nextmotion/EditorsHubAudioFilesActivity$Item;->millis:J
 
-    const/4 v1, 0x3
+    const/4 v0, 0x3
 
-    invoke-interface {v0, v1}, Landroid/database/Cursor;->isNull(I)Z
+    invoke-interface {v1, v0}, Landroid/database/Cursor;->isNull(I)Z
 
-    move-result v1
+    move-result v0
 
-    if-eqz v1, :cond_e1
+    if-eqz v0, :cond_110
 
     const-wide/16 v2, 0x0
 
-    :goto_c5
+    :goto_ec
     iput-wide v2, v4, Lcom/nextmotion/EditorsHubAudioFilesActivity$Item;->size:J
 
-    invoke-virtual {v7, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-    :try_end_ca
-    .catch Ljava/lang/Exception; {:try_start_99 .. :try_end_ca} :catch_cb
-    .catchall {:try_start_99 .. :try_end_ca} :catchall_ef
+    invoke-virtual {v9, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    :try_end_f1
+    .catch Ljava/lang/Exception; {:try_start_c0 .. :try_end_f1} :catch_f3
+    .catchall {:try_start_c0 .. :try_end_f1} :catchall_120
 
-    goto :goto_5b
+    goto/16 :goto_5d
 
     .line 41
-    :catch_cb
-    move-exception v1
+    :catch_f3
+    move-exception v0
 
-    move-object v6, v0
+    :goto_f4
+    :try_start_f4
+    const-string v2, "audio_library_query"
 
-    :goto_cd
-    :try_start_cd
+    const-string v3, "Query failed"
+
+    invoke-static {v2, v3, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
     const-string v0, "Android could not list the audio library. Check Audio permission or use Browse ALL files."
-    :try_end_cf
-    .catchall {:try_start_cd .. :try_end_cf} :catchall_e7
+    :try_end_fd
+    .catchall {:try_start_f4 .. :try_end_fd} :catchall_120
 
-    if-eqz v6, :cond_6f
+    if-eqz v1, :cond_71
 
-    invoke-interface {v6}, Landroid/database/Cursor;->close()V
+    invoke-interface {v1}, Landroid/database/Cursor;->close()V
 
-    goto :goto_6f
+    goto/16 :goto_71
 
     .line 40
-    :cond_d5
-    const/4 v1, 0x1
+    :cond_104
+    const/4 v0, 0x1
 
-    :try_start_d6
-    invoke-interface {v0, v1}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+    :try_start_105
+    invoke-interface {v1, v0}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v0
 
-    goto :goto_af
+    goto :goto_d6
 
-    :cond_db
-    const/4 v1, 0x2
+    :cond_10a
+    const/4 v0, 0x2
 
-    invoke-interface {v0, v1}, Landroid/database/Cursor;->getLong(I)J
-
-    move-result-wide v2
-
-    goto :goto_ba
-
-    :cond_e1
-    const/4 v1, 0x3
-
-    invoke-interface {v0, v1}, Landroid/database/Cursor;->getLong(I)J
-    :try_end_e5
-    .catch Ljava/lang/Exception; {:try_start_d6 .. :try_end_e5} :catch_cb
-    .catchall {:try_start_d6 .. :try_end_e5} :catchall_ef
+    invoke-interface {v1, v0}, Landroid/database/Cursor;->getLong(I)J
 
     move-result-wide v2
 
-    goto :goto_c5
+    goto :goto_e1
+
+    :cond_110
+    const/4 v0, 0x3
+
+    invoke-interface {v1, v0}, Landroid/database/Cursor;->getLong(I)J
+    :try_end_114
+    .catch Ljava/lang/Exception; {:try_start_105 .. :try_end_114} :catch_f3
+    .catchall {:try_start_105 .. :try_end_114} :catchall_120
+
+    move-result-wide v2
+
+    goto :goto_ec
 
     .line 41
-    :catchall_e7
+    :catchall_116
     move-exception v0
 
-    move-object v1, v0
-
-    :goto_e9
-    if-eqz v6, :cond_ee
+    :goto_117
+    if-eqz v6, :cond_11c
 
     invoke-interface {v6}, Landroid/database/Cursor;->close()V
 
-    :cond_ee
-    throw v1
+    :cond_11c
+    throw v0
 
-    :catchall_ef
-    move-exception v1
+    :cond_11d
+    move v1, v8
 
-    move-object v6, v0
+    goto/16 :goto_8b
 
-    goto :goto_e9
-
-    :catch_f2
+    :catchall_120
     move-exception v0
 
-    goto :goto_cd
+    move-object v6, v1
+
+    goto :goto_117
+
+    :catch_123
+    move-exception v0
+
+    move-object v1, v6
+
+    goto :goto_f4
 .end method

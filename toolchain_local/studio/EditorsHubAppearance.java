@@ -92,6 +92,7 @@ public final class EditorsHubAppearance {
         return false;
     }
     public static void window(Window window,EditorsHubPalette p){
+        EditorsHubDiagnostics.window(window);
         if(window.getStatusBarColor()!=p.bg)window.setStatusBarColor(p.bg);
         if(window.getNavigationBarColor()!=p.bg)window.setNavigationBarColor(p.bg);
         // Target35+ transparent bars reveal decor, not the deprecated bar colors.

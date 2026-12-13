@@ -764,6 +764,8 @@
 
     move-result-object v0
 
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnostics;->window(Landroid/view/Window;)V
+
     invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
 
     move-result-object v1
@@ -909,7 +911,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_b1
+    if-nez v0, :cond_b4
 
     sget-object v0, Lcom/nextmotion/EditorsHubDialogs;->observed:Ljava/util/WeakHashMap;
 
@@ -934,7 +936,7 @@
     invoke-static {p0}, Lcom/nextmotion/EditorsHubMotion;->sheet(Landroid/app/Dialog;)V
 
     .line 42
-    :cond_b1
+    :cond_b4
     instance-of v0, p0, Landroid/app/AlertDialog;
 
     if-eqz v0, :cond_a
@@ -947,33 +949,33 @@
 
     move v3, v0
 
-    :goto_b9
+    :goto_bc
     if-gt v3, v8, :cond_a
 
     invoke-virtual {p0, v3}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
 
     move-result-object v5
 
-    if-nez v5, :cond_c5
+    if-nez v5, :cond_c8
 
-    :cond_c1
-    :goto_c1
+    :cond_c4
+    :goto_c4
     add-int/lit8 v0, v3, 0x1
 
     move v3, v0
 
-    goto :goto_b9
+    goto :goto_bc
 
     .line 45
-    :cond_c5
-    if-ne v3, v8, :cond_12e
+    :cond_c8
+    if-ne v3, v8, :cond_131
 
     const/4 v0, 0x1
 
     move v1, v0
 
     .line 46
-    :goto_c9
+    :goto_cc
     const/4 v0, 0x0
 
     invoke-virtual {v5, v0}, Landroid/widget/Button;->setAllCaps(Z)V
@@ -1003,18 +1005,18 @@
     invoke-virtual {v5, v0}, Landroid/widget/Button;->setMinHeight(I)V
 
     .line 47
-    if-eqz v1, :cond_130
+    if-eqz v1, :cond_133
 
     iget v0, v4, Lcom/nextmotion/EditorsHubPalette;->onAccent:I
 
-    :goto_ec
+    :goto_ef
     invoke-virtual {v5, v0}, Landroid/widget/Button;->setTextColor(I)V
 
-    if-eqz v1, :cond_133
+    if-eqz v1, :cond_136
 
     iget v0, v4, Lcom/nextmotion/EditorsHubPalette;->accent:I
 
-    :goto_f3
+    :goto_f6
     const/16 v1, 0xa
 
     invoke-static {v5, v0, v1}, Lcom/nextmotion/EditorsHubDialogs;->round(Landroid/view/View;II)Landroid/graphics/drawable/GradientDrawable;
@@ -1055,20 +1057,20 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_c1
+    if-eqz v0, :cond_c4
 
     const/4 v1, -0x2
 
     iput v1, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
 
     invoke-virtual {v5, v0}, Landroid/widget/Button;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-    :try_end_123
-    .catch Ljava/lang/RuntimeException; {:try_start_b .. :try_end_123} :catch_124
+    :try_end_126
+    .catch Ljava/lang/RuntimeException; {:try_start_b .. :try_end_126} :catch_127
 
-    goto :goto_c1
+    goto :goto_c4
 
     .line 52
-    :catch_124
+    :catch_127
     move-exception v0
 
     const-string v1, "EditorsHubDialogs"
@@ -1079,23 +1081,23 @@
 
     goto/16 :goto_a
 
-    :cond_12e
+    :cond_131
     move v1, v2
 
     .line 45
-    goto :goto_c9
+    goto :goto_cc
 
     .line 47
-    :cond_130
-    :try_start_130
+    :cond_133
+    :try_start_133
     iget v0, v4, Lcom/nextmotion/EditorsHubPalette;->text:I
 
-    goto :goto_ec
+    goto :goto_ef
 
-    :cond_133
+    :cond_136
     iget v0, v4, Lcom/nextmotion/EditorsHubPalette;->chip:I
-    :try_end_135
-    .catch Ljava/lang/RuntimeException; {:try_start_130 .. :try_end_135} :catch_124
+    :try_end_138
+    .catch Ljava/lang/RuntimeException; {:try_start_133 .. :try_end_138} :catch_127
 
-    goto :goto_f3
+    goto :goto_f6
 .end method

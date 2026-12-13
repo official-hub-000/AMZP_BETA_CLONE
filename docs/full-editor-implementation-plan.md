@@ -82,3 +82,21 @@ completion percentage. Older baseline statuses are not current phone-test result
 Third-party source licenses and Android portability must be checked before reuse.
 Online AI is a separate explicit integration decision, not a placeholder feature.
 No completion date or total parity percentage is asserted.
+
+## v172: user-reported import failure remains open; diagnostic evidence collection
+
+The user again reports that recorded phone audio does not import and cannot provide
+screenshots of all pages. v171 must not be treated as accepted resolution.
+**v172** adds opt-in local timed UI/lifecycle/control-state evidence, optional sampled
+screenshots, next-launch consent, visible badge, stop/review/ZIP export/delete, and
+stage-specific recording-import logs. No automatic report upload or fabricated
+all-buttons pass/fail verdict. System/other-app/secure/private content is excluded;
+custom/native surfaces and fast transitions are not guaranteed complete coverage.
+
+The owned multitrack importer now stages a selected stream once into private
+seekable storage before decoding, avoiding the former sniff-then-reopen/provider
+seek assumptions. Native audio routes are traced but are not claimed universally
+fixed. **The exact phone recording failure remains unverified.** Model/source/package
+checks passed; real Android privacy/callbacks/codec/performance and upgrade tests
+are still outstanding. See `editorshub-v172-build.md` for controls, limits and evidence.
+No broad DAW/video/3D backlog item is marked complete by this diagnostic increment.

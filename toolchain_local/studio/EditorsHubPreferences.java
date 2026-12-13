@@ -89,6 +89,8 @@ public final class EditorsHubPreferences {
         nativeMenu(menus,"Guide Overlay","viewfinder","guide");
         section(page,"Appearance");
         nativeMenu(group(page),"Theme","paintbrush","theme");
+        section(page,"Help & diagnostics");
+        nativeMenu(group(page),"Local UI diagnostics","info_circle","diagnostics");
         return scroll;
     }
     private void nativeMenu(LinearLayout parent,String title,String icon,final String route){
@@ -96,7 +98,7 @@ public final class EditorsHubPreferences {
         TextView glyph=new TextView(owner);EditorsHubUi.icon(glyph,icon,22,palette.accent);row.addView(glyph,new LinearLayout.LayoutParams(dp(24),dp(24)));
         LinearLayout.LayoutParams words=new LinearLayout.LayoutParams(0,-2,1);words.leftMargin=dp(12);words.rightMargin=dp(8);row.addView(label(title,15,400,21,palette.text),words);
         TextView arrow=new TextView(owner);EditorsHubUi.icon(arrow,"chevron_right",16,palette.muted);row.addView(arrow,new LinearLayout.LayoutParams(dp(18),dp(24)));
-        row.setFocusable(true);row.setContentDescription(title);row.setOnClickListener(new View.OnClickListener(){public void onClick(View v){EditorsHubNativeMenus.open(owner,route);}});parent.addView(row,new LinearLayout.LayoutParams(-1,-2));
+        row.setFocusable(true);row.setContentDescription(title);row.setOnClickListener(new View.OnClickListener(){public void onClick(View v){if("diagnostics".equals(route))EditorsHubDiagnostics.open(owner);else EditorsHubNativeMenus.open(owner,route);}});parent.addView(row,new LinearLayout.LayoutParams(-1,-2));
     }
     private void defaults(LinearLayout page){
         section(page,"New project defaults");

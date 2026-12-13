@@ -1,0 +1,49 @@
+{
+  "payloadChangesVsV171": [
+    "AndroidManifest.xml",
+    "classes9.dex"
+  ],
+  "artifact": "deliverables/AMZP_3dlabs_v172.apk",
+  "bytes": 94301566,
+  "sha256": "d54052d9fe16b14ef52351dad79369090c62aabd06a1363726682d4a80f2b8e3",
+  "dexClassCounts": {
+    "classes.dex": 7417,
+    "classes10.dex": 179,
+    "classes2.dex": 10380,
+    "classes3.dex": 9704,
+    "classes4.dex": 10891,
+    "classes5.dex": 7929,
+    "classes6.dex": 8622,
+    "classes7.dex": 2142,
+    "classes8.dex": 133,
+    "classes9.dex": 2889
+  },
+  "helperClassCount": 615,
+  "duplicateClassDescriptors": 0,
+  "nativeLibrariesVerifiedAgainstSource": 15,
+  "stablePublicResourceIds": 14007,
+  "retainedV162SourceDescriptors": 59423,
+  "removedHelperDescriptors": [
+    "Lcom/nextmotion/EditorsHubAppearance$1;"
+  ],
+  "layerStudioActivityPrivate": true,
+  "layerStudioClassesVerified": 5,
+  "audioStudioActivityPrivate": true,
+  "audioStudioClassesVerified": 4,
+  "audioSessionActivityPrivate": true,
+  "audioSessionClassFamiliesVerified": 4,
+  "recordingBrowserPrivate": true,
+  "shareGatewayAction": "android.intent.action.SEND",
+  "recordingImportFamiliesVerified": 4,
+  "diagnosticsActivityPrivate": true,
+  "diagnosticsAndStagingFamiliesVerified": 4,
+  "applicationBootstrapDiagnosticHookCount": 1,
+  "newDevicePermissions": 0,
+  "removedEngineDescriptors": 0,
+  "automaticActivityThemeHooksVerifiedInBuiltDex": 6,
+  "dialogHookVerifiedInBuiltDex": 1,
+  "argumentAssignability": "31 source forwarding arguments plus all 7 packaged theme hooks; exact v163 bad-call mutation rejected",
+  "retiredGlobalColorFiltersVerifiedInBuiltDex": 5,
+  "zipAndAlignment": "pass",
+  "validationScope": "Package/DEX/source/model only. No Android device, emulator, taps, pixel checks or edit/export runtime tests."
+}

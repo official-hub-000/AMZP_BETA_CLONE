@@ -126,6 +126,7 @@
         <activity android:exported="false" android:name="com.nextmotion.AmzpToolsPage" android:launchMode="singleTop" android:screenOrientation="portrait" android:theme="@style/AppTheme.NoActionBar" android:windowSoftInputMode="adjustResize"/>
         <activity android:name="com.nextmotion.EditorsHubEffectActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <activity android:name="com.nextmotion.EditorsHubNewMediaActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.nextmotion.EditorsHubDiagnosticsActivity" android:exported="false" android:screenOrientation="portrait" android:theme="@android:style/Theme.Material.NoActionBar" android:windowSoftInputMode="adjustResize" />
         <activity android:name="com.nextmotion.EditorsHubAudioFilesActivity" android:exported="false" android:screenOrientation="portrait" android:theme="@android:style/Theme.Material.NoActionBar" android:windowSoftInputMode="adjustResize" />
         <activity android:name="com.nextmotion.EditorsHubAudioShareActivity" android:exported="true" android:label="EditorsHub Audio import" android:theme="@android:style/Theme.Material.NoActionBar">
             <intent-filter>

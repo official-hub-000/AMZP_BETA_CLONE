@@ -27,6 +27,14 @@
 
     .line 13
     :try_start_4
+    const-string v0, "recording_share_received"
+
+    const-string v1, "Checking content document and read grant"
+
+    const/4 v2, 0x0
+
+    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubAudioShareActivity;->getIntent()Landroid/content/Intent;
 
     move-result-object v1
@@ -41,7 +49,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_31
+    if-nez v0, :cond_40
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -50,24 +58,30 @@
     invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
     throw v0
-    :try_end_1c
-    .catch Ljava/lang/RuntimeException; {:try_start_4 .. :try_end_1c} :catch_1c
-    .catchall {:try_start_4 .. :try_end_1c} :catchall_6c
+    :try_end_24
+    .catch Ljava/lang/RuntimeException; {:try_start_4 .. :try_end_24} :catch_24
+    .catchall {:try_start_4 .. :try_end_24} :catchall_7b
 
     .line 18
-    :catch_1c
+    :catch_24
     move-exception v0
 
-    :try_start_1d
+    :try_start_25
+    const-string v1, "recording_share_rejected"
+
+    const-string v2, "Share boundary failed"
+
+    invoke-static {v1, v2, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
     invoke-virtual {v0}, Ljava/lang/RuntimeException;->getMessage()Ljava/lang/String;
 
     move-result-object v1
 
-    if-nez v1, :cond_9e
+    if-nez v1, :cond_ad
 
     const-string v0, "Unable to open shared audio. Export it from the recorder and use Browse ALL files."
 
-    :goto_25
+    :goto_34
     const/4 v1, 0x1
 
     invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
@@ -75,17 +89,17 @@
     move-result-object v0
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
-    :try_end_2d
-    .catchall {:try_start_1d .. :try_end_2d} :catchall_6c
+    :try_end_3c
+    .catchall {:try_start_25 .. :try_end_3c} :catchall_7b
 
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubAudioShareActivity;->finish()V
 
-    :goto_30
+    :goto_3f
     return-void
 
     .line 14
-    :cond_31
-    :try_start_31
+    :cond_40
+    :try_start_40
     const-string v0, "android.intent.extra.STREAM"
 
     invoke-virtual {v1, v0}, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;
@@ -94,13 +108,13 @@
 
     check-cast v0, Landroid/net/Uri;
 
-    if-nez v0, :cond_58
+    if-nez v0, :cond_67
 
     invoke-virtual {v1}, Landroid/content/Intent;->getClipData()Landroid/content/ClipData;
 
     move-result-object v2
 
-    if-eqz v2, :cond_58
+    if-eqz v2, :cond_67
 
     invoke-virtual {v1}, Landroid/content/Intent;->getClipData()Landroid/content/ClipData;
 
@@ -110,7 +124,7 @@
 
     move-result v2
 
-    if-ne v2, v3, :cond_58
+    if-ne v2, v3, :cond_67
 
     invoke-virtual {v1}, Landroid/content/Intent;->getClipData()Landroid/content/ClipData;
 
@@ -127,8 +141,8 @@
     move-result-object v0
 
     .line 15
-    :cond_58
-    if-eqz v0, :cond_64
+    :cond_67
+    if-eqz v0, :cond_73
 
     invoke-virtual {v0}, Landroid/net/Uri;->toString()Ljava/lang/String;
 
@@ -138,9 +152,9 @@
 
     move-result v1
 
-    if-nez v1, :cond_71
+    if-nez v1, :cond_80
 
-    :cond_64
+    :cond_73
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "Recorder must share a readable content document. Export it to Files if needed."
@@ -148,12 +162,12 @@
     invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
     throw v0
-    :try_end_6c
-    .catch Ljava/lang/RuntimeException; {:try_start_31 .. :try_end_6c} :catch_1c
-    .catchall {:try_start_31 .. :try_end_6c} :catchall_6c
+    :try_end_7b
+    .catch Ljava/lang/RuntimeException; {:try_start_40 .. :try_end_7b} :catch_24
+    .catchall {:try_start_40 .. :try_end_7b} :catchall_7b
 
     .line 18
-    :catchall_6c
+    :catchall_7b
     move-exception v0
 
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubAudioShareActivity;->finish()V
@@ -161,8 +175,8 @@
     throw v0
 
     .line 16
-    :cond_71
-    :try_start_71
+    :cond_80
+    :try_start_80
     new-instance v1, Landroid/content/Intent;
 
     const-class v2, Lcom/nextmotion/EditorsHubAudioSessionActivity;
@@ -203,22 +217,22 @@
     invoke-virtual {v1, v0}, Landroid/content/Intent;->setClipData(Landroid/content/ClipData;)V
 
     invoke-virtual {p0, v1}, Lcom/nextmotion/EditorsHubAudioShareActivity;->startActivity(Landroid/content/Intent;)V
-    :try_end_9a
-    .catch Ljava/lang/RuntimeException; {:try_start_71 .. :try_end_9a} :catch_1c
-    .catchall {:try_start_71 .. :try_end_9a} :catchall_6c
+    :try_end_a9
+    .catch Ljava/lang/RuntimeException; {:try_start_80 .. :try_end_a9} :catch_24
+    .catchall {:try_start_80 .. :try_end_a9} :catchall_7b
 
     .line 18
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubAudioShareActivity;->finish()V
 
-    goto :goto_30
+    goto :goto_3f
 
-    :cond_9e
-    :try_start_9e
+    :cond_ad
+    :try_start_ad
     invoke-virtual {v0}, Ljava/lang/RuntimeException;->getMessage()Ljava/lang/String;
-    :try_end_a1
-    .catchall {:try_start_9e .. :try_end_a1} :catchall_6c
+    :try_end_b0
+    .catchall {:try_start_ad .. :try_end_b0} :catchall_7b
 
     move-result-object v0
 
-    goto :goto_25
+    goto :goto_34
 .end method

@@ -39,11 +39,29 @@ public final class EditorsHubAudioDecoder {
     }
     /** Streaming path used by multitrack sessions; no in-memory Clip or 60-second check. */
     public static void decodeTo(Context context,Uri uri,File target,EditorsHubAudioStream.Progress progress)throws IOException{
-        InputStream selected=context.getContentResolver().openInputStream(uri);if(selected==null)throw new IOException("Cannot read audio document");BufferedInputStream probe=new BufferedInputStream(selected);
-        try{probe.mark(12);byte[] h=new byte[12];int n=0,k;while(n<12&&(k=probe.read(h,n,12-n))>0)n+=k;probe.reset();if(EditorsHubAudioStream.waveHeader(h,n)){EditorsHubAudioStream.copy(probe,target,progress);EditorsHubAudioStream.inspect(target);return;}}finally{probe.close();}
+        File staged=File.createTempFile("eh-recording-",".input",context.getCacheDir());boolean success=false;String stage="provider_open";
+        try{
+            EditorsHubDiagnostics.note(stage,"Opening selected recording; URI and filename omitted",null);
+            InputStream input=context.getContentResolver().openInputStream(uri);if(input==null)throw new IOException("Recording provider returned no readable stream");
+            long bytes;try{stage="provider_copy";EditorsHubDiagnostics.note(stage,"Copying once to private seekable storage",null);bytes=EditorsHubAudioStaging.copy(input,staged,progress);}finally{input.close();}
+            EditorsHubDiagnostics.note("provider_copy_complete","bytes="+bytes,null);stage="decode_local";
+            decodeLocal(staged,target,progress);success=true;EditorsHubDiagnostics.note("decode_complete","Decoded local recording to disk",null);
+        }catch(SecurityException e){EditorsHubDiagnostics.note(stage,"Read grant denied/revoked",e);throw new IOException("Recording access denied. Share it again from the recorder or choose its exported file.",e);}
+        catch(IOException e){EditorsHubDiagnostics.note(stage,"Import failed",e);throw new IOException("Audio import failed at "+stage+": "+e.getMessage(),e);}
+        catch(RuntimeException e){EditorsHubDiagnostics.note(stage,"Android provider/decoder failure",e);throw new IOException("Audio import failed at "+stage+" ("+e.getClass().getSimpleName()+"). Export WAV/M4A from the recorder and retry.",e);}
+        finally{staged.delete();if(!success)target.delete();}
+    }
+    private static void decodeLocal(File staged,File target,EditorsHubAudioStream.Progress progress)throws IOException{
+        BufferedInputStream probe=new BufferedInputStream(new FileInputStream(staged));
+        try{probe.mark(12);byte[] h=new byte[12];int n=0,k;while(n<12&&(k=probe.read(h,n,12-n))>0)n+=k;probe.reset();if(EditorsHubAudioStream.waveHeader(h,n)){
+            EditorsHubDiagnostics.note("wave_inspect","WAV/RF64 header detected",null);
+            boolean direct=true;try{EditorsHubAudioStream.inspect(staged);}
+            catch(IOException unsupported){if(unsupported instanceof InterruptedIOException)throw unsupported;direct=false;EditorsHubDiagnostics.note("wave_platform_fallback","Trying Android codec for WAV encoding unsupported by direct reader",unsupported);}
+            if(direct){EditorsHubAudioStream.copy(probe,target,progress);EditorsHubAudioStream.inspect(target);return;}
+        }}finally{probe.close();}
         MediaExtractor extractor=new MediaExtractor();MediaCodec codec=null;EditorsHubAudioStream.Sink sink=null;boolean started=false;
-        try{extractor.setDataSource(context,uri,null);MediaFormat format=null;for(int i=0;i<extractor.getTrackCount();i++){MediaFormat f=extractor.getTrackFormat(i);String mime=f.getString(MediaFormat.KEY_MIME);if(mime!=null&&mime.startsWith("audio/")){format=f;extractor.selectTrack(i);break;}}if(format==null)throw new IOException("No audio track");int rate=format.getInteger(MediaFormat.KEY_SAMPLE_RATE),channels=format.getInteger(MediaFormat.KEY_CHANNEL_COUNT),encoding=2;EditorsHubAudioStream.format(rate,channels,16);
-            codec=MediaCodec.createDecoderByType(format.getString(MediaFormat.KEY_MIME));codec.configure(format,null,null,0);codec.start();started=true;boolean inputEnd=false,done=false;MediaCodec.BufferInfo info=new MediaCodec.BufferInfo();byte[] block=new byte[16384];long lastProgress=android.os.SystemClock.elapsedRealtime();
+        try{EditorsHubDiagnostics.note("extractor_open","Reading staged local file (pipe/unknown length safe)",null);extractor.setDataSource(staged.getAbsolutePath());MediaFormat format=null;for(int i=0;i<extractor.getTrackCount();i++){MediaFormat f=extractor.getTrackFormat(i);String mime=f.getString(MediaFormat.KEY_MIME);if(mime!=null&&mime.startsWith("audio/")){format=f;extractor.selectTrack(i);break;}}if(format==null)throw new IOException("No audio track");int rate=format.getInteger(MediaFormat.KEY_SAMPLE_RATE),channels=format.getInteger(MediaFormat.KEY_CHANNEL_COUNT),encoding=2;EditorsHubAudioStream.format(rate,channels,16);
+            EditorsHubDiagnostics.note("codec_configure",format.getString(MediaFormat.KEY_MIME)+" / "+rate+" Hz / "+channels+" channels",null);codec=MediaCodec.createDecoderByType(format.getString(MediaFormat.KEY_MIME));codec.configure(format,null,null,0);codec.start();started=true;boolean inputEnd=false,done=false;MediaCodec.BufferInfo info=new MediaCodec.BufferInfo();byte[] block=new byte[16384];long lastProgress=android.os.SystemClock.elapsedRealtime();
             while(!done){EditorsHubAudioStream.cancel();if(android.os.SystemClock.elapsedRealtime()-lastProgress>30000)throw new IOException("Audio decoder stalled for 30 seconds");
                 if(!inputEnd){int index=codec.dequeueInputBuffer(10000);if(index>=0){ByteBuffer buffer=codec.getInputBuffer(index);if(buffer==null)throw new IOException("Decoder input unavailable");buffer.clear();int count=extractor.readSampleData(buffer,0);if(count<0){codec.queueInputBuffer(index,0,0,0,MediaCodec.BUFFER_FLAG_END_OF_STREAM);inputEnd=true;}else{codec.queueInputBuffer(index,0,count,Math.max(0,extractor.getSampleTime()),0);extractor.advance();}}}
                 int index=codec.dequeueOutputBuffer(info,10000);
