@@ -108,7 +108,7 @@ void main() {
         find.text('No layers yet — add a shape, text or photo.'),
         findsOneWidget,
       );
-      await tester.tap(find.text('Layer'));
+      await tester.tap(find.byTooltip('Add layer'));
       await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
       await tester.tap(find.text('Rectangle'));

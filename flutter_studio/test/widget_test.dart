@@ -23,14 +23,14 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       await tester.pumpWidget(StudioApp());
       await tester.pumpAndSettle();
-      expect(find.text('EditorsHub Next'), findsOneWidget);
+      expect(find.text('EditorsHub'), findsOneWidget);
       await tester.tap(find.text('New project'));
       await tester.pumpAndSettle();
       expect(find.text('New project'), findsNWidgets(2));
       expect(tester.takeException(), null);
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Create'));
+      await tester.tap(find.byKey(const ValueKey('nav-1')));
       await tester.pumpAndSettle();
       expect(find.text('Motion canvas'), findsOneWidget);
       expect(tester.takeException(), null);
@@ -57,7 +57,7 @@ void main() {
         find.text('No layers yet — add a shape, text or photo.'),
         findsOneWidget,
       );
-      await tester.tap(find.text('Layer'));
+      await tester.tap(find.byTooltip('Add layer'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Rectangle'));
       await tester.pumpAndSettle();
