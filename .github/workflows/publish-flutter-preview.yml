@@ -1,5 +1,8 @@
 name: Publish tested independent Flutter preview
 on:
+  push:
+    branches: [arena/785fb032-amzp-beta-clone]
+    paths: [.github/workflows/publish-flutter-preview.yml]
   workflow_dispatch:
     inputs:
       run_id:
@@ -16,7 +19,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      BUILD_RUN: ${{ inputs.run_id }}
+      BUILD_RUN: ${{ inputs.run_id || '49127734171' }}
     steps:
       - name: Require successful full validation on this branch
         run: |
@@ -37,6 +40,12 @@ jobs:
           gh run download "$BUILD_RUN" --repo "$GH_REPO" -n EditorsHub-Next-0.1.0-preview
           sha256sum --check --strict SHA256SUMS
           test -s EditorsHub-Next-0.1.0-preview.apk
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
+          "$signer" verify --verbose --print-certs EditorsHub-Next-0.1.0-preview.apk > SIGNATURE.txt
+          aapt=$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -1)
+          "$aapt" dump badging EditorsHub-Next-0.1.0-preview.apk > PACKAGE.txt
+          grep -F "package: name='com.editorshub.flutterstudio'" PACKAGE.txt
+          grep -F "native-code: 'arm64-v8a'" PACKAGE.txt
       - name: Publish explicitly incomplete new-engine preview
         run: |
           cat > notes.md <<'NOTES'
@@ -49,13 +58,13 @@ jobs:
 
           Not implemented: video/audio source tracks, audio mixing/export, advanced effects/masks/3D/AI tools, portable project bundle restore, legacy project import/conversion. JSON export references device-local media. Theme selection is session-only.
 
-          CI analyzer, engine/widget tests and Android emulator storage/codec integration gate passed. This is not real-phone acceptance or comprehensive media/export qualification. Device codec differences, file pickers, lifecycle/process death, performance, accessibility and real-device appearance remain to be qualified.
+          CI analyzer and 13 engine/widget tests passed. Android API35 x86_64 emulator tests passed for atomic document CRUD, a 128×128 eight-frame H264 encode/mux/decode pipeline and Flutter create/add-layer/save/close/reopen UI flow. This is not real-phone acceptance or comprehensive media/export qualification. Device codec differences, file pickers, lifecycle/process death, performance, accessibility and real-device appearance remain to be qualified.
 
           **Development-signed debug APK**, arm64. Flutter debug host includes development networking permission. Signing identity is not a promised stable production upgrade key. Do not migrate important work to this preview.
           NOTES
           printf '\nBuild source: `%s`\n\nValidation run: https://github.com/%s/actions/runs/%s\n' "$SOURCE_SHA" "$GH_REPO" "$BUILD_RUN" >> notes.md
           cat SHA256SUMS >> notes.md
           gh release create flutter-studio-0.1.0-preview --repo "$GH_REPO" --target "$SOURCE_SHA" --prerelease --draft --title 'EditorsHub Next 0.1.0 — independent Flutter engine preview' --notes-file notes.md
-          gh release upload flutter-studio-0.1.0-preview --repo "$GH_REPO" EditorsHub-Next-0.1.0-preview.apk SHA256SUMS BUILD-TOOLCHAIN.txt
+          gh release upload flutter-studio-0.1.0-preview --repo "$GH_REPO" EditorsHub-Next-0.1.0-preview.apk SHA256SUMS BUILD-TOOLCHAIN.txt SIGNATURE.txt PACKAGE.txt
           gh release edit flutter-studio-0.1.0-preview --repo "$GH_REPO" --draft=false --prerelease
           gh release view flutter-studio-0.1.0-preview --repo "$GH_REPO" --json url,assets
