@@ -82,28 +82,41 @@ void main() {
       false,
     );
   });
-  testWidgets('real Flutter create, add layer, close and reopen persisted scene', (tester) async {
-    final storage=StudioStorage();
-    await tester.pumpWidget(const StudioApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('New project'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).last,'Runtime fixture');
-    await tester.tap(find.widgetWithText(FilledButton,'Create'));
-    await tester.pumpAndSettle();
-    expect(find.text('No layers yet — add a shape, text or photo.'),findsOneWidget);
-    await tester.tap(find.text('Layer'));await tester.pumpAndSettle();
-    await tester.tap(find.text('Rectangle'));await tester.pumpAndSettle();
-    expect(find.text('Rectangle 1'),findsWidgets);
-    await tester.tap(find.byTooltip('Save and close'));await tester.pumpAndSettle();
-    await tester.tap(find.text('Runtime fixture'));await tester.pumpAndSettle();
-    expect(find.text('Rectangle 1'),findsWidgets);
-    final persisted=(await storage.loadProjects()).firstWhere((p)=>p.name=='Runtime fixture');
-    expect(persisted.layers.length,1);
-    expect(persisted.layers.single.kind,LayerKind.rectangle);
-    await tester.tap(find.byTooltip('Save and close'));await tester.pumpAndSettle();
-    await tester.pumpWidget(const SizedBox.shrink());await tester.pumpAndSettle();
-    await storage.delete(persisted.id);
-  });
-
+  testWidgets(
+    'real Flutter create, add layer, close and reopen persisted scene',
+    (tester) async {
+      final storage = StudioStorage();
+      await tester.pumpWidget(const StudioApp());
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('New project'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).last, 'Runtime fixture');
+      await tester.tap(find.widgetWithText(FilledButton, 'Create'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('No layers yet — add a shape, text or photo.'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Layer'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Rectangle'));
+      await tester.pumpAndSettle();
+      expect(find.text('Rectangle 1'), findsWidgets);
+      await tester.tap(find.byTooltip('Save and close'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Runtime fixture'));
+      await tester.pumpAndSettle();
+      expect(find.text('Rectangle 1'), findsWidgets);
+      final persisted = (await storage.loadProjects()).firstWhere(
+        (p) => p.name == 'Runtime fixture',
+      );
+      expect(persisted.layers.length, 1);
+      expect(persisted.layers.single.kind, LayerKind.rectangle);
+      await tester.tap(find.byTooltip('Save and close'));
+      await tester.pumpAndSettle();
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+      await storage.delete(persisted.id);
+    },
+  );
 }

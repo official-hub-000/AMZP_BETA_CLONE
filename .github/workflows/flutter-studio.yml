@@ -18,10 +18,10 @@ jobs:
       run:
         working-directory: flutter_studio
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           sparse-checkout: flutter_studio
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -32,6 +32,9 @@ jobs:
           cache: true
       - name: Generate standard Android host and install independent bridge
         run: ./tool/ci_command.sh ./bootstrap_android.sh
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
       - run: flutter pub get
       - run: ./tool/ci_command.sh dart format lib test integration_test
       - name: Expose formatted source through Checks API
@@ -59,7 +62,14 @@ jobs:
       - run: ./tool/ci_command.sh flutter analyze --no-fatal-infos
       - run: ./tool/ci_command.sh flutter test --reporter expanded
       - name: Build independent preview APK (development signing only)
-        run: ./tool/ci_command.sh flutter build apk --debug --target-platform android-arm64
+        run: |
+          ./tool/ci_command.sh bash -c '
+            for attempt in 1 2 3; do
+              flutter build apk --debug --target-platform android-arm64 && exit 0
+              if [ "$attempt" -lt 3 ]; then sleep $((attempt * 20)); fi
+            done
+            exit 1
+          '
       - name: Collect build identity
         run: |
           cp build/app/outputs/flutter-apk/app-debug.apk EditorsHub-Next-0.1.0-preview.apk

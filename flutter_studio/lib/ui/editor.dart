@@ -62,7 +62,7 @@ class _StudioEditorState extends State<StudioEditor>
     final generation = ++imageLoadGeneration;
     setState(() => loadingImages = true);
     final missing = <String>[];
-    for (final l in project.layers.where((l) => l.kind == LayerKind.image)) {
+    for (final l in project.layers.where((l) => l.kind == LayerKind.image).toList()) {
       if (l.path == null || images.containsKey(l.path)) continue;
       try {
         final bytes = await File(l.path!).readAsBytes();
@@ -71,13 +71,20 @@ class _StudioEditorState extends State<StudioEditor>
         try {
           final descriptor = await ui.ImageDescriptor.encoded(buffer);
           try {
-            final ratio = math.min(1.0, 1920 / math.max(descriptor.width, descriptor.height));
+            final ratio = math.min(
+              1.0,
+              1920 / math.max(descriptor.width, descriptor.height),
+            );
             codec = await descriptor.instantiateCodec(
               targetWidth: math.max(1, (descriptor.width * ratio).round()),
               targetHeight: math.max(1, (descriptor.height * ratio).round()),
             );
-          } finally { descriptor.dispose(); }
-        } finally { buffer.dispose(); }
+          } finally {
+            descriptor.dispose();
+          }
+        } finally {
+          buffer.dispose();
+        }
         try {
           final info = await codec.getNextFrame();
           if (!mounted || generation != imageLoadGeneration) {
@@ -646,9 +653,9 @@ class _StudioEditorState extends State<StudioEditor>
       } else if (choice == 'png') {
         final image = await SceneRenderer.rasterize(snapshot, frame, images);
         try {
-          bytes = Uint8List.sublistView((await image.toByteData(
-            format: ui.ImageByteFormat.png,
-          ))!);
+          bytes = Uint8List.sublistView(
+            (await image.toByteData(format: ui.ImageByteFormat.png))!,
+          );
         } finally {
           image.dispose();
         }
