@@ -220,7 +220,7 @@ class _StudioEditorState extends State<StudioEditor> with SingleTickerProviderSt
             Expanded(child:Slider(value:frame.toDouble(),min:0,max:math.max(1,project.frames-1).toDouble(),onChanged:(v){stop();setState(()=>frame=v.round().clamp(0,project.frames-1));})),
             Padding(padding:EdgeInsets.only(right:16),child:Text('${project.frames/project.fps}s')),
           ])),
-          SizedBox(height:180,child:timeline(c)),
+          SizedBox(height:MediaQuery.sizeOf(context).height<500?90:180,child:timeline(c)),
           Divider(height:1),
           SingleChildScrollView(scrollDirection:Axis.horizontal,child:Row(children:[
             Padding(padding:EdgeInsets.all(8),child:FilledButton.icon(onPressed:addMenu,icon:Icon(Icons.add),label:Text('Layer'))),

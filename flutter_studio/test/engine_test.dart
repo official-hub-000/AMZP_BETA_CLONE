@@ -30,6 +30,6 @@ void main(){
   test('unknown schema is rejected rather than destructively migrated',(){expect(()=>StudioProject.decode('{"schema":7}'),throwsFormatException);});
   test('render output contains real scene pixels',()async{
     final p=document();final image=await SceneRenderer.rasterize(p,0,{});
-    final bytes=await image.toByteData();expect(bytes, isNotNull);expect(image.width,1280);expect(image.height,720);image.dispose();
+    final bytes=await image.toByteData();expect(bytes, isNotNull);final pixel=bytes!.buffer.asUint8List();final center=((360*1280)+640)*4;expect(pixel[center],0x6d);expect(pixel[center+1],0x5d);expect(pixel[center+2],0xfc);expect(pixel[0],0x17);expect(image.width,1280);expect(image.height,720);image.dispose();
   });
 }

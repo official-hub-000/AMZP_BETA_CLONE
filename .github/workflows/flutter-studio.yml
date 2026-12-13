@@ -18,6 +18,8 @@ jobs:
         working-directory: flutter_studio
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: flutter_studio
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -30,8 +32,15 @@ jobs:
       - name: Generate standard Android host and install independent bridge
         run: ./bootstrap_android.sh
       - run: flutter pub get
-      - run: dart format --output=none --set-exit-if-changed lib test
-        continue-on-error: true
+      - run: dart format lib test integration_test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: formatted-flutter-source
+          path: |
+            flutter_studio/lib
+            flutter_studio/test
+            flutter_studio/integration_test
+            flutter_studio/pubspec.lock
       - run: flutter analyze --no-fatal-infos
       - run: flutter test --reporter expanded
       - name: Build independent preview APK (development signing only)
@@ -50,3 +59,17 @@ jobs:
             flutter_studio/SHA256SUMS
             flutter_studio/BUILD-TOOLCHAIN.txt
           retention-days: 14
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Android emulator storage and codec integration
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          working-directory: flutter_studio
+          script: flutter test integration_test/native_test.dart --reporter expanded

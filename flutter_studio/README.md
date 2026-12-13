@@ -1,0 +1,77 @@
+# EditorsHub Next — independent Flutter rewrite
+
+**Status: first working engine slice, NOT the completed replacement app.**
+
+The user chose a new Flutter application and a new editing engine rather than a
+Flutter shell around the old Android editor. This folder deliberately does not
+change the decompiled legacy app, its package ID, signature or project files.
+The independent Android ID is `com.editorshub.flutterstudio` and the launcher name
+is **EditorsHub Next**. It can coexist with the legacy app.
+
+## Implemented in source
+
+- Flutter Material 3 interface, system/light/dark themes, contrast-paired controls,
+  lightweight gradient cards (no screenshot blur), safe-area-aware navigation,
+  scrollable creation and inspector forms. No Patcher menu or unimplemented AI cards.
+- Create, search, rename, delete and reopen locally persisted scene documents.
+  Android writes JSON through a serialized worker and atomic file rename. Errors
+  are surfaced. Unknown schemas/corrupt documents are never silently rewritten.
+- Original Dart scene engine: rectangle, ellipse, text and photo layers; normalized
+  position, scale, rotation, opacity, layer visibility/lock/order/duplication,
+  frame-accurate trim and linear transform keyframes. Undo/redo snapshots.
+- Drag objects in the canvas; tap to select; double-tap or use the inspector to
+  edit. Add keyframes, seek, then edit transforms to animate them. Playback is a
+  Flutter ticker rendering the same scene graph used by export.
+- Image import uses Android's document picker and copies the selected image into
+  this app's private media directory. No broad storage permissions. Decode display
+  size limited to 1920px width (not a claim of lossless full-source photo editing).
+- PNG frame export and **silent** MP4 export. The latter renders each frame in
+  Flutter, streams RGBA to an Android H.264 encoder, converts to negotiated planar
+  or semiplanar YUV420, and muxes real MP4. Codec failures/cancellation are reported;
+  no success message before the destination picker finishes writing.
+- JSON document export for inspecting/backing up the scene model. **Not a portable
+  project bundle:** photos are device-local paths; JSON restore/import and media
+  bundling are not implemented yet. Do not use this as the only backup of media.
+
+## Not implemented
+
+A full replacement needs substantial additional development: video and audio
+source tracks, waveform/scrubbing/audio synchronization, audio mixing/export,
+advanced effects/masks/blending, easing graph editing, text shaping controls and
+fonts, vector import, 3D, AI tools, legacy project conversion, media relinking,
+portable project import/export, thumbnails, persistent theme preferences,
+production signing/release engineering, accessibility/device/performance coverage.
+No existing Alight Motion/AMZP project compatibility is implied. The original app
+and data must be kept intact. No uninstall or data-clearing migration is needed.
+
+## Build
+
+Requires Flutter **3.38.5**, Java 17 and the Android SDK. The sandbox itself has no
+Flutter SDK; `.github/workflows/flutter-studio.yml` installs the pinned toolchain
+on a GitHub runner, analyzes/tests and builds an arm64 development APK.
+
+```sh
+cd flutter_studio
+./bootstrap_android.sh
+flutter pub get
+flutter analyze --no-fatal-infos
+flutter test
+flutter build apk --debug --target-platform android-arm64
+```
+
+`bootstrap_android.sh` generates the standard Flutter Android host with the pinned
+Flutter CLI, then installs the small handwritten storage/codec bridge. The standard
+host is reproducible scaffolding, ignored rather than manually invented Gradle
+wrapper binaries. No legacy smali/native library/resource is linked. Dependencies
+are Flutter SDK-only at runtime; no external runtime packages or remote assets.
+The initial APK uses **development signing**, not the old app's signer. It is an
+independent preview, not a production release or an upgrade for the old package.
+
+## Validation boundaries
+
+CI unit/widget tests exercise document serialization, keyframes, trimming,
+undo/redo, hit testing, actual raster output and navigation/dialog layouts at
+several sizes. Native codec integration needs separate Android runtime testing.
+Do not confuse a successful build or mocked method channel with a phone-verified
+save/import/render/export result. Never publish the user's screenshots or personal
+project names as test fixtures.
