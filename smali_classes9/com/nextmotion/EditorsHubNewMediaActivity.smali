@@ -88,7 +88,17 @@
     return-void
 .end method
 
-.method static synthetic access$10(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
+.method static synthetic access$10(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    .registers 1
+
+    .prologue
+    .line 67
+    invoke-direct {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->colors()V
+
+    return-void
+.end method
+
+.method static synthetic access$11(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
     .registers 2
 
     .prologue
@@ -98,7 +108,7 @@
     return-void
 .end method
 
-.method static synthetic access$11(Ljava/lang/String;)Z
+.method static synthetic access$12(Ljava/lang/String;)Z
     .registers 2
 
     .prologue
@@ -110,7 +120,7 @@
     return v0
 .end method
 
-.method static synthetic access$12(Lcom/nextmotion/EditorsHubNewMediaActivity;)Ljava/lang/String;
+.method static synthetic access$13(Lcom/nextmotion/EditorsHubNewMediaActivity;)Ljava/lang/String;
     .registers 2
 
     .prologue
@@ -120,7 +130,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$13(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
+.method static synthetic access$14(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
     .registers 2
 
     .prologue
@@ -130,7 +140,7 @@
     return-void
 .end method
 
-.method static synthetic access$14(Lcom/nextmotion/EditorsHubNewMediaActivity;II)Landroid/graphics/drawable/GradientDrawable;
+.method static synthetic access$15(Lcom/nextmotion/EditorsHubNewMediaActivity;II)Landroid/graphics/drawable/GradientDrawable;
     .registers 4
 
     .prologue
@@ -212,14 +222,14 @@
     return-void
 .end method
 
-.method static synthetic access$9(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
-    .registers 1
+.method static synthetic access$9(Lcom/nextmotion/EditorsHubNewMediaActivity;)Landroid/net/Uri;
+    .registers 2
 
     .prologue
-    .line 67
-    invoke-direct {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->colors()V
+    .line 28
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->selected:Landroid/net/Uri;
 
-    return-void
+    return-object v0
 .end method
 
 .method private audio()V
@@ -255,7 +265,7 @@
 
     invoke-direct {p0, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->choice(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    const-string v1, "Choose an audio file to start editing."
+    const-string v1, "Choose a file for the native timeline, or open the waveform studio above. A selected file is carried into that studio."
 
     const/16 v2, 0xd
 
@@ -406,7 +416,7 @@
 
     .line 55
     :goto_bd
-    const-string v0, "Open audio editor"
+    const-string v0, "Open native audio timeline"
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->selected:Landroid/net/Uri;
 

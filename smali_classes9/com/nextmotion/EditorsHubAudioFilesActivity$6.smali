@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 24
+    .line 28
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAudioFilesActivity$6;->this$0:Lcom/nextmotion/EditorsHubAudioFilesActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -37,62 +37,87 @@
 
 # virtual methods
 .method public run()V
-    .registers 6
+    .registers 5
 
     .prologue
-    .line 24
-    :try_start_0
+    .line 28
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioFilesActivity$6;->this$0:Lcom/nextmotion/EditorsHubAudioFilesActivity;
 
-    new-instance v1, Landroid/content/Intent;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->access$8(Lcom/nextmotion/EditorsHubAudioFilesActivity;)Z
 
-    const-string v2, "android.settings.APPLICATION_DETAILS_SETTINGS"
+    move-result v0
 
-    new-instance v3, Ljava/lang/StringBuilder;
+    if-eqz v0, :cond_9
 
-    const-string v4, "package:"
-
-    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubAudioFilesActivity$6;->this$0:Lcom/nextmotion/EditorsHubAudioFilesActivity;
-
-    invoke-virtual {v4}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->getPackageName()Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-static {v3}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
-
-    move-result-object v3
-
-    invoke-direct {v1, v2, v3}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
-
-    invoke-virtual {v0, v1}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->startActivity(Landroid/content/Intent;)V
-    :try_end_25
-    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_25} :catch_26
-
-    :goto_25
+    :cond_8
+    :goto_8
     return-void
 
-    :catch_26
-    move-exception v0
-
+    :cond_9
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioFilesActivity$6;->this$0:Lcom/nextmotion/EditorsHubAudioFilesActivity;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->access$7(Lcom/nextmotion/EditorsHubAudioFilesActivity;)Landroid/widget/TextView;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->access$9(Lcom/nextmotion/EditorsHubAudioFilesActivity;)Landroid/net/Uri;
 
     move-result-object v0
 
-    const-string v1, "Open this app\'s permissions from Android Settings."
+    if-eqz v0, :cond_30
 
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioFilesActivity$6;->this$0:Lcom/nextmotion/EditorsHubAudioFilesActivity;
 
-    goto :goto_25
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->access$10(Lcom/nextmotion/EditorsHubAudioFilesActivity;)I
+
+    move-result v0
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubAudioFilesActivity$6;->this$0:Lcom/nextmotion/EditorsHubAudioFilesActivity;
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->access$11(Lcom/nextmotion/EditorsHubAudioFilesActivity;)I
+
+    move-result v1
+
+    if-le v0, v1, :cond_8
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioFilesActivity$6;->this$0:Lcom/nextmotion/EditorsHubAudioFilesActivity;
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubAudioFilesActivity$6;->this$0:Lcom/nextmotion/EditorsHubAudioFilesActivity;
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->access$10(Lcom/nextmotion/EditorsHubAudioFilesActivity;)I
+
+    move-result v1
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->access$4(Lcom/nextmotion/EditorsHubAudioFilesActivity;I)V
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioFilesActivity$6;->this$0:Lcom/nextmotion/EditorsHubAudioFilesActivity;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->access$7(Lcom/nextmotion/EditorsHubAudioFilesActivity;)V
+
+    goto :goto_8
+
+    :cond_30
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioFilesActivity$6;->this$0:Lcom/nextmotion/EditorsHubAudioFilesActivity;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->access$12(Lcom/nextmotion/EditorsHubAudioFilesActivity;)J
+
+    move-result-wide v0
+
+    const-wide/16 v2, 0x0
+
+    cmp-long v0, v0, v2
+
+    if-lez v0, :cond_8
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioFilesActivity$6;->this$0:Lcom/nextmotion/EditorsHubAudioFilesActivity;
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubAudioFilesActivity$6;->this$0:Lcom/nextmotion/EditorsHubAudioFilesActivity;
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->access$12(Lcom/nextmotion/EditorsHubAudioFilesActivity;)J
+
+    move-result-wide v2
+
+    invoke-static {v0, v2, v3}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->access$3(Lcom/nextmotion/EditorsHubAudioFilesActivity;J)V
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioFilesActivity$6;->this$0:Lcom/nextmotion/EditorsHubAudioFilesActivity;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->access$7(Lcom/nextmotion/EditorsHubAudioFilesActivity;)V
+
+    goto :goto_8
 .end method

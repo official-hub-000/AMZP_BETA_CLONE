@@ -57,7 +57,7 @@
     .registers 2
 
     .prologue
-    .line 69
+    .line 70
     invoke-static {p0}, Lcom/nextmotion/EditorsHubAppearance;->protectedContent(Landroid/view/View;)Z
 
     move-result v0
@@ -69,7 +69,7 @@
     .registers 2
 
     .prologue
-    .line 83
+    .line 84
     invoke-static {p0}, Lcom/nextmotion/EditorsHubAppearance;->fingerprint(Landroid/view/View;)I
 
     move-result v0
@@ -81,7 +81,7 @@
     .registers 2
 
     .prologue
-    .line 145
+    .line 146
     invoke-static {p0, p1}, Lcom/nextmotion/EditorsHubAppearance;->control(Landroid/view/View;Lcom/nextmotion/EditorsHubPalette;)V
 
     return-void
@@ -101,7 +101,7 @@
     .registers 1
 
     .prologue
-    .line 164
+    .line 165
     invoke-static {p0}, Lcom/nextmotion/EditorsHubAppearance;->refresh(Landroid/app/Activity;)V
 
     return-void
@@ -111,50 +111,50 @@
     .registers 2
 
     .prologue
-    .line 110
+    .line 111
     sparse-switch p0, :sswitch_data_16
 
-    .line 121
+    .line 122
     :goto_3
     return p0
 
-    .line 111
+    .line 112
     :sswitch_4
     iget p0, p1, Lcom/nextmotion/EditorsHubPalette;->bg:I
 
     goto :goto_3
 
-    .line 115
+    .line 116
     :sswitch_7
     iget p0, p1, Lcom/nextmotion/EditorsHubPalette;->surface:I
 
     goto :goto_3
 
-    .line 116
+    .line 117
     :sswitch_a
     iget p0, p1, Lcom/nextmotion/EditorsHubPalette;->high:I
 
     goto :goto_3
 
-    .line 118
+    .line 119
     :sswitch_d
     iget p0, p1, Lcom/nextmotion/EditorsHubPalette;->chip:I
 
     goto :goto_3
 
-    .line 119
+    .line 120
     :sswitch_10
     iget p0, p1, Lcom/nextmotion/EditorsHubPalette;->accent:I
 
     goto :goto_3
 
-    .line 120
+    .line 121
     :sswitch_13
     iget p0, p1, Lcom/nextmotion/EditorsHubPalette;->accentDim:I
 
     goto :goto_3
 
-    .line 110
+    .line 111
     :sswitch_data_16
     .sparse-switch
         -0x19ebe7e1 -> :sswitch_7
@@ -216,14 +216,14 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 76
+    .line 77
     if-nez p0, :cond_4
 
-    .line 81
+    .line 82
     :goto_3
     return v0
 
-    .line 77
+    .line 78
     :cond_4
     invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->getCurrent()Landroid/graphics/drawable/Drawable;
 
@@ -241,7 +241,7 @@
 
     goto :goto_3
 
-    .line 78
+    .line 79
     :cond_13
     instance-of v1, p0, Landroid/graphics/drawable/ColorDrawable;
 
@@ -255,7 +255,7 @@
 
     goto :goto_3
 
-    .line 79
+    .line 80
     :cond_1e
     instance-of v1, p0, Landroid/graphics/drawable/GradientDrawable;
 
@@ -284,7 +284,7 @@
 
     goto :goto_3
 
-    .line 80
+    .line 81
     :cond_35
     instance-of v1, p0, Landroid/graphics/drawable/LayerDrawable;
 
@@ -322,7 +322,7 @@
 
     goto :goto_3c
 
-    .line 81
+    .line 82
     :cond_52
     invoke-static {p0}, Ljava/lang/System;->identityHashCode(Ljava/lang/Object;)I
 
@@ -335,7 +335,7 @@
     .registers 2
 
     .prologue
-    .line 142
+    .line 143
     invoke-static {p0}, Lcom/nextmotion/EditorsHubAppearance;->protectedContent(Landroid/view/View;)Z
 
     move-result v0
@@ -348,12 +348,12 @@
 
     if-eqz v0, :cond_d
 
-    .line 144
+    .line 145
     :cond_c
     :goto_c
     return-void
 
-    .line 143
+    .line 144
     :cond_d
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
@@ -369,28 +369,28 @@
 .end method
 
 .method private static control(Landroid/view/View;Lcom/nextmotion/EditorsHubPalette;)V
-    .registers 9
+    .registers 12
 
     .prologue
-    const/4 v6, 0x2
+    const/4 v9, 0x2
 
-    const/4 v5, 0x1
+    const/4 v8, 0x1
 
     const/4 v4, 0x0
 
-    .line 146
+    .line 147
     invoke-static {p0, p1}, Lcom/nextmotion/EditorsHubEditorTiles;->style(Landroid/view/View;Lcom/nextmotion/EditorsHubPalette;)Z
 
     move-result v0
 
     if-eqz v0, :cond_a
 
-    .line 155
+    .line 156
     :cond_9
     :goto_9
     return-void
 
-    .line 147
+    .line 148
     :cond_a
     instance-of v0, p0, Landroid/widget/ImageView;
 
@@ -400,7 +400,7 @@
 
     if-eqz v0, :cond_9
 
-    .line 148
+    .line 149
     :cond_12
     instance-of v0, p0, Landroid/widget/TextView;
 
@@ -422,7 +422,7 @@
 
     if-nez v0, :cond_9
 
-    .line 149
+    .line 150
     :cond_25
     instance-of v0, p0, Landroid/widget/TextView;
 
@@ -461,7 +461,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setHintTextColor(I)V
 
-    .line 150
+    .line 151
     :cond_4a
     invoke-virtual {p0}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
 
@@ -479,45 +479,93 @@
 
     invoke-static {v0, p1}, Lcom/nextmotion/EditorsHubAppearance;->drawable(Landroid/graphics/drawable/Drawable;Lcom/nextmotion/EditorsHubPalette;)V
 
-    .line 151
+    .line 152
     :cond_5b
     instance-of v0, p0, Landroid/widget/TextView;
 
-    if-eqz v0, :cond_7b
-
-    invoke-virtual {p0}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v0
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubAppearance;->backgroundSignature(Landroid/graphics/drawable/Drawable;)I
-
-    move-result v0
-
-    iget v1, p1, Lcom/nextmotion/EditorsHubPalette;->accent:I
-
-    if-ne v0, v1, :cond_7b
+    if-eqz v0, :cond_a9
 
     move-object v0, p0
 
     check-cast v0, Landroid/widget/TextView;
 
-    invoke-virtual {v0}, Landroid/widget/TextView;->getCurrentTextColor()I
+    invoke-virtual {p0}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubAppearance;->backgroundSignature(Landroid/graphics/drawable/Drawable;)I
 
     move-result v1
 
-    iget v2, p1, Lcom/nextmotion/EditorsHubPalette;->onAccent:I
+    invoke-static {v1, p1}, Lcom/nextmotion/EditorsHubContrast;->surface(ILcom/nextmotion/EditorsHubPalette;)Z
 
-    if-eq v1, v2, :cond_7b
+    move-result v2
 
-    iget v1, p1, Lcom/nextmotion/EditorsHubPalette;->onAccent:I
+    if-nez v2, :cond_7c
 
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
-    .line 152
-    :cond_7b
+    move-result-object v2
+
+    move v3, v4
+
+    :goto_75
+    const/4 v5, 0x6
+
+    if-ge v3, v5, :cond_7c
+
+    instance-of v5, v2, Landroid/view/View;
+
+    if-nez v5, :cond_12d
+
+    :cond_7c
+    invoke-virtual {v0}, Landroid/widget/TextView;->getCurrentTextColor()I
+
+    move-result v2
+
+    invoke-static {v2, v1, p1}, Lcom/nextmotion/EditorsHubContrast;->foreground(IILcom/nextmotion/EditorsHubPalette;)I
+
+    move-result v3
+
+    if-eq v2, v3, :cond_a9
+
+    new-instance v2, Landroid/content/res/ColorStateList;
+
+    new-array v5, v9, [[I
+
+    new-array v6, v8, [I
+
+    const v7, -0x101009e
+
+    aput v7, v6, v4
+
+    aput-object v6, v5, v4
+
+    new-array v6, v4, [I
+
+    aput-object v6, v5, v8
+
+    new-array v6, v9, [I
+
+    iget v7, p1, Lcom/nextmotion/EditorsHubPalette;->muted:I
+
+    invoke-static {v7, v1, p1}, Lcom/nextmotion/EditorsHubContrast;->foreground(IILcom/nextmotion/EditorsHubPalette;)I
+
+    move-result v1
+
+    aput v1, v6, v4
+
+    aput v3, v6, v8
+
+    invoke-direct {v2, v5, v6}, Landroid/content/res/ColorStateList;-><init>([[I[I)V
+
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextColor(Landroid/content/res/ColorStateList;)V
+
+    .line 153
+    :cond_a9
     instance-of v0, p0, Landroid/widget/ImageButton;
 
-    if-eqz v0, :cond_98
+    if-eqz v0, :cond_c6
 
     move-object v0, p0
 
@@ -527,31 +575,31 @@
 
     move-result-object v2
 
-    if-nez v2, :cond_ff
+    if-nez v2, :cond_146
 
     const/4 v1, -0x1
 
-    :goto_89
+    :goto_b7
     invoke-static {v1, p1}, Lcom/nextmotion/EditorsHubAppearance;->ink(ILcom/nextmotion/EditorsHubPalette;)I
 
     move-result v3
 
-    if-eqz v2, :cond_91
+    if-eqz v2, :cond_bf
 
-    if-eq v1, v3, :cond_98
+    if-eq v1, v3, :cond_c6
 
-    :cond_91
+    :cond_bf
     invoke-static {v3}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
     move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageButton;->setImageTintList(Landroid/content/res/ColorStateList;)V
 
-    .line 153
-    :cond_98
+    .line 154
+    :cond_c6
     instance-of v0, p0, Landroid/widget/SeekBar;
 
-    if-eqz v0, :cond_c8
+    if-eqz v0, :cond_f6
 
     move-object v0, p0
 
@@ -561,7 +609,7 @@
 
     move-result-object v1
 
-    if-eqz v1, :cond_ad
+    if-eqz v1, :cond_db
 
     invoke-virtual {v1}, Landroid/content/res/ColorStateList;->getDefaultColor()I
 
@@ -569,9 +617,9 @@
 
     iget v2, p1, Lcom/nextmotion/EditorsHubPalette;->keyframe:I
 
-    if-eq v1, v2, :cond_c8
+    if-eq v1, v2, :cond_f6
 
-    :cond_ad
+    :cond_db
     iget v1, p1, Lcom/nextmotion/EditorsHubPalette;->keyframe:I
 
     invoke-static {v1}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
@@ -596,8 +644,8 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/SeekBar;->setProgressBackgroundTintList(Landroid/content/res/ColorStateList;)V
 
-    .line 154
-    :cond_c8
+    .line 155
+    :cond_f6
     instance-of v0, p0, Landroid/widget/CompoundButton;
 
     if-eqz v0, :cond_9
@@ -608,7 +656,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_dc
+    if-eqz v0, :cond_10a
 
     invoke-virtual {v0}, Landroid/content/res/ColorStateList;->getDefaultColor()I
 
@@ -618,12 +666,12 @@
 
     if-eq v0, v1, :cond_9
 
-    :cond_dc
+    :cond_10a
     new-instance v0, Landroid/content/res/ColorStateList;
 
-    new-array v1, v6, [[I
+    new-array v1, v9, [[I
 
-    new-array v2, v5, [I
+    new-array v2, v8, [I
 
     const v3, 0x10100a0
 
@@ -633,9 +681,9 @@
 
     new-array v2, v4, [I
 
-    aput-object v2, v1, v5
+    aput-object v2, v1, v8
 
-    new-array v2, v6, [I
+    new-array v2, v9, [I
 
     iget v3, p1, Lcom/nextmotion/EditorsHubPalette;->accent:I
 
@@ -643,7 +691,7 @@
 
     iget v3, p1, Lcom/nextmotion/EditorsHubPalette;->muted:I
 
-    aput v3, v2, v5
+    aput v3, v2, v8
 
     invoke-direct {v0, v1, v2}, Landroid/content/res/ColorStateList;-><init>([[I[I)V
 
@@ -651,13 +699,41 @@
 
     goto/16 :goto_9
 
+    :cond_12d
+    move-object v1, v2
+
     .line 152
-    :cond_ff
+    check-cast v1, Landroid/view/View;
+
+    invoke-virtual {v1}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubAppearance;->backgroundSignature(Landroid/graphics/drawable/Drawable;)I
+
+    move-result v1
+
+    invoke-static {v1, p1}, Lcom/nextmotion/EditorsHubContrast;->surface(ILcom/nextmotion/EditorsHubPalette;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_7c
+
+    invoke-interface {v2}, Landroid/view/ViewParent;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v2
+
+    add-int/lit8 v3, v3, 0x1
+
+    goto/16 :goto_75
+
+    .line 153
+    :cond_146
     invoke-virtual {v2}, Landroid/content/res/ColorStateList;->getDefaultColor()I
 
     move-result v1
 
-    goto :goto_89
+    goto/16 :goto_b7
 .end method
 
 .method private static drawable(Landroid/graphics/drawable/Drawable;Lcom/nextmotion/EditorsHubPalette;)V
@@ -666,15 +742,15 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 134
+    .line 135
     if-nez p0, :cond_4
 
-    .line 140
+    .line 141
     :cond_3
     :goto_3
     return-void
 
-    .line 135
+    .line 136
     :cond_4
     instance-of v1, p0, Landroid/graphics/drawable/StateListDrawable;
 
@@ -705,7 +781,7 @@
 
     goto :goto_10
 
-    .line 136
+    .line 137
     :cond_20
     invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->getCurrent()Landroid/graphics/drawable/Drawable;
 
@@ -721,7 +797,7 @@
 
     goto :goto_3
 
-    .line 137
+    .line 138
     :cond_2e
     instance-of v1, p0, Landroid/graphics/drawable/ColorDrawable;
 
@@ -748,7 +824,7 @@
 
     goto :goto_3
 
-    .line 138
+    .line 139
     :cond_47
     instance-of v1, p0, Landroid/graphics/drawable/GradientDrawable;
 
@@ -782,7 +858,7 @@
 
     goto :goto_3
 
-    .line 139
+    .line 140
     :cond_67
     instance-of v1, p0, Landroid/graphics/drawable/LayerDrawable;
 
@@ -818,12 +894,14 @@
 .end method
 
 .method private static fingerprint(Landroid/view/View;)I
-    .registers 4
+    .registers 5
 
     .prologue
+    const/4 v1, 0x1
+
     const/4 v2, 0x0
 
-    .line 84
+    .line 85
     invoke-virtual {p0}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
@@ -832,10 +910,47 @@
 
     move-result v0
 
-    .line 85
+    mul-int/lit8 v3, v0, 0x1f
+
+    invoke-virtual {p0}, Landroid/view/View;->isEnabled()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_57
+
+    move v0, v1
+
+    :goto_13
+    add-int/2addr v0, v3
+
+    mul-int/lit8 v3, v0, 0x1f
+
+    invoke-virtual {p0}, Landroid/view/View;->isPressed()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_59
+
+    move v0, v1
+
+    :goto_1d
+    add-int/2addr v0, v3
+
+    mul-int/lit8 v0, v0, 0x1f
+
+    invoke-virtual {p0}, Landroid/view/View;->isSelected()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_5b
+
+    :goto_26
+    add-int/2addr v0, v1
+
+    .line 86
     instance-of v1, p0, Landroid/widget/TextView;
 
-    if-eqz v1, :cond_43
+    if-eqz v1, :cond_67
 
     mul-int/lit8 v1, v0, 0x1f
 
@@ -851,11 +966,11 @@
 
     move v1, v0
 
-    .line 86
-    :goto_18
+    .line 87
+    :goto_36
     instance-of v0, p0, Landroid/widget/ImageButton;
 
-    if-eqz v0, :cond_29
+    if-eqz v0, :cond_47
 
     move-object v0, p0
 
@@ -867,18 +982,18 @@
 
     mul-int/lit8 v1, v1, 0x1f
 
-    if-nez v0, :cond_39
+    if-nez v0, :cond_5d
 
     move v0, v2
 
-    :goto_28
+    :goto_46
     add-int/2addr v1, v0
 
-    .line 87
-    :cond_29
+    .line 88
+    :cond_47
     instance-of v0, p0, Landroid/widget/SeekBar;
 
-    if-eqz v0, :cond_38
+    if-eqz v0, :cond_56
 
     check-cast p0, Landroid/widget/SeekBar;
 
@@ -888,35 +1003,51 @@
 
     mul-int/lit8 v1, v1, 0x1f
 
-    if-nez v0, :cond_3e
+    if-nez v0, :cond_62
 
-    :goto_37
+    :goto_55
     add-int/2addr v1, v2
 
-    .line 88
-    :cond_38
+    .line 89
+    :cond_56
     return v1
 
-    .line 86
-    :cond_39
+    :cond_57
+    move v0, v2
+
+    .line 85
+    goto :goto_13
+
+    :cond_59
+    move v0, v2
+
+    goto :goto_1d
+
+    :cond_5b
+    move v1, v2
+
+    goto :goto_26
+
+    .line 87
+    :cond_5d
     invoke-virtual {v0}, Landroid/content/res/ColorStateList;->getDefaultColor()I
 
     move-result v0
 
-    goto :goto_28
+    goto :goto_46
 
-    .line 87
-    :cond_3e
+    .line 88
+    :cond_62
     invoke-virtual {v0}, Landroid/content/res/ColorStateList;->getDefaultColor()I
 
     move-result v2
 
-    goto :goto_37
+    goto :goto_55
 
-    :cond_43
+    :cond_67
     move v1, v0
 
-    goto :goto_18
+    goto :goto_36
 .end method
 
 .method private static firstParty(Landroid/app/Activity;)Z
@@ -994,38 +1125,38 @@
     .registers 2
 
     .prologue
-    .line 125
+    .line 126
     sparse-switch p0, :sswitch_data_10
 
-    .line 130
+    .line 131
     :goto_3
     return p0
 
-    .line 126
+    .line 127
     :sswitch_4
     iget p0, p1, Lcom/nextmotion/EditorsHubPalette;->text:I
 
     goto :goto_3
 
-    .line 127
+    .line 128
     :sswitch_7
     iget p0, p1, Lcom/nextmotion/EditorsHubPalette;->muted:I
 
     goto :goto_3
 
-    .line 128
+    .line 129
     :sswitch_a
     iget p0, p1, Lcom/nextmotion/EditorsHubPalette;->keyframe:I
 
     goto :goto_3
 
-    .line 129
+    .line 130
     :sswitch_d
     iget p0, p1, Lcom/nextmotion/EditorsHubPalette;->accent:I
 
     goto :goto_3
 
-    .line 125
+    .line 126
     :sswitch_data_10
     .sparse-switch
         -0x1000000 -> :sswitch_4
@@ -1144,17 +1275,17 @@
     .registers 3
 
     .prologue
-    .line 91
+    .line 92
     :goto_0
     if-nez p0, :cond_4
 
-    .line 92
+    .line 93
     const/4 v0, 0x0
 
     :goto_3
     return v0
 
-    .line 91
+    .line 92
     :cond_4
     const-string v0, "editorshub-native-studio"
 
@@ -1198,7 +1329,7 @@
     .registers 3
 
     .prologue
-    .line 157
+    .line 158
     if-eqz p0, :cond_e
 
     invoke-static {p0}, Lcom/nextmotion/EditorsHubAppearance;->protectedContent(Landroid/view/View;)Z
@@ -1213,11 +1344,11 @@
 
     if-eqz v0, :cond_f
 
-    .line 162
+    .line 163
     :cond_e
     return-void
 
-    .line 158
+    .line 159
     :cond_f
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1227,7 +1358,7 @@
 
     move-result-object v0
 
-    .line 159
+    .line 160
     const-string v1, "com.goldmotion.labs.GmLabsView"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -1248,10 +1379,10 @@
 
     if-nez v0, :cond_e
 
-    .line 160
+    .line 161
     invoke-static {p0}, Lcom/nextmotion/EditorsHubAppearance;->control(Landroid/view/View;)V
 
-    .line 161
+    .line 162
     instance-of v0, p0, Landroid/view/ViewGroup;
 
     if-eqz v0, :cond_e
@@ -1284,7 +1415,7 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 70
+    .line 71
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
@@ -1293,7 +1424,7 @@
 
     move-result-object v1
 
-    .line 71
+    .line 72
     instance-of v2, p0, Landroid/view/SurfaceView;
 
     if-nez v2, :cond_15
@@ -1306,12 +1437,12 @@
 
     if-eqz v2, :cond_16
 
-    .line 73
+    .line 74
     :cond_15
     :goto_15
     return v0
 
-    .line 72
+    .line 73
     :cond_16
     const-string v2, "com.google.android.gms.ads."
 
@@ -1353,7 +1484,7 @@
 
     if-nez v2, :cond_15
 
-    .line 73
+    .line 74
     const-string v2, "com.goldmotion.labs.GmLabsView"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -1477,10 +1608,10 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 95
+    .line 96
     invoke-static {p0}, Lcom/nextmotion/EditorsHubDiagnostics;->window(Landroid/view/Window;)V
 
-    .line 96
+    .line 97
     invoke-virtual {p0}, Landroid/view/Window;->getStatusBarColor()I
 
     move-result v0
@@ -1493,7 +1624,7 @@
 
     invoke-virtual {p0, v0}, Landroid/view/Window;->setStatusBarColor(I)V
 
-    .line 97
+    .line 98
     :cond_11
     invoke-virtual {p0}, Landroid/view/Window;->getNavigationBarColor()I
 
@@ -1507,7 +1638,7 @@
 
     invoke-virtual {p0, v0}, Landroid/view/Window;->setNavigationBarColor(I)V
 
-    .line 99
+    .line 100
     :cond_1e
     const/4 v0, 0x2
 
@@ -1530,7 +1661,7 @@
     :goto_2c
     if-lt v3, v5, :cond_69
 
-    .line 100
+    .line 101
     invoke-virtual {p0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
 
     move-result-object v1
@@ -1539,10 +1670,10 @@
 
     move-result v3
 
-    .line 101
+    .line 102
     const/16 v0, 0x2010
 
-    .line 102
+    .line 103
     iget-boolean v4, p1, Lcom/nextmotion/EditorsHubPalette;->light:Z
 
     if-eqz v4, :cond_aa
@@ -1554,7 +1685,7 @@
 
     invoke-virtual {v1, v0}, Landroid/view/View;->setSystemUiVisibility(I)V
 
-    .line 103
+    .line 104
     :cond_42
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
@@ -1566,7 +1697,7 @@
 
     invoke-virtual {p0, v2}, Landroid/view/Window;->setNavigationBarContrastEnforced(Z)V
 
-    .line 104
+    .line 105
     :cond_4e
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
@@ -1580,10 +1711,10 @@
 
     if-eqz v0, :cond_68
 
-    .line 105
+    .line 106
     const/16 v1, 0x18
 
-    .line 106
+    .line 107
     invoke-virtual {p0}, Landroid/view/Window;->getInsetsController()Landroid/view/WindowInsetsController;
 
     move-result-object v3
@@ -1597,11 +1728,11 @@
     :goto_65
     invoke-interface {v3, v0, v1}, Landroid/view/WindowInsetsController;->setSystemBarsAppearance(II)V
 
-    .line 108
+    .line 109
     :cond_68
     return-void
 
-    .line 99
+    .line 100
     :cond_69
     aget-object v0, v4, v3
 
@@ -1677,7 +1808,7 @@
 
     goto :goto_7f
 
-    .line 102
+    .line 103
     :cond_aa
     and-int/lit16 v0, v3, -0x2011
 
@@ -1686,6 +1817,6 @@
     :cond_ad
     move v0, v2
 
-    .line 106
+    .line 107
     goto :goto_65
 .end method

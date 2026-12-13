@@ -36,7 +36,7 @@
     .registers 2
 
     .prologue
-    .line 76
+    .line 77
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$30;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -50,7 +50,7 @@
     .registers 7
 
     .prologue
-    .line 76
+    .line 77
     new-instance v0, Ljava/io/File;
 
     const-string v1, "session.json"

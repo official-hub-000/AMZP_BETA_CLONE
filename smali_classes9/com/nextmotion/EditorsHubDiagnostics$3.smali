@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 46
+    .line 47
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -36,7 +36,7 @@
     .prologue
     const/16 v6, 0xa
 
-    .line 46
+    .line 47
     invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$0()Lcom/nextmotion/EditorsHubDiagnostics$Session;
 
     move-result-object v1
@@ -131,13 +131,13 @@
 
     :cond_59
     :goto_59
-    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$21()Ljava/lang/Thread$UncaughtExceptionHandler;
+    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$22()Ljava/lang/Thread$UncaughtExceptionHandler;
 
     move-result-object v0
 
     if-eqz v0, :cond_80
 
-    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$21()Ljava/lang/Thread$UncaughtExceptionHandler;
+    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$22()Ljava/lang/Thread$UncaughtExceptionHandler;
 
     move-result-object v0
 

@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 65
+    .line 66
     iput-object p1, p0, Lcom/nextmotion/EditorsHubDiagnostics$16;->val$window:Landroid/view/Window;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 3
 
     .prologue
-    .line 65
+    .line 66
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnostics$16;->val$window:Landroid/view/Window;
 
     invoke-virtual {v0}, Landroid/view/Window;->getContext()Landroid/content/Context;

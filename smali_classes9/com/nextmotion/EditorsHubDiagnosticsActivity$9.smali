@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 39
+    .line 42
     iput-object p1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$9;->this$0:Lcom/nextmotion/EditorsHubDiagnosticsActivity;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$9;->val$action:Ljava/lang/Runnable;
@@ -44,7 +44,7 @@
     .registers 3
 
     .prologue
-    .line 39
+    .line 42
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$9;->val$action:Ljava/lang/Runnable;
 
     invoke-interface {v0}, Ljava/lang/Runnable;->run()V

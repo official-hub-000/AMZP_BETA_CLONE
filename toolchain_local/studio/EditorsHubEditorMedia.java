@@ -31,10 +31,10 @@ public final class EditorsHubEditorMedia {
         if(!"content".equalsIgnoreCase(uri.getScheme()))throw new IllegalArgumentException("Not a document URI");
         String mime=verifiedAudio?"audio/*":activity.getContentResolver().getType(uri);if(mime==null)throw new IllegalArgumentException("Unknown media type");
         Yk nativeMedia=EditActivity.Td(activity);if(nativeMedia==null)throw new IllegalStateException("Editor media controller is not ready");
-        if(mime.startsWith("audio/"))nativeMedia.w(uri,false);
+        if(mime.startsWith("audio/")){EditorsHubDiagnostics.note("native_audio_insert_requested","Passing source to retained native controller",null);nativeMedia.w(uri,false);EditorsHubDiagnostics.note("native_audio_dispatch_returned","Native insertion call returned; playback/result not yet verified",null);}
         else if(mime.startsWith("video/"))Yk.GO(nativeMedia,uri,false,false,0,0,0,0x3c,null);
         else if(mime.startsWith("image/"))Yk.LV(nativeMedia,uri,false,false,0,0xc,null);
         else throw new IllegalArgumentException("Unsupported media type");
     }
-    private static void failure(Activity owner,Throwable error){android.util.Log.e("EditorsHubEditorMedia","Native media insertion failed",error);android.widget.Toast.makeText(owner,"This media could not be added to the project.",1).show();}
+    private static void failure(Activity owner,Throwable error){EditorsHubDiagnostics.note("native_media_insert_failed","Native insertion request failed",error);android.util.Log.e("EditorsHubEditorMedia","Native media insertion failed",error);android.widget.Toast.makeText(owner,"This media could not be added to the project.",1).show();}
 }

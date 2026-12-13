@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 37
+    .line 38
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,10 +34,10 @@
     .registers 4
 
     .prologue
-    .line 38
+    .line 39
     const-string v0, "activity_created"
 
-    invoke-static {p1, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$18(Landroid/app/Activity;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$19(Landroid/app/Activity;Ljava/lang/String;)V
 
     invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$0()Lcom/nextmotion/EditorsHubDiagnostics$Session;
 
@@ -59,10 +59,10 @@
     .registers 3
 
     .prologue
-    .line 44
+    .line 45
     const-string v0, "activity_destroyed"
 
-    invoke-static {p1, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$18(Landroid/app/Activity;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$19(Landroid/app/Activity;Ljava/lang/String;)V
 
     invoke-virtual {p1}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
@@ -77,8 +77,8 @@
     .registers 3
 
     .prologue
-    .line 41
-    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$20()Ljava/lang/ref/WeakReference;
+    .line 42
+    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$21()Ljava/lang/ref/WeakReference;
 
     move-result-object v0
 
@@ -88,7 +88,7 @@
 
     if-ne v0, p1, :cond_11
 
-    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$20()Ljava/lang/ref/WeakReference;
+    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$21()Ljava/lang/ref/WeakReference;
 
     move-result-object v0
 
@@ -97,7 +97,7 @@
     :cond_11
     const-string v0, "activity_paused_external_or_other_page"
 
-    invoke-static {p1, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$18(Landroid/app/Activity;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$19(Landroid/app/Activity;Ljava/lang/String;)V
 
     return-void
 .end method
@@ -106,16 +106,16 @@
     .registers 6
 
     .prologue
-    .line 40
+    .line 41
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$19(Ljava/lang/ref/WeakReference;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$20(Ljava/lang/ref/WeakReference;)V
 
     const-string v0, "activity_resumed"
 
-    invoke-static {p1, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$18(Landroid/app/Activity;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$19(Landroid/app/Activity;Ljava/lang/String;)V
 
     invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$0()Lcom/nextmotion/EditorsHubDiagnostics$Session;
 
@@ -159,10 +159,10 @@
     .registers 4
 
     .prologue
-    .line 43
+    .line 44
     const-string v0, "activity_save_instance"
 
-    invoke-static {p1, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$18(Landroid/app/Activity;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$19(Landroid/app/Activity;Ljava/lang/String;)V
 
     return-void
 .end method
@@ -171,10 +171,10 @@
     .registers 3
 
     .prologue
-    .line 39
+    .line 40
     const-string v0, "activity_started"
 
-    invoke-static {p1, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$18(Landroid/app/Activity;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$19(Landroid/app/Activity;Ljava/lang/String;)V
 
     return-void
 .end method
@@ -183,10 +183,10 @@
     .registers 3
 
     .prologue
-    .line 42
+    .line 43
     const-string v0, "activity_stopped"
 
-    invoke-static {p1, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$18(Landroid/app/Activity;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$19(Landroid/app/Activity;Ljava/lang/String;)V
 
     return-void
 .end method

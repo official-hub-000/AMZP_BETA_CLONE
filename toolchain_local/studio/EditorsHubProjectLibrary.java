@@ -133,7 +133,7 @@ public final class EditorsHubProjectLibrary {
     private void details(final ProjectInfo.A project){
         final EditorsHubSheet sheet=menu("Project details");
         String modified=java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM,java.text.DateFormat.SHORT).format(new java.util.Date(project.getLastModified()));
-        TextView description=EditorsHubUi.label(owner,EditorsHubProjectQuery.title(project.getTitle())+"\n\n"+project.getWidth()+" × "+project.getHeight()+" px · "+java.math.BigDecimal.valueOf(project.getFphs(),2).stripTrailingZeros().toPlainString()+" fps\nModified "+modified,14,400,22,palette.text);
+        TextView description=EditorsHubUi.label(owner,EditorsHubProjectQuery.title(project.getTitle())+"\n\n"+EditorsHubProjectStart.kind(owner,project.getId(),project.getType()==com.alightcreative.app.motion.scene.SceneType.ELEMENT)+" · "+project.getWidth()+" × "+project.getHeight()+" px · "+java.math.BigDecimal.valueOf(project.getFphs(),2).stripTrailingZeros().toPlainString()+" fps\nModified "+modified,14,400,22,palette.text);
         description.setTextIsSelectable(true);sheet.body.addView(description);
         sheet.action("Back to project actions",null,new Runnable(){public void run(){options(project);}});sheet.show();
     }

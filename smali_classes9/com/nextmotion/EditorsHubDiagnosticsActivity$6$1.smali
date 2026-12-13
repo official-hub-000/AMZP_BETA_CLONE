@@ -3,7 +3,7 @@
 .source "EditorsHubDiagnosticsActivity.java"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 34
+    .line 35
     iput-object p1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$6$1;->this$1:Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$6$1;->val$file:Ljava/io/File;
@@ -38,40 +38,86 @@
     return-void
 .end method
 
-.method static synthetic access$0(Lcom/nextmotion/EditorsHubDiagnosticsActivity$6$1;)Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;
-    .registers 2
-
-    .prologue
-    .line 34
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$6$1;->this$1:Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;
-
-    return-object v0
-.end method
-
 
 # virtual methods
-.method public onClick(Landroid/content/DialogInterface;I)V
-    .registers 5
+.method public run()V
+    .registers 3
 
     .prologue
-    .line 34
+    .line 35
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$6$1;->this$1:Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;->access$0(Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;)Lcom/nextmotion/EditorsHubDiagnosticsActivity;
 
     move-result-object v0
 
-    const/4 v1, 0x1
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$0(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Z
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$3(Lcom/nextmotion/EditorsHubDiagnosticsActivity;Z)V
+    move-result v0
 
-    new-instance v0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$6$1$1;
+    if-eqz v0, :cond_d
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$6$1;->val$file:Ljava/io/File;
-
-    invoke-direct {v0, p0, v1}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$6$1$1;-><init>(Lcom/nextmotion/EditorsHubDiagnosticsActivity$6$1;Ljava/io/File;)V
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnostics;->afterWrites(Ljava/lang/Runnable;)V
-
+    :goto_c
     return-void
+
+    :cond_d
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$6$1;->this$1:Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;->access$0(Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;)Lcom/nextmotion/EditorsHubDiagnosticsActivity;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$9(Lcom/nextmotion/EditorsHubDiagnosticsActivity;Z)V
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$6$1;->val$file:Ljava/io/File;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnosticExports;->prepare(Ljava/io/File;)Z
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$6$1;->this$1:Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;->access$0(Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;)Lcom/nextmotion/EditorsHubDiagnosticsActivity;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$5(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Landroid/os/Handler;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$6$1;->this$1:Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;->access$0(Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;)Lcom/nextmotion/EditorsHubDiagnosticsActivity;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$11(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Ljava/lang/Runnable;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$6$1;->this$1:Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;->access$0(Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;)Lcom/nextmotion/EditorsHubDiagnosticsActivity;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$5(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Landroid/os/Handler;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$6$1;->this$1:Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;->access$0(Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;)Lcom/nextmotion/EditorsHubDiagnosticsActivity;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$11(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Ljava/lang/Runnable;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    goto :goto_c
 .end method

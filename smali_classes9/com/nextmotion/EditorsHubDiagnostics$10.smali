@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 52
+    .line 53
     iput-object p1, p0, Lcom/nextmotion/EditorsHubDiagnostics$10;->val$callback:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 2
 
     .prologue
-    .line 52
+    .line 53
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnostics$10;->val$callback:Ljava/lang/Runnable;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnostics;->afterWrites(Ljava/lang/Runnable;)V

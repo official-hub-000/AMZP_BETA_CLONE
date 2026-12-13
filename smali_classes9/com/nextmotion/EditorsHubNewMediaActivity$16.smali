@@ -57,7 +57,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$11(Ljava/lang/String;)Z
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$12(Ljava/lang/String;)Z
 
     move-result v0
 
@@ -67,7 +67,7 @@
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$16;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$12(Lcom/nextmotion/EditorsHubNewMediaActivity;)Ljava/lang/String;
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$13(Lcom/nextmotion/EditorsHubNewMediaActivity;)Ljava/lang/String;
 
     move-result-object v1
 

@@ -30,7 +30,7 @@
     .registers 4
 
     .prologue
-    .line 70
+    .line 71
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$23;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$23;->val$legacy:Ljava/io/File;
@@ -46,7 +46,7 @@
     .registers 2
 
     .prologue
-    .line 70
+    .line 71
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$23;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     return-object v0
@@ -62,7 +62,7 @@
 
     const/4 v2, 0x0
 
-    .line 70
+    .line 71
     new-instance v3, Ljava/io/File;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$23;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;

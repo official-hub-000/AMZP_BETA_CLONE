@@ -32,7 +32,7 @@
     .registers 5
 
     .prologue
-    .line 72
+    .line 73
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$24;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$24;->val$uri:Landroid/net/Uri;
@@ -50,7 +50,7 @@
     .registers 2
 
     .prologue
-    .line 72
+    .line 73
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$24;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     return-object v0
@@ -62,7 +62,7 @@
     .registers 10
 
     .prologue
-    .line 72
+    .line 73
     :try_start_0
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$24;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 

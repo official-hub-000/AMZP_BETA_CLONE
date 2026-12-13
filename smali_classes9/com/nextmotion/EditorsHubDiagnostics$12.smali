@@ -34,7 +34,7 @@
     .registers 8
 
     .prologue
-    .line 56
+    .line 57
     iput-object p1, p0, Lcom/nextmotion/EditorsHubDiagnostics$12;->val$session:Lcom/nextmotion/EditorsHubDiagnostics$Session;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubDiagnostics$12;->val$type:Ljava/lang/String;
@@ -56,7 +56,7 @@
     .registers 9
 
     .prologue
-    .line 56
+    .line 57
     iget-object v1, p0, Lcom/nextmotion/EditorsHubDiagnostics$12;->val$session:Lcom/nextmotion/EditorsHubDiagnostics$Session;
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubDiagnostics$12;->val$type:Ljava/lang/String;
@@ -67,7 +67,7 @@
 
     iget-wide v6, p0, Lcom/nextmotion/EditorsHubDiagnostics$12;->val$elapsed:J
 
-    invoke-static/range {v1 .. v7}, Lcom/nextmotion/EditorsHubDiagnostics;->access$26(Lcom/nextmotion/EditorsHubDiagnostics$Session;Ljava/lang/String;Lorg/json/JSONObject;JJ)V
+    invoke-static/range {v1 .. v7}, Lcom/nextmotion/EditorsHubDiagnostics;->access$27(Lcom/nextmotion/EditorsHubDiagnostics$Session;Ljava/lang/String;Lorg/json/JSONObject;JJ)V
 
     return-void
 .end method

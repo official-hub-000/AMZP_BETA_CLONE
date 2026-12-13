@@ -23,7 +23,7 @@ public final class EditorsHubToolRoutes {
     public static void open(final Activity owner,final String title){
         try{
             if("Custom Effects".equals(title)){EditorsHubEffectActivity.open(owner);return;}
-            if("AMZP Tools".equals(title)){AmzpMenuBridge.open(owner);return;}
+            if("AMZP Tools".equals(title)){if("com.nextmotion.AmzpToolsPage".equals(owner.getClass().getName())){android.widget.Toast.makeText(owner,"You are already in the toolkit. Choose a specific tool below.",1).show();return;}AmzpMenuBridge.open(owner);return;}
             if("Speed Settings".equals(title)){EditorsHubNativeMenus.open(owner,"speed");return;}
             if("AI Frame Interpolation".equals(title)){czq.open(owner);return;}
             if(isLabs(title)){owner.startActivity(new Intent().setClassName(owner,"com.amzp.labs.LabsHostActivity").putExtra("eh_labs_route",title));return;}

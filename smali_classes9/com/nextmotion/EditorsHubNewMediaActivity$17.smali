@@ -73,7 +73,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$11(Ljava/lang/String;)Z
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$12(Ljava/lang/String;)Z
 
     move-result v1
 
@@ -98,7 +98,7 @@
 
     move-result-object v1
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$13(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$14(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$17;->val$preview:Landroid/view/View;
 
@@ -106,7 +106,7 @@
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$17;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
-    invoke-static {v2}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$12(Lcom/nextmotion/EditorsHubNewMediaActivity;)Ljava/lang/String;
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$13(Lcom/nextmotion/EditorsHubNewMediaActivity;)Ljava/lang/String;
 
     move-result-object v2
 
@@ -116,7 +116,7 @@
 
     const/16 v3, 0xe
 
-    invoke-static {v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$14(Lcom/nextmotion/EditorsHubNewMediaActivity;II)Landroid/graphics/drawable/GradientDrawable;
+    invoke-static {v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$15(Lcom/nextmotion/EditorsHubNewMediaActivity;II)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v1
 

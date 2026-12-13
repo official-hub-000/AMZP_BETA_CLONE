@@ -43,7 +43,7 @@ public final class EditorsHubNewMediaActivity extends Activity {
     }
     private void transition(){if(sheet!=null){sheet.dialog.setOnDismissListener(null);sheet.dialog.dismiss();sheet=null;}}
     private void audio(){
-        transition();begin("New audio project");choice("Audio waveform studio · multitrack","Disk-backed clips, timeline mixing and extended WAV formats", "music_note",new Runnable(){public void run(){transition();EditorsHubAudioActivity.open(EditorsHubNewMediaActivity.this);finish();}});text("Choose an audio file to start editing.",13,p.muted,0,18);
+        transition();begin("New audio project");choice("Audio waveform studio · multitrack","Disk-backed clips, timeline mixing and extended WAV formats", "music_note",new Runnable(){public void run(){transition();if(selected==null)EditorsHubAudioActivity.open(EditorsHubNewMediaActivity.this);else EditorsHubAudioSessionActivity.importRecording(EditorsHubNewMediaActivity.this,selected);finish();}});text("Choose a file for the native timeline, or open the waveform studio above. A selected file is carried into that studio.",13,p.muted,0,18);
         if(selected==null){
             LinearLayout choice=column();choice.setGravity(Gravity.CENTER);choice.setPadding(dp(16),dp(24),dp(16),dp(24));choice.setBackground(round(p.high,14));
             TextView icon=new TextView(this);EditorsHubUi.icon(icon,"music_note",30,p.keyframe);choice.addView(icon,new LinearLayout.LayoutParams(dp(38),dp(38)));choice.addView(label("Choose audio file",16,600,p.text));choice.addView(label("From your device",12,400,p.muted));choice.setFocusable(true);choice.setContentDescription("Choose audio file from your device");choice.setOnClickListener(new View.OnClickListener(){public void onClick(View v){EditorsHubAudioFilesActivity.open(EditorsHubNewMediaActivity.this,PICK);}});sheet.body.addView(choice,new LinearLayout.LayoutParams(-1,-2));
@@ -52,7 +52,7 @@ public final class EditorsHubNewMediaActivity extends Activity {
             button("Choose a different file",false,true,new Runnable(){public void run(){EditorsHubAudioFilesActivity.open(EditorsHubNewMediaActivity.this,PICK);}});
             button("Remove audio file",false,true,new Runnable(){public void run(){selected=null;mime=null;audio();}});
         }
-        button("Open audio editor",true,selected!=null,new Runnable(){public void run(){launch(1920,1080,0xff12151a);}});sheet.show();
+        button("Open native audio timeline",true,selected!=null,new Runnable(){public void run(){launch(1920,1080,0xff12151a);}});sheet.show();
     }
     private void photo(){
         transition();begin("New photo project");text("How would you like to start?",13,p.muted,0,16);

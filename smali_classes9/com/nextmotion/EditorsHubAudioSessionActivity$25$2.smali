@@ -30,7 +30,7 @@
     .registers 4
 
     .prologue
-    .line 73
+    .line 74
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$25$2;->this$1:Lcom/nextmotion/EditorsHubAudioSessionActivity$25;
 
     iput p2, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$25$2;->val$token:I
@@ -46,7 +46,7 @@
     .registers 2
 
     .prologue
-    .line 73
+    .line 74
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$25$2;->this$1:Lcom/nextmotion/EditorsHubAudioSessionActivity$25;
 
     return-object v0
@@ -60,7 +60,7 @@
     .prologue
     const/4 v3, 0x0
 
-    .line 73
+    .line 74
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$25$2;->this$1:Lcom/nextmotion/EditorsHubAudioSessionActivity$25;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubAudioSessionActivity$25;->access$0(Lcom/nextmotion/EditorsHubAudioSessionActivity$25;)Lcom/nextmotion/EditorsHubAudioSessionActivity;

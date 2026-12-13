@@ -33,7 +33,7 @@
     .registers 4
 
     .prologue
-    .line 29
+    .line 30
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;

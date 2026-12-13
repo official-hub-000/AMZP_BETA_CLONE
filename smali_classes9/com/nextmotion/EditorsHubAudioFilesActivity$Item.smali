@@ -15,6 +15,10 @@
 
 
 # instance fields
+.field directory:Z
+
+.field document:Landroid/net/Uri;
+
 .field id:J
 
 .field millis:J
@@ -29,7 +33,7 @@
     .registers 1
 
     .prologue
-    .line 36
+    .line 42
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -39,7 +43,7 @@
     .registers 2
 
     .prologue
-    .line 36
+    .line 42
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAudioFilesActivity$Item;-><init>()V
 
     return-void

@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 76
+    .line 77
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$28;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 2
 
     .prologue
-    .line 76
+    .line 77
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$28;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->access$34(Lcom/nextmotion/EditorsHubAudioSessionActivity;)V

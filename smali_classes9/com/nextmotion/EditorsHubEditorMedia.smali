@@ -19,6 +19,12 @@
 
     .prologue
     .line 39
+    const-string v0, "native_media_insert_failed"
+
+    const-string v1, "Native insertion request failed"
+
+    invoke-static {v0, v1, p1}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
     const-string v0, "EditorsHubEditorMedia"
 
     const-string v1, "Native media insertion failed"
@@ -249,23 +255,35 @@
 
     move-result v3
 
-    if-eqz v3, :cond_49
+    if-eqz v3, :cond_57
+
+    const-string v1, "native_audio_insert_requested"
+
+    const-string v3, "Passing source to retained native controller"
+
+    invoke-static {v1, v3, v8}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
     invoke-virtual {v0, p1, v2}, Lcom/alightcreative/app/motion/activities/Yk;->w(Landroid/net/Uri;Z)V
 
+    const-string v0, "native_audio_dispatch_returned"
+
+    const-string v1, "Native insertion call returned; playback/result not yet verified"
+
+    invoke-static {v0, v1, v8}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
     .line 38
-    :goto_48
+    :goto_56
     return-void
 
     .line 35
-    :cond_49
+    :cond_57
     const-string v3, "video/"
 
     invoke-virtual {v1, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_5c
+    if-eqz v3, :cond_6a
 
     const/16 v7, 0x3c
 
@@ -281,17 +299,17 @@
 
     invoke-static/range {v0 .. v8}, Lcom/alightcreative/app/motion/activities/Yk;->GO(Lcom/alightcreative/app/motion/activities/Yk;Landroid/net/Uri;ZZIIIILjava/lang/Object;)V
 
-    goto :goto_48
+    goto :goto_56
 
     .line 36
-    :cond_5c
+    :cond_6a
     const-string v3, "image/"
 
     invoke-virtual {v1, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_6e
+    if-eqz v1, :cond_7c
 
     const/16 v5, 0xc
 
@@ -305,10 +323,10 @@
 
     invoke-static/range {v0 .. v6}, Lcom/alightcreative/app/motion/activities/Yk;->LV(Lcom/alightcreative/app/motion/activities/Yk;Landroid/net/Uri;ZZIILjava/lang/Object;)V
 
-    goto :goto_48
+    goto :goto_56
 
     .line 37
-    :cond_6e
+    :cond_7c
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "Unsupported media type"

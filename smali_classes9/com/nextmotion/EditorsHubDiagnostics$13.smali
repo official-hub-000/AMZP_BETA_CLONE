@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 57
+    .line 58
     iput-object p1, p0, Lcom/nextmotion/EditorsHubDiagnostics$13;->val$session:Lcom/nextmotion/EditorsHubDiagnostics$Session;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubDiagnostics$13;->val$work:Ljava/lang/Runnable;
@@ -44,7 +44,7 @@
     .registers 3
 
     .prologue
-    .line 57
+    .line 58
     :try_start_0
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnostics$13;->val$session:Lcom/nextmotion/EditorsHubDiagnostics$Session;
 
@@ -69,7 +69,7 @@
 
     const-string v1, "Diagnostic task failed"
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubDiagnostics;->access$15(Lcom/nextmotion/EditorsHubDiagnostics$Session;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubDiagnostics;->access$16(Lcom/nextmotion/EditorsHubDiagnostics$Session;Ljava/lang/String;)V
 
     goto :goto_b
 .end method

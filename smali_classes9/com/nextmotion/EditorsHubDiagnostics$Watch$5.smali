@@ -42,7 +42,7 @@
     .registers 10
 
     .prologue
-    .line 80
+    .line 81
     iput-object p1, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch$5;->this$1:Lcom/nextmotion/EditorsHubDiagnostics$Watch;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch$5;->val$meta:Lorg/json/JSONObject;
@@ -72,7 +72,7 @@
     .registers 9
 
     .prologue
-    .line 80
+    .line 81
     if-nez p1, :cond_1d
 
     :try_start_2
@@ -101,7 +101,7 @@
 
     iget-object v6, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch$5;->val$weakWindow:Ljava/lang/ref/WeakReference;
 
-    invoke-static/range {v0 .. v6}, Lcom/nextmotion/EditorsHubDiagnostics;->access$17(Lcom/nextmotion/EditorsHubDiagnostics$Session;Lorg/json/JSONObject;Landroid/graphics/Bitmap;Ljava/util/ArrayList;FFLjava/lang/ref/WeakReference;)V
+    invoke-static/range {v0 .. v6}, Lcom/nextmotion/EditorsHubDiagnostics;->access$18(Lcom/nextmotion/EditorsHubDiagnostics$Session;Lorg/json/JSONObject;Landroid/graphics/Bitmap;Ljava/util/ArrayList;FFLjava/lang/ref/WeakReference;)V
 
     :goto_1c
     return-void

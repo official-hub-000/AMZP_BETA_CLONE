@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 52
+    .line 53
     iput-object p1, p0, Lcom/nextmotion/EditorsHubDiagnostics$9;->val$callback:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 3
 
     .prologue
-    .line 52
+    .line 53
     invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$5()Landroid/os/Handler;
 
     move-result-object v0

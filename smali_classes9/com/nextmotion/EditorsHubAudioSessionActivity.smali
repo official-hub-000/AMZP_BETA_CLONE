@@ -157,7 +157,7 @@
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->waveforms:Ljava/util/HashMap;
 
-    .line 57
+    .line 58
     new-instance v0, Lcom/nextmotion/EditorsHubAudioSessionActivity$1;
 
     invoke-direct {v0, p0}, Lcom/nextmotion/EditorsHubAudioSessionActivity$1;-><init>(Lcom/nextmotion/EditorsHubAudioSessionActivity;)V
@@ -192,7 +192,7 @@
     .registers 2
 
     .prologue
-    .line 55
+    .line 56
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->error(Ljava/lang/Exception;)V
 
     return-void
@@ -202,7 +202,7 @@
     .registers 1
 
     .prologue
-    .line 76
+    .line 77
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->sessions()V
 
     return-void
@@ -212,7 +212,7 @@
     .registers 2
 
     .prologue
-    .line 66
+    .line 67
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->history(I)V
 
     return-void
@@ -222,7 +222,7 @@
     .registers 1
 
     .prologue
-    .line 74
+    .line 75
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->stop()V
 
     return-void
@@ -242,7 +242,7 @@
     .registers 3
 
     .prologue
-    .line 54
+    .line 55
     invoke-direct {p0, p1, p2}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->busy(ZLjava/lang/String;)V
 
     return-void
@@ -252,7 +252,7 @@
     .registers 1
 
     .prologue
-    .line 69
+    .line 70
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->dispatch()V
 
     return-void
@@ -302,7 +302,7 @@
     .registers 1
 
     .prologue
-    .line 60
+    .line 61
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->ready()V
 
     return-void
@@ -312,7 +312,7 @@
     .registers 2
 
     .prologue
-    .line 56
+    .line 57
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->failed(Ljava/lang/Exception;)V
 
     return-void
@@ -322,7 +322,7 @@
     .registers 2
 
     .prologue
-    .line 57
+    .line 58
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->progress:Lcom/nextmotion/EditorsHubAudioStream$Progress;
 
     return-object v0
@@ -332,7 +332,7 @@
     .registers 1
 
     .prologue
-    .line 62
+    .line 63
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->restoreFields()V
 
     return-void
@@ -362,7 +362,7 @@
     .registers 2
 
     .prologue
-    .line 67
+    .line 68
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->pick(I)V
 
     return-void
@@ -372,7 +372,7 @@
     .registers 1
 
     .prologue
-    .line 73
+    .line 74
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->preview()V
 
     return-void
@@ -442,7 +442,7 @@
     .registers 1
 
     .prologue
-    .line 58
+    .line 59
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->create()V
 
     return-void
@@ -452,7 +452,7 @@
     .registers 1
 
     .prologue
-    .line 77
+    .line 78
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->legacyDrafts()V
 
     return-void
@@ -482,7 +482,7 @@
     .registers 4
 
     .prologue
-    .line 75
+    .line 76
     invoke-direct {p0, p1, p2, p3}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->confirm(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
     return-void
@@ -492,7 +492,7 @@
     .registers 2
 
     .prologue
-    .line 59
+    .line 60
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->load(Ljava/io/File;)V
 
     return-void
@@ -502,7 +502,7 @@
     .registers 3
 
     .prologue
-    .line 70
+    .line 71
     invoke-direct {p0, p1, p2}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->importAudio(Landroid/net/Uri;Ljava/io/File;)V
 
     return-void
@@ -512,7 +512,7 @@
     .registers 2
 
     .prologue
-    .line 53
+    .line 54
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->post(Ljava/lang/Runnable;)V
 
     return-void
@@ -562,7 +562,7 @@
     .registers 3
 
     .prologue
-    .line 65
+    .line 66
     invoke-direct {p0, p1, p2}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->saveAction(ILjava/lang/String;)V
 
     return-void
@@ -582,7 +582,7 @@
 
     const/4 v5, 0x1
 
-    .line 38
+    .line 39
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
@@ -667,7 +667,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 39
+    .line 40
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->row(Landroid/widget/LinearLayout;)Landroid/widget/LinearLayout;
 
     move-result-object v1
@@ -696,7 +696,7 @@
 
     invoke-direct {p0, v1, v2, v3}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
-    .line 40
+    .line 41
     new-instance v1, Landroid/widget/ScrollView;
 
     invoke-direct {v1, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
@@ -767,7 +767,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 41
+    .line 42
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->body:Landroid/widget/LinearLayout;
 
     const-string v1, "Selected clip \u00b7 source seconds for trim/fades; timeline seconds for position. Apply saves settings. Speed changes pitch."
@@ -912,7 +912,7 @@
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->mono:Landroid/widget/CheckBox;
 
-    .line 42
+    .line 43
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->body:Landroid/widget/LinearLayout;
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->row(Landroid/widget/LinearLayout;)Landroid/widget/LinearLayout;
@@ -943,7 +943,7 @@
 
     invoke-direct {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
-    .line 43
+    .line 44
     const-string v0, "Split at timeline second"
 
     const-string v1, "0"
@@ -984,7 +984,7 @@
 
     invoke-direct {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
-    .line 44
+    .line 45
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->body:Landroid/widget/LinearLayout;
 
     const-string v1, "Mix output \u00b7 PCM16 / PCM24 / float32 WAV. Index-channel mapping: mono to first pair; mono output averages all channels; otherwise matching channel indices. Missing channels are silent."
@@ -1059,7 +1059,7 @@
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->rangeTo:Landroid/widget/EditText;
 
-    .line 45
+    .line 46
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->body:Landroid/widget/LinearLayout;
 
     const-string v1, "Preview renders at most 30 seconds from range start. Export renders the entire chosen range; there is no 60-second input/output cap. Exports automatically use RF64 beyond RIFF\'s 4 GiB ceiling; the destination/player must support large RF64 files. Leaving during export may leave a partial destination file."
@@ -1110,7 +1110,7 @@
 
     invoke-direct {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
-    .line 46
+    .line 47
     return-void
 .end method
 
@@ -1118,7 +1118,7 @@
     .registers 6
 
     .prologue
-    .line 54
+    .line 55
     iput-boolean p1, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->busy:Z
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->controls:Ljava/util/ArrayList;
@@ -1189,7 +1189,7 @@
 
     const/high16 v5, 0x40400000    # 3.0f
 
-    .line 49
+    .line 50
     const/16 v0, 0xc
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->p:Lcom/nextmotion/EditorsHubPalette;
@@ -1303,7 +1303,7 @@
     .registers 4
 
     .prologue
-    .line 51
+    .line 52
     new-instance v0, Landroid/widget/CheckBox;
 
     invoke-direct {v0, p0}, Landroid/widget/CheckBox;-><init>(Landroid/content/Context;)V
@@ -1341,7 +1341,7 @@
     .registers 4
 
     .prologue
-    .line 37
+    .line 38
     const/4 v0, 0x5
 
     new-array v0, v0, [Landroid/widget/CheckBox;
@@ -1383,7 +1383,7 @@
     .registers 7
 
     .prologue
-    .line 75
+    .line 76
     new-instance v1, Landroid/app/AlertDialog$Builder;
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->p:Lcom/nextmotion/EditorsHubPalette;
@@ -1437,7 +1437,7 @@
     .registers 4
 
     .prologue
-    .line 58
+    .line 59
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->stop()V
 
     invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
@@ -1483,7 +1483,7 @@
     .prologue
     const/4 v3, 0x0
 
-    .line 69
+    .line 70
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->busy:Z
 
     if-nez v0, :cond_9
@@ -1529,7 +1529,7 @@
     .registers 3
 
     .prologue
-    .line 52
+    .line 53
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1553,7 +1553,7 @@
     .registers 4
 
     .prologue
-    .line 55
+    .line 56
     const-string v0, "audio_session_error"
 
     const-string v1, "Operation failed"
@@ -1601,7 +1601,7 @@
     .registers 6
 
     .prologue
-    .line 72
+    .line 73
     :try_start_0
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->range()[D
 
@@ -1644,7 +1644,7 @@
     .registers 3
 
     .prologue
-    .line 56
+    .line 57
     new-instance v0, Lcom/nextmotion/EditorsHubAudioSessionActivity$17;
 
     invoke-direct {v0, p0, p1}, Lcom/nextmotion/EditorsHubAudioSessionActivity$17;-><init>(Lcom/nextmotion/EditorsHubAudioSessionActivity;Ljava/lang/Exception;)V
@@ -1660,7 +1660,7 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 50
+    .line 51
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->body:Landroid/widget/LinearLayout;
 
     const/16 v2, 0xc
@@ -1762,7 +1762,7 @@
     .registers 4
 
     .prologue
-    .line 36
+    .line 37
     const/16 v0, 0x10
 
     new-array v0, v0, [Landroid/widget/EditText;
@@ -1870,7 +1870,7 @@
     .registers 4
 
     .prologue
-    .line 66
+    .line 67
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->session:Lcom/nextmotion/EditorsHubAudioSession;
 
     if-nez v0, :cond_5
@@ -1902,7 +1902,7 @@
     .registers 6
 
     .prologue
-    .line 70
+    .line 71
     const-string v1, "session_import_requested"
 
     if-nez p2, :cond_19
@@ -1975,6 +1975,68 @@
     goto :goto_18
 .end method
 
+.method public static importRecording(Landroid/app/Activity;Landroid/net/Uri;)V
+    .registers 5
+
+    .prologue
+    const/4 v2, 0x1
+
+    .line 28
+    if-eqz p1, :cond_d
+
+    invoke-virtual {p1}, Landroid/net/Uri;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubAudioImportPolicy;->contentDocument(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_15
+
+    :cond_d
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    const-string v1, "Choose a content recording"
+
+    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :cond_15
+    new-instance v0, Landroid/content/Intent;
+
+    const-class v1, Lcom/nextmotion/EditorsHubAudioSessionActivity;
+
+    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    invoke-virtual {v0, p1}, Landroid/content/Intent;->setData(Landroid/net/Uri;)Landroid/content/Intent;
+
+    move-result-object v0
+
+    const-string v1, "new_audio_session"
+
+    invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v2}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    move-result-object v0
+
+    const-string v1, "Recording for multitrack"
+
+    invoke-static {v1, p1}, Landroid/content/ClipData;->newRawUri(Ljava/lang/CharSequence;Landroid/net/Uri;)Landroid/content/ClipData;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->setClipData(Landroid/content/ClipData;)V
+
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+
+    return-void
+.end method
+
 .method private label(Ljava/lang/String;II)Landroid/widget/TextView;
     .registers 8
 
@@ -1983,7 +2045,7 @@
 
     const/high16 v2, 0x40800000    # 4.0f
 
-    .line 48
+    .line 49
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
@@ -2023,7 +2085,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 77
+    .line 78
     new-instance v0, Lcom/nextmotion/EditorsHubSheet;
 
     const-string v2, "Copy v169 audio draft"
@@ -2175,7 +2237,7 @@
     .registers 4
 
     .prologue
-    .line 59
+    .line 60
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->stop()V
 
     invoke-virtual {p1}, Ljava/io/File;->getName()Ljava/lang/String;
@@ -2223,7 +2285,7 @@
     .prologue
     const/16 v0, 0x65
 
-    .line 67
+    .line 68
     if-ne p1, v0, :cond_8
 
     invoke-static {p0, v0}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->open(Landroid/app/Activity;I)V
@@ -2277,7 +2339,7 @@
     .registers 3
 
     .prologue
-    .line 53
+    .line 54
     new-instance v0, Lcom/nextmotion/EditorsHubAudioSessionActivity$16;
 
     invoke-direct {v0, p0, p1}, Lcom/nextmotion/EditorsHubAudioSessionActivity$16;-><init>(Lcom/nextmotion/EditorsHubAudioSessionActivity;Ljava/lang/Runnable;)V
@@ -2291,7 +2353,7 @@
     .registers 9
 
     .prologue
-    .line 73
+    .line 74
     :try_start_0
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->range()[D
 
@@ -2356,7 +2418,7 @@
     .registers 9
 
     .prologue
-    .line 71
+    .line 72
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->state:Lcom/nextmotion/EditorsHubAudioSession$State;
 
     if-eqz v0, :cond_e
@@ -2476,7 +2538,7 @@
     .registers 13
 
     .prologue
-    .line 64
+    .line 65
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->state:Lcom/nextmotion/EditorsHubAudioSession$State;
 
     if-eqz v0, :cond_8
@@ -2754,7 +2816,7 @@
 
     const/4 v2, 0x0
 
-    .line 60
+    .line 61
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->session:Lcom/nextmotion/EditorsHubAudioSession;
 
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubAudioSession;->state()Lcom/nextmotion/EditorsHubAudioSession$State;
@@ -3223,7 +3285,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 62
+    .line 63
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->restored:Landroid/os/Bundle;
 
     if-nez v0, :cond_6
@@ -3344,7 +3406,7 @@
     .registers 4
 
     .prologue
-    .line 28
+    .line 29
     new-instance v0, Ljava/io/File;
 
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->getFilesDir()Ljava/io/File;
@@ -3362,7 +3424,7 @@
     .registers 6
 
     .prologue
-    .line 47
+    .line 48
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
@@ -3384,7 +3446,7 @@
     .registers 9
 
     .prologue
-    .line 65
+    .line 66
     :try_start_0
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->readFields()Lcom/nextmotion/EditorsHubAudioSession$State;
 
@@ -3518,7 +3580,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 76
+    .line 77
     new-instance v1, Lcom/nextmotion/EditorsHubSheet;
 
     const-string v2, "Audio sessions"
@@ -3689,7 +3751,7 @@
     .registers 9
 
     .prologue
-    .line 61
+    .line 62
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->rate:Landroid/widget/EditText;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -3997,7 +4059,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 74
+    .line 75
     iget v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->generation:I
 
     add-int/lit8 v0, v0, 0x1
@@ -4042,7 +4104,7 @@
     .registers 2
 
     .prologue
-    .line 29
+    .line 30
     :try_start_0
     invoke-static {p0}, Ljava/util/UUID;->fromString(Ljava/lang/String;)Ljava/util/UUID;
 
@@ -4073,7 +4135,7 @@
     .registers 5
 
     .prologue
-    .line 63
+    .line 64
     invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
 
     move-result-object v0
@@ -4119,7 +4181,7 @@
     .prologue
     const/16 v3, 0x65
 
-    .line 68
+    .line 69
     invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onActivityResult(IILandroid/content/Intent;)V
 
     if-eq p1, v3, :cond_b
@@ -4210,7 +4272,7 @@
     .registers 4
 
     .prologue
-    .line 34
+    .line 35
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->busy:Z
 
     if-nez v0, :cond_8
@@ -4242,7 +4304,7 @@
 
     const/4 v1, 0x0
 
-    .line 30
+    .line 31
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
     invoke-static {p0}, Lcom/nextmotion/EditorsHubTheme;->palette(Landroid/content/Context;)Lcom/nextmotion/EditorsHubPalette;
@@ -4421,7 +4483,7 @@
     .registers 2
 
     .prologue
-    .line 33
+    .line 34
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->destroyed:Z
@@ -4454,7 +4516,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 35
+    .line 36
     invoke-super {p0, p1}, Landroid/app/Activity;->onSaveInstanceState(Landroid/os/Bundle;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->restored:Landroid/os/Bundle;
@@ -4589,7 +4651,7 @@
     .registers 2
 
     .prologue
-    .line 31
+    .line 32
     invoke-super {p0}, Landroid/app/Activity;->onStart()V
 
     const/4 v0, 0x1
@@ -4603,7 +4665,7 @@
     .registers 2
 
     .prologue
-    .line 32
+    .line 33
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->foreground:Z

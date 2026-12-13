@@ -42,7 +42,7 @@
     .registers 10
 
     .prologue
-    .line 79
+    .line 80
     iput-object p1, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch$4;->this$1:Lcom/nextmotion/EditorsHubDiagnostics$Watch;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch$4;->val$weakRoot:Ljava/lang/ref/WeakReference;
@@ -74,7 +74,7 @@
     .prologue
     const/4 v7, 0x0
 
-    .line 79
+    .line 80
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch$4;->val$weakRoot:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
@@ -98,7 +98,7 @@
 
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->recycle()V
 
-    invoke-static {v7}, Lcom/nextmotion/EditorsHubDiagnostics;->access$16(Z)V
+    invoke-static {v7}, Lcom/nextmotion/EditorsHubDiagnostics;->access$17(Z)V
 
     :goto_1b
     return-void
@@ -141,7 +141,7 @@
 
     iget-object v6, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch$4;->val$weakWindow:Ljava/lang/ref/WeakReference;
 
-    invoke-static/range {v0 .. v6}, Lcom/nextmotion/EditorsHubDiagnostics;->access$17(Lcom/nextmotion/EditorsHubDiagnostics$Session;Lorg/json/JSONObject;Landroid/graphics/Bitmap;Ljava/util/ArrayList;FFLjava/lang/ref/WeakReference;)V
+    invoke-static/range {v0 .. v6}, Lcom/nextmotion/EditorsHubDiagnostics;->access$18(Lcom/nextmotion/EditorsHubDiagnostics$Session;Lorg/json/JSONObject;Landroid/graphics/Bitmap;Ljava/util/ArrayList;FFLjava/lang/ref/WeakReference;)V
     :try_end_47
     .catch Ljava/lang/Exception; {:try_start_1c .. :try_end_47} :catch_48
 
@@ -154,7 +154,7 @@
 
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->recycle()V
 
-    invoke-static {v7}, Lcom/nextmotion/EditorsHubDiagnostics;->access$16(Z)V
+    invoke-static {v7}, Lcom/nextmotion/EditorsHubDiagnostics;->access$17(Z)V
 
     goto :goto_1b
 .end method

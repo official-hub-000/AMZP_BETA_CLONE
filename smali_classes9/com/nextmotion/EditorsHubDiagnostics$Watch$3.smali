@@ -30,7 +30,7 @@
     .registers 6
 
     .prologue
-    .line 76
+    .line 77
     iput-object p1, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch$3;->this$1:Lcom/nextmotion/EditorsHubDiagnostics$Watch;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch$3;->val$reason:Ljava/lang/String;
@@ -48,7 +48,7 @@
     .registers 5
 
     .prologue
-    .line 76
+    .line 77
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch$3;->this$1:Lcom/nextmotion/EditorsHubDiagnostics$Watch;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch$3;->val$reason:Ljava/lang/String;

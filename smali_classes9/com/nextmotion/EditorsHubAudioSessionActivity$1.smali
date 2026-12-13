@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 57
+    .line 58
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$1;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
     .registers 2
 
     .prologue
-    .line 57
+    .line 58
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$1;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     return-object v0
@@ -55,7 +55,7 @@
     .end annotation
 
     .prologue
-    .line 57
+    .line 58
     invoke-static {}, Lcom/nextmotion/EditorsHubAudioStream;->cancel()V
 
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J

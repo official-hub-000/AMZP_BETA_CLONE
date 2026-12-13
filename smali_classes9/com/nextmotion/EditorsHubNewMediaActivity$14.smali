@@ -45,7 +45,7 @@
 
     const-string v1, "image/*"
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$10(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$11(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
 
     return-void
 .end method

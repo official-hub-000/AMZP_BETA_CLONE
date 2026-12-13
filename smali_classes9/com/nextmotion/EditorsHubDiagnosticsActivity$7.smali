@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubDiagnosticsActivity;->onActivityResult(IILandroid/content/Intent;)V
+    value = Lcom/nextmotion/EditorsHubDiagnosticsActivity;->build()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,22 +20,18 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubDiagnosticsActivity;
 
-.field private final synthetic val$destination:Landroid/net/Uri;
-
-.field private final synthetic val$source:Ljava/io/File;
+.field private final synthetic val$file:Ljava/io/File;
 
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubDiagnosticsActivity;Landroid/net/Uri;Ljava/io/File;)V
-    .registers 4
+.method constructor <init>(Lcom/nextmotion/EditorsHubDiagnosticsActivity;Ljava/io/File;)V
+    .registers 3
 
     .prologue
-    .line 36
+    .line 35
     iput-object p1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$7;->this$0:Lcom/nextmotion/EditorsHubDiagnosticsActivity;
 
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$7;->val$destination:Landroid/net/Uri;
-
-    iput-object p3, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$7;->val$source:Ljava/io/File;
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$7;->val$file:Ljava/io/File;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -46,7 +42,7 @@
     .registers 2
 
     .prologue
-    .line 36
+    .line 35
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$7;->this$0:Lcom/nextmotion/EditorsHubDiagnosticsActivity;
 
     return-object v0
@@ -58,10 +54,10 @@
     .registers 5
 
     .prologue
-    .line 36
+    .line 35
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$7;->this$0:Lcom/nextmotion/EditorsHubDiagnosticsActivity;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$5(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Z
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$6(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Z
 
     move-result v0
 
@@ -71,21 +67,51 @@
     return-void
 
     :cond_9
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$7;->this$0:Lcom/nextmotion/EditorsHubDiagnosticsActivity;
+    new-instance v0, Landroid/app/AlertDialog$Builder;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$8(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Ljava/util/concurrent/ExecutorService;
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$7;->this$0:Lcom/nextmotion/EditorsHubDiagnosticsActivity;
+
+    iget-object v2, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$7;->this$0:Lcom/nextmotion/EditorsHubDiagnosticsActivity;
+
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubTheme;->dialogStyle(Landroid/content/Context;)I
+
+    move-result v2
+
+    invoke-direct {v0, v1, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;I)V
+
+    const-string v1, "Delete diagnostic report?"
+
+    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
-    new-instance v1, Lcom/nextmotion/EditorsHubDiagnosticsActivity$7$1;
+    const-string v1, "Only this local report is deleted; exported copies are not removed."
 
-    iget-object v2, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$7;->val$destination:Landroid/net/Uri;
+    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$7;->val$source:Ljava/io/File;
+    move-result-object v0
 
-    invoke-direct {v1, p0, v2, v3}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$7$1;-><init>(Lcom/nextmotion/EditorsHubDiagnosticsActivity$7;Landroid/net/Uri;Ljava/io/File;)V
+    const-string v1, "Cancel"
 
-    invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    const-string v1, "Delete"
+
+    new-instance v2, Lcom/nextmotion/EditorsHubDiagnosticsActivity$7$1;
+
+    iget-object v3, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$7;->val$file:Ljava/io/File;
+
+    invoke-direct {v2, p0, v3}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$7$1;-><init>(Lcom/nextmotion/EditorsHubDiagnosticsActivity$7;Ljava/io/File;)V
+
+    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     goto :goto_8
 .end method

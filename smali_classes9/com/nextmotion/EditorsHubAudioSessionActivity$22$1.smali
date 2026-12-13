@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 66
+    .line 67
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$22$1;->this$1:Lcom/nextmotion/EditorsHubAudioSessionActivity$22;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$22$1;->val$waves:Ljava/util/HashMap;
@@ -44,7 +44,7 @@
     .registers 3
 
     .prologue
-    .line 66
+    .line 67
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$22$1;->this$1:Lcom/nextmotion/EditorsHubAudioSessionActivity$22;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubAudioSessionActivity$22;->access$0(Lcom/nextmotion/EditorsHubAudioSessionActivity$22;)Lcom/nextmotion/EditorsHubAudioSessionActivity;

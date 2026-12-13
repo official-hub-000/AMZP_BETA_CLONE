@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 73
+    .line 74
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$25$1;->this$1:Lcom/nextmotion/EditorsHubAudioSessionActivity$25;
 
     iput p2, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$25$1;->val$token:I
@@ -49,7 +49,7 @@
     .end annotation
 
     .prologue
-    .line 73
+    .line 74
     iget v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$25$1;->val$token:I
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$25$1;->this$1:Lcom/nextmotion/EditorsHubAudioSessionActivity$25;

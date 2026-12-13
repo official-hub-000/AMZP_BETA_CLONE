@@ -845,17 +845,59 @@
 
     move-result v1
 
-    if-eqz v1, :cond_1d
+    if-eqz v1, :cond_3d
 
-    invoke-static {p0}, Lcom/nextmotion/AmzpMenuBridge;->open(Landroid/content/Context;)V
-    :try_end_17
-    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_17} :catch_18
-    .catch Ljava/lang/LinkageError; {:try_start_0 .. :try_end_17} :catch_2b
+    const-string v1, "com.nextmotion.AmzpToolsPage"
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_34
+
+    const-string v1, "You are already in the toolkit. Choose a specific tool below."
+
+    const/4 v2, 0x1
+
+    invoke-static {p0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/widget/Toast;->show()V
+    :try_end_2e
+    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_2e} :catch_2f
+    .catch Ljava/lang/LinkageError; {:try_start_0 .. :try_end_2e} :catch_38
 
     goto :goto_b
 
     .line 57
-    :catch_18
+    :catch_2f
+    move-exception v1
+
+    invoke-static {p0, v1}, Lcom/nextmotion/EditorsHubToolRoutes;->failure(Landroid/app/Activity;Ljava/lang/Throwable;)V
+
+    goto :goto_b
+
+    .line 26
+    :cond_34
+    :try_start_34
+    invoke-static {p0}, Lcom/nextmotion/AmzpMenuBridge;->open(Landroid/content/Context;)V
+    :try_end_37
+    .catch Ljava/lang/RuntimeException; {:try_start_34 .. :try_end_37} :catch_2f
+    .catch Ljava/lang/LinkageError; {:try_start_34 .. :try_end_37} :catch_38
+
+    goto :goto_b
+
+    .line 57
+    :catch_38
     move-exception v1
 
     invoke-static {p0, v1}, Lcom/nextmotion/EditorsHubToolRoutes;->failure(Landroid/app/Activity;Ljava/lang/Throwable;)V
@@ -863,55 +905,43 @@
     goto :goto_b
 
     .line 27
-    :cond_1d
-    :try_start_1d
+    :cond_3d
+    :try_start_3d
     const-string v1, "Speed Settings"
 
     invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_30
+    if-eqz v1, :cond_4b
 
     const-string v1, "speed"
 
     invoke-static {p0, v1}, Lcom/nextmotion/EditorsHubNativeMenus;->open(Landroid/app/Activity;Ljava/lang/String;)V
-    :try_end_2a
-    .catch Ljava/lang/RuntimeException; {:try_start_1d .. :try_end_2a} :catch_18
-    .catch Ljava/lang/LinkageError; {:try_start_1d .. :try_end_2a} :catch_2b
-
-    goto :goto_b
-
-    .line 57
-    :catch_2b
-    move-exception v1
-
-    invoke-static {p0, v1}, Lcom/nextmotion/EditorsHubToolRoutes;->failure(Landroid/app/Activity;Ljava/lang/Throwable;)V
 
     goto :goto_b
 
     .line 28
-    :cond_30
-    :try_start_30
+    :cond_4b
     const-string v1, "AI Frame Interpolation"
 
     invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_3c
+    if-eqz v1, :cond_57
 
     invoke-static {p0}, Lcom/nextmotion/czq;->open(Landroid/app/Activity;)V
 
     goto :goto_b
 
     .line 29
-    :cond_3c
+    :cond_57
     invoke-static {p1}, Lcom/nextmotion/EditorsHubToolRoutes;->isLabs(Ljava/lang/String;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_57
+    if-eqz v1, :cond_72
 
     new-instance v1, Landroid/content/Intent;
 
@@ -934,10 +964,10 @@
     goto :goto_b
 
     .line 30
-    :cond_57
+    :cond_72
     instance-of v1, p0, Lcom/alightcreative/app/motion/activities/EditActivity;
 
-    if-nez v1, :cond_84
+    if-nez v1, :cond_a0
 
     .line 31
     new-instance v1, Lcom/nextmotion/EditorsHubSheet;
@@ -977,10 +1007,10 @@
 
     invoke-virtual {v1}, Lcom/nextmotion/EditorsHubSheet;->show()V
 
-    goto :goto_b
+    goto/16 :goto_b
 
     .line 34
-    :cond_84
+    :cond_a0
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
     move-result-object v1
@@ -996,7 +1026,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_a0
+    if-eqz v2, :cond_bc
 
     move-object v0, p0
 
@@ -1011,14 +1041,14 @@
     goto/16 :goto_b
 
     .line 36
-    :cond_a0
+    :cond_bc
     const-string v2, "Presets"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_b4
+    if-eqz v2, :cond_d0
 
     move-object v0, p0
 
@@ -1033,14 +1063,14 @@
     goto/16 :goto_b
 
     .line 37
-    :cond_b4
+    :cond_d0
     const-string v2, "Timeline marks"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_c5
+    if-eqz v2, :cond_e1
 
     move-object v0, p0
 
@@ -1053,154 +1083,154 @@
     goto/16 :goto_b
 
     .line 38
-    :cond_c5
+    :cond_e1
     const-string v2, "Beat marking & audio"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_d2
+    if-eqz v2, :cond_ee
 
     invoke-static {p0}, Lcom/nextmotion/EditorsHubToolRoutes;->beats(Landroid/app/Activity;)V
 
     goto/16 :goto_b
 
     .line 39
-    :cond_d2
+    :cond_ee
     const-string v2, "Beat Maker"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_df
+    if-eqz v2, :cond_fb
 
     invoke-static {v1}, Lcom/nextmotion/bwpb;->open(Landroid/view/View;)V
 
     goto/16 :goto_b
 
     .line 40
-    :cond_df
+    :cond_fb
     const-string v2, "Audio Keys"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_ec
+    if-eqz v2, :cond_108
 
     invoke-static {v1}, Lcom/nextmotion/ipwh;->open(Landroid/view/View;)V
 
     goto/16 :goto_b
 
     .line 41
-    :cond_ec
+    :cond_108
     const-string v2, "Audio Link"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_f9
+    if-eqz v2, :cond_115
 
     invoke-static {v1}, Lcom/nextmotion/lyq;->open(Landroid/view/View;)V
 
     goto/16 :goto_b
 
     .line 42
-    :cond_f9
+    :cond_115
     const-string v2, "Duplicate Layers"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_106
+    if-eqz v2, :cond_122
 
     invoke-static {v1}, Lcom/nextmotion/srpi;->open(Landroid/view/View;)V
 
     goto/16 :goto_b
 
     .line 43
-    :cond_106
+    :cond_122
     const-string v2, "Extend Layer"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_113
+    if-eqz v2, :cond_12f
 
     invoke-static {v1}, Lcom/nextmotion/yjke;->open(Landroid/view/View;)V
 
     goto/16 :goto_b
 
     .line 44
-    :cond_113
+    :cond_12f
     const-string v2, "Color Palette"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_120
+    if-eqz v2, :cond_13c
 
     invoke-static {v1}, Lcom/nextmotion/scl;->show(Landroid/view/View;)V
 
     goto/16 :goto_b
 
     .line 45
-    :cond_120
+    :cond_13c
     const-string v2, "Filters"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_12d
+    if-eqz v2, :cond_149
 
     invoke-static {p0}, Lcom/nextmotion/FxPack;->showFilters(Landroid/app/Activity;)V
 
     goto/16 :goto_b
 
     .line 46
-    :cond_12d
+    :cond_149
     const-string v2, "Video Effects"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_13a
+    if-eqz v2, :cond_156
 
     invoke-static {p0}, Lcom/nextmotion/FxPack;->showVideoFx(Landroid/app/Activity;)V
 
     goto/16 :goto_b
 
     .line 47
-    :cond_13a
+    :cond_156
     const-string v2, "Video Background"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_147
+    if-eqz v2, :cond_163
 
     invoke-static {p0}, Lcom/nextmotion/EditorsHubToolRoutes;->background(Landroid/app/Activity;)V
 
     goto/16 :goto_b
 
     .line 48
-    :cond_147
+    :cond_163
     const-string v2, "Preview Quality"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_158
+    if-eqz v2, :cond_174
 
     move-object v0, p0
 
@@ -1213,14 +1243,14 @@
     goto/16 :goto_b
 
     .line 49
-    :cond_158
+    :cond_174
     const-string v2, "Effect Browser"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_16c
+    if-eqz v2, :cond_188
 
     move-object v0, p0
 
@@ -1235,28 +1265,28 @@
     goto/16 :goto_b
 
     .line 50
-    :cond_16c
+    :cond_188
     const-string v2, "Link Null / Camera"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_179
+    if-eqz v2, :cond_195
 
     invoke-static {v1}, Lcom/nextmotion/yhnh;->rhv(Landroid/view/View;)V
 
     goto/16 :goto_b
 
     .line 51
-    :cond_179
+    :cond_195
     const-string v2, "Shift Keyframes"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_18c
+    if-eqz v2, :cond_1a8
 
     new-instance v2, Lcom/nextmotion/roj;
 
@@ -1269,14 +1299,14 @@
     goto/16 :goto_b
 
     .line 52
-    :cond_18c
+    :cond_1a8
     const-string v2, "Sequence"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_19f
+    if-eqz v2, :cond_1bb
 
     new-instance v2, Lcom/nextmotion/roj;
 
@@ -1289,14 +1319,14 @@
     goto/16 :goto_b
 
     .line 53
-    :cond_19f
+    :cond_1bb
     const-string v2, "Split Text"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_1b2
+    if-eqz v2, :cond_1ce
 
     new-instance v2, Lcom/nextmotion/roj;
 
@@ -1309,14 +1339,14 @@
     goto/16 :goto_b
 
     .line 54
-    :cond_1b2
+    :cond_1ce
     const-string v2, "Reverse Keyframes"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_1c1
+    if-eqz v2, :cond_1dd
 
     const/16 v2, 0x2f
 
@@ -1325,14 +1355,14 @@
     goto/16 :goto_b
 
     .line 55
-    :cond_1c1
+    :cond_1dd
     const-string v2, "Adjustment Layer"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_1d4
+    if-eqz v2, :cond_1f0
 
     new-instance v2, Lcom/nextmotion/roj;
 
@@ -1345,7 +1375,7 @@
     goto/16 :goto_b
 
     .line 56
-    :cond_1d4
+    :cond_1f0
     new-instance v1, Ljava/lang/IllegalArgumentException;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -1365,9 +1395,9 @@
     invoke-direct {v1, v2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
     throw v1
-    :try_end_1e9
-    .catch Ljava/lang/RuntimeException; {:try_start_30 .. :try_end_1e9} :catch_18
-    .catch Ljava/lang/LinkageError; {:try_start_30 .. :try_end_1e9} :catch_2b
+    :try_end_205
+    .catch Ljava/lang/RuntimeException; {:try_start_3d .. :try_end_205} :catch_2f
+    .catch Ljava/lang/LinkageError; {:try_start_3d .. :try_end_205} :catch_38
 .end method
 
 .method private static quality(Lcom/alightcreative/app/motion/activities/EditActivity;)V

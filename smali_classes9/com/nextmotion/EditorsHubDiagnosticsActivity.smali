@@ -12,6 +12,8 @@
 
 .field private destroyed:Z
 
+.field private final main:Landroid/os/Handler;
+
 .field private nextLaunch:Landroid/widget/CheckBox;
 
 .field private p:Lcom/nextmotion/EditorsHubPalette;
@@ -19,6 +21,10 @@
 .field private page:Landroid/widget/LinearLayout;
 
 .field private pending:Ljava/io/File;
+
+.field private final poll:Ljava/lang/Runnable;
+
+.field private resumed:Z
 
 .field private screenshots:Landroid/widget/CheckBox;
 
@@ -29,18 +35,35 @@
 
 # direct methods
 .method public constructor <init>()V
-    .registers 2
+    .registers 3
 
     .prologue
     .line 16
     invoke-direct {p0}, Landroid/app/Activity;-><init>()V
 
     .line 17
+    new-instance v0, Landroid/os/Handler;
+
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+
+    iput-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->main:Landroid/os/Handler;
+
     invoke-static {}, Ljava/util/concurrent/Executors;->newSingleThreadExecutor()Ljava/util/concurrent/ExecutorService;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->worker:Ljava/util/concurrent/ExecutorService;
+
+    .line 38
+    new-instance v0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$1;
+
+    invoke-direct {v0, p0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$1;-><init>(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)V
+
+    iput-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->poll:Ljava/lang/Runnable;
 
     .line 16
     return-void
@@ -51,82 +74,42 @@
 
     .prologue
     .line 17
-    iget-boolean v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->busy:Z
-
-    return v0
-.end method
-
-.method static synthetic access$1(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Landroid/widget/CheckBox;
-    .registers 2
-
-    .prologue
-    .line 17
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->screenshots:Landroid/widget/CheckBox;
-
-    return-object v0
-.end method
-
-.method static synthetic access$2(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Landroid/widget/CheckBox;
-    .registers 2
-
-    .prologue
-    .line 17
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->nextLaunch:Landroid/widget/CheckBox;
-
-    return-object v0
-.end method
-
-.method static synthetic access$3(Lcom/nextmotion/EditorsHubDiagnosticsActivity;Z)V
-    .registers 2
-
-    .prologue
-    .line 17
-    iput-boolean p1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->busy:Z
-
-    return-void
-.end method
-
-.method static synthetic access$4(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Landroid/widget/TextView;
-    .registers 2
-
-    .prologue
-    .line 17
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->status:Landroid/widget/TextView;
-
-    return-object v0
-.end method
-
-.method static synthetic access$5(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Z
-    .registers 2
-
-    .prologue
-    .line 17
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->destroyed:Z
 
     return v0
 .end method
 
-.method static synthetic access$6(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)V
+.method static synthetic access$1(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Z
+    .registers 2
+
+    .prologue
+    .line 17
+    iget-boolean v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->resumed:Z
+
+    return v0
+.end method
+
+.method static synthetic access$10(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)V
     .registers 1
 
     .prologue
-    .line 23
+    .line 24
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->build()V
 
     return-void
 .end method
 
-.method static synthetic access$7(Lcom/nextmotion/EditorsHubDiagnosticsActivity;Ljava/io/File;)V
+.method static synthetic access$11(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Ljava/lang/Runnable;
     .registers 2
 
     .prologue
-    .line 17
-    iput-object p1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->pending:Ljava/io/File;
+    .line 38
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->poll:Ljava/lang/Runnable;
 
-    return-void
+    return-object v0
 .end method
 
-.method static synthetic access$8(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Ljava/util/concurrent/ExecutorService;
+.method static synthetic access$12(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Ljava/util/concurrent/ExecutorService;
     .registers 2
 
     .prologue
@@ -136,14 +119,122 @@
     return-object v0
 .end method
 
-.method static synthetic access$9(Lcom/nextmotion/EditorsHubDiagnosticsActivity;Ljava/lang/Runnable;)V
+.method static synthetic access$13(Lcom/nextmotion/EditorsHubDiagnosticsActivity;Ljava/lang/Runnable;)V
+    .registers 2
+
+    .prologue
+    .line 40
+    invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->post(Ljava/lang/Runnable;)V
+
+    return-void
+.end method
+
+.method static synthetic access$2(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Landroid/widget/TextView;
+    .registers 2
+
+    .prologue
+    .line 17
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->status:Landroid/widget/TextView;
+
+    return-object v0
+.end method
+
+.method static synthetic access$3(Lcom/nextmotion/EditorsHubDiagnosticsActivity;Ljava/io/File;)V
+    .registers 2
+
+    .prologue
+    .line 17
+    iput-object p1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->pending:Ljava/io/File;
+
+    return-void
+.end method
+
+.method static synthetic access$4(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Ljava/io/File;
+    .registers 2
+
+    .prologue
+    .line 17
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->pending:Ljava/io/File;
+
+    return-object v0
+.end method
+
+.method static synthetic access$5(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Landroid/os/Handler;
+    .registers 2
+
+    .prologue
+    .line 17
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->main:Landroid/os/Handler;
+
+    return-object v0
+.end method
+
+.method static synthetic access$6(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Z
     .registers 2
 
     .prologue
     .line 37
-    invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->post(Ljava/lang/Runnable;)V
+    invoke-direct {p0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->blocked()Z
+
+    move-result v0
+
+    return v0
+.end method
+
+.method static synthetic access$7(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Landroid/widget/CheckBox;
+    .registers 2
+
+    .prologue
+    .line 17
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->screenshots:Landroid/widget/CheckBox;
+
+    return-object v0
+.end method
+
+.method static synthetic access$8(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Landroid/widget/CheckBox;
+    .registers 2
+
+    .prologue
+    .line 17
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->nextLaunch:Landroid/widget/CheckBox;
+
+    return-object v0
+.end method
+
+.method static synthetic access$9(Lcom/nextmotion/EditorsHubDiagnosticsActivity;Z)V
+    .registers 2
+
+    .prologue
+    .line 17
+    iput-boolean p1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->busy:Z
 
     return-void
+.end method
+
+.method private blocked()Z
+    .registers 2
+
+    .prologue
+    .line 37
+    iget-boolean v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->busy:Z
+
+    if-nez v0, :cond_c
+
+    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnosticExports;->busy()Z
+
+    move-result v0
+
+    if-nez v0, :cond_c
+
+    const/4 v0, 0x0
+
+    :goto_b
+    return v0
+
+    :cond_c
+    const/4 v0, 0x1
+
+    goto :goto_b
 .end method
 
 .method private build()V
@@ -152,25 +243,25 @@
     .prologue
     const/16 v12, 0xd
 
-    const/16 v11, 0xc
-
     const/high16 v5, 0x41a00000    # 20.0f
 
-    const/16 v10, 0xe
+    const/16 v11, 0xe
+
+    const/16 v10, 0xc
 
     const/4 v1, 0x0
 
-    .line 23
+    .line 24
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->destroyed:Z
 
     if-eqz v0, :cond_e
 
-    .line 35
+    .line 36
     :cond_d
     :goto_d
     return-void
 
-    .line 23
+    .line 24
     :cond_e
     new-instance v0, Landroid/widget/ScrollView;
 
@@ -228,7 +319,7 @@
 
     invoke-static {p0, v0}, Lcom/nextmotion/EditorsHubInsets;->install(Landroid/app/Activity;Landroid/view/View;)V
 
-    .line 24
+    .line 25
     const-string v0, "Local UI diagnostics"
 
     const/16 v2, 0x19
@@ -260,25 +351,25 @@
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->status:Landroid/widget/TextView;
 
-    .line 25
+    .line 26
     const-string v0, "\u0986\u09aa\u09a8\u09be\u0995\u09c7 \u09aa\u09cd\u09b0\u09a4\u09bf \u09aa\u09c7\u099c\u09c7\u09b0 \u09b8\u09cd\u0995\u09cd\u09b0\u09bf\u09a8\u09b6\u099f \u09aa\u09be\u09a0\u09be\u09a4\u09c7 \u09b9\u09ac\u09c7 \u09a8\u09be\u0964 \u09b0\u09c7\u0995\u09b0\u09cd\u09a1\u09bf\u0982 \u099a\u09be\u09b2\u09bf\u09df\u09c7 \u09b8\u09ae\u09b8\u09cd\u09af\u09be\u099f\u09bf \u0986\u09ac\u09be\u09b0 \u0995\u09b0\u09c1\u09a8, \u09a4\u09be\u09b0\u09aa\u09b0 Stop & review \u2192 Export ZIP \u09a6\u09bf\u09df\u09c7 \u09b0\u09bf\u09aa\u09cb\u09b0\u09cd\u099f \u09aa\u09be\u09a0\u09be\u09a8\u0964"
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->p:Lcom/nextmotion/EditorsHubPalette;
 
     iget v2, v2, Lcom/nextmotion/EditorsHubPalette;->text:I
 
-    invoke-direct {p0, v0, v10, v2}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->label(Ljava/lang/String;II)Landroid/widget/TextView;
+    invoke-direct {p0, v0, v11, v2}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->label(Ljava/lang/String;II)Landroid/widget/TextView;
 
-    .line 26
+    .line 27
     const-string v0, "Records timed taps/gestures, activity changes, sampled visible control bounds, labels, known colors and states; audio-import stages/errors. Report index.html shows the timeline offline. Intent and correct results cannot be inferred automatically: listener/dispatch evidence is NOT a working-button verdict."
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->p:Lcom/nextmotion/EditorsHubPalette;
 
     iget v2, v2, Lcom/nextmotion/EditorsHubPalette;->muted:I
 
-    invoke-direct {p0, v0, v10, v2}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->label(Ljava/lang/String;II)Landroid/widget/TextView;
+    invoke-direct {p0, v0, v11, v2}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->label(Ljava/lang/String;II)Landroid/widget/TextView;
 
-    .line 27
+    .line 28
     const-string v0, "Local only. No automatic upload, microphone, keyboard text, or system/other-app recording. EditText values are excluded; password, secure and WebView pages are skipped. Optional screenshots and other visible labels may still contain personal photos, file names or account information. Review the extracted ZIP before sharing. Android may kill the app without a final close event. Not continuous video; custom surfaces/popups and very brief changes can be missed. Recording adds overhead."
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->p:Lcom/nextmotion/EditorsHubPalette;
@@ -287,7 +378,7 @@
 
     invoke-direct {p0, v0, v12, v2}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->label(Ljava/lang/String;II)Landroid/widget/TextView;
 
-    .line 28
+    .line 29
     new-instance v0, Landroid/widget/CheckBox;
 
     invoke-direct {v0, p0}, Landroid/widget/CheckBox;-><init>(Landroid/content/Context;)V
@@ -322,7 +413,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 29
+    .line 30
     new-instance v0, Landroid/widget/CheckBox;
 
     invoke-direct {v0, p0}, Landroid/widget/CheckBox;-><init>(Landroid/content/Context;)V
@@ -349,16 +440,16 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 30
-    const-string v0, "Safety limits: 20 min / 96 MiB / 1,500 frames / 20,000 events per session; up to 3 saved sessions. Stop disables future-launch recording. App launch means after Application.onCreate; splash/system windows are excluded."
+    .line 31
+    const-string v0, "Safety limits: 20 min / 96 MiB / 1,500 frames / 20,000 events per session; up to 3 saved sessions. Export keeps an additional verified local ZIP until deletion. Stop disables future-launch recording. App launch means after Application.onCreate; splash/system windows are excluded."
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->p:Lcom/nextmotion/EditorsHubPalette;
 
     iget v2, v2, Lcom/nextmotion/EditorsHubPalette;->muted:I
 
-    invoke-direct {p0, v0, v11, v2}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->label(Ljava/lang/String;II)Landroid/widget/TextView;
+    invoke-direct {p0, v0, v10, v2}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->label(Ljava/lang/String;II)Landroid/widget/TextView;
 
-    .line 31
+    .line 32
     invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->active()Z
 
     move-result v0
@@ -367,19 +458,19 @@
 
     const-string v0, "Start local recording"
 
-    new-instance v2, Lcom/nextmotion/EditorsHubDiagnosticsActivity$1;
+    new-instance v2, Lcom/nextmotion/EditorsHubDiagnosticsActivity$2;
 
-    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$1;-><init>(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)V
+    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$2;-><init>(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)V
 
     invoke-direct {p0, v0, v2}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->button(Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 33
+    .line 34
     :goto_e5
     const-string v0, "Back to app"
 
-    new-instance v2, Lcom/nextmotion/EditorsHubDiagnosticsActivity$3;
+    new-instance v2, Lcom/nextmotion/EditorsHubDiagnosticsActivity$4;
 
-    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$3;-><init>(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)V
+    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$4;-><init>(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)V
 
     invoke-direct {p0, v0, v2}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->button(Ljava/lang/String;Ljava/lang/Runnable;)V
 
@@ -393,7 +484,7 @@
 
     invoke-direct {p0, v0, v2, v3}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->label(Ljava/lang/String;II)Landroid/widget/TextView;
 
-    .line 34
+    .line 35
     invoke-static {p0}, Lcom/nextmotion/EditorsHubDiagnostics;->root(Landroid/content/Context;)Ljava/io/File;
 
     move-result-object v0
@@ -402,11 +493,11 @@
 
     move-result-object v3
 
-    if-eqz v3, :cond_1a5
+    if-eqz v3, :cond_1bb
 
-    new-instance v0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$4;
+    new-instance v0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$5;
 
-    invoke-direct {v0, p0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$4;-><init>(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)V
+    invoke-direct {v0, p0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$5;-><init>(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)V
 
     invoke-static {v3, v0}, Ljava/util/Arrays;->sort([Ljava/lang/Object;Ljava/util/Comparator;)V
 
@@ -432,25 +523,25 @@
 
     goto/16 :goto_d
 
-    .line 24
+    .line 25
     :cond_11e
     const-string v0, "Recording is OFF"
 
     goto/16 :goto_60
 
-    .line 32
+    .line 33
     :cond_122
     const-string v0, "Stop & review saved reports"
 
-    new-instance v2, Lcom/nextmotion/EditorsHubDiagnosticsActivity$2;
+    new-instance v2, Lcom/nextmotion/EditorsHubDiagnosticsActivity$3;
 
-    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$2;-><init>(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)V
+    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$3;-><init>(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)V
 
     invoke-direct {p0, v0, v2}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->button(Ljava/lang/String;Ljava/lang/Runnable;)V
 
     goto :goto_e5
 
-    .line 34
+    .line 35
     :cond_12d
     aget-object v5, v3, v2
 
@@ -458,7 +549,7 @@
 
     move-result v6
 
-    if-eqz v6, :cond_176
+    if-eqz v6, :cond_18c
 
     invoke-virtual {v5}, Ljava/io/File;->getName()Ljava/lang/String;
 
@@ -468,7 +559,7 @@
 
     move-result v6
 
-    if-eqz v6, :cond_176
+    if-eqz v6, :cond_18c
 
     add-int/lit8 v0, v0, 0x1
 
@@ -504,13 +595,34 @@
 
     iget v7, v7, Lcom/nextmotion/EditorsHubPalette;->text:I
 
+    invoke-direct {p0, v6, v11, v7}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->label(Ljava/lang/String;II)Landroid/widget/TextView;
+
+    new-instance v6, Ljava/io/File;
+
+    const-string v7, "report-ready.zip"
+
+    invoke-direct {v6, v5, v7}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-virtual {v6}, Ljava/io/File;->isFile()Z
+
+    move-result v6
+
+    if-eqz v6, :cond_17d
+
+    const-string v6, "Local prepared ZIP retained; Export ZIP verifies a fresh copy before saving."
+
+    iget-object v7, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->p:Lcom/nextmotion/EditorsHubPalette;
+
+    iget v7, v7, Lcom/nextmotion/EditorsHubPalette;->muted:I
+
     invoke-direct {p0, v6, v10, v7}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->label(Ljava/lang/String;II)Landroid/widget/TextView;
 
+    :cond_17d
     invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->active()Z
 
     move-result v6
 
-    if-eqz v6, :cond_179
+    if-eqz v6, :cond_18f
 
     const-string v5, "Stop recording to export or delete reports."
 
@@ -518,15 +630,15 @@
 
     iget v6, v6, Lcom/nextmotion/EditorsHubPalette;->muted:I
 
-    invoke-direct {p0, v5, v11, v6}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->label(Ljava/lang/String;II)Landroid/widget/TextView;
+    invoke-direct {p0, v5, v10, v6}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->label(Ljava/lang/String;II)Landroid/widget/TextView;
 
-    :cond_176
-    :goto_176
+    :cond_18c
+    :goto_18c
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_10f
 
-    :cond_179
+    :cond_18f
     new-instance v6, Ljava/lang/StringBuilder;
 
     const-string v7, "Export ZIP \u00b7 "
@@ -551,23 +663,23 @@
 
     move-result-object v6
 
-    new-instance v7, Lcom/nextmotion/EditorsHubDiagnosticsActivity$5;
-
-    invoke-direct {v7, p0, v5}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$5;-><init>(Lcom/nextmotion/EditorsHubDiagnosticsActivity;Ljava/io/File;)V
-
-    invoke-direct {p0, v6, v7}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->button(Ljava/lang/String;Ljava/lang/Runnable;)V
-
-    const-string v6, "Delete this local report"
-
     new-instance v7, Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;
 
     invoke-direct {v7, p0, v5}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$6;-><init>(Lcom/nextmotion/EditorsHubDiagnosticsActivity;Ljava/io/File;)V
 
     invoke-direct {p0, v6, v7}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->button(Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    goto :goto_176
+    const-string v6, "Delete this local report"
 
-    :cond_1a5
+    new-instance v7, Lcom/nextmotion/EditorsHubDiagnosticsActivity$7;
+
+    invoke-direct {v7, p0, v5}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$7;-><init>(Lcom/nextmotion/EditorsHubDiagnosticsActivity;Ljava/io/File;)V
+
+    invoke-direct {p0, v6, v7}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->button(Ljava/lang/String;Ljava/lang/Runnable;)V
+
+    goto :goto_18c
+
+    :cond_1bb
     move v0, v1
 
     goto/16 :goto_111
@@ -581,7 +693,7 @@
 
     const/high16 v5, 0x41200000    # 10.0f
 
-    .line 39
+    .line 42
     const/16 v0, 0xf
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->p:Lcom/nextmotion/EditorsHubPalette;
@@ -673,7 +785,7 @@
     .registers 3
 
     .prologue
-    .line 40
+    .line 43
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -701,7 +813,7 @@
 
     const/high16 v2, 0x40e00000    # 7.0f
 
-    .line 38
+    .line 41
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
@@ -743,7 +855,7 @@
     .registers 3
 
     .prologue
-    .line 37
+    .line 40
     new-instance v0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$8;
 
     invoke-direct {v0, p0, p1}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$8;-><init>(Lcom/nextmotion/EditorsHubDiagnosticsActivity;Ljava/lang/Runnable;)V
@@ -759,7 +871,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 22
+    .line 23
     if-nez p0, :cond_4
 
     :goto_3
@@ -795,39 +907,45 @@
     .registers 8
 
     .prologue
-    .line 36
+    const/4 v1, 0x0
+
+    .line 39
     invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onActivityResult(IILandroid/content/Intent;)V
 
     const/16 v0, 0x3d
 
-    if-ne p1, v0, :cond_16
+    if-eq p1, v0, :cond_9
 
+    :cond_8
+    :goto_8
+    return-void
+
+    :cond_9
     const/4 v0, -0x1
 
-    if-ne p2, v0, :cond_16
+    if-ne p2, v0, :cond_14
 
-    if-eqz p3, :cond_16
+    if-eqz p3, :cond_14
 
     invoke-virtual {p3}, Landroid/content/Intent;->getData()Landroid/net/Uri;
 
     move-result-object v0
 
-    if-eqz v0, :cond_16
+    if-nez v0, :cond_1a
 
+    :cond_14
+    iput-object v1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->pending:Ljava/io/File;
+
+    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnosticExports;->cancelPicker()V
+
+    goto :goto_8
+
+    :cond_1a
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->pending:Ljava/io/File;
-
-    if-nez v0, :cond_17
-
-    :cond_16
-    :goto_16
-    return-void
-
-    :cond_17
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->pending:Ljava/io/File;
-
-    const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->pending:Ljava/io/File;
+
+    if-eqz v0, :cond_8
 
     invoke-virtual {p3}, Landroid/content/Intent;->getData()Landroid/net/Uri;
 
@@ -843,35 +961,39 @@
 
     move-result v2
 
-    if-eqz v2, :cond_16
+    if-eqz v2, :cond_8
 
     invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->active()Z
 
     move-result v2
 
-    if-nez v2, :cond_16
+    if-nez v2, :cond_8
 
-    iget-boolean v2, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->busy:Z
+    invoke-direct {p0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->blocked()Z
 
-    if-nez v2, :cond_16
+    move-result v2
 
-    const/4 v2, 0x1
+    if-nez v2, :cond_8
 
-    iput-boolean v2, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->busy:Z
+    invoke-virtual {p0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->getApplicationContext()Landroid/content/Context;
 
-    iget-object v2, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->status:Landroid/widget/TextView;
+    move-result-object v2
 
-    const-string v3, "Exporting diagnostic ZIP\u2026"
+    invoke-static {v2, v0, v1}, Lcom/nextmotion/EditorsHubDiagnosticExports;->copy(Landroid/content/Context;Ljava/io/File;Landroid/net/Uri;)Z
 
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->main:Landroid/os/Handler;
 
-    new-instance v2, Lcom/nextmotion/EditorsHubDiagnosticsActivity$7;
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->poll:Ljava/lang/Runnable;
 
-    invoke-direct {v2, p0, v1, v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$7;-><init>(Lcom/nextmotion/EditorsHubDiagnosticsActivity;Landroid/net/Uri;Ljava/io/File;)V
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    invoke-static {v2}, Lcom/nextmotion/EditorsHubDiagnostics;->afterWrites(Ljava/lang/Runnable;)V
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->main:Landroid/os/Handler;
 
-    goto :goto_16
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->poll:Ljava/lang/Runnable;
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    goto :goto_8
 .end method
 
 .method protected onCreate(Landroid/os/Bundle;)V
@@ -920,13 +1042,19 @@
 .end method
 
 .method protected onDestroy()V
-    .registers 2
+    .registers 3
 
     .prologue
-    .line 21
+    .line 22
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->destroyed:Z
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->main:Landroid/os/Handler;
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->poll:Ljava/lang/Runnable;
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->worker:Ljava/util/concurrent/ExecutorService;
 
@@ -937,20 +1065,50 @@
     return-void
 .end method
 
+.method protected onPause()V
+    .registers 3
+
+    .prologue
+    .line 20
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->resumed:Z
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->main:Landroid/os/Handler;
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->poll:Ljava/lang/Runnable;
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    invoke-super {p0}, Landroid/app/Activity;->onPause()V
+
+    return-void
+.end method
+
 .method protected onResume()V
-    .registers 2
+    .registers 3
 
     .prologue
     .line 19
     invoke-super {p0}, Landroid/app/Activity;->onResume()V
 
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->resumed:Z
+
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->page:Landroid/widget/LinearLayout;
 
-    if-eqz v0, :cond_a
+    if-eqz v0, :cond_d
 
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->build()V
 
-    :cond_a
+    :cond_d
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->main:Landroid/os/Handler;
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->poll:Ljava/lang/Runnable;
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
     return-void
 .end method
 
@@ -958,7 +1116,7 @@
     .registers 4
 
     .prologue
-    .line 20
+    .line 21
     invoke-super {p0, p1}, Landroid/app/Activity;->onSaveInstanceState(Landroid/os/Bundle;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->pending:Ljava/io/File;

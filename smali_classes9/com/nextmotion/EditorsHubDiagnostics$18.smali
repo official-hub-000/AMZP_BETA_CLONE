@@ -30,7 +30,7 @@
     .registers 4
 
     .prologue
-    .line 84
+    .line 85
     iput-object p1, p0, Lcom/nextmotion/EditorsHubDiagnostics$18;->val$session:Lcom/nextmotion/EditorsHubDiagnostics$Session;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubDiagnostics$18;->val$meta:Lorg/json/JSONObject;
@@ -48,14 +48,14 @@
     .registers 4
 
     .prologue
-    .line 84
+    .line 85
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnostics$18;->val$session:Lcom/nextmotion/EditorsHubDiagnostics$Session;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubDiagnostics$18;->val$meta:Lorg/json/JSONObject;
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubDiagnostics$18;->val$jpeg:[B
 
-    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubDiagnostics;->access$27(Lcom/nextmotion/EditorsHubDiagnostics$Session;Lorg/json/JSONObject;[B)V
+    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubDiagnostics;->access$28(Lcom/nextmotion/EditorsHubDiagnostics$Session;Lorg/json/JSONObject;[B)V
 
     return-void
 .end method

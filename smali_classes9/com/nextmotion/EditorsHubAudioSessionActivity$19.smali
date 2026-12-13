@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 59
+    .line 60
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$19;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$19;->val$folder:Ljava/io/File;
@@ -42,7 +42,7 @@
     .registers 2
 
     .prologue
-    .line 59
+    .line 60
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$19;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     return-object v0
@@ -54,7 +54,7 @@
     .registers 8
 
     .prologue
-    .line 59
+    .line 60
     :try_start_0
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$19;->val$folder:Ljava/io/File;
 

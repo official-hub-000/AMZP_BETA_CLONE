@@ -25,7 +25,7 @@
     .registers 4
 
     .prologue
-    .line 79
+    .line 80
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$Timeline;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
@@ -47,7 +47,7 @@
     .registers 24
 
     .prologue
-    .line 80
+    .line 81
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/nextmotion/EditorsHubAudioSessionActivity$Timeline;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
@@ -519,7 +519,7 @@
     .prologue
     const/4 v4, 0x1
 
-    .line 81
+    .line 82
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getAction()I
 
     move-result v0
@@ -642,7 +642,7 @@
     .registers 2
 
     .prologue
-    .line 81
+    .line 82
     invoke-super {p0}, Landroid/view/View;->performClick()Z
 
     const/4 v0, 0x1

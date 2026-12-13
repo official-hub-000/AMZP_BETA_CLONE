@@ -3,7 +3,7 @@
 .source "EditorsHubDiagnosticsActivity.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/content/DialogInterface$OnClickListener;
 
 
 # annotations
@@ -20,14 +20,22 @@
 # instance fields
 .field final synthetic this$1:Lcom/nextmotion/EditorsHubDiagnosticsActivity$2;
 
+.field private final synthetic val$automatic:Z
+
+.field private final synthetic val$images:Z
+
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubDiagnosticsActivity$2;)V
-    .registers 2
+.method constructor <init>(Lcom/nextmotion/EditorsHubDiagnosticsActivity$2;ZZ)V
+    .registers 4
 
     .prologue
     .line 32
     iput-object p1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$2$1;->this$1:Lcom/nextmotion/EditorsHubDiagnosticsActivity$2;
+
+    iput-boolean p2, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$2$1;->val$images:Z
+
+    iput-boolean p3, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$2$1;->val$automatic:Z
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,22 +44,20 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 3
+.method public onClick(Landroid/content/DialogInterface;I)V
+    .registers 5
 
     .prologue
     .line 32
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$2$1;->this$1:Lcom/nextmotion/EditorsHubDiagnosticsActivity$2;
+    const/4 v0, 0x0
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$2;->access$0(Lcom/nextmotion/EditorsHubDiagnosticsActivity$2;)Lcom/nextmotion/EditorsHubDiagnosticsActivity;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnosticExports;->forget(Ljava/io/File;)V
 
-    move-result-object v0
+    iget-boolean v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$2$1;->val$images:Z
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$5(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Z
+    iget-boolean v1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$2$1;->val$automatic:Z
 
-    move-result v0
-
-    if-nez v0, :cond_1f
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubDiagnostics;->start(ZZ)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$2$1;->this$1:Lcom/nextmotion/EditorsHubDiagnosticsActivity$2;
 
@@ -59,18 +65,7 @@
 
     move-result-object v0
 
-    const/4 v1, 0x0
+    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->finish()V
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$3(Lcom/nextmotion/EditorsHubDiagnosticsActivity;Z)V
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$2$1;->this$1:Lcom/nextmotion/EditorsHubDiagnosticsActivity$2;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$2;->access$0(Lcom/nextmotion/EditorsHubDiagnosticsActivity$2;)Lcom/nextmotion/EditorsHubDiagnosticsActivity;
-
-    move-result-object v0
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$6(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)V
-
-    :cond_1f
     return-void
 .end method

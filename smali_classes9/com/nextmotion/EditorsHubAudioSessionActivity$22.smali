@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 66
+    .line 67
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$22;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     iput p2, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$22;->val$delta:I
@@ -42,7 +42,7 @@
     .registers 2
 
     .prologue
-    .line 66
+    .line 67
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$22;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     return-object v0
@@ -54,7 +54,7 @@
     .registers 7
 
     .prologue
-    .line 66
+    .line 67
     :try_start_0
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$22;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 

@@ -7,8 +7,8 @@
 
 
 # annotations
-.annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubDiagnosticsActivity;->build()V
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/nextmotion/EditorsHubDiagnosticsActivity;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 31
+    .line 38
     iput-object p1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$1;->this$0:Lcom/nextmotion/EditorsHubDiagnosticsActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -34,134 +34,200 @@
     return-void
 .end method
 
-.method static synthetic access$0(Lcom/nextmotion/EditorsHubDiagnosticsActivity$1;)Lcom/nextmotion/EditorsHubDiagnosticsActivity;
-    .registers 2
-
-    .prologue
-    .line 31
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$1;->this$0:Lcom/nextmotion/EditorsHubDiagnosticsActivity;
-
-    return-object v0
-.end method
-
 
 # virtual methods
 .method public run()V
-    .registers 6
+    .registers 7
 
     .prologue
-    .line 31
+    .line 38
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$1;->this$0:Lcom/nextmotion/EditorsHubDiagnosticsActivity;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$0(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_9
+    if-nez v0, :cond_10
 
-    :goto_8
-    return-void
-
-    :cond_9
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$1;->this$0:Lcom/nextmotion/EditorsHubDiagnosticsActivity;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$1(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Landroid/widget/CheckBox;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$1(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_11
+
+    :cond_10
+    :goto_10
+    return-void
+
+    :cond_11
+    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnosticExports;->state()Lcom/nextmotion/EditorsHubDiagnosticExports$State;
 
     move-result-object v0
 
-    invoke-virtual {v0}, Landroid/widget/CheckBox;->isChecked()Z
+    if-eqz v0, :cond_94
+
+    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->active()Z
 
     move-result v1
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$1;->this$0:Lcom/nextmotion/EditorsHubDiagnosticsActivity;
+    if-nez v1, :cond_94
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$2(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Landroid/widget/CheckBox;
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$1;->this$0:Lcom/nextmotion/EditorsHubDiagnosticsActivity;
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$2(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_30
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$1;->this$0:Lcom/nextmotion/EditorsHubDiagnosticsActivity;
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$2(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    iget-object v2, v0, Lcom/nextmotion/EditorsHubDiagnosticExports$State;->message:Ljava/lang/String;
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    :cond_30
+    const-string v1, "ready"
+
+    iget-object v2, v0, Lcom/nextmotion/EditorsHubDiagnosticExports$State;->phase:Ljava/lang/String;
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_94
+
+    iget-boolean v1, v0, Lcom/nextmotion/EditorsHubDiagnosticExports$State;->pickerRequested:Z
+
+    if-nez v1, :cond_94
+
+    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->active()Z
+
+    move-result v1
+
+    if-nez v1, :cond_94
+
+    const/4 v1, 0x1
+
+    iput-boolean v1, v0, Lcom/nextmotion/EditorsHubDiagnosticExports$State;->pickerRequested:Z
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$1;->this$0:Lcom/nextmotion/EditorsHubDiagnosticsActivity;
+
+    iget-object v0, v0, Lcom/nextmotion/EditorsHubDiagnosticExports$State;->folder:Ljava/io/File;
+
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$3(Lcom/nextmotion/EditorsHubDiagnosticsActivity;Ljava/io/File;)V
+
+    new-instance v0, Landroid/content/Intent;
+
+    const-string v1, "android.intent.action.CREATE_DOCUMENT"
+
+    invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    const-string v1, "android.intent.category.OPENABLE"
+
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
 
     move-result-object v0
 
-    invoke-virtual {v0}, Landroid/widget/CheckBox;->isChecked()Z
+    const-string v1, "application/zip"
 
-    move-result v2
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
 
-    new-instance v0, Landroid/app/AlertDialog$Builder;
+    move-result-object v0
+
+    const-string v1, "android.intent.extra.TITLE"
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    const-string v3, "EditorsHub-diagnostics-"
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     iget-object v3, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$1;->this$0:Lcom/nextmotion/EditorsHubDiagnosticsActivity;
 
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$1;->this$0:Lcom/nextmotion/EditorsHubDiagnosticsActivity;
-
-    invoke-static {v4}, Lcom/nextmotion/EditorsHubTheme;->dialogStyle(Landroid/content/Context;)I
-
-    move-result v4
-
-    invoke-direct {v0, v3, v4}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;I)V
-
-    const-string v3, "Start diagnostic evidence recording?"
-
-    invoke-virtual {v0, v3}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    invoke-static {v3}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$4(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Ljava/io/File;
 
     move-result-object v3
 
-    new-instance v4, Ljava/lang/StringBuilder;
+    invoke-virtual {v3}, Ljava/io/File;->getName()Ljava/lang/String;
 
-    const-string v0, "Only share the report after reviewing it. "
-
-    invoke-direct {v4, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    if-eqz v1, :cond_65
-
-    const-string v0, "Screenshots can include personal photos or labels. "
-
-    :goto_3b
-    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    if-eqz v2, :cond_68
-
-    const-string v0, "It will also start on future launches until stopped."
-
-    :goto_43
-    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v3, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object v0
-
-    const-string v3, "Cancel"
+    move-result-object v3
 
     const/4 v4, 0x0
 
-    invoke-virtual {v0, v3, v4}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    const/16 v5, 0x8
+
+    invoke-virtual {v3, v4, v5}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, ".zip"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
     move-result-object v0
 
-    const-string v3, "I agree \u2014 start"
+    :try_start_8d
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$1;->this$0:Lcom/nextmotion/EditorsHubDiagnosticsActivity;
 
-    new-instance v4, Lcom/nextmotion/EditorsHubDiagnosticsActivity$1$1;
+    const/16 v2, 0x3d
 
-    invoke-direct {v4, p0, v1, v2}, Lcom/nextmotion/EditorsHubDiagnosticsActivity$1$1;-><init>(Lcom/nextmotion/EditorsHubDiagnosticsActivity$1;ZZ)V
+    invoke-virtual {v1, v0, v2}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->startActivityForResult(Landroid/content/Intent;I)V
+    :try_end_94
+    .catch Ljava/lang/RuntimeException; {:try_start_8d .. :try_end_94} :catch_a7
 
-    invoke-virtual {v0, v3, v4}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    :cond_94
+    :goto_94
+    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnosticExports;->busy()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_10
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$1;->this$0:Lcom/nextmotion/EditorsHubDiagnosticsActivity;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$5(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Landroid/os/Handler;
 
     move-result-object v0
 
-    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    const-wide/16 v2, 0x12c
 
-    goto :goto_8
+    invoke-virtual {v0, p0, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    :cond_65
-    const-string v0, "Screenshots are OFF. "
+    goto/16 :goto_10
 
-    goto :goto_3b
+    :catch_a7
+    move-exception v0
 
-    :cond_68
-    const-string v0, "This session only."
+    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnosticExports;->cancelPicker()V
 
-    goto :goto_43
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnosticsActivity$1;->this$0:Lcom/nextmotion/EditorsHubDiagnosticsActivity;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnosticsActivity;->access$2(Lcom/nextmotion/EditorsHubDiagnosticsActivity;)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    const-string v1, "No ZIP document destination available. Verified local ZIP retained."
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    goto :goto_94
 .end method

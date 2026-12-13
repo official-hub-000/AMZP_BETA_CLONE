@@ -50,13 +50,14 @@ public final class EditorsHubToolDirectory {
         root.addView(EditorsHubUi.label(owner,"Tools",28,700,36,p.text));root.addView(EditorsHubUi.label(owner,"The tool registry could not be loaded.",14,400,22,p.muted));
         TextView retry=EditorsHubUi.label(owner,"Retry",16,600,24,p.accent);retry.setPadding(24,24,24,24);retry.setOnClickListener(new View.OnClickListener(){public void onClick(View v){install(owner);}});root.addView(retry);owner.setContentView(root);EditorsHubInsets.install(owner,owner.findViewById(android.R.id.content));
     }
+    private boolean selfToolkit(String title){return "com.nextmotion.AmzpToolsPage".equals(owner.getClass().getName())&&"AMZP Tools".equals(title);}
     private void load(){
         ffrv[] registry=ewygn.items();
         if(registry==null||registry.length==0)throw new IllegalStateException("Tool registry is not ready");
         HashSet<Integer> ids=new HashSet<Integer>();
-        for(ffrv tool:registry)if(tool!=null&&tool.title!=null&&tool.title.trim().length()>0&&ids.add(Integer.valueOf(tool.id)))tools.add(new DirectoryTool(tool));
+        for(ffrv tool:registry)if(tool!=null&&tool.title!=null&&tool.title.trim().length()>0&&ids.add(Integer.valueOf(tool.id))&&!selfToolkit(tool.title))tools.add(new DirectoryTool(tool));
         if(tools.isEmpty())throw new IllegalStateException("No usable registry entries");
-        for(String route:EditorsHubToolRoutes.TITLES){boolean found=false;for(DirectoryTool tool:tools)if(route.equalsIgnoreCase(tool.title)){found=true;break;}if(!found)tools.add(new DirectoryTool(route));}
+        for(String route:EditorsHubToolRoutes.TITLES){boolean found=false;for(DirectoryTool tool:tools)if(route.equalsIgnoreCase(tool.title)){found=true;break;}if(!found&&!selfToolkit(route))tools.add(new DirectoryTool(route));}
     }
     public static View content(Activity activity){
         EditorsHubToolDirectory page=new EditorsHubToolDirectory(activity);page.load();return page.buildContent(true);

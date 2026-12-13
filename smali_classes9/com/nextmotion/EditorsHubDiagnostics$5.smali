@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 49
+    .line 50
     iput-object p1, p0, Lcom/nextmotion/EditorsHubDiagnostics$5;->val$session:Lcom/nextmotion/EditorsHubDiagnostics$Session;
 
     iput-boolean p2, p0, Lcom/nextmotion/EditorsHubDiagnostics$5;->val$screenshots:Z
@@ -46,7 +46,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 49
+    .line 50
     :try_start_1
     invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$1()Landroid/app/Application;
 
@@ -113,7 +113,7 @@
 
     move-result-object v0
 
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$15(Lcom/nextmotion/EditorsHubDiagnostics$Session;Ljava/lang/String;)V
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$16(Lcom/nextmotion/EditorsHubDiagnostics$Session;Ljava/lang/String;)V
 
     :goto_3c
     return-void
@@ -238,7 +238,7 @@
 
     const-string v1, "nextLaunches"
 
-    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$22()Ljava/io/File;
+    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$23()Ljava/io/File;
 
     move-result-object v2
 
@@ -278,7 +278,7 @@
 
     const-string v2, "session_start"
 
-    invoke-static {v1, v2, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$23(Lcom/nextmotion/EditorsHubDiagnostics$Session;Ljava/lang/String;Lorg/json/JSONObject;)V
+    invoke-static {v1, v2, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$24(Lcom/nextmotion/EditorsHubDiagnostics$Session;Ljava/lang/String;Lorg/json/JSONObject;)V
     :try_end_dd
     .catch Ljava/lang/Exception; {:try_start_3d .. :try_end_dd} :catch_1f
 

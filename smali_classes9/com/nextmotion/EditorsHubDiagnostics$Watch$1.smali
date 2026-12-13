@@ -28,7 +28,7 @@
     .registers 4
 
     .prologue
-    .line 75
+    .line 76
     iput-object p1, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch$1;->this$1:Lcom/nextmotion/EditorsHubDiagnostics$Watch;
 
     iput-wide p2, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch$1;->val$id:J
@@ -44,7 +44,7 @@
     .registers 5
 
     .prologue
-    .line 75
+    .line 76
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch$1;->this$1:Lcom/nextmotion/EditorsHubDiagnostics$Watch;
 
     const-string v1, "after_touch_700ms"

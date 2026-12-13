@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 76
+    .line 77
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$29;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
     .registers 2
 
     .prologue
-    .line 76
+    .line 77
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$29;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     return-object v0
@@ -50,7 +50,7 @@
     .registers 5
 
     .prologue
-    .line 76
+    .line 77
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$29;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     const-string v1, "Delete this session?"

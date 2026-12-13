@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 60
+    .line 61
     iput-object p1, p0, Lcom/nextmotion/EditorsHubDiagnostics$14;->val$session:Lcom/nextmotion/EditorsHubDiagnostics$Session;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubDiagnostics$14;->val$message:Ljava/lang/String;
@@ -44,7 +44,7 @@
     .registers 4
 
     .prologue
-    .line 60
+    .line 61
     invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$0()Lcom/nextmotion/EditorsHubDiagnostics$Session;
 
     move-result-object v0

@@ -32,7 +32,7 @@
     .registers 5
 
     .prologue
-    .line 73
+    .line 74
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$25;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$25;->val$snapshot:Lcom/nextmotion/EditorsHubAudioSession$State;
@@ -50,7 +50,7 @@
     .registers 2
 
     .prologue
-    .line 73
+    .line 74
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$25;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     return-object v0
@@ -62,7 +62,7 @@
     .registers 11
 
     .prologue
-    .line 73
+    .line 74
     const/4 v1, 0x0
 
     :try_start_1

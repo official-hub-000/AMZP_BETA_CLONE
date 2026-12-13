@@ -53,6 +53,8 @@
 
 .field final proxy:Landroid/view/Window$Callback;
 
+.field retired:Z
+
 .field final screen:Ljava/lang/String;
 
 .field final window:Ljava/lang/ref/WeakReference;
@@ -66,16 +68,18 @@
     .end annotation
 .end field
 
+.field final windowId:I
+
 
 # direct methods
 .method constructor <init>(Landroid/view/Window;Landroid/view/Window$Callback;Ljava/lang/String;)V
     .registers 8
 
     .prologue
-    .line 68
+    .line 69
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 67
+    .line 68
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     const/4 v1, 0x0
@@ -84,7 +88,17 @@
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->badge:Ljava/lang/ref/WeakReference;
 
-    .line 68
+    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$6()Ljava/util/concurrent/atomic/AtomicInteger;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicInteger;->incrementAndGet()I
+
+    move-result v0
+
+    iput v0, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->windowId:I
+
+    .line 69
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -125,27 +139,35 @@
 
 # virtual methods
 .method after(Landroid/view/MotionEvent;Ljava/lang/Object;)V
-    .registers 14
+    .registers 16
 
     .prologue
-    const/4 v10, 0x3
+    const/4 v12, 0x3
 
     const/4 v1, 0x1
 
-    .line 75
+    const-wide/16 v10, 0x0
+
+    .line 76
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v2
 
-    if-eq v2, v1, :cond_b
+    if-eq v2, v1, :cond_d
 
-    if-eq v2, v10, :cond_b
+    if-eq v2, v12, :cond_d
 
-    :cond_a
-    :goto_a
+    :cond_c
+    :goto_c
     return-void
 
-    :cond_b
+    :cond_d
+    iget-wide v4, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->downAt:J
+
+    cmp-long v0, v4, v10
+
+    if-lez v0, :cond_c
+
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->window:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
@@ -154,15 +176,15 @@
 
     check-cast v0, Landroid/view/Window;
 
-    if-eqz v0, :cond_a
+    if-eqz v0, :cond_c
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$8(Landroid/view/Window;)Z
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$9(Landroid/view/Window;)Z
 
     move-result v0
 
-    if-nez v0, :cond_a
+    if-nez v0, :cond_c
 
-    :try_start_1b
+    :try_start_23
     new-instance v0, Lorg/json/JSONObject;
 
     invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
@@ -172,6 +194,14 @@
     iget-object v4, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->screen:Ljava/lang/String;
 
     invoke-virtual {v0, v3, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    move-result-object v0
+
+    const-string v3, "windowId"
+
+    iget v4, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->windowId:I
+
+    invoke-virtual {v0, v3, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
     move-result-object v0
 
@@ -253,11 +283,11 @@
 
     const-string v4, "cancelled"
 
-    if-ne v2, v10, :cond_c3
+    if-ne v2, v12, :cond_d5
 
     move v0, v1
 
-    :goto_74
+    :goto_84
     invoke-virtual {v3, v4, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
 
     move-result-object v0
@@ -284,7 +314,7 @@
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->candidate:Lorg/json/JSONObject;
 
-    if-eqz v1, :cond_97
+    if-eqz v1, :cond_a7
 
     const-string v1, "hitCandidate"
 
@@ -292,14 +322,14 @@
 
     invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    :cond_97
+    :cond_a7
     const-string v1, "gesture"
 
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$7(Ljava/lang/String;Lorg/json/JSONObject;)V
-    :try_end_9c
-    .catch Lorg/json/JSONException; {:try_start_1b .. :try_end_9c} :catch_c5
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$8(Ljava/lang/String;Lorg/json/JSONObject;)V
+    :try_end_ac
+    .catch Lorg/json/JSONException; {:try_start_23 .. :try_end_ac} :catch_d7
 
-    :goto_9c
+    :goto_ac
     const-string v0, "after_touch_150ms"
 
     iget-wide v2, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->gesture:J
@@ -332,24 +362,26 @@
 
     invoke-virtual {v2, v3, v0, v1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    goto/16 :goto_a
+    iput-wide v10, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->downAt:J
 
-    :cond_c3
+    goto/16 :goto_c
+
+    :cond_d5
     const/4 v0, 0x0
 
-    goto :goto_74
+    goto :goto_84
 
-    :catch_c5
+    :catch_d7
     move-exception v0
 
-    goto :goto_9c
+    goto :goto_ac
 .end method
 
 .method before(Landroid/view/MotionEvent;)V
     .registers 6
 
     .prologue
-    .line 74
+    .line 75
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
@@ -398,7 +430,7 @@
 
     if-eqz v0, :cond_5f
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$8(Landroid/view/Window;)Z
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$9(Landroid/view/Window;)Z
 
     move-result v1
 
@@ -414,7 +446,7 @@
 
     const/4 v3, 0x0
 
-    invoke-static {v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubDiagnostics;->access$9(Landroid/view/View;FFI)Landroid/view/View;
+    invoke-static {v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubDiagnostics;->access$10(Landroid/view/View;FFI)Landroid/view/View;
 
     move-result-object v0
 
@@ -434,7 +466,7 @@
 
     const-string v1, "hit_candidate"
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubDiagnostics;->access$10(Landroid/view/View;Ljava/lang/String;)Lorg/json/JSONObject;
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubDiagnostics;->access$11(Landroid/view/View;Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object v0
 
@@ -479,7 +511,7 @@
     .registers 28
 
     .prologue
-    .line 77
+    .line 78
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->window:Ljava/lang/ref/WeakReference;
@@ -496,15 +528,21 @@
 
     move-result-object v16
 
-    if-eqz v16, :cond_29
+    move-object/from16 v0, p0
 
-    if-eqz v23, :cond_29
+    iget-boolean v2, v0, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->retired:Z
 
-    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$11()Z
+    if-nez v2, :cond_2f
+
+    if-eqz v16, :cond_2f
+
+    if-eqz v23, :cond_2f
+
+    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$12()Z
 
     move-result v2
 
-    if-nez v2, :cond_29
+    if-nez v2, :cond_2f
 
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
@@ -520,32 +558,32 @@
 
     cmp-long v2, v2, v4
 
-    if-gez v2, :cond_2a
+    if-gez v2, :cond_30
 
-    .line 81
-    :cond_29
-    :goto_29
+    .line 82
+    :cond_2f
+    :goto_2f
     return-void
 
-    .line 77
-    :cond_2a
+    .line 78
+    :cond_30
     invoke-virtual/range {v23 .. v23}, Landroid/view/Window;->peekDecorView()Landroid/view/View;
 
     move-result-object v2
 
-    if-eqz v2, :cond_29
+    if-eqz v2, :cond_2f
 
     invoke-virtual {v2}, Landroid/view/View;->isShown()Z
 
     move-result v3
 
-    if-eqz v3, :cond_29
+    if-eqz v3, :cond_2f
 
     invoke-virtual {v2}, Landroid/view/View;->hasWindowFocus()Z
 
     move-result v3
 
-    if-eqz v3, :cond_29
+    if-eqz v3, :cond_2f
 
     invoke-virtual {v2}, Landroid/view/View;->getWidth()I
 
@@ -553,7 +591,7 @@
 
     const/4 v4, 0x1
 
-    if-lt v3, v4, :cond_29
+    if-lt v3, v4, :cond_2f
 
     invoke-virtual {v2}, Landroid/view/View;->getHeight()I
 
@@ -561,7 +599,7 @@
 
     const/4 v4, 0x1
 
-    if-lt v3, v4, :cond_29
+    if-lt v3, v4, :cond_2f
 
     new-instance v10, Lorg/json/JSONObject;
 
@@ -581,7 +619,7 @@
 
     const/4 v3, 0x0
 
-    invoke-static/range {v23 .. v23}, Lcom/nextmotion/EditorsHubDiagnostics;->access$8(Landroid/view/Window;)Z
+    invoke-static/range {v23 .. v23}, Lcom/nextmotion/EditorsHubDiagnostics;->access$9(Landroid/view/Window;)Z
 
     move-result v5
 
@@ -589,10 +627,10 @@
 
     const/4 v3, 0x0
 
-    :try_start_64
+    :try_start_6a
     aget-boolean v3, v6, v3
 
-    if-nez v3, :cond_6f
+    if-nez v3, :cond_75
 
     const/4 v3, 0x1
 
@@ -600,14 +638,14 @@
 
     const/4 v5, 0x0
 
-    invoke-static {v2, v11, v6, v3, v5}, Lcom/nextmotion/EditorsHubDiagnostics;->access$12(Landroid/view/View;Ljava/util/ArrayList;[Z[II)V
+    invoke-static {v2, v11, v6, v3, v5}, Lcom/nextmotion/EditorsHubDiagnostics;->access$13(Landroid/view/View;Ljava/util/ArrayList;[Z[II)V
 
-    :cond_6f
+    :cond_75
     const/4 v3, 0x0
 
     aget-boolean v3, v6, v3
 
-    if-nez v3, :cond_7f
+    if-nez v3, :cond_85
 
     const-string v3, "0"
 
@@ -617,9 +655,9 @@
 
     const/4 v7, 0x0
 
-    invoke-static/range {v2 .. v7}, Lcom/nextmotion/EditorsHubDiagnostics;->access$13(Landroid/view/View;Ljava/lang/String;Lorg/json/JSONArray;Ljava/util/ArrayList;[ZI)V
+    invoke-static/range {v2 .. v7}, Lcom/nextmotion/EditorsHubDiagnostics;->access$14(Landroid/view/View;Ljava/lang/String;Lorg/json/JSONArray;Ljava/util/ArrayList;[ZI)V
 
-    :cond_7f
+    :cond_85
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v8
@@ -659,6 +697,24 @@
     move-object/from16 v0, p0
 
     iget-object v8, v0, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->screen:Ljava/lang/String;
+
+    invoke-virtual {v5, v7, v8}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    move-result-object v5
+
+    const-string v7, "windowId"
+
+    move-object/from16 v0, p0
+
+    iget v8, v0, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->windowId:I
+
+    invoke-virtual {v5, v7, v8}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+
+    move-result-object v5
+
+    const-string v7, "hierarchyVisibility"
+
+    const-string v8, "bounds intersect window; opaque sibling occlusion unknown"
 
     invoke-virtual {v5, v7, v8}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
@@ -732,13 +788,13 @@
 
     aget-boolean v7, v6, v7
 
-    if-eqz v7, :cond_f4
+    if-eqz v7, :cond_10c
 
     new-instance v4, Lorg/json/JSONArray;
 
     invoke-direct {v4}, Lorg/json/JSONArray;-><init>()V
 
-    :cond_f4
+    :cond_10c
     invoke-virtual {v3, v5, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
     move-result-object v3
@@ -766,32 +822,32 @@
     const-string v5, "EditText values excluded; other labels/photos may be personal. Review before sharing."
 
     invoke-virtual {v3, v4, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
-    :try_end_110
-    .catch Lorg/json/JSONException; {:try_start_64 .. :try_end_110} :catch_1eb
+    :try_end_128
+    .catch Lorg/json/JSONException; {:try_start_6a .. :try_end_128} :catch_203
 
-    .line 78
+    .line 79
     const/4 v3, 0x0
 
     aget-boolean v3, v6, v3
 
-    if-nez v3, :cond_11b
+    if-nez v3, :cond_133
 
     move-object/from16 v0, v16
 
     iget-boolean v3, v0, Lcom/nextmotion/EditorsHubDiagnostics$Session;->images:Z
 
-    if-nez v3, :cond_123
+    if-nez v3, :cond_13b
 
-    :cond_11b
+    :cond_133
     const/4 v2, 0x0
 
     move-object/from16 v0, v16
 
-    invoke-static {v0, v10, v2}, Lcom/nextmotion/EditorsHubDiagnostics;->access$14(Lcom/nextmotion/EditorsHubDiagnostics$Session;Lorg/json/JSONObject;[B)V
+    invoke-static {v0, v10, v2}, Lcom/nextmotion/EditorsHubDiagnostics;->access$15(Lcom/nextmotion/EditorsHubDiagnostics$Session;Lorg/json/JSONObject;[B)V
 
-    goto/16 :goto_29
+    goto/16 :goto_2f
 
-    :cond_123
+    :cond_13b
     const/4 v3, 0x1
 
     invoke-virtual {v2}, Landroid/view/View;->getWidth()I
@@ -872,20 +928,20 @@
 
     move-result v4
 
-    :try_start_16d
+    :try_start_185
     sget-object v5, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
     invoke-static {v3, v4, v5}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
-    :try_end_172
-    .catch Ljava/lang/OutOfMemoryError; {:try_start_16d .. :try_end_172} :catch_1dc
+    :try_end_18a
+    .catch Ljava/lang/OutOfMemoryError; {:try_start_185 .. :try_end_18a} :catch_1f4
 
     move-result-object v7
 
     const/4 v5, 0x1
 
-    invoke-static {v5}, Lcom/nextmotion/EditorsHubDiagnostics;->access$16(Z)V
+    invoke-static {v5}, Lcom/nextmotion/EditorsHubDiagnostics;->access$17(Z)V
 
-    .line 79
+    .line 80
     new-instance v12, Ljava/lang/ref/WeakReference;
 
     move-object/from16 v0, v23
@@ -924,20 +980,20 @@
 
     invoke-direct/range {v3 .. v12}, Lcom/nextmotion/EditorsHubDiagnostics$Watch$4;-><init>(Lcom/nextmotion/EditorsHubDiagnostics$Watch;Ljava/lang/ref/WeakReference;Lcom/nextmotion/EditorsHubDiagnostics$Session;Landroid/graphics/Bitmap;FFLorg/json/JSONObject;Ljava/util/ArrayList;Ljava/lang/ref/WeakReference;)V
 
-    .line 80
+    .line 81
     sget v4, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v5, 0x1a
 
-    if-lt v4, v5, :cond_1e6
+    if-lt v4, v5, :cond_1fe
 
     invoke-virtual {v11}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v4
 
-    if-eqz v4, :cond_1e6
+    if-eqz v4, :cond_1fe
 
-    :try_start_1a8
+    :try_start_1c0
     new-instance v4, Landroid/graphics/Rect;
 
     const/4 v5, 0x0
@@ -981,41 +1037,41 @@
     move-object/from16 v0, v23
 
     invoke-static {v0, v4, v7, v13, v2}, Landroid/view/PixelCopy;->request(Landroid/view/Window;Landroid/graphics/Rect;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V
-    :try_end_1d4
-    .catch Ljava/lang/RuntimeException; {:try_start_1a8 .. :try_end_1d4} :catch_1d6
+    :try_end_1ec
+    .catch Ljava/lang/RuntimeException; {:try_start_1c0 .. :try_end_1ec} :catch_1ee
 
-    goto/16 :goto_29
+    goto/16 :goto_2f
 
-    :catch_1d6
+    :catch_1ee
     move-exception v2
 
     invoke-interface {v3}, Ljava/lang/Runnable;->run()V
 
-    goto/16 :goto_29
+    goto/16 :goto_2f
 
-    .line 78
-    :catch_1dc
+    .line 79
+    :catch_1f4
     move-exception v2
 
     const-string v2, "Diagnostic screenshot memory limit"
 
     move-object/from16 v0, v16
 
-    invoke-static {v0, v2}, Lcom/nextmotion/EditorsHubDiagnostics;->access$15(Lcom/nextmotion/EditorsHubDiagnostics$Session;Ljava/lang/String;)V
+    invoke-static {v0, v2}, Lcom/nextmotion/EditorsHubDiagnostics;->access$16(Lcom/nextmotion/EditorsHubDiagnostics$Session;Ljava/lang/String;)V
 
-    goto/16 :goto_29
+    goto/16 :goto_2f
 
-    .line 80
-    :cond_1e6
+    .line 81
+    :cond_1fe
     invoke-interface {v3}, Ljava/lang/Runnable;->run()V
 
-    goto/16 :goto_29
+    goto/16 :goto_2f
 
-    .line 77
-    :catch_1eb
+    .line 78
+    :catch_203
     move-exception v2
 
-    goto/16 :goto_29
+    goto/16 :goto_2f
 .end method
 
 .method public invoke(Ljava/lang/Object;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
@@ -1029,107 +1085,133 @@
     .prologue
     const/4 v2, 0x1
 
-    const/4 v3, 0x0
+    const/4 v1, 0x0
 
-    .line 70
+    .line 71
+    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnosticDispatch;->enter()Z
+
+    move-result v3
+
+    :try_start_6
     invoke-virtual {p2}, Ljava/lang/reflect/Method;->getName()Ljava/lang/String;
 
     move-result-object v4
 
     const/4 v0, 0x0
 
+    if-eqz v3, :cond_18
+
     invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$0()Lcom/nextmotion/EditorsHubDiagnostics$Session;
-
-    move-result-object v1
-
-    if-eqz v1, :cond_38
-
-    move v1, v2
-
-    :goto_e
-    if-eqz v1, :cond_2a
-
-    const-string v5, "dispatchTouchEvent"
-
-    invoke-virtual {v5, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v5
-
-    if-eqz v5, :cond_2a
-
-    if-eqz p3, :cond_2a
-
-    array-length v5, p3
-
-    if-lez v5, :cond_2a
-
-    aget-object v5, p3, v3
-
-    instance-of v5, v5, Landroid/view/MotionEvent;
-
-    if-eqz v5, :cond_2a
-
-    aget-object v0, p3, v3
-
-    check-cast v0, Landroid/view/MotionEvent;
-
-    :try_start_27
-    invoke-virtual {p0, v0}, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->before(Landroid/view/MotionEvent;)V
-    :try_end_2a
-    .catch Ljava/lang/RuntimeException; {:try_start_27 .. :try_end_2a} :catch_be
-
-    .line 71
-    :cond_2a
-    :goto_2a
-    :try_start_2a
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->original:Landroid/view/Window$Callback;
-
-    invoke-virtual {p2, v3, p3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-    :try_end_2f
-    .catch Ljava/lang/reflect/InvocationTargetException; {:try_start_2a .. :try_end_2f} :catch_3a
 
     move-result-object v3
 
+    if-eqz v3, :cond_18
+
+    iget-boolean v3, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->retired:Z
+
+    if-nez v3, :cond_18
+
+    move v1, v2
+
+    :cond_18
+    if-eqz v1, :cond_36
+
+    const-string v3, "dispatchTouchEvent"
+
+    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_36
+
+    if-eqz p3, :cond_36
+
+    array-length v3, p3
+
+    if-lez v3, :cond_36
+
+    const/4 v3, 0x0
+
+    aget-object v3, p3, v3
+
+    instance-of v3, v3, Landroid/view/MotionEvent;
+
+    if-eqz v3, :cond_36
+
+    const/4 v0, 0x0
+
+    aget-object v0, p3, v0
+
+    check-cast v0, Landroid/view/MotionEvent;
+    :try_end_33
+    .catchall {:try_start_6 .. :try_end_33} :catchall_4d
+
+    :try_start_33
+    invoke-virtual {p0, v0}, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->before(Landroid/view/MotionEvent;)V
+    :try_end_36
+    .catch Ljava/lang/RuntimeException; {:try_start_33 .. :try_end_36} :catch_d0
+    .catchall {:try_start_33 .. :try_end_36} :catchall_4d
+
     .line 72
-    if-eqz v1, :cond_37
+    :cond_36
+    :goto_36
+    :try_start_36
+    iget-object v3, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->original:Landroid/view/Window$Callback;
 
-    if-eqz v0, :cond_40
+    invoke-virtual {p2, v3, p3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_3b
+    .catch Ljava/lang/reflect/InvocationTargetException; {:try_start_36 .. :try_end_3b} :catch_47
+    .catchall {:try_start_36 .. :try_end_3b} :catchall_4d
 
-    :try_start_34
+    move-result-object v3
+
+    .line 73
+    if-eqz v1, :cond_43
+
+    if-eqz v0, :cond_52
+
+    :try_start_40
     invoke-virtual {p0, v0, v3}, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->after(Landroid/view/MotionEvent;Ljava/lang/Object;)V
-    :try_end_37
-    .catch Ljava/lang/RuntimeException; {:try_start_34 .. :try_end_37} :catch_50
+    :try_end_43
+    .catch Ljava/lang/RuntimeException; {:try_start_40 .. :try_end_43} :catch_62
+    .catchall {:try_start_40 .. :try_end_43} :catchall_4d
 
-    :cond_37
-    :goto_37
+    :cond_43
+    :goto_43
+    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnosticDispatch;->exit()V
+
     return-object v3
 
-    :cond_38
-    move v1, v3
-
-    .line 70
-    goto :goto_e
-
-    .line 71
-    :catch_3a
+    .line 72
+    :catch_47
     move-exception v0
 
+    :try_start_48
     invoke-virtual {v0}, Ljava/lang/reflect/InvocationTargetException;->getCause()Ljava/lang/Throwable;
 
     move-result-object v0
 
     throw v0
+    :try_end_4d
+    .catchall {:try_start_48 .. :try_end_4d} :catchall_4d
 
-    .line 72
-    :cond_40
-    :try_start_40
+    .line 73
+    :catchall_4d
+    move-exception v0
+
+    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnosticDispatch;->exit()V
+
+    throw v0
+
+    :cond_52
+    :try_start_52
     const-string v0, "onContentChanged"
 
     invoke-virtual {v0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_52
+    if-eqz v0, :cond_64
 
     const-string v0, "content_changed"
 
@@ -1137,23 +1219,23 @@
 
     invoke-virtual {p0, v0, v4, v5}, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->request(Ljava/lang/String;J)V
 
-    goto :goto_37
+    goto :goto_43
 
-    :catch_50
+    :catch_62
     move-exception v0
 
-    goto :goto_37
+    goto :goto_43
 
-    :cond_52
+    :cond_64
     const-string v0, "onWindowFocusChanged"
 
     invoke-virtual {v0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_6f
+    if-eqz v0, :cond_81
 
-    if-eqz p3, :cond_6f
+    if-eqz p3, :cond_81
 
     sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
@@ -1165,7 +1247,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_6f
+    if-eqz v0, :cond_81
 
     const-string v0, "window_focus"
 
@@ -1173,18 +1255,18 @@
 
     invoke-virtual {p0, v0, v4, v5}, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->request(Ljava/lang/String;J)V
 
-    goto :goto_37
+    goto :goto_43
 
-    :cond_6f
+    :cond_81
     const-string v0, "dispatchKeyEvent"
 
     invoke-virtual {v0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_37
+    if-eqz v0, :cond_43
 
-    if-eqz p3, :cond_37
+    if-eqz p3, :cond_43
 
     const/4 v0, 0x0
 
@@ -1192,7 +1274,7 @@
 
     instance-of v0, v0, Landroid/view/KeyEvent;
 
-    if-eqz v0, :cond_37
+    if-eqz v0, :cond_43
 
     const/4 v0, 0x0
 
@@ -1204,7 +1286,7 @@
 
     move-result v1
 
-    if-ne v1, v2, :cond_37
+    if-ne v1, v2, :cond_43
 
     invoke-virtual {v0}, Landroid/view/KeyEvent;->getKeyCode()I
 
@@ -1212,7 +1294,7 @@
 
     const/4 v2, 0x4
 
-    if-eq v1, v2, :cond_a2
+    if-eq v1, v2, :cond_b4
 
     invoke-virtual {v0}, Landroid/view/KeyEvent;->getKeyCode()I
 
@@ -1220,7 +1302,7 @@
 
     const/16 v2, 0x42
 
-    if-eq v1, v2, :cond_a2
+    if-eq v1, v2, :cond_b4
 
     invoke-virtual {v0}, Landroid/view/KeyEvent;->getKeyCode()I
 
@@ -1228,9 +1310,9 @@
 
     const/16 v2, 0x3d
 
-    if-ne v1, v2, :cond_37
+    if-ne v1, v2, :cond_43
 
-    :cond_a2
+    :cond_b4
     const-string v1, "navigation_key"
 
     const-string v2, "key"
@@ -1243,33 +1325,34 @@
 
     move-result-object v0
 
-    invoke-static {v2, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$6(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
+    invoke-static {v2, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$7(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object v0
 
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$7(Ljava/lang/String;Lorg/json/JSONObject;)V
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$8(Ljava/lang/String;Lorg/json/JSONObject;)V
 
     const-string v0, "navigation_key"
 
     iget-wide v4, p0, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->gesture:J
 
     invoke-virtual {p0, v0, v4, v5}, Lcom/nextmotion/EditorsHubDiagnostics$Watch;->request(Ljava/lang/String;J)V
-    :try_end_bc
-    .catch Ljava/lang/RuntimeException; {:try_start_40 .. :try_end_bc} :catch_50
+    :try_end_ce
+    .catch Ljava/lang/RuntimeException; {:try_start_52 .. :try_end_ce} :catch_62
+    .catchall {:try_start_52 .. :try_end_ce} :catchall_4d
 
-    goto/16 :goto_37
+    goto/16 :goto_43
 
-    :catch_be
+    :catch_d0
     move-exception v3
 
-    goto/16 :goto_2a
+    goto/16 :goto_36
 .end method
 
 .method request(Ljava/lang/String;J)V
     .registers 8
 
     .prologue
-    .line 76
+    .line 77
     invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$5()Landroid/os/Handler;
 
     move-result-object v0

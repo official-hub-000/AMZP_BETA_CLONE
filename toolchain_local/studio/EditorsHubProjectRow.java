@@ -27,7 +27,7 @@ public final class EditorsHubProjectRow {
         body.addView(thumbnail,new LinearLayout.LayoutParams(dp(context,92),dp(context,58)));
         LinearLayout words=new LinearLayout(context);words.setOrientation(LinearLayout.VERTICAL);
         TextView title=text(context,EditorsHubProjectQuery.title(project.getTitle()),15,palette.text,true);title.setMaxLines(1);title.setEllipsize(TextUtils.TruncateAt.END);words.addView(title);
-        String kind=project.getType()==SceneType.ELEMENT?"Element":"Video";
+        String kind=EditorsHubProjectStart.kind(context,project.getId(),project.getType()==SceneType.ELEMENT);
         String dimensions=project.getWidth()+" × "+project.getHeight();
         // Native fphs uses hundredths of a frame per second (SceneSerializerKt.fpsStringFromFPHS).
         String fps=java.math.BigDecimal.valueOf(project.getFphs(),2).stripTrailingZeros().toPlainString();

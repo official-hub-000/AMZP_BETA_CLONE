@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 53
+    .line 54
     iput-object p1, p0, Lcom/nextmotion/EditorsHubDiagnostics$11;->val$session:Lcom/nextmotion/EditorsHubDiagnostics$Session;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubDiagnostics$11;->val$data:Lorg/json/JSONObject;
@@ -44,14 +44,14 @@
     .registers 4
 
     .prologue
-    .line 53
+    .line 54
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnostics$11;->val$session:Lcom/nextmotion/EditorsHubDiagnostics$Session;
 
     const-string v1, "audio_or_app_stage"
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubDiagnostics$11;->val$data:Lorg/json/JSONObject;
 
-    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubDiagnostics;->access$23(Lcom/nextmotion/EditorsHubDiagnostics$Session;Ljava/lang/String;Lorg/json/JSONObject;)V
+    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubDiagnostics;->access$24(Lcom/nextmotion/EditorsHubDiagnostics$Session;Ljava/lang/String;Lorg/json/JSONObject;)V
 
     return-void
 .end method

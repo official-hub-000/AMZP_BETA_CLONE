@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 47
+    .line 48
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,7 +34,7 @@
     .registers 4
 
     .prologue
-    .line 47
+    .line 48
     new-instance v0, Ljava/io/File;
 
     invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$1()Landroid/app/Application;

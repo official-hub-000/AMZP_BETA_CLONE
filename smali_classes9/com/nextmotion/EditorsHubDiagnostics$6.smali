@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 50
+    .line 51
     iput-object p1, p0, Lcom/nextmotion/EditorsHubDiagnostics$6;->val$session:Lcom/nextmotion/EditorsHubDiagnostics$Session;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubDiagnostics$6;->val$reason:Ljava/lang/String;
@@ -46,7 +46,7 @@
     .prologue
     const/4 v3, 0x1
 
-    .line 50
+    .line 51
     :try_start_1
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnostics$6;->val$session:Lcom/nextmotion/EditorsHubDiagnostics$Session;
 
@@ -98,7 +98,7 @@
 
     const-string v2, "session_end"
 
-    invoke-static {v1, v2, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$23(Lcom/nextmotion/EditorsHubDiagnostics$Session;Ljava/lang/String;Lorg/json/JSONObject;)V
+    invoke-static {v1, v2, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$24(Lcom/nextmotion/EditorsHubDiagnostics$Session;Ljava/lang/String;Lorg/json/JSONObject;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnostics$6;->val$session:Lcom/nextmotion/EditorsHubDiagnostics$Session;
 
@@ -114,7 +114,7 @@
 
     iput-boolean v3, v0, Lcom/nextmotion/EditorsHubDiagnostics$Session;->closed:Z
 
-    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$24()Ljava/util/concurrent/atomic/AtomicInteger;
+    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$25()Ljava/util/concurrent/atomic/AtomicInteger;
 
     move-result-object v0
 
@@ -130,7 +130,7 @@
 
     iput-boolean v3, v0, Lcom/nextmotion/EditorsHubDiagnostics$Session;->closed:Z
 
-    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$24()Ljava/util/concurrent/atomic/AtomicInteger;
+    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$25()Ljava/util/concurrent/atomic/AtomicInteger;
 
     move-result-object v0
 
@@ -145,7 +145,7 @@
 
     iput-boolean v3, v1, Lcom/nextmotion/EditorsHubDiagnostics$Session;->closed:Z
 
-    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$24()Ljava/util/concurrent/atomic/AtomicInteger;
+    invoke-static {}, Lcom/nextmotion/EditorsHubDiagnostics;->access$25()Ljava/util/concurrent/atomic/AtomicInteger;
 
     move-result-object v1
 

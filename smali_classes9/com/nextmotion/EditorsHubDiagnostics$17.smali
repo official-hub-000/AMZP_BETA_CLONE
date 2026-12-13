@@ -30,7 +30,7 @@
     .registers 4
 
     .prologue
-    .line 83
+    .line 84
     iput-object p1, p0, Lcom/nextmotion/EditorsHubDiagnostics$17;->val$bitmap:Landroid/graphics/Bitmap;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubDiagnostics$17;->val$session:Lcom/nextmotion/EditorsHubDiagnostics$Session;
@@ -48,7 +48,7 @@
     .registers 5
 
     .prologue
-    .line 83
+    .line 84
     :try_start_0
     iget-object v0, p0, Lcom/nextmotion/EditorsHubDiagnostics$17;->val$session:Lcom/nextmotion/EditorsHubDiagnostics$Session;
 
@@ -76,7 +76,7 @@
 
     move-result-object v0
 
-    invoke-static {v1, v2, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$27(Lcom/nextmotion/EditorsHubDiagnostics$Session;Lorg/json/JSONObject;[B)V
+    invoke-static {v1, v2, v0}, Lcom/nextmotion/EditorsHubDiagnostics;->access$28(Lcom/nextmotion/EditorsHubDiagnostics$Session;Lorg/json/JSONObject;[B)V
     :try_end_1f
     .catchall {:try_start_0 .. :try_end_1f} :catchall_31
 

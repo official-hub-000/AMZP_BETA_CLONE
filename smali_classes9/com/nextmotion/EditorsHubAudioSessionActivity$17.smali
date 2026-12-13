@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 56
+    .line 57
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$17;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$17;->val$e:Ljava/lang/Exception;
@@ -44,7 +44,7 @@
     .registers 4
 
     .prologue
-    .line 56
+    .line 57
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity$17;->this$0:Lcom/nextmotion/EditorsHubAudioSessionActivity;
 
     const/4 v1, 0x0

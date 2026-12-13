@@ -100,3 +100,14 @@ fixed. **The exact phone recording failure remains unverified.** Model/source/pa
 checks passed; real Android privacy/callbacks/codec/performance and upgrade tests
 are still outstanding. See `editorshub-v172-build.md` for controls, limits and evidence.
 No broad DAW/video/3D backlog item is marked complete by this diagnostic increment.
+
+## v173 phone-report repair increment
+
+See `editorshub-v173-build.md`: staged/CRC-verified lifecycle-independent diagnostic
+ZIP saves, unindexed user-selected recordings-folder browsing, selected-file studio
+handoff, toolkit self-route removal, state-aware known-surface contrast, stored
+Audio/Photo labels and nonduplicated diagnostic callback evidence. Private phone
+reports/screenshots are not published. These focused repairs do not complete or
+promote any of the 197 audit rows to Android acceptance. Device startup/upgrade,
+SAF/provider lifecycle, audible playback and complete rendered exports remain
+unverified; the remaining photo/video/audio/3D/RAW/vector/animation work stays open.
