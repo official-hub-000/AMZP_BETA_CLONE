@@ -120,11 +120,11 @@ class _StudioHomeState extends State<StudioHome> {
   Widget settings(BuildContext context)=>ListView(padding:EdgeInsets.all(20),children:[
     SizedBox(height:18),Text('Settings',style:Theme.of(context).textTheme.headlineLarge),SizedBox(height:24),
     GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('Appearance',style:Theme.of(context).textTheme.titleLarge),SizedBox(height:12),
-      DropdownButtonFormField<ThemeMode>(initialValue:widget.mode,decoration:InputDecoration(labelText:'Color theme'),items:ThemeMode.values.map((m)=>DropdownMenuItem(value:m,child:Text(m.name))).toList(),onChanged:(v){if(v!=null)widget.onTheme(v);}),
+      DropdownButtonFormField<ThemeMode>(isExpanded:true,initialValue:widget.mode,decoration:InputDecoration(labelText:'Color theme'),items:ThemeMode.values.map((m)=>DropdownMenuItem(value:m,child:Text(m.name))).toList(),onChanged:(v){if(v!=null)widget.onTheme(v);}),
       SizedBox(height:12),Text('Theme choice lasts for this app session. Controls use the same Material color scheme in light and dark mode.')
     ])),SizedBox(height:20),GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
       Text('Your data stays separate',style:Theme.of(context).textTheme.titleLarge),SizedBox(height:12),
-      Text('App ID: com.editorshub.flutterstudio\nNew projects and copied images are stored privately on this device. No network permission, analytics or old-app data access. Clearing app storage deletes these new projects.\n\nPreview build 0.1.0 • New Flutter renderer, not an embedded legacy screen.\nMP4 export is silent and depends on a compatible device H.264 encoder. Save JSON backups from the editor.')
+      Text('App ID: com.editorshub.flutterstudio\nNew projects and copied images are stored privately on this device. No app network requests, analytics or old-app data access. The debug build includes Flutter development networking permission. Clearing app storage deletes these new projects.\n\nPreview build 0.1.0 • New Flutter renderer, not an embedded legacy screen.\nMP4 export is silent and depends on a compatible device H.264 encoder. Save JSON backups from the editor.')
     ])),
   ]);
 }
@@ -141,10 +141,10 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
     title:Text('New project'),scrollable:true,
     content:SizedBox(width:440,child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.stretch,children:[
       TextField(controller:name,maxLength:80,decoration:InputDecoration(labelText:'Project name')),SizedBox(height:16),
-      DropdownButtonFormField<int>(initialValue:aspect,decoration:InputDecoration(labelText:'Canvas'),items:[
+      DropdownButtonFormField<int>(isExpanded:true,initialValue:aspect,decoration:InputDecoration(labelText:'Canvas'),items:[
         DropdownMenuItem(value:0,child:Text('16:9 · 1280 × 720')),DropdownMenuItem(value:1,child:Text('9:16 · 720 × 1280')),DropdownMenuItem(value:2,child:Text('1:1 · 720 × 720'))],onChanged:(v)=>setState(()=>aspect=v!)),
-      SizedBox(height:16),DropdownButtonFormField<int>(initialValue:fps,decoration:InputDecoration(labelText:'Frame rate'),items:[24,30].map((v)=>DropdownMenuItem(value:v,child:Text('$v fps'))).toList(),onChanged:(v)=>setState(()=>fps=v!)),
-      SizedBox(height:16),DropdownButtonFormField<int>(initialValue:seconds,decoration:InputDecoration(labelText:'Duration'),items:[3,5,10,15].map((v)=>DropdownMenuItem(value:v,child:Text('$v seconds'))).toList(),onChanged:(v)=>setState(()=>seconds=v!)),
+      SizedBox(height:16),DropdownButtonFormField<int>(isExpanded:true,initialValue:fps,decoration:InputDecoration(labelText:'Frame rate'),items:[24,30].map((v)=>DropdownMenuItem(value:v,child:Text('$v fps'))).toList(),onChanged:(v)=>setState(()=>fps=v!)),
+      SizedBox(height:16),DropdownButtonFormField<int>(isExpanded:true,initialValue:seconds,decoration:InputDecoration(labelText:'Duration'),items:[3,5,10,15].map((v)=>DropdownMenuItem(value:v,child:Text('$v seconds'))).toList(),onChanged:(v)=>setState(()=>seconds=v!)),
     ])),actions:[TextButton(onPressed:()=>Navigator.pop(context),child:Text('Cancel')),
       FilledButton(onPressed:(){if(name.text.trim().isEmpty)return;Navigator.pop(context,StudioProject(id:newId(),name:name.text.trim(),width:aspect==0?1280:720,height:aspect==1?1280:720,fps:fps,frames:fps*seconds));},child:Text('Create'))]);
 }

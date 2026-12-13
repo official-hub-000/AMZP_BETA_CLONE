@@ -39,7 +39,10 @@ jobs:
           import base64
           from pathlib import Path
           for p in [*Path('lib').rglob('*.dart'),*Path('test').rglob('*.dart'),*Path('integration_test').rglob('*.dart'),Path('pubspec.lock')]:
-              print('::notice title=formatted:'+str(p)+'::'+base64.b64encode(p.read_bytes()).decode())
+              data=p.read_bytes()
+              chunks=[data[i:i+2400] for i in range(0,len(data),2400)]
+              for i,chunk in enumerate(chunks):
+                  print(f'::notice title=formatted:{p}:{i}:{len(chunks)}::'+base64.b64encode(chunk).decode())
           PYTHON
       - uses: actions/upload-artifact@v4
         with:

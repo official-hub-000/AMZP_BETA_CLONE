@@ -10,8 +10,10 @@ if [ "$status" -ne 0 ]; then
 import sys
 from pathlib import Path
 message='\n'.join(Path(sys.argv[1]).read_text(errors='replace').splitlines()[-80:])[-50000:]
-message=message.replace('%','%25').replace('\r','%0D').replace('\n','%0A')
-print('::error title=Build diagnostics::'+message)
+chunks=[message[i:i+3400] for i in range(0,len(message),3400)]
+for i,chunk in enumerate(chunks):
+    chunk=chunk.replace('%','%25').replace('\r','%0D').replace('\n','%0A')
+    print(f'::error title=Build diagnostics {i+1}/{len(chunks)}::'+chunk)
 PY
 fi
 rm -f "$log"

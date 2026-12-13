@@ -64,7 +64,11 @@ Flutter CLI, then installs the small handwritten storage/codec bridge. The stand
 host is reproducible scaffolding, ignored rather than manually invented Gradle
 wrapper binaries. No legacy smali/native library/resource is linked. Dependencies
 are Flutter SDK-only at runtime; no external runtime packages or remote assets.
-The initial APK uses **development signing**, not the old app's signer. It is an
+The generated debug host includes Flutter's development INTERNET permission for
+the VM service. The application itself makes no network requests.
+The initial APK uses **development signing**, not the old app's signer.
+Signing keys generated on CI are not a production/stable upgrade identity; do not
+rely on replacing this preview with subsequent APKs until stable signing is set up. It is an
 independent preview, not a production release or an upgrade for the old package.
 
 ## Validation boundaries
