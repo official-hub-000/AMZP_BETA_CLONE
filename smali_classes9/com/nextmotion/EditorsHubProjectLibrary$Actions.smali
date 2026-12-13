@@ -27,6 +27,9 @@
 .method public abstract imports()V
 .end method
 
+.method public abstract legacy()V
+.end method
+
 .method public abstract open(Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
 .end method
 

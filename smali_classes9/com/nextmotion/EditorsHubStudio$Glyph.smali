@@ -23,7 +23,7 @@
     .registers 5
 
     .prologue
-    .line 441
+    .line 447
     const/16 v0, 0x18
 
     invoke-direct {p0, p1, p2, p3, v0}, Lcom/nextmotion/EditorsHubStudio$Glyph;-><init>(Lcom/nextmotion/EditorsHubStudio;Ljava/lang/String;II)V
@@ -35,7 +35,7 @@
     .registers 6
 
     .prologue
-    .line 442
+    .line 448
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$Glyph;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-static {p1}, Lcom/nextmotion/EditorsHubStudio;->access$3(Lcom/nextmotion/EditorsHubStudio;)Lcom/alightcreative/app/motion/activities/main/MainActivity;

@@ -27,7 +27,7 @@
     .registers 4
 
     .prologue
-    .line 107
+    .line 106
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, Lcom/nextmotion/EditorsHubToolDirectory$DirectoryRow;->heading:Ljava/lang/String;

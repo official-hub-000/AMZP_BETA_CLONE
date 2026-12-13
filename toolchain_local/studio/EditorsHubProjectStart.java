@@ -27,7 +27,6 @@ public final class EditorsHubProjectStart {
         com.alightcreative.app.motion.persist.xfY store=com.alightcreative.app.motion.persist.xfY.INSTANCE;
         store.setProjectsCreated(store.getProjectsCreated()+1);
     }
-    public static String kind(Context context,String id,boolean element){String stored=id==null?null:context.getSharedPreferences("editorshub_project_modes",0).getString(id,null);return EditorsHubProjectQuery.kind(stored,element);}
     public static String medium(Activity owner){
         Intent intent=owner.getIntent();String mode=intent.getStringExtra("eh_medium");
         if(mode==null){String id=intent.getStringExtra("projectID");if(id!=null)mode=owner.getSharedPreferences("editorshub_project_modes",0).getString(id,"Video");}

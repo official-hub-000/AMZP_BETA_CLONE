@@ -1,3 +1,7 @@
+> **Current app baseline: v166 restored at user request.** See
+> `editorshub-v166-rollback.md`. The newer increments below are historical and are
+> not present in the restored app. The backlog is retained, not completed.
+
 # Full editor request — persistent implementation scope
 
 ## User request

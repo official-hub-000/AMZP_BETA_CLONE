@@ -3,12 +3,12 @@
 .source "EditorsHubAbout.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubAbout;->build()Landroid/view/View;
+    value = Lcom/nextmotion/EditorsHubAbout;->button(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,14 +20,18 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubAbout;
 
+.field private final synthetic val$action:Ljava/lang/Runnable;
+
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubAbout;)V
-    .registers 2
+.method constructor <init>(Lcom/nextmotion/EditorsHubAbout;Ljava/lang/Runnable;)V
+    .registers 3
 
     .prologue
-    .line 43
+    .line 62
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAbout$3;->this$0:Lcom/nextmotion/EditorsHubAbout;
+
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubAbout$3;->val$action:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,18 +40,14 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 2
+.method public onClick(Landroid/view/View;)V
+    .registers 3
 
     .prologue
-    .line 43
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubAbout$3;->this$0:Lcom/nextmotion/EditorsHubAbout;
+    .line 62
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubAbout$3;->val$action:Ljava/lang/Runnable;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubAbout;->access$0(Lcom/nextmotion/EditorsHubAbout;)Landroid/app/Activity;
-
-    move-result-object v0
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubDiagnostics;->open(Landroid/app/Activity;)V
+    invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
     return-void
 .end method

@@ -3,7 +3,7 @@
 .source "EditorsHubNewMediaActivity.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 46
+    .line 49
     iput-object p1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$3;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -36,44 +36,16 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 3
+.method public onClick(Landroid/view/View;)V
+    .registers 4
 
     .prologue
-    .line 46
+    .line 49
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$3;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$8(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    const-string v1, "audio/*"
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$3;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$9(Lcom/nextmotion/EditorsHubNewMediaActivity;)Landroid/net/Uri;
-
-    move-result-object v0
-
-    if-nez v0, :cond_18
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$3;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubAudioActivity;->open(Landroid/app/Activity;)V
-
-    :goto_12
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$3;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
-
-    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->finish()V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$5(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
 
     return-void
-
-    :cond_18
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$3;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
-
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$3;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
-
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$9(Lcom/nextmotion/EditorsHubNewMediaActivity;)Landroid/net/Uri;
-
-    move-result-object v1
-
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->importRecording(Landroid/app/Activity;Landroid/net/Uri;)V
-
-    goto :goto_12
 .end method

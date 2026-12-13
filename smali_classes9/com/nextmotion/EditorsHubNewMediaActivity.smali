@@ -6,7 +6,6 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Lcom/nextmotion/EditorsHubNewMediaActivity$AudioProbe;,
         Lcom/nextmotion/EditorsHubNewMediaActivity$PhotoBounds;
     }
 .end annotation
@@ -17,8 +16,6 @@
 
 
 # instance fields
-.field private audioProbe:Ljava/lang/Thread;
-
 .field private color:Ljava/lang/String;
 
 .field private mime:Ljava/lang/String;
@@ -78,41 +75,21 @@
     return-void
 .end method
 
-.method static synthetic access$1(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
-    .registers 2
+.method static synthetic access$1(Lcom/nextmotion/EditorsHubNewMediaActivity;III)V
+    .registers 4
 
     .prologue
-    .line 29
-    iput-object p1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->mime:Ljava/lang/String;
+    .line 94
+    invoke-direct {p0, p1, p2, p3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->launch(III)V
 
     return-void
 .end method
 
-.method static synthetic access$10(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
-    .registers 1
-
-    .prologue
-    .line 67
-    invoke-direct {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->colors()V
-
-    return-void
-.end method
-
-.method static synthetic access$11(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
+.method static synthetic access$10(Ljava/lang/String;)Z
     .registers 2
 
     .prologue
-    .line 77
-    invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->pick(Ljava/lang/String;)V
-
-    return-void
-.end method
-
-.method static synthetic access$12(Ljava/lang/String;)Z
-    .registers 2
-
-    .prologue
-    .line 76
+    .line 72
     invoke-static {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->valid(Ljava/lang/String;)Z
 
     move-result v0
@@ -120,7 +97,7 @@
     return v0
 .end method
 
-.method static synthetic access$13(Lcom/nextmotion/EditorsHubNewMediaActivity;)Ljava/lang/String;
+.method static synthetic access$11(Lcom/nextmotion/EditorsHubNewMediaActivity;)Ljava/lang/String;
     .registers 2
 
     .prologue
@@ -130,7 +107,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$14(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
+.method static synthetic access$12(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
     .registers 2
 
     .prologue
@@ -140,11 +117,11 @@
     return-void
 .end method
 
-.method static synthetic access$15(Lcom/nextmotion/EditorsHubNewMediaActivity;II)Landroid/graphics/drawable/GradientDrawable;
+.method static synthetic access$13(Lcom/nextmotion/EditorsHubNewMediaActivity;II)Landroid/graphics/drawable/GradientDrawable;
     .registers 4
 
     .prologue
-    .line 115
+    .line 106
     invoke-direct {p0, p1, p2}, Lcom/nextmotion/EditorsHubNewMediaActivity;->round(II)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v0
@@ -156,53 +133,23 @@
     .registers 1
 
     .prologue
-    .line 45
-    invoke-direct {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->audio()V
-
-    return-void
-.end method
-
-.method static synthetic access$3(Lcom/nextmotion/EditorsHubNewMediaActivity;Landroid/net/Uri;)V
-    .registers 2
-
-    .prologue
-    .line 28
-    iput-object p1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->selected:Landroid/net/Uri;
-
-    return-void
-.end method
-
-.method static synthetic access$4(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/Throwable;)V
-    .registers 2
-
-    .prologue
-    .line 117
-    invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->failure(Ljava/lang/Throwable;)V
-
-    return-void
-.end method
-
-.method static synthetic access$5(Lcom/nextmotion/EditorsHubNewMediaActivity;III)V
-    .registers 4
-
-    .prologue
-    .line 103
-    invoke-direct {p0, p1, p2, p3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->launch(III)V
-
-    return-void
-.end method
-
-.method static synthetic access$6(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
-    .registers 1
-
-    .prologue
     .line 57
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->photo()V
 
     return-void
 .end method
 
-.method static synthetic access$7(Lcom/nextmotion/EditorsHubNewMediaActivity;)Lcom/nextmotion/EditorsHubSheet;
+.method static synthetic access$3(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/Throwable;)V
+    .registers 2
+
+    .prologue
+    .line 108
+    invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->failure(Ljava/lang/Throwable;)V
+
+    return-void
+.end method
+
+.method static synthetic access$4(Lcom/nextmotion/EditorsHubNewMediaActivity;)Lcom/nextmotion/EditorsHubSheet;
     .registers 2
 
     .prologue
@@ -212,24 +159,54 @@
     return-object v0
 .end method
 
-.method static synthetic access$8(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
-    .registers 1
+.method static synthetic access$5(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
+    .registers 2
 
     .prologue
-    .line 44
-    invoke-direct {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->transition()V
+    .line 73
+    invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->pick(Ljava/lang/String;)V
 
     return-void
 .end method
 
-.method static synthetic access$9(Lcom/nextmotion/EditorsHubNewMediaActivity;)Landroid/net/Uri;
+.method static synthetic access$6(Lcom/nextmotion/EditorsHubNewMediaActivity;Landroid/net/Uri;)V
     .registers 2
 
     .prologue
     .line 28
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->selected:Landroid/net/Uri;
+    iput-object p1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->selected:Landroid/net/Uri;
 
-    return-object v0
+    return-void
+.end method
+
+.method static synthetic access$7(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
+    .registers 2
+
+    .prologue
+    .line 29
+    iput-object p1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->mime:Ljava/lang/String;
+
+    return-void
+.end method
+
+.method static synthetic access$8(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    .registers 1
+
+    .prologue
+    .line 45
+    invoke-direct {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->audio()V
+
+    return-void
+.end method
+
+.method static synthetic access$9(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    .registers 1
+
+    .prologue
+    .line 63
+    invoke-direct {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->colors()V
+
+    return-void
 .end method
 
 .method private audio()V
@@ -253,19 +230,7 @@
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->begin(Ljava/lang/String;)V
 
-    const-string v0, "Audio waveform studio \u00b7 multitrack"
-
-    const-string v1, "Disk-backed clips, timeline mixing and extended WAV formats"
-
-    const-string v2, "music_note"
-
-    new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$3;
-
-    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$3;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
-
-    invoke-direct {p0, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->choice(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
-
-    const-string v1, "Choose a file for the native timeline, or open the waveform studio above. A selected file is carried into that studio."
+    const-string v1, "Choose an audio file to start editing."
 
     const/16 v2, 0xd
 
@@ -282,7 +247,7 @@
     .line 47
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->selected:Landroid/net/Uri;
 
-    if-nez v0, :cond_d2
+    if-nez v0, :cond_c4
 
     .line 48
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->column()Landroid/widget/LinearLayout;
@@ -394,9 +359,9 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$4;
+    new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$3;
 
-    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$4;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$3;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -415,19 +380,19 @@
     invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 55
-    :goto_bd
-    const-string v0, "Open native audio timeline"
+    :goto_af
+    const-string v0, "Open audio editor"
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->selected:Landroid/net/Uri;
 
-    if-eqz v1, :cond_c4
+    if-eqz v1, :cond_b6
 
     move v4, v6
 
-    :cond_c4
-    new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$7;
+    :cond_b6
+    new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$6;
 
-    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$7;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$6;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
 
     invoke-direct {p0, v0, v6, v4, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->button(Ljava/lang/String;ZZLjava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -439,7 +404,7 @@
     return-void
 
     .line 51
-    :cond_d2
+    :cond_c4
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->column()Landroid/widget/LinearLayout;
 
     move-result-object v0
@@ -543,29 +508,29 @@
     .line 52
     const-string v0, "Choose a different file"
 
-    new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$5;
+    new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$4;
 
-    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$5;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$4;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
 
     invoke-direct {p0, v0, v4, v6, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->button(Ljava/lang/String;ZZLjava/lang/Runnable;)Landroid/widget/TextView;
 
     .line 53
     const-string v0, "Remove audio file"
 
-    new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$6;
+    new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$5;
 
-    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$6;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$5;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
 
     invoke-direct {p0, v0, v4, v6, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->button(Ljava/lang/String;ZZLjava/lang/Runnable;)Landroid/widget/TextView;
 
-    goto/16 :goto_bd
+    goto/16 :goto_af
 .end method
 
 .method private static baseName(Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
     .prologue
-    .line 107
+    .line 98
     const/16 v0, 0x2e
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->lastIndexOf(I)I
@@ -643,7 +608,7 @@
 
     const/high16 v5, 0x41400000    # 12.0f
 
-    .line 111
+    .line 102
     if-eqz p2, :cond_72
 
     move v0, v2
@@ -723,9 +688,9 @@
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setFocusable(Z)V
 
-    new-instance v0, Lcom/nextmotion/EditorsHubNewMediaActivity$20;
+    new-instance v0, Lcom/nextmotion/EditorsHubNewMediaActivity$15;
 
-    invoke-direct {v0, p0, p4}, Lcom/nextmotion/EditorsHubNewMediaActivity$20;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/Runnable;)V
+    invoke-direct {v0, p0, p4}, Lcom/nextmotion/EditorsHubNewMediaActivity$15;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/Runnable;)V
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -792,7 +757,7 @@
 
     const/high16 v5, 0x41400000    # 12.0f
 
-    .line 109
+    .line 100
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
@@ -971,9 +936,9 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$19;
+    new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$14;
 
-    invoke-direct {v1, p0, p4}, Lcom/nextmotion/EditorsHubNewMediaActivity$19;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/Runnable;)V
+    invoke-direct {v1, p0, p4}, Lcom/nextmotion/EditorsHubNewMediaActivity$14;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/Runnable;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -997,7 +962,7 @@
 
     invoke-virtual {v2, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 110
+    .line 101
     return-void
 .end method
 
@@ -1015,7 +980,7 @@
 
     const/4 v11, 0x1
 
-    .line 68
+    .line 64
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->transition()V
 
     const-string v0, "Color background"
@@ -1064,7 +1029,7 @@
 
     invoke-virtual {v1, v6, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 69
+    .line 65
     const-string v1, "Background color"
 
     const/16 v2, 0xd
@@ -1185,7 +1150,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 70
+    .line 66
     new-instance v2, Landroid/widget/LinearLayout;
 
     invoke-direct {v2, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
@@ -1216,7 +1181,7 @@
 
     invoke-virtual {v3, v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 71
+    .line 67
     const/16 v0, 0x8
 
     new-array v3, v0, [Ljava/lang/String;
@@ -1272,30 +1237,30 @@
     :goto_110
     if-lt v0, v5, :cond_135
 
-    .line 72
+    .line 68
     const-string v0, "Create photo"
 
-    new-instance v2, Lcom/nextmotion/EditorsHubNewMediaActivity$16;
+    new-instance v2, Lcom/nextmotion/EditorsHubNewMediaActivity$11;
 
-    invoke-direct {v2, p0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity$16;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Landroid/widget/EditText;)V
+    invoke-direct {v2, p0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity$11;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Landroid/widget/EditText;)V
 
     invoke-direct {p0, v0, v11, v11, v2}, Lcom/nextmotion/EditorsHubNewMediaActivity;->button(Ljava/lang/String;ZZLjava/lang/Runnable;)Landroid/widget/TextView;
 
     move-result-object v0
 
-    .line 73
-    new-instance v2, Lcom/nextmotion/EditorsHubNewMediaActivity$17;
+    .line 69
+    new-instance v2, Lcom/nextmotion/EditorsHubNewMediaActivity$12;
 
-    invoke-direct {v2, p0, v0, v6, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity$17;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Landroid/widget/TextView;Landroid/view/View;Landroid/widget/EditText;)V
+    invoke-direct {v2, p0, v0, v6, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity$12;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Landroid/widget/TextView;Landroid/view/View;Landroid/widget/EditText;)V
 
     invoke-virtual {v1, v2}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
 
-    .line 74
+    .line 70
     const-string v0, "Choose another starting point"
 
-    new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$18;
+    new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$13;
 
-    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$18;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$13;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
 
     invoke-direct {p0, v0, v4, v11, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->button(Ljava/lang/String;ZZLjava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -1303,10 +1268,10 @@
 
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubSheet;->show()V
 
-    .line 75
+    .line 71
     return-void
 
-    .line 71
+    .line 67
     :cond_135
     aget-object v7, v3, v0
 
@@ -1344,9 +1309,9 @@
 
     invoke-virtual {v8, v11}, Landroid/view/View;->setFocusable(Z)V
 
-    new-instance v9, Lcom/nextmotion/EditorsHubNewMediaActivity$15;
+    new-instance v9, Lcom/nextmotion/EditorsHubNewMediaActivity$10;
 
-    invoke-direct {v9, p0, v1, v7}, Lcom/nextmotion/EditorsHubNewMediaActivity$15;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Landroid/widget/EditText;Ljava/lang/String;)V
+    invoke-direct {v9, p0, v1, v7}, Lcom/nextmotion/EditorsHubNewMediaActivity$10;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Landroid/widget/EditText;Ljava/lang/String;)V
 
     invoke-virtual {v8, v9}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -1385,7 +1350,7 @@
     .registers 3
 
     .prologue
-    .line 114
+    .line 105
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
@@ -1401,7 +1366,7 @@
     .registers 3
 
     .prologue
-    .line 116
+    .line 107
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1425,7 +1390,7 @@
     .registers 4
 
     .prologue
-    .line 117
+    .line 108
     const-string v0, "EditorsHubCreation"
 
     const-string v1, "Medium start failed"
@@ -1461,7 +1426,7 @@
     .registers 11
 
     .prologue
-    .line 113
+    .line 104
     const v0, 0x3fb9999a    # 1.45f
 
     mul-float v4, p2, v0
@@ -1487,63 +1452,27 @@
     .registers 12
 
     .prologue
-    .line 104
+    .line 95
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->opening:Z
 
     if-eqz v0, :cond_5
 
-    .line 106
+    .line 97
     :goto_4
     return-void
 
-    .line 105
+    .line 96
     :cond_5
     :try_start_5
-    const-string v0, "Photo"
-
     iget-object v1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->mode:Ljava/lang/String;
-
-    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_23
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->selected:Landroid/net/Uri;
 
-    invoke-static {p0, v0, p1, p2, p3}, Lcom/nextmotion/EditorsHubPhotoActivity;->open(Landroid/app/Activity;Landroid/net/Uri;III)V
+    if-nez v0, :cond_27
 
-    :goto_14
-    const/4 v0, 0x1
+    const-string v2, "Untitled photo"
 
-    iput-boolean v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->opening:Z
-
-    invoke-direct {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->transition()V
-
-    invoke-virtual {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->finish()V
-    :try_end_1d
-    .catch Ljava/lang/RuntimeException; {:try_start_5 .. :try_end_1d} :catch_1e
-    .catch Ljava/lang/LinkageError; {:try_start_5 .. :try_end_1d} :catch_37
-
-    goto :goto_4
-
-    :catch_1e
-    move-exception v0
-
-    invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->failure(Ljava/lang/Throwable;)V
-
-    goto :goto_4
-
-    :cond_23
-    :try_start_23
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->mode:Ljava/lang/String;
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->name:Ljava/lang/String;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->baseName(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
+    :goto_d
     iget-object v6, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->selected:Landroid/net/Uri;
 
     iget-object v7, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->mime:Ljava/lang/String;
@@ -1557,13 +1486,41 @@
     move v5, p3
 
     invoke-static/range {v0 .. v7}, Lcom/nextmotion/EditorsHubProjectStart;->start(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;IIILandroid/net/Uri;Ljava/lang/String;)V
-    :try_end_36
-    .catch Ljava/lang/RuntimeException; {:try_start_23 .. :try_end_36} :catch_1e
-    .catch Ljava/lang/LinkageError; {:try_start_23 .. :try_end_36} :catch_37
 
-    goto :goto_14
+    const/4 v0, 0x1
 
-    :catch_37
+    iput-boolean v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->opening:Z
+
+    invoke-direct {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->transition()V
+
+    invoke-virtual {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->finish()V
+    :try_end_21
+    .catch Ljava/lang/RuntimeException; {:try_start_5 .. :try_end_21} :catch_22
+    .catch Ljava/lang/LinkageError; {:try_start_5 .. :try_end_21} :catch_2e
+
+    goto :goto_4
+
+    :catch_22
+    move-exception v0
+
+    invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->failure(Ljava/lang/Throwable;)V
+
+    goto :goto_4
+
+    :cond_27
+    :try_start_27
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->name:Ljava/lang/String;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->baseName(Ljava/lang/String;)Ljava/lang/String;
+    :try_end_2c
+    .catch Ljava/lang/RuntimeException; {:try_start_27 .. :try_end_2c} :catch_22
+    .catch Ljava/lang/LinkageError; {:try_start_27 .. :try_end_2c} :catch_2e
+
+    move-result-object v2
+
+    goto :goto_d
+
+    :catch_2e
     move-exception v0
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->failure(Ljava/lang/Throwable;)V
@@ -1621,17 +1578,24 @@
     invoke-direct/range {v0 .. v5}, Lcom/nextmotion/EditorsHubNewMediaActivity;->text(Ljava/lang/String;IIII)V
 
     .line 59
-    invoke-static {p0}, Lcom/nextmotion/EditorsHubPhotoActivity;->hasDraft(Landroid/content/Context;)Z
+    const-string v0, "Transparent background"
 
-    move-result v0
+    const-string v1, "Start with an empty canvas"
 
-    if-eqz v0, :cond_2b
+    const-string v2, "square_on_square"
 
-    const-string v0, "Resume photo draft"
+    new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$7;
 
-    const-string v1, "Continue your last saved offline photo edit"
+    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$7;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
 
-    const-string v2, "clock"
+    invoke-direct {p0, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->choice(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
+
+    .line 60
+    const-string v0, "Color background"
+
+    const-string v1, "Choose a solid background color"
+
+    const-string v2, "paintbrush"
 
     new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$8;
 
@@ -1639,19 +1603,12 @@
 
     invoke-direct {p0, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->choice(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 60
-    :cond_2b
-    invoke-static {p0}, Lcom/nextmotion/EditorsHubPhotoActivity;->hasDraft(Landroid/content/Context;)Z
+    .line 61
+    const-string v0, "Choose from gallery"
 
-    move-result v0
+    const-string v1, "Start with a photo from your device"
 
-    if-eqz v0, :cond_3f
-
-    const-string v0, "Saved photo drafts"
-
-    const-string v1, "Browse earlier photo edits saved on this device"
-
-    const-string v2, "folder"
+    const-string v2, "photo_on_rectangle"
 
     new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$9;
 
@@ -1659,77 +1616,11 @@
 
     invoke-direct {p0, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->choice(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 61
-    :cond_3f
-    const-string v0, "Layered photo studio"
-
-    const-string v1, "Editable text, shapes and image layers \u00b7 saved without flattening"
-
-    const-string v2, "square_on_circle"
-
-    new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$10;
-
-    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$10;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
-
-    invoke-direct {p0, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->choice(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
-
-    .line 62
-    const-string v0, "Saved layered photos"
-
-    const-string v1, "Reopen editable Layer Studio documents"
-
-    const-string v2, "folder"
-
-    new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$11;
-
-    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$11;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
-
-    invoke-direct {p0, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->choice(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
-
-    .line 63
-    const-string v0, "Transparent background"
-
-    const-string v1, "Start with an empty canvas"
-
-    const-string v2, "square_on_square"
-
-    new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$12;
-
-    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$12;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
-
-    invoke-direct {p0, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->choice(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
-
-    .line 64
-    const-string v0, "Color background"
-
-    const-string v1, "Choose a solid background color"
-
-    const-string v2, "paintbrush"
-
-    new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$13;
-
-    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$13;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
-
-    invoke-direct {p0, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->choice(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
-
-    .line 65
-    const-string v0, "Choose from gallery"
-
-    const-string v1, "Start with a photo from your device"
-
-    const-string v2, "photo_on_rectangle"
-
-    new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$14;
-
-    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$14;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
-
-    invoke-direct {p0, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->choice(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
-
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->sheet:Lcom/nextmotion/EditorsHubSheet;
 
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubSheet;->show()V
 
-    .line 66
+    .line 62
     return-void
 .end method
 
@@ -1737,7 +1628,7 @@
     .registers 4
 
     .prologue
-    .line 78
+    .line 74
     new-instance v0, Landroid/content/Intent;
 
     const-string v1, "android.intent.action.OPEN_DOCUMENT"
@@ -1760,7 +1651,7 @@
 
     move-result-object v0
 
-    .line 79
+    .line 75
     const/16 v1, 0x47
 
     :try_start_19
@@ -1768,11 +1659,11 @@
     :try_end_1c
     .catch Ljava/lang/RuntimeException; {:try_start_19 .. :try_end_1c} :catch_1d
 
-    .line 80
+    .line 76
     :goto_1c
     return-void
 
-    .line 79
+    .line 75
     :catch_1d
     move-exception v0
 
@@ -1785,7 +1676,7 @@
     .registers 5
 
     .prologue
-    .line 115
+    .line 106
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
@@ -1809,7 +1700,7 @@
     .registers 10
 
     .prologue
-    .line 112
+    .line 103
     int-to-float v0, p2
 
     const/16 v1, 0x190
@@ -1884,7 +1775,7 @@
     .registers 2
 
     .prologue
-    .line 76
+    .line 72
     if-eqz p0, :cond_c
 
     const-string v0, "#[0-9a-fA-F]{6}"
@@ -1912,50 +1803,48 @@
     .registers 12
 
     .prologue
-    const/4 v0, 0x0
-
-    .line 82
+    .line 78
     invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onActivityResult(IILandroid/content/Intent;)V
 
-    const/16 v1, 0x47
+    const/16 v0, 0x47
 
-    if-ne p1, v1, :cond_13
+    if-ne p1, v0, :cond_12
 
-    const/4 v1, -0x1
+    const/4 v0, -0x1
 
-    if-ne p2, v1, :cond_13
+    if-ne p2, v0, :cond_12
 
-    if-eqz p3, :cond_13
+    if-eqz p3, :cond_12
 
     invoke-virtual {p3}, Landroid/content/Intent;->getData()Landroid/net/Uri;
 
-    move-result-object v1
+    move-result-object v0
 
-    if-nez v1, :cond_14
+    if-nez v0, :cond_13
 
-    .line 92
-    :cond_13
-    :goto_13
+    .line 88
+    :cond_12
+    :goto_12
     return-void
 
-    .line 84
-    :cond_14
-    :try_start_14
+    .line 80
+    :cond_13
+    :try_start_13
     invoke-virtual {p3}, Landroid/content/Intent;->getData()Landroid/net/Uri;
 
     move-result-object v1
 
-    const-string v2, "content"
+    const-string v0, "content"
 
     invoke-virtual {v1}, Landroid/net/Uri;->getScheme()Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v2
 
-    invoke-virtual {v2, v3}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
-    move-result v2
+    move-result v0
 
-    if-nez v2, :cond_31
+    if-nez v0, :cond_30
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -1964,60 +1853,50 @@
     invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
     throw v0
-    :try_end_2c
-    .catch Ljava/lang/RuntimeException; {:try_start_14 .. :try_end_2c} :catch_2c
+    :try_end_2b
+    .catch Ljava/lang/RuntimeException; {:try_start_13 .. :try_end_2b} :catch_2b
 
-    .line 91
-    :catch_2c
+    .line 87
+    :catch_2b
     move-exception v0
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->failure(Ljava/lang/Throwable;)V
 
-    goto :goto_13
+    goto :goto_12
 
-    .line 85
-    :cond_31
-    :try_start_31
-    const-string v2, "Photo"
-
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->mode:Ljava/lang/String;
-
-    invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_43
-
+    .line 81
+    :cond_30
+    :try_start_30
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object v0
 
     invoke-virtual {v0, v1}, Landroid/content/ContentResolver;->getType(Landroid/net/Uri;)Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object v2
 
-    :cond_43
-    const-string v2, "Photo"
+    const-string v0, "Photo"
 
     iget-object v3, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->mode:Ljava/lang/String;
 
-    invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v2
+    move-result v0
 
-    if-eqz v2, :cond_7a
+    if-eqz v0, :cond_6f
 
-    if-eqz v0, :cond_57
+    const-string v0, "image/"
 
-    const-string v2, "image/"
+    :goto_44
+    if-eqz v2, :cond_4c
 
-    invoke-virtual {v0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    invoke-virtual {v2, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
-    move-result v2
+    move-result v0
 
-    if-nez v2, :cond_7a
+    if-nez v0, :cond_72
 
-    :cond_57
+    :cond_4c
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -2051,15 +1930,20 @@
     invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
     throw v0
-    :try_end_7a
-    .catch Ljava/lang/RuntimeException; {:try_start_31 .. :try_end_7a} :catch_2c
 
-    .line 86
-    :cond_7a
-    :try_start_7a
+    :cond_6f
+    const-string v0, "audio/"
+    :try_end_71
+    .catch Ljava/lang/RuntimeException; {:try_start_30 .. :try_end_71} :catch_2b
+
+    goto :goto_44
+
+    .line 82
+    :cond_72
+    :try_start_72
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->getContentResolver()Landroid/content/ContentResolver;
 
-    move-result-object v2
+    move-result-object v0
 
     invoke-virtual {p3}, Landroid/content/Intent;->getFlags()I
 
@@ -2067,17 +1951,17 @@
 
     and-int/lit8 v3, v3, 0x1
 
-    invoke-virtual {v2, v1, v3}, Landroid/content/ContentResolver;->takePersistableUriPermission(Landroid/net/Uri;I)V
-    :try_end_87
-    .catch Ljava/lang/SecurityException; {:try_start_7a .. :try_end_87} :catch_191
-    .catch Ljava/lang/RuntimeException; {:try_start_7a .. :try_end_87} :catch_2c
+    invoke-virtual {v0, v1, v3}, Landroid/content/ContentResolver;->takePersistableUriPermission(Landroid/net/Uri;I)V
+    :try_end_7f
+    .catch Ljava/lang/SecurityException; {:try_start_72 .. :try_end_7f} :catch_140
+    .catch Ljava/lang/RuntimeException; {:try_start_72 .. :try_end_7f} :catch_2b
 
-    .line 87
-    :goto_87
-    :try_start_87
+    .line 83
+    :goto_7f
+    :try_start_7f
     iput-object v1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->selected:Landroid/net/Uri;
 
-    iput-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->mime:Ljava/lang/String;
+    iput-object v2, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->mime:Ljava/lang/String;
 
     const-string v0, "Photo"
 
@@ -2087,21 +1971,18 @@
 
     move-result v0
 
-    if-eqz v0, :cond_f8
+    if-eqz v0, :cond_f0
 
     const-string v0, "Untitled photo"
 
-    :goto_97
+    :goto_8f
     iput-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->name:Ljava/lang/String;
 
     const-wide/16 v2, -0x1
 
     iput-wide v2, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->size:J
-    :try_end_9d
-    .catch Ljava/lang/RuntimeException; {:try_start_87 .. :try_end_9d} :catch_2c
 
-    .line 88
-    :try_start_9d
+    .line 84
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object v0
@@ -2129,19 +2010,19 @@
     const/4 v5, 0x0
 
     invoke-virtual/range {v0 .. v5}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
-    :try_end_b4
-    .catch Ljava/lang/RuntimeException; {:try_start_9d .. :try_end_b4} :catch_100
+    :try_end_ac
+    .catch Ljava/lang/RuntimeException; {:try_start_7f .. :try_end_ac} :catch_2b
 
     move-result-object v2
 
-    if-eqz v2, :cond_e8
+    if-eqz v2, :cond_e0
 
-    :try_start_b7
+    :try_start_af
     invoke-interface {v2}, Landroid/database/Cursor;->moveToFirst()Z
 
     move-result v0
 
-    if-eqz v0, :cond_e5
+    if-eqz v0, :cond_dd
 
     const-string v0, "_display_name"
 
@@ -2155,13 +2036,13 @@
 
     move-result v3
 
-    if-ltz v0, :cond_d7
+    if-ltz v0, :cond_cf
 
     invoke-interface {v2, v0}, Landroid/database/Cursor;->isNull(I)Z
 
     move-result v4
 
-    if-nez v4, :cond_d7
+    if-nez v4, :cond_cf
 
     invoke-interface {v2, v0}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
 
@@ -2169,39 +2050,36 @@
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->name:Ljava/lang/String;
 
-    :cond_d7
-    if-ltz v3, :cond_e5
+    :cond_cf
+    if-ltz v3, :cond_dd
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->isNull(I)Z
 
     move-result v0
 
-    if-nez v0, :cond_e5
+    if-nez v0, :cond_dd
 
     invoke-interface {v2, v3}, Landroid/database/Cursor;->getLong(I)J
 
     move-result-wide v4
 
     iput-wide v4, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->size:J
-    :try_end_e5
-    .catchall {:try_start_b7 .. :try_end_e5} :catchall_fb
+    :try_end_dd
+    .catchall {:try_start_af .. :try_end_dd} :catchall_f3
 
-    :cond_e5
-    :try_start_e5
+    :cond_dd
+    :try_start_dd
     invoke-interface {v2}, Landroid/database/Cursor;->close()V
-    :try_end_e8
-    .catch Ljava/lang/RuntimeException; {:try_start_e5 .. :try_end_e8} :catch_100
 
-    .line 89
-    :cond_e8
-    :try_start_e8
+    .line 85
+    :cond_e0
     iget-wide v2, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->size:J
 
     const-wide/16 v4, 0x0
 
     cmp-long v0, v2, v4
 
-    if-nez v0, :cond_10c
+    if-nez v0, :cond_f8
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -2211,59 +2089,27 @@
 
     throw v0
 
-    .line 87
-    :cond_f8
+    .line 83
+    :cond_f0
     const-string v0, "Untitled audio"
-    :try_end_fa
-    .catch Ljava/lang/RuntimeException; {:try_start_e8 .. :try_end_fa} :catch_2c
 
-    goto :goto_97
+    goto :goto_8f
 
-    .line 88
-    :catchall_fb
+    .line 84
+    :catchall_f3
     move-exception v0
 
-    :try_start_fc
     invoke-interface {v2}, Landroid/database/Cursor;->close()V
 
     throw v0
-    :try_end_100
-    .catch Ljava/lang/RuntimeException; {:try_start_fc .. :try_end_100} :catch_100
 
-    :catch_100
-    move-exception v0
-
-    :try_start_101
-    const-string v2, "Photo"
-
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->mode:Ljava/lang/String;
-
-    invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_e8
-
-    throw v0
-
-    .line 89
-    :cond_10c
-    const-string v0, "Photo"
-
-    iget-object v2, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->mode:Ljava/lang/String;
-
-    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_11b
-
+    .line 85
+    :cond_f8
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->mime:Ljava/lang/String;
 
     invoke-static {p0, v1, v0}, Lcom/nextmotion/EditorsHubMediaStore;->remember(Landroid/content/Context;Landroid/net/Uri;Ljava/lang/String;)V
 
-    .line 90
-    :cond_11b
+    .line 86
     const-string v0, "Photo"
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->mode:Ljava/lang/String;
@@ -2272,7 +2118,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_159
+    if-eqz v0, :cond_13b
 
     const/4 v0, 0x1
 
@@ -2320,67 +2166,19 @@
 
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    goto/16 :goto_13
+    goto/16 :goto_12
 
-    :cond_159
-    const/4 v0, 0x1
+    :cond_13b
+    invoke-direct {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->audio()V
+    :try_end_13e
+    .catch Ljava/lang/RuntimeException; {:try_start_dd .. :try_end_13e} :catch_2b
 
-    iput-boolean v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->opening:Z
+    goto/16 :goto_12
 
-    invoke-direct {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->transition()V
+    :catch_140
+    move-exception v0
 
-    const-string v0, "Checking recording"
-
-    invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->begin(Ljava/lang/String;)V
-
-    const-string v3, "Reading its audio track, not trusting the filename or MIME label\u2026"
-
-    const/16 v4, 0xe
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->p:Lcom/nextmotion/EditorsHubPalette;
-
-    iget v5, v0, Lcom/nextmotion/EditorsHubPalette;->muted:I
-
-    const/4 v6, 0x0
-
-    const/16 v7, 0x14
-
-    move-object v2, p0
-
-    invoke-direct/range {v2 .. v7}, Lcom/nextmotion/EditorsHubNewMediaActivity;->text(Ljava/lang/String;IIII)V
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->sheet:Lcom/nextmotion/EditorsHubSheet;
-
-    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubSheet;->show()V
-
-    new-instance v0, Ljava/lang/Thread;
-
-    new-instance v2, Lcom/nextmotion/EditorsHubNewMediaActivity$AudioProbe;
-
-    invoke-virtual {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->getApplicationContext()Landroid/content/Context;
-
-    move-result-object v3
-
-    invoke-direct {v2, p0, v3, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity$AudioProbe;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Landroid/content/Context;Landroid/net/Uri;)V
-
-    const-string v1, "EditorsHub-audio-probe"
-
-    invoke-direct {v0, v2, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
-
-    iput-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->audioProbe:Ljava/lang/Thread;
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->audioProbe:Ljava/lang/Thread;
-
-    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
-    :try_end_18f
-    .catch Ljava/lang/RuntimeException; {:try_start_101 .. :try_end_18f} :catch_2c
-
-    goto/16 :goto_13
-
-    :catch_191
-    move-exception v2
-
-    goto/16 :goto_87
+    goto/16 :goto_7f
 .end method
 
 .method protected onCreate(Landroid/os/Bundle;)V
@@ -2490,19 +2288,10 @@
 .end method
 
 .method protected onDestroy()V
-    .registers 2
+    .registers 1
 
     .prologue
-    .line 118
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->audioProbe:Ljava/lang/Thread;
-
-    if-eqz v0, :cond_9
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->audioProbe:Ljava/lang/Thread;
-
-    invoke-virtual {v0}, Ljava/lang/Thread;->interrupt()V
-
-    :cond_9
+    .line 109
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->transition()V
 
     invoke-super {p0}, Landroid/app/Activity;->onDestroy()V

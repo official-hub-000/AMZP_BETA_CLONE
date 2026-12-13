@@ -61,8 +61,7 @@ public final class EditorsHubAppearance {
             }
             if(view instanceof ViewGroup){ViewGroup group=(ViewGroup)view;for(int i=0;i<group.getChildCount();i++)scan(group.getChildAt(i));}
         }
-        void refreshPaint(){for(java.util.Map.Entry<View,Stamp> item:stamps.entrySet()){View view=item.getKey();Stamp stamp=item.getValue();if(view!=null&&view.isShown()&&!protectedContent(view)&&!owns(view)&&stamp.signature!=fingerprint(view)){control(view,palette);stamp.signature=fingerprint(view);}}}
-        public boolean onPreDraw(){if(dirty||night!=owner.getResources().getConfiguration().uiMode)apply();else refreshPaint();return true;}
+        public boolean onPreDraw(){if(dirty||night!=owner.getResources().getConfiguration().uiMode)apply();return true;}
         public void onGlobalLayout(){dirty=true;}
         public void onViewAttachedToWindow(View view){}
         public void onViewDetachedFromWindow(View view){if(root.getViewTreeObserver().isAlive())root.getViewTreeObserver().removeOnPreDrawListener(this);if(root.getViewTreeObserver().isAlive())root.getViewTreeObserver().removeOnGlobalLayoutListener(this);root.removeOnAttachStateChangeListener(this);stamps.clear();live.remove(root);}
@@ -82,7 +81,7 @@ public final class EditorsHubAppearance {
         return System.identityHashCode(bg);
     }
     private static int fingerprint(View view){
-        int hash=backgroundSignature(view.getBackground());hash=31*hash+(view.isEnabled()?1:0);hash=31*hash+(view.isPressed()?1:0);hash=31*hash+(view.isSelected()?1:0);
+        int hash=backgroundSignature(view.getBackground());
         if(view instanceof TextView)hash=31*hash+((TextView)view).getCurrentTextColor();
         if(view instanceof android.widget.ImageButton){ColorStateList tint=((android.widget.ImageButton)view).getImageTintList();hash=31*hash+(tint==null?0:tint.getDefaultColor());}
         if(view instanceof android.widget.SeekBar){ColorStateList tint=((android.widget.SeekBar)view).getProgressTintList();hash=31*hash+(tint==null?0:tint.getDefaultColor());}
@@ -93,7 +92,6 @@ public final class EditorsHubAppearance {
         return false;
     }
     public static void window(Window window,EditorsHubPalette p){
-        EditorsHubDiagnostics.window(window);
         if(window.getStatusBarColor()!=p.bg)window.setStatusBarColor(p.bg);
         if(window.getNavigationBarColor()!=p.bg)window.setNavigationBarColor(p.bg);
         // Target35+ transparent bars reveal decor, not the deprecated bar colors.
@@ -149,7 +147,7 @@ public final class EditorsHubAppearance {
         if(view instanceof TextView&&"●".contentEquals(((TextView)view).getText()))return;
         if(view instanceof TextView){TextView text=(TextView)view;int old=text.getCurrentTextColor(),next=ink(old,p);if(old!=next)text.setTextColor(next);if(view instanceof EditText){if(text.getCurrentHintTextColor()!=p.muted)text.setHintTextColor(p.muted);}}
         if(view.getBackground()!=null)drawable(view.getBackground().mutate(),p);
-        if(view instanceof TextView){TextView text=(TextView)view;int surface=backgroundSignature(view.getBackground());if(!EditorsHubContrast.surface(surface,p)){android.view.ViewParent parent=view.getParent();for(int depth=0;depth<6&&parent instanceof View;depth++){surface=backgroundSignature(((View)parent).getBackground());if(EditorsHubContrast.surface(surface,p))break;parent=parent.getParent();}}int before=text.getCurrentTextColor(),after=EditorsHubContrast.foreground(before,surface,p);if(before!=after)text.setTextColor(new ColorStateList(new int[][]{new int[]{-android.R.attr.state_enabled},new int[]{}},new int[]{EditorsHubContrast.foreground(p.muted,surface,p),after}));}
+        if(view instanceof TextView&&backgroundSignature(view.getBackground())==p.accent){TextView text=(TextView)view;if(text.getCurrentTextColor()!=p.onAccent)text.setTextColor(p.onAccent);}
         if(view instanceof android.widget.ImageButton){android.widget.ImageButton button=(android.widget.ImageButton)view;ColorStateList tint=button.getImageTintList();int old=tint==null?0xffffffff:tint.getDefaultColor(),next=ink(old,p);if(tint==null||old!=next)button.setImageTintList(ColorStateList.valueOf(next));}
         if(view instanceof android.widget.SeekBar){android.widget.SeekBar bar=(android.widget.SeekBar)view;ColorStateList tint=bar.getProgressTintList();if(tint==null||tint.getDefaultColor()!=p.keyframe){bar.setProgressTintList(ColorStateList.valueOf(p.keyframe));bar.setThumbTintList(ColorStateList.valueOf(p.keyframe));bar.setProgressBackgroundTintList(ColorStateList.valueOf(p.chip));}}
         if(view instanceof android.widget.CompoundButton){android.widget.CompoundButton button=(android.widget.CompoundButton)view;ColorStateList tint=button.getButtonTintList();if(tint==null||tint.getDefaultColor()!=p.muted)button.setButtonTintList(new ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[]{}},new int[]{p.accent,p.muted}));}

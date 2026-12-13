@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubProjectLibrary;->details(Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
+    value = Lcom/nextmotion/EditorsHubProjectLibrary;->options(Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 138
+    .line 131
     iput-object p1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$16;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubProjectLibrary$16;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
@@ -44,12 +44,12 @@
     .registers 3
 
     .prologue
-    .line 138
+    .line 131
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$16;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$16;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
 
-    invoke-virtual {v0, v1}, Lcom/nextmotion/EditorsHubProjectLibrary;->options(Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$9(Lcom/nextmotion/EditorsHubProjectLibrary;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
 
     return-void
 .end method

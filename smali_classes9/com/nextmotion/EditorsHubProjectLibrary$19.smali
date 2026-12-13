@@ -3,12 +3,12 @@
 .source "EditorsHubProjectLibrary.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubProjectLibrary;->options(Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
+    value = Lcom/nextmotion/EditorsHubProjectLibrary;->click(Ljava/lang/Runnable;)Landroid/view/View$OnClickListener;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,18 +20,18 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
-.field private final synthetic val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
+.field private final synthetic val$r:Ljava/lang/Runnable;
 
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubProjectLibrary;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
+.method constructor <init>(Lcom/nextmotion/EditorsHubProjectLibrary;Ljava/lang/Runnable;)V
     .registers 3
 
     .prologue
-    .line 147
+    .line 157
     iput-object p1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$19;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubProjectLibrary$19;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubProjectLibrary$19;->val$r:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -40,24 +40,14 @@
 
 
 # virtual methods
-.method public run()V
+.method public onClick(Landroid/view/View;)V
     .registers 3
 
     .prologue
-    .line 147
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$19;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
+    .line 157
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$19;->val$r:Ljava/lang/Runnable;
 
-    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->close()V
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$19;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$2(Lcom/nextmotion/EditorsHubProjectLibrary;)Lcom/nextmotion/EditorsHubProjectLibrary$Actions;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$19;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
-
-    invoke-interface {v0, v1}, Lcom/nextmotion/EditorsHubProjectLibrary$Actions;->duplicate(Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
+    invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
     return-void
 .end method

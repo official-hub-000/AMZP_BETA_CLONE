@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 245
+    .line 246
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$17;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,10 +40,10 @@
     .registers 2
 
     .prologue
-    .line 245
+    .line 246
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$17;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$29(Lcom/nextmotion/EditorsHubStudio;)Landroid/widget/FrameLayout;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$30(Lcom/nextmotion/EditorsHubStudio;)Landroid/widget/FrameLayout;
 
     move-result-object v0
 

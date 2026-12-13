@@ -17,7 +17,8 @@ public final class EditorsHubNavigationGeometryTest {
             nav.creationOpened();check(!nav.restoreOnResume(),"creation sheet must stay above Studio");
             check(!nav.restoreOnResume(),"picker resume must not cover an active creation sheet");
             nav.creationClosed();check(nav.restoreOnResume(),"cancel/complete creation must restore Studio");
-            nav.showStudio();check(nav.restoreOnResume(),"project options and Home must never opt into legacy mode");
+            nav.requestLegacy();check(!nav.restoreOnResume(),"explicit legacy request is the only supported escape");
+            nav.showStudio();check(nav.restoreOnResume(),"Home must leave legacy mode");
         }
         for(float width:new float[]{320,360,393,430,540})for(float height:new float[]{568,640,720,800,844,950})for(float aspect:new float[]{16f/9,9f/16,1,4f/5})for(boolean context:new boolean[]{false,true}){
             EditorsHubEditorGeometry g=EditorsHubEditorGeometry.phone(width,height,aspect,context);

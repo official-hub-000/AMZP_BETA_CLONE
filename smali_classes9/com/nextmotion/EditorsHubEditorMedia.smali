@@ -19,12 +19,6 @@
 
     .prologue
     .line 39
-    const-string v0, "native_media_insert_failed"
-
-    const-string v1, "Native insertion request failed"
-
-    invoke-static {v0, v1, p1}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
-
     const-string v0, "EditorsHubEditorMedia"
 
     const-string v1, "Native media insertion failed"
@@ -45,7 +39,7 @@
 .end method
 
 .method public static initial(Lcom/alightcreative/app/motion/activities/EditActivity;)V
-    .registers 5
+    .registers 4
 
     .prologue
     .line 23
@@ -87,82 +81,24 @@
     :try_start_1c
     invoke-static {v0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
 
-    move-result-object v1
-
-    const-string v0, "Audio"
-
-    invoke-virtual {p0}, Lcom/alightcreative/app/motion/activities/EditActivity;->getIntent()Landroid/content/Intent;
-
-    move-result-object v2
-
-    const-string v3, "eh_medium"
-
-    invoke-virtual {v2, v3}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_5a
-
-    invoke-virtual {p0}, Lcom/alightcreative/app/motion/activities/EditActivity;->getIntent()Landroid/content/Intent;
-
     move-result-object v0
 
-    const-string v2, "eh_initial_mime"
-
-    invoke-virtual {v0, v2}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_5a
-
-    invoke-virtual {p0}, Lcom/alightcreative/app/motion/activities/EditActivity;->getIntent()Landroid/content/Intent;
-
-    move-result-object v0
-
-    const-string v2, "eh_initial_mime"
-
-    invoke-virtual {v0, v2}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    const-string v2, "audio/"
-
-    invoke-virtual {v0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_5a
-
-    const/4 v0, 0x1
-
-    :goto_51
-    invoke-static {p0, v1, v0}, Lcom/nextmotion/EditorsHubEditorMedia;->insert(Lcom/alightcreative/app/motion/activities/EditActivity;Landroid/net/Uri;Z)V
-    :try_end_54
-    .catch Ljava/lang/RuntimeException; {:try_start_1c .. :try_end_54} :catch_55
-    .catch Ljava/lang/LinkageError; {:try_start_1c .. :try_end_54} :catch_5c
+    invoke-static {p0, v0}, Lcom/nextmotion/EditorsHubEditorMedia;->insert(Lcom/alightcreative/app/motion/activities/EditActivity;Landroid/net/Uri;)V
+    :try_end_23
+    .catch Ljava/lang/RuntimeException; {:try_start_1c .. :try_end_23} :catch_24
+    .catch Ljava/lang/LinkageError; {:try_start_1c .. :try_end_23} :catch_29
 
     goto :goto_c
 
     .line 28
-    :catch_55
+    :catch_24
     move-exception v0
 
     invoke-static {p0, v0}, Lcom/nextmotion/EditorsHubEditorMedia;->failure(Landroid/app/Activity;Ljava/lang/Throwable;)V
 
     goto :goto_c
 
-    .line 27
-    :cond_5a
-    const/4 v0, 0x0
-
-    goto :goto_51
-
-    .line 28
-    :catch_5c
+    :catch_29
     move-exception v0
 
     invoke-static {p0, v0}, Lcom/nextmotion/EditorsHubEditorMedia;->failure(Landroid/app/Activity;Ljava/lang/Throwable;)V
@@ -170,8 +106,8 @@
     goto :goto_c
 .end method
 
-.method private static insert(Lcom/alightcreative/app/motion/activities/EditActivity;Landroid/net/Uri;Z)V
-    .registers 12
+.method private static insert(Lcom/alightcreative/app/motion/activities/EditActivity;Landroid/net/Uri;)V
+    .registers 11
 
     .prologue
     const/4 v8, 0x0
@@ -201,14 +137,15 @@
 
     .line 32
     :cond_16
-    if-eqz p2, :cond_25
+    invoke-virtual {p0}, Lcom/alightcreative/app/motion/activities/EditActivity;->getContentResolver()Landroid/content/ContentResolver;
 
-    const-string v0, "audio/*"
+    move-result-object v0
 
-    move-object v1, v0
+    invoke-virtual {v0, p1}, Landroid/content/ContentResolver;->getType(Landroid/net/Uri;)Ljava/lang/String;
 
-    :goto_1b
-    if-nez v1, :cond_2f
+    move-result-object v1
+
+    if-nez v1, :cond_28
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -218,26 +155,13 @@
 
     throw v0
 
-    :cond_25
-    invoke-virtual {p0}, Lcom/alightcreative/app/motion/activities/EditActivity;->getContentResolver()Landroid/content/ContentResolver;
-
-    move-result-object v0
-
-    invoke-virtual {v0, p1}, Landroid/content/ContentResolver;->getType(Landroid/net/Uri;)Ljava/lang/String;
-
-    move-result-object v0
-
-    move-object v1, v0
-
-    goto :goto_1b
-
     .line 33
-    :cond_2f
+    :cond_28
     invoke-static {p0}, Lcom/alightcreative/app/motion/activities/EditActivity;->Td(Lcom/alightcreative/app/motion/activities/EditActivity;)Lcom/alightcreative/app/motion/activities/Yk;
 
     move-result-object v0
 
-    if-nez v0, :cond_3d
+    if-nez v0, :cond_36
 
     new-instance v0, Ljava/lang/IllegalStateException;
 
@@ -248,42 +172,30 @@
     throw v0
 
     .line 34
-    :cond_3d
+    :cond_36
     const-string v3, "audio/"
 
     invoke-virtual {v1, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_57
-
-    const-string v1, "native_audio_insert_requested"
-
-    const-string v3, "Passing source to retained native controller"
-
-    invoke-static {v1, v3, v8}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+    if-eqz v3, :cond_42
 
     invoke-virtual {v0, p1, v2}, Lcom/alightcreative/app/motion/activities/Yk;->w(Landroid/net/Uri;Z)V
 
-    const-string v0, "native_audio_dispatch_returned"
-
-    const-string v1, "Native insertion call returned; playback/result not yet verified"
-
-    invoke-static {v0, v1, v8}, Lcom/nextmotion/EditorsHubDiagnostics;->note(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
-
     .line 38
-    :goto_56
+    :goto_41
     return-void
 
     .line 35
-    :cond_57
+    :cond_42
     const-string v3, "video/"
 
     invoke-virtual {v1, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_6a
+    if-eqz v3, :cond_55
 
     const/16 v7, 0x3c
 
@@ -299,17 +211,17 @@
 
     invoke-static/range {v0 .. v8}, Lcom/alightcreative/app/motion/activities/Yk;->GO(Lcom/alightcreative/app/motion/activities/Yk;Landroid/net/Uri;ZZIIIILjava/lang/Object;)V
 
-    goto :goto_56
+    goto :goto_41
 
     .line 36
-    :cond_6a
+    :cond_55
     const-string v3, "image/"
 
     invoke-virtual {v1, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_7c
+    if-eqz v1, :cond_67
 
     const/16 v5, 0xc
 
@@ -323,10 +235,10 @@
 
     invoke-static/range {v0 .. v6}, Lcom/alightcreative/app/motion/activities/Yk;->LV(Lcom/alightcreative/app/motion/activities/Yk;Landroid/net/Uri;ZZIILjava/lang/Object;)V
 
-    goto :goto_56
+    goto :goto_41
 
     .line 37
-    :cond_7c
+    :cond_67
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "Unsupported media type"
@@ -337,17 +249,17 @@
 .end method
 
 .method public static result(Landroid/app/Activity;IILandroid/content/Intent;)Z
-    .registers 10
+    .registers 8
 
     .prologue
     const/4 v2, 0x1
 
-    const/4 v1, 0x0
-
     .line 15
-    const/16 v3, 0x6e41
+    const/16 v1, 0x6e41
 
-    if-eq p1, v3, :cond_7
+    if-eq p1, v1, :cond_7
+
+    const/4 v1, 0x0
 
     .line 20
     :goto_6
@@ -389,37 +301,29 @@
 
     move-result-object v3
 
-    const-string v4, "eh_verified_audio"
+    invoke-static {v1, v3}, Lcom/nextmotion/EditorsHubEditorMedia;->insert(Lcom/alightcreative/app/motion/activities/EditActivity;Landroid/net/Uri;)V
+    :try_end_23
+    .catch Ljava/lang/RuntimeException; {:try_start_18 .. :try_end_23} :catch_25
+    .catch Ljava/lang/LinkageError; {:try_start_18 .. :try_end_23} :catch_2a
 
-    const/4 v5, 0x0
-
-    invoke-virtual {p3, v4, v5}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
-
-    move-result v4
-
-    invoke-static {v1, v3, v4}, Lcom/nextmotion/EditorsHubEditorMedia;->insert(Lcom/alightcreative/app/motion/activities/EditActivity;Landroid/net/Uri;Z)V
-    :try_end_2a
-    .catch Ljava/lang/RuntimeException; {:try_start_18 .. :try_end_2a} :catch_2c
-    .catch Ljava/lang/LinkageError; {:try_start_18 .. :try_end_2a} :catch_31
-
-    :goto_2a
+    :goto_23
     move v1, v2
 
     .line 20
     goto :goto_6
 
     .line 19
-    :catch_2c
+    :catch_25
     move-exception v1
 
     invoke-static {p0, v1}, Lcom/nextmotion/EditorsHubEditorMedia;->failure(Landroid/app/Activity;Ljava/lang/Throwable;)V
 
-    goto :goto_2a
+    goto :goto_23
 
-    :catch_31
+    :catch_2a
     move-exception v1
 
     invoke-static {p0, v1}, Lcom/nextmotion/EditorsHubEditorMedia;->failure(Landroid/app/Activity;Ljava/lang/Throwable;)V
 
-    goto :goto_2a
+    goto :goto_23
 .end method

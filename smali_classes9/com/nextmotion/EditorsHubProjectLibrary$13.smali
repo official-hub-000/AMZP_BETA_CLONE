@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubProjectLibrary;->projectOptions()V
+    value = Lcom/nextmotion/EditorsHubProjectLibrary;->options(Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,18 +20,18 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
-.field private final synthetic val$value:I
+.field private final synthetic val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
 
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubProjectLibrary;I)V
+.method constructor <init>(Lcom/nextmotion/EditorsHubProjectLibrary;Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
     .registers 3
 
     .prologue
-    .line 127
+    .line 128
     iput-object p1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
-    iput p2, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->val$value:I
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,16 +44,20 @@
     .registers 3
 
     .prologue
-    .line 127
+    .line 128
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
-    iget v1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->val$value:I
-
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$6(Lcom/nextmotion/EditorsHubProjectLibrary;I)V
+    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->close()V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$5(Lcom/nextmotion/EditorsHubProjectLibrary;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->access$2(Lcom/nextmotion/EditorsHubProjectLibrary;)Lcom/nextmotion/EditorsHubProjectLibrary$Actions;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$13;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
+
+    invoke-interface {v0, v1}, Lcom/nextmotion/EditorsHubProjectLibrary$Actions;->open(Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
 
     return-void
 .end method

@@ -46,7 +46,7 @@
 
     invoke-virtual {v8, v0}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    if-eqz p4, :cond_1d1
+    if-eqz p4, :cond_1ca
 
     const/16 v0, 0x14
 
@@ -61,7 +61,7 @@
 
     move-result v2
 
-    if-eqz p4, :cond_1d4
+    if-eqz p4, :cond_1cd
 
     const/4 v1, 0x6
 
@@ -117,7 +117,7 @@
 
     sget-object v2, Lcom/alightcreative/app/motion/scene/SceneType;->ELEMENT:Lcom/alightcreative/app/motion/scene/SceneType;
 
-    if-ne v0, v2, :cond_1d7
+    if-ne v0, v2, :cond_1d0
 
     const/4 v6, 0x1
 
@@ -184,26 +184,18 @@
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 30
-    invoke-virtual {p1}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getId()Ljava/lang/String;
-
-    move-result-object v2
-
     invoke-virtual {p1}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getType()Lcom/alightcreative/app/motion/scene/SceneType;
 
     move-result-object v0
 
-    sget-object v3, Lcom/alightcreative/app/motion/scene/SceneType;->ELEMENT:Lcom/alightcreative/app/motion/scene/SceneType;
+    sget-object v2, Lcom/alightcreative/app/motion/scene/SceneType;->ELEMENT:Lcom/alightcreative/app/motion/scene/SceneType;
 
-    if-ne v0, v3, :cond_1da
+    if-ne v0, v2, :cond_1d3
 
-    const/4 v0, 0x1
-
-    :goto_9e
-    invoke-static {p0, v2, v0}, Lcom/nextmotion/EditorsHubProjectStart;->kind(Landroid/content/Context;Ljava/lang/String;Z)Ljava/lang/String;
-
-    move-result-object v0
+    const-string v0, "Element"
 
     .line 31
+    :goto_9b
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-virtual {p1}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getWidth()I
@@ -278,7 +270,7 @@
 
     move-result v0
 
-    if-lez v0, :cond_1dd
+    if-lez v0, :cond_1d7
 
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -300,7 +292,7 @@
 
     move-result-object v0
 
-    :goto_101
+    :goto_fa
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -508,33 +500,33 @@
     return-object v8
 
     .line 23
-    :cond_1d1
+    :cond_1ca
     const/4 v0, 0x0
 
     goto/16 :goto_16
 
-    :cond_1d4
+    :cond_1cd
     const/4 v1, 0x0
 
     goto/16 :goto_22
 
     .line 26
-    :cond_1d7
+    :cond_1d0
     const/4 v6, 0x0
 
     goto/16 :goto_53
 
     .line 30
-    :cond_1da
-    const/4 v0, 0x0
+    :cond_1d3
+    const-string v0, "Video"
 
-    goto/16 :goto_9e
+    goto/16 :goto_9b
 
     .line 34
-    :cond_1dd
+    :cond_1d7
     const-string v0, ""
 
-    goto/16 :goto_101
+    goto/16 :goto_fa
 .end method
 
 .method private static dp(Landroid/content/Context;I)I

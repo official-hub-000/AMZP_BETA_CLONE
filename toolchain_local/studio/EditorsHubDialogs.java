@@ -31,7 +31,7 @@ public final class EditorsHubDialogs {
     public static void style(final Dialog dialog){
         if(dialog==null||dialog.getWindow()==null)return;
         try{
-            final Window window=dialog.getWindow();EditorsHubDiagnostics.window(window);final View decor=window.getDecorView();final EditorsHubPalette palette=EditorsHubTheme.palette(decor.getContext());
+            final Window window=dialog.getWindow();final View decor=window.getDecorView();final EditorsHubPalette palette=EditorsHubTheme.palette(decor.getContext());
             GradientDrawable sheet=round(decor,palette.surface,24);float radius=dp(decor,24);sheet.setCornerRadii(new float[]{radius,radius,radius,radius,0,0,0,0});window.setBackgroundDrawable(sheet);window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
             WindowManager.LayoutParams params=window.getAttributes();params.gravity=Gravity.BOTTOM|Gravity.CENTER_HORIZONTAL;params.dimAmount=.56f;
             params.width=Math.min(decor.getResources().getDisplayMetrics().widthPixels,dp(decor,600));window.setAttributes(params);
@@ -60,7 +60,6 @@ public final class EditorsHubDialogs {
         public void onViewDetachedFromWindow(View view){if(root.getViewTreeObserver().isAlive())root.getViewTreeObserver().removeOnGlobalLayoutListener(this);root.removeOnAttachStateChangeListener(this);styled.clear();}
     }
     static void control(View view){
-        EditorsHubPalette palette=EditorsHubTheme.palette(view.getContext());
         if(view instanceof TextView){
             TextView text=(TextView)view;CharSequence words=text.getText();boolean letters=false;for(int i=0;i<words.length();i++)if(Character.isLetterOrDigit(words.charAt(i))){letters=true;break;}
             // Do not replace icon-font glyphs, font previews or model color swatches.
@@ -69,15 +68,15 @@ public final class EditorsHubDialogs {
                 float original=text.getTextSize()/view.getResources().getDisplayMetrics().scaledDensity;
                 text.setTextSize(original>=22?22:Math.min(original,15));
             }
-            int ink=text.getCurrentTextColor();if(ink==0xffffffff||ink==0xff000000||ink==0xffeeeeee)text.setTextColor(palette.text);
-            else if(ink==0xff00ffa8||ink==0xfff2c94c)text.setTextColor(palette.keyframe);
+            int ink=text.getCurrentTextColor();if(ink==0xffffffff||ink==0xff000000||ink==0xffeeeeee)text.setTextColor(0xffe9edf2);
+            else if(ink==0xff00ffa8||ink==0xfff2c94c)text.setTextColor(0xff1ed6b1);
             String resource=name(view);if("alertTitle".equals(resource)||"title".equals(resource)){text.setTextSize(22);text.setTypeface(EditorsHubUi.font(view.getContext(),700));}
-            if(view instanceof EditText){text.setTextSize(13);text.setHintTextColor(palette.muted);text.setTextColor(palette.text);text.setBackground(round(view,palette.chip,8));text.setMinHeight(dp(view,44));text.setPadding(dp(view,11),dp(view,10),dp(view,11),dp(view,10));}
+            if(view instanceof EditText){text.setTextSize(13);text.setHintTextColor(0xff8b94a3);text.setTextColor(0xffe9edf2);text.setBackground(round(view,0xff262c36,8));text.setMinHeight(dp(view,44));text.setPadding(dp(view,11),dp(view,10),dp(view,11),dp(view,10));}
             if(view instanceof Button){((Button)view).setAllCaps(false);text.setMinHeight(dp(view,44));}
         }
-        if(view instanceof SeekBar){SeekBar bar=(SeekBar)view;bar.setThumbTintList(ColorStateList.valueOf(palette.keyframe));bar.setProgressTintList(ColorStateList.valueOf(palette.keyframe));bar.setProgressBackgroundTintList(ColorStateList.valueOf(palette.chip));}
-        if(view instanceof CompoundButton)((CompoundButton)view).setButtonTintList(new ColorStateList(new int[][]{new int[]{-android.R.attr.state_enabled},new int[]{android.R.attr.state_checked},new int[]{}},new int[]{palette.muted,palette.accent,palette.muted}));
-        if(view instanceof android.widget.Switch){android.widget.Switch toggle=(android.widget.Switch)view;int[][] states={new int[]{android.R.attr.state_checked},new int[]{}};toggle.setThumbTintList(new ColorStateList(states,new int[]{palette.accent,palette.muted}));toggle.setTrackTintList(new ColorStateList(states,new int[]{palette.accentDim,palette.chip}));}
+        if(view instanceof SeekBar){SeekBar bar=(SeekBar)view;bar.setThumbTintList(ColorStateList.valueOf(0xff1ed6b1));bar.setProgressTintList(ColorStateList.valueOf(0xff1ed6b1));bar.setProgressBackgroundTintList(ColorStateList.valueOf(0xff262c36));}
+        if(view instanceof CompoundButton)((CompoundButton)view).setButtonTintList(new ColorStateList(new int[][]{new int[]{-android.R.attr.state_enabled},new int[]{android.R.attr.state_checked},new int[]{}},new int[]{0xff5e6877,0xffb8ff3d,0xff8b94a3}));
+        if(view instanceof android.widget.Switch){android.widget.Switch toggle=(android.widget.Switch)view;int[][] states={new int[]{android.R.attr.state_checked},new int[]{}};toggle.setThumbTintList(new ColorStateList(states,new int[]{0xffb8ff3d,0xff8b94a3}));toggle.setTrackTintList(new ColorStateList(states,new int[]{0xff40552b,0xff262c36}));}
         Drawable gradient=view.getBackground();if(view instanceof ViewGroup&&gradient instanceof GradientDrawable){GradientDrawable shape=(GradientDrawable)gradient;ColorStateList colors=shape.getColor();if(colors!=null){int old=colors.getDefaultColor(),next=EditorsHubNativeSurface.color(old);if(old!=next){shape=(GradientDrawable)shape.mutate();shape.setColor(next);}}}
         Drawable bg=view.getBackground();if(view instanceof ViewGroup&&bg instanceof ColorDrawable){int old=((ColorDrawable)bg).getColor(),color=EditorsHubNativeSurface.color(old);if(old!=color)view.setBackgroundColor(color);}
         EditorsHubAppearance.control(view);

@@ -43,7 +43,7 @@
     .line 64
     iget-object v0, p0, Lcom/nextmotion/EditorsHubEditorBar$9;->this$0:Lcom/nextmotion/EditorsHubEditorBar;
 
-    const-string v1, "buttonAdd"
+    const-string v1, "share"
 
     invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubEditorBar;->access$6(Lcom/nextmotion/EditorsHubEditorBar;Ljava/lang/String;)V
 

@@ -5,7 +5,6 @@ import java.util.Locale;
 /** Pure query policy shared by the native project list and JVM regression tests. */
 public final class EditorsHubProjectQuery {
     private EditorsHubProjectQuery(){}
-    public static String kind(String stored,boolean element){return element?"Element":"Audio".equals(stored)?"Audio":"Photo".equals(stored)?"Photo":"Video";}
     public static String title(String title){return title==null||title.trim().length()==0?"Untitled project":title;}
     public static boolean matches(String title,String query){
         return title(title).toLowerCase(Locale.ROOT).contains(query==null?"":query.trim().toLowerCase(Locale.ROOT));

@@ -22,7 +22,7 @@
 
     const/4 v0, 0x1
 
-    .line 15
+    .line 14
     const/4 v2, 0x2
 
     if-ne p8, v2, :cond_14
@@ -39,16 +39,16 @@
 
     move-result v0
 
-    .line 18
+    .line 17
     :cond_11
     :goto_11
     if-eqz v0, :cond_26
 
-    .line 20
+    .line 19
     :goto_13
     return v0
 
-    .line 16
+    .line 15
     :cond_14
     cmp-long v2, p1, p5
 
@@ -58,7 +58,7 @@
 
     goto :goto_11
 
-    .line 17
+    .line 16
     :cond_1a
     cmp-long v2, p1, p5
 
@@ -77,7 +77,7 @@
 
     goto :goto_11
 
-    .line 19
+    .line 18
     :cond_26
     if-nez p3, :cond_2a
 
@@ -88,7 +88,7 @@
 
     const-string p7, ""
 
-    .line 20
+    .line 19
     :cond_2e
     invoke-virtual {p3, p7}, Ljava/lang/String;->compareTo(Ljava/lang/String;)I
 
@@ -97,55 +97,11 @@
     goto :goto_13
 .end method
 
-.method public static kind(Ljava/lang/String;Z)Ljava/lang/String;
-    .registers 3
-
-    .prologue
-    .line 8
-    if-eqz p1, :cond_5
-
-    const-string v0, "Element"
-
-    :goto_4
-    return-object v0
-
-    :cond_5
-    const-string v0, "Audio"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_10
-
-    const-string v0, "Audio"
-
-    goto :goto_4
-
-    :cond_10
-    const-string v0, "Photo"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_1b
-
-    const-string v0, "Photo"
-
-    goto :goto_4
-
-    :cond_1b
-    const-string v0, "Video"
-
-    goto :goto_4
-.end method
-
 .method public static matches(Ljava/lang/String;Ljava/lang/String;)Z
     .registers 5
 
     .prologue
-    .line 11
+    .line 10
     invoke-static {p0}, Lcom/nextmotion/EditorsHubProjectQuery;->title(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
@@ -185,7 +141,7 @@
     .registers 2
 
     .prologue
-    .line 9
+    .line 8
     if-eqz p0, :cond_c
 
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;

@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 53
+    .line 55
     iput-object p1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$6;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -37,23 +37,19 @@
 
 # virtual methods
 .method public run()V
-    .registers 3
+    .registers 5
 
     .prologue
-    const/4 v1, 0x0
-
-    .line 53
+    .line 55
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$6;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$3(Lcom/nextmotion/EditorsHubNewMediaActivity;Landroid/net/Uri;)V
+    const/16 v1, 0x780
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$6;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
+    const/16 v2, 0x438
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$1(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
+    const v3, -0xedeae6
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$6;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$2(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    invoke-static {v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$1(Lcom/nextmotion/EditorsHubNewMediaActivity;III)V
 
     return-void
 .end method

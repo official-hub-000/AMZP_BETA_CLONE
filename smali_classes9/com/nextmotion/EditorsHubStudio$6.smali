@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 195
+    .line 196
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$6;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -42,7 +42,7 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 196
+    .line 197
     const/4 v1, 0x4
 
     if-ne p2, v1, :cond_22
@@ -55,7 +55,7 @@
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$6;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubStudio;->access$21(Lcom/nextmotion/EditorsHubStudio;)I
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubStudio;->access$22(Lcom/nextmotion/EditorsHubStudio;)I
 
     move-result v1
 
@@ -63,7 +63,7 @@
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$6;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubStudio;->access$24(Lcom/nextmotion/EditorsHubStudio;)V
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubStudio;->access$25(Lcom/nextmotion/EditorsHubStudio;)V
 
     :cond_17
     :goto_17

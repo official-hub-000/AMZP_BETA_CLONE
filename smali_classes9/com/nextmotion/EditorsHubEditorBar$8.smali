@@ -37,21 +37,15 @@
 
 # virtual methods
 .method public run()V
-    .registers 4
+    .registers 3
 
     .prologue
     .line 63
     iget-object v0, p0, Lcom/nextmotion/EditorsHubEditorBar$8;->this$0:Lcom/nextmotion/EditorsHubEditorBar;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubEditorBar;->access$2(Lcom/nextmotion/EditorsHubEditorBar;)Lcom/alightcreative/app/motion/activities/EditActivity;
+    const-string v1, "buttonAdd"
 
-    move-result-object v0
-
-    const-string v1, "audio"
-
-    const/4 v2, 0x1
-
-    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubFilePicker;->open(Landroid/app/Activity;Ljava/lang/String;Z)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubEditorBar;->access$6(Lcom/nextmotion/EditorsHubEditorBar;Ljava/lang/String;)V
 
     return-void
 .end method

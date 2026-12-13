@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 335
+    .line 336
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter$2;->this$1:Lcom/nextmotion/EditorsHubStudio$HomeAdapter;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter$2;->val$project:Lcom/alightcreative/app/motion/project/ProjectInfo$A;
@@ -44,7 +44,7 @@
     .registers 3
 
     .prologue
-    .line 335
+    .line 336
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$HomeAdapter$2;->this$1:Lcom/nextmotion/EditorsHubStudio$HomeAdapter;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio$HomeAdapter;->access$1(Lcom/nextmotion/EditorsHubStudio$HomeAdapter;)Lcom/nextmotion/EditorsHubStudio;

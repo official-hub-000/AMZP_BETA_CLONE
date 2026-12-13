@@ -176,6 +176,7 @@ public final class EditorsHubStudio {
             public void delete(ProjectInfo.A project){try{EditorsHubNativeBridge.delete(owner,project);}catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}}
             public void create(){createProject();}
             public void imports(){route(1);}
+            public void legacy(){navigation.requestLegacy();EditorsHubLibraryChrome.install(owner);EditorsHubNativeBridge.projects(owner);leave();}
             public void tools(){route(3);}
             public void settings(){route(4);}
         });
@@ -422,12 +423,17 @@ public final class EditorsHubStudio {
         if(target==6){showWorkspace(false);return;}
         if(target==7){showWorkspace(true);return;}
         try{
-            if(target==2)launch("com.amzp.labs.LabsHostActivity");
+            if(target==0)EditorsHubNativeBridge.projects(owner);
+            else if(target==1)EditorsHubNativeBridge.imports(owner);
+            else if(target==2)launch("com.amzp.labs.LabsHostActivity");
+            else if(target==3)launch("com.nextmotion.AmzpToolsPage");
+            else if(target==6)launch("com.alightcreative.app.motion.activities.mediabrowser.MediaBrowser");
+            else if(target==7)owner.startActivity(new Intent(android.app.DownloadManager.ACTION_VIEW_DOWNLOADS));
         }catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}
     }
     private void launch(String name){owner.startActivity(new Intent().setClassName(owner,name));EditorsHubMotion.opened(owner);}
     private void leave(){root.setVisibility(View.GONE);root.clearFocus();}
-    private void failure(Throwable error){Log.e("EditorsHubStudio","Native workflow unavailable",error);Toast.makeText(owner,"This action could not finish. Return to Projects and try again.",Toast.LENGTH_LONG).show();}
+    private void failure(Throwable error){Log.e("EditorsHubStudio","Native workflow unavailable",error);Toast.makeText(owner,"Please use the existing Projects controls for this action.",Toast.LENGTH_LONG).show();}
     private View.OnClickListener click(final Runnable r){return new View.OnClickListener(){public void onClick(View v){r.run();}};}
     private int dp(float n){return Math.round(n*owner.getResources().getDisplayMetrics().density);}
     private LinearLayout row(){LinearLayout r=new LinearLayout(owner);r.setOrientation(LinearLayout.HORIZONTAL);return r;}

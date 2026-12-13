@@ -3,12 +3,12 @@
 .source "EditorsHubNewMediaActivity.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubNewMediaActivity;->photo()V
+    value = Lcom/nextmotion/EditorsHubNewMediaActivity;->choice(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,14 +20,18 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
+.field private final synthetic val$run:Ljava/lang/Runnable;
+
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
-    .registers 2
+.method constructor <init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/Runnable;)V
+    .registers 3
 
     .prologue
-    .line 65
+    .line 100
     iput-object p1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$14;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
+
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$14;->val$run:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,16 +40,14 @@
 
 
 # virtual methods
-.method public run()V
+.method public onClick(Landroid/view/View;)V
     .registers 3
 
     .prologue
-    .line 65
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$14;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
+    .line 100
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$14;->val$run:Ljava/lang/Runnable;
 
-    const-string v1, "image/*"
-
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$11(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
+    invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
     return-void
 .end method

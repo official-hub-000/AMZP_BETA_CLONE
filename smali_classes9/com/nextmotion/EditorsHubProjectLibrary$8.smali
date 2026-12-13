@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 89
+    .line 90
     iput-object p1, p0, Lcom/nextmotion/EditorsHubProjectLibrary$8;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 2
 
     .prologue
-    .line 89
+    .line 90
     iget-object v0, p0, Lcom/nextmotion/EditorsHubProjectLibrary$8;->this$0:Lcom/nextmotion/EditorsHubProjectLibrary;
 
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubProjectLibrary;->refresh()V

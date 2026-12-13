@@ -3,7 +3,7 @@
 .source "EditorsHubNewMediaActivity.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 49
+    .line 52
     iput-object p1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$4;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -36,16 +36,16 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .registers 4
+.method public run()V
+    .registers 3
 
     .prologue
-    .line 49
+    .line 52
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$4;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
-    const/16 v1, 0x47
+    const-string v1, "audio/*"
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->open(Landroid/app/Activity;I)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$5(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
 
     return-void
 .end method

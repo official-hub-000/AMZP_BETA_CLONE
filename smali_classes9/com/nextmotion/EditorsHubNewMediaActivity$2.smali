@@ -43,7 +43,7 @@
     .line 42
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$2;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$7(Lcom/nextmotion/EditorsHubNewMediaActivity;)Lcom/nextmotion/EditorsHubSheet;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$4(Lcom/nextmotion/EditorsHubNewMediaActivity;)Lcom/nextmotion/EditorsHubSheet;
 
     move-result-object v0
 
@@ -51,7 +51,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$2;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$7(Lcom/nextmotion/EditorsHubNewMediaActivity;)Lcom/nextmotion/EditorsHubSheet;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$4(Lcom/nextmotion/EditorsHubNewMediaActivity;)Lcom/nextmotion/EditorsHubSheet;
 
     move-result-object v0
 

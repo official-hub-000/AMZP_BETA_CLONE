@@ -719,7 +719,6 @@
     const/4 v0, 0x0
     sput-boolean v0, Lcom/nextmotion/ueeax;->ON:Z
     sput-boolean v0, Lcom/nextmotion/ueeax;->AM:Z
-    invoke-static {p0}, Lcom/nextmotion/EditorsHubDiagnostics;->install(Landroid/content/Context;)V
     return-void
 .end method
 

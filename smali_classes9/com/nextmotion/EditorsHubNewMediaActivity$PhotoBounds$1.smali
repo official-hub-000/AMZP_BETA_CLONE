@@ -32,7 +32,7 @@
     .registers 5
 
     .prologue
-    .line 101
+    .line 92
     iput-object p1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$PhotoBounds$1;->this$1:Lcom/nextmotion/EditorsHubNewMediaActivity$PhotoBounds;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$PhotoBounds$1;->val$owner:Lcom/nextmotion/EditorsHubNewMediaActivity;
@@ -54,7 +54,7 @@
     .prologue
     const/4 v3, 0x0
 
-    .line 101
+    .line 92
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$PhotoBounds$1;->val$owner:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->isFinishing()Z
@@ -94,14 +94,14 @@
 
     iget v2, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$PhotoBounds$1;->val$height:I
 
-    invoke-static {v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$5(Lcom/nextmotion/EditorsHubNewMediaActivity;III)V
+    invoke-static {v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$1(Lcom/nextmotion/EditorsHubNewMediaActivity;III)V
 
     goto :goto_11
 
     :cond_29
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$PhotoBounds$1;->val$owner:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$6(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$2(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$PhotoBounds$1;->val$owner:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
@@ -111,7 +111,7 @@
 
     invoke-direct {v1, v2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$4(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/Throwable;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$3(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/Throwable;)V
 
     goto :goto_11
 .end method

@@ -39,7 +39,7 @@
     .registers 5
 
     .prologue
-    .line 100
+    .line 91
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     new-instance v0, Ljava/lang/ref/WeakReference;
@@ -63,7 +63,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 101
+    .line 92
     :try_start_1
     new-instance v1, Landroid/graphics/BitmapFactory$Options;
 

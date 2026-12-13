@@ -14,43 +14,11 @@
     return-void
 .end method
 
-.method public static kind(Landroid/content/Context;Ljava/lang/String;Z)Ljava/lang/String;
-    .registers 6
-
-    .prologue
-    const/4 v0, 0x0
-
-    .line 30
-    if-nez p1, :cond_8
-
-    :goto_3
-    invoke-static {v0, p2}, Lcom/nextmotion/EditorsHubProjectQuery;->kind(Ljava/lang/String;Z)Ljava/lang/String;
-
-    move-result-object v0
-
-    return-object v0
-
-    :cond_8
-    const-string v1, "editorshub_project_modes"
-
-    const/4 v2, 0x0
-
-    invoke-virtual {p0, v1, v2}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
-
-    move-result-object v1
-
-    invoke-interface {v1, p1, v0}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    goto :goto_3
-.end method
-
 .method public static medium(Landroid/app/Activity;)Ljava/lang/String;
     .registers 4
 
     .prologue
-    .line 32
+    .line 31
     invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
 
     move-result-object v1
@@ -61,7 +29,7 @@
 
     move-result-object v0
 
-    .line 33
+    .line 32
     if-nez v0, :cond_21
 
     const-string v2, "projectID"
@@ -86,7 +54,7 @@
 
     move-result-object v0
 
-    .line 34
+    .line 33
     :cond_21
     const-string v1, "Audio"
 

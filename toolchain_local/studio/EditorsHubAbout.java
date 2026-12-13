@@ -40,7 +40,6 @@ public final class EditorsHubAbout {
         field(details,"Package",owner.getPackageName());
         add(page,button("System details & original notices","info_circle",new Runnable(){public void run(){owner.startActivity(new Intent().setClassName(owner,"com.alightcreative.app.motion.activities.AboutActivity"));}}),16,8);
         add(page,button("Interface font licenses","doc_text",new Runnable(){public void run(){licenses();}}),0,8);
-        add(page,button("Local UI diagnostics","info_circle",new Runnable(){public void run(){EditorsHubDiagnostics.open(owner);}}),0,8);
         return scroll;
     }
     private void licenses(){

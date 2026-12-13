@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubProjectLibrary;->projectOptions()V
+    value = Lcom/nextmotion/EditorsHubProjectLibrary;->options(Lcom/alightcreative/app/motion/project/ProjectInfo$A;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -51,7 +51,7 @@
 
     move-result-object v0
 
-    invoke-interface {v0}, Lcom/nextmotion/EditorsHubProjectLibrary$Actions;->imports()V
+    invoke-interface {v0}, Lcom/nextmotion/EditorsHubProjectLibrary$Actions;->legacy()V
 
     return-void
 .end method
