@@ -5,6 +5,9 @@ gradle.beforeSettings { settings ->
         name = 'CentralMirror'
         url = uri('https://maven-central.storage-download.googleapis.com/maven2')
     }
+    // Declaring an explicit mirror suppresses Gradle's implicit plugin portal.
+    // Restore that fallback for plugin markers not hosted on Maven Central.
+    settings.pluginManagement.repositories.gradlePluginPortal()
     settings.dependencyResolutionManagement.repositories.maven {
         name = 'CentralMirror'
         url = uri('https://maven-central.storage-download.googleapis.com/maven2')
