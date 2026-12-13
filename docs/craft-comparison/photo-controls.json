@@ -1,0 +1,920 @@
+[
+  {
+    "group": "Top bar",
+    "control": "Close / Android Back",
+    "work": "Close the editor, or leave/cancel the active tool as handled by Back.",
+    "limit_or_note": "Committed draft retained; pending preview is not an editable layer.",
+    "id": "P001",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Top bar",
+    "control": "Undo",
+    "work": "Load the preceding committed PNG history state.",
+    "limit_or_note": "Eight states total; unavailable during active tool or worker operation.",
+    "id": "P002",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Top bar",
+    "control": "Redo",
+    "work": "Load the next committed history state.",
+    "limit_or_note": "A new commit discards the redo branch.",
+    "id": "P003",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Top bar",
+    "control": "Dimensions / draft status",
+    "work": "Show current image dimensions and save/busy state.",
+    "limit_or_note": "Status label, not a button.",
+    "id": "P004",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Top bar",
+    "control": "Export PNG",
+    "work": "Open Android create-document picker and save current flattened image.",
+    "limit_or_note": "Apply/cancel active tool first; PNG only.",
+    "id": "P005",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Top bar",
+    "control": "Arrow / Apply",
+    "work": "Commit active preview; on Home, start export.",
+    "limit_or_note": "Every commit flattens to a raster state.",
+    "id": "P006",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Home",
+    "control": "Tools",
+    "work": "Open crop/adjust/rotate/flip/resize menu.",
+    "limit_or_note": "Offline basic raster operations.",
+    "id": "P007",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Home",
+    "control": "Effects",
+    "work": "Open actual-photo filter thumbnail strip.",
+    "limit_or_note": "Nine choices including None.",
+    "id": "P008",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Home",
+    "control": "Text",
+    "work": "Start movable text overlay and text-entry sheet.",
+    "limit_or_note": "Rasterized on Apply.",
+    "id": "P009",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Home",
+    "control": "Add photo",
+    "work": "Choose an image to overlay with Android document picker.",
+    "limit_or_note": "Temporary overlay, not saved editable layer.",
+    "id": "P010",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Home",
+    "control": "Fit",
+    "work": "Open aspect-padding and background-color options.",
+    "limit_or_note": "Does not crop; constrained to 2048 edge.",
+    "id": "P011",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Home",
+    "control": "Draw",
+    "work": "Start pending marker/dotted/eraser strokes.",
+    "limit_or_note": "Separate temporary stroke buffer.",
+    "id": "P012",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Home",
+    "control": "Shape",
+    "work": "Insert a geometric overlay.",
+    "limit_or_note": "Six silhouettes.",
+    "id": "P013",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Home",
+    "control": "Shape mask",
+    "work": "Clip image with a geometric silhouette.",
+    "limit_or_note": "Not semantic subject selection or persistent layer mask.",
+    "id": "P014",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Home",
+    "control": "Border",
+    "work": "Configure raster border.",
+    "limit_or_note": "Width, color and opacity.",
+    "id": "P015",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Home",
+    "control": "Callout",
+    "work": "Start speech-bubble-style text overlay.",
+    "limit_or_note": "Uses text controls; flattened on Apply.",
+    "id": "P016",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Tool heading",
+    "control": "Cancel",
+    "work": "Discard current preview/strokes and return Home.",
+    "limit_or_note": "Committed image unchanged.",
+    "id": "P017",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Tool heading",
+    "control": "Apply ✓",
+    "work": "Render pending tool into new bitmap and save history.",
+    "limit_or_note": "Destroys object-level editability of that applied edit.",
+    "id": "P018",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Tools",
+    "control": "Crop",
+    "work": "Open draggable crop rectangle and aspect choices.",
+    "limit_or_note": "Corner dragging is free, even after preset selection.",
+    "id": "P019",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Tools",
+    "control": "Adjust",
+    "work": "Open brightness/contrast/saturation sliders.",
+    "limit_or_note": "Preview matrix until Apply.",
+    "id": "P020",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Tools",
+    "control": "Rotate 90°",
+    "work": "Rotate full image clockwise and commit.",
+    "limit_or_note": "No arbitrary full-image angle slider.",
+    "id": "P021",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Tools",
+    "control": "Flip horizontal",
+    "work": "Mirror full image left/right and commit.",
+    "limit_or_note": "Different from overlay rotation.",
+    "id": "P022",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Tools",
+    "control": "Flip vertical",
+    "work": "Reflect full image top/bottom and commit.",
+    "limit_or_note": "Raster operation.",
+    "id": "P023",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Tools",
+    "control": "Resize",
+    "work": "Enter output width and height.",
+    "limit_or_note": "Each dimension integer 1–2048; no aspect-lock control.",
+    "id": "P024",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Crop",
+    "control": "Free",
+    "work": "Reset crop rectangle to inset free selection.",
+    "limit_or_note": "Drag inside to move, corners to resize.",
+    "id": "P025",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Crop",
+    "control": "Square",
+    "work": "Initialize a centered 1:1 crop.",
+    "limit_or_note": "Can resize freely afterward.",
+    "id": "P026",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Crop",
+    "control": "3:4",
+    "work": "Initialize a centered portrait 3:4 crop.",
+    "limit_or_note": "Can resize freely afterward.",
+    "id": "P027",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Crop",
+    "control": "4:3",
+    "work": "Initialize a centered landscape 4:3 crop.",
+    "limit_or_note": "Can resize freely afterward.",
+    "id": "P028",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Crop",
+    "control": "16:9",
+    "work": "Initialize a centered widescreen crop.",
+    "limit_or_note": "Can resize freely afterward.",
+    "id": "P029",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Crop",
+    "control": "9:16",
+    "work": "Initialize a centered vertical crop.",
+    "limit_or_note": "Can resize freely afterward.",
+    "id": "P030",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Adjust",
+    "control": "Brightness",
+    "work": "Offset brightness using a color matrix.",
+    "limit_or_note": "Slider 0–200 maps to −1…1, default 0 offset.",
+    "id": "P031",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Adjust",
+    "control": "Contrast",
+    "work": "Scale contrast around the matrix pivot.",
+    "limit_or_note": "Slider 0–200 maps to 0…2, default 1.",
+    "id": "P032",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Adjust",
+    "control": "Saturation",
+    "work": "Scale color saturation.",
+    "limit_or_note": "Slider 0–200 maps to 0…2, default 1.",
+    "id": "P033",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Effects",
+    "control": "None",
+    "work": "Use identity color matrix / no filter.",
+    "limit_or_note": "One of nine choices, not a ninth nonidentity effect.",
+    "id": "P034",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Effects",
+    "control": "Vivid",
+    "work": "Apply stronger color/contrast look.",
+    "limit_or_note": "See PhotoMath matrix for exact coefficients.",
+    "id": "P035",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Effects",
+    "control": "Fade",
+    "work": "Apply softened/faded tonal look.",
+    "limit_or_note": "See PhotoMath matrix for exact coefficients.",
+    "id": "P036",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Effects",
+    "control": "Warm",
+    "work": "Apply warm color matrix.",
+    "limit_or_note": "Not white-balance RAW development.",
+    "id": "P037",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Effects",
+    "control": "Cool",
+    "work": "Apply cool color matrix.",
+    "limit_or_note": "Not white-balance RAW development.",
+    "id": "P038",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Effects",
+    "control": "Sepia",
+    "work": "Apply sepia tone matrix.",
+    "limit_or_note": "Preview uses the open photo.",
+    "id": "P039",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Effects",
+    "control": "Mono",
+    "work": "Apply monochrome matrix.",
+    "limit_or_note": "Preview uses the open photo.",
+    "id": "P040",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Effects",
+    "control": "Noir",
+    "work": "Apply stronger monochrome look.",
+    "limit_or_note": "Preview uses the open photo.",
+    "id": "P041",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Effects",
+    "control": "Invert",
+    "work": "Invert color channels.",
+    "limit_or_note": "Preview uses the open photo.",
+    "id": "P042",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Effect category",
+    "control": "SIMPLE",
+    "work": "Show all nine thumbnail choices.",
+    "limit_or_note": "Category filter only; does not add effects.",
+    "id": "P043",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Effect category",
+    "control": "FX",
+    "work": "Show None, Vivid, Fade, Sepia and Invert.",
+    "limit_or_note": "Category membership is explicit index filtering.",
+    "id": "P044",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Effect category",
+    "control": "B&W",
+    "work": "Show None, Mono and Noir.",
+    "limit_or_note": "Category filter only.",
+    "id": "P045",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Effect category",
+    "control": "COLORS",
+    "work": "Show None, Warm, Cool, Sepia and Invert.",
+    "limit_or_note": "Category filter only.",
+    "id": "P046",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Text",
+    "control": "Edit text",
+    "work": "Open editable text sheet.",
+    "limit_or_note": "Input length capped at 500 characters; max visible lines setting 4.",
+    "id": "P047",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Text",
+    "control": "Use text",
+    "work": "Apply text-entry content to pending text/callout preview.",
+    "limit_or_note": "Does not yet commit the photo.",
+    "id": "P048",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Text",
+    "control": "Font",
+    "work": "Open five system typeface families and weight toggle.",
+    "limit_or_note": "Not a downloadable font catalog in Photo.",
+    "id": "P049",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Text",
+    "control": "Stroke",
+    "work": "Toggle stroked/outlined text rendering.",
+    "limit_or_note": "Basic toggle, not full typography stroke settings.",
+    "id": "P050",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Text",
+    "control": "Shadow",
+    "work": "Toggle text shadow.",
+    "limit_or_note": "Basic toggle, not a layered live style.",
+    "id": "P051",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Font",
+    "control": "sans-serif",
+    "work": "Use Android sans-serif family.",
+    "limit_or_note": "Regular or bold toggle.",
+    "id": "P052",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Font",
+    "control": "serif",
+    "work": "Use Android serif family.",
+    "limit_or_note": "Actual glyph/font fallback determined by Android.",
+    "id": "P053",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Font",
+    "control": "monospace",
+    "work": "Use Android monospace family.",
+    "limit_or_note": "Actual font determined by Android.",
+    "id": "P054",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Font",
+    "control": "cursive",
+    "work": "Use Android cursive family.",
+    "limit_or_note": "Actual font determined by Android.",
+    "id": "P055",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Font",
+    "control": "sans-serif-condensed",
+    "work": "Use Android condensed sans-serif family.",
+    "limit_or_note": "Actual font determined by Android.",
+    "id": "P056",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Font",
+    "control": "Use bold weight / Use regular weight",
+    "work": "Toggle pending text weight.",
+    "limit_or_note": "Dynamic label reflects current weight.",
+    "id": "P057",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Overlay",
+    "control": "Color",
+    "work": "Open color swatches and six-digit HEX entry.",
+    "limit_or_note": "Not shown for shape-mask mode.",
+    "id": "P058",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Overlay",
+    "control": "Rotate +15°",
+    "work": "Rotate current overlay by another 15 degrees.",
+    "limit_or_note": "Wraps around 360 degrees.",
+    "id": "P059",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Overlay",
+    "control": "Size",
+    "work": "Set pending overlay scale.",
+    "limit_or_note": "Slider 0–100 maps to 0.1…1.1 before gesture scaling.",
+    "id": "P060",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Overlay",
+    "control": "Opacity",
+    "work": "Set overlay alpha.",
+    "limit_or_note": "Slider 0–100 maps to 0…1.",
+    "id": "P061",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Overlay gesture",
+    "control": "Drag",
+    "work": "Move pending overlay within the photo view.",
+    "limit_or_note": "Not a persistent layer transform after Apply.",
+    "id": "P062",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Overlay gesture",
+    "control": "Pinch",
+    "work": "Scale pending overlay.",
+    "limit_or_note": "Gesture clamps scale to 0.05…2; touch handling not phone tested.",
+    "id": "P063",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Shape / mask",
+    "control": "Circle",
+    "work": "Use circle geometry for overlay or clipping mask.",
+    "limit_or_note": "Same six-name chooser serves both modes.",
+    "id": "P064",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Shape / mask",
+    "control": "Rectangle",
+    "work": "Use rectangle geometry.",
+    "limit_or_note": "Flattened on Apply.",
+    "id": "P065",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Shape / mask",
+    "control": "Rounded",
+    "work": "Use rounded rectangle geometry.",
+    "limit_or_note": "Flattened on Apply.",
+    "id": "P066",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Shape / mask",
+    "control": "Triangle",
+    "work": "Use triangle geometry.",
+    "limit_or_note": "Flattened on Apply.",
+    "id": "P067",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Shape / mask",
+    "control": "Heart",
+    "work": "Use heart geometry.",
+    "limit_or_note": "Flattened on Apply.",
+    "id": "P068",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Shape / mask",
+    "control": "Star",
+    "work": "Use star geometry.",
+    "limit_or_note": "Flattened on Apply.",
+    "id": "P069",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Draw",
+    "control": "Color",
+    "work": "Choose color for new strokes.",
+    "limit_or_note": "Eight swatches or #RRGGBB.",
+    "id": "P070",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Draw",
+    "control": "Marker",
+    "work": "Select solid stroke drawing.",
+    "limit_or_note": "Not pressure-sensitive painting; at most 500 pending strokes before Apply.",
+    "id": "P071",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Draw",
+    "control": "Dotted",
+    "work": "Select dotted stroke drawing.",
+    "limit_or_note": "Not a general brush-tip library.",
+    "id": "P072",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Draw",
+    "control": "Eraser",
+    "work": "Clear pixels from pending drawing bitmap.",
+    "limit_or_note": "Does not constitute underlying-photo/background removal.",
+    "id": "P073",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Draw",
+    "control": "Clear strokes",
+    "work": "Remove all pending strokes.",
+    "limit_or_note": "Committed photo unchanged until Apply.",
+    "id": "P074",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Draw",
+    "control": "Brush width",
+    "work": "Set width for subsequent strokes.",
+    "limit_or_note": "0–100 slider maps to normalized max(0.002, value/1000); initial 0.018; actual stroke width uses image width.",
+    "id": "P075",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Draw",
+    "control": "Brush opacity",
+    "work": "Set alpha for subsequent strokes.",
+    "limit_or_note": "0–100 slider maps to 0…1.",
+    "id": "P076",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Border",
+    "control": "Color",
+    "work": "Choose border color.",
+    "limit_or_note": "Uses shared color sheet.",
+    "id": "P077",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Border",
+    "control": "Border width",
+    "work": "Set normalized border thickness.",
+    "limit_or_note": "0–150 slider maps to 0…0.15; initial 0.02.",
+    "id": "P078",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Border",
+    "control": "Opacity",
+    "work": "Set border alpha.",
+    "limit_or_note": "0–100 slider maps to 0…1.",
+    "id": "P079",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Fit",
+    "control": "Choose background color",
+    "work": "Open shared color picker before choosing fit ratio.",
+    "limit_or_note": "Solid fill color.",
+    "id": "P080",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Fit",
+    "control": "Transparent background",
+    "work": "Use transparent padding and reopen fit choices.",
+    "limit_or_note": "PNG preserves alpha.",
+    "id": "P081",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Fit",
+    "control": "Square 1:1",
+    "work": "Pad canvas to square without cropping.",
+    "limit_or_note": "2048 maximum edge may downscale content.",
+    "id": "P082",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Fit",
+    "control": "Portrait 3:4",
+    "work": "Pad canvas to portrait 3:4.",
+    "limit_or_note": "2048 maximum edge may downscale content.",
+    "id": "P083",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Fit",
+    "control": "Portrait 9:16",
+    "work": "Pad canvas to vertical 9:16.",
+    "limit_or_note": "2048 maximum edge may downscale content.",
+    "id": "P084",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Fit",
+    "control": "Landscape 4:3",
+    "work": "Pad canvas to landscape 4:3.",
+    "limit_or_note": "2048 maximum edge may downscale content.",
+    "id": "P085",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Fit",
+    "control": "Landscape 16:9",
+    "work": "Pad canvas to widescreen 16:9.",
+    "limit_or_note": "2048 maximum edge may downscale content.",
+    "id": "P086",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Resize",
+    "control": "Width (px)",
+    "work": "Enter desired raster width.",
+    "limit_or_note": "Four-character numeric field; validated 1–2048.",
+    "id": "P087",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Resize",
+    "control": "Height (px)",
+    "work": "Enter desired raster height.",
+    "limit_or_note": "Independent dimensions; may change aspect ratio.",
+    "id": "P088",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Resize",
+    "control": "Resize action",
+    "work": "Resample and commit requested dimensions.",
+    "limit_or_note": "Validation errors shown by message.",
+    "id": "P089",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Color",
+    "control": "White #FFFFFF",
+    "work": "Set active ink to white.",
+    "limit_or_note": "Applies to relevant future preview/strokes/background.",
+    "id": "P090",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Color",
+    "control": "Black #000000",
+    "work": "Set active ink to black.",
+    "limit_or_note": "Shared active ink state.",
+    "id": "P091",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Color",
+    "control": "Lime #B8FF3D",
+    "work": "Set active ink to lime.",
+    "limit_or_note": "Shared active ink state.",
+    "id": "P092",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Color",
+    "control": "Teal #1ED6B1",
+    "work": "Set active ink to teal.",
+    "limit_or_note": "Shared active ink state.",
+    "id": "P093",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Color",
+    "control": "Purple #7C62FF",
+    "work": "Set active ink to purple.",
+    "limit_or_note": "Shared active ink state.",
+    "id": "P094",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Color",
+    "control": "Red #FF6B6B",
+    "work": "Set active ink to red.",
+    "limit_or_note": "Shared active ink state.",
+    "id": "P095",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Color",
+    "control": "Gold #FFC53D",
+    "work": "Set active ink to gold.",
+    "limit_or_note": "Shared active ink state.",
+    "id": "P096",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Color",
+    "control": "Cyan #4DD0E1",
+    "work": "Set active ink to cyan.",
+    "limit_or_note": "Shared active ink state.",
+    "id": "P097",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Color",
+    "control": "HEX field / Use HEX color",
+    "work": "Validate and set a six-digit hexadecimal RGB color.",
+    "limit_or_note": "Requires # followed by exactly six hex digits; no alpha entry.",
+    "id": "P098",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Drafts",
+    "control": "Saved photo drafts",
+    "work": "List valid UUID draft folders by modification time.",
+    "limit_or_note": "Shows date/time; not a complete project library with rename/delete/folders.",
+    "id": "P099",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Drafts",
+    "control": "Photo · date row",
+    "work": "Open selected saved raster draft/history.",
+    "limit_or_note": "App-private files must still exist.",
+    "id": "P100",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Recovery UI",
+    "control": "Try opening again",
+    "work": "Retry loading image/draft after open failure.",
+    "limit_or_note": "Only shown when image could not be loaded.",
+    "id": "P101",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  },
+  {
+    "group": "Recovery UI",
+    "control": "Close",
+    "work": "Exit after image-load failure.",
+    "limit_or_note": "Does not repair corrupt draft files.",
+    "id": "P102",
+    "status": "Owned source implementation; phone runtime unverified",
+    "app_evidence": "https://github.com/official-hub-000/AMZP_BETA_CLONE/blob/10ece32605d72d4d1654c67e9b5e32beb5cdd207/toolchain_local/studio/EditorsHubPhotoActivity.java"
+  }
+]

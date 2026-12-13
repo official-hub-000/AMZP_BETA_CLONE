@@ -1,0 +1,354 @@
+component,control_expression,static_arguments,line,source_path,status
+EditorsHubAbout,setContentDescription(,EditorsHub,29,toolchain_local/studio/EditorsHubAbout.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubAbout,button(,System details & original notices | info_circle,41,toolchain_local/studio/EditorsHubAbout.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubAbout,button(,Interface font licenses | doc_text,42,toolchain_local/studio/EditorsHubAbout.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubAbout,icon(,chevron_right,61,toolchain_local/studio/EditorsHubAbout.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubAuxiliaryScreens,setContentDescription(,EditorsHub,28,toolchain_local/studio/EditorsHubAuxiliaryScreens.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubChoice,icon(,chevron_down,31,toolchain_local/studio/EditorsHubChoice.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubEditorBar,setContentDescription(,Preview quality,25,toolchain_local/studio/EditorsHubEditorBar.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubEditorBar,setContentDescription(,Workspace tools,37,toolchain_local/studio/EditorsHubEditorBar.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubEditorBar,action(,Project settings,61,toolchain_local/studio/EditorsHubEditorBar.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubEditorBar,action(,"Import photo, audio or video",62,toolchain_local/studio/EditorsHubEditorBar.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubEditorBar,action(,Add layer,63,toolchain_local/studio/EditorsHubEditorBar.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubEditorBar,action(,Export,64,toolchain_local/studio/EditorsHubEditorBar.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubFxBrowser,icon(,xmark,39,toolchain_local/studio/EditorsHubFxBrowser.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubFxBrowser,setContentDescription(,Close catalogue,39,toolchain_local/studio/EditorsHubFxBrowser.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubFxBrowser,setHint(,Search filters and effects,41,toolchain_local/studio/EditorsHubFxBrowser.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubFxBrowser,setContentDescription(,Search catalogue,41,toolchain_local/studio/EditorsHubFxBrowser.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubFxBrowser,setContentDescription(,Toggle animated example thumbnails,43,toolchain_local/studio/EditorsHubFxBrowser.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubImports,setHint(,https://alight.link/...,30,toolchain_local/studio/EditorsHubImports.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubLabsLayout,setContentDescription(,Choose object color,58,toolchain_local/studio/EditorsHubLabsLayout.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubLabsLayout,setContentDescription(,Toggle object visibility,73,toolchain_local/studio/EditorsHubLabsLayout.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubLabsLayout,setContentDescription(,Delete object,74,toolchain_local/studio/EditorsHubLabsLayout.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubLabsLayout,setContentDescription(,Show or hide native draggable axis controls,99,toolchain_local/studio/EditorsHubLabsLayout.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubLabsMenus,action(,3D Text,11,toolchain_local/studio/EditorsHubLabsMenus.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubLabsMenus,action(,Camera,12,toolchain_local/studio/EditorsHubLabsMenus.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubLabsRoutes,action(,Select camera | Open the camera already in this scene,14,toolchain_local/studio/EditorsHubLabsRoutes.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubLabsRoutes,action(,Add camera | Create a camera with the native 3D engine,15,toolchain_local/studio/EditorsHubLabsRoutes.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubNativeSurface,setContentDescription(,Object color,35,toolchain_local/studio/EditorsHubNativeSurface.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubNewMediaActivity,icon(,music_note,49,toolchain_local/studio/EditorsHubNewMediaActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubNewMediaActivity,setContentDescription(,Choose audio file from your device,49,toolchain_local/studio/EditorsHubNewMediaActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubNewMediaActivity,button(,Choose a different file,52,toolchain_local/studio/EditorsHubNewMediaActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubNewMediaActivity,button(,Remove audio file,53,toolchain_local/studio/EditorsHubNewMediaActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubNewMediaActivity,button(,Open audio editor,55,toolchain_local/studio/EditorsHubNewMediaActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubNewMediaActivity,setContentDescription(,Background HEX color,67,toolchain_local/studio/EditorsHubNewMediaActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubNewMediaActivity,button(,Create photo,70,toolchain_local/studio/EditorsHubNewMediaActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubNewMediaActivity,button(,Choose another starting point,72,toolchain_local/studio/EditorsHubNewMediaActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubNewMediaActivity,icon(,chevron_right,102,toolchain_local/studio/EditorsHubNewMediaActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,action(,Saved on this device,53,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,icon(,xmark | Close photo editor,63,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,icon(,arrow_uturn_left | Undo photo edit,64,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,icon(,arrow_uturn_right | Redo photo edit,64,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,icon(,arrow_down_doc | Export PNG image,67,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,icon(,arrow_right | Apply current photo tool,68,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,button(,Try opening again,122,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,button(,Close,122,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,button(,‹  Cancel,126,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,button(,Apply ✓,126,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,tile(,slider_horizontal_3 | Tools,132,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,tile(,sparkles | Effects,133,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,tile(,textformat | Text,134,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,tile(,photo_on_rectangle | Add photo,135,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,tile(,resize | Fit,136,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,tile(,paintbrush | Draw,137,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,tile(,square_on_circle | Shape,138,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,tile(,viewfinder | Shape mask,139,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,tile(,square | Border,140,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,tile(,captions_bubble | Callout,141,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,option(,crop | Crop | Drag the crop rectangle or choose an aspect ratio,146,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,option(,"slider_horizontal_3 | Adjust | Brightness, contrast and saturation",147,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,option(,loop | Rotate 90° | Rotate clockwise,148,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,option(,move | Flip horizontal | Mirror the photo,149,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,option(,move | Flip vertical | Turn the image upside down,150,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,option(,"arrow_up_left_arrow_down_right | Resize | Set output dimensions, up to 2048 px",151,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,slider(,Brightness,160,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,slider(,Contrast,161,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,slider(,Saturation,162,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,setHint(,Type your text,188,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,action(,Use text,189,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,button(,Edit text,197,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,button(,Font,197,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,button(,Stroke,197,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,button(,Shadow,197,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,button(,Color,198,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,button(,Rotate +15°,199,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,slider(,Size,200,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,slider(,Opacity,201,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,button(,Color,207,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,button(,Marker,207,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,button(,Dotted,207,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,button(,Eraser,207,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,button(,Clear strokes,207,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,slider(,Brush width,208,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,slider(,Brush opacity,209,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,button(,Color,211,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,slider(,Border width,211,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,slider(,Opacity,211,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,action(,Choose background color,215,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,action(,Transparent background,216,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,action(,Resize | Maximum 2048 px per side; original draft remains in undo history,223,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,button(,●,229,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,setHint(,#RRGGBB,231,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,action(,Use HEX color,232,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,action(,Discard preview | Your last applied edit stays saved,252,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,action(,Keep editing,252,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPhotoActivity,setContentDescription(,Photo canvas. Drag overlays to move; pinch to resize. Crop corners resize the crop selection.,279,toolchain_local/studio/EditorsHubPhotoActivity.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPreferences,icon(,chevron_right,98,toolchain_local/studio/EditorsHubPreferences.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPreferences,segmentRow(,Aspect ratio,107,toolchain_local/studio/EditorsHubPreferences.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPreferences,segmentRow(,Resolution,113,toolchain_local/studio/EditorsHubPreferences.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubPreferences,segmentRow(,Frames per second,116,toolchain_local/studio/EditorsHubPreferences.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubProjectLibrary,button(,Sort,63,toolchain_local/studio/EditorsHubProjectLibrary.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubProjectLibrary,button(,'+  New project,65,toolchain_local/studio/EditorsHubProjectLibrary.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubProjectLibrary,button(,Import,66,toolchain_local/studio/EditorsHubProjectLibrary.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubProjectLibrary,setHint(,Search projects,69,toolchain_local/studio/EditorsHubProjectLibrary.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubProjectLibrary,setContentDescription(,Search projects by title,69,toolchain_local/studio/EditorsHubProjectLibrary.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubProjectLibrary,button(,More project options,85,toolchain_local/studio/EditorsHubProjectLibrary.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubProjectLibrary,setContentDescription(,"Project options: sort, filter, create and import without leaving Projects",86,toolchain_local/studio/EditorsHubProjectLibrary.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubProjectLibrary,button(,Home,88,toolchain_local/studio/EditorsHubProjectLibrary.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubProjectLibrary,button(,Projects,89,toolchain_local/studio/EditorsHubProjectLibrary.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubProjectLibrary,button(,Tools,90,toolchain_local/studio/EditorsHubProjectLibrary.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubProjectLibrary,button(,Settings,91,toolchain_local/studio/EditorsHubProjectLibrary.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubProjectLibrary,option(,"slider_horizontal_3 | Sort projects | Recently modified, oldest first or name",123,toolchain_local/studio/EditorsHubProjectLibrary.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubProjectLibrary,option(,plus | New project | Choose project settings,129,toolchain_local/studio/EditorsHubProjectLibrary.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubProjectLibrary,option(,arrow_down_doc | Import project | Import a project ZIP or link,130,toolchain_local/studio/EditorsHubProjectLibrary.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubProjectLibrary,action(,Back to project actions,138,toolchain_local/studio/EditorsHubProjectLibrary.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubProjectLibrary,option(,play_fill | Open | Continue editing this project,146,toolchain_local/studio/EditorsHubProjectLibrary.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubProjectLibrary,option(,square_on_square | Duplicate | Create a separate copy,147,toolchain_local/studio/EditorsHubProjectLibrary.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubProjectLibrary,option(,"info_circle | Project details | Dimensions, frame rate and last modified",148,toolchain_local/studio/EditorsHubProjectLibrary.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubProjectLibrary,action(,Delete project | Confirmation required,149,toolchain_local/studio/EditorsHubProjectLibrary.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubProjectLibrary,action(,Continue to delete,155,toolchain_local/studio/EditorsHubProjectLibrary.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubProjectLibrary,action(,Keep project,156,toolchain_local/studio/EditorsHubProjectLibrary.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubProjectRow,icon(,ellipsis,40,toolchain_local/studio/EditorsHubProjectRow.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubSheet,icon(,xmark,31,toolchain_local/studio/EditorsHubSheet.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubSheet,icon(,chevron_right,66,toolchain_local/studio/EditorsHubSheet.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubStudio,setContentDescription(,Recent projects. Open project library,225,toolchain_local/studio/EditorsHubStudio.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubStudio,setHint(,Search projects,228,toolchain_local/studio/EditorsHubStudio.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubStudio,setContentDescription(,Search projects,228,toolchain_local/studio/EditorsHubStudio.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubStudio,setContentDescription(,EditorsHub,254,toolchain_local/studio/EditorsHubStudio.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubStudio,option(,videocam | Video | Create a video or motion design,411,toolchain_local/studio/EditorsHubStudio.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubStudio,option(,"waveform | Audio | Edit music, voice and sound",412,toolchain_local/studio/EditorsHubStudio.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubStudio,option(,photo | Photo | Edit a photo or create a canvas,413,toolchain_local/studio/EditorsHubStudio.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubToolDirectory,setHint(,Search all tools,73,toolchain_local/studio/EditorsHubToolDirectory.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubToolDirectory,setContentDescription(,Search available tools,73,toolchain_local/studio/EditorsHubToolDirectory.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubToolRoutes,action(,"Open a project | This tool uses your project's layers. Open a project, then choose ""+title+"" from the editor's Tools menu.",32,toolchain_local/studio/EditorsHubToolRoutes.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubToolRoutes,action(,Add mark at playhead,78,toolchain_local/studio/EditorsHubToolRoutes.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubWorkspace,setContentDescription(,Back to Home,39,toolchain_local/studio/EditorsHubWorkspace.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubWorkspace,setHint(,Paste a link,43,toolchain_local/studio/EditorsHubWorkspace.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubWorkspace,primary(,arrow_down | Download,44,toolchain_local/studio/EditorsHubWorkspace.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubWorkspace,item(,link | Import template via link | Alight links and project packages,47,toolchain_local/studio/EditorsHubWorkspace.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubWorkspace,item(,"waveform | SFX browser | Search, categories and trending sounds",48,toolchain_local/studio/EditorsHubWorkspace.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubWorkspace,item(,textformat | Font browser | Import fonts and browse font sources,49,toolchain_local/studio/EditorsHubWorkspace.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubWorkspace,primary(,plus | Import media,52,toolchain_local/studio/EditorsHubWorkspace.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubWorkspace,item(,doc_on_doc | Import project or package | XML · ZIP · RAR · project package,62,toolchain_local/studio/EditorsHubWorkspace.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubWorkspace,item(,"folder_fill | Open from files | Photo, audio or video",63,toolchain_local/studio/EditorsHubWorkspace.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubWorkspace,item(,arrow_down_doc,103,toolchain_local/studio/EditorsHubWorkspace.java,Owned source control; runtime not tested; loops/dynamic labels not expanded here
+EditorsHubAppearance,String array member (option/category candidate),statusBarBackground,98,toolchain_local/studio/EditorsHubAppearance.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubAppearance,String array member (option/category candidate),navigationBarBackground,98,toolchain_local/studio/EditorsHubAppearance.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubCreation,String array member (option/category candidate),buttonCancel,61,toolchain_local/studio/EditorsHubCreation.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubCreation,String array member (option/category candidate),clearProjectNameButton,61,toolchain_local/studio/EditorsHubCreation.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubCreation,String array member (option/category candidate),buttonSizeLink,61,toolchain_local/studio/EditorsHubCreation.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubCreation,String array member (option/category candidate),HD 720p,65,toolchain_local/studio/EditorsHubCreation.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubCreation,String array member (option/category candidate),Full HD 1080p,65,toolchain_local/studio/EditorsHubCreation.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubCreation,String array member (option/category candidate),4K 2160p,65,toolchain_local/studio/EditorsHubCreation.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubCreation,String array member (option/category candidate),24 fps,66,toolchain_local/studio/EditorsHubCreation.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubCreation,String array member (option/category candidate),30 fps,66,toolchain_local/studio/EditorsHubCreation.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubCreation,String array member (option/category candidate),60 fps,66,toolchain_local/studio/EditorsHubCreation.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubEditorBar,String array member (option/category candidate),Full,44,toolchain_local/studio/EditorsHubEditorBar.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubEditorBar,String array member (option/category candidate),1/2,44,toolchain_local/studio/EditorsHubEditorBar.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubEditorBar,String array member (option/category candidate),1/4,44,toolchain_local/studio/EditorsHubEditorBar.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubEditorBar,String array member (option/category candidate),1/8,44,toolchain_local/studio/EditorsHubEditorBar.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubEditorBar,String array member (option/category candidate),1/12,44,toolchain_local/studio/EditorsHubEditorBar.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubEditorBar,String array member (option/category candidate),AUTO,44,toolchain_local/studio/EditorsHubEditorBar.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubEditorBar,String array member (option/category candidate),Full,55,toolchain_local/studio/EditorsHubEditorBar.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubEditorBar,String array member (option/category candidate),1/2,55,toolchain_local/studio/EditorsHubEditorBar.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubEditorBar,String array member (option/category candidate),1/4,55,toolchain_local/studio/EditorsHubEditorBar.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubEditorBar,String array member (option/category candidate),1/8,55,toolchain_local/studio/EditorsHubEditorBar.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubEditorBar,String array member (option/category candidate),1/12,55,toolchain_local/studio/EditorsHubEditorBar.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubEditorBar,String array member (option/category candidate),AUTO,55,toolchain_local/studio/EditorsHubEditorBar.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubEffectActivity,String array member (option/category candidate),application/xml,26,toolchain_local/studio/EditorsHubEffectActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubEffectActivity,String array member (option/category candidate),text/xml,26,toolchain_local/studio/EditorsHubEffectActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubEffectActivity,String array member (option/category candidate),text/plain,26,toolchain_local/studio/EditorsHubEffectActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubEffectActivity,String array member (option/category candidate),application/octet-stream,26,toolchain_local/studio/EditorsHubEffectActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFilePicker,String array member (option/category candidate),image/*,23,toolchain_local/studio/EditorsHubFilePicker.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFilePicker,String array member (option/category candidate),video/*,23,toolchain_local/studio/EditorsHubFilePicker.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFilePicker,String array member (option/category candidate),audio/*,23,toolchain_local/studio/EditorsHubFilePicker.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFilePicker,String array member (option/category candidate),application/zip,26,toolchain_local/studio/EditorsHubFilePicker.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFilePicker,String array member (option/category candidate),application/x-zip-compressed,26,toolchain_local/studio/EditorsHubFilePicker.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFilePicker,String array member (option/category candidate),application/x-rar-compressed,26,toolchain_local/studio/EditorsHubFilePicker.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFilePicker,String array member (option/category candidate),application/vnd.rar,26,toolchain_local/studio/EditorsHubFilePicker.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFilePicker,String array member (option/category candidate),application/xml,27,toolchain_local/studio/EditorsHubFilePicker.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFilePicker,String array member (option/category candidate),text/xml,27,toolchain_local/studio/EditorsHubFilePicker.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFilePicker,String array member (option/category candidate),application/octet-stream,27,toolchain_local/studio/EditorsHubFilePicker.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFormatModel,String array member (option/category candidate),aspect16x9,7,toolchain_local/studio/EditorsHubFormatModel.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFormatModel,String array member (option/category candidate),aspect9x16,7,toolchain_local/studio/EditorsHubFormatModel.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFormatModel,String array member (option/category candidate),aspect1x1,7,toolchain_local/studio/EditorsHubFormatModel.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFormatModel,String array member (option/category candidate),aspect4x5,7,toolchain_local/studio/EditorsHubFormatModel.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFormatModel,String array member (option/category candidate),aspect4x3,7,toolchain_local/studio/EditorsHubFormatModel.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFormatModel,String array member (option/category candidate),aspectCustom,7,toolchain_local/studio/EditorsHubFormatModel.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFormatModel,String array member (option/category candidate),16:9,8,toolchain_local/studio/EditorsHubFormatModel.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFormatModel,String array member (option/category candidate),9:16,8,toolchain_local/studio/EditorsHubFormatModel.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFormatModel,String array member (option/category candidate),1:1,8,toolchain_local/studio/EditorsHubFormatModel.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFormatModel,String array member (option/category candidate),4:5,8,toolchain_local/studio/EditorsHubFormatModel.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFormatModel,String array member (option/category candidate),4:3,8,toolchain_local/studio/EditorsHubFormatModel.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFormatModel,String array member (option/category candidate),Custom,8,toolchain_local/studio/EditorsHubFormatModel.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFormatModel,String array member (option/category candidate),YouTube / TV,9,toolchain_local/studio/EditorsHubFormatModel.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFormatModel,String array member (option/category candidate),Reels / TikTok,9,toolchain_local/studio/EditorsHubFormatModel.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFormatModel,String array member (option/category candidate),Feed,9,toolchain_local/studio/EditorsHubFormatModel.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFormatModel,String array member (option/category candidate),Instagram,9,toolchain_local/studio/EditorsHubFormatModel.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFormatModel,String array member (option/category candidate),Standard,9,toolchain_local/studio/EditorsHubFormatModel.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubFormatModel,String array member (option/category candidate),Width × height,9,toolchain_local/studio/EditorsHubFormatModel.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubNativeMenus,String array member (option/category candidate),Light,39,toolchain_local/studio/EditorsHubNativeMenus.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubNativeMenus,String array member (option/category candidate),AMOLED dark,39,toolchain_local/studio/EditorsHubNativeMenus.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubNativeMenus,String array member (option/category candidate),Use device setting,39,toolchain_local/studio/EditorsHubNativeMenus.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubNativeMenus,String array member (option/category candidate),light,39,toolchain_local/studio/EditorsHubNativeMenus.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubNativeMenus,String array member (option/category candidate),dark,39,toolchain_local/studio/EditorsHubNativeMenus.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubNativeMenus,String array member (option/category candidate),system,39,toolchain_local/studio/EditorsHubNativeMenus.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubNewMediaActivity,String array member (option/category candidate),#ffffff,69,toolchain_local/studio/EditorsHubNewMediaActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubNewMediaActivity,String array member (option/category candidate),#12151a,69,toolchain_local/studio/EditorsHubNewMediaActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubNewMediaActivity,String array member (option/category candidate),#b8ff3d,69,toolchain_local/studio/EditorsHubNewMediaActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubNewMediaActivity,String array member (option/category candidate),#1ed6b1,69,toolchain_local/studio/EditorsHubNewMediaActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubNewMediaActivity,String array member (option/category candidate),#7c62ff,69,toolchain_local/studio/EditorsHubNewMediaActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubNewMediaActivity,String array member (option/category candidate),#ff6b6b,69,toolchain_local/studio/EditorsHubNewMediaActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubNewMediaActivity,String array member (option/category candidate),#ffc53d,69,toolchain_local/studio/EditorsHubNewMediaActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubNewMediaActivity,String array member (option/category candidate),#4dd0e1,69,toolchain_local/studio/EditorsHubNewMediaActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),Free,155,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),Square,155,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),3:4,155,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),4:3,155,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),16:9,155,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),9:16,155,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),SIMPLE,168,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),FX,168,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),B&W,168,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),COLORS,168,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),Circle,192,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),Rectangle,192,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),Rounded,192,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),Triangle,192,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),Heart,192,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),Star,192,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),sans-serif,204,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),serif,204,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),monospace,204,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),cursive,204,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),sans-serif-condensed,204,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),Square 1:1,217,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),Portrait 3:4,217,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),Portrait 9:16,217,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),Landscape 4:3,217,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoActivity,String array member (option/category candidate),Landscape 16:9,217,toolchain_local/studio/EditorsHubPhotoActivity.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoMath,String array member (option/category candidate),None,6,toolchain_local/studio/EditorsHubPhotoMath.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoMath,String array member (option/category candidate),Vivid,6,toolchain_local/studio/EditorsHubPhotoMath.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoMath,String array member (option/category candidate),Fade,6,toolchain_local/studio/EditorsHubPhotoMath.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoMath,String array member (option/category candidate),Warm,6,toolchain_local/studio/EditorsHubPhotoMath.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoMath,String array member (option/category candidate),Cool,6,toolchain_local/studio/EditorsHubPhotoMath.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoMath,String array member (option/category candidate),Sepia,6,toolchain_local/studio/EditorsHubPhotoMath.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoMath,String array member (option/category candidate),Mono,6,toolchain_local/studio/EditorsHubPhotoMath.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoMath,String array member (option/category candidate),Noir,6,toolchain_local/studio/EditorsHubPhotoMath.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPhotoMath,String array member (option/category candidate),Invert,6,toolchain_local/studio/EditorsHubPhotoMath.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),On,48,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),Off,48,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),true,48,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),false,48,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),16:9,107,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),9:16,107,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),1:1,107,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),4:5,107,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),16:9,107,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),9:16,107,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),1:1,107,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),4:5,107,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),720p,110,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),1080p,110,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),4K,110,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),720,110,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),1080,110,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),2160,110,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),24,116,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),30,116,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),60,116,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),24,116,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),30,116,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),60,116,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),16:9,127,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),9:16,127,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),1:1,127,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),4:5,127,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),720,127,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),1080,127,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),2160,127,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),24,127,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),30,127,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubPreferences,String array member (option/category candidate),60,127,toolchain_local/studio/EditorsHubPreferences.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubProjectLibrary,String array member (option/category candidate),All,75,toolchain_local/studio/EditorsHubProjectLibrary.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubProjectLibrary,String array member (option/category candidate),Projects,75,toolchain_local/studio/EditorsHubProjectLibrary.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubProjectLibrary,String array member (option/category candidate),Elements,75,toolchain_local/studio/EditorsHubProjectLibrary.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubProjectLibrary,String array member (option/category candidate),Show all,124,toolchain_local/studio/EditorsHubProjectLibrary.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubProjectLibrary,String array member (option/category candidate),Show projects,124,toolchain_local/studio/EditorsHubProjectLibrary.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubProjectLibrary,String array member (option/category candidate),Show elements,124,toolchain_local/studio/EditorsHubProjectLibrary.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubProjectLibrary,String array member (option/category candidate),Recently modified,141,toolchain_local/studio/EditorsHubProjectLibrary.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubProjectLibrary,String array member (option/category candidate),Oldest first,141,toolchain_local/studio/EditorsHubProjectLibrary.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubProjectLibrary,String array member (option/category candidate),Name A–Z,141,toolchain_local/studio/EditorsHubProjectLibrary.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolGroups,String array member (option/category candidate),All,11,toolchain_local/studio/EditorsHubToolGroups.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolGroups,String array member (option/category candidate),Video,11,toolchain_local/studio/EditorsHubToolGroups.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolGroups,String array member (option/category candidate),Audio,11,toolchain_local/studio/EditorsHubToolGroups.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolGroups,String array member (option/category candidate),Photo,11,toolchain_local/studio/EditorsHubToolGroups.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolGroups,String array member (option/category candidate),Animation,11,toolchain_local/studio/EditorsHubToolGroups.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolGroups,String array member (option/category candidate),3D,11,toolchain_local/studio/EditorsHubToolGroups.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolGroups,String array member (option/category candidate),Effects,11,toolchain_local/studio/EditorsHubToolGroups.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolGroups,String array member (option/category candidate),AMZP Tools,12,toolchain_local/studio/EditorsHubToolGroups.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolGroups,String array member (option/category candidate),Video,12,toolchain_local/studio/EditorsHubToolGroups.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolGroups,String array member (option/category candidate),Audio,12,toolchain_local/studio/EditorsHubToolGroups.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolGroups,String array member (option/category candidate),Photo,12,toolchain_local/studio/EditorsHubToolGroups.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolGroups,String array member (option/category candidate),Animation,12,toolchain_local/studio/EditorsHubToolGroups.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolGroups,String array member (option/category candidate),3D,12,toolchain_local/studio/EditorsHubToolGroups.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolGroups,String array member (option/category candidate),Effects,12,toolchain_local/studio/EditorsHubToolGroups.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),AMZP Tools,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Video Background,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Beat marking & audio,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Speed Settings,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Media Info,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Preview Quality,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Custom Effects,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Beat Maker,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Audio Keys,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Audio Link,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Timeline marks,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Filters,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Color Palette,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Presets,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Link Null / Camera,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Shift Keyframes,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Sequence,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Duplicate Layers,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Split Text,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Reverse Keyframes,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Adjustment Layer,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Extend Layer,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),AI Frame Interpolation,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),3D Labs,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),3D Text,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Camera,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Materials,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Textures,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),3D Graph,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Video Effects,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Effect Browser,20,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Timeline marks,68,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Beat Maker,68,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Audio Keys,68,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Audio Link,68,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Place at the playhead · rename · color · visibility,69,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Automatic audio analysis · All / Bass / Mid / High,69,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),"Drive numeric effect parameters, not timeline marks",69,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Drive transforms and opacity with audio,69,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),Full,83,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),1/2,83,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),1/4,83,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),1/8,83,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),1/12,83,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubToolRoutes,String array member (option/category candidate),AUTO,83,toolchain_local/studio/EditorsHubToolRoutes.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubWorkspace,String array member (option/category candidate),All,54,toolchain_local/studio/EditorsHubWorkspace.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubWorkspace,String array member (option/category candidate),Video,54,toolchain_local/studio/EditorsHubWorkspace.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubWorkspace,String array member (option/category candidate),Audio,54,toolchain_local/studio/EditorsHubWorkspace.java,Static option candidate; not an independent feature or runtime proof
+EditorsHubWorkspace,String array member (option/category candidate),Photo,54,toolchain_local/studio/EditorsHubWorkspace.java,Static option candidate; not an independent feature or runtime proof
