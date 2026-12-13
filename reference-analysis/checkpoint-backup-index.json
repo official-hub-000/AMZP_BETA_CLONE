@@ -1,0 +1,259 @@
+{
+  "groups": [
+    {
+      "batch": "003",
+      "privateDriveFileName": "EditorsHub-reference-checkpoints-003.zip",
+      "bytes": 99636783,
+      "md5": "95ca0e299bf0197eb9c6c8bc12fefe55",
+      "sizeAndChecksumVerified": true,
+      "permissionsVerified": "owner only",
+      "members": [
+        {
+          "path": "reference-checkpoints/aurea-arm64-v8a-libandroidx.graphics.path.so.zip",
+          "bytes": 7583,
+          "sha256": "75467e838038f6e52cca34e81b5deb4443cbf41b8132dc30f08ab8063ab7a7b2"
+        },
+        {
+          "path": "reference-checkpoints/aurea-arm64-v8a-libarcore_sdk_c.so.zip",
+          "bytes": 17932,
+          "sha256": "e5e7819cba3778114ca561d52d2187da552d92e868ebded629d1bf55dfd16825"
+        },
+        {
+          "path": "reference-checkpoints/aurea-arm64-v8a-libarcore_sdk_jni.so.zip",
+          "bytes": 33838,
+          "sha256": "f928401f9003cf19fccfd1eefaf5bc1904a2a6bb0541f1dcd391a8ba80bbe1dc"
+        },
+        {
+          "path": "reference-checkpoints/aurea-arm64-v8a-libimage_processing_util_jni.so.zip",
+          "bytes": 29312,
+          "sha256": "790bd45ac58a57fdf1342996574832776c0113d4d89063bee09f6aeb7994c1a0"
+        },
+        {
+          "path": "reference-checkpoints/aurea-arm64-v8a-libsurface_util_jni.so.zip",
+          "bytes": 2550,
+          "sha256": "95e36f0e874d39b42c16af1e82682b4cfd5010561450d81ab864c56a0504fb27"
+        },
+        {
+          "path": "reference-checkpoints/aurea-java-classes.zip",
+          "bytes": 13055819,
+          "sha256": "52b68a4fa9a1c538cf4c3fb99c451c30389c67a6f8e7a28dfa667b6057531009"
+        },
+        {
+          "path": "reference-checkpoints/lightroom-java-classes.zip",
+          "bytes": 5969150,
+          "sha256": "8884f3076d5276d5739419f468cecbb6911b7c1e889f30757fe7c715c99e0bb6"
+        },
+        {
+          "path": "reference-checkpoints/lightroom-java-classes2.zip",
+          "bytes": 409376,
+          "sha256": "e987684190586254008141575832ca07da5ed4e171a1b238a71c54b17b30cc19"
+        },
+        {
+          "path": "reference-checkpoints/picsart-armeabi-v7a-libbugsnag-root-detection.so.zip",
+          "bytes": 3218,
+          "sha256": "1f083a76580a6141d70a20cc822af0d8a9f5037e41b3bc0d57790bde77bf2169"
+        },
+        {
+          "path": "reference-checkpoints/picsart-armeabi-v7a-libgecore.so.zip",
+          "bytes": 5679,
+          "sha256": "e6356ac2d1e4a7a66154922817c39d287c5c4da225a5a4712afa4bf7504bbae5"
+        },
+        {
+          "path": "reference-checkpoints/picsart-java-classes.zip",
+          "bytes": 8485097,
+          "sha256": "f0e08c8bdf37df80ef9a426736ea15b1898f80377af3ae0c4fc9539e2aae58f8"
+        },
+        {
+          "path": "reference-checkpoints/picsart-java-classes2.zip",
+          "bytes": 466556,
+          "sha256": "fc6b103f7fe6d22efb3e612a7ef53dc4f3df5d5dfc30e6183e5483b8c1085357"
+        },
+        {
+          "path": "reference-checkpoints/picsart-java-classes3.zip",
+          "bytes": 8985100,
+          "sha256": "5514f678637925c6d09dc359b6659a1524555ea8095d150260ad4a6d288eae42"
+        },
+        {
+          "path": "reference-checkpoints/picsart-java-classes4.zip",
+          "bytes": 9259512,
+          "sha256": "9cf4f2336aaa98bf8a198acebadc32d8003ec565a8688f758844c8a67465a241"
+        },
+        {
+          "path": "reference-checkpoints/picsart-java-classes5.zip",
+          "bytes": 9145521,
+          "sha256": "e59995ebd02ce0490a6641f1eec02edffab489d11bc9c8f25dc46c08d35e22c9"
+        },
+        {
+          "path": "reference-checkpoints/picsart-java-classes6.zip",
+          "bytes": 10958472,
+          "sha256": "1bd8fcea7588b643fe0170c968daf2bf5deda34d2922b1aab271028c11710f1f"
+        },
+        {
+          "path": "reference-checkpoints/picsart-java-classes7.zip",
+          "bytes": 11611590,
+          "sha256": "4bf35a07a8afb5d32087017828aa44ad004e5e462ebc8745b75d5378881b7813"
+        },
+        {
+          "path": "reference-checkpoints/picsart-java-classes8.zip",
+          "bytes": 13252024,
+          "sha256": "9e5c00d93cff7fd7824def9c5c1e51000bfc6e1e7550d29f3c2901ab59e29288"
+        },
+        {
+          "path": "reference-checkpoints/picsart-java-classes9.zip",
+          "bytes": 7931396,
+          "sha256": "9d30c98f151e2120ffa7e15df8cc5072b2b6e3027cbd90a6d65df4ede8776190"
+        }
+      ]
+    },
+    {
+      "batch": "004",
+      "privateDriveFileName": "EditorsHub-reference-checkpoints-004.zip",
+      "bytes": 79046372,
+      "md5": "bec581dc21ac3f791640bb2a0c086979",
+      "sizeAndChecksumVerified": true,
+      "permissionsVerified": "owner only",
+      "members": [
+        {
+          "path": "reference-checkpoints/aurea-arm64-v8a-libaurea.so.zip",
+          "bytes": 1600,
+          "sha256": "9a864055c8b6cb926e7c666f211f9e7b54e9819028ca941193fe9f2e0090460e"
+        },
+        {
+          "path": "reference-checkpoints/aurea-arm64-v8a-libc++_shared.so.zip",
+          "bytes": 43115,
+          "sha256": "b41ecd9c812ab57d8e494f1d4c403d4f49dcf47cfc7360e9daa5b107d5f4d366"
+        },
+        {
+          "path": "reference-checkpoints/aurea-arm64-v8a-libxeno_native.so.zip",
+          "bytes": 1484,
+          "sha256": "9b94796edae46383a4273c6e7c34e6b24b702279e9b5fa040b9c4eb4fceb8526"
+        },
+        {
+          "path": "reference-checkpoints/lightroom-arm64-v8a-libabsl_log_internal_nullguard.so.zip",
+          "bytes": 1729,
+          "sha256": "8e7d3fe3be0cc71b597d5106fc0fc3053cf612b8e1d075cf54333f9cedc9d98e"
+        },
+        {
+          "path": "reference-checkpoints/lightroom-arm64-v8a-libabsl_string_view.so.zip",
+          "bytes": 1660,
+          "sha256": "6d235b3a0e6f10da510c876cba241ca8b0cac91cd1687ef4a8aa3d9889299a50"
+        },
+        {
+          "path": "reference-checkpoints/lightroom-arm64-v8a-libabsl_tracing_internal.so.zip",
+          "bytes": 1783,
+          "sha256": "7c1695309bed18206bd4ef00f8bf7fdcf18411240f4e2bb95c8eb82260484a48"
+        },
+        {
+          "path": "reference-checkpoints/lightroom-arm64-v8a-libabsl_utf8_for_code_point.so.zip",
+          "bytes": 2076,
+          "sha256": "6c0fd8e395bf0f65a09884ccf45e0a611d2f29086c2ae8288bd56cd39176a2a1"
+        },
+        {
+          "path": "reference-checkpoints/lightroom-java-classes3.zip",
+          "bytes": 9169392,
+          "sha256": "d3080d4f6c551eaf3aeffdb74ddf7f22dfa92b010599150df93f583a3c7e25fe"
+        },
+        {
+          "path": "reference-checkpoints/lightroom-java-classes4.zip",
+          "bytes": 5144834,
+          "sha256": "59c24d38901d53684f45e88126cfaad9dd842e1e835f9341495074127dd06e34"
+        },
+        {
+          "path": "reference-checkpoints/lightroom-java-classes5.zip",
+          "bytes": 6201686,
+          "sha256": "d4ed26f5b2753b0b9c43c1dc79748823d1b3aeb9f015161ca54d1d3b400cf9cf"
+        },
+        {
+          "path": "reference-checkpoints/lightroom-java-classes6.zip",
+          "bytes": 6163888,
+          "sha256": "2b663a47d412653f86521a362d3b2d8d09673a5d6c1b374a6dadd84c4911df77"
+        },
+        {
+          "path": "reference-checkpoints/lightroom-java-classes7.zip",
+          "bytes": 5633,
+          "sha256": "c0b8626e1576f3f74649e50f399d14e5b6f07dbc7ea37f94e10e16fc01fdf9a4"
+        },
+        {
+          "path": "reference-checkpoints/lightroom_nested-java-classes.zip",
+          "bytes": 6059903,
+          "sha256": "5eb058ccb346a8a24987ece94650cd415d14bca0fe25a3db4f413fa72f59dab2"
+        },
+        {
+          "path": "reference-checkpoints/lightroom_nested-java-classes2.zip",
+          "bytes": 412192,
+          "sha256": "48351c81c4b5894eed6d21b382e1cd966f97b6465a5fec9dd3d560be9e5e1ae1"
+        },
+        {
+          "path": "reference-checkpoints/lightroom_nested-java-classes3.zip",
+          "bytes": 6178490,
+          "sha256": "545730882e8861ffa622041be4442398dfd32fb458c3d6f8f83c197619970d8d"
+        },
+        {
+          "path": "reference-checkpoints/lightroom_nested-java-classes4.zip",
+          "bytes": 5218768,
+          "sha256": "ea42174bcd0350f7411db532c087261a04c71dbffcaa35f9a854daeefa90d3ed"
+        },
+        {
+          "path": "reference-checkpoints/lightroom_nested-java-classes5.zip",
+          "bytes": 6299231,
+          "sha256": "988416a8f519c4a02521dd97a9cbcafda7da1db8991de62445a28deab7268e94"
+        },
+        {
+          "path": "reference-checkpoints/lightroom_nested-java-classes6.zip",
+          "bytes": 6261363,
+          "sha256": "d12a0e76b5c36111403783a9534fb1dd382d1510e4368e6d26d4fe72c13c835d"
+        },
+        {
+          "path": "reference-checkpoints/nova-arm64-v8a-libandroidx.graphics.path.so.zip",
+          "bytes": 7118,
+          "sha256": "4055a2489ac9e19929d0e4de008cfd9031b3e11f643d9ff27da58fb0cb98f638"
+        },
+        {
+          "path": "reference-checkpoints/nova-arm64-v8a-libpython.so.zip",
+          "bytes": 1677,
+          "sha256": "2544741ba7e24d504fe800f3424abe434afb4b500b8a78e1722f46b1b65c9150"
+        },
+        {
+          "path": "reference-checkpoints/nova-armeabi-v7a-libandroidx.graphics.path.so.zip",
+          "bytes": 10333,
+          "sha256": "9bf7f4d2c71e5dae171c9dbf43f3af5fd7089576283a1a56d6b5e99c5d2f2a4b"
+        },
+        {
+          "path": "reference-checkpoints/nova-armeabi-v7a-libpython.so.zip",
+          "bytes": 2078,
+          "sha256": "6e12654f92c6f2b8e8df18d9bfde1adbfc9fbe7686954a9b8db8004958b0b330"
+        },
+        {
+          "path": "reference-checkpoints/nova-java-classes.zip",
+          "bytes": 10294858,
+          "sha256": "39562a5e025ac23ef02db6d5ceafff42d24492ea0c9922a36293adb4568e16a7"
+        },
+        {
+          "path": "reference-checkpoints/nova-java-classes2.zip",
+          "bytes": 11531804,
+          "sha256": "a5013fbc42614db9794ede53634bdb9e4205f5eddf31cd4670726b7fb84cc5e5"
+        },
+        {
+          "path": "reference-checkpoints/picsart-arm64-v8a-libbugsnag-root-detection.so.zip",
+          "bytes": 2245,
+          "sha256": "7fee83f5408d9605236d6c5680bc667750443a8352ece212ee1c17b17eb5df45"
+        },
+        {
+          "path": "reference-checkpoints/picsart-arm64-v8a-libsmudgetool.so.zip",
+          "bytes": 3630,
+          "sha256": "c851c3607ade9d84343baad6096354c84494fb7709af1e7220ecd4090b6b8aa0"
+        },
+        {
+          "path": "reference-checkpoints/picsart-armeabi-v7a-libbucketfill.so.zip",
+          "bytes": 7100,
+          "sha256": "c90a67c73d3cda92b72d2907a988e1e4dfcbe63e1a19af5013ab03bcf7d0ed00"
+        },
+        {
+          "path": "reference-checkpoints/picsart-armeabi-v7a-libsmudgetool.so.zip",
+          "bytes": 5998,
+          "sha256": "933e2f53862dd4625a7caa97b310fb8b905642b4ee3b8f76de3364126c4e7bf1"
+        }
+      ]
+    }
+  ]
+}

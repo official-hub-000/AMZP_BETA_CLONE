@@ -1,0 +1,31 @@
+{
+  "app": "lightroom_nested",
+  "dex": [
+    {
+      "path": ".local/reference_recovery/lightroom_nested/dex/classes.dex",
+      "bytes": 6912916
+    },
+    {
+      "path": ".local/reference_recovery/lightroom_nested/dex/classes2.dex",
+      "bytes": 924528
+    },
+    {
+      "path": ".local/reference_recovery/lightroom_nested/dex/classes3.dex",
+      "bytes": 8835400
+    },
+    {
+      "path": ".local/reference_recovery/lightroom_nested/dex/classes4.dex",
+      "bytes": 7145088
+    },
+    {
+      "path": ".local/reference_recovery/lightroom_nested/dex/classes5.dex",
+      "bytes": 8687216
+    },
+    {
+      "path": ".local/reference_recovery/lightroom_nested/dex/classes6.dex",
+      "bytes": 7103196
+    }
+  ],
+  "libraries": [],
+  "nativeDecompilationComplete": false
+}

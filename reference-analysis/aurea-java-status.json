@@ -12,8 +12,10 @@
       "endedEpoch": 1797114695.4250689,
       "errorLogEntries": 6,
       "reportedJadxErrors": 118,
-      "checkpoint": "reference-checkpoints/aurea-java-classes.zip"
+      "checkpoint": ".local/reference_backups/003/aurea-java-classes.zip",
+      "checkpointBackup": "checkpoint003"
     }
   },
-  "fullRecoveryVerified": false
+  "fullRecoveryVerified": false,
+  "queueState": "all_dex_attempts_finished"
 }

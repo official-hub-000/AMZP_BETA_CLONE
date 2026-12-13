@@ -1,0 +1,265 @@
+{
+  "observedEpoch": 1797183295.032753,
+  "workers": [
+    {
+      "pid": 301310,
+      "script": "run_native.py",
+      "apps": [
+        "aurea",
+        "picsart",
+        "lightroom",
+        "lightroom_nested",
+        "nova"
+      ],
+      "waitForLock": false,
+      "modernApi": false
+    },
+    {
+      "pid": 302138,
+      "script": "run_native.py",
+      "apps": [
+        "nova_embedded"
+      ],
+      "waitForLock": true,
+      "modernApi": false
+    },
+    {
+      "pid": 312604,
+      "script": "native_library.py",
+      "apps": [],
+      "waitForLock": false,
+      "modernApi": false
+    },
+    {
+      "pid": 312613,
+      "script": "run_java.py",
+      "apps": [
+        "aurea",
+        "picsart",
+        "lightroom",
+        "lightroom_nested",
+        "nova"
+      ],
+      "waitForLock": false,
+      "modernApi": true
+    }
+  ],
+  "apps": {
+    "aurea": {
+      "dexInputs": 1,
+      "soEntries": 8,
+      "elfInputs": 8,
+      "java": {
+        "queueState": "all_dex_attempts_finished",
+        "attemptStates": {
+          "finished_with_errors": 1
+        },
+        "fullRecoveryVerified": false,
+        "javaFilesReported": 12383,
+        "reportedJadxErrorsKnownTotal": 118,
+        "jobsWithoutErrorCountReport": 0,
+        "jobsWithDurableCheckpointReference": 1
+      },
+      "javaModern": {
+        "queueState": "all_dex_attempts_finished",
+        "attemptStates": {
+          "incomplete": 1
+        },
+        "fullRecoveryVerified": false,
+        "javaFilesReported": 7824,
+        "reportedJadxErrorsKnownTotal": 0,
+        "jobsWithoutErrorCountReport": 1,
+        "jobsWithDurableCheckpointReference": 1
+      },
+      "native": {
+        "queueState": "queued",
+        "attemptStates": {
+          "discovered_set_processed": 5,
+          "incomplete": 3
+        },
+        "fullRecoveryVerified": false,
+        "functionLedgerStates": {
+          "recovered": 1025,
+          "no_pseudocode": 9
+        }
+      }
+    },
+    "picsart": {
+      "dexInputs": 9,
+      "soEntries": 34,
+      "elfInputs": 34,
+      "java": {
+        "queueState": "all_dex_attempts_finished",
+        "attemptStates": {
+          "finished_with_errors": 9
+        },
+        "fullRecoveryVerified": false,
+        "javaFilesReported": 75962,
+        "reportedJadxErrorsKnownTotal": 0,
+        "jobsWithoutErrorCountReport": 9,
+        "jobsWithDurableCheckpointReference": 9
+      },
+      "javaModern": {
+        "queueState": "not_started",
+        "attemptStates": {},
+        "fullRecoveryVerified": false,
+        "javaFilesReported": 0,
+        "reportedJadxErrorsKnownTotal": 0,
+        "jobsWithoutErrorCountReport": 0,
+        "jobsWithDurableCheckpointReference": 0
+      },
+      "native": {
+        "queueState": "queued",
+        "attemptStates": {
+          "discovered_set_processed": 11
+        },
+        "fullRecoveryVerified": false,
+        "functionLedgerStates": {
+          "recovered": 334,
+          "no_pseudocode": 2
+        }
+      }
+    },
+    "lightroom": {
+      "dexInputs": 7,
+      "soEntries": 133,
+      "elfInputs": 133,
+      "java": {
+        "queueState": "all_dex_attempts_finished",
+        "attemptStates": {
+          "finished_with_errors": 5,
+          "finished": 2
+        },
+        "fullRecoveryVerified": false,
+        "javaFilesReported": 32340,
+        "reportedJadxErrorsKnownTotal": 59,
+        "jobsWithoutErrorCountReport": 4,
+        "jobsWithDurableCheckpointReference": 7
+      },
+      "javaModern": {
+        "queueState": "not_started",
+        "attemptStates": {},
+        "fullRecoveryVerified": false,
+        "javaFilesReported": 0,
+        "reportedJadxErrorsKnownTotal": 0,
+        "jobsWithoutErrorCountReport": 0,
+        "jobsWithDurableCheckpointReference": 0
+      },
+      "native": {
+        "queueState": "queued",
+        "attemptStates": {
+          "discovered_set_processed": 9
+        },
+        "fullRecoveryVerified": false,
+        "functionLedgerStates": {
+          "recovered": 89
+        }
+      }
+    },
+    "lightroom_nested": {
+      "dexInputs": 6,
+      "soEntries": 0,
+      "elfInputs": 0,
+      "java": {
+        "queueState": "all_dex_attempts_finished",
+        "attemptStates": {
+          "finished_with_errors": 5,
+          "finished": 1
+        },
+        "fullRecoveryVerified": false,
+        "javaFilesReported": 32333,
+        "reportedJadxErrorsKnownTotal": 118,
+        "jobsWithoutErrorCountReport": 1,
+        "jobsWithDurableCheckpointReference": 6
+      },
+      "javaModern": {
+        "queueState": "not_started",
+        "attemptStates": {},
+        "fullRecoveryVerified": false,
+        "javaFilesReported": 0,
+        "reportedJadxErrorsKnownTotal": 0,
+        "jobsWithoutErrorCountReport": 0,
+        "jobsWithDurableCheckpointReference": 0
+      },
+      "native": {
+        "queueState": "queued",
+        "attemptStates": {},
+        "fullRecoveryVerified": false,
+        "functionLedgerStates": {}
+      }
+    },
+    "nova": {
+      "dexInputs": 2,
+      "soEntries": 24,
+      "elfInputs": 22,
+      "java": {
+        "queueState": "all_dex_attempts_finished",
+        "attemptStates": {
+          "finished_with_errors": 2
+        },
+        "fullRecoveryVerified": false,
+        "javaFilesReported": 14295,
+        "reportedJadxErrorsKnownTotal": 180,
+        "jobsWithoutErrorCountReport": 0,
+        "jobsWithDurableCheckpointReference": 2
+      },
+      "javaModern": {
+        "queueState": "running",
+        "attemptStates": {
+          "running": 1,
+          "incomplete": 1
+        },
+        "fullRecoveryVerified": false,
+        "javaFilesReported": 1132,
+        "reportedJadxErrorsKnownTotal": 0,
+        "jobsWithoutErrorCountReport": 2,
+        "jobsWithDurableCheckpointReference": 1
+      },
+      "native": {
+        "queueState": "running",
+        "attemptStates": {
+          "data_container_not_elf": 2,
+          "discovered_set_processed": 7,
+          "incomplete": 2,
+          "running": 1
+        },
+        "fullRecoveryVerified": false,
+        "functionLedgerStates": {
+          "recovered": 2105,
+          "no_pseudocode": 4
+        }
+      }
+    },
+    "nova_embedded": {
+      "dexInputs": 0,
+      "soEntries": 280,
+      "elfInputs": 280,
+      "java": {
+        "queueState": "not_started",
+        "attemptStates": {},
+        "fullRecoveryVerified": false,
+        "javaFilesReported": 0,
+        "reportedJadxErrorsKnownTotal": 0,
+        "jobsWithoutErrorCountReport": 0,
+        "jobsWithDurableCheckpointReference": 0
+      },
+      "javaModern": {
+        "queueState": "not_started",
+        "attemptStates": {},
+        "fullRecoveryVerified": false,
+        "javaFilesReported": 0,
+        "reportedJadxErrorsKnownTotal": 0,
+        "jobsWithoutErrorCountReport": 0,
+        "jobsWithDurableCheckpointReference": 0
+      },
+      "native": {
+        "queueState": "not_started",
+        "attemptStates": {},
+        "fullRecoveryVerified": false,
+        "functionLedgerStates": {}
+      }
+    }
+  },
+  "checkpointStoreBytes": 20976631,
+  "warning": "Counts describe attempts and heuristic function discovery, not correct original-source recovery. Liveness is only true at observation time."
+}

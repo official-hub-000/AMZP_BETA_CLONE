@@ -1,3 +1,8 @@
+> **Historical checkpoint review.** Workers were resumed after verified private
+> backup and disk cleanup. See `RESUMED-WORK.md` and run
+> `python reference-analysis/progress_snapshot.py` for current observations.
+> The paused states below describe the earlier review, not current liveness.
+
 # Current reference-decompilation review
 
 This review follows the request to review Aurea's nine units and start/resume

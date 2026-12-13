@@ -1,0 +1,8 @@
+{
+  "app": "lightroom_nested",
+  "tool": "angr 9.2.213",
+  "jobs": {},
+  "fullRecoveryVerified": false,
+  "queueState": "queued",
+  "childTimeoutSeconds": 180
+}

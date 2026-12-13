@@ -1,0 +1,43 @@
+{
+  "app": "nova",
+  "tool": "JADX API from jadx-mcp@1.4.1 (reports version dev)",
+  "jobs": {
+    "classes.dex": {
+      "status": "running",
+      "startedEpoch": 1797183249.2944207,
+      "attempt": 2,
+      "timeoutSeconds": 600,
+      "harnessSha256": "42174c6ea3cea01ba2e9e7c1dd129409e0e56432ad02d569a8704032b98c41ab",
+      "inputSha256": "efea454a650ba68e0caa23841f106b0f84be2db5feccde1f52fc76fd44336938",
+      "output": ".local/reference_recovery/nova/java-modern/classes-attempt-2"
+    },
+    "classes2.dex": {
+      "status": "incomplete",
+      "startedEpoch": 1797183096.1847954,
+      "inputSha256": "2bc561372d76f22c3c45bf477321d4aee604134d694ee5c791b45f0fc98fff3a",
+      "output": ".local/reference_recovery/nova/java-modern/classes2",
+      "incompleteReason": "Worker interrupted for memory-safe harness update",
+      "endedEpoch": 1797183131.938834,
+      "javaFiles": 1132,
+      "checkpoint": "reference-checkpoints/nova-java-modern-classes2.zip"
+    }
+  },
+  "fullRecoveryVerified": false,
+  "queueState": "running",
+  "attemptHistory": {
+    "classes.dex": [
+      {
+        "status": "incomplete",
+        "startedEpoch": 1797182765.9912567,
+        "inputSha256": "efea454a650ba68e0caa23841f106b0f84be2db5feccde1f52fc76fd44336938",
+        "output": ".local/reference_recovery/nova/java-modern/classes",
+        "exitCode": 1,
+        "errorLogEntries": 59,
+        "javaFiles": 6141,
+        "endedEpoch": 1797183130.9353566,
+        "checkpoint": "reference-checkpoints/nova-java-modern-classes.zip",
+        "incompleteReason": "Java heap exhausted"
+      }
+    ]
+  }
+}

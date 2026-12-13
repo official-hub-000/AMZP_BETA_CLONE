@@ -11,7 +11,8 @@
       "javaFiles": 8411,
       "endedEpoch": 1797114719.4250236,
       "errorLogEntries": 10,
-      "checkpoint": "reference-checkpoints/picsart-java-classes.zip"
+      "checkpoint": ".local/reference_backups/003/picsart-java-classes.zip",
+      "checkpointBackup": "checkpoint003"
     },
     "classes2.dex": {
       "status": "finished_with_errors",
@@ -22,7 +23,8 @@
       "javaFiles": 579,
       "endedEpoch": 1797114722.897768,
       "errorLogEntries": 1,
-      "checkpoint": "reference-checkpoints/picsart-java-classes2.zip"
+      "checkpoint": ".local/reference_backups/003/picsart-java-classes2.zip",
+      "checkpointBackup": "checkpoint003"
     },
     "classes3.dex": {
       "status": "finished_with_errors",
@@ -33,7 +35,8 @@
       "javaFiles": 8234,
       "endedEpoch": 1797114753.5598278,
       "errorLogEntries": 6,
-      "checkpoint": "reference-checkpoints/picsart-java-classes3.zip"
+      "checkpoint": ".local/reference_backups/003/picsart-java-classes3.zip",
+      "checkpointBackup": "checkpoint003"
     },
     "classes4.dex": {
       "status": "finished_with_errors",
@@ -44,7 +47,8 @@
       "errorLogEntries": 4,
       "javaFiles": 8796,
       "endedEpoch": 1797114820.2980478,
-      "checkpoint": "reference-checkpoints/picsart-java-classes4.zip"
+      "checkpoint": ".local/reference_backups/003/picsart-java-classes4.zip",
+      "checkpointBackup": "checkpoint003"
     },
     "classes5.dex": {
       "status": "finished_with_errors",
@@ -55,7 +59,8 @@
       "errorLogEntries": 1,
       "javaFiles": 11451,
       "endedEpoch": 1797114856.674802,
-      "checkpoint": "reference-checkpoints/picsart-java-classes5.zip"
+      "checkpoint": ".local/reference_backups/003/picsart-java-classes5.zip",
+      "checkpointBackup": "checkpoint003"
     },
     "classes6.dex": {
       "status": "finished_with_errors",
@@ -66,7 +71,8 @@
       "errorLogEntries": 13,
       "javaFiles": 10450,
       "endedEpoch": 1797114879.6258595,
-      "checkpoint": "reference-checkpoints/picsart-java-classes6.zip"
+      "checkpoint": ".local/reference_backups/003/picsart-java-classes6.zip",
+      "checkpointBackup": "checkpoint003"
     },
     "classes7.dex": {
       "status": "finished_with_errors",
@@ -77,7 +83,8 @@
       "errorLogEntries": 11,
       "javaFiles": 10883,
       "endedEpoch": 1797114910.172959,
-      "checkpoint": "reference-checkpoints/picsart-java-classes7.zip"
+      "checkpoint": ".local/reference_backups/003/picsart-java-classes7.zip",
+      "checkpointBackup": "checkpoint003"
     },
     "classes8.dex": {
       "status": "finished_with_errors",
@@ -88,7 +95,8 @@
       "errorLogEntries": 19,
       "javaFiles": 10459,
       "endedEpoch": 1797114950.2139678,
-      "checkpoint": "reference-checkpoints/picsart-java-classes8.zip"
+      "checkpoint": ".local/reference_backups/003/picsart-java-classes8.zip",
+      "checkpointBackup": "checkpoint003"
     },
     "classes9.dex": {
       "status": "finished_with_errors",
@@ -99,8 +107,10 @@
       "errorLogEntries": 9,
       "javaFiles": 6699,
       "endedEpoch": 1797179071.0365477,
-      "checkpoint": "reference-checkpoints/picsart-java-classes9.zip"
+      "checkpoint": ".local/reference_backups/003/picsart-java-classes9.zip",
+      "checkpointBackup": "checkpoint003"
     }
   },
-  "fullRecoveryVerified": false
+  "fullRecoveryVerified": false,
+  "queueState": "all_dex_attempts_finished"
 }

@@ -17,7 +17,8 @@
         "allOriginalFunctionsVerified": false
       },
       "endedEpoch": 1797114671.7922082,
-      "checkpoint": "reference-checkpoints/aurea-arm64-v8a-libsurface_util_jni.so.zip"
+      "checkpoint": ".local/reference_backups/003/aurea-arm64-v8a-libsurface_util_jni.so.zip",
+      "checkpointBackup": "checkpoint003"
     },
     ".local/reference_recovery/aurea/native/lib/arm64-v8a/libandroidx.graphics.path.so": {
       "status": "discovered_set_processed",
@@ -38,7 +39,8 @@
         "allOriginalFunctionsVerified": false
       },
       "endedEpoch": 1797114687.7847555,
-      "checkpoint": "reference-checkpoints/aurea-arm64-v8a-libandroidx.graphics.path.so.zip"
+      "checkpoint": ".local/reference_backups/003/aurea-arm64-v8a-libandroidx.graphics.path.so.zip",
+      "checkpointBackup": "checkpoint003"
     },
     ".local/reference_recovery/aurea/native/lib/arm64-v8a/libimage_processing_util_jni.so": {
       "status": "discovered_set_processed",
@@ -59,7 +61,8 @@
         "allOriginalFunctionsVerified": false
       },
       "endedEpoch": 1797114767.088362,
-      "checkpoint": "reference-checkpoints/aurea-arm64-v8a-libimage_processing_util_jni.so.zip"
+      "checkpoint": ".local/reference_backups/003/aurea-arm64-v8a-libimage_processing_util_jni.so.zip",
+      "checkpointBackup": "checkpoint003"
     },
     ".local/reference_recovery/aurea/native/lib/arm64-v8a/libarcore_sdk_c.so": {
       "status": "discovered_set_processed",
@@ -80,7 +83,8 @@
         "allOriginalFunctionsVerified": false
       },
       "endedEpoch": 1797114833.040832,
-      "checkpoint": "reference-checkpoints/aurea-arm64-v8a-libarcore_sdk_c.so.zip"
+      "checkpoint": ".local/reference_backups/003/aurea-arm64-v8a-libarcore_sdk_c.so.zip",
+      "checkpointBackup": "checkpoint003"
     },
     ".local/reference_recovery/aurea/native/lib/arm64-v8a/libarcore_sdk_jni.so": {
       "status": "discovered_set_processed",
@@ -101,32 +105,61 @@
         "allOriginalFunctionsVerified": false
       },
       "endedEpoch": 1797114959.8995042,
-      "checkpoint": "reference-checkpoints/aurea-arm64-v8a-libarcore_sdk_jni.so.zip"
+      "checkpoint": ".local/reference_backups/003/aurea-arm64-v8a-libarcore_sdk_jni.so.zip",
+      "checkpointBackup": "checkpoint003"
     },
     ".local/reference_recovery/aurea/native/lib/arm64-v8a/libc++_shared.so": {
       "status": "incomplete",
-      "startedEpoch": 1797114624.9706979,
+      "startedEpoch": 1797181937.092714,
       "inputSha256": "cd61762848882a16c8244c964a6f396c0caa0b440588a210ce9cc4ab0e6d9f0c",
       "output": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libc++_shared.so.analysis",
-      "exitCode": 1,
-      "endedEpoch": 1797114625.7053747
+      "exitCode": "timeout",
+      "progress": {
+        "library": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libc++_shared.so",
+        "phase": "decompiling",
+        "complete": false,
+        "startedEpoch": 1797181937.8734198,
+        "discoveredFunctions": 4187,
+        "processed": 243,
+        "recovered": 243,
+        "failed": 0,
+        "updatedEpoch": 1797182116.7311804
+      },
+      "endedEpoch": 1797182117.1369393,
+      "checkpoint": "reference-checkpoints/aurea-arm64-v8a-libc++_shared.so.zip"
     },
     ".local/reference_recovery/aurea/native/lib/arm64-v8a/libxeno_native.so": {
       "status": "incomplete",
-      "startedEpoch": 1797114625.706512,
+      "startedEpoch": 1797182133.5813465,
       "inputSha256": "c0b36a1083803fcc7f7ade803120eb76e34eb2df07cf6af91ddbe25db400e2e2",
       "output": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libxeno_native.so.analysis",
-      "exitCode": 1,
-      "endedEpoch": 1797114626.63614
+      "exitCode": "timeout",
+      "progress": {
+        "library": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libxeno_native.so",
+        "phase": "discovering_functions",
+        "complete": false,
+        "startedEpoch": 1797182135.1114225
+      },
+      "endedEpoch": 1797182313.6392446,
+      "checkpoint": "reference-checkpoints/aurea-arm64-v8a-libxeno_native.so.zip"
     },
     ".local/reference_recovery/aurea/native/lib/arm64-v8a/libaurea.so": {
       "status": "incomplete",
-      "startedEpoch": 1797114626.6371152,
+      "startedEpoch": 1797182337.8766298,
       "inputSha256": "dff46412a1f953790d93daef773fe17f730ab3da7d5fea4a6696651915043589",
       "output": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libaurea.so.analysis",
       "exitCode": 1,
-      "endedEpoch": 1797114627.3657787
+      "progress": {
+        "library": ".local/reference_recovery/aurea/native/lib/arm64-v8a/libaurea.so",
+        "phase": "discovering_functions",
+        "complete": false,
+        "startedEpoch": 1797182338.652478
+      },
+      "endedEpoch": 1797182488.1826808,
+      "checkpoint": "reference-checkpoints/aurea-arm64-v8a-libaurea.so.zip"
     }
   },
-  "fullRecoveryVerified": false
+  "fullRecoveryVerified": false,
+  "queueState": "queued",
+  "childTimeoutSeconds": 180
 }

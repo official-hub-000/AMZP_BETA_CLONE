@@ -21,7 +21,8 @@
         "allOriginalFunctionsVerified": false
       },
       "endedEpoch": 1797179122.3732553,
-      "checkpoint": "reference-checkpoints/picsart-armeabi-v7a-libbugsnag-root-detection.so.zip"
+      "checkpoint": ".local/reference_backups/003/picsart-armeabi-v7a-libbugsnag-root-detection.so.zip",
+      "checkpointBackup": "checkpoint003"
     },
     ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libgecore.so": {
       "status": "discovered_set_processed",
@@ -42,25 +43,200 @@
         "allOriginalFunctionsVerified": false
       },
       "endedEpoch": 1797179127.5446568,
-      "checkpoint": "reference-checkpoints/picsart-armeabi-v7a-libgecore.so.zip"
+      "checkpoint": ".local/reference_backups/003/picsart-armeabi-v7a-libgecore.so.zip",
+      "checkpointBackup": "checkpoint003"
     },
     ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libsmudgetool.so": {
-      "status": "incomplete",
-      "startedEpoch": 1797114628.8875241,
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797182117.1462588,
       "inputSha256": "96af4595cfbec6d05bd318ac3ebcccfd1955f111768a62b77b4f23e8a287d10c",
       "output": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libsmudgetool.so.analysis",
-      "exitCode": 1,
-      "endedEpoch": 1797114629.6665022
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libsmudgetool.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797182118.8969905,
+        "discoveredFunctions": 66,
+        "processed": 66,
+        "recovered": 66,
+        "failed": 0,
+        "updatedEpoch": 1797182126.860626,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797182127.8033907,
+      "checkpoint": "reference-checkpoints/picsart-armeabi-v7a-libsmudgetool.so.zip"
     },
     ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libbucketfill.so": {
-      "status": "interrupted",
-      "startedEpoch": 1797114629.6670377,
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797182313.6433246,
       "inputSha256": "10b5dac06e8de76e3a48b2cfcc86973ab4fd9659ebbd7e12a8b5a83bbdbc994f",
       "output": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libbucketfill.so.analysis",
-      "interruptionReason": "No native worker remains alive; stale running state reconciled during review"
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libbucketfill.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797182314.5320385,
+        "discoveredFunctions": 37,
+        "processed": 37,
+        "recovered": 37,
+        "failed": 0,
+        "updatedEpoch": 1797182322.939211,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797182323.346174,
+      "checkpoint": "reference-checkpoints/picsart-armeabi-v7a-libbucketfill.so.zip"
+    },
+    ".local/reference_recovery/picsart/native/lib/arm64-v8a/libbugsnag-root-detection.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797182488.184392,
+      "inputSha256": "a6b4f976cd2de3eaf8efe7d636344b8ba7cd4e67b9f235640af808fd92f4ad4f",
+      "output": ".local/reference_recovery/picsart/native/lib/arm64-v8a/libbugsnag-root-detection.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/arm64-v8a/libbugsnag-root-detection.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797182488.9263113,
+        "discoveredFunctions": 8,
+        "processed": 8,
+        "recovered": 8,
+        "failed": 0,
+        "updatedEpoch": 1797182489.8416631,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797182490.1235216,
+      "checkpoint": "reference-checkpoints/picsart-arm64-v8a-libbugsnag-root-detection.so.zip"
+    },
+    ".local/reference_recovery/picsart/native/lib/arm64-v8a/libsmudgetool.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797182498.823649,
+      "inputSha256": "2ef8e586c862e8b7d296441f943bb18f0290c660829972f979e8da3324f8a08d",
+      "output": ".local/reference_recovery/picsart/native/lib/arm64-v8a/libsmudgetool.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/arm64-v8a/libsmudgetool.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797182499.5615153,
+        "discoveredFunctions": 9,
+        "processed": 9,
+        "recovered": 9,
+        "failed": 0,
+        "updatedEpoch": 1797182502.8336473,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797182503.104185,
+      "checkpoint": "reference-checkpoints/picsart-arm64-v8a-libsmudgetool.so.zip"
+    },
+    ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libimagepipeline.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797182541.5609982,
+      "inputSha256": "0fb5021bcf1cbb6c10630732560bb80bad7187c8b8391e6c001b3f892fa613d5",
+      "output": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libimagepipeline.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libimagepipeline.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797182542.3063424,
+        "discoveredFunctions": 46,
+        "processed": 46,
+        "recovered": 46,
+        "failed": 0,
+        "updatedEpoch": 1797182548.4456964,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797182548.758049,
+      "checkpoint": "reference-checkpoints/picsart-armeabi-v7a-libimagepipeline.so.zip"
+    },
+    ".local/reference_recovery/picsart/native/lib/arm64-v8a/libbucketfill.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797182731.2612283,
+      "inputSha256": "48fb250cd08e8278e3267b27115f330b46a35fafc9cd6f48c29af7b2226f1fcb",
+      "output": ".local/reference_recovery/picsart/native/lib/arm64-v8a/libbucketfill.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/arm64-v8a/libbucketfill.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797182732.419044,
+        "discoveredFunctions": 13,
+        "processed": 13,
+        "recovered": 13,
+        "failed": 0,
+        "updatedEpoch": 1797182740.8841672,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797182741.24796,
+      "checkpoint": "reference-checkpoints/picsart-arm64-v8a-libbucketfill.so.zip"
+    },
+    ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libandroidx.graphics.path.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797182781.2743006,
+      "inputSha256": "41399eba6fc2a60f6f14642375c1824f3cf25eb8fec7397d753730a3ceda3e2b",
+      "output": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libandroidx.graphics.path.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libandroidx.graphics.path.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797182783.1313374,
+        "discoveredFunctions": 61,
+        "processed": 61,
+        "recovered": 61,
+        "failed": 0,
+        "updatedEpoch": 1797182806.761397,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797182807.9913924,
+      "checkpoint": "reference-checkpoints/picsart-armeabi-v7a-libandroidx.graphics.path.so.zip"
+    },
+    ".local/reference_recovery/picsart/native/lib/arm64-v8a/libgecore.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797182941.583941,
+      "inputSha256": "00862b383363db39e39531d3ec9f97f4ff39988dbd859bbac5efc3932b1bc7f5",
+      "output": ".local/reference_recovery/picsart/native/lib/arm64-v8a/libgecore.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/arm64-v8a/libgecore.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797182942.654794,
+        "discoveredFunctions": 12,
+        "processed": 12,
+        "recovered": 11,
+        "failed": 1,
+        "updatedEpoch": 1797182946.339657,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797182946.7698321,
+      "checkpoint": "reference-checkpoints/picsart-arm64-v8a-libgecore.so.zip"
+    },
+    ".local/reference_recovery/picsart/native/lib/arm64-v8a/libimagepipeline.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797183128.2495906,
+      "inputSha256": "1b377992e4256fa9398ec057722f84a359c7d588e570c8a41f51d930c19ece7d",
+      "output": ".local/reference_recovery/picsart/native/lib/arm64-v8a/libimagepipeline.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/arm64-v8a/libimagepipeline.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797183129.0169265,
+        "discoveredFunctions": 20,
+        "processed": 20,
+        "recovered": 20,
+        "failed": 0,
+        "updatedEpoch": 1797183133.7747164,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797183134.049888,
+      "checkpoint": "reference-checkpoints/picsart-arm64-v8a-libimagepipeline.so.zip"
     }
   },
   "fullRecoveryVerified": false,
-  "queueState": "paused",
-  "pauseReason": "Worker stopped at free disk below 600 MiB safety threshold; native tool installation removed to recover space, reinstall from lock before restart"
+  "queueState": "queued",
+  "childTimeoutSeconds": 180
 }

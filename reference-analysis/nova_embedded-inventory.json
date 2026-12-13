@@ -1,0 +1,2546 @@
+{
+  "app": "nova_embedded",
+  "dex": [],
+  "libraries": [
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/libffi.so",
+      "abi": "arm64-v8a",
+      "bytes": 85912,
+      "sha256": "8855ba6dc12e9abf40729481a7a99aa391ac7b2e77bad4fbe0bb51cd66216c0e",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 20
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/libexpat.so.1.11.1",
+      "abi": "arm64-v8a",
+      "bytes": 139992,
+      "sha256": "76f428ce6890c332ddc727084b20659564ef4b3d6abb7b5433be56a4576bedb6",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 71
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/libgdbm_compat.so",
+      "abi": "arm64-v8a",
+      "bytes": 10056,
+      "sha256": "f6c80e0bb1dcdf470d64a89f114fc21a7e018a520232fd635c261843f0573b18",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 19
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/engines-3/loader_attic.so",
+      "abi": "arm64-v8a",
+      "bytes": 43032,
+      "sha256": "78cbdece9fed8f28a94921c24db57ad239c9142936f53170557765061f92ef85",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/engines-3/capi.so",
+      "abi": "arm64-v8a",
+      "bytes": 3808,
+      "sha256": "252cbb89f522dfd14f187d3eb3c4163bfe8583621f65b721002a7b94d51ebc20",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/liblzma.so.5.8.1",
+      "abi": "arm64-v8a",
+      "bytes": 159272,
+      "sha256": "e391529fe9964ae3ce5ae6da670ebff43c8fcc886d268347a80862996134d6f0",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 114
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/libandroid-support.so",
+      "abi": "arm64-v8a",
+      "bytes": 20736,
+      "sha256": "739cf829511d71dafd6c67fdbb70f3f0c6048642ea2e1967790ee961fde14430",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 23
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/libmenuw.so.6.5",
+      "abi": "arm64-v8a",
+      "bytes": 27144,
+      "sha256": "345e8fde699940fd1a780f68cae348457bc50c0aada2c25ba9c9b03b2e7cc01c",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 76
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/libandroid-posix-semaphore.so",
+      "abi": "arm64-v8a",
+      "bytes": 7016,
+      "sha256": "bee8c749ff4a87c06c4f6316a380f179f607de7d904418a20d879eea74be345e",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 6
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/libz.so.1.3.1",
+      "abi": "arm64-v8a",
+      "bytes": 71984,
+      "sha256": "48e2185711efd2aaecbcef631660ad1dda03cfdfe936341e591fefcecd6cbc2d",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 88
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/ossl-modules/legacy.so",
+      "abi": "arm64-v8a",
+      "bytes": 114952,
+      "sha256": "1633affb938cec4647a1f92e00b98087989cc3a17bab2eeb99721d8269166c6c",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/libhistory.so.8.3",
+      "abi": "arm64-v8a",
+      "bytes": 38480,
+      "sha256": "60a77e2dacd83c89bb5c7cfad008a648039f6cf18f37fa5131c6406a6fe4871c",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 61
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/libformw.so.6.5",
+      "abi": "arm64-v8a",
+      "bytes": 64096,
+      "sha256": "b6ced4df0ade378a040bc2f4a092217ff116c8e0ccdd20c05b60052564d18a16",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 102
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/libpanelw.so.6.5",
+      "abi": "arm64-v8a",
+      "bytes": 10976,
+      "sha256": "eae0b30b3fbd587156fe0c20d09288ee41c0da0ce61e95ba90f38a14c96e79d3",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 18
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/libpython3.so",
+      "abi": "arm64-v8a",
+      "bytes": 4096,
+      "sha256": "a2af9b07c3db7b2caf687ef4e24908028457923a6f98f18e02f4223f3ab46b10",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 0
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/libbz2.so.1.0.8",
+      "abi": "arm64-v8a",
+      "bytes": 50328,
+      "sha256": "667055cac259f6a9404a24a6e927f410e2f41141709d27d5cce0071cbf525407",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 33
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/libssl.so.3",
+      "abi": "arm64-v8a",
+      "bytes": 873736,
+      "sha256": "4fb936d4d41591f0aece711e78c32e51150650cd3d7827c38a65b44db6ed1f48",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 584
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/libsqlite3.so.3.50.4",
+      "abi": "arm64-v8a",
+      "bytes": 1148040,
+      "sha256": "8683753748f60f4f135c6efd28e1c708a36a3401498371aa1a8730a30cb14c51",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 334
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/libcrypt.so",
+      "abi": "arm64-v8a",
+      "bytes": 17104,
+      "sha256": "bf078ced08880508974c8ab9d68d12d320842e422fb6ec496f5b892e5d701262",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 7
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/libreadline.so.8.3",
+      "abi": "arm64-v8a",
+      "bytes": 321952,
+      "sha256": "14acf18f2ac07d84d00bdba7645acf8274749570d9a2b8b23f451f697c89b813",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 537
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/libc++_shared.so",
+      "abi": "arm64-v8a",
+      "bytes": 1253544,
+      "sha256": "e2c8b96cca9bd385a5eafda4648b5d8434fa84ce3f836f4d5790a0307b1728af",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1585
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_posixshmem.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 9272,
+      "sha256": "964e8a1553b6b661d3d2c4dcfa9b90097fa58043e8e4c8705877ca55a51d3301",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_testbuffer.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 41104,
+      "sha256": "91a1a656e358af1fe3163db997870b9195f512c65533689605fea9ccbb91981c",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_multibytecodec.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 39832,
+      "sha256": "b454a969f085203835941cc755776fc65ec89c279805e8f611f1ec8650d79df0",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/select.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 29272,
+      "sha256": "2dfaea3b6a2bf6ce51e3034d96870d92f169a6206b150aa60d7238b095f23830",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_opcode.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 7104,
+      "sha256": "d5d2fd1bf82b4d3a0e1e2b77b66fa1a628681af9ee06d915e82a9a5f850747cb",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_sha3.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 29248,
+      "sha256": "8ea75ef09c521a4ca3defafdbd33a7ae7b4689839fec1585664aee806cfcddb4",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_dbm.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 16120,
+      "sha256": "dcd178b0d4dec575069ea57a7e3d544b854389cb39e81b4ad8d0b90d9537ab83",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_codecs_iso2022.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 21976,
+      "sha256": "1bd2297b5df053694d0afa8b5b5e2af8237304325a84102224ed2ebb8d8e154e",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_json.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 37672,
+      "sha256": "f7d88cf3ba5233b17b68ffaab0d0b5e2117da93cc0cbb0e62bcf9001d56111d0",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_codecs_cn.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 146800,
+      "sha256": "3e1203d6e1673ab99073ab9747f4dffc1f3b2671b87f86a489a513a6808b2eb6",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_elementtree.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 73632,
+      "sha256": "c33e5ff9b6ed8e44066733f1f81cf0826e2de1272ead0a8ef501e12bad8845bb",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_codecs_tw.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 109264,
+      "sha256": "4e558fb283686139e50abb9973ea2e53c88dc9342032143819ac673dafe6c286",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/grp.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 11792,
+      "sha256": "6cc8ebd2df4fa06dfba8457113c415389500ae19bbb278c36a7f394f3c5fa566",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_bisect.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 15728,
+      "sha256": "7127f24057b086b68ff84805a268a127e34b495163e08701756f48b8a116ed02",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_ssl.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 217064,
+      "sha256": "e6e4c10c627097aa152ec39e1c0996427dd868fff4d3085e558eb0ca7021681a",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_csv.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 36584,
+      "sha256": "95d4073137c9472e9c50082b09da6948e594ce5344d356fe7331dca4b9cfa6d4",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_lzma.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 35064,
+      "sha256": "914b20ecbcd9eaf7ce9c3732b9c05a774aadc5a621e089fee2682ea281794f7e",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/ossaudiodev.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 29840,
+      "sha256": "5b90fc13f97b8c1eacef5a9477a202e7654e90ec5a2d98e20e2078561df60850",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_contextvars.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 5312,
+      "sha256": "d9b60f82be27fd4cca78c2f257845275837813796811c4a116829c3a1c03dbe7",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/mmap.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 25472,
+      "sha256": "eba09dc4c1204e8a67ba540984a15a651f00751cfdc9e29234463382df9c2e04",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_md5.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 18104,
+      "sha256": "04800447bcc2ac6d282129681c828d47277e9a12a41aa8b4e2414ce1de8e47ec",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_codecs_kr.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 133872,
+      "sha256": "54619837424ef8f60f4b452091ecd925a1b78ad9e914037f7feafb66fb9f9622",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_asyncio.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 68760,
+      "sha256": "50abbdae88a26f870c8d5e8c8e0d825b192fe7222caec47a605ae66c22b2d2c4",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_datetime.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 109320,
+      "sha256": "80f565d8ba073418e4dd32bff6622548ec8ccd51d7341e956803eda098a3d5bf",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/array.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 56912,
+      "sha256": "d63f526eebf5e90e4b3e090f050399b6fb1a74d72b9279ac41ac62966bc022dd",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/resource.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 14040,
+      "sha256": "991d7b1155d12683d2dd8489d8bf20b1495b379e662f628437f1903689aba936",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/audioop.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 43512,
+      "sha256": "652473011627886bb3606ec22918463793555fb78ecfc75b087bd99d549a77ca",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/xxsubtype.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 9984,
+      "sha256": "ed7ff661638dd66aaec876ed3295136c6bee66f395169f59684c7ffb30bfcd19",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/fcntl.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 16024,
+      "sha256": "36256419c46780c0a3be2c3fb3bc74929c5cc1ab06847b46c1fc91a9dd6f2b84",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_hashlib.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 53440,
+      "sha256": "000426da137f665fe6ac5859deae33c6f6b71c04c46c6ad8fea2c04726f61d2e",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_posixsubprocess.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 18640,
+      "sha256": "a1c985cd0127d1d93cba1c0e09c0827542b57e6aa011d82c03f3ce7e749a94b5",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_testcapi.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 411816,
+      "sha256": "d01be27d58bbf65640429783c9ddb7b80d25af94d4e77dffe92bc137e76a37de",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_xxtestfuzz.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 13032,
+      "sha256": "daeffd1b64ae110e62eb0b0d8d2f2f9d53119818d70e6b353bb595011e6a463c",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/syslog.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 12888,
+      "sha256": "dce1f6ffce31cb1e8a06a469bbb06e64164affad837d0f6285fc5d1ef7777074",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/xxlimited_35.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 10152,
+      "sha256": "372e5389776326810d08054f4591e2f238690982158545c762e3fc49c0cf13f5",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_sha1.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 15736,
+      "sha256": "11167512ece62f093191e3f8dbc9deb74f82726d2bee80bce8b768602b119cf8",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/cmath.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 32352,
+      "sha256": "9fc1f3611a0477fcc6c9f80215cd7534bc29699b8a68e7f6baf71020a20aee24",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_pickle.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 119720,
+      "sha256": "a4a6e997395086f7b70c3689a38762433481be342e6c4f90df9f6fdef45dc755",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/termios.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 28072,
+      "sha256": "3f2302cd290587c706be532e4642ef20fa1afca22e333e3fc37ce3b4db1349d2",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/xxlimited.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 10968,
+      "sha256": "9d8ca6528f01e5b855d3aa76dccb98b212d5134a716f678eccfbe4a97cc19ada",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_curses.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 128920,
+      "sha256": "eb4160afb94f39d358f0a33e4ea0d12ea2670557a242e2a1e2c35351ce325be6",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_sha2.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 46496,
+      "sha256": "2235248e088ec1f2018d927ab4800f5d47003eb68f5414cd7c0a1445a2419e37",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_ctypes.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 131008,
+      "sha256": "3e3502b9cd6ed468b91b2377e716a20cf13bd7d1204ee74c668eab81b4ce8987",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_socket.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 100784,
+      "sha256": "734dea085393f2c6d6f8f4ce72218590de8d85df18ffc491851d57dd9926ecfd",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_xxsubinterpreters.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 17656,
+      "sha256": "02c989e77573db366593031a5088fe75385184c716ac08f0abca6ff3c938d03c",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_testsinglephase.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 11464,
+      "sha256": "449097c2e32ac4dfff5cfc7669c7dad44dc39fa1daa1e62c4d4dd8587d983f6b",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 5
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_zoneinfo.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 34112,
+      "sha256": "091e16b39571c238159711398d142950fc609199803317f7784a5f2b83c11edb",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_testimportmultiple.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 4960,
+      "sha256": "a3f763ba551fb66292d1c7b3f54622b060e597cc2ed28147e0e56298c5387474",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 3
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/math.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 65448,
+      "sha256": "9be9f975afa294022b6cfe9bdba1b83ed1ba6bd5ecd80d12d38c072e7f44311a",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_queue.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 15488,
+      "sha256": "df1bf266877734ead556db28a7b81b7d572e33079a221f964d6948a2ee86e19a",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/unicodedata.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 1126040,
+      "sha256": "ee2822f2fcdc109fb4e9821f048fb09029a561aaff11246fb73acfb726869be2",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/pyexpat.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 68472,
+      "sha256": "3cba3872bace50894023b0c3a259f1a38c82d33502221a6ec8c15dc5eb3e16ca",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_statistics.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 6952,
+      "sha256": "24c0b89c74b8497378e6a2f6cabae4f9bbc94597f0a350f71186f80e823af002",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_decimal.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 342536,
+      "sha256": "0b7d536e6387ad7d06071f080b747015cc2c6ce4519f7ef2c1e97b2141e182c4",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_lsprof.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 23344,
+      "sha256": "bd7a48ac70934d2e7cdbd5fe75ccf2470d180b2e236f5db1b0695a03de9ec673",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_ctypes_test.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 24792,
+      "sha256": "6c507953dba20aa66a778e1a8793666c64d0495f46c0dbb5594ae3337d8aad5a",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 96
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_curses_panel.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 18432,
+      "sha256": "805b649f553252b6dcf12d29c9e9ba346c8dc4e9ed73165c93ce97f33904e1bb",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_testclinic.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 59448,
+      "sha256": "b822ffae4418a8eea1992bd3900fa76b5cc7b2c9b0a79613c6569c4cfdf381f5",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_multiprocessing.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 17640,
+      "sha256": "e3074f25da5535e11e61ea729a86951f6400b6faa66551ac106a4d16c8b07fc6",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_struct.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 48144,
+      "sha256": "b221819a4387aff62c189bd65416fb075bf0de5933b820a545f08c2a4873d413",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_heapq.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 18392,
+      "sha256": "badeefb3684846297ef2e641869c1ecb5b47a531668c6088ccf73c00faf3785a",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/readline.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 31432,
+      "sha256": "1c9668317cb1a9869ae2c2580b1d57001d12aabcd63c1b367e0c3f083be96047",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_random.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 14368,
+      "sha256": "fd71aee21706c2281da4ad7dc262ebbbc32bc871f9005c821ec3205877de237d",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/zlib.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 44224,
+      "sha256": "dd18086fb5040f6c32cd4dc31d31cc673ccc5c0d170efbe94c1ad9d44c016eb0",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_sqlite3.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 119936,
+      "sha256": "c3c1a22cb29d49198f26b400c2a7cc6f64840c08686efe9b708a0ee39d855413",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_codecs_hk.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 155704,
+      "sha256": "38c84ae6265cc540f467d523b745809c953ac92b724c730cf2fdac6c2cf73da7",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_crypt.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 6448,
+      "sha256": "b8e504b91f2069d9be2f9ea02365b6620afb8503933fcb33bdf76f697403e650",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/binascii.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 25656,
+      "sha256": "8306d9fd66b816d0bbaf1bff309d2c089fc8e14beb4cff15a5dfc769ca93ade6",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_testinternalcapi.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 35872,
+      "sha256": "0e0f0d7dbabdb7e0967fda8cceccbdcbcc2cd20b40b3679aed9060765b940c5f",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_blake2.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 39744,
+      "sha256": "24b847b3adddf1dda1e3f5a79494f229b0b1324789632b95f59688c30546d644",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_testmultiphase.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 26448,
+      "sha256": "3e3b74f9cf5e2ca0e340ffeea1728f669a663bc1d01fc6d2a9b57c95af4b521d",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 29
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_bz2.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 19784,
+      "sha256": "0cc9281ce4681b2f88495a8090dad214370d5a7c5308790ce3bef0e2508879e7",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_gdbm.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 22216,
+      "sha256": "1046ec595304fdddcf4eafc2303b000748fe96d9d932d0d2c5462caec3300bf8",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_xxinterpchannels.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 28640,
+      "sha256": "6d220134919c3bcb32f4b17aef09f78b390e8d93171b3b954ba93604a8432895",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/lib-dynload/_codecs_jp.cpython-312.so",
+      "abi": "arm64-v8a",
+      "bytes": 262104,
+      "sha256": "a868ad3e0bb9845137d5c718b59027f4b8d01cf3d185afc66041f4dae18fd6c2",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/libncursesw.so.6.5",
+      "abi": "arm64-v8a",
+      "bytes": 383936,
+      "sha256": "947e4d73a2e84b353d644daa5be2122025e5f59f4875558286eea6f19895b939",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 779
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/libgdbm.so",
+      "abi": "arm64-v8a",
+      "bytes": 64280,
+      "sha256": "38a4de2bf30accf30a5c304e334cfc8711418fa49237d38664336493e5b3ba67",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 88
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/libpython3.12.so.1.0",
+      "abi": "arm64-v8a",
+      "bytes": 6719480,
+      "sha256": "030056e31d40c47c901f692ab3859135b232accd548b1ae5d05c119265855557",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1525
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/libcrypto.so.3",
+      "abi": "arm64-v8a",
+      "bytes": 5050512,
+      "sha256": "e99b83f2381e5e358beb3810416ae0eb83bdb6d45b7e5258ecd72ecc8511fd4b",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 5844
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Protocol/_scrypt.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 13640,
+      "sha256": "532a8254827e98eb7084ae295fd296c8e3c69452bbc67ebbe4800afa8b1cb2de",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/PublicKey/_ed25519.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 99824,
+      "sha256": "18d36ae51e3f283ae44182fdcd6379d6503aaace7fea9eab2785f2b897f04106",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 10
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/PublicKey/_curve25519.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 69568,
+      "sha256": "e73df87b8a42ac6aceba8816b5f73dc3f0fe173947784366b31d1b5bfee8475f",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 7
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/PublicKey/_ed448.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 148528,
+      "sha256": "6d3b5cde1f1bb4ac8c642102cf1e3d61f0e0dac51894df0215fcbaa293e14fd9",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 43
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/PublicKey/_curve448.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 139048,
+      "sha256": "b038dff2673dd11107c4e13cb941f1344da614050c6d4bc2fc4ff40c6b4eca9d",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 39
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/PublicKey/_ec_ws.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 844344,
+      "sha256": "849c46f893ae9fc6b0b0d8d6a7b2e312e749f753869a932204b443d09188981d",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 43
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Util/_strxor.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 7776,
+      "sha256": "af4ba7ec99db9d049cbc45ea625709780238283d24e590c464a0661268a7e5d3",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Util/_cpuid_c.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 6360,
+      "sha256": "bbcd3295af045900edde0697dc74254c75c76d9927d5378f0f86b2b1d590f839",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Math/_modexp.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 131872,
+      "sha256": "e611de844316904d86f1c6afd3f8a6b48b2477a474eb59dae3869b49b72e2141",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 33
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_MD4.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 15872,
+      "sha256": "a120c5b48a10d9e0c764dd20f337c8df2c728337b9f0a3de16c734b5fe9ad029",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 5
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_SHA384.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 33384,
+      "sha256": "fc0e597cfc73338b4dc173bcb416cde6d86ee4b8f75031deac383896406d2612",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 6
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_MD2.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 17312,
+      "sha256": "27ab6058255489429425bd1ff4954646d453c76ce117a805f32103724c13134d",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 5
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_poly1305.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 18224,
+      "sha256": "1c654052642a599edd7484b8abf1e89b7b80fea9476594b0348173b17c967974",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 4
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_keccak.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 22336,
+      "sha256": "2077e5746eda5d01bfb3cf01d9dde9799842f24e625a49a16921eec57e3d5bfc",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 7
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_SHA1.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 51520,
+      "sha256": "da95284e9d8244aa690d9c491fbe9b6d001fe3bdabd89ee99d7f4673e587eb0e",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 6
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_BLAKE2b.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 17072,
+      "sha256": "594bab0898acc150e4e5be7ab2c69e32c5f7cde91433116d80066ba87f7fae25",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 5
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_SHA256.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 31144,
+      "sha256": "6175ff6447e41ba9cfdc44b2dde33bd2f1c3d3101ed8fdad84cc4730cdd9cd69",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 6
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_SHA224.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 31152,
+      "sha256": "4decf98d253717b9061c3c1ef73820c81a7eadc903e3ac4f44421a96bcee2e1b",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 6
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_BLAKE2s.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 17160,
+      "sha256": "e79d82fc67af50e2dee1e4715226baf2d4f76ebd91e713ffe6b2bb05a70ef064",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 5
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_SHA512.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 33776,
+      "sha256": "7db5c028a200cd706ce04078a441ad0cf8f25cfb8cbbf69b29145d1843d47d54",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 6
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_RIPEMD160.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 44016,
+      "sha256": "a702a99ebb58060ca4fe5413cba7c1596dd1870bbcd2bb5a589de3e25bede9f7",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 5
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_ghash_portable.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 13136,
+      "sha256": "d2ecaaf2a0c324b46f78965e045421053477b481dccf29499390e47852af7488",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 3
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_MD5.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 25272,
+      "sha256": "4cf924b2c07b4e04b3bf31fd30755b9f91dd6934d54eee37df58ca96fc5b7eb1",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 6
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_arc2.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 24936,
+      "sha256": "b406f8653e4807b0e61065709f9b86905db5e2716d83b7a05b8aaf7ce9fb3f57",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_eksblowfish.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 44856,
+      "sha256": "36fa3dd87a22500d41f28a627b8a772177c926fa289ce47fa6896abdaad48f1b",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_blowfish.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 33376,
+      "sha256": "5876b91bb4dfcf9ad5abce708795482fd6a0f86ba47b319deda980d67c9103b3",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_ecb.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 7944,
+      "sha256": "f523ed29fbc3b65caa621ff92330fd7ad400b6b7c495e89c283180b6163b7cf2",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 4
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_cbc.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 12680,
+      "sha256": "1c5d185ebe177309c945b9e1d367b7a3a495b6d64d04ef8625bc60c73fa53307",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 4
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_cast.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 26720,
+      "sha256": "831d6194d6adab602871bf5ba7394a91dea517ecc68e4c3ddb7e732ca89fb706",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_chacha20.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 16680,
+      "sha256": "16a131d595c53dc66418177955758cb1e4bbe5c75fcb4a52e79bff5c3d785ae7",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 5
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_ARC4.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 10152,
+      "sha256": "357767aaef314e1dd2379b7a4a0dca0ebb77c6e3139e3c46bd6d67dcae6e89e8",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 3
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_des3.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 61128,
+      "sha256": "2dec1333c17d6ec7f8ffb5f869379eb190902a17d48a2cf873170a69ae2accfa",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_ctr.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 22680,
+      "sha256": "e9322f4778ffa9b8e46f64e5e13b807f1ec77443e9704b4e542f7e087f818710",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 4
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_ocb.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 23704,
+      "sha256": "5e607433ac3ba262b34fa0bdebce35a4f5733110481d33ee4b8fbb77af2691fe",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 7
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_des.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 60368,
+      "sha256": "64794119c70ec438fc297bb3806cd3438c672d35631016d8b6667d5e0946f9f1",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_ofb.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 12232,
+      "sha256": "62291c945201923360c0672e06aaf67279790b0a6c9b0ed68c4465cb20a21cd2",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 4
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_pkcs1_decode.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 27888,
+      "sha256": "f4d4276689868591600fd257b9e9fbc0a6aa42eb53478f76121b12aed73c0289",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_cfb.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 16672,
+      "sha256": "52fe80bf594baee6d25bc7a3f774207cda98d7da85ac9b995b7894b3c95759dd",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 4
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_aes.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 44424,
+      "sha256": "5cca9816984f79f3350f15f2c17f419ed3abc29498bf3c625e4ce8739eface76",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/arm64-v8a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_Salsa20.abi3.so",
+      "abi": "arm64-v8a",
+      "bytes": 14384,
+      "sha256": "0fa4a27c6fdcbcf07f122e0ba257b9b044c084db405de910a49af38c20e57274",
+      "format": "ELF",
+      "machine": "EM_AARCH64",
+      "definedFunctionSymbols": 4
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/libffi.so",
+      "abi": "armeabi-v7a",
+      "bytes": 32064,
+      "sha256": "988f1f73c7b88b3732ce58e58f162ab08612335750d5557d7c0744a478e4b8d9",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 22
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/libexpat.so.1.11.1",
+      "abi": "armeabi-v7a",
+      "bytes": 97136,
+      "sha256": "820f2d72b7ff633947f4edd65173dc0aa93fefb81d70360b41edb64fe6483e4e",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 71
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/libgdbm_compat.so",
+      "abi": "armeabi-v7a",
+      "bytes": 6664,
+      "sha256": "36c095ac01667515a3101add989a24b71e43dcf20122d924a21735af0006f35f",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 19
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/engines-3/loader_attic.so",
+      "abi": "armeabi-v7a",
+      "bytes": 28320,
+      "sha256": "92c8fa82c0d831f521d6ab8c5d1255fe57e6ceeeb5ae6371cdca680c67d2cd4d",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/engines-3/capi.so",
+      "abi": "armeabi-v7a",
+      "bytes": 2560,
+      "sha256": "28ec2460666255e89a8019faad6c4b340e021c7fbb678e192962ec703dd8fe83",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/liblzma.so.5.8.1",
+      "abi": "armeabi-v7a",
+      "bytes": 114724,
+      "sha256": "57dba1f2b5ae25738d555cc6bc87a6c23eea602315fbc228f51e77c225513c34",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 114
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/libandroid-support.so",
+      "abi": "armeabi-v7a",
+      "bytes": 17384,
+      "sha256": "2d569da2ffc5515fd4d634f22ab5d13c2686d38e8869ceed847ad3319c6bf999",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 23
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/libmenuw.so.6.5",
+      "abi": "armeabi-v7a",
+      "bytes": 17844,
+      "sha256": "f3dbb68753e3cfffc9cbba9a8e35b94955a0e97e0d9f9f8c1cae3d1608595215",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 76
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/libandroid-posix-semaphore.so",
+      "abi": "armeabi-v7a",
+      "bytes": 4620,
+      "sha256": "d64950f17e872357dd03e04dfaa76142ece4a1bea09b3f3088ecd5afb4ae91af",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 6
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/libz.so.1.3.1",
+      "abi": "armeabi-v7a",
+      "bytes": 54972,
+      "sha256": "ac7285970edfa92fb079d4b601ae46f3cc072fca37cd3d566ffefd03d528e497",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 88
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/ossl-modules/legacy.so",
+      "abi": "armeabi-v7a",
+      "bytes": 64368,
+      "sha256": "4db4efb0ebf7c3361f3119d341b8bd2cf85dcaa021c8b2ecaf02bbb2b4a41904",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/libhistory.so.8.3",
+      "abi": "armeabi-v7a",
+      "bytes": 26732,
+      "sha256": "4beb9ae3cbb22ddae0064751e6e78a870236f2cbdb54f3185efba347f2d479bf",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 61
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/libformw.so.6.5",
+      "abi": "armeabi-v7a",
+      "bytes": 36424,
+      "sha256": "7ef586e1cb9771468baaa24526a7665aaf05355d338195e641a9ffecf2e16f60",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 102
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/libpanelw.so.6.5",
+      "abi": "armeabi-v7a",
+      "bytes": 7296,
+      "sha256": "840f3979c73454ea40b4d5dc9c957ea84df465ec3b07acc532c4cd64a14c9b22",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 18
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/libpython3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 2608,
+      "sha256": "696c280470fd97c2acd4739d5f066bf86b3d1b208d64cbb82607816a5624858d",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 0
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/libbz2.so.1.0.8",
+      "abi": "armeabi-v7a",
+      "bytes": 39028,
+      "sha256": "be57216adede06f617db803d67db97a8894e61fc6b0a0856549f8621abece23f",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 33
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/libssl.so.3",
+      "abi": "armeabi-v7a",
+      "bytes": 564740,
+      "sha256": "24aaeaea9b11fe8c14dc23a479b49a83882908a5dd617e3c4d1ba4f6b39c08b2",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 584
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/libsqlite3.so.3.50.4",
+      "abi": "armeabi-v7a",
+      "bytes": 744112,
+      "sha256": "8114bd1ca7825f4983ac2b115c017fe09bd9ca34d900f33808a0b572a5a31bc8",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 334
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/libcrypt.so",
+      "abi": "armeabi-v7a",
+      "bytes": 13000,
+      "sha256": "a853e39303d1593dab4a85bd960cd63992430253f9039e470f24e358bfe28377",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 7
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/libreadline.so.8.3",
+      "abi": "armeabi-v7a",
+      "bytes": 205224,
+      "sha256": "907925d37099e7c5d1323a33645e55779f2a298e085f2637539dc782ad5c07cd",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 537
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/libc++_shared.so",
+      "abi": "armeabi-v7a",
+      "bytes": 850380,
+      "sha256": "e7e20f6e0f3f181e853cea50373ecee2ccfe95c668dce72d0999b2469c92d0e1",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1586
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_posixshmem.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 6184,
+      "sha256": "b13f6d058ecff35e7b0d39af3ff69f2168ab6b65c0a0a085f70ee6ca6577c054",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_testbuffer.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 27732,
+      "sha256": "478aa395ea27b0dee9e89e17fddf5396d126a192bd6000cda91815093cefbc22",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_multibytecodec.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 24920,
+      "sha256": "11c75649e7364e78a37d5711ae2402b013d4ac726992851fe1e20d36229cf18d",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/select.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 20180,
+      "sha256": "b60b923dcff0d96f4b3337ca8e4f447c647d18787e2df24ad66b8a8a8eefa354",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_opcode.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 4768,
+      "sha256": "6083b55d783cf5c7d231a242ac0636e9722d2e42a45620e8ab85fa089a4d3c0d",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_sha3.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 21560,
+      "sha256": "1e88c77629d4843e1849d34a89d92b71c49582598565a609e9e89cceb14c2109",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_dbm.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 10100,
+      "sha256": "a3a2f9c99867935a14d20aeb12266108798d396a49938fcd629fb8c4769610f8",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_codecs_iso2022.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 13112,
+      "sha256": "8405f86c36b6a04ebeee34c97c0464b33f91e54cdd1c140b93d62962f5c03fcb",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_json.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 24784,
+      "sha256": "f879b09f0be9950bfa90c2fe98c92d47d31899295550e3cdb702cd0173f8b827",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_codecs_cn.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 126576,
+      "sha256": "69fc7bb05cc1345e8ffd95badbf1d6c730ed1216b293fedcfe41527bbb25a977",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_elementtree.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 44664,
+      "sha256": "3d9145ed7ba258b87a33acc66d33c5aa53c42448b293fe17d1f427f4d6de0ecb",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_codecs_tw.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 94592,
+      "sha256": "dda35415bc5ecb9470a482086746e0763f1a25c22a73001898b2ee1362135e5a",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/grp.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 7844,
+      "sha256": "651f19b13dfe81b81ca5d87e574523d9e7c2b4e4f408ed5822922c9307116e07",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_bisect.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 10588,
+      "sha256": "099673cca5ecf0deae216c3372ea0d708b9d1ece777c15d7997e5737581fcb18",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_ssl.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 142500,
+      "sha256": "251cabcd99852fec383d591dd10e79ad848c4fbbc5f9843e0ea023bb9a2600a1",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_csv.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 23592,
+      "sha256": "c0a8945aad9c5a1bbbc2b1df5283b3da4c0be16257fbbe917d125b815658fed9",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_lzma.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 24640,
+      "sha256": "c3fb7660b674f2621ac6e2b02ed7163469012e53827014355162e394c7caa9c2",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/ossaudiodev.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 20868,
+      "sha256": "e0fcba13ba22e8e256da8cdb795182f28836546cfed87b880e5c0c2b17ed19ad",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_contextvars.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 3488,
+      "sha256": "1663ca62ac31399526a3a8f8c1ada168df601b08cd798fadf7bd9b98b16e4494",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/mmap.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 16972,
+      "sha256": "672c00ab7dde136b20382a28a841dce8adbc738a7656c4ad843e2f13152a7afc",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_md5.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 11176,
+      "sha256": "9142227170566e0ddde0acea42ad6a6164e8c7e81b00a0e8905dfa6773a51b8e",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_codecs_kr.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 118848,
+      "sha256": "7ae952e74fa1eacfc7f4e6d26fc95007e93b47966f6bcdf42d419b1f26019f1a",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_asyncio.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 43096,
+      "sha256": "7d3907b8e10c62d49e34954174ac8b84b20b2e6249b1e493ca2d9ccb751bcb1e",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_datetime.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 69036,
+      "sha256": "cf2f0818890867b6887ec734c999819afa9b085b69376de8dcfbb6e93483a2d8",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/array.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 36416,
+      "sha256": "6816d0541b317c0e992562dcddfdf24d84db75e2dc0e0699ed9652e8a9bb51fa",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/resource.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 9160,
+      "sha256": "400b62080f516d5345dc7ea2077003aac741c4f9896eaf52a08835f30b3d1159",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/audioop.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 30876,
+      "sha256": "e5e94627dfffd5ee2cbd422c04380d520ccfa02fa06ac908c91e298c0684585e",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/xxsubtype.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 6084,
+      "sha256": "90dda0a6449ad568badef40703a14471904de8ef4b59fd62811e46e7d7dacdf0",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/fcntl.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 12516,
+      "sha256": "135837529d8c18c5d1b859fd6f719e4263374b10c8bbb1fd4e4cc8de513ce661",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_hashlib.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 32960,
+      "sha256": "d4b7248cf6ddaaf9dd7b250f252f19c71436ff00045ef49afb03d0ee34894027",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_posixsubprocess.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 12940,
+      "sha256": "b1359632b2f88d3e14674d4b0b6fe782ad446a3535d9c4f0bc4c366d179a6152",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_testcapi.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 264364,
+      "sha256": "e1b2408490a7d82206216035e4e7b9873e3dbb02740e19ff78a5c78a73dbe0cc",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_xxtestfuzz.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 9588,
+      "sha256": "46f13d120674e3b44b8f2e4c0cd293eae210ba20324901be3ff7b759c3df5429",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/syslog.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 8824,
+      "sha256": "158f8d091cdbfefabe2052b8e712d5d0cc53aead9db82a82c671b41391cc30b0",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/xxlimited_35.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 6320,
+      "sha256": "b69287a7b5e6e1e32aeb6d51451971731ad6966eabbf57a074cfa5d0bd38c373",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_sha1.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 9560,
+      "sha256": "31b4f8657fdbbca39c824346b1edf14aa30cc4db7c2909c52a062a3e0ad2350c",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/cmath.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 26412,
+      "sha256": "e4deebb50eb587e11519f35cf33b49439cc6a1b09f957d3fe1a8058a726b0361",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_pickle.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 80884,
+      "sha256": "0bf7bfbff8debde41e45c22fef97c3d13bdc3c16be31860d3786a6d5ee7b19b6",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/termios.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 17176,
+      "sha256": "0bc326df2b09becef8c1edeb37fe64c29f236204f39d707ec94e68e4d8a3cc6e",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/xxlimited.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 6692,
+      "sha256": "231f80e13d3cb7e9071de82c410d8b3fb1c9f1d041e048c82b7ff79d1d76fabf",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_curses.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 87792,
+      "sha256": "fa522b736675be588857d85a60edbaad0120f658ea2b38a342c5c8491ce15f13",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_sha2.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 51572,
+      "sha256": "da2b65138598fa47e0ecd1c6bcbea3cfb3182b4fab9bef9a2a09cbdd883070ac",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_ctypes.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 80052,
+      "sha256": "3f65082ee1cdc240c7d00a2437ef4252660ba51290e8565f4e9d17f949e1db4a",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_socket.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 75116,
+      "sha256": "9995bc0e2b5ef7c3c49b95e594c9bddc2c21faa6bde14fa9250ac65d2301c980",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_xxsubinterpreters.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 11984,
+      "sha256": "d2b8dd6c33e108829dee9368594df075302757a36172c3c315dc0ff78acf845d",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_testsinglephase.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 7396,
+      "sha256": "9e53fdbf05714dacc317f766cdb67753b353d50470c8c17aa1877cda35665f85",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 5
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_zoneinfo.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 23032,
+      "sha256": "39e6e15ac12d56d01a179cdb568d1b2114613149a2a06c9a9e533ea4f8d13b02",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_testimportmultiple.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 3344,
+      "sha256": "7e3bb9ec0d046dde9cff5d90a22a48c5581b954aa004a3b1894b91c1851edacc",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 3
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/math.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 49164,
+      "sha256": "013d2cb83118de0798a72b949d9a4ee74e762f69fceb9425dfd40297de4384a5",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_queue.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 10020,
+      "sha256": "c32e41b5c11a0da52597129977c33847256fc9a95e11ceab428c1d82a7bfc0e5",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/unicodedata.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 1112780,
+      "sha256": "fc8356a0c4771e342f487d806252efa48c36eb2ca9fd9ee565ee6b4729b15fa7",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/pyexpat.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 40992,
+      "sha256": "8b66c3200798193cc4e7941f97e4d669d499531954c6501cb1ad1c87caf3c320",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_statistics.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 4956,
+      "sha256": "139a92b42ff49d6f8ce27f30aa233b25b0b8b5c418bea467b1081bf355196bdf",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_decimal.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 235712,
+      "sha256": "32ca483a15758e7ab6ffb807abe2f640de35953cd4a92e4d71465f82ba4a9707",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_lsprof.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 15396,
+      "sha256": "da9fdd2014fee9503e4858e19b4d1981a9a0a16c8945cec51c5dbc3dd70f5740",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_ctypes_test.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 14516,
+      "sha256": "7bf4c35476fb7d7066b47c5a6b79b9c6567c0e1f5a79aceda2f6eedb4a051eb0",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 96
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_curses_panel.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 11440,
+      "sha256": "b73a0f82e97c34cdf0304a9992a1fb18350e297dde542d30d5d29fcc8573fa27",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_testclinic.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 39180,
+      "sha256": "662359776b2daddaf85148335d209cc581631a7d6e114c6ffbac3a184f6d1042",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_multiprocessing.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 11172,
+      "sha256": "14ee17b98450e464046565ee0975033f9e92a93a089be09435a15cc6815a77d4",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_struct.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 29816,
+      "sha256": "5fef05e3dda6cf8531b5f8224b1e94571e78207acc9ecd33418f95f872459edd",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_heapq.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 13788,
+      "sha256": "affeafa7e107626a0da3243415d353d487c0db1734a6742a27ccfa21e82d029f",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/readline.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 20624,
+      "sha256": "398bd000f99305d1f094d7a28a2f91c5f53a7decc639958e5a0c9ce9f8879c19",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_random.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 9344,
+      "sha256": "df88576eeacadf5ad2c4d75e3ab3d2374779b9ac84eb66d833fabddd824aaaf2",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/zlib.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 30752,
+      "sha256": "af6ab67f64840cbe3fd87c5eaa7c59bac7bf747436e8ec2ce827aae50afed673",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_sqlite3.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 76612,
+      "sha256": "2b3c24743bca695a9907abbe7241094de94c8229a80ff502d401bb4ea05c26e2",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_codecs_hk.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 140660,
+      "sha256": "55fb9fa8f100c38f42c76f4960622c44c04960b89f6e0b7b3ccb69dc85fa1fd8",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_crypt.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 4412,
+      "sha256": "b22a2e198916dbd044f08b3270898aa1b35f75f0accdbeb454f46048d995c1a8",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/binascii.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 17308,
+      "sha256": "f2e44c848cdd05ed74e5454734178742483211558184676a355c39f65a2917e1",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_testinternalcapi.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 24264,
+      "sha256": "92969e587aca653c7266477ac3cc859540dd20fb5a27f34d09241ad2980343d3",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_blake2.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 38088,
+      "sha256": "39032a32cd2ce11a16c92c15a1687d3bc2e716c72249058dc45b0dace3a785e6",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_testmultiphase.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 16396,
+      "sha256": "2dd738c004b4d8ed17bc533155005da1267cd6203b2f1af4f9461756107b784f",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 29
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_bz2.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 13684,
+      "sha256": "a7b6c85658e15153ea42af6f775a8d97cb89b91cbdc8b1f5da3a37eea4ae3114",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_gdbm.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 14728,
+      "sha256": "802f217e060e8be50d8ba3ae9a4b272e4874edc91b7244829b64ec5b29ae12fc",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_xxinterpchannels.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 19384,
+      "sha256": "0fbd47f63a11d4ae7671e6e02989d0ff8d9325193a070a048e4c01028f65d193",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/lib-dynload/_codecs_jp.cpython-312.so",
+      "abi": "armeabi-v7a",
+      "bytes": 220564,
+      "sha256": "3d0e4a4714d712f1e3a79655faa41110dc277648c49e28e6ec895f09cb07a52a",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/libncursesw.so.6.5",
+      "abi": "armeabi-v7a",
+      "bytes": 252448,
+      "sha256": "692b74a92f76b6bd7fa150f14441d83a5cf066436ae2ca865c94156f31a687b7",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 779
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/libgdbm.so",
+      "abi": "armeabi-v7a",
+      "bytes": 43084,
+      "sha256": "0d5674d3e93e022689e3e37730dad4c36155daa4f8a6329f62ef8c3029efd4cc",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 88
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/libpython3.12.so.1.0",
+      "abi": "armeabi-v7a",
+      "bytes": 4278976,
+      "sha256": "5ce00d98840ad16ccd9ab046747ddb9ad91feee69cca04a17dfcde6e7fe6876b",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1525
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/libcrypto.so.3",
+      "abi": "armeabi-v7a",
+      "bytes": 2709520,
+      "sha256": "71d7f7d11ff361b12692af88f60ccdc53c380cfa8e5937bb1514d76a39ff32f9",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 5844
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Protocol/_scrypt.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 9904,
+      "sha256": "2a6ef71847652fbd0a4483dc32211cb85353bd2517f8d96a40f0680e4ff71048",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 1
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/PublicKey/_ed25519.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 87288,
+      "sha256": "4cf08d64632f9f8b022ffac1439d453be4d09ca7c1ab9ce2c6b867f78d7b66b7",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 10
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/PublicKey/_curve25519.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 78808,
+      "sha256": "508b7a2418b439490ab9ddb3eee414edd4bbfa1e28ea291423b0072525009613",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 7
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/PublicKey/_ed448.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 115312,
+      "sha256": "45fc6f36d66a1e94a98dc2f5ad699f9750d5a6a67a0ff05be912703e0ed8a9f2",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 43
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/PublicKey/_curve448.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 109560,
+      "sha256": "77f02cb8c3cf180f59df7b742a86e6d232ff40b34f8b93552f3a4fc2e381f684",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 39
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/PublicKey/_ec_ws.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 788180,
+      "sha256": "49f6ec25f7c896c2afaf033d5e978425ee8f2d9d0e79a3462c30c7e2b76d9ea5",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 43
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Util/_strxor.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 5584,
+      "sha256": "040d1d000a86f9290655ccfc6527d3e6d1e28a782eca5926cdfc52985e75846b",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Util/_cpuid_c.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 4624,
+      "sha256": "7095391d76331bf4f292e363c388c7dd227489d4d683ec756157132d90394e1f",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Math/_modexp.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 103568,
+      "sha256": "56383e8ce50cc25d33c0404f22b41efd43ca944b5355b19b92b63c229bc4649f",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 33
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_MD4.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 16216,
+      "sha256": "18edfb4417e6db17a3d9ff9909730dff531d23c59cc58569b9a18da7be1b39c3",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 5
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_SHA384.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 70432,
+      "sha256": "10e22a592b73dab3f0084ec9b86cc76912a2c163801fd7dfd483c49d30f104d3",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 6
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_MD2.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 11796,
+      "sha256": "f1e6c7e3cd38c9ee629a813b39d6463b938a4e48881a02b17bd1a1755c8ba5c8",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 5
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_poly1305.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 15040,
+      "sha256": "04d7dadd4003e23bf99f0c0f7e461bf322132f6ccf6d58efe3f57f357dab2352",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 4
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_keccak.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 27136,
+      "sha256": "654558403d509f5ea34060f679c7589b9701ce44aaf968756ee4bd2e77be1c51",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 7
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_SHA1.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 47044,
+      "sha256": "8c99f15474c5c4ebbfe5704fcd946b498930e3bd0fb9f7f901fcd6097a5eefa0",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 6
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_BLAKE2b.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 22676,
+      "sha256": "c3277559c909bc718f8e24897dea3e76b8ed36637ab072cbb2be6053289f2f8c",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 5
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_SHA256.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 23704,
+      "sha256": "dac4d0c1bb46fac723912ea44b0c78b734347eac249e1becaeecd258c52e6381",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 6
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_SHA224.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 23716,
+      "sha256": "37a9668601a9bd8aac8a5e40d5d3262a42fda6eb6e02d73f6749ad37e7b43945",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 6
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_BLAKE2s.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 14524,
+      "sha256": "dea9840f820c32e6dee52a515860b4ea507d41090bef74ea7ce1ffcb9f990ec1",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 5
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_SHA512.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 70708,
+      "sha256": "723b1191ee6764e06b2cadeb67ab6bf3fe9465d8c70e4e02c621a39bf64a7a40",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 6
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_RIPEMD160.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 14324,
+      "sha256": "2593b7149584ea19cdc80211d7440d41d0fd7ad2a642ee4e0947577acdbc6ab7",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 5
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_ghash_portable.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 10724,
+      "sha256": "a07adfc944da5764da0c408c688909525c683a76ba137ea8e12412b263718ae6",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 3
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Hash/_MD5.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 22132,
+      "sha256": "2741f995260500a6fadfc2beeeeeb7fd44d31fdfd09d0debed3cf0ef09297327",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 6
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_arc2.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 21572,
+      "sha256": "38b68bd31895c84431228eca9110ee0fbe0f19542e0a0061481e8f68bd94e662",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_eksblowfish.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 32016,
+      "sha256": "f47ee3c09e4db3513039cbdb98c0fbadb86dfb82f00ec1dc1076ac1728294d04",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_blowfish.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 25244,
+      "sha256": "9ada27c50f59dff0b2a19735583ce7e3ee2b43cb928aeb22fe6dbcafa75cf495",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_ecb.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 5932,
+      "sha256": "607279a8d19ac235bbb7eebe7fb4f904194c25ab930f0b21b62f2cdf04eb1d8c",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 4
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_cbc.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 8984,
+      "sha256": "f04df34f4e733baaa85820aaedb5b972eeb277dbb640a8df9a13c8d122af8b7a",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 4
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_cast.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 24116,
+      "sha256": "185ed376fb472aa15941981b2a1d1bc8664e87889365ae4aa1f597ab3433e9c3",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_chacha20.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 12464,
+      "sha256": "cefab1066422fd09a802da8cd8b5a2b5b0e1f41aa7185bf478d36cd96526e784",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 5
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_ARC4.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 8204,
+      "sha256": "7975a01ab3d336dcbb43f58f165cb3381b393ba3b512b380710643dd41108891",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 3
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_des3.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 54900,
+      "sha256": "0b8445ab9ceea9c380e9c8ad12ae83822647675413f93cc6cb7172194d6512e7",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_ctr.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 17296,
+      "sha256": "283dbe4b341247f13128c8c0cde14a37e8da3b3df60b493d3c6ba467ac56a3c3",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 4
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_ocb.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 20788,
+      "sha256": "774f33236212c67ad7de3fc1faf7ba55bb337cd66696be72e1be49619774e076",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 7
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_des.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 54740,
+      "sha256": "be4b86764c3888cbccbbffb8b1e59bb0835b216945186052a88dc6f67e7087f7",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_ofb.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 9116,
+      "sha256": "56710e9548e6f831aad1841c0322bd30a1295644bf5a2df325be54644b4957ac",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 4
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_pkcs1_decode.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 18464,
+      "sha256": "65b424921fa602bf45873c0259ac7728373fd4e73095e140fdb8bfea5e0f0509",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_cfb.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 10568,
+      "sha256": "9e7990c18c7d75e8c990689fa3c96c3dcd9ffd764b130ae658d23949b319608b",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 4
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_raw_aes.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 41472,
+      "sha256": "6844162fd28f05087aa52d18b7769717d04d3373d8f13bb7e32fe29546760da2",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 2
+    },
+    {
+      "path": ".local/reference_recovery/nova_embedded/armeabi-v7a/usr/lib/python3.12/site-packages/Cryptodome/Cipher/_Salsa20.abi3.so",
+      "abi": "armeabi-v7a",
+      "bytes": 11696,
+      "sha256": "76daf66cef98bc33490cf26306a0707c19d2cde570c04bba5e0915fb0b2d2a2d",
+      "format": "ELF",
+      "machine": "EM_ARM",
+      "definedFunctionSymbols": 4
+    }
+  ],
+  "containers": [
+    {
+      "abi": "arm64-v8a",
+      "containerSha256": "7edecb6c9bd3a94456168d44911d8aea9f917bedef90c320a29500d92ac3eb62",
+      "pythonSourceFiles": 737,
+      "pythonAstParsed": 735,
+      "pythonSyntaxErrors": 2,
+      "elfFiles": 140
+    },
+    {
+      "abi": "armeabi-v7a",
+      "containerSha256": "4d860f1434442c69f128279705806916def2b323d1b43b7fa6ada7dfab0a0571",
+      "pythonSourceFiles": 737,
+      "pythonAstParsed": 735,
+      "pythonSyntaxErrors": 2,
+      "elfFiles": 140
+    }
+  ],
+  "nativeDecompilationComplete": false,
+  "note": "Python AST parsing is static syntax inspection, not runtime or semantic verification."
+}

@@ -55,5 +55,38 @@
       "classes9.dex"
     ],
     "state": "input_verified"
+  },
+  {
+    "app": "nova",
+    "input": ".local/reference_inputs/nova.apk",
+    "bytes": 252108722,
+    "sha256": "839fd7653eb717debd25f4104e27e23be73488ecb5d12f6b1835d99404641553",
+    "zipIntegrity": "pass",
+    "splitApks": [],
+    "nativeLibrariesInOuterApk": 24,
+    "dexFiles": [
+      "classes.dex",
+      "classes2.dex"
+    ],
+    "state": "input_verified"
+  },
+  {
+    "app": "lightroom_nested",
+    "input": ".local/reference_inputs/lightroom-nested.apk",
+    "bytes": 107774170,
+    "sha256": "7bdabfeecd5c0522a552ce6861904d02349924f815a5185e2fe2edfcfea61234",
+    "zipIntegrity": "pass",
+    "parentApp": "lightroom",
+    "sourceEntry": "assets/yrf.apk",
+    "splitApks": [],
+    "dexFiles": [
+      "classes.dex",
+      "classes2.dex",
+      "classes3.dex",
+      "classes4.dex",
+      "classes5.dex",
+      "classes6.dex"
+    ],
+    "state": "input_verified"
   }
 ]

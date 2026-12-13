@@ -3,10 +3,10 @@
 This is a **new recovery run**, not verification of the missing historical run.
 Nothing here changes the EditorsHub APK or publishes third-party packages.
 
-**Latest reviewed status:** see [`CURRENT-REVIEW.md`](CURRENT-REVIEW.md) and
-`aurea-review.json`. PicsArt now has all nine root DEX attempts; Lightroom has
-three of seven. Both workers have exited at storage safety limits; saved job
-records are not evidence that anything is still running.
+**Latest work:** `RESUMED-WORK.md`. The earlier stopped snapshot remains in
+`CURRENT-REVIEW.md` as history. `progress_snapshot.py` observes real process
+identities and ledger counts; `latest-progress.json` is a point-in-time record,
+not proof of continued liveness or correct original-source recovery.
 
 ## Inputs verified
 
@@ -18,19 +18,24 @@ SHA-256 values and package sizes are in `inputs.json`.
 | --- | ---: | ---: |
 | Aurea | 1 | 8 |
 | PicsArt | 9 | 34 |
-| Lightroom | 7 | 133 |
+| Lightroom | 7 outer + 6 nested | 133 outer |
+| Nova | 2 | 22 outer ELF + 2 ZIP containers; 280 embedded ELF binaries |
 
 `*-inventory.json` is a complete inventory of root DEX and `lib/**/*.so` in the
 supplied packages, not proof that dynamically downloaded code or nested APKs
-were analyzed. Lightroom also contains `assets/yrf.apk`; that nested package is
-not yet decoded by these workers. Aurea is a split-APK set; base and arm64 split
+were analyzed. Lightroom also contains `assets/yrf.apk`; it is now separately inventoried and
+its six DEX files have classic decompilation attempts. Aurea is a split-APK set; base and arm64 split
 were both inspected. Native symbol counts are not function coverage counts.
 
 ## Current work and evidence
 
-- Java queue: Aurea → PicsArt → Lightroom; each root DEX is a separate job.
-- Native queue: Aurea → PicsArt → Lightroom; smallest libraries first per app,
-  including every supplied ABI. Java and native queues run independently.
+- Java workers support explicit app order, including Nova and Lightroom nested
+  DEX. `--modern` keeps separate API-build attempts instead of overwriting the
+  original JADX 1.1.0 outputs. See `jadx-api-toolchain.json` for its exact
+  integrity-verified unofficial distribution; it reports version `dev`.
+- Native queue is now round-robin across requested apps, smallest remaining
+  libraries first. `--timeout` bounds each child and `--wait-for-lock` queues
+  a later worker without running a duplicate. Java/native queues are independent.
 - `*-java-status.json` and `*-native-status.json` are real job records. A saved
   `running` value alone is not evidence of a live process. The preview dashboard
   separately inspects live child-process arguments.

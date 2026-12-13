@@ -11,7 +11,8 @@
       "errorLogEntries": 1,
       "javaFiles": 6688,
       "endedEpoch": 1797179099.9513102,
-      "checkpoint": "reference-checkpoints/lightroom-java-classes.zip"
+      "checkpoint": ".local/reference_backups/003/lightroom-java-classes.zip",
+      "checkpointBackup": "checkpoint003"
     },
     "classes2.dex": {
       "status": "finished",
@@ -22,7 +23,8 @@
       "errorLogEntries": 0,
       "javaFiles": 183,
       "endedEpoch": 1797179108.6041842,
-      "checkpoint": "reference-checkpoints/lightroom-java-classes2.zip"
+      "checkpoint": ".local/reference_backups/003/lightroom-java-classes2.zip",
+      "checkpointBackup": "checkpoint003"
     },
     "classes3.dex": {
       "status": "finished_with_errors",
@@ -32,10 +34,57 @@
       "exitCode": 0,
       "errorLogEntries": 1,
       "javaFiles": 6356,
-      "endedEpoch": 1797179118.8955634
+      "endedEpoch": 1797179118.8955634,
+      "checkpoint": "reference-checkpoints/lightroom-java-classes3.zip"
+    },
+    "classes4.dex": {
+      "status": "finished_with_errors",
+      "startedEpoch": 1797182053.8277164,
+      "inputSha256": "556c75af9911c81ff50073ee61dc0576e441174755ef1608f70c20d4b353566f",
+      "output": ".local/reference_recovery/lightroom/java/classes4",
+      "exitCode": 0,
+      "reportedJadxErrors": 17,
+      "errorLogEntries": 1,
+      "javaFiles": 5280,
+      "endedEpoch": 1797182072.559954,
+      "checkpoint": "reference-checkpoints/lightroom-java-classes4.zip"
+    },
+    "classes5.dex": {
+      "status": "finished_with_errors",
+      "startedEpoch": 1797182073.2770183,
+      "inputSha256": "15bfe10f5964f426ad07e652738f6b80d4996d1f288cb948f33ca023b8ac78c8",
+      "output": ".local/reference_recovery/lightroom/java/classes5",
+      "exitCode": 0,
+      "reportedJadxErrors": 17,
+      "errorLogEntries": 2,
+      "javaFiles": 6870,
+      "endedEpoch": 1797182092.0184817,
+      "checkpoint": "reference-checkpoints/lightroom-java-classes5.zip"
+    },
+    "classes6.dex": {
+      "status": "finished_with_errors",
+      "startedEpoch": 1797182092.9023647,
+      "inputSha256": "24177eae967d1b32ffbd0cef9bf0c230fb905201e355128a8d2d4f8a89da2f2d",
+      "output": ".local/reference_recovery/lightroom/java/classes6",
+      "exitCode": 0,
+      "reportedJadxErrors": 25,
+      "errorLogEntries": 2,
+      "javaFiles": 6962,
+      "endedEpoch": 1797182123.0978262,
+      "checkpoint": "reference-checkpoints/lightroom-java-classes6.zip"
+    },
+    "classes7.dex": {
+      "status": "finished",
+      "startedEpoch": 1797182123.9538498,
+      "inputSha256": "4a7661cd3759e340164bb9254dd917f7f8a7f894cf30cac6f028f545d906dc11",
+      "output": ".local/reference_recovery/lightroom/java/classes7",
+      "exitCode": 0,
+      "errorLogEntries": 0,
+      "javaFiles": 1,
+      "endedEpoch": 1797182125.086027,
+      "checkpoint": "reference-checkpoints/lightroom-java-classes7.zip"
     }
   },
   "fullRecoveryVerified": false,
-  "queueState": "paused",
-  "pauseReason": "100 MiB checkpoint budget exceeded while archiving classes3.dex; source output exists but classes3 has no durable archive; classes4-7 not attempted"
+  "queueState": "all_dex_attempts_finished"
 }
