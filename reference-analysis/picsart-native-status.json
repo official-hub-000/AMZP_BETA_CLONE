@@ -234,6 +234,111 @@
       },
       "endedEpoch": 1797183134.049888,
       "checkpoint": "reference-checkpoints/picsart-arm64-v8a-libimagepipeline.so.zip"
+    },
+    ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libbugsnag-plugin-android-anr.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797183319.7660987,
+      "inputSha256": "79317aa90f86c7cffe682581a79f16e66fa3d0ab0e14e245112e4a0891005a7b",
+      "output": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libbugsnag-plugin-android-anr.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libbugsnag-plugin-android-anr.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797183321.851553,
+        "discoveredFunctions": 89,
+        "processed": 89,
+        "recovered": 89,
+        "failed": 0,
+        "updatedEpoch": 1797183900.717761,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797183901.2860603,
+      "checkpoint": "reference-checkpoints/picsart-armeabi-v7a-libbugsnag-plugin-android-anr.so.zip"
+    },
+    ".local/reference_recovery/picsart/native/lib/arm64-v8a/libandroidx.graphics.path.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797184084.7474697,
+      "inputSha256": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+      "output": ".local/reference_recovery/picsart/native/lib/arm64-v8a/libandroidx.graphics.path.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/arm64-v8a/libandroidx.graphics.path.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797184085.8097227,
+        "discoveredFunctions": 22,
+        "processed": 22,
+        "recovered": 21,
+        "failed": 1,
+        "updatedEpoch": 1797184168.9408753,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797184169.310349,
+      "checkpoint": "reference-checkpoints/picsart-arm64-v8a-libandroidx.graphics.path.so.zip"
+    },
+    ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libnative-filters.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797184353.3401592,
+      "inputSha256": "fb3d55facc8dfdc856441015c2a8d803b10b6c3cf09524c4f04562cec186a62e",
+      "output": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libnative-filters.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libnative-filters.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797184354.1290445,
+        "discoveredFunctions": 83,
+        "processed": 83,
+        "recovered": 83,
+        "failed": 0,
+        "updatedEpoch": 1797184387.5666425,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797184388.0816343,
+      "checkpoint": "reference-checkpoints/picsart-armeabi-v7a-libnative-filters.so.zip"
+    },
+    ".local/reference_recovery/picsart/native/lib/arm64-v8a/libbugsnag-plugin-android-anr.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797184570.4243948,
+      "inputSha256": "934a2a28c3b38ca15dfeea9d3c88a19e70d30a8491262e80c3397a163c4c09ea",
+      "output": ".local/reference_recovery/picsart/native/lib/arm64-v8a/libbugsnag-plugin-android-anr.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/arm64-v8a/libbugsnag-plugin-android-anr.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797184571.5020754,
+        "discoveredFunctions": 21,
+        "processed": 21,
+        "recovered": 21,
+        "failed": 0,
+        "updatedEpoch": 1797184584.7146554,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797184585.724578,
+      "checkpoint": "reference-checkpoints/picsart-arm64-v8a-libbugsnag-plugin-android-anr.so.zip"
+    },
+    ".local/reference_recovery/picsart/native/lib/arm64-v8a/libnative-filters.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797184768.2619429,
+      "inputSha256": "4294b57460e70a6351ce7ae2733a79c088c907dfa54673a657227ec5bb669594",
+      "output": ".local/reference_recovery/picsart/native/lib/arm64-v8a/libnative-filters.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/arm64-v8a/libnative-filters.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797184769.639253,
+        "discoveredFunctions": 26,
+        "processed": 26,
+        "recovered": 25,
+        "failed": 1,
+        "updatedEpoch": 1797184823.2045057,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797184824.1417885,
+      "checkpoint": "reference-checkpoints/picsart-arm64-v8a-libnative-filters.so.zip"
     }
   },
   "fullRecoveryVerified": false,

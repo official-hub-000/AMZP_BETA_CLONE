@@ -11,6 +11,8 @@ APPS = ['aurea', 'picsart', 'lightroom', 'lightroom_nested', 'nova', 'nova_embed
 
 def workers():
     result = []
+    lock_rows = Path('/proc/locks').read_text().splitlines()
+    waiting_pids = {int(row.split()[5]) for row in lock_rows if len(row.split()) > 5 and row.split()[1] == '->'}
     for process in Path('/proc').iterdir():
         if not process.name.isdigit():
             continue
@@ -20,9 +22,15 @@ def workers():
             continue
         script = next((Path(arg).name for arg in args if Path(arg).name in ['run_java.py', 'run_native.py', 'native_library.py']), None)
         if script:
+            try:
+                process_state = next((line.split(':',1)[1].strip() for line in (process / 'status').read_text().splitlines() if line.startswith('State:')), 'unknown')
+            except OSError:
+                continue
             result.append({'pid': int(process.name), 'script': script,
                            'apps': [app for app in APPS if app in args],
-                           'waitForLock': '--wait-for-lock' in args, 'modernApi': '--modern' in args})
+                           'waitForLock': int(process.name) in waiting_pids, 'requestedLockWait': '--wait-for-lock' in args,
+                           'processState': process_state,
+                           'modernApi': '--modern' in args})
     return result
 
 

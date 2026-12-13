@@ -8,6 +8,14 @@ Nothing here changes the EditorsHub APK or publishes third-party packages.
 identities and ledger counts; `latest-progress.json` is a point-in-time record,
 not proof of continued liveness or correct original-source recovery.
 
+## Live view and reset recovery
+
+See `RESET-RECOVERY.md`: read-only 5-second monitor, verified private full
+snapshot 005, incremental checkpoint batch 006, safe restore verifier and
+explicit boundaries. Newer local-only work is not automatically replicated to
+Drive by background workers; a reset stops processing. Never treat a local
+checkpoint as a cloud backup.
+
 ## Inputs verified
 
 All three assembled outer archives passed a full ZIP CRC test. Aurea's three

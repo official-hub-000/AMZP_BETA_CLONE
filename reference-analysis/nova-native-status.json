@@ -202,10 +202,100 @@
       "checkpoint": "reference-checkpoints/nova-armeabi-v7a-libSignatureKiller.so.zip"
     },
     ".local/reference_recovery/nova/native/lib/armeabi-v7a/libnova_discord.so": {
-      "status": "running",
+      "status": "incomplete",
       "startedEpoch": 1797183134.0524337,
       "inputSha256": "17f07bed2bdc3f14d081f94ab5d68cf88710a87caa82e33f9377c208aca192da",
-      "output": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libnova_discord.so.analysis"
+      "output": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libnova_discord.so.analysis",
+      "exitCode": "timeout",
+      "progress": {
+        "library": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libnova_discord.so",
+        "phase": "decompiling",
+        "complete": false,
+        "startedEpoch": 1797183134.8679566,
+        "discoveredFunctions": 2559,
+        "processed": 988,
+        "recovered": 988,
+        "failed": 0,
+        "updatedEpoch": 1797183313.9601636
+      },
+      "endedEpoch": 1797183314.1870399,
+      "checkpoint": "reference-checkpoints/nova-armeabi-v7a-libnova_discord.so.zip"
+    },
+    ".local/reference_recovery/nova/native/lib/arm64-v8a/libSignatureKiller.so": {
+      "status": "incomplete",
+      "startedEpoch": 1797183901.2892933,
+      "inputSha256": "00a986bed2bc6ed2efd321ea41e6e89ecf28ee8c80fdda0fbdfadde1b9ab835c",
+      "output": ".local/reference_recovery/nova/native/lib/arm64-v8a/libSignatureKiller.so.analysis",
+      "exitCode": "timeout",
+      "progress": {
+        "library": ".local/reference_recovery/nova/native/lib/arm64-v8a/libSignatureKiller.so",
+        "phase": "decompiling",
+        "complete": false,
+        "startedEpoch": 1797183902.5525167,
+        "discoveredFunctions": 807,
+        "processed": 24,
+        "recovered": 24,
+        "failed": 0,
+        "updatedEpoch": 1797183948.4440129
+      },
+      "endedEpoch": 1797184081.3371937,
+      "checkpoint": "reference-checkpoints/nova-arm64-v8a-libSignatureKiller.so.zip"
+    },
+    ".local/reference_recovery/nova/native/lib/arm64-v8a/libnova_discord.so": {
+      "status": "incomplete",
+      "startedEpoch": 1797184169.3135242,
+      "inputSha256": "c4afb14a651028c86c1c2649b1b1a564491a9de96d7168702b62bf96e131b750",
+      "output": ".local/reference_recovery/nova/native/lib/arm64-v8a/libnova_discord.so.analysis",
+      "exitCode": "timeout",
+      "progress": {
+        "library": ".local/reference_recovery/nova/native/lib/arm64-v8a/libnova_discord.so",
+        "phase": "decompiling",
+        "complete": false,
+        "startedEpoch": 1797184170.1504743,
+        "discoveredFunctions": 1430,
+        "processed": 762,
+        "recovered": 732,
+        "failed": 30,
+        "updatedEpoch": 1797184348.7549293
+      },
+      "endedEpoch": 1797184349.4030943,
+      "checkpoint": "reference-checkpoints/nova-arm64-v8a-libnova_discord.so.zip"
+    },
+    ".local/reference_recovery/nova/native/lib/armeabi-v7a/libqjs.so": {
+      "status": "incomplete",
+      "startedEpoch": 1797184388.0861013,
+      "inputSha256": "f0358430cd1377d77bc44378ce7223418648d4ad3986fc750477127bc220d9ab",
+      "output": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libqjs.so.analysis",
+      "exitCode": "timeout",
+      "progress": {
+        "library": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libqjs.so",
+        "phase": "discovering_functions",
+        "complete": false,
+        "startedEpoch": 1797184388.8168588
+      },
+      "endedEpoch": 1797184568.1224298,
+      "checkpoint": "reference-checkpoints/nova-armeabi-v7a-libqjs.so.zip"
+    },
+    ".local/reference_recovery/nova/native/lib/armeabi-v7a/libPhantomPatcher.so": {
+      "status": "incomplete",
+      "startedEpoch": 1797184585.72775,
+      "inputSha256": "4bc18bae6e9392d3a4a0b9b76811f3a0f60088998bf6def09a7b798dc75ba72c",
+      "output": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libPhantomPatcher.so.analysis",
+      "exitCode": "timeout",
+      "progress": {
+        "library": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libPhantomPatcher.so",
+        "phase": "discovering_functions",
+        "complete": false,
+        "startedEpoch": 1797184587.0320354
+      },
+      "endedEpoch": 1797184765.806179,
+      "checkpoint": "reference-checkpoints/nova-armeabi-v7a-libPhantomPatcher.so.zip"
+    },
+    ".local/reference_recovery/nova/native/lib/armeabi-v7a/libc++_shared.so": {
+      "status": "running",
+      "startedEpoch": 1797184824.1468024,
+      "inputSha256": "37d4ffc8c166bd8e670971985bc888e89279c771fcbf90ec70a592ad9645c9d7",
+      "output": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libc++_shared.so.analysis"
     }
   },
   "fullRecoveryVerified": false,

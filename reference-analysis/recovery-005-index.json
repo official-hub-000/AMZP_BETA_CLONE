@@ -1,0 +1,85 @@
+{
+  "batch": "recovery-005",
+  "observedEpoch": 1797184158.951771,
+  "pausedWorkersDuringSnapshot": true,
+  "bundles": [
+    {
+      "name": "EditorsHub-recovery-recovery-005-aurea.zip",
+      "bytes": 27254616,
+      "sha256": "8f5e09488e94b54aba048b0ae2ae61659cbd599f5178e3bcdd3d8b8133f44262",
+      "md5": "a4b1774a636ebe27374390c5e1e24cc7",
+      "fileCount": 27779,
+      "externallyVerified": true,
+      "permissionsVerified": "owner only",
+      "verifiedEpoch": 1797184274.4922595
+    },
+    {
+      "name": "EditorsHub-recovery-recovery-005-picsart.zip",
+      "bytes": 84064259,
+      "sha256": "cbbcff7daf1dd8b5c69dfa697f4dea8913953ba59593ed75d73b713b4f4ec336",
+      "md5": "849e34003e1589f357d45c164ab2b49e",
+      "fileCount": 76009,
+      "externallyVerified": true,
+      "permissionsVerified": "owner only",
+      "verifiedEpoch": 1797184274.4922612
+    },
+    {
+      "name": "EditorsHub-recovery-recovery-005-lightroom.zip",
+      "bytes": 34653428,
+      "sha256": "96558148d23681e3288e23385969b3e9e69a4bc5f98b99c2d2c2ec441462d89b",
+      "md5": "cf98446f653876b83c248e135faacef0",
+      "fileCount": 32380,
+      "externallyVerified": true,
+      "permissionsVerified": "owner only",
+      "verifiedEpoch": 1797184274.4922616
+    },
+    {
+      "name": "EditorsHub-recovery-recovery-005-lightroom_nested.zip",
+      "bytes": 31998347,
+      "sha256": "93804ca478e3b3bf1c330e0b90888c806881540c5a25c685ddb1e936d29b4a1e",
+      "md5": "f3ac706011043a5c24b070b235dedab5",
+      "fileCount": 32339,
+      "externallyVerified": true,
+      "permissionsVerified": "owner only",
+      "verifiedEpoch": 1797184274.492262
+    },
+    {
+      "name": "EditorsHub-recovery-recovery-005-nova.zip",
+      "bytes": 50622181,
+      "sha256": "03e47db72a5ebaf6d658f2a749b8967eeb6b277e69998741cdee1ec7f0c6714d",
+      "md5": "f083fe20d6ac3b88adbfdaa7ed6dc380",
+      "fileCount": 33855,
+      "externallyVerified": true,
+      "permissionsVerified": "owner only",
+      "verifiedEpoch": 1797184274.4922624
+    },
+    {
+      "name": "EditorsHub-recovery-recovery-005-nova_embedded.zip",
+      "bytes": 6215611,
+      "sha256": "8d50505c417e78a0e0bb4c34cd978050fa51e4b56a2d14f66ab8e70084a30b2b",
+      "md5": "6d77ff388250077a39786f99b785ecac",
+      "fileCount": 1474,
+      "externallyVerified": true,
+      "permissionsVerified": "owner only",
+      "verifiedEpoch": 1797184274.4922628
+    },
+    {
+      "name": "EditorsHub-recovery-recovery-005-control.zip",
+      "bytes": 86688,
+      "sha256": "4cf40988df3d83b66295848f8e664bd033818c68b0813cd54d791949a08a4fa7",
+      "md5": "f597baf7c6684fdca90dc366cd09e588",
+      "fileCount": 43,
+      "externallyVerified": true,
+      "permissionsVerified": "owner only",
+      "verifiedEpoch": 1797184274.492263
+    }
+  ],
+  "privateRecoveryCatalog": {
+    "name": "EditorsHub-reset-recovery-catalog-005.zip",
+    "bytes": 97587,
+    "md5": "8ce6b18354910c223eb44d1f6ce18db7",
+    "sha256": "24303ccab68b6ad5d824da90fea5055b24a3a7bee2de0916ddc5d2f1a9058c2a",
+    "permissionsVerified": "owner only",
+    "remoteSizeAndMd5Match": true
+  }
+}

@@ -190,6 +190,111 @@
       },
       "endedEpoch": 1797183128.246347,
       "checkpoint": "reference-checkpoints/lightroom-arm64-v8a-libabsl_flags_commandlineflag_internal.so.zip"
+    },
+    ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_random_internal_randen_hwaes_impl.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797183314.2019289,
+      "inputSha256": "3aa7afe5635198abcfe39c65f9e6ff37da2f0eac7fbe0480b2950507121bdf00",
+      "output": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_random_internal_randen_hwaes_impl.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_random_internal_randen_hwaes_impl.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797183316.715277,
+        "discoveredFunctions": 12,
+        "processed": 12,
+        "recovered": 12,
+        "failed": 0,
+        "updatedEpoch": 1797183319.2398627,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797183319.7618175,
+      "checkpoint": "reference-checkpoints/lightroom-arm64-v8a-libabsl_random_internal_randen_hwaes_impl.so.zip"
+    },
+    ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_poison.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797184081.3404884,
+      "inputSha256": "ac73c5a9ecbdc8f38127592fd7ba8623eb1ba38cba17bd833aa6cb997a8b6fca",
+      "output": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_poison.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_poison.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797184083.649132,
+        "discoveredFunctions": 11,
+        "processed": 11,
+        "recovered": 11,
+        "failed": 0,
+        "updatedEpoch": 1797184084.4148166,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797184084.745255,
+      "checkpoint": "reference-checkpoints/lightroom-arm64-v8a-libabsl_poison.so.zip"
+    },
+    ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_log_internal_fnmatch.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797184349.423344,
+      "inputSha256": "565bea9b4e48bda7e588625448f1d9fea407268f36123d803125b0777c1b4fe0",
+      "output": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_log_internal_fnmatch.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_log_internal_fnmatch.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797184352.2492573,
+        "discoveredFunctions": 9,
+        "processed": 9,
+        "recovered": 8,
+        "failed": 1,
+        "updatedEpoch": 1797184353.0646613,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797184353.3373754,
+      "checkpoint": "reference-checkpoints/lightroom-arm64-v8a-libabsl_log_internal_fnmatch.so.zip"
+    },
+    ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_symbolize.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797184568.1241753,
+      "inputSha256": "8a0b4727b03d4935e9dc48ed57a759417e8edb35c389230304e49819fc944b68",
+      "output": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_symbolize.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_symbolize.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797184569.3990607,
+        "discoveredFunctions": 15,
+        "processed": 15,
+        "recovered": 15,
+        "failed": 0,
+        "updatedEpoch": 1797184570.2269623,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797184570.4221945,
+      "checkpoint": "reference-checkpoints/lightroom-arm64-v8a-libabsl_symbolize.so.zip"
+    },
+    ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_log_sink.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797184765.808098,
+      "inputSha256": "506cc8a3c7d31320f329e60ef46af585fba520c484a5dd9a40be1594308d32f0",
+      "output": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_log_sink.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/lightroom/native/lib/arm64-v8a/libabsl_log_sink.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797184767.1649773,
+        "discoveredFunctions": 12,
+        "processed": 12,
+        "recovered": 12,
+        "failed": 0,
+        "updatedEpoch": 1797184767.9872274,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797184768.2597537,
+      "checkpoint": "reference-checkpoints/lightroom-arm64-v8a-libabsl_log_sink.so.zip"
     }
   },
   "fullRecoveryVerified": false,
