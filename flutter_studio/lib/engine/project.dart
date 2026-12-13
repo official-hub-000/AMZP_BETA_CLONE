@@ -3,13 +3,20 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 enum LayerKind { rectangle, ellipse, text, image }
+
 enum LayerBlend { normal, multiply, screen, overlay, add }
+
 enum LayerMask { none, ellipse, roundedRectangle }
+
 enum SegmentEasing { linear, easeIn, easeOut, easeInOut, hold }
 
 T _enumValue<T extends Enum>(List<T> values, dynamic value, T fallback) =>
-    value == null ? fallback : values.firstWhere((item) => item.name == value,
-      orElse: () => throw FormatException('Unsupported enum value: $value'));
+    value == null
+    ? fallback
+    : values.firstWhere(
+        (item) => item.name == value,
+        orElse: () => throw FormatException('Unsupported enum value: $value'),
+      );
 
 double easeSegment(SegmentEasing easing, double position) {
   final t = position.clamp(0.0, 1.0);
@@ -120,7 +127,11 @@ class SceneLayer {
     for (var i = 1; i < times.length; i++) {
       if (frame <= times[i]) {
         final a = times[i - 1], b = times[i];
-        return Pose.lerp(keys[a]!, keys[b]!, easeSegment(easing[a] ?? SegmentEasing.linear, (frame - a) / (b - a)));
+        return Pose.lerp(
+          keys[a]!,
+          keys[b]!,
+          easeSegment(easing[a] ?? SegmentEasing.linear, (frame - a) / (b - a)),
+        );
       }
     }
     return pose;
@@ -187,8 +198,12 @@ class SceneLayer {
       saturation: _d(j['saturation'], 1).clamp(0, 2),
       easing: (j['easing'] as Map? ?? {}).map((frame, value) {
         final index = int.tryParse('$frame');
-        if (index == null || index < 0) throw FormatException('Invalid easing frame');
-        return MapEntry(index, _enumValue(SegmentEasing.values, value, SegmentEasing.linear));
+        if (index == null || index < 0)
+          throw FormatException('Invalid easing frame');
+        return MapEntry(
+          index,
+          _enumValue(SegmentEasing.values, value, SegmentEasing.linear),
+        );
       }),
       pose: Pose.fromJson(Map<String, dynamic>.from(j['pose'] as Map? ?? {})),
       keys: keys,

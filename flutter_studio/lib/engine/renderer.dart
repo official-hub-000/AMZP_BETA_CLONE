@@ -20,10 +20,28 @@ class SceneRenderer {
     final c = layer.contrast.clamp(0.0, 2.0);
     final t = layer.brightness.clamp(-1.0, 1.0) * 255 + 128 * (1 - c);
     final r = (1 - s) * .2126, g = (1 - s) * .7152, b = (1 - s) * .0722;
-    return [c * (r + s), c * g, c * b, 0, t,
-      c * r, c * (g + s), c * b, 0, t,
-      c * r, c * g, c * (b + s), 0, t,
-      0, 0, 0, 1, 0];
+    return [
+      c * (r + s),
+      c * g,
+      c * b,
+      0,
+      t,
+      c * r,
+      c * (g + s),
+      c * b,
+      0,
+      t,
+      c * r,
+      c * g,
+      c * (b + s),
+      0,
+      t,
+      0,
+      0,
+      0,
+      1,
+      0,
+    ];
   }
 
   static void draw(
@@ -49,15 +67,21 @@ class SceneRenderer {
       if (layer.mask == LayerMask.ellipse) {
         canvas.clipPath(Path()..addOval(rect), doAntiAlias: true);
       } else if (layer.mask == LayerMask.roundedRectangle) {
-        canvas.clipRRect(RRect.fromRectAndRadius(rect, Radius.circular(math.min(w, h) * .2)), doAntiAlias: true);
+        canvas.clipRRect(
+          RRect.fromRectAndRadius(rect, Radius.circular(math.min(w, h) * .2)),
+          doAntiAlias: true,
+        );
       }
-      final adjusted = layer.brightness != 0 || layer.contrast != 1 || layer.saturation != 1;
-      final composite = layer.blend != LayerBlend.normal || p.opacity != 1 || adjusted;
+      final adjusted =
+          layer.brightness != 0 || layer.contrast != 1 || layer.saturation != 1;
+      final composite =
+          layer.blend != LayerBlend.normal || p.opacity != 1 || adjusted;
       if (composite) {
         final groupPaint = Paint()
           ..color = Colors.white.withValues(alpha: p.opacity.clamp(0, 1))
           ..blendMode = blendModes[layer.blend]!;
-        if (adjusted) groupPaint.colorFilter = ColorFilter.matrix(adjustmentMatrix(layer));
+        if (adjusted)
+          groupPaint.colorFilter = ColorFilter.matrix(adjustmentMatrix(layer));
         canvas.saveLayer(null, groupPaint);
       }
       final paint = Paint()..color = layer.color;
@@ -150,11 +174,16 @@ class SceneRenderer {
       final halfW = layer.width * project.width / 2;
       final halfH = layer.height * project.height / 2;
       if (px.abs() > halfW || py.abs() > halfH || p.opacity <= 0) continue;
-      if ((layer.mask == LayerMask.ellipse || layer.kind == LayerKind.ellipse) &&
-          (px * px / (halfW * halfW) + py * py / (halfH * halfH)) > 1) continue;
+      if ((layer.mask == LayerMask.ellipse ||
+              layer.kind == LayerKind.ellipse) &&
+          (px * px / (halfW * halfW) + py * py / (halfH * halfH)) > 1)
+        continue;
       if (layer.mask == LayerMask.roundedRectangle &&
-          !RRect.fromRectAndRadius(Rect.fromLTRB(-halfW, -halfH, halfW, halfH),
-            Radius.circular(math.min(halfW, halfH) * .4)).contains(Offset(px, py))) continue;
+          !RRect.fromRectAndRadius(
+            Rect.fromLTRB(-halfW, -halfH, halfW, halfH),
+            Radius.circular(math.min(halfW, halfH) * .4),
+          ).contains(Offset(px, py)))
+        continue;
       return layer.id;
     }
     return null;

@@ -6,15 +6,22 @@ import 'package:flutterstudio/ui/editor.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  testWidgets('blend and mask inspector edits persist real scene fields', (tester) async {
+  testWidgets('blend and mask inspector edits persist real scene fields', (
+    tester,
+  ) async {
     String? saved;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-      .setMockMethodCallHandler(StudioStorage.channel, (call) async {
-        if (call.method == 'saveProject') saved = (call.arguments as Map)['json'] as String;
-        return null;
-      });
+        .setMockMethodCallHandler(StudioStorage.channel, (call) async {
+          if (call.method == 'saveProject')
+            saved = (call.arguments as Map)['json'] as String;
+          return null;
+        });
     final project = StudioProject(id: '123', name: 'Editable composition');
-    await tester.pumpWidget(MaterialApp(home: StudioEditor(project: project, storage: StudioStorage())));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: StudioEditor(project: project, storage: StudioStorage()),
+      ),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Add layer'));
     await tester.pumpAndSettle();
@@ -22,15 +29,23 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Rectangle 1').last);
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.byKey(const ValueKey('layer-blend')), 300,
-      scrollable: find.byType(Scrollable).last);
-    await tester.tap(find.byKey(const ValueKey('layer-blend')));
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('layer-blend')).hitTestable(),
+      150,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('layer-blend')).hitTestable());
     await tester.pumpAndSettle();
     await tester.tap(find.text('Multiply').last);
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.byKey(const ValueKey('layer-mask')), 150,
-      scrollable: find.byType(Scrollable).last);
-    await tester.tap(find.byKey(const ValueKey('layer-mask')));
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('layer-mask')).hitTestable(),
+      150,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('layer-mask')).hitTestable());
     await tester.pumpAndSettle();
     await tester.tap(find.text('Ellipse').last);
     await tester.pumpAndSettle();

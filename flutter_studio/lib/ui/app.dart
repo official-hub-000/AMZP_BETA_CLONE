@@ -143,9 +143,12 @@ class _StudioHomeState extends State<StudioHome> {
   }
 
   Future<void> create({bool photo = false, LayerKind? initialLayer}) async {
-    final project = await showDialog<StudioProject>(
+    final project = await showModalBottomSheet<StudioProject>(
       context: context,
-      builder: (_) => NewProjectDialog(photo: photo),
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (_) => NewProjectDialog(photo: photo, asSheet: true),
     );
     if (project == null || !mounted) return;
     if (initialLayer != null)
@@ -1049,8 +1052,8 @@ class _StudioHomeState extends State<StudioHome> {
 int mathMin(int a, int b) => a < b ? a : b;
 
 class NewProjectDialog extends StatefulWidget {
-  const NewProjectDialog({super.key, this.photo = false});
-  final bool photo;
+  const NewProjectDialog({super.key, this.photo = false, this.asSheet = false});
+  final bool photo, asSheet;
   @override
   State<NewProjectDialog> createState() => _NewProjectDialogState();
 }
@@ -1076,9 +1079,7 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
     final dims = [(1280, 720), (720, 1280), (720, 720), (720, 900)][aspect];
-    return Dialog(
-      insetPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-      child: ConstrainedBox(
+    final form = ConstrainedBox(
         constraints: BoxConstraints(
           maxWidth: 460,
           maxHeight: MediaQuery.sizeOf(context).height * .9,
@@ -1349,7 +1350,10 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
             ),
           ],
         ),
-      ),
-    );
+      );
+    if (widget.asSheet) {
+      return Padding(padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom), child: form);
+    }
+    return Dialog(insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24), child: form);
   }
 }

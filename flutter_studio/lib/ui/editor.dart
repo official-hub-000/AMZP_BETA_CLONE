@@ -454,18 +454,39 @@ class _StudioEditorState extends State<_StudioEditorSession>
                   key: const ValueKey('segment-easing'),
                   value: l.easing[frame] ?? SegmentEasing.linear,
                   isExpanded: true,
-                  decoration: const InputDecoration(labelText: 'Outgoing keyframe easing'),
-                  items: SegmentEasing.values.map((value) => DropdownMenuItem(value: value,
-                    child: Text(switch (value) {
-                      SegmentEasing.linear => 'Linear', SegmentEasing.easeIn => 'Ease in (quadratic)',
-                      SegmentEasing.easeOut => 'Ease out (quadratic)', SegmentEasing.easeInOut => 'Ease in / out (smoothstep)',
-                      SegmentEasing.hold => 'Hold until next key',
-                    }))).toList(),
-                  onChanged: l.keys.containsKey(frame) && l.keys.keys.any((key) => key > frame)
-                    ? (value) { if (value != null) { edit(() => l.easing[frame] = value); refresh(() {}); } } : null,
+                  decoration: const InputDecoration(
+                    labelText: 'Outgoing keyframe easing',
+                  ),
+                  items: SegmentEasing.values
+                      .map(
+                        (value) => DropdownMenuItem(
+                          value: value,
+                          child: Text(switch (value) {
+                            SegmentEasing.linear => 'Linear',
+                            SegmentEasing.easeIn => 'Ease in (quadratic)',
+                            SegmentEasing.easeOut => 'Ease out (quadratic)',
+                            SegmentEasing.easeInOut =>
+                              'Ease in / out (smoothstep)',
+                            SegmentEasing.hold => 'Hold until next key',
+                          }),
+                        ),
+                      )
+                      .toList(),
+                  onChanged:
+                      l.keys.containsKey(frame) &&
+                          l.keys.keys.any((key) => key > frame)
+                      ? (value) {
+                          if (value != null) {
+                            edit(() => l.easing[frame] = value);
+                            refresh(() {});
+                          }
+                        }
+                      : null,
                 ),
                 const SizedBox(height: 8),
-                const Text('Select an existing key with a following key to change that segment. Color, mask and blend settings below affect the whole layer.'),
+                const Text(
+                  'Select an existing key with a following key to change that segment. Color, mask and blend settings below affect the whole layer.',
+                ),
                 const SizedBox(height: 16),
                 Text('Layer trim · ${l.start + 1}–${l.end} frames'),
                 RangeSlider(
@@ -486,45 +507,101 @@ class _StudioEditorState extends State<_StudioEditorSession>
                   },
                 ),
                 const SizedBox(height: 18),
-                Text('Compositing & color', style: Theme.of(c).textTheme.titleMedium),
+                Text(
+                  'Compositing & color',
+                  style: Theme.of(c).textTheme.titleMedium,
+                ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<LayerBlend>(
-                  key: const ValueKey('layer-blend'), value: l.blend, isExpanded: true,
+                  key: const ValueKey('layer-blend'),
+                  value: l.blend,
+                  isExpanded: true,
                   decoration: const InputDecoration(labelText: 'Blend mode'),
-                  items: LayerBlend.values.map((value) => DropdownMenuItem(value: value,
-                    child: Text(switch (value) { LayerBlend.normal => 'Normal', LayerBlend.multiply => 'Multiply',
-                      LayerBlend.screen => 'Screen', LayerBlend.overlay => 'Overlay', LayerBlend.add => 'Add' }))).toList(),
-                  onChanged: (value) { if (value != null) { edit(() => l.blend = value); refresh(() {}); } },
+                  items: LayerBlend.values
+                      .map(
+                        (value) => DropdownMenuItem(
+                          value: value,
+                          child: Text(switch (value) {
+                            LayerBlend.normal => 'Normal',
+                            LayerBlend.multiply => 'Multiply',
+                            LayerBlend.screen => 'Screen',
+                            LayerBlend.overlay => 'Overlay',
+                            LayerBlend.add => 'Add',
+                          }),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: (value) {
+                    if (value != null) {
+                      edit(() => l.blend = value);
+                      refresh(() {});
+                    }
+                  },
                 ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<LayerMask>(
-                  key: const ValueKey('layer-mask'), value: l.mask, isExpanded: true,
-                  decoration: const InputDecoration(labelText: 'Layer clip mask'),
-                  items: LayerMask.values.map((value) => DropdownMenuItem(value: value,
-                    child: Text(switch (value) { LayerMask.none => 'No clip mask', LayerMask.ellipse => 'Ellipse',
-                      LayerMask.roundedRectangle => 'Rounded rectangle' }))).toList(),
-                  onChanged: (value) { if (value != null) { edit(() => l.mask = value); refresh(() {}); } },
+                  key: const ValueKey('layer-mask'),
+                  value: l.mask,
+                  isExpanded: true,
+                  decoration: const InputDecoration(
+                    labelText: 'Layer clip mask',
+                  ),
+                  items: LayerMask.values
+                      .map(
+                        (value) => DropdownMenuItem(
+                          value: value,
+                          child: Text(switch (value) {
+                            LayerMask.none => 'No clip mask',
+                            LayerMask.ellipse => 'Ellipse',
+                            LayerMask.roundedRectangle => 'Rounded rectangle',
+                          }),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: (value) {
+                    if (value != null) {
+                      edit(() => l.mask = value);
+                      refresh(() {});
+                    }
+                  },
                 ),
                 for (final setting in [
                   ('Brightness', l.brightness, -1.0, 1.0),
                   ('Contrast', l.contrast, 0.0, 2.0),
                   ('Saturation', l.saturation, 0.0, 2.0),
                 ])
-                  _slider(setting.$1, setting.$2, setting.$3, setting.$4,
+                  _slider(
+                    setting.$1,
+                    setting.$2,
+                    setting.$3,
+                    setting.$4,
                     onStart: () => history.checkpoint(project),
                     onChange: (value) {
                       setState(() {
                         switch (setting.$1) {
-                          case 'Brightness': l.brightness = value;
-                          case 'Contrast': l.contrast = value;
-                          case 'Saturation': l.saturation = value;
+                          case 'Brightness':
+                            l.brightness = value;
+                          case 'Contrast':
+                            l.contrast = value;
+                          case 'Saturation':
+                            l.saturation = value;
                         }
                       });
-                      changed(); refresh(() {});
-                    }),
-                TextButton(onPressed: () {
-                  edit(() { l.brightness = 0; l.contrast = 1; l.saturation = 1; }); refresh(() {});
-                }, child: const Text('Reset color adjustments')),
+                      changed();
+                      refresh(() {});
+                    },
+                  ),
+                TextButton(
+                  onPressed: () {
+                    edit(() {
+                      l.brightness = 0;
+                      l.contrast = 1;
+                      l.saturation = 1;
+                    });
+                    refresh(() {});
+                  },
+                  child: const Text('Reset color adjustments'),
+                ),
                 const SizedBox(height: 16),
                 if (l.kind != LayerKind.image) ...[
                   Text('Color'),
