@@ -12,16 +12,22 @@ import '../platform/storage.dart';
 import 'studio_design.dart';
 
 class StudioEditor extends StatelessWidget {
-  const StudioEditor({super.key,required this.project,required this.storage});
+  const StudioEditor({super.key, required this.project, required this.storage});
   final StudioProject project;
   final StudioStorage storage;
-  @override Widget build(BuildContext context)=>Theme(data:StudioDesign.theme(Brightness.dark),child:_StudioEditorSession(project:project,storage:storage));
+  @override
+  Widget build(BuildContext context) => Theme(
+    data: StudioDesign.theme(Brightness.dark),
+    child: _StudioEditorSession(project: project, storage: storage),
+  );
 }
+
 class _StudioEditorSession extends StatefulWidget {
-  const _StudioEditorSession({required this.project,required this.storage});
+  const _StudioEditorSession({required this.project, required this.storage});
   final StudioProject project;
   final StudioStorage storage;
-  @override State<_StudioEditorSession> createState()=>_StudioEditorState();
+  @override
+  State<_StudioEditorSession> createState() => _StudioEditorState();
 }
 
 class _StudioEditorState extends State<_StudioEditorSession>
@@ -69,7 +75,8 @@ class _StudioEditorState extends State<_StudioEditorSession>
     final generation = ++imageLoadGeneration;
     setState(() => loadingImages = true);
     final missing = <String>[];
-    for (final l in project.layers.where((l) => l.kind == LayerKind.image).toList()) {
+    for (final l
+        in project.layers.where((l) => l.kind == LayerKind.image).toList()) {
       if (l.path == null || images.containsKey(l.path)) continue;
       try {
         final bytes = await File(l.path!).readAsBytes();
@@ -751,59 +758,464 @@ class _StudioEditorState extends State<_StudioEditorSession>
 
   @override
   Widget build(BuildContext context) {
-    final c=Theme.of(context).colorScheme;
-    return PopScope(canPop:false,onPopInvokedWithResult:(didPop,result){if(!didPop && !exporting)leave();},child:Scaffold(
-      resizeToAvoidBottomInset:false,
-      appBar:AppBar(titleSpacing:0,leading:IconButton(tooltip:'Save and close',onPressed:exporting?null:leave,icon:Icon(Icons.arrow_back,size:22)),
-        title:InkWell(onTap:exporting?null:rename,child:Text(project.name,maxLines:1,overflow:TextOverflow.ellipsis)),
-        actions:[IconButton(tooltip:'Undo',visualDensity:VisualDensity.compact,onPressed:!exporting && history.canUndo?(){stop();setState(()=>project=history.undo(project));changed();loadImages();}:null,icon:Icon(Icons.undo,size:20)),
-          IconButton(tooltip:'Redo',visualDensity:VisualDensity.compact,onPressed:!exporting && history.canRedo?(){stop();setState(()=>project=history.redo(project));changed();loadImages();}:null,icon:Icon(Icons.redo,size:20)),
-          Padding(padding:EdgeInsets.only(right:10,left:2),child:Tooltip(message:'Export',child:IconButton.filled(key:ValueKey('editor-export'),style:IconButton.styleFrom(backgroundColor:StudioDesign.teal,foregroundColor:StudioDesign.graphite,shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(8)),minimumSize:Size(44,44)),onPressed:exporting?null:exportMenu,icon:Icon(Icons.ios_share,size:20)))),
-        ]),
-      body:SafeArea(top:false,child:Stack(children:[
-        AbsorbPointer(absorbing:exporting,child:Column(children:[workspaceBar(c),Expanded(child:LayoutBuilder(builder:(context,bounds){
-          final wide=bounds.maxWidth>=700 && bounds.maxWidth>bounds.maxHeight*1.2;
-          if(wide)return Row(crossAxisAlignment:CrossAxisAlignment.stretch,children:[Expanded(child:canvasView()),Container(width:1,color:c.outlineVariant),
-            SizedBox(width:(bounds.maxWidth*.43).clamp(300,380).toDouble(),child:Column(children:[transport(c),Container(height:8,color:c.surfaceContainerLow),Expanded(child:timeline(c)),actionDock(c),saveIndicator()]))]);
-          return Column(children:[Expanded(child:canvasView()),transport(c),Container(height:8,color:c.surfaceContainerLow),
-            SizedBox(height:bounds.maxHeight<380?96:180,child:timeline(c)),actionDock(c),saveIndicator()]);
-        }))])),
-        if(loadingImages)Positioned(top:0,left:0,right:0,child:LinearProgressIndicator()),
-        if(exporting)Positioned.fill(child:ColoredBox(color:c.scrim.withValues(alpha:.7),child:Center(child:Card(margin:EdgeInsets.all(24),child:Padding(padding:EdgeInsets.all(24),child:Column(mainAxisSize:MainAxisSize.min,children:[
-          Text('Preparing export',style:Theme.of(context).textTheme.titleLarge),SizedBox(height:20),LinearProgressIndicator(value:progress>0?progress:null),SizedBox(height:12),Text(progress>0?'${(progress*100).round()}% · Keep the app open':'Rendering / waiting for file picker'),SizedBox(height:12),TextButton(onPressed:()=>setState(()=>cancelExport=true),child:Text(cancelExport?'Cancelling…':'Cancel')),
-        ])))))),
-      ])),
-    ));
+    final c = Theme.of(context).colorScheme;
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop && !exporting) leave();
+      },
+      child: Scaffold(
+        resizeToAvoidBottomInset: false,
+        appBar: AppBar(
+          titleSpacing: 0,
+          leading: IconButton(
+            tooltip: 'Save and close',
+            onPressed: exporting ? null : leave,
+            icon: Icon(Icons.arrow_back, size: 22),
+          ),
+          title: InkWell(
+            onTap: exporting ? null : rename,
+            child: Text(
+              project.name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          actions: [
+            IconButton(
+              tooltip: 'Undo',
+              visualDensity: VisualDensity.compact,
+              onPressed: !exporting && history.canUndo
+                  ? () {
+                      stop();
+                      setState(() => project = history.undo(project));
+                      changed();
+                      loadImages();
+                    }
+                  : null,
+              icon: Icon(Icons.undo, size: 20),
+            ),
+            IconButton(
+              tooltip: 'Redo',
+              visualDensity: VisualDensity.compact,
+              onPressed: !exporting && history.canRedo
+                  ? () {
+                      stop();
+                      setState(() => project = history.redo(project));
+                      changed();
+                      loadImages();
+                    }
+                  : null,
+              icon: Icon(Icons.redo, size: 20),
+            ),
+            Padding(
+              padding: EdgeInsets.only(right: 10, left: 2),
+              child: Tooltip(
+                message: 'Export',
+                child: IconButton.filled(
+                  key: ValueKey('editor-export'),
+                  style: IconButton.styleFrom(
+                    backgroundColor: StudioDesign.teal,
+                    foregroundColor: StudioDesign.graphite,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    minimumSize: Size(44, 44),
+                  ),
+                  onPressed: exporting ? null : exportMenu,
+                  icon: Icon(Icons.ios_share, size: 20),
+                ),
+              ),
+            ),
+          ],
+        ),
+        body: SafeArea(
+          top: false,
+          child: Stack(
+            children: [
+              AbsorbPointer(
+                absorbing: exporting,
+                child: Column(
+                  children: [
+                    workspaceBar(c),
+                    Expanded(
+                      child: LayoutBuilder(
+                        builder: (context, bounds) {
+                          final wide =
+                              bounds.maxWidth >= 700 &&
+                              bounds.maxWidth > bounds.maxHeight * 1.2;
+                          if (wide)
+                            return Row(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Expanded(child: canvasView()),
+                                Container(width: 1, color: c.outlineVariant),
+                                SizedBox(
+                                  width: (bounds.maxWidth * .43)
+                                      .clamp(300, 380)
+                                      .toDouble(),
+                                  child: Column(
+                                    children: [
+                                      transport(c),
+                                      Container(
+                                        height: 8,
+                                        color: c.surfaceContainerLow,
+                                      ),
+                                      Expanded(child: timeline(c)),
+                                      actionDock(c),
+                                      saveIndicator(),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            );
+                          return Column(
+                            children: [
+                              Expanded(child: canvasView()),
+                              transport(c),
+                              Container(
+                                height: 8,
+                                color: c.surfaceContainerLow,
+                              ),
+                              SizedBox(
+                                height: bounds.maxHeight < 380 ? 96 : 180,
+                                child: timeline(c),
+                              ),
+                              actionDock(c),
+                              saveIndicator(),
+                            ],
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (loadingImages)
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  child: LinearProgressIndicator(),
+                ),
+              if (exporting)
+                Positioned.fill(
+                  child: ColoredBox(
+                    color: c.scrim.withValues(alpha: .7),
+                    child: Center(
+                      child: Card(
+                        margin: EdgeInsets.all(24),
+                        child: Padding(
+                          padding: EdgeInsets.all(24),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                'Preparing export',
+                                style: Theme.of(context).textTheme.titleLarge,
+                              ),
+                              SizedBox(height: 20),
+                              LinearProgressIndicator(
+                                value: progress > 0 ? progress : null,
+                              ),
+                              SizedBox(height: 12),
+                              Text(
+                                progress > 0
+                                    ? '${(progress * 100).round()}% · Keep the app open'
+                                    : 'Rendering / waiting for file picker',
+                              ),
+                              SizedBox(height: 12),
+                              TextButton(
+                                onPressed: () =>
+                                    setState(() => cancelExport = true),
+                                child: Text(
+                                  cancelExport ? 'Cancelling…' : 'Cancel',
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
-  Widget workspaceBar(ColorScheme c)=>Material(color:c.surfaceContainerLow,child:Padding(padding:EdgeInsets.symmetric(horizontal:12,vertical:4),child:Row(children:[
-    Icon(Icons.video_settings_outlined,size:14,color:c.onSurfaceVariant),SizedBox(width:7),Expanded(child:Text('SCENE EDITOR',maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:10,letterSpacing:1,color:c.onSurfaceVariant))),
-    if(MediaQuery.sizeOf(context).width>=400 && MediaQuery.textScalerOf(context).scale(1)<=1.3)Text('${project.width} × ${project.height}',style:TextStyle(fontSize:10,color:c.onSurfaceVariant)),
-    IconButton(tooltip:previewLocked?'Unlock preview':'Lock preview',visualDensity:VisualDensity.compact,onPressed:(){stop();setState(()=>previewLocked=!previewLocked);},icon:Icon(previewLocked?Icons.lock_outline:Icons.lock_open,size:17,color:previewLocked?c.primary:c.onSurfaceVariant)),
-    TextButton(onPressed:addMenu,style:TextButton.styleFrom(foregroundColor:c.onSurfaceVariant,padding:EdgeInsets.symmetric(horizontal:6),minimumSize:Size(44,40)),child:Row(mainAxisSize:MainAxisSize.min,children:[Text('Tools',style:TextStyle(fontSize:11)),Icon(Icons.expand_more,size:15)])),
-  ])));
-  Widget canvasView()=>ColoredBox(color:Color(0xff08090b),child:Padding(padding:EdgeInsets.all(12),child:Center(child:AspectRatio(aspectRatio:project.width/project.height,child:LayoutBuilder(builder:(context,bounds){
-    final size=Size(bounds.maxWidth,bounds.maxHeight);
-    return Semantics(label:previewLocked?'Composition preview, locked':'Composition preview, drag to move selected layer',child:GestureDetector(
-      onTapDown:previewLocked?null:(d){stop();setState(()=>selected=SceneRenderer.hitTest(Offset(d.localPosition.dx/size.width,d.localPosition.dy/size.height),project,frame));},
-      onPanStart:previewLocked?null:(d){stop();final hit=SceneRenderer.hitTest(Offset(d.localPosition.dx/size.width,d.localPosition.dy/size.height),project,frame);setState(()=>selected=hit);if(hit!=null)history.checkpoint(project);},
-      onPanUpdate:previewLocked?null:(d){final l=layer;if(l==null || l.locked)return;final p=l.at(frame);setState(()=>l.setPose(frame,p.copyWith(x:p.x+d.delta.dx/size.width,y:p.y+d.delta.dy/size.height)));changed();},
-      onDoubleTap:previewLocked?null:inspect,
-      child:CustomPaint(size:size,painter:ScenePainter(project,frame,images,playing?null:selected)),
-    ));
-  })))));
-  Widget transport(ColorScheme c)=>Material(color:c.surfaceContainerLow,child:SizedBox(height:StudioDesign.transportHeight,child:Row(children:[
-    IconButton(tooltip:'First frame',onPressed:(){stop();setState(()=>frame=0);},icon:Icon(Icons.skip_previous,size:21)),
-    IconButton(tooltip:playing?'Pause':'Play',onPressed:togglePlay,icon:Icon(playing?Icons.pause:Icons.play_arrow,size:26)),
-    Semantics(label:'Timecode ${frameTimecode(frame,project.fps)}',child:Text(frameTimecode(frame,project.fps),style:TextStyle(fontSize:12,fontWeight:FontWeight.w600,fontFeatures:[ui.FontFeature.tabularFigures()]))),
-    Expanded(child:Slider(value:frame.toDouble(),min:0,max:math.max(1,project.frames-1).toDouble(),semanticFormatterCallback:(v)=>'Frame ${v.round()+1} of ${project.frames}',onChanged:(v){stop();setState(()=>frame=v.round().clamp(0,project.frames-1));})),
-    if(MediaQuery.textScalerOf(context).scale(1)<=1.4)Padding(padding:EdgeInsets.only(right:12),child:Text('${project.frames/project.fps}s',style:TextStyle(fontSize:10,color:c.onSurfaceVariant))),
-  ])));
-  Widget actionDock(ColorScheme c)=>Material(color:c.surfaceContainerHigh,child:Padding(padding:EdgeInsets.fromLTRB(8,8,12,8),child:Row(children:[
-    Expanded(child:TextButton.icon(onPressed:layer==null?null:inspect,icon:Icon(Icons.tune,size:19),label:Text(layer?.name??'Select a layer',maxLines:1,overflow:TextOverflow.ellipsis))),
-    PopupMenuButton<Color>(tooltip:'Canvas background',icon:Icon(Icons.palette_outlined,size:22),onSelected:(color)=>edit(()=>project.background=color),itemBuilder:(_)=>palette.map((color)=>PopupMenuItem(value:color,child:Row(children:[Icon(Icons.circle,color:color),SizedBox(width:12),Text('#${color.toARGB32().toRadixString(16).substring(2)}')]))).toList()),
-    SizedBox(width:6),Tooltip(message:'Add layer',child:IconButton.filled(key:ValueKey('add-layer'),onPressed:addMenu,style:IconButton.styleFrom(backgroundColor:c.primary,foregroundColor:c.onPrimary,minimumSize:Size(48,48)),icon:Icon(Icons.add,size:27))),
-  ])));
-  Widget saveIndicator()=>Material(color:Theme.of(context).colorScheme.surfaceContainerLow,child:SizedBox(width:double.infinity,child:InkWell(onTap:flushSave,child:Padding(padding:EdgeInsets.fromLTRB(12,3,12,7),child:Text(saveStatus,textAlign:TextAlign.center,style:Theme.of(context).textTheme.labelSmall)))));
+
+  Widget workspaceBar(ColorScheme c) => Material(
+    color: c.surfaceContainerLow,
+    child: Padding(
+      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      child: Row(
+        children: [
+          Icon(
+            Icons.video_settings_outlined,
+            size: 14,
+            color: c.onSurfaceVariant,
+          ),
+          SizedBox(width: 7),
+          Expanded(
+            child: Text(
+              'SCENE EDITOR',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 10,
+                letterSpacing: 1,
+                color: c.onSurfaceVariant,
+              ),
+            ),
+          ),
+          if (MediaQuery.sizeOf(context).width >= 400 &&
+              MediaQuery.textScalerOf(context).scale(1) <= 1.3)
+            Text(
+              '${project.width} × ${project.height}',
+              style: TextStyle(fontSize: 10, color: c.onSurfaceVariant),
+            ),
+          IconButton(
+            tooltip: previewLocked ? 'Unlock preview' : 'Lock preview',
+            visualDensity: VisualDensity.compact,
+            onPressed: () {
+              stop();
+              setState(() => previewLocked = !previewLocked);
+            },
+            icon: Icon(
+              previewLocked ? Icons.lock_outline : Icons.lock_open,
+              size: 17,
+              color: previewLocked ? c.primary : c.onSurfaceVariant,
+            ),
+          ),
+          TextButton(
+            onPressed: addMenu,
+            style: TextButton.styleFrom(
+              foregroundColor: c.onSurfaceVariant,
+              padding: EdgeInsets.symmetric(horizontal: 6),
+              minimumSize: Size(44, 40),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('Tools', style: TextStyle(fontSize: 11)),
+                Icon(Icons.expand_more, size: 15),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+  Widget canvasView() => ColoredBox(
+    color: Color(0xff08090b),
+    child: Padding(
+      padding: EdgeInsets.all(12),
+      child: Center(
+        child: AspectRatio(
+          aspectRatio: project.width / project.height,
+          child: LayoutBuilder(
+            builder: (context, bounds) {
+              final size = Size(bounds.maxWidth, bounds.maxHeight);
+              return Semantics(
+                label: previewLocked
+                    ? 'Composition preview, locked'
+                    : 'Composition preview, drag to move selected layer',
+                child: GestureDetector(
+                  onTapDown: previewLocked
+                      ? null
+                      : (d) {
+                          stop();
+                          setState(
+                            () => selected = SceneRenderer.hitTest(
+                              Offset(
+                                d.localPosition.dx / size.width,
+                                d.localPosition.dy / size.height,
+                              ),
+                              project,
+                              frame,
+                            ),
+                          );
+                        },
+                  onPanStart: previewLocked
+                      ? null
+                      : (d) {
+                          stop();
+                          final hit = SceneRenderer.hitTest(
+                            Offset(
+                              d.localPosition.dx / size.width,
+                              d.localPosition.dy / size.height,
+                            ),
+                            project,
+                            frame,
+                          );
+                          setState(() => selected = hit);
+                          if (hit != null) history.checkpoint(project);
+                        },
+                  onPanUpdate: previewLocked
+                      ? null
+                      : (d) {
+                          final l = layer;
+                          if (l == null || l.locked) return;
+                          final p = l.at(frame);
+                          setState(
+                            () => l.setPose(
+                              frame,
+                              p.copyWith(
+                                x: p.x + d.delta.dx / size.width,
+                                y: p.y + d.delta.dy / size.height,
+                              ),
+                            ),
+                          );
+                          changed();
+                        },
+                  onDoubleTap: previewLocked ? null : inspect,
+                  child: CustomPaint(
+                    size: size,
+                    painter: ScenePainter(
+                      project,
+                      frame,
+                      images,
+                      playing ? null : selected,
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    ),
+  );
+  Widget transport(ColorScheme c) => Material(
+    color: c.surfaceContainerLow,
+    child: SizedBox(
+      height: StudioDesign.transportHeight,
+      child: Row(
+        children: [
+          IconButton(
+            tooltip: 'First frame',
+            onPressed: () {
+              stop();
+              setState(() => frame = 0);
+            },
+            icon: Icon(Icons.skip_previous, size: 21),
+          ),
+          IconButton(
+            tooltip: playing ? 'Pause' : 'Play',
+            onPressed: togglePlay,
+            icon: Icon(playing ? Icons.pause : Icons.play_arrow, size: 26),
+          ),
+          Semantics(
+            label: 'Timecode ${frameTimecode(frame, project.fps)}',
+            child: Text(
+              frameTimecode(frame, project.fps),
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                fontFeatures: [ui.FontFeature.tabularFigures()],
+              ),
+            ),
+          ),
+          Expanded(
+            child: Slider(
+              value: frame.toDouble(),
+              min: 0,
+              max: math.max(1, project.frames - 1).toDouble(),
+              semanticFormatterCallback: (v) =>
+                  'Frame ${v.round() + 1} of ${project.frames}',
+              onChanged: (v) {
+                stop();
+                setState(() => frame = v.round().clamp(0, project.frames - 1));
+              },
+            ),
+          ),
+          if (MediaQuery.textScalerOf(context).scale(1) <= 1.4)
+            Padding(
+              padding: EdgeInsets.only(right: 12),
+              child: Text(
+                '${project.frames / project.fps}s',
+                style: TextStyle(fontSize: 10, color: c.onSurfaceVariant),
+              ),
+            ),
+        ],
+      ),
+    ),
+  );
+  Widget actionDock(ColorScheme c) => Material(
+    color: c.surfaceContainerHigh,
+    child: Padding(
+      padding: EdgeInsets.fromLTRB(8, 8, 12, 8),
+      child: Row(
+        children: [
+          Expanded(
+            child: TextButton.icon(
+              onPressed: layer == null ? null : inspect,
+              icon: Icon(Icons.tune, size: 19),
+              label: Text(
+                layer?.name ?? 'Select a layer',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ),
+          PopupMenuButton<Color>(
+            tooltip: 'Canvas background',
+            icon: Icon(Icons.palette_outlined, size: 22),
+            onSelected: (color) => edit(() => project.background = color),
+            itemBuilder: (_) => palette
+                .map(
+                  (color) => PopupMenuItem(
+                    value: color,
+                    child: Row(
+                      children: [
+                        Icon(Icons.circle, color: color),
+                        SizedBox(width: 12),
+                        Text(
+                          '#${color.toARGB32().toRadixString(16).substring(2)}',
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+                .toList(),
+          ),
+          SizedBox(width: 6),
+          Tooltip(
+            message: 'Add layer',
+            child: IconButton.filled(
+              key: ValueKey('add-layer'),
+              onPressed: addMenu,
+              style: IconButton.styleFrom(
+                backgroundColor: c.primary,
+                foregroundColor: c.onPrimary,
+                minimumSize: Size(48, 48),
+              ),
+              icon: Icon(Icons.add, size: 27),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+  Widget saveIndicator() => Material(
+    color: Theme.of(context).colorScheme.surfaceContainerLow,
+    child: SizedBox(
+      width: double.infinity,
+      child: InkWell(
+        onTap: flushSave,
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(12, 3, 12, 7),
+          child: Text(
+            saveStatus,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.labelSmall,
+          ),
+        ),
+      ),
+    ),
+  );
 
   Widget timeline(ColorScheme c) {
     if (project.layers.isEmpty)

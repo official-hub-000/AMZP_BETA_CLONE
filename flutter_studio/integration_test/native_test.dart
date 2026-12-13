@@ -96,35 +96,37 @@ void main() {
     'real Flutter create, add layer, close and reopen persisted scene',
     (tester) async {
       final storage = StudioStorage();
-      final captureKey=GlobalKey();
-      await tester.pumpWidget(RepaintBoundary(key:captureKey,child:const StudioApp()));
+      final captureKey = GlobalKey();
+      await tester.pumpWidget(
+        RepaintBoundary(key: captureKey, child: const StudioApp()),
+      );
       await tester.pumpAndSettle();
-    expect(tester.takeException(), isNull);
+      expect(tester.takeException(), isNull);
       await tester.tap(find.text('New project'));
       await tester.pumpAndSettle();
-    expect(tester.takeException(), isNull);
+      expect(tester.takeException(), isNull);
       await tester.enterText(find.byType(TextField).last, 'Runtime fixture');
       await tester.tap(find.widgetWithText(FilledButton, 'Create'));
       await tester.pumpAndSettle();
-    expect(tester.takeException(), isNull);
+      expect(tester.takeException(), isNull);
       expect(
         find.text('No layers yet — add a shape, text or photo.'),
         findsOneWidget,
       );
       await tester.tap(find.byTooltip('Add layer'));
       await tester.pumpAndSettle();
-    expect(tester.takeException(), isNull);
+      expect(tester.takeException(), isNull);
       await tester.tap(find.text('Rectangle'));
       await tester.pumpAndSettle();
-    expect(tester.takeException(), isNull);
+      expect(tester.takeException(), isNull);
       expect(find.text('Rectangle 1'), findsWidgets);
-      await captureFlutter(tester,captureKey,'editor');
+      await captureFlutter(tester, captureKey, 'editor');
       await tester.tap(find.byTooltip('Save and close'));
       await tester.pumpAndSettle();
-    expect(tester.takeException(), isNull);
+      expect(tester.takeException(), isNull);
       await tester.tap(find.text('Runtime fixture'));
       await tester.pumpAndSettle();
-    expect(tester.takeException(), isNull);
+      expect(tester.takeException(), isNull);
       expect(find.text('Rectangle 1'), findsWidgets);
       final persisted = (await storage.loadProjects()).firstWhere(
         (p) => p.name == 'Runtime fixture',
@@ -133,33 +135,42 @@ void main() {
       expect(persisted.layers.single.kind, LayerKind.rectangle);
       await tester.tap(find.byTooltip('Save and close'));
       await tester.pumpAndSettle();
-    expect(tester.takeException(), isNull);
+      expect(tester.takeException(), isNull);
       // Let the real thumbnail rasterizer finish before capturing the Home page.
-      await Future<void>.delayed(const Duration(milliseconds:250));
+      await Future<void>.delayed(const Duration(milliseconds: 250));
       await tester.pumpAndSettle();
-      await captureFlutter(tester,captureKey,'home-dark');
+      await captureFlutter(tester, captureKey, 'home-dark');
       await tester.tap(find.byKey(const ValueKey('nav-2')));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Light'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('nav-0')));
       await tester.pumpAndSettle();
-      await captureFlutter(tester,captureKey,'home-light');
-      expect(tester.takeException(),isNull);
+      await captureFlutter(tester, captureKey, 'home-light');
+      expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();
-    expect(tester.takeException(), isNull);
+      expect(tester.takeException(), isNull);
       await storage.delete(persisted.id);
     },
   );
 }
 
-Future<void> captureFlutter(WidgetTester tester,GlobalKey key,String name) async {
+Future<void> captureFlutter(
+  WidgetTester tester,
+  GlobalKey key,
+  String name,
+) async {
   await tester.pumpAndSettle();
-  final boundary=key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-  final image=await boundary.toImage(pixelRatio:1);
+  final boundary =
+      key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+  final image = await boundary.toImage(pixelRatio: 1);
   try {
-    final bytes=await image.toByteData(format:ui.ImageByteFormat.png);
-    await File('${Directory.systemTemp.path}/mockup-$name.png').writeAsBytes(Uint8List.sublistView(bytes!));
-  } finally {image.dispose();}
+    final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+    await File(
+      '${Directory.systemTemp.path}/mockup-$name.png',
+    ).writeAsBytes(Uint8List.sublistView(bytes!));
+  } finally {
+    image.dispose();
+  }
 }
