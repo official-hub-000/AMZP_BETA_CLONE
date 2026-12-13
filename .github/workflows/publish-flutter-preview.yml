@@ -19,7 +19,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      BUILD_RUN: ${{ inputs.run_id || '49127734171' }}
+      BUILD_RUN: ${{ inputs.run_id || '49132731697' }}
     steps:
       - name: Require successful full validation on this branch
         run: |
@@ -33,6 +33,7 @@ jobs:
           assert r['conclusion']=='success', 'Build and integration gates must pass'
           assert r['head_branch']=='arena/785fb032-amzp-beta-clone'
           assert r['path']=='.github/workflows/flutter-studio.yml'
+          assert r['head_sha']=='5cd8d6f47f1477c66ea54bdf1a6b133df8f522e4', 'Only the reviewed 0.2.0 build may be published'
           with open(os.environ['GITHUB_ENV'],'a') as f:f.write('SOURCE_SHA='+r['head_sha']+'\n')
           PY
       - name: Require application sources identical to tested commit
@@ -44,13 +45,13 @@ jobs:
           fi
       - name: Retrieve exact tested APK and verify checksum
         run: |
-          gh run download "$BUILD_RUN" --repo "$GH_REPO" -n EditorsHub-Next-0.1.0-preview
+          gh run download "$BUILD_RUN" --repo "$GH_REPO" -n EditorsHub-Next-0.2.0-preview
           sha256sum --check --strict SHA256SUMS
-          test -s EditorsHub-Next-0.1.0-preview.apk
+          test -s EditorsHub-Next-0.2.0-preview.apk
           signer=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
-          "$signer" verify --verbose --print-certs EditorsHub-Next-0.1.0-preview.apk > SIGNATURE.txt
+          "$signer" verify --verbose --print-certs EditorsHub-Next-0.2.0-preview.apk > SIGNATURE.txt
           aapt=$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -1)
-          "$aapt" dump badging EditorsHub-Next-0.1.0-preview.apk > PACKAGE.txt
+          "$aapt" dump badging EditorsHub-Next-0.2.0-preview.apk > PACKAGE.txt
           grep -F "package: name='com.editorshub.flutterstudio'" PACKAGE.txt
           grep -F "native-code: 'arm64-v8a'" PACKAGE.txt
       - name: Publish explicitly incomplete new-engine preview
@@ -62,22 +63,22 @@ jobs:
           }
           trap report_error ERR
           cat > notes.md <<'NOTES'
-          # EditorsHub Next — independent Flutter engine preview 0.1.0
+          # EditorsHub Next — independent Flutter engine preview 0.2.0
 
-          **This is the first engine slice, NOT the full replacement editor.**
+          **This is a mockup-aligned early engine preview, NOT the full replacement editor.**
           New app ID `com.editorshub.flutterstudio`; installs separately from the legacy AMZP app. Keep the original app and projects. Do not uninstall or clear their data.
 
-          Implemented: Flutter interface, local project CRUD, shape/text/photo scene layers, transforms, ordering, trim, linear keyframes, undo/redo, timeline playback, PNG frame export and silent H264 MP4 export. No embedded legacy editing screen.
+          Implemented: mobile mockup-aligned Home/Tools/Settings/About, rendered project thumbnails, configurable canvas creation, compact graphite editor, preview lock, local project CRUD, shape/text/photo scene layers, transforms, ordering, trim, linear keyframes, undo/redo, timeline playback, PNG frame export and silent H264 MP4 export. No embedded legacy editing screen.
 
           Not implemented: video/audio source tracks, audio mixing/export, advanced effects/masks/3D/AI tools, portable project bundle restore, legacy project import/conversion. JSON export references device-local media. Theme selection is session-only.
 
-          CI analyzer and 13 engine/widget tests passed. Android API35 x86_64 emulator tests passed for atomic document CRUD, a 128×128 eight-frame H264 encode/mux/decode pipeline and Flutter create/add-layer/save/close/reopen UI flow. This is not real-phone acceptance or comprehensive media/export qualification. Device codec differences, file pickers, lifecycle/process death, performance, accessibility and real-device appearance remain to be qualified.
+          CI analyzer and 24 engine/widget tests passed. Android API35 x86_64 emulator tests passed for atomic document CRUD, a 128×128 eight-frame H264 encode/mux/decode pipeline and Flutter create/add-layer/save/close/reopen UI flow. This is not real-phone acceptance or comprehensive media/export qualification. Synthetic dark/light Home and editor surfaces were captured and reviewed; these are not approved pixel-parity goldens. Device codec differences, file pickers, lifecycle/process death, performance, full accessibility and real-device appearance remain to be qualified.
 
           **Development-signed debug APK**, arm64. Flutter debug host includes development networking permission. Signing identity is not a promised stable production upgrade key. Do not migrate important work to this preview.
           NOTES
           printf '\nBuild source: `%s`\n\nValidation run: https://github.com/%s/actions/runs/%s\n' "$SOURCE_SHA" "$GH_REPO" "$BUILD_RUN" >> notes.md
           cat SHA256SUMS >> notes.md
-          gh release create flutter-studio-0.1.0-preview --repo "$GH_REPO" --target "$GITHUB_SHA" --prerelease --draft --title 'EditorsHub Next 0.1.0 — independent Flutter engine preview' --notes-file notes.md
-          gh release upload flutter-studio-0.1.0-preview --repo "$GH_REPO" EditorsHub-Next-0.1.0-preview.apk SHA256SUMS BUILD-TOOLCHAIN.txt SIGNATURE.txt PACKAGE.txt
-          gh release edit flutter-studio-0.1.0-preview --repo "$GH_REPO" --draft=false --prerelease
-          gh release view flutter-studio-0.1.0-preview --repo "$GH_REPO" --json url,assets
+          gh release create flutter-studio-0.2.0-preview --repo "$GH_REPO" --target "$GITHUB_SHA" --prerelease --draft --title 'EditorsHub Next 0.2.0 — independent Flutter engine preview' --notes-file notes.md
+          gh release upload flutter-studio-0.2.0-preview --repo "$GH_REPO" EditorsHub-Next-0.2.0-preview.apk SHA256SUMS BUILD-TOOLCHAIN.txt SIGNATURE.txt PACKAGE.txt
+          gh release edit flutter-studio-0.2.0-preview --repo "$GH_REPO" --draft=false --prerelease
+          gh release view flutter-studio-0.2.0-preview --repo "$GH_REPO" --json url,assets
