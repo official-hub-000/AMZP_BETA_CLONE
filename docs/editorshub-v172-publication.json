@@ -1,0 +1,21 @@
+{
+  "version": "v172",
+  "implementationCommit": "86263165a",
+  "workflowCommit": "5dafe61277edb682655738ebba1aaff3ea7de4cd",
+  "workflowRunId": 49103576848,
+  "workflowConclusion": "success",
+  "releaseId": 480338347,
+  "tag": "editorshub-v172-local-diagnostics",
+  "releaseDraft": false,
+  "prerelease": true,
+  "assetId": 874310857,
+  "assetState": "uploaded",
+  "bytes": 94301566,
+  "sha256": "d54052d9fe16b14ef52351dad79369090c62aabd06a1363726682d4a80f2b8e3",
+  "downloadUrl": "https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v172-local-diagnostics/AMZP_3dlabs_v172.apk",
+  "driveStagingFileId": "1QWq-XryLDcP2h-qC-3nr5GHhtnTK4TZd",
+  "driveStagingAccess": "anyone-with-link reader; not discoverable",
+  "md5": "b5aab23bf597f8fffe596352013ec5c0",
+  "androidAcceptance": "not executed; user phone recording-import defect remains unverified",
+  "notes": "Opt-in local sampled UI recorder and single-open provider staging in owned multitrack path; not completion of DAW/video/3D backlog."
+}
