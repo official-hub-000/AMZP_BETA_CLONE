@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'dart:io';
+import 'package:flutter/rendering.dart';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'dart:ui' as ui;
@@ -94,7 +96,8 @@ void main() {
     'real Flutter create, add layer, close and reopen persisted scene',
     (tester) async {
       final storage = StudioStorage();
-      await tester.pumpWidget(const StudioApp());
+      final captureKey=GlobalKey();
+      await tester.pumpWidget(RepaintBoundary(key:captureKey,child:const StudioApp()));
       await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
       await tester.tap(find.text('New project'));
@@ -115,6 +118,7 @@ void main() {
       await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
       expect(find.text('Rectangle 1'), findsWidgets);
+      await captureFlutter(tester,captureKey,'editor');
       await tester.tap(find.byTooltip('Save and close'));
       await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
@@ -130,10 +134,32 @@ void main() {
       await tester.tap(find.byTooltip('Save and close'));
       await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+      // Let the real thumbnail rasterizer finish before capturing the Home page.
+      await Future<void>.delayed(const Duration(milliseconds:250));
+      await tester.pumpAndSettle();
+      await captureFlutter(tester,captureKey,'home-dark');
+      await tester.tap(find.byKey(const ValueKey('nav-2')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Light'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('nav-0')));
+      await tester.pumpAndSettle();
+      await captureFlutter(tester,captureKey,'home-light');
+      expect(tester.takeException(),isNull);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
       await storage.delete(persisted.id);
     },
   );
+}
+
+Future<void> captureFlutter(WidgetTester tester,GlobalKey key,String name) async {
+  await tester.pumpAndSettle();
+  final boundary=key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+  final image=await boundary.toImage(pixelRatio:1);
+  try {
+    final bytes=await image.toByteData(format:ui.ImageByteFormat.png);
+    await File('${Directory.systemTemp.path}/mockup-$name.png').writeAsBytes(Uint8List.sublistView(bytes!));
+  } finally {image.dispose();}
 }

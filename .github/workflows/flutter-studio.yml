@@ -98,7 +98,33 @@ jobs:
         with:
           api-level: 35
           arch: x86_64
-          profile: pixel_2
+          profile: pixel_6
           disable-animations: true
           working-directory: flutter_studio
-          script: ./tool/ci_command.sh flutter test integration_test/native_test.dart --reporter expanded
+          script: |
+            ./tool/ci_command.sh flutter test integration_test/native_test.dart --reporter expanded
+            mkdir -p build/mockup-previews
+            adb exec-out run-as com.editorshub.flutterstudio cat cache/mockup-editor.png > build/mockup-previews/editor.png
+            adb exec-out run-as com.editorshub.flutterstudio cat cache/mockup-home-dark.png > build/mockup-previews/home-dark.png
+            adb exec-out run-as com.editorshub.flutterstudio cat cache/mockup-home-light.png > build/mockup-previews/home-light.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Flutter-mockup-runtime-captures
+          path: flutter_studio/build/mockup-previews/*.png
+      - name: Expose synthetic-fixture runtime captures for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PYTHON'
+          import base64,json,os,subprocess
+          from pathlib import Path
+          for p in Path('build/mockup-previews').glob('*.png'):
+              text=base64.b64encode(p.read_bytes()).decode()
+              if len(text)>65000:
+                  print('Capture available as artifact, too large for Checks API:',p.name)
+                  continue
+              payload={'name':'Flutter runtime capture '+p.stem,'head_sha':os.environ['GITHUB_SHA'],'status':'completed','conclusion':'success','output':{'title':'Android Flutter surface capture','summary':'Actual rendered surface from the synthetic integration fixture, not a visual-parity acceptance test. Base64 PNG.','text':text}}
+              Path('capture-check.json').write_text(json.dumps(payload))
+              subprocess.run(['gh','api','repos/'+os.environ['GH_REPO']+'/check-runs','--method','POST','--input','capture-check.json','--silent'],check=True)
+          PYTHON
