@@ -96,24 +96,31 @@ void main() {
       final storage = StudioStorage();
       await tester.pumpWidget(const StudioApp());
       await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
       await tester.tap(find.text('New project'));
       await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
       await tester.enterText(find.byType(TextField).last, 'Runtime fixture');
       await tester.tap(find.widgetWithText(FilledButton, 'Create'));
       await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
       expect(
         find.text('No layers yet — add a shape, text or photo.'),
         findsOneWidget,
       );
       await tester.tap(find.text('Layer'));
       await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
       await tester.tap(find.text('Rectangle'));
       await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
       expect(find.text('Rectangle 1'), findsWidgets);
       await tester.tap(find.byTooltip('Save and close'));
       await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
       await tester.tap(find.text('Runtime fixture'));
       await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
       expect(find.text('Rectangle 1'), findsWidgets);
       final persisted = (await storage.loadProjects()).firstWhere(
         (p) => p.name == 'Runtime fixture',
@@ -122,8 +129,10 @@ void main() {
       expect(persisted.layers.single.kind, LayerKind.rectangle);
       await tester.tap(find.byTooltip('Save and close'));
       await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
       await storage.delete(persisted.id);
     },
   );

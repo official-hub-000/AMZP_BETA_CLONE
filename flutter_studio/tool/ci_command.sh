@@ -9,7 +9,8 @@ if [ "$status" -ne 0 ]; then
   python3 - "$log" <<'PY'
 import sys
 from pathlib import Path
-message='\n'.join(Path(sys.argv[1]).read_text(errors='replace').splitlines()[-80:])[-50000:]
+content=Path(sys.argv[1]).read_text(errors='replace')
+message=content if len(content)<=26000 else content[:20000]+'\n[... middle omitted ...]\n'+content[-6000:]
 chunks=[message[i:i+3400] for i in range(0,len(message),3400)]
 for i,chunk in enumerate(chunks):
     chunk=chunk.replace('%','%25').replace('\r','%0D').replace('\n','%0A')

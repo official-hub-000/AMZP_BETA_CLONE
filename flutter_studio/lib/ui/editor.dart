@@ -751,6 +751,7 @@ class _StudioEditorState extends State<StudioEditor>
         if (!didPop && !exporting) leave();
       },
       child: Scaffold(
+        resizeToAvoidBottomInset: false,
         appBar: AppBar(
           leading: IconButton(
             tooltip: 'Save and close',
