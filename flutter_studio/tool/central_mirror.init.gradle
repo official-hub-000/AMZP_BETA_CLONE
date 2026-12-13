@@ -15,8 +15,17 @@ gradle.beforeProject { project ->
         name = 'CentralMirror'
         url = uri('https://maven-central.storage-download.googleapis.com/maven2')
     }
-    project.repositories.maven {
-        name = 'CentralMirror'
-        url = uri('https://maven-central.storage-download.googleapis.com/maven2')
+}
+// Respect included builds (such as Flutter's Kotlin plugin) that forbid adding
+// project repositories. Their settings repository above already has the mirror.
+gradle.settingsEvaluated { settings ->
+    if (settings.dependencyResolutionManagement.repositoriesMode.get() ==
+        org.gradle.api.initialization.resolve.RepositoriesMode.PREFER_PROJECT) {
+        gradle.beforeProject { project ->
+            project.repositories.maven {
+                name = 'CentralMirror'
+                url = uri('https://maven-central.storage-download.googleapis.com/maven2')
+            }
+        }
     }
 }
