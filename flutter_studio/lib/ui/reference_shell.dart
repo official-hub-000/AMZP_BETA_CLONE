@@ -15,19 +15,15 @@ class ReferenceNavigation extends StatelessWidget {
   });
   final int selected;
   final ValueChanged<int> onSelected;
-  static const labels = ['Home', 'Community', 'Settings', 'Profile', 'About'];
+  static const labels = ['Home', 'Settings', 'About'];
   static const icons = [
     CupertinoIcons.house,
-    CupertinoIcons.person_2,
     CupertinoIcons.slider_horizontal_3,
-    CupertinoIcons.person,
     CupertinoIcons.info_circle,
   ];
   static const activeIcons = [
     CupertinoIcons.house_fill,
-    CupertinoIcons.person_2_fill,
     CupertinoIcons.slider_horizontal_3,
-    CupertinoIcons.person_fill,
     CupertinoIcons.info_circle_fill,
   ];
   @override
@@ -108,13 +104,7 @@ class ReferenceNavigation extends StatelessWidget {
 }
 
 class ReferenceWelcomeHeader extends StatelessWidget {
-  const ReferenceWelcomeHeader({
-    super.key,
-    required this.displayName,
-    required this.onProfile,
-  });
-  final String displayName;
-  final VoidCallback onProfile;
+  const ReferenceWelcomeHeader({super.key});
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
@@ -155,9 +145,7 @@ class ReferenceWelcomeHeader extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      displayName.isEmpty
-                          ? 'Welcome to'
-                          : 'Hello, $displayName',
+                      'Welcome to',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -182,28 +170,7 @@ class ReferenceWelcomeHeader extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
-              Tooltip(
-                message: 'Open local profile',
-                child: TextButton(
-                  key: const ValueKey('header-profile'),
-                  onPressed: onProfile,
-                  style: TextButton.styleFrom(
-                    foregroundColor: c.onSurfaceVariant,
-                    backgroundColor: c.surfaceContainerLow,
-                    minimumSize: const Size(44, 44),
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                    side: BorderSide(color: c.outlineVariant),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                  ),
-                  child: const Icon(
-                    CupertinoIcons.person_crop_circle,
-                    size: 24,
-                  ),
-                ),
-              ),
+
             ],
           ),
           const SizedBox(height: 6),

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../test/fixtures/project_zip.dart';
 import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutterstudio/engine/portable_scene.dart';
@@ -189,6 +190,29 @@ void main() {
       }
     },
   );
+  testWidgets('native ZIP import rejects unsafe and corrupt archives without touching drafts', (tester) async {
+    final storage = StudioStorage();
+    final scene = StudioProject(id: '999000113', name: 'ZIP fixture');
+    final bytes = PortableScene.encode(scene, {});
+    final originalCount = (await storage.loadProjects()).length;
+    final valid = projectZip([('folder/scene.ehproject', bytes)]);
+    final restored = await storage.restorePortableBytes(valid);
+    try {
+      expect(restored.id, isNot(scene.id));
+      expect(restored.name, scene.name);
+      expect((await storage.loadProjects()).length, originalCount + 1);
+      for (final path in ['../scene.ehproject', '/outside.ehproject', r'C:\outside.ehproject', 'folder/../../outside', './scene.ehproject']) {
+        await expectLater(storage.restorePortableBytes(projectZip([(path, bytes)])), throwsA(isA<PlatformException>()));
+      }
+      await expectLater(storage.restorePortableBytes(projectZip([('SCENE.ehproject', bytes), ('scene.ehproject', bytes)])), throwsA(isA<PlatformException>()));
+      await expectLater(storage.restorePortableBytes(projectZip([('one.ehproject', bytes), ('two.ehproject', bytes)])), throwsFormatException);
+      final corrupt = projectZip([('scene.ehproject', bytes)]);
+      corrupt[30 + 'scene.ehproject'.length] ^= 1;
+      await expectLater(storage.restorePortableBytes(corrupt), throwsA(isA<PlatformException>()));
+      await expectLater(storage.restorePortableBytes(projectZip([('legacy.xml', Uint8List.fromList(utf8.encode('<scene/>')))])), throwsFormatException);
+      expect((await storage.loadProjects()).length, originalCount + 1);
+    } finally { await storage.delete(restored.id); }
+  });
   testWidgets(
     'real Flutter create, add layer, close and reopen persisted scene',
     (tester) async {
@@ -240,32 +264,22 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 250));
       await tester.pumpAndSettle();
       await captureFlutter(tester, captureKey, 'home-dark');
-      await tester.tap(find.byKey(const ValueKey('nav-2')));
+      await tester.tap(find.byKey(const ValueKey('nav-1')));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Light'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('nav-0')));
       await tester.pumpAndSettle();
       await captureFlutter(tester, captureKey, 'home-light');
-      await tester.tap(find.byKey(const ValueKey('nav-3')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('edit-profile')));
-      await tester.pumpAndSettle();
-      await tester.enterText(
-        find.byKey(const ValueKey('local-name-field')),
-        'Local fixture',
-      );
-      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
-      await tester.pumpAndSettle();
-      expect(find.text('Local fixture'), findsWidgets);
       final savedPreferences = await storage.loadPreferences();
-      expect(savedPreferences.displayName, 'Local fixture');
+      expect(savedPreferences.displayName, '');
       expect(savedPreferences.mode, ThemeMode.light);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();
       await tester.pumpWidget(const StudioApp());
       await tester.pumpAndSettle();
-      expect(find.text('Hello, Local fixture'), findsOneWidget);
+      expect(find.text('Profile'), findsNothing);
+      expect(find.text('Community'), findsNothing);
       expect(
         Theme.of(
           tester.element(find.byKey(const ValueKey('new-project'))),

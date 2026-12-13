@@ -69,6 +69,9 @@ class MainActivity : FlutterActivity() {
                     val f=projectFile(call.argument<String>("id")!!)
                     check(!f.exists() || f.delete()) { "Cannot delete project" }; null
                 }
+                "unpackProjectArchive" -> async(result) {
+                    ProjectArchive.unpack(call.argument<ByteArray>("bytes") ?: error("Missing ZIP"))
+                }
                 "readImageBytes" -> async(result) {
                     val file=File(call.argument<String>("path")!!).canonicalFile
                     val media=File(filesDir,"media").canonicalFile

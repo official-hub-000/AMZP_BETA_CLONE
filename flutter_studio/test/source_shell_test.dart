@@ -57,94 +57,51 @@ void main() {
     );
   });
 
-  testWidgets(
-    'local profile and appearance survive app remount without sign-in',
-    (tester) async {
-      await tester.pumpWidget(const StudioApp());
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('header-profile')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('edit-profile')));
-      await tester.pumpAndSettle();
-      await tester.enterText(
-        find.byKey(const ValueKey('local-name-field')),
-        'Local artist',
-      );
-      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
-      await tester.pumpAndSettle();
-      expect(
-        StudioPreferences.decode(savedPreferences!).displayName,
-        'Local artist',
-      );
-      await tester.tap(find.byKey(const ValueKey('nav-2')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Light'));
-      await tester.pumpAndSettle();
-      expect(StudioPreferences.decode(savedPreferences!).mode, ThemeMode.light);
-      await tester.pumpWidget(const SizedBox.shrink());
-      await tester.pumpAndSettle();
-      await tester.pumpWidget(const StudioApp());
-      await tester.pumpAndSettle();
-      expect(find.text('Hello, Local artist'), findsOneWidget);
-      expect(
-        Theme.of(
-          tester.element(find.byKey(const ValueKey('new-project'))),
-        ).brightness,
-        Brightness.light,
-      );
-      expect(find.text('Sign in'), findsNothing);
-    },
-  );
+  testWidgets('appearance survives remount without exposing Community or Profile', (tester) async {
+    savedPreferences = const StudioPreferences(displayName: 'Retained legacy preference').encode();
+    await tester.pumpWidget(const StudioApp());
+    await tester.pumpAndSettle();
+    expect(find.text('Community'), findsNothing);
+    expect(find.text('Profile'), findsNothing);
+    expect(find.text('Feed'), findsNothing);
+    expect(find.byKey(const ValueKey('header-profile')), findsNothing);
+    expect(find.byKey(const ValueKey('edit-profile')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('nav-1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Light'));
+    await tester.pumpAndSettle();
+    expect(StudioPreferences.decode(savedPreferences!).mode, ThemeMode.light);
+    expect(StudioPreferences.decode(savedPreferences!).displayName, 'Retained legacy preference');
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(const StudioApp());
+    await tester.pumpAndSettle();
+    expect(Theme.of(tester.element(find.byKey(const ValueKey('new-project')))).brightness, Brightness.light);
+    expect(find.textContaining('Retained legacy preference'), findsNothing);
+  });
 
-  testWidgets(
-    'unreadable preferences are surfaced without overwriting stored data',
-    (tester) async {
-      savedPreferences = '{"schema":999}';
-      await tester.pumpWidget(const StudioApp());
-      await tester.pumpAndSettle();
-      expect(
-        find.textContaining('Could not read local settings'),
-        findsOneWidget,
-      );
-      expect(savedPreferences, '{"schema":999}');
-      await tester.tap(find.byKey(const ValueKey('nav-3')));
-      await tester.pumpAndSettle();
-      expect(
-        tester
-            .widget<OutlinedButton>(find.byKey(const ValueKey('edit-profile')))
-            .onPressed,
-        isNull,
-      );
-    },
-  );
+  testWidgets('unreadable preferences are surfaced without overwriting stored data', (tester) async {
+    savedPreferences = '{"schema":999}';
+    await tester.pumpWidget(const StudioApp());
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Could not read local settings'), findsOneWidget);
+    expect(savedPreferences, '{"schema":999}');
+    expect(find.byKey(const ValueKey('edit-profile')), findsNothing);
+  });
 
-  testWidgets(
-    'failed profile writes never claim success or change stored identity',
-    (tester) async {
-      savedPreferences = const StudioPreferences(
-        displayName: 'Original',
-      ).encode();
-      await tester.pumpWidget(const StudioApp());
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('nav-3')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('edit-profile')));
-      await tester.pumpAndSettle();
-      await tester.enterText(
-        find.byKey(const ValueKey('local-name-field')),
-        'Changed',
-      );
-      failSave = true;
-      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
-      await tester.pumpAndSettle();
-      expect(find.textContaining('Could not save profile'), findsOneWidget);
-      expect(find.text('Local profile saved'), findsNothing);
-      expect(
-        StudioPreferences.decode(savedPreferences!).displayName,
-        'Original',
-      );
-    },
-  );
+  testWidgets('failed appearance writes leave previous preferences intact', (tester) async {
+    savedPreferences = const StudioPreferences(displayName: 'Original').encode();
+    final before = savedPreferences;
+    await tester.pumpWidget(const StudioApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('nav-1')));
+    await tester.pumpAndSettle();
+    failSave = true;
+    await tester.tap(find.text('Light'));
+    await tester.pumpAndSettle();
+    expect(savedPreferences, before);
+    expect(find.textContaining('Could not save appearance'), findsOneWidget);
+  });
 
   testWidgets(
     'project duplicate and rename preserve original document and keys',
@@ -197,7 +154,7 @@ void main() {
     },
   );
 
-  testWidgets('five-tab source shell remains reachable with large text', (
+  testWidgets('three-tab source shell remains reachable with large text', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(320, 568);
@@ -217,7 +174,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    for (var i = 0; i < 5; i++) {
+    for (var i = 0; i < 3; i++) {
       await tester.tap(find.byKey(ValueKey('nav-$i')));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);

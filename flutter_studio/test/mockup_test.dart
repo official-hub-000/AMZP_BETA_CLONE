@@ -51,7 +51,7 @@ void main() {
   );
   for (final size in [Size(320, 568), Size(393, 852), Size(800, 400)]) {
     for (final brightness in Brightness.values) {
-      testWidgets('five source tabs and disabled plans fit $size $brightness', (
+      testWidgets('three source tabs and disabled plans fit $size $brightness', (
         tester,
       ) async {
         tester.view.physicalSize = size;
@@ -70,7 +70,7 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        for (var i = 0; i < 5; i++) {
+        for (var i = 0; i < 3; i++) {
           expect(find.byKey(ValueKey('nav-$i')), findsOneWidget);
         }
         final xml = find.byWidgetPredicate(
@@ -80,18 +80,15 @@ void main() {
           find.descendant(of: xml, matching: find.byType(InkWell)),
         );
         expect(ink.onTap, isNull);
+        expect(find.text('Community'), findsNothing);
+        expect(find.text('Profile'), findsNothing);
+        expect(find.text('Feed'), findsNothing);
         await tester.tap(find.byKey(ValueKey('nav-1')));
         await tester.pumpAndSettle();
-        expect(find.text('Community is not connected'), findsOneWidget);
+        expect(find.text('APPEARANCE'), findsOneWidget);
         await tester.tap(find.byKey(ValueKey('nav-2')));
         await tester.pumpAndSettle();
-        expect(find.text('APPEARANCE'), findsOneWidget);
-        await tester.tap(find.byKey(ValueKey('nav-3')));
-        await tester.pumpAndSettle();
-        expect(find.text('Your local profile'), findsOneWidget);
-        await tester.tap(find.byKey(ValueKey('nav-4')));
-        await tester.pumpAndSettle();
-        expect(find.text('NEXT · FLUTTER PREVIEW 0.4.0'), findsOneWidget);
+        expect(find.text('NEXT · FLUTTER PREVIEW 0.6.0'), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     }

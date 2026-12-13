@@ -274,7 +274,7 @@ class _StudioHomeState extends State<StudioHome> {
               constraints: BoxConstraints(maxWidth: 900),
               child: IndexedStack(
                 index: tab,
-                children: [home(), community(), settings(), profile(), about()],
+                children: [home(), settings(), about()],
               ),
             ),
           ),
@@ -301,10 +301,7 @@ class _StudioHomeState extends State<StudioHome> {
         key: PageStorageKey('source-home'),
         padding: const EdgeInsets.fromLTRB(0, 10, 0, 120),
         children: [
-          ReferenceWelcomeHeader(
-            displayName: widget.preferences.displayName,
-            onProfile: () => setState(() => tab = 3),
-          ),
+          const ReferenceWelcomeHeader(),
           const SizedBox(height: 12),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -347,22 +344,15 @@ class _StudioHomeState extends State<StudioHome> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                const Expanded(
-                  child: ReferenceShortcut(
-                    icon: CupertinoIcons.doc_on_doc,
-                    title: 'Template',
-                    subtitle: 'Planned',
-                  ),
-                ),
-                const SizedBox(width: 8),
                 Expanded(
                   child: ReferenceShortcut(
-                    icon: CupertinoIcons.sparkles,
-                    title: 'Feed',
-                    subtitle: 'Community',
-                    onTap: () => setState(() => tab = 1),
+                    icon: CupertinoIcons.archivebox,
+                    title: 'ZIP',
+                    subtitle: 'Scene backups',
+                    onTap: importing ? null : restoreProject,
                   ),
                 ),
+
               ],
             ),
           ),
@@ -381,7 +371,7 @@ class _StudioHomeState extends State<StudioHome> {
                   key: const ValueKey('restore-project'),
                   onPressed: importing ? null : restoreProject,
                   icon: const Icon(Icons.restore_page_outlined, size: 18),
-                  label: const Text('Restore scene backup'),
+                  label: const Text('Import scene backup / ZIP'),
                 ),
               ],
             ),
@@ -625,98 +615,6 @@ class _StudioHomeState extends State<StudioHome> {
     builder: (_) => LocalNameDialog(title: title, initial: initial),
   );
 
-  Widget community() => ListView(
-    padding: const EdgeInsets.fromLTRB(20, 20, 20, 120),
-    children: [
-      Text('Community', style: Theme.of(context).textTheme.headlineLarge),
-      const SizedBox(height: 24),
-      const StudioPanel(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(CupertinoIcons.person_2, size: 32),
-            SizedBox(height: 16),
-            Text(
-              'Community is not connected',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
-            ),
-            SizedBox(height: 8),
-            Text(
-              'This tab preserves the reference layout position. No feed, account server, uploads or sign-in service is configured. Your projects stay on this device.',
-            ),
-          ],
-        ),
-      ),
-      const SizedBox(height: 16),
-      TextButton(
-        onPressed: () => setState(() => tab = 0),
-        child: const Text('Back to your projects'),
-      ),
-    ],
-  );
-
-  Widget profile() {
-    final name = widget.preferences.displayName;
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 120),
-      children: [
-        Text('Profile', style: Theme.of(context).textTheme.headlineLarge),
-        const SizedBox(height: 24),
-        StudioPanel(
-          child: Column(
-            children: [
-              const Icon(CupertinoIcons.person_crop_circle, size: 64),
-              const SizedBox(height: 14),
-              Text(
-                name.isEmpty ? 'Your local profile' : name,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 6),
-              const Text('On this device only · not signed in'),
-              const SizedBox(height: 16),
-              OutlinedButton.icon(
-                key: const ValueKey('edit-profile'),
-                onPressed: widget.onPreferences == null
-                    ? null
-                    : () async {
-                        final value = await editLocalText(
-                          title: 'Edit local profile',
-                          initial: name,
-                        );
-                        if (value == null || !mounted) return;
-                        try {
-                          await widget.onPreferences!(
-                            widget.preferences.copyWith(displayName: value),
-                          );
-                          notice('Local profile saved');
-                        } catch (e) {
-                          notice('Could not save profile: $e');
-                        }
-                      },
-                icon: const Icon(CupertinoIcons.pencil),
-                label: const Text('Edit display name'),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 20),
-        StudioPanel(
-          child: Text(
-            '${projects.length} locally stored projects. No email address, password or account is required. This profile does not access or change your original app.',
-          ),
-        ),
-        if (widget.preferencesError != null) ...[
-          const SizedBox(height: 16),
-          Text(widget.preferencesError!),
-          TextButton(
-            onPressed: widget.retryPreferences,
-            child: const Text('Retry local settings'),
-          ),
-        ],
-      ],
-    );
-  }
-
   Widget tools({StateSetter? refresh}) {
     final c = Theme.of(context).colorScheme;
     final available =
@@ -939,7 +837,7 @@ class _StudioHomeState extends State<StudioHome> {
         ),
         SizedBox(height: 10),
         Text(
-          'Appearance and local profile are saved on this device. The editor stays graphite. No Aurea accounts or servers are connected.',
+          'Appearance is saved on this device. Community, profiles and remote accounts are not part of EditorsHub Next.',
           style: Theme.of(context).textTheme.bodySmall,
         ),
         SizedBox(height: 24),
@@ -1006,7 +904,7 @@ class _StudioHomeState extends State<StudioHome> {
               ),
               SizedBox(height: 6),
               Text(
-                'NEXT · FLUTTER PREVIEW 0.4.0',
+                'NEXT · FLUTTER PREVIEW 0.6.0',
                 style: TextStyle(
                   color: c.primary,
                   fontSize: 11,
