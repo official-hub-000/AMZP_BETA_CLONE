@@ -30,9 +30,17 @@ jobs:
           flutter-version: '3.38.5'
           cache: true
       - name: Generate standard Android host and install independent bridge
-        run: ./bootstrap_android.sh
+        run: ./tool/ci_command.sh ./bootstrap_android.sh
       - run: flutter pub get
       - run: dart format lib test integration_test
+      - name: Expose formatted source through Checks API
+        run: |
+          python3 - <<'PYTHON'
+          import base64
+          from pathlib import Path
+          for p in [*Path('lib').rglob('*.dart'),*Path('test').rglob('*.dart'),*Path('integration_test').rglob('*.dart'),Path('pubspec.lock')]:
+              print('::notice title=formatted:'+str(p)+'::'+base64.b64encode(p.read_bytes()).decode())
+          PYTHON
       - uses: actions/upload-artifact@v4
         with:
           name: formatted-flutter-source
@@ -41,10 +49,10 @@ jobs:
             flutter_studio/test
             flutter_studio/integration_test
             flutter_studio/pubspec.lock
-      - run: flutter analyze --no-fatal-infos
-      - run: flutter test --reporter expanded
+      - run: ./tool/ci_command.sh flutter analyze --no-fatal-infos
+      - run: ./tool/ci_command.sh flutter test --reporter expanded
       - name: Build independent preview APK (development signing only)
-        run: flutter build apk --debug --target-platform android-arm64
+        run: ./tool/ci_command.sh flutter build apk --debug --target-platform android-arm64
       - name: Collect build identity
         run: |
           cp build/app/outputs/flutter-apk/app-debug.apk EditorsHub-Next-0.1.0-preview.apk
@@ -72,4 +80,4 @@ jobs:
           profile: pixel_2
           disable-animations: true
           working-directory: flutter_studio
-          script: flutter test integration_test/native_test.dart --reporter expanded
+          script: ./tool/ci_command.sh flutter test integration_test/native_test.dart --reporter expanded
