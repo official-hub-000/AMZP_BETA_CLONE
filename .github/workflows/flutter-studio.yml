@@ -102,11 +102,8 @@ jobs:
           disable-animations: true
           working-directory: flutter_studio
           script: |
-            ./tool/ci_command.sh flutter test integration_test/native_test.dart --reporter expanded
-            mkdir -p build/mockup-previews
-            adb exec-out run-as com.editorshub.flutterstudio cat cache/mockup-editor.png > build/mockup-previews/editor.png
-            adb exec-out run-as com.editorshub.flutterstudio cat cache/mockup-home-dark.png > build/mockup-previews/home-dark.png
-            adb exec-out run-as com.editorshub.flutterstudio cat cache/mockup-home-light.png > build/mockup-previews/home-light.png
+            env CI_LOG_PATH=build/native-test.log ./tool/ci_command.sh flutter test integration_test/native_test.dart --reporter expanded
+            python3 tool/extract_captures.py build/native-test.log build/mockup-previews
       - uses: actions/upload-artifact@v4
         with:
           name: Flutter-mockup-runtime-captures
@@ -120,7 +117,9 @@ jobs:
           import base64,json,os,subprocess
           from pathlib import Path
           for p in Path('build/mockup-previews').glob('*.png'):
-              text=base64.b64encode(p.read_bytes()).decode()
+              data=p.read_bytes()
+              assert data.startswith(b'\x89PNG\r\n\x1a\n'), 'Not a PNG: '+str(p)
+              text=base64.b64encode(data).decode()
               if len(text)>65000:
                   print('Capture available as artifact, too large for Checks API:',p.name)
                   continue

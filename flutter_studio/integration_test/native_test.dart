@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 import 'package:flutter/rendering.dart';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
@@ -167,9 +166,15 @@ Future<void> captureFlutter(
   final image = await boundary.toImage(pixelRatio: 1);
   try {
     final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-    await File(
-      '${Directory.systemTemp.path}/mockup-$name.png',
-    ).writeAsBytes(Uint8List.sublistView(bytes!));
+    final encoded = base64Encode(Uint8List.sublistView(bytes!));
+    final count = (encoded.length / 600).ceil();
+    for (var i = 0; i < count; i++) {
+      final end = (i + 1) * 600;
+      // The test runner uninstalls its APK on exit; transport synthetic captures
+      // through test stdout instead of trying to read the removed app cache.
+      // ignore: avoid_print
+      print('MOCKUP:$name:$i:$count:${encoded.substring(i * 600, end < encoded.length ? end : encoded.length)}');
+    }
   } finally {
     image.dispose();
   }

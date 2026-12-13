@@ -17,5 +17,9 @@ for i,chunk in enumerate(chunks):
     print(f'::error title=Build diagnostics {i+1}/{len(chunks)}::'+chunk)
 PY
 fi
+if [ -n "${CI_LOG_PATH:-}" ]; then
+  mkdir -p "$(dirname "$CI_LOG_PATH")"
+  cp "$log" "$CI_LOG_PATH"
+fi
 rm -f "$log"
 exit "$status"
