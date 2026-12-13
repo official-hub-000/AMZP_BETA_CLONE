@@ -46,7 +46,7 @@ public final class EditorsHubCreation implements ViewTreeObserver.OnGlobalLayout
         catch(LinkageError e){android.util.Log.w("EditorsHubCreation","Native form retained",e);}
     }
     private void install(){
-        GradientDrawable sheetBackground=new GradientDrawable();sheetBackground.setColor(palette.surface);sheetBackground.setCornerRadii(new float[]{dp(24),dp(24),dp(24),dp(24),0,0,0,0});root.setBackground(sheetBackground);
+        GradientDrawable sheetBackground=new GradientDrawable();sheetBackground.setColor(palette.surface);sheetBackground.setCornerRadii(new float[]{dp(24),dp(24),dp(24),dp(24),0,0,0,0});root.setBackground(EditorsHubGlass.sheet(root.getContext(),palette));
         paintDropdown(root);
         View handle=root.findViewWithTag("eh_aurea_sheet_handle");if(handle!=null){GradientDrawable shape=new GradientDrawable();shape.setColor(palette.alpha(palette.text,0x2e));shape.setCornerRadius(dp(3));handle.setBackground(shape);}
         for(int i=0;i<aspects.length;i++){

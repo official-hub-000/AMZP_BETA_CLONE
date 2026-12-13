@@ -9,7 +9,7 @@ public final class EditorsHubTimelineStyle {
         EditorsHubPalette palette=EditorsHubTheme.palette(context);
         float sp=context.getResources().getDisplayMetrics().scaledDensity;
         if(role==0){paint.setColor(palette.muted);paint.setTypeface(EditorsHubUi.font(context,400));paint.setTextSize(9*sp);}
-        else if(role==1){paint.setColor(palette.text);paint.setTypeface(EditorsHubUi.font(context,700));paint.setTextSize(13*sp);}
+        else if(role==1){paint.setColor(0xfff4f6fb);paint.setTypeface(EditorsHubUi.font(context,700));paint.setTextSize(13*sp);}
         else if(role==2){paint.setColor(palette.text);paint.setStrokeWidth(1.6f*context.getResources().getDisplayMetrics().density);}
         else if(role==3)paint.setColor(palette.bg);
         paint.setAntiAlias(true);

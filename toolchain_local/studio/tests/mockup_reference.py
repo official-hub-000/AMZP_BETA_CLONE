@@ -33,7 +33,7 @@ block=re.search(r'String\[\]\[\] TITLES=(\{.*?\n    \});',java,re.S).group(1)
 actual=json.loads(block.replace('{','[').replace('}',']'))
 check(actual==expected,'native directory grouping differs from final mockup')
 ui=(ROOT/'toolchain_local/studio/EditorsHubToolDirectory.java').read_text()
-for fragment in ['list.addHeaderView(intro,null,false)','ripple(palette.chip,10)','11.5f,500,15','dp(23),dp(23)','ewygn.launch(owner,tool.nativeTool.id)']:
+for fragment in ['list.addHeaderView(intro,null,false)','EditorsHubGlass.card(owner,palette,18)','11.5f,500,15','dp(23),dp(23)','ewygn.launch(owner,tool.nativeTool.id)']:
     check(fragment in ui,'missing mockup structure/native dispatch: '+fragment)
 check('name.contains(' not in ui,'keyword category inference must not replace source groups')
 print(f'PASS: {checks} pinned mockup/source-group/native-dispatch checks; not Android visual acceptance')

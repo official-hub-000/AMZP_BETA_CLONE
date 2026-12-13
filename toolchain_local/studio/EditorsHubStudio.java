@@ -141,12 +141,12 @@ public final class EditorsHubStudio {
     public static void creationOpened(android.content.Context context){
         Activity activity=EditorsHubUi.activity(context);
         EditorsHubStudio studio=controller(activity);
-        if(studio!=null){studio.navigation.creationOpened();studio.leave();}
+        if(studio!=null){studio.navigation.creationOpened();EditorsHubCreationBackdrop.show(activity);studio.leave();}
     }
     public static void creationClosed(final Activity activity){
         final EditorsHubStudio studio=controller(activity);
         if(studio==null)return;
-        studio.navigation.creationClosed();
+        EditorsHubCreationBackdrop.hide(activity);studio.navigation.creationClosed();
         studio.root.post(new Runnable(){public void run(){
             if(!activity.isFinishing()&&!activity.isDestroyed()&&studio.navigation.restoreOnResume())show(activity);
         }});
@@ -409,7 +409,7 @@ public final class EditorsHubStudio {
     }
     private void createProject(){
         final EditorsHubSheet sheet=new EditorsHubSheet(owner,"New project",false);
-        sheet.option("videocam","Video","Create a video or motion design",new Runnable(){public void run(){leave();try{EditorsHubNativeBridge.create(owner);}catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}}});
+        sheet.option("videocam","Video","Create a video or motion design",new Runnable(){public void run(){try{EditorsHubNativeBridge.create(owner);}catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}}});
         sheet.option("waveform","Audio","Edit music, voice and sound",new Runnable(){public void run(){EditorsHubNewMediaActivity.open(owner,"Audio");}});
         sheet.option("photo","Photo","Edit a photo or create a canvas",new Runnable(){public void run(){EditorsHubNewMediaActivity.open(owner,"Photo");}});
         sheet.show();

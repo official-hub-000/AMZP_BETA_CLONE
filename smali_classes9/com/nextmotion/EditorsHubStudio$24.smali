@@ -41,11 +41,7 @@
 
     .prologue
     .line 412
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$24;->this$0:Lcom/nextmotion/EditorsHubStudio;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$21(Lcom/nextmotion/EditorsHubStudio;)V
-
-    :try_start_5
+    :try_start_0
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$24;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->access$3(Lcom/nextmotion/EditorsHubStudio;)Lcom/alightcreative/app/motion/activities/main/MainActivity;
@@ -53,28 +49,28 @@
     move-result-object v0
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubNativeBridge;->create(Lcom/alightcreative/app/motion/activities/main/MainActivity;)V
-    :try_end_e
-    .catch Ljava/lang/RuntimeException; {:try_start_5 .. :try_end_e} :catch_f
-    .catch Ljava/lang/LinkageError; {:try_start_5 .. :try_end_e} :catch_16
+    :try_end_9
+    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_9} :catch_a
+    .catch Ljava/lang/LinkageError; {:try_start_0 .. :try_end_9} :catch_11
 
-    :goto_e
+    :goto_9
     return-void
 
-    :catch_f
+    :catch_a
     move-exception v0
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$24;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubStudio;->access$7(Lcom/nextmotion/EditorsHubStudio;Ljava/lang/Throwable;)V
 
-    goto :goto_e
+    goto :goto_9
 
-    :catch_16
+    :catch_11
     move-exception v0
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio$24;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubStudio;->access$7(Lcom/nextmotion/EditorsHubStudio;Ljava/lang/Throwable;)V
 
-    goto :goto_e
+    goto :goto_9
 .end method

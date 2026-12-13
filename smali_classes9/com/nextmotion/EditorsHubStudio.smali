@@ -852,6 +852,8 @@
 
     .line 149
     :cond_7
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubCreationBackdrop;->hide(Landroid/app/Activity;)V
+
     iget-object v1, v0, Lcom/nextmotion/EditorsHubStudio;->navigation:Lcom/nextmotion/EditorsHubNavigationState;
 
     invoke-virtual {v1}, Lcom/nextmotion/EditorsHubNavigationState;->creationClosed()V
@@ -869,7 +871,7 @@
 .end method
 
 .method public static creationOpened(Landroid/content/Context;)V
-    .registers 3
+    .registers 4
 
     .prologue
     .line 142
@@ -880,19 +882,21 @@
     .line 143
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStudio;->controller(Landroid/app/Activity;)Lcom/nextmotion/EditorsHubStudio;
 
-    move-result-object v0
+    move-result-object v1
 
     .line 144
-    if-eqz v0, :cond_12
+    if-eqz v1, :cond_15
 
-    iget-object v1, v0, Lcom/nextmotion/EditorsHubStudio;->navigation:Lcom/nextmotion/EditorsHubNavigationState;
+    iget-object v2, v1, Lcom/nextmotion/EditorsHubStudio;->navigation:Lcom/nextmotion/EditorsHubNavigationState;
 
-    invoke-virtual {v1}, Lcom/nextmotion/EditorsHubNavigationState;->creationOpened()V
+    invoke-virtual {v2}, Lcom/nextmotion/EditorsHubNavigationState;->creationOpened()V
 
-    invoke-direct {v0}, Lcom/nextmotion/EditorsHubStudio;->leave()V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubCreationBackdrop;->show(Landroid/app/Activity;)V
+
+    invoke-direct {v1}, Lcom/nextmotion/EditorsHubStudio;->leave()V
 
     .line 145
-    :cond_12
+    :cond_15
     return-void
 .end method
 

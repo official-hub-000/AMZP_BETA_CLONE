@@ -51,7 +51,7 @@
 
     iget-boolean v0, v0, Lcom/nextmotion/EditorsHubPalette;->light:Z
 
-    if-eqz v0, :cond_1be
+    if-eqz v0, :cond_1c6
 
     const v0, 0x1030241
 
@@ -147,6 +147,14 @@
     aput v4, v2, v1
 
     invoke-virtual {v0, v2}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadii([F)V
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubSheet;->owner:Landroid/app/Activity;
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubSheet;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubGlass;->sheet(Landroid/content/Context;Lcom/nextmotion/EditorsHubPalette;)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v0
 
     invoke-virtual {v6, v0}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
@@ -412,7 +420,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_1bd
+    if-eqz v0, :cond_1c5
 
     .line 49
     new-instance v1, Landroid/graphics/drawable/ColorDrawable;
@@ -446,11 +454,11 @@
     invoke-virtual {v0, v1}, Landroid/view/Window;->setNavigationBarColor(I)V
 
     .line 53
-    :cond_1bd
+    :cond_1c5
     return-void
 
     .line 24
-    :cond_1be
+    :cond_1c6
     const v0, 0x103022e
 
     goto/16 :goto_20
@@ -579,13 +587,13 @@
 
     invoke-virtual {v6, v0}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubSheet;->palette:Lcom/nextmotion/EditorsHubPalette;
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubSheet;->owner:Landroid/app/Activity;
 
-    iget v0, v0, Lcom/nextmotion/EditorsHubPalette;->high:I
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubSheet;->palette:Lcom/nextmotion/EditorsHubPalette;
 
-    const/16 v1, 0xa
+    const/16 v2, 0xe
 
-    invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubSheet;->round(II)Landroid/graphics/drawable/GradientDrawable;
+    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubGlass;->card(Landroid/content/Context;Lcom/nextmotion/EditorsHubPalette;I)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v0
 
@@ -775,13 +783,13 @@
 
     invoke-virtual {v6, v0}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubSheet;->palette:Lcom/nextmotion/EditorsHubPalette;
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubSheet;->owner:Landroid/app/Activity;
 
-    iget v0, v0, Lcom/nextmotion/EditorsHubPalette;->high:I
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubSheet;->palette:Lcom/nextmotion/EditorsHubPalette;
 
-    const/16 v1, 0xe
+    const/16 v3, 0xe
 
-    invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubSheet;->round(II)Landroid/graphics/drawable/GradientDrawable;
+    invoke-static {v0, v1, v3}, Lcom/nextmotion/EditorsHubGlass;->card(Landroid/content/Context;Lcom/nextmotion/EditorsHubPalette;I)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v0
 

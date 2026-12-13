@@ -12,7 +12,7 @@ public final class EditorsHubShapeGrid {
     public static int configure(Context context,int available){int gap=Math.round(6*context.getResources().getDisplayMetrics().density);cell=Math.max(Math.round(24*context.getResources().getDisplayMetrics().density),available/columns(context,available)-gap);return cell;}
     public static void size(View root){
         if(cell<=0||root==null)return;
-        ViewGroup.LayoutParams p=root.getLayoutParams();if(p!=null){p.width=cell;p.height=cell;root.setLayoutParams(p);}root.setBackgroundColor(0xff000000);
-        int id=root.getResources().getIdentifier("shapeThumbnail","id",root.getContext().getPackageName());View icon=root.findViewById(id);if(icon!=null){ViewGroup.LayoutParams ip=icon.getLayoutParams();int pixels=Math.round(32*root.getResources().getDisplayMetrics().density);ip.width=pixels;ip.height=pixels;icon.setLayoutParams(ip);}
+        ViewGroup.LayoutParams p=root.getLayoutParams();if(p!=null){p.width=cell;p.height=cell;root.setLayoutParams(p);}root.setBackgroundColor(EditorsHubTheme.palette(root.getContext()).high);
+        int id=root.getResources().getIdentifier("shapeThumbnail","id",root.getContext().getPackageName());View icon=root.findViewById(id);if(icon!=null){ViewGroup.LayoutParams ip=icon.getLayoutParams();int pixels=Math.round(32*root.getResources().getDisplayMetrics().density);ip.width=pixels;ip.height=pixels;icon.setLayoutParams(ip);EditorsHubEditorSurface.style(icon,EditorsHubTheme.palette(root.getContext()));}
     }
 }

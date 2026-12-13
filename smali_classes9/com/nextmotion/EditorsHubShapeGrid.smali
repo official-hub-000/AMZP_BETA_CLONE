@@ -157,7 +157,15 @@
     invoke-virtual {p0, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     :cond_18
-    const/high16 v0, -0x1000000
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubTheme;->palette(Landroid/content/Context;)Lcom/nextmotion/EditorsHubPalette;
+
+    move-result-object v0
+
+    iget v0, v0, Lcom/nextmotion/EditorsHubPalette;->high:I
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setBackgroundColor(I)V
 
@@ -215,6 +223,16 @@
     iput v2, v1, Landroid/view/ViewGroup$LayoutParams;->height:I
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubTheme;->palette(Landroid/content/Context;)Lcom/nextmotion/EditorsHubPalette;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubEditorSurface;->style(Landroid/view/View;Lcom/nextmotion/EditorsHubPalette;)Z
 
     goto :goto_6
 .end method

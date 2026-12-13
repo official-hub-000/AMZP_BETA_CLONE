@@ -46,7 +46,7 @@
 
     invoke-virtual {v8, v0}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    if-eqz p4, :cond_1ca
+    if-eqz p4, :cond_1d3
 
     const/16 v0, 0x14
 
@@ -61,7 +61,7 @@
 
     move-result v2
 
-    if-eqz p4, :cond_1cd
+    if-eqz p4, :cond_1d6
 
     const/4 v1, 0x6
 
@@ -79,6 +79,15 @@
     invoke-virtual {v8, v0, v2, v1, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 24
+    const/16 v0, 0x10
+
+    invoke-static {p0, v7, v0}, Lcom/nextmotion/EditorsHubGlass;->card(Landroid/content/Context;Lcom/nextmotion/EditorsHubPalette;I)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v0
+
+    invoke-virtual {v8, v0}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 25
     new-instance v9, Landroid/widget/LinearLayout;
 
     invoke-direct {v9, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
@@ -87,7 +96,7 @@
 
     invoke-virtual {v9, v0}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 25
+    .line 26
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, 0x0
@@ -100,7 +109,7 @@
 
     invoke-virtual {v8, v9, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 26
+    .line 27
     new-instance v1, Lcom/nextmotion/EditorsHubThumbnail;
 
     invoke-virtual {p1}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getId()Ljava/lang/String;
@@ -117,16 +126,16 @@
 
     sget-object v2, Lcom/alightcreative/app/motion/scene/SceneType;->ELEMENT:Lcom/alightcreative/app/motion/scene/SceneType;
 
-    if-ne v0, v2, :cond_1d0
+    if-ne v0, v2, :cond_1d9
 
     const/4 v6, 0x1
 
-    :goto_53
+    :goto_5c
     move-object v2, p0
 
     invoke-direct/range {v1 .. v6}, Lcom/nextmotion/EditorsHubThumbnail;-><init>(Landroid/content/Context;Ljava/lang/String;JZ)V
 
-    .line 27
+    .line 28
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/16 v2, 0x5c
@@ -145,7 +154,7 @@
 
     invoke-virtual {v9, v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 28
+    .line 29
     new-instance v1, Landroid/widget/LinearLayout;
 
     invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
@@ -154,7 +163,7 @@
 
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 29
+    .line 30
     invoke-virtual {p1}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getTitle()Ljava/lang/String;
 
     move-result-object v0
@@ -183,19 +192,19 @@
 
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 30
+    .line 31
     invoke-virtual {p1}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getType()Lcom/alightcreative/app/motion/scene/SceneType;
 
     move-result-object v0
 
     sget-object v2, Lcom/alightcreative/app/motion/scene/SceneType;->ELEMENT:Lcom/alightcreative/app/motion/scene/SceneType;
 
-    if-ne v0, v2, :cond_1d3
+    if-ne v0, v2, :cond_1dc
 
     const-string v0, "Element"
 
-    .line 31
-    :goto_9b
+    .line 32
+    :goto_a4
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-virtual {p1}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getWidth()I
@@ -226,7 +235,7 @@
 
     move-result-object v2
 
-    .line 33
+    .line 34
     invoke-virtual {p1}, Lcom/alightcreative/app/motion/project/ProjectInfo$A;->getFphs()I
 
     move-result v3
@@ -247,7 +256,7 @@
 
     move-result-object v3
 
-    .line 34
+    .line 35
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
@@ -270,7 +279,7 @@
 
     move-result v0
 
-    if-lez v0, :cond_1d7
+    if-lez v0, :cond_1e0
 
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -292,7 +301,7 @@
 
     move-result-object v0
 
-    :goto_fa
+    :goto_103
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -319,7 +328,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 35
+    .line 36
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v3, -0x1
@@ -338,7 +347,7 @@
 
     invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 36
+    .line 37
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v2, 0x0
@@ -359,7 +368,7 @@
 
     invoke-virtual {v9, v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 37
+    .line 38
     new-instance v0, Ljava/lang/StringBuilder;
 
     const-string v1, "Open "
@@ -384,21 +393,21 @@
 
     invoke-virtual {v9, v0}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 38
+    .line 39
     new-instance v0, Lcom/nextmotion/EditorsHubProjectRow$1;
 
     invoke-direct {v0, p2}, Lcom/nextmotion/EditorsHubProjectRow$1;-><init>(Ljava/lang/Runnable;)V
 
     invoke-virtual {v9, v0}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 39
+    .line 40
     new-instance v0, Lcom/nextmotion/EditorsHubProjectRow$2;
 
     invoke-direct {v0, p3}, Lcom/nextmotion/EditorsHubProjectRow$2;-><init>(Ljava/lang/Runnable;)V
 
     invoke-virtual {v9, v0}, Landroid/widget/LinearLayout;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
 
-    .line 40
+    .line 41
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
@@ -435,7 +444,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 41
+    .line 42
     new-instance v1, Landroid/graphics/drawable/RippleDrawable;
 
     iget v2, v7, Lcom/nextmotion/EditorsHubPalette;->accent:I
@@ -462,14 +471,14 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 42
+    .line 43
     new-instance v1, Lcom/nextmotion/EditorsHubProjectRow$3;
 
     invoke-direct {v1, p3}, Lcom/nextmotion/EditorsHubProjectRow$3;-><init>(Ljava/lang/Runnable;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 43
+    .line 44
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/16 v2, 0x2c
@@ -496,44 +505,44 @@
 
     invoke-virtual {v8, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 44
+    .line 45
     return-object v8
 
     .line 23
-    :cond_1ca
+    :cond_1d3
     const/4 v0, 0x0
 
     goto/16 :goto_16
 
-    :cond_1cd
+    :cond_1d6
     const/4 v1, 0x0
 
     goto/16 :goto_22
 
-    .line 26
-    :cond_1d0
+    .line 27
+    :cond_1d9
     const/4 v6, 0x0
 
-    goto/16 :goto_53
+    goto/16 :goto_5c
 
-    .line 30
-    :cond_1d3
+    .line 31
+    :cond_1dc
     const-string v0, "Video"
 
-    goto/16 :goto_9b
+    goto/16 :goto_a4
 
-    .line 34
-    :cond_1d7
+    .line 35
+    :cond_1e0
     const-string v0, ""
 
-    goto/16 :goto_fa
+    goto/16 :goto_103
 .end method
 
 .method private static dp(Landroid/content/Context;I)I
     .registers 4
 
     .prologue
-    .line 48
+    .line 49
     int-to-float v0, p1
 
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -559,7 +568,7 @@
     .registers 4
 
     .prologue
-    .line 47
+    .line 48
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
@@ -583,7 +592,7 @@
     .registers 7
 
     .prologue
-    .line 46
+    .line 47
     new-instance v1, Landroid/widget/TextView;
 
     invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V

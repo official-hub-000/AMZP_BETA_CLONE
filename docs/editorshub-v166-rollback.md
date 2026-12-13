@@ -1,4 +1,7 @@
-# Current app baseline: restored to v166
+# Historical rollback: restored to v166
+
+The subsequent v174 release applies screenshot-specific UI/glass repairs on this
+v166 baseline; see `editorshub-v174-build.md`. It does not restore v167–v173 workspaces.
 
 At the user's explicit request, the current branch's application code and Studio
 build/test sources are restored exactly to the published v166 checkpoint

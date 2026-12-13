@@ -99,7 +99,7 @@
     .registers 4
 
     .prologue
-    .line 74
+    .line 75
     iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->root:Landroid/view/View;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubEditor;->owner:Lcom/alightcreative/app/motion/activities/EditActivity;
@@ -121,7 +121,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 78
+    .line 79
     invoke-static {p0}, Lcom/nextmotion/EditorsHubEditor;->visible(Landroid/view/View;)Z
 
     move-result v0
@@ -132,12 +132,12 @@
 
     if-nez v0, :cond_c
 
-    .line 80
+    .line 81
     :cond_b
     :goto_b
     return v1
 
-    .line 79
+    .line 80
     :cond_c
     check-cast p0, Landroid/view/ViewGroup;
 
@@ -174,23 +174,23 @@
     .registers 5
 
     .prologue
-    .line 70
+    .line 71
     if-eqz p0, :cond_4
 
     if-gez p1, :cond_5
 
-    .line 73
+    .line 74
     :cond_4
     :goto_4
     return-void
 
-    .line 71
+    .line 72
     :cond_5
     invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v0
 
-    .line 72
+    .line 73
     if-eqz v0, :cond_4
 
     iget v1, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
@@ -216,7 +216,7 @@
     .registers 5
 
     .prologue
-    .line 75
+    .line 76
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -442,7 +442,7 @@
     .registers 2
 
     .prologue
-    .line 76
+    .line 77
     if-eqz p0, :cond_a
 
     invoke-virtual {p0}, Landroid/view/View;->getVisibility()I
@@ -465,33 +465,191 @@
 
 # virtual methods
 .method public onGlobalLayout()V
-    .registers 9
+    .registers 11
 
     .prologue
-    const/4 v0, 0x1
+    const/4 v5, 0x1
 
-    const/4 v2, 0x0
+    const/4 v7, 0x0
 
     .line 41
-    iget-boolean v1, p0, Lcom/nextmotion/EditorsHubEditor;->applying:Z
+    iget-boolean v0, p0, Lcom/nextmotion/EditorsHubEditor;->applying:Z
 
-    if-nez v1, :cond_1e
+    if-nez v0, :cond_1e
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubEditor;->owner:Lcom/alightcreative/app/motion/activities/EditActivity;
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->owner:Lcom/alightcreative/app/motion/activities/EditActivity;
 
-    invoke-virtual {v1}, Lcom/alightcreative/app/motion/activities/EditActivity;->isFinishing()Z
+    invoke-virtual {v0}, Lcom/alightcreative/app/motion/activities/EditActivity;->isFinishing()Z
 
-    move-result v1
+    move-result v0
 
-    if-nez v1, :cond_1e
+    if-nez v0, :cond_1e
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubEditor;->root:Landroid/view/View;
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->root:Landroid/view/View;
 
-    invoke-virtual {v1}, Landroid/view/View;->getWidth()I
+    invoke-virtual {v0}, Landroid/view/View;->getWidth()I
 
-    move-result v1
+    move-result v0
 
-    if-eqz v1, :cond_1e
+    if-eqz v0, :cond_1e
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->root:Landroid/view/View;
+
+    invoke-virtual {v0}, Landroid/view/View;->getHeight()I
+
+    move-result v0
+
+    if-nez v0, :cond_1f
+
+    .line 69
+    :cond_1e
+    :goto_1e
+    return-void
+
+    .line 42
+    :cond_1f
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->modeBar:Lcom/nextmotion/EditorsHubEditorBar;
+
+    if-eqz v0, :cond_28
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->modeBar:Lcom/nextmotion/EditorsHubEditorBar;
+
+    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubEditorBar;->refresh()V
+
+    :cond_28
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->root:Landroid/view/View;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubEditorSurface;->duplicates(Landroid/view/View;)V
+
+    .line 43
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->full:Landroid/view/View;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubEditor;->visible(Landroid/view/View;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1e
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->large:Landroid/view/View;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubEditor;->hasVisibleChild(Landroid/view/View;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1e
+
+    .line 45
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->root:Landroid/view/View;
+
+    invoke-virtual {v0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v0
+
+    iget v8, v0, Landroid/util/DisplayMetrics;->density:F
+
+    .line 46
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->root:Landroid/view/View;
+
+    invoke-virtual {v0}, Landroid/view/View;->getWidth()I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    div-float/2addr v0, v8
+
+    const/high16 v1, 0x44160000    # 600.0f
+
+    cmpl-float v0, v0, v1
+
+    if-gez v0, :cond_1e
+
+    .line 48
+    :try_start_57
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->owner:Lcom/alightcreative/app/motion/activities/EditActivity;
+
+    invoke-virtual {v0}, Lcom/alightcreative/app/motion/activities/EditActivity;->q()Lcom/alightcreative/app/motion/scene/SceneHolder;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Lcom/alightcreative/app/motion/scene/SceneHolder;->getScene()Lcom/alightcreative/app/motion/scene/Scene;
+
+    move-result-object v2
+
+    .line 49
+    if-eqz v2, :cond_6f
+
+    invoke-virtual {v2}, Lcom/alightcreative/app/motion/scene/Scene;->getWidth()I
+
+    move-result v0
+
+    if-lez v0, :cond_6f
+
+    invoke-virtual {v2}, Lcom/alightcreative/app/motion/scene/Scene;->getHeight()I
+    :try_end_6c
+    .catch Ljava/lang/RuntimeException; {:try_start_57 .. :try_end_6c} :catch_128
+    .catch Ljava/lang/LinkageError; {:try_start_57 .. :try_end_6c} :catch_134
+    .catchall {:try_start_57 .. :try_end_6c} :catchall_140
+
+    move-result v0
+
+    if-gtz v0, :cond_72
+
+    .line 68
+    :cond_6f
+    iput-boolean v7, p0, Lcom/nextmotion/EditorsHubEditor;->applying:Z
+
+    goto :goto_1e
+
+    .line 50
+    :cond_72
+    :try_start_72
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->owner:Lcom/alightcreative/app/motion/activities/EditActivity;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubEditorMedia;->initial(Lcom/alightcreative/app/motion/activities/EditActivity;)V
+
+    .line 51
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->add:Landroid/view/View;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubEditor;->visible(Landroid/view/View;)Z
+
+    move-result v4
+
+    .line 52
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->sheet:Landroid/view/View;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubEditor;->hasVisibleChild(Landroid/view/View;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_106
+
+    if-nez v4, :cond_106
+
+    move v3, v7
+
+    .line 53
+    :goto_88
+    const-string v0, "buttonColorAndFill"
+
+    invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubEditor;->find(Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object v6
+
+    .line 54
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->root:Landroid/view/View;
+
+    invoke-virtual {v0}, Landroid/view/View;->getWidth()I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    div-float/2addr v0, v8
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubEditor;->root:Landroid/view/View;
 
@@ -499,219 +657,60 @@
 
     move-result v1
 
-    if-nez v1, :cond_1f
-
-    .line 68
-    :cond_1e
-    :goto_1e
-    return-void
-
-    .line 42
-    :cond_1f
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubEditor;->modeBar:Lcom/nextmotion/EditorsHubEditorBar;
-
-    if-eqz v1, :cond_28
-
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubEditor;->modeBar:Lcom/nextmotion/EditorsHubEditorBar;
-
-    invoke-virtual {v1}, Lcom/nextmotion/EditorsHubEditorBar;->refresh()V
-
-    .line 43
-    :cond_28
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubEditor;->full:Landroid/view/View;
-
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubEditor;->visible(Landroid/view/View;)Z
-
-    move-result v1
-
-    if-nez v1, :cond_1e
-
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubEditor;->large:Landroid/view/View;
-
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubEditor;->hasVisibleChild(Landroid/view/View;)Z
-
-    move-result v1
-
-    if-nez v1, :cond_1e
-
-    .line 45
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubEditor;->root:Landroid/view/View;
-
-    invoke-virtual {v1}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
-
-    move-result-object v1
-
-    iget v3, v1, Landroid/util/DisplayMetrics;->density:F
-
-    .line 46
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubEditor;->root:Landroid/view/View;
-
-    invoke-virtual {v1}, Landroid/view/View;->getWidth()I
-
-    move-result v1
-
     int-to-float v1, v1
 
-    div-float/2addr v1, v3
+    div-float/2addr v1, v8
 
-    const/high16 v4, 0x44160000    # 600.0f
+    invoke-virtual {v2}, Lcom/alightcreative/app/motion/scene/Scene;->getWidth()I
 
-    cmpl-float v1, v1, v4
+    move-result v9
 
-    if-gez v1, :cond_1e
+    int-to-float v9, v9
 
-    .line 48
-    :try_start_52
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubEditor;->owner:Lcom/alightcreative/app/motion/activities/EditActivity;
+    invoke-virtual {v2}, Lcom/alightcreative/app/motion/scene/Scene;->getHeight()I
 
-    invoke-virtual {v1}, Lcom/alightcreative/app/motion/activities/EditActivity;->q()Lcom/alightcreative/app/motion/scene/SceneHolder;
+    move-result v2
 
-    move-result-object v1
+    int-to-float v2, v2
 
-    invoke-interface {v1}, Lcom/alightcreative/app/motion/scene/SceneHolder;->getScene()Lcom/alightcreative/app/motion/scene/Scene;
+    div-float v2, v9, v2
 
-    move-result-object v1
+    if-eqz v6, :cond_108
 
-    .line 49
-    if-eqz v1, :cond_6a
-
-    invoke-virtual {v1}, Lcom/alightcreative/app/motion/scene/Scene;->getWidth()I
-
-    move-result v4
-
-    if-lez v4, :cond_6a
-
-    invoke-virtual {v1}, Lcom/alightcreative/app/motion/scene/Scene;->getHeight()I
-    :try_end_67
-    .catch Ljava/lang/RuntimeException; {:try_start_52 .. :try_end_67} :catch_105
-    .catch Ljava/lang/LinkageError; {:try_start_52 .. :try_end_67} :catch_111
-    .catchall {:try_start_52 .. :try_end_67} :catchall_11d
-
-    move-result v4
-
-    if-gtz v4, :cond_6d
-
-    .line 67
-    :cond_6a
-    iput-boolean v2, p0, Lcom/nextmotion/EditorsHubEditor;->applying:Z
-
-    goto :goto_1e
-
-    .line 50
-    :cond_6d
-    :try_start_6d
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubEditor;->owner:Lcom/alightcreative/app/motion/activities/EditActivity;
-
-    invoke-static {v4}, Lcom/nextmotion/EditorsHubEditorMedia;->initial(Lcom/alightcreative/app/motion/activities/EditActivity;)V
-
-    .line 51
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubEditor;->add:Landroid/view/View;
-
-    invoke-static {v4}, Lcom/nextmotion/EditorsHubEditor;->visible(Landroid/view/View;)Z
-
-    move-result v4
-
-    .line 52
-    iget-object v5, p0, Lcom/nextmotion/EditorsHubEditor;->sheet:Landroid/view/View;
-
-    invoke-static {v5}, Lcom/nextmotion/EditorsHubEditor;->hasVisibleChild(Landroid/view/View;)Z
-
-    move-result v5
-
-    if-nez v5, :cond_83
-
-    if-nez v4, :cond_83
-
-    move v0, v2
-
-    .line 53
-    :cond_83
-    iget-object v5, p0, Lcom/nextmotion/EditorsHubEditor;->root:Landroid/view/View;
-
-    invoke-virtual {v5}, Landroid/view/View;->getWidth()I
-
-    move-result v5
-
-    int-to-float v5, v5
-
-    div-float/2addr v5, v3
-
-    iget-object v6, p0, Lcom/nextmotion/EditorsHubEditor;->root:Landroid/view/View;
-
-    invoke-virtual {v6}, Landroid/view/View;->getHeight()I
+    invoke-virtual {v6}, Landroid/view/View;->isShown()Z
 
     move-result v6
 
-    int-to-float v6, v6
+    if-eqz v6, :cond_108
 
-    div-float/2addr v6, v3
+    :goto_b2
+    iget-object v6, p0, Lcom/nextmotion/EditorsHubEditor;->owner:Lcom/alightcreative/app/motion/activities/EditActivity;
 
-    invoke-virtual {v1}, Lcom/alightcreative/app/motion/scene/Scene;->getWidth()I
+    invoke-virtual {v6}, Lcom/alightcreative/app/motion/activities/EditActivity;->getResources()Landroid/content/res/Resources;
 
-    move-result v7
+    move-result-object v6
 
-    int-to-float v7, v7
+    invoke-virtual {v6}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
 
-    invoke-virtual {v1}, Lcom/alightcreative/app/motion/scene/Scene;->getHeight()I
+    move-result-object v6
 
-    move-result v1
+    iget v6, v6, Landroid/content/res/Configuration;->fontScale:F
 
-    int-to-float v1, v1
+    invoke-static/range {v0 .. v6}, Lcom/nextmotion/EditorsHubEditorGeometry;->phone(FFFZZZF)Lcom/nextmotion/EditorsHubEditorGeometry;
 
-    div-float v1, v7, v1
-
-    invoke-static {v5, v6, v1, v0, v4}, Lcom/nextmotion/EditorsHubEditorGeometry;->phone(FFFZZ)Lcom/nextmotion/EditorsHubEditorGeometry;
-
-    move-result-object v4
-
-    .line 54
-    const/4 v1, 0x1
-
-    iput-boolean v1, p0, Lcom/nextmotion/EditorsHubEditor;->applying:Z
+    move-result-object v2
 
     .line 55
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubEditor;->preview:Landroid/view/View;
+    const/4 v0, 0x1
 
-    iget v5, v4, Lcom/nextmotion/EditorsHubEditorGeometry;->preview:F
-
-    mul-float/2addr v5, v3
-
-    invoke-static {v5}, Ljava/lang/Math;->round(F)I
-
-    move-result v5
-
-    invoke-static {v1, v5}, Lcom/nextmotion/EditorsHubEditor;->height(Landroid/view/View;I)V
+    iput-boolean v0, p0, Lcom/nextmotion/EditorsHubEditor;->applying:Z
 
     .line 56
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubEditor;->timeline:Landroid/view/View;
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->preview:Landroid/view/View;
 
-    const/4 v5, 0x0
+    iget v1, v2, Lcom/nextmotion/EditorsHubEditorGeometry;->preview:F
 
-    invoke-static {v1, v5}, Lcom/nextmotion/EditorsHubEditor;->height(Landroid/view/View;I)V
-
-    .line 57
-    if-eqz v0, :cond_e3
-
-    .line 58
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->add:Landroid/view/View;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubEditor;->visible(Landroid/view/View;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_e7
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->add:Landroid/view/View;
-
-    .line 59
-    :goto_c4
-    iget v1, v4, Lcom/nextmotion/EditorsHubEditorGeometry;->sheet:F
-
-    mul-float/2addr v1, v3
+    mul-float/2addr v1, v8
 
     invoke-static {v1}, Ljava/lang/Math;->round(F)I
 
@@ -719,124 +718,169 @@
 
     invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubEditor;->height(Landroid/view/View;I)V
 
+    .line 57
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->timeline:Landroid/view/View;
+
+    const/4 v1, 0x0
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubEditor;->height(Landroid/view/View;I)V
+
+    .line 58
+    if-eqz v3, :cond_102
+
+    .line 59
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->add:Landroid/view/View;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubEditor;->visible(Landroid/view/View;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_10a
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->add:Landroid/view/View;
+
     .line 60
+    :goto_e3
+    iget v1, v2, Lcom/nextmotion/EditorsHubEditorGeometry;->sheet:F
+
+    mul-float/2addr v1, v8
+
+    invoke-static {v1}, Ljava/lang/Math;->round(F)I
+
+    move-result v1
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubEditor;->height(Landroid/view/View;I)V
+
+    .line 61
     iget-object v1, p0, Lcom/nextmotion/EditorsHubEditor;->sheet:Landroid/view/View;
 
-    if-ne v0, v1, :cond_e3
+    if-ne v0, v1, :cond_102
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->sheet:Landroid/view/View;
 
     instance-of v0, v0, Landroid/view/ViewGroup;
 
-    if-eqz v0, :cond_e3
+    if-eqz v0, :cond_102
 
-    .line 61
+    .line 62
     iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->sheet:Landroid/view/View;
 
     check-cast v0, Landroid/view/ViewGroup;
 
-    move v1, v2
+    move v1, v7
 
-    .line 62
-    :goto_dd
+    .line 63
+    :goto_fc
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
-    :try_end_e0
-    .catch Ljava/lang/RuntimeException; {:try_start_6d .. :try_end_e0} :catch_105
-    .catch Ljava/lang/LinkageError; {:try_start_6d .. :try_end_e0} :catch_111
-    .catchall {:try_start_6d .. :try_end_e0} :catchall_11d
+    :try_end_ff
+    .catch Ljava/lang/RuntimeException; {:try_start_72 .. :try_end_ff} :catch_128
+    .catch Ljava/lang/LinkageError; {:try_start_72 .. :try_end_ff} :catch_134
+    .catchall {:try_start_72 .. :try_end_ff} :catchall_140
 
-    move-result v5
+    move-result v3
 
-    if-lt v1, v5, :cond_ea
+    if-lt v1, v3, :cond_10d
 
-    .line 67
-    :cond_e3
-    iput-boolean v2, p0, Lcom/nextmotion/EditorsHubEditor;->applying:Z
+    .line 68
+    :cond_102
+    iput-boolean v7, p0, Lcom/nextmotion/EditorsHubEditor;->applying:Z
 
     goto/16 :goto_1e
 
-    .line 58
-    :cond_e7
-    :try_start_e7
+    :cond_106
+    move v3, v5
+
+    .line 52
+    goto :goto_88
+
+    :cond_108
+    move v5, v7
+
+    .line 54
+    goto :goto_b2
+
+    .line 59
+    :cond_10a
+    :try_start_10a
     iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->sheet:Landroid/view/View;
 
-    goto :goto_c4
+    goto :goto_e3
 
-    .line 62
-    :cond_ea
+    .line 63
+    :cond_10d
     invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
-    move-result-object v5
+    move-result-object v3
 
-    invoke-static {v5}, Lcom/nextmotion/EditorsHubEditor;->visible(Landroid/view/View;)Z
+    invoke-static {v3}, Lcom/nextmotion/EditorsHubEditor;->visible(Landroid/view/View;)Z
 
-    move-result v5
+    move-result v3
 
-    if-eqz v5, :cond_102
+    if-eqz v3, :cond_125
 
     invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
-    move-result-object v5
+    move-result-object v3
 
-    iget v6, v4, Lcom/nextmotion/EditorsHubEditorGeometry;->sheet:F
+    iget v4, v2, Lcom/nextmotion/EditorsHubEditorGeometry;->sheet:F
 
-    mul-float/2addr v6, v3
+    mul-float/2addr v4, v8
 
-    invoke-static {v6}, Ljava/lang/Math;->round(F)I
+    invoke-static {v4}, Ljava/lang/Math;->round(F)I
 
-    move-result v6
+    move-result v4
 
-    invoke-static {v5, v6}, Lcom/nextmotion/EditorsHubEditor;->height(Landroid/view/View;I)V
-    :try_end_102
-    .catch Ljava/lang/RuntimeException; {:try_start_e7 .. :try_end_102} :catch_105
-    .catch Ljava/lang/LinkageError; {:try_start_e7 .. :try_end_102} :catch_111
-    .catchall {:try_start_e7 .. :try_end_102} :catchall_11d
+    invoke-static {v3, v4}, Lcom/nextmotion/EditorsHubEditor;->height(Landroid/view/View;I)V
+    :try_end_125
+    .catch Ljava/lang/RuntimeException; {:try_start_10a .. :try_end_125} :catch_128
+    .catch Ljava/lang/LinkageError; {:try_start_10a .. :try_end_125} :catch_134
+    .catchall {:try_start_10a .. :try_end_125} :catchall_140
 
-    :cond_102
+    :cond_125
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_dd
-
-    .line 65
-    :catch_105
-    move-exception v0
-
-    :try_start_106
-    const-string v1, "EditorsHubEditor"
-
-    const-string v3, "Layout update skipped"
-
-    invoke-static {v1, v3, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-    :try_end_10d
-    .catchall {:try_start_106 .. :try_end_10d} :catchall_11d
-
-    .line 67
-    iput-boolean v2, p0, Lcom/nextmotion/EditorsHubEditor;->applying:Z
-
-    goto/16 :goto_1e
+    goto :goto_fc
 
     .line 66
-    :catch_111
+    :catch_128
     move-exception v0
 
-    :try_start_112
+    :try_start_129
     const-string v1, "EditorsHubEditor"
 
-    const-string v3, "Layout update skipped"
+    const-string v2, "Layout update skipped"
 
-    invoke-static {v1, v3, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-    :try_end_119
-    .catchall {:try_start_112 .. :try_end_119} :catchall_11d
+    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    :try_end_130
+    .catchall {:try_start_129 .. :try_end_130} :catchall_140
 
-    .line 67
-    iput-boolean v2, p0, Lcom/nextmotion/EditorsHubEditor;->applying:Z
+    .line 68
+    iput-boolean v7, p0, Lcom/nextmotion/EditorsHubEditor;->applying:Z
 
     goto/16 :goto_1e
 
-    :catchall_11d
+    .line 67
+    :catch_134
     move-exception v0
 
-    iput-boolean v2, p0, Lcom/nextmotion/EditorsHubEditor;->applying:Z
+    :try_start_135
+    const-string v1, "EditorsHubEditor"
+
+    const-string v2, "Layout update skipped"
+
+    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    :try_end_13c
+    .catchall {:try_start_135 .. :try_end_13c} :catchall_140
+
+    .line 68
+    iput-boolean v7, p0, Lcom/nextmotion/EditorsHubEditor;->applying:Z
+
+    goto/16 :goto_1e
+
+    :catchall_140
+    move-exception v0
+
+    iput-boolean v7, p0, Lcom/nextmotion/EditorsHubEditor;->applying:Z
 
     throw v0
 .end method
@@ -845,7 +889,7 @@
     .registers 2
 
     .prologue
-    .line 82
+    .line 83
     return-void
 .end method
 
@@ -853,7 +897,7 @@
     .registers 5
 
     .prologue
-    .line 84
+    .line 85
     iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->root:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
@@ -874,7 +918,7 @@
 
     invoke-virtual {v0, p0}, Landroid/view/ViewTreeObserver;->removeOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
 
-    .line 85
+    .line 86
     :cond_15
     iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->modeBar:Lcom/nextmotion/EditorsHubEditorBar;
 
@@ -884,7 +928,7 @@
 
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubEditorBar;->close()V
 
-    .line 86
+    .line 87
     :cond_1e
     iget-object v0, p0, Lcom/nextmotion/EditorsHubEditor;->root:Landroid/view/View;
 
@@ -904,6 +948,6 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
 
-    .line 87
+    .line 88
     return-void
 .end method

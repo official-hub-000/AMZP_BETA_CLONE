@@ -331,9 +331,21 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadii([F)V
 
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubCreation;->root:Landroid/view/View;
+
     iget-object v1, p0, Lcom/nextmotion/EditorsHubCreation;->root:Landroid/view/View;
 
-    invoke-virtual {v1, v0}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v1}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lcom/nextmotion/EditorsHubCreation;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    invoke-static {v1, v2}, Lcom/nextmotion/EditorsHubGlass;->sheet(Landroid/content/Context;Lcom/nextmotion/EditorsHubPalette;)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 50
     iget-object v0, p0, Lcom/nextmotion/EditorsHubCreation;->root:Landroid/view/View;
@@ -349,7 +361,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_77
+    if-eqz v0, :cond_83
 
     new-instance v1, Landroid/graphics/drawable/GradientDrawable;
 
@@ -381,16 +393,16 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    :cond_77
+    :cond_83
     move v2, v6
 
     .line 52
-    :goto_78
+    :goto_84
     iget-object v0, p0, Lcom/nextmotion/EditorsHubCreation;->aspects:[Landroid/view/View;
 
     array-length v0, v0
 
-    if-lt v2, v0, :cond_14c
+    if-lt v2, v0, :cond_158
 
     .line 61
     const/4 v0, 0x3
@@ -413,8 +425,8 @@
 
     move v1, v6
 
-    :goto_8e
-    if-lt v1, v3, :cond_185
+    :goto_9a
+    if-lt v1, v3, :cond_191
 
     .line 62
     const-string v0, "buttonCreateProject"
@@ -423,7 +435,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_bd
+    if-eqz v0, :cond_c9
 
     new-instance v1, Landroid/graphics/drawable/GradientDrawable;
 
@@ -449,7 +461,7 @@
 
     instance-of v1, v0, Landroid/widget/TextView;
 
-    if-eqz v1, :cond_bd
+    if-eqz v1, :cond_c9
 
     check-cast v0, Landroid/widget/TextView;
 
@@ -458,7 +470,7 @@
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 63
-    :cond_bd
+    :cond_c9
     const-string v0, "projectName"
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubCreation;->find(Ljava/lang/String;)Landroid/view/View;
@@ -577,9 +589,9 @@
     check-cast v0, Landroid/widget/TextView;
 
     .line 69
-    if-eqz v0, :cond_13a
+    if-eqz v0, :cond_146
 
-    if-eqz v1, :cond_13a
+    if-eqz v1, :cond_146
 
     .line 70
     new-instance v2, Lcom/nextmotion/EditorsHubCreation$1;
@@ -589,7 +601,7 @@
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 75
-    :cond_13a
+    :cond_146
     iget-object v0, p0, Lcom/nextmotion/EditorsHubCreation;->root:Landroid/view/View;
 
     invoke-virtual {v0, p0}, Landroid/view/View;->addOnAttachStateChangeListener(Landroid/view/View$OnAttachStateChangeListener;)V
@@ -609,7 +621,7 @@
     return-void
 
     .line 53
-    :cond_14c
+    :cond_158
     sget-object v0, Lcom/nextmotion/EditorsHubFormatModel;->IDS:[Ljava/lang/String;
 
     aget-object v0, v0, v2
@@ -625,7 +637,7 @@
     .line 54
     instance-of v0, v1, Landroid/widget/ImageButton;
 
-    if-eqz v0, :cond_180
+    if-eqz v0, :cond_18c
 
     move-object v0, v1
 
@@ -668,15 +680,15 @@
     invoke-virtual {v1, v6}, Landroid/view/View;->setBackgroundColor(I)V
 
     .line 52
-    :cond_180
+    :cond_18c
     add-int/lit8 v0, v2, 0x1
 
     move v2, v0
 
-    goto/16 :goto_78
+    goto/16 :goto_84
 
     .line 61
-    :cond_185
+    :cond_191
     aget-object v0, v2, v1
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubCreation;->find(Ljava/lang/String;)Landroid/view/View;
@@ -685,7 +697,7 @@
 
     instance-of v4, v0, Landroid/widget/ImageView;
 
-    if-eqz v4, :cond_19c
+    if-eqz v4, :cond_1a8
 
     check-cast v0, Landroid/widget/ImageView;
 
@@ -699,12 +711,12 @@
 
     invoke-virtual {v0, v4}, Landroid/widget/ImageView;->setImageTintList(Landroid/content/res/ColorStateList;)V
 
-    :cond_19c
+    :cond_1a8
     add-int/lit8 v0, v1, 0x1
 
     move v1, v0
 
-    goto/16 :goto_8e
+    goto/16 :goto_9a
 .end method
 
 .method private makeSegments(Ljava/lang/String;Lcom/alightcreative/app/motion/activities/MfS;[I[Ljava/lang/String;[Landroid/widget/TextView;)V

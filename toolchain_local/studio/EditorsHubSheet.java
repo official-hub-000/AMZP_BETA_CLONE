@@ -23,7 +23,7 @@ public final class EditorsHubSheet {
         owner=activity;palette=EditorsHubTheme.palette(owner);
         dialog=new Dialog(owner,palette.light?android.R.style.Theme_Material_Light_NoActionBar:android.R.style.Theme_Material_NoActionBar);dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         LinearLayout frame=new LinearLayout(owner);frame.setOrientation(LinearLayout.VERTICAL);frame.setPadding(dp(20),dp(12),dp(20),dp(24));
-        GradientDrawable background=new GradientDrawable();background.setColor(palette.surface);float r=dp(24);background.setCornerRadii(new float[]{r,r,r,r,0,0,0,0});frame.setBackground(background);frame.setClipToOutline(true);
+        GradientDrawable background=new GradientDrawable();background.setColor(palette.surface);float r=dp(24);background.setCornerRadii(new float[]{r,r,r,r,0,0,0,0});frame.setBackground(EditorsHubGlass.sheet(owner,palette));frame.setClipToOutline(true);
         View handle=new View(owner);GradientDrawable pill=new GradientDrawable();pill.setColor(palette.alpha(palette.text,0x33));pill.setCornerRadius(dp(3));handle.setBackground(pill);
         LinearLayout.LayoutParams hp=new LinearLayout.LayoutParams(dp(36),dp(5));hp.gravity=Gravity.CENTER_HORIZONTAL;hp.bottomMargin=dp(20);frame.addView(handle,hp);
         LinearLayout heading=new LinearLayout(owner);heading.setGravity(Gravity.CENTER_VERTICAL);
@@ -53,14 +53,14 @@ public final class EditorsHubSheet {
     }
     public void show(){if(owner.isFinishing()||owner.isDestroyed())return;dialog.show();Window w=dialog.getWindow();if(w!=null){w.setLayout(-1,-2);EditorsHubTheme.window(owner);EditorsHubAppearance.window(w, palette);}EditorsHubMotion.sheet(dialog);}
     public TextView action(String title,String subtitle,final Runnable action){
-        LinearLayout row=new LinearLayout(owner);row.setOrientation(LinearLayout.VERTICAL);row.setPadding(dp(16),dp(13),dp(16),dp(13));row.setMinimumHeight(dp(48));row.setBackground(round(palette.high,10));
+        LinearLayout row=new LinearLayout(owner);row.setOrientation(LinearLayout.VERTICAL);row.setPadding(dp(16),dp(13),dp(16),dp(13));row.setMinimumHeight(dp(48));row.setBackground(EditorsHubGlass.card(owner,palette,14));
         TextView text=EditorsHubUi.label(owner,title,15,500,20,palette.text);row.addView(text);
         if(subtitle!=null&&subtitle.length()>0){TextView detail=EditorsHubUi.label(owner,subtitle,12,400,18,palette.muted);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.topMargin=dp(4);row.addView(detail,p);}
         row.setContentDescription(title+(subtitle==null?"":". "+subtitle));row.setFocusable(true);row.setOnClickListener(new View.OnClickListener(){public void onClick(View v){dialog.dismiss();action.run();}});
         LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.bottomMargin=dp(8);body.addView(row,p);return text;
     }
     public void option(String glyph,String title,String subtitle,final Runnable action){
-        LinearLayout row=new LinearLayout(owner);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(dp(16),dp(16),dp(16),dp(16));row.setMinimumHeight(dp(80));row.setBackground(round(palette.high,14));
+        LinearLayout row=new LinearLayout(owner);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(dp(16),dp(16),dp(16),dp(16));row.setMinimumHeight(dp(80));row.setBackground(EditorsHubGlass.card(owner,palette,14));
         TextView icon=new TextView(owner);EditorsHubUi.icon(icon,glyph,26,palette.keyframe);row.addView(icon,new LinearLayout.LayoutParams(dp(40),dp(40)));
         LinearLayout words=new LinearLayout(owner);words.setOrientation(LinearLayout.VERTICAL);words.addView(EditorsHubUi.label(owner,title,16,600,22,palette.text));TextView detail=EditorsHubUi.label(owner,subtitle,12,400,18,palette.muted);LinearLayout.LayoutParams dp=new LinearLayout.LayoutParams(-1,-2);dp.topMargin=dp(3);words.addView(detail,dp);LinearLayout.LayoutParams wp=new LinearLayout.LayoutParams(0,-2,1);wp.leftMargin=dp(12);wp.rightMargin=dp(8);row.addView(words,wp);
         TextView arrow=new TextView(owner);EditorsHubUi.icon(arrow,"chevron_right",16,palette.muted);row.addView(arrow,new LinearLayout.LayoutParams(dp(20),dp(24)));row.setFocusable(true);row.setContentDescription(title+". "+subtitle);row.setOnClickListener(new View.OnClickListener(){public void onClick(View v){dialog.dismiss();action.run();}});LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.bottomMargin=dp(10);body.addView(row,lp);

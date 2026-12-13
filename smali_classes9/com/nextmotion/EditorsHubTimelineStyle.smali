@@ -81,9 +81,9 @@
 
     .line 12
     :cond_29
-    if-ne p2, v2, :cond_40
+    if-ne p2, v2, :cond_41
 
-    iget v0, v0, Lcom/nextmotion/EditorsHubPalette;->text:I
+    const v0, -0xb0905
 
     invoke-virtual {p0, v0}, Landroid/graphics/Paint;->setColor(I)V
 
@@ -104,10 +104,10 @@
     goto :goto_25
 
     .line 13
-    :cond_40
+    :cond_41
     const/4 v1, 0x2
 
-    if-ne p2, v1, :cond_5a
+    if-ne p2, v1, :cond_5b
 
     iget v0, v0, Lcom/nextmotion/EditorsHubPalette;->text:I
 
@@ -132,7 +132,7 @@
     goto :goto_25
 
     .line 14
-    :cond_5a
+    :cond_5b
     const/4 v1, 0x3
 
     if-ne p2, v1, :cond_25

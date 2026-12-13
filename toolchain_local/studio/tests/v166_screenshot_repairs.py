@@ -1,0 +1,48 @@
+"""v174 is a narrowly scoped visual repair on restored v166, not v167–173 workspace restoration."""
+from pathlib import Path
+import re,subprocess,xml.etree.ElementTree as E
+r=Path(__file__).resolve().parents[3];s=r/'toolchain_local/studio';checks=0
+
+def need(value,why):
+ global checks
+ assert value,why
+ checks+=1
+
+def src(name):return (s/(name+'.java')).read_text()
+shape=src('EditorsHubShapeGrid');need('root.setBackgroundColor(0xff000000)' not in shape,'shape cells cannot hardcode dark mode');need('EditorsHubEditorSurface.style(icon' in shape,'shape glyph paired with palette cell')
+chrome=src('EditorsHubEditorSurface')
+for token in ['"shapeThumbnail"','"headerBg"','"layerVisibilityToggle"','"layerSelectionCheckmark"','"trackThumb"','"trackTag"','"animatorSettingsList"','"effectSettingsList"','"editAnimation"','"addRemoveKeyframeButton"','"com.nextmotion.wqea"','setImageTintList','setVisibility(View.GONE)']:
+ need(token in chrome,'exact editor role/retired inert badge: '+token)
+ilvb=(r/'smali_classes9/com/nextmotion/ilvb.smali').read_text();need('DISABLED' in ilvb and 'return-void' in ilvb,'hidden SID has inert native listener, no real tool removed')
+tiles=src('EditorsHubEditorTiles')
+for token in ['"buttonEditLiveShape"','"buttonPresets"','"buttonPresetsContainer"','"buttonPresetsNewTag"','view.setBackground(null)','setBackgroundTintList','setCompoundDrawableTintList']:
+ need(token in tiles,'native layer-action appearance coverage: '+token)
+for token in ['setEnabled(','setOnClickListener','setText(','setVisibility(']:need(token not in tiles,'tiles retain actions/state/content: '+token)
+appearance=src('EditorsHubAppearance')
+for token in ['void repairPaint()','else repairPaint()','stamp.signature!=fingerprint(view)','view.isEnabled()','view.isSelected()','view.isActivated()','view.isPressed()','getBackgroundTintList','EditorsHubReadability.repair','knownSurface','protectedContent(view)','owns(view)','SurfaceView','TextureView','ColorPicker','TimelineView']:
+ need(token in appearance,'late/state painter and media boundaries: '+token)
+for token in ['setOnClickListener','setChecked(','setProgress(','setText(','startActivity','postDelayed']:need(token not in appearance,'theme does not execute work/change values: '+token)
+backdrop=src('EditorsHubCreationBackdrop');studio=src('EditorsHubStudio')
+for token in ['"createProjectHolder"','parent.indexOfChild(holder)','holder.getElevation()-.5f','new ViewGroup.LayoutParams(-1,-1)','setClickable(false)','IMPORTANT_FOR_ACCESSIBILITY_NO','removeView(cover)']:
+ need(token in backdrop,'native-sheet backdrop layering/lifecycle: '+token)
+need('EditorsHubCreationBackdrop.show(activity);studio.leave()' in studio,'cover legacy Home before hiding shell')
+need('EditorsHubCreationBackdrop.hide(activity);studio.navigation.creationClosed()' in studio,'remove cover on close')
+need('leave();try{EditorsHubNativeBridge.create' not in studio,'no legacy flash before native creation installs')
+need('setContentView(backdrop)' in src('EditorsHubNewMediaActivity'),'photo/audio entry activity has intentional full-window backdrop')
+for family in ['EditorsHubSheet','EditorsHubCreation','EditorsHubToolDirectory','EditorsHubProjectRow']:
+ need('EditorsHubGlass.' in src(family),'glass sheet/card integration '+family)
+glass=src('EditorsHubGlass')
+for forbidden in ['RenderEffect','PixelCopy','Bitmap','drawToBitmap','java.net','Thread','postDelayed']:
+ need(forbidden not in glass,'glass must not capture private pixels/add live blur work: '+forbidden)
+need('paint.setColor(0xfff4f6fb)' in src('EditorsHubTimelineStyle'),'bright timecode ink over retained dark pill')
+need('layerActions!=null&&layerActions.isShown()' in src('EditorsHubEditor'),'only actual layer-actions panel compacted')
+need('fontScale' in src('EditorsHubEditorGeometry'),'compact panel accounts for large system text')
+need('!selfToolkit(tool.title)' in src('EditorsHubToolDirectory') and '!selfToolkit(route)' in src('EditorsHubToolDirectory'),'avoid standalone toolkit self-card')
+need('already in the toolkit' in src('EditorsHubToolRoutes'),'defensive self-route does not relaunch')
+# Native callbacks and resources stay exactly at v166: all work is helper presentation.
+for path in ['smali_classes9/com/nextmotion/ueeax.smali','smali_classes9/com/nextmotion/EditorsHubNativeBridge.smali','smali_classes7/com/alightcreative/app/motion/activities/edit/widgets/TimelineLayoutManager.smali']:
+ need((r/path).read_bytes()==subprocess.check_output(['git','show','cad737e78:'+path],cwd=r),'native model/routing/time math untouched: '+path)
+need(not subprocess.check_output(['git','diff','cad737e78','--','res','assets','smali','smali_classes2','smali_classes3','smali_classes4','smali_classes5','smali_classes6','smali_classes7','smali_classes8','smali_classes10','lib'],cwd=r),'all native engine/resources/media libraries unchanged')
+for family in ['EditorsHubPhotoActivity','EditorsHubLayerActivity','EditorsHubAudioActivity','EditorsHubAudioSessionActivity','EditorsHubDiagnostics']:
+ need(not (s/(family+'.java')).exists(),'rolled-back workspace/recorder not restored: '+family)
+print(f'PASS: {checks} screenshot-repair source/layering/glass/native-preservation contracts; not Android runtime/pixel tests.')

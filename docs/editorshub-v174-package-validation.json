@@ -1,0 +1,38 @@
+{
+  "artifact": "deliverables/AMZP_3dlabs_v174.apk",
+  "base": "v166 (cad737e78)",
+  "version": "10.0.1.1-v174",
+  "bytes": 94186871,
+  "sha256": "80c595043e25fc3c6ab170d90c06ca94847bcf22eb00bd155bdecc81733a46a9",
+  "payloadChangesVsV166": [
+    "AndroidManifest.xml",
+    "classes9.dex"
+  ],
+  "dexClassCounts": {
+    "classes.dex": 7417,
+    "classes10.dex": 179,
+    "classes2.dex": 10380,
+    "classes3.dex": 9704,
+    "classes4.dex": 10891,
+    "classes5.dex": 7929,
+    "classes6.dex": 8622,
+    "classes7.dex": 2142,
+    "classes8.dex": 133,
+    "classes9.dex": 2558
+  },
+  "helperClassCount": 284,
+  "duplicateClassDescriptors": 0,
+  "nativeLibrariesVerifiedAgainstSource": 15,
+  "stablePublicResourceIds": 14007,
+  "retainedV166NonHelperDescriptorsInClasses9": 2274,
+  "newDevicePermissions": 0,
+  "activityDeclarationsUnchangedVsV166": true,
+  "rolledBackWorkspaceRecorderFamiliesAbsent": true,
+  "newPresentationClassFamiliesVerified": 4,
+  "glassAndRepairCallsitesVerifiedInBuiltDex": true,
+  "automaticActivityThemeHooksVerifiedInBuiltDex": 6,
+  "dialogHookVerifiedInBuiltDex": 1,
+  "retiredGlobalColorFiltersVerifiedInBuiltDex": 5,
+  "zipAndAlignment": "pass",
+  "validationScope": "Source/JVM/package/signature only; no Android startup, screenshot pixel/visual acceptance, performance, native edits/save/export or upgrade test."
+}

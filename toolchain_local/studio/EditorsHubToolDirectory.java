@@ -54,10 +54,11 @@ public final class EditorsHubToolDirectory {
         ffrv[] registry=ewygn.items();
         if(registry==null||registry.length==0)throw new IllegalStateException("Tool registry is not ready");
         HashSet<Integer> ids=new HashSet<Integer>();
-        for(ffrv tool:registry)if(tool!=null&&tool.title!=null&&tool.title.trim().length()>0&&ids.add(Integer.valueOf(tool.id)))tools.add(new DirectoryTool(tool));
+        for(ffrv tool:registry)if(tool!=null&&tool.title!=null&&tool.title.trim().length()>0&&ids.add(Integer.valueOf(tool.id))&&!selfToolkit(tool.title))tools.add(new DirectoryTool(tool));
         if(tools.isEmpty())throw new IllegalStateException("No usable registry entries");
-        for(String route:EditorsHubToolRoutes.TITLES){boolean found=false;for(DirectoryTool tool:tools)if(route.equalsIgnoreCase(tool.title)){found=true;break;}if(!found)tools.add(new DirectoryTool(route));}
+        for(String route:EditorsHubToolRoutes.TITLES){boolean found=false;for(DirectoryTool tool:tools)if(route.equalsIgnoreCase(tool.title)){found=true;break;}if(!found&&!selfToolkit(route))tools.add(new DirectoryTool(route));}
     }
+    private boolean selfToolkit(String title){return "com.nextmotion.AmzpToolsPage".equals(owner.getClass().getName())&&"AMZP Tools".equals(title);}
     public static View content(Activity activity){
         EditorsHubToolDirectory page=new EditorsHubToolDirectory(activity);page.load();return page.buildContent(true);
     }
@@ -132,7 +133,7 @@ public final class EditorsHubToolDirectory {
     }
     private View tile(final DirectoryTool tool){
         LinearLayout tile=new LinearLayout(owner);tile.setOrientation(LinearLayout.VERTICAL);tile.setGravity(Gravity.CENTER);
-        tile.setPadding(dp(8),dp(12),dp(8),dp(12));tile.setMinimumHeight(dp(75));tile.setBackground(ripple(palette.chip,10));
+        tile.setPadding(dp(8),dp(12),dp(8),dp(12));tile.setMinimumHeight(dp(75));tile.setBackground(new RippleDrawable(ColorStateList.valueOf(palette.alpha(LIME,0x22)),EditorsHubGlass.card(owner,palette,18),shape(0xffffffff,18)));
         View icon=EditorsHubUi.toolIcon(owner,tool.title,TEXT);if(icon instanceof TextView)((TextView)icon).setTextSize(23);
         tile.addView(icon,new LinearLayout.LayoutParams(dp(23),dp(23)));
         TextView title=EditorsHubUi.label(owner,"AMZP Tools".equals(tool.title)?"Native toolkit":tool.title,11.5f,500,15,TEXT);title.setGravity(Gravity.CENTER);add(tile,title,7,0);

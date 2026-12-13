@@ -21,6 +21,7 @@ public final class EditorsHubProjectRow {
     public static View build(final Context context,ProjectInfo.A project,final Runnable open,final Runnable options,boolean fullBleed){
         EditorsHubPalette palette=EditorsHubTheme.palette(context);
         LinearLayout row=new LinearLayout(context);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(fullBleed?dp(context,20):0,dp(context,7),fullBleed?dp(context,6):0,dp(context,7));
+        row.setBackground(EditorsHubGlass.card(context,palette,16));
         LinearLayout body=new LinearLayout(context);body.setGravity(Gravity.CENTER_VERTICAL);
         row.addView(body,new LinearLayout.LayoutParams(0,-2,1));
         EditorsHubThumbnail thumbnail=new EditorsHubThumbnail(context,project.getId(),project.getLastModified(),project.getType()==SceneType.ELEMENT);

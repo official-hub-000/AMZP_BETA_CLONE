@@ -200,7 +200,7 @@
     .registers 2
 
     .prologue
-    .line 65
+    .line 68
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/nextmotion/EditorsHubAppearance$LiveTheme;->dirty:Z
@@ -212,7 +212,7 @@
     .registers 3
 
     .prologue
-    .line 64
+    .line 67
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubAppearance$LiveTheme;->dirty:Z
 
     if-nez v0, :cond_14
@@ -231,22 +231,27 @@
 
     iget v1, v1, Landroid/content/res/Configuration;->uiMode:I
 
-    if-eq v0, v1, :cond_17
+    if-eq v0, v1, :cond_19
 
     :cond_14
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubAppearance$LiveTheme;->apply()V
 
-    :cond_17
+    :goto_17
     const/4 v0, 0x1
 
     return v0
+
+    :cond_19
+    invoke-virtual {p0}, Lcom/nextmotion/EditorsHubAppearance$LiveTheme;->repairPaint()V
+
+    goto :goto_17
 .end method
 
 .method public onViewAttachedToWindow(Landroid/view/View;)V
     .registers 2
 
     .prologue
-    .line 66
+    .line 69
     return-void
 .end method
 
@@ -254,7 +259,7 @@
     .registers 4
 
     .prologue
-    .line 67
+    .line 70
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAppearance$LiveTheme;->root:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
@@ -316,11 +321,98 @@
     return-void
 .end method
 
-.method scan(Landroid/view/View;)V
+.method repairPaint()V
     .registers 6
 
     .prologue
     .line 57
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubAppearance$LiveTheme;->stamps:Ljava/util/WeakHashMap;
+
+    invoke-virtual {v0}, Ljava/util/WeakHashMap;->entrySet()Ljava/util/Set;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    :cond_a
+    :goto_a
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-nez v0, :cond_11
+
+    .line 58
+    return-void
+
+    .line 57
+    :cond_11
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/util/Map$Entry;
+
+    invoke-interface {v0}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/view/View;
+
+    invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/nextmotion/EditorsHubAppearance$Stamp;
+
+    if-eqz v1, :cond_a
+
+    invoke-virtual {v1}, Landroid/view/View;->isShown()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_a
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubAppearance;->access$0(Landroid/view/View;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_a
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubAppearance;->owns(Landroid/view/View;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_a
+
+    iget v3, v0, Lcom/nextmotion/EditorsHubAppearance$Stamp;->signature:I
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubAppearance;->access$1(Landroid/view/View;)I
+
+    move-result v4
+
+    if-eq v3, v4, :cond_a
+
+    iget-object v3, p0, Lcom/nextmotion/EditorsHubAppearance$LiveTheme;->palette:Lcom/nextmotion/EditorsHubPalette;
+
+    invoke-static {v1, v3}, Lcom/nextmotion/EditorsHubAppearance;->access$2(Landroid/view/View;Lcom/nextmotion/EditorsHubPalette;)V
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubAppearance;->access$1(Landroid/view/View;)I
+
+    move-result v1
+
+    iput v1, v0, Lcom/nextmotion/EditorsHubAppearance$Stamp;->signature:I
+
+    goto :goto_a
+.end method
+
+.method scan(Landroid/view/View;)V
+    .registers 6
+
+    .prologue
+    .line 60
     invoke-virtual {p1}, Landroid/view/View;->getVisibility()I
 
     move-result v0
@@ -345,11 +437,11 @@
 
     if-eqz v0, :cond_19
 
-    .line 63
+    .line 66
     :cond_18
     return-void
 
-    .line 58
+    .line 61
     :cond_19
     invoke-static {p1}, Lcom/nextmotion/EditorsHubAppearance;->access$1(Landroid/view/View;)I
 
@@ -363,7 +455,7 @@
 
     check-cast v0, Lcom/nextmotion/EditorsHubAppearance$Stamp;
 
-    .line 59
+    .line 62
     if-eqz v0, :cond_31
 
     iget-object v2, v0, Lcom/nextmotion/EditorsHubAppearance$Stamp;->palette:Lcom/nextmotion/EditorsHubPalette;
@@ -376,7 +468,7 @@
 
     if-eq v2, v1, :cond_4d
 
-    .line 60
+    .line 63
     :cond_31
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAppearance$LiveTheme;->palette:Lcom/nextmotion/EditorsHubPalette;
 
@@ -405,7 +497,7 @@
 
     iput v1, v0, Lcom/nextmotion/EditorsHubAppearance$Stamp;->signature:I
 
-    .line 62
+    .line 65
     :cond_4d
     instance-of v0, p1, Landroid/view/ViewGroup;
 

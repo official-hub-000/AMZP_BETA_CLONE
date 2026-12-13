@@ -39,7 +39,7 @@ public final class EditorsHubEditor implements ViewTreeObserver.OnGlobalLayoutLi
     }
     public void onGlobalLayout(){
         if(applying||owner.isFinishing()||root.getWidth()==0||root.getHeight()==0)return;
-        if(modeBar!=null)modeBar.refresh();
+        if(modeBar!=null)modeBar.refresh();EditorsHubEditorSurface.duplicates(root);
         if(visible(full)||hasVisibleChild(large))return; // Native immersive/specialized editors retain ownership.
         // Wide split-pane migration is separate: never apply a phone layout to a tablet/landscape surface.
         float density=root.getResources().getDisplayMetrics().density;
@@ -50,7 +50,8 @@ public final class EditorsHubEditor implements ViewTreeObserver.OnGlobalLayoutLi
             EditorsHubEditorMedia.initial(owner);
             boolean adding=visible(add);
             boolean context=hasVisibleChild(sheet)||adding;
-            EditorsHubEditorGeometry layout=EditorsHubEditorGeometry.phone(root.getWidth()/density,root.getHeight()/density,(float)scene.getWidth()/scene.getHeight(),context,adding);
+            View layerActions=find("buttonColorAndFill");
+            EditorsHubEditorGeometry layout=EditorsHubEditorGeometry.phone(root.getWidth()/density,root.getHeight()/density,(float)scene.getWidth()/scene.getHeight(),context,adding,layerActions!=null&&layerActions.isShown(),owner.getResources().getConfiguration().fontScale);
             applying=true;
             height(preview,Math.round(layout.preview*density));
             height(timeline,0); // MATCH_CONSTRAINT between transport and bottom; never shift ruler above transport

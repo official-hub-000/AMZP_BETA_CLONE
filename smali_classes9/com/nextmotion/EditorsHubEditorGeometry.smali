@@ -42,7 +42,7 @@
     .registers 2
 
     .prologue
-    .line 23
+    .line 26
     invoke-static {p0}, Ljava/lang/Float;->isNaN(F)Z
 
     move-result v0
@@ -87,27 +87,55 @@
 .end method
 
 .method public static phone(FFFZZ)Lcom/nextmotion/EditorsHubEditorGeometry;
-    .registers 13
+    .registers 12
 
     .prologue
+    .line 12
+    const/4 v5, 0x0
+
+    const/high16 v6, 0x3f800000    # 1.0f
+
+    move v0, p0
+
+    move v1, p1
+
+    move v2, p2
+
+    move v3, p3
+
+    move v4, p4
+
+    invoke-static/range {v0 .. v6}, Lcom/nextmotion/EditorsHubEditorGeometry;->phone(FFFZZZF)Lcom/nextmotion/EditorsHubEditorGeometry;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public static phone(FFFZZZF)Lcom/nextmotion/EditorsHubEditorGeometry;
+    .registers 15
+
+    .prologue
+    const/high16 v6, 0x43af0000    # 350.0f
+
     const/high16 v7, 0x42c00000    # 96.0f
 
     const/4 v1, 0x0
 
-    .line 12
+    .line 15
     invoke-static {p0}, Lcom/nextmotion/EditorsHubEditorGeometry;->finitePositive(F)Z
 
     move-result v0
 
-    if-eqz v0, :cond_f
+    if-eqz v0, :cond_11
 
     invoke-static {p1}, Lcom/nextmotion/EditorsHubEditorGeometry;->finitePositive(F)Z
 
     move-result v0
 
-    if-nez v0, :cond_17
+    if-nez v0, :cond_19
 
-    :cond_f
+    :cond_11
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "Viewport must be finite and positive"
@@ -116,13 +144,13 @@
 
     throw v0
 
-    .line 13
-    :cond_17
+    .line 16
+    :cond_19
     invoke-static {p2}, Lcom/nextmotion/EditorsHubEditorGeometry;->finitePositive(F)Z
 
     move-result v0
 
-    if-nez v0, :cond_25
+    if-nez v0, :cond_27
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -132,8 +160,8 @@
 
     throw v0
 
-    .line 14
-    :cond_25
+    .line 17
+    :cond_27
     const/high16 v0, 0x42500000    # 52.0f
 
     sub-float v0, p1, v0
@@ -154,12 +182,12 @@
 
     move-result v2
 
-    .line 16
+    .line 19
     const/high16 v0, 0x434e0000    # 206.0f
 
     cmpg-float v0, v2, v0
 
-    if-gez v0, :cond_47
+    if-gez v0, :cond_49
 
     invoke-static {v7, v2}, Ljava/lang/Math;->min(FF)F
 
@@ -171,40 +199,48 @@
 
     invoke-direct {v0, v3, v1, v2}, Lcom/nextmotion/EditorsHubEditorGeometry;-><init>(FFF)V
 
-    .line 21
-    :goto_46
+    .line 24
+    :goto_48
     return-object v0
 
-    .line 17
-    :cond_47
-    if-eqz p3, :cond_8b
+    .line 20
+    :cond_49
+    if-eqz p3, :cond_95
 
     const/16 v0, 0x6e
 
-    :goto_4b
+    :goto_4d
     int-to-float v3, v0
 
-    .line 18
-    if-eqz p3, :cond_8e
+    .line 21
+    if-eqz p3, :cond_a7
 
-    const/high16 v0, 0x43af0000    # 350.0f
+    if-eqz p5, :cond_98
 
-    const/high16 v4, 0x43820000    # 260.0f
+    if-nez p4, :cond_98
 
-    const v5, 0x3eeb851f    # 0.46f
+    const/high16 v0, 0x43600000    # 224.0f
 
-    mul-float/2addr v5, v2
+    const/high16 v4, 0x3f800000    # 1.0f
+
+    const v5, 0x3fc66666    # 1.55f
+
+    invoke-static {v5, p6}, Ljava/lang/Math;->min(FF)F
+
+    move-result v5
 
     invoke-static {v4, v5}, Ljava/lang/Math;->max(FF)F
 
     move-result v4
 
-    invoke-static {v0, v4}, Ljava/lang/Math;->min(FF)F
+    mul-float/2addr v0, v4
+
+    invoke-static {v6, v0}, Ljava/lang/Math;->min(FF)F
 
     move-result v0
 
-    .line 19
-    :goto_5e
+    .line 22
+    :goto_68
     sub-float v4, v2, v7
 
     sub-float/2addr v4, v3
@@ -217,7 +253,7 @@
 
     move-result v4
 
-    .line 20
+    .line 23
     const v0, 0x3ecccccd    # 0.4f
 
     mul-float/2addr v0, p1
@@ -240,7 +276,7 @@
 
     move-result v3
 
-    .line 21
+    .line 24
     new-instance v0, Lcom/nextmotion/EditorsHubEditorGeometry;
 
     sub-float/2addr v2, v4
@@ -253,17 +289,34 @@
 
     invoke-direct {v0, v3, v4, v1}, Lcom/nextmotion/EditorsHubEditorGeometry;-><init>(FFF)V
 
-    goto :goto_46
+    goto :goto_48
 
-    .line 17
-    :cond_8b
+    .line 20
+    :cond_95
     const/16 v0, 0x78
 
-    goto :goto_4b
+    goto :goto_4d
 
-    :cond_8e
+    .line 21
+    :cond_98
+    const/high16 v0, 0x43820000    # 260.0f
+
+    const v4, 0x3eeb851f    # 0.46f
+
+    mul-float/2addr v4, v2
+
+    invoke-static {v0, v4}, Ljava/lang/Math;->max(FF)F
+
+    move-result v0
+
+    invoke-static {v6, v0}, Ljava/lang/Math;->min(FF)F
+
+    move-result v0
+
+    goto :goto_68
+
+    :cond_a7
     move v0, v1
 
-    .line 18
-    goto :goto_5e
+    goto :goto_68
 .end method
