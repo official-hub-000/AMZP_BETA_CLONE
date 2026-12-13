@@ -1,0 +1,270 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math' as math;
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import '../engine/project.dart';
+import '../engine/renderer.dart';
+import '../platform/storage.dart';
+
+class StudioEditor extends StatefulWidget {
+  const StudioEditor({super.key,required this.project,required this.storage});
+  final StudioProject project;
+  final StudioStorage storage;
+  @override State<StudioEditor> createState()=>_StudioEditorState();
+}
+class _StudioEditorState extends State<StudioEditor> with SingleTickerProviderStateMixin,WidgetsBindingObserver {
+  late StudioProject project;
+  final history=EditHistory();
+  final Map<String,ui.Image> images={};
+  late Ticker ticker;
+  Timer? saveTimer;
+  Future<void> saveQueue=Future.value();
+  int frame=0,playStart=0,revision=0;
+  String? selected;
+  bool playing=false,exporting=false,cancelExport=false,loadingImages=true;
+  double progress=0;
+  String saveStatus='Saved on device';
+  SceneLayer? get layer {
+    for(final l in project.layers){if(l.id==selected)return l;}return null;
+  }
+  @override void initState(){
+    super.initState();project=widget.project;WidgetsBinding.instance.addObserver(this);
+    ticker=createTicker((elapsed){
+      final f=playStart+(elapsed.inMicroseconds*project.fps/1000000).floor();
+      if(f>=project.frames){stop();setState(()=>frame=project.frames-1);}
+      else if(f!=frame)setState(()=>frame=f);
+    });
+    loadImages();
+  }
+  Future<void> loadImages() async {
+    setState(()=>loadingImages=true);
+    final missing=<String>[];
+    for(final l in project.layers.where((l)=>l.kind==LayerKind.image)) {
+      if(l.path==null || images.containsKey(l.path))continue;
+      try {
+        final bytes=await File(l.path!).readAsBytes();
+        final codec=await ui.instantiateImageCodec(bytes,targetWidth:1920,allowUpscaling:false);
+        try { final info=await codec.getNextFrame();if(!mounted){info.image.dispose();return;}images[l.path!]=info.image; }
+        finally {codec.dispose();}
+      } catch(_){missing.add(l.name);}
+    }
+    if(mounted){setState(()=>loadingImages=false);if(missing.isNotEmpty)notice('Missing/unreadable images: ${missing.join(', ')}. Export is blocked until they are removed or restored.');}
+  }
+  @override void didChangeAppLifecycleState(AppLifecycleState state){
+    if(state!=AppLifecycleState.resumed){stop();flushSave();}
+  }
+  void stop(){ticker.stop();if(mounted)setState(()=>playing=false);}
+  void togglePlay(){if(playing){stop();return;}playStart=frame>=project.frames-1?0:frame;setState((){playing=true;frame=playStart;});ticker.start();}
+  void notice(String text){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(text)));}
+  void changed(){revision++;setState(()=>saveStatus='Unsaved changes');saveTimer?.cancel();saveTimer=Timer(Duration(milliseconds:500),flushSave);}
+  Future<void> flushSave() {
+    saveTimer?.cancel();
+    final snapshot=StudioProject.decode(project.encode()),version=revision;
+    // Capture before queueing so overlapping saves cannot serialize a newer edit incorrectly.
+    saveQueue=saveQueue.then((_)async{
+      try {await widget.storage.save(snapshot);if(mounted && version==revision)setState(()=>saveStatus='Saved on device');}
+      catch(e){if(mounted){setState(()=>saveStatus='Save failed — tap to retry');notice('Project save failed: $e');}}
+    });
+    return saveQueue;
+  }
+  void edit(VoidCallback action){stop();history.checkpoint(project);setState(action);changed();}
+  void add(LayerKind kind,{String? path}){
+    final l=SceneLayer(id:newId(),kind:kind,name:'${kind.name[0].toUpperCase()}${kind.name.substring(1)} ${project.layers.length+1}',
+      end:project.frames,path:path,color:kind==LayerKind.text?Colors.white:const Color(0xff6d5dfc),width:kind==LayerKind.image?.8:.5,height:kind==LayerKind.image?.8:.25);
+    edit((){project.layers.add(l);selected=l.id;});
+  }
+  Future<void> importImage() async {
+    stop();
+    try {final path=await widget.storage.importImage();if(path==null || !mounted)return;add(LayerKind.image,path:path);await loadImages();}
+    catch(e){notice('Image import failed: $e');}
+  }
+  Future<void> addMenu() async {
+    stop();
+    final kind=await showModalBottomSheet<String>(context:context,showDragHandle:true,isScrollControlled:true,builder:(c)=>SafeArea(child:SingleChildScrollView(child:Column(mainAxisSize:MainAxisSize.min,children:[
+      Padding(padding:EdgeInsets.all(16),child:Text('Add a layer',style:Theme.of(c).textTheme.titleLarge)),
+      ...[(Icons.crop_square,'Rectangle','rectangle'),(Icons.circle_outlined,'Ellipse','ellipse'),(Icons.title,'Text','text'),(Icons.photo_outlined,'Photo','image')].map((item)=>ListTile(leading:Icon(item.$1),title:Text(item.$2),onTap:()=>Navigator.pop(c,item.$3))),SizedBox(height:16)
+    ]))));
+    if(kind==null || !mounted)return;
+    if(kind=='image'){await importImage();}else{add(LayerKind.values.byName(kind));}
+  }
+  Future<void> textDialog(SceneLayer l) async {
+    final controller=TextEditingController(text:l.text);
+    final value=await showDialog<String>(context:context,builder:(c)=>AlertDialog(title:Text('Edit text'),scrollable:true,content:TextField(controller:controller,autofocus:true,maxLines:4,maxLength:500),
+      actions:[TextButton(onPressed:()=>Navigator.pop(c),child:Text('Cancel')),FilledButton(onPressed:()=>Navigator.pop(c,controller.text),child:Text('Apply'))]));
+    // Wait for the closing route to release its TextField before disposing its controller.
+    await Future<void>.delayed(Duration(milliseconds:300));controller.dispose();
+    if(value!=null && mounted)edit(()=>l.text=value);
+  }
+  Future<void> rename() async {
+    final ctrl=TextEditingController(text:project.name);
+    final name=await showDialog<String>(context:context,builder:(c)=>AlertDialog(title:Text('Rename project'),content:TextField(controller:ctrl,maxLength:80),actions:[TextButton(onPressed:()=>Navigator.pop(c),child:Text('Cancel')),FilledButton(onPressed:()=>Navigator.pop(c,ctrl.text.trim()),child:Text('Save'))]));
+    await Future<void>.delayed(Duration(milliseconds:300));ctrl.dispose();
+    if(name!=null && name.isNotEmpty && mounted)edit(()=>project.name=name);
+  }
+  Future<void> inspect() async {
+    stop();if(layer==null)return;
+    await showModalBottomSheet<void>(context:context,isScrollControlled:true,showDragHandle:true,useSafeArea:true,builder:(c)=>DraggableScrollableSheet(initialChildSize:.7,minChildSize:.4,maxChildSize:.95,expand:false,
+      builder:(c,scroll)=>StatefulBuilder(builder:(c,refresh){
+        final l=layer;if(l==null)return SizedBox.shrink();final p=l.at(frame),colors=palette;
+        Widget poseSlider(String title,double value,double min,double max,Pose Function(double) apply)=>_slider(title,value,min,max,
+          onStart:(){history.checkpoint(project);},onChange:(v){setState(()=>l.setPose(frame,apply(v)));changed();refresh((){});});
+        return ListView(controller:scroll,padding:EdgeInsets.fromLTRB(20,0,20,24),children:[
+          Text(l.name,style:Theme.of(c).textTheme.titleLarge),SizedBox(height:6),
+          Text('Frame ${frame+1} · ${l.keys.isEmpty?'No keyframes — changes affect the whole layer':'Animated — edits create/update a key at this frame'}'),
+          SizedBox(height:8),Wrap(spacing:8,runSpacing:8,children:[
+            OutlinedButton.icon(onPressed:(){edit((){if(l.keys.containsKey(frame)){l.keys.remove(frame);if(l.keys.isEmpty)l.pose=p;}else{l.keys[frame]=p;}});refresh((){});},icon:Icon(l.keys.containsKey(frame)?Icons.diamond:Icons.diamond_outlined),label:Text(l.keys.containsKey(frame)?'Remove key':'Add keyframe')),
+            if(l.kind==LayerKind.text)OutlinedButton.icon(onPressed:()async{await textDialog(l);refresh((){});},icon:Icon(Icons.edit),label:Text('Edit text')),
+            OutlinedButton.icon(onPressed:(){edit((){final clone=SceneLayer.fromJson({...l.toJson(),'id':newId(),'name':'${l.name} copy'});project.layers.add(clone);selected=clone.id;});refresh((){});},icon:Icon(Icons.copy),label:Text('Duplicate')),
+          ]),
+          poseSlider('X position',p.x,-.5,1.5,(v)=>p.copyWith(x:v)),poseSlider('Y position',p.y,-.5,1.5,(v)=>p.copyWith(y:v)),
+          poseSlider('Scale',p.scale,.05,4,(v)=>p.copyWith(scale:v)),poseSlider('Rotation',p.rotation,-360,360,(v)=>p.copyWith(rotation:v)),
+          poseSlider('Opacity',p.opacity,0,1,(v)=>p.copyWith(opacity:v)),
+          Text('Layer trim · ${l.start+1}–${l.end} frames'),
+          RangeSlider(values:RangeValues(l.start.toDouble(),l.end.toDouble()),min:0,max:project.frames.toDouble(),divisions:project.frames,
+            labels:RangeLabels('${l.start}','${l.end}'),onChangeStart:(_)=>history.checkpoint(project),onChanged:(v){
+              if(v.end-v.start<1)return;setState((){l.start=v.start.round();l.end=v.end.round();});changed();refresh((){});
+            }),
+          if(l.kind!=LayerKind.image)...[Text('Color'),SizedBox(height:12),Wrap(spacing:12,runSpacing:12,children:colors.map((color)=>Semantics(label:'Layer color ${color.toARGB32().toRadixString(16)}',button:true,selected:l.color==color,
+            child:InkWell(onTap:(){edit(()=>l.color=color);refresh((){});},borderRadius:BorderRadius.circular(24),child:Container(width:44,height:44,decoration:BoxDecoration(shape:BoxShape.circle,color:color,border:Border.all(color:Theme.of(c).colorScheme.outline,width:l.color==color?4:1)),child:l.color==color?Icon(Icons.check,color:color.computeLuminance()>.4?Colors.black:Colors.white):null)))).toList())],
+          SizedBox(height:16),SwitchListTile(contentPadding:EdgeInsets.zero,title:Text('Hidden'),value:l.hidden,onChanged:(v){edit(()=>l.hidden=v);refresh((){});}),
+          SwitchListTile(contentPadding:EdgeInsets.zero,title:Text('Lock canvas dragging'),value:l.locked,onChanged:(v){edit(()=>l.locked=v);refresh((){});}),
+          Wrap(spacing:8,children:[
+            OutlinedButton.icon(onPressed:(){final i=project.layers.indexOf(l);if(i<project.layers.length-1){edit((){project.layers.removeAt(i);project.layers.insert(i+1,l);});refresh((){});}},icon:Icon(Icons.flip_to_front),label:Text('Bring forward')),
+            OutlinedButton.icon(onPressed:(){final i=project.layers.indexOf(l);if(i>0){edit((){project.layers.removeAt(i);project.layers.insert(i-1,l);});refresh((){});}},icon:Icon(Icons.flip_to_back),label:Text('Send backward')),
+            TextButton.icon(onPressed:(){edit((){project.layers.remove(l);selected=null;});Navigator.pop(c);},icon:Icon(Icons.delete_outline),label:Text('Delete layer')),
+          ]),
+        ]);
+      })));
+  }
+  static const palette=[Color(0xff6d5dfc),Color(0xff2baba1),Color(0xfffa6b72),Color(0xfff4c85b),Color(0xffeef1f7),Color(0xff171b2a)];
+  Widget _slider(String label,double value,double min,double max,{required VoidCallback onStart,required ValueChanged<double> onChange})=>Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+    SizedBox(height:10),Text('$label   ${value.toStringAsFixed(2)}'),Slider(value:value.clamp(min,max),min:min,max:max,label:value.toStringAsFixed(2),onChangeStart:(_)=>onStart(),onChanged:onChange),
+  ]);
+  Future<void> exportMenu() async {
+    stop();
+    final choice=await showModalBottomSheet<String>(context:context,showDragHandle:true,builder:(c)=>SafeArea(child:Column(mainAxisSize:MainAxisSize.min,children:[
+      ListTile(leading:Icon(Icons.image_outlined),title:Text('Current frame · PNG'),subtitle:Text('Full canvas resolution'),onTap:()=>Navigator.pop(c,'png')),
+      ListTile(leading:Icon(Icons.movie_outlined),title:Text('Animation · MP4'),subtitle:Text('H.264 video, no audio • device encoder required'),onTap:()=>Navigator.pop(c,'mp4')),
+      ListTile(leading:Icon(Icons.data_object),title:Text('Project backup · JSON'),subtitle:Text('Document only; photos remain device-local references'),onTap:()=>Navigator.pop(c,'json')),SizedBox(height:16),
+    ])));
+    if(choice==null || !mounted)return;
+    if(choice!='json' && project.layers.any((l)=>l.kind==LayerKind.image && !images.containsKey(l.path))){notice('Cannot export: a photo is missing or still loading.');return;}
+    final snapshot=StudioProject.decode(project.encode());
+    setState((){exporting=true;cancelExport=false;progress=0;});
+    try {
+      Uint8List bytes;
+      if(choice=='json'){bytes=Uint8List.fromList(utf8.encode(snapshot.encode()));}
+      else if(choice=='png'){
+        final image=await SceneRenderer.rasterize(snapshot,frame,images);
+        try {bytes=(await image.toByteData(format:ui.ImageByteFormat.png))!.buffer.asUint8List();}finally{image.dispose();}
+      } else {
+        await widget.storage.startVideo(snapshot);
+        for(var i=0;i<snapshot.frames;i++){
+          if(cancelExport)throw StateError('Export cancelled');
+          final image=await SceneRenderer.rasterize(snapshot,i,images);
+          try {final rgba=await image.toByteData(format:ui.ImageByteFormat.rawRgba);await widget.storage.videoFrame(rgba!.buffer.asUint8List(),i);}
+          finally{image.dispose();}
+          if(mounted)setState(()=>progress=(i+1)/snapshot.frames);
+          // Yield to UI between frames so cancellation remains available.
+          await Future<void>.delayed(Duration.zero);
+        }
+        bytes=await widget.storage.finishVideo();
+      }
+      if(cancelExport || !mounted)throw StateError('Export cancelled');
+      final name=snapshot.name.replaceAll(RegExp(r'[^\w\- ]'),'_');
+      await widget.storage.exportFile('$name.$choice',choice=='png'?'image/png':choice=='mp4'?'video/mp4':'application/json',bytes);
+      notice('Export saved to your selected location.');
+    } catch(e){if(choice=='mp4'){try{await widget.storage.cancelVideo();}catch(_){}}notice('Export not saved: $e');}
+    finally{if(mounted)setState(()=>exporting=false);}
+  }
+  Future<void> leave() async {
+    stop();await flushSave();if(!mounted)return;
+    if(saveStatus.startsWith('Save failed')){
+      final yes=await showDialog<bool>(context:context,builder:(c)=>AlertDialog(title:Text('Leave without saving?'),content:Text('The last save failed. Your latest changes may be lost.'),actions:[TextButton(onPressed:()=>Navigator.pop(c,false),child:Text('Stay')),TextButton(onPressed:()=>Navigator.pop(c,true),child:Text('Leave'))]));
+      if(yes!=true || !mounted)return;
+    }
+    Navigator.pop(context);
+  }
+  @override void dispose(){saveTimer?.cancel();ticker.dispose();WidgetsBinding.instance.removeObserver(this);for(final image in images.values){image.dispose();}super.dispose();}
+  @override Widget build(BuildContext context) {
+    final c=Theme.of(context).colorScheme;
+    return PopScope(canPop:false,onPopInvokedWithResult:(didPop,result){if(!didPop && !exporting)leave();},child:Scaffold(
+      appBar:AppBar(leading:IconButton(tooltip:'Save and close',onPressed:exporting?null:leave,icon:Icon(Icons.arrow_back)),
+        title:InkWell(onTap:exporting?null:rename,child:Text(project.name,maxLines:1,overflow:TextOverflow.ellipsis)),actions:[
+          IconButton(tooltip:'Undo',onPressed:!exporting && history.canUndo?(){stop();setState(()=>project=history.undo(project));changed();loadImages();}:null,icon:Icon(Icons.undo)),
+          IconButton(tooltip:'Redo',onPressed:!exporting && history.canRedo?(){stop();setState(()=>project=history.redo(project));changed();loadImages();}:null,icon:Icon(Icons.redo)),
+          IconButton(tooltip:'Export',onPressed:exporting?null:exportMenu,icon:Icon(Icons.ios_share)),
+        ]),
+      body:SafeArea(child:Stack(children:[
+        AbsorbPointer(absorbing:exporting,child:Column(children:[
+          Expanded(child:LayoutBuilder(builder:(context,bounds){
+            return Padding(padding:EdgeInsets.all(16),child:Center(child:AspectRatio(aspectRatio:project.width/project.height,
+              child:LayoutBuilder(builder:(context,canvas){
+                final size=Size(canvas.maxWidth,canvas.maxHeight);
+                return GestureDetector(
+                  onTapDown:(d){stop();setState(()=>selected=SceneRenderer.hitTest(Offset(d.localPosition.dx/size.width,d.localPosition.dy/size.height),project,frame));},
+                  onPanStart:(d){stop();final hit=SceneRenderer.hitTest(Offset(d.localPosition.dx/size.width,d.localPosition.dy/size.height),project,frame);setState(()=>selected=hit);if(hit!=null)history.checkpoint(project);},
+                  onPanUpdate:(d){final l=layer;if(l==null || l.locked)return;final p=l.at(frame);setState(()=>l.setPose(frame,p.copyWith(x:p.x+d.delta.dx/size.width,y:p.y+d.delta.dy/size.height)));changed();},
+                  onDoubleTap:inspect,child:CustomPaint(size:size,painter:ScenePainter(project,frame,images,playing?null:selected)),
+                );
+              })),));
+          })),
+          Material(color:c.surfaceContainerLow,child:Row(children:[
+            IconButton(tooltip:'First frame',onPressed:(){stop();setState(()=>frame=0);},icon:Icon(Icons.skip_previous)),
+            IconButton(tooltip:playing?'Pause':'Play',onPressed:togglePlay,icon:Icon(playing?Icons.pause_circle:Icons.play_circle,size:32)),
+            Text('${(frame/project.fps).toStringAsFixed(2)}s',style:TextStyle(fontFeatures:[ui.FontFeature.tabularFigures()])),
+            Expanded(child:Slider(value:frame.toDouble(),min:0,max:math.max(1,project.frames-1).toDouble(),onChanged:(v){stop();setState(()=>frame=v.round().clamp(0,project.frames-1));})),
+            Padding(padding:EdgeInsets.only(right:16),child:Text('${project.frames/project.fps}s')),
+          ])),
+          SizedBox(height:180,child:timeline(c)),
+          Divider(height:1),
+          SingleChildScrollView(scrollDirection:Axis.horizontal,child:Row(children:[
+            Padding(padding:EdgeInsets.all(8),child:FilledButton.icon(onPressed:addMenu,icon:Icon(Icons.add),label:Text('Layer'))),
+            TextButton.icon(onPressed:layer==null?null:inspect,icon:Icon(Icons.tune),label:Text(layer?.name ?? 'Select a layer')),
+            PopupMenuButton<Color>(tooltip:'Canvas background',icon:Icon(Icons.palette_outlined),onSelected:(color)=>edit(()=>project.background=color),itemBuilder:(_)=>palette.map((color)=>PopupMenuItem(value:color,child:Row(children:[Icon(Icons.circle,color:color),SizedBox(width:12),Text('#${color.toARGB32().toRadixString(16).substring(2)}')]))).toList()),
+          ])),
+          InkWell(onTap:flushSave,child:Padding(padding:EdgeInsets.only(bottom:8),child:Text(saveStatus,style:Theme.of(context).textTheme.labelSmall))),
+        ])),
+        if(loadingImages)Positioned(top:0,left:0,right:0,child:LinearProgressIndicator()),
+        if(exporting)Positioned.fill(child:ColoredBox(color:c.scrim.withValues(alpha:.65),child:Center(child:Card(margin:EdgeInsets.all(24),child:Padding(padding:EdgeInsets.all(24),child:Column(mainAxisSize:MainAxisSize.min,children:[
+          Text('Preparing export',style:Theme.of(context).textTheme.titleLarge),SizedBox(height:20),LinearProgressIndicator(value:progress>0?progress:null),SizedBox(height:12),Text(progress>0?'${(progress*100).round()}% · Keep the app open':'Rendering / waiting for file picker'),SizedBox(height:12),TextButton(onPressed:()=>setState(()=>cancelExport=true),child:Text(cancelExport?'Cancelling…':'Cancel'))
+        ])))))),
+      ])),
+    ));
+  }
+  Widget timeline(ColorScheme c) {
+    if(project.layers.isEmpty)return Center(child:Column(mainAxisSize:MainAxisSize.min,children:[Icon(Icons.layers_outlined),SizedBox(height:8),Text('No layers yet — add a shape, text or photo.')]));
+    const trackWidth=720.0;
+    return Scrollbar(child:SingleChildScrollView(scrollDirection:Axis.horizontal,child:SizedBox(width:trackWidth+140,child:ListView(children:[
+      SizedBox(height:28,child:Row(children:[SizedBox(width:140,child:Padding(padding:EdgeInsets.only(left:16),child:Text('Layers · top first',style:TextStyle(fontSize:11)))),
+        Expanded(child:CustomPaint(painter:RulerPainter(project.frames,project.fps,frame,c)))])),
+      ...project.layers.reversed.map((l)=>SizedBox(height:48,child:Row(children:[
+        SizedBox(width:140,child:Material(color:selected==l.id?c.secondaryContainer:c.surfaceContainerLow,child:InkWell(onTap:(){stop();setState(()=>selected=l.id);},onDoubleTap:inspect,child:Padding(padding:EdgeInsets.symmetric(horizontal:12,vertical:12),child:Text('${l.hidden?'◌ ':''}${l.name}',maxLines:1,overflow:TextOverflow.ellipsis))))),
+        Expanded(child:GestureDetector(onTapDown:(d){stop();setState((){selected=l.id;frame=(d.localPosition.dx/trackWidth*project.frames).floor().clamp(0,project.frames-1);});},child:Stack(children:[
+          Positioned.fill(child:ColoredBox(color:c.surfaceContainerLow)),
+          Positioned(left:l.start/project.frames*trackWidth,width:(l.end-l.start)/project.frames*trackWidth,top:7,bottom:7,child:Container(decoration:BoxDecoration(color:selected==l.id?c.primaryContainer:c.secondaryContainer,borderRadius:BorderRadius.circular(6),border:Border.all(color:selected==l.id?c.primary:c.outlineVariant)),padding:EdgeInsets.all(6),child:Text(l.kind.name,style:TextStyle(color:selected==l.id?c.onPrimaryContainer:c.onSecondaryContainer),overflow:TextOverflow.clip))),
+          ...l.keys.keys.map((k)=>Positioned(left:k/project.frames*trackWidth-5,top:18,child:Icon(Icons.diamond,size:12,color:c.primary))),
+          Positioned(left:frame/project.frames*trackWidth,top:0,bottom:0,child:Container(width:2,color:c.primary)),
+        ]))),
+      ]))),
+    ]))));
+  }
+}
+class RulerPainter extends CustomPainter {
+  RulerPainter(this.frames,this.fps,this.frame,this.colors);
+  final int frames,fps,frame;
+  final ColorScheme colors;
+  @override void paint(Canvas canvas,Size size){
+    for(var f=0;f<frames;f+=fps){
+      final x=f/frames*size.width;
+      canvas.drawLine(Offset(x,20),Offset(x,28),Paint()..color=colors.outline);
+      final tp=TextPainter(text:TextSpan(text:'${f~/fps}s',style:TextStyle(color:colors.onSurfaceVariant,fontSize:10)),textDirection:TextDirection.ltr)..layout();tp.paint(canvas,Offset(x+4,4));
+    }
+    canvas.drawLine(Offset(frame/frames*size.width,0),Offset(frame/frames*size.width,size.height),Paint()..color=colors.primary..strokeWidth=2);
+  }
+  @override bool shouldRepaint(covariant RulerPainter oldDelegate)=>true;
+}

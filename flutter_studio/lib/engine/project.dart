@@ -1,0 +1,122 @@
+import 'dart:convert';
+import 'dart:math' as math;
+import 'dart:ui';
+
+enum LayerKind { rectangle, ellipse, text, image }
+
+class Pose {
+  const Pose({this.x = .5, this.y = .5, this.scale = 1, this.rotation = 0, this.opacity = 1});
+  final double x, y, scale, rotation, opacity;
+  Pose copyWith({double? x, double? y, double? scale, double? rotation, double? opacity}) => Pose(
+    x: x ?? this.x, y: y ?? this.y, scale: scale ?? this.scale,
+    rotation: rotation ?? this.rotation, opacity: opacity ?? this.opacity);
+  static Pose lerp(Pose a, Pose b, double t) => Pose(
+    x: a.x + (b.x-a.x)*t, y: a.y+(b.y-a.y)*t,
+    scale: a.scale+(b.scale-a.scale)*t, rotation: a.rotation+(b.rotation-a.rotation)*t,
+    opacity: a.opacity+(b.opacity-a.opacity)*t);
+  Map<String, dynamic> toJson() => {'x':x,'y':y,'scale':scale,'rotation':rotation,'opacity':opacity};
+  factory Pose.fromJson(Map<String,dynamic> j) => Pose(x:_d(j['x'],.5),y:_d(j['y'],.5),scale:_d(j['scale'],1).clamp(.05,10),rotation:_d(j['rotation'],0),opacity:_d(j['opacity'],1).clamp(0,1));
+}
+
+double _d(dynamic n, double fallback) => n is num && n.isFinite ? n.toDouble() : fallback;
+int _i(dynamic n, int fallback) => n is num && n.isFinite ? n.toInt() : fallback;
+
+class SceneLayer {
+  SceneLayer({required this.id, required this.kind, required this.name,
+    this.start = 0, this.end = 150, this.width = .45, this.height = .28,
+    this.color = const Color(0xff6d5dfc), this.text = 'Your story', this.path,
+    this.hidden = false, this.locked = false, Pose? pose, Map<int,Pose>? keys})
+      : pose = pose ?? const Pose(), keys = keys ?? {};
+  final String id;
+  final LayerKind kind;
+  String name, text;
+  String? path;
+  int start, end;
+  double width, height;
+  Color color;
+  bool hidden, locked;
+  Pose pose;
+  final Map<int,Pose> keys;
+  bool visibleAt(int frame) => !hidden && frame >= start && frame < end;
+  Pose at(int frame) {
+    if (keys.isEmpty) return pose;
+    final times = keys.keys.toList()..sort();
+    if (frame <= times.first) return keys[times.first]!;
+    if (frame >= times.last) return keys[times.last]!;
+    for (var i=1;i<times.length;i++) {
+      if (frame <= times[i]) {
+        final a=times[i-1], b=times[i];
+        return Pose.lerp(keys[a]!, keys[b]!, (frame-a)/(b-a));
+      }
+    }
+    return pose;
+  }
+  void setPose(int frame, Pose value) {
+    if (keys.isEmpty) { pose=value; } else { keys[frame]=value; }
+  }
+  Map<String,dynamic> toJson() => {'id':id,'kind':kind.name,'name':name,'text':text,'path':path,
+    'start':start,'end':end,'width':width,'height':height,'color':color.toARGB32(),
+    'hidden':hidden,'locked':locked,'pose':pose.toJson(),
+    'keys':keys.map((k,v)=>MapEntry('$k',v.toJson()))};
+  factory SceneLayer.fromJson(Map<String,dynamic> j) {
+    final kind=LayerKind.values.firstWhere((k)=>k.name==j['kind'],orElse:()=>throw FormatException('Unknown layer kind'));
+    final keys=<int,Pose>{};
+    (j['keys'] as Map? ?? {}).forEach((k,v) {
+      final frame=int.tryParse('$k');
+      if (frame!=null && frame>=0) keys[frame]=Pose.fromJson(Map<String,dynamic>.from(v as Map));
+    });
+    return SceneLayer(id:j['id'] as String,kind:kind,name:j['name'] as String,
+      text:j['text'] as String? ?? '',path:j['path'] as String?,start:math.max(0,_i(j['start'],0)),
+      end:math.max(1,_i(j['end'],150)),width:_d(j['width'],.45).clamp(.01,4),height:_d(j['height'],.28).clamp(.01,4),
+      color:Color(_i(j['color'],0xff6d5dfc)),hidden:j['hidden']==true,locked:j['locked']==true,
+      pose:Pose.fromJson(Map<String,dynamic>.from(j['pose'] as Map? ?? {})),keys:keys);
+  }
+}
+
+class StudioProject {
+  StudioProject({required this.id,required this.name,this.width=1280,this.height=720,
+    this.fps=30,this.frames=150,this.background=const Color(0xff171b2a),List<SceneLayer>? layers})
+      : layers=layers ?? [];
+  final String id;
+  String name;
+  final int width,height,fps;
+  int frames;
+  Color background;
+  final List<SceneLayer> layers;
+  Map<String,dynamic> toJson()=>{'schema':1,'id':id,'name':name,'width':width,'height':height,
+    'fps':fps,'frames':frames,'background':background.toARGB32(),'layers':layers.map((l)=>l.toJson()).toList()};
+  String encode()=>jsonEncode(toJson());
+  factory StudioProject.decode(String source) {
+    final j=jsonDecode(source) as Map<String,dynamic>;
+    if (j['schema']!=1) throw FormatException('Unsupported project version; original saved file was not changed');
+    final width=_i(j['width'],1280),height=_i(j['height'],720),fps=_i(j['fps'],30),frames=_i(j['frames'],150);
+    if (width<16 || width>3840 || height<16 || height>3840 || fps<1 || fps>60 || frames<1 || frames>18000) {
+      throw FormatException('Project dimensions or duration outside supported limits');
+    }
+    return StudioProject(id:j['id'] as String,name:j['name'] as String,width:width,height:height,
+      fps:fps,frames:frames,background:Color(_i(j['background'],0xff171b2a)),
+      layers:(j['layers'] as List).map((l)=>SceneLayer.fromJson(Map<String,dynamic>.from(l as Map))).toList());
+  }
+}
+
+/// Snapshot history covers document edits only; playback and selection are not edits.
+class EditHistory {
+  final List<String> _undo=[],_redo=[];
+  bool get canUndo=>_undo.isNotEmpty;
+  bool get canRedo=>_redo.isNotEmpty;
+  void checkpoint(StudioProject p) {
+    final s=p.encode();
+    if (_undo.isEmpty || _undo.last!=s) _undo.add(s);
+    if (_undo.length>60) _undo.removeAt(0);
+    _redo.clear();
+  }
+  StudioProject undo(StudioProject p) {
+    if (!canUndo) return p;
+    _redo.add(p.encode());return StudioProject.decode(_undo.removeLast());
+  }
+  StudioProject redo(StudioProject p) {
+    if (!canRedo) return p;
+    _undo.add(p.encode());return StudioProject.decode(_redo.removeLast());
+  }
+}
+String newId()=>DateTime.now().microsecondsSinceEpoch.toString();
