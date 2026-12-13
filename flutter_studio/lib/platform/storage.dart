@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 import 'package:flutter/services.dart';
 import '../engine/project.dart';
+import '../engine/portable_scene.dart';
 import 'preferences.dart';
 
 class StudioStorage {
@@ -35,6 +36,36 @@ class StudioStorage {
       'bytes': bytes,
     });
     if (saved != true) throw StateError('Export cancelled; no file saved');
+  }
+
+  Future<Uint8List> portableBackup(StudioProject project) async {
+    final files = <String, Uint8List>{};
+    var total = 0;
+    for (final layer in project.layers.where((l) => l.kind == LayerKind.image)) {
+      final path = layer.path;
+      if (path == null) throw const FormatException('Missing source photo');
+      if (files.containsKey(path)) continue;
+      final bytes = await channel.invokeMethod<Uint8List>('readImageBytes', {'path': path});
+      if (bytes == null) throw const FormatException('Missing source photo');
+      total += bytes.length;
+      if (total > PortableScene.maxMediaBytes) throw const FormatException('Backup exceeds 40 MiB of photos');
+      files[path] = bytes;
+    }
+    return PortableScene.encode(project, files);
+  }
+
+  Future<StudioProject> restorePortableBytes(Uint8List bytes) async {
+    final bundle = PortableScene.decode(bytes);
+    final json = await channel.invokeMethod<String>('restoreProjectBundle', {
+      'json': bundle.project.encode(), 'media': bundle.media,
+    });
+    if (json == null) throw StateError('Restore did not create a project');
+    return StudioProject.decode(json);
+  }
+
+  Future<StudioProject?> restorePortable() async {
+    final bytes = await channel.invokeMethod<Uint8List>('readProjectBundle');
+    return bytes == null ? null : restorePortableBytes(bytes);
   }
 
   Future<void> startVideo(StudioProject p) => channel.invokeMethod<void>(

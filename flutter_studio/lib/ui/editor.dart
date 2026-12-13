@@ -771,6 +771,12 @@ class _StudioEditorState extends State<_StudioEditorSession>
               onTap: () => Navigator.pop(c, 'mp4'),
             ),
             ListTile(
+              leading: Icon(Icons.backup_outlined),
+              title: Text('Portable scene backup'),
+              subtitle: Text('Includes original photos · up to 40 MiB of media'),
+              onTap: () => Navigator.pop(c, 'ehproject'),
+            ),
+            ListTile(
               leading: Icon(Icons.data_object),
               title: Text('Scene document · JSON'),
               subtitle: Text(
@@ -799,7 +805,9 @@ class _StudioEditorState extends State<_StudioEditorSession>
     });
     try {
       Uint8List bytes;
-      if (choice == 'json') {
+      if (choice == 'ehproject') {
+        bytes = await widget.storage.portableBackup(snapshot);
+      } else if (choice == 'json') {
         bytes = Uint8List.fromList(utf8.encode(snapshot.encode()));
       } else if (choice == 'png') {
         final image = await SceneRenderer.rasterize(snapshot, frame, images);

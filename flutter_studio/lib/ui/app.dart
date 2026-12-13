@@ -215,6 +215,21 @@ class _StudioHomeState extends State<StudioHome> {
     }
   }
 
+  Future<void> restoreProject() async {
+    if (importing) return;
+    setState(() => importing = true);
+    try {
+      final restored = await storage.restorePortable();
+      if (restored == null || !mounted) return;
+      await load();
+      notice('Restored as a new project. Existing drafts were not changed.');
+    } catch (e) {
+      notice('Restore failed; existing drafts were not changed: $e');
+    } finally {
+      if (mounted) setState(() => importing = false);
+    }
+  }
+
   Future<void> remove(StudioProject p) async {
     final yes = await showDialog<bool>(
       context: context,
@@ -362,6 +377,15 @@ class _StudioHomeState extends State<StudioHome> {
                 label: const Text('EditorsHub tools'),
               ),
             ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Align(alignment: Alignment.centerLeft, child: TextButton.icon(
+              key: const ValueKey('restore-project'),
+              onPressed: importing ? null : restoreProject,
+              icon: const Icon(Icons.restore_page_outlined, size: 18),
+              label: const Text('Restore scene backup'),
+            )),
           ),
           if (widget.preferencesError != null)
             Padding(
@@ -951,7 +975,7 @@ class _StudioHomeState extends State<StudioHome> {
         sectionLabel('EXPORT'),
         StudioPanel(
           child: Text(
-            'PNG frames and silent H.264 MP4 are available from the editor. JSON export describes the scene only; media bundling and restore are not implemented. Do not rely on it as your only backup.',
+            'PNG frames and silent H.264 MP4 are available from the editor. Portable scene backups include photos and restore as a new project. JSON export is document-only. Legacy/native project conversion is not supported.',
           ),
         ),
       ],

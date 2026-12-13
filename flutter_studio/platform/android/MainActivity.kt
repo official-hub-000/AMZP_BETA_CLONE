@@ -1,6 +1,7 @@
 package com.editorshub.flutterstudio
 
 import android.app.Activity
+import android.graphics.BitmapFactory
 import android.content.Intent
 import android.media.MediaCodec
 import android.media.MediaCodecInfo
@@ -68,12 +69,67 @@ class MainActivity : FlutterActivity() {
                     val f=projectFile(call.argument<String>("id")!!)
                     check(!f.exists() || f.delete()) { "Cannot delete project" }; null
                 }
-                "importImage", "exportFile" -> {
+                "readImageBytes" -> async(result) {
+                    val file=File(call.argument<String>("path")!!).canonicalFile
+                    val media=File(filesDir,"media").canonicalFile
+                    require(file.path.startsWith(media.path+File.separator) && file.isFile) { "Photo is not in app-private media" }
+                    require(file.length() in 1..40L*1024*1024) { "Photo exceeds backup limit" }
+                    file.readBytes()
+                }
+                "restoreProjectBundle" -> async(result) {
+                    val document=JSONObject(call.argument<String>("json") ?: error("Missing scene"))
+                    require(document.getInt("schema") in 1..2) { "Unknown scene version" }
+                    val assets=call.argument<Map<String,ByteArray>>("media") ?: error("Missing media")
+                    require(assets.size<=128) { "Too many photos" }
+                    require(assets.values.sumOf { it.size.toLong() }<=40L*1024*1024) { "Photos exceed 40 MiB" }
+                    val layers=document.getJSONArray("layers")
+                    require(layers.length()<=1000) { "Too many layers" }
+                    val used=mutableSetOf<String>()
+                    for(i in 0 until layers.length()) {
+                        val layer=layers.getJSONObject(i)
+                        if(layer.getString("kind")=="image") {
+                            val token=layer.getString("path")
+                            require(token.matches(Regex("media/[0-9]{1,3}")) && assets.containsKey(token)) { "Missing or external photo" }
+                            used.add(token)
+                        } else require(layer.isNull("path")) { "Unexpected external reference" }
+                    }
+                    require(used==assets.keys) { "Unused photos" }
+                    // Unique IDs and a private media directory: never overwrite a draft.
+                    var id: String
+                    do { id="${System.currentTimeMillis()}${java.security.SecureRandom().nextInt(1000000).toString().padStart(6,'0')}" } while(projectFile(id).exists())
+                    val folder=File(filesDir,"media/restored-$id")
+                    val temp=File(projects,"$id.importing")
+                    try {
+                        check(folder.mkdirs()) { "Cannot stage imported media" }
+                        for((token,bytes) in assets) {
+                            require(bytes.isNotEmpty()) { "Empty photo" }
+                            val bounds=BitmapFactory.Options().apply { inJustDecodeBounds=true }
+                            BitmapFactory.decodeByteArray(bytes,0,bytes.size,bounds)
+                            require(bounds.outWidth>0 && bounds.outHeight>0 && bounds.outWidth.toLong()*bounds.outHeight<=100_000_000L) { "Unsupported or oversized photo" }
+                            val file=File(folder,token.substringAfter('/')+".image")
+                            file.outputStream().use { it.write(bytes);it.fd.sync() }
+                        }
+                        for(i in 0 until layers.length()) {
+                            val layer=layers.getJSONObject(i)
+                            if(layer.getString("kind")=="image") layer.put("path",File(folder,layer.getString("path").substringAfter('/')+".image").absolutePath)
+                        }
+                        document.put("id",id)
+                        val json=document.toString()
+                        temp.outputStream().use { it.write(json.toByteArray(Charsets.UTF_8));it.fd.sync() }
+                        check(!projectFile(id).exists() && temp.renameTo(projectFile(id))) { "Cannot commit restored project" }
+                        json
+                    } catch(e:Exception) { temp.delete();folder.deleteRecursively();throw e }
+                }
+                "importImage", "exportFile", "readProjectBundle" -> {
                     if(pending!=null) { result.error("BUSY","Finish the open file picker first",null) }
                     else {
                         pending=result
                         try {
-                            if(call.method=="importImage") {
+                            if(call.method=="readProjectBundle") {
+                                startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                                    type="*/*"; addCategory(Intent.CATEGORY_OPENABLE)
+                                },4003)
+                            } else if(call.method=="importImage") {
                                 startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
                                     type="image/*"; addCategory(Intent.CATEGORY_OPENABLE)
                                 },4001)
@@ -109,14 +165,23 @@ class MainActivity : FlutterActivity() {
     @Deprecated("Android callback required for framework picker integration")
     override fun onActivityResult(requestCode: Int,resultCode: Int,data: Intent?) {
         super.onActivityResult(requestCode,resultCode,data)
-        if(requestCode!=4001 && requestCode!=4002) return
+        if(requestCode!=4001 && requestCode!=4002 && requestCode!=4003) return
         val result=pending ?: return
         val bytes=exportBytes
         pending=null;exportBytes=null
         val uri=data?.data
         if(resultCode!=Activity.RESULT_OK || uri==null) { result.success(if(requestCode==4002) false else null);return }
         async(result) {
-            if(requestCode==4001) {
+            if(requestCode==4003) {
+                contentResolver.openInputStream(uri).use { input ->
+                    check(input!=null) { "Cannot read backup" }
+                    val output=java.io.ByteArrayOutputStream()
+                    val buffer=ByteArray(65536);var total=0
+                    while(true) { val n=input.read(buffer);if(n<0)break;total+=n
+                        require(total<=60*1024*1024) { "Backup exceeds 60 MiB" };output.write(buffer,0,n) }
+                    output.toByteArray()
+                }
+            } else if(requestCode==4001) {
                 val folder=File(filesDir,"media").also { it.mkdirs() }
                 val dest=File(folder,"${System.nanoTime()}.image")
                 try {
