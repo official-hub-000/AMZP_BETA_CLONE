@@ -74,7 +74,7 @@ class _StudioEditorState extends State<StudioEditor> with SingleTickerProviderSt
   void edit(VoidCallback action){stop();history.checkpoint(project);setState(action);changed();}
   void add(LayerKind kind,{String? path}){
     final l=SceneLayer(id:newId(),kind:kind,name:'${kind.name[0].toUpperCase()}${kind.name.substring(1)} ${project.layers.length+1}',
-      end:project.frames,path:path,color:kind==LayerKind.text?Colors.white:const Color(0xff6d5dfc),width:kind==LayerKind.image?.8:.5,height:kind==LayerKind.image?.8:.25);
+      end:project.frames,path:path,color:kind==LayerKind.text?Colors.white:const Color(0xff6d5dfc),width:kind==LayerKind.image ? .8 : .5,height:kind==LayerKind.image ? .8 : .25);
     edit((){project.layers.add(l);selected=l.id;});
   }
   Future<void> importImage() async {
