@@ -6,6 +6,7 @@ import 'package:flutterstudio/platform/storage.dart';
 import 'package:flutterstudio/ui/app.dart';
 import 'package:flutterstudio/ui/editor.dart';
 import 'package:flutterstudio/ui/studio_design.dart';
+import 'package:flutterstudio/ui/reference_shell.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -50,7 +51,7 @@ void main() {
   );
   for (final size in [Size(320, 568), Size(393, 852), Size(800, 400)]) {
     for (final brightness in Brightness.values) {
-      testWidgets('four mockup tabs and disabled plans fit $size $brightness', (
+      testWidgets('five source tabs and disabled plans fit $size $brightness', (
         tester,
       ) async {
         tester.view.physicalSize = size;
@@ -69,25 +70,24 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        for (var i = 0; i < 4; i++) {
+        for (var i = 0; i < 5; i++) {
           expect(find.byKey(ValueKey('nav-$i')), findsOneWidget);
         }
-        final audio = find.byWidgetPredicate(
-          (w) => w is CreationCard && w.title == 'Audio',
-        );
-        final ink = tester.widget<InkWell>(
-          find.descendant(of: audio, matching: find.byType(InkWell)),
-        );
+        final xml = find.byWidgetPredicate((w) => w is ReferenceShortcut && w.title == 'XML');
+        final ink = tester.widget<InkWell>(find.descendant(of: xml, matching: find.byType(InkWell)));
         expect(ink.onTap, isNull);
         await tester.tap(find.byKey(ValueKey('nav-1')));
         await tester.pumpAndSettle();
-        expect(find.text('Your creative toolkit'), findsOneWidget);
+        expect(find.text('Community is not connected'), findsOneWidget);
         await tester.tap(find.byKey(ValueKey('nav-2')));
         await tester.pumpAndSettle();
         expect(find.text('APPEARANCE'), findsOneWidget);
         await tester.tap(find.byKey(ValueKey('nav-3')));
         await tester.pumpAndSettle();
-        expect(find.text('NEXT · FLUTTER PREVIEW 0.2.0'), findsOneWidget);
+        expect(find.text('Your local profile'), findsOneWidget);
+        await tester.tap(find.byKey(ValueKey('nav-4')));
+        await tester.pumpAndSettle();
+        expect(find.text('NEXT · FLUTTER PREVIEW 0.3.0'), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     }
@@ -97,7 +97,7 @@ void main() {
   ) async {
     await tester.pumpWidget(StudioApp());
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(ValueKey('nav-1')));
+    await tester.tap(find.byKey(ValueKey('open-tools')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(ValueKey('tool-search')), 'import');
     await tester.pumpAndSettle();

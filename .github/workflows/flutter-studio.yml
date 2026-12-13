@@ -76,15 +76,15 @@ jobs:
           '
       - name: Collect build identity
         run: |
-          cp build/app/outputs/flutter-apk/app-debug.apk EditorsHub-Next-0.2.0-preview.apk
-          sha256sum EditorsHub-Next-0.2.0-preview.apk > SHA256SUMS
+          cp build/app/outputs/flutter-apk/app-debug.apk EditorsHub-Next-0.3.0-preview.apk
+          sha256sum EditorsHub-Next-0.3.0-preview.apk > SHA256SUMS
           flutter --version > BUILD-TOOLCHAIN.txt
           git rev-parse HEAD >> BUILD-TOOLCHAIN.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: EditorsHub-Next-0.2.0-preview
+          name: EditorsHub-Next-0.3.0-preview
           path: |
-            flutter_studio/EditorsHub-Next-0.2.0-preview.apk
+            flutter_studio/EditorsHub-Next-0.3.0-preview.apk
             flutter_studio/SHA256SUMS
             flutter_studio/BUILD-TOOLCHAIN.txt
           retention-days: 14

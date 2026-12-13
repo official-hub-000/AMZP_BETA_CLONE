@@ -2,8 +2,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Tokens mapped from design-proposals/aurea-reference/reference.css.
-/// The editor intentionally stays graphite, just as in studio.html.
+/// Shared engine-preview tokens, now aligned toward the authorized Aurea source.
+/// Exact full-screen parity is tracked separately; the editor stays graphite.
 abstract final class StudioDesign {
   static const graphite = Color(0xff12151a);
   static const surface = Color(0xff171c23);
@@ -204,86 +204,6 @@ class StudioPanel extends StatelessWidget {
             : null,
       ),
       child: Padding(padding: padding, child: child),
-    );
-  }
-}
-
-class StudioNavigation extends StatelessWidget {
-  const StudioNavigation({
-    super.key,
-    required this.selected,
-    required this.onSelected,
-  });
-  final int selected;
-  final ValueChanged<int> onSelected;
-  static const labels = ['Home', 'Tools', 'Settings', 'About'];
-  static const icons = [
-    Icons.home_outlined,
-    Icons.grid_view_outlined,
-    Icons.tune,
-    Icons.info_outline,
-  ];
-  @override
-  Widget build(BuildContext context) {
-    final c = Theme.of(context).colorScheme;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: c.surface,
-        border: Border(top: BorderSide(color: c.outlineVariant, width: .5)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Row(
-          children: List.generate(4, (i) => Expanded(child: item(context, i))),
-        ),
-      ),
-    );
-  }
-
-  Widget item(BuildContext context, int i) {
-    final c = Theme.of(context).colorScheme;
-    final color = selected == i ? c.primary : c.onSurfaceVariant;
-    return Semantics(
-      selected: selected == i,
-      button: true,
-      label: labels[i],
-      excludeSemantics: true,
-      child: Tooltip(
-        message: labels[i],
-        child: InkWell(
-          key: ValueKey('nav-$i'),
-          onTap: () => onSelected(i),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: 56),
-            child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    i == 0 && selected == 0 ? Icons.home : icons[i],
-                    size: 24,
-                    color: color,
-                  ),
-                  SizedBox(height: 3),
-                  Text(
-                    labels[i],
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: selected == i
-                          ? FontWeight.w600
-                          : FontWeight.w500,
-                      color: color,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

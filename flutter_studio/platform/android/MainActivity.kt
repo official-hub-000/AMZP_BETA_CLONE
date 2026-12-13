@@ -40,6 +40,18 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(engine)
         MethodChannel(engine.dartExecutor.binaryMessenger,"editorshub.studio/files").setMethodCallHandler { call,result ->
             when(call.method) {
+                "loadPreferences" -> async(result) {
+                    getSharedPreferences("studio-local", MODE_PRIVATE).getString("preferences", null)
+                }
+                "savePreferences" -> async(result) {
+                    val json=call.argument<String>("json") ?: error("Missing preferences")
+                    val value=JSONObject(json)
+                    require(value.getInt("schema")==1) { "Unknown preferences version" }
+                    require(value.getString("displayName").length<=60) { "Display name too long" }
+                    require(value.getString("theme") in listOf("system","light","dark")) { "Invalid theme" }
+                    check(getSharedPreferences("studio-local", MODE_PRIVATE).edit().putString("preferences",json).commit()) { "Could not save preferences" }
+                    null
+                }
                 "loadProjects" -> async(result) {
                     projects.listFiles()?.filter { it.extension=="json" }?.sortedByDescending { it.lastModified() }?.map { it.readText() } ?: emptyList<String>()
                 }

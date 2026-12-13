@@ -8,6 +8,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:flutterstudio/engine/project.dart';
 import 'package:flutterstudio/engine/renderer.dart';
 import 'package:flutterstudio/platform/storage.dart';
+import 'package:flutterstudio/platform/preferences.dart';
 import 'package:flutterstudio/ui/app.dart';
 
 void main() {
@@ -95,6 +96,9 @@ void main() {
     'real Flutter create, add layer, close and reopen persisted scene',
     (tester) async {
       final storage = StudioStorage();
+      final priorPreferences = await storage.loadPreferences();
+      addTearDown(() => storage.savePreferences(priorPreferences));
+      await storage.savePreferences(const StudioPreferences());
       final captureKey = GlobalKey();
       await tester.pumpWidget(
         RepaintBoundary(key: captureKey, child: const StudioApp()),
@@ -146,6 +150,23 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('nav-0')));
       await tester.pumpAndSettle();
       await captureFlutter(tester, captureKey, 'home-light');
+      await tester.tap(find.byKey(const ValueKey('nav-3')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('edit-profile')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const ValueKey('local-name-field')), 'Local fixture');
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await tester.pumpAndSettle();
+      expect(find.text('Local fixture'), findsWidgets);
+      final savedPreferences = await storage.loadPreferences();
+      expect(savedPreferences.displayName, 'Local fixture');
+      expect(savedPreferences.mode, ThemeMode.light);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+      await tester.pumpWidget(const StudioApp());
+      await tester.pumpAndSettle();
+      expect(find.text('Hello, Local fixture'), findsOneWidget);
+      expect(Theme.of(tester.element(find.byKey(const ValueKey('new-project')))).brightness, Brightness.light);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();

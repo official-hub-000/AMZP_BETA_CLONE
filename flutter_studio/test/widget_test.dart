@@ -30,7 +30,7 @@ void main() {
       expect(tester.takeException(), null);
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('nav-1')));
+      await tester.tap(find.byKey(const ValueKey('open-tools')));
       await tester.pumpAndSettle();
       expect(find.text('Motion canvas'), findsOneWidget);
       expect(tester.takeException(), null);

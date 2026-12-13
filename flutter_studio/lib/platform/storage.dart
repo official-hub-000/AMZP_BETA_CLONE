@@ -1,9 +1,17 @@
 import 'dart:typed_data';
 import 'package:flutter/services.dart';
 import '../engine/project.dart';
+import 'preferences.dart';
 
 class StudioStorage {
   static const channel = MethodChannel('editorshub.studio/files');
+  Future<StudioPreferences> loadPreferences() async {
+    final value = await channel.invokeMethod<String>('loadPreferences');
+    return value == null ? const StudioPreferences() : StudioPreferences.decode(value);
+  }
+  Future<void> savePreferences(StudioPreferences preferences) =>
+      channel.invokeMethod<void>('savePreferences', {'json': preferences.encode()});
+
   Future<List<StudioProject>> loadProjects() async {
     final values = await channel.invokeListMethod<String>('loadProjects') ?? [];
     // Corrupt/unknown files must be surfaced, not silently erased or overwritten.
