@@ -154,7 +154,10 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('edit-profile')));
       await tester.pumpAndSettle();
-      await tester.enterText(find.byKey(const ValueKey('local-name-field')), 'Local fixture');
+      await tester.enterText(
+        find.byKey(const ValueKey('local-name-field')),
+        'Local fixture',
+      );
       await tester.tap(find.widgetWithText(FilledButton, 'Save'));
       await tester.pumpAndSettle();
       expect(find.text('Local fixture'), findsWidgets);
@@ -166,7 +169,12 @@ void main() {
       await tester.pumpWidget(const StudioApp());
       await tester.pumpAndSettle();
       expect(find.text('Hello, Local fixture'), findsOneWidget);
-      expect(Theme.of(tester.element(find.byKey(const ValueKey('new-project')))).brightness, Brightness.light);
+      expect(
+        Theme.of(
+          tester.element(find.byKey(const ValueKey('new-project'))),
+        ).brightness,
+        Brightness.light,
+      );
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();

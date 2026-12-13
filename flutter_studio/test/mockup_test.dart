@@ -73,8 +73,12 @@ void main() {
         for (var i = 0; i < 5; i++) {
           expect(find.byKey(ValueKey('nav-$i')), findsOneWidget);
         }
-        final xml = find.byWidgetPredicate((w) => w is ReferenceShortcut && w.title == 'XML');
-        final ink = tester.widget<InkWell>(find.descendant(of: xml, matching: find.byType(InkWell)));
+        final xml = find.byWidgetPredicate(
+          (w) => w is ReferenceShortcut && w.title == 'XML',
+        );
+        final ink = tester.widget<InkWell>(
+          find.descendant(of: xml, matching: find.byType(InkWell)),
+        );
         expect(ink.onTap, isNull);
         await tester.tap(find.byKey(ValueKey('nav-1')));
         await tester.pumpAndSettle();

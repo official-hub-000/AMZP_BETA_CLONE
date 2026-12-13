@@ -26,20 +26,45 @@ published 0.2.0 APK already implements this newly specified target.
 - Pubspec declares Dart ^3.13.2, local whisper package override, native/media
   dependencies, shaders and fonts. Our currently validated Flutter 3.38.5 build
   is not evidence that the upstream project builds or its features work.
-- GitHub metadata did not identify a repository license. Direct code/asset reuse
-  requires clarification of the user's rights/permission; absent that, use an
-  independently implemented reference-based UI rather than assuming a license.
-  No upstream code/assets have been vendored or executed.
+- GitHub metadata does not identify a repository license. The user explicitly
+  confirmed that they own it or have permission to reuse its source and assets.
+  Adapted layout code records its source revision. This authorization is not
+  represented as a public open-source license or permission for unrelated code.
 
-## Clarifications before broad implementation
+## Confirmed decisions
 
-1. EditorsHub feature baseline: all existing legacy features only, or those plus
-   the full Aurea feature set; whether PicsArt/Lightroom tools are additional
-   requirements rather than reference research.
-2. Whether to retain EditorsHub name/icon and English labels while matching the
-   Aurea layout, or reproduce Aurea branding/Portuguese labels too.
-3. Whether the user has permission for direct source/assets reuse, or wants an
-   independent implementation based on the visible UI and behavior.
+The user selected all three options through the clarification UI:
+
+1. **All existing EditorsHub features**, with Aurea supplying UI/layout. Do not
+   silently expand this into all Aurea, PicsArt or Lightroom features.
+2. **EditorsHub branding and English labels** while retaining Aurea's structure.
+3. **Direct source/assets reuse authorized** by the user.
+
+The active legacy baseline is the restored v166 engine plus v174 repairs, not
+rejected v167–v173 additions. Historical feature audits remain useful evidence,
+not a requirement to import every professional-editor wishlist item. See the
+screen/feature matrix in `editorshub-aurea-parity-matrix.md`.
+
+## First implementation slice (0.3.0 source)
+
+- Five source-ordered tabs with Cupertino line/filled icons, a translucent
+  54dp blur bar and safe-area handling. Large text may grow the bar.
+- Home header/profile affordance, full-width create action and compact four-slot
+  dock adapted from actual source, not the old Video/Audio/Photo mockup cards.
+- Real existing tool routes remain accessible through an explicit Home tools
+  action; they were not discarded when the Tools tab became Community.
+- Real project duplicate/rename with save-error handling, distinct duplicate IDs
+  and retained scene/keyframe data. Imported photos remain shared private paths.
+- Local-only profile/display name and appearance persistence through private
+  Android SharedPreferences. No email/password, server authentication or accounts.
+- Community is an explicit disconnected screen; XML/template controls are
+  disabled/planned. They do not pretend the upstream service/engine is included.
+- Editor layout, creation form and settings internals are not yet full upstream
+  parity. Reference header entrance animations, templates and fonts remain open.
+  Existing new-engine rendering/media limitations are unchanged.
+
+Runtime validation is recorded separately when executed. Source changes alone
+are not evidence of exact appearance or complete EditorsHub feature coverage.
 
 Continue preserving the original installed app/projects and the independent
 Flutter package. Do not replace a functioning engine with stubbed buttons to

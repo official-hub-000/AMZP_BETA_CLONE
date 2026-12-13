@@ -10,14 +10,18 @@ is **EditorsHub Next**. It can coexist with the legacy app.
 
 ## Implemented in source
 
-- Mobile mockup-aligned Home/Tools/Settings/About navigation, graphite/lime/teal/
-  violet theme, light/dark appearance (session-only), contrast-paired controls,
-  restrained glass-style cards, rendered scene thumbnails, compact graphite editor,
-  preview lock and scrollable creation/inspector forms. Unsupported Audio/3D/
-  Downloads entries are visibly Planned and disabled; no fake AI workflows.
-- Create, search, rename, delete and reopen locally persisted scene documents.
-  Android writes JSON through a serialized worker and atomic file rename. Errors
-  are surfaced. Unknown schemas/corrupt documents are never silently rewritten.
+- Authorized Aurea-source Home shell with five tabs (Home / Community / Settings /
+  Profile / About), Cupertino icon font, translucent navigation, compact shortcuts,
+  EditorsHub branding and English labels. Existing Tools are a separate Home route.
+  This is the first source-alignment slice, not exact full-screen parity.
+- Persisted local display name and appearance through Android private preferences.
+  Profile is device-local, not a sign-in. Community has no configured backend;
+  XML/template import controls are visibly planned and disabled.
+- Create, search, duplicate, rename, delete and reopen locally persisted scenes,
+  with actual scene thumbnails. Duplicate IDs are distinct; layer/keyframe data
+  is retained, while imported photo paths still reference shared app-private media.
+  Android writes documents through a serialized worker and atomic file rename.
+  Unknown schemas/corrupt documents are surfaced, never silently rewritten.
 - Original Dart scene engine: rectangle, ellipse, text and photo layers; normalized
   position, scale, rotation, opacity, layer visibility/lock/order/duplication,
   frame-accurate trim and linear transform keyframes. Undo/redo snapshots.
@@ -42,7 +46,7 @@ A full replacement needs substantial additional development: video and audio
 source tracks, waveform/scrubbing/audio synchronization, audio mixing/export,
 advanced effects/masks/blending, easing graph editing, text shaping controls and
 fonts, vector import, 3D, AI tools, legacy project conversion, media relinking,
-portable project import/export, persistent theme preferences,
+portable project import/export,
 production signing/release engineering, accessibility/device/performance coverage.
 No existing Alight Motion/AMZP project compatibility is implied. The original app
 and data must be kept intact. No uninstall or data-clearing migration is needed.
@@ -66,7 +70,8 @@ flutter build apk --debug --target-platform android-arm64
 Flutter CLI, then installs the small handwritten storage/codec bridge. The standard
 host is reproducible scaffolding, ignored rather than manually invented Gradle
 wrapper binaries. No legacy smali/native library/resource is linked. Dependencies
-are Flutter SDK-only at runtime; no external runtime packages or remote assets.
+are Flutter SDK plus the Cupertino icon-font package at runtime; no remote
+assets or upstream application backend is configured.
 The generated debug host includes Flutter's development INTERNET permission for
 the VM service. The application itself makes no network requests.
 The initial APK uses **development signing**, not the old app's signer.
@@ -83,10 +88,23 @@ Do not confuse a successful build or mocked method channel with a phone-verified
 save/import/render/export result. Never publish the user's screenshots or personal
 project names as test fixtures.
 
-## Mobile mockup alignment (0.2.0)
+## Historical mobile mockup alignment (0.2.0)
 
-The selected reference is `design-proposals/studio.html`, not the desktop gallery.
+The earlier selected reference was `design-proposals/studio.html`, not the desktop gallery.
 See `docs/flutter-mockup-alignment.md` at repository root for the screen mapping,
 intentional accessibility differences and visual-validation boundaries. Android
 integration tests capture synthetic dark/light Home and editor surfaces. These
 are review evidence, not approved goldens or physical-device acceptance.
+
+## Current source alignment (0.3.0)
+
+The user superseded the HTML mockup with the linked Aurea Flutter source. They
+confirmed all existing EditorsHub features, EditorsHub identity, English labels,
+and authorized source/assets reuse. See `docs/aurea-source-ui-target.md` and
+`docs/editorshub-aurea-parity-matrix.md` at repository root. The linked source is
+pinned for review; its native/media dependencies and services are not silently
+included. Existing EditorsHub feature parity is still substantially unfinished.
+
+The 0.3.0 implementation adds profile/preferences persistence and project
+rename/duplicate tests; Android integration also reloads local preferences after
+remounting the Flutter app. That is not Android process-death qualification.

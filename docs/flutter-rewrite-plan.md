@@ -1,3 +1,8 @@
+> **Updated design decision:** use the linked Aurea Flutter source UI, retain all
+> existing EditorsHub features, EditorsHub branding and English labels. Source
+> reuse was authorized by the user. See `aurea-source-ui-target.md` and
+> `editorshub-aurea-parity-matrix.md`. The earlier HTML mockup is superseded.
+
 # Independent Flutter rewrite — scope and acceptance gates
 
 The user rejected further incremental theme fixes and explicitly selected a new

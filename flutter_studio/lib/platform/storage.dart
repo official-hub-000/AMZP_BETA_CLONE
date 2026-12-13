@@ -7,10 +7,13 @@ class StudioStorage {
   static const channel = MethodChannel('editorshub.studio/files');
   Future<StudioPreferences> loadPreferences() async {
     final value = await channel.invokeMethod<String>('loadPreferences');
-    return value == null ? const StudioPreferences() : StudioPreferences.decode(value);
+    return value == null
+        ? const StudioPreferences()
+        : StudioPreferences.decode(value);
   }
-  Future<void> savePreferences(StudioPreferences preferences) =>
-      channel.invokeMethod<void>('savePreferences', {'json': preferences.encode()});
+
+  Future<void> savePreferences(StudioPreferences preferences) => channel
+      .invokeMethod<void>('savePreferences', {'json': preferences.encode()});
 
   Future<List<StudioProject>> loadProjects() async {
     final values = await channel.invokeListMethod<String>('loadProjects') ?? [];

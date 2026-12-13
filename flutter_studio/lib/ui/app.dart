@@ -24,14 +24,27 @@ class _StudioAppState extends State<StudioApp> {
   String? preferencesError;
 
   @override
-  void initState() { super.initState(); loadPreferences(); }
+  void initState() {
+    super.initState();
+    loadPreferences();
+  }
 
   Future<void> loadPreferences() async {
     try {
       final value = await storage.loadPreferences();
-      if (mounted) setState(() { preferences = value; ready = true; preferencesError = null; });
+      if (mounted)
+        setState(() {
+          preferences = value;
+          ready = true;
+          preferencesError = null;
+        });
     } catch (e) {
-      if (mounted) setState(() { ready = false; preferencesError = 'Could not read local settings. Stored data was left intact. $e'; });
+      if (mounted)
+        setState(() {
+          ready = false;
+          preferencesError =
+              'Could not read local settings. Stored data was left intact. $e';
+        });
     }
   }
 
@@ -50,20 +63,36 @@ class _StudioAppState extends State<StudioApp> {
     darkTheme: StudioDesign.theme(Brightness.dark),
     home: !ready && preferencesError == null
         ? const Scaffold(body: Center(child: CircularProgressIndicator()))
-        : StudioHome(mode: preferences.mode, preferences: preferences,
-            preferencesError: preferencesError, retryPreferences: loadPreferences,
+        : StudioHome(
+            mode: preferences.mode,
+            preferences: preferences,
+            preferencesError: preferencesError,
+            retryPreferences: loadPreferences,
             onPreferences: ready ? savePreferences : null,
             onTheme: (mode) async {
-              try { await savePreferences(preferences.copyWith(mode: mode)); }
-              catch (e) { if (mounted) setState(() => preferencesError = 'Could not save appearance: $e'); }
-            }),
+              try {
+                await savePreferences(preferences.copyWith(mode: mode));
+              } catch (e) {
+                if (mounted)
+                  setState(
+                    () => preferencesError = 'Could not save appearance: $e',
+                  );
+              }
+            },
+          ),
   );
 }
 
 class StudioHome extends StatefulWidget {
-  const StudioHome({super.key, required this.mode, required this.onTheme,
-    this.preferences = const StudioPreferences(), this.onPreferences,
-    this.preferencesError, this.retryPreferences});
+  const StudioHome({
+    super.key,
+    required this.mode,
+    required this.onTheme,
+    this.preferences = const StudioPreferences(),
+    this.onPreferences,
+    this.preferencesError,
+    this.retryPreferences,
+  });
   final StudioPreferences preferences;
   final Future<void> Function(StudioPreferences)? onPreferences;
   final String? preferencesError;
@@ -254,194 +283,267 @@ class _StudioHomeState extends State<StudioHome> {
         key: PageStorageKey('source-home'),
         padding: const EdgeInsets.fromLTRB(0, 10, 0, 120),
         children: [
-          ReferenceWelcomeHeader(displayName: widget.preferences.displayName,
-            onProfile: () => setState(() => tab = 3)),
+          ReferenceWelcomeHeader(
+            displayName: widget.preferences.displayName,
+            onProfile: () => setState(() => tab = 3),
+          ),
           const SizedBox(height: 12),
-          Padding(padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 52),
-              child: SizedBox(width: double.infinity, child: FilledButton.icon(
-                key: const ValueKey('new-project'), onPressed: () => create(),
-                icon: const Icon(CupertinoIcons.plus, size: 19),
-                label: const Text('New project', style: TextStyle(fontSize: 17)),
-              )),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 52),
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  key: const ValueKey('new-project'),
+                  onPressed: () => create(),
+                  icon: const Icon(CupertinoIcons.plus, size: 19),
+                  label: const Text(
+                    'New project',
+                    style: TextStyle(fontSize: 17),
+                  ),
+                ),
+              ),
             ),
           ),
           const SizedBox(height: 14),
-          Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(child: ReferenceShortcut(icon: CupertinoIcons.photo_on_rectangle,
-                title: 'Media', subtitle: 'Photos only', onTap: importing ? null : importPhoto)),
-              const SizedBox(width: 8),
-              const Expanded(child: ReferenceShortcut(icon: CupertinoIcons.arrow_down_doc,
-                title: 'XML', subtitle: 'Planned')),
-              const SizedBox(width: 8),
-              const Expanded(child: ReferenceShortcut(icon: CupertinoIcons.doc_on_doc,
-                title: 'Template', subtitle: 'Planned')),
-              const SizedBox(width: 8),
-              Expanded(child: ReferenceShortcut(icon: CupertinoIcons.sparkles,
-                title: 'Feed', subtitle: 'Community', onTap: () => setState(() => tab = 1))),
-            ],
-          )),
-          Padding(padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Align(alignment: Alignment.centerLeft, child: TextButton.icon(
-              key: const ValueKey('open-tools'), onPressed: openTools,
-              icon: const Icon(CupertinoIcons.square_grid_2x2, size: 18),
-              label: const Text('EditorsHub tools'),
-            )),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: ReferenceShortcut(
+                    icon: CupertinoIcons.photo_on_rectangle,
+                    title: 'Media',
+                    subtitle: 'Photos only',
+                    onTap: importing ? null : importPhoto,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                const Expanded(
+                  child: ReferenceShortcut(
+                    icon: CupertinoIcons.arrow_down_doc,
+                    title: 'XML',
+                    subtitle: 'Planned',
+                  ),
+                ),
+                const SizedBox(width: 8),
+                const Expanded(
+                  child: ReferenceShortcut(
+                    icon: CupertinoIcons.doc_on_doc,
+                    title: 'Template',
+                    subtitle: 'Planned',
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: ReferenceShortcut(
+                    icon: CupertinoIcons.sparkles,
+                    title: 'Feed',
+                    subtitle: 'Community',
+                    onTap: () => setState(() => tab = 1),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                key: const ValueKey('open-tools'),
+                onPressed: openTools,
+                icon: const Icon(CupertinoIcons.square_grid_2x2, size: 18),
+                label: const Text('EditorsHub tools'),
+              ),
+            ),
           ),
           if (widget.preferencesError != null)
-            Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: StudioPanel(
-              child: Column(children: [Text(widget.preferencesError!),
-                TextButton(onPressed: widget.retryPreferences, child: const Text('Retry local settings'))]),
-            )),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: StudioPanel(
+                child: Column(
+                  children: [
+                    Text(widget.preferencesError!),
+                    TextButton(
+                      onPressed: widget.retryPreferences,
+                      child: const Text('Retry local settings'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           if (importing)
             Padding(
               padding: EdgeInsets.only(top: 12),
               child: LinearProgressIndicator(),
             ),
           const SizedBox(height: 26),
-          Padding(padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'Recent projects',
-                  style: Theme.of(context).textTheme.titleMedium,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Recent projects',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ),
+                    Text(
+                      '${projects.length} ${projects.length == 1 ? 'project' : 'projects'}',
+                      style: TextStyle(fontSize: 12, color: c.onSurfaceVariant),
+                    ),
+                  ],
                 ),
-              ),
-              Text(
-                '${projects.length} ${projects.length == 1 ? 'project' : 'projects'}',
-                style: TextStyle(fontSize: 12, color: c.onSurfaceVariant),
-              ),
-            ],
-          ),
-          SizedBox(height: 12),
-          TextField(
-            key: ValueKey('project-search'),
-            onChanged: (v) => setState(() => query = v),
-            decoration: InputDecoration(
-              hintText: 'Search projects',
-              prefixIcon: Icon(Icons.search, size: 19),
-            ),
-          ),
-          SizedBox(height: 8),
-          if (loading)
-            Padding(
-              padding: EdgeInsets.all(24),
-              child: Center(child: CircularProgressIndicator()),
-            ),
-          if (error != null)
-            StudioPanel(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(error!),
-                  TextButton(onPressed: load, child: Text('Retry')),
-                ],
-              ),
-            ),
-          if (!loading && error == null && filtered.isEmpty)
-            Padding(
-              padding: EdgeInsets.symmetric(vertical: 20),
-              child: Text(
-                query.isEmpty
-                    ? 'Your projects appear here with a preview of your work.'
-                    : 'No matching projects.',
-                style: TextStyle(color: c.onSurfaceVariant),
-              ),
-            ),
-          ...filtered.map(
-            (p) => Padding(
-              padding: EdgeInsets.symmetric(vertical: 7),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: InkWell(
-                      onTap: () => open(p),
-                      borderRadius: BorderRadius.circular(10),
-                      child: Row(
-                        children: [
-                          ProjectThumbnail(
-                            key: ValueKey('thumbnail-${p.id}'),
-                            project: p,
-                          ),
-                          SizedBox(width: 14),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                SizedBox(height: 12),
+                TextField(
+                  key: ValueKey('project-search'),
+                  onChanged: (v) => setState(() => query = v),
+                  decoration: InputDecoration(
+                    hintText: 'Search projects',
+                    prefixIcon: Icon(Icons.search, size: 19),
+                  ),
+                ),
+                SizedBox(height: 8),
+                if (loading)
+                  Padding(
+                    padding: EdgeInsets.all(24),
+                    child: Center(child: CircularProgressIndicator()),
+                  ),
+                if (error != null)
+                  StudioPanel(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(error!),
+                        TextButton(onPressed: load, child: Text('Retry')),
+                      ],
+                    ),
+                  ),
+                if (!loading && error == null && filtered.isEmpty)
+                  Padding(
+                    padding: EdgeInsets.symmetric(vertical: 20),
+                    child: Text(
+                      query.isEmpty
+                          ? 'Your projects appear here with a preview of your work.'
+                          : 'No matching projects.',
+                      style: TextStyle(color: c.onSurfaceVariant),
+                    ),
+                  ),
+                ...filtered.map(
+                  (p) => Padding(
+                    padding: EdgeInsets.symmetric(vertical: 7),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: InkWell(
+                            onTap: () => open(p),
+                            borderRadius: BorderRadius.circular(10),
+                            child: Row(
                               children: [
-                                Text(
-                                  p.name,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: Theme.of(context).textTheme.titleSmall,
+                                ProjectThumbnail(
+                                  key: ValueKey('thumbnail-${p.id}'),
+                                  project: p,
                                 ),
-                                SizedBox(height: 4),
-                                Text(
-                                  'Scene · ${p.width} × ${p.height} · ${p.fps} fps',
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    color: c.onSurfaceVariant,
+                                SizedBox(width: 14),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        p.name,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.titleSmall,
+                                      ),
+                                      SizedBox(height: 4),
+                                      Text(
+                                        'Scene · ${p.width} × ${p.height} · ${p.fps} fps',
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontSize: 11,
+                                          color: c.onSurfaceVariant,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                        ],
-                      ),
+                        ),
+                        PopupMenuButton<String>(
+                          tooltip: 'Options for ${p.name}',
+                          icon: Icon(
+                            Icons.more_horiz,
+                            color: c.onSurfaceVariant,
+                          ),
+                          onSelected: (action) {
+                            if (action == 'open') {
+                              open(p);
+                            } else if (action == 'duplicate') {
+                              duplicate(p);
+                            } else if (action == 'rename') {
+                              rename(p);
+                            } else if (action == 'delete') {
+                              remove(p);
+                            }
+                          },
+                          itemBuilder: (_) => [
+                            PopupMenuItem(
+                              value: 'open',
+                              child: Text('Open project'),
+                            ),
+                            const PopupMenuItem(
+                              value: 'duplicate',
+                              child: Text('Duplicate project'),
+                            ),
+                            const PopupMenuItem(
+                              value: 'rename',
+                              child: Text('Rename project'),
+                            ),
+                            PopupMenuItem(
+                              value: 'delete',
+                              child: Text('Delete project'),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ),
-                  PopupMenuButton<String>(
-                    tooltip: 'Options for ${p.name}',
-                    icon: Icon(Icons.more_horiz, color: c.onSurfaceVariant),
-                    onSelected: (action) {
-                      if (action == 'open') {
-                        open(p);
-                      } else if (action == 'duplicate') {
-                        duplicate(p);
-                      } else if (action == 'rename') {
-                        rename(p);
-                      } else if (action == 'delete') {
-                        remove(p);
-                      }
-                    },
-                    itemBuilder: (_) => [
-                      PopupMenuItem(value: 'open', child: Text('Open project')),
-                      const PopupMenuItem(value: 'duplicate', child: Text('Duplicate project')),
-                      const PopupMenuItem(value: 'rename', child: Text('Rename project')),
-                      PopupMenuItem(
-                        value: 'delete',
-                        child: Text('Delete project'),
+                ),
+                SizedBox(height: 22),
+                StudioPanel(
+                  glass: true,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.science_outlined,
+                        size: 20,
+                        color: c.secondary,
+                      ),
+                      SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          'New-engine preview. Video source clips, audio editing, advanced effects and 3D are not implemented yet.',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
                       ),
                     ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-          SizedBox(height: 22),
-          StudioPanel(
-            glass: true,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(Icons.science_outlined, size: 20, color: c.secondary),
-                SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    'New-engine preview. Video source clips, audio editing, advanced effects and 3D are not implemented yet.',
-                    style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ),
               ],
             ),
-          ),
-            ]),
           ),
         ],
       ),
@@ -449,10 +551,16 @@ class _StudioHomeState extends State<StudioHome> {
   }
 
   void openTools() {
-    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => Scaffold(
-      appBar: AppBar(title: const Text('EditorsHub tools')),
-      body: StatefulBuilder(builder: (context, update) => tools(refresh: update)),
-    )));
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: const Text('EditorsHub tools')),
+          body: StatefulBuilder(
+            builder: (context, update) => tools(refresh: update),
+          ),
+        ),
+      ),
+    );
   }
 
   Future<void> duplicate(StudioProject project) async {
@@ -463,63 +571,124 @@ class _StudioHomeState extends State<StudioHome> {
       final copy = StudioProject.decode(jsonEncode(map));
       await storage.save(copy);
       if (mounted) await load();
-    } catch (e) { notice('Could not duplicate project: $e'); }
+    } catch (e) {
+      notice('Could not duplicate project: $e');
+    }
   }
 
   Future<void> rename(StudioProject project) async {
-    final value = await editLocalText(title: 'Rename project', initial: project.name);
+    final value = await editLocalText(
+      title: 'Rename project',
+      initial: project.name,
+    );
     if (value == null || value == project.name || !mounted) return;
     final copy = StudioProject.decode(project.encode())..name = value;
-    try { await storage.save(copy); if (mounted) await load(); }
-    catch (e) { notice('Could not rename project: $e'); }
+    try {
+      await storage.save(copy);
+      if (mounted) await load();
+    } catch (e) {
+      notice('Could not rename project: $e');
+    }
   }
 
-  Future<String?> editLocalText({required String title, required String initial}) =>
-      showDialog<String>(context: context,
-        builder: (_) => LocalNameDialog(title: title, initial: initial));
+  Future<String?> editLocalText({
+    required String title,
+    required String initial,
+  }) => showDialog<String>(
+    context: context,
+    builder: (_) => LocalNameDialog(title: title, initial: initial),
+  );
 
-  Widget community() => ListView(padding: const EdgeInsets.fromLTRB(20, 20, 20, 120), children: [
-    Text('Community', style: Theme.of(context).textTheme.headlineLarge),
-    const SizedBox(height: 24),
-    const StudioPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Icon(CupertinoIcons.person_2, size: 32), SizedBox(height: 16),
-      Text('Community is not connected', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
-      SizedBox(height: 8),
-      Text('This tab preserves the reference layout position. No feed, account server, uploads or sign-in service is configured. Your projects stay on this device.'),
-    ])),
-    const SizedBox(height: 16),
-    TextButton(onPressed: () => setState(() => tab = 0), child: const Text('Back to your projects')),
-  ]);
+  Widget community() => ListView(
+    padding: const EdgeInsets.fromLTRB(20, 20, 20, 120),
+    children: [
+      Text('Community', style: Theme.of(context).textTheme.headlineLarge),
+      const SizedBox(height: 24),
+      const StudioPanel(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(CupertinoIcons.person_2, size: 32),
+            SizedBox(height: 16),
+            Text(
+              'Community is not connected',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+            ),
+            SizedBox(height: 8),
+            Text(
+              'This tab preserves the reference layout position. No feed, account server, uploads or sign-in service is configured. Your projects stay on this device.',
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 16),
+      TextButton(
+        onPressed: () => setState(() => tab = 0),
+        child: const Text('Back to your projects'),
+      ),
+    ],
+  );
 
   Widget profile() {
     final name = widget.preferences.displayName;
-    return ListView(padding: const EdgeInsets.fromLTRB(20, 20, 20, 120), children: [
-      Text('Profile', style: Theme.of(context).textTheme.headlineLarge),
-      const SizedBox(height: 24),
-      StudioPanel(child: Column(children: [
-        const Icon(CupertinoIcons.person_crop_circle, size: 64),
-        const SizedBox(height: 14),
-        Text(name.isEmpty ? 'Your local profile' : name, style: Theme.of(context).textTheme.titleLarge),
-        const SizedBox(height: 6),
-        const Text('On this device only · not signed in'),
-        const SizedBox(height: 16),
-        OutlinedButton.icon(key: const ValueKey('edit-profile'),
-          onPressed: widget.onPreferences == null ? null : () async {
-            final value = await editLocalText(title: 'Edit local profile', initial: name);
-            if (value == null || !mounted) return;
-            try { await widget.onPreferences!(widget.preferences.copyWith(displayName: value));
-              notice('Local profile saved'); }
-            catch (e) { notice('Could not save profile: $e'); }
-          },
-          icon: const Icon(CupertinoIcons.pencil), label: const Text('Edit display name')),
-      ])),
-      const SizedBox(height: 20),
-      StudioPanel(child: Text('${projects.length} locally stored projects. No email address, password or account is required. This profile does not access or change your original app.')),
-      if (widget.preferencesError != null) ...[
-        const SizedBox(height: 16), Text(widget.preferencesError!),
-        TextButton(onPressed: widget.retryPreferences, child: const Text('Retry local settings')),
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 120),
+      children: [
+        Text('Profile', style: Theme.of(context).textTheme.headlineLarge),
+        const SizedBox(height: 24),
+        StudioPanel(
+          child: Column(
+            children: [
+              const Icon(CupertinoIcons.person_crop_circle, size: 64),
+              const SizedBox(height: 14),
+              Text(
+                name.isEmpty ? 'Your local profile' : name,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 6),
+              const Text('On this device only · not signed in'),
+              const SizedBox(height: 16),
+              OutlinedButton.icon(
+                key: const ValueKey('edit-profile'),
+                onPressed: widget.onPreferences == null
+                    ? null
+                    : () async {
+                        final value = await editLocalText(
+                          title: 'Edit local profile',
+                          initial: name,
+                        );
+                        if (value == null || !mounted) return;
+                        try {
+                          await widget.onPreferences!(
+                            widget.preferences.copyWith(displayName: value),
+                          );
+                          notice('Local profile saved');
+                        } catch (e) {
+                          notice('Could not save profile: $e');
+                        }
+                      },
+                icon: const Icon(CupertinoIcons.pencil),
+                label: const Text('Edit display name'),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+        StudioPanel(
+          child: Text(
+            '${projects.length} locally stored projects. No email address, password or account is required. This profile does not access or change your original app.',
+          ),
+        ),
+        if (widget.preferencesError != null) ...[
+          const SizedBox(height: 16),
+          Text(widget.preferencesError!),
+          TextButton(
+            onPressed: widget.retryPreferences,
+            child: const Text('Retry local settings'),
+          ),
+        ],
       ],
-    ]);
+    );
   }
 
   Widget tools({StateSetter? refresh}) {
@@ -605,7 +774,8 @@ class _StudioHomeState extends State<StudioHome> {
                       label: Text(name),
                       selected: category == name,
                       showCheckmark: false,
-                      onSelected: (_) => (refresh ?? setState)(() => category = name),
+                      onSelected: (_) =>
+                          (refresh ?? setState)(() => category = name),
                     ),
                   ),
                 )
@@ -709,7 +879,10 @@ class _StudioHomeState extends State<StudioHome> {
         SizedBox(height: 22),
         if (widget.preferencesError != null) ...[
           Text(widget.preferencesError!),
-          TextButton(onPressed: widget.retryPreferences, child: const Text('Retry local settings')),
+          TextButton(
+            onPressed: widget.retryPreferences,
+            child: const Text('Retry local settings'),
+          ),
         ],
         sectionLabel('APPEARANCE'),
         StudioPanel(
