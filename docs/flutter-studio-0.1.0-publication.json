@@ -1,0 +1,42 @@
+{
+  "app": "EditorsHub Next",
+  "version": "0.1.0+1",
+  "status": "first independent Flutter/new-engine preview; NOT full replacement app",
+  "applicationId": "com.editorshub.flutterstudio",
+  "testedSourceCommit": "fdf9f639263fc1aade043a65c061b4c859bf7ddd",
+  "tagCommit": "78ff9e7d300b32883123d5f89ce0bb1ba8875a66",
+  "applicationSourcesUnchangedBetweenBuildAndTag": true,
+  "buildAndRuntimeRun": 49127734171,
+  "publicationRun": 49128509358,
+  "releaseId": 480547964,
+  "tag": "flutter-studio-0.1.0-preview",
+  "assetId": 875187317,
+  "bytes": 75251780,
+  "sha256": "6bf32e3f55374803149d89ddf2e29132dc92f0ecee52b7d6884c34f865f4b1b5",
+  "assetState": "uploaded",
+  "downloadUrl": "https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/flutter-studio-0.1.0-preview/EditorsHub-Next-0.1.0-preview.apk",
+  "releaseUrl": "https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/flutter-studio-0.1.0-preview",
+  "checks": [
+    "Flutter analyzer",
+    "13 engine/widget tests",
+    "arm64 debug APK build",
+    "API35/x86_64 native atomic storage and 128x128 eight-frame H264/mux/decode integration",
+    "API35/x86_64 Flutter UI create/add-layer/save/close/reopen integration",
+    "downloaded build artifact checksum",
+    "APK signature verification",
+    "independent package ID and arm64 payload verification",
+    "GitHub release asset digest matches CI checksum"
+  ],
+  "physicalPhoneAcceptance": false,
+  "signing": "Development/debug signing only; not a promised stable production upgrade identity",
+  "legacyApp": "unchanged; separate app ID; do not uninstall or clear legacy data",
+  "unsupported": [
+    "video/audio source tracks",
+    "sound export/mixing",
+    "advanced effects and masks",
+    "3D/AI",
+    "legacy project conversion",
+    "portable project bundles/import/restore"
+  ],
+  "privateUserEvidencePublished": false
+}
