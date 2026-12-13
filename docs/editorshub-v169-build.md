@@ -70,12 +70,12 @@ v168 raster/layered photos, video projects and 3D/native tools are not converted
 ## Executed checks — not Android acceptance
 
 - Full studio Java → DEX/smali compilation and signed APK build succeeded.
-- **946 executed JVM assertions**: gain/clipping, sample-frame trim, reverse,
+- **947 executed JVM assertions**: gain/clipping, sample-frame trim, reverse,
   stereo/mono, fades, normalization/silence, speed, duration limits, waveform
   bounds, PCM16 WAV round trips across five sample rates, truncated/corrupt WAVs,
-  recipe bounds, persistent source/history/reopen/branching, failed-save atomicity,
+  bulk buffered source reads (avoiding per-byte file reads), recipe bounds, persistent source/history/reopen/branching, failed-save atomicity,
   invalid metadata, task cancellation and private draft deletion.
-- **74 new audio source/compiled wiring guards** passed.
+- **75 new audio source/compiled wiring guards** passed.
 - **20 Python suites and 11 shell suites** passed, including the audio suite and
   v168's **1055 real JVM layer/document/history/archive assertions**. These counts
   include source/model checks and do not imply phone execution.
@@ -94,8 +94,8 @@ See `editorshub-v169-package-validation.json` for package evidence.
 
 ## APK
 
-- Full APK: `AMZP_3dlabs_v169.apk`, **94,248,319 bytes** (~89.9 MiB).
-- SHA-256: `593428b81b40c2c79a1818634ea42aee055921fa4ad39485e76d8667948b8afe`.
+- Full APK: `AMZP_3dlabs_v169.apk`, **94,248,318 bytes** (~89.9 MiB).
+- SHA-256: `01f9ce36335f12556a1c19cd6c6db3b0426a377a320ae4e709231b979ef821c7`.
 - Package `com.alightcreative.motioo`; version `10.0.1.1-v169`, code `9999999`;
   API 24+, arm64; same signer and package as preceding releases.
 - Install over the existing compatible app; **do not uninstall or clear data**.

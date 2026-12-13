@@ -52,7 +52,7 @@ public final class EditorsHubAudioPcm {
         byte[] block=new byte[8192];for(int i=0;i<clip.samples.length;){interrupted();int count=Math.min(block.length/2,clip.samples.length-i);for(int j=0;j<count;j++){int s=clip.samples[i++];block[2*j]=(byte)s;block[2*j+1]=(byte)(s>>8);}o.write(block,0,count*2);}o.flush();
     }
     public static Clip read(InputStream stream) throws IOException {
-        DataInputStream in=new DataInputStream(stream);if(in.readInt()!=0x52494646)throw new IOException("Not a WAV file");long riff=u32(in);if(riff<36||riff>MAX_BYTES+65536)throw new IOException("WAV size limit");if(in.readInt()!=0x57415645)throw new IOException("Not a WAV file");
+        DataInputStream in=new DataInputStream(stream instanceof BufferedInputStream?stream:new BufferedInputStream(stream,32768));if(in.readInt()!=0x52494646)throw new IOException("Not a WAV file");long riff=u32(in);if(riff<36||riff>MAX_BYTES+65536)throw new IOException("WAV size limit");if(in.readInt()!=0x57415645)throw new IOException("Not a WAV file");
         long remaining=riff-4;int rate=0,channels=0;
         while(remaining>=8){int kind=in.readInt();long size=u32(in),padded=size+(size&1);remaining-=8;if(padded>remaining)throw new IOException("Truncated WAV chunk");
             if(kind==0x666d7420){if(rate!=0||size<16||size>4096)throw new IOException("Invalid WAV format");int type=u16(in);channels=u16(in);long hz=u32(in),byteRate=u32(in);int align=u16(in),bits=u16(in);if(type!=1||channels<1||channels>2||hz<8000||hz>48000||bits!=16||align!=channels*2||byteRate!=hz*align)throw new IOException("Only PCM16 mono/stereo WAV at 8–48 kHz supported");rate=(int)hz;skip(in,padded-16);

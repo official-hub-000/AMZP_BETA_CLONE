@@ -28,7 +28,7 @@ for value in ['MediaExtractor', 'MediaCodec.createDecoderByType', 'getInputBuffe
     need(value in decoder, 'bounded platform decoding: '+value)
 for value in ['source.wav', 'settings.txt', 'getFD().sync()', 'renameTo(target)', 'history.size()-1', 'next.size()>20', 'persist(next,pos)', 'synchronized(EditorsHubAudioProject.class)', 'Thread.currentThread().isInterrupted()', 'file.length()>16384', 'clip.frames()!=frames']:
     need(value in project, 'durable project guard: '+value)
-for value in ['r.validateAudio(in.rate,in.frames())', 'Math.ceil(length/r.speed)', 'r.reverse', 'r.normalize&&peak>0', 'Math.pow(10,r.gain/20)', 'Math.max(-32768,Math.min(32767', 'size%(channels*2)', 'type!=1', 'bits!=16', 'padded>remaining', 'InterruptedIOException', 'MAX_SECONDS=60']:
+for value in ['r.validateAudio(in.rate,in.frames())', 'Math.ceil(length/r.speed)', 'r.reverse', 'r.normalize&&peak>0', 'Math.pow(10,r.gain/20)', 'Math.max(-32768,Math.min(32767', 'size%(channels*2)', 'type!=1', 'bits!=16', 'padded>remaining', 'InterruptedIOException', 'MAX_SECONDS=60', 'new BufferedInputStream(stream,32768)']:
     need(value in core, 'DSP/WAV guard: '+value)
 for family in ['AudioActivity', 'AudioDecoder', 'AudioPcm', 'AudioProject']:
     dex_family = root / ('smali_classes9/com/nextmotion/EditorsHub'+family+'.smali')

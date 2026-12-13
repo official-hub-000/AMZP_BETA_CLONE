@@ -4,8 +4,8 @@
     "classes9.dex"
   ],
   "artifact": "deliverables/AMZP_3dlabs_v169.apk",
-  "bytes": 94248319,
-  "sha256": "593428b81b40c2c79a1818634ea42aee055921fa4ad39485e76d8667948b8afe",
+  "bytes": 94248318,
+  "sha256": "01f9ce36335f12556a1c19cd6c6db3b0426a377a320ae4e709231b979ef821c7",
   "dexClassCounts": {
     "classes.dex": 7417,
     "classes10.dex": 179,

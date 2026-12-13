@@ -253,6 +253,13 @@
 
     move-object/from16 v0, p0
 
+    instance-of v2, v0, Ljava/io/BufferedInputStream;
+
+    if-eqz v2, :cond_1e
+
+    :goto_8
+    move-object/from16 v0, p0
+
     invoke-direct {v5, v0}, Ljava/io/DataInputStream;-><init>(Ljava/io/InputStream;)V
 
     invoke-virtual {v5}, Ljava/io/DataInputStream;->readInt()I
@@ -261,7 +268,7 @@
 
     const v3, 0x52494646
 
-    if-eq v2, v3, :cond_18
+    if-eq v2, v3, :cond_2b
 
     new-instance v2, Ljava/io/IOException;
 
@@ -271,7 +278,20 @@
 
     throw v2
 
-    :cond_18
+    :cond_1e
+    new-instance v2, Ljava/io/BufferedInputStream;
+
+    const v3, 0x8000
+
+    move-object/from16 v0, p0
+
+    invoke-direct {v2, v0, v3}, Ljava/io/BufferedInputStream;-><init>(Ljava/io/InputStream;I)V
+
+    move-object/from16 p0, v2
+
+    goto :goto_8
+
+    :cond_2b
     invoke-static {v5}, Lcom/nextmotion/EditorsHubAudioPcm;->u32(Ljava/io/DataInputStream;)J
 
     move-result-wide v2
@@ -280,15 +300,15 @@
 
     cmp-long v4, v2, v6
 
-    if-ltz v4, :cond_29
+    if-ltz v4, :cond_3c
 
     const-wide/32 v6, 0xb0c800
 
     cmp-long v4, v2, v6
 
-    if-lez v4, :cond_31
+    if-lez v4, :cond_44
 
-    :cond_29
+    :cond_3c
     new-instance v2, Ljava/io/IOException;
 
     const-string v3, "WAV size limit"
@@ -297,14 +317,14 @@
 
     throw v2
 
-    :cond_31
+    :cond_44
     invoke-virtual {v5}, Ljava/io/DataInputStream;->readInt()I
 
     move-result v4
 
     const v6, 0x57415645
 
-    if-eq v4, v6, :cond_42
+    if-eq v4, v6, :cond_55
 
     new-instance v2, Ljava/io/IOException;
 
@@ -315,7 +335,7 @@
     throw v2
 
     .line 56
-    :cond_42
+    :cond_55
     const-wide/16 v6, 0x4
 
     sub-long v6, v2, v6
@@ -325,12 +345,12 @@
     const/4 v3, 0x0
 
     .line 57
-    :goto_48
+    :goto_5b
     const-wide/16 v8, 0x8
 
     cmp-long v2, v6, v8
 
-    if-gez v2, :cond_56
+    if-gez v2, :cond_69
 
     .line 61
     new-instance v2, Ljava/io/IOException;
@@ -342,7 +362,7 @@
     throw v2
 
     .line 57
-    :cond_56
+    :cond_69
     invoke-virtual {v5}, Ljava/io/DataInputStream;->readInt()I
 
     move-result v2
@@ -363,7 +383,7 @@
 
     cmp-long v12, v10, v6
 
-    if-lez v12, :cond_71
+    if-lez v12, :cond_84
 
     new-instance v2, Ljava/io/IOException;
 
@@ -374,26 +394,26 @@
     throw v2
 
     .line 58
-    :cond_71
+    :cond_84
     const v12, 0x666d7420
 
-    if-ne v2, v12, :cond_dd
+    if-ne v2, v12, :cond_f0
 
-    if-nez v4, :cond_84
+    if-nez v4, :cond_97
 
     const-wide/16 v2, 0x10
 
     cmp-long v2, v8, v2
 
-    if-ltz v2, :cond_84
+    if-ltz v2, :cond_97
 
     const-wide/16 v2, 0x1000
 
     cmp-long v2, v8, v2
 
-    if-lez v2, :cond_8c
+    if-lez v2, :cond_9f
 
-    :cond_84
+    :cond_97
     new-instance v2, Ljava/io/IOException;
 
     const-string v3, "Invalid WAV format"
@@ -402,7 +422,7 @@
 
     throw v2
 
-    :cond_8c
+    :cond_9f
     invoke-static {v5}, Lcom/nextmotion/EditorsHubAudioPcm;->u16(Ljava/io/DataInputStream;)I
 
     move-result v3
@@ -429,35 +449,35 @@
 
     const/4 v15, 0x1
 
-    if-ne v3, v15, :cond_c8
+    if-ne v3, v15, :cond_db
 
     const/4 v3, 0x1
 
-    if-lt v2, v3, :cond_c8
+    if-lt v2, v3, :cond_db
 
     const/4 v3, 0x2
 
-    if-gt v2, v3, :cond_c8
+    if-gt v2, v3, :cond_db
 
     const-wide/16 v16, 0x1f40
 
     cmp-long v3, v8, v16
 
-    if-ltz v3, :cond_c8
+    if-ltz v3, :cond_db
 
     const-wide/32 v16, 0xbb80
 
     cmp-long v3, v8, v16
 
-    if-gtz v3, :cond_c8
+    if-gtz v3, :cond_db
 
     const/16 v3, 0x10
 
-    if-ne v14, v3, :cond_c8
+    if-ne v14, v3, :cond_db
 
     mul-int/lit8 v3, v2, 0x2
 
-    if-ne v4, v3, :cond_c8
+    if-ne v4, v3, :cond_db
 
     int-to-long v14, v4
 
@@ -465,9 +485,9 @@
 
     cmp-long v3, v12, v14
 
-    if-eqz v3, :cond_d0
+    if-eqz v3, :cond_e3
 
-    :cond_c8
+    :cond_db
     new-instance v2, Ljava/io/IOException;
 
     const-string v3, "Only PCM16 mono/stereo WAV at 8\u201348 kHz supported"
@@ -476,7 +496,7 @@
 
     throw v2
 
-    :cond_d0
+    :cond_e3
     long-to-int v3, v8
 
     const-wide/16 v8, 0x10
@@ -488,32 +508,32 @@
     move v4, v3
 
     .line 60
-    :goto_d9
+    :goto_ec
     sub-long/2addr v6, v10
 
     move v3, v2
 
-    goto/16 :goto_48
+    goto/16 :goto_5b
 
     .line 59
-    :cond_dd
+    :cond_f0
     const v12, 0x64617461
 
-    if-ne v2, v12, :cond_131
+    if-ne v2, v12, :cond_144
 
-    if-eqz v4, :cond_109
+    if-eqz v4, :cond_11c
 
     const-wide/16 v6, 0x0
 
     cmp-long v2, v8, v6
 
-    if-eqz v2, :cond_109
+    if-eqz v2, :cond_11c
 
     const-wide/32 v6, 0xafc800
 
     cmp-long v2, v8, v6
 
-    if-gtz v2, :cond_109
+    if-gtz v2, :cond_11c
 
     mul-int/lit8 v2, v3, 0x2
 
@@ -525,7 +545,7 @@
 
     cmp-long v2, v6, v10
 
-    if-nez v2, :cond_109
+    if-nez v2, :cond_11c
 
     mul-int/lit8 v2, v3, 0x2
 
@@ -541,9 +561,9 @@
 
     cmp-long v2, v6, v10
 
-    if-lez v2, :cond_111
+    if-lez v2, :cond_124
 
-    :cond_109
+    :cond_11c
     new-instance v2, Ljava/io/IOException;
 
     const-string v3, "Invalid or oversized WAV data"
@@ -552,7 +572,7 @@
 
     throw v2
 
-    :cond_111
+    :cond_124
     long-to-int v2, v8
 
     div-int/lit8 v2, v2, 0x2
@@ -561,10 +581,10 @@
 
     const/4 v2, 0x0
 
-    :goto_117
+    :goto_12a
     array-length v7, v6
 
-    if-lt v2, v7, :cond_120
+    if-lt v2, v7, :cond_133
 
     new-instance v2, Lcom/nextmotion/EditorsHubAudioPcm$Clip;
 
@@ -572,14 +592,14 @@
 
     return-object v2
 
-    :cond_120
+    :cond_133
     and-int/lit16 v7, v2, 0xfff
 
-    if-nez v7, :cond_127
+    if-nez v7, :cond_13a
 
     invoke-static {}, Lcom/nextmotion/EditorsHubAudioPcm;->interrupted()V
 
-    :cond_127
+    :cond_13a
     invoke-static {v5}, Lcom/nextmotion/EditorsHubAudioPcm;->u16(Ljava/io/DataInputStream;)I
 
     move-result v7
@@ -590,15 +610,15 @@
 
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_117
+    goto :goto_12a
 
     .line 60
-    :cond_131
+    :cond_144
     invoke-static {v5, v10, v11}, Lcom/nextmotion/EditorsHubAudioPcm;->skip(Ljava/io/DataInputStream;J)V
 
     move v2, v3
 
-    goto :goto_d9
+    goto :goto_ec
 .end method
 
 .method public static render(Lcom/nextmotion/EditorsHubAudioPcm$Clip;Lcom/nextmotion/EditorsHubAudioPcm$Recipe;)Lcom/nextmotion/EditorsHubAudioPcm$Clip;
