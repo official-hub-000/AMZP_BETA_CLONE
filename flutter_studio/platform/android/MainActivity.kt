@@ -6,6 +6,8 @@ import android.media.MediaCodec
 import android.media.MediaCodecInfo
 import android.media.MediaCodecList
 import android.media.MediaFormat
+import android.media.MediaExtractor
+import android.media.MediaMetadataRetriever
 import android.media.MediaMuxer
 import android.os.Handler
 import android.os.Looper
@@ -85,7 +87,7 @@ class MainActivity : FlutterActivity() {
                 "finishVideo" -> async(result) {
                     val enc=encoder ?: error("Encoder not started")
                     encoder=null
-                    try { enc.finish();enc.file.readBytes() } finally { enc.close();enc.file.delete() }
+                    try { enc.finish();enc.validate();enc.file.readBytes() } finally { enc.close();enc.file.delete() }
                 }
                 "cancelVideo" -> async(result) { encoder?.close();encoder=null;File(cacheDir,"render.mp4").delete();null }
                 else -> result.notImplemented()
@@ -158,6 +160,7 @@ private class VideoWriter(val file:File,val width:Int,val height:Int,val fps:Int
                 setInteger(MediaFormat.KEY_COLOR_FORMAT,choice.second)
                 setInteger(MediaFormat.KEY_BIT_RATE,(width*height*fps/5).coerceIn(1_000_000,12_000_000))
                 setInteger(MediaFormat.KEY_FRAME_RATE,fps);setInteger(MediaFormat.KEY_I_FRAME_INTERVAL,1)
+                setInteger("max-bframes",0)
             }
             codec.configure(format,null,null,MediaCodec.CONFIGURE_FLAG_ENCODE);codec.start()
             muxer=MediaMuxer(file.absolutePath,MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
@@ -203,6 +206,31 @@ private class VideoWriter(val file:File,val width:Int,val height:Int,val fps:Int
             } else if(!eos) return
             check(System.nanoTime()<deadline) { "Encoder output timed out" }
         }
+    }
+    /** Reject incomplete/malformed muxes before the UI offers to save them. */
+    fun validate() {
+        val extractor=MediaExtractor()
+        try {
+            extractor.setDataSource(file.absolutePath)
+            check(extractor.trackCount==1) { "Unexpected export track count" }
+            val format=extractor.getTrackFormat(0)
+            check(format.getString(MediaFormat.KEY_MIME)=="video/avc")
+            check(format.getInteger(MediaFormat.KEY_WIDTH)==width && format.getInteger(MediaFormat.KEY_HEIGHT)==height)
+            extractor.selectTrack(0)
+            var count=0
+            while(extractor.sampleTime>=0) {
+                check(kotlin.math.abs(extractor.sampleTime-count*1_000_000L/fps)<1000) { "Export timestamps are inconsistent" }
+                count++;if(!extractor.advance()) break
+            }
+            check(count==frameCount) { "Export frame count mismatch: $count / $frameCount" }
+        } finally { extractor.release() }
+        val retriever=MediaMetadataRetriever()
+        try {
+            retriever.setDataSource(file.absolutePath)
+            val bitmap=retriever.getFrameAtTime(0,MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
+                ?: error("Export cannot be decoded")
+            try { check(bitmap.width==width && bitmap.height==height) } finally { bitmap.recycle() }
+        } finally { retriever.release() }
     }
     fun finish() { require(frameCount>0);queue(ByteArray(0),frameCount*1_000_000L/fps,MediaCodec.BUFFER_FLAG_END_OF_STREAM);drain(true);close() }
     fun close() { if(closed)return;closed=true;try { codec.stop() } finally { codec.release();try { if(started)muxer.stop() } finally { muxer.release() } } }

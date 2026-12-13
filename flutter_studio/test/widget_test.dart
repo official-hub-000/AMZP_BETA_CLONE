@@ -23,7 +23,7 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       await tester.pumpWidget(StudioApp());
       await tester.pumpAndSettle();
-      expect(find.text('Your next story starts here'), findsOneWidget);
+      expect(find.text('EditorsHub Next'), findsOneWidget);
       await tester.tap(find.text('New project'));
       await tester.pumpAndSettle();
       expect(find.text('New project'), findsNWidgets(2));
@@ -32,7 +32,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Create'));
       await tester.pumpAndSettle();
-      expect(find.text('Not implemented yet'), findsOneWidget);
+      expect(find.text('Motion canvas'), findsOneWidget);
       expect(tester.takeException(), null);
     });
   }
