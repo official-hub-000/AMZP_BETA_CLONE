@@ -24,10 +24,11 @@ is **EditorsHub Next**. It can coexist with the legacy app.
   Flutter ticker rendering the same scene graph used by export.
 - Image import uses Android's document picker and copies the selected image into
   this app's private media directory. No broad storage permissions. Decode display
-  size limited to 1920px width (not a claim of lossless full-source photo editing).
+  size limited to 1920px on the longest edge (not a claim of lossless full-source photo editing).
 - PNG frame export and **silent** MP4 export. The latter renders each frame in
   Flutter, streams RGBA to an Android H.264 encoder, converts to negotiated planar
   or semiplanar YUV420, and muxes real MP4. Codec failures/cancellation are reported;
+  validates frame count, timestamps, dimensions and actual first-frame decoding;
   no success message before the destination picker finishes writing.
 - JSON document export for inspecting/backing up the scene model. **Not a portable
   project bundle:** photos are device-local paths; JSON restore/import and media
