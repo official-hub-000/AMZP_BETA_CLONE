@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubNewMediaActivity;->button(Ljava/lang/String;ZZLjava/lang/Runnable;)Landroid/widget/TextView;
+    value = Lcom/nextmotion/EditorsHubNewMediaActivity;->choice(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 106
+    .line 104
     iput-object p1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$19;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$19;->val$run:Ljava/lang/Runnable;
@@ -44,7 +44,7 @@
     .registers 3
 
     .prologue
-    .line 106
+    .line 104
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$19;->val$run:Ljava/lang/Runnable;
 
     invoke-interface {v0}, Ljava/lang/Runnable;->run()V

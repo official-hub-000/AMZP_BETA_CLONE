@@ -169,7 +169,17 @@
     return-object v0
 .end method
 
-.method static synthetic access$5(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
+.method static synthetic access$5(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    .registers 1
+
+    .prologue
+    .line 44
+    invoke-direct {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->transition()V
+
+    return-void
+.end method
+
+.method static synthetic access$6(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
     .registers 2
 
     .prologue
@@ -179,7 +189,7 @@
     return-void
 .end method
 
-.method static synthetic access$6(Lcom/nextmotion/EditorsHubNewMediaActivity;Landroid/net/Uri;)V
+.method static synthetic access$7(Lcom/nextmotion/EditorsHubNewMediaActivity;Landroid/net/Uri;)V
     .registers 2
 
     .prologue
@@ -189,7 +199,7 @@
     return-void
 .end method
 
-.method static synthetic access$7(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
+.method static synthetic access$8(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
     .registers 2
 
     .prologue
@@ -199,22 +209,12 @@
     return-void
 .end method
 
-.method static synthetic access$8(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+.method static synthetic access$9(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
     .registers 1
 
     .prologue
     .line 45
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->audio()V
-
-    return-void
-.end method
-
-.method static synthetic access$9(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
-    .registers 1
-
-    .prologue
-    .line 44
-    invoke-direct {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->transition()V
 
     return-void
 .end method
@@ -240,6 +240,18 @@
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->begin(Ljava/lang/String;)V
 
+    const-string v0, "Audio waveform studio"
+
+    const-string v1, "Offline trim, gain, fades, reverse and WAV export \u00b7 saved drafts"
+
+    const-string v2, "music_note"
+
+    new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$3;
+
+    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$3;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+
+    invoke-direct {p0, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->choice(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
+
     const-string v1, "Choose an audio file to start editing."
 
     const/16 v2, 0xd
@@ -257,7 +269,7 @@
     .line 47
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->selected:Landroid/net/Uri;
 
-    if-nez v0, :cond_c4
+    if-nez v0, :cond_d2
 
     .line 48
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->column()Landroid/widget/LinearLayout;
@@ -369,9 +381,9 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$3;
+    new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$4;
 
-    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$3;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$4;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -390,19 +402,19 @@
     invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 55
-    :goto_af
+    :goto_bd
     const-string v0, "Open audio editor"
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity;->selected:Landroid/net/Uri;
 
-    if-eqz v1, :cond_b6
+    if-eqz v1, :cond_c4
 
     move v4, v6
 
-    :cond_b6
-    new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$6;
+    :cond_c4
+    new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$7;
 
-    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$6;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$7;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
 
     invoke-direct {p0, v0, v6, v4, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->button(Ljava/lang/String;ZZLjava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -414,7 +426,7 @@
     return-void
 
     .line 51
-    :cond_c4
+    :cond_d2
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->column()Landroid/widget/LinearLayout;
 
     move-result-object v0
@@ -518,22 +530,22 @@
     .line 52
     const-string v0, "Choose a different file"
 
-    new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$4;
-
-    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$4;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
-
-    invoke-direct {p0, v0, v4, v6, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->button(Ljava/lang/String;ZZLjava/lang/Runnable;)Landroid/widget/TextView;
-
-    .line 53
-    const-string v0, "Remove audio file"
-
     new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$5;
 
     invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$5;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
 
     invoke-direct {p0, v0, v4, v6, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->button(Ljava/lang/String;ZZLjava/lang/Runnable;)Landroid/widget/TextView;
 
-    goto/16 :goto_af
+    .line 53
+    const-string v0, "Remove audio file"
+
+    new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$6;
+
+    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$6;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+
+    invoke-direct {p0, v0, v4, v6, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->button(Ljava/lang/String;ZZLjava/lang/Runnable;)Landroid/widget/TextView;
+
+    goto/16 :goto_bd
 .end method
 
 .method private static baseName(Ljava/lang/String;)Ljava/lang/String;
@@ -698,9 +710,9 @@
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setFocusable(Z)V
 
-    new-instance v0, Lcom/nextmotion/EditorsHubNewMediaActivity$19;
+    new-instance v0, Lcom/nextmotion/EditorsHubNewMediaActivity$20;
 
-    invoke-direct {v0, p0, p4}, Lcom/nextmotion/EditorsHubNewMediaActivity$19;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/Runnable;)V
+    invoke-direct {v0, p0, p4}, Lcom/nextmotion/EditorsHubNewMediaActivity$20;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/Runnable;)V
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -946,9 +958,9 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$18;
+    new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$19;
 
-    invoke-direct {v1, p0, p4}, Lcom/nextmotion/EditorsHubNewMediaActivity$18;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/Runnable;)V
+    invoke-direct {v1, p0, p4}, Lcom/nextmotion/EditorsHubNewMediaActivity$19;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/Runnable;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -1250,27 +1262,27 @@
     .line 72
     const-string v0, "Create photo"
 
-    new-instance v2, Lcom/nextmotion/EditorsHubNewMediaActivity$15;
+    new-instance v2, Lcom/nextmotion/EditorsHubNewMediaActivity$16;
 
-    invoke-direct {v2, p0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity$15;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Landroid/widget/EditText;)V
+    invoke-direct {v2, p0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity$16;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Landroid/widget/EditText;)V
 
     invoke-direct {p0, v0, v11, v11, v2}, Lcom/nextmotion/EditorsHubNewMediaActivity;->button(Ljava/lang/String;ZZLjava/lang/Runnable;)Landroid/widget/TextView;
 
     move-result-object v0
 
     .line 73
-    new-instance v2, Lcom/nextmotion/EditorsHubNewMediaActivity$16;
+    new-instance v2, Lcom/nextmotion/EditorsHubNewMediaActivity$17;
 
-    invoke-direct {v2, p0, v0, v6, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity$16;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Landroid/widget/TextView;Landroid/view/View;Landroid/widget/EditText;)V
+    invoke-direct {v2, p0, v0, v6, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity$17;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Landroid/widget/TextView;Landroid/view/View;Landroid/widget/EditText;)V
 
     invoke-virtual {v1, v2}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
 
     .line 74
     const-string v0, "Choose another starting point"
 
-    new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$17;
+    new-instance v1, Lcom/nextmotion/EditorsHubNewMediaActivity$18;
 
-    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$17;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$18;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
 
     invoke-direct {p0, v0, v4, v11, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->button(Ljava/lang/String;ZZLjava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -1319,9 +1331,9 @@
 
     invoke-virtual {v8, v11}, Landroid/view/View;->setFocusable(Z)V
 
-    new-instance v9, Lcom/nextmotion/EditorsHubNewMediaActivity$14;
+    new-instance v9, Lcom/nextmotion/EditorsHubNewMediaActivity$15;
 
-    invoke-direct {v9, p0, v1, v7}, Lcom/nextmotion/EditorsHubNewMediaActivity$14;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Landroid/widget/EditText;Ljava/lang/String;)V
+    invoke-direct {v9, p0, v1, v7}, Lcom/nextmotion/EditorsHubNewMediaActivity$15;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;Landroid/widget/EditText;Ljava/lang/String;)V
 
     invoke-virtual {v8, v9}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -1608,9 +1620,9 @@
 
     const-string v2, "clock"
 
-    new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$7;
+    new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$8;
 
-    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$7;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$8;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
 
     invoke-direct {p0, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->choice(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
@@ -1628,9 +1640,9 @@
 
     const-string v2, "folder"
 
-    new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$8;
+    new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$9;
 
-    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$8;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$9;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
 
     invoke-direct {p0, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->choice(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
@@ -1642,9 +1654,9 @@
 
     const-string v2, "square_on_circle"
 
-    new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$9;
+    new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$10;
 
-    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$9;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$10;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
 
     invoke-direct {p0, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->choice(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
@@ -1655,9 +1667,9 @@
 
     const-string v2, "folder"
 
-    new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$10;
+    new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$11;
 
-    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$10;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$11;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
 
     invoke-direct {p0, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->choice(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
@@ -1668,9 +1680,9 @@
 
     const-string v2, "square_on_square"
 
-    new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$11;
+    new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$12;
 
-    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$11;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$12;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
 
     invoke-direct {p0, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->choice(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
@@ -1681,9 +1693,9 @@
 
     const-string v2, "paintbrush"
 
-    new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$12;
+    new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$13;
 
-    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$12;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$13;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
 
     invoke-direct {p0, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->choice(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
@@ -1694,9 +1706,9 @@
 
     const-string v2, "photo_on_rectangle"
 
-    new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$13;
+    new-instance v3, Lcom/nextmotion/EditorsHubNewMediaActivity$14;
 
-    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$13;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubNewMediaActivity$14;-><init>(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
 
     invoke-direct {p0, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->choice(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 

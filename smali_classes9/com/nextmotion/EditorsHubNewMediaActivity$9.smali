@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 61
+    .line 60
     iput-object p1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$9;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -37,23 +37,13 @@
 
 # virtual methods
 .method public run()V
-    .registers 3
+    .registers 2
 
     .prologue
-    .line 61
+    .line 60
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$9;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$9(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$9;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
-
-    const/4 v1, 0x0
-
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubLayerActivity;->open(Landroid/app/Activity;Ljava/io/File;)V
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$9;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
-
-    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->finish()V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->showDrafts(Landroid/app/Activity;)V
 
     return-void
 .end method

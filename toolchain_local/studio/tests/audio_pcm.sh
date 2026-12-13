@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/../../.."
+JAVA_HOME=$(python3 -c 'import jdk4py;print(jdk4py.JAVA_HOME)')
+DEST=.local/studio_audio_tests
+mkdir -p "$DEST/classes"
+"$JAVA_HOME/bin/java" -jar .local/java_tools/ecj.jar -source 1.7 -target 1.7 -proc:none -nowarn -bootclasspath .local/java_tools/android.jar -d "$DEST/classes" toolchain_local/studio/EditorsHubAudioPcm.java toolchain_local/studio/EditorsHubAudioProject.java toolchain_local/studio/tests/EditorsHubAudioPcmTest.java
+"$JAVA_HOME/bin/java" -cp "$DEST/classes" com.nextmotion.EditorsHubAudioPcmTest

@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 53
+    .line 52
     iput-object p1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$5;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,20 +40,12 @@
     .registers 3
 
     .prologue
-    const/4 v1, 0x0
-
-    .line 53
+    .line 52
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$5;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$6(Lcom/nextmotion/EditorsHubNewMediaActivity;Landroid/net/Uri;)V
+    const-string v1, "audio/*"
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$5;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
-
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$7(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$5;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$8(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$6(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
 
     return-void
 .end method

@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubNewMediaActivity;->photo()V
+    value = Lcom/nextmotion/EditorsHubNewMediaActivity;->audio()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 59
+    .line 55
     iput-object p1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$7;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -37,21 +37,19 @@
 
 # virtual methods
 .method public run()V
-    .registers 2
+    .registers 5
 
     .prologue
-    .line 59
+    .line 55
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$7;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$9(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    const/16 v1, 0x780
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$7;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
+    const/16 v2, 0x438
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->resume(Landroid/app/Activity;)V
+    const v3, -0xedeae6
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$7;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
-
-    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->finish()V
+    invoke-static {v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$1(Lcom/nextmotion/EditorsHubNewMediaActivity;III)V
 
     return-void
 .end method
