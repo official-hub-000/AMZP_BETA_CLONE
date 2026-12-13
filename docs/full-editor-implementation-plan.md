@@ -34,7 +34,7 @@ completion percentage. Older baseline statuses are not current phone-test result
 | RAW / photo library | Existing media browser | RAW decode/demosaic, lens/color pipeline, nondestructive recipes, ratings/metadata/collections, batch processing |
 | Video | Retained native timeline/effects/keyframes/export routes | Audit actual render/trim behavior, source monitor, region trim modes, proxies, captions/subtitles, interchange, compositing/render jobs, current-composition effect thumbnails |
 | Motion / VFX | Retained native motion tools, effect definitions | Expressions, graph/deformers, tracking/roto, deterministic render queue and external project/plugin compatibility |
-| Audio | Retained native timeline audio; v170 disk-backed 16-clip multitrack waveform/mix workspace | Drag-region editing, recording, EQ/dynamics chains, routing/sends/buses, automation, MIDI/piano roll, tempo/meter, LUFS/meters, stems and interchange |
+| Audio | Retained native timeline audio; v171 disk-backed multitrack, recording discovery and RIFF/RF64 waveform/mix workspace | Drag-region editing, recording, EQ/dynamics chains, routing/sends/buses, automation, MIDI/piano roll, tempo/meter, LUFS/meters, stems and interchange |
 | Vector | Existing native shapes/conversion routes, not professional parity | Vector document/artboards, editable paths/nodes/booleans, appearances, gradients, snapping, SVG/PDF round-trip and prepress |
 | Page design | No reviewed publication system | Multipage model, layout/text frames, threaded typesetting, styles/tables, linked media, preflight, EPUB/print/interchange |
 | 3D / texture | Retained Labs/camera/material/texture entry points | Mesh-surface painting, UV/UDIM, multichannel material layers, masks, baking and packed PBR export; verify native tools first |
@@ -64,6 +64,11 @@ completion percentage. Older baseline statuses are not current phone-test result
 - **v170:** disk-backed multitrack audio sessions, longer-file WAV processing,
   broader rate/channel/bit-depth support, split/offset/mute/solo and actual mixed
   export. Not a full DAW or video/3D completion. See `editorshub-v170-build.md`.
+
+- **v171:** audio discovery fixes (indexed non-music audio, unfiltered Files, recorder
+  Share, native recording route) and automatic RF64 beyond the RIFF size ceiling.
+  Actual Android recorder/provider behavior is pending phone acceptance.
+  See `editorshub-v171-build.md`.
 
 ## Next priority after this increment
 

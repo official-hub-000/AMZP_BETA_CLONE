@@ -43,9 +43,9 @@
     .line 49
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$4;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
-    const-string v1, "audio/*"
+    const/16 v1, 0x47
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$6(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->open(Landroid/app/Activity;I)V
 
     return-void
 .end method

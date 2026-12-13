@@ -15,7 +15,7 @@ public final class EditorsHubEditorMedia {
         if(request!=EditorsHubFilePicker.EDITOR_MEDIA)return false;
         if(!(activity instanceof EditActivity)||result!=Activity.RESULT_OK||data==null||data.getData()==null)return true;
         try{
-            insert((EditActivity)activity,data.getData());
+            insert((EditActivity)activity,data.getData(),data.getBooleanExtra("eh_verified_audio",false));
         }catch(RuntimeException error){failure(activity,error);}catch(LinkageError error){failure(activity,error);}
         return true;
     }
@@ -24,12 +24,12 @@ public final class EditorsHubEditorMedia {
         if(EditActivity.Td(activity)==null)return;
         // Remove before dispatch so native layout callbacks cannot add the same layer twice.
         activity.getIntent().removeExtra("eh_initial_media");
-        try{insert(activity,Uri.parse(value));}
+        try{insert(activity,Uri.parse(value),"Audio".equals(activity.getIntent().getStringExtra("eh_medium"))&&activity.getIntent().getStringExtra("eh_initial_mime")!=null&&activity.getIntent().getStringExtra("eh_initial_mime").startsWith("audio/"));}
         catch(RuntimeException error){failure(activity,error);}catch(LinkageError error){failure(activity,error);}
     }
-    private static void insert(EditActivity activity,Uri uri){
+    private static void insert(EditActivity activity,Uri uri,boolean verifiedAudio){
         if(!"content".equalsIgnoreCase(uri.getScheme()))throw new IllegalArgumentException("Not a document URI");
-        String mime=activity.getContentResolver().getType(uri);if(mime==null)throw new IllegalArgumentException("Unknown media type");
+        String mime=verifiedAudio?"audio/*":activity.getContentResolver().getType(uri);if(mime==null)throw new IllegalArgumentException("Unknown media type");
         Yk nativeMedia=EditActivity.Td(activity);if(nativeMedia==null)throw new IllegalStateException("Editor media controller is not ready");
         if(mime.startsWith("audio/"))nativeMedia.w(uri,false);
         else if(mime.startsWith("video/"))Yk.GO(nativeMedia,uri,false,false,0,0,0,0x3c,null);

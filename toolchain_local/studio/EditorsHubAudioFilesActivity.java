@@ -1,0 +1,46 @@
+package com.nextmotion;
+
+import android.app.Activity;
+import android.content.*;
+import android.content.pm.PackageManager;
+import android.database.Cursor;
+import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
+import android.os.*;
+import android.provider.MediaStore;
+import android.view.*;
+import android.widget.*;
+import java.util.*;
+import java.util.concurrent.*;
+
+/** Permission-aware indexed audio browser plus unfiltered SAF fallback. No raw storage paths. */
+public final class EditorsHubAudioFilesActivity extends Activity {
+    private static final int PERMISSION=31,FILES=32;private final ExecutorService worker=Executors.newSingleThreadExecutor();
+    private EditorsHubPalette p;private TextView status;private EditText search;private LinearLayout rows;private boolean busy,destroyed;private long before,last;private String current="";
+    public static void open(Activity owner,int request){owner.startActivityForResult(new Intent(owner,EditorsHubAudioFilesActivity.class),request);}
+    protected void onCreate(Bundle saved){super.onCreate(saved);p=EditorsHubTheme.palette(this);EditorsHubTheme.window(this);LinearLayout root=new LinearLayout(this);root.setOrientation(1);root.setPadding(dp(16),dp(12),dp(16),dp(12));root.setBackgroundColor(p.bg);setContentView(root);EditorsHubInsets.install(this,root);root.addView(label("Phone audio & recordings",21,p.text));root.addView(label("Includes music and non-music recordings indexed by Android. No Music-only filter.",12,p.muted));status=label("",13,p.accent);root.addView(status);
+        LinearLayout actions=row(root);button(actions,"Browse ALL files",new Runnable(){public void run(){browse();}});button(actions,"Close",new Runnable(){public void run(){finish();}});
+        root.addView(label("If a recording is missing, browse Recordings / Voice Recorder / Sounds / Download. Files with a wrong or unknown MIME type are not hidden in the all-files picker. Private recordings must be shared or exported by their recorder app.",12,p.muted));
+        search=new EditText(this);search.setTextColor(p.text);search.setHintTextColor(p.muted);search.setHint("Search indexed file names");search.setSingleLine(true);search.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(200)});root.addView(search,new LinearLayout.LayoutParams(-1,dp(48)));LinearLayout pages=row(root);button(pages,"Search / refresh",new Runnable(){public void run(){before=0;current=search.getText().toString();load();}});button(pages,"Older page",new Runnable(){public void run(){if(last>0){before=last;load();}}});LinearLayout access=row(root);button(access,"Allow audio access",new Runnable(){public void run(){permission();}});button(access,"App settings",new Runnable(){public void run(){try{startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:"+getPackageName())));}catch(RuntimeException e){status.setText("Open this app's permissions from Android Settings.");}}});
+        ScrollView scroll=new ScrollView(this);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));rows=new LinearLayout(this);rows.setOrientation(1);scroll.addView(rows);
+        if(saved!=null){before=saved.getLong("before");current=saved.getString("query","");search.setText(current);}if(granted())load();else{status.setText("Audio library permission is off. Browse ALL files still works without broad library access.");if(saved==null)permission();}}
+    protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);out.putLong("before",before);out.putString("query",search.getText().toString());}
+    protected void onDestroy(){destroyed=true;worker.shutdownNow();super.onDestroy();}
+    private String permissionName(){return EditorsHubAudioImportPolicy.permission(Build.VERSION.SDK_INT);}
+    private boolean granted(){return checkSelfPermission(permissionName())==PackageManager.PERMISSION_GRANTED;}
+    private void permission(){if(granted()){before=0;load();}else requestPermissions(new String[]{permissionName()},PERMISSION);}
+    public void onRequestPermissionsResult(int request,String[] permissions,int[] results){super.onRequestPermissionsResult(request,permissions,results);if(request!=PERMISSION)return;if(granted())load();else status.setText("Audio permission denied. Use Browse ALL files, or allow Audio in App settings. Recorder-private files require Share/Export.");}
+    private void browse(){Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*").putExtra(Intent.EXTRA_TITLE,"Choose a recording or audio file").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);try{startActivityForResult(intent,FILES);}catch(RuntimeException e){status.setText("No document provider is available. Try Share from your recorder.");}}
+    protected void onActivityResult(int request,int result,Intent data){super.onActivityResult(request,result,data);if(request==FILES&&result==RESULT_OK&&data!=null&&data.getData()!=null)choose(data.getData(),data.getFlags());}
+    private void choose(Uri uri,int flags){if(!EditorsHubAudioImportPolicy.contentDocument(uri.toString())){status.setText("Choose an Android content document.");return;}int read=flags&Intent.FLAG_GRANT_READ_URI_PERMISSION;if(read!=0)try{getContentResolver().takePersistableUriPermission(uri,read);}catch(SecurityException ignored){}Intent result=new Intent().setData(uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);result.setClipData(ClipData.newRawUri("Chosen audio source",uri));if((flags&Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)!=0)result.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);setResult(RESULT_OK,result);finish();}
+    private static final class Item {long id,millis,size;String name;}
+    private void load(){if(busy)return;if(!granted()){status.setText("Allow audio access or use Browse ALL files.");return;}busy=true;status.setText("Reading indexed audio…");final long page=before;final String filter=current;worker.execute(new Runnable(){public void run(){final ArrayList<Item> items=new ArrayList<Item>();String failure=null;Cursor cursor=null;try{
+            EditorsHubAudioImportPolicy.Query plan=EditorsHubAudioImportPolicy.query(page,filter);String selection=plan.selection;String[] values=plan.args;String[] columns={"_id","_display_name","duration","_size"};
+            if(Build.VERSION.SDK_INT>=26){Bundle query=new Bundle();query.putString(ContentResolver.QUERY_ARG_SQL_SELECTION,selection);query.putStringArray(ContentResolver.QUERY_ARG_SQL_SELECTION_ARGS,values);query.putString(ContentResolver.QUERY_ARG_SQL_SORT_ORDER,"_id DESC");query.putInt(ContentResolver.QUERY_ARG_LIMIT,100);cursor=getContentResolver().query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,columns,query,null);}else cursor=getContentResolver().query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,columns,selection,values,"_id DESC LIMIT 100");
+            if(cursor!=null)while(items.size()<100&&cursor.moveToNext()){if(Thread.currentThread().isInterrupted())return;Item i=new Item();i.id=cursor.getLong(0);i.name=cursor.isNull(1)?"Audio recording":cursor.getString(1);i.millis=cursor.isNull(2)?0:cursor.getLong(2);i.size=cursor.isNull(3)?0:cursor.getLong(3);items.add(i);}
+        }catch(Exception e){failure="Android could not list the audio library. Check Audio permission or use Browse ALL files.";}finally{if(cursor!=null)cursor.close();}final String error=failure;runOnUiThread(new Runnable(){public void run(){if(destroyed||isFinishing())return;busy=false;rows.removeAllViews();last=0;if(error!=null){status.setText(error);return;}status.setText(items.isEmpty()?"No indexed matches. Try Browse ALL files or Share/Export from the recorder.":"Showing "+items.size()+" indexed files · newest indexed IDs first");for(final Item i:items){last=i.id;TextView item=label(i.name+"\n"+String.format(Locale.US,"%.1f s · %.2f MiB",i.millis/1000.0,i.size/1048576.0),14,p.text);item.setMinHeight(dp(60));item.setPadding(dp(8),dp(8),dp(8),dp(8));item.setFocusable(true);item.setOnClickListener(new View.OnClickListener(){public void onClick(View v){choose(ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,i.id),0);}});rows.addView(item,new LinearLayout.LayoutParams(-1,-2));}}});}});}
+    private LinearLayout row(LinearLayout p){LinearLayout row=new LinearLayout(this);p.addView(row,new LinearLayout.LayoutParams(-1,-2));return row;}
+    private TextView label(String value,int size,int color){TextView t=new TextView(this);t.setText(value);t.setTextColor(color);t.setTextSize(size);t.setTypeface(EditorsHubUi.font(this,400));t.setPadding(0,dp(5),0,dp(5));return t;}
+    private void button(LinearLayout row,String title,final Runnable action){TextView t=label(title,13,p.text);t.setGravity(Gravity.CENTER);t.setMinHeight(dp(48));GradientDrawable bg=new GradientDrawable();bg.setColor(p.high);bg.setCornerRadius(dp(9));t.setBackground(bg);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);lp.setMargins(dp(3),dp(5),dp(3),dp(5));row.addView(t,lp);t.setFocusable(true);t.setOnClickListener(new View.OnClickListener(){public void onClick(View v){action.run();}});}
+    private int dp(float value){return Math.round(value*getResources().getDisplayMetrics().density);}
+}

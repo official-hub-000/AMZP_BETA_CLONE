@@ -527,12 +527,12 @@
 .end method
 
 .method public validate()V
-    .registers 11
+    .registers 9
 
     .prologue
-    const-wide/16 v8, 0x0
-
     const-wide/16 v6, 0x0
+
+    const-wide/16 v4, 0x0
 
     .line 16
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->id:Ljava/lang/String;
@@ -612,33 +612,27 @@
 
     cmp-long v0, v0, v2
 
-    if-ltz v0, :cond_122
+    if-ltz v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->frames:J
 
-    const-wide v2, 0xffffffffL
+    iget v2, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->channels:I
 
-    iget v4, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->channels:I
+    iget v3, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->bits:I
 
-    iget v5, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->bits:I
+    invoke-static {v2, v3}, Lcom/nextmotion/EditorsHubAudioStream;->maxFrames(II)J
 
-    div-int/lit8 v5, v5, 0x8
-
-    mul-int/2addr v4, v5
-
-    int-to-long v4, v4
-
-    div-long/2addr v2, v4
+    move-result-wide v2
 
     cmp-long v0, v0, v2
 
-    if-gtz v0, :cond_122
+    if-gtz v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->first:J
 
-    cmp-long v0, v0, v8
+    cmp-long v0, v0, v6
 
-    if-ltz v0, :cond_122
+    if-ltz v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->last:J
 
@@ -646,7 +640,7 @@
 
     cmp-long v0, v0, v2
 
-    if-gtz v0, :cond_122
+    if-gtz v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->last:J
 
@@ -654,13 +648,13 @@
 
     cmp-long v0, v0, v2
 
-    if-lez v0, :cond_122
+    if-lez v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->normFirst:J
 
-    cmp-long v0, v0, v8
+    cmp-long v0, v0, v6
 
-    if-ltz v0, :cond_122
+    if-ltz v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->normLast:J
 
@@ -668,7 +662,7 @@
 
     cmp-long v0, v0, v2
 
-    if-gtz v0, :cond_122
+    if-gtz v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->normLast:J
 
@@ -676,7 +670,7 @@
 
     cmp-long v0, v0, v2
 
-    if-lez v0, :cond_122
+    if-lez v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->offset:D
 
@@ -684,13 +678,13 @@
 
     move-result v0
 
-    if-eqz v0, :cond_122
+    if-eqz v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->offset:D
 
-    cmpg-double v0, v0, v6
+    cmpg-double v0, v0, v4
 
-    if-ltz v0, :cond_122
+    if-ltz v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->gain:D
 
@@ -698,7 +692,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_122
+    if-eqz v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->gain:D
 
@@ -706,7 +700,7 @@
 
     cmpg-double v0, v0, v2
 
-    if-ltz v0, :cond_122
+    if-ltz v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->gain:D
 
@@ -714,7 +708,7 @@
 
     cmpl-double v0, v0, v2
 
-    if-gtz v0, :cond_122
+    if-gtz v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->pan:D
 
@@ -722,7 +716,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_122
+    if-eqz v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->pan:D
 
@@ -730,7 +724,7 @@
 
     cmpg-double v0, v0, v2
 
-    if-ltz v0, :cond_122
+    if-ltz v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->pan:D
 
@@ -738,7 +732,7 @@
 
     cmpl-double v0, v0, v2
 
-    if-gtz v0, :cond_122
+    if-gtz v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->speed:D
 
@@ -746,7 +740,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_122
+    if-eqz v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->speed:D
 
@@ -754,7 +748,7 @@
 
     cmpg-double v0, v0, v2
 
-    if-ltz v0, :cond_122
+    if-ltz v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->speed:D
 
@@ -762,7 +756,7 @@
 
     cmpl-double v0, v0, v2
 
-    if-gtz v0, :cond_122
+    if-gtz v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->fadeIn:D
 
@@ -770,7 +764,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_122
+    if-eqz v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->fadeOut:D
 
@@ -778,19 +772,19 @@
 
     move-result v0
 
-    if-eqz v0, :cond_122
+    if-eqz v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->fadeIn:D
 
-    cmpg-double v0, v0, v6
+    cmpg-double v0, v0, v4
 
-    if-ltz v0, :cond_122
+    if-ltz v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->fadeOut:D
 
-    cmpg-double v0, v0, v6
+    cmpg-double v0, v0, v4
 
-    if-ltz v0, :cond_122
+    if-ltz v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->fadeIn:D
 
@@ -810,7 +804,7 @@
 
     cmpl-double v0, v0, v2
 
-    if-gtz v0, :cond_122
+    if-gtz v0, :cond_11c
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioSession$Track;->fadeOut:D
 
@@ -830,9 +824,9 @@
 
     cmpl-double v0, v0, v2
 
-    if-lez v0, :cond_12a
+    if-lez v0, :cond_124
 
-    :cond_122
+    :cond_11c
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "Invalid clip range, offset, gain, pan, fades or speed (0.25\u20134)"
@@ -842,6 +836,6 @@
     throw v0
 
     .line 18
-    :cond_12a
+    :cond_124
     return-void
 .end method

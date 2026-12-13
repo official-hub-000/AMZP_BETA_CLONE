@@ -1,0 +1,59 @@
+{
+  "validator": "Independent desktop libsndfile via soundfile",
+  "soundfile": "0.13.1",
+  "libsndfile": "1.2.2",
+  "results": [
+    {
+      "fixture": "decoded.wav",
+      "bytes": 112,
+      "format": "RF64",
+      "subtype": "PCM_16",
+      "sampleRate": 48000,
+      "channels": 2,
+      "frames": 2,
+      "lastFrame": [
+        0.25,
+        -0.25
+      ]
+    },
+    {
+      "fixture": "tail.wav",
+      "bytes": 196,
+      "format": "WAVEX",
+      "subtype": "FLOAT",
+      "sampleRate": 96000,
+      "channels": 8,
+      "frames": 4,
+      "lastFrame": [
+        0.75,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "fixture": "large_sparse_source",
+      "bytes": 4295032936,
+      "format": "RF64",
+      "subtype": "FLOAT",
+      "sampleRate": 96000,
+      "channels": 8,
+      "frames": 134219776,
+      "lastFrame": [
+        0.75,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "scope": "Synthetic/sparse files and actual final-range samples; not Android or a full nonzero >4GiB disk export."
+}

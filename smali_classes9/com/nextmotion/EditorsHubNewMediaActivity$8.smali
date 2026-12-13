@@ -43,7 +43,7 @@
     .line 59
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$8;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$5(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$8(Lcom/nextmotion/EditorsHubNewMediaActivity;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$8;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 

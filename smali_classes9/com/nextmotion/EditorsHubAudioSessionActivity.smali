@@ -1062,7 +1062,7 @@
     .line 45
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->body:Landroid/widget/LinearLayout;
 
-    const-string v1, "Preview renders at most 30 seconds from range start. Export renders the entire chosen range; there is no 60-second input/output cap. RIFF WAV has a 4 GiB size limit. Leaving during export may leave a partial destination file."
+    const-string v1, "Preview renders at most 30 seconds from range start. Export renders the entire chosen range; there is no 60-second input/output cap. Exports automatically use RF64 beyond RIFF\'s 4 GiB ceiling; the destination/player must support large RF64 files. Leaving during export may leave a partial destination file."
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->p:Lcom/nextmotion/EditorsHubPalette;
 
@@ -2199,43 +2199,17 @@
     .registers 5
 
     .prologue
-    .line 67
     const/16 v0, 0x65
 
-    if-ne p1, v0, :cond_20
+    .line 67
+    if-ne p1, v0, :cond_8
 
-    new-instance v0, Landroid/content/Intent;
+    invoke-static {p0, v0}, Lcom/nextmotion/EditorsHubAudioFilesActivity;->open(Landroid/app/Activity;I)V
 
-    const-string v1, "android.intent.action.OPEN_DOCUMENT"
-
-    invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
-
-    const-string v1, "audio/*"
-
-    invoke-virtual {v0, v1}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
-
-    move-result-object v0
-
-    const/16 v1, 0x41
-
-    invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
-
-    move-result-object v0
-
-    :goto_17
-    const-string v1, "android.intent.category.OPENABLE"
-
-    invoke-virtual {v0, v1}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
-
-    :try_start_1c
-    invoke-virtual {p0, v0, p1}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->startActivityForResult(Landroid/content/Intent;I)V
-    :try_end_1f
-    .catch Ljava/lang/RuntimeException; {:try_start_1c .. :try_end_1f} :catch_36
-
-    :goto_1f
+    :goto_7
     return-void
 
-    :cond_20
+    :cond_8
     new-instance v0, Landroid/content/Intent;
 
     const-string v1, "android.intent.action.CREATE_DOCUMENT"
@@ -2256,14 +2230,25 @@
 
     move-result-object v0
 
-    goto :goto_17
+    const-string v1, "android.intent.category.OPENABLE"
 
-    :catch_36
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
+
+    move-result-object v0
+
+    :try_start_23
+    invoke-virtual {p0, v0, p1}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->startActivityForResult(Landroid/content/Intent;I)V
+    :try_end_26
+    .catch Ljava/lang/RuntimeException; {:try_start_23 .. :try_end_26} :catch_27
+
+    goto :goto_7
+
+    :catch_27
     move-exception v0
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->error(Ljava/lang/Exception;)V
 
-    goto :goto_1f
+    goto :goto_7
 .end method
 
 .method private post(Ljava/lang/Runnable;)V
@@ -4228,9 +4213,11 @@
 .end method
 
 .method protected onCreate(Landroid/os/Bundle;)V
-    .registers 5
+    .registers 6
 
     .prologue
+    const/4 v3, 0x0
+
     const/4 v1, 0x0
 
     .line 30
@@ -4248,18 +4235,16 @@
 
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->build()V
 
-    if-nez p1, :cond_6a
+    if-nez p1, :cond_96
 
     move-object v0, v1
 
-    :goto_15
+    :goto_16
     iput-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->selected:Ljava/lang/String;
 
-    if-nez p1, :cond_71
+    if-nez p1, :cond_9e
 
-    const/4 v0, 0x0
-
-    invoke-virtual {p0, v0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->getPreferences(I)Landroid/content/SharedPreferences;
+    invoke-virtual {p0, v3}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->getPreferences(I)Landroid/content/SharedPreferences;
 
     move-result-object v0
 
@@ -4272,7 +4257,52 @@
     :goto_24
     iput-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->sessionId:Ljava/lang/String;
 
-    if-eqz p1, :cond_3e
+    if-nez p1, :cond_52
+
+    invoke-virtual {p0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->getIntent()Landroid/content/Intent;
+
+    move-result-object v0
+
+    const-string v2, "new_audio_session"
+
+    invoke-virtual {v0, v2, v3}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_52
+
+    iput-object v1, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->sessionId:Ljava/lang/String;
+
+    invoke-virtual {p0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->getIntent()Landroid/content/Intent;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/Intent;->getData()Landroid/net/Uri;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_52
+
+    const-string v1, "content"
+
+    invoke-virtual {v0}, Landroid/net/Uri;->getScheme()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_52
+
+    iput-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->pendingUri:Landroid/net/Uri;
+
+    const/16 v0, 0x65
+
+    iput v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->pendingRequest:I
+
+    :cond_52
+    if-eqz p1, :cond_6a
 
     const-string v0, "pending"
 
@@ -4280,7 +4310,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_36
+    if-eqz v0, :cond_62
 
     invoke-static {v0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
 
@@ -4288,7 +4318,7 @@
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->pendingUri:Landroid/net/Uri;
 
-    :cond_36
+    :cond_62
     const-string v0, "request"
 
     invoke-virtual {p1, v0}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
@@ -4297,10 +4327,10 @@
 
     iput v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->pendingRequest:I
 
-    :cond_3e
+    :cond_6a
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->sessionId:Ljava/lang/String;
 
-    if-eqz v0, :cond_78
+    if-eqz v0, :cond_a5
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioSessionActivity;->sessionId:Ljava/lang/String;
 
@@ -4308,7 +4338,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_78
+    if-eqz v0, :cond_a5
 
     new-instance v0, Ljava/io/File;
 
@@ -4324,7 +4354,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_78
+    if-eqz v0, :cond_a5
 
     new-instance v0, Ljava/io/File;
 
@@ -4338,19 +4368,19 @@
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->load(Ljava/io/File;)V
 
-    :goto_69
+    :goto_95
     return-void
 
-    :cond_6a
+    :cond_96
     const-string v0, "selected"
 
     invoke-virtual {p1, v0}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    goto :goto_15
+    goto/16 :goto_16
 
-    :cond_71
+    :cond_9e
     const-string v0, "session"
 
     invoke-virtual {p1, v0}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
@@ -4359,10 +4389,10 @@
 
     goto :goto_24
 
-    :cond_78
+    :cond_a5
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAudioSessionActivity;->create()V
 
-    goto :goto_69
+    goto :goto_95
 .end method
 
 .method protected onDestroy()V

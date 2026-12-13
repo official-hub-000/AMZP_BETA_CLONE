@@ -541,7 +541,7 @@
     .registers 3
 
     .prologue
-    .line 71
+    .line 72
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubEditorBar;->tagged(I)Landroid/view/View;
 
     move-result-object v0
@@ -563,7 +563,7 @@
     .registers 2
 
     .prologue
-    .line 75
+    .line 76
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubEditorBar;->failure(Ljava/lang/Throwable;)V
 
     return-void
@@ -593,7 +593,7 @@
     .registers 2
 
     .prologue
-    .line 70
+    .line 71
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubEditorBar;->click(Ljava/lang/String;)V
 
     return-void
@@ -603,7 +603,7 @@
     .registers 6
 
     .prologue
-    .line 70
+    .line 71
     iget-object v0, p0, Lcom/nextmotion/EditorsHubEditorBar;->owner:Lcom/alightcreative/app/motion/activities/EditActivity;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubEditorBar;->owner:Lcom/alightcreative/app/motion/activities/EditActivity;
@@ -640,7 +640,7 @@
     .registers 3
 
     .prologue
-    .line 74
+    .line 75
     iget-object v0, p0, Lcom/nextmotion/EditorsHubEditorBar;->owner:Lcom/alightcreative/app/motion/activities/EditActivity;
 
     invoke-virtual {v0}, Lcom/alightcreative/app/motion/activities/EditActivity;->getResources()Landroid/content/res/Resources;
@@ -666,7 +666,7 @@
     .registers 5
 
     .prologue
-    .line 75
+    .line 76
     const-string v0, "EditorsHubEditorBar"
 
     const-string v1, "Native preview control unavailable"
@@ -692,7 +692,7 @@
     .registers 6
 
     .prologue
-    .line 73
+    .line 74
     new-instance v0, Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubEditorBar;->owner:Lcom/alightcreative/app/motion/activities/EditActivity;
@@ -710,7 +710,7 @@
     .prologue
     const/16 v1, 0x8
 
-    .line 72
+    .line 73
     if-eqz p0, :cond_d
 
     invoke-virtual {p0}, Landroid/view/View;->getVisibility()I
@@ -822,7 +822,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 71
+    .line 72
     iget-object v0, p0, Lcom/nextmotion/EditorsHubEditorBar;->owner:Lcom/alightcreative/app/motion/activities/EditActivity;
 
     const v2, 0x7f0a06c2
@@ -906,18 +906,20 @@
     .line 63
     iget-object v0, p0, Lcom/nextmotion/EditorsHubEditorBar;->openSheet:Lcom/nextmotion/EditorsHubSheet;
 
-    const-string v2, "Add layer"
+    const-string v2, "Add recorded audio"
 
-    new-instance v3, Lcom/nextmotion/EditorsHubEditorBar$8;
+    const-string v3, "Phone audio library or Browse ALL files"
 
-    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubEditorBar$8;-><init>(Lcom/nextmotion/EditorsHubEditorBar;)V
+    new-instance v4, Lcom/nextmotion/EditorsHubEditorBar$8;
 
-    invoke-virtual {v0, v2, v9, v3}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
+    invoke-direct {v4, p0}, Lcom/nextmotion/EditorsHubEditorBar$8;-><init>(Lcom/nextmotion/EditorsHubEditorBar;)V
+
+    invoke-virtual {v0, v2, v3, v4}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
     .line 64
     iget-object v0, p0, Lcom/nextmotion/EditorsHubEditorBar;->openSheet:Lcom/nextmotion/EditorsHubSheet;
 
-    const-string v2, "Export"
+    const-string v2, "Add layer"
 
     new-instance v3, Lcom/nextmotion/EditorsHubEditorBar$9;
 
@@ -926,49 +928,60 @@
     invoke-virtual {v0, v2, v9, v3}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
     .line 65
-    :try_start_41
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubEditorBar;->openSheet:Lcom/nextmotion/EditorsHubSheet;
+
+    const-string v2, "Export"
+
+    new-instance v3, Lcom/nextmotion/EditorsHubEditorBar$10;
+
+    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubEditorBar$10;-><init>(Lcom/nextmotion/EditorsHubEditorBar;)V
+
+    invoke-virtual {v0, v2, v9, v3}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
+
+    .line 66
+    :try_start_4f
     invoke-static {}, Lcom/nextmotion/ewygn;->items()[Lcom/nextmotion/ffrv;
 
     move-result-object v2
 
-    if-eqz v2, :cond_4b
+    if-eqz v2, :cond_59
 
     array-length v3, v2
-    :try_end_48
-    .catch Ljava/lang/RuntimeException; {:try_start_41 .. :try_end_48} :catch_6c
-    .catch Ljava/lang/LinkageError; {:try_start_41 .. :try_end_48} :catch_71
+    :try_end_56
+    .catch Ljava/lang/RuntimeException; {:try_start_4f .. :try_end_56} :catch_7a
+    .catch Ljava/lang/LinkageError; {:try_start_4f .. :try_end_56} :catch_7f
 
     move v0, v1
 
-    :goto_49
-    if-lt v0, v3, :cond_57
+    :goto_57
+    if-lt v0, v3, :cond_65
 
-    .line 67
-    :cond_4b
-    :goto_4b
+    .line 68
+    :cond_59
+    :goto_59
     sget-object v2, Lcom/nextmotion/EditorsHubToolRoutes;->TITLES:[Ljava/lang/String;
 
     array-length v3, v2
 
     move v0, v1
 
-    :goto_4f
-    if-lt v0, v3, :cond_76
+    :goto_5d
+    if-lt v0, v3, :cond_84
 
-    .line 68
+    .line 69
     iget-object v0, p0, Lcom/nextmotion/EditorsHubEditorBar;->openSheet:Lcom/nextmotion/EditorsHubSheet;
 
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubSheet;->show()V
 
-    .line 69
+    .line 70
     return-void
 
-    .line 65
-    :cond_57
-    :try_start_57
+    .line 66
+    :cond_65
+    :try_start_65
     aget-object v4, v2, v0
 
-    if-eqz v4, :cond_69
+    if-eqz v4, :cond_77
 
     iget-object v5, p0, Lcom/nextmotion/EditorsHubEditorBar;->openSheet:Lcom/nextmotion/EditorsHubSheet;
 
@@ -976,50 +989,50 @@
 
     iget-object v7, v4, Lcom/nextmotion/ffrv;->desc:Ljava/lang/String;
 
-    new-instance v8, Lcom/nextmotion/EditorsHubEditorBar$10;
+    new-instance v8, Lcom/nextmotion/EditorsHubEditorBar$11;
 
-    invoke-direct {v8, p0, v4}, Lcom/nextmotion/EditorsHubEditorBar$10;-><init>(Lcom/nextmotion/EditorsHubEditorBar;Lcom/nextmotion/ffrv;)V
+    invoke-direct {v8, p0, v4}, Lcom/nextmotion/EditorsHubEditorBar$11;-><init>(Lcom/nextmotion/EditorsHubEditorBar;Lcom/nextmotion/ffrv;)V
 
     invoke-virtual {v5, v6, v7, v8}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
-    :try_end_69
-    .catch Ljava/lang/RuntimeException; {:try_start_57 .. :try_end_69} :catch_6c
-    .catch Ljava/lang/LinkageError; {:try_start_57 .. :try_end_69} :catch_71
+    :try_end_77
+    .catch Ljava/lang/RuntimeException; {:try_start_65 .. :try_end_77} :catch_7a
+    .catch Ljava/lang/LinkageError; {:try_start_65 .. :try_end_77} :catch_7f
 
-    :cond_69
+    :cond_77
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_49
-
-    .line 66
-    :catch_6c
-    move-exception v0
-
-    invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubEditorBar;->failure(Ljava/lang/Throwable;)V
-
-    goto :goto_4b
-
-    :catch_71
-    move-exception v0
-
-    invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubEditorBar;->failure(Ljava/lang/Throwable;)V
-
-    goto :goto_4b
+    goto :goto_57
 
     .line 67
-    :cond_76
+    :catch_7a
+    move-exception v0
+
+    invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubEditorBar;->failure(Ljava/lang/Throwable;)V
+
+    goto :goto_59
+
+    :catch_7f
+    move-exception v0
+
+    invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubEditorBar;->failure(Ljava/lang/Throwable;)V
+
+    goto :goto_59
+
+    .line 68
+    :cond_84
     aget-object v1, v2, v0
 
     iget-object v4, p0, Lcom/nextmotion/EditorsHubEditorBar;->openSheet:Lcom/nextmotion/EditorsHubSheet;
 
-    new-instance v5, Lcom/nextmotion/EditorsHubEditorBar$11;
+    new-instance v5, Lcom/nextmotion/EditorsHubEditorBar$12;
 
-    invoke-direct {v5, p0, v1}, Lcom/nextmotion/EditorsHubEditorBar$11;-><init>(Lcom/nextmotion/EditorsHubEditorBar;Ljava/lang/String;)V
+    invoke-direct {v5, p0, v1}, Lcom/nextmotion/EditorsHubEditorBar$12;-><init>(Lcom/nextmotion/EditorsHubEditorBar;Ljava/lang/String;)V
 
     invoke-virtual {v4, v1, v9, v5}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_4f
+    goto :goto_5d
 .end method
 
 
@@ -1028,7 +1041,7 @@
     .registers 2
 
     .prologue
-    .line 76
+    .line 77
     iget-object v0, p0, Lcom/nextmotion/EditorsHubEditorBar;->openSheet:Lcom/nextmotion/EditorsHubSheet;
 
     if-eqz v0, :cond_e

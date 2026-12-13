@@ -30,7 +30,7 @@ public final class EditorsHubAudioMixer {
         try{for(EditorsHubAudioSession.Track t:state.tracks)if(!t.mute&&(!solo||t.solo))inputs.add(new Input(folder,t,progress));output.write(header.toByteArray());
             byte[] block=new byte[1024*state.channels*(state.bits/8)];double master=Math.pow(10,state.master/20);
             for(long f=0;f<frames;){EditorsHubAudioStream.cancel();int count=(int)Math.min(1024,frames-f),at=0;
-                for(int j=0;j<count;j++)for(int c=0;c<state.channels;c++){double sum=0;for(Input in:inputs)sum+=in.value(first+f+j,c,state.rate,state.channels);at+=EditorsHubAudioStream.encode(sum*master,block,at,state.bits);}
+                if(inputs.isEmpty())at=count*state.channels*(state.bits/8);else for(int j=0;j<count;j++)for(int c=0;c<state.channels;c++){double sum=0;for(Input in:inputs)sum+=in.value(first+f+j,c,state.rate,state.channels);at+=EditorsHubAudioStream.encode(sum*master,block,at,state.bits);}
                 output.write(block,0,at);f+=count;if(progress!=null)progress.update("Rendering mix",f,frames);
             }long bytes=frames*state.channels*(state.bits/8);if((bytes&1)!=0)output.write(0);output.flush();
         }finally{for(Input in:inputs)try{in.close();}catch(IOException ignored){}}

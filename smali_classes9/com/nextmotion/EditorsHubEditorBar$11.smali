@@ -20,18 +20,18 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubEditorBar;
 
-.field private final synthetic val$title:Ljava/lang/String;
+.field private final synthetic val$tool:Lcom/nextmotion/ffrv;
 
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubEditorBar;Ljava/lang/String;)V
+.method constructor <init>(Lcom/nextmotion/EditorsHubEditorBar;Lcom/nextmotion/ffrv;)V
     .registers 3
 
     .prologue
-    .line 67
+    .line 66
     iput-object p1, p0, Lcom/nextmotion/EditorsHubEditorBar$11;->this$0:Lcom/nextmotion/EditorsHubEditorBar;
 
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubEditorBar$11;->val$title:Ljava/lang/String;
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubEditorBar$11;->val$tool:Lcom/nextmotion/ffrv;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,16 +44,41 @@
     .registers 3
 
     .prologue
-    .line 67
+    .line 66
+    :try_start_0
     iget-object v0, p0, Lcom/nextmotion/EditorsHubEditorBar$11;->this$0:Lcom/nextmotion/EditorsHubEditorBar;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubEditorBar;->access$2(Lcom/nextmotion/EditorsHubEditorBar;)Lcom/alightcreative/app/motion/activities/EditActivity;
 
     move-result-object v0
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubEditorBar$11;->val$title:Ljava/lang/String;
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubEditorBar$11;->val$tool:Lcom/nextmotion/ffrv;
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubToolRoutes;->open(Landroid/app/Activity;Ljava/lang/String;)V
+    iget v1, v1, Lcom/nextmotion/ffrv;->id:I
 
+    invoke-static {v0, v1}, Lcom/nextmotion/ewygn;->launch(Landroid/app/Activity;I)V
+    :try_end_d
+    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_d} :catch_e
+    .catch Ljava/lang/LinkageError; {:try_start_0 .. :try_end_d} :catch_15
+
+    :goto_d
     return-void
+
+    :catch_e
+    move-exception v0
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubEditorBar$11;->this$0:Lcom/nextmotion/EditorsHubEditorBar;
+
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubEditorBar;->access$3(Lcom/nextmotion/EditorsHubEditorBar;Ljava/lang/Throwable;)V
+
+    goto :goto_d
+
+    :catch_15
+    move-exception v0
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubEditorBar$11;->this$0:Lcom/nextmotion/EditorsHubEditorBar;
+
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubEditorBar;->access$3(Lcom/nextmotion/EditorsHubEditorBar;Ljava/lang/Throwable;)V
+
+    goto :goto_d
 .end method

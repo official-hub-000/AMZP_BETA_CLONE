@@ -37,7 +37,7 @@
     .registers 12
 
     .prologue
-    .line 12
+    .line 13
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput p1, p0, Lcom/nextmotion/EditorsHubAudioStream$Info;->rate:I
@@ -75,7 +75,7 @@
     .registers 5
 
     .prologue
-    .line 13
+    .line 14
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioStream$Info;->frames:J
 
     long-to-double v0, v0

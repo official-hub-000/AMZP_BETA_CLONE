@@ -312,7 +312,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_1b8
+    if-nez v2, :cond_1cc
 
     .line 37
     return-void
@@ -382,7 +382,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_1ab
+    if-nez v2, :cond_1be
 
     throw v3
 
@@ -406,16 +406,28 @@
     const/4 v2, 0x0
 
     .line 33
-    const/4 v3, 0x0
+    invoke-virtual {v8}, Ljava/util/ArrayList;->isEmpty()Z
 
-    move v5, v3
+    move-result v3
 
-    :goto_14c
-    move/from16 v0, v22
+    if-eqz v3, :cond_175
 
-    if-lt v5, v0, :cond_168
+    move-object/from16 v0, p1
+
+    iget v2, v0, Lcom/nextmotion/EditorsHubAudioSession$State;->channels:I
+
+    mul-int v2, v2, v22
+
+    move-object/from16 v0, p1
+
+    iget v3, v0, Lcom/nextmotion/EditorsHubAudioSession$State;->bits:I
+
+    div-int/lit8 v3, v3, 0x8
+
+    mul-int/2addr v2, v3
 
     .line 34
+    :cond_15d
     const/4 v3, 0x0
 
     move-object/from16 v0, p2
@@ -428,7 +440,7 @@
 
     add-long v4, v16, v2
 
-    if-eqz p7, :cond_164
+    if-eqz p7, :cond_171
 
     const-string v3, "Rendering mix"
 
@@ -436,23 +448,32 @@
 
     invoke-interface/range {v2 .. v7}, Lcom/nextmotion/EditorsHubAudioStream$Progress;->update(Ljava/lang/String;JJ)V
 
-    :cond_164
+    :cond_171
     move-wide/from16 v16, v4
 
     goto/16 :goto_d6
 
     .line 33
-    :cond_168
+    :cond_175
+    const/4 v3, 0x0
+
+    move v5, v3
+
+    :goto_177
+    move/from16 v0, v22
+
+    if-ge v5, v0, :cond_15d
+
     const/4 v12, 0x0
 
     move v4, v2
 
-    :goto_16a
+    :goto_17d
     move-object/from16 v0, p1
 
     iget v2, v0, Lcom/nextmotion/EditorsHubAudioSession$State;->channels:I
 
-    if-lt v12, v2, :cond_175
+    if-lt v12, v2, :cond_188
 
     add-int/lit8 v3, v5, 0x1
 
@@ -460,21 +481,21 @@
 
     move v2, v4
 
-    goto :goto_14c
+    goto :goto_177
 
-    :cond_175
+    :cond_188
     const-wide/16 v2, 0x0
 
     invoke-virtual {v8}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v23
 
-    :goto_17b
+    :goto_18e
     invoke-interface/range {v23 .. v23}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v9
 
-    if-nez v9, :cond_190
+    if-nez v9, :cond_1a3
 
     mul-double v2, v2, v20
 
@@ -492,9 +513,9 @@
 
     move v4, v2
 
-    goto :goto_16a
+    goto :goto_17d
 
-    :cond_190
+    :cond_1a3
     invoke-interface/range {v23 .. v23}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v9
@@ -518,50 +539,50 @@
     iget v14, v0, Lcom/nextmotion/EditorsHubAudioSession$State;->channels:I
 
     invoke-virtual/range {v9 .. v14}, Lcom/nextmotion/EditorsHubAudioMixer$Input;->value(JIII)D
-    :try_end_1a8
-    .catchall {:try_start_13b .. :try_end_1a8} :catchall_12e
+    :try_end_1bb
+    .catchall {:try_start_13b .. :try_end_1bb} :catchall_12e
 
     move-result-wide v10
 
     add-double/2addr v2, v10
 
-    goto :goto_17b
+    goto :goto_18e
 
     .line 36
-    :cond_1ab
+    :cond_1be
     invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v2
 
     check-cast v2, Lcom/nextmotion/EditorsHubAudioMixer$Input;
 
-    :try_start_1b1
+    :try_start_1c4
     invoke-virtual {v2}, Lcom/nextmotion/EditorsHubAudioMixer$Input;->close()V
-    :try_end_1b4
-    .catch Ljava/io/IOException; {:try_start_1b1 .. :try_end_1b4} :catch_1b5
+    :try_end_1c7
+    .catch Ljava/io/IOException; {:try_start_1c4 .. :try_end_1c7} :catch_1c9
 
-    goto :goto_134
+    goto/16 :goto_134
 
-    :catch_1b5
+    :catch_1c9
     move-exception v2
 
     goto/16 :goto_134
 
-    :cond_1b8
+    :cond_1cc
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v2
 
     check-cast v2, Lcom/nextmotion/EditorsHubAudioMixer$Input;
 
-    :try_start_1be
+    :try_start_1d2
     invoke-virtual {v2}, Lcom/nextmotion/EditorsHubAudioMixer$Input;->close()V
-    :try_end_1c1
-    .catch Ljava/io/IOException; {:try_start_1be .. :try_end_1c1} :catch_1c3
+    :try_end_1d5
+    .catch Ljava/io/IOException; {:try_start_1d2 .. :try_end_1d5} :catch_1d7
 
     goto/16 :goto_fe
 
-    :catch_1c3
+    :catch_1d7
     move-exception v2
 
     goto/16 :goto_fe

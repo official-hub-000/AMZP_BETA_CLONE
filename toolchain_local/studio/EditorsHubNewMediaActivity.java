@@ -28,7 +28,7 @@ public final class EditorsHubNewMediaActivity extends Activity {
     private Uri selected;
     private String mime,name="Audio",mode="Audio",color="#ffffff";
     private long size=-1;
-    private boolean opening;
+    private boolean opening;private Thread audioProbe;
     public static void open(Activity owner,String mode){owner.startActivity(new Intent(owner,EditorsHubNewMediaActivity.class).putExtra("medium",mode));}
     protected void onCreate(Bundle state){
         super.onCreate(state);p=EditorsHubTheme.palette(this);mode=getIntent().getStringExtra("medium");
@@ -46,10 +46,10 @@ public final class EditorsHubNewMediaActivity extends Activity {
         transition();begin("New audio project");choice("Audio waveform studio · multitrack","Disk-backed clips, timeline mixing and extended WAV formats", "music_note",new Runnable(){public void run(){transition();EditorsHubAudioActivity.open(EditorsHubNewMediaActivity.this);finish();}});text("Choose an audio file to start editing.",13,p.muted,0,18);
         if(selected==null){
             LinearLayout choice=column();choice.setGravity(Gravity.CENTER);choice.setPadding(dp(16),dp(24),dp(16),dp(24));choice.setBackground(round(p.high,14));
-            TextView icon=new TextView(this);EditorsHubUi.icon(icon,"music_note",30,p.keyframe);choice.addView(icon,new LinearLayout.LayoutParams(dp(38),dp(38)));choice.addView(label("Choose audio file",16,600,p.text));choice.addView(label("From your device",12,400,p.muted));choice.setFocusable(true);choice.setContentDescription("Choose audio file from your device");choice.setOnClickListener(new View.OnClickListener(){public void onClick(View v){pick("audio/*");}});sheet.body.addView(choice,new LinearLayout.LayoutParams(-1,-2));
+            TextView icon=new TextView(this);EditorsHubUi.icon(icon,"music_note",30,p.keyframe);choice.addView(icon,new LinearLayout.LayoutParams(dp(38),dp(38)));choice.addView(label("Choose audio file",16,600,p.text));choice.addView(label("From your device",12,400,p.muted));choice.setFocusable(true);choice.setContentDescription("Choose audio file from your device");choice.setOnClickListener(new View.OnClickListener(){public void onClick(View v){EditorsHubAudioFilesActivity.open(EditorsHubNewMediaActivity.this,PICK);}});sheet.body.addView(choice,new LinearLayout.LayoutParams(-1,-2));
         }else{
             LinearLayout chosen=column();chosen.setPadding(dp(16),dp(14),dp(16),dp(14));chosen.setBackground(round(p.high,12));chosen.addView(label(name,15,500,p.text));chosen.addView(label(EditorsHubDownloadModel.bytes(size)+" · local audio file",12,400,p.muted));sheet.body.addView(chosen,new LinearLayout.LayoutParams(-1,-2));
-            button("Choose a different file",false,true,new Runnable(){public void run(){pick("audio/*");}});
+            button("Choose a different file",false,true,new Runnable(){public void run(){EditorsHubAudioFilesActivity.open(EditorsHubNewMediaActivity.this,PICK);}});
             button("Remove audio file",false,true,new Runnable(){public void run(){selected=null;mime=null;audio();}});
         }
         button("Open audio editor",true,selected!=null,new Runnable(){public void run(){launch(1920,1080,0xff12151a);}});sheet.show();
@@ -82,13 +82,18 @@ public final class EditorsHubNewMediaActivity extends Activity {
         super.onActivityResult(request,result,data);if(request!=PICK||result!=RESULT_OK||data==null||data.getData()==null)return;
         try{
             final Uri uri=data.getData();if(!"content".equalsIgnoreCase(uri.getScheme()))throw new IllegalArgumentException("Choose a local document");
-            String type=getContentResolver().getType(uri);String prefix="Photo".equals(mode)?"image/":"audio/";if(type==null||!type.startsWith(prefix))throw new IllegalArgumentException("Choose a valid "+mode.toLowerCase(java.util.Locale.ROOT)+" file");
+            String type="Photo".equals(mode)?getContentResolver().getType(uri):null;if("Photo".equals(mode)&&(type==null||!type.startsWith("image/")))throw new IllegalArgumentException("Choose a valid "+mode.toLowerCase(java.util.Locale.ROOT)+" file");
             try{getContentResolver().takePersistableUriPermission(uri,data.getFlags()&Intent.FLAG_GRANT_READ_URI_PERMISSION);}catch(SecurityException ignored){}
             selected=uri;mime=type;name="Photo".equals(mode)?"Untitled photo":"Untitled audio";size=-1;
-            Cursor c=getContentResolver().query(uri,new String[]{OpenableColumns.DISPLAY_NAME,OpenableColumns.SIZE},null,null,null);if(c!=null)try{if(c.moveToFirst()){int n=c.getColumnIndex(OpenableColumns.DISPLAY_NAME),s=c.getColumnIndex(OpenableColumns.SIZE);if(n>=0&&!c.isNull(n))name=c.getString(n);if(s>=0&&!c.isNull(s))size=c.getLong(s);}}finally{c.close();}
-            if(size==0)throw new IllegalArgumentException("This file is empty");EditorsHubMediaStore.remember(this,uri,mime);
-            if("Photo".equals(mode)){opening=true;transition();begin("Opening photo");text("Reading photo dimensions…",14,p.muted,0,20);sheet.show();new Thread(new PhotoBounds(this,getApplicationContext(),uri),"EditorsHub-photo-bounds").start();}else audio();
+            try{Cursor c=getContentResolver().query(uri,new String[]{OpenableColumns.DISPLAY_NAME,OpenableColumns.SIZE},null,null,null);if(c!=null)try{if(c.moveToFirst()){int n=c.getColumnIndex(OpenableColumns.DISPLAY_NAME),s=c.getColumnIndex(OpenableColumns.SIZE);if(n>=0&&!c.isNull(n))name=c.getString(n);if(s>=0&&!c.isNull(s))size=c.getLong(s);}}finally{c.close();}}catch(RuntimeException metadataError){if("Photo".equals(mode))throw metadataError;}
+            if(size==0)throw new IllegalArgumentException("This file is empty");if("Photo".equals(mode))EditorsHubMediaStore.remember(this,uri,mime);
+            if("Photo".equals(mode)){opening=true;transition();begin("Opening photo");text("Reading photo dimensions…",14,p.muted,0,20);sheet.show();new Thread(new PhotoBounds(this,getApplicationContext(),uri),"EditorsHub-photo-bounds").start();}else{opening=true;transition();begin("Checking recording");text("Reading its audio track, not trusting the filename or MIME label…",14,p.muted,0,20);sheet.show();audioProbe=new Thread(new AudioProbe(this,getApplicationContext(),uri),"EditorsHub-audio-probe");audioProbe.start();}
         }catch(RuntimeException error){failure(error);}
+    }
+    private static final class AudioProbe implements Runnable {
+        final WeakReference<EditorsHubNewMediaActivity> target;final android.content.Context context;final Uri uri;
+        AudioProbe(EditorsHubNewMediaActivity owner,android.content.Context app,Uri value){target=new WeakReference<EditorsHubNewMediaActivity>(owner);context=app;uri=value;}
+        public void run(){String mime=null,message=null;try{mime=EditorsHubAudioSourceProbe.audioMime(context,uri);try{EditorsHubMediaStore.remember(context,uri,mime);}catch(RuntimeException ignored){}}catch(Exception e){message=e.getMessage();}final String actual=mime,error=message;final EditorsHubNewMediaActivity owner=target.get();if(owner!=null)owner.runOnUiThread(new Runnable(){public void run(){if(owner.isDestroyed()||owner.isFinishing())return;owner.opening=false;if(actual!=null&&error==null){owner.mime=actual;owner.audio();}else{owner.selected=null;owner.audio();owner.failure(new IllegalArgumentException(error==null?"This recording could not be read":error));}}});}
     }
     private static final class PhotoBounds implements Runnable {
         final WeakReference<EditorsHubNewMediaActivity> target;final android.content.Context context;final Uri uri;
@@ -110,5 +115,5 @@ public final class EditorsHubNewMediaActivity extends Activity {
     private GradientDrawable round(int color,int radius){GradientDrawable bg=new GradientDrawable();bg.setColor(color);bg.setCornerRadius(dp(radius));return bg;}
     private int dp(float value){return Math.round(value*getResources().getDisplayMetrics().density);}
     private void failure(Throwable error){android.util.Log.e("EditorsHubCreation","Medium start failed",error);android.widget.Toast.makeText(this,error instanceof IllegalArgumentException?error.getMessage():"This project could not be opened.",1).show();}
-    protected void onDestroy(){transition();super.onDestroy();}
+    protected void onDestroy(){if(audioProbe!=null)audioProbe.interrupt();transition();super.onDestroy();}
 }

@@ -60,6 +60,7 @@ public final class EditorsHubEditorBar {
         close();openSheet=new EditorsHubSheet(owner,"Workspace tools",true);
         openSheet.action("Project settings",null,new Runnable(){public void run(){click("projectSettings");}});
         openSheet.action("Import photo, audio or video",null,new Runnable(){public void run(){EditorsHubFilePicker.open(owner,"media",true);}});
+        openSheet.action("Add recorded audio","Phone audio library or Browse ALL files",new Runnable(){public void run(){EditorsHubFilePicker.open(owner,"audio",true);}});
         openSheet.action("Add layer",null,new Runnable(){public void run(){click("buttonAdd");}});
         openSheet.action("Export",null,new Runnable(){public void run(){click("share");}});
         try{ffrv[] tools=ewygn.items();if(tools!=null)for(final ffrv tool:tools)if(tool!=null)openSheet.action(tool.title,tool.desc,new Runnable(){public void run(){try{ewygn.launch(owner,tool.id);}catch(RuntimeException e){failure(e);}catch(LinkageError e){failure(e);}}});}

@@ -49,7 +49,7 @@
 
     const v3, -0xedeae6
 
-    invoke-static {v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$1(Lcom/nextmotion/EditorsHubNewMediaActivity;III)V
+    invoke-static {v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$5(Lcom/nextmotion/EditorsHubNewMediaActivity;III)V
 
     return-void
 .end method

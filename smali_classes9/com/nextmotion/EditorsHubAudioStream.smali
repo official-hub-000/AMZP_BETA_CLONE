@@ -15,7 +15,9 @@
 
 
 # static fields
-.field public static final MAX_FILE:J = 0x100000007L
+.field public static final MAX_FILE:J = 0x7fffffffffffefffL
+
+.field private static final RIFF_LIMIT:J = 0xffffffffL
 
 
 # direct methods
@@ -29,6 +31,21 @@
     return-void
 .end method
 
+.method static synthetic access$0(Ljava/io/OutputStream;IIIJZ)V
+    .registers 7
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    .prologue
+    .line 54
+    invoke-static/range {p0 .. p6}, Lcom/nextmotion/EditorsHubAudioStream;->header(Ljava/io/OutputStream;IIIJZ)V
+
+    return-void
+.end method
+
 .method public static cancel()V
     .registers 2
     .annotation system Ldalvik/annotation/Throws;
@@ -38,7 +55,7 @@
     .end annotation
 
     .prologue
-    .line 9
+    .line 10
     invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
 
     move-result-object v0
@@ -62,7 +79,7 @@
 .end method
 
 .method public static copy(Ljava/io/InputStream;Ljava/io/File;Lcom/nextmotion/EditorsHubAudioStream$Progress;)V
-    .registers 11
+    .registers 13
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/io/IOException;
@@ -72,7 +89,7 @@
     .prologue
     const-wide/16 v2, 0x0
 
-    .line 58
+    .line 67
     new-instance v6, Ljava/io/FileOutputStream;
 
     invoke-direct {v6, p1}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
@@ -102,27 +119,27 @@
 
     invoke-virtual {v6}, Ljava/io/FileOutputStream;->close()V
 
-    .line 59
+    .line 68
     return-void
 
-    .line 58
+    .line 67
     :cond_1d
     :try_start_1d
     invoke-static {}, Lcom/nextmotion/EditorsHubAudioStream;->cancel()V
 
     int-to-long v4, v0
 
-    add-long/2addr v2, v4
+    const-wide v8, 0x7fffffffffffefffL
 
-    const-wide v4, 0x100000007L
+    sub-long/2addr v8, v2
 
-    cmp-long v1, v2, v4
+    cmp-long v1, v4, v8
 
     if-lez v1, :cond_38
 
     new-instance v0, Ljava/io/IOException;
 
-    const-string v1, "Input exceeds standard WAV size"
+    const-string v1, "Input exceeds supported 64-bit file size"
 
     invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
@@ -138,9 +155,13 @@
     throw v0
 
     :cond_38
+    int-to-long v4, v0
+
+    add-long/2addr v2, v4
+
     const/4 v1, 0x0
 
-    :try_start_39
+    :try_start_3b
     invoke-virtual {v6, v7, v1, v0}, Ljava/io/FileOutputStream;->write([BII)V
 
     if-eqz p2, :cond_b
@@ -152,8 +173,8 @@
     move-object v0, p2
 
     invoke-interface/range {v0 .. v5}, Lcom/nextmotion/EditorsHubAudioStream$Progress;->update(Ljava/lang/String;JJ)V
-    :try_end_46
-    .catchall {:try_start_39 .. :try_end_46} :catchall_33
+    :try_end_48
+    .catchall {:try_start_3b .. :try_end_48} :catchall_33
 
     goto :goto_b
 .end method
@@ -164,7 +185,7 @@
     .prologue
     const-wide/high16 v6, 0x3ff0000000000000L    # 1.0
 
-    .line 63
+    .line 72
     const-wide/high16 v0, -0x4010000000000000L    # -1.0
 
     invoke-static {v6, v7, p0, p1}, Ljava/lang/Math;->min(DD)D
@@ -258,7 +279,7 @@
     .prologue
     const/16 v1, 0x8
 
-    .line 15
+    .line 16
     const/16 v0, 0x1f40
 
     if-lt p0, v0, :cond_1e
@@ -309,7 +330,34 @@
     .end annotation
 
     .prologue
-    .line 46
+    .line 53
+    const/4 v6, 0x0
+
+    move-object v0, p0
+
+    move v1, p1
+
+    move v2, p2
+
+    move v3, p3
+
+    move-wide v4, p4
+
+    invoke-static/range {v0 .. v6}, Lcom/nextmotion/EditorsHubAudioStream;->header(Ljava/io/OutputStream;IIIJZ)V
+
+    return-void
+.end method
+
+.method private static header(Ljava/io/OutputStream;IIIJZ)V
+    .registers 17
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    .prologue
+    .line 55
     invoke-static {p1, p2, p3}, Lcom/nextmotion/EditorsHubAudioStream;->format(III)V
 
     const/16 v0, 0x8
@@ -342,7 +390,7 @@
     :cond_1d
     new-instance v0, Ljava/io/IOException;
 
-    const-string v1, "Output exceeds standard WAV\'s 4 GiB RIFF size; shorten/export sections"
+    const-string v1, "WAV sample count exceeds safe 64-bit positioning"
 
     invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
@@ -357,201 +405,284 @@
 
     int-to-long v2, v2
 
-    mul-long/2addr v2, v0
+    mul-long v4, v0, v2
 
-    new-instance v1, Ljava/io/DataOutputStream;
+    if-nez p6, :cond_11b
 
-    invoke-direct {v1, p0}, Ljava/io/DataOutputStream;-><init>(Ljava/io/OutputStream;)V
+    const-wide/16 v0, 0x1
 
-    const-string v0, "RIFF"
+    and-long/2addr v0, v4
 
-    invoke-virtual {v1, v0}, Ljava/io/DataOutputStream;->writeBytes(Ljava/lang/String;)V
+    add-long/2addr v0, v4
 
-    const-wide/16 v4, 0x3c
+    const-wide v2, 0xffffffc3L
 
-    add-long/2addr v4, v2
+    cmp-long v0, v0, v2
 
-    const-wide/16 v6, 0x1
+    if-gtz v0, :cond_11b
 
-    and-long/2addr v6, v2
+    const/4 v0, 0x0
 
-    add-long/2addr v4, v6
+    :goto_3c
+    new-instance v6, Ljava/io/DataOutputStream;
 
-    invoke-static {v1, v4, v5}, Lcom/nextmotion/EditorsHubAudioStream;->le32(Ljava/io/DataOutputStream;J)V
+    invoke-direct {v6, p0}, Ljava/io/DataOutputStream;-><init>(Ljava/io/OutputStream;)V
 
-    const-string v0, "WAVEfmt "
+    if-eqz v0, :cond_11e
 
-    invoke-virtual {v1, v0}, Ljava/io/DataOutputStream;->writeBytes(Ljava/lang/String;)V
+    const-string v1, "RF64"
 
-    const-wide/16 v4, 0x28
+    :goto_45
+    invoke-virtual {v6, v1}, Ljava/io/DataOutputStream;->writeBytes(Ljava/lang/String;)V
 
-    invoke-static {v1, v4, v5}, Lcom/nextmotion/EditorsHubAudioStream;->le32(Ljava/io/DataOutputStream;J)V
+    if-eqz v0, :cond_122
 
-    const v0, 0xfffe
+    const-wide v2, 0xffffffffL
 
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubAudioStream;->le16(Ljava/io/DataOutputStream;I)V
+    :goto_4f
+    invoke-static {v6, v2, v3}, Lcom/nextmotion/EditorsHubAudioStream;->le32(Ljava/io/DataOutputStream;J)V
 
-    invoke-static {v1, p2}, Lcom/nextmotion/EditorsHubAudioStream;->le16(Ljava/io/DataOutputStream;I)V
+    const-string v1, "WAVE"
 
-    int-to-long v4, p1
+    invoke-virtual {v6, v1}, Ljava/io/DataOutputStream;->writeBytes(Ljava/lang/String;)V
 
-    invoke-static {v1, v4, v5}, Lcom/nextmotion/EditorsHubAudioStream;->le32(Ljava/io/DataOutputStream;J)V
+    if-eqz v0, :cond_78
 
-    int-to-long v4, p1
+    const-string v1, "ds64"
 
-    int-to-long v6, p2
+    invoke-virtual {v6, v1}, Ljava/io/DataOutputStream;->writeBytes(Ljava/lang/String;)V
 
-    mul-long/2addr v4, v6
+    const-wide/16 v2, 0x1c
 
-    div-int/lit8 v0, p3, 0x8
+    invoke-static {v6, v2, v3}, Lcom/nextmotion/EditorsHubAudioStream;->le32(Ljava/io/DataOutputStream;J)V
 
-    int-to-long v6, v0
+    const-wide/16 v2, 0x60
 
-    mul-long/2addr v4, v6
+    add-long/2addr v2, v4
 
-    invoke-static {v1, v4, v5}, Lcom/nextmotion/EditorsHubAudioStream;->le32(Ljava/io/DataOutputStream;J)V
+    const-wide/16 v8, 0x1
 
-    div-int/lit8 v0, p3, 0x8
+    and-long/2addr v8, v4
 
-    mul-int/2addr v0, p2
+    add-long/2addr v2, v8
 
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubAudioStream;->le16(Ljava/io/DataOutputStream;I)V
+    invoke-static {v6, v2, v3}, Lcom/nextmotion/EditorsHubAudioStream;->le64(Ljava/io/DataOutputStream;J)V
 
-    invoke-static {v1, p3}, Lcom/nextmotion/EditorsHubAudioStream;->le16(Ljava/io/DataOutputStream;I)V
+    invoke-static {v6, v4, v5}, Lcom/nextmotion/EditorsHubAudioStream;->le64(Ljava/io/DataOutputStream;J)V
 
-    const/16 v0, 0x16
+    invoke-static {v6, p4, p5}, Lcom/nextmotion/EditorsHubAudioStream;->le64(Ljava/io/DataOutputStream;J)V
 
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubAudioStream;->le16(Ljava/io/DataOutputStream;I)V
+    const-wide/16 v2, 0x0
 
-    invoke-static {v1, p3}, Lcom/nextmotion/EditorsHubAudioStream;->le16(Ljava/io/DataOutputStream;I)V
+    invoke-static {v6, v2, v3}, Lcom/nextmotion/EditorsHubAudioStream;->le32(Ljava/io/DataOutputStream;J)V
 
-    const/16 v0, 0x9
+    :cond_78
+    const-string v1, "fmt "
 
-    new-array v0, v0, [I
+    invoke-virtual {v6, v1}, Ljava/io/DataOutputStream;->writeBytes(Ljava/lang/String;)V
 
-    const/4 v4, 0x1
+    const-wide/16 v2, 0x28
 
-    const/4 v5, 0x4
+    invoke-static {v6, v2, v3}, Lcom/nextmotion/EditorsHubAudioStream;->le32(Ljava/io/DataOutputStream;J)V
 
-    aput v5, v0, v4
+    const v1, 0xfffe
 
-    const/4 v4, 0x2
+    invoke-static {v6, v1}, Lcom/nextmotion/EditorsHubAudioStream;->le16(Ljava/io/DataOutputStream;I)V
 
-    const/4 v5, 0x3
+    invoke-static {v6, p2}, Lcom/nextmotion/EditorsHubAudioStream;->le16(Ljava/io/DataOutputStream;I)V
 
-    aput v5, v0, v4
+    int-to-long v2, p1
 
-    const/4 v4, 0x3
+    invoke-static {v6, v2, v3}, Lcom/nextmotion/EditorsHubAudioStream;->le32(Ljava/io/DataOutputStream;J)V
 
-    const/4 v5, 0x7
+    int-to-long v2, p1
 
-    aput v5, v0, v4
+    int-to-long v8, p2
 
-    const/4 v4, 0x4
+    mul-long/2addr v2, v8
 
-    const/16 v5, 0x33
+    div-int/lit8 v1, p3, 0x8
 
-    aput v5, v0, v4
+    int-to-long v8, v1
 
-    const/4 v4, 0x5
+    mul-long/2addr v2, v8
 
-    const/16 v5, 0x37
+    invoke-static {v6, v2, v3}, Lcom/nextmotion/EditorsHubAudioStream;->le32(Ljava/io/DataOutputStream;J)V
 
-    aput v5, v0, v4
+    div-int/lit8 v1, p3, 0x8
 
-    const/4 v4, 0x6
+    mul-int/2addr v1, p2
 
-    const/16 v5, 0x3f
+    invoke-static {v6, v1}, Lcom/nextmotion/EditorsHubAudioStream;->le16(Ljava/io/DataOutputStream;I)V
 
-    aput v5, v0, v4
+    invoke-static {v6, p3}, Lcom/nextmotion/EditorsHubAudioStream;->le16(Ljava/io/DataOutputStream;I)V
 
-    const/4 v4, 0x7
+    const/16 v1, 0x16
 
-    const/16 v5, 0x13f
+    invoke-static {v6, v1}, Lcom/nextmotion/EditorsHubAudioStream;->le16(Ljava/io/DataOutputStream;I)V
 
-    aput v5, v0, v4
+    invoke-static {v6, p3}, Lcom/nextmotion/EditorsHubAudioStream;->le16(Ljava/io/DataOutputStream;I)V
 
-    const/16 v4, 0x8
+    const/16 v1, 0x9
 
-    const/16 v5, 0x63f
+    new-array v1, v1, [I
 
-    aput v5, v0, v4
+    const/4 v2, 0x1
 
-    aget v0, v0, p2
+    const/4 v3, 0x4
 
-    int-to-long v4, v0
+    aput v3, v1, v2
 
-    invoke-static {v1, v4, v5}, Lcom/nextmotion/EditorsHubAudioStream;->le32(Ljava/io/DataOutputStream;J)V
+    const/4 v2, 0x2
 
-    const/16 v0, 0x20
+    const/4 v3, 0x3
 
-    if-ne p3, v0, :cond_db
+    aput v3, v1, v2
 
-    const/4 v0, 0x3
+    const/4 v2, 0x3
 
-    :goto_a6
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubAudioStream;->le16(Ljava/io/DataOutputStream;I)V
+    const/4 v3, 0x7
 
-    const/16 v0, 0xe
+    aput v3, v1, v2
 
-    new-array v0, v0, [B
+    const/4 v2, 0x4
 
-    const/4 v4, 0x4
+    const/16 v3, 0x33
 
-    const/16 v5, 0x10
+    aput v3, v1, v2
 
-    aput-byte v5, v0, v4
+    const/4 v2, 0x5
 
-    const/4 v4, 0x6
+    const/16 v3, 0x37
 
-    const/16 v5, -0x80
+    aput v3, v1, v2
 
-    aput-byte v5, v0, v4
+    const/4 v2, 0x6
 
-    const/16 v4, 0x9
+    const/16 v3, 0x3f
 
-    const/16 v5, -0x56
+    aput v3, v1, v2
 
-    aput-byte v5, v0, v4
+    const/4 v2, 0x7
 
-    const/16 v4, 0xb
+    const/16 v3, 0x13f
 
-    const/16 v5, 0x38
+    aput v3, v1, v2
 
-    aput-byte v5, v0, v4
+    const/16 v2, 0x8
 
-    const/16 v4, 0xc
+    const/16 v3, 0x63f
 
-    const/16 v5, -0x65
+    aput v3, v1, v2
 
-    aput-byte v5, v0, v4
+    aget v1, v1, p2
 
-    const/16 v4, 0xd
+    int-to-long v2, v1
 
-    const/16 v5, 0x71
+    invoke-static {v6, v2, v3}, Lcom/nextmotion/EditorsHubAudioStream;->le32(Ljava/io/DataOutputStream;J)V
 
-    aput-byte v5, v0, v4
+    const/16 v1, 0x20
 
-    invoke-virtual {v1, v0}, Ljava/io/DataOutputStream;->write([B)V
+    if-ne p3, v1, :cond_12b
 
-    const-string v0, "data"
+    const/4 v1, 0x3
 
-    invoke-virtual {v1, v0}, Ljava/io/DataOutputStream;->writeBytes(Ljava/lang/String;)V
+    :goto_df
+    invoke-static {v6, v1}, Lcom/nextmotion/EditorsHubAudioStream;->le16(Ljava/io/DataOutputStream;I)V
 
-    invoke-static {v1, v2, v3}, Lcom/nextmotion/EditorsHubAudioStream;->le32(Ljava/io/DataOutputStream;J)V
+    const/16 v1, 0xe
 
-    .line 47
+    new-array v1, v1, [B
+
+    const/4 v2, 0x4
+
+    const/16 v3, 0x10
+
+    aput-byte v3, v1, v2
+
+    const/4 v2, 0x6
+
+    const/16 v3, -0x80
+
+    aput-byte v3, v1, v2
+
+    const/16 v2, 0x9
+
+    const/16 v3, -0x56
+
+    aput-byte v3, v1, v2
+
+    const/16 v2, 0xb
+
+    const/16 v3, 0x38
+
+    aput-byte v3, v1, v2
+
+    const/16 v2, 0xc
+
+    const/16 v3, -0x65
+
+    aput-byte v3, v1, v2
+
+    const/16 v2, 0xd
+
+    const/16 v3, 0x71
+
+    aput-byte v3, v1, v2
+
+    invoke-virtual {v6, v1}, Ljava/io/DataOutputStream;->write([B)V
+
+    const-string v1, "data"
+
+    invoke-virtual {v6, v1}, Ljava/io/DataOutputStream;->writeBytes(Ljava/lang/String;)V
+
+    if-eqz v0, :cond_12d
+
+    const-wide v0, 0xffffffffL
+
+    :goto_117
+    invoke-static {v6, v0, v1}, Lcom/nextmotion/EditorsHubAudioStream;->le32(Ljava/io/DataOutputStream;J)V
+
+    .line 56
     return-void
 
-    .line 46
-    :cond_db
+    .line 55
+    :cond_11b
     const/4 v0, 0x1
 
-    goto :goto_a6
+    goto/16 :goto_3c
+
+    :cond_11e
+    const-string v1, "RIFF"
+
+    goto/16 :goto_45
+
+    :cond_122
+    const-wide/16 v2, 0x3c
+
+    add-long/2addr v2, v4
+
+    const-wide/16 v8, 0x1
+
+    and-long/2addr v8, v4
+
+    add-long/2addr v2, v8
+
+    goto/16 :goto_4f
+
+    :cond_12b
+    const/4 v1, 0x1
+
+    goto :goto_df
+
+    :cond_12d
+    move-wide v0, v4
+
+    goto :goto_117
 .end method
 
 .method public static inspect(Ljava/io/File;)Lcom/nextmotion/EditorsHubAudioStream$Info;
-    .registers 21
+    .registers 31
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/io/IOException;
@@ -559,506 +690,982 @@
     .end annotation
 
     .prologue
-    .line 17
-    new-instance v12, Ljava/io/RandomAccessFile;
+    .line 19
+    new-instance v21, Ljava/io/RandomAccessFile;
 
-    const-string v2, "r"
+    const-string v4, "r"
 
-    move-object/from16 v0, p0
+    move-object/from16 v0, v21
 
-    invoke-direct {v12, v0, v2}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
+    move-object/from16 v1, p0
 
-    .line 18
-    :try_start_9
-    invoke-virtual {v12}, Ljava/io/RandomAccessFile;->length()J
+    invoke-direct {v0, v1, v4}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    move-result-wide v2
-
-    const-wide/16 v4, 0x2c
-
-    cmp-long v2, v2, v4
-
-    if-ltz v2, :cond_29
-
-    invoke-virtual {v12}, Ljava/io/RandomAccessFile;->length()J
-
-    move-result-wide v2
-
-    const-wide v4, 0x100000007L
-
-    cmp-long v2, v2, v4
-
-    if-gtz v2, :cond_29
-
-    invoke-virtual {v12}, Ljava/io/RandomAccessFile;->readInt()I
-
-    move-result v2
-
-    const v3, 0x52494646
-
-    if-eq v2, v3, :cond_36
-
-    :cond_29
-    new-instance v2, Ljava/io/IOException;
-
-    const-string v3, "Use a standard RIFF WAV (RF64 is not supported)"
-
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
-
-    throw v2
-    :try_end_31
-    .catchall {:try_start_9 .. :try_end_31} :catchall_31
-
-    .line 26
-    :catchall_31
-    move-exception v2
-
-    invoke-virtual {v12}, Ljava/io/RandomAccessFile;->close()V
-
-    throw v2
-
-    .line 18
-    :cond_36
-    :try_start_36
-    invoke-static {v12}, Lcom/nextmotion/EditorsHubAudioStream;->u32(Ljava/io/RandomAccessFile;)J
-
-    move-result-wide v2
-
-    const-wide/16 v4, 0x8
-
-    add-long/2addr v2, v4
-
-    invoke-virtual {v12}, Ljava/io/RandomAccessFile;->length()J
+    .line 20
+    :try_start_b
+    invoke-virtual/range {v21 .. v21}, Ljava/io/RandomAccessFile;->length()J
 
     move-result-wide v4
 
-    cmp-long v4, v2, v4
+    const-wide/16 v6, 0x2c
 
-    if-gtz v4, :cond_54
+    cmp-long v4, v4, v6
 
-    const-wide/16 v4, 0x2c
+    if-ltz v4, :cond_22
 
-    cmp-long v4, v2, v4
+    invoke-virtual/range {v21 .. v21}, Ljava/io/RandomAccessFile;->length()J
 
-    if-ltz v4, :cond_54
+    move-result-wide v4
 
-    invoke-virtual {v12}, Ljava/io/RandomAccessFile;->readInt()I
+    const-wide v6, 0x7fffffffffffefffL
+
+    cmp-long v4, v4, v6
+
+    if-lez v4, :cond_2f
+
+    :cond_22
+    new-instance v4, Ljava/io/IOException;
+
+    const-string v5, "Invalid WAV file size"
+
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v4
+    :try_end_2a
+    .catchall {:try_start_b .. :try_end_2a} :catchall_2a
+
+    .line 34
+    :catchall_2a
+    move-exception v4
+
+    invoke-virtual/range {v21 .. v21}, Ljava/io/RandomAccessFile;->close()V
+
+    throw v4
+
+    .line 20
+    :cond_2f
+    :try_start_2f
+    invoke-virtual/range {v21 .. v21}, Ljava/io/RandomAccessFile;->readInt()I
+
+    move-result v5
+
+    const v4, 0x52463634
+
+    if-ne v5, v4, :cond_4a
+
+    const/4 v4, 0x1
+
+    move/from16 v20, v4
+
+    :goto_3b
+    if-nez v20, :cond_4e
+
+    const v4, 0x52494646
+
+    if-eq v5, v4, :cond_4e
+
+    new-instance v4, Ljava/io/IOException;
+
+    const-string v5, "Use RIFF WAV or RF64"
+
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v4
+
+    :cond_4a
+    const/4 v4, 0x0
+
+    move/from16 v20, v4
+
+    goto :goto_3b
+
+    :cond_4e
+    invoke-static/range {v21 .. v21}, Lcom/nextmotion/EditorsHubAudioStream;->u32(Ljava/io/RandomAccessFile;)J
+
+    move-result-wide v8
+
+    const-wide/16 v4, 0x8
+
+    add-long v6, v8, v4
+
+    const-wide/16 v14, -0x1
+
+    const-wide/16 v4, 0x0
+
+    .line 21
+    invoke-virtual/range {v21 .. v21}, Ljava/io/RandomAccessFile;->readInt()I
+
+    move-result v10
+
+    const v11, 0x57415645
+
+    if-eq v10, v11, :cond_6b
+
+    new-instance v4, Ljava/io/IOException;
+
+    const-string v5, "Not a WAVE file"
+
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v4
+
+    :cond_6b
+    new-instance v22, Ljava/util/HashMap;
+
+    invoke-direct/range {v22 .. v22}, Ljava/util/HashMap;-><init>()V
+
+    .line 22
+    if-eqz v20, :cond_369
+
+    const-wide v4, 0xffffffffL
+
+    cmp-long v4, v8, v4
+
+    if-nez v4, :cond_84
+
+    invoke-virtual/range {v21 .. v21}, Ljava/io/RandomAccessFile;->readInt()I
 
     move-result v4
 
-    const v5, 0x57415645
+    const v5, 0x64733634
 
-    if-eq v4, v5, :cond_5c
+    if-eq v4, v5, :cond_8c
 
-    :cond_54
-    new-instance v2, Ljava/io/IOException;
+    :cond_84
+    new-instance v4, Ljava/io/IOException;
 
-    const-string v3, "Truncated or invalid WAV"
+    const-string v5, "RF64 requires a leading ds64 chunk"
 
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
-    throw v2
+    throw v4
 
-    :cond_5c
-    const/4 v4, 0x0
-
-    const/4 v5, 0x0
-
-    const/4 v6, 0x0
-
-    const/4 v7, 0x0
-
-    .line 19
-    :goto_60
-    invoke-virtual {v12}, Ljava/io/RandomAccessFile;->getFilePointer()J
-
-    move-result-wide v8
-
-    const-wide/16 v10, 0x8
-
-    add-long/2addr v8, v10
-
-    cmp-long v8, v8, v2
-
-    if-lez v8, :cond_73
-
-    .line 25
-    new-instance v2, Ljava/io/IOException;
-
-    const-string v3, "WAV audio data missing"
-
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
-
-    throw v2
-
-    .line 19
-    :cond_73
-    invoke-static {}, Lcom/nextmotion/EditorsHubAudioStream;->cancel()V
-
-    invoke-virtual {v12}, Ljava/io/RandomAccessFile;->readInt()I
-
-    move-result v13
-
-    invoke-static {v12}, Lcom/nextmotion/EditorsHubAudioStream;->u32(Ljava/io/RandomAccessFile;)J
+    :cond_8c
+    invoke-static/range {v21 .. v21}, Lcom/nextmotion/EditorsHubAudioStream;->u32(Ljava/io/RandomAccessFile;)J
 
     move-result-wide v10
 
-    invoke-virtual {v12}, Ljava/io/RandomAccessFile;->getFilePointer()J
+    const-wide/16 v4, 0x1c
 
-    move-result-wide v8
+    cmp-long v4, v10, v4
 
-    add-long v14, v8, v10
+    if-ltz v4, :cond_a8
+
+    const-wide/32 v4, 0x10000
+
+    cmp-long v4, v10, v4
+
+    if-gtz v4, :cond_a8
+
+    invoke-virtual/range {v21 .. v21}, Ljava/io/RandomAccessFile;->length()J
+
+    move-result-wide v4
+
+    const-wide/16 v6, 0x14
+
+    sub-long/2addr v4, v6
+
+    cmp-long v4, v10, v4
+
+    if-lez v4, :cond_b0
+
+    :cond_a8
+    new-instance v4, Ljava/io/IOException;
+
+    const-string v5, "Invalid RF64 ds64 size"
+
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v4
+
+    :cond_b0
+    invoke-static/range {v21 .. v21}, Lcom/nextmotion/EditorsHubAudioStream;->u64(Ljava/io/RandomAccessFile;)J
+
+    move-result-wide v4
+
+    invoke-static/range {v21 .. v21}, Lcom/nextmotion/EditorsHubAudioStream;->u64(Ljava/io/RandomAccessFile;)J
+
+    move-result-wide v14
+
+    invoke-static/range {v21 .. v21}, Lcom/nextmotion/EditorsHubAudioStream;->u64(Ljava/io/RandomAccessFile;)J
+
+    move-result-wide v6
+
+    invoke-static/range {v21 .. v21}, Lcom/nextmotion/EditorsHubAudioStream;->u32(Ljava/io/RandomAccessFile;)J
+
+    move-result-wide v12
+
+    const-wide v8, 0x7fffffffffffeff7L
+
+    cmp-long v8, v4, v8
+
+    if-gtz v8, :cond_e1
+
+    const-wide/16 v8, 0x48
+
+    cmp-long v8, v4, v8
+
+    if-ltz v8, :cond_e1
+
+    const-wide/16 v8, 0x1000
+
+    cmp-long v8, v12, v8
+
+    if-gtz v8, :cond_e1
+
+    const-wide/16 v8, 0x1c
+
+    const-wide/16 v16, 0xc
+
+    mul-long v16, v16, v12
+
+    add-long v8, v8, v16
+
+    cmp-long v8, v8, v10
+
+    if-lez v8, :cond_e9
+
+    :cond_e1
+    new-instance v4, Ljava/io/IOException;
+
+    const-string v5, "Invalid RF64 sizes/table"
+
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v4
+
+    :cond_e9
+    const-wide/16 v8, 0x8
+
+    add-long/2addr v8, v4
+
+    invoke-virtual/range {v21 .. v21}, Ljava/io/RandomAccessFile;->length()J
+
+    move-result-wide v4
+
+    cmp-long v4, v8, v4
+
+    if-gtz v4, :cond_101
+
+    const-wide/16 v4, 0x14
+
+    add-long/2addr v4, v10
 
     const-wide/16 v16, 0x1
 
     and-long v16, v16, v10
 
-    add-long v14, v14, v16
+    add-long v4, v4, v16
 
-    cmp-long v16, v14, v2
+    cmp-long v4, v4, v8
 
-    if-lez v16, :cond_96
+    if-lez v4, :cond_109
 
-    new-instance v2, Ljava/io/IOException;
+    :cond_101
+    new-instance v4, Ljava/io/IOException;
 
-    const-string v3, "Truncated WAV chunk"
+    const-string v5, "Truncated RF64 file"
 
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
-    throw v2
+    throw v4
 
-    .line 20
-    :cond_96
-    const v16, 0x666d7420
+    .line 23
+    :cond_109
+    const/4 v4, 0x0
 
-    move/from16 v0, v16
+    move v5, v4
 
-    if-ne v13, v0, :cond_185
+    :goto_10b
+    int-to-long v0, v5
 
-    if-nez v4, :cond_ab
+    move-wide/from16 v16, v0
 
-    const-wide/16 v4, 0x10
+    cmp-long v4, v16, v12
 
-    cmp-long v4, v10, v4
+    if-ltz v4, :cond_138
 
-    if-ltz v4, :cond_ab
+    const-wide/16 v4, 0x14
 
-    const-wide/16 v4, 0x1000
+    add-long/2addr v4, v10
 
-    cmp-long v4, v10, v4
+    const-wide/16 v12, 0x1
 
-    if-lez v4, :cond_b3
+    and-long/2addr v10, v12
 
-    :cond_ab
-    new-instance v2, Ljava/io/IOException;
+    add-long/2addr v4, v10
 
-    const-string v3, "Invalid WAV format chunk"
+    move-object/from16 v0, v21
 
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+    invoke-virtual {v0, v4, v5}, Ljava/io/RandomAccessFile;->seek(J)V
 
-    throw v2
+    move-wide/from16 v16, v6
 
-    :cond_b3
-    invoke-static {v12}, Lcom/nextmotion/EditorsHubAudioStream;->u16(Ljava/io/RandomAccessFile;)I
+    move-wide/from16 v18, v8
+
+    .line 25
+    :goto_122
+    invoke-virtual/range {v21 .. v21}, Ljava/io/RandomAccessFile;->length()J
+
+    move-result-wide v4
+
+    cmp-long v4, v18, v4
+
+    if-gtz v4, :cond_130
+
+    const-wide/16 v4, 0x2c
+
+    cmp-long v4, v18, v4
+
+    if-gez v4, :cond_16b
+
+    :cond_130
+    new-instance v4, Ljava/io/IOException;
+
+    const-string v5, "Truncated or invalid WAV"
+
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v4
+
+    .line 23
+    :cond_138
+    invoke-virtual/range {v21 .. v21}, Ljava/io/RandomAccessFile;->readInt()I
+
+    move-result v16
+
+    invoke-static/range {v21 .. v21}, Lcom/nextmotion/EditorsHubAudioStream;->u64(Ljava/io/RandomAccessFile;)J
+
+    move-result-wide v18
+
+    invoke-static/range {v16 .. v16}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+
+    move-object/from16 v0, v22
+
+    invoke-virtual {v0, v4}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/util/ArrayDeque;
+
+    if-nez v4, :cond_15e
+
+    new-instance v4, Ljava/util/ArrayDeque;
+
+    invoke-direct {v4}, Ljava/util/ArrayDeque;-><init>()V
+
+    invoke-static/range {v16 .. v16}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v16
+
+    move-object/from16 v0, v22
+
+    move-object/from16 v1, v16
+
+    invoke-virtual {v0, v1, v4}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_15e
+    invoke-static/range {v18 .. v19}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v16
+
+    move-object/from16 v0, v16
+
+    invoke-virtual {v4, v0}, Ljava/util/ArrayDeque;->add(Ljava/lang/Object;)Z
+
+    add-int/lit8 v4, v5, 0x1
+
+    move v5, v4
+
+    goto :goto_10b
+
+    .line 25
+    :cond_16b
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    const/4 v8, 0x0
+
+    const/4 v9, 0x0
+
+    const/4 v4, 0x0
+
+    .line 26
+    :goto_170
+    invoke-virtual/range {v21 .. v21}, Ljava/io/RandomAccessFile;->getFilePointer()J
+
+    move-result-wide v10
+
+    const-wide/16 v12, 0x8
+
+    sub-long v12, v18, v12
+
+    cmp-long v5, v10, v12
+
+    if-lez v5, :cond_184
+
+    .line 33
+    new-instance v4, Ljava/io/IOException;
+
+    const-string v5, "WAV audio data missing"
+
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v4
+
+    .line 26
+    :cond_184
+    invoke-static {}, Lcom/nextmotion/EditorsHubAudioStream;->cancel()V
+
+    add-int/lit8 v5, v4, 0x1
+
+    const/16 v4, 0x1000
+
+    if-le v5, v4, :cond_195
+
+    new-instance v4, Ljava/io/IOException;
+
+    const-string v5, "Too many WAV metadata chunks"
+
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v4
+
+    :cond_195
+    invoke-virtual/range {v21 .. v21}, Ljava/io/RandomAccessFile;->readInt()I
+
+    move-result v23
+
+    invoke-static/range {v21 .. v21}, Lcom/nextmotion/EditorsHubAudioStream;->u32(Ljava/io/RandomAccessFile;)J
+
+    move-result-wide v12
+
+    invoke-virtual/range {v21 .. v21}, Ljava/io/RandomAccessFile;->getFilePointer()J
+
+    move-result-wide v10
+
+    if-eqz v20, :cond_1b2
+
+    const v4, 0x64733634
+
+    move/from16 v0, v23
+
+    if-ne v0, v4, :cond_1b2
+
+    new-instance v4, Ljava/io/IOException;
+
+    const-string v5, "Duplicate RF64 ds64 chunk"
+
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v4
+
+    :cond_1b2
+    if-eqz v20, :cond_1c5
+
+    const-wide v24, 0xffffffffL
+
+    cmp-long v4, v12, v24
+
+    if-nez v4, :cond_1c5
+
+    const v4, 0x64617461
+
+    move/from16 v0, v23
+
+    if-ne v0, v4, :cond_1e5
+
+    move-wide v12, v14
+
+    .line 27
+    :cond_1c5
+    :goto_1c5
+    const-wide/16 v24, 0x0
+
+    cmp-long v4, v12, v24
+
+    if-ltz v4, :cond_1dd
+
+    sub-long v24, v18, v10
+
+    cmp-long v4, v12, v24
+
+    if-gtz v4, :cond_1dd
+
+    const-wide/16 v24, 0x1
+
+    and-long v24, v24, v12
+
+    sub-long v26, v18, v10
+
+    sub-long v26, v26, v12
+
+    cmp-long v4, v24, v26
+
+    if-lez v4, :cond_20c
+
+    :cond_1dd
+    new-instance v4, Ljava/io/IOException;
+
+    const-string v5, "Truncated WAV chunk"
+
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v4
+
+    .line 26
+    :cond_1e5
+    invoke-static/range {v23 .. v23}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+
+    move-object/from16 v0, v22
+
+    invoke-virtual {v0, v4}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/util/ArrayDeque;
+
+    if-eqz v4, :cond_1f9
+
+    invoke-virtual {v4}, Ljava/util/ArrayDeque;->isEmpty()Z
+
+    move-result v12
+
+    if-eqz v12, :cond_201
+
+    :cond_1f9
+    new-instance v4, Ljava/io/IOException;
+
+    const-string v5, "Missing RF64 chunk size"
+
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v4
+
+    :cond_201
+    invoke-virtual {v4}, Ljava/util/ArrayDeque;->remove()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/lang/Long;
+
+    invoke-virtual {v4}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v12
+
+    goto :goto_1c5
+
+    .line 27
+    :cond_20c
+    add-long v24, v10, v12
+
+    const-wide/16 v26, 0x1
+
+    and-long v26, v26, v12
+
+    add-long v24, v24, v26
+
+    .line 28
+    const v4, 0x666d7420
+
+    move/from16 v0, v23
+
+    if-ne v0, v4, :cond_305
+
+    if-nez v6, :cond_229
+
+    const-wide/16 v6, 0x10
+
+    cmp-long v4, v12, v6
+
+    if-ltz v4, :cond_229
+
+    const-wide/16 v6, 0x1000
+
+    cmp-long v4, v12, v6
+
+    if-lez v4, :cond_231
+
+    :cond_229
+    new-instance v4, Ljava/io/IOException;
+
+    const-string v5, "Invalid WAV format chunk"
+
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v4
+
+    :cond_231
+    invoke-static/range {v21 .. v21}, Lcom/nextmotion/EditorsHubAudioStream;->u16(Ljava/io/RandomAccessFile;)I
+
+    move-result v9
+
+    invoke-static/range {v21 .. v21}, Lcom/nextmotion/EditorsHubAudioStream;->u16(Ljava/io/RandomAccessFile;)I
 
     move-result v7
 
-    invoke-static {v12}, Lcom/nextmotion/EditorsHubAudioStream;->u16(Ljava/io/RandomAccessFile;)I
+    invoke-static/range {v21 .. v21}, Lcom/nextmotion/EditorsHubAudioStream;->u32(Ljava/io/RandomAccessFile;)J
 
-    move-result v5
+    move-result-wide v10
 
-    invoke-static {v12}, Lcom/nextmotion/EditorsHubAudioStream;->u32(Ljava/io/RandomAccessFile;)J
+    invoke-static/range {v21 .. v21}, Lcom/nextmotion/EditorsHubAudioStream;->u32(Ljava/io/RandomAccessFile;)J
 
-    move-result-wide v8
+    move-result-wide v26
 
-    invoke-static {v12}, Lcom/nextmotion/EditorsHubAudioStream;->u32(Ljava/io/RandomAccessFile;)J
+    invoke-static/range {v21 .. v21}, Lcom/nextmotion/EditorsHubAudioStream;->u16(Ljava/io/RandomAccessFile;)I
 
-    move-result-wide v16
+    move-result v4
 
-    invoke-static {v12}, Lcom/nextmotion/EditorsHubAudioStream;->u16(Ljava/io/RandomAccessFile;)I
-
-    move-result v13
-
-    invoke-static {v12}, Lcom/nextmotion/EditorsHubAudioStream;->u16(Ljava/io/RandomAccessFile;)I
-
-    move-result v6
-
-    const-wide/32 v18, 0x7fffffff
-
-    cmp-long v4, v8, v18
-
-    if-lez v4, :cond_da
-
-    new-instance v2, Ljava/io/IOException;
-
-    const-string v3, "Invalid WAV sample rate"
-
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
-
-    throw v2
-
-    :cond_da
-    long-to-int v4, v8
-
-    .line 21
-    const v8, 0xfffe
-
-    if-ne v7, v8, :cond_156
-
-    const-wide/16 v8, 0x28
-
-    cmp-long v7, v10, v8
-
-    if-gez v7, :cond_ee
-
-    new-instance v2, Ljava/io/IOException;
-
-    const-string v3, "Invalid extensible WAV"
-
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
-
-    throw v2
-
-    :cond_ee
-    invoke-static {v12}, Lcom/nextmotion/EditorsHubAudioStream;->u16(Ljava/io/RandomAccessFile;)I
-
-    move-result v7
-
-    const/16 v8, 0x16
-
-    if-lt v7, v8, :cond_ff
-
-    int-to-long v8, v7
-
-    const-wide/16 v18, 0x12
-
-    sub-long v10, v10, v18
-
-    cmp-long v7, v8, v10
-
-    if-lez v7, :cond_107
-
-    :cond_ff
-    new-instance v2, Ljava/io/IOException;
-
-    const-string v3, "Invalid extensible WAV"
-
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
-
-    throw v2
-
-    :cond_107
-    invoke-static {v12}, Lcom/nextmotion/EditorsHubAudioStream;->u16(Ljava/io/RandomAccessFile;)I
+    invoke-static/range {v21 .. v21}, Lcom/nextmotion/EditorsHubAudioStream;->u16(Ljava/io/RandomAccessFile;)I
 
     move-result v8
 
-    invoke-static {v12}, Lcom/nextmotion/EditorsHubAudioStream;->u32(Ljava/io/RandomAccessFile;)J
+    const-wide/32 v28, 0x7fffffff
 
-    invoke-virtual {v12}, Ljava/io/RandomAccessFile;->readUnsignedByte()I
+    cmp-long v6, v10, v28
 
-    move-result v7
+    if-lez v6, :cond_258
 
-    invoke-virtual {v12}, Ljava/io/RandomAccessFile;->readUnsignedByte()I
+    new-instance v4, Ljava/io/IOException;
 
-    move-result v9
+    const-string v5, "Invalid WAV sample rate"
 
-    shl-int/lit8 v9, v9, 0x8
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
-    or-int/2addr v7, v9
+    throw v4
 
-    const/16 v9, 0xe
+    :cond_258
+    long-to-int v6, v10
 
-    new-array v9, v9, [B
+    .line 29
+    const v10, 0xfffe
 
-    invoke-virtual {v12, v9}, Ljava/io/RandomAccessFile;->readFully([B)V
+    if-ne v9, v10, :cond_2d6
 
-    const/16 v10, 0xe
+    const-wide/16 v10, 0x28
 
-    new-array v10, v10, [B
+    cmp-long v9, v12, v10
 
-    const/4 v11, 0x4
+    if-gez v9, :cond_26c
 
-    const/16 v18, 0x10
+    new-instance v4, Ljava/io/IOException;
 
-    aput-byte v18, v10, v11
+    const-string v5, "Invalid extensible WAV"
 
-    const/4 v11, 0x6
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
-    const/16 v18, -0x80
+    throw v4
 
-    aput-byte v18, v10, v11
-
-    const/16 v11, 0x9
-
-    const/16 v18, -0x56
-
-    aput-byte v18, v10, v11
-
-    const/16 v11, 0xb
-
-    const/16 v18, 0x38
-
-    aput-byte v18, v10, v11
-
-    const/16 v11, 0xc
-
-    const/16 v18, -0x65
-
-    aput-byte v18, v10, v11
-
-    const/16 v11, 0xd
-
-    const/16 v18, 0x71
-
-    aput-byte v18, v10, v11
-
-    invoke-static {v9, v10}, Ljava/util/Arrays;->equals([B[B)Z
+    :cond_26c
+    invoke-static/range {v21 .. v21}, Lcom/nextmotion/EditorsHubAudioStream;->u16(Ljava/io/RandomAccessFile;)I
 
     move-result v9
 
-    if-eqz v9, :cond_14e
+    const/16 v10, 0x16
 
-    if-eq v8, v6, :cond_156
+    if-lt v9, v10, :cond_27d
 
-    :cond_14e
-    new-instance v2, Ljava/io/IOException;
+    int-to-long v10, v9
 
-    const-string v3, "Unsupported extensible WAV subtype/valid bits"
+    const-wide/16 v28, 0x12
 
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+    sub-long v12, v12, v28
 
-    throw v2
-    :try_end_156
-    .catchall {:try_start_36 .. :try_end_156} :catchall_31
+    cmp-long v9, v10, v12
 
-    .line 22
-    :cond_156
-    :try_start_156
-    invoke-static {v4, v5, v6}, Lcom/nextmotion/EditorsHubAudioStream;->format(III)V
-    :try_end_159
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_156 .. :try_end_159} :catch_17a
-    .catchall {:try_start_156 .. :try_end_159} :catchall_31
+    if-lez v9, :cond_285
 
-    const/4 v8, 0x1
+    :cond_27d
+    new-instance v4, Ljava/io/IOException;
 
-    if-eq v7, v8, :cond_15f
+    const-string v5, "Invalid extensible WAV"
 
-    const/4 v8, 0x3
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
-    if-ne v7, v8, :cond_172
+    throw v4
 
-    :cond_15f
-    const/4 v8, 0x3
+    :cond_285
+    invoke-static/range {v21 .. v21}, Lcom/nextmotion/EditorsHubAudioStream;->u16(Ljava/io/RandomAccessFile;)I
 
-    if-ne v7, v8, :cond_166
+    move-result v10
 
-    const/16 v8, 0x20
+    invoke-static/range {v21 .. v21}, Lcom/nextmotion/EditorsHubAudioStream;->u32(Ljava/io/RandomAccessFile;)J
 
-    if-ne v6, v8, :cond_172
+    invoke-virtual/range {v21 .. v21}, Ljava/io/RandomAccessFile;->readUnsignedByte()I
 
-    :cond_166
-    :try_start_166
-    div-int/lit8 v8, v6, 0x8
+    move-result v9
 
-    mul-int/2addr v8, v5
+    invoke-virtual/range {v21 .. v21}, Ljava/io/RandomAccessFile;->readUnsignedByte()I
 
-    if-ne v13, v8, :cond_172
+    move-result v11
 
-    int-to-long v8, v4
+    shl-int/lit8 v11, v11, 0x8
 
-    int-to-long v10, v13
+    or-int/2addr v9, v11
 
-    mul-long/2addr v8, v10
+    const/16 v11, 0xe
 
-    cmp-long v8, v16, v8
+    new-array v11, v11, [B
 
-    if-eqz v8, :cond_1b3
+    move-object/from16 v0, v21
 
-    :cond_172
-    new-instance v2, Ljava/io/IOException;
+    invoke-virtual {v0, v11}, Ljava/io/RandomAccessFile;->readFully([B)V
 
-    const-string v3, "Unsupported WAV encoding or alignment"
+    const/16 v12, 0xe
 
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+    new-array v12, v12, [B
 
-    throw v2
+    const/4 v13, 0x4
 
-    :catch_17a
-    move-exception v2
+    const/16 v23, 0x10
 
-    new-instance v3, Ljava/io/IOException;
+    aput-byte v23, v12, v13
 
-    invoke-virtual {v2}, Ljava/lang/IllegalArgumentException;->getMessage()Ljava/lang/String;
+    const/4 v13, 0x6
 
-    move-result-object v2
+    const/16 v23, -0x80
 
-    invoke-direct {v3, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+    aput-byte v23, v12, v13
 
-    throw v3
+    const/16 v13, 0x9
 
-    .line 23
-    :cond_185
-    const v16, 0x64617461
+    const/16 v23, -0x56
 
-    move/from16 v0, v16
+    aput-byte v23, v12, v13
 
-    if-ne v13, v0, :cond_1b3
+    const/16 v13, 0xb
 
-    if-eqz v4, :cond_1a2
+    const/16 v23, 0x38
 
-    div-int/lit8 v2, v6, 0x8
+    aput-byte v23, v12, v13
 
-    mul-int/2addr v2, v5
+    const/16 v13, 0xc
 
-    int-to-long v2, v2
+    const/16 v23, -0x65
 
-    cmp-long v2, v10, v2
+    aput-byte v23, v12, v13
 
-    if-ltz v2, :cond_1a2
+    const/16 v13, 0xd
 
-    div-int/lit8 v2, v6, 0x8
+    const/16 v23, 0x71
 
-    mul-int/2addr v2, v5
+    aput-byte v23, v12, v13
 
-    int-to-long v2, v2
+    invoke-static {v11, v12}, Ljava/util/Arrays;->equals([B[B)Z
 
-    rem-long v2, v10, v2
+    move-result v11
 
-    const-wide/16 v14, 0x0
+    if-eqz v11, :cond_2ce
 
-    cmp-long v2, v2, v14
+    if-eq v10, v8, :cond_2d6
 
-    if-eqz v2, :cond_1aa
+    :cond_2ce
+    new-instance v4, Ljava/io/IOException;
 
-    :cond_1a2
-    new-instance v2, Ljava/io/IOException;
+    const-string v5, "Unsupported extensible WAV subtype/valid bits"
 
-    const-string v3, "Invalid WAV data"
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+    throw v4
+    :try_end_2d6
+    .catchall {:try_start_2f .. :try_end_2d6} :catchall_2a
 
-    throw v2
+    .line 30
+    :cond_2d6
+    :try_start_2d6
+    invoke-static {v6, v7, v8}, Lcom/nextmotion/EditorsHubAudioStream;->format(III)V
+    :try_end_2d9
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_2d6 .. :try_end_2d9} :catch_2fa
+    .catchall {:try_start_2d6 .. :try_end_2d9} :catchall_2a
 
-    :cond_1aa
-    new-instance v3, Lcom/nextmotion/EditorsHubAudioStream$Info;
+    const/4 v10, 0x1
 
-    invoke-direct/range {v3 .. v11}, Lcom/nextmotion/EditorsHubAudioStream$Info;-><init>(IIIIJJ)V
-    :try_end_1af
-    .catchall {:try_start_166 .. :try_end_1af} :catchall_31
+    if-eq v9, v10, :cond_2df
 
-    .line 26
-    invoke-virtual {v12}, Ljava/io/RandomAccessFile;->close()V
+    const/4 v10, 0x3
 
-    return-object v3
+    if-ne v9, v10, :cond_2f2
 
-    .line 24
-    :cond_1b3
-    :try_start_1b3
-    invoke-virtual {v12, v14, v15}, Ljava/io/RandomAccessFile;->seek(J)V
-    :try_end_1b6
-    .catchall {:try_start_1b3 .. :try_end_1b6} :catchall_31
+    :cond_2df
+    const/4 v10, 0x3
 
-    goto/16 :goto_60
+    if-ne v9, v10, :cond_2e6
+
+    const/16 v10, 0x20
+
+    if-ne v8, v10, :cond_2f2
+
+    :cond_2e6
+    :try_start_2e6
+    div-int/lit8 v10, v8, 0x8
+
+    mul-int/2addr v10, v7
+
+    if-ne v4, v10, :cond_2f2
+
+    int-to-long v10, v6
+
+    int-to-long v12, v4
+
+    mul-long/2addr v10, v12
+
+    cmp-long v4, v26, v10
+
+    if-eqz v4, :cond_35f
+
+    :cond_2f2
+    new-instance v4, Ljava/io/IOException;
+
+    const-string v5, "Unsupported WAV encoding or alignment"
+
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v4
+
+    :catch_2fa
+    move-exception v4
+
+    new-instance v5, Ljava/io/IOException;
+
+    invoke-virtual {v4}, Ljava/lang/IllegalArgumentException;->getMessage()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-direct {v5, v4}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v5
+
+    .line 31
+    :cond_305
+    const v4, 0x64617461
+
+    move/from16 v0, v23
+
+    if-ne v0, v4, :cond_35f
+
+    if-eqz v6, :cond_330
+
+    div-int/lit8 v4, v8, 0x8
+
+    mul-int/2addr v4, v7
+
+    int-to-long v4, v4
+
+    cmp-long v4, v12, v4
+
+    if-ltz v4, :cond_330
+
+    div-int/lit8 v4, v8, 0x8
+
+    mul-int/2addr v4, v7
+
+    int-to-long v4, v4
+
+    rem-long v4, v12, v4
+
+    const-wide/16 v18, 0x0
+
+    cmp-long v4, v4, v18
+
+    if-nez v4, :cond_330
+
+    div-int/lit8 v4, v8, 0x8
+
+    mul-int/2addr v4, v7
+
+    int-to-long v4, v4
+
+    div-long v4, v12, v4
+
+    invoke-static {v7, v8}, Lcom/nextmotion/EditorsHubAudioStream;->maxFrames(II)J
+
+    move-result-wide v18
+
+    cmp-long v4, v4, v18
+
+    if-lez v4, :cond_338
+
+    :cond_330
+    new-instance v4, Ljava/io/IOException;
+
+    const-string v5, "Invalid WAV data"
+
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v4
+
+    :cond_338
+    if-eqz v20, :cond_356
+
+    cmp-long v4, v14, v12
+
+    if-nez v4, :cond_34e
+
+    const-wide/16 v4, 0x0
+
+    cmp-long v4, v16, v4
+
+    if-eqz v4, :cond_356
+
+    div-int/lit8 v4, v8, 0x8
+
+    mul-int/2addr v4, v7
+
+    int-to-long v4, v4
+
+    div-long v4, v12, v4
+
+    cmp-long v4, v16, v4
+
+    if-eqz v4, :cond_356
+
+    :cond_34e
+    new-instance v4, Ljava/io/IOException;
+
+    const-string v5, "RF64 sample/data count mismatch"
+
+    invoke-direct {v4, v5}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v4
+
+    :cond_356
+    new-instance v5, Lcom/nextmotion/EditorsHubAudioStream$Info;
+
+    invoke-direct/range {v5 .. v13}, Lcom/nextmotion/EditorsHubAudioStream$Info;-><init>(IIIIJJ)V
+    :try_end_35b
+    .catchall {:try_start_2e6 .. :try_end_35b} :catchall_2a
+
+    .line 34
+    invoke-virtual/range {v21 .. v21}, Ljava/io/RandomAccessFile;->close()V
+
+    return-object v5
+
+    .line 32
+    :cond_35f
+    :try_start_35f
+    move-object/from16 v0, v21
+
+    move-wide/from16 v1, v24
+
+    invoke-virtual {v0, v1, v2}, Ljava/io/RandomAccessFile;->seek(J)V
+    :try_end_366
+    .catchall {:try_start_35f .. :try_end_366} :catchall_2a
+
+    move v4, v5
+
+    goto/16 :goto_170
+
+    :cond_369
+    move-wide/from16 v16, v4
+
+    move-wide/from16 v18, v6
+
+    goto/16 :goto_122
 .end method
 
 .method private static le16(Ljava/io/DataOutputStream;I)V
@@ -1070,7 +1677,7 @@
     .end annotation
 
     .prologue
-    .line 66
+    .line 77
     invoke-virtual {p0, p1}, Ljava/io/DataOutputStream;->writeByte(I)V
 
     shr-int/lit8 v0, p1, 0x8
@@ -1089,7 +1696,7 @@
     .end annotation
 
     .prologue
-    .line 67
+    .line 78
     long-to-int v0, p1
 
     invoke-static {p0, v0}, Lcom/nextmotion/EditorsHubAudioStream;->le16(Ljava/io/DataOutputStream;I)V
@@ -1105,20 +1712,79 @@
     return-void
 .end method
 
-.method public static maxFrames(II)J
+.method private static le64(Ljava/io/DataOutputStream;J)V
     .registers 6
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
 
     .prologue
-    .line 44
-    const-wide v0, 0xffffffc2L
+    .line 74
+    invoke-static {p0, p1, p2}, Lcom/nextmotion/EditorsHubAudioStream;->le32(Ljava/io/DataOutputStream;J)V
 
-    div-int/lit8 v2, p1, 0x8
+    const/16 v0, 0x20
 
-    mul-int/2addr v2, p0
+    ushr-long v0, p1, v0
 
-    int-to-long v2, v2
+    invoke-static {p0, v0, v1}, Lcom/nextmotion/EditorsHubAudioStream;->le32(Ljava/io/DataOutputStream;J)V
 
-    div-long/2addr v0, v2
+    return-void
+.end method
+
+.method public static maxFrames(II)J
+    .registers 8
+
+    .prologue
+    const/16 v1, 0x8
+
+    .line 52
+    const/4 v0, 0x1
+
+    if-lt p0, v0, :cond_15
+
+    if-gt p0, v1, :cond_15
+
+    if-eq p1, v1, :cond_1d
+
+    const/16 v0, 0x10
+
+    if-eq p1, v0, :cond_1d
+
+    const/16 v0, 0x18
+
+    if-eq p1, v0, :cond_1d
+
+    const/16 v0, 0x20
+
+    if-eq p1, v0, :cond_1d
+
+    :cond_15
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    const-string v1, "Invalid WAV layout"
+
+    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :cond_1d
+    const-wide/high16 v0, 0x10000000000000L
+
+    const-wide v2, 0x7fffffffffffff96L
+
+    div-int/lit8 v4, p1, 0x8
+
+    mul-int/2addr v4, p0
+
+    int-to-long v4, v4
+
+    div-long/2addr v2, v4
+
+    invoke-static {v0, v1, v2, v3}, Ljava/lang/Math;->min(JJ)J
+
+    move-result-wide v0
 
     return-wide v0
 .end method
@@ -1134,7 +1800,7 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 61
+    .line 70
     if-lt p1, v0, :cond_7
 
     const/16 v1, 0x800
@@ -1190,7 +1856,7 @@
 
     iget-wide v0, v0, Lcom/nextmotion/EditorsHubAudioStream$Info;->frames:J
     :try_end_33
-    .catchall {:try_start_2b .. :try_end_33} :catchall_7a
+    .catchall {:try_start_2b .. :try_end_33} :catchall_82
 
     cmp-long v0, v2, v0
 
@@ -1230,32 +1896,42 @@
     invoke-interface/range {v0 .. v5}, Lcom/nextmotion/EditorsHubAudioStream$Progress;->update(Ljava/lang/String;JJ)V
 
     :cond_55
-    int-to-long v0, p1
+    add-int/lit8 v0, p1, -0x1
 
-    mul-long/2addr v0, v2
+    long-to-double v4, v2
 
-    iget-object v4, v8, Lcom/nextmotion/EditorsHubAudioStream$Reader;->info:Lcom/nextmotion/EditorsHubAudioStream$Info;
+    iget-object v1, v8, Lcom/nextmotion/EditorsHubAudioStream$Reader;->info:Lcom/nextmotion/EditorsHubAudioStream$Info;
 
-    iget-wide v4, v4, Lcom/nextmotion/EditorsHubAudioStream$Info;->frames:J
+    iget-wide v10, v1, Lcom/nextmotion/EditorsHubAudioStream$Info;->frames:J
 
-    div-long/2addr v0, v4
+    long-to-double v10, v10
 
-    long-to-int v1, v0
+    div-double/2addr v4, v10
+
+    int-to-double v10, p1
+
+    mul-double/2addr v4, v10
+
+    double-to-int v1, v4
+
+    invoke-static {v0, v1}, Ljava/lang/Math;->min(II)I
+
+    move-result v1
 
     const/4 v0, 0x0
 
-    :goto_5e
+    :goto_66
     iget-object v4, v8, Lcom/nextmotion/EditorsHubAudioStream$Reader;->info:Lcom/nextmotion/EditorsHubAudioStream$Info;
 
     iget v4, v4, Lcom/nextmotion/EditorsHubAudioStream$Info;->channels:I
 
-    if-lt v0, v4, :cond_66
+    if-lt v0, v4, :cond_6e
 
     add-long/2addr v2, v6
 
     goto :goto_2f
 
-    :cond_66
+    :cond_6e
     aget v4, v9, v1
 
     invoke-virtual {v8, v2, v3, v0}, Lcom/nextmotion/EditorsHubAudioStream$Reader;->sample(JI)D
@@ -1273,14 +1949,14 @@
     move-result v4
 
     aput v4, v9, v1
-    :try_end_77
-    .catchall {:try_start_40 .. :try_end_77} :catchall_7a
+    :try_end_7f
+    .catchall {:try_start_40 .. :try_end_7f} :catchall_82
 
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_5e
+    goto :goto_66
 
-    :catchall_7a
+    :catchall_82
     move-exception v0
 
     invoke-virtual {v8}, Lcom/nextmotion/EditorsHubAudioStream$Reader;->close()V
@@ -1297,7 +1973,7 @@
     .end annotation
 
     .prologue
-    .line 64
+    .line 75
     invoke-virtual {p0}, Ljava/io/RandomAccessFile;->readUnsignedByte()I
 
     move-result v0
@@ -1322,7 +1998,7 @@
     .end annotation
 
     .prologue
-    .line 65
+    .line 76
     invoke-static {p0}, Lcom/nextmotion/EditorsHubAudioStream;->u16(Ljava/io/RandomAccessFile;)I
 
     move-result v0
@@ -1342,4 +2018,150 @@
     or-long/2addr v0, v2
 
     return-wide v0
+.end method
+
+.method private static u64(Ljava/io/RandomAccessFile;)J
+    .registers 7
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    .prologue
+    .line 73
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubAudioStream;->u32(Ljava/io/RandomAccessFile;)J
+
+    move-result-wide v0
+
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubAudioStream;->u32(Ljava/io/RandomAccessFile;)J
+
+    move-result-wide v2
+
+    const-wide/32 v4, 0x7fffffff
+
+    cmp-long v4, v2, v4
+
+    if-lez v4, :cond_17
+
+    new-instance v0, Ljava/io/IOException;
+
+    const-string v1, "Unsigned RF64 size exceeds signed file positioning"
+
+    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :cond_17
+    const/16 v4, 0x20
+
+    shl-long/2addr v2, v4
+
+    or-long/2addr v0, v2
+
+    return-wide v0
+.end method
+
+.method public static waveHeader([BI)Z
+    .registers 9
+
+    .prologue
+    const/4 v6, 0x3
+
+    const/4 v5, 0x2
+
+    const/4 v1, 0x0
+
+    const/16 v4, 0x46
+
+    const/4 v0, 0x1
+
+    .line 17
+    const/16 v2, 0xc
+
+    if-lt p1, v2, :cond_54
+
+    array-length v2, p0
+
+    const/16 v3, 0xc
+
+    if-lt v2, v3, :cond_54
+
+    aget-byte v2, p0, v1
+
+    const/16 v3, 0x52
+
+    if-ne v2, v3, :cond_54
+
+    aget-byte v2, p0, v0
+
+    const/16 v3, 0x49
+
+    if-ne v2, v3, :cond_23
+
+    aget-byte v2, p0, v5
+
+    if-ne v2, v4, :cond_23
+
+    aget-byte v2, p0, v6
+
+    if-eq v2, v4, :cond_33
+
+    :cond_23
+    aget-byte v2, p0, v0
+
+    if-ne v2, v4, :cond_54
+
+    aget-byte v2, p0, v5
+
+    const/16 v3, 0x36
+
+    if-ne v2, v3, :cond_54
+
+    aget-byte v2, p0, v6
+
+    const/16 v3, 0x34
+
+    if-ne v2, v3, :cond_54
+
+    :cond_33
+    const/16 v2, 0x8
+
+    aget-byte v2, p0, v2
+
+    const/16 v3, 0x57
+
+    if-ne v2, v3, :cond_54
+
+    const/16 v2, 0x9
+
+    aget-byte v2, p0, v2
+
+    const/16 v3, 0x41
+
+    if-ne v2, v3, :cond_54
+
+    const/16 v2, 0xa
+
+    aget-byte v2, p0, v2
+
+    const/16 v3, 0x56
+
+    if-ne v2, v3, :cond_54
+
+    const/16 v2, 0xb
+
+    aget-byte v2, p0, v2
+
+    const/16 v3, 0x45
+
+    if-ne v2, v3, :cond_54
+
+    :goto_53
+    return v0
+
+    :cond_54
+    move v0, v1
+
+    goto :goto_53
 .end method

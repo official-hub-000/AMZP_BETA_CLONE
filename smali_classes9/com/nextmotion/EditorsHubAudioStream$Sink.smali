@@ -39,7 +39,7 @@
     .end annotation
 
     .prologue
-    .line 51
+    .line 60
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     const/16 v0, 0x10
@@ -67,7 +67,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioStream$Sink;->file:Ljava/io/RandomAccessFile;
 
-    const/16 v1, 0x44
+    const/16 v1, 0x68
 
     new-array v1, v1, [B
 
@@ -93,7 +93,7 @@
     .registers 3
 
     .prologue
-    .line 54
+    .line 63
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioStream$Sink;->bytes:J
 
     return-wide v0
@@ -108,7 +108,7 @@
     .end annotation
 
     .prologue
-    .line 55
+    .line 64
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioStream$Sink;->file:Ljava/io/RandomAccessFile;
 
     invoke-virtual {v0}, Ljava/io/RandomAccessFile;->close()V
@@ -117,7 +117,7 @@
 .end method
 
 .method public finish()V
-    .registers 11
+    .registers 13
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/io/IOException;
@@ -125,14 +125,16 @@
     .end annotation
 
     .prologue
-    const-wide/16 v8, 0x0
+    const/4 v6, 0x1
 
-    .line 53
+    const-wide/16 v10, 0x0
+
+    .line 62
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioStream$Sink;->bytes:J
 
-    cmp-long v0, v0, v8
+    cmp-long v0, v0, v10
 
-    if-eqz v0, :cond_14
+    if-eqz v0, :cond_15
 
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioStream$Sink;->bytes:J
 
@@ -144,11 +146,11 @@
 
     rem-long/2addr v0, v2
 
-    cmp-long v0, v0, v8
+    cmp-long v0, v0, v10
 
-    if-eqz v0, :cond_1c
+    if-eqz v0, :cond_1d
 
-    :cond_14
+    :cond_15
     new-instance v0, Ljava/io/IOException;
 
     const-string v1, "Empty or incomplete decoded audio"
@@ -157,10 +159,10 @@
 
     throw v0
 
-    :cond_1c
+    :cond_1d
     new-instance v0, Ljava/io/ByteArrayOutputStream;
 
-    const/16 v1, 0x44
+    const/16 v1, 0x68
 
     invoke-direct {v0, v1}, Ljava/io/ByteArrayOutputStream;-><init>(I)V
 
@@ -172,19 +174,19 @@
 
     iget-wide v4, p0, Lcom/nextmotion/EditorsHubAudioStream$Sink;->bytes:J
 
-    iget v6, p0, Lcom/nextmotion/EditorsHubAudioStream$Sink;->channels:I
+    iget v7, p0, Lcom/nextmotion/EditorsHubAudioStream$Sink;->channels:I
 
-    mul-int/lit8 v6, v6, 0x2
+    mul-int/lit8 v7, v7, 0x2
 
-    int-to-long v6, v6
+    int-to-long v8, v7
 
-    div-long/2addr v4, v6
+    div-long/2addr v4, v8
 
-    invoke-static/range {v0 .. v5}, Lcom/nextmotion/EditorsHubAudioStream;->header(Ljava/io/OutputStream;IIIJ)V
+    invoke-static/range {v0 .. v6}, Lcom/nextmotion/EditorsHubAudioStream;->access$0(Ljava/io/OutputStream;IIIJZ)V
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAudioStream$Sink;->file:Ljava/io/RandomAccessFile;
 
-    invoke-virtual {v1, v8, v9}, Ljava/io/RandomAccessFile;->seek(J)V
+    invoke-virtual {v1, v10, v11}, Ljava/io/RandomAccessFile;->seek(J)V
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAudioStream$Sink;->file:Ljava/io/RandomAccessFile;
 
@@ -202,9 +204,7 @@
 
     invoke-virtual {v0}, Ljava/io/FileDescriptor;->sync()V
 
-    const/4 v0, 0x1
-
-    iput-boolean v0, p0, Lcom/nextmotion/EditorsHubAudioStream$Sink;->finished:Z
+    iput-boolean v6, p0, Lcom/nextmotion/EditorsHubAudioStream$Sink;->finished:Z
 
     return-void
 .end method
@@ -218,7 +218,7 @@
     .end annotation
 
     .prologue
-    .line 52
+    .line 61
     invoke-static {}, Lcom/nextmotion/EditorsHubAudioStream;->cancel()V
 
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubAudioStream$Sink;->finished:Z
@@ -258,7 +258,7 @@
     :cond_20
     new-instance v0, Ljava/io/IOException;
 
-    const-string v1, "Decoded audio exceeds RIFF WAV size"
+    const-string v1, "Decoded audio exceeds safe 64-bit WAV size"
 
     invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 

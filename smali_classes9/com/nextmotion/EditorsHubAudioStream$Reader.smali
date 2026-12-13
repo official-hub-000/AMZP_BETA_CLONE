@@ -41,7 +41,7 @@
     .end annotation
 
     .prologue
-    .line 30
+    .line 38
     const/16 v0, 0x400
 
     invoke-direct {p0, p1, v0}, Lcom/nextmotion/EditorsHubAudioStream$Reader;-><init>(Ljava/io/File;I)V
@@ -58,15 +58,15 @@
     .end annotation
 
     .prologue
-    .line 31
+    .line 39
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 29
+    .line 37
     const-wide/16 v0, -0x1
 
     iput-wide v0, p0, Lcom/nextmotion/EditorsHubAudioStream$Reader;->first:J
 
-    .line 31
+    .line 39
     invoke-static {p1}, Lcom/nextmotion/EditorsHubAudioStream;->inspect(Ljava/io/File;)Lcom/nextmotion/EditorsHubAudioStream$Info;
 
     move-result-object v0
@@ -107,7 +107,7 @@
     .end annotation
 
     .prologue
-    .line 31
+    .line 39
     invoke-direct {p0, p1, p2}, Lcom/nextmotion/EditorsHubAudioStream$Reader;-><init>(Ljava/io/File;I)V
 
     return-void
@@ -124,7 +124,7 @@
     .end annotation
 
     .prologue
-    .line 42
+    .line 50
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAudioStream$Reader;->file:Ljava/io/RandomAccessFile;
 
     invoke-virtual {v0}, Ljava/io/RandomAccessFile;->close()V
@@ -143,7 +143,7 @@
     .prologue
     const-wide/16 v2, 0x0
 
-    .line 33
+    .line 41
     cmp-long v0, p1, v2
 
     if-ltz v0, :cond_16
@@ -167,11 +167,11 @@
     :cond_16
     const-wide/16 v0, 0x0
 
-    .line 40
+    .line 48
     :goto_18
     return-wide v0
 
-    .line 34
+    .line 42
     :cond_19
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioStream$Reader;->first:J
 
@@ -270,7 +270,7 @@
 
     invoke-virtual {v0, v1, v2, v3}, Ljava/io/RandomAccessFile;->readFully([BII)V
 
-    .line 35
+    .line 43
     :cond_6f
     iget-wide v0, p0, Lcom/nextmotion/EditorsHubAudioStream$Reader;->first:J
 
@@ -294,7 +294,7 @@
 
     add-int/2addr v0, v1
 
-    .line 36
+    .line 44
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAudioStream$Reader;->info:Lcom/nextmotion/EditorsHubAudioStream$Info;
 
     iget v1, v1, Lcom/nextmotion/EditorsHubAudioStream$Info;->bits:I
@@ -319,7 +319,7 @@
 
     goto :goto_18
 
-    .line 37
+    .line 45
     :cond_96
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAudioStream$Reader;->info:Lcom/nextmotion/EditorsHubAudioStream$Info;
 
@@ -355,7 +355,7 @@
 
     goto/16 :goto_18
 
-    .line 38
+    .line 46
     :cond_b4
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAudioStream$Reader;->info:Lcom/nextmotion/EditorsHubAudioStream$Info;
 
@@ -401,7 +401,7 @@
 
     goto/16 :goto_18
 
-    .line 39
+    .line 47
     :cond_dc
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAudioStream$Reader;->cache:[B
 
@@ -443,7 +443,7 @@
 
     or-int/2addr v0, v1
 
-    .line 40
+    .line 48
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAudioStream$Reader;->info:Lcom/nextmotion/EditorsHubAudioStream$Info;
 
     iget v1, v1, Lcom/nextmotion/EditorsHubAudioStream$Info;->format:I
