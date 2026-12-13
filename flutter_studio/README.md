@@ -24,7 +24,14 @@ is **EditorsHub Next**. It can coexist with the legacy app.
   Unknown schemas/corrupt documents are surfaced, never silently rewritten.
 - Original Dart scene engine: rectangle, ellipse, text and photo layers; normalized
   position, scale, rotation, opacity, layer visibility/lock/order/duplication,
-  frame-accurate trim and linear transform keyframes. Undo/redo snapshots.
+  frame-accurate trim and per-segment linear/quadratic/smoothstep/hold transform
+  keyframes. Undo/redo snapshots preserve all scene properties.
+- Real Normal/Multiply/Screen/Overlay/Add layer blending, ellipse/rounded-rectangle
+  clip masks and nondestructive brightness/contrast/saturation. Preview, thumbnail,
+  PNG and MP4 frame rendering use the same compositor. Adjustment parameters and
+  clip masks are static per layer, not animated/freehand masks or a full effect stack.
+- New scene files use schema 2; schema 1 loads with identity defaults. Old preview
+  versions intentionally reject schema 2 rather than silently dropping effects.
 - Drag objects in the canvas; tap to select; double-tap or use the inspector to
   edit. Add keyframes, seek, then edit transforms to animate them. Playback is a
   Flutter ticker rendering the same scene graph used by export.
@@ -44,7 +51,7 @@ is **EditorsHub Next**. It can coexist with the legacy app.
 
 A full replacement needs substantial additional development: video and audio
 source tracks, waveform/scrubbing/audio synchronization, audio mixing/export,
-advanced effects/masks/blending, easing graph editing, text shaping controls and
+advanced effects/freeform masks, easing graph editing, text shaping controls and
 fonts, vector import, 3D, AI tools, legacy project conversion, media relinking,
 portable project import/export,
 production signing/release engineering, accessibility/device/performance coverage.
@@ -108,3 +115,11 @@ included. Existing EditorsHub feature parity is still substantially unfinished.
 The 0.3.0 implementation adds profile/preferences persistence and project
 rename/duplicate tests; Android integration also reloads local preferences after
 remounting the Flutter app. That is not Android process-death qualification.
+
+## 0.4.0 compositing increment
+
+Adds actual compositing/color/clip-mask/easing engine behavior and inspector
+controls, plus a keyboard-aware creation bottom sheet. This does not complete
+video/audio source editing, advanced effects, original project conversion or
+exact Aurea screen parity. See `docs/flutter-studio-0.4.0-validation.md` for the
+exact tested source/run and limitations. The original app and drafts are intact.

@@ -27,7 +27,7 @@ per-command tracing under the baseline above.
 | Home/project library | ProjectsTab, welcome header, compact recents | Create/open/delete/search and actual thumbnails exist. 0.3.0 source adopts header/dock and five-tab shell; no exact whole-screen parity claim. |
 | Project duplicate/rename | Project options action sheet/menu | Added real duplicate/rename with unique document IDs and preserved layer/keyframe state; must pass UI/native-save tests. Current popup remains Material rather than source Cupertino sheet. |
 | Advanced project selection/folders/sharing | Project library menus | Not implemented. Need explicit multi-selection/folder model and portable format, not a decorative menu. |
-| New project/aspect/resolution/fps | NewProjectSheet | Current aspect/background/duration/fps controls work within engine limits. Source bottom-sheet layout and capability-qualified resolutions/fps still need porting. |
+| New project/aspect/resolution/fps | NewProjectSheet | Current aspect/background/duration/fps controls work within engine limits. 0.4.0 uses a keyboard-aware bottom sheet; internal source form fidelity and capability-qualified resolutions/fps remain open. |
 | Video source import/decode | Media shortcut / editor add layer | Missing. Current media import accepts photos only and says so. Establish source-PTS trim, decoding and resource lifecycle first. |
 | Timeline video editing | EditorScreen / TimelineView | Current scene-layer trim/order/seek/playback are a foundation, not video clip parity. Split/ripple/multiclip/audio-sync still missing. |
 | Audio source tracks and sound export | Audio layer inspector / transport | Missing. Silent MP4 is explicitly labelled; no pretend waveform/mute/mix controls. |
@@ -35,8 +35,8 @@ per-command tracing under the baseline above.
 | Raster photo adjustments/crop/filter workflows | Source sheets/inspectors, EditorsHub extension routes | Native-baseline command inventory and dedicated implementation still needed. Current scene transforms are not destructive crop, healing or tonal-adjustment parity. |
 | Text authoring | Text inspector / text animation sheets | Basic editable text, transforms and linear keyframes exist. Typography/fonts/advanced animators need inventory and implementation. |
 | Vector shapes | Add layer / shape picker | Rectangle and ellipse only. Retained native shape catalog, editable paths/gradients require new implementations. |
-| Transform/keyframe editing | Compact inspector / curves / timeline | Position/scale/rotation/opacity and linear keys work. Easing curves, graph editing and source inspector layout remain open. |
-| Effects, blending and masks | Effect browser / parameter sheets | Not implemented in new engine. Catalog labels are not render implementations or parity. |
+| Transform/keyframe editing | Compact inspector / curves / timeline | Position/scale/rotation/opacity and linear, quadratic, smoothstep and hold segments work in 0.4.0. Bezier handles/graph editing and exact source inspector layout remain open. |
+| Effects, blending and masks | Effect browser / parameter sheets | 0.4.0 adds real five-mode blending, ellipse/rounded clip masks and RGB brightness/contrast/saturation. Full effect stacks, animated adjustments, feather/freeform masks and the legacy catalog remain open. |
 | 3D/Labs/camera/material workflows | Scene3D and layer inspectors | Not implemented. No source templates imported that depend on unsupported render types. |
 | Undo/redo and draft persistence | Editor command bar and controller | Scene snapshots/autosave/private atomic project storage exist. Native format conversion and process-death recovery need qualification. |
 | Export/save destinations | Export sheets | Real PNG and silent H264 MP4 exist; source dialog parity, audio/video inputs, device capability negotiation and long export stress remain open. |

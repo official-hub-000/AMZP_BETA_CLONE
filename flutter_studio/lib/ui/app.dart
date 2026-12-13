@@ -1080,116 +1080,116 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
     final c = Theme.of(context).colorScheme;
     final dims = [(1280, 720), (720, 1280), (720, 720), (720, 900)][aspect];
     final form = ConstrainedBox(
-        constraints: BoxConstraints(
-          maxWidth: 460,
-          maxHeight: MediaQuery.sizeOf(context).height * .9,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Padding(
-              padding: EdgeInsets.fromLTRB(20, 16, 8, 8),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      widget.photo ? 'Photo canvas' : 'New project',
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
+      constraints: BoxConstraints(
+        maxWidth: 460,
+        maxHeight: MediaQuery.sizeOf(context).height * .9,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: EdgeInsets.fromLTRB(20, 16, 8, 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    widget.photo ? 'Photo canvas' : 'New project',
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
-                  IconButton(
-                    tooltip: 'Cancel creation',
-                    onPressed: () => Navigator.pop(context),
-                    icon: Icon(Icons.close),
-                  ),
-                ],
-              ),
+                ),
+                IconButton(
+                  tooltip: 'Cancel creation',
+                  onPressed: () => Navigator.pop(context),
+                  icon: Icon(Icons.close),
+                ),
+              ],
             ),
-            Flexible(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(20, 0, 20, 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      widget.photo
-                          ? 'Build a photo composition with layers.'
-                          : 'Animate shapes, text and photos. MP4 export is silent.',
-                      style: Theme.of(context).textTheme.bodySmall,
+          ),
+          Flexible(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.fromLTRB(20, 0, 20, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    widget.photo
+                        ? 'Build a photo composition with layers.'
+                        : 'Animate shapes, text and photos. MP4 export is silent.',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  SizedBox(height: 18),
+                  TextField(
+                    controller: name,
+                    maxLength: 80,
+                    decoration: InputDecoration(labelText: 'Project name'),
+                  ),
+                  SizedBox(height: 16),
+                  Text(
+                    'ASPECT RATIO',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 1,
+                      color: c.onSurfaceVariant,
                     ),
-                    SizedBox(height: 18),
-                    TextField(
-                      controller: name,
-                      maxLength: 80,
-                      decoration: InputDecoration(labelText: 'Project name'),
-                    ),
-                    SizedBox(height: 16),
-                    Text(
-                      'ASPECT RATIO',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 1,
-                        color: c.onSurfaceVariant,
-                      ),
-                    ),
-                    SizedBox(height: 10),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: List.generate(
-                        4,
-                        (i) => Expanded(
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 2),
-                            child: Semantics(
-                              button: true,
-                              selected: aspect == i,
-                              label:
-                                  'Aspect ratio ${['16:9', '9:16', '1:1', '4:5'][i]}',
-                              excludeSemantics: true,
-                              child: InkWell(
-                                key: ValueKey('aspect-$i'),
-                                onTap: () => setState(() => aspect = i),
-                                borderRadius: BorderRadius.circular(10),
-                                child: Padding(
-                                  padding: EdgeInsets.symmetric(vertical: 10),
-                                  child: Column(
-                                    children: [
-                                      SizedBox(
-                                        height: 32,
-                                        child: Center(
-                                          child: Container(
-                                            width: [32.0, 18.0, 28.0, 24.0][i],
-                                            height: [18.0, 32.0, 28.0, 30.0][i],
-                                            decoration: BoxDecoration(
+                  ),
+                  SizedBox(height: 10),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: List.generate(
+                      4,
+                      (i) => Expanded(
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 2),
+                          child: Semantics(
+                            button: true,
+                            selected: aspect == i,
+                            label:
+                                'Aspect ratio ${['16:9', '9:16', '1:1', '4:5'][i]}',
+                            excludeSemantics: true,
+                            child: InkWell(
+                              key: ValueKey('aspect-$i'),
+                              onTap: () => setState(() => aspect = i),
+                              borderRadius: BorderRadius.circular(10),
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(vertical: 10),
+                                child: Column(
+                                  children: [
+                                    SizedBox(
+                                      height: 32,
+                                      child: Center(
+                                        child: Container(
+                                          width: [32.0, 18.0, 28.0, 24.0][i],
+                                          height: [18.0, 32.0, 28.0, 30.0][i],
+                                          decoration: BoxDecoration(
+                                            color: aspect == i
+                                                ? c.primaryContainer
+                                                : null,
+                                            borderRadius: BorderRadius.circular(
+                                              5,
+                                            ),
+                                            border: Border.all(
                                               color: aspect == i
-                                                  ? c.primaryContainer
-                                                  : null,
-                                              borderRadius:
-                                                  BorderRadius.circular(5),
-                                              border: Border.all(
-                                                color: aspect == i
-                                                    ? c.primary
-                                                    : c.onSurfaceVariant,
-                                                width: aspect == i ? 2 : 1,
-                                              ),
+                                                  ? c.primary
+                                                  : c.onSurfaceVariant,
+                                              width: aspect == i ? 2 : 1,
                                             ),
                                           ),
                                         ),
                                       ),
-                                      SizedBox(height: 8),
-                                      Text(
-                                        ['16:9', '9:16', '1:1', '4:5'][i],
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w600,
-                                          color: aspect == i
-                                              ? c.primary
-                                              : c.onSurface,
-                                        ),
+                                    ),
+                                    SizedBox(height: 8),
+                                    Text(
+                                      ['16:9', '9:16', '1:1', '4:5'][i],
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                        color: aspect == i
+                                            ? c.primary
+                                            : c.onSurface,
                                       ),
-                                    ],
-                                  ),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ),
@@ -1197,163 +1197,170 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
                         ),
                       ),
                     ),
-                    SizedBox(height: 16),
-                    StudioPanel(
-                      child: Row(
-                        children: [
-                          Icon(Icons.crop_free, size: 20, color: c.primary),
-                          SizedBox(width: 12),
-                          Expanded(
-                            child: Text(
-                              '${dims.$1} × ${dims.$2} pixels\n720p-class canvas',
-                              style: Theme.of(context).textTheme.bodySmall,
-                            ),
+                  ),
+                  SizedBox(height: 16),
+                  StudioPanel(
+                    child: Row(
+                      children: [
+                        Icon(Icons.crop_free, size: 20, color: c.primary),
+                        SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            '${dims.$1} × ${dims.$2} pixels\n720p-class canvas',
+                            style: Theme.of(context).textTheme.bodySmall,
                           ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(height: 20),
-                    Text(
-                      'FRAME RATE',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 1,
-                        color: c.onSurfaceVariant,
-                      ),
-                    ),
-                    SizedBox(height: 10),
-                    SegmentedButton<int>(
-                      segments: [
-                        ButtonSegment(value: 24, label: Text('24 fps')),
-                        ButtonSegment(value: 30, label: Text('30 fps')),
+                        ),
                       ],
-                      selected: {fps},
-                      onSelectionChanged: (v) => setState(() => fps = v.single),
                     ),
-                    SizedBox(height: 16),
-                    DropdownButtonFormField<int>(
-                      isExpanded: true,
-                      initialValue: seconds,
-                      decoration: InputDecoration(labelText: 'Scene duration'),
-                      items: [3, 5, 10, 15]
-                          .map(
-                            (v) => DropdownMenuItem(
-                              value: v,
-                              child: Text('$v seconds'),
-                            ),
-                          )
-                          .toList(),
-                      onChanged: (v) => setState(() => seconds = v!),
+                  ),
+                  SizedBox(height: 20),
+                  Text(
+                    'FRAME RATE',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 1,
+                      color: c.onSurfaceVariant,
                     ),
-                    SizedBox(height: 20),
-                    Text(
-                      'BACKGROUND',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 1,
-                        color: c.onSurfaceVariant,
-                      ),
+                  ),
+                  SizedBox(height: 10),
+                  SegmentedButton<int>(
+                    segments: [
+                      ButtonSegment(value: 24, label: Text('24 fps')),
+                      ButtonSegment(value: 30, label: Text('30 fps')),
+                    ],
+                    selected: {fps},
+                    onSelectionChanged: (v) => setState(() => fps = v.single),
+                  ),
+                  SizedBox(height: 16),
+                  DropdownButtonFormField<int>(
+                    isExpanded: true,
+                    initialValue: seconds,
+                    decoration: InputDecoration(labelText: 'Scene duration'),
+                    items: [3, 5, 10, 15]
+                        .map(
+                          (v) => DropdownMenuItem(
+                            value: v,
+                            child: Text('$v seconds'),
+                          ),
+                        )
+                        .toList(),
+                    onChanged: (v) => setState(() => seconds = v!),
+                  ),
+                  SizedBox(height: 20),
+                  Text(
+                    'BACKGROUND',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 1,
+                      color: c.onSurfaceVariant,
                     ),
-                    SizedBox(height: 10),
-                    Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
-                      children:
-                          [
-                                (StudioDesign.graphite, 'Graphite'),
-                                (Colors.white, 'White'),
-                                (Color(0xffedeff3), 'Light grey'),
-                                (Color(0xff13965b), 'Green'),
-                                (Color(0xff296bd5), 'Blue'),
-                              ]
-                              .map(
-                                (entry) => Tooltip(
-                                  message: entry.$2,
-                                  child: Semantics(
-                                    button: true,
-                                    selected: background == entry.$1,
-                                    label: 'Background ${entry.$2}',
-                                    child: InkWell(
-                                      onTap: () =>
-                                          setState(() => background = entry.$1),
-                                      borderRadius: BorderRadius.circular(22),
-                                      child: Container(
-                                        width: 42,
-                                        height: 42,
-                                        decoration: BoxDecoration(
-                                          color: entry.$1,
-                                          shape: BoxShape.circle,
-                                          border: Border.all(
-                                            color: background == entry.$1
-                                                ? c.primary
-                                                : c.outline,
-                                            width: background == entry.$1
-                                                ? 3
-                                                : 1,
-                                          ),
+                  ),
+                  SizedBox(height: 10),
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 10,
+                    children:
+                        [
+                              (StudioDesign.graphite, 'Graphite'),
+                              (Colors.white, 'White'),
+                              (Color(0xffedeff3), 'Light grey'),
+                              (Color(0xff13965b), 'Green'),
+                              (Color(0xff296bd5), 'Blue'),
+                            ]
+                            .map(
+                              (entry) => Tooltip(
+                                message: entry.$2,
+                                child: Semantics(
+                                  button: true,
+                                  selected: background == entry.$1,
+                                  label: 'Background ${entry.$2}',
+                                  child: InkWell(
+                                    onTap: () =>
+                                        setState(() => background = entry.$1),
+                                    borderRadius: BorderRadius.circular(22),
+                                    child: Container(
+                                      width: 42,
+                                      height: 42,
+                                      decoration: BoxDecoration(
+                                        color: entry.$1,
+                                        shape: BoxShape.circle,
+                                        border: Border.all(
+                                          color: background == entry.$1
+                                              ? c.primary
+                                              : c.outline,
+                                          width: background == entry.$1 ? 3 : 1,
                                         ),
-                                        child: background == entry.$1
-                                            ? Icon(
-                                                Icons.check,
-                                                size: 20,
-                                                color:
-                                                    entry.$1.computeLuminance() >
-                                                        .4
-                                                    ? Colors.black
-                                                    : Colors.white,
-                                              )
-                                            : null,
                                       ),
+                                      child: background == entry.$1
+                                          ? Icon(
+                                              Icons.check,
+                                              size: 20,
+                                              color:
+                                                  entry.$1.computeLuminance() >
+                                                      .4
+                                                  ? Colors.black
+                                                  : Colors.white,
+                                            )
+                                          : null,
                                     ),
                                   ),
                                 ),
-                              )
-                              .toList(),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(20, 8, 20, 20),
-              child: Row(
-                children: [
-                  TextButton(
-                    onPressed: () => Navigator.pop(context),
-                    child: Text('Cancel'),
-                  ),
-                  SizedBox(width: 12),
-                  Expanded(
-                    child: FilledButton(
-                      onPressed: () {
-                        if (name.text.trim().isEmpty) return;
-                        Navigator.pop(
-                          context,
-                          StudioProject(
-                            id: newId(),
-                            name: name.text.trim(),
-                            width: dims.$1,
-                            height: dims.$2,
-                            fps: fps,
-                            frames: fps * seconds,
-                            background: background,
-                          ),
-                        );
-                      },
-                      child: Text('Create'),
-                    ),
+                              ),
+                            )
+                            .toList(),
                   ),
                 ],
               ),
             ),
-          ],
-        ),
-      );
+          ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(20, 8, 20, 20),
+            child: Row(
+              children: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: Text('Cancel'),
+                ),
+                SizedBox(width: 12),
+                Expanded(
+                  child: FilledButton(
+                    onPressed: () {
+                      if (name.text.trim().isEmpty) return;
+                      Navigator.pop(
+                        context,
+                        StudioProject(
+                          id: newId(),
+                          name: name.text.trim(),
+                          width: dims.$1,
+                          height: dims.$2,
+                          fps: fps,
+                          frames: fps * seconds,
+                          background: background,
+                        ),
+                      );
+                    },
+                    child: Text('Create'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
     if (widget.asSheet) {
-      return Padding(padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom), child: form);
+      return Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: form,
+      );
     }
-    return Dialog(insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24), child: form);
+    return Dialog(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+      child: form,
+    );
   }
 }
