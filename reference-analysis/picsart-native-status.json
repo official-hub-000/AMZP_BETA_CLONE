@@ -339,9 +339,57 @@
       },
       "endedEpoch": 1797184824.1417885,
       "checkpoint": "reference-checkpoints/picsart-arm64-v8a-libnative-filters.so.zip"
+    },
+    ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libpl_droidsonroids_gif.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797185556.0749714,
+      "inputSha256": "f99c1a89dd587b62287925d79065fe179dfe572c0625d231dfad9d2386b7e267",
+      "output": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libpl_droidsonroids_gif.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libpl_droidsonroids_gif.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797185557.1466892,
+        "discoveredFunctions": 304,
+        "processed": 304,
+        "recovered": 301,
+        "failed": 3,
+        "updatedEpoch": 1797185637.4531531,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797185639.068812,
+      "checkpoint": "reference-checkpoints/picsart-armeabi-v7a-libpl_droidsonroids_gif.so.zip"
+    },
+    ".local/reference_recovery/picsart/native/lib/arm64-v8a/libpl_droidsonroids_gif.so": {
+      "status": "discovered_set_processed",
+      "startedEpoch": 1797185820.6410677,
+      "inputSha256": "8749489e1ff6c5acdb3e1d8ce98aacfde1abb10f02f1078a91ff3938d60e6d0c",
+      "output": ".local/reference_recovery/picsart/native/lib/arm64-v8a/libpl_droidsonroids_gif.so.analysis",
+      "exitCode": 0,
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/arm64-v8a/libpl_droidsonroids_gif.so",
+        "phase": "discovered_set_processed",
+        "complete": true,
+        "startedEpoch": 1797185821.3734162,
+        "discoveredFunctions": 101,
+        "processed": 101,
+        "recovered": 100,
+        "failed": 1,
+        "updatedEpoch": 1797185860.0822346,
+        "allOriginalFunctionsVerified": false
+      },
+      "endedEpoch": 1797185861.1205885,
+      "checkpoint": "reference-checkpoints/picsart-arm64-v8a-libpl_droidsonroids_gif.so.zip"
+    },
+    ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libgifencoder.so": {
+      "status": "running",
+      "startedEpoch": 1797186042.54079,
+      "inputSha256": "32af2e95597d2af3226665c166fc63c8065c209e533db4f292110095105ca511",
+      "output": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libgifencoder.so.analysis"
     }
   },
   "fullRecoveryVerified": false,
-  "queueState": "queued",
+  "queueState": "running",
   "childTimeoutSeconds": 180
 }

@@ -1,5 +1,5 @@
 {
-  "observedEpoch": 1797184869.569309,
+  "observedEpoch": 1797186079.312159,
   "workers": [
     {
       "pid": 301310,
@@ -28,22 +28,7 @@
       "modernApi": false
     },
     {
-      "pid": 312613,
-      "script": "run_java.py",
-      "apps": [
-        "aurea",
-        "picsart",
-        "lightroom",
-        "lightroom_nested",
-        "nova"
-      ],
-      "waitForLock": false,
-      "requestedLockWait": false,
-      "processState": "R (running)",
-      "modernApi": true
-    },
-    {
-      "pid": 336684,
+      "pid": 339736,
       "script": "native_library.py",
       "apps": [],
       "waitForLock": false,
@@ -108,27 +93,28 @@
         "jobsWithDurableCheckpointReference": 9
       },
       "javaModern": {
-        "queueState": "running",
+        "queueState": "paused",
         "attemptStates": {
-          "finished_with_errors": 2,
+          "finished_with_errors": 5,
           "finished": 1,
-          "incomplete": 2
+          "incomplete": 3
         },
         "fullRecoveryVerified": false,
-        "javaFilesReported": 34478,
-        "reportedJadxErrorsKnownTotal": 88,
+        "javaFilesReported": 68441,
+        "reportedJadxErrorsKnownTotal": 158,
         "jobsWithoutErrorCountReport": 0,
-        "jobsWithDurableCheckpointReference": 4
+        "jobsWithDurableCheckpointReference": 8
       },
       "native": {
-        "queueState": "queued",
+        "queueState": "running",
         "attemptStates": {
-          "discovered_set_processed": 16
+          "discovered_set_processed": 18,
+          "running": 1
         },
         "fullRecoveryVerified": false,
         "functionLedgerStates": {
-          "recovered": 573,
-          "no_pseudocode": 4
+          "recovered": 1167,
+          "no_pseudocode": 13
         }
       }
     },
@@ -164,12 +150,12 @@
       "native": {
         "queueState": "queued",
         "attemptStates": {
-          "discovered_set_processed": 14
+          "discovered_set_processed": 17
         },
         "fullRecoveryVerified": false,
         "functionLedgerStates": {
-          "recovered": 147,
-          "no_pseudocode": 1
+          "recovered": 178,
+          "no_pseudocode": 5
         }
       }
     },
@@ -236,17 +222,16 @@
         "jobsWithDurableCheckpointReference": 2
       },
       "native": {
-        "queueState": "running",
+        "queueState": "queued",
         "attemptStates": {
           "data_container_not_elf": 2,
           "discovered_set_processed": 7,
-          "incomplete": 7,
-          "running": 1
+          "incomplete": 10
         },
         "fullRecoveryVerified": false,
         "functionLedgerStates": {
-          "recovered": 2942,
-          "no_pseudocode": 34
+          "recovered": 3209,
+          "no_pseudocode": 42
         }
       }
     },
@@ -280,6 +265,6 @@
       }
     }
   },
-  "checkpointStoreBytes": 52307486,
+  "checkpointStoreBytes": 28474,
   "warning": "Counts describe attempts and heuristic function discovery, not correct original-source recovery. Liveness is only true at observation time."
 }

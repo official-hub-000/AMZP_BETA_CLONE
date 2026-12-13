@@ -292,13 +292,67 @@
       "checkpoint": "reference-checkpoints/nova-armeabi-v7a-libPhantomPatcher.so.zip"
     },
     ".local/reference_recovery/nova/native/lib/armeabi-v7a/libc++_shared.so": {
-      "status": "running",
+      "status": "incomplete",
       "startedEpoch": 1797184824.1468024,
       "inputSha256": "37d4ffc8c166bd8e670971985bc888e89279c771fcbf90ec70a592ad9645c9d7",
-      "output": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libc++_shared.so.analysis"
+      "output": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libc++_shared.so.analysis",
+      "exitCode": "timeout",
+      "progress": {
+        "library": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libc++_shared.so",
+        "phase": "decompiling",
+        "complete": false,
+        "startedEpoch": 1797184825.5542438,
+        "discoveredFunctions": 5269,
+        "processed": 64,
+        "recovered": 60,
+        "failed": 4,
+        "updatedEpoch": 1797185553.0878263
+      },
+      "endedEpoch": 1797185553.4687128,
+      "checkpoint": "reference-checkpoints/nova-armeabi-v7a-libc++_shared.so.zip"
+    },
+    ".local/reference_recovery/nova/native/lib/arm64-v8a/libqjs.so": {
+      "status": "incomplete",
+      "startedEpoch": 1797185639.0775812,
+      "inputSha256": "a0fe160a8cd76eec34132f945664856e96687d701e3b1ff28dff44ea1fad13bc",
+      "output": ".local/reference_recovery/nova/native/lib/arm64-v8a/libqjs.so.analysis",
+      "exitCode": "timeout",
+      "progress": {
+        "library": ".local/reference_recovery/nova/native/lib/arm64-v8a/libqjs.so",
+        "phase": "decompiling",
+        "complete": false,
+        "startedEpoch": 1797185639.8404963,
+        "discoveredFunctions": 1307,
+        "processed": 167,
+        "recovered": 163,
+        "failed": 4,
+        "updatedEpoch": 1797185816.9039476
+      },
+      "endedEpoch": 1797185819.1138914,
+      "checkpoint": "reference-checkpoints/nova-arm64-v8a-libqjs.so.zip"
+    },
+    ".local/reference_recovery/nova/native/lib/arm64-v8a/libPhantomPatcher.so": {
+      "status": "incomplete",
+      "startedEpoch": 1797185861.127587,
+      "inputSha256": "9d328eeab6e0e95ac0902adc2c1a0ca06609864f6851e3be087d7c48bf707bc6",
+      "output": ".local/reference_recovery/nova/native/lib/arm64-v8a/libPhantomPatcher.so.analysis",
+      "exitCode": "timeout",
+      "progress": {
+        "library": ".local/reference_recovery/nova/native/lib/arm64-v8a/libPhantomPatcher.so",
+        "phase": "decompiling",
+        "complete": false,
+        "startedEpoch": 1797185862.0872293,
+        "discoveredFunctions": 1111,
+        "processed": 44,
+        "recovered": 44,
+        "failed": 0,
+        "updatedEpoch": 1797185979.7620232
+      },
+      "endedEpoch": 1797186041.1792405,
+      "checkpoint": "reference-checkpoints/nova-arm64-v8a-libPhantomPatcher.so.zip"
     }
   },
   "fullRecoveryVerified": false,
-  "queueState": "running",
+  "queueState": "queued",
   "childTimeoutSeconds": 180
 }

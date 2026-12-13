@@ -76,9 +76,71 @@
       "incompleteReason": "Java heap exhausted",
       "errorLogEntries": 56,
       "javaFiles": 10348,
-      "endedEpoch": 1797184869.0545733
+      "endedEpoch": 1797184869.0545733,
+      "checkpoint": "reference-checkpoints/picsart-java-modern-classes5.zip"
+    },
+    "classes6.dex": {
+      "status": "finished_with_errors",
+      "startedEpoch": 1797184870.9740973,
+      "attempt": 1,
+      "timeoutSeconds": 600,
+      "harnessSha256": "42174c6ea3cea01ba2e9e7c1dd129409e0e56432ad02d569a8704032b98c41ab",
+      "inputSha256": "a46b58f736e17686a61fb80abd531119642f5bf9e07c2b4a1df9cf0459d159c5",
+      "output": ".local/reference_recovery/picsart/java-modern/classes6",
+      "exitCode": 0,
+      "reportedJadxErrors": 20,
+      "errorLogEntries": 32,
+      "javaFiles": 9401,
+      "endedEpoch": 1797184920.1988127,
+      "checkpoint": "reference-checkpoints/picsart-java-modern-classes6.zip"
+    },
+    "classes7.dex": {
+      "status": "finished_with_errors",
+      "startedEpoch": 1797184924.2482154,
+      "attempt": 1,
+      "timeoutSeconds": 600,
+      "harnessSha256": "42174c6ea3cea01ba2e9e7c1dd129409e0e56432ad02d569a8704032b98c41ab",
+      "inputSha256": "5d37ca23a29cee7575597285eb827c0512a2227230c0890dac82992b404235c4",
+      "output": ".local/reference_recovery/picsart/java-modern/classes7",
+      "exitCode": 0,
+      "reportedJadxErrors": 14,
+      "errorLogEntries": 24,
+      "javaFiles": 9797,
+      "endedEpoch": 1797185522.3234422,
+      "checkpoint": "reference-checkpoints/picsart-java-modern-classes7.zip"
+    },
+    "classes8.dex": {
+      "status": "incomplete",
+      "startedEpoch": 1797185523.8105645,
+      "attempt": 1,
+      "timeoutSeconds": 600,
+      "harnessSha256": "42174c6ea3cea01ba2e9e7c1dd129409e0e56432ad02d569a8704032b98c41ab",
+      "inputSha256": "36b96173c8dd43fb070dff3a695c308d7fad05f4b72dafb01b99dc78904ad2a4",
+      "output": ".local/reference_recovery/picsart/java-modern/classes8",
+      "exitCode": 0,
+      "reportedJadxErrors": 19,
+      "incompleteReason": "Java heap exhausted",
+      "errorLogEntries": 30,
+      "javaFiles": 8959,
+      "endedEpoch": 1797185572.8545566,
+      "checkpoint": "reference-checkpoints/picsart-java-modern-classes8.zip"
+    },
+    "classes9.dex": {
+      "status": "finished_with_errors",
+      "startedEpoch": 1797185574.5292552,
+      "attempt": 1,
+      "timeoutSeconds": 600,
+      "harnessSha256": "42174c6ea3cea01ba2e9e7c1dd129409e0e56432ad02d569a8704032b98c41ab",
+      "inputSha256": "a9115062541fdf3c10a369df32abf9331c7f5cc4c98a2c8f230e16a7df6064f8",
+      "output": ".local/reference_recovery/picsart/java-modern/classes9",
+      "exitCode": 0,
+      "reportedJadxErrors": 17,
+      "errorLogEntries": 27,
+      "javaFiles": 5806,
+      "endedEpoch": 1797185606.4925628
     }
   },
   "fullRecoveryVerified": false,
-  "queueState": "running"
+  "queueState": "paused",
+  "pauseReason": "Durable checkpoint budget reached (100 MiB). Upload checkpoint archives privately to Drive before continuing."
 }

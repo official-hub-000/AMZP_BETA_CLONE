@@ -1,7 +1,7 @@
 {
-  "state": "Full recovery snapshot 005 plus incremental checkpoint batch 006 verified on private Google Drive. Newer work remains local-only.",
-  "lastVerifiedLabel": "005: 7 full snapshot bundles / 234,895,130 bytes. 006: 39 checkpoint archives / 87,565,421 bytes. Remote size + MD5 and owner-only permissions verified.",
+  "state": "Full recovery snapshot 005 plus incremental checkpoint batches 006 and 007 verified on private Google Drive. Newer work remains local-only.",
+  "lastVerifiedLabel": "007: 24 checkpoint archives / 100,661,343 bytes across 2 bundles. Remote size + MD5 matched, owner-only permissions verified. Prior 005/006 retained.",
   "scope": "Full text snapshots for six input sets plus control metadata. APK/ELF inputs remain in the original private Drive packages. Workers were paused while snapshotting and resumed afterward.",
   "snapshotEpoch": 1797184158.951771,
-  "verifiedEpoch": 1797184530.8743079
+  "verifiedEpoch": 1797185965.0493894
 }
