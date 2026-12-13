@@ -1,4 +1,4 @@
-.class Lcom/nextmotion/EditorsHubPhotoActivity$64$1;
+.class Lcom/nextmotion/EditorsHubPhotoActivity$65$1;
 .super Ljava/lang/Object;
 .source "EditorsHubPhotoActivity.java"
 
@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubPhotoActivity$64;->run()V
+    value = Lcom/nextmotion/EditorsHubPhotoActivity$65;->run()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,7 +18,7 @@
 
 
 # instance fields
-.field final synthetic this$1:Lcom/nextmotion/EditorsHubPhotoActivity$64;
+.field final synthetic this$1:Lcom/nextmotion/EditorsHubPhotoActivity$65;
 
 .field private final synthetic val$h:I
 
@@ -26,16 +26,16 @@
 
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubPhotoActivity$64;II)V
+.method constructor <init>(Lcom/nextmotion/EditorsHubPhotoActivity$65;II)V
     .registers 4
 
     .prologue
-    .line 223
-    iput-object p1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$64$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$64;
+    .line 224
+    iput-object p1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$65$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$65;
 
-    iput p2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$64$1;->val$w:I
+    iput p2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$65$1;->val$w:I
 
-    iput p3, p0, Lcom/nextmotion/EditorsHubPhotoActivity$64$1;->val$h:I
+    iput p3, p0, Lcom/nextmotion/EditorsHubPhotoActivity$65$1;->val$h:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -50,10 +50,10 @@
     .prologue
     const/4 v2, 0x1
 
-    .line 223
-    iget v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$64$1;->val$w:I
+    .line 224
+    iget v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$65$1;->val$w:I
 
-    iget v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$64$1;->val$h:I
+    iget v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$65$1;->val$h:I
 
     invoke-static {p1, v0, v1, v2}, Landroid/graphics/Bitmap;->createScaledBitmap(Landroid/graphics/Bitmap;IIZ)Landroid/graphics/Bitmap;
 

@@ -3,7 +3,7 @@
 .source "EditorsHubPhotoActivity.java"
 
 # interfaces
-.implements Lcom/nextmotion/EditorsHubPhotoActivity$Value;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
@@ -36,28 +36,28 @@
 
 
 # virtual methods
-.method public change(I)V
-    .registers 6
+.method public run()V
+    .registers 4
 
     .prologue
     .line 200
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$46;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$4(Lcom/nextmotion/EditorsHubPhotoActivity;)Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$46;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
-    move-result-object v0
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$9(Lcom/nextmotion/EditorsHubPhotoActivity;)F
 
-    const v1, 0x3dcccccd    # 0.1f
+    move-result v1
 
-    int-to-float v2, p1
-
-    const/high16 v3, 0x42c80000    # 100.0f
-
-    div-float/2addr v2, v3
+    const/high16 v2, 0x41700000    # 15.0f
 
     add-float/2addr v1, v2
 
-    iput v1, v0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->scale:F
+    const/high16 v2, 0x43b40000    # 360.0f
+
+    rem-float/2addr v1, v2
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$7(Lcom/nextmotion/EditorsHubPhotoActivity;F)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$46;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 

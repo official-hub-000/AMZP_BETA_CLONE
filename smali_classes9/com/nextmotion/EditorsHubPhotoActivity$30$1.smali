@@ -1,4 +1,4 @@
-.class Lcom/nextmotion/EditorsHubPhotoActivity$29$1;
+.class Lcom/nextmotion/EditorsHubPhotoActivity$30$1;
 .super Ljava/lang/Object;
 .source "EditorsHubPhotoActivity.java"
 
@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubPhotoActivity$29;->run()V
+    value = Lcom/nextmotion/EditorsHubPhotoActivity$30;->run()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,16 +18,16 @@
 
 
 # instance fields
-.field final synthetic this$1:Lcom/nextmotion/EditorsHubPhotoActivity$29;
+.field final synthetic this$1:Lcom/nextmotion/EditorsHubPhotoActivity$30;
 
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubPhotoActivity$29;)V
+.method constructor <init>(Lcom/nextmotion/EditorsHubPhotoActivity$30;)V
     .registers 2
 
     .prologue
-    .line 150
-    iput-object p1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$29$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$29;
+    .line 151
+    iput-object p1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$30$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$30;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -42,7 +42,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 150
+    .line 151
     new-instance v5, Landroid/graphics/Matrix;
 
     invoke-direct {v5}, Landroid/graphics/Matrix;-><init>()V

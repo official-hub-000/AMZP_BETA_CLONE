@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubPhotoActivity;->tools()V
+    value = Lcom/nextmotion/EditorsHubPhotoActivity;->showHome()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 146
+    .line 142
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$25;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -37,13 +37,15 @@
 
 # virtual methods
 .method public run()V
-    .registers 2
+    .registers 3
 
     .prologue
-    .line 146
+    .line 142
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$25;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$42(Lcom/nextmotion/EditorsHubPhotoActivity;)V
+    const/4 v1, 0x1
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$36(Lcom/nextmotion/EditorsHubPhotoActivity;Z)V
 
     return-void
 .end method

@@ -37,13 +37,37 @@
 
 # virtual methods
 .method public run()V
-    .registers 2
+    .registers 3
 
     .prologue
     .line 198
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$44;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
+
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$44;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$56(Lcom/nextmotion/EditorsHubPhotoActivity;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$12(Lcom/nextmotion/EditorsHubPhotoActivity;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_18
+
+    const/4 v0, 0x0
+
+    :goto_b
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$55(Lcom/nextmotion/EditorsHubPhotoActivity;Z)V
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$44;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$4(Lcom/nextmotion/EditorsHubPhotoActivity;)Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->invalidate()V
 
     return-void
+
+    :cond_18
+    const/4 v0, 0x1
+
+    goto :goto_b
 .end method

@@ -31,12 +31,12 @@
 
     const v6, 0x3c23d70a    # 0.01f
 
-    .line 271
+    .line 272
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$Stroke;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 270
+    .line 271
     new-instance v0, Landroid/graphics/Path;
 
     invoke-direct {v0}, Landroid/graphics/Path;-><init>()V
@@ -51,7 +51,7 @@
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$Stroke;->paint:Landroid/graphics/Paint;
 
-    .line 271
+    .line 272
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$Stroke;->paint:Landroid/graphics/Paint;
 
     invoke-static {p1}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity;)I

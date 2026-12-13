@@ -26,6 +26,7 @@ public final class EditorsHubPhotoStore {
         }
     }
     public boolean hasImage(){return index>=0;}
+    public File currentFile()throws IOException{if(index<0)throw new IOException("No saved photo");return new File(directory,steps.get(index));}
     public boolean canUndo(){return index>0;}
     public boolean canRedo(){return index+1<steps.size();}
     public Bitmap load()throws IOException{

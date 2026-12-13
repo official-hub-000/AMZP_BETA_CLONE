@@ -37,13 +37,17 @@
 
 # virtual methods
 .method public run()V
-    .registers 2
+    .registers 3
 
     .prologue
     .line 151
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$30;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$46(Lcom/nextmotion/EditorsHubPhotoActivity;)V
+    new-instance v1, Lcom/nextmotion/EditorsHubPhotoActivity$30$1;
+
+    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$30$1;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity$30;)V
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$45(Lcom/nextmotion/EditorsHubPhotoActivity;Lcom/nextmotion/EditorsHubPhotoActivity$ImageWork;)V
 
     return-void
 .end method

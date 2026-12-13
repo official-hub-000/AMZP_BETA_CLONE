@@ -1,4 +1,4 @@
-.class Lcom/nextmotion/EditorsHubPhotoActivity$37$1;
+.class Lcom/nextmotion/EditorsHubPhotoActivity$38$1;
 .super Ljava/lang/Object;
 .source "EditorsHubPhotoActivity.java"
 
@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubPhotoActivity$37;->run()V
+    value = Lcom/nextmotion/EditorsHubPhotoActivity$38;->run()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,7 +18,7 @@
 
 
 # instance fields
-.field final synthetic this$1:Lcom/nextmotion/EditorsHubPhotoActivity$37;
+.field final synthetic this$1:Lcom/nextmotion/EditorsHubPhotoActivity$38;
 
 .field private final synthetic val$generation:I
 
@@ -28,30 +28,30 @@
 
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubPhotoActivity$37;ILjava/util/ArrayList;Landroid/widget/LinearLayout;)V
+.method constructor <init>(Lcom/nextmotion/EditorsHubPhotoActivity$38;ILjava/util/ArrayList;Landroid/widget/LinearLayout;)V
     .registers 5
 
     .prologue
-    .line 178
-    iput-object p1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$37;
+    .line 179
+    iput-object p1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$38;
 
-    iput p2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->val$generation:I
+    iput p2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->val$generation:I
 
-    iput-object p3, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->val$results:Ljava/util/ArrayList;
+    iput-object p3, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->val$results:Ljava/util/ArrayList;
 
-    iput-object p4, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->val$items:Landroid/widget/LinearLayout;
+    iput-object p4, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->val$items:Landroid/widget/LinearLayout;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
-.method static synthetic access$0(Lcom/nextmotion/EditorsHubPhotoActivity$37$1;)Lcom/nextmotion/EditorsHubPhotoActivity$37;
+.method static synthetic access$0(Lcom/nextmotion/EditorsHubPhotoActivity$38$1;)Lcom/nextmotion/EditorsHubPhotoActivity$38;
     .registers 2
 
     .prologue
-    .line 178
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$37;
+    .line 179
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$38;
 
     return-object v0
 .end method
@@ -68,10 +68,10 @@
 
     const/4 v2, 0x0
 
-    .line 178
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$37;
+    .line 179
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$38;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$37;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$37;)Lcom/nextmotion/EditorsHubPhotoActivity;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$38;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$38;)Lcom/nextmotion/EditorsHubPhotoActivity;
 
     move-result-object v0
 
@@ -81,11 +81,11 @@
 
     if-nez v0, :cond_1f
 
-    iget v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->val$generation:I
+    iget v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->val$generation:I
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$37;
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$38;
 
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubPhotoActivity$37;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$37;)Lcom/nextmotion/EditorsHubPhotoActivity;
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubPhotoActivity$38;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$38;)Lcom/nextmotion/EditorsHubPhotoActivity;
 
     move-result-object v1
 
@@ -96,7 +96,7 @@
     if-eq v0, v1, :cond_36
 
     :cond_1f
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->val$results:Ljava/util/ArrayList;
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->val$results:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
@@ -124,9 +124,9 @@
     goto :goto_25
 
     :cond_36
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$37;
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$38;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$37;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$37;)Lcom/nextmotion/EditorsHubPhotoActivity;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$38;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$38;)Lcom/nextmotion/EditorsHubPhotoActivity;
 
     move-result-object v0
 
@@ -134,14 +134,14 @@
 
     move-result-object v0
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->val$results:Ljava/util/ArrayList;
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->val$results:Ljava/util/ArrayList;
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
 
     move v1, v2
 
     :goto_46
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->val$results:Ljava/util/ArrayList;
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->val$results:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
@@ -149,9 +149,9 @@
 
     if-ge v1, v0, :cond_2b
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$37;
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$38;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$37;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$37;)Lcom/nextmotion/EditorsHubPhotoActivity;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$38;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$38;)Lcom/nextmotion/EditorsHubPhotoActivity;
 
     move-result-object v0
 
@@ -159,9 +159,9 @@
 
     move-result-object v3
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$37;
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$38;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$37;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$37;)Lcom/nextmotion/EditorsHubPhotoActivity;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$38;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$38;)Lcom/nextmotion/EditorsHubPhotoActivity;
 
     move-result-object v0
 
@@ -169,9 +169,9 @@
 
     move-result v0
 
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$37;
+    iget-object v4, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$38;
 
-    invoke-static {v4}, Lcom/nextmotion/EditorsHubPhotoActivity$37;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$37;)Lcom/nextmotion/EditorsHubPhotoActivity;
+    invoke-static {v4}, Lcom/nextmotion/EditorsHubPhotoActivity$38;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$38;)Lcom/nextmotion/EditorsHubPhotoActivity;
 
     move-result-object v4
 
@@ -183,15 +183,15 @@
 
     new-instance v4, Landroid/widget/ImageView;
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$37;
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$38;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$37;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$37;)Lcom/nextmotion/EditorsHubPhotoActivity;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$38;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$38;)Lcom/nextmotion/EditorsHubPhotoActivity;
 
     move-result-object v0
 
     invoke-direct {v4, v0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->val$results:Ljava/util/ArrayList;
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->val$results:Ljava/util/ArrayList;
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
@@ -203,9 +203,9 @@
 
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
-    iget-object v5, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$37;
+    iget-object v5, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$38;
 
-    invoke-static {v5}, Lcom/nextmotion/EditorsHubPhotoActivity$37;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$37;)Lcom/nextmotion/EditorsHubPhotoActivity;
+    invoke-static {v5}, Lcom/nextmotion/EditorsHubPhotoActivity$38;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$38;)Lcom/nextmotion/EditorsHubPhotoActivity;
 
     move-result-object v5
 
@@ -213,9 +213,9 @@
 
     move-result v5
 
-    iget-object v6, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$37;
+    iget-object v6, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$38;
 
-    invoke-static {v6}, Lcom/nextmotion/EditorsHubPhotoActivity$37;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$37;)Lcom/nextmotion/EditorsHubPhotoActivity;
+    invoke-static {v6}, Lcom/nextmotion/EditorsHubPhotoActivity$38;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$38;)Lcom/nextmotion/EditorsHubPhotoActivity;
 
     move-result-object v6
 
@@ -227,9 +227,9 @@
 
     invoke-virtual {v3, v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$37;
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$38;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$37;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$37;)Lcom/nextmotion/EditorsHubPhotoActivity;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$38;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$38;)Lcom/nextmotion/EditorsHubPhotoActivity;
 
     move-result-object v0
 
@@ -239,9 +239,9 @@
 
     const/high16 v5, 0x41300000    # 11.0f
 
-    iget-object v6, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$37;
+    iget-object v6, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$38;
 
-    invoke-static {v6}, Lcom/nextmotion/EditorsHubPhotoActivity$37;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$37;)Lcom/nextmotion/EditorsHubPhotoActivity;
+    invoke-static {v6}, Lcom/nextmotion/EditorsHubPhotoActivity$38;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$38;)Lcom/nextmotion/EditorsHubPhotoActivity;
 
     move-result-object v6
 
@@ -285,15 +285,15 @@
 
     invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->setFocusable(Z)V
 
-    new-instance v0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1$1;
+    new-instance v0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1$1;
 
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->val$items:Landroid/widget/LinearLayout;
+    iget-object v4, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->val$items:Landroid/widget/LinearLayout;
 
-    invoke-direct {v0, p0, v1, v4}, Lcom/nextmotion/EditorsHubPhotoActivity$37$1$1;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity$37$1;ILandroid/widget/LinearLayout;)V
+    invoke-direct {v0, p0, v1, v4}, Lcom/nextmotion/EditorsHubPhotoActivity$38$1$1;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity$38$1;ILandroid/widget/LinearLayout;)V
 
     invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$37$1;->val$items:Landroid/widget/LinearLayout;
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$38$1;->val$items:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 

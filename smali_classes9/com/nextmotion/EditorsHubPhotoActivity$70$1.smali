@@ -20,18 +20,14 @@
 # instance fields
 .field final synthetic this$1:Lcom/nextmotion/EditorsHubPhotoActivity$70;
 
-.field private final synthetic val$layer:Landroid/graphics/Bitmap;
-
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubPhotoActivity$70;Landroid/graphics/Bitmap;)V
-    .registers 3
+.method constructor <init>(Lcom/nextmotion/EditorsHubPhotoActivity$70;)V
+    .registers 2
 
     .prologue
     .line 248
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$70$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$70;
-
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$70$1;->val$layer:Landroid/graphics/Bitmap;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,8 +40,6 @@
     .registers 4
 
     .prologue
-    const/4 v2, 0x0
-
     .line 248
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$70$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$70;
 
@@ -57,16 +51,12 @@
 
     move-result v0
 
-    if-eqz v0, :cond_13
+    if-eqz v0, :cond_d
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$70$1;->val$layer:Landroid/graphics/Bitmap;
-
-    invoke-virtual {v0}, Landroid/graphics/Bitmap;->recycle()V
-
-    :goto_12
+    :goto_c
     return-void
 
-    :cond_13
+    :cond_d
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$70$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$70;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$70;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$70;)Lcom/nextmotion/EditorsHubPhotoActivity;
@@ -75,7 +65,9 @@
 
     const/4 v1, 0x0
 
-    invoke-static {v0, v2, v1}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$29(Lcom/nextmotion/EditorsHubPhotoActivity;ZLjava/lang/String;)V
+    const/4 v2, 0x0
+
+    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$29(Lcom/nextmotion/EditorsHubPhotoActivity;ZLjava/lang/String;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$70$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$70;
 
@@ -83,69 +75,9 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$4(Lcom/nextmotion/EditorsHubPhotoActivity;)Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
+    const-string v1, "PNG image exported. Your editable draft is still saved."
 
-    move-result-object v0
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$15(Lcom/nextmotion/EditorsHubPhotoActivity;Ljava/lang/String;)V
 
-    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->reset()V
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$70$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$70;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$70;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$70;)Lcom/nextmotion/EditorsHubPhotoActivity;
-
-    move-result-object v0
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$4(Lcom/nextmotion/EditorsHubPhotoActivity;)Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$70$1;->val$layer:Landroid/graphics/Bitmap;
-
-    iput-object v1, v0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->layer:Landroid/graphics/Bitmap;
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$70$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$70;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$70;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$70;)Lcom/nextmotion/EditorsHubPhotoActivity;
-
-    move-result-object v0
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$4(Lcom/nextmotion/EditorsHubPhotoActivity;)Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
-
-    move-result-object v0
-
-    const-string v1, "photo"
-
-    iput-object v1, v0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->overlay:Ljava/lang/String;
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$70$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$70;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$70;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$70;)Lcom/nextmotion/EditorsHubPhotoActivity;
-
-    move-result-object v0
-
-    const-string v1, "Add photo"
-
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$63(Lcom/nextmotion/EditorsHubPhotoActivity;Ljava/lang/String;)V
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$70$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$70;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$70;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$70;)Lcom/nextmotion/EditorsHubPhotoActivity;
-
-    move-result-object v0
-
-    invoke-static {v0, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$64(Lcom/nextmotion/EditorsHubPhotoActivity;Z)V
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$70$1;->this$1:Lcom/nextmotion/EditorsHubPhotoActivity$70;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$70;->access$0(Lcom/nextmotion/EditorsHubPhotoActivity$70;)Lcom/nextmotion/EditorsHubPhotoActivity;
-
-    move-result-object v0
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$4(Lcom/nextmotion/EditorsHubPhotoActivity;)Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->invalidate()V
-
-    goto :goto_12
+    goto :goto_c
 .end method

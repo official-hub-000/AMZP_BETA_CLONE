@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 207
+    .line 208
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$54;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -37,27 +37,19 @@
 
 # virtual methods
 .method public run()V
-    .registers 2
+    .registers 3
 
     .prologue
-    .line 207
+    .line 208
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$54;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$4(Lcom/nextmotion/EditorsHubPhotoActivity;)Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
 
     move-result-object v0
 
-    iget-object v0, v0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->strokes:Ljava/util/ArrayList;
+    const/4 v1, 0x1
 
-    invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$54;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$4(Lcom/nextmotion/EditorsHubPhotoActivity;)Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->invalidate()V
+    iput-boolean v1, v0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->erase:Z
 
     return-void
 .end method

@@ -43,7 +43,7 @@
     .line 147
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$26;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$43(Lcom/nextmotion/EditorsHubPhotoActivity;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$42(Lcom/nextmotion/EditorsHubPhotoActivity;)V
 
     return-void
 .end method

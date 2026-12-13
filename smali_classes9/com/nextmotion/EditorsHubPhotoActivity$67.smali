@@ -3,12 +3,12 @@
 .source "EditorsHubPhotoActivity.java"
 
 # interfaces
-.implements Lcom/nextmotion/EditorsHubPhotoActivity$ImageWork;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubPhotoActivity;->commitPreview()V
+    value = Lcom/nextmotion/EditorsHubPhotoActivity;->colors()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,18 +20,18 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
-.field private final synthetic val$r:Landroid/graphics/RectF;
+.field private final synthetic val$hex:Landroid/widget/EditText;
 
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubPhotoActivity;Landroid/graphics/RectF;)V
+.method constructor <init>(Lcom/nextmotion/EditorsHubPhotoActivity;Landroid/widget/EditText;)V
     .registers 3
 
     .prologue
-    .line 237
+    .line 233
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$67;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$67;->val$r:Landroid/graphics/RectF;
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$67;->val$hex:Landroid/widget/EditText;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -40,151 +40,69 @@
 
 
 # virtual methods
-.method public run(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
-    .registers 9
+.method public run()V
+    .registers 3
 
     .prologue
-    const/4 v4, 0x0
-
-    const/4 v6, 0x1
-
-    .line 237
-    invoke-virtual {p1}, Landroid/graphics/Bitmap;->getWidth()I
-
-    move-result v0
-
-    add-int/lit8 v0, v0, -0x1
-
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$67;->val$r:Landroid/graphics/RectF;
-
-    iget v1, v1, Landroid/graphics/RectF;->left:F
-
-    invoke-virtual {p1}, Landroid/graphics/Bitmap;->getWidth()I
-
-    move-result v2
-
-    int-to-float v2, v2
-
-    mul-float/2addr v1, v2
-
-    invoke-static {v1}, Ljava/lang/Math;->round(F)I
-
-    move-result v1
-
-    invoke-static {v0, v1}, Ljava/lang/Math;->min(II)I
-
-    move-result v0
-
-    invoke-static {v4, v0}, Ljava/lang/Math;->max(II)I
-
-    move-result v0
-
-    invoke-virtual {p1}, Landroid/graphics/Bitmap;->getHeight()I
-
-    move-result v1
-
-    add-int/lit8 v1, v1, -0x1
-
-    iget-object v2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$67;->val$r:Landroid/graphics/RectF;
-
-    iget v2, v2, Landroid/graphics/RectF;->top:F
-
-    invoke-virtual {p1}, Landroid/graphics/Bitmap;->getHeight()I
-
-    move-result v3
-
-    int-to-float v3, v3
-
-    mul-float/2addr v2, v3
-
-    invoke-static {v2}, Ljava/lang/Math;->round(F)I
-
-    move-result v2
-
-    invoke-static {v1, v2}, Ljava/lang/Math;->min(II)I
-
-    move-result v1
-
-    invoke-static {v4, v1}, Ljava/lang/Math;->max(II)I
-
-    move-result v1
-
-    invoke-virtual {p1}, Landroid/graphics/Bitmap;->getWidth()I
-
-    move-result v2
-
-    sub-int/2addr v2, v0
-
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubPhotoActivity$67;->val$r:Landroid/graphics/RectF;
-
-    invoke-virtual {v3}, Landroid/graphics/RectF;->width()F
-
-    move-result v3
-
-    invoke-virtual {p1}, Landroid/graphics/Bitmap;->getWidth()I
-
-    move-result v4
-
-    int-to-float v4, v4
-
-    mul-float/2addr v3, v4
-
-    invoke-static {v3}, Ljava/lang/Math;->round(F)I
-
-    move-result v3
-
-    invoke-static {v2, v3}, Ljava/lang/Math;->min(II)I
-
-    move-result v2
-
-    invoke-static {v6, v2}, Ljava/lang/Math;->max(II)I
-
-    move-result v2
-
-    invoke-virtual {p1}, Landroid/graphics/Bitmap;->getHeight()I
-
-    move-result v3
-
-    sub-int/2addr v3, v1
-
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubPhotoActivity$67;->val$r:Landroid/graphics/RectF;
-
-    invoke-virtual {v4}, Landroid/graphics/RectF;->height()F
-
-    move-result v4
-
-    invoke-virtual {p1}, Landroid/graphics/Bitmap;->getHeight()I
-
-    move-result v5
-
-    int-to-float v5, v5
-
-    mul-float/2addr v4, v5
-
-    invoke-static {v4}, Ljava/lang/Math;->round(F)I
-
-    move-result v4
-
-    invoke-static {v3, v4}, Ljava/lang/Math;->min(II)I
-
-    move-result v3
-
-    invoke-static {v6, v3}, Ljava/lang/Math;->max(II)I
-
-    move-result v3
-
-    invoke-static {p1, v0, v1, v2, v3}, Landroid/graphics/Bitmap;->createBitmap(Landroid/graphics/Bitmap;IIII)Landroid/graphics/Bitmap;
+    .line 233
+    :try_start_0
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$67;->val$hex:Landroid/widget/EditText;
+
+    invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
 
     move-result-object v0
 
-    if-ne v0, p1, :cond_80
-
-    sget-object v0, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
-
-    invoke-virtual {p1, v0, v6}, Landroid/graphics/Bitmap;->copy(Landroid/graphics/Bitmap$Config;Z)Landroid/graphics/Bitmap;
+    invoke-interface {v0}, Landroid/text/Editable;->toString()Ljava/lang/String;
 
     move-result-object v0
 
-    :cond_80
-    return-object v0
+    const-string v1, "#[0-9a-fA-F]{6}"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_21
+
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    invoke-direct {v0}, Ljava/lang/IllegalArgumentException;-><init>()V
+
+    throw v0
+    :try_end_18
+    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_18} :catch_18
+
+    :catch_18
+    move-exception v0
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$67;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
+
+    const-string v1, "Use a six-digit HEX color, e.g. #FFFFFF"
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$15(Lcom/nextmotion/EditorsHubPhotoActivity;Ljava/lang/String;)V
+
+    :goto_20
+    return-void
+
+    :cond_21
+    :try_start_21
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$67;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
+
+    invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
+
+    move-result v0
+
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$60(Lcom/nextmotion/EditorsHubPhotoActivity;I)V
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$67;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$4(Lcom/nextmotion/EditorsHubPhotoActivity;)Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->invalidate()V
+    :try_end_33
+    .catch Ljava/lang/RuntimeException; {:try_start_21 .. :try_end_33} :catch_18
+
+    goto :goto_20
 .end method

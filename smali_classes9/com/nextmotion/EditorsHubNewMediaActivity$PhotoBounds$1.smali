@@ -32,7 +32,7 @@
     .registers 5
 
     .prologue
-    .line 94
+    .line 96
     iput-object p1, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$PhotoBounds$1;->this$1:Lcom/nextmotion/EditorsHubNewMediaActivity$PhotoBounds;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$PhotoBounds$1;->val$owner:Lcom/nextmotion/EditorsHubNewMediaActivity;
@@ -54,7 +54,7 @@
     .prologue
     const/4 v3, 0x0
 
-    .line 94
+    .line 96
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$PhotoBounds$1;->val$owner:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubNewMediaActivity;->isFinishing()Z

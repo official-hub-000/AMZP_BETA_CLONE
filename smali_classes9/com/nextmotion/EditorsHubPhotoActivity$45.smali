@@ -37,35 +37,13 @@
 
 # virtual methods
 .method public run()V
-    .registers 4
+    .registers 2
 
     .prologue
     .line 199
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$45;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$45;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
-
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$9(Lcom/nextmotion/EditorsHubPhotoActivity;)F
-
-    move-result v1
-
-    const/high16 v2, 0x41700000    # 15.0f
-
-    add-float/2addr v1, v2
-
-    const/high16 v2, 0x43b40000    # 360.0f
-
-    rem-float/2addr v1, v2
-
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$7(Lcom/nextmotion/EditorsHubPhotoActivity;F)V
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$45;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$4(Lcom/nextmotion/EditorsHubPhotoActivity;)Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->invalidate()V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$56(Lcom/nextmotion/EditorsHubPhotoActivity;)V
 
     return-void
 .end method

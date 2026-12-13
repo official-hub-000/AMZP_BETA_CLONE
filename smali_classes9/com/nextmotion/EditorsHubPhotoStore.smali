@@ -257,7 +257,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 58
+    .line 59
     const-string v0, "editorshub_photo"
 
     const/4 v2, 0x0
@@ -327,7 +327,7 @@
     .registers 5
 
     .prologue
-    .line 59
+    .line 60
     const-string v0, "editorshub_photo"
 
     const/4 v1, 0x0
@@ -374,7 +374,7 @@
     .end annotation
 
     .prologue
-    .line 48
+    .line 49
     new-instance v0, Lorg/json/JSONObject;
 
     invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
@@ -397,7 +397,7 @@
 
     invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 49
+    .line 50
     new-instance v1, Ljava/io/File;
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubPhotoStore;->directory:Ljava/io/File;
@@ -410,7 +410,7 @@
 
     invoke-direct {v2, v1}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
-    .line 50
+    .line 51
     :try_start_28
     invoke-virtual {v0}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
 
@@ -434,7 +434,7 @@
 
     invoke-virtual {v2}, Ljava/io/FileOutputStream;->close()V
 
-    .line 51
+    .line 52
     new-instance v0, Ljava/io/File;
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubPhotoStore;->directory:Ljava/io/File;
@@ -457,7 +457,7 @@
 
     throw v0
 
-    .line 50
+    .line 51
     :catchall_56
     move-exception v0
 
@@ -465,7 +465,7 @@
 
     throw v0
 
-    .line 52
+    .line 53
     :cond_5b
     return-void
 .end method
@@ -479,7 +479,7 @@
     .end annotation
 
     .prologue
-    .line 54
+    .line 55
     new-instance v0, Ljava/io/File;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -510,7 +510,7 @@
 
     invoke-direct {v1, v0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
-    .line 55
+    .line 56
     :try_start_21
     sget-object v2, Landroid/graphics/Bitmap$CompressFormat;->PNG:Landroid/graphics/Bitmap$CompressFormat;
 
@@ -551,7 +551,7 @@
 
     invoke-virtual {v1}, Ljava/io/FileOutputStream;->close()V
 
-    .line 56
+    .line 57
     invoke-virtual {v0, p1}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
 
     move-result v0
@@ -566,7 +566,7 @@
 
     throw v0
 
-    .line 57
+    .line 58
     :cond_50
     return-void
 .end method
@@ -577,7 +577,7 @@
     .registers 3
 
     .prologue
-    .line 30
+    .line 31
     iget v0, p0, Lcom/nextmotion/EditorsHubPhotoStore;->index:I
 
     add-int/lit8 v0, v0, 0x1
@@ -605,7 +605,7 @@
     .registers 2
 
     .prologue
-    .line 29
+    .line 30
     iget v0, p0, Lcom/nextmotion/EditorsHubPhotoStore;->index:I
 
     if-lez v0, :cond_6
@@ -632,7 +632,7 @@
     .prologue
     const/4 v4, 0x0
 
-    .line 36
+    .line 37
     new-instance v0, Ljava/lang/StringBuilder;
 
     const-string v1, "step-"
@@ -669,7 +669,7 @@
 
     invoke-static {p1, v1}, Lcom/nextmotion/EditorsHubPhotoStore;->writePng(Landroid/graphics/Bitmap;Ljava/io/File;)V
 
-    .line 37
+    .line 38
     new-instance v1, Ljava/util/ArrayList;
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubPhotoStore;->steps:Ljava/util/ArrayList;
@@ -695,7 +695,7 @@
 
     if-gt v0, v2, :cond_71
 
-    .line 38
+    .line 39
     invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
 
     move-result v0
@@ -728,7 +728,7 @@
 
     iput v1, p0, Lcom/nextmotion/EditorsHubPhotoStore;->index:I
 
-    .line 39
+    .line 40
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v1
@@ -741,16 +741,16 @@
 
     if-nez v0, :cond_75
 
-    .line 40
+    .line 41
     return-void
 
-    .line 37
+    .line 38
     :cond_71
     invoke-virtual {v1, v4}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
 
     goto :goto_3a
 
-    .line 39
+    .line 40
     :cond_75
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -775,6 +775,48 @@
     invoke-virtual {v2}, Ljava/io/File;->delete()Z
 
     goto :goto_6a
+.end method
+
+.method public currentFile()Ljava/io/File;
+    .registers 5
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    .prologue
+    .line 29
+    iget v0, p0, Lcom/nextmotion/EditorsHubPhotoStore;->index:I
+
+    if-gez v0, :cond_c
+
+    new-instance v0, Ljava/io/IOException;
+
+    const-string v1, "No saved photo"
+
+    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :cond_c
+    new-instance v1, Ljava/io/File;
+
+    iget-object v2, p0, Lcom/nextmotion/EditorsHubPhotoStore;->directory:Ljava/io/File;
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoStore;->steps:Ljava/util/ArrayList;
+
+    iget v3, p0, Lcom/nextmotion/EditorsHubPhotoStore;->index:I
+
+    invoke-virtual {v0, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/String;
+
+    invoke-direct {v1, v2, v0}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    return-object v1
 .end method
 
 .method public hasImage()Z
@@ -806,7 +848,7 @@
     .end annotation
 
     .prologue
-    .line 42
+    .line 43
     iget v0, p0, Lcom/nextmotion/EditorsHubPhotoStore;->index:I
 
     add-int/2addr v0, p1
@@ -830,13 +872,13 @@
 
     throw v0
 
-    .line 43
+    .line 44
     :cond_15
     iget v1, p0, Lcom/nextmotion/EditorsHubPhotoStore;->index:I
 
     iput v0, p0, Lcom/nextmotion/EditorsHubPhotoStore;->index:I
 
-    .line 44
+    .line 45
     :try_start_19
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubPhotoStore;->load()Landroid/graphics/Bitmap;
 
@@ -848,10 +890,10 @@
     :try_end_22
     .catch Ljava/lang/Exception; {:try_start_19 .. :try_end_22} :catch_23
 
-    .line 45
+    .line 46
     return-object v2
 
-    .line 44
+    .line 45
     :catch_23
     move-exception v0
 
@@ -869,7 +911,7 @@
     .end annotation
 
     .prologue
-    .line 32
+    .line 33
     new-instance v1, Landroid/graphics/BitmapFactory$Options;
 
     invoke-direct {v1}, Landroid/graphics/BitmapFactory$Options;-><init>()V
@@ -882,7 +924,7 @@
 
     iput-object v0, v1, Landroid/graphics/BitmapFactory$Options;->inPreferredConfig:Landroid/graphics/Bitmap$Config;
 
-    .line 33
+    .line 34
     new-instance v2, Ljava/io/File;
 
     iget-object v3, p0, Lcom/nextmotion/EditorsHubPhotoStore;->directory:Ljava/io/File;

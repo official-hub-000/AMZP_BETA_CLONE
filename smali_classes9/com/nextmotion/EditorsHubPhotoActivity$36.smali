@@ -3,12 +3,12 @@
 .source "EditorsHubPhotoActivity.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Lcom/nextmotion/EditorsHubPhotoActivity$Value;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubPhotoActivity;->effects()V
+    value = Lcom/nextmotion/EditorsHubPhotoActivity;->adjustPanel()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,22 +20,18 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
-.field private final synthetic val$category:Ljava/lang/String;
-
-.field private final synthetic val$items:Landroid/widget/LinearLayout;
+.field private final synthetic val$values:[F
 
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubPhotoActivity;Landroid/widget/LinearLayout;Ljava/lang/String;)V
-    .registers 4
+.method constructor <init>(Lcom/nextmotion/EditorsHubPhotoActivity;[F)V
+    .registers 3
 
     .prologue
-    .line 168
+    .line 163
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$36;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$36;->val$items:Landroid/widget/LinearLayout;
-
-    iput-object p3, p0, Lcom/nextmotion/EditorsHubPhotoActivity$36;->val$category:Ljava/lang/String;
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$36;->val$values:[F
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,137 +40,58 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 8
+.method public change(I)V
+    .registers 7
 
     .prologue
-    const/4 v6, 0x5
+    const/4 v4, 0x2
+
+    .line 163
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$36;->val$values:[F
+
+    int-to-float v1, p1
+
+    const/high16 v2, 0x42c80000    # 100.0f
+
+    div-float/2addr v1, v2
+
+    aput v1, v0, v4
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$36;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$4(Lcom/nextmotion/EditorsHubPhotoActivity;)Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$36;->val$values:[F
+
+    const/4 v2, 0x0
+
+    aget v1, v1, v2
+
+    iget-object v2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$36;->val$values:[F
 
     const/4 v3, 0x1
 
-    const/16 v4, 0x8
+    aget v2, v2, v3
 
-    const/4 v1, 0x0
+    iget-object v3, p0, Lcom/nextmotion/EditorsHubPhotoActivity$36;->val$values:[F
 
-    .line 169
-    move v0, v1
+    aget v3, v3, v4
 
-    :goto_6
-    iget-object v2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$36;->val$items:Landroid/widget/LinearLayout;
+    invoke-static {v1, v2, v3}, Lcom/nextmotion/EditorsHubPhotoMath;->adjust(FFF)[F
 
-    invoke-virtual {v2}, Landroid/widget/LinearLayout;->getChildCount()I
+    move-result-object v1
 
-    move-result v2
+    iput-object v1, v0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->colorMatrix:[F
 
-    if-lt v0, v2, :cond_f
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$36;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
-    .line 170
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$4(Lcom/nextmotion/EditorsHubPhotoActivity;)Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->invalidate()V
+
     return-void
-
-    .line 169
-    :cond_f
-    if-eqz v0, :cond_62
-
-    const-string v2, "SIMPLE"
-
-    iget-object v5, p0, Lcom/nextmotion/EditorsHubPhotoActivity$36;->val$category:Ljava/lang/String;
-
-    invoke-virtual {v2, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-nez v2, :cond_62
-
-    const-string v2, "B&W"
-
-    iget-object v5, p0, Lcom/nextmotion/EditorsHubPhotoActivity$36;->val$category:Ljava/lang/String;
-
-    invoke-virtual {v2, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_2b
-
-    const/4 v2, 0x6
-
-    if-eq v0, v2, :cond_62
-
-    const/4 v2, 0x7
-
-    if-eq v0, v2, :cond_62
-
-    :cond_2b
-    const-string v2, "COLORS"
-
-    iget-object v5, p0, Lcom/nextmotion/EditorsHubPhotoActivity$36;->val$category:Ljava/lang/String;
-
-    invoke-virtual {v2, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_3f
-
-    const/4 v2, 0x3
-
-    if-eq v0, v2, :cond_62
-
-    const/4 v2, 0x4
-
-    if-eq v0, v2, :cond_62
-
-    if-eq v0, v6, :cond_62
-
-    if-eq v0, v4, :cond_62
-
-    :cond_3f
-    const-string v2, "FX"
-
-    iget-object v5, p0, Lcom/nextmotion/EditorsHubPhotoActivity$36;->val$category:Ljava/lang/String;
-
-    invoke-virtual {v2, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_52
-
-    if-eq v0, v3, :cond_62
-
-    const/4 v2, 0x2
-
-    if-eq v0, v2, :cond_62
-
-    if-eq v0, v6, :cond_62
-
-    if-eq v0, v4, :cond_62
-
-    :cond_52
-    move v2, v1
-
-    :goto_53
-    iget-object v5, p0, Lcom/nextmotion/EditorsHubPhotoActivity$36;->val$items:Landroid/widget/LinearLayout;
-
-    invoke-virtual {v5, v0}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v5
-
-    if-eqz v2, :cond_64
-
-    move v2, v1
-
-    :goto_5c
-    invoke-virtual {v5, v2}, Landroid/view/View;->setVisibility(I)V
-
-    add-int/lit8 v0, v0, 0x1
-
-    goto :goto_6
-
-    :cond_62
-    move v2, v3
-
-    goto :goto_53
-
-    :cond_64
-    move v2, v4
-
-    goto :goto_5c
 .end method

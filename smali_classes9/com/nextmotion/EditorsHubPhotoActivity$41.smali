@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 197
+    .line 198
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$41;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,10 +40,10 @@
     .registers 2
 
     .prologue
-    .line 197
+    .line 198
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$41;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$53(Lcom/nextmotion/EditorsHubPhotoActivity;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$52(Lcom/nextmotion/EditorsHubPhotoActivity;)V
 
     return-void
 .end method

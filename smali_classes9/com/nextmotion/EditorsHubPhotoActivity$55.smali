@@ -3,7 +3,7 @@
 .source "EditorsHubPhotoActivity.java"
 
 # interfaces
-.implements Lcom/nextmotion/EditorsHubPhotoActivity$Value;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
@@ -36,26 +36,28 @@
 
 
 # virtual methods
-.method public change(I)V
-    .registers 6
+.method public run()V
+    .registers 2
 
     .prologue
     .line 208
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$55;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
-    const v1, 0x3b03126f    # 0.002f
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$4(Lcom/nextmotion/EditorsHubPhotoActivity;)Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
 
-    int-to-float v2, p1
+    move-result-object v0
 
-    const/high16 v3, 0x447a0000    # 1000.0f
+    iget-object v0, v0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->strokes:Ljava/util/ArrayList;
 
-    div-float/2addr v2, v3
+    invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    invoke-static {v1, v2}, Ljava/lang/Math;->max(FF)F
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$55;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
-    move-result v1
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$4(Lcom/nextmotion/EditorsHubPhotoActivity;)Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$59(Lcom/nextmotion/EditorsHubPhotoActivity;F)V
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->invalidate()V
 
     return-void
 .end method

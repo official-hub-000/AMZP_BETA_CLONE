@@ -43,7 +43,7 @@
     .line 139
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$22;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
-    const/4 v1, 0x1
+    const/4 v1, 0x0
 
     invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$40(Lcom/nextmotion/EditorsHubPhotoActivity;Z)V
 

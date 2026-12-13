@@ -44,12 +44,14 @@
     .registers 7
 
     .prologue
-    const/4 v3, 0x1
+    const/4 v3, 0x0
 
     .line 161
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$34;->val$values:[F
 
-    int-to-float v1, p1
+    add-int/lit8 v1, p1, -0x64
+
+    int-to-float v1, v1
 
     const/high16 v2, 0x42c80000    # 100.0f
 
@@ -65,11 +67,11 @@
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$34;->val$values:[F
 
-    const/4 v2, 0x0
-
-    aget v1, v1, v2
+    aget v1, v1, v3
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$34;->val$values:[F
+
+    const/4 v3, 0x1
 
     aget v2, v2, v3
 

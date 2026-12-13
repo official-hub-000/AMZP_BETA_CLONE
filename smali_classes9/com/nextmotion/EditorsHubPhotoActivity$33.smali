@@ -3,12 +3,12 @@
 .source "EditorsHubPhotoActivity.java"
 
 # interfaces
-.implements Lcom/nextmotion/EditorsHubPhotoActivity$Value;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubPhotoActivity;->adjustPanel()V
+    value = Lcom/nextmotion/EditorsHubPhotoActivity;->cropPanel()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,18 +20,18 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
-.field private final synthetic val$values:[F
+.field private final synthetic val$aspect:F
 
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubPhotoActivity;[F)V
+.method constructor <init>(Lcom/nextmotion/EditorsHubPhotoActivity;F)V
     .registers 3
 
     .prologue
-    .line 160
+    .line 157
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$33;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$33;->val$values:[F
+    iput p2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$33;->val$aspect:F
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -40,24 +40,22 @@
 
 
 # virtual methods
-.method public change(I)V
+.method public run()V
     .registers 7
 
     .prologue
-    const/4 v3, 0x0
+    const v3, 0x3f666666    # 0.9f
 
-    .line 160
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$33;->val$values:[F
+    const v2, 0x3dcccccd    # 0.1f
 
-    add-int/lit8 v1, p1, -0x64
+    .line 157
+    iget v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$33;->val$aspect:F
 
-    int-to-float v1, v1
+    const/4 v1, 0x0
 
-    const/high16 v2, 0x42c80000    # 100.0f
+    cmpl-float v0, v0, v1
 
-    div-float/2addr v1, v2
-
-    aput v1, v0, v3
+    if-nez v0, :cond_22
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$33;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
@@ -65,28 +63,11 @@
 
     move-result-object v0
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$33;->val$values:[F
+    iget-object v0, v0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->cropBox:Landroid/graphics/RectF;
 
-    aget v1, v1, v3
+    invoke-virtual {v0, v2, v2, v3, v3}, Landroid/graphics/RectF;->set(FFFF)V
 
-    iget-object v2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$33;->val$values:[F
-
-    const/4 v3, 0x1
-
-    aget v2, v2, v3
-
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubPhotoActivity$33;->val$values:[F
-
-    const/4 v4, 0x2
-
-    aget v3, v3, v4
-
-    invoke-static {v1, v2, v3}, Lcom/nextmotion/EditorsHubPhotoMath;->adjust(FFF)[F
-
-    move-result-object v1
-
-    iput-object v1, v0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->colorMatrix:[F
-
+    :goto_18
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$33;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$4(Lcom/nextmotion/EditorsHubPhotoActivity;)Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
@@ -96,4 +77,59 @@
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->invalidate()V
 
     return-void
+
+    :cond_22
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$33;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$2(Lcom/nextmotion/EditorsHubPhotoActivity;)Landroid/graphics/Bitmap;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v0
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$33;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$2(Lcom/nextmotion/EditorsHubPhotoActivity;)Landroid/graphics/Bitmap;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result v1
+
+    iget v2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$33;->val$aspect:F
+
+    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubPhotoMath;->crop(IIF)[F
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$33;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$4(Lcom/nextmotion/EditorsHubPhotoActivity;)Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
+
+    move-result-object v1
+
+    iget-object v1, v1, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->cropBox:Landroid/graphics/RectF;
+
+    const/4 v2, 0x0
+
+    aget v2, v0, v2
+
+    const/4 v3, 0x1
+
+    aget v3, v0, v3
+
+    const/4 v4, 0x2
+
+    aget v4, v0, v4
+
+    const/4 v5, 0x3
+
+    aget v0, v0, v5
+
+    invoke-virtual {v1, v2, v3, v4, v0}, Landroid/graphics/RectF;->set(FFFF)V
+
+    goto :goto_18
 .end method

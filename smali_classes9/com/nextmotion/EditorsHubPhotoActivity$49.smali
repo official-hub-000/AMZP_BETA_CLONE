@@ -20,14 +20,18 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
+.field private final synthetic val$name:Ljava/lang/String;
+
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
-    .registers 2
+.method constructor <init>(Lcom/nextmotion/EditorsHubPhotoActivity;Ljava/lang/String;)V
+    .registers 3
 
     .prologue
-    .line 204
+    .line 205
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$49;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
+
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$49;->val$name:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -40,21 +44,12 @@
     .registers 3
 
     .prologue
-    .line 204
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$49;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
-
+    .line 205
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$49;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$11(Lcom/nextmotion/EditorsHubPhotoActivity;)Z
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$49;->val$name:Ljava/lang/String;
 
-    move-result v0
-
-    if-eqz v0, :cond_18
-
-    const/4 v0, 0x0
-
-    :goto_b
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$58(Lcom/nextmotion/EditorsHubPhotoActivity;Z)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$57(Lcom/nextmotion/EditorsHubPhotoActivity;Ljava/lang/String;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$49;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
@@ -65,9 +60,4 @@
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->invalidate()V
 
     return-void
-
-    :cond_18
-    const/4 v0, 0x1
-
-    goto :goto_b
 .end method

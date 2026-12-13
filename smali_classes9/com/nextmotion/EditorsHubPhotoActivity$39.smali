@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubPhotoActivity;->shapePanel(Z)V
+    value = Lcom/nextmotion/EditorsHubPhotoActivity;->editWords()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,18 +20,18 @@
 # instance fields
 .field final synthetic this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
-.field private final synthetic val$name:Ljava/lang/String;
+.field private final synthetic val$input:Landroid/widget/EditText;
 
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubPhotoActivity;Ljava/lang/String;)V
+.method constructor <init>(Lcom/nextmotion/EditorsHubPhotoActivity;Landroid/widget/EditText;)V
     .registers 3
 
     .prologue
-    .line 192
+    .line 190
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$39;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$39;->val$name:Ljava/lang/String;
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$39;->val$input:Landroid/widget/EditText;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,16 +44,24 @@
     .registers 3
 
     .prologue
-    .line 192
+    .line 190
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$39;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$4(Lcom/nextmotion/EditorsHubPhotoActivity;)Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
 
     move-result-object v0
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$39;->val$name:Ljava/lang/String;
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$39;->val$input:Landroid/widget/EditText;
 
-    iput-object v1, v0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->overlay:Ljava/lang/String;
+    invoke-virtual {v1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Landroid/text/Editable;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    iput-object v1, v0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->words:Ljava/lang/String;
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$39;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 

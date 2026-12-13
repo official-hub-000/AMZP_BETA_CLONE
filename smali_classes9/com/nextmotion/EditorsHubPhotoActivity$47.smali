@@ -37,19 +37,27 @@
 
 # virtual methods
 .method public change(I)V
-    .registers 5
+    .registers 6
 
     .prologue
     .line 201
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$47;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
-    int-to-float v1, p1
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$4(Lcom/nextmotion/EditorsHubPhotoActivity;)Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
 
-    const/high16 v2, 0x42c80000    # 100.0f
+    move-result-object v0
 
-    div-float/2addr v1, v2
+    const v1, 0x3dcccccd    # 0.1f
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$6(Lcom/nextmotion/EditorsHubPhotoActivity;F)V
+    int-to-float v2, p1
+
+    const/high16 v3, 0x42c80000    # 100.0f
+
+    div-float/2addr v2, v3
+
+    add-float/2addr v1, v2
+
+    iput v1, v0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->scale:F
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$47;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 

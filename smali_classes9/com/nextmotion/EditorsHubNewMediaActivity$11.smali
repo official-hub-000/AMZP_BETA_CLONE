@@ -37,15 +37,27 @@
 
 # virtual methods
 .method public run()V
-    .registers 3
+    .registers 4
 
     .prologue
+    const/4 v1, 0x0
+
+    const/16 v2, 0x438
+
     .line 63
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$11;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
 
-    const-string v1, "image/*"
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$6(Lcom/nextmotion/EditorsHubNewMediaActivity;Landroid/net/Uri;)V
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$5(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$11;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$7(Lcom/nextmotion/EditorsHubNewMediaActivity;Ljava/lang/String;)V
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubNewMediaActivity$11;->this$0:Lcom/nextmotion/EditorsHubNewMediaActivity;
+
+    const/4 v1, 0x0
+
+    invoke-static {v0, v2, v2, v1}, Lcom/nextmotion/EditorsHubNewMediaActivity;->access$1(Lcom/nextmotion/EditorsHubNewMediaActivity;III)V
 
     return-void
 .end method

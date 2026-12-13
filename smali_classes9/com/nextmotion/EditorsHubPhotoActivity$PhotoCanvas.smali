@@ -80,12 +80,12 @@
 
     const v1, 0x3dcccccd    # 0.1f
 
-    .line 279
+    .line 280
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 274
+    .line 275
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
@@ -98,14 +98,14 @@
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->cropBox:Landroid/graphics/RectF;
 
-    .line 275
+    .line 276
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->strokes:Ljava/util/ArrayList;
 
-    .line 277
+    .line 278
     iput v2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->cx:F
 
     iput v2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->cy:F
@@ -114,12 +114,12 @@
 
     iput v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->scale:F
 
-    .line 278
+    .line 279
     const-string v0, ""
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->words:Ljava/lang/String;
 
-    .line 279
+    .line 280
     const-string v0, "Photo canvas. Drag overlays to move; pinch to resize. Crop corners resize the crop selection."
 
     invoke-virtual {p0, v0}, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->setContentDescription(Ljava/lang/CharSequence;)V
@@ -143,7 +143,7 @@
 
     const/4 v2, 0x0
 
-    .line 331
+    .line 332
     invoke-virtual {p1, v2}, Landroid/view/MotionEvent;->getX(I)F
 
     move-result v0
@@ -191,7 +191,7 @@
 
     const/high16 v7, 0x40000000    # 2.0f
 
-    .line 310
+    .line 311
     new-instance v0, Landroid/graphics/Path;
 
     invoke-direct {v0}, Landroid/graphics/Path;-><init>()V
@@ -212,7 +212,7 @@
 
     invoke-direct {v1, v2, v3, v4, v6}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 311
+    .line 312
     const-string v2, "Circle"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -225,11 +225,11 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->addOval(Landroid/graphics/RectF;Landroid/graphics/Path$Direction;)V
 
-    .line 316
+    .line 317
     :goto_2b
     return-object v0
 
-    .line 312
+    .line 313
     :cond_2c
     const-string v2, "Rounded"
 
@@ -249,7 +249,7 @@
 
     goto :goto_2b
 
-    .line 313
+    .line 314
     :cond_3e
     const-string v2, "Rectangle"
 
@@ -265,7 +265,7 @@
 
     goto :goto_2b
 
-    .line 314
+    .line 315
     :cond_4c
     const-string v1, "Triangle"
 
@@ -299,7 +299,7 @@
 
     goto :goto_2b
 
-    .line 315
+    .line 316
     :cond_6b
     const-string v1, "Heart"
 
@@ -359,7 +359,7 @@
 
     goto :goto_2b
 
-    .line 316
+    .line 317
     :cond_9e
     const/4 v1, 0x0
 
@@ -442,7 +442,7 @@
     .registers 14
 
     .prologue
-    .line 282
+    .line 283
     invoke-super {p0, p1}, Landroid/view/View;->onDraw(Landroid/graphics/Canvas;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
@@ -465,12 +465,12 @@
 
     if-eqz v0, :cond_18
 
-    .line 288
+    .line 289
     :cond_17
     :goto_17
     return-void
 
-    .line 283
+    .line 284
     :cond_18
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->getWidth()I
 
@@ -542,7 +542,7 @@
 
     if-lez v0, :cond_17
 
-    .line 284
+    .line 285
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$2(Lcom/nextmotion/EditorsHubPhotoActivity;)Landroid/graphics/Bitmap;
@@ -623,7 +623,7 @@
 
     invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 285
+    .line 286
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->display:Landroid/graphics/RectF;
@@ -675,7 +675,7 @@
 
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 286
+    .line 287
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->crop:Z
 
     if-eqz v0, :cond_217
@@ -892,7 +892,7 @@
 
     goto :goto_17d
 
-    .line 285
+    .line 286
     :cond_196
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->display:Landroid/graphics/RectF;
 
@@ -1026,7 +1026,7 @@
 
     goto :goto_1d9
 
-    .line 286
+    .line 287
     :cond_205
     aget v9, v7, v0
 
@@ -1046,7 +1046,7 @@
 
     goto/16 :goto_190
 
-    .line 287
+    .line 288
     :cond_217
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->overlay:Ljava/lang/String;
 
@@ -1133,7 +1133,7 @@
 
     const/4 v1, 0x1
 
-    .line 318
+    .line 319
     iget-object v2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
     invoke-static {v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->access$14(Lcom/nextmotion/EditorsHubPhotoActivity;)Z
@@ -1160,12 +1160,12 @@
 
     if-gtz v2, :cond_21
 
-    .line 328
+    .line 329
     :cond_20
     :goto_20
     return v0
 
-    .line 318
+    .line 319
     :cond_21
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
@@ -1223,7 +1223,7 @@
 
     move-result v4
 
-    .line 319
+    .line 320
     if-nez v4, :cond_139
 
     iget-object v4, p0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->display:Landroid/graphics/RectF;
@@ -1465,7 +1465,7 @@
 
     goto/16 :goto_92
 
-    .line 320
+    .line 321
     :cond_139
     const/4 v5, 0x5
 
@@ -1487,11 +1487,11 @@
 
     goto/16 :goto_20
 
-    .line 321
+    .line 322
     :cond_14b
     if-ne v4, v10, :cond_294
 
-    .line 322
+    .line 323
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getPointerCount()I
 
     move-result v0
@@ -1537,7 +1537,7 @@
     :cond_176
     iput v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->pinch:F
 
-    .line 325
+    .line 326
     :cond_178
     :goto_178
     iput v2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->lastX:F
@@ -1550,7 +1550,7 @@
 
     goto/16 :goto_20
 
-    .line 323
+    .line 324
     :cond_182
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->crop:Z
 
@@ -1742,7 +1742,7 @@
 
     goto/16 :goto_178
 
-    .line 324
+    .line 325
     :cond_233
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->drawing:Z
 
@@ -1806,7 +1806,7 @@
 
     goto/16 :goto_178
 
-    .line 325
+    .line 326
     :cond_26e
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->overlay:Ljava/lang/String;
 
@@ -1850,7 +1850,7 @@
 
     goto/16 :goto_178
 
-    .line 327
+    .line 328
     :cond_294
     if-eq v4, v1, :cond_299
 
@@ -1876,7 +1876,7 @@
 
     goto/16 :goto_20
 
-    .line 328
+    .line 329
     :cond_2aa
     const/4 v0, 0x6
 
@@ -1898,7 +1898,7 @@
     .registers 2
 
     .prologue
-    .line 330
+    .line 331
     invoke-super {p0}, Landroid/view/View;->performClick()Z
 
     const/4 v0, 0x1
@@ -1910,7 +1910,7 @@
     .registers 20
 
     .prologue
-    .line 290
+    .line 291
     invoke-virtual/range {p2 .. p2}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v2
@@ -1927,7 +1927,7 @@
 
     move-result v8
 
-    .line 291
+    .line 292
     move-object/from16 v0, p0
 
     iget-boolean v2, v0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->mask:Z
@@ -1994,7 +1994,7 @@
 
     invoke-virtual {v0, v2}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
 
-    .line 292
+    .line 293
     :cond_52
     const/4 v3, 0x0
 
@@ -2068,7 +2068,7 @@
 
     invoke-virtual {v7, v2}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;
 
-    .line 293
+    .line 294
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->strokes:Ljava/util/ArrayList;
@@ -2084,7 +2084,7 @@
 
     if-nez v2, :cond_1a6
 
-    .line 294
+    .line 295
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->overlay:Ljava/lang/String;
@@ -2097,7 +2097,7 @@
 
     if-nez v2, :cond_153
 
-    .line 295
+    .line 296
     invoke-virtual/range {p1 .. p1}, Landroid/graphics/Canvas;->save()I
 
     move-object/from16 v0, p0
@@ -2166,7 +2166,7 @@
 
     invoke-virtual {v7, v2}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 296
+    .line 297
     const-string v2, "photo"
 
     move-object/from16 v0, p0
@@ -2267,11 +2267,11 @@
 
     invoke-virtual {v0, v4, v9, v10, v7}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 306
+    .line 307
     :goto_150
     invoke-virtual/range {p1 .. p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 308
+    .line 309
     :cond_153
     move-object/from16 v0, p0
 
@@ -2356,10 +2356,10 @@
 
     invoke-virtual {v0, v8}, Landroid/graphics/Canvas;->restoreToCount(I)V
 
-    .line 309
+    .line 310
     return-void
 
-    .line 293
+    .line 294
     :cond_1a6
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -2377,7 +2377,7 @@
 
     goto/16 :goto_9f
 
-    .line 297
+    .line 298
     :cond_1b7
     const-string v2, "text"
 
@@ -2403,7 +2403,7 @@
 
     if-eqz v2, :cond_334
 
-    .line 298
+    .line 299
     :cond_1cf
     move-object/from16 v0, p0
 
@@ -2462,7 +2462,7 @@
 
     move-result-object v9
 
-    .line 299
+    .line 300
     move-object/from16 v0, p0
 
     iget-boolean v2, v0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->callout:Z
@@ -2658,7 +2658,7 @@
 
     invoke-virtual {v7, v2}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 300
+    .line 301
     :cond_2c5
     move-object/from16 v0, p0
 
@@ -2713,7 +2713,7 @@
 
     invoke-virtual {v7, v2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 301
+    .line 302
     :cond_2fc
     array-length v2, v9
 
@@ -2760,19 +2760,19 @@
 
     goto/16 :goto_150
 
-    .line 298
+    .line 299
     :cond_321
     const/4 v2, 0x0
 
     goto/16 :goto_1e2
 
-    .line 299
+    .line 300
     :cond_324
     const/4 v2, -0x1
 
     goto :goto_2b0
 
-    .line 301
+    .line 302
     :cond_326
     aget-object v10, v9, v2
 
@@ -2792,7 +2792,7 @@
 
     goto :goto_314
 
-    .line 303
+    .line 304
     :cond_334
     move-object/from16 v0, p0
 
@@ -2804,7 +2804,7 @@
 
     move-result-object v2
 
-    .line 305
+    .line 306
     move-object/from16 v0, p1
 
     invoke-virtual {v0, v2, v7}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
@@ -2820,7 +2820,7 @@
 
     const/4 v2, 0x0
 
-    .line 280
+    .line 281
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->callout:Z

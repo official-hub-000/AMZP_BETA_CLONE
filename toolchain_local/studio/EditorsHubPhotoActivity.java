@@ -129,6 +129,7 @@ public final class EditorsHubPhotoActivity extends Activity {
         thumbGeneration++;releaseThumbnails();mode="Home";panel.removeAllViews();
         TextView note=label("PHOTO  /  Offline tools · up to 2048 px · 8 history states",10,p.muted);note.setPadding(dp(16),0,dp(16),dp(6));panel.addView(note);
         strip=horizontal(panel);
+        tile(strip,"square_on_circle","Layer studio",new Runnable(){public void run(){try{EditorsHubLayerActivity.open(EditorsHubPhotoActivity.this,store.currentFile());}catch(Exception e){error(e);}}});
         tile(strip,"slider_horizontal_3","Tools",new Runnable(){public void run(){tools();}});
         tile(strip,"sparkles","Effects",new Runnable(){public void run(){effects();}});
         tile(strip,"textformat","Text",new Runnable(){public void run(){beginText(false);}});

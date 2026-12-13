@@ -58,6 +58,8 @@ public final class EditorsHubNewMediaActivity extends Activity {
         transition();begin("New photo project");text("How would you like to start?",13,p.muted,0,16);
         if(EditorsHubPhotoActivity.hasDraft(this))choice("Resume photo draft","Continue your last saved offline photo edit","clock",new Runnable(){public void run(){transition();EditorsHubPhotoActivity.resume(EditorsHubNewMediaActivity.this);finish();}});
         if(EditorsHubPhotoActivity.hasDraft(this))choice("Saved photo drafts","Browse earlier photo edits saved on this device","folder",new Runnable(){public void run(){EditorsHubPhotoActivity.showDrafts(EditorsHubNewMediaActivity.this);}});
+        choice("Layered photo studio","Editable text, shapes and image layers · saved without flattening","square_on_circle",new Runnable(){public void run(){transition();EditorsHubLayerActivity.open(EditorsHubNewMediaActivity.this,null);finish();}});
+        choice("Saved layered photos","Reopen editable Layer Studio documents","folder",new Runnable(){public void run(){EditorsHubLayerActivity.showDrafts(EditorsHubNewMediaActivity.this);}});
         choice("Transparent background","Start with an empty canvas","square_on_square",new Runnable(){public void run(){selected=null;mime=null;launch(1080,1080,Color.TRANSPARENT);}});
         choice("Color background","Choose a solid background color","paintbrush",new Runnable(){public void run(){selected=null;mime=null;colors();}});
         choice("Choose from gallery","Start with a photo from your device","photo_on_rectangle",new Runnable(){public void run(){pick("image/*");}});sheet.show();

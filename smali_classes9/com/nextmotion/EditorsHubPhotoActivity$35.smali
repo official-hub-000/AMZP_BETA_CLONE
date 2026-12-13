@@ -44,7 +44,7 @@
     .registers 7
 
     .prologue
-    const/4 v4, 0x2
+    const/4 v3, 0x1
 
     .line 162
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$35;->val$values:[F
@@ -55,7 +55,7 @@
 
     div-float/2addr v1, v2
 
-    aput v1, v0, v4
+    aput v1, v0, v3
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity$35;->this$0:Lcom/nextmotion/EditorsHubPhotoActivity;
 
@@ -71,11 +71,11 @@
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubPhotoActivity$35;->val$values:[F
 
-    const/4 v3, 0x1
-
     aget v2, v2, v3
 
     iget-object v3, p0, Lcom/nextmotion/EditorsHubPhotoActivity$35;->val$values:[F
+
+    const/4 v4, 0x2
 
     aget v3, v3, v4
 

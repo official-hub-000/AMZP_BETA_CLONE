@@ -229,7 +229,7 @@
     .registers 1
 
     .prologue
-    .line 241
+    .line 242
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubPhotoActivity;->export()V
 
     return-void
@@ -249,7 +249,7 @@
     .registers 1
 
     .prologue
-    .line 235
+    .line 236
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubPhotoActivity;->commitPreview()V
 
     return-void
@@ -406,7 +406,7 @@
     .registers 5
 
     .prologue
-    .line 261
+    .line 262
     invoke-direct {p0, p1, p2, p3}, Lcom/nextmotion/EditorsHubPhotoActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
     move-result-object v0
@@ -418,7 +418,7 @@
     .registers 1
 
     .prologue
-    .line 240
+    .line 241
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubPhotoActivity;->cancelTool()V
 
     return-void
@@ -428,7 +428,7 @@
     .registers 1
 
     .prologue
-    .line 143
+    .line 144
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubPhotoActivity;->tools()V
 
     return-void
@@ -438,7 +438,7 @@
     .registers 1
 
     .prologue
-    .line 164
+    .line 165
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubPhotoActivity;->effects()V
 
     return-void
@@ -448,7 +448,7 @@
     .registers 2
 
     .prologue
-    .line 186
+    .line 187
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubPhotoActivity;->beginText(Z)V
 
     return-void
@@ -458,7 +458,7 @@
     .registers 1
 
     .prologue
-    .line 234
+    .line 235
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubPhotoActivity;->pickLayer()V
 
     return-void
@@ -468,7 +468,7 @@
     .registers 1
 
     .prologue
-    .line 212
+    .line 213
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubPhotoActivity;->fitPanel()V
 
     return-void
@@ -478,7 +478,7 @@
     .registers 1
 
     .prologue
-    .line 205
+    .line 206
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubPhotoActivity;->drawPanel()V
 
     return-void
@@ -498,7 +498,7 @@
     .registers 2
 
     .prologue
-    .line 191
+    .line 192
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubPhotoActivity;->shapePanel(Z)V
 
     return-void
@@ -508,7 +508,7 @@
     .registers 1
 
     .prologue
-    .line 211
+    .line 212
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubPhotoActivity;->borderPanel()V
 
     return-void
@@ -518,7 +518,7 @@
     .registers 1
 
     .prologue
-    .line 154
+    .line 155
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubPhotoActivity;->cropPanel()V
 
     return-void
@@ -528,7 +528,7 @@
     .registers 1
 
     .prologue
-    .line 159
+    .line 160
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubPhotoActivity;->adjustPanel()V
 
     return-void
@@ -538,7 +538,7 @@
     .registers 3
 
     .prologue
-    .line 153
+    .line 154
     invoke-direct {p0, p1, p2}, Lcom/nextmotion/EditorsHubPhotoActivity;->transform(IZ)V
 
     return-void
@@ -558,7 +558,7 @@
     .registers 1
 
     .prologue
-    .line 221
+    .line 222
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubPhotoActivity;->resize()V
 
     return-void
@@ -588,7 +588,7 @@
     .registers 2
 
     .prologue
-    .line 264
+    .line 265
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubPhotoActivity;->column()Landroid/widget/LinearLayout;
 
     move-result-object v0
@@ -610,7 +610,7 @@
     .registers 5
 
     .prologue
-    .line 265
+    .line 266
     invoke-direct {p0, p1, p2, p3}, Lcom/nextmotion/EditorsHubPhotoActivity;->label(Ljava/lang/String;FI)Landroid/widget/TextView;
 
     move-result-object v0
@@ -622,7 +622,7 @@
     .registers 3
 
     .prologue
-    .line 266
+    .line 267
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubPhotoActivity;->round(I)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v0
@@ -634,7 +634,7 @@
     .registers 1
 
     .prologue
-    .line 187
+    .line 188
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubPhotoActivity;->editWords()V
 
     return-void
@@ -644,7 +644,7 @@
     .registers 1
 
     .prologue
-    .line 204
+    .line 205
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubPhotoActivity;->fonts()V
 
     return-void
@@ -674,7 +674,7 @@
     .registers 1
 
     .prologue
-    .line 226
+    .line 227
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubPhotoActivity;->colors()V
 
     return-void
@@ -734,7 +734,7 @@
     .registers 2
 
     .prologue
-    .line 220
+    .line 221
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubPhotoActivity;->fit(F)V
 
     return-void
@@ -764,7 +764,7 @@
     .registers 2
 
     .prologue
-    .line 195
+    .line 196
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubPhotoActivity;->overlayControls(Z)V
 
     return-void
@@ -784,7 +784,7 @@
     .registers 3
 
     .prologue
-    .line 267
+    .line 268
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubPhotoActivity;->dp(F)I
 
     move-result v0
@@ -810,7 +810,7 @@
 
     const/16 v3, 0x64
 
-    .line 159
+    .line 160
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->busy:Z
 
     if-nez v0, :cond_c
@@ -819,12 +819,12 @@
 
     if-nez v0, :cond_d
 
-    .line 163
+    .line 164
     :cond_c
     :goto_c
     return-void
 
-    .line 159
+    .line 160
     :cond_d
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->canvas:Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
 
@@ -840,17 +840,8 @@
 
     fill-array-data v0, :array_3c
 
-    .line 160
-    const-string v1, "Brightness"
-
-    new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$33;
-
-    invoke-direct {v2, p0, v0}, Lcom/nextmotion/EditorsHubPhotoActivity$33;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;[F)V
-
-    invoke-direct {p0, v1, v3, v4, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->slider(Ljava/lang/String;IILcom/nextmotion/EditorsHubPhotoActivity$Value;)V
-
     .line 161
-    const-string v1, "Contrast"
+    const-string v1, "Brightness"
 
     new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$34;
 
@@ -859,7 +850,7 @@
     invoke-direct {p0, v1, v3, v4, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->slider(Ljava/lang/String;IILcom/nextmotion/EditorsHubPhotoActivity$Value;)V
 
     .line 162
-    const-string v1, "Saturation"
+    const-string v1, "Contrast"
 
     new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$35;
 
@@ -867,9 +858,18 @@
 
     invoke-direct {p0, v1, v3, v4, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->slider(Ljava/lang/String;IILcom/nextmotion/EditorsHubPhotoActivity$Value;)V
 
+    .line 163
+    const-string v1, "Saturation"
+
+    new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$36;
+
+    invoke-direct {v2, p0, v0}, Lcom/nextmotion/EditorsHubPhotoActivity$36;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;[F)V
+
+    invoke-direct {p0, v1, v3, v4, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->slider(Ljava/lang/String;IILcom/nextmotion/EditorsHubPhotoActivity$Value;)V
+
     goto :goto_c
 
-    .line 159
+    .line 160
     :array_3c
     .array-data 4
         0x0
@@ -882,7 +882,7 @@
     .registers 4
 
     .prologue
-    .line 186
+    .line 187
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->busy:Z
 
     if-nez v0, :cond_8
@@ -963,7 +963,7 @@
     .prologue
     const/16 v4, 0x64
 
-    .line 211
+    .line 212
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->busy:Z
 
     if-nez v0, :cond_a
@@ -999,9 +999,9 @@
 
     const-string v1, "Color"
 
-    new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$57;
+    new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$58;
 
-    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$57;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
+    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$58;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
 
     invoke-direct {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -1011,17 +1011,17 @@
 
     const/16 v2, 0x96
 
-    new-instance v3, Lcom/nextmotion/EditorsHubPhotoActivity$58;
+    new-instance v3, Lcom/nextmotion/EditorsHubPhotoActivity$59;
 
-    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$58;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
+    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$59;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
 
     invoke-direct {p0, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubPhotoActivity;->slider(Ljava/lang/String;IILcom/nextmotion/EditorsHubPhotoActivity$Value;)V
 
     const-string v0, "Opacity"
 
-    new-instance v1, Lcom/nextmotion/EditorsHubPhotoActivity$59;
+    new-instance v1, Lcom/nextmotion/EditorsHubPhotoActivity$60;
 
-    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$59;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
+    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$60;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
 
     invoke-direct {p0, v0, v4, v4, v1}, Lcom/nextmotion/EditorsHubPhotoActivity;->slider(Ljava/lang/String;IILcom/nextmotion/EditorsHubPhotoActivity$Value;)V
 
@@ -1046,7 +1046,7 @@
 
     const/high16 v3, 0x41400000    # 12.0f
 
-    .line 261
+    .line 262
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->p:Lcom/nextmotion/EditorsHubPalette;
 
     iget v0, v0, Lcom/nextmotion/EditorsHubPalette;->text:I
@@ -1123,9 +1123,9 @@
 
     invoke-virtual {p1, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    new-instance v1, Lcom/nextmotion/EditorsHubPhotoActivity$76;
+    new-instance v1, Lcom/nextmotion/EditorsHubPhotoActivity$77;
 
-    invoke-direct {v1, p0, p3}, Lcom/nextmotion/EditorsHubPhotoActivity$76;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Ljava/lang/Runnable;)V
+    invoke-direct {v1, p0, p3}, Lcom/nextmotion/EditorsHubPhotoActivity$77;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Ljava/lang/Runnable;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -1136,7 +1136,7 @@
     .registers 2
 
     .prologue
-    .line 240
+    .line 241
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->busy:Z
 
     if-eqz v0, :cond_5
@@ -1168,16 +1168,16 @@
 
     const/4 v1, 0x0
 
-    .line 227
+    .line 228
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->busy:Z
 
     if-eqz v0, :cond_a
 
-    .line 233
+    .line 234
     :goto_9
     return-void
 
-    .line 227
+    .line 228
     :cond_a
     new-instance v0, Lcom/nextmotion/EditorsHubSheet;
 
@@ -1195,7 +1195,7 @@
 
     move-result-object v2
 
-    .line 228
+    .line 229
     const/16 v0, 0x8
 
     new-array v3, v0, [I
@@ -1209,7 +1209,7 @@
     :goto_24
     if-lt v0, v4, :cond_75
 
-    .line 231
+    .line 232
     new-instance v0, Landroid/widget/EditText;
 
     invoke-direct {v0, p0}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
@@ -1264,16 +1264,16 @@
 
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 232
+    .line 233
     iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->sheet:Lcom/nextmotion/EditorsHubSheet;
 
     const-string v2, "Use HEX color"
 
     const/4 v3, 0x0
 
-    new-instance v4, Lcom/nextmotion/EditorsHubPhotoActivity$66;
+    new-instance v4, Lcom/nextmotion/EditorsHubPhotoActivity$67;
 
-    invoke-direct {v4, p0, v0}, Lcom/nextmotion/EditorsHubPhotoActivity$66;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Landroid/widget/EditText;)V
+    invoke-direct {v4, p0, v0}, Lcom/nextmotion/EditorsHubPhotoActivity$67;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Landroid/widget/EditText;)V
 
     invoke-virtual {v1, v2, v3, v4}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -1283,16 +1283,16 @@
 
     goto :goto_9
 
-    .line 228
+    .line 229
     :cond_75
     aget v5, v3, v0
 
-    .line 229
+    .line 230
     const-string v6, "\u25cf"
 
-    new-instance v7, Lcom/nextmotion/EditorsHubPhotoActivity$65;
+    new-instance v7, Lcom/nextmotion/EditorsHubPhotoActivity$66;
 
-    invoke-direct {v7, p0, v5}, Lcom/nextmotion/EditorsHubPhotoActivity$65;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;I)V
+    invoke-direct {v7, p0, v5}, Lcom/nextmotion/EditorsHubPhotoActivity$66;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;I)V
 
     invoke-direct {p0, v2, v6, v7}, Lcom/nextmotion/EditorsHubPhotoActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -1336,7 +1336,7 @@
 
     invoke-virtual {v6, v5}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 228
+    .line 229
     add-int/lit8 v0, v0, 0x1
 
     goto/16 :goto_24
@@ -1360,7 +1360,7 @@
     .registers 3
 
     .prologue
-    .line 264
+    .line 265
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
@@ -1376,7 +1376,7 @@
     .registers 3
 
     .prologue
-    .line 236
+    .line 237
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->busy:Z
 
     if-nez v0, :cond_8
@@ -1385,12 +1385,12 @@
 
     if-nez v0, :cond_9
 
-    .line 239
+    .line 240
     :cond_8
     :goto_8
     return-void
 
-    .line 236
+    .line 237
     :cond_9
     const-string v0, "Home"
 
@@ -1402,7 +1402,7 @@
 
     if-nez v0, :cond_8
 
-    .line 237
+    .line 238
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->canvas:Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
 
     iget-boolean v0, v0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->crop:Z
@@ -1417,19 +1417,19 @@
 
     invoke-direct {v0, v1}, Landroid/graphics/RectF;-><init>(Landroid/graphics/RectF;)V
 
-    new-instance v1, Lcom/nextmotion/EditorsHubPhotoActivity$67;
+    new-instance v1, Lcom/nextmotion/EditorsHubPhotoActivity$68;
 
-    invoke-direct {v1, p0, v0}, Lcom/nextmotion/EditorsHubPhotoActivity$67;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Landroid/graphics/RectF;)V
+    invoke-direct {v1, p0, v0}, Lcom/nextmotion/EditorsHubPhotoActivity$68;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Landroid/graphics/RectF;)V
 
     invoke-direct {p0, v1}, Lcom/nextmotion/EditorsHubPhotoActivity;->edit(Lcom/nextmotion/EditorsHubPhotoActivity$ImageWork;)V
 
     goto :goto_8
 
-    .line 238
+    .line 239
     :cond_2b
-    new-instance v0, Lcom/nextmotion/EditorsHubPhotoActivity$68;
+    new-instance v0, Lcom/nextmotion/EditorsHubPhotoActivity$69;
 
-    invoke-direct {v0, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$68;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
+    invoke-direct {v0, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$69;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->edit(Lcom/nextmotion/EditorsHubPhotoActivity$ImageWork;)V
 
@@ -1450,7 +1450,7 @@
 
     const v2, 0x3dcccccd    # 0.1f
 
-    .line 154
+    .line 155
     iget-boolean v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->busy:Z
 
     if-nez v1, :cond_11
@@ -1459,12 +1459,12 @@
 
     if-nez v1, :cond_12
 
-    .line 158
+    .line 159
     :cond_11
     :goto_11
     return-void
 
-    .line 154
+    .line 155
     :cond_12
     iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->canvas:Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
 
@@ -1490,7 +1490,7 @@
 
     move-result-object v1
 
-    .line 155
+    .line 156
     new-array v2, v5, [Ljava/lang/String;
 
     const-string v3, "Free"
@@ -1529,13 +1529,13 @@
 
     fill-array-data v3, :array_7a
 
-    .line 156
+    .line 157
     :goto_50
     array-length v4, v2
 
     if-lt v0, v4, :cond_6a
 
-    .line 157
+    .line 158
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->panel:Landroid/widget/LinearLayout;
 
     const-string v1, "Drag inside to move \u00b7 drag corners to resize freely"
@@ -1558,15 +1558,15 @@
 
     goto :goto_11
 
-    .line 156
+    .line 157
     :cond_6a
     aget v4, v3, v0
 
     aget-object v5, v2, v0
 
-    new-instance v6, Lcom/nextmotion/EditorsHubPhotoActivity$32;
+    new-instance v6, Lcom/nextmotion/EditorsHubPhotoActivity$33;
 
-    invoke-direct {v6, p0, v4}, Lcom/nextmotion/EditorsHubPhotoActivity$32;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;F)V
+    invoke-direct {v6, p0, v4}, Lcom/nextmotion/EditorsHubPhotoActivity$33;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;F)V
 
     invoke-direct {p0, v1, v5, v6}, Lcom/nextmotion/EditorsHubPhotoActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -1574,7 +1574,7 @@
 
     goto :goto_50
 
-    .line 155
+    .line 156
     nop
 
     :array_7a
@@ -1606,7 +1606,7 @@
     .registers 3
 
     .prologue
-    .line 267
+    .line 268
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubPhotoActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1632,7 +1632,7 @@
     .prologue
     const/16 v3, 0x64
 
-    .line 206
+    .line 207
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->busy:Z
 
     if-nez v0, :cond_a
@@ -1641,12 +1641,12 @@
 
     if-nez v0, :cond_b
 
-    .line 210
+    .line 211
     :cond_a
     :goto_a
     return-void
 
-    .line 206
+    .line 207
     :cond_b
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->canvas:Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
 
@@ -1662,7 +1662,7 @@
 
     iput-boolean v1, v0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->drawing:Z
 
-    .line 207
+    .line 208
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->panel:Landroid/widget/LinearLayout;
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->horizontal(Landroid/widget/LinearLayout;)Landroid/widget/LinearLayout;
@@ -1671,21 +1671,13 @@
 
     const-string v1, "Color"
 
-    new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$50;
-
-    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$50;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
-
-    invoke-direct {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
-
-    const-string v1, "Marker"
-
     new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$51;
 
     invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$51;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
 
     invoke-direct {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
-    const-string v1, "Dotted"
+    const-string v1, "Marker"
 
     new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$52;
 
@@ -1693,7 +1685,7 @@
 
     invoke-direct {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
-    const-string v1, "Eraser"
+    const-string v1, "Dotted"
 
     new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$53;
 
@@ -1701,7 +1693,7 @@
 
     invoke-direct {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
-    const-string v1, "Clear strokes"
+    const-string v1, "Eraser"
 
     new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$54;
 
@@ -1709,23 +1701,31 @@
 
     invoke-direct {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
-    .line 208
-    const-string v0, "Brush width"
-
-    const/16 v1, 0x12
+    const-string v1, "Clear strokes"
 
     new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$55;
 
     invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$55;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
 
-    invoke-direct {p0, v0, v1, v3, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->slider(Ljava/lang/String;IILcom/nextmotion/EditorsHubPhotoActivity$Value;)V
+    invoke-direct {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
     .line 209
+    const-string v0, "Brush width"
+
+    const/16 v1, 0x12
+
+    new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$56;
+
+    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$56;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
+
+    invoke-direct {p0, v0, v1, v3, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->slider(Ljava/lang/String;IILcom/nextmotion/EditorsHubPhotoActivity$Value;)V
+
+    .line 210
     const-string v0, "Brush opacity"
 
-    new-instance v1, Lcom/nextmotion/EditorsHubPhotoActivity$56;
+    new-instance v1, Lcom/nextmotion/EditorsHubPhotoActivity$57;
 
-    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$56;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
+    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$57;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
 
     invoke-direct {p0, v0, v3, v3, v1}, Lcom/nextmotion/EditorsHubPhotoActivity;->slider(Ljava/lang/String;IILcom/nextmotion/EditorsHubPhotoActivity$Value;)V
 
@@ -1778,16 +1778,16 @@
     .prologue
     const/4 v4, 0x0
 
-    .line 188
+    .line 189
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->busy:Z
 
     if-eqz v0, :cond_6
 
-    .line 190
+    .line 191
     :goto_5
     return-void
 
-    .line 188
+    .line 189
     :cond_6
     new-instance v0, Lcom/nextmotion/EditorsHubSheet;
 
@@ -1855,16 +1855,16 @@
 
     invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 189
+    .line 190
     iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->sheet:Lcom/nextmotion/EditorsHubSheet;
 
     const-string v2, "Use text"
 
     const/4 v3, 0x0
 
-    new-instance v4, Lcom/nextmotion/EditorsHubPhotoActivity$38;
+    new-instance v4, Lcom/nextmotion/EditorsHubPhotoActivity$39;
 
-    invoke-direct {v4, p0, v0}, Lcom/nextmotion/EditorsHubPhotoActivity$38;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Landroid/widget/EditText;)V
+    invoke-direct {v4, p0, v0}, Lcom/nextmotion/EditorsHubPhotoActivity$39;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Landroid/widget/EditText;)V
 
     invoke-virtual {v1, v2, v3, v4}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -1885,7 +1885,7 @@
 
     const/high16 v7, 0x40800000    # 4.0f
 
-    .line 165
+    .line 166
     iget-boolean v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->busy:Z
 
     if-nez v1, :cond_d
@@ -1894,12 +1894,12 @@
 
     if-nez v1, :cond_e
 
-    .line 181
+    .line 182
     :cond_d
     :goto_d
     return-void
 
-    .line 165
+    .line 166
     :cond_e
     iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->canvas:Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
 
@@ -1917,7 +1917,7 @@
 
     iget v2, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->thumbGeneration:I
 
-    .line 166
+    .line 167
     const-string v3, "Actual photo previews \u00b7 tap a filter, then Apply"
 
     const/high16 v4, 0x41300000    # 11.0f
@@ -1952,14 +1952,14 @@
 
     invoke-virtual {v4, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 167
+    .line 168
     iget-object v3, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->panel:Landroid/widget/LinearLayout;
 
     invoke-direct {p0, v3}, Lcom/nextmotion/EditorsHubPhotoActivity;->horizontal(Landroid/widget/LinearLayout;)Landroid/widget/LinearLayout;
 
     move-result-object v3
 
-    .line 168
+    .line 169
     const/4 v4, 0x4
 
     new-array v4, v4, [Ljava/lang/String;
@@ -1991,27 +1991,27 @@
     :goto_61
     if-lt v0, v5, :cond_70
 
-    .line 171
+    .line 172
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->image:Landroid/graphics/Bitmap;
 
-    .line 172
+    .line 173
     iget-object v3, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->worker:Ljava/util/concurrent/ExecutorService;
 
-    new-instance v4, Lcom/nextmotion/EditorsHubPhotoActivity$37;
+    new-instance v4, Lcom/nextmotion/EditorsHubPhotoActivity$38;
 
-    invoke-direct {v4, p0, v0, v2, v1}, Lcom/nextmotion/EditorsHubPhotoActivity$37;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Landroid/graphics/Bitmap;ILandroid/widget/LinearLayout;)V
+    invoke-direct {v4, p0, v0, v2, v1}, Lcom/nextmotion/EditorsHubPhotoActivity$38;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Landroid/graphics/Bitmap;ILandroid/widget/LinearLayout;)V
 
     invoke-interface {v3, v4}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
     goto :goto_d
 
-    .line 168
+    .line 169
     :cond_70
     aget-object v6, v4, v0
 
-    new-instance v7, Lcom/nextmotion/EditorsHubPhotoActivity$36;
+    new-instance v7, Lcom/nextmotion/EditorsHubPhotoActivity$37;
 
-    invoke-direct {v7, p0, v1, v6}, Lcom/nextmotion/EditorsHubPhotoActivity$36;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Landroid/widget/LinearLayout;Ljava/lang/String;)V
+    invoke-direct {v7, p0, v1, v6}, Lcom/nextmotion/EditorsHubPhotoActivity$37;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Landroid/widget/LinearLayout;Ljava/lang/String;)V
 
     invoke-direct {p0, v3, v6, v7}, Lcom/nextmotion/EditorsHubPhotoActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -2044,7 +2044,7 @@
     .registers 7
 
     .prologue
-    .line 242
+    .line 243
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->busy:Z
 
     if-nez v0, :cond_8
@@ -2053,12 +2053,12 @@
 
     if-nez v0, :cond_9
 
-    .line 244
+    .line 245
     :cond_8
     :goto_8
     return-void
 
-    .line 242
+    .line 243
     :cond_9
     const-string v0, "Home"
 
@@ -2076,7 +2076,7 @@
 
     goto :goto_8
 
-    .line 243
+    .line 244
     :cond_19
     :try_start_19
     new-instance v0, Landroid/content/Intent;
@@ -2149,12 +2149,12 @@
     .registers 4
 
     .prologue
-    .line 220
+    .line 221
     iget v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->ink:I
 
-    new-instance v1, Lcom/nextmotion/EditorsHubPhotoActivity$63;
+    new-instance v1, Lcom/nextmotion/EditorsHubPhotoActivity$64;
 
-    invoke-direct {v1, p0, p1, v0}, Lcom/nextmotion/EditorsHubPhotoActivity$63;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;FI)V
+    invoke-direct {v1, p0, p1, v0}, Lcom/nextmotion/EditorsHubPhotoActivity$64;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;FI)V
 
     invoke-direct {p0, v1}, Lcom/nextmotion/EditorsHubPhotoActivity;->edit(Lcom/nextmotion/EditorsHubPhotoActivity$ImageWork;)V
 
@@ -2171,7 +2171,7 @@
 
     const/4 v0, 0x0
 
-    .line 213
+    .line 214
     iget-boolean v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->busy:Z
 
     if-nez v1, :cond_b
@@ -2180,12 +2180,12 @@
 
     if-nez v1, :cond_c
 
-    .line 219
+    .line 220
     :cond_b
     :goto_b
     return-void
 
-    .line 213
+    .line 214
     :cond_c
     new-instance v1, Lcom/nextmotion/EditorsHubSheet;
 
@@ -2195,7 +2195,7 @@
 
     iput-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->sheet:Lcom/nextmotion/EditorsHubSheet;
 
-    .line 214
+    .line 215
     const-string v1, "Adds padding without cropping. Uses the selected drawing color; choose Transparent for PNG transparency."
 
     const/high16 v2, 0x41400000    # 12.0f
@@ -2214,21 +2214,10 @@
 
     invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 215
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->sheet:Lcom/nextmotion/EditorsHubSheet;
-
-    const-string v2, "Choose background color"
-
-    new-instance v3, Lcom/nextmotion/EditorsHubPhotoActivity$60;
-
-    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$60;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
-
-    invoke-virtual {v1, v2, v7, v3}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
-
     .line 216
     iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->sheet:Lcom/nextmotion/EditorsHubSheet;
 
-    const-string v2, "Transparent background"
+    const-string v2, "Choose background color"
 
     new-instance v3, Lcom/nextmotion/EditorsHubPhotoActivity$61;
 
@@ -2237,6 +2226,17 @@
     invoke-virtual {v1, v2, v7, v3}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
     .line 217
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->sheet:Lcom/nextmotion/EditorsHubSheet;
+
+    const-string v2, "Transparent background"
+
+    new-instance v3, Lcom/nextmotion/EditorsHubPhotoActivity$62;
+
+    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$62;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
+
+    invoke-virtual {v1, v2, v7, v3}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
+
+    .line 218
     new-array v1, v4, [Ljava/lang/String;
 
     const-string v2, "Square 1:1"
@@ -2271,7 +2271,7 @@
 
     fill-array-data v2, :array_7a
 
-    .line 218
+    .line 219
     :goto_5f
     array-length v3, v1
 
@@ -2290,9 +2290,9 @@
 
     aget-object v5, v1, v0
 
-    new-instance v6, Lcom/nextmotion/EditorsHubPhotoActivity$62;
+    new-instance v6, Lcom/nextmotion/EditorsHubPhotoActivity$63;
 
-    invoke-direct {v6, p0, v3}, Lcom/nextmotion/EditorsHubPhotoActivity$62;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;F)V
+    invoke-direct {v6, p0, v3}, Lcom/nextmotion/EditorsHubPhotoActivity$63;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;F)V
 
     invoke-virtual {v4, v5, v7, v6}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -2300,7 +2300,7 @@
 
     goto :goto_5f
 
-    .line 217
+    .line 218
     nop
 
     :array_7a
@@ -2321,7 +2321,7 @@
 
     const/4 v0, 0x0
 
-    .line 204
+    .line 205
     new-instance v1, Lcom/nextmotion/EditorsHubSheet;
 
     const-string v2, "Text font"
@@ -2376,9 +2376,9 @@
     const-string v0, "Use regular weight"
 
     :goto_31
-    new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$49;
+    new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$50;
 
-    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$49;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
+    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$50;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
 
     invoke-virtual {v1, v0, v6, v2}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -2393,9 +2393,9 @@
 
     iget-object v4, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->sheet:Lcom/nextmotion/EditorsHubSheet;
 
-    new-instance v5, Lcom/nextmotion/EditorsHubPhotoActivity$48;
+    new-instance v5, Lcom/nextmotion/EditorsHubPhotoActivity$49;
 
-    invoke-direct {v5, p0, v3}, Lcom/nextmotion/EditorsHubPhotoActivity$48;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Ljava/lang/String;)V
+    invoke-direct {v5, p0, v3}, Lcom/nextmotion/EditorsHubPhotoActivity$49;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Ljava/lang/String;)V
 
     invoke-virtual {v4, v3, v6, v5}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -2516,7 +2516,7 @@
     .prologue
     const/4 v4, -0x2
 
-    .line 262
+    .line 263
     new-instance v0, Landroid/widget/HorizontalScrollView;
 
     invoke-direct {v0, p0}, Landroid/widget/HorizontalScrollView;-><init>(Landroid/content/Context;)V
@@ -2550,7 +2550,7 @@
     .registers 7
 
     .prologue
-    .line 259
+    .line 260
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
@@ -2569,9 +2569,9 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setFocusable(Z)V
 
-    new-instance v1, Lcom/nextmotion/EditorsHubPhotoActivity$74;
+    new-instance v1, Lcom/nextmotion/EditorsHubPhotoActivity$75;
 
-    invoke-direct {v1, p0, p3}, Lcom/nextmotion/EditorsHubPhotoActivity$74;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Ljava/lang/Runnable;)V
+    invoke-direct {v1, p0, p3}, Lcom/nextmotion/EditorsHubPhotoActivity$75;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Ljava/lang/Runnable;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -2582,7 +2582,7 @@
     .registers 10
 
     .prologue
-    .line 265
+    .line 266
     const/16 v3, 0x190
 
     const v0, 0x3fb33333    # 1.4f
@@ -2647,7 +2647,7 @@
     .registers 7
 
     .prologue
-    .line 225
+    .line 226
     new-instance v0, Landroid/widget/EditText;
 
     invoke-direct {v0, p0}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
@@ -2745,25 +2745,17 @@
 
     const/16 v3, 0x64
 
-    .line 196
+    .line 197
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->panel:Landroid/widget/LinearLayout;
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->horizontal(Landroid/widget/LinearLayout;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 197
+    .line 198
     if-eqz p1, :cond_35
 
     const-string v1, "Edit text"
-
-    new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$40;
-
-    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$40;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
-
-    invoke-direct {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
-
-    const-string v1, "Font"
 
     new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$41;
 
@@ -2771,7 +2763,7 @@
 
     invoke-direct {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
-    const-string v1, "Stroke"
+    const-string v1, "Font"
 
     new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$42;
 
@@ -2779,7 +2771,7 @@
 
     invoke-direct {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
-    const-string v1, "Shadow"
+    const-string v1, "Stroke"
 
     new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$43;
 
@@ -2787,7 +2779,15 @@
 
     invoke-direct {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
-    .line 198
+    const-string v1, "Shadow"
+
+    new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$44;
+
+    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$44;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
+
+    invoke-direct {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
+
+    .line 199
     :cond_35
     iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->canvas:Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
 
@@ -2797,16 +2797,6 @@
 
     const-string v1, "Color"
 
-    new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$44;
-
-    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$44;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
-
-    invoke-direct {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
-
-    .line 199
-    :cond_45
-    const-string v1, "Rotate +15\u00b0"
-
     new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$45;
 
     invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$45;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
@@ -2814,26 +2804,36 @@
     invoke-direct {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
     .line 200
-    const-string v0, "Size"
-
-    const/16 v1, 0x32
+    :cond_45
+    const-string v1, "Rotate +15\u00b0"
 
     new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$46;
 
     invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$46;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
 
-    invoke-direct {p0, v0, v1, v3, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->slider(Ljava/lang/String;IILcom/nextmotion/EditorsHubPhotoActivity$Value;)V
+    invoke-direct {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
     .line 201
+    const-string v0, "Size"
+
+    const/16 v1, 0x32
+
+    new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$47;
+
+    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$47;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
+
+    invoke-direct {p0, v0, v1, v3, v2}, Lcom/nextmotion/EditorsHubPhotoActivity;->slider(Ljava/lang/String;IILcom/nextmotion/EditorsHubPhotoActivity$Value;)V
+
+    .line 202
     const-string v0, "Opacity"
 
-    new-instance v1, Lcom/nextmotion/EditorsHubPhotoActivity$47;
+    new-instance v1, Lcom/nextmotion/EditorsHubPhotoActivity$48;
 
-    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$47;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
+    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$48;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
 
     invoke-direct {p0, v0, v3, v3, v1}, Lcom/nextmotion/EditorsHubPhotoActivity;->slider(Ljava/lang/String;IILcom/nextmotion/EditorsHubPhotoActivity$Value;)V
 
-    .line 202
+    .line 203
     const-string v0, "Drag on photo to position \u00b7 pinch to scale \u00b7 Apply flattens this edit"
 
     const/high16 v1, 0x41200000    # 10.0f
@@ -2860,7 +2860,7 @@
 
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 203
+    .line 204
     return-void
 .end method
 
@@ -2868,7 +2868,7 @@
     .registers 3
 
     .prologue
-    .line 234
+    .line 235
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->busy:Z
 
     if-nez v0, :cond_8
@@ -3309,7 +3309,7 @@
     .registers 4
 
     .prologue
-    .line 184
+    .line 185
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->panel:Landroid/widget/LinearLayout;
 
     if-eqz v0, :cond_9
@@ -3337,10 +3337,10 @@
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    .line 185
+    .line 186
     return-void
 
-    .line 184
+    .line 185
     :cond_1b
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -3365,7 +3365,7 @@
     .prologue
     const/high16 v5, 0x41400000    # 12.0f
 
-    .line 222
+    .line 223
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->busy:Z
 
     if-nez v0, :cond_a
@@ -3374,12 +3374,12 @@
 
     if-nez v0, :cond_b
 
-    .line 224
+    .line 225
     :cond_a
     :goto_a
     return-void
 
-    .line 222
+    .line 223
     :cond_b
     new-instance v0, Lcom/nextmotion/EditorsHubSheet;
 
@@ -3455,16 +3455,16 @@
 
     invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 223
+    .line 224
     iget-object v2, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->sheet:Lcom/nextmotion/EditorsHubSheet;
 
     const-string v3, "Resize"
 
     const-string v4, "Maximum 2048 px per side; original draft remains in undo history"
 
-    new-instance v5, Lcom/nextmotion/EditorsHubPhotoActivity$64;
+    new-instance v5, Lcom/nextmotion/EditorsHubPhotoActivity$65;
 
-    invoke-direct {v5, p0, v0, v1}, Lcom/nextmotion/EditorsHubPhotoActivity$64;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Landroid/widget/EditText;Landroid/widget/EditText;)V
+    invoke-direct {v5, p0, v0, v1}, Lcom/nextmotion/EditorsHubPhotoActivity$65;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Landroid/widget/EditText;Landroid/widget/EditText;)V
 
     invoke-virtual {v2, v3, v4, v5}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -3503,7 +3503,7 @@
     .registers 4
 
     .prologue
-    .line 266
+    .line 267
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
@@ -3527,7 +3527,7 @@
     .registers 3
 
     .prologue
-    .line 263
+    .line 264
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
@@ -3739,7 +3739,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 191
+    .line 192
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->busy:Z
 
     if-nez v0, :cond_9
@@ -3748,12 +3748,12 @@
 
     if-nez v0, :cond_a
 
-    .line 194
+    .line 195
     :cond_9
     :goto_9
     return-void
 
-    .line 191
+    .line 192
     :cond_a
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->canvas:Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
 
@@ -3776,7 +3776,7 @@
 
     iput-object v2, v0, Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;->overlay:Ljava/lang/String;
 
-    .line 192
+    .line 193
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->panel:Landroid/widget/LinearLayout;
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->horizontal(Landroid/widget/LinearLayout;)Landroid/widget/LinearLayout;
@@ -3828,7 +3828,7 @@
     :goto_48
     if-lt v0, v4, :cond_56
 
-    .line 193
+    .line 194
     invoke-direct {p0, v1}, Lcom/nextmotion/EditorsHubPhotoActivity;->overlayControls(Z)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->canvas:Lcom/nextmotion/EditorsHubPhotoActivity$PhotoCanvas;
@@ -3837,19 +3837,19 @@
 
     goto :goto_9
 
-    .line 191
+    .line 192
     :cond_53
     const-string v0, "Shape"
 
     goto :goto_13
 
-    .line 192
+    .line 193
     :cond_56
     aget-object v5, v3, v0
 
-    new-instance v6, Lcom/nextmotion/EditorsHubPhotoActivity$39;
+    new-instance v6, Lcom/nextmotion/EditorsHubPhotoActivity$40;
 
-    invoke-direct {v6, p0, v5}, Lcom/nextmotion/EditorsHubPhotoActivity$39;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Ljava/lang/String;)V
+    invoke-direct {v6, p0, v5}, Lcom/nextmotion/EditorsHubPhotoActivity$40;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Ljava/lang/String;)V
 
     invoke-direct {p0, v2, v5, v6}, Lcom/nextmotion/EditorsHubPhotoActivity;->button(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -4093,9 +4093,9 @@
     .line 132
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->strip:Landroid/widget/LinearLayout;
 
-    const-string v1, "slider_horizontal_3"
+    const-string v1, "square_on_circle"
 
-    const-string v2, "Tools"
+    const-string v2, "Layer studio"
 
     new-instance v3, Lcom/nextmotion/EditorsHubPhotoActivity$15;
 
@@ -4106,9 +4106,9 @@
     .line 133
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->strip:Landroid/widget/LinearLayout;
 
-    const-string v1, "sparkles"
+    const-string v1, "slider_horizontal_3"
 
-    const-string v2, "Effects"
+    const-string v2, "Tools"
 
     new-instance v3, Lcom/nextmotion/EditorsHubPhotoActivity$16;
 
@@ -4119,9 +4119,9 @@
     .line 134
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->strip:Landroid/widget/LinearLayout;
 
-    const-string v1, "textformat"
+    const-string v1, "sparkles"
 
-    const-string v2, "Text"
+    const-string v2, "Effects"
 
     new-instance v3, Lcom/nextmotion/EditorsHubPhotoActivity$17;
 
@@ -4132,9 +4132,9 @@
     .line 135
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->strip:Landroid/widget/LinearLayout;
 
-    const-string v1, "photo_on_rectangle"
+    const-string v1, "textformat"
 
-    const-string v2, "Add photo"
+    const-string v2, "Text"
 
     new-instance v3, Lcom/nextmotion/EditorsHubPhotoActivity$18;
 
@@ -4145,9 +4145,9 @@
     .line 136
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->strip:Landroid/widget/LinearLayout;
 
-    const-string v1, "resize"
+    const-string v1, "photo_on_rectangle"
 
-    const-string v2, "Fit"
+    const-string v2, "Add photo"
 
     new-instance v3, Lcom/nextmotion/EditorsHubPhotoActivity$19;
 
@@ -4158,9 +4158,9 @@
     .line 137
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->strip:Landroid/widget/LinearLayout;
 
-    const-string v1, "paintbrush"
+    const-string v1, "resize"
 
-    const-string v2, "Draw"
+    const-string v2, "Fit"
 
     new-instance v3, Lcom/nextmotion/EditorsHubPhotoActivity$20;
 
@@ -4171,9 +4171,9 @@
     .line 138
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->strip:Landroid/widget/LinearLayout;
 
-    const-string v1, "square_on_circle"
+    const-string v1, "paintbrush"
 
-    const-string v2, "Shape"
+    const-string v2, "Draw"
 
     new-instance v3, Lcom/nextmotion/EditorsHubPhotoActivity$21;
 
@@ -4184,9 +4184,9 @@
     .line 139
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->strip:Landroid/widget/LinearLayout;
 
-    const-string v1, "viewfinder"
+    const-string v1, "square_on_circle"
 
-    const-string v2, "Shape mask"
+    const-string v2, "Shape"
 
     new-instance v3, Lcom/nextmotion/EditorsHubPhotoActivity$22;
 
@@ -4197,9 +4197,9 @@
     .line 140
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->strip:Landroid/widget/LinearLayout;
 
-    const-string v1, "square"
+    const-string v1, "viewfinder"
 
-    const-string v2, "Border"
+    const-string v2, "Shape mask"
 
     new-instance v3, Lcom/nextmotion/EditorsHubPhotoActivity$23;
 
@@ -4210,9 +4210,9 @@
     .line 141
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->strip:Landroid/widget/LinearLayout;
 
-    const-string v1, "captions_bubble"
+    const-string v1, "square"
 
-    const-string v2, "Callout"
+    const-string v2, "Border"
 
     new-instance v3, Lcom/nextmotion/EditorsHubPhotoActivity$24;
 
@@ -4221,6 +4221,19 @@
     invoke-direct {p0, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubPhotoActivity;->tile(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
     .line 142
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->strip:Landroid/widget/LinearLayout;
+
+    const-string v1, "captions_bubble"
+
+    const-string v2, "Callout"
+
+    new-instance v3, Lcom/nextmotion/EditorsHubPhotoActivity$25;
+
+    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$25;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
+
+    invoke-direct {p0, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubPhotoActivity;->tile(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
+
+    .line 143
     return-void
 .end method
 
@@ -4234,7 +4247,7 @@
 
     const/4 v5, 0x0
 
-    .line 258
+    .line 259
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubPhotoActivity;->row()Landroid/widget/LinearLayout;
 
     move-result-object v0
@@ -4321,9 +4334,9 @@
 
     invoke-virtual {v1, p1}, Landroid/widget/SeekBar;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$73;
+    new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$74;
 
-    invoke-direct {v2, p0, p4}, Lcom/nextmotion/EditorsHubPhotoActivity$73;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Lcom/nextmotion/EditorsHubPhotoActivity$Value;)V
+    invoke-direct {v2, p0, p4}, Lcom/nextmotion/EditorsHubPhotoActivity$74;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Lcom/nextmotion/EditorsHubPhotoActivity$Value;)V
 
     invoke-virtual {v1, v2}, Landroid/widget/SeekBar;->setOnSeekBarChangeListener(Landroid/widget/SeekBar$OnSeekBarChangeListener;)V
 
@@ -4416,7 +4429,7 @@
 
     const/high16 v3, 0x41100000    # 9.0f
 
-    .line 260
+    .line 261
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubPhotoActivity;->column()Landroid/widget/LinearLayout;
 
     move-result-object v0
@@ -4509,9 +4522,9 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    new-instance v1, Lcom/nextmotion/EditorsHubPhotoActivity$75;
+    new-instance v1, Lcom/nextmotion/EditorsHubPhotoActivity$76;
 
-    invoke-direct {v1, p0, p4}, Lcom/nextmotion/EditorsHubPhotoActivity$75;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Ljava/lang/Runnable;)V
+    invoke-direct {v1, p0, p4}, Lcom/nextmotion/EditorsHubPhotoActivity$76;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Ljava/lang/Runnable;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -4536,7 +4549,7 @@
     .registers 6
 
     .prologue
-    .line 144
+    .line 145
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->busy:Z
 
     if-nez v0, :cond_8
@@ -4545,12 +4558,12 @@
 
     if-nez v0, :cond_9
 
-    .line 152
+    .line 153
     :cond_8
     :goto_8
     return-void
 
-    .line 145
+    .line 146
     :cond_9
     new-instance v0, Lcom/nextmotion/EditorsHubSheet;
 
@@ -4562,7 +4575,7 @@
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->sheet:Lcom/nextmotion/EditorsHubSheet;
 
-    .line 146
+    .line 147
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->sheet:Lcom/nextmotion/EditorsHubSheet;
 
     const-string v1, "crop"
@@ -4570,21 +4583,6 @@
     const-string v2, "Crop"
 
     const-string v3, "Drag the crop rectangle or choose an aspect ratio"
-
-    new-instance v4, Lcom/nextmotion/EditorsHubPhotoActivity$25;
-
-    invoke-direct {v4, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$25;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
-
-    invoke-virtual {v0, v1, v2, v3, v4}, Lcom/nextmotion/EditorsHubSheet;->option(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
-
-    .line 147
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->sheet:Lcom/nextmotion/EditorsHubSheet;
-
-    const-string v1, "slider_horizontal_3"
-
-    const-string v2, "Adjust"
-
-    const-string v3, "Brightness, contrast and saturation"
 
     new-instance v4, Lcom/nextmotion/EditorsHubPhotoActivity$26;
 
@@ -4595,11 +4593,11 @@
     .line 148
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->sheet:Lcom/nextmotion/EditorsHubSheet;
 
-    const-string v1, "loop"
+    const-string v1, "slider_horizontal_3"
 
-    const-string v2, "Rotate 90\u00b0"
+    const-string v2, "Adjust"
 
-    const-string v3, "Rotate clockwise"
+    const-string v3, "Brightness, contrast and saturation"
 
     new-instance v4, Lcom/nextmotion/EditorsHubPhotoActivity$27;
 
@@ -4610,11 +4608,11 @@
     .line 149
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->sheet:Lcom/nextmotion/EditorsHubSheet;
 
-    const-string v1, "move"
+    const-string v1, "loop"
 
-    const-string v2, "Flip horizontal"
+    const-string v2, "Rotate 90\u00b0"
 
-    const-string v3, "Mirror the photo"
+    const-string v3, "Rotate clockwise"
 
     new-instance v4, Lcom/nextmotion/EditorsHubPhotoActivity$28;
 
@@ -4627,9 +4625,9 @@
 
     const-string v1, "move"
 
-    const-string v2, "Flip vertical"
+    const-string v2, "Flip horizontal"
 
-    const-string v3, "Turn the image upside down"
+    const-string v3, "Mirror the photo"
 
     new-instance v4, Lcom/nextmotion/EditorsHubPhotoActivity$29;
 
@@ -4640,15 +4638,30 @@
     .line 151
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->sheet:Lcom/nextmotion/EditorsHubSheet;
 
+    const-string v1, "move"
+
+    const-string v2, "Flip vertical"
+
+    const-string v3, "Turn the image upside down"
+
+    new-instance v4, Lcom/nextmotion/EditorsHubPhotoActivity$30;
+
+    invoke-direct {v4, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$30;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
+
+    invoke-virtual {v0, v1, v2, v3, v4}, Lcom/nextmotion/EditorsHubSheet;->option(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
+
+    .line 152
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->sheet:Lcom/nextmotion/EditorsHubSheet;
+
     const-string v1, "arrow_up_left_arrow_down_right"
 
     const-string v2, "Resize"
 
     const-string v3, "Set output dimensions, up to 2048 px"
 
-    new-instance v4, Lcom/nextmotion/EditorsHubPhotoActivity$30;
+    new-instance v4, Lcom/nextmotion/EditorsHubPhotoActivity$31;
 
-    invoke-direct {v4, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$30;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
+    invoke-direct {v4, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$31;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
 
     invoke-virtual {v0, v1, v2, v3, v4}, Lcom/nextmotion/EditorsHubSheet;->option(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
@@ -4663,7 +4676,7 @@
     .registers 4
 
     .prologue
-    .line 153
+    .line 154
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->busy:Z
 
     if-eqz v0, :cond_5
@@ -4672,9 +4685,9 @@
     return-void
 
     :cond_5
-    new-instance v0, Lcom/nextmotion/EditorsHubPhotoActivity$31;
+    new-instance v0, Lcom/nextmotion/EditorsHubPhotoActivity$32;
 
-    invoke-direct {v0, p0, p1, p2}, Lcom/nextmotion/EditorsHubPhotoActivity$31;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;IZ)V
+    invoke-direct {v0, p0, p1, p2}, Lcom/nextmotion/EditorsHubPhotoActivity$32;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;IZ)V
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->edit(Lcom/nextmotion/EditorsHubPhotoActivity$ImageWork;)V
 
@@ -4689,7 +4702,7 @@
     .prologue
     const/4 v4, 0x1
 
-    .line 246
+    .line 247
     invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onActivityResult(IILandroid/content/Intent;)V
 
     const/4 v0, -0x1
@@ -4708,12 +4721,12 @@
 
     if-eqz v0, :cond_14
 
-    .line 249
+    .line 250
     :cond_13
     :goto_13
     return-void
 
-    .line 246
+    .line 247
     :cond_14
     invoke-virtual {p3}, Landroid/content/Intent;->getData()Landroid/net/Uri;
 
@@ -4737,7 +4750,7 @@
 
     goto :goto_13
 
-    .line 247
+    .line 248
     :cond_2a
     const/16 v1, 0x12d
 
@@ -4753,13 +4766,13 @@
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->worker:Ljava/util/concurrent/ExecutorService;
 
-    new-instance v3, Lcom/nextmotion/EditorsHubPhotoActivity$69;
+    new-instance v3, Lcom/nextmotion/EditorsHubPhotoActivity$70;
 
-    invoke-direct {v3, p0, v0, v1}, Lcom/nextmotion/EditorsHubPhotoActivity$69;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Landroid/net/Uri;Landroid/graphics/Bitmap;)V
+    invoke-direct {v3, p0, v0, v1}, Lcom/nextmotion/EditorsHubPhotoActivity$70;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Landroid/net/Uri;Landroid/graphics/Bitmap;)V
 
     invoke-interface {v2, v3}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
-    .line 248
+    .line 249
     :cond_41
     const/16 v1, 0x12e
 
@@ -4771,9 +4784,9 @@
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->worker:Ljava/util/concurrent/ExecutorService;
 
-    new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$70;
+    new-instance v2, Lcom/nextmotion/EditorsHubPhotoActivity$71;
 
-    invoke-direct {v2, p0, v0}, Lcom/nextmotion/EditorsHubPhotoActivity$70;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Landroid/net/Uri;)V
+    invoke-direct {v2, p0, v0}, Lcom/nextmotion/EditorsHubPhotoActivity$71;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;Landroid/net/Uri;)V
 
     invoke-interface {v1, v2}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
@@ -4784,7 +4797,7 @@
     .registers 5
 
     .prologue
-    .line 251
+    .line 252
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->busy:Z
 
     if-eqz v0, :cond_a
@@ -4793,11 +4806,11 @@
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPhotoActivity;->message(Ljava/lang/String;)V
 
-    .line 254
+    .line 255
     :goto_9
     return-void
 
-    .line 252
+    .line 253
     :cond_a
     const-string v0, "Home"
 
@@ -4825,9 +4838,9 @@
 
     const-string v2, "Your last applied edit stays saved"
 
-    new-instance v3, Lcom/nextmotion/EditorsHubPhotoActivity$71;
+    new-instance v3, Lcom/nextmotion/EditorsHubPhotoActivity$72;
 
-    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$71;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
+    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$72;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
 
     invoke-virtual {v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -4837,9 +4850,9 @@
 
     const/4 v2, 0x0
 
-    new-instance v3, Lcom/nextmotion/EditorsHubPhotoActivity$72;
+    new-instance v3, Lcom/nextmotion/EditorsHubPhotoActivity$73;
 
-    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$72;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
+    invoke-direct {v3, p0}, Lcom/nextmotion/EditorsHubPhotoActivity$73;-><init>(Lcom/nextmotion/EditorsHubPhotoActivity;)V
 
     invoke-virtual {v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -4849,7 +4862,7 @@
 
     goto :goto_9
 
-    .line 253
+    .line 254
     :cond_3f
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubPhotoActivity;->finish()V
 
@@ -5323,7 +5336,7 @@
     .registers 2
 
     .prologue
-    .line 255
+    .line 256
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/nextmotion/EditorsHubPhotoActivity;->dead:Z
