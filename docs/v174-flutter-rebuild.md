@@ -94,10 +94,14 @@ established. Home still needs screenshot comparison, animation/glow fidelity and
 complete library/menu/workspace behavior. Entries with explicit limitations are
 not completed features.
 
-No original-format link/XML/ZIP/RAR/AEP/AEPX/Blurrr conversion, video/audio source
-editing, full Nova effects or full v174 feature parity is claimed. The 1,851 Nova
-metadata entries remain unimplemented/unverified. Real project samples are not
-available; synthetic tests do not establish cross-app compatibility.
+The independent XML converter now accepts a strictly bounded shape/transform
+subset with explicit review and rejects unsupported content atomically; see
+`scene-xml-conversion.md`. This is not complete legacy XML compatibility.
+No complete original-format link/XML/ZIP/RAR/AEP/AEPX/Blurrr conversion,
+video/audio source editing, full Nova effects or full v174 feature parity is
+claimed. The 1,851 Nova metadata entries remain unimplemented/unverified. Real
+project samples are not available; synthetic tests do not establish cross-app
+compatibility.
 
 Each migrated screen must be checked at phone/short-window sizes, dark/light,
 large text and Android runtime, then behavior checked with actual saved data.
