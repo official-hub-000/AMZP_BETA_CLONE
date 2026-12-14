@@ -5,7 +5,17 @@ exact existing EditorsHub mockup interface across the app, including editor,
 timeline and 3D Labs. No legacy EditorsHub-engine fallback. Standalone photo/audio
 editors are out of scope; in-timeline audio and image layers remain.
 
-## Available Nova test download — incomplete
+## Nova test download — user-reported crash; not recommended
+
+**The user reports that this APK crashes. The cause is not yet established; do
+not treat package/signature checks as startup acceptance or recommend this build
+as working. No replacement/fix has been verified.**
+
+A Drive recheck found a newer supplied Nova **0.1128.0** reference. Its full ZIP
+and signatures validate; its native dependency names and signer differ from the
+older modified 0.1118.0 reference. Existing bindings remain pinned to 0.1118.0 and
+must not be applied to the new version without re-verification. See the
+[reference recheck](docs/editorshub-nova-reference-recheck.md).
 
 At the user's subsequent request to provide an available download, the previously
 built offline foundation has now been published as an explicitly incomplete

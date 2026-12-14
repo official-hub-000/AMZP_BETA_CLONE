@@ -1,4 +1,8 @@
-# EditorsHub Nova Lab — incomplete offline test
+# EditorsHub Nova Lab — incomplete offline test (crash reported)
+
+**User-reported crash: this build is not recommended.** The crash has not been
+reproduced or diagnosed, and no verified replacement is available. Keep existing
+app data; do not uninstall or clear storage as a troubleshooting step.
 
 **This is NOT the completed EditorsHub interface on Nova.** It is the previously built isolated Nova foundation, now published in response to the request for an available download. It retains Nova's original interface. The newer adapter/document/archive components in the repository are NOT integrated into this APK.
 
