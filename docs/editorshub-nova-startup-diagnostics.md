@@ -93,3 +93,12 @@ No verified crash repair or Android execution is claimed.
 The build requires previously decoded resources. It does not download references,
 modify the source APK, publish files, reveal signing credentials, or remove other
 builds to make disk space. Its outputs must stay under ignored `.local/`.
+
+## Published diagnostic download
+
+- [Startup diagnostic APK](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-nova-lab-startup-diagnostics/EditorsHub-Nova-Lab-STARTUP-DIAGNOSTICS.apk)
+- [Checksum](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-nova-lab-startup-diagnostics/EditorsHub-Nova-Lab-STARTUP-DIAGNOSTICS.apk.sha256)
+- [Successful publication workflow](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49287445844)
+
+The uploaded asset is present and its GitHub-reported SHA-256/size match the local
+validated diagnostic APK. No phone reports were included in the release.

@@ -16,7 +16,7 @@ The user confirmed **immediate startup closure**. A same-package diagnostic upda
 private bounded exception capture and Android process-exit evidence. Its build,
 payload/signature checks and host tests pass, but **it has not been executed on
 Android and is not a verified repair or the requested full app**. See
-[startup diagnostics](docs/editorshub-nova-startup-diagnostics.md). No project
+[startup diagnostics and diagnostic-only APK download](docs/editorshub-nova-startup-diagnostics.md). The diagnostic APK has been published, with uploaded size/digest verified. No project
 reset, data clearing or automatic diagnostics upload is implemented.
 
 A Drive recheck found a newer supplied Nova **0.1128.0** reference. Its full ZIP
