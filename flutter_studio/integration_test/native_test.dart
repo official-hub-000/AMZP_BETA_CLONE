@@ -14,6 +14,7 @@ import 'package:flutterstudio/engine/renderer.dart';
 import 'package:flutterstudio/platform/storage.dart';
 import 'package:flutterstudio/platform/preferences.dart';
 import 'package:flutterstudio/ui/app.dart';
+import 'package:flutterstudio/ui/editor.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -271,8 +272,18 @@ void main() {
       expect(tester.takeException(), isNull);
       await tester.enterText(find.byType(TextField).last, 'Runtime fixture');
       await tester.tap(find.widgetWithText(FilledButton, 'Create'));
+      // pumpAndSettle waits for frame animations, not asynchronous Android file
+      // IO. Wait for the actual editor route after the native save completes.
+      final editorDeadline = Stopwatch()..start();
+      while (find.byType(StudioEditor).evaluate().isEmpty &&
+          editorDeadline.elapsed < const Duration(seconds: 15)) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
+      expect(find.byType(StudioEditor), findsOneWidget,
+        reason: 'Editor must open after successful native document save. Visible text: '
+          + tester.widgetList<Text>(find.byType(Text)).map((t) => t.data ?? '').join(' | '));
       expect(
         find.text('No layers yet — add a shape, text or photo.'),
         findsOneWidget,
