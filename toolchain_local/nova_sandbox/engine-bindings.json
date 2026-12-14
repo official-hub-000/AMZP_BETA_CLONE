@@ -1,0 +1,747 @@
+{
+  "referenceVersion": "0.1118.0",
+  "members": [
+    {
+      "key": "newProject",
+      "owner": "com.novaeditor.model.Project",
+      "name": "<init>",
+      "returns": "void",
+      "params": [],
+      "kind": "constructor"
+    },
+    {
+      "key": "newHolder",
+      "owner": "com.novaeditor.model.ProjectHolder",
+      "name": "<init>",
+      "returns": "void",
+      "params": [
+        "com.novaeditor.model.Project"
+      ],
+      "kind": "constructor"
+    },
+    {
+      "key": "vec2",
+      "owner": "com.novaeditor.model.Vec2",
+      "name": "<init>",
+      "returns": "void",
+      "params": [
+        "float",
+        "float"
+      ],
+      "kind": "constructor"
+    },
+    {
+      "key": "frameRate",
+      "owner": "com.novaeditor.model.FrameRate",
+      "name": "<init>",
+      "returns": "void",
+      "params": [
+        "int",
+        "int"
+      ],
+      "kind": "constructor"
+    },
+    {
+      "key": "read",
+      "owner": "com.novaeditor.model.ProjectHolder",
+      "name": "read",
+      "returns": "java.lang.Object",
+      "params": [
+        "ss4"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "edit",
+      "owner": "com.novaeditor.model.ProjectHolder",
+      "name": "edit",
+      "returns": "java.lang.Object",
+      "params": [
+        "ss4"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "replace",
+      "owner": "com.novaeditor.model.ProjectHolder",
+      "name": "replace",
+      "returns": "void",
+      "params": [
+        "com.novaeditor.model.Project"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "version",
+      "owner": "com.novaeditor.model.ProjectHolder",
+      "name": "getVersao",
+      "returns": "long",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "projectClone",
+      "owner": "com.novaeditor.model.Project",
+      "name": "clone",
+      "returns": "com.novaeditor.model.Project",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "projectId",
+      "owner": "com.novaeditor.model.Project",
+      "name": "getId",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "projectName",
+      "owner": "com.novaeditor.model.Project",
+      "name": "getName",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "width",
+      "owner": "com.novaeditor.model.Project",
+      "name": "getWidth",
+      "returns": "int",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "height",
+      "owner": "com.novaeditor.model.Project",
+      "name": "getHeight",
+      "returns": "int",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "duration",
+      "owner": "com.novaeditor.model.Project",
+      "name": "getDurationUs",
+      "returns": "long",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "layers",
+      "owner": "com.novaeditor.model.Project",
+      "name": "getLayers",
+      "returns": "java.util.List",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "readOnly",
+      "owner": "com.novaeditor.model.Project",
+      "name": "getSomenteLeitura",
+      "returns": "boolean",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "nameProject",
+      "owner": "com.novaeditor.model.Project",
+      "name": "setName",
+      "returns": "void",
+      "params": [
+        "java.lang.String"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "setWidth",
+      "owner": "com.novaeditor.model.Project",
+      "name": "setWidth",
+      "returns": "void",
+      "params": [
+        "int"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "setHeight",
+      "owner": "com.novaeditor.model.Project",
+      "name": "setHeight",
+      "returns": "void",
+      "params": [
+        "int"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "setDuration",
+      "owner": "com.novaeditor.model.Project",
+      "name": "setDurationUs",
+      "returns": "void",
+      "params": [
+        "long"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "setFrameRate",
+      "owner": "com.novaeditor.model.Project",
+      "name": "setFrameRate",
+      "returns": "void",
+      "params": [
+        "com.novaeditor.model.FrameRate"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "layer",
+      "owner": "com.novaeditor.model.Project",
+      "name": "layerById",
+      "returns": "com.novaeditor.model.Layer",
+      "params": [
+        "java.lang.String"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "localTime",
+      "owner": "com.novaeditor.model.Layer",
+      "name": "localTime",
+      "returns": "long",
+      "params": [
+        "long"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "removeLayer",
+      "owner": "com.novaeditor.model.Project",
+      "name": "removeLayer",
+      "returns": "java.util.Set",
+      "params": [
+        "java.lang.String"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "moveLayer",
+      "owner": "com.novaeditor.model.Project",
+      "name": "moveLayer",
+      "returns": "void",
+      "params": [
+        "int",
+        "int"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "addLayer",
+      "owner": "com.novaeditor.model.Project",
+      "name": "addLayer",
+      "returns": "void",
+      "params": [
+        "com.novaeditor.model.Layer",
+        "boolean"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "layerId",
+      "owner": "com.novaeditor.model.Layer",
+      "name": "getId",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "layerName",
+      "owner": "com.novaeditor.model.Layer",
+      "name": "getName",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "content",
+      "owner": "com.novaeditor.model.Layer",
+      "name": "getContent",
+      "returns": "com.novaeditor.model.LayerContent",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "start",
+      "owner": "com.novaeditor.model.Layer",
+      "name": "getStartUs",
+      "returns": "long",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "end",
+      "owner": "com.novaeditor.model.Layer",
+      "name": "getEndUs",
+      "returns": "long",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "visible",
+      "owner": "com.novaeditor.model.Layer",
+      "name": "getVisible",
+      "returns": "boolean",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "locked",
+      "owner": "com.novaeditor.model.Layer",
+      "name": "getLocked",
+      "returns": "boolean",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "effects",
+      "owner": "com.novaeditor.model.Layer",
+      "name": "getEffects",
+      "returns": "java.util.List",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "transform",
+      "owner": "com.novaeditor.model.Layer",
+      "name": "getTransform",
+      "returns": "com.novaeditor.model.Transform",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "duplicate",
+      "owner": "com.novaeditor.model.Layer",
+      "name": "duplicate",
+      "returns": "com.novaeditor.model.Layer",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "renameLayer",
+      "owner": "com.novaeditor.model.Layer",
+      "name": "setName",
+      "returns": "void",
+      "params": [
+        "java.lang.String"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "setStart",
+      "owner": "com.novaeditor.model.Layer",
+      "name": "setStartUs",
+      "returns": "void",
+      "params": [
+        "long"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "setEnd",
+      "owner": "com.novaeditor.model.Layer",
+      "name": "setEndUs",
+      "returns": "void",
+      "params": [
+        "long"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "setVisible",
+      "owner": "com.novaeditor.model.Layer",
+      "name": "setVisible",
+      "returns": "void",
+      "params": [
+        "boolean"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "setLocked",
+      "owner": "com.novaeditor.model.Layer",
+      "name": "setLocked",
+      "returns": "void",
+      "params": [
+        "boolean"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "transformPosition",
+      "owner": "com.novaeditor.model.Transform",
+      "name": "getPosition",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "transformPositionZ",
+      "owner": "com.novaeditor.model.Transform",
+      "name": "getPositionZ",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "transformScale",
+      "owner": "com.novaeditor.model.Transform",
+      "name": "getScale",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "transformRotation",
+      "owner": "com.novaeditor.model.Transform",
+      "name": "getRotation",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "transformRotationX",
+      "owner": "com.novaeditor.model.Transform",
+      "name": "getRotationX",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "transformRotationY",
+      "owner": "com.novaeditor.model.Transform",
+      "name": "getRotationY",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "transformOpacity",
+      "owner": "com.novaeditor.model.Transform",
+      "name": "getOpacity",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "transformAnchor",
+      "owner": "com.novaeditor.model.Transform",
+      "name": "getAnchor",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "transformSkew",
+      "owner": "com.novaeditor.model.Transform",
+      "name": "getSkew",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "keyframes",
+      "owner": "com.novaeditor.model.Animated",
+      "name": "getKeyframes",
+      "returns": "java.util.List",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "animated",
+      "owner": "com.novaeditor.model.Animated",
+      "name": "isAnimated",
+      "returns": "boolean",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "staticValue",
+      "owner": "com.novaeditor.model.Animated",
+      "name": "getStaticValue",
+      "returns": "java.lang.Object",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "valueAt",
+      "owner": "com.novaeditor.model.Animated",
+      "name": "valueAt",
+      "returns": "java.lang.Object",
+      "params": [
+        "long"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "setStatic",
+      "owner": "com.novaeditor.model.Animated",
+      "name": "setStaticValue",
+      "returns": "void",
+      "params": [
+        "java.lang.Object"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "setKey",
+      "owner": "com.novaeditor.model.Animated",
+      "name": "setKeyframe",
+      "returns": "void",
+      "params": [
+        "long",
+        "java.lang.Object",
+        "com.novaeditor.model.Easing"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "moveKey",
+      "owner": "com.novaeditor.model.Animated",
+      "name": "moveKeyframeById",
+      "returns": "void",
+      "params": [
+        "java.lang.String",
+        "long"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "removeKey",
+      "owner": "com.novaeditor.model.Animated",
+      "name": "removeKeyframeById",
+      "returns": "boolean",
+      "params": [
+        "java.lang.String"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "keyById",
+      "owner": "com.novaeditor.model.Animated",
+      "name": "keyframeById",
+      "returns": "com.novaeditor.model.Keyframe",
+      "params": [
+        "java.lang.String"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "keyId",
+      "owner": "com.novaeditor.model.Keyframe",
+      "name": "getId",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "keyTime",
+      "owner": "com.novaeditor.model.Keyframe",
+      "name": "getTimeUs",
+      "returns": "long",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "keyValue",
+      "owner": "com.novaeditor.model.Keyframe",
+      "name": "getValue",
+      "returns": "java.lang.Object",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "vecX",
+      "owner": "com.novaeditor.model.Vec2",
+      "name": "getX",
+      "returns": "float",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "vecY",
+      "owner": "com.novaeditor.model.Vec2",
+      "name": "getY",
+      "returns": "float",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "effectId",
+      "owner": "com.novaeditor.effects.EffectInstance",
+      "name": "getId",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "manifestId",
+      "owner": "com.novaeditor.effects.EffectInstance",
+      "name": "getManifestId",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "enabled",
+      "owner": "com.novaeditor.effects.EffectInstance",
+      "name": "getEnabled",
+      "returns": "boolean",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "effectValues",
+      "owner": "com.novaeditor.effects.EffectInstance",
+      "name": "getValues",
+      "returns": "java.util.Map",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "setEnabled",
+      "owner": "com.novaeditor.effects.EffectInstance",
+      "name": "setEnabled",
+      "returns": "void",
+      "params": [
+        "boolean"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "effectCompanion",
+      "owner": "com.novaeditor.effects.EffectInstance",
+      "name": "Companion",
+      "returns": "com.novaeditor.effects.EffectInstance$Companion",
+      "params": [],
+      "kind": "field"
+    },
+    {
+      "key": "effectFrom",
+      "owner": "com.novaeditor.effects.EffectInstance$Companion",
+      "name": "from",
+      "returns": "com.novaeditor.effects.EffectInstance",
+      "params": [
+        "com.novaeditor.effects.EffectManifest"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "registryGet",
+      "owner": "com.novaeditor.effects.EffectRegistry",
+      "name": "get",
+      "returns": "com.novaeditor.effects.EffectManifest",
+      "params": [
+        "java.lang.String"
+      ],
+      "kind": "method"
+    },
+    {
+      "key": "registryAll",
+      "owner": "com.novaeditor.effects.EffectRegistry",
+      "name": "getAll",
+      "returns": "java.util.List",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "appInitialize",
+      "owner": "com.novaeditor.NovaApp",
+      "name": "a",
+      "returns": "void",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "appRegistry",
+      "owner": "com.novaeditor.NovaApp",
+      "name": "d",
+      "returns": "com.novaeditor.effects.EffectRegistry",
+      "params": [],
+      "kind": "method"
+    },
+    {
+      "key": "appMedia",
+      "owner": "com.novaeditor.NovaApp",
+      "name": "j",
+      "returns": "it6",
+      "params": [],
+      "kind": "field"
+    },
+    {
+      "key": "renderer",
+      "owner": "re7",
+      "name": "<init>",
+      "returns": "void",
+      "params": [
+        "com.novaeditor.model.ProjectHolder",
+        "com.novaeditor.effects.EffectRegistry",
+        "android.content.Context",
+        "it6"
+      ],
+      "kind": "constructor"
+    },
+    {
+      "key": "surface",
+      "owner": "yr8",
+      "name": "<init>",
+      "returns": "void",
+      "params": [
+        "android.content.Context",
+        "re7"
+      ],
+      "kind": "constructor"
+    },
+    {
+      "key": "disposeRenderer",
+      "owner": "h6",
+      "name": "<init>",
+      "returns": "void",
+      "params": [
+        "java.lang.Object",
+        "int"
+      ],
+      "kind": "constructor"
+    },
+    {
+      "key": "contextFactory",
+      "owner": "ry1",
+      "name": "a",
+      "returns": "ry1",
+      "params": [],
+      "kind": "field"
+    },
+    {
+      "key": "renderTime",
+      "owner": "re7",
+      "name": "h",
+      "returns": "long",
+      "params": [],
+      "kind": "field"
+    },
+    {
+      "key": "renderStop",
+      "owner": "re7",
+      "name": "W",
+      "returns": "boolean",
+      "params": [],
+      "kind": "field"
+    },
+    {
+      "key": "renderDetached",
+      "owner": "re7",
+      "name": "X",
+      "returns": "boolean",
+      "params": [],
+      "kind": "field"
+    }
+  ]
+}

@@ -14,6 +14,14 @@ internal artifact. Modified-distribution hooks and runtime identity changes are
 open review/testing risks. No new release was published. Existing EditorsHub app
 source and its drafts were not modified.
 
+Native [engine-backed component implementation](docs/editorshub-nova-engine-integration.md)
+now exists for project/layer/effect/keyframe operations, native preview seeking
+and an asynchronous editor presenter. It compiles to a helper DEX with **83 actual
+DEX member contracts verified**, **61 synthetic host assertions**, and **33 Python
+tests** passing. It is **not integrated into the mockup UI or an installable full
+app**; no playback/save/import/export/3D parity or Android execution is claimed.
+No partial app was published for this component work.
+
 The v177 material below is **historical**, not the new app or its completion.
 
 ---
