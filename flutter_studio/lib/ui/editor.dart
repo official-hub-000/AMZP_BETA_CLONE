@@ -10,6 +10,9 @@ import '../engine/project.dart';
 import '../engine/renderer.dart';
 import '../platform/storage.dart';
 import 'studio_design.dart';
+import 'editor_geometry.dart';
+import 'v174_icons.dart';
+import 'v174_sheet.dart';
 
 class StudioEditor extends StatelessWidget {
   const StudioEditor({super.key, required this.project, required this.storage});
@@ -30,6 +33,8 @@ class _StudioEditorSession extends StatefulWidget {
   State<_StudioEditorSession> createState() => _StudioEditorState();
 }
 
+enum _EditorPanel { none, add, properties }
+
 class _StudioEditorState extends State<_StudioEditorSession>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   late StudioProject project;
@@ -41,6 +46,8 @@ class _StudioEditorState extends State<_StudioEditorSession>
   int frame = 0, playStart = 0, revision = 0, imageLoadGeneration = 0;
   String? selected;
   bool previewLocked = false;
+  _EditorPanel panel = _EditorPanel.none;
+  String? copiedLayer;
   bool playing = false,
       exporting = false,
       cancelExport = false,
@@ -219,47 +226,37 @@ class _StudioEditorState extends State<_StudioEditorSession>
 
   Future<void> addMenu() async {
     stop();
-    final kind = await showModalBottomSheet<String>(
-      context: context,
-      showDragHandle: true,
-      isScrollControlled: true,
-      builder: (c) => SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Padding(
-                padding: EdgeInsets.all(16),
-                child: Text(
-                  'Add a layer',
-                  style: Theme.of(c).textTheme.titleLarge,
-                ),
-              ),
-              ...[
-                (Icons.crop_square, 'Rectangle', 'rectangle'),
-                (Icons.circle_outlined, 'Ellipse', 'ellipse'),
-                (Icons.title, 'Text', 'text'),
-                (Icons.photo_outlined, 'Photo', 'image'),
-              ].map(
-                (item) => ListTile(
-                  leading: Icon(item.$1),
-                  title: Text(item.$2),
-                  onTap: () => Navigator.pop(c, item.$3),
-                ),
-              ),
-              SizedBox(height: 16),
-            ],
-          ),
-        ),
-      ),
-    );
-    if (kind == null || !mounted) return;
-    if (kind == 'image') {
-      await importImage();
-    } else {
-      add(LayerKind.values.byName(kind));
-    }
+    setState(() => panel = _EditorPanel.add);
   }
+
+  Widget addPanel(ColorScheme c) => Column(children: [
+    panelHeading('Add a layer'),
+    Expanded(child: GridView(
+      padding: const EdgeInsets.all(12),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2,
+        mainAxisExtent: math.max(72.0, MediaQuery.textScalerOf(context).scale(56)), mainAxisSpacing: 8, crossAxisSpacing: 8),
+      children: [
+        for (final item in [
+          (icon: 'square', label: 'Rectangle', kind: LayerKind.rectangle),
+          (icon: 'circle', label: 'Ellipse', kind: LayerKind.ellipse),
+          (icon: 'textformat', label: 'Text', kind: LayerKind.text),
+          (icon: 'photo', label: 'Photo', kind: LayerKind.image),
+        ]) OutlinedButton.icon(
+          icon: Icon(V174Icons.named(item.icon), size: 20), label: Text(item.label),
+          onPressed: () {
+            setState(() => panel = _EditorPanel.none);
+            if (item.kind == LayerKind.image) { importImage(); } else { add(item.kind); }
+          },
+        ),
+      ],
+    )),
+  ]);
+
+  Widget panelHeading(String title) => SizedBox(height: 44, child: Row(children: [
+    const SizedBox(width: 12),
+    Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600))),
+    IconButton(tooltip: 'Close editor panel', onPressed: () => setState(() => panel = _EditorPanel.none), icon: const Icon(Icons.close, size: 20)),
+  ]));
 
   Future<void> textDialog(SceneLayer l) async {
     final controller = TextEditingController(text: l.text);
@@ -313,19 +310,12 @@ class _StudioEditorState extends State<_StudioEditorSession>
 
   Future<void> inspect() async {
     stop();
-    if (layer == null) return;
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      useSafeArea: true,
-      builder: (c) => DraggableScrollableSheet(
-        initialChildSize: .7,
-        minChildSize: .4,
-        maxChildSize: .95,
-        expand: false,
-        builder: (c, scroll) => StatefulBuilder(
-          builder: (c, refresh) {
+    if (layer != null) setState(() => panel = _EditorPanel.properties);
+  }
+
+  Widget propertyPanel(ColorScheme scheme) => Column(children: [
+    panelHeading(layer?.name ?? 'Layer properties'),
+    Expanded(child: StatefulBuilder(builder: (c, refresh) {
             final l = layer;
             if (l == null) return SizedBox.shrink();
             final p = l.at(frame), colors = palette;
@@ -350,10 +340,9 @@ class _StudioEditorState extends State<_StudioEditorSession>
               },
             );
             return ListView(
-              controller: scroll,
               padding: EdgeInsets.fromLTRB(20, 0, 20, 24),
               children: [
-                Text(l.name, style: Theme.of(c).textTheme.titleLarge),
+
                 SizedBox(height: 6),
                 Text(
                   'Frame ${frame + 1} · ${l.keys.isEmpty ? 'No keyframes — changes affect the whole layer' : 'Animated — edits create/update a key at this frame'}',
@@ -704,7 +693,7 @@ class _StudioEditorState extends State<_StudioEditorSession>
                           project.layers.remove(l);
                           selected = null;
                         });
-                        Navigator.pop(c);
+                        setState(() => panel = _EditorPanel.none);
                       },
                       icon: Icon(Icons.delete_outline),
                       label: Text('Delete layer'),
@@ -713,11 +702,8 @@ class _StudioEditorState extends State<_StudioEditorSession>
                 ),
               ],
             );
-          },
-        ),
-      ),
-    );
-  }
+    })),
+  ]);
 
   static const palette = [
     Color(0xff6d5dfc),
@@ -909,7 +895,10 @@ class _StudioEditorState extends State<_StudioEditorSession>
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
-        if (!didPop && !exporting) leave();
+        if (!didPop && !exporting) {
+          if (panel != _EditorPanel.none) { setState(() => panel = _EditorPanel.none); }
+          else { leave(); }
+        }
       },
       child: Scaffold(
         resizeToAvoidBottomInset: false,
@@ -929,32 +918,8 @@ class _StudioEditorState extends State<_StudioEditorSession>
             ),
           ),
           actions: [
-            IconButton(
-              tooltip: 'Undo',
-              visualDensity: VisualDensity.compact,
-              onPressed: !exporting && history.canUndo
-                  ? () {
-                      stop();
-                      setState(() => project = history.undo(project));
-                      changed();
-                      loadImages();
-                    }
-                  : null,
-              icon: Icon(Icons.undo, size: 20),
-            ),
-            IconButton(
-              tooltip: 'Redo',
-              visualDensity: VisualDensity.compact,
-              onPressed: !exporting && history.canRedo
-                  ? () {
-                      stop();
-                      setState(() => project = history.redo(project));
-                      changed();
-                      loadImages();
-                    }
-                  : null,
-              icon: Icon(Icons.redo, size: 20),
-            ),
+            IconButton(tooltip: 'Project settings', onPressed: exporting ? null : projectSettings,
+              icon: Icon(V174Icons.named('gear'), size: 22)),
             Padding(
               padding: EdgeInsets.only(right: 10, left: 2),
               child: Tooltip(
@@ -1008,7 +973,7 @@ class _StudioEditorState extends State<_StudioEditorSession>
                                         height: 8,
                                         color: c.surfaceContainerLow,
                                       ),
-                                      Expanded(child: timeline(c)),
+                                      Expanded(child: panel == _EditorPanel.none ? timeline(c) : panel == _EditorPanel.add ? addPanel(c) : propertyPanel(c)),
                                       actionDock(c),
                                       saveIndicator(),
                                     ],
@@ -1016,22 +981,44 @@ class _StudioEditorState extends State<_StudioEditorSession>
                                 ),
                               ],
                             );
-                          return Column(
-                            children: [
-                              Expanded(child: canvasView()),
-                              transport(c),
-                              Container(
-                                height: 8,
-                                color: c.surfaceContainerLow,
-                              ),
-                              SizedBox(
-                                height: bounds.maxHeight < 380 ? 96 : 180,
-                                child: timeline(c),
-                              ),
-                              actionDock(c),
-                              saveIndicator(),
-                            ],
+                          final geometry = EditorGeometry.phone(
+                            width: bounds.maxWidth,
+                            height: bounds.maxHeight + EditorGeometry.topBar + EditorGeometry.modeBar,
+                            aspect: project.width / project.height,
+                            context: panel != _EditorPanel.none,
+                            adding: panel == _EditorPanel.add,
+                            fontScale: MediaQuery.textScalerOf(context).scale(1),
                           );
+                          // Short windows use a scrollable sheet in place of the
+                          // timeline; keep the native phone geometry non-negative.
+                          return Column(children: [
+                            SizedBox(key: const ValueKey('editor-preview-zone'), height: geometry.preview, child: canvasView()),
+                            Container(key: const ValueKey('editor-handle-zone'), height: EditorGeometry.handle,
+                              color: c.surfaceContainerLow, alignment: Alignment.center,
+                              child: Container(width: 32, height: 3, decoration: BoxDecoration(color: c.onSurfaceVariant.withValues(alpha: .3), borderRadius: BorderRadius.circular(2)))),
+                            transport(c),
+                            Expanded(child: Stack(children: [
+                              Positioned.fill(child: panel != _EditorPanel.none && geometry.sheet == 0
+                                ? panel == _EditorPanel.add ? addPanel(c) : propertyPanel(c)
+                                : timeline(c)),
+                              if (panel == _EditorPanel.none || geometry.sheet > 0)
+                              Positioned(right: 12, bottom: 12, child: Tooltip(message: 'Add layer',
+                                child: IconButton.filled(key: const ValueKey('add-layer'), onPressed: addMenu,
+                                  style: IconButton.styleFrom(backgroundColor: c.primary, foregroundColor: c.onPrimary, minimumSize: const Size(48, 48)),
+                                  icon: Icon(V174Icons.named('plus'), size: 25)))),
+                              if (panel == _EditorPanel.none || geometry.sheet > 0)
+                              Positioned(left: 8, bottom: 0, child: Semantics(liveRegion: true,
+                                child: TextButton(onPressed: flushSave,
+                                  style: TextButton.styleFrom(minimumSize: const Size(0, 20), padding: const EdgeInsets.symmetric(horizontal: 4)),
+                                  child: Text(saveStatus, style: TextStyle(fontSize: 9, color: c.onSurfaceVariant))))),
+                            ])),
+                            if (panel != _EditorPanel.none && geometry.sheet > 0)
+                              SizedBox(key: const ValueKey('editor-context-zone'),
+                                height: geometry.sheet,
+                                child: Material(color: c.surfaceContainerLow,
+                                  child: panel == _EditorPanel.add ? addPanel(c) : propertyPanel(c))),
+                          ]);
+
                         },
                       ),
                     ),
@@ -1095,66 +1082,25 @@ class _StudioEditorState extends State<_StudioEditorSession>
 
   Widget workspaceBar(ColorScheme c) => Material(
     color: c.surfaceContainerLow,
-    child: Padding(
-      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      child: Row(
-        children: [
-          Icon(
-            Icons.video_settings_outlined,
-            size: 14,
-            color: c.onSurfaceVariant,
-          ),
-          SizedBox(width: 7),
-          Expanded(
-            child: Text(
-              'SCENE EDITOR',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 10,
-                letterSpacing: 1,
-                color: c.onSurfaceVariant,
-              ),
-            ),
-          ),
-          if (MediaQuery.sizeOf(context).width >= 400 &&
-              MediaQuery.textScalerOf(context).scale(1) <= 1.3)
-            Text(
-              '${project.width} × ${project.height}',
-              style: TextStyle(fontSize: 10, color: c.onSurfaceVariant),
-            ),
-          IconButton(
-            tooltip: previewLocked ? 'Unlock preview' : 'Lock preview',
-            visualDensity: VisualDensity.compact,
-            onPressed: () {
-              stop();
-              setState(() => previewLocked = !previewLocked);
-            },
-            icon: Icon(
-              previewLocked ? Icons.lock_outline : Icons.lock_open,
-              size: 17,
-              color: previewLocked ? c.primary : c.onSurfaceVariant,
-            ),
-          ),
-          TextButton(
-            onPressed: addMenu,
-            style: TextButton.styleFrom(
-              foregroundColor: c.onSurfaceVariant,
-              padding: EdgeInsets.symmetric(horizontal: 6),
-              minimumSize: Size(44, 40),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text('Tools', style: TextStyle(fontSize: 11)),
-                Icon(Icons.expand_more, size: 15),
-              ],
-            ),
-          ),
-        ],
-      ),
-    ),
+    child: SizedBox(key: const ValueKey('editor-mode-zone'), height: EditorGeometry.modeBar,
+      child: Padding(padding: const EdgeInsets.symmetric(horizontal: 10), child: Row(children: [
+        Icon(V174Icons.named('videocam'), size: 13, color: c.onSurfaceVariant),
+        const SizedBox(width: 5),
+        Expanded(child: Text('VIDEO EDITOR', maxLines: 1, overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontSize: 9, letterSpacing: .5, color: c.onSurfaceVariant))),
+        Tooltip(message: '${project.width} × ${project.height} · ${project.fps} fps',
+          child: Text('${project.fps} fps', style: TextStyle(fontSize: 10, color: c.secondary))),
+        SizedBox(width: 28, child: IconButton(
+          padding: EdgeInsets.zero, constraints: const BoxConstraints(),
+          tooltip: previewLocked ? 'Unlock preview' : 'Lock preview',
+          onPressed: () { stop(); setState(() => previewLocked = !previewLocked); },
+          icon: Icon(V174Icons.named(previewLocked ? 'lock_fill' : 'lock'), size: 14, color: previewLocked ? c.secondary : c.onSurfaceVariant))),
+        TextButton(onPressed: workspaceTools,
+          style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 4), minimumSize: const Size(44, 28)),
+          child: Text('Tools⌄', style: TextStyle(fontSize: 10, color: c.onSurfaceVariant))),
+      ]))),
   );
+
   Widget canvasView() => ColoredBox(
     color: Color(0xff08090b),
     child: Padding(
@@ -1237,59 +1183,64 @@ class _StudioEditorState extends State<_StudioEditorSession>
   );
   Widget transport(ColorScheme c) => Material(
     color: c.surfaceContainerLow,
-    child: SizedBox(
-      height: StudioDesign.transportHeight,
-      child: Row(
-        children: [
-          IconButton(
-            tooltip: 'First frame',
-            onPressed: () {
-              stop();
-              setState(() => frame = 0);
-            },
-            icon: Icon(Icons.skip_previous, size: 21),
-          ),
-          IconButton(
-            tooltip: playing ? 'Pause' : 'Play',
-            onPressed: togglePlay,
-            icon: Icon(playing ? Icons.pause : Icons.play_arrow, size: 26),
-          ),
-          Semantics(
-            label: 'Timecode ${frameTimecode(frame, project.fps)}',
-            child: Text(
-              frameTimecode(frame, project.fps),
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                fontFeatures: [ui.FontFeature.tabularFigures()],
-              ),
-            ),
-          ),
-          Expanded(
-            child: Slider(
-              value: frame.toDouble(),
-              min: 0,
-              max: math.max(1, project.frames - 1).toDouble(),
-              semanticFormatterCallback: (v) =>
-                  'Frame ${v.round() + 1} of ${project.frames}',
-              onChanged: (v) {
-                stop();
-                setState(() => frame = v.round().clamp(0, project.frames - 1));
-              },
-            ),
-          ),
-          if (MediaQuery.textScalerOf(context).scale(1) <= 1.4)
-            Padding(
-              padding: EdgeInsets.only(right: 12),
-              child: Text(
-                '${project.frames / project.fps}s',
-                style: TextStyle(fontSize: 10, color: c.onSurfaceVariant),
-              ),
-            ),
-        ],
-      ),
-    ),
+    child: SizedBox(key: const ValueKey('editor-transport-zone'), height: EditorGeometry.transport,
+      child: Row(children: [
+        for (final command in [
+          (tip: 'Undo', icon: Icons.undo, action: history.canUndo ? undo : null),
+          (tip: 'Redo', icon: Icons.redo, action: history.canRedo ? redo : null),
+          (tip: 'First frame', icon: Icons.skip_previous, action: () => seek(0)),
+          (tip: playing ? 'Pause' : 'Play', icon: playing ? Icons.pause : Icons.play_arrow, action: togglePlay),
+          (tip: 'Last frame', icon: Icons.skip_next, action: () => seek(project.frames - 1)),
+          (tip: 'Layer actions', icon: Icons.content_copy, action: layerCommands),
+          (tip: 'Close panels', icon: Icons.keyboard_arrow_down, action: () => setState(() => panel = _EditorPanel.none)),
+        ]) Expanded(child: IconButton(tooltip: command.tip, onPressed: command.action, icon: Icon(command.icon, size: 21))),
+      ])),
   );
+
+  void seek(int target) { stop(); setState(() => frame = target.clamp(0, project.frames - 1)); }
+  void undo() { stop(); setState(() => project = history.undo(project)); changed(); loadImages(); }
+  void redo() { stop(); setState(() => project = history.redo(project)); changed(); loadImages(); }
+
+  Future<void> workspaceTools() => showV174Sheet(context, title: 'Workspace tools', children: (c) => [
+    ListTile(title: const Text('Project settings'), onTap: () { Navigator.pop(c); projectSettings(); }),
+    ListTile(title: const Text('Import photo'), onTap: () { Navigator.pop(c); importImage(); }),
+    ListTile(title: const Text('Add layer'), onTap: () { Navigator.pop(c); addMenu(); }),
+    ListTile(title: const Text('Export'), onTap: () { Navigator.pop(c); exportMenu(); }),
+  ]);
+
+  Future<void> projectSettings() => showV174Sheet(context, title: 'Project settings', children: (c) => [
+    ListTile(title: Text(project.name), subtitle: const Text('Project name'), onTap: () { Navigator.pop(c); rename(); }),
+    ListTile(title: Text('${project.width} × ${project.height} · ${project.fps} fps'), subtitle: Text('${project.frames} frames')),
+    Wrap(spacing: 8, children: palette.map((color) => IconButton(
+      tooltip: 'Background #${color.toARGB32().toRadixString(16)}', icon: Icon(Icons.circle, color: color),
+      onPressed: () { edit(() => project.background = color); Navigator.pop(c); },
+    )).toList()),
+  ]);
+
+  Future<void> layerCommands() => showV174Sheet(context, title: 'Layer actions', children: (c) => [
+    if (layer != null) ...[
+      ListTile(title: const Text('Layer properties'), onTap: () { Navigator.pop(c); inspect(); }),
+      ListTile(title: const Text('Copy layer'), onTap: () { copiedLayer = jsonEncode(layer!.toJson()); Navigator.pop(c); }),
+      ListTile(title: const Text('Split at playhead'), enabled: frame > layer!.start && frame < layer!.end,
+        onTap: () { Navigator.pop(c); splitSelected(); }),
+      ListTile(title: const Text('Delete layer'), onTap: () { Navigator.pop(c); edit(() { project.layers.remove(layer); selected = null; panel = _EditorPanel.none; }); }),
+    ],
+    ListTile(title: const Text('Paste layer'), enabled: copiedLayer != null, onTap: copiedLayer == null ? null : () {
+      Navigator.pop(c); edit(() { final copy = SceneLayer.fromJson({...jsonDecode(copiedLayer!) as Map<String, dynamic>, 'id': newId()}); project.layers.add(copy); selected = copy.id; });
+    }),
+  ]);
+
+  void splitSelected() {
+    final l = layer;
+    if (l == null || frame <= l.start || frame >= l.end) return;
+    edit(() {
+      final right = SceneLayer.fromJson({...l.toJson(), 'id': newId(), 'name': '${l.name} split', 'start': frame});
+      l.end = frame;
+      project.layers.insert(project.layers.indexOf(l) + 1, right);
+      selected = right.id;
+    });
+  }
+
   Widget actionDock(ColorScheme c) => Material(
     color: c.surfaceContainerHigh,
     child: Padding(
@@ -1364,7 +1315,16 @@ class _StudioEditorState extends State<_StudioEditorSession>
     ),
   );
 
-  Widget timeline(ColorScheme c) {
+  Widget timeline(ColorScheme c) => Column(children: [
+    SizedBox(height: 36, child: Row(children: [
+      const SizedBox(width: 8),
+      Text(frameTimecode(frame, project.fps), key: const ValueKey('editor-timecode'), style: const TextStyle(fontSize: 11, fontFeatures: [ui.FontFeature.tabularFigures()])),
+      Expanded(child: Slider(value: frame.toDouble(), min: 0, max: (project.frames - 1).toDouble(), onChanged: (v) => seek(v.round()))),
+    ])),
+    Expanded(child: timelineTracks(c)),
+  ]);
+
+  Widget timelineTracks(ColorScheme c) {
     if (project.layers.isEmpty)
       return Center(
         child: Column(
@@ -1372,7 +1332,7 @@ class _StudioEditorState extends State<_StudioEditorSession>
           children: [
             Icon(Icons.layers_outlined),
             SizedBox(height: 8),
-            Text('No layers yet — add a shape, text or photo.'),
+            Flexible(child: Text('No layers yet — add a shape, text or photo.', textAlign: TextAlign.center)),
           ],
         ),
       );
@@ -1425,7 +1385,7 @@ class _StudioEditorState extends State<_StudioEditorSession>
                           child: InkWell(
                             onTap: () {
                               stop();
-                              setState(() => selected = l.id);
+                              setState(() { selected = l.id; panel = _EditorPanel.properties; });
                             },
                             onDoubleTap: inspect,
                             child: Padding(
