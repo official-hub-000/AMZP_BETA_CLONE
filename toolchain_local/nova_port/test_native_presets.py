@@ -27,14 +27,54 @@ class NativePresetContracts(unittest.TestCase):
         self.assertNotIn('visualEffectFromXml',source) # No foreign shader installation.
 
     def test_apply_is_one_additive_native_update_after_all_parse(self):
-        source=self.source('EditorsHubPresetEngine').split('public static void apply(',1)[1]
+        engine=self.source('EditorsHubPresetEngine')
+        source=engine.split('public static void apply(',1)[1].split('/** Immutable preview inputs',1)[0]
         self.assertEqual(source.count('scene.update('),1)
-        self.assertLess(source.index('parsed.add(parse(xml))'),source.index('scene.update('))
+        self.assertIn('scene.update(append(original,stack))',source)
+        source=engine.split('private static SceneElement append(',1)[1]
+        self.assertLess(source.index('parsed.add(parse(xml))'),source.index('ihvbr.kog('))
+        self.assertLess(source.index('ihvbr.kog('),source.index('return updated;'))
         self.assertIn('new LinkedHashMap<Long,KeyableVisualEffectRef>(original.getVisualEffects())',source)
         self.assertIn('new ArrayList<Long>(original.getVisualEffectOrder())',source)
         self.assertIn('new int[]{25,26}',source)
         self.assertNotIn('.clear(',source)
         self.assertIn('selected.size()!=1',self.source('EditorsHubPresetEngine'))
+
+    def test_preview_uses_isolated_native_copy_not_live_holder(self):
+        source=self.source('EditorsHubPresetEngine').split('public static Preview preview(',1)[1].split('private static SceneElement append(',1)[0]
+        self.assertIn('SceneKt.copyUpdatingElement(before,updated)',source)
+        self.assertIn('SceneKt.elementById(after,Long.valueOf(original.getId()))!=updated',source)
+        for forbidden in ['scene.update(','.setScene(','.setRootScene(','.copyFrom(']:
+            self.assertNotIn(forbidden,source)
+        self.assertIn('new Preview(before,after)',source)
+
+    def test_preview_renders_actual_compositions_with_native_thumbnail_api(self):
+        source=self.source('EditorsHubPresetPreview')
+        for fragment in ['renderer.makeThumbnailAsync(scenes.before,null,Integer.valueOf(at)',
+                         'renderer.makeThumbnailAsync(scenes.after,null,Integer.valueOf(at)',
+                         'new SceneThumbnailMaker(', 'getApplicationContext(),512,512',
+                         'state=new EditorsHubPresetPreviewState(scenes.before.getTotalTime())']:
+            self.assertIn(fragment,source)
+        for forbidden in ['EditorsHubPresetEngine.apply(','.update(','.setScene(','.compress(','.drawBitmap(']:
+            self.assertNotIn(forbidden,source)
+        self.assertIn('new Frame(this,token,0)',source)
+        self.assertIn('new Frame(this,token,1)',source)
+
+    def test_preview_lifecycle_time_budget_and_stale_results(self):
+        source=self.source('EditorsHubPresetPreview')
+        for fragment in ['WeakReference<EditorsHubPresetPreview>', 'state.accept(token,frame)',
+                         'state.active(token)', 'main.postDelayed(timeout,15000)',
+                         'current.release()', 'removeCallbacksAndMessages(null)',
+                         'unregisterActivityLifecycleCallbacks(this)',
+                         'public void onActivityStopped(Activity activity){stopped(activity);}',
+                         'public void onActivityDestroyed(Activity activity){stopped(activity);}',
+                         'render.setEnabled(false);time.setEnabled(false)',
+                         'bitmap.getWidth()<=1||bitmap.getHeight()<=1']:
+            self.assertIn(fragment,source)
+        # A fresh maker per request is essential: native thumbnail caches omit time.
+        request=source.split('private void request()',1)[1].split('private static String safe(',1)[0]
+        self.assertIn('renderer=new SceneThumbnailMaker(',request)
+        self.assertIn('still',source)
 
     def test_transport_requires_confirmation_and_never_extracts_zip(self):
         source=self.source('EditorsHubPresetTransfer')
@@ -66,9 +106,11 @@ class NativePresetContracts(unittest.TestCase):
         self.assertIn('if("Presets".equals(title)){((EditActivity)owner).d(0x7f0a009c);return;}',source)
         self.assertIn('if("My effect presets".equals(title)){EditorsHubPresetLibrary.show(owner);return;}',source)
 
-    def test_no_rendered_preview_or_foreign_import_success_claim(self):
+    def test_inspection_stays_distinct_from_rendered_preview_and_foreign_import(self):
         source=self.source('EditorsHubPresetLibrary')
         self.assertIn('not a rendered preview',source)
+        self.assertIn('EditorsHubPresetPreview.show(owner,store(owner).get(item.id).stack)',source)
+        self.assertIn('Render before / after preview',source)
         self.assertIn('without retiming',source)
         self.assertIn('not a converted project',source)
         self.assertIn('AE, Node and VEGAS files need separate converters',self.source('EditorsHubPresetCodec'))

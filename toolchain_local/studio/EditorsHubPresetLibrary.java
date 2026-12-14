@@ -72,6 +72,9 @@ public final class EditorsHubPresetLibrary {
         menu.action("Apply to selected layer","Append "+item.stack.effects.size()+" effects in one update. Existing effects stay. Keyframe times are preserved without retiming.",new Runnable(){public void run(){
             try{EditorsHubPresetEngine.apply(owner,store(owner).get(item.id).stack);android.widget.Toast.makeText(owner,"Applied preset: "+item.stack.name,0).show();}catch(Exception error){failure(owner,error);}
         }});
+        menu.action("Render before / after preview","Render still frames of an isolated composition copy with this preset appended. Your draft is not changed.",new Runnable(){public void run(){
+            try{EditorsHubPresetPreview.show(owner,store(owner).get(item.id).stack);}catch(Exception error){failure(owner,error);}
+        }});
         menu.action("Inspect effect stack","Read the saved effect IDs and parameter/keyframe XML; this is not a rendered preview.",new Runnable(){public void run(){inspect(owner,item);}});
         menu.action("Export preset XML","Save through your phone's document picker; referenced media is not copied.",new Runnable(){public void run(){transfer(owner,item.id);}});
         menu.action("Delete this saved preset","This removes only the library copy, not effects already applied to projects.",new Runnable(){public void run(){

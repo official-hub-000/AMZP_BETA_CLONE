@@ -5,7 +5,16 @@ and v175's reviewed effect adapter. It is not Flutter or the rejected v167–v17
 workspace direction. **The complete requested Nova port is still not finished.**
 The user has offered to perform phone testing; no device acceptance is claimed.
 
-## Latest native APK
+## Unreleased work after the request to finish the remaining port
+
+The working branch now adds native before/after **still-preview integration** for
+user effect presets. This is not in the v176 download below. Compilation and host
+checks pass; Android GPU execution is unverified. AE/Node/VEGAS converters and full
+Nova renderer/light parity remain unimplemented. **No new APK or release has been
+built for this work**, following the request to finish first, then build the full
+app. See [current implementation and remaining gaps](docs/editorshub-native-port-remaining.md).
+
+## Latest published native APK (historical v176; not the requested full app)
 
 [Download EditorsHub v176 phone-test APK](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v176-native-presets-phone-test/AMZP_3dlabs_v176.apk)
 

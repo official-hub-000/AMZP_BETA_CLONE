@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.util.Xml;
 import com.alightcreative.app.motion.scene.SceneElement;
 import com.alightcreative.app.motion.scene.SceneHolder;
+import com.alightcreative.app.motion.scene.Scene;
+import com.alightcreative.app.motion.scene.SceneKt;
 import com.alightcreative.app.motion.scene.userparam.UserParameter;
 import com.alightcreative.app.motion.scene.userparam.KeyableUserParameterValue;
 import com.alightcreative.app.motion.scene.visualeffect.KeyableVisualEffectRef;
@@ -79,6 +81,24 @@ public final class EditorsHubPresetEngine {
     public static void validate(EditorsHubPresetCodec.Stack stack)throws Exception{for(String xml:stack.effects)parse(xml);}
     public static void apply(Activity owner,EditorsHubPresetCodec.Stack stack)throws Exception{
         SceneHolder scene=holder(owner);SceneElement original=selected(scene);
+        scene.update(append(original,stack));
+    }
+    /** Immutable preview inputs captured on the editor UI thread; never published to the holder. */
+    public static final class Preview {
+        public final Scene before,after;
+        private Preview(Scene before,Scene after){this.before=before;this.after=after;}
+    }
+    public static Preview preview(Activity owner,EditorsHubPresetCodec.Stack stack)throws Exception{
+        SceneHolder scene=holder(owner);SceneElement original=selected(scene);Scene before=scene.getScene();
+        if(before==null||SceneKt.elementById(before,Long.valueOf(original.getId()))!=original)
+            throw new IllegalArgumentException("Select a layer in the currently open composition");
+        SceneElement updated=append(original,stack);
+        Scene after=SceneKt.copyUpdatingElement(before,updated);
+        if(after==null||after==before||SceneKt.elementById(after,Long.valueOf(original.getId()))!=updated)
+            throw new IllegalStateException("Native preview scene copy failed; project not changed");
+        return new Preview(before,after);
+    }
+    private static SceneElement append(SceneElement original,EditorsHubPresetCodec.Stack stack)throws Exception{
         ArrayList<KeyableVisualEffectRef> parsed=new ArrayList<KeyableVisualEffectRef>();for(String xml:stack.effects)parsed.add(parse(xml));
         Map<Long,KeyableVisualEffectRef> effects=new LinkedHashMap<Long,KeyableVisualEffectRef>(original.getVisualEffects());
         ArrayList<Long> order=new ArrayList<Long>(original.getVisualEffectOrder());long next=0;
@@ -91,6 +111,6 @@ public final class EditorsHubPresetEngine {
         }
         SceneElement updated=ihvbr.kog(original,new int[]{25,26},new Object[]{effects,order});
         if(updated==null||updated==original)throw new IllegalStateException("Native effect-stack copy failed");
-        scene.update(updated);
+        return updated;
     }
 }

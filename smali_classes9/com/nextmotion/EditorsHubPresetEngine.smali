@@ -3,19 +3,27 @@
 .source "EditorsHubPresetEngine.java"
 
 
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/nextmotion/EditorsHubPresetEngine$Preview;
+    }
+.end annotation
+
+
 # direct methods
 .method private constructor <init>()V
     .registers 1
 
     .prologue
-    .line 29
+    .line 31
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
-.method public static apply(Landroid/app/Activity;Lcom/nextmotion/EditorsHubPresetCodec$Stack;)V
-    .registers 16
+.method private static append(Lcom/alightcreative/app/motion/scene/SceneElement;Lcom/nextmotion/EditorsHubPresetCodec$Stack;)Lcom/alightcreative/app/motion/scene/SceneElement;
+    .registers 15
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -23,16 +31,9 @@
     .end annotation
 
     .prologue
-    .line 81
-    invoke-static {p0}, Lcom/nextmotion/EditorsHubPresetEngine;->holder(Landroid/app/Activity;)Lcom/alightcreative/app/motion/scene/SceneHolder;
+    const/4 v12, 0x2
 
-    move-result-object v9
-
-    invoke-static {v9}, Lcom/nextmotion/EditorsHubPresetEngine;->selected(Lcom/alightcreative/app/motion/scene/SceneHolder;)Lcom/alightcreative/app/motion/scene/SceneElement;
-
-    move-result-object v10
-
-    .line 82
+    .line 102
     new-instance v4, Ljava/util/ArrayList;
 
     invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
@@ -43,35 +44,35 @@
 
     move-result-object v1
 
-    :goto_13
+    :goto_c
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-nez v0, :cond_65
+    if-nez v0, :cond_5c
 
-    .line 83
-    new-instance v11, Ljava/util/LinkedHashMap;
+    .line 103
+    new-instance v9, Ljava/util/LinkedHashMap;
 
-    invoke-virtual {v10}, Lcom/alightcreative/app/motion/scene/SceneElement;->getVisualEffects()Ljava/util/Map;
-
-    move-result-object v0
-
-    invoke-direct {v11, v0}, Ljava/util/LinkedHashMap;-><init>(Ljava/util/Map;)V
-
-    .line 84
-    new-instance v12, Ljava/util/ArrayList;
-
-    invoke-virtual {v10}, Lcom/alightcreative/app/motion/scene/SceneElement;->getVisualEffectOrder()Ljava/util/List;
+    invoke-virtual {p0}, Lcom/alightcreative/app/motion/scene/SceneElement;->getVisualEffects()Ljava/util/Map;
 
     move-result-object v0
 
-    invoke-direct {v12, v0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+    invoke-direct {v9, v0}, Ljava/util/LinkedHashMap;-><init>(Ljava/util/Map;)V
+
+    .line 104
+    new-instance v10, Ljava/util/ArrayList;
+
+    invoke-virtual {p0}, Lcom/alightcreative/app/motion/scene/SceneElement;->getVisualEffectOrder()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-direct {v10, v0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
     const-wide/16 v0, 0x0
 
-    .line 85
-    invoke-interface {v11}, Ljava/util/Map;->keySet()Ljava/util/Set;
+    .line 105
+    invoke-interface {v9}, Ljava/util/Map;->keySet()Ljava/util/Set;
 
     move-result-object v2
 
@@ -81,54 +82,50 @@
 
     move-wide v2, v0
 
-    :goto_36
+    :goto_2f
     invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-nez v0, :cond_73
+    if-nez v0, :cond_6a
 
-    .line 86
+    .line 106
     invoke-virtual {v4}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
-    move-result-object v13
+    move-result-object v11
 
-    :goto_40
-    invoke-interface {v13}, Ljava/util/Iterator;->hasNext()Z
+    :goto_39
+    invoke-interface {v11}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-nez v0, :cond_83
+    if-nez v0, :cond_7a
 
-    .line 92
-    const/4 v0, 0x2
+    .line 112
+    new-array v0, v12, [I
 
-    new-array v0, v0, [I
+    fill-array-data v0, :array_cc
 
-    fill-array-data v0, :array_d8
-
-    const/4 v1, 0x2
-
-    new-array v1, v1, [Ljava/lang/Object;
+    new-array v1, v12, [Ljava/lang/Object;
 
     const/4 v2, 0x0
 
-    aput-object v11, v1, v2
+    aput-object v9, v1, v2
 
     const/4 v2, 0x1
 
-    aput-object v12, v1, v2
+    aput-object v10, v1, v2
 
-    invoke-static {v10, v0, v1}, Lcom/nextmotion/ihvbr;->kog(Lcom/alightcreative/app/motion/scene/SceneElement;[I[Ljava/lang/Object;)Lcom/alightcreative/app/motion/scene/SceneElement;
+    invoke-static {p0, v0, v1}, Lcom/nextmotion/ihvbr;->kog(Lcom/alightcreative/app/motion/scene/SceneElement;[I[Ljava/lang/Object;)Lcom/alightcreative/app/motion/scene/SceneElement;
 
     move-result-object v0
 
-    .line 93
-    if-eqz v0, :cond_5d
+    .line 113
+    if-eqz v0, :cond_54
 
-    if-ne v0, v10, :cond_d3
+    if-ne v0, p0, :cond_ca
 
-    :cond_5d
+    :cond_54
     new-instance v0, Ljava/lang/IllegalStateException;
 
     const-string v1, "Native effect-stack copy failed"
@@ -137,8 +134,8 @@
 
     throw v0
 
-    .line 82
-    :cond_65
+    .line 102
+    :cond_5c
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v0
@@ -151,10 +148,10 @@
 
     invoke-virtual {v4, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    goto :goto_13
+    goto :goto_c
 
-    .line 85
-    :cond_73
+    .line 105
+    :cond_6a
     invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v0
@@ -171,11 +168,11 @@
 
     move-wide v2, v0
 
-    goto :goto_36
+    goto :goto_2f
 
-    .line 86
-    :cond_83
-    invoke-interface {v13}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    .line 106
+    :cond_7a
+    invoke-interface {v11}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v0
 
@@ -183,12 +180,12 @@
 
     check-cast v8, Lcom/alightcreative/app/motion/scene/visualeffect/KeyableVisualEffectRef;
 
-    .line 87
+    .line 107
     const-wide v0, 0x7fffffffffffffffL
 
     cmp-long v0, v2, v0
 
-    if-nez v0, :cond_9b
+    if-nez v0, :cond_92
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -198,8 +195,8 @@
 
     throw v0
 
-    .line 88
-    :cond_9b
+    .line 108
+    :cond_92
     const-wide/16 v0, 0x1
 
     add-long/2addr v0, v2
@@ -212,7 +209,7 @@
 
     move-result-wide v2
 
-    .line 89
+    .line 109
     new-instance v0, Lcom/alightcreative/app/motion/scene/visualeffect/KeyableVisualEffectRef;
 
     invoke-virtual {v8}, Lcom/alightcreative/app/motion/scene/visualeffect/KeyableVisualEffectRef;->getId()Ljava/lang/String;
@@ -241,36 +238,62 @@
 
     invoke-direct/range {v0 .. v8}, Lcom/alightcreative/app/motion/scene/visualeffect/KeyableVisualEffectRef;-><init>(Ljava/lang/String;JLjava/util/Map;IZZLjava/util/Set;)V
 
-    .line 90
+    .line 110
     invoke-static {v2, v3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object v1
 
-    invoke-interface {v11, v1, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-interface {v9, v1, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     invoke-static {v2, v3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object v0
 
-    invoke-virtual {v12, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v10, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    goto/16 :goto_40
+    goto/16 :goto_39
 
-    .line 94
-    :cond_d3
-    invoke-interface {v9, v0}, Lcom/alightcreative/app/motion/scene/SceneHolder;->update(Lcom/alightcreative/app/motion/scene/SceneElement;)V
+    .line 114
+    :cond_ca
+    return-object v0
 
-    .line 95
-    return-void
-
-    .line 92
+    .line 112
     nop
 
-    :array_d8
+    :array_cc
     .array-data 4
         0x19
         0x1a
     .end array-data
+.end method
+
+.method public static apply(Landroid/app/Activity;Lcom/nextmotion/EditorsHubPresetCodec$Stack;)V
+    .registers 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .prologue
+    .line 83
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubPresetEngine;->holder(Landroid/app/Activity;)Lcom/alightcreative/app/motion/scene/SceneHolder;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetEngine;->selected(Lcom/alightcreative/app/motion/scene/SceneHolder;)Lcom/alightcreative/app/motion/scene/SceneElement;
+
+    move-result-object v1
+
+    .line 84
+    invoke-static {v1, p1}, Lcom/nextmotion/EditorsHubPresetEngine;->append(Lcom/alightcreative/app/motion/scene/SceneElement;Lcom/nextmotion/EditorsHubPresetCodec$Stack;)Lcom/alightcreative/app/motion/scene/SceneElement;
+
+    move-result-object v1
+
+    invoke-interface {v0, v1}, Lcom/alightcreative/app/motion/scene/SceneHolder;->update(Lcom/alightcreative/app/motion/scene/SceneElement;)V
+
+    .line 85
+    return-void
 .end method
 
 .method public static capture(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)Lcom/nextmotion/EditorsHubPresetCodec$Stack;
@@ -282,7 +305,7 @@
     .end annotation
 
     .prologue
-    .line 43
+    .line 45
     invoke-static {p0}, Lcom/nextmotion/EditorsHubPresetEngine;->holder(Landroid/app/Activity;)Lcom/alightcreative/app/motion/scene/SceneHolder;
 
     move-result-object v0
@@ -295,12 +318,12 @@
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 44
+    .line 46
     invoke-virtual {v0}, Lcom/alightcreative/app/motion/scene/SceneElement;->getVisualEffects()Ljava/util/Map;
 
     move-result-object v2
 
-    .line 45
+    .line 47
     invoke-virtual {v0}, Lcom/alightcreative/app/motion/scene/SceneElement;->getVisualEffectOrder()Ljava/util/List;
 
     move-result-object v0
@@ -316,7 +339,7 @@
 
     if-nez v0, :cond_31
 
-    .line 54
+    .line 56
     invoke-interface {v2}, Ljava/util/Map;->size()I
 
     move-result v0
@@ -335,7 +358,7 @@
 
     throw v0
 
-    .line 45
+    .line 47
     :cond_31
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -343,7 +366,7 @@
 
     check-cast v0, Ljava/lang/Long;
 
-    .line 46
+    .line 48
     invoke-interface {v2, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v0
@@ -360,7 +383,7 @@
 
     throw v0
 
-    .line 47
+    .line 49
     :cond_47
     new-instance v4, Ljava/io/StringWriter;
 
@@ -372,14 +395,14 @@
 
     invoke-interface {v5, v4}, Lorg/xmlpull/v1/XmlSerializer;->setOutput(Ljava/io/Writer;)V
 
-    .line 48
+    .line 50
     const/4 v6, 0x0
 
     invoke-static {v0, v6, v5}, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->serialize(Lcom/alightcreative/app/motion/scene/visualeffect/KeyableVisualEffectRef;Ljava/lang/String;Lorg/xmlpull/v1/XmlSerializer;)V
 
     invoke-interface {v5}, Lorg/xmlpull/v1/XmlSerializer;->flush()V
 
-    .line 49
+    .line 51
     invoke-virtual {v4}, Ljava/io/StringWriter;->toString()Ljava/lang/String;
 
     move-result-object v4
@@ -404,7 +427,7 @@
 
     invoke-interface {v4, v5, v6}, Lorg/w3c/dom/Element;->setAttribute(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 50
+    .line 52
     new-instance v5, Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Lcom/alightcreative/app/motion/scene/visualeffect/KeyableVisualEffectRef;->getDisabledRenderGroups()Ljava/util/Set;
@@ -419,7 +442,7 @@
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 51
+    .line 53
     invoke-virtual {v5}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v5
@@ -439,7 +462,7 @@
 
     invoke-interface {v4, v0, v5}, Lorg/w3c/dom/Element;->setAttribute(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 52
+    .line 54
     invoke-static {v4}, Lcom/nextmotion/EditorsHubPresetCodec;->serialize(Lorg/w3c/dom/Node;)Ljava/lang/String;
 
     move-result-object v0
@@ -448,7 +471,7 @@
 
     goto/16 :goto_19
 
-    .line 51
+    .line 53
     :cond_a0
     invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -471,7 +494,7 @@
 
     goto :goto_88
 
-    .line 55
+    .line 57
     :cond_b5
     invoke-static {p1, p2, v1}, Lcom/nextmotion/EditorsHubPresetCodec;->stack(Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;)Lcom/nextmotion/EditorsHubPresetCodec$Stack;
 
@@ -486,12 +509,12 @@
     .registers 3
 
     .prologue
-    .line 31
+    .line 33
     invoke-static {p0}, LR8f/Enc;->nvG(Landroid/app/Activity;)Lcom/alightcreative/app/motion/scene/SceneHolder;
 
     move-result-object v0
 
-    .line 32
+    .line 34
     if-nez v0, :cond_12
 
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
@@ -506,7 +529,7 @@
 
     move-result-object v0
 
-    .line 33
+    .line 35
     :cond_12
     if-nez v0, :cond_1c
 
@@ -533,7 +556,7 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 58
+    .line 60
     invoke-static {p0}, Lcom/nextmotion/EditorsHubPresetCodec;->document(Ljava/lang/String;)Lorg/w3c/dom/Document;
 
     move-result-object v0
@@ -548,12 +571,12 @@
 
     move-result-object v4
 
-    .line 59
+    .line 61
     invoke-static {v4}, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->visualEffectById(Ljava/lang/String;)Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;
 
     move-result-object v5
 
-    .line 60
+    .line 62
     if-nez v5, :cond_2a
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
@@ -576,7 +599,7 @@
 
     throw v0
 
-    .line 61
+    .line 63
     :cond_2a
     const-string v0, "kf"
 
@@ -586,7 +609,7 @@
 
     move v1, v2
 
-    .line 62
+    .line 64
     :goto_31
     invoke-interface {v6}, Lorg/w3c/dom/NodeList;->getLength()I
 
@@ -594,7 +617,7 @@
 
     if-lt v1, v0, :cond_62
 
-    .line 66
+    .line 68
     invoke-static {}, Landroid/util/Xml;->newPullParser()Lorg/xmlpull/v1/XmlPullParser;
 
     move-result-object v0
@@ -611,14 +634,14 @@
 
     invoke-interface {v0}, Lorg/xmlpull/v1/XmlPullParser;->nextTag()I
 
-    .line 67
+    .line 69
     const/4 v1, 0x0
 
     invoke-static {v1, v0, v2}, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->unserializeVisualEffect(Ljava/lang/String;Lorg/xmlpull/v1/XmlPullParser;Z)Lcom/alightcreative/app/motion/scene/visualeffect/KeyableVisualEffectRef;
 
     move-result-object v7
 
-    .line 68
+    .line 70
     invoke-virtual {v7}, Lcom/alightcreative/app/motion/scene/visualeffect/KeyableVisualEffectRef;->getId()Ljava/lang/String;
 
     move-result-object v0
@@ -637,7 +660,7 @@
 
     throw v0
 
-    .line 62
+    .line 64
     :cond_62
     invoke-interface {v6, v1}, Lorg/w3c/dom/NodeList;->item(I)Lorg/w3c/dom/Node;
 
@@ -645,7 +668,7 @@
 
     check-cast v0, Lorg/w3c/dom/Element;
 
-    .line 63
+    .line 65
     const-string v7, "e"
 
     invoke-interface {v0, v7}, Lorg/w3c/dom/Element;->hasAttribute(Ljava/lang/String;)Z
@@ -674,7 +697,7 @@
 
     throw v0
 
-    .line 64
+    .line 66
     :cond_84
     const-string v7, "s"
 
@@ -704,7 +727,7 @@
 
     throw v0
 
-    .line 62
+    .line 64
     :cond_a0
     add-int/lit8 v0, v1, 0x1
 
@@ -712,7 +735,7 @@
 
     goto :goto_31
 
-    .line 69
+    .line 71
     :cond_a4
     new-instance v6, Ljava/util/HashMap;
 
@@ -733,7 +756,7 @@
 
     if-nez v0, :cond_118
 
-    .line 70
+    .line 72
     invoke-virtual {v7}, Lcom/alightcreative/app/motion/scene/visualeffect/KeyableVisualEffectRef;->getParameters()Ljava/util/Map;
 
     move-result-object v0
@@ -753,7 +776,7 @@
 
     if-nez v0, :cond_126
 
-    .line 74
+    .line 76
     const-string v0, "ehRenderGroup"
 
     invoke-interface {v3, v0}, Lorg/w3c/dom/Element;->hasAttribute(Ljava/lang/String;)Z
@@ -772,7 +795,7 @@
 
     move-result v5
 
-    .line 75
+    .line 77
     :goto_db
     new-instance v8, Ljava/util/HashSet;
 
@@ -782,7 +805,7 @@
 
     invoke-direct {v8, v0}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
 
-    .line 76
+    .line 78
     const-string v0, "ehDisabledGroups"
 
     invoke-interface {v3, v0}, Lorg/w3c/dom/Element;->hasAttribute(Ljava/lang/String;)Z
@@ -810,7 +833,7 @@
     :goto_fc
     if-lt v2, v1, :cond_173
 
-    .line 77
+    .line 79
     :cond_fe
     new-instance v0, Lcom/alightcreative/app/motion/scene/visualeffect/KeyableVisualEffectRef;
 
@@ -838,7 +861,7 @@
 
     return-object v0
 
-    .line 69
+    .line 71
     :cond_118
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -854,7 +877,7 @@
 
     goto :goto_b1
 
-    .line 70
+    .line 72
     :cond_126
     invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -862,7 +885,7 @@
 
     check-cast v0, Ljava/util/Map$Entry;
 
-    .line 71
+    .line 73
     invoke-interface {v0}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
     move-result-object v1
@@ -873,7 +896,7 @@
 
     check-cast v1, Lcom/alightcreative/app/motion/scene/userparam/UserParameter;
 
-    .line 72
+    .line 74
     if-eqz v1, :cond_148
 
     invoke-virtual {v1}, Lcom/alightcreative/app/motion/scene/userparam/UserParameter;->getDataType()Lcom/alightcreative/app/motion/scene/userparam/DataType;
@@ -929,7 +952,7 @@
 
     throw v1
 
-    .line 74
+    .line 76
     :cond_16d
     invoke-virtual {v7}, Lcom/alightcreative/app/motion/scene/visualeffect/KeyableVisualEffectRef;->getRenderGroup()I
 
@@ -937,7 +960,7 @@
 
     goto/16 :goto_db
 
-    .line 76
+    .line 78
     :cond_173
     aget-object v3, v0, v2
 
@@ -959,16 +982,116 @@
     goto/16 :goto_fc
 .end method
 
+.method public static preview(Landroid/app/Activity;Lcom/nextmotion/EditorsHubPresetCodec$Stack;)Lcom/nextmotion/EditorsHubPresetEngine$Preview;
+    .registers 8
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .prologue
+    .line 92
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubPresetEngine;->holder(Landroid/app/Activity;)Lcom/alightcreative/app/motion/scene/SceneHolder;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetEngine;->selected(Lcom/alightcreative/app/motion/scene/SceneHolder;)Lcom/alightcreative/app/motion/scene/SceneElement;
+
+    move-result-object v1
+
+    invoke-interface {v0}, Lcom/alightcreative/app/motion/scene/SceneHolder;->getScene()Lcom/alightcreative/app/motion/scene/Scene;
+
+    move-result-object v0
+
+    .line 93
+    if-eqz v0, :cond_1c
+
+    invoke-virtual {v1}, Lcom/alightcreative/app/motion/scene/SceneElement;->getId()J
+
+    move-result-wide v2
+
+    invoke-static {v2, v3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v2
+
+    invoke-static {v0, v2}, Lcom/alightcreative/app/motion/scene/SceneKt;->elementById(Lcom/alightcreative/app/motion/scene/Scene;Ljava/lang/Long;)Lcom/alightcreative/app/motion/scene/SceneElement;
+
+    move-result-object v2
+
+    if-eq v2, v1, :cond_24
+
+    .line 94
+    :cond_1c
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    const-string v1, "Select a layer in the currently open composition"
+
+    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    .line 95
+    :cond_24
+    invoke-static {v1, p1}, Lcom/nextmotion/EditorsHubPresetEngine;->append(Lcom/alightcreative/app/motion/scene/SceneElement;Lcom/nextmotion/EditorsHubPresetCodec$Stack;)Lcom/alightcreative/app/motion/scene/SceneElement;
+
+    move-result-object v2
+
+    .line 96
+    invoke-static {v0, v2}, Lcom/alightcreative/app/motion/scene/SceneKt;->copyUpdatingElement(Lcom/alightcreative/app/motion/scene/Scene;Lcom/alightcreative/app/motion/scene/SceneElement;)Lcom/alightcreative/app/motion/scene/Scene;
+
+    move-result-object v3
+
+    .line 97
+    if-eqz v3, :cond_3e
+
+    if-eq v3, v0, :cond_3e
+
+    invoke-virtual {v1}, Lcom/alightcreative/app/motion/scene/SceneElement;->getId()J
+
+    move-result-wide v4
+
+    invoke-static {v4, v5}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v1
+
+    invoke-static {v3, v1}, Lcom/alightcreative/app/motion/scene/SceneKt;->elementById(Lcom/alightcreative/app/motion/scene/Scene;Ljava/lang/Long;)Lcom/alightcreative/app/motion/scene/SceneElement;
+
+    move-result-object v1
+
+    if-eq v1, v2, :cond_46
+
+    .line 98
+    :cond_3e
+    new-instance v0, Ljava/lang/IllegalStateException;
+
+    const-string v1, "Native preview scene copy failed; project not changed"
+
+    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    .line 99
+    :cond_46
+    new-instance v1, Lcom/nextmotion/EditorsHubPresetEngine$Preview;
+
+    const/4 v2, 0x0
+
+    invoke-direct {v1, v0, v3, v2}, Lcom/nextmotion/EditorsHubPresetEngine$Preview;-><init>(Lcom/alightcreative/app/motion/scene/Scene;Lcom/alightcreative/app/motion/scene/Scene;Lcom/nextmotion/EditorsHubPresetEngine$Preview;)V
+
+    return-object v1
+.end method
+
 .method private static selected(Lcom/alightcreative/app/motion/scene/SceneHolder;)Lcom/alightcreative/app/motion/scene/SceneElement;
     .registers 4
 
     .prologue
-    .line 36
+    .line 38
     invoke-interface {p0}, Lcom/alightcreative/app/motion/scene/SceneHolder;->getSelection()Lcom/alightcreative/app/motion/scene/SceneSelection;
 
     move-result-object v0
 
-    .line 37
+    .line 39
     new-instance v1, Ljava/util/HashSet;
 
     invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
@@ -993,7 +1116,7 @@
 
     invoke-virtual {v1, v0}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
 
-    .line 38
+    .line 40
     :cond_1f
     invoke-virtual {v1}, Ljava/util/HashSet;->size()I
 
@@ -1011,13 +1134,13 @@
 
     throw v0
 
-    .line 39
+    .line 41
     :cond_2e
     invoke-static {p0}, Lcom/nextmotion/FxPack;->selectedElement(Lcom/alightcreative/app/motion/scene/SceneHolder;)Lcom/alightcreative/app/motion/scene/SceneElement;
 
     move-result-object v0
 
-    .line 40
+    .line 42
     if-nez v0, :cond_3c
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
@@ -1041,7 +1164,7 @@
     .end annotation
 
     .prologue
-    .line 79
+    .line 81
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetCodec$Stack;->effects:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;

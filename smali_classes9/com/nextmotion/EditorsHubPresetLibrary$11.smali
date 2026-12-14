@@ -3,12 +3,12 @@
 .source "EditorsHubPresetLibrary.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubPresetLibrary;->save(Landroid/app/Activity;)V
+    value = Lcom/nextmotion/EditorsHubPresetLibrary;->details(Landroid/app/Activity;Lcom/nextmotion/EditorsHubPresetStore$Item;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,28 +18,20 @@
 
 
 # instance fields
-.field private final synthetic val$category:Landroid/widget/EditText;
-
-.field private final synthetic val$form:Lcom/nextmotion/EditorsHubSheet;
-
-.field private final synthetic val$name:Landroid/widget/EditText;
+.field private final synthetic val$item:Lcom/nextmotion/EditorsHubPresetStore$Item;
 
 .field private final synthetic val$owner:Landroid/app/Activity;
 
 
 # direct methods
-.method constructor <init>(Landroid/widget/EditText;Landroid/app/Activity;Landroid/widget/EditText;Lcom/nextmotion/EditorsHubSheet;)V
-    .registers 5
+.method constructor <init>(Landroid/app/Activity;Lcom/nextmotion/EditorsHubPresetStore$Item;)V
+    .registers 3
 
     .prologue
-    .line 92
-    iput-object p1, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$name:Landroid/widget/EditText;
+    .line 80
+    iput-object p1, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$owner:Landroid/app/Activity;
 
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$owner:Landroid/app/Activity;
-
-    iput-object p3, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$category:Landroid/widget/EditText;
-
-    iput-object p4, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$form:Lcom/nextmotion/EditorsHubSheet;
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$item:Lcom/nextmotion/EditorsHubPresetStore$Item;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -48,99 +40,55 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .registers 9
+.method public run()V
+    .registers 7
 
     .prologue
-    .line 93
-    :try_start_0
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$name:Landroid/widget/EditText;
+    .line 81
+    new-instance v0, Lcom/nextmotion/EditorsHubSheet;
 
-    invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$owner:Landroid/app/Activity;
 
-    move-result-object v0
+    const-string v2, "Delete preset?"
 
-    invoke-interface {v0}, Landroid/text/Editable;->toString()Ljava/lang/String;
+    const/4 v3, 0x1
 
-    move-result-object v0
+    invoke-direct {v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubSheet;-><init>(Landroid/app/Activity;Ljava/lang/String;Z)V
 
-    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    move-result-object v0
+    const-string v2, "Delete "
 
-    invoke-virtual {v0}, Ljava/lang/String;->length()I
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    move-result v1
+    iget-object v2, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$item:Lcom/nextmotion/EditorsHubPresetStore$Item;
 
-    if-nez v1, :cond_1c
+    iget-object v2, v2, Lcom/nextmotion/EditorsHubPresetStore$Item;->stack:Lcom/nextmotion/EditorsHubPresetCodec$Stack;
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$name:Landroid/widget/EditText;
+    iget-object v2, v2, Lcom/nextmotion/EditorsHubPresetCodec$Stack;->name:Ljava/lang/String;
 
-    const-string v1, "Enter a preset name"
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setError(Ljava/lang/CharSequence;)V
+    move-result-object v1
 
-    .line 100
-    :goto_1b
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    new-instance v3, Lcom/nextmotion/EditorsHubPresetLibrary$11$1;
+
+    iget-object v4, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$owner:Landroid/app/Activity;
+
+    iget-object v5, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$item:Lcom/nextmotion/EditorsHubPresetStore$Item;
+
+    invoke-direct {v3, p0, v4, v5}, Lcom/nextmotion/EditorsHubPresetLibrary$11$1;-><init>(Lcom/nextmotion/EditorsHubPresetLibrary$11;Landroid/app/Activity;Lcom/nextmotion/EditorsHubPresetStore$Item;)V
+
+    invoke-virtual {v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
+
+    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubSheet;->show()V
+
+    .line 82
     return-void
-
-    .line 94
-    :cond_1c
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$owner:Landroid/app/Activity;
-
-    iget-object v2, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$category:Landroid/widget/EditText;
-
-    invoke-virtual {v2}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
-
-    move-result-object v2
-
-    invoke-interface {v2}, Landroid/text/Editable;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-static {v1, v0, v2}, Lcom/nextmotion/EditorsHubPresetEngine;->capture(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)Lcom/nextmotion/EditorsHubPresetCodec$Stack;
-
-    move-result-object v2
-
-    const/4 v0, 0x0
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setEnabled(Z)V
-
-    .line 95
-    new-instance v6, Ljava/lang/Thread;
-
-    new-instance v0, Lcom/nextmotion/EditorsHubPresetLibrary$11$1;
-
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$owner:Landroid/app/Activity;
-
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$form:Lcom/nextmotion/EditorsHubSheet;
-
-    move-object v1, p0
-
-    move-object v5, p1
-
-    invoke-direct/range {v0 .. v5}, Lcom/nextmotion/EditorsHubPresetLibrary$11$1;-><init>(Lcom/nextmotion/EditorsHubPresetLibrary$11;Lcom/nextmotion/EditorsHubPresetCodec$Stack;Landroid/app/Activity;Lcom/nextmotion/EditorsHubSheet;Landroid/view/View;)V
-
-    .line 98
-    const-string v1, "EditorsHub-preset-save"
-
-    .line 95
-    invoke-direct {v6, v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
-
-    .line 98
-    invoke-virtual {v6}, Ljava/lang/Thread;->start()V
-    :try_end_45
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_45} :catch_46
-
-    goto :goto_1b
-
-    .line 99
-    :catch_46
-    move-exception v0
-
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$owner:Landroid/app/Activity;
-
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubPresetLibrary;->failure(Landroid/app/Activity;Ljava/lang/Exception;)V
-
-    goto :goto_1b
 .end method
