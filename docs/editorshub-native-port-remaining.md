@@ -2,10 +2,13 @@
 
 The latest request is to finish AE/Node Video/VEGAS conversion, rendered preset
 previews and full Nova renderer/3D-light parity, **then** build the full app.
-That acceptance criterion has not been met. No replacement APK is built or
-published for the source work below. Published v176 does not contain this work.
-Do not describe that release as the requested full app or overwrite it with this
-unreleased source under the same version.
+That acceptance criterion has not been met. After the subsequent explicit request
+to build/publish, **v177 was built and published as a limited native prerelease**
+with the gaps stated, not as full completion. [Current build and exact artifact
+identity](editorshub-v177-build.md). v177 includes the editor repair, native still
+preview integration and static AE/Node Tint subsets below. Historical v176 lacks
+these changes and was not overwritten. Earlier no-build statements in the log
+below describe the source-work stages before that publication.
 
 ## Implemented in source: rendered preset still previews
 
@@ -57,7 +60,7 @@ composition/time and not assume source/host tests establish visual equivalence.
 |---|---|
 | AE `.ffx` / `.aep` | Bounded binary readers plus property/effect mapping, keyframe interpolation, units, expressions/plugin rejection or execution, and layer/media/scene conversion. Recognition of `RIFX` is not conversion. |
 | AE JSON | Static `ADBE Tint` effect-stack conversion is now implemented for the explicitly documented v1 JSON shape below. Other effects, animation, expressions, LUT/HDR data and general project conversion remain unsupported. |
-| Node Video `.nv` | Package/project decoding, graph/node/texture/timing translation and a renderer for operations the native engine lacks. Accepting the extension or extracting a ZIP is not sufficient. |
+| Node Video `.nv` | Static, unmasked JSON `_Tint` effect-stack conversion is now included in v177. Full graph/node/texture/timing/project translation, animation, masking and specialized renderers remain missing. Accepting the extension is not full compatibility. |
 | VEGAS `.sfpreset` | A real format reader and plugin/parameter translation; no plaintext `.sfpreset` implementation was located in the searched donor Java/smali sources. That search result does not prove no encoded implementation exists. |
 | Full Nova renderer | Specialized/multipass render stages, extra texture inputs and custom uniforms, extended parameter schemas and specialized simulation/mesh passes still exceed the current native single-pass adapter. |
 | Nova 3D scene/light parity | Persisted timeline model/light objects, transforms/keyframes, camera/light-space evaluation, point/directional/spot contributions, materials, render-buffer/shadow integration, editor controls and export/reopen support. Existing Labs global light-level settings are not these objects. |
@@ -229,3 +232,24 @@ PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/studio/tests/editor_layers.sh
 python3 toolchain_local/studio/tests/editor_occlusion_regressions.py
 PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/studio/tests/ae_json_tint.sh
 ```
+
+## v177 Node subset and release follow-up
+
+`EditorsHubPresetJson` dispatches bounded parsed JSON by content to the AE v1
+reader or `EditorsHubNodeJson`; the `.nv` suffix alone cannot produce success.
+Node DataEffect `_Tint` uses direct PColor/PFloat static values, 8-bit native map
+colors, amount 0–1, preserved disabled flag, ordered per-layer stacks and a
+separate allowlisted native shader/registry ID. It does not reuse AE luminosity
+weights as an approximation. Keyframes, wiggle/band/nested/cyclic/quantized drivers,
+masks/references, unsupported implicit clamping, HDR and unknown effect fields
+reject the batch. The original 110 adapted effects/recipes are unchanged.
+
+36 actual synthetic Node assertions pass; adding the six real donor mini-project
+rejections gives 42. All six real donor mini-projects still **fail import as
+unsupported**: they are not labeled successful conversions. Static Tint support
+therefore does not complete the user's Node requirement. Binary AE, VEGAS and full
+Nova renderer/light parity remain missing. The new shader passed local GLSL ES
+1.00 syntax compilation, not Android GPU or reference pixel comparison.
+
+[Published v177 build notes](editorshub-v177-build.md) supersede the earlier
+source-only publication status, not the full-feature acceptance gaps.

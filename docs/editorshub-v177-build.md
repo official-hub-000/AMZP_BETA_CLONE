@@ -110,3 +110,22 @@ applying and verify draft/undo unchanged, then Apply separately/save/reopen. Tes
 static Tint imports, disabled effects and malformed/unsupported/mixed batch
 rejection. Unsupported real Node mini-projects must not report success. Missing
 media or native GPU failures may produce blank frames; the UI explains the limit.
+
+## Confirmed publication
+
+[Actions run 49267056198](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49267056198)
+completed successfully and uploaded the APK, checksum and validation JSON in
+[release 481475455](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-v177-native-editor-imports).
+The app source is `49a71839e8041686116c07b9d371d73b259cdebf`.
+
+The **published CI APK** is 94,353,748 bytes, SHA-256
+`9fd96f8f1efb973a6fee50fbc79195ca827a8dbe8c74c564dc4f95df96fa8b7a`.
+GitHub's uploaded-asset digest matches the checksum in CI/release notes. This is
+distinct from the local attached APK described above. No old release was replaced.
+
+The complete local host/source sweep passed **33/33 suites**, plus the separate
+**52** Python inventory/adapter contracts. Native linkage checks passed **250**
+method/access/static-instance assertions and **588** class/interface opcode
+checks. CI separately passed its selected real host suites, source checks, pinned
+v176 comparison, DEX/compiled-hook, payload/CRC/alignment and signature checks
+before publication. No Android device test or full-port completion is claimed.
