@@ -1,0 +1,24 @@
+{
+  "status": "PASS: offline DNS candidate package/static checks; NOT Android startup verification",
+  "apkSha256": "45d473306b39a6165452e5806b72d0a29722e0db25c39931fbf8bfe67135b900",
+  "apkBytes": 252483501,
+  "baseSha256": "82a89821b9967dbf77bdf1a24c659c8ac4266908d8f7a3bef56295d0795a022f",
+  "signerSha256": "c13de7f41ee931447e1469cff7740505aa8fe74ef306eecb5a1ff1c3cc6b47c1",
+  "package": "com.editorshub.nova.sandbox",
+  "versionCode": 1139,
+  "versionName": "0.1118.0-lab-offline-dns-001",
+  "minimumSdk": 30,
+  "internetPermission": false,
+  "dnsPolicy": "Throw UnknownHostException(\"Offline\") before system DNS",
+  "changedEntries": [
+    "AndroidManifest.xml",
+    "classes.dex",
+    "classes3.dex"
+  ],
+  "dexChanges": "30-byte DNS body plus DEX integrity header only",
+  "otherPayloadsUnchanged": true,
+  "recoveryInstrumentation": "offline-dns-001",
+  "androidExecuted": false,
+  "crashFixed": false,
+  "mockupUiImplemented": false
+}

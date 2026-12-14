@@ -1,5 +1,13 @@
 # Nova Lab startup diagnostic update — NOT a verified repair
 
+**Subsequent user report:** the diagnostic run on API 36 captured an uncaught
+permission-denied DNS lookup. The APK's compiled manifest lacks INTERNET, while
+its retained DNS code does not catch the resulting SecurityException. See the
+[confirmed crash path](editorshub-nova-network-crash.md). The user chose to keep
+the app offline; a [targeted offline DNS test candidate](editorshub-nova-offline-dns-test.md)
+is now built, but not device-verified. The build-time results below remain historical;
+they are not evidence that the app starts successfully.
+
 The user confirmed that the published Nova Lab APK closes immediately on launch.
 This update is solely to obtain the matching startup evidence without ADB and
 without deleting app data. **It does not complete the EditorsHub redesign, fix a

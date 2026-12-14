@@ -3,7 +3,7 @@
   "entry": "design-proposals/studio.html",
   "engine": "Nova 0.1118.0",
   "legacyEditorsHubEngineAllowed": false,
-  "authority": "Existing composed EditorsHub studio mockup. No substitute design; viewer chrome and simulated processing are not app features.",
+  "authority": "Existing composed EditorsHub studio mockup. No substitute design; viewer chrome and simulated processing are not app features. Additive standalone-HTML revision includes the newer Nova metadata catalog; it does not change the native engine or certify native processing.",
   "stylesheetOrder": [
     "aurea-reference/reference.css",
     "aurea-reference/fidelity.css",
@@ -11,7 +11,8 @@
     "aurea-reference/creation.css",
     "aurea-reference/labs-accurate.css",
     "aurea-reference/full-fidelity.css",
-    "aurea-reference/feature-details.css"
+    "aurea-reference/feature-details.css",
+    "aurea-reference/complete-mockup.css"
   ],
   "scriptOrder": [
     "aurea-reference/inventory.js",
@@ -25,10 +26,12 @@
     "aurea-reference/full-audit.js",
     "aurea-reference/full-fidelity.js",
     "aurea-reference/detail-evidence.js",
-    "aurea-reference/feature-details.js"
+    "aurea-reference/feature-details.js",
+    "aurea-reference/nova-effects.js",
+    "aurea-reference/complete-mockup.js"
   ],
   "sourceHashes": {
-    "design-proposals/studio.html": "e835cae98118435ce7d83ee0d28c464bc0fea66db3ee9f2a785d8b27c5c38550",
+    "design-proposals/studio.html": "bbf2dec559163ceedbd301b9dca63406e40bd996835eaa26dc16a0bf8d4ada13",
     "design-proposals/aurea-reference/reference.css": "2c8bc80b3fa6a8aced232eb7e61c7718968e2142ca445914a45e81776d42f906",
     "design-proposals/aurea-reference/fidelity.css": "eddf9166cd939454694263d18fdd8a03d9454c76e39c49d11862ee0b313f6e72",
     "design-proposals/aurea-reference/editorshub.css": "f4fe396b97a8996c4ed2baefce05bc4393c31fecac5df5ae1159e3bc0a65ad3c",
@@ -50,7 +53,10 @@
     "design-proposals/aurea-reference/feature-details.js": "0aac3249117c3aa3c3558ce7ae6229f15ebf066edd0195c2a22f6d68340179d0",
     "toolchain_local/studio/reference/final-contract.json": "af919d4e54426773b514456fa077aebf351ef8bc478a17336415e2ec8102747f",
     "toolchain_local/studio/mockup_icon_manifest.json": "ecc52a712f7b3b0d6ef310df40a05a7f6ea4299ebdc6a6c04c0d75944e45682d",
-    "toolchain_local/studio/mockup_typography_manifest.json": "8d35a3b3b80d71eaad72172b75b185bb2aaa9edf11d797fc05a7255e51dc1b24"
+    "toolchain_local/studio/mockup_typography_manifest.json": "8d35a3b3b80d71eaad72172b75b185bb2aaa9edf11d797fc05a7255e51dc1b24",
+    "design-proposals/aurea-reference/complete-mockup.css": "a2604787925bf241fb36cddf05492726776b070f4edb783f7cfeee553accaa92",
+    "design-proposals/aurea-reference/nova-effects.js": "b9d4b8613ea8dfacbc41168f7a1fe31ea6b0dc19fbd053bd828713f21d2fc5e2",
+    "design-proposals/aurea-reference/complete-mockup.js": "9a8f744eda602336d675428c7088c49e82237d5674fe5013140c4c070527dc5c"
   },
   "excludedWorkspaces": [
     "standalone photo editor",

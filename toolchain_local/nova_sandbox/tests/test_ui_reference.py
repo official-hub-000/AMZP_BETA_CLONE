@@ -8,8 +8,8 @@ from reference_ui import verify, References
 class ReferenceTests(unittest.TestCase):
     def test_approved_composed_source(self):
         result=verify()
-        self.assertEqual(result['stylesheets'],7)
-        self.assertEqual(result['scripts'],12)
+        self.assertEqual(result['stylesheets'],8)
+        self.assertEqual(result['scripts'],14)
 
     def test_preserves_document_order(self):
         p=References();p.feed('<script src="b.js"></script><script src="a.js"></script><link rel="stylesheet" href="z.css"><link rel="stylesheet" href="x.css">')

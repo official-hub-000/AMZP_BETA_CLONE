@@ -7,9 +7,19 @@ editors are out of scope; in-timeline audio and image layers remain.
 
 ## Nova test download — user-reported crash; not recommended
 
-**The user reports that this APK crashes. The cause is not yet established; do
-not treat package/signature checks as startup acceptance or recommend this build
-as working. No replacement/fix has been verified.**
+**The user reports that this APK crashes. A supplied API 36 diagnostic report now
+identifies an uncaught permission-denied DNS lookup: this isolated build removes
+INTERNET permission, but its retained networking code does not handle that denial
+as a normal request failure. The compiled manifest and relevant DEX exception
+paths were checked. This explains the reported crash, not necessarily every
+startup failure. The user chose to keep network access disabled. A targeted
+same-package **offline DNS test candidate (1139)** is now built and passes exact
+patch, manifest, archive and signature checks. **It has NOT been executed on
+Android or verified to fix startup.** See the
+[offline DNS candidate and update instructions](docs/editorshub-nova-offline-dns-test.md)
+and [network crash diagnosis](docs/editorshub-nova-network-crash.md).
+Do not treat package/signature checks as startup acceptance or recommend the
+current build as working.
 
 The user confirmed **immediate startup closure**. A same-package diagnostic update
 (version code 1138, Android 11+) has been built with an isolated recovery launcher,

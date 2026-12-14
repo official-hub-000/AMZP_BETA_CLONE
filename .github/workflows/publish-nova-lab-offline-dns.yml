@@ -1,0 +1,66 @@
+name: Publish Nova Lab offline DNS test (not device-verified)
+
+on:
+  push:
+    branches: [arena/785fb032-amzp-beta-clone]
+    paths: [.github/workflows/publish-nova-lab-offline-dns.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: editorshub-nova-lab-offline-dns
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/arena/785fb032-amzp-beta-clone'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Test offline policy and exact patch boundaries
+        run: python -m unittest discover -s toolchain_local/nova_sandbox/tests -v
+      - name: Fetch existing public diagnostic base, never private reports
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .local/offline-input
+          gh release download editorshub-nova-lab-startup-diagnostics --repo "$GITHUB_REPOSITORY" --pattern EditorsHub-Nova-Lab-STARTUP-DIAGNOSTICS.apk --dir .local/offline-input
+      - name: Install static DEX and AXML parser
+        run: python -m pip install --disable-pip-version-check androguard==4.1.3
+      - name: Reconstruct and validate exact offline test candidate
+        run: |
+          python - <<'PY'
+          import os,shlex,subprocess
+          from pathlib import Path
+          parts=shlex.split(Path('toolchain_local/build_signed.sh').read_text(),comments=True)
+          setting=parts[parts.index('--ks-pass')+1]
+          if not setting.startswith('pass:'):raise ValueError('Existing test signing configuration needs review')
+          env=dict(os.environ);env['NOVA_LAB_KS_PASS']=setting[5:]
+          subprocess.run(['python','toolchain_local/nova_sandbox/offline_publish.py',
+              '--base','.local/offline-input/EditorsHub-Nova-Lab-STARTUP-DIAGNOSTICS.apk',
+              '--output','.local/offline-candidate','--keystore','toolchain_local/amzp.keystore',
+              '--ks-pass-env','NOVA_LAB_KS_PASS'],env=env,check=True)
+          PY
+      - name: Publish targeted offline candidate, not startup acceptance
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag=editorshub-nova-lab-offline-dns-test
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title 'Nova Lab — offline DNS TEST; not device-verified' --notes-file docs/editorshub-nova-offline-dns-test.md
+          fi
+          gh release upload "$tag" .local/offline-candidate/EditorsHub-Nova-Lab-OFFLINE-DNS-TEST.apk .local/offline-candidate/EditorsHub-Nova-Lab-OFFLINE-DNS-TEST.apk.sha256 .local/offline-candidate/validation.json --clobber
+          gh release edit "$tag" --prerelease --notes-file docs/editorshub-nova-offline-dns-test.md
+          gh release view "$tag" --json url,assets
