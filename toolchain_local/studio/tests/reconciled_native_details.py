@@ -36,6 +36,10 @@ allowed['smali_classes10/com/amzp/home/HomeCardController.smali'].update({'priva
 allowed['smali_classes9/com/nextmotion/AmzpToolsPage.smali']={'protected onCreate(Landroid/os/Bundle;)V'}
 # v165 replaces only effect catalogue presentation/path lookup; native apply/parser data stay exact.
 allowed['smali_classes9/com/nextmotion/FxPack.smali']={'private static show(Landroid/app/Activity;I)V','static thumbPath(Ljava/lang/String;)Ljava/lang/String;'}
+# Reviewed functional additions from v175: explicit retained 3D routes and bundled
+# stable-ID lookup. All other legacy method bodies stay under the old guard.
+allowed['smali_classes10/com/goldmotion/labs/GmLabsPage.smali'].add('public static studioRoute(Landroid/app/Activity;Ljava/lang/String;)V')
+allowed['smali_classes7/com/alightcreative/app/motion/scene/visualeffect/VisualEffectKt.smali']={'public static final visualEffectById(Ljava/lang/String;)Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;'}
 changed=subprocess.check_output(['git','diff','--name-only',BASE],cwd=ROOT,text=True).splitlines()
 for name in changed:
  if not name.endswith('.smali') or '/EditorsHub' in name:continue

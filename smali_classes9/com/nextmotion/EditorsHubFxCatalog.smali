@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 17
+    .line 25
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
@@ -42,7 +42,7 @@
 
     const-string v0, ""
 
-    .line 18
+    .line 26
     :goto_9
     const/4 v1, 0x0
 
@@ -51,10 +51,10 @@
 
     if-lt v1, v3, :cond_19
 
-    .line 19
+    .line 27
     return-object v2
 
-    .line 17
+    .line 25
     :cond_e
     invoke-virtual {p2}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -68,7 +68,7 @@
 
     goto :goto_9
 
-    .line 18
+    .line 26
     :cond_19
     if-eqz p3, :cond_23
 
@@ -126,6 +126,231 @@
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_a
+.end method
+
+.method public static matches([Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;[ZLjava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/ArrayList;
+    .registers 14
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "([",
+            "Ljava/lang/String;",
+            "[",
+            "Ljava/lang/String;",
+            "[",
+            "Ljava/lang/String;",
+            "[",
+            "Ljava/lang/String;",
+            "[Z",
+            "Ljava/util/Set",
+            "<",
+            "Ljava/lang/String;",
+            ">;",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            ")",
+            "Ljava/util/ArrayList",
+            "<",
+            "Ljava/lang/Integer;",
+            ">;"
+        }
+    .end annotation
+
+    .prologue
+    .line 17
+    array-length v0, p0
+
+    array-length v1, p1
+
+    if-ne v0, v1, :cond_10
+
+    array-length v0, p0
+
+    array-length v1, p2
+
+    if-ne v0, v1, :cond_10
+
+    array-length v0, p0
+
+    array-length v1, p3
+
+    if-ne v0, v1, :cond_10
+
+    array-length v0, p0
+
+    array-length v1, p4
+
+    if-eq v0, v1, :cond_18
+
+    :cond_10
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    const-string v1, "Catalogue metadata length mismatch"
+
+    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    .line 18
+    :cond_18
+    new-instance v2, Ljava/util/ArrayList;
+
+    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
+
+    if-nez p6, :cond_26
+
+    const-string v0, ""
+
+    .line 19
+    :goto_21
+    const/4 v1, 0x0
+
+    :goto_22
+    array-length v3, p0
+
+    if-lt v1, v3, :cond_31
+
+    .line 22
+    return-object v2
+
+    .line 18
+    :cond_26
+    invoke-virtual {p6}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_21
+
+    .line 19
+    :cond_31
+    if-eqz p7, :cond_3b
+
+    aget-object v3, p1, v1
+
+    invoke-virtual {p7, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_a3
+
+    .line 20
+    :cond_3b
+    if-eqz p8, :cond_69
+
+    const-string v3, "All providers"
+
+    invoke-virtual {v3, p8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_69
+
+    aget-object v3, p2, v1
+
+    invoke-virtual {p8, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_69
+
+    const-string v3, "Favorites"
+
+    invoke-virtual {v3, p8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_5d
+
+    aget-object v3, p3, v1
+
+    invoke-interface {p5, v3}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_69
+
+    :cond_5d
+    const-string v3, "Presets"
+
+    invoke-virtual {v3, p8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_a3
+
+    aget-boolean v3, p4, v1
+
+    if-eqz v3, :cond_a3
+
+    .line 21
+    :cond_69
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    aget-object v4, p0, v1
+
+    invoke-static {v4}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    const-string v4, " "
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    aget-object v4, p1, v1
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v4, " "
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    aget-object v4, p2, v1
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    sget-object v4, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {v3, v4}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_a3
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 19
+    :cond_a3
+    add-int/lit8 v1, v1, 0x1
+
+    goto/16 :goto_22
 .end method
 
 .method public static previewPath(Ljava/lang/String;)Ljava/lang/String;

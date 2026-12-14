@@ -1,0 +1,78 @@
+name: Build and publish v176 native preset phone test
+
+on:
+  push:
+    branches: [arena/785fb032-amzp-beta-clone]
+    paths: [.github/workflows/publish-v176-native-presets.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: editorshub-v176-native-presets
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/arena/785fb032-amzp-beta-clone'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install validation runtimes
+        run: python -m pip install --disable-pip-version-check jdk4py==25.0.5.1 androguard==4.1.3
+      - name: Test native adapter contracts and actual preset storage/transport
+        run: |
+          python -m unittest discover -s toolchain_local/nova_port -p 'test_*.py' -v
+          python toolchain_local/studio/tests/native_adapter_linkage.py
+          python toolchain_local/studio/tests/native_invocation_kinds.py
+          python toolchain_local/studio/tests/mockup_reference.py
+          sh toolchain_local/studio/tests/presets.sh
+          sh toolchain_local/studio/tests/fx_catalog.sh
+      - name: Obtain pinned published v175 comparison baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p .local/ci-baseline
+          gh release download editorshub-v175-native-port-preview --pattern AMZP_3dlabs_v175.apk --dir .local/ci-baseline
+          echo '154f2c579a045029790ac84a01f79c8c154bdb67c2022acac50925d7d99c516c  .local/ci-baseline/AMZP_3dlabs_v175.apk' | sha256sum --check --strict
+      - name: Build and sign native APK
+        run: |
+          mkdir -p deliverables
+          sh toolchain_local/build_signed.sh v176
+      - name: Check exact package delta, native payload, DEX and signer
+        run: |
+          python toolchain_local/nova_port/validate_native_apk.py --apk deliverables/AMZP_3dlabs_v176.apk --baseline .local/ci-baseline/AMZP_3dlabs_v175.apk --report deliverables/AMZP_3dlabs_v176.validation.json
+          (cd deliverables && sha256sum AMZP_3dlabs_v176.apk > AMZP_3dlabs_v176.apk.sha256)
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          report=json.loads(Path('deliverables/AMZP_3dlabs_v176.validation.json').read_text())
+          notes=Path('docs/editorshub-v176-build.md').read_text()
+          notes+='\n## Verified published CI APK\n\n'
+          notes+='Source: `'+os.environ['GITHUB_SHA']+'`.\n\n'
+          notes+='File: `AMZP_3dlabs_v176.apk` ('+format(report['bytes'],',')+' bytes).\n\n'
+          notes+='SHA-256: `'+report['sha256']+'`.\n\n'
+          notes+='CI passed the pinned v175 payload-delta/signature/DEX checks. Android device testing and full Nova completion are not claimed.\n'
+          Path('release-notes.md').write_text(notes)
+          PY
+      - name: Publish verified phone-test APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if ! gh release view editorshub-v176-native-presets-phone-test >/dev/null 2>&1; then
+            gh release create editorshub-v176-native-presets-phone-test --target "$GITHUB_SHA" --prerelease --title 'EditorsHub v176 — native user-preset phone test' --notes-file release-notes.md
+          fi
+          gh release upload editorshub-v176-native-presets-phone-test deliverables/AMZP_3dlabs_v176.apk deliverables/AMZP_3dlabs_v176.apk.sha256 deliverables/AMZP_3dlabs_v176.validation.json --clobber
+          gh release edit editorshub-v176-native-presets-phone-test --prerelease --notes-file release-notes.md
+          gh release view editorshub-v176-native-presets-phone-test --json url,assets

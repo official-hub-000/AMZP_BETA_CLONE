@@ -1260,7 +1260,7 @@
     .registers 4
 
     .prologue
-    .line 125
+    .line 122
     invoke-direct {p0, p1, p2}, Lcom/nextmotion/EditorsHubFxBrowser;->round(II)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v0
@@ -1272,7 +1272,7 @@
     .registers 6
 
     .prologue
-    .line 124
+    .line 121
     invoke-direct {p0, p1, p2, p3, p4}, Lcom/nextmotion/EditorsHubFxBrowser;->label(Ljava/lang/String;III)Landroid/widget/TextView;
 
     move-result-object v0
@@ -1484,7 +1484,7 @@
     .registers 3
 
     .prologue
-    .line 126
+    .line 123
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubFxBrowser;->dp(F)I
 
     move-result v0
@@ -1716,7 +1716,7 @@
     .registers 3
 
     .prologue
-    .line 126
+    .line 123
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser;->owner:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
@@ -1739,82 +1739,76 @@
 .end method
 
 .method private filter()V
-    .registers 6
+    .registers 10
 
     .prologue
-    const/4 v1, 0x0
-
     .line 106
-    new-instance v0, Ljava/util/ArrayList;
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser;->labels:[Ljava/lang/String;
 
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubFxBrowser;->groups:[Ljava/lang/String;
 
-    iput-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser;->matches:Ljava/util/ArrayList;
+    iget-object v2, p0, Lcom/nextmotion/EditorsHubFxBrowser;->providers:[Ljava/lang/String;
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser;->query:Ljava/lang/String;
+    iget-object v3, p0, Lcom/nextmotion/EditorsHubFxBrowser;->paths:[Ljava/lang/String;
 
-    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+    iget-object v4, p0, Lcom/nextmotion/EditorsHubFxBrowser;->presets:[Z
+
+    iget-object v5, p0, Lcom/nextmotion/EditorsHubFxBrowser;->favorites:Ljava/util/HashSet;
+
+    iget-object v6, p0, Lcom/nextmotion/EditorsHubFxBrowser;->query:Ljava/lang/String;
+
+    iget-object v7, p0, Lcom/nextmotion/EditorsHubFxBrowser;->category:Ljava/lang/String;
+
+    iget-object v8, p0, Lcom/nextmotion/EditorsHubFxBrowser;->provider:Ljava/lang/String;
+
+    invoke-static/range {v0 .. v8}, Lcom/nextmotion/EditorsHubFxCatalog;->matches([Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;[ZLjava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/ArrayList;
 
     move-result-object v0
 
-    sget-object v2, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
-
-    invoke-virtual {v0, v2}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
-
-    move-result-object v2
-
-    move v0, v1
+    iput-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser;->matches:Ljava/util/ArrayList;
 
     .line 107
-    :goto_15
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubFxBrowser;->labels:[Ljava/lang/String;
-
-    array-length v3, v3
-
-    if-lt v0, v3, :cond_50
-
-    .line 110
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser;->count:Landroid/widget/TextView;
 
-    new-instance v2, Ljava/lang/StringBuilder;
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubFxBrowser;->matches:Ljava/util/ArrayList;
+    iget-object v2, p0, Lcom/nextmotion/EditorsHubFxBrowser;->matches:Ljava/util/ArrayList;
 
-    invoke-virtual {v3}, Ljava/util/ArrayList;->size()I
+    invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
 
-    move-result v3
+    move-result v2
 
-    invoke-static {v3}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    const-string v3, " of "
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {v2}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
     move-result-object v2
 
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubFxBrowser;->labels:[Ljava/lang/String;
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    array-length v3, v3
+    const-string v2, " of "
 
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v2
+    move-result-object v1
 
-    const-string v3, " available"
+    iget-object v2, p0, Lcom/nextmotion/EditorsHubFxBrowser;->labels:[Ljava/lang/String;
 
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    array-length v2, v2
 
-    move-result-object v2
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v1
 
-    move-result-object v2
+    const-string v2, " available"
 
-    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser;->adapter:Lcom/nextmotion/EditorsHubFxBrowser$CatalogAdapter;
 
@@ -1822,170 +1816,19 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser;->grid:Landroid/widget/GridView;
 
+    const/4 v1, 0x0
+
     invoke-virtual {v0, v1}, Landroid/widget/GridView;->setSelection(I)V
 
-    .line 111
-    return-void
-
-    .line 107
-    :cond_50
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubFxBrowser;->category:Ljava/lang/String;
-
-    if-eqz v3, :cond_60
-
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubFxBrowser;->category:Ljava/lang/String;
-
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubFxBrowser;->groups:[Ljava/lang/String;
-
-    aget-object v4, v4, v0
-
-    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_de
-
     .line 108
-    :cond_60
-    const-string v3, "All providers"
-
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubFxBrowser;->provider:Ljava/lang/String;
-
-    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-nez v3, :cond_9c
-
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubFxBrowser;->provider:Ljava/lang/String;
-
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubFxBrowser;->providers:[Ljava/lang/String;
-
-    aget-object v4, v4, v0
-
-    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-nez v3, :cond_9c
-
-    const-string v3, "Favorites"
-
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubFxBrowser;->provider:Ljava/lang/String;
-
-    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_8c
-
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubFxBrowser;->favorites:Ljava/util/HashSet;
-
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubFxBrowser;->paths:[Ljava/lang/String;
-
-    aget-object v4, v4, v0
-
-    invoke-virtual {v3, v4}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-nez v3, :cond_9c
-
-    :cond_8c
-    const-string v3, "Presets"
-
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubFxBrowser;->provider:Ljava/lang/String;
-
-    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_de
-
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubFxBrowser;->presets:[Z
-
-    aget-boolean v3, v3, v0
-
-    if-eqz v3, :cond_de
-
-    .line 109
-    :cond_9c
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubFxBrowser;->labels:[Ljava/lang/String;
-
-    aget-object v4, v4, v0
-
-    invoke-static {v4}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    const-string v4, " "
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubFxBrowser;->groups:[Ljava/lang/String;
-
-    aget-object v4, v4, v0
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    const-string v4, " "
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubFxBrowser;->providers:[Ljava/lang/String;
-
-    aget-object v4, v4, v0
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v3
-
-    sget-object v4, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
-
-    invoke-virtual {v3, v4}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-virtual {v3, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_de
-
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubFxBrowser;->matches:Ljava/util/ArrayList;
-
-    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v4
-
-    invoke-virtual {v3, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    .line 107
-    :cond_de
-    add-int/lit8 v0, v0, 0x1
-
-    goto/16 :goto_15
+    return-void
 .end method
 
 .method private label(Ljava/lang/String;III)Landroid/widget/TextView;
     .registers 11
 
     .prologue
-    .line 124
+    .line 121
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser;->owner:Landroid/app/Activity;
 
     int-to-float v2, p2
@@ -2191,7 +2034,7 @@
     .registers 5
 
     .prologue
-    .line 125
+    .line 122
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V

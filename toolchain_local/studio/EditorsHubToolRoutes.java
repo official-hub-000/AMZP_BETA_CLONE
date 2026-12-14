@@ -17,7 +17,7 @@ public final class EditorsHubToolRoutes {
         if(title==null||android.os.SystemClock.elapsedRealtime()-pendingAt>180000)return;
         owner.getWindow().getDecorView().post(new Runnable(){public void run(){if(!owner.isFinishing()&&!owner.isDestroyed())open(owner,title);}});
     }
-    public static final String[] TITLES={"AMZP Tools","Video Background","Beat marking & audio","Speed Settings","Media Info","Preview Quality","Custom Effects","Beat Maker","Audio Keys","Audio Link","Timeline marks","Filters","Color Palette","Presets","Link Null / Camera","Shift Keyframes","Sequence","Duplicate Layers","Split Text","Reverse Keyframes","Adjustment Layer","Extend Layer","AI Frame Interpolation","3D Labs","3D Text","Camera","Materials","Textures","3D Graph","Import 3D Model","Scene Lighting","Environment","Save 3D Scene","Open 3D Scene","Export 3D Model","Export 3D Video","Video Effects","Effect Browser"};
+    public static final String[] TITLES={"AMZP Tools","Video Background","Beat marking & audio","Speed Settings","Media Info","Preview Quality","Custom Effects","Beat Maker","Audio Keys","Audio Link","Timeline marks","Filters","Color Palette","Presets","My effect presets","Link Null / Camera","Shift Keyframes","Sequence","Duplicate Layers","Split Text","Reverse Keyframes","Adjustment Layer","Extend Layer","AI Frame Interpolation","3D Labs","3D Text","Camera","Materials","Textures","3D Graph","Import 3D Model","Scene Lighting","Environment","Save 3D Scene","Open 3D Scene","Export 3D Model","Export 3D Video","Video Effects","Effect Browser"};
     public static boolean needsEditor(String title){return !("AMZP Tools".equals(title)||"Speed Settings".equals(title)||"Custom Effects".equals(title)||"AI Frame Interpolation".equals(title)||isLabs(title));}
     private static boolean isLabs(String title){return "3D Labs".equals(title)||"3D Text".equals(title)||"Camera".equals(title)||"Materials".equals(title)||"Textures".equals(title)||"3D Graph".equals(title)||"Import 3D Model".equals(title)||"Scene Lighting".equals(title)||"Environment".equals(title)||"Save 3D Scene".equals(title)||"Open 3D Scene".equals(title)||"Export 3D Model".equals(title)||"Export 3D Video".equals(title);}
     public static void open(final Activity owner,final String title){
@@ -33,6 +33,7 @@ public final class EditorsHubToolRoutes {
             }
             View root=owner.getWindow().getDecorView();
             if("Media Info".equals(title)){((EditActivity)owner).d(0x7f0a008b);return;}
+            if("My effect presets".equals(title)){EditorsHubPresetLibrary.show(owner);return;}
             if("Presets".equals(title)){((EditActivity)owner).d(0x7f0a009c);return;}
             if("Timeline marks".equals(title)){marks((EditActivity)owner);return;}
             if("Beat marking & audio".equals(title)){beats(owner);return;}

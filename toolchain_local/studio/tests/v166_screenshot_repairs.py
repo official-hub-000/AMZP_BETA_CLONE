@@ -1,4 +1,4 @@
-"""v174 is a narrowly scoped visual repair on restored v166, not v167–173 workspace restoration."""
+"""Preserve v174/v166 UI repairs and the reviewed v175 engine baseline during the native preset addition."""
 from pathlib import Path
 import re,subprocess,xml.etree.ElementTree as E
 r=Path(__file__).resolve().parents[3];s=r/'toolchain_local/studio';checks=0
@@ -42,7 +42,9 @@ need('already in the toolkit' in src('EditorsHubToolRoutes'),'defensive self-rou
 # Native callbacks and resources stay exactly at v166: all work is helper presentation.
 for path in ['smali_classes9/com/nextmotion/ueeax.smali','smali_classes9/com/nextmotion/EditorsHubNativeBridge.smali','smali_classes7/com/alightcreative/app/motion/activities/edit/widgets/TimelineLayoutManager.smali']:
  need((r/path).read_bytes()==subprocess.check_output(['git','show','cad737e78:'+path],cwd=r),'native model/routing/time math untouched: '+path)
-need(not subprocess.check_output(['git','diff','cad737e78','--','res','assets','smali','smali_classes2','smali_classes3','smali_classes4','smali_classes5','smali_classes6','smali_classes7','smali_classes8','smali_classes10','lib'],cwd=r),'all native engine/resources/media libraries unchanged')
+# v175 intentionally added native-ABI effect assets and two engine/route hooks.
+# v176 must preserve that exact reviewed engine/media/resource baseline.
+need(not subprocess.check_output(['git','diff','976c64c78','--','res','assets','smali','smali_classes2','smali_classes3','smali_classes4','smali_classes5','smali_classes6','smali_classes7','smali_classes8','smali_classes10','lib'],cwd=r),'all v175 native engine/resources/media libraries unchanged by user-preset module')
 for family in ['EditorsHubPhotoActivity','EditorsHubLayerActivity','EditorsHubAudioActivity','EditorsHubAudioSessionActivity','EditorsHubDiagnostics']:
  need(not (s/(family+'.java')).exists(),'rolled-back workspace/recorder not restored: '+family)
 print(f'PASS: {checks} screenshot-repair source/layering/glass/native-preservation contracts; not Android runtime/pixel tests.')

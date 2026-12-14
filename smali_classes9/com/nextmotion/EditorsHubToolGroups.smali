@@ -310,7 +310,7 @@
     aput-object v1, v0, v8
 
     .line 18
-    const/16 v1, 0xc
+    const/16 v1, 0xd
 
     new-array v1, v1, [Ljava/lang/String;
 
@@ -318,59 +318,65 @@
 
     aput-object v2, v1, v5
 
-    const-string v2, "Link Null / Camera"
+    const-string v2, "My effect presets"
 
     aput-object v2, v1, v6
 
-    const-string v2, "Beat Maker"
+    const-string v2, "Link Null / Camera"
 
     aput-object v2, v1, v7
 
-    const-string v2, "Audio Keys"
+    const-string v2, "Beat Maker"
 
     aput-object v2, v1, v8
 
-    const-string v2, "Shift Keyframes"
+    const-string v2, "Audio Keys"
 
     aput-object v2, v1, v9
 
     const/4 v2, 0x5
 
-    const-string v3, "Sequence"
+    const-string v3, "Shift Keyframes"
 
     aput-object v3, v1, v2
 
     const/4 v2, 0x6
 
-    const-string v3, "Duplicate Layers"
+    const-string v3, "Sequence"
 
     aput-object v3, v1, v2
 
     const/4 v2, 0x7
 
-    const-string v3, "Split Text"
+    const-string v3, "Duplicate Layers"
 
     aput-object v3, v1, v2
 
     const/16 v2, 0x8
 
-    const-string v3, "Reverse Keyframes"
+    const-string v3, "Split Text"
 
     aput-object v3, v1, v2
 
     const/16 v2, 0x9
 
-    const-string v3, "Adjustment Layer"
+    const-string v3, "Reverse Keyframes"
 
     aput-object v3, v1, v2
 
     const/16 v2, 0xa
 
-    const-string v3, "Extend Layer"
+    const-string v3, "Adjustment Layer"
 
     aput-object v3, v1, v2
 
     const/16 v2, 0xb
+
+    const-string v3, "Extend Layer"
+
+    aput-object v3, v1, v2
+
+    const/16 v2, 0xc
 
     const-string v3, "AI Frame Interpolation"
 
@@ -458,7 +464,7 @@
     const/4 v1, 0x6
 
     .line 20
-    const/4 v2, 0x5
+    const/4 v2, 0x6
 
     new-array v2, v2, [Ljava/lang/String;
 
@@ -470,17 +476,23 @@
 
     aput-object v3, v2, v6
 
-    const-string v3, "Custom Effects"
+    const-string v3, "My effect presets"
 
     aput-object v3, v2, v7
 
-    const-string v3, "Effect Browser"
+    const-string v3, "Custom Effects"
 
     aput-object v3, v2, v8
 
-    const-string v3, "Color Palette"
+    const-string v3, "Effect Browser"
 
     aput-object v3, v2, v9
+
+    const/4 v3, 0x5
+
+    const-string v4, "Color Palette"
+
+    aput-object v4, v2, v3
 
     aput-object v2, v0, v1
 

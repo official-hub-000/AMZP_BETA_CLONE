@@ -1,0 +1,1 @@
+package com.alightcreative.app.motion.scene; public final class SceneElement {public java.util.Map<Long,com.alightcreative.app.motion.scene.visualeffect.KeyableVisualEffectRef> getVisualEffects(){return null;} public java.util.List<Long> getVisualEffectOrder(){return null;}}

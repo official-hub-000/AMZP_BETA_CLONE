@@ -20,6 +20,7 @@ public final class EditorsHubImports {
         entry(owner,sheet,"Multiple projects / ZIP / RAR",new Runnable(){public void run(){EditorsHubFilePicker.open(owner,"archive",false);}});
         entry(owner,sheet,"Project package",new Runnable(){public void run(){EditorsHubFilePicker.open(owner,"project",false);}});
         entry(owner,sheet,"Template via link",new Runnable(){public void run(){link(owner);}});
+        entry(owner,sheet,"My effect presets / AM effect stacks",new Runnable(){public void run(){EditorsHubToolRoutes.open(owner,"My effect presets");}});
         entry(owner,sheet,"Custom effect XML",new Runnable(){public void run(){EditorsHubEffectActivity.open(owner);}});
         sheet.show();
     }

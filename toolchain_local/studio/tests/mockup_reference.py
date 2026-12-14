@@ -31,7 +31,14 @@ expected=[['AMZP Tools']+utilities,video,audio,array(final,r'workspaceTools.Phot
 java=(ROOT/'toolchain_local/studio/EditorsHubToolGroups.java').read_text()
 block=re.search(r'String\[\]\[\] TITLES=(\{.*?\n    \});',java,re.S).group(1)
 actual=json.loads(block.replace('{','[').replace('}',']'))
-check(actual==expected,'native directory grouping differs from final mockup')
+# v175/v176 add real native routes without changing the reference groups' order.
+# Pin the exact approved additions, rather than deleting the baseline UI contract.
+extensions={4:['My effect presets'],5:['Import 3D Model','Scene Lighting','Environment','Save 3D Scene','Open 3D Scene','Export 3D Model','Export 3D Video'],6:['My effect presets']}
+check(len(actual)==len(expected),'native group count changed')
+for group,baseline in enumerate(expected):
+    added=extensions.get(group,[])
+    check([name for name in actual[group] if name not in added]==baseline,'reference group order changed: '+str(group))
+    check(sorted(name for name in actual[group] if name in added)==sorted(added),'approved native port additions differ: '+str(group))
 ui=(ROOT/'toolchain_local/studio/EditorsHubToolDirectory.java').read_text()
 for fragment in ['list.addHeaderView(intro,null,false)','EditorsHubGlass.card(owner,palette,18)','11.5f,500,15','dp(23),dp(23)','ewygn.launch(owner,tool.nativeTool.id)']:
     check(fragment in ui,'missing mockup structure/native dispatch: '+fragment)

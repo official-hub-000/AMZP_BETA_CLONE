@@ -1,42 +1,44 @@
-# EditorsHub — native v175 partial-port preview
+# EditorsHub — native v176 user-preset phone-test build
 
-The working app is the native EditorsHub v174/v166-based host, now rebuilt as
-**v175-native-port-preview** with a conservative portion of the requested Nova
-port. It is not Flutter, not the rejected v167–v173 direction, and **not the full
-requested feature set**.
+The working application remains native EditorsHub, based on restored v174/v166
+and v175's reviewed effect adapter. It is not Flutter or the rejected v167–v173
+workspace direction. **The complete requested Nova port is still not finished.**
+The user has offered to perform phone testing; no device acceptance is claimed.
 
-## New signed preview APK
+## Latest native APK
 
-[Download EditorsHub v175 native-port preview](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v175-native-port-preview/AMZP_3dlabs_v175.apk)
+[Download EditorsHub v176 phone-test APK](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v176-native-presets-phone-test/AMZP_3dlabs_v176.apk)
 
-- 102 adapted native-ABI effects and 8 bundled fixed-parameter preset variants.
-- Video Effects provider/category/search controls and persistent favorites.
-- Stable effect-ID resolution for saved-project lookup after process restart.
-- Direct routes to retained 3D model import, scene lighting, environment,
-  open/save scene, model export and video export.
-- Native EditorsHub layout/theme, old effect library, project engine, resources,
-  original assets and native libraries retained; no foreign runtime merge.
-- **Missing:** full Nova rendering/3D/light-object parity, foreign preset/project
-  importers (AE/AM/Node/VEGAS/ZIP), user/animated presets and new previews.
+[Exact published APK checksum](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v176-native-presets-phone-test/AMZP_3dlabs_v176.apk.sha256)
 
-APK: `AMZP_3dlabs_v175.apk`, 94,324,982 bytes.
-SHA-256: `154f2c579a045029790ac84a01f79c8c154bdb67c2022acac50925d7d99c516c`.
-Package: `com.alightcreative.motioo`; version code `9999999`, unchanged.
-Published by [successful GitHub build](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49233448536) from `d66f2112561a2231eff8ea67030d87dc710ff688`.
-Build, packaged assets and matching v174 signing certificate verified.
-**No Android runtime or upgrade/data acceptance was performed.**
+- **New:** Tools → My effect presets: save selected-layer native effect stacks,
+  values/keyframes/curves/order/flags, search/category library, additive application,
+  XML export, multiple native preset/AM-effect-stack XML and XML-only ZIP import,
+  confirmation and bounded additive storage. Native premade Presets remain.
+- **Retained:** 102 adapted native-ABI effects, 8 fixed-parameter recipe variants,
+  provider/category/search/favorites, stable effect-ID resolution, and routes to
+  retained native 3D model import/lighting/environment/save/export tools.
+- **Missing:** AE/Node/VEGAS foreign preset/project converters, full Nova shader /
+  specialized renderer coverage, rendered preset previews, Nova 3D timeline and
+  light-object parity. Media bundling, keyframe retiming and cross-layer-link
+  remapping are not supplied by the new effect-stack transport.
 
-Back up/export important projects before testing. **Do not uninstall or clear
-data.** Try an in-place update only over a compatible signed app; if Android
-refuses, stop rather than deleting drafts. No device data was touched here.
+Package: `com.alightcreative.motioo`; code `9999999`, unchanged.
+Version: `10.0.1.1-v176-native-presets-phone-test`.
+Only the manifest and classes9 DEX change versus v175. Original resources/assets,
+other DEXes and all 15 native libraries are preserved. Signing certificate matches
+v174/v175. Build/package/host checks passed locally; CI repeats package verification
+before release. See [scope, checks and phone test steps](docs/editorshub-v176-build.md).
 
-See [v175 scope, validation and reproduction](docs/editorshub-v175-build.md).
+**Back up/export important projects first. Do not uninstall or clear app data.**
+Attempt only an in-place update over a compatible signed app; if Android refuses,
+stop rather than deleting drafts. No installed phone data has been touched here.
 
-## Previous stable native baseline
+## Previous native builds
 
-[EditorsHub v174](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v174-v166-glass-repairs/AMZP_3dlabs_v174.apk)
-remains available as the previous baseline, not a new-feature APK. Pre-Flutter
-checkpoint: `1d31f000d`; native visual repairs: `c7f75e495`. Flutter/hybrid
-source and publication workflows were removed during the authorized rollback;
-their history remains recoverable. v175 modifies the manifest, DEX 7/9/10 and
-adds a bundled effect directory; no baseline APK entries were removed.
+- [v175 partial port](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v175-native-port-preview/AMZP_3dlabs_v175.apk)
+- [v174 baseline](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v174-v166-glass-repairs/AMZP_3dlabs_v174.apk)
+
+The retired Flutter/hybrid implementation remains in history only. Native projects
+and the original engine were not replaced. None of these builds is labeled as
+full Nova feature completion.

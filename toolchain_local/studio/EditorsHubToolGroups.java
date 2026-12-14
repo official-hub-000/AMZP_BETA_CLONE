@@ -15,9 +15,9 @@ public final class EditorsHubToolGroups {
         {"AMZP Tools","Video Background","Beat marking & audio","Speed Settings","Media Info","Preview Quality","Custom Effects"},
         {"Audio Converter","Audio Denoise","Beat Maker","Audio Keys","Audio Link","Timeline marks"},
         {"Filters","Background Remover","AI Upscale","Raster To Vector","Color Palette"},
-        {"Presets","Link Null / Camera","Beat Maker","Audio Keys","Shift Keyframes","Sequence","Duplicate Layers","Split Text","Reverse Keyframes","Adjustment Layer","Extend Layer","AI Frame Interpolation"},
+        {"Presets","My effect presets","Link Null / Camera","Beat Maker","Audio Keys","Shift Keyframes","Sequence","Duplicate Layers","Split Text","Reverse Keyframes","Adjustment Layer","Extend Layer","AI Frame Interpolation"},
         {"3D Labs","3D Text","Camera","Materials","Textures","3D Graph","Import 3D Model","Scene Lighting","Environment","Save 3D Scene","Open 3D Scene","Export 3D Model","Export 3D Video"},
-        {"Filters","Video Effects","Custom Effects","Effect Browser","Color Palette"}
+        {"Filters","Video Effects","My effect presets","Custom Effects","Effect Browser","Color Palette"}
     };
     public static final class Section {
         public final String title;

@@ -13,6 +13,14 @@ public final class EditorsHubFxCatalog {
         for(int i=0;i<name.length();i++){char c=name.charAt(i);if(!((c>='a'&&c<='z')||(c>='0'&&c<='9')||c=='_'))return null;}
         return "effects/thumb/amzp_"+name+".webp";
     }
+    public static ArrayList<Integer> matches(String[] labels,String[] groups,String[] providers,String[] paths,boolean[] presets,java.util.Set<String> favorites,String query,String category,String provider){
+        if(labels.length!=groups.length||labels.length!=providers.length||labels.length!=paths.length||labels.length!=presets.length)throw new IllegalArgumentException("Catalogue metadata length mismatch");
+        ArrayList<Integer> found=new ArrayList<Integer>();String q=query==null?"":query.trim().toLowerCase(Locale.ROOT);
+        for(int i=0;i<labels.length;i++)if((category==null||category.equals(groups[i]))&&
+            (provider==null||"All providers".equals(provider)||provider.equals(providers[i])||("Favorites".equals(provider)&&favorites.contains(paths[i]))||("Presets".equals(provider)&&presets[i]))&&
+            (labels[i]+" "+groups[i]+" "+providers[i]).toLowerCase(Locale.ROOT).contains(q))found.add(i);
+        return found;
+    }
     public static ArrayList<Integer> matches(String[] labels,String[] groups,String query,String category){
         ArrayList<Integer> found=new ArrayList<Integer>();String q=query==null?"":query.trim().toLowerCase(Locale.ROOT);
         for(int i=0;i<labels.length;i++)if((category==null||category.equals(groups[i]))&&(q.length()==0||labels[i].toLowerCase(Locale.ROOT).contains(q)||groups[i].toLowerCase(Locale.ROOT).contains(q)))found.add(i);

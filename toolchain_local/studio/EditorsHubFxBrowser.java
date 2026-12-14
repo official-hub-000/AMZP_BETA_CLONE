@@ -103,10 +103,7 @@ public final class EditorsHubFxBrowser {
         for(final String name:names){boolean selected=provider.equals(name);TextView chip=label(name,12,500,selected?p.onAccent:p.text);chip.setGravity(Gravity.CENTER);chip.setPadding(dp(14),dp(10),dp(14),dp(10));chip.setMinimumHeight(dp(44));chip.setBackground(round(selected?p.accent:p.chip,22));chip.setSelected(selected);chip.setOnClickListener(new View.OnClickListener(){public void onClick(View v){provider=name;providers();filter();}});LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,-2);lp.rightMargin=dp(8);providerChips.addView(chip,lp);}
     }
     private void filter(){
-        matches=new ArrayList<Integer>();String q=query.trim().toLowerCase(java.util.Locale.ROOT);
-        for(int i=0;i<labels.length;i++)if((category==null||category.equals(groups[i]))&&
-            ("All providers".equals(provider)||provider.equals(providers[i])||("Favorites".equals(provider)&&favorites.contains(paths[i]))||("Presets".equals(provider)&&presets[i]))&&
-            (labels[i]+" "+groups[i]+" "+providers[i]).toLowerCase(java.util.Locale.ROOT).contains(q))matches.add(i);
+        matches=EditorsHubFxCatalog.matches(labels,groups,providers,paths,presets,favorites,query,category,provider);
         count.setText(matches.size()+" of "+labels.length+" available");adapter.notifyDataSetChanged();grid.setSelection(0);
     }
     private final class CatalogAdapter extends BaseAdapter {

@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 61
+    .line 62
     iput-object p1, p0, Lcom/nextmotion/EditorsHubToolRoutes$3;->val$owner:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 6
 
     .prologue
-    .line 62
+    .line 63
     iget-object v0, p0, Lcom/nextmotion/EditorsHubToolRoutes$3;->val$owner:Landroid/app/Activity;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubToolRoutes$3;->val$owner:Landroid/app/Activity;
@@ -67,7 +67,7 @@
 
     move-result-object v0
 
-    .line 63
+    .line 64
     if-eqz v0, :cond_25
 
     invoke-virtual {v0}, Landroid/view/View;->isShown()Z
@@ -78,7 +78,7 @@
 
     invoke-virtual {v0}, Landroid/view/View;->performClick()Z
 
-    .line 64
+    .line 65
     :cond_25
     return-void
 .end method

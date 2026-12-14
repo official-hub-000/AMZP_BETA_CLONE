@@ -30,7 +30,7 @@
     .registers 4
 
     .prologue
-    .line 77
+    .line 78
     iput p1, p0, Lcom/nextmotion/EditorsHubToolRoutes$5;->val$option:I
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubToolRoutes$5;->val$timeline:Landroidx/recyclerview/widget/RecyclerView;
@@ -48,7 +48,7 @@
     .registers 2
 
     .prologue
-    .line 77
+    .line 78
     iget v0, p0, Lcom/nextmotion/EditorsHubToolRoutes$5;->val$option:I
 
     invoke-static {v0}, Lcom/nextmotion/ngbm;->toggle(I)V

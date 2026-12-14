@@ -30,7 +30,7 @@
 
     const/4 v6, 0x0
 
-    .line 27
+    .line 28
     invoke-static {p0}, Lcom/nextmotion/EditorsHubTheme;->palette(Landroid/content/Context;)Lcom/nextmotion/EditorsHubPalette;
 
     move-result-object v0
@@ -81,9 +81,9 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setFocusable(Z)V
 
-    new-instance v1, Lcom/nextmotion/EditorsHubImports$7;
+    new-instance v1, Lcom/nextmotion/EditorsHubImports$8;
 
-    invoke-direct {v1, p1, p3}, Lcom/nextmotion/EditorsHubImports$7;-><init>(Lcom/nextmotion/EditorsHubSheet;Ljava/lang/Runnable;)V
+    invoke-direct {v1, p1, p3}, Lcom/nextmotion/EditorsHubImports$8;-><init>(Lcom/nextmotion/EditorsHubSheet;Ljava/lang/Runnable;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -99,7 +99,7 @@
 
     invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 28
+    .line 29
     return-void
 .end method
 
@@ -115,7 +115,7 @@
 
     const/16 v2, 0x12
 
-    .line 30
+    .line 31
     new-instance v6, Lcom/nextmotion/EditorsHubSheet;
 
     const-string v0, "Import template via link"
@@ -198,7 +198,7 @@
 
     invoke-virtual {v1, v7, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 31
+    .line 32
     const-string v1, "Import"
 
     const/high16 v2, 0x41880000    # 17.0f
@@ -237,13 +237,13 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setMinimumHeight(I)V
 
-    new-instance v1, Lcom/nextmotion/EditorsHubImports$8;
+    new-instance v1, Lcom/nextmotion/EditorsHubImports$9;
 
-    invoke-direct {v1, v7, p0, v6}, Lcom/nextmotion/EditorsHubImports$8;-><init>(Landroid/widget/EditText;Lcom/alightcreative/app/motion/activities/main/MainActivity;Lcom/nextmotion/EditorsHubSheet;)V
+    invoke-direct {v1, v7, p0, v6}, Lcom/nextmotion/EditorsHubImports$9;-><init>(Landroid/widget/EditText;Lcom/alightcreative/app/motion/activities/main/MainActivity;Lcom/nextmotion/EditorsHubSheet;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 36
+    .line 37
     iget-object v1, v6, Lcom/nextmotion/EditorsHubSheet;->body:Landroid/widget/LinearLayout;
 
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
@@ -254,7 +254,7 @@
 
     invoke-virtual {v6}, Lcom/nextmotion/EditorsHubSheet;->show()V
 
-    .line 37
+    .line 38
     return-void
 .end method
 
@@ -317,7 +317,7 @@
     invoke-static {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubImports;->entry(Landroid/app/Activity;Lcom/nextmotion/EditorsHubSheet;Ljava/lang/String;Ljava/lang/Runnable;)V
 
     .line 23
-    const-string v1, "Custom effect XML"
+    const-string v1, "My effect presets / AM effect stacks"
 
     new-instance v2, Lcom/nextmotion/EditorsHubImports$6;
 
@@ -326,8 +326,17 @@
     invoke-static {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubImports;->entry(Landroid/app/Activity;Lcom/nextmotion/EditorsHubSheet;Ljava/lang/String;Ljava/lang/Runnable;)V
 
     .line 24
-    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubSheet;->show()V
+    const-string v1, "Custom effect XML"
+
+    new-instance v2, Lcom/nextmotion/EditorsHubImports$7;
+
+    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubImports$7;-><init>(Lcom/alightcreative/app/motion/activities/main/MainActivity;)V
+
+    invoke-static {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubImports;->entry(Landroid/app/Activity;Lcom/nextmotion/EditorsHubSheet;Ljava/lang/String;Ljava/lang/Runnable;)V
 
     .line 25
+    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubSheet;->show()V
+
+    .line 26
     return-void
 .end method

@@ -1,1 +1,1 @@
-package com.alightcreative.app.motion.scene.visualeffect; public class VisualEffect {public String getId(){return null;}}
+package com.alightcreative.app.motion.scene.visualeffect; public class VisualEffect {public java.util.List<com.alightcreative.app.motion.scene.userparam.UserParameter> getParameters(){return null;} public String getId(){return null;}}

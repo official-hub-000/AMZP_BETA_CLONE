@@ -36,6 +36,13 @@ public final class EditorsHubFxCatalogTest {
             String[] names=new String[size],categories=new String[size];for(int i=0;i<size;i++){names[i]="Effect "+i;categories[i]=i%2==0?"A":"B";}
             ArrayList<Integer> found=EditorsHubFxCatalog.matches(names,categories,"",null);check(found.size()==size,"catalogue cardinality");for(int i=0;i<found.size();i++)check(found.get(i)==i,"index mapping must preserve native apply identity");
         }
+        String[] origins={"EditorsHub","Nova","Nova","Other"},assets={"a.xml","b.xml","c.xml","d.xml"};boolean[] preset={false,false,true,false};java.util.HashSet<String> favorites=new java.util.HashSet<String>();favorites.add("c.xml");
+        check(EditorsHubFxCatalog.matches(labels,groups,origins,assets,preset,favorites,"",null,"Nova").size()==2,"provider filtering");
+        check(EditorsHubFxCatalog.matches(labels,groups,origins,assets,preset,favorites,"",null,"Favorites").get(0)==2,"favorite stable identity");
+        check(EditorsHubFxCatalog.matches(labels,groups,origins,assets,preset,favorites,"",null,"Presets").get(0)==2,"real recipe presets only");
+        check(EditorsHubFxCatalog.matches(labels,groups,origins,assets,preset,favorites,"NOVA","Basic","Nova").get(0)==1,"combined provider/category/query");
+        check(EditorsHubFxCatalog.matches(labels,groups,origins,assets,preset,favorites,"Nova","Glow","All providers").isEmpty(),"no cross-category search leak");
+        favorites.clear();check(EditorsHubFxCatalog.matches(labels,groups,origins,assets,preset,favorites,"",null,"Favorites").isEmpty(),"empty favorites");
         System.out.println("PASS: "+checks+" catalogue/path/search/native-index checks; all 230 native XML and WebP paths present (not Android rendering/apply tests)");
     }
 }

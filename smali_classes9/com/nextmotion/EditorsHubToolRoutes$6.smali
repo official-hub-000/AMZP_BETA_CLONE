@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 78
+    .line 79
     iput-object p1, p0, Lcom/nextmotion/EditorsHubToolRoutes$6;->val$owner:Lcom/alightcreative/app/motion/activities/EditActivity;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubToolRoutes$6;->val$timeline:Landroidx/recyclerview/widget/RecyclerView;
@@ -44,7 +44,7 @@
     .registers 6
 
     .prologue
-    .line 78
+    .line 79
     iget-object v0, p0, Lcom/nextmotion/EditorsHubToolRoutes$6;->val$owner:Lcom/alightcreative/app/motion/activities/EditActivity;
 
     invoke-virtual {v0}, Lcom/alightcreative/app/motion/activities/EditActivity;->q()Lcom/alightcreative/app/motion/scene/SceneHolder;

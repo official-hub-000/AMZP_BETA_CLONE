@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 83
+    .line 84
     iput-object p1, p0, Lcom/nextmotion/EditorsHubToolRoutes$8;->val$owner:Lcom/alightcreative/app/motion/activities/EditActivity;
 
     iput p2, p0, Lcom/nextmotion/EditorsHubToolRoutes$8;->val$index:I
@@ -44,7 +44,7 @@
     .registers 4
 
     .prologue
-    .line 83
+    .line 84
     iget-object v0, p0, Lcom/nextmotion/EditorsHubToolRoutes$8;->val$owner:Lcom/alightcreative/app/motion/activities/EditActivity;
 
     new-instance v1, Landroid/widget/ImageButton;
