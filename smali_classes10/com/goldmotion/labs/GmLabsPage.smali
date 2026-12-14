@@ -13567,6 +13567,62 @@
 .method public static studioRoute(Landroid/app/Activity;Ljava/lang/String;)V
     .locals 4
 
+    const-string v0, "Import 3D Model"
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-eqz v0, :eh_route_0
+    invoke-static {p0}, Lcom/goldmotion/labs/GmLabsPage;->importObj(Landroid/app/Activity;)V
+    return-void
+    :eh_route_0
+
+    const-string v0, "Scene Lighting"
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-eqz v0, :eh_route_1
+    invoke-static {p0}, Lcom/goldmotion/labs/GmLabsPage;->sceneSettings(Landroid/app/Activity;)V
+    return-void
+    :eh_route_1
+
+    const-string v0, "Environment"
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-eqz v0, :eh_route_2
+    invoke-static {p0}, Lcom/goldmotion/labs/GmLabsPage;->pickEnv(Landroid/app/Activity;)V
+    return-void
+    :eh_route_2
+
+    const-string v0, "Save 3D Scene"
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-eqz v0, :eh_route_3
+    invoke-static {p0}, Lcom/goldmotion/labs/GmLabsPage;->saveScene(Landroid/app/Activity;)V
+    return-void
+    :eh_route_3
+
+    const-string v0, "Open 3D Scene"
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-eqz v0, :eh_route_4
+    invoke-static {p0}, Lcom/goldmotion/labs/GmLabsPage;->openScene(Landroid/app/Activity;)V
+    return-void
+    :eh_route_4
+
+    const-string v0, "Export 3D Model"
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-eqz v0, :eh_route_5
+    invoke-static {p0}, Lcom/goldmotion/labs/GmLabsPage;->exportModel(Landroid/app/Activity;)V
+    return-void
+    :eh_route_5
+
+    const-string v0, "Export 3D Video"
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-eqz v0, :eh_route_6
+    invoke-static {p0}, Lcom/goldmotion/labs/GmLabsPage;->exportVideo(Landroid/app/Activity;)V
+    return-void
+    :eh_route_6
+
     const-string v0, "3D Text"
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v0
@@ -13616,6 +13672,10 @@
     return-void
 
     :studio_find_camera
+    const-string v1, "Camera"
+    invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-eqz v1, :eh_unknown_route
     invoke-virtual {v0}, Lcom/goldmotion/labs/GmLabsView;->scene()Ljava/util/List;
     move-result-object v1
     invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -13633,6 +13693,11 @@
     move-result v3
     if-eqz v3, :studio_loop
     invoke-virtual {v0, v2}, Lcom/goldmotion/labs/GmLabsView;->select(Lcom/goldmotion/labs/GmObject;)V
+    return-void
+
+    :eh_unknown_route
+    const-string v0, "Unknown 3D tool"
+    invoke-static {p0, v0}, Lcom/goldmotion/labs/GmLabsPage;->toast(Landroid/app/Activity;Ljava/lang/String;)V
     return-void
 
     :studio_no_camera

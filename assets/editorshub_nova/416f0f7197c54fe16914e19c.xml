@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.416f0f7197c54fe16914e19c" name="LED Grid (Ultra Motion)" desc="Turns the image into an LED panel — pixel + glow + gap." category="stylize" tags="ultramotion,led,grid,pixel,panel,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="pixel" label="Pixel Motion" min="20.0" max="300.0" step="1.0" default="80.0"/>
+<spinner id="gap" label="Gap" min="0.0" max="0.5" step="0.01" default="0.2"/>
+<spinner id="glow" label="Brightness" min="0.0" max="2.0" step="0.01" default="0.8"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec2 cell = floor(uv * pixel) / pixel;
+    vec2 center = cell + 0.5 / pixel;
+    vec4 c = ehNovaSample(inputImg.texture, center);
+    vec2 local = fract(uv * pixel) - 0.5;
+    float d = length(local);
+    float led = smoothstep(0.5 - gap * 0.5, 0.5 - gap, d);
+    float halo = smoothstep(0.7, 0.0, d) * glow;
+    vec3 col = c.rgb * (led + halo * 0.3);
+    ehNovaOutput = vec4(col, c.a);
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.f78b15a554fa57af8dc17851" name="Clouds 2D (Ultra Motion)" desc="Procedural clouds over the layer — animated fBm." category="generate" tags="ultramotion,clouds,sky,noise,fbm,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="scale" label="Scale" min="0.5" max="12.0" step="0.1" default="3.0"/>
+<spinner id="speed" label="Speed" min="0.0" max="2.0" step="0.01" default="0.3"/>
+<spinner id="opacity" label="Opacity" min="0.0" max="1.0" step="0.01" default="0.7"/>
+<color id="color" label="Color" default="#ffffffff" alpha="true"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+float h12(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+float vnoise(vec2 p) {
+    vec2 i = floor(p); vec2 f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(h12(i), h12(i + vec2(1,0)), u.x),
+               mix(h12(i + vec2(0,1)), h12(i + vec2(1,1)), u.x), u.y);
+}
+float fbm(vec2 p) {
+    float v = 0.0; float a = 0.5;
+    for (int i = 0; i < 5; i++) { v += a * vnoise(p); p *= 2.0; a *= 0.5; }
+    return v;
+}
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec4 src = ehNovaSample(inputImg.texture, uv);
+    float n = fbm(uv * scale + vec2(acTime * speed, 0.0));
+    n = smoothstep(0.35, 0.75, n);
+    vec3 col = mix(src.rgb, color.rgb * color.a, n * opacity);
+    ehNovaOutput = vec4(col, max(src.a, n * opacity));
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

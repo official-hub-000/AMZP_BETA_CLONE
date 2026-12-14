@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.083b1f2f77d50f4b2f8296bb" name="Lightning Flash (Ultra Motion)" desc="Random white flashes mimicking nearby lightning." category="stylize" tags="ultramotion,lightning,flash,storm,strobe,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="frequency" label="Frequency" min="0.0" max="3.0" step="0.01" default="0.5"/>
+<spinner id="intensity" label="Intensity" min="0.0" max="4.0" step="0.05" default="1.5"/>
+<spinner id="seed" label="Seed" min="0.0" max="100.0" step="0.5" default="1.0"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+float h11(float x) { return fract(sin(x * 523.713) * 17345.133); }
+
+void ehNovaMain() {
+    vec4 src = ehNovaSample(inputImg.texture, acScreenNorm);
+    float t = acTime * (1.0 + frequency * 2.0) + seed;
+    float ti = floor(t * 3.0);
+    float strike = step(0.85, h11(ti * 1.37));
+    float fade = exp(-fract(t * 3.0) * 6.0);
+    float flash = strike * fade * intensity;
+    ehNovaOutput = vec4(src.rgb + vec3(flash), src.a);
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

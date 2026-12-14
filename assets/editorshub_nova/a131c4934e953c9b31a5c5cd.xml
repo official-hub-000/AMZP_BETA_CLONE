@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.a131c4934e953c9b31a5c5cd" name="Tint (AE)" desc="After Effects' Tint: maps blacks and whites to two colors, by the Amount." category="color" tags="tint,tingir,matiz,cor,duotone,duas cores,preto e branco,pb,after effects,map black,map white,cc,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<color id="mapBlackTo" label="Map Black To" default="#FF000000" alpha="true"/>
+<color id="mapWhiteTo" label="Map White To" default="#FFFFFFFF" alpha="true"/>
+<spinner id="amountToTint" label="Amount to Tint" min="0.0" max="100.0" step="1.0" snap="100.0,0.0" default="100.0"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+
+void ehNovaMain() {
+    vec4 cor = ehNovaSample(inputImg.texture, acScreenNorm);
+
+    float y = dot(cor.rgb, vec3(0.299, 0.587, 0.114));
+    vec3 alvo = mix(mapBlackTo.rgb, mapWhiteTo.rgb, y);
+    ehNovaOutput = vec4(mix(cor.rgb, alvo, clamp(amountToTint / 100.0, 0.0, 1.0)), cor.a);
+}
+
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

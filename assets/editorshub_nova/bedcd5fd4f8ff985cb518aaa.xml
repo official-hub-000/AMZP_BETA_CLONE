@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.bedcd5fd4f8ff985cb518aaa" name="Capsule (Ultra Motion)" desc="Masks the layer into a capsule shape with border." category="stylize" tags="ultramotion,capsule,mask,pill,shape,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="width" label="Width" min="0.1" max="1.0" step="0.01" default="0.7"/>
+<spinner id="height" label="Height" min="0.05" max="0.6" step="0.01" default="0.3"/>
+<spinner id="softness" label="Feather" min="0.0" max="0.1" step="0.001" default="0.02"/>
+<spinner id="border" label="Border" min="0.0" max="0.05" step="0.001" default="0.01"/>
+<color id="borderColor" label="Edge color" default="#ffffffff" alpha="true"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm - 0.5;
+    vec4 src = ehNovaSample(inputImg.texture, acScreenNorm);
+    float halfW = width * 0.5;
+    float halfH = height * 0.5;
+    vec2 d = abs(uv) - vec2(max(halfW - halfH, 0.0), 0.0);
+    float dist = length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - halfH;
+    float mask = 1.0 - smoothstep(0.0, softness + 0.001, dist);
+    float rim = smoothstep(-border - softness, -border, dist) * (1.0 - smoothstep(0.0, softness + 0.001, dist));
+    vec3 col = mix(src.rgb, borderColor.rgb * borderColor.a, rim);
+    ehNovaOutput = vec4(col * mask, src.a * mask);
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

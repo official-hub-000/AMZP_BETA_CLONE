@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.d9c6234cdc690bca02033608" name="Low Poly Triangulate (Ultra Motion)" desc="Stylizes the image into a flat triangle mesh." category="stylize" tags="ultramotion,lowpoly,triangle,mesh,geometric,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="scale" label="Scale" min="5.0" max="100.0" step="1.0" default="30.0"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec2 p = uv * scale;
+    vec2 ip = floor(p);
+    vec2 fp = fract(p);
+    vec2 tri;
+    if (fp.x + fp.y < 1.0) {
+        tri = (ip + vec2(0.33, 0.33)) / scale;
+    } else {
+        tri = (ip + vec2(0.67, 0.67)) / scale;
+    }
+    ehNovaOutput = ehNovaSample(inputImg.texture, tri);
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

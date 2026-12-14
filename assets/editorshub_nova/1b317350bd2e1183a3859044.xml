@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.1b317350bd2e1183a3859044" name="Glitch Slice (Ultra Motion)" desc="Horizontal slices shifted randomly per interval." category="stylize" tags="ultramotion,glitch,slice,shift,digital,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="slices" label="Slices" min="4.0" max="120.0" step="1.0" default="30.0"/>
+<spinner id="amount" label="Intensity" min="0.0" max="0.3" step="0.001" default="0.06"/>
+<spinner id="speed" label="Speed" min="0.0" max="30.0" step="0.5" default="6.0"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+float h11(float x) { return fract(sin(x * 523.713) * 17345.133); }
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    float row = floor(uv.y * slices);
+    float t = floor(acTime * speed);
+    float ativo = step(0.65, h11(row + t));
+    float shift = (h11(row * 2.3 + t) - 0.5) * 2.0 * amount * ativo;
+    ehNovaOutput = ehNovaSample(inputImg.texture, vec2(fract(uv.x + shift), uv.y));
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

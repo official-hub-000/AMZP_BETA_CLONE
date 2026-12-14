@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.72d08cf630a79066d14fff7a" name="Noise Isolines (Ultra Motion)" desc="Contour lines over Perlin noise relief." category="generate" tags="ultramotion,noise,isolines,contour,topographic,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="scale" label="Scale" min="0.5" max="20.0" step="0.1" default="4.0"/>
+<spinner id="layers" label="Layers" min="2.0" max="40.0" step="1.0" default="10.0"/>
+<spinner id="thick" label="Thickness" min="0.005" max="0.3" step="0.005" default="0.05"/>
+<spinner id="speed" label="Speed" min="0.0" max="2.0" step="0.01" default="0.2"/>
+<color id="color" label="Color" default="#ff80ffe0" alpha="true"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+float h12(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+float vnoise(vec2 p) {
+    vec2 i = floor(p); vec2 f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(h12(i), h12(i + vec2(1,0)), u.x),
+               mix(h12(i + vec2(0,1)), h12(i + vec2(1,1)), u.x), u.y);
+}
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec4 src = ehNovaSample(inputImg.texture, uv);
+    float n = vnoise(uv * scale + acTime * speed);
+    float f = fract(n * layers);
+    float line = smoothstep(thick, 0.0, abs(f - 0.5));
+    vec3 col = src.rgb + color.rgb * color.a * line * 0.9;
+    ehNovaOutput = vec4(col, max(src.a, line));
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 51
+    .line 58
     iput-object p1, p0, Lcom/nextmotion/EditorsHubFxBrowser$4;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,10 +40,10 @@
     .registers 2
 
     .prologue
-    .line 51
+    .line 58
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$4;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$13(Lcom/nextmotion/EditorsHubFxBrowser;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$15(Lcom/nextmotion/EditorsHubFxBrowser;)V
 
     return-void
 .end method

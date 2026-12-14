@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.1ac42ce2ea863e58439bcff0" name="Neural Activity Fade (Ultra Motion)" desc="Dissolve with random-point activations — synaptic feel." category="transition" tags="ultramotion,neural,fade,transition,synaptic,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="progress" label="Progress" min="0.0" max="1.0" step="0.005" default="0.4"/>
+<spinner id="nodes" label="Knots" min="30.0" max="600.0" step="5.0" default="200.0"/>
+<spinner id="spread" label="Spread" min="0.005" max="0.1" step="0.001" default="0.03"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+float h12(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec4 src = ehNovaSample(inputImg.texture, uv);
+    vec2 cell = floor(uv * sqrt(nodes));
+    float activate = h12(cell);
+    float node = exp(-length(fract(uv * sqrt(nodes)) - 0.5) / spread);
+    float ativo = step(progress * 1.5, activate) + node * step(activate, progress * 1.5);
+    ativo = clamp(ativo, 0.0, 1.0);
+    ehNovaOutput = vec4(src.rgb, src.a * ativo);
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

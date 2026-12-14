@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.012670bfbc92555bf049b77e" name="Gradient Map (AM)" desc="Maps colors in the layer onto a two-color gradient based on their lightness (Alight Motion's Gradient Map)." category="color" tags="mapa de gradiente,gradiente,degradê,brilho,luminância,duotone,duas cores,gradient map,gradient,alight motion,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<color id="color1" label="Color 1" default="#FFEE5533" alpha="true"/>
+<color id="color2" label="Color 2" default="#FFFFEE88" alpha="true"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+
+void ehNovaMain() {
+    vec4 camada = ehNovaSample(inputImg.texture, acScreenNorm);
+    float a = camada.a;
+
+
+
+    mediump vec4 pre = vec4(camada.rgb * a, a);
+    mediump vec4 cor1 = color1;
+    mediump vec4 cor2 = color2;
+    mediump float brilho = dot(pre.rgb, vec3(0.2126, 0.7152, 0.0722));
+
+    vec4 saida = clamp(mix(cor1, cor2, brilho) * pre.a, 0.0, 1.0);
+    ehNovaOutput = saida.a > 0.0 ? vec4(min(saida.rgb / saida.a, vec3(1.0)), saida.a) : vec4(0.0);
+}
+
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

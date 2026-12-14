@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.c8b7a319bd99bda2ccc8644f" name="Holomatrix II (Ultra Motion)" desc="Mini hologram — scanlines, flicker and green chroma bleed." category="stylize" tags="ultramotion,holo,hologram,scanlines,sci-fi,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="scanDensity" label="Scanlines" min="40.0" max="900.0" step="10.0" default="300.0"/>
+<spinner id="flicker" label="Flicker" min="0.0" max="1.0" step="0.01" default="0.3"/>
+<spinner id="bleed" label="Bleed" min="0.0" max="0.02" step="0.0005" default="0.004"/>
+<color id="tint" label="Color" default="#ff80ffc8" alpha="true"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+float h12(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec3 r = ehNovaSample(inputImg.texture, uv + vec2(bleed, 0.0)).rgb;
+    vec3 g = ehNovaSample(inputImg.texture, uv).rgb;
+    vec3 b = ehNovaSample(inputImg.texture, uv - vec2(bleed, 0.0)).rgb;
+    vec3 col = vec3(r.r, g.g, b.b);
+    float scan = 0.5 + 0.5 * sin(uv.y * scanDensity);
+    col *= 0.6 + 0.4 * scan;
+    float fk = (1.0 - flicker * 0.4) + flicker * 0.4 * h12(vec2(floor(acTime * 15.0)));
+    col *= fk;
+    col *= tint.rgb * tint.a * 2.0;
+    ehNovaOutput = vec4(col, ehNovaSample(inputImg.texture, uv).a);
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

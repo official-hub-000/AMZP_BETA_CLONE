@@ -1,10 +1,11 @@
 # Nova screenshot features → native EditorsHub integration map
 
-**Status: source cloned and indexed; requested app features are NOT integrated.**
-EditorsHub v174 remains the active native application. This document and its
-machine-readable index are not an APK, a compatibility certificate, or a claim
-that the requested feature port is complete. No fake effect entries, counters,
-import-success messages, community catalogue, or 3D/light buttons were added.
+**Inventory milestone (historical): source cloned and indexed, before integration.**
+The subsequent [v175 partial native-port preview](editorshub-v175-build.md) now
+adapts 102 effects, 8 constant presets, native browser filtering/favorites and
+routes to retained 3D functionality. The complete requested feature set is still
+NOT implemented. This dependency map describes the earlier survey, not runtime
+compatibility or an APK acceptance certificate; see v175 notes for current scope.
 
 ## Authorized scope
 

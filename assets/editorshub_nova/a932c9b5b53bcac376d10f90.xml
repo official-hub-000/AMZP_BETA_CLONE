@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.a932c9b5b53bcac376d10f90" name="Exposure / Gamma" desc="Adjusts the exposure, gamma curve and offset of the layer (Alight Motion's Exposure / Gamma)." category="color" tags="exposição,exposicao,gama,gamma,deslocamento,offset,brilho,correção de cor,exposure,alight motion,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="exposure" label="Exposure" min="-2.0" max="2.0" ticks="-2.0,-1.0,0.0,1.0,2.0" snap="0.0" default="0.0"/>
+<spinner id="gamma" label="Gamma" min="0.01" max="9.99" step="0.005" ticks="0.5,1.0,2.0" snap="1.0" default="1.0"/>
+<spinner id="offset" label="Offset" min="-0.9" max="0.9" step="0.01" ticks="0.0" snap="0.0" default="0.0"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+void ehNovaMain() {
+    vec4 camada = ehNovaSample(inputImg.texture, acScreenNorm);
+    float a = camada.a;
+
+    vec3 c = floor(camada.rgb * a * 255.0 + 0.5) / 255.0;
+    c = c + vec3(offset) * a;
+    c = pow(max(c, vec3(0.0)), vec3(1.0 / gamma));
+    c = c * pow(2.0, exposure);
+    vec3 saida = clamp(c, 0.0, 1.0);
+    ehNovaOutput = a > 0.0 ? vec4(min(saida / a, vec3(1.0)), a) : vec4(0.0);
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

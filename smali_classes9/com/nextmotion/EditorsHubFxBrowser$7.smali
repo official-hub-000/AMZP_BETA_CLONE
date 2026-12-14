@@ -3,7 +3,7 @@
 .source "EditorsHubFxBrowser.java"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnDismissListener;
+.implements Landroid/text/TextWatcher;
 
 
 # annotations
@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 60
+    .line 71
     iput-object p1, p0, Lcom/nextmotion/EditorsHubFxBrowser$7;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -36,37 +36,38 @@
 
 
 # virtual methods
-.method public onDismiss(Landroid/content/DialogInterface;)V
+.method public afterTextChanged(Landroid/text/Editable;)V
+    .registers 2
+
+    .prologue
+    .line 71
+    return-void
+.end method
+
+.method public beforeTextChanged(Ljava/lang/CharSequence;III)V
     .registers 5
 
     .prologue
-    const/4 v2, 0x0
+    .line 71
+    return-void
+.end method
 
-    .line 60
+.method public onTextChanged(Ljava/lang/CharSequence;III)V
+    .registers 7
+
+    .prologue
+    .line 71
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$7;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
+
+    invoke-interface {p1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$19(Lcom/nextmotion/EditorsHubFxBrowser;Ljava/lang/String;)V
+
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$7;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$18(Lcom/nextmotion/EditorsHubFxBrowser;)V
 
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$7;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$19(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/widget/GridView;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v2}, Landroid/widget/GridView;->setAdapter(Landroid/widget/ListAdapter;)V
-
-    sget-object v0, Lcom/nextmotion/FxPack;->dlg:Landroid/app/Dialog;
-
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubFxBrowser$7;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
-
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$10(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/app/Dialog;
-
-    move-result-object v1
-
-    if-ne v0, v1, :cond_1b
-
-    sput-object v2, Lcom/nextmotion/FxPack;->dlg:Landroid/app/Dialog;
-
-    :cond_1b
     return-void
 .end method

@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 50
+    .line 57
     iput-object p1, p0, Lcom/nextmotion/EditorsHubFxBrowser$3;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,10 +40,10 @@
     .registers 6
 
     .prologue
-    .line 50
+    .line 57
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$3;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$13(Lcom/nextmotion/EditorsHubFxBrowser;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$15(Lcom/nextmotion/EditorsHubFxBrowser;)V
 
     return-void
 .end method
@@ -52,7 +52,7 @@
     .registers 5
 
     .prologue
-    .line 50
+    .line 57
     iget-object v1, p0, Lcom/nextmotion/EditorsHubFxBrowser$3;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
     if-eqz p2, :cond_e
@@ -60,11 +60,11 @@
     const/4 v0, 0x1
 
     :goto_5
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$14(Lcom/nextmotion/EditorsHubFxBrowser;Z)V
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$16(Lcom/nextmotion/EditorsHubFxBrowser;Z)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$3;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$13(Lcom/nextmotion/EditorsHubFxBrowser;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$15(Lcom/nextmotion/EditorsHubFxBrowser;)V
 
     return-void
 

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.33d3940ac9bc59ad4c4e3829" name="Scattered Repeat (Blurrr)" desc="Scattered copies of the layer with jitter and fade." category="stylize" tags="blurr,scatter,repeat,clone,duplicate,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="count" label="Copies" min="1.0" max="24.0" step="1.0" default="8.0"/>
+<spinner id="spread" label="Scatter" min="0.0" max="1.0" step="0.01" default="0.25"/>
+<spinner id="jitter" label="Jitter" min="0.0" max="1.0" step="0.01" default="0.5"/>
+<spinner id="fade" label="Fade" min="0.0" max="1.0" step="0.01" default="0.6"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+float h11(float x) { return fract(sin(x * 91.3458) * 47453.5453); }
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec4 acc = ehNovaSample(inputImg.texture, uv);
+    int n = int(count);
+    for (int i = 1; i <= 32; i++) {
+        if (i > n) break;
+        float fi = float(i);
+        float ang = h11(fi) * 6.28318530718;
+        float dist = mix(0.1, 1.0, h11(fi + 11.0)) * spread;
+        vec2 off = vec2(cos(ang), sin(ang)) * dist;
+        off += (vec2(h11(fi + 21.0), h11(fi + 31.0)) - 0.5) * jitter * 0.1;
+        vec4 c = ehNovaSample(inputImg.texture, uv - off);
+        float w = pow(1.0 - fi / float(n), max(fade, 0.01)) * 0.6;
+        acc.rgb = mix(acc.rgb, acc.rgb + c.rgb * c.a * w, 0.5);
+        acc.a = max(acc.a, c.a * w);
+    }
+    ehNovaOutput = acc;
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

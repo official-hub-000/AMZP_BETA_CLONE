@@ -39,10 +39,10 @@
 
     const/4 v4, -0x1
 
-    .line 95
+    .line 118
     iput-object p1, p0, Lcom/nextmotion/EditorsHubFxBrowser$Card;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
-    invoke-static {p1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$5(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/app/Activity;
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$7(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/app/Activity;
 
     move-result-object v0
 
@@ -50,27 +50,27 @@
 
     invoke-virtual {p0, v5}, Lcom/nextmotion/EditorsHubFxBrowser$Card;->setOrientation(I)V
 
-    invoke-static {p1, v2}, Lcom/nextmotion/EditorsHubFxBrowser;->access$6(Lcom/nextmotion/EditorsHubFxBrowser;F)I
+    invoke-static {p1, v2}, Lcom/nextmotion/EditorsHubFxBrowser;->access$8(Lcom/nextmotion/EditorsHubFxBrowser;F)I
 
     move-result v0
 
-    invoke-static {p1, v2}, Lcom/nextmotion/EditorsHubFxBrowser;->access$6(Lcom/nextmotion/EditorsHubFxBrowser;F)I
+    invoke-static {p1, v2}, Lcom/nextmotion/EditorsHubFxBrowser;->access$8(Lcom/nextmotion/EditorsHubFxBrowser;F)I
 
     move-result v1
 
-    invoke-static {p1, v2}, Lcom/nextmotion/EditorsHubFxBrowser;->access$6(Lcom/nextmotion/EditorsHubFxBrowser;F)I
+    invoke-static {p1, v2}, Lcom/nextmotion/EditorsHubFxBrowser;->access$8(Lcom/nextmotion/EditorsHubFxBrowser;F)I
 
     move-result v2
 
     const/high16 v3, 0x41000000    # 8.0f
 
-    invoke-static {p1, v3}, Lcom/nextmotion/EditorsHubFxBrowser;->access$6(Lcom/nextmotion/EditorsHubFxBrowser;F)I
+    invoke-static {p1, v3}, Lcom/nextmotion/EditorsHubFxBrowser;->access$8(Lcom/nextmotion/EditorsHubFxBrowser;F)I
 
     move-result v3
 
     invoke-virtual {p0, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubFxBrowser$Card;->setPadding(IIII)V
 
-    invoke-static {p1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$7(Lcom/nextmotion/EditorsHubFxBrowser;)Lcom/nextmotion/EditorsHubPalette;
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$9(Lcom/nextmotion/EditorsHubFxBrowser;)Lcom/nextmotion/EditorsHubPalette;
 
     move-result-object v0
 
@@ -78,7 +78,7 @@
 
     const/16 v1, 0xc
 
-    invoke-static {p1, v0, v1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$8(Lcom/nextmotion/EditorsHubFxBrowser;II)Landroid/graphics/drawable/GradientDrawable;
+    invoke-static {p1, v0, v1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$10(Lcom/nextmotion/EditorsHubFxBrowser;II)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v0
 
@@ -88,7 +88,7 @@
 
     const/high16 v1, 0x43160000    # 150.0f
 
-    invoke-static {p1, v1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$6(Lcom/nextmotion/EditorsHubFxBrowser;F)I
+    invoke-static {p1, v1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$8(Lcom/nextmotion/EditorsHubFxBrowser;F)I
 
     move-result v1
 
@@ -96,10 +96,10 @@
 
     invoke-virtual {p0, v0}, Lcom/nextmotion/EditorsHubFxBrowser$Card;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 96
+    .line 119
     new-instance v0, Lcom/nextmotion/EditorsHubAssetPreview;
 
-    invoke-static {p1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$5(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/app/Activity;
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$7(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/app/Activity;
 
     move-result-object v1
 
@@ -109,7 +109,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$Card;->preview:Lcom/nextmotion/EditorsHubAssetPreview;
 
-    invoke-static {p1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$7(Lcom/nextmotion/EditorsHubFxBrowser;)Lcom/nextmotion/EditorsHubPalette;
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$9(Lcom/nextmotion/EditorsHubFxBrowser;)Lcom/nextmotion/EditorsHubPalette;
 
     move-result-object v1
 
@@ -117,7 +117,7 @@
 
     const/16 v2, 0x8
 
-    invoke-static {p1, v1, v2}, Lcom/nextmotion/EditorsHubFxBrowser;->access$8(Lcom/nextmotion/EditorsHubFxBrowser;II)Landroid/graphics/drawable/GradientDrawable;
+    invoke-static {p1, v1, v2}, Lcom/nextmotion/EditorsHubFxBrowser;->access$10(Lcom/nextmotion/EditorsHubFxBrowser;II)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v1
 
@@ -133,7 +133,7 @@
 
     const/high16 v2, 0x42a40000    # 82.0f
 
-    invoke-static {p1, v2}, Lcom/nextmotion/EditorsHubFxBrowser;->access$6(Lcom/nextmotion/EditorsHubFxBrowser;F)I
+    invoke-static {p1, v2}, Lcom/nextmotion/EditorsHubFxBrowser;->access$8(Lcom/nextmotion/EditorsHubFxBrowser;F)I
 
     move-result v2
 
@@ -141,20 +141,20 @@
 
     invoke-virtual {p0, v0, v1}, Lcom/nextmotion/EditorsHubFxBrowser$Card;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 97
+    .line 120
     const-string v0, ""
 
     const/16 v1, 0xd
 
     const/16 v2, 0x1f4
 
-    invoke-static {p1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$7(Lcom/nextmotion/EditorsHubFxBrowser;)Lcom/nextmotion/EditorsHubPalette;
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$9(Lcom/nextmotion/EditorsHubFxBrowser;)Lcom/nextmotion/EditorsHubPalette;
 
     move-result-object v3
 
     iget v3, v3, Lcom/nextmotion/EditorsHubPalette;->text:I
 
-    invoke-static {p1, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubFxBrowser;->access$9(Lcom/nextmotion/EditorsHubFxBrowser;Ljava/lang/String;III)Landroid/widget/TextView;
+    invoke-static {p1, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubFxBrowser;->access$11(Lcom/nextmotion/EditorsHubFxBrowser;Ljava/lang/String;III)Landroid/widget/TextView;
 
     move-result-object v0
 
@@ -180,17 +180,17 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$Card;->title:Landroid/widget/TextView;
 
-    invoke-static {p1, v6}, Lcom/nextmotion/EditorsHubFxBrowser;->access$6(Lcom/nextmotion/EditorsHubFxBrowser;F)I
+    invoke-static {p1, v6}, Lcom/nextmotion/EditorsHubFxBrowser;->access$8(Lcom/nextmotion/EditorsHubFxBrowser;F)I
 
     move-result v1
 
     const/high16 v2, 0x40c00000    # 6.0f
 
-    invoke-static {p1, v2}, Lcom/nextmotion/EditorsHubFxBrowser;->access$6(Lcom/nextmotion/EditorsHubFxBrowser;F)I
+    invoke-static {p1, v2}, Lcom/nextmotion/EditorsHubFxBrowser;->access$8(Lcom/nextmotion/EditorsHubFxBrowser;F)I
 
     move-result v2
 
-    invoke-static {p1, v6}, Lcom/nextmotion/EditorsHubFxBrowser;->access$6(Lcom/nextmotion/EditorsHubFxBrowser;F)I
+    invoke-static {p1, v6}, Lcom/nextmotion/EditorsHubFxBrowser;->access$8(Lcom/nextmotion/EditorsHubFxBrowser;F)I
 
     move-result v3
 
@@ -206,20 +206,20 @@
 
     invoke-virtual {p0, v0, v1}, Lcom/nextmotion/EditorsHubFxBrowser$Card;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 98
+    .line 121
     const-string v0, ""
 
     const/16 v1, 0xa
 
     const/16 v2, 0x190
 
-    invoke-static {p1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$7(Lcom/nextmotion/EditorsHubFxBrowser;)Lcom/nextmotion/EditorsHubPalette;
+    invoke-static {p1}, Lcom/nextmotion/EditorsHubFxBrowser;->access$9(Lcom/nextmotion/EditorsHubFxBrowser;)Lcom/nextmotion/EditorsHubPalette;
 
     move-result-object v3
 
     iget v3, v3, Lcom/nextmotion/EditorsHubPalette;->muted:I
 
-    invoke-static {p1, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubFxBrowser;->access$9(Lcom/nextmotion/EditorsHubFxBrowser;Ljava/lang/String;III)Landroid/widget/TextView;
+    invoke-static {p1, v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubFxBrowser;->access$11(Lcom/nextmotion/EditorsHubFxBrowser;Ljava/lang/String;III)Landroid/widget/TextView;
 
     move-result-object v0
 
@@ -251,6 +251,6 @@
 
     invoke-virtual {p0, v0, v1}, Lcom/nextmotion/EditorsHubFxBrowser$Card;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 99
+    .line 122
     return-void
 .end method

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.4e4587a7d512d023aae1794a_fa7835fc1c74a9e0" name="Camera Shake · Earthquake" desc="Shakes the whole image in X, Y and rotation at chosen frequency." category="distort" tags="tremor,shake,câmera,camera,mão,hand-held,steadycam,vibração,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="amountX" label="Amplitude X" min="0.0" max="0.15" step="0.002" snap="0.0" default="0.1"/>
+<spinner id="amountY" label="Amplitude Y" min="0.0" max="0.15" step="0.002" snap="0.0" default="0.1"/>
+<spinner id="rotateAmount" label="Amplitude de giro (°)" min="0.0" max="15.0" step="0.2" snap="0.0" default="10"/>
+<spinner id="frequency" label="Frequência (Hz)" min="0.5" max="20.0" step="0.1" snap="0.0" default="18"/>
+<spinner id="roughness" label="Roughness" min="0.0" max="1.0" step="0.02" snap="0.0" default="1.0"/>
+<spinner id="seed" label="Seed" min="0" max="99" step="1" type="integer" default="0"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+
+
+float tremor1D(float t, float faseInicial) {
+    float s = float(seed) * 0.37 + faseInicial;
+    float a = sin(t * 1.0 + s * 1.7);
+    float b = sin(t * 1.618 + s * 3.1) * 0.6;
+    float c = sin(t * 2.414 + s * 5.9) * 0.4;
+    float aspero = sin(t * 7.0 + s * 11.3) * roughness * 0.3;
+    return (a + b + c + aspero) / 2.3;
+}
+
+void ehNovaMain() {
+    float t = acTime * frequency;
+
+
+    vec2 translacao = vec2(
+        tremor1D(t, 0.0) * amountX,
+        tremor1D(t, 13.7) * amountY
+    );
+
+
+    float ang = radians(tremor1D(t, 7.3) * rotateAmount);
+    float cosA = cos(ang);
+    float sinA = sin(ang);
+
+    vec2 centro = vec2(0.5, 0.5);
+    vec2 relativo = acScreenNorm - centro;
+    vec2 girado = vec2(relativo.x * cosA - relativo.y * sinA,
+                       relativo.x * sinA + relativo.y * cosA);
+    vec2 uv = girado + centro + translacao;
+
+    ehNovaOutput = ehNovaSample(inputImg.texture, uv);
+}
+
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.0b1e98e136b27771281f5371" name="Light Streak Horizontal (Ultra Motion)" desc="Horizontal streak on highlights — slow-shutter motion fake." category="stylize" tags="ultramotion,streak,light,horizontal,shutter,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="comprimento" label="Length" min="0.0" max="0.6" step="0.005" default="0.15"/>
+<spinner id="threshold" label="Threshold" min="0.0" max="1.0" step="0.01" default="0.5"/>
+<spinner id="intensity" label="Intensity" min="0.0" max="4.0" step="0.05" default="1.2"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec4 src = ehNovaSample(inputImg.texture, uv);
+    vec3 acc = vec3(0.0);
+    const int N = 24;
+    for (int i = -N; i <= N; i++) {
+        float t = float(i) / float(N);
+        vec3 c = ehNovaSample(inputImg.texture, uv + vec2(t * comprimento, 0.0)).rgb;
+        float g = smoothstep(threshold, 1.0, dot(c, LUMA));
+        acc += c * g * (1.0 - abs(t));
+    }
+    acc /= float(N * 2);
+    ehNovaOutput = vec4(src.rgb + acc * intensity, src.a);
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

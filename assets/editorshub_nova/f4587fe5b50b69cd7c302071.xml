@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.f4587fe5b50b69cd7c302071" name="Cheap Stars (Ultra Motion)" desc="Cheap starfield — twinkling points on a pseudo-random grid." category="generate" tags="ultramotion,stars,starfield,space,twinkle,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="density" label="Density" min="20.0" max="300.0" step="1.0" default="80.0"/>
+<spinner id="brightness" label="Brightness" min="0.0" max="3.0" step="0.05" default="1.0"/>
+<spinner id="speed" label="Twinkle" min="0.0" max="6.0" step="0.05" default="1.5"/>
+<color id="tint" label="Color" default="#ffffffff" alpha="true"/>
+<spinner id="opacity" label="Opacity" min="0.0" max="1.0" step="0.01" default="1.0"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+float h12(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec4 src = ehNovaSample(inputImg.texture, uv);
+    vec2 cell = floor(uv * density);
+    vec2 local = fract(uv * density) - 0.5;
+    vec2 jitter = vec2(h12(cell) - 0.5, h12(cell + 7.1) - 0.5) * 0.9;
+    float d = length(local - jitter);
+    float sparkle = 0.5 + 0.5 * sin(acTime * speed + h12(cell + 3.3) * 31.0);
+
+
+    float star = (1.0 - smoothstep(0.0, 0.18, d)) * step(0.7, h12(cell + 1.7)) * sparkle;
+    vec3 col = src.rgb + tint.rgb * tint.a * star * brightness * opacity;
+    ehNovaOutput = vec4(col, src.a);
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

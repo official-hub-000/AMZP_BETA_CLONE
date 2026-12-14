@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.610d92f2327ec385b10a7675" name="Lego (Blurrr)" desc="Turns the image into toy studs — 3D pixel art." category="stylize" tags="blurr,lego,brick,studs,mosaic,pixel,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="size" label="Size" min="8.0" max="200.0" step="1.0" default="48.0"/>
+<spinner id="depth" label="Relief" min="0.0" max="1.0" step="0.01" default="0.5"/>
+<spinner id="studSize" label="Pin" min="0.1" max="0.5" step="0.01" default="0.35"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec2 cell = floor(uv * size) / size;
+    vec2 center = cell + 0.5 / size;
+    vec4 base = ehNovaSample(inputImg.texture, center);
+    vec2 local = fract(uv * size) - 0.5;
+    float r = length(local);
+    float stud = 1.0 - smoothstep(studSize, studSize + 0.05, r);
+    vec2 lightDir = normalize(vec2(-1.0, 1.0));
+    float ndl = clamp(dot(normalize(local + vec2(1e-5)), lightDir), 0.0, 1.0);
+    float shade = mix(1.0 - depth * 0.4, 1.0 + depth * 0.35, ndl) * stud;
+    float gap = smoothstep(studSize + 0.07, studSize + 0.03, r);
+    vec3 col = base.rgb * mix(1.0, shade, stud);
+    col *= mix(0.55, 1.0, gap);
+    ehNovaOutput = vec4(col, base.a);
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

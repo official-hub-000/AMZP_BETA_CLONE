@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.49064978c3f1977cdbead185" name="Edge Fade" desc="Fades the image out towards the borders." category="matte" tags="borda,desvanecer,fade,emendar,alfa,suave,juntar,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="fadeLeft" label="Left" min="0.0" max="0.5" step="0.005" snap="0.0" default="0.15"/>
+<spinner id="fadeRight" label="Right" min="0.0" max="0.5" step="0.005" snap="0.0" default="0.15"/>
+<spinner id="fadeTop" label="Top" min="0.0" max="0.5" step="0.005" snap="0.0" default="0.0"/>
+<spinner id="fadeBottom" label="Bottom" min="0.0" max="0.5" step="0.005" snap="0.0" default="0.0"/>
+<spinner id="curveF" label="Curve" min="0.2" max="4.0" step="0.01" snap="1.0" default="1.0"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+
+
+float sideMask(float distanceToEdge, float width) {
+    if (width <= 0.0) return 1.0;
+    return smoothstep(0.0, width, distanceToEdge);
+}
+
+void ehNovaMain() {
+    vec4 color = ehNovaSample(inputImg.texture, acScreenNorm);
+
+    float mask =
+        sideMask(acScreenNorm.x, fadeLeft) *
+        sideMask(1.0 - acScreenNorm.x, fadeRight) *
+        sideMask(acScreenNorm.y, fadeTop) *
+        sideMask(1.0 - acScreenNorm.y, fadeBottom);
+
+    ehNovaOutput = vec4(color.rgb, color.a * pow(mask, max(curveF, 0.01)));
+}
+
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

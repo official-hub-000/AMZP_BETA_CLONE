@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.ae0955f63b07019d3286f008_fbecb4cec985902d" name="Split-tone · Teal &amp; Orange" desc="Tints shadows with one color and highlights with another." category="color" tags="tingir,split,tone,teal,orange,grading,cor,cinema,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<color id="shadowColor" label="Cor das sombras" default="#FF1E5F74" alpha="true"/>
+<color id="highlightColor" label="Cor das luzes" default="#FFF0A15A" alpha="true"/>
+<spinner id="shadowAmount" label="Força nas sombras" min="0.0" max="1.0" step="0.01" snap="0.0" default="0.55"/>
+<spinner id="highlightAmount" label="Força nas luzes" min="0.0" max="1.0" step="0.01" snap="0.0" default="0.5"/>
+<spinner id="balance" label="Equilíbrio" min="0.1" max="0.9" step="0.01" snap="0.0" default="0.5"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+
+
+float luma(vec3 c) {
+    return dot(c, vec3(0.2126, 0.7152, 0.0722));
+}
+
+
+vec3 softLight(vec3 baixa, vec3 alta) {
+    vec3 d = mix(sqrt(baixa) * (2.0 * alta - 1.0) + 2.0 * baixa * (1.0 - alta),
+                 2.0 * baixa * alta + baixa * baixa * (1.0 - 2.0 * alta),
+                 step(alta, vec3(0.5)));
+    return d;
+}
+
+void ehNovaMain() {
+    vec4 original = ehNovaSample(inputImg.texture, acScreenNorm);
+
+    float L = luma(original.rgb);
+
+
+    float forcaSombra = (1.0 - smoothstep(0.0, balance, L)) * shadowAmount;
+    float forcaLuz = smoothstep(balance, 1.0, L) * highlightAmount;
+
+
+    vec3 comSombra = softLight(original.rgb, shadowColor.rgb);
+    vec3 comLuz = softLight(original.rgb, highlightColor.rgb);
+
+    vec3 cor = original.rgb;
+    cor = mix(cor, comSombra, forcaSombra * shadowColor.a);
+    cor = mix(cor, comLuz, forcaLuz * highlightColor.a);
+
+    ehNovaOutput = vec4(cor, original.a);
+}
+
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

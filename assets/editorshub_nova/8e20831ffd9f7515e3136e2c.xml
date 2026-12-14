@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.8e20831ffd9f7515e3136e2c" name="Chroma Key" desc="Cuts out a colour — the green screen, with spill control." category="matte" tags="recorte,fundo verde,transparência,croma,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<color id="keyColor" label="Background color" default="#FF00B140" alpha="true"/>
+<spinner id="tolerance" label="Tolerance" min="0.0" max="1.0" step="0.01" default="0.30"/>
+<spinner id="softness" label="Edge softness" min="0.0" max="0.5" step="0.01" default="0.10"/>
+<spinner id="spill" label="Remove spill" min="0.0" max="1.0" step="0.01" default="0.5"/>
+<switch id="showMatte" label="View the matte" default="false"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+
+vec2 chroma(vec3 rgb) {
+    float cb = -0.168736 * rgb.r - 0.331264 * rgb.g + 0.5 * rgb.b;
+    float cr =  0.5 * rgb.r - 0.418688 * rgb.g - 0.081312 * rgb.b;
+    return vec2(cb, cr);
+}
+
+float luma(vec3 rgb) {
+    return dot(rgb, vec3(0.299, 0.587, 0.114));
+}
+
+void ehNovaMain() {
+    vec4 color = ehNovaSample(inputImg.texture, acScreenNorm);
+
+
+
+    vec2 keyChroma = chroma(keyColor.rgb);
+    float lumaWeight = 1.0 - smoothstep(0.05, 0.15, length(keyChroma));
+
+
+
+
+    float lumaGap = (luma(color.rgb) - luma(keyColor.rgb)) * lumaWeight;
+    float chromaGap = length(vec3(chroma(color.rgb) - keyChroma, lumaGap));
+
+
+
+    float alpha = smoothstep(tolerance, tolerance + softness + 0.001, chromaGap);
+
+    vec3 rgb = color.rgb;
+
+
+
+
+
+    if (spill > 0.0 && lumaWeight < 1.0) {
+        float keyStrength = max(max(keyColor.r, keyColor.g), keyColor.b);
+        if (keyColor.g >= keyStrength) {
+            float limit = (rgb.r + rgb.b) * 0.5;
+            rgb.g = mix(rgb.g, min(rgb.g, limit), spill);
+        } else if (keyColor.b >= keyStrength) {
+            float limit = (rgb.r + rgb.g) * 0.5;
+            rgb.b = mix(rgb.b, min(rgb.b, limit), spill);
+        } else {
+            float limit = (rgb.g + rgb.b) * 0.5;
+            rgb.r = mix(rgb.r, min(rgb.r, limit), spill);
+        }
+    }
+
+
+
+    if (showMatte) {
+        ehNovaOutput = vec4(vec3(alpha), 1.0);
+        return;
+    }
+
+    ehNovaOutput = vec4(rgb, color.a * alpha);
+}
+
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

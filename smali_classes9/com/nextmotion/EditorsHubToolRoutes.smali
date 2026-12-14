@@ -17,7 +17,7 @@
 
     .prologue
     .line 20
-    const/16 v0, 0x1f
+    const/16 v0, 0x26
 
     new-array v0, v0, [Ljava/lang/String;
 
@@ -197,11 +197,53 @@
 
     const/16 v1, 0x1d
 
-    const-string v2, "Video Effects"
+    const-string v2, "Import 3D Model"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x1e
+
+    const-string v2, "Scene Lighting"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x1f
+
+    const-string v2, "Environment"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x20
+
+    const-string v2, "Save 3D Scene"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x21
+
+    const-string v2, "Open 3D Scene"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x22
+
+    const-string v2, "Export 3D Model"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x23
+
+    const-string v2, "Export 3D Video"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x24
+
+    const-string v2, "Video Effects"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x25
 
     const-string v2, "Effect Browser"
 
@@ -495,7 +537,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_32
+    if-nez v0, :cond_6a
 
     const-string v0, "3D Text"
 
@@ -503,7 +545,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_32
+    if-nez v0, :cond_6a
 
     const-string v0, "Camera"
 
@@ -511,7 +553,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_32
+    if-nez v0, :cond_6a
 
     const-string v0, "Materials"
 
@@ -519,7 +561,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_32
+    if-nez v0, :cond_6a
 
     const-string v0, "Textures"
 
@@ -527,7 +569,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_32
+    if-nez v0, :cond_6a
 
     const-string v0, "3D Graph"
 
@@ -535,17 +577,73 @@
 
     move-result v0
 
-    if-nez v0, :cond_32
+    if-nez v0, :cond_6a
+
+    const-string v0, "Import 3D Model"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_6a
+
+    const-string v0, "Scene Lighting"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_6a
+
+    const-string v0, "Environment"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_6a
+
+    const-string v0, "Save 3D Scene"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_6a
+
+    const-string v0, "Open 3D Scene"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_6a
+
+    const-string v0, "Export 3D Model"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_6a
+
+    const-string v0, "Export 3D Video"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_6a
 
     const/4 v0, 0x0
 
-    :goto_31
+    :goto_69
     return v0
 
-    :cond_32
+    :cond_6a
     const/4 v0, 0x1
 
-    goto :goto_31
+    goto :goto_69
 .end method
 
 .method private static marks(Lcom/alightcreative/app/motion/activities/EditActivity;)V

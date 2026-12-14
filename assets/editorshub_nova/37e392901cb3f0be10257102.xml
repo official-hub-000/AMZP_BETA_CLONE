@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.37e392901cb3f0be10257102" name="Brush Sketch (Ultra Motion)" desc="Converts the layer into a sketch with diagonal hatching." category="stylize" tags="ultramotion,sketch,pencil,drawing,hatch,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="density" label="Density" min="30.0" max="500.0" step="5.0" default="150.0"/>
+<spinner id="strength" label="Strength" min="0.0" max="2.0" step="0.05" default="1.0"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
+
+void ehNovaMain() {
+    vec4 src = ehNovaSample(inputImg.texture, acScreenNorm);
+    float l = dot(src.rgb, LUMA);
+    float h1 = sin((acScreenNorm.x + acScreenNorm.y) * density);
+    float h2 = sin((acScreenNorm.x - acScreenNorm.y) * density * 0.7);
+    float sketch = 1.0;
+    if (l < 0.75) sketch -= smoothstep(0.0, 0.3, 0.75 - l) * step(0.0, h1) * 0.3;
+    if (l < 0.5)  sketch -= smoothstep(0.0, 0.3, 0.5 - l)  * step(0.0, h2) * 0.4;
+    if (l < 0.25) sketch -= smoothstep(0.0, 0.25, 0.25 - l) * 0.5;
+    sketch = clamp(mix(1.0, sketch, strength), 0.0, 1.0);
+    ehNovaOutput = vec4(vec3(sketch), src.a);
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

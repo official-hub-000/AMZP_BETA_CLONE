@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.c9e194d84f20c6a34665ef8b" name="HSL Range Selection" desc="Selects by hue/saturation/lightness ranges instead of distance to one color." category="matte" tags="hsl,matiz,saturação,luminosidade,seleção,máscara,faixa,cor,chave,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="hue" label="Hue (center)" min="0.0" max="360.0" step="1.0" type="angle" snap="0.0" default="0.0"/>
+<spinner id="hueRange" label="Hue range" min="0.0" max="180.0" step="1.0" snap="180.0" default="30.0"/>
+<spinner id="satMin" label="Minimum saturation" min="0.0" max="1.0" step="0.01" snap="0.0" default="0.0"/>
+<spinner id="satMax" label="Maximum saturation" min="0.0" max="1.0" step="0.01" snap="1.0" default="1.0"/>
+<spinner id="lightMin" label="Minimum lightness" min="0.0" max="1.0" step="0.01" snap="0.0" default="0.0"/>
+<spinner id="lightMax" label="Maximum lightness" min="0.0" max="1.0" step="0.01" snap="1.0" default="1.0"/>
+<spinner id="softness" label="Feather" min="0.0" max="0.5" step="0.01" snap="0.08" default="0.08"/>
+<switch id="invert" label="Invert selection" default="false"/>
+<switch id="showMask" label="View selection" default="false"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+
+
+
+
+vec3 paraHsv(vec3 c) {
+    vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
+    vec4 p = mix(vec4(c.bg, K.wz), vec4(c.gb, K.xy), step(c.b, c.g));
+    vec4 q = mix(vec4(p.xyw, c.r), vec4(c.r, p.yzx), step(p.x, c.r));
+    float d = q.x - min(q.w, q.y);
+    float e = 1.0e-10;
+    return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + e)), d / (q.x + e), q.x);
+}
+
+
+float faixaSuave(float valor, float minimo, float maximo, float suave) {
+    float rampa = max(suave, 0.001);
+    float subindo = smoothstep(minimo - rampa, minimo + rampa, valor);
+    float descendo = 1.0 - smoothstep(maximo - rampa, maximo + rampa, valor);
+    return clamp(subindo, 0.0, 1.0) * clamp(descendo, 0.0, 1.0);
+}
+
+void ehNovaMain() {
+    vec4 cor = ehNovaSample(inputImg.texture, acScreenNorm);
+    vec3 hsv = paraHsv(clamp(cor.rgb, 0.0, 1.0));
+
+
+    float alvoHue = hue / 360.0;
+    float dh = abs(hsv.x - alvoHue);
+    dh = min(dh, 1.0 - dh);
+    float faixaHueNorm = clamp(hueRange, 0.0, 180.0) / 360.0;
+    float suaveHue = max(softness, 0.001) * 0.5;
+    float mHue = 1.0 - smoothstep(faixaHueNorm - suaveHue, faixaHueNorm + suaveHue, dh);
+
+
+
+    mHue = mix(1.0, mHue, smoothstep(0.0, 0.15, hsv.y));
+
+    float mSat = faixaSuave(hsv.y, satMin, satMax, softness);
+    float mLight = faixaSuave(hsv.z, lightMin, lightMax, softness);
+
+    float selecao = clamp(mHue * mSat * mLight, 0.0, 1.0);
+    if (invert) selecao = 1.0 - selecao;
+
+    if (showMask) {
+        ehNovaOutput = vec4(vec3(selecao), 1.0);
+        return;
+    }
+
+    ehNovaOutput = vec4(cor.rgb, cor.a * selecao);
+}
+
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

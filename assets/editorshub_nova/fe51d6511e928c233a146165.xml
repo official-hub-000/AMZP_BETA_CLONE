@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.fe51d6511e928c233a146165" name="Flicker Brightness RGB (Ultra Motion)" desc="Random brightness flicker + per-channel R/G/B noise." category="stylize" tags="ultramotion,flicker,brightness,rgb,noise,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="brightness" label="Brightness" min="0.0" max="1.0" step="0.01" default="0.3"/>
+<spinner id="chroma" label="Chroma" min="0.0" max="1.0" step="0.01" default="0.2"/>
+<spinner id="speed" label="Speed" min="0.0" max="40.0" step="0.5" default="12.0"/>
+<spinner id="seed" label="Seed" min="0.0" max="100.0" step="0.5" default="1.0"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+float h11(float x) { return fract(sin(x * 523.713) * 17345.133); }
+
+void ehNovaMain() {
+    vec4 src = ehNovaSample(inputImg.texture, acScreenNorm);
+    float ti = floor(acTime * speed + seed);
+    float bFlick = 1.0 + (h11(ti) - 0.5) * brightness;
+    float rN = (h11(ti + 1.0) - 0.5) * chroma * 0.3;
+    float gN = (h11(ti + 2.0) - 0.5) * chroma * 0.3;
+    float bN = (h11(ti + 3.0) - 0.5) * chroma * 0.3;
+    vec3 col = src.rgb * bFlick + vec3(rN, gN, bN);
+    ehNovaOutput = vec4(col, src.a);
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.fab25215c42ec91bf561d7c4" name="Leave Color (Blurrr)" desc="Desaturates everything except the chosen hue." category="color" tags="blurr,leavecolor,isolate,hue,desaturate,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<color id="target" label="Target color" default="#ffff0000" alpha="true"/>
+<spinner id="tolerance" label="Tolerance" min="0.0" max="0.5" step="0.005" default="0.15"/>
+<spinner id="softness" label="Feather" min="0.0" max="0.5" step="0.005" default="0.1"/>
+<spinner id="desat" label="Desaturate" min="0.0" max="1.0" step="0.01" default="1.0"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
+
+vec3 rgb2hsv(vec3 c) {
+    vec4 K = vec4(0.0, -1.0/3.0, 2.0/3.0, -1.0);
+    vec4 p = mix(vec4(c.bg, K.wz), vec4(c.gb, K.xy), step(c.b, c.g));
+    vec4 q = mix(vec4(p.xyw, c.r), vec4(c.r, p.yzx), step(p.x, c.r));
+    float d = q.x - min(q.w, q.y);
+    float e = 1.0e-10;
+    return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + e)), d / (q.x + e), q.x);
+}
+
+void ehNovaMain() {
+    vec4 src = ehNovaSample(inputImg.texture, acScreenNorm);
+    float hSrc = rgb2hsv(src.rgb).x;
+    float hKey = rgb2hsv(target.rgb).x;
+    float dh = abs(hSrc - hKey);
+    dh = min(dh, 1.0 - dh);
+    float keep = 1.0 - smoothstep(tolerance, tolerance + softness + 0.001, dh);
+    float gray = dot(src.rgb, LUMA);
+    vec3 col = mix(vec3(gray), src.rgb, mix(1.0 - desat, 1.0, keep));
+    ehNovaOutput = vec4(col, src.a);
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

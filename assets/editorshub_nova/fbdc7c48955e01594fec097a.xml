@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.fbdc7c48955e01594fec097a" name="Dots Field (Ultra Motion)" desc="Animated dot grid driven by radial wave." category="generate" tags="ultramotion,dots,grid,pattern,animated,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="count" label="Count" min="4.0" max="120.0" step="1.0" default="30.0"/>
+<spinner id="size" label="Size" min="0.1" max="0.9" step="0.01" default="0.4"/>
+<spinner id="wave" label="Wave" min="0.0" max="1.0" step="0.01" default="0.5"/>
+<spinner id="speed" label="Speed" min="0.0" max="8.0" step="0.05" default="2.0"/>
+<color id="color" label="Color" default="#ffffffff" alpha="true"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec4 src = ehNovaSample(inputImg.texture, uv);
+    vec2 p = fract(uv * count) - 0.5;
+    float r = length(p);
+    float phase = length(uv - 0.5) * 8.0 - acTime * speed;
+    float pulse = mix(1.0, 0.5 + 0.5 * sin(phase), wave);
+    float dot_ = smoothstep(size * 0.5, size * 0.5 - 0.05, r) * pulse;
+    vec3 col = src.rgb + color.rgb * color.a * dot_ * 0.6;
+    ehNovaOutput = vec4(col, max(src.a, dot_));
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

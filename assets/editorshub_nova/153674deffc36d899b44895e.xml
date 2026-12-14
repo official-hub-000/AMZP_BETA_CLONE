@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.153674deffc36d899b44895e" name="Shred (Blurrr)" desc="Vertical slices offset — shredded paper." category="distort" tags="blurr,shred,strips,paper,glitch,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="strips" label="Slices" min="4.0" max="200.0" step="1.0" default="40.0"/>
+<spinner id="offset" label="Offset" min="0.0" max="0.4" step="0.005" default="0.08"/>
+<spinner id="gap" label="Slits" min="0.0" max="0.6" step="0.01" default="0.1"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+float h11(float x) { return fract(sin(x * 523.713) * 93731.613); }
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    float col = floor(uv.x * strips);
+    float f   = fract(uv.x * strips);
+    float dy = (h11(col) - 0.5) * 2.0 * offset;
+    vec2 s = vec2(uv.x, clamp(uv.y - dy, 0.0, 1.0));
+    vec4 c = ehNovaSample(inputImg.texture, s);
+    float band = smoothstep(0.0, gap, f) * smoothstep(1.0, 1.0 - gap, f);
+    ehNovaOutput = vec4(c.rgb * band, c.a * band);
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.885e347d59f183d32c662c0b" name="Fluid Warp (Ultra Motion)" desc="Current-like displacement — curl noise applied to the layer." category="distort" tags="ultramotion,fluid,curl,noise,warp,flow,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="strength" label="Strength" min="0.0" max="0.15" step="0.001" default="0.03"/>
+<spinner id="scale" label="Scale" min="0.5" max="12.0" step="0.1" default="3.0"/>
+<spinner id="speed" label="Speed" min="0.0" max="4.0" step="0.05" default="0.5"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+float h12(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+float vnoise(vec2 p) {
+    vec2 i = floor(p); vec2 f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(h12(i), h12(i + vec2(1,0)), u.x),
+               mix(h12(i + vec2(0,1)), h12(i + vec2(1,1)), u.x), u.y);
+}
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    float t = acTime * speed;
+    vec2 p = uv * scale + vec2(t, -t * 0.7);
+    float eps = 0.01;
+    float nx = vnoise(p + vec2(eps, 0.0)) - vnoise(p - vec2(eps, 0.0));
+    float ny = vnoise(p + vec2(0.0, eps)) - vnoise(p - vec2(0.0, eps));
+    vec2 curl = vec2(ny, -nx) / (2.0 * eps);
+    vec2 s = uv + curl * strength;
+    ehNovaOutput = ehNovaSample(inputImg.texture, clamp(s, 0.0, 1.0));
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

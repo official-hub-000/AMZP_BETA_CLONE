@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.e80c40262a0733474ea542ea" name="Cosmic Burn (Ultra Motion)" desc="Fiery burst with orange/purple color — cosmic burn." category="stylize" tags="ultramotion,cosmic,burn,explosion,energy,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="intensity" label="Intensity" min="0.0" max="3.0" step="0.05" default="1.2"/>
+<spinner id="scale" label="Scale" min="1.0" max="12.0" step="0.1" default="4.0"/>
+<spinner id="speed" label="Speed" min="0.0" max="3.0" step="0.05" default="0.6"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+float h12(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+float vnoise(vec2 p) {
+    vec2 i = floor(p); vec2 f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(h12(i), h12(i + vec2(1,0)), u.x),
+               mix(h12(i + vec2(0,1)), h12(i + vec2(1,1)), u.x), u.y);
+}
+float fbm(vec2 p) { float v = 0.0; float a = 0.5;
+    for (int i = 0; i < 5; i++) { v += a * vnoise(p); p *= 2.0; a *= 0.5; } return v; }
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm - 0.5;
+    vec4 src = ehNovaSample(inputImg.texture, acScreenNorm);
+    float t = acTime * speed;
+    float n = fbm(uv * scale + vec2(t, -t));
+    float r = length(uv);
+    float burn = pow(n, 2.0) * exp(-r * 3.0);
+    vec3 fire = mix(vec3(0.6, 0.1, 0.6), vec3(1.2, 0.5, 0.0), burn);
+    vec3 col = src.rgb + fire * burn * intensity;
+    ehNovaOutput = vec4(col, src.a);
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

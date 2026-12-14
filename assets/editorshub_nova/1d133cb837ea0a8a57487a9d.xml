@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.1d133cb837ea0a8a57487a9d" name="Pixelate Wipe (Ultra Motion)" desc="Progressively reveals pixels — 8-bit transition effect." category="transition" tags="ultramotion,pixelate,wipe,transition,8bit,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="progress" label="Progress" min="0.0" max="1.0" step="0.005" default="0.5"/>
+<spinner id="pixelMin" label="Min pixel" min="1.0" max="64.0" step="1.0" default="8.0"/>
+<spinner id="pixelMax" label="Max pixel" min="20.0" max="300.0" step="1.0" default="100.0"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    float p = sin(progress * 3.14159);
+    float px = mix(pixelMin, pixelMax, p);
+    vec2 cell = floor(uv * px) / px + 0.5 / px;
+    vec4 c = ehNovaSample(inputImg.texture, cell);
+    float alpha = c.a * smoothstep(1.0, 0.8, progress);
+    ehNovaOutput = vec4(c.rgb, alpha);
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

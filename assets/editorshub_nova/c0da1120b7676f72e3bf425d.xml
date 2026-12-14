@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.c0da1120b7676f72e3bf425d" name="Hyperspace 3D (Ultra Motion)" desc="Stars streaking toward the viewer — hyperspace jump." category="stylize" tags="ultramotion,hyperspace,stars,warp,space,sci-fi,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="speed" label="Speed" min="0.0" max="10.0" step="0.1" default="2.0"/>
+<spinner id="density" label="Density" min="50.0" max="800.0" step="10.0" default="200.0"/>
+<spinner id="intensity" label="Intensity" min="0.0" max="3.0" step="0.05" default="1.3"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+float h12(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm - 0.5;
+    vec4 src = ehNovaSample(inputImg.texture, acScreenNorm);
+    float r = length(uv);
+    float a = atan(uv.y, uv.x);
+    float t = acTime * speed;
+    float acc = 0.0;
+    for (int i = 0; i < 6; i++) {
+        float fi = float(i);
+        float z = fract(fi * 0.17 + t * 0.1 + fi);
+        float radius = z * 1.2;
+        vec2 streak = vec2(cos(a), sin(a)) * radius;
+        float sang = h12(vec2(floor(a * density * 0.1), fi));
+        float trail = exp(-(radius - r) * 30.0 * (1.0 - z + 0.1)) * step(0.5, sang);
+        acc += trail * (1.0 - z);
+    }
+    vec3 col = src.rgb + vec3(acc) * intensity;
+    ehNovaOutput = vec4(col, src.a);
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

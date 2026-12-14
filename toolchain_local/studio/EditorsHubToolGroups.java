@@ -16,7 +16,7 @@ public final class EditorsHubToolGroups {
         {"Audio Converter","Audio Denoise","Beat Maker","Audio Keys","Audio Link","Timeline marks"},
         {"Filters","Background Remover","AI Upscale","Raster To Vector","Color Palette"},
         {"Presets","Link Null / Camera","Beat Maker","Audio Keys","Shift Keyframes","Sequence","Duplicate Layers","Split Text","Reverse Keyframes","Adjustment Layer","Extend Layer","AI Frame Interpolation"},
-        {"3D Labs","3D Text","Camera","Materials","Textures","3D Graph"},
+        {"3D Labs","3D Text","Camera","Materials","Textures","3D Graph","Import 3D Model","Scene Lighting","Environment","Save 3D Scene","Open 3D Scene","Export 3D Model","Export 3D Video"},
         {"Filters","Video Effects","Custom Effects","Effect Browser","Color Palette"}
     };
     public static final class Section {

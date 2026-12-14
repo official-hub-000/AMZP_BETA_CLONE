@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.ca8c50efc28f530e2e655ede" name="DNA (Ultra Motion)" desc="Sinusoidal double helix — animated biology symbol." category="generate" tags="ultramotion,dna,helix,biology,animated,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="freq" label="Frequency" min="1.0" max="20.0" step="0.5" default="6.0"/>
+<spinner id="amp" label="Amplitude" min="0.0" max="0.5" step="0.005" default="0.2"/>
+<spinner id="thick" label="Thickness" min="0.002" max="0.03" step="0.0005" default="0.01"/>
+<spinner id="speed" label="Speed" min="0.0" max="6.0" step="0.05" default="1.5"/>
+<color id="colorA" label="Strand A" default="#ffff66cc" alpha="true"/>
+<color id="colorB" label="Strand B" default="#ff66ccff" alpha="true"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec4 src = ehNovaSample(inputImg.texture, uv);
+    float t = acTime * speed;
+    float a = 0.5 + sin(uv.y * freq + t) * amp;
+    float b = 0.5 - sin(uv.y * freq + t) * amp;
+    float dA = abs(uv.x - a);
+    float dB = abs(uv.x - b);
+    float sA = smoothstep(thick, thick * 0.3, dA);
+    float sB = smoothstep(thick, thick * 0.3, dB);
+    float rung = step(0.9, abs(fract(uv.y * freq * 0.5) * 2.0 - 1.0));
+    float bar = smoothstep(0.02, 0.005, abs(uv.x - mix(a, b, 0.5))) * rung * step(min(dA, dB), 0.5);
+    vec3 col = src.rgb + colorA.rgb * colorA.a * sA + colorB.rgb * colorB.a * sB + vec3(bar);
+    ehNovaOutput = vec4(col, max(src.a, max(sA, sB)));
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

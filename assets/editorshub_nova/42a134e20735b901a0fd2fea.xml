@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.42a134e20735b901a0fd2fea" name="Pop Out (Blurrr)" desc="Solid outline around content — pops out of the frame." category="stylize" tags="blurr,popout,outline,border,stroke,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="radius" label="Radius" min="0.001" max="0.04" step="0.0005" default="0.01"/>
+<spinner id="softness" label="Feather" min="0.0" max="1.0" step="0.01" default="0.3"/>
+<color id="tint" label="Color" default="#ffffffff" alpha="true"/>
+<spinner id="opacity" label="Opacity" min="0.0" max="1.0" step="0.01" default="1.0"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec4 src = ehNovaSample(inputImg.texture, uv);
+    float maxA = 0.0;
+    const int N = 16;
+    for (int i = 0; i < N; i++) {
+        float ang = float(i) * (6.28318530718 / float(N));
+        vec2 off = vec2(cos(ang), sin(ang)) * radius;
+        float a = ehNovaSample(inputImg.texture, uv + off).a;
+        maxA = max(maxA, a);
+    }
+    float ring = clamp(maxA - src.a, 0.0, 1.0);
+    ring = smoothstep(0.0, softness + 0.001, ring);
+    vec3 outline = tint.rgb * tint.a;
+    vec3 outCol = mix(src.rgb, outline, ring * opacity);
+    float outA = max(src.a, ring * opacity);
+    ehNovaOutput = vec4(outCol, outA);
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

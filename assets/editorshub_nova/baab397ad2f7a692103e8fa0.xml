@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.baab397ad2f7a692103e8fa0" name="Color Isolation" desc="Keeps the chosen hue vivid and desaturates the rest." category="color" tags="isolar,cor,hue,matiz,sin city,splash,color splash,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<color id="targetColor" label="Cor a manter" default="#CC2222FF" alpha="true"/>
+<spinner id="tolerance" label="Tolerância (°)" min="1.0" max="180.0" step="1.0" snap="0.0" default="30.0"/>
+<spinner id="softness" label="Suavidade (°)" min="0.0" max="90.0" step="1.0" snap="0.0" default="20.0"/>
+<spinner id="minSat" label="Mínimo de saturação" min="0.0" max="1.0" step="0.01" snap="0.0" default="0.15"/>
+<spinner id="strength" label="Strength" min="0.0" max="1.0" step="0.01" snap="0.0" default="1.0"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+
+
+float matiz(vec3 c) {
+    float mx = max(c.r, max(c.g, c.b));
+    float mn = min(c.r, min(c.g, c.b));
+    float delta = mx - mn;
+    if (delta < 1e-5) return 0.0;
+    float h;
+    if (mx == c.r)      h = mod((c.g - c.b) / delta, 6.0);
+    else if (mx == c.g) h = (c.b - c.r) / delta + 2.0;
+    else                h = (c.r - c.g) / delta + 4.0;
+    return h * 60.0;
+}
+
+
+float saturacao(vec3 c) {
+    float mx = max(c.r, max(c.g, c.b));
+    float mn = min(c.r, min(c.g, c.b));
+    return mx < 1e-5 ? 0.0 : (mx - mn) / mx;
+}
+
+
+float luma(vec3 c) {
+    return dot(c, vec3(0.2126, 0.7152, 0.0722));
+}
+
+
+float distanciaDeMatiz(float a, float b) {
+    float d = abs(a - b);
+    return min(d, 360.0 - d);
+}
+
+void ehNovaMain() {
+    vec4 original = ehNovaSample(inputImg.texture, acScreenNorm);
+
+    float hDoPixel = matiz(original.rgb);
+    float hAlvo = matiz(targetColor.rgb);
+    float d = distanciaDeMatiz(hDoPixel, hAlvo);
+
+
+    float dentro = 1.0 - smoothstep(tolerance, tolerance + max(softness, 1e-4), d);
+
+
+    float temCor = smoothstep(minSat, minSat + 0.1, saturacao(original.rgb));
+    dentro *= temCor;
+
+    vec3 cinza = vec3(luma(original.rgb));
+    vec3 pintado = mix(cinza, original.rgb, dentro);
+
+    vec3 cor = mix(original.rgb, pintado, strength);
+
+    ehNovaOutput = vec4(cor, original.a);
+}
+
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

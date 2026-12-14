@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.0605de511bc606a4c787cee5" name="Flux Texture (Ultra Motion)" desc="Domain-warped marble-like texture flowing over time." category="generate" tags="ultramotion,flux,marble,warp,procedural,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="scale" label="Scale" min="0.5" max="16.0" step="0.1" default="4.0"/>
+<spinner id="warp" label="Distortion" min="0.0" max="2.0" step="0.01" default="0.5"/>
+<spinner id="speed" label="Speed" min="0.0" max="2.0" step="0.01" default="0.3"/>
+<spinner id="blend" label="Mix" min="0.0" max="1.0" step="0.01" default="0.5"/>
+<color id="colorA" label="Color A" default="#ffffeecc" alpha="true"/>
+<color id="colorB" label="Color B" default="#ff443322" alpha="true"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+float h12(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+float vnoise(vec2 p) {
+    vec2 i = floor(p); vec2 f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(h12(i), h12(i + vec2(1,0)), u.x),
+               mix(h12(i + vec2(0,1)), h12(i + vec2(1,1)), u.x), u.y);
+}
+float fbm(vec2 p) {
+    float v = 0.0; float a = 0.5;
+    for (int i = 0; i < 4; i++) { v += a * vnoise(p); p *= 2.0; a *= 0.5; }
+    return v;
+}
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec4 src = ehNovaSample(inputImg.texture, uv);
+    vec2 p = uv * scale + vec2(acTime * speed, 0.0);
+    vec2 q = vec2(fbm(p), fbm(p + vec2(5.2, 1.3)));
+    float n = fbm(p + warp * q);
+    vec3 marble = mix(colorA.rgb * colorA.a, colorB.rgb * colorB.a, n);
+    vec3 col = mix(src.rgb, marble, blend);
+    ehNovaOutput = vec4(col, src.a);
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

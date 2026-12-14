@@ -381,7 +381,7 @@
     const/4 v1, 0x5
 
     .line 19
-    const/4 v2, 0x6
+    const/16 v2, 0xd
 
     new-array v2, v2, [Ljava/lang/String;
 
@@ -408,6 +408,48 @@
     const/4 v3, 0x5
 
     const-string v4, "3D Graph"
+
+    aput-object v4, v2, v3
+
+    const/4 v3, 0x6
+
+    const-string v4, "Import 3D Model"
+
+    aput-object v4, v2, v3
+
+    const/4 v3, 0x7
+
+    const-string v4, "Scene Lighting"
+
+    aput-object v4, v2, v3
+
+    const/16 v3, 0x8
+
+    const-string v4, "Environment"
+
+    aput-object v4, v2, v3
+
+    const/16 v3, 0x9
+
+    const-string v4, "Save 3D Scene"
+
+    aput-object v4, v2, v3
+
+    const/16 v3, 0xa
+
+    const-string v4, "Open 3D Scene"
+
+    aput-object v4, v2, v3
+
+    const/16 v3, 0xb
+
+    const-string v4, "Export 3D Model"
+
+    aput-object v4, v2, v3
+
+    const/16 v3, 0xc
+
+    const-string v4, "Export 3D Video"
 
     aput-object v4, v2, v3
 

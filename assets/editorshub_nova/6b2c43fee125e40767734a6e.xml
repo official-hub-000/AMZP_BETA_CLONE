@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.6b2c43fee125e40767734a6e" name="360° Floor Grid (Ultra Motion)" desc="Perspective grid receding to the horizon — infinite floor." category="generate" tags="ultramotion,grid,floor,perspective,synthwave,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="horizon" label="Horizon" min="0.0" max="1.0" step="0.01" default="0.5"/>
+<spinner id="density" label="Density" min="4.0" max="60.0" step="1.0" default="20.0"/>
+<spinner id="speed" label="Speed" min="-4.0" max="4.0" step="0.05" default="0.5"/>
+<spinner id="thick" label="Thickness" min="0.002" max="0.1" step="0.001" default="0.02"/>
+<color id="color" label="Color" default="#ffff40aa" alpha="true"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec4 src = ehNovaSample(inputImg.texture, uv);
+    if (uv.y < horizon) { ehNovaOutput = src; return; }
+    float yAbove = (uv.y - horizon) / max(1.0 - horizon, 0.001);
+    float z = 1.0 / max(yAbove, 0.001);
+    float u = (uv.x - 0.5) * z;
+    float v = z + acTime * speed;
+    vec2 g = fract(vec2(u, v) * density * 0.1);
+    float line = smoothstep(thick, 0.0, min(min(g.x, 1.0 - g.x), min(g.y, 1.0 - g.y)));
+    float fade = smoothstep(1.0, 0.1, yAbove);
+    vec3 col = src.rgb + color.rgb * color.a * line * fade;
+    ehNovaOutput = vec4(col, max(src.a, line * fade));
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

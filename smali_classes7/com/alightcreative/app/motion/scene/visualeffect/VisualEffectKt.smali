@@ -7177,6 +7177,13 @@
     move-result-object p0
 
     :gmcond
+    if-nez p0, :eh_nova_done
+
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubNovaEffects;->resolve(Ljava/lang/String;)Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;
+
+    move-result-object p0
+
+    :eh_nova_done
     return-object p0
 .end method
 

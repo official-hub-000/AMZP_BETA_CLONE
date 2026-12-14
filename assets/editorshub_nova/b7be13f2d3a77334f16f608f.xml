@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.b7be13f2d3a77334f16f608f" name="Invert (AM)" desc="Inverts the red, green and blue channels of the layer, each one on its own (Alight Motion's Invert)." category="color" tags="inverter,negativo,invert,canal,vermelho,verde,azul,alight motion,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<switch id="invertRed" label="Invert Red" default="true"/>
+<switch id="invertGreen" label="Invert Green" default="true"/>
+<switch id="invertBlue" label="Invert Blue" default="true"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+void ehNovaMain() {
+    vec4 c = ehNovaSample(inputImg.texture, acScreenNorm);
+
+    if (invertRed) c.r = 1.0 - c.r;
+    if (invertGreen) c.g = 1.0 - c.g;
+    if (invertBlue) c.b = 1.0 - c.b;
+    ehNovaOutput = c;
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>

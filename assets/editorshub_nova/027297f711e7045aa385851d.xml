@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<effect id="editorshub.nova.027297f711e7045aa385851d" name="Bloom Threshold (Ultra Motion)" desc="Classic bloom — extracts above-threshold highlights, blurs and adds." category="stylize" tags="ultramotion,bloom,threshold,glow,hdr,editorshub,nova-port">
+<params>
+<texture id="inputImg" srcType="content"/>
+<spinner id="threshold" label="Threshold" min="0.0" max="1.0" step="0.01" default="0.65"/>
+<spinner id="radius" label="Radius" min="0.005" max="0.08" step="0.001" default="0.025"/>
+<spinner id="intensity" label="Intensity" min="0.0" max="3.0" step="0.05" default="1.0"/>
+</params>
+<shader type="fragment" precision="high"><![CDATA[
+vec4 ehNovaOutput;
+vec4 ehNovaSample(sampler2D tex, vec2 uv) {
+    vec4 c = texture2DCv(tex, uv);
+    return c.a > 0.00001 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+}
+
+const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
+
+void ehNovaMain() {
+    vec2 uv = acScreenNorm;
+    vec4 src = ehNovaSample(inputImg.texture, uv);
+    vec3 acc = vec3(0.0);
+    const int N = 24;
+    for (int i = 0; i < N; i++) {
+        float a = float(i) * (6.28318530718 / float(N));
+        for (int k = 1; k <= 2; k++) {
+            float r = float(k) * 0.5 * radius;
+            vec3 c = ehNovaSample(inputImg.texture, uv + vec2(cos(a), sin(a)) * r).rgb;
+            float g = smoothstep(threshold, 1.0, dot(c, LUMA));
+            acc += c * g;
+        }
+    }
+    acc /= float(N * 2);
+    ehNovaOutput = vec4(src.rgb + acc * intensity * 2.0, src.a);
+}
+
+void main() {
+    ehNovaOutput = vec4(0.0);
+    ehNovaMain();
+    vec4 c = clamp(ehNovaOutput, 0.0, 1.0);
+    gl_FragColor = vec4(c.rgb * c.a, c.a);
+}
+
+]]></shader>
+</effect>
