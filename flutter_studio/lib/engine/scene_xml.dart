@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui';
 import 'package:xml/xml.dart';
+import 'package:xml/xml_events.dart' as events;
 import 'project.dart';
 
 /// Independent, bounded converter for scene XML shape/transform records.
@@ -16,7 +17,22 @@ class SceneXml {
       throw const FormatException('XML is oversized, binary or contains a prohibited document type/entity declaration');
     }
     late XmlDocument document;
-    try { document = XmlDocument.parse(source); }
+    try {
+      // Bound the lazy token stream before constructing a nested document.
+      // A post-parse depth check alone would be too late for hostile nesting.
+      var depth = 0, count = 0;
+      for (final event in events.parseEvents(source)) {
+        if (++count > 50000) throw const FormatException('XML event limit exceeded');
+        if (event is events.XmlDoctypeEvent || event is events.XmlProcessingEvent) {
+          throw const FormatException('XML document types and processing instructions are not allowed');
+        }
+        if (event is events.XmlStartElementEvent) {
+          if (depth + 1 > 60) throw const FormatException('XML nesting limit exceeded');
+          if (!event.isSelfClosing) depth++;
+        } else if (event is events.XmlEndElementEvent) { depth--; }
+      }
+      document = XmlDocument.parse(source);
+    }
     on XmlException catch (e) { throw FormatException('Malformed project XML: $e'); }
     final pending = <(XmlNode, int)>[(document, 0)];
     final scenes = <XmlElement>[];
@@ -211,14 +227,14 @@ class _Property {
     if (keys.isEmpty) return base;
     if (t <= keys.first.t) return keys.first.value;
     if (t >= keys.last.t) return keys.last.value;
-    for (var i=1; i<keys.length; i++) {
-      final b=keys[i], a=keys[i-1];
-      if (t <= b.t) {
-        final eased = b.incoming((t-a.t)/(b.t-a.t));
-        return [for (var j=0; j<a.value.length; j++) a.value[j] + (b.value[j]-a.value[j])*eased];
-      }
+    var low = 1, high = keys.length - 1;
+    while (low < high) {
+      final middle = (low + high) ~/ 2;
+      if (keys[middle].t < t) { low = middle + 1; } else { high = middle; }
     }
-    return keys.last.value;
+    final b = keys[low], a = keys[low-1];
+    final eased = b.incoming((t-a.t)/(b.t-a.t));
+    return [for (var j=0; j<a.value.length; j++) a.value[j] + (b.value[j]-a.value[j])*eased];
   }
 }
 

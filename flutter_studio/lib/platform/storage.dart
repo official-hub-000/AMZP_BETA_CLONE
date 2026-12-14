@@ -43,7 +43,8 @@ class StudioStorage {
   Future<StudioProject?> readSceneXml() async {
     final bytes = await channel.invokeMethod<Uint8List>('readSceneXml');
     if (bytes == null) return null;
-    if (bytes.length > SceneXml.maxBytes) throw const FormatException('XML exceeds 4 MiB');
+    if (bytes.length > SceneXml.maxBytes)
+      throw const FormatException('XML exceeds 4 MiB');
     return SceneXml.decode(utf8.decode(bytes), id: newId());
   }
 

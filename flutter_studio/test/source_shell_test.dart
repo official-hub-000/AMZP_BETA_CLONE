@@ -72,8 +72,20 @@ void main() {
       expect(find.byKey(const ValueKey('edit-profile')), findsNothing);
       await tester.tap(find.byKey(const ValueKey('nav-2')));
       await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(find.text('Light'), 150, scrollable: find.descendant(of: find.byKey(const PageStorageKey('mockup-settings')), matching: find.byType(Scrollable)).first);
-      await Scrollable.ensureVisible(tester.element(find.text('Light')), alignment: .25);
+      await tester.scrollUntilVisible(
+        find.text('Light'),
+        150,
+        scrollable: find
+            .descendant(
+              of: find.byKey(const PageStorageKey('mockup-settings')),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await Scrollable.ensureVisible(
+        tester.element(find.text('Light')),
+        alignment: .25,
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Light'));
       await tester.pumpAndSettle();
@@ -123,9 +135,21 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('nav-2')));
     await tester.pumpAndSettle();
     failSave = true;
-    await tester.scrollUntilVisible(find.text('Light'), 150, scrollable: find.descendant(of: find.byKey(const PageStorageKey('mockup-settings')), matching: find.byType(Scrollable)).first);
-      await Scrollable.ensureVisible(tester.element(find.text('Light')), alignment: .25);
-      await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Light'),
+      150,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const PageStorageKey('mockup-settings')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await Scrollable.ensureVisible(
+      tester.element(find.text('Light')),
+      alignment: .25,
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Light'));
     await tester.pumpAndSettle();
     expect(savedPreferences, before);

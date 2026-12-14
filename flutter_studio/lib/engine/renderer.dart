@@ -183,8 +183,11 @@ class SceneRenderer {
           (px * px / (halfW * halfW) + py * py / (halfH * halfH)) > 1)
         continue;
       if (layer.kind == LayerKind.rectangle &&
-          !RRect.fromRectAndRadius(Rect.fromLTRB(-halfW,-halfH,halfW,halfH),
-            Radius.circular(layer.cornerRadius)).contains(Offset(px,py))) continue;
+          !RRect.fromRectAndRadius(
+            Rect.fromLTRB(-halfW, -halfH, halfW, halfH),
+            Radius.circular(layer.cornerRadius),
+          ).contains(Offset(px, py)))
+        continue;
       if (layer.mask == LayerMask.roundedRectangle &&
           !RRect.fromRectAndRadius(
             Rect.fromLTRB(-halfW, -halfH, halfW, halfH),

@@ -54,7 +54,11 @@ class Pose {
     x: x ?? this.x,
     y: y ?? this.y,
     scale: scale ?? this.scale,
-    scaleY: scaleY ?? (this.scaleY == null ? null : this.scaleY! * (scale ?? this.scale) / this.scale),
+    scaleY:
+        scaleY ??
+        (this.scaleY == null
+            ? null
+            : this.scaleY! * (scale ?? this.scale) / this.scale),
     rotation: rotation ?? this.rotation,
     opacity: opacity ?? this.opacity,
   );
@@ -62,7 +66,9 @@ class Pose {
     x: a.x + (b.x - a.x) * t,
     y: a.y + (b.y - a.y) * t,
     scale: a.scale + (b.scale - a.scale) * t,
-    scaleY: a.scaleY == null && b.scaleY == null ? null : a.verticalScale + (b.verticalScale - a.verticalScale) * t,
+    scaleY: a.scaleY == null && b.scaleY == null
+        ? null
+        : a.verticalScale + (b.verticalScale - a.verticalScale) * t,
     rotation: a.rotation + (b.rotation - a.rotation) * t,
     opacity: a.opacity + (b.opacity - a.opacity) * t,
   );
@@ -78,7 +84,9 @@ class Pose {
     x: _d(j['x'], .5),
     y: _d(j['y'], .5),
     scale: _d(j['scale'], 1).clamp(.05, 10),
-    scaleY: j.containsKey('scaleY') ? _strictDouble(j['scaleY'], .05, 10, 'Vertical scale') : null,
+    scaleY: j.containsKey('scaleY')
+        ? _strictDouble(j['scaleY'], .05, 10, 'Vertical scale')
+        : null,
     rotation: _d(j['rotation'], 0),
     opacity: _d(j['opacity'], 1).clamp(0, 1),
   );
@@ -135,7 +143,10 @@ class SceneLayer {
   LayerBlend blend;
   LayerMask mask;
   double brightness, contrast, saturation, cornerRadius;
-  bool get requiresSchema4 => cornerRadius != 16 || pose.scaleY != null || keys.values.any((p) => p.scaleY != null);
+  bool get requiresSchema4 =>
+      cornerRadius != 16 ||
+      pose.scaleY != null ||
+      keys.values.any((p) => p.scaleY != null);
   final Map<int, SegmentEasing> easing;
   Pose pose;
   final SplayTreeMap<int, Pose> keys;
@@ -147,8 +158,11 @@ class SceneLayer {
     final a = keys.lastKeyBefore(frame), b = keys.firstKeyAfter(frame);
     if (a == null) return keys[keys.firstKey()]!;
     if (b == null) return keys[keys.lastKey()]!;
-    return Pose.lerp(keys[a]!, keys[b]!,
-      easeSegment(easing[a] ?? SegmentEasing.linear, (frame-a)/(b-a)));
+    return Pose.lerp(
+      keys[a]!,
+      keys[b]!,
+      easeSegment(easing[a] ?? SegmentEasing.linear, (frame - a) / (b - a)),
+    );
   }
 
   void setPose(int frame, Pose value) {
@@ -219,7 +233,9 @@ class SceneLayer {
       brightness: _d(j['brightness'], 0).clamp(-1, 1),
       contrast: _d(j['contrast'], 1).clamp(0, 2),
       saturation: _d(j['saturation'], 1).clamp(0, 2),
-      cornerRadius: j.containsKey('cornerRadius') ? _strictDouble(j['cornerRadius'], 0, 3840, 'Corner radius') : 16,
+      cornerRadius: j.containsKey('cornerRadius')
+          ? _strictDouble(j['cornerRadius'], 0, 3840, 'Corner radius')
+          : 16,
       easing: (j['easing'] as Map? ?? {}).map((frame, value) {
         final index = int.tryParse('$frame');
         if (index == null || index < 0)
@@ -253,11 +269,17 @@ class StudioProject {
   Color background;
   final List<SceneLayer> layers;
   static const maxLayers = 1000, maxSceneTriangles = 32768;
-  bool canAppend({Mesh3? mesh}) => layers.length < maxLayers &&
-    layers.fold<int>(0, (n, l) => n + (l.mesh?.triangles.length ?? 0)) +
-      (mesh?.triangles.length ?? 0) <= maxSceneTriangles;
+  bool canAppend({Mesh3? mesh}) =>
+      layers.length < maxLayers &&
+      layers.fold<int>(0, (n, l) => n + (l.mesh?.triangles.length ?? 0)) +
+              (mesh?.triangles.length ?? 0) <=
+          maxSceneTriangles;
   Map<String, dynamic> toJson() => {
-    'schema': layers.any((l) => l.requiresSchema4) ? 4 : layers.any((l) => l.kind == LayerKind.mesh) ? 3 : 2,
+    'schema': layers.any((l) => l.requiresSchema4)
+        ? 4
+        : layers.any((l) => l.kind == LayerKind.mesh)
+        ? 3
+        : 2,
     'id': id,
     'name': name,
     'width': width,
@@ -270,7 +292,10 @@ class StudioProject {
   String encode() => jsonEncode(toJson());
   factory StudioProject.decode(String source) {
     final j = jsonDecode(source) as Map<String, dynamic>;
-    if (j['schema'] != 1 && j['schema'] != 2 && j['schema'] != 3 && j['schema'] != 4)
+    if (j['schema'] != 1 &&
+        j['schema'] != 2 &&
+        j['schema'] != 3 &&
+        j['schema'] != 4)
       throw FormatException(
         'Unsupported project version; original saved file was not changed',
       );
@@ -292,7 +317,8 @@ class StudioProject {
     }
     if (j['layers'] is! List || (j['layers'] as List).length > maxLayers)
       throw const FormatException('Invalid scene layer count');
-    if (j['schema'] != 3 && j['schema'] != 4 &&
+    if (j['schema'] != 3 &&
+        j['schema'] != 4 &&
         (j['layers'] as List).any(
           (l) => l is Map && (l['kind'] == 'mesh' || l.containsKey('mesh')),
         )) {
@@ -312,10 +338,17 @@ class StudioProject {
     }
     if (j['schema'] != 4) {
       for (final raw in j['layers'] as List) {
-        if (raw is Map && (raw.containsKey('cornerRadius') ||
-          (raw['pose'] is Map && (raw['pose'] as Map).containsKey('scaleY')) ||
-          (raw['keys'] is Map && (raw['keys'] as Map).values.any((p) => p is Map && p.containsKey('scaleY'))))) {
-          throw const FormatException('Independent scale and shape geometry require schema 4');
+        if (raw is Map &&
+            (raw.containsKey('cornerRadius') ||
+                (raw['pose'] is Map &&
+                    (raw['pose'] as Map).containsKey('scaleY')) ||
+                (raw['keys'] is Map &&
+                    (raw['keys'] as Map).values.any(
+                      (p) => p is Map && p.containsKey('scaleY'),
+                    )))) {
+          throw const FormatException(
+            'Independent scale and shape geometry require schema 4',
+          );
         }
       }
     }

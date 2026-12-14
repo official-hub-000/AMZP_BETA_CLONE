@@ -111,7 +111,7 @@ class _StudioHomeState extends State<StudioHome> {
   List<StudioProject> projects = [];
   String? error;
   String query = '', toolQuery = '', category = 'All';
-  bool loading = true, importing = false, recentExpanded = false;
+  bool loading = true, importing = false, reviewingXml = false, recentExpanded = false;
   int tab = 0;
   @override
   void initState() {
@@ -124,9 +124,12 @@ class _StudioHomeState extends State<StudioHome> {
     super.didUpdateWidget(oldWidget);
     // The persistent error/retry field can be above a scrolled settings panel.
     // Surface new failures immediately as well; never imply a failed write saved.
-    if (widget.preferencesError != null && widget.preferencesError != oldWidget.preferencesError) {
+    if (widget.preferencesError != null &&
+        widget.preferencesError != oldWidget.preferencesError) {
       final message = widget.preferencesError!;
-      WidgetsBinding.instance.addPostFrameCallback((_) { if (mounted) notice(message); });
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) notice(message);
+      });
     }
   }
 
@@ -239,22 +242,35 @@ class _StudioHomeState extends State<StudioHome> {
     try {
       final scene = await storage.readSceneXml();
       if (scene == null || !mounted) return;
-      final accept = await showDialog<bool>(context: context, builder: (c) => AlertDialog(
-        title: const Text('Review XML scene'),
-        content: Text('${scene.name}\n${scene.width} × ${scene.height} · ${scene.fps} fps\n${scene.layers.length} shape layers · ${scene.frames} frames\n\nThis converter accepts supported shape geometry and transform animation only. Unsupported layer types, effects and media references reject the whole import rather than silently dropping them. A new independent project will be created; existing drafts will not be replaced.'),
-        scrollable: true,
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Import scene')),
-        ],
-      ));
+      setState(() => reviewingXml = true);
+      final accept = await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: const Text('Review XML scene'),
+          content: Text(
+            '${scene.name}\n${scene.width} × ${scene.height} · ${scene.fps} fps\n${scene.layers.length} shape layers · ${scene.frames} frames\n\nThis converter accepts supported shape geometry and transform animation only. Unsupported layer types, effects and media references reject the whole import rather than silently dropping them. A new independent project will be created; existing drafts will not be replaced.',
+          ),
+          scrollable: true,
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(c, false),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(c, true),
+              child: const Text('Import scene'),
+            ),
+          ],
+        ),
+      );
       if (accept != true || !mounted) return;
+      setState(() => reviewingXml = false);
       await storage.save(scene);
       if (mounted) await open(scene);
     } catch (e) {
       notice('XML import failed; existing drafts were not changed: $e');
     } finally {
-      if (mounted) setState(() => importing = false);
+      if (mounted) setState(() { importing = false; reviewingXml = false; });
     }
   }
 
@@ -430,7 +446,7 @@ class _StudioHomeState extends State<StudioHome> {
                 ),
               ),
             ),
-          if (importing)
+          if (importing && !reviewingXml)
             Padding(
               padding: EdgeInsets.only(top: 12),
               child: LinearProgressIndicator(),
