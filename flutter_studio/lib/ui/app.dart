@@ -151,7 +151,7 @@ class _StudioHomeState extends State<StudioHome> {
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      builder: (_) => NewProjectDialog(photo: photo, asSheet: true),
+      builder: (_) => NewProjectDialog(photo: photo, asSheet: true, defaults: widget.preferences),
     );
     if (project == null || !mounted) return;
     if (initialLayer != null)
@@ -687,22 +687,59 @@ class _StudioHomeState extends State<StudioHome> {
     'The v174 download manager has not been rebuilt. No legacy files are read or changed.',
     null,
   );
-  Future<void> show3d() => showV174Sheet(context, title: '3D Labs', children: (c) => [
-    const Text('Flat-shaded geometry: create a cube or import a convex geometry-only Wavefront OBJ. UV textures, external materials, GLB and FBX are not supported. Triangle sorting is not a GPU depth buffer.'),
-    ListTile(leading: Icon(V174Icons.named('cube')), title: const Text('Create 3D cube'), onTap: () { Navigator.pop(c); createMeshProject(Mesh3.cube()); }),
-    ListTile(leading: Icon(V174Icons.named('arrow_down_doc')), title: const Text('Import 3D OBJ (geometry only)'), onTap: () async {
-      Navigator.pop(c);
-      try { final mesh = await storage.importObj(); if (mesh != null && mounted) await createMeshProject(mesh); }
-      catch (e) { notice('OBJ import failed; no project was created. $e'); }
-    }),
-  ]);
+  Future<void> show3d() => showV174Sheet(
+    context,
+    title: '3D Labs',
+    children: (c) => [
+      const Text(
+        'Flat-shaded geometry: create a cube or import a convex geometry-only Wavefront OBJ. UV textures, external materials, GLB and FBX are not supported. Triangle sorting is not a GPU depth buffer.',
+      ),
+      ListTile(
+        leading: Icon(V174Icons.named('cube')),
+        title: const Text('Create 3D cube'),
+        onTap: () {
+          Navigator.pop(c);
+          createMeshProject(Mesh3.cube());
+        },
+      ),
+      ListTile(
+        leading: Icon(V174Icons.named('arrow_down_doc')),
+        title: const Text('Import 3D OBJ (geometry only)'),
+        onTap: () async {
+          Navigator.pop(c);
+          try {
+            final mesh = await storage.importObj();
+            if (mesh != null && mounted) await createMeshProject(mesh);
+          } catch (e) {
+            notice('OBJ import failed; no project was created. $e');
+          }
+        },
+      ),
+    ],
+  );
 
   Future<void> createMeshProject(Mesh3 mesh) async {
-    final p = StudioProject(id: newId(), name: '3D scene', layers: [
-      SceneLayer(id: newId(), kind: LayerKind.mesh, name: '3D model', mesh: mesh, end: 150, width: .8, height: .8),
-    ]);
-    try { await storage.save(p); if (mounted) await open(p); }
-    catch (e) { notice('Could not save 3D scene: $e'); }
+    final p = StudioProject(
+      id: newId(),
+      name: '3D scene',
+      layers: [
+        SceneLayer(
+          id: newId(),
+          kind: LayerKind.mesh,
+          name: '3D model',
+          mesh: mesh,
+          end: 150,
+          width: .8,
+          height: .8,
+        ),
+      ],
+    );
+    try {
+      await storage.save(p);
+      if (mounted) await open(p);
+    } catch (e) {
+      notice('Could not save 3D scene: $e');
+    }
   }
 
   void showWorkspace(String title, String explanation, VoidCallback? action) {
@@ -943,6 +980,25 @@ class _StudioHomeState extends State<StudioHome> {
     );
   }
 
+  bool savingDefaults = false;
+  Widget defaultChoice<T>(String title, List<T> choices, T selected,
+      StudioPreferences Function(T) apply, String Function(T) label) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 8),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Text(title, style: const TextStyle(fontSize: 15)),
+      const SizedBox(height: 8),
+      Wrap(spacing: 6, runSpacing: 6, children: [for (final value in choices)
+        ChoiceChip(label: Text(label(value)), selected: selected == value,
+          onSelected: savingDefaults || widget.onPreferences == null ? null : (_) async {
+            setState(() => savingDefaults = true);
+            try { await widget.onPreferences!(apply(value)); }
+            catch (e) { notice('Could not save project defaults: $e'); }
+            finally { if (mounted) setState(() => savingDefaults = false); }
+          }),
+      ]),
+    ]),
+  );
+
   Widget settings() {
     final c = Theme.of(context).colorScheme;
     return ListView(
@@ -958,6 +1014,18 @@ class _StudioHomeState extends State<StudioHome> {
             child: const Text('Retry local settings'),
           ),
         ],
+        sectionLabel('NEW PROJECT DEFAULTS'),
+        StudioPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          defaultChoice<String>('Aspect ratio', StudioPreferences.aspects, widget.preferences.aspect,
+            (v) => widget.preferences.copyWith(aspect: v), (v) => v),
+          const Divider(),
+          defaultChoice<int>('Resolution', StudioPreferences.resolutions, widget.preferences.resolution,
+            (v) => widget.preferences.copyWith(resolution: v), (v) => v == 2160 ? '4K' : '${v}p'),
+          const Divider(),
+          defaultChoice<int>('Frames per second', StudioPreferences.frameRates, widget.preferences.fps,
+            (v) => widget.preferences.copyWith(fps: v), (v) => '$v'),
+        ])),
+        const SizedBox(height: 24),
         sectionLabel('APPEARANCE'),
         StudioPanel(
           padding: EdgeInsets.zero,
@@ -1139,7 +1207,8 @@ class _StudioHomeState extends State<StudioHome> {
 int mathMin(int a, int b) => a < b ? a : b;
 
 class NewProjectDialog extends StatefulWidget {
-  const NewProjectDialog({super.key, this.photo = false, this.asSheet = false});
+  const NewProjectDialog({super.key, this.photo = false, this.asSheet = false, this.defaults = const StudioPreferences()});
+  final StudioPreferences defaults;
   final bool photo, asSheet;
   @override
   State<NewProjectDialog> createState() => _NewProjectDialogState();
@@ -1148,12 +1217,15 @@ class NewProjectDialog extends StatefulWidget {
 class _NewProjectDialogState extends State<NewProjectDialog> {
   final name = TextEditingController(text: 'Untitled scene');
   late int aspect;
-  int fps = 30, seconds = 5;
+  late int fps, resolution;
+  int seconds = 5;
   Color background = StudioDesign.graphite;
   @override
   void initState() {
     super.initState();
-    aspect = widget.photo ? 2 : 0;
+    aspect = widget.photo ? 2 : StudioPreferences.aspects.indexOf(widget.defaults.aspect);
+    resolution = widget.defaults.resolution;
+    fps = widget.defaults.fps;
   }
 
   @override
@@ -1165,7 +1237,7 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
-    final dims = [(1280, 720), (720, 1280), (720, 720), (720, 900)][aspect];
+    final dims = StudioPreferences.dimensions(StudioPreferences.aspects[aspect], resolution);
     final form = ConstrainedBox(
       constraints: BoxConstraints(
         maxWidth: 460,
@@ -1286,6 +1358,15 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
                     ),
                   ),
                   SizedBox(height: 16),
+                  DropdownButtonFormField<int>(
+                    key: const ValueKey('project-resolution'),
+                    initialValue: resolution,
+                    decoration: const InputDecoration(labelText: 'Resolution'),
+                    items: [for (final v in StudioPreferences.resolutions)
+                      DropdownMenuItem(value: v, child: Text(v == 2160 ? '4K' : '${v}p'))],
+                    onChanged: (v) { if (v != null) setState(() => resolution = v); },
+                  ),
+                  const SizedBox(height: 12),
                   StudioPanel(
                     child: Row(
                       children: [
@@ -1293,7 +1374,7 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
                         SizedBox(width: 12),
                         Expanded(
                           child: Text(
-                            '${dims.$1} × ${dims.$2} pixels\n720p-class canvas',
+                            '${dims.$1} × ${dims.$2} pixels',
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
                         ),
@@ -1313,8 +1394,9 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
                   SizedBox(height: 10),
                   SegmentedButton<int>(
                     segments: [
-                      ButtonSegment(value: 24, label: Text('24 fps')),
-                      ButtonSegment(value: 30, label: Text('30 fps')),
+                      ButtonSegment(value: 24, label: Text('24')),
+                      ButtonSegment(value: 30, label: Text('30')),
+                      ButtonSegment(value: 60, label: Text('60')),
                     ],
                     selected: {fps},
                     onSelectionChanged: (v) => setState(() => fps = v.single),

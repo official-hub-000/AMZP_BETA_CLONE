@@ -19,33 +19,69 @@ import 'package:flutterstudio/ui/editor.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  testWidgets('3D geometry persists, portable-restores and encodes real H264 frames', (tester) async {
-    final storage = StudioStorage();
-    final p = StudioProject(id: '999000333', name: '3D integration fixture', width: 128, height: 128, frames: 4, fps: 24,
-      layers: [SceneLayer(id: '1', kind: LayerKind.mesh, name: 'Cube', mesh: Mesh3.cube(), end: 4)]);
-    String? restoredId;
-    try {
-      await storage.save(p);
-      final saved = (await storage.loadProjects()).firstWhere((s) => s.id == p.id);
-      expect(saved.layers.single.mesh!.toJson(), p.layers.single.mesh!.toJson());
-      final restored = await storage.restorePortableBytes(await storage.portableBackup(p));
-      restoredId = restored.id;
-      expect(restored.id, isNot(p.id));
-      expect(restored.layers.single.mesh!.toJson(), p.layers.single.mesh!.toJson());
-      await storage.startVideo(p);
-      for (var f = 0; f < p.frames; f++) {
-        p.layers.single.mesh = p.layers.single.mesh!.copyWith(rotationY: f * 20.0);
-        final image = await SceneRenderer.rasterize(p, f, {});
-        try { final data = await image.toByteData(format: ui.ImageByteFormat.rawRgba); await storage.videoFrame(Uint8List.sublistView(data!), f); }
-        finally { image.dispose(); }
+  testWidgets(
+    '3D geometry persists, portable-restores and encodes real H264 frames',
+    (tester) async {
+      final storage = StudioStorage();
+      final p = StudioProject(
+        id: '999000333',
+        name: '3D integration fixture',
+        width: 128,
+        height: 128,
+        frames: 4,
+        fps: 24,
+        layers: [
+          SceneLayer(
+            id: '1',
+            kind: LayerKind.mesh,
+            name: 'Cube',
+            mesh: Mesh3.cube(),
+            end: 4,
+          ),
+        ],
+      );
+      String? restoredId;
+      try {
+        await storage.save(p);
+        final saved = (await storage.loadProjects()).firstWhere(
+          (s) => s.id == p.id,
+        );
+        expect(
+          saved.layers.single.mesh!.toJson(),
+          p.layers.single.mesh!.toJson(),
+        );
+        final restored = await storage.restorePortableBytes(
+          await storage.portableBackup(p),
+        );
+        restoredId = restored.id;
+        expect(restored.id, isNot(p.id));
+        expect(
+          restored.layers.single.mesh!.toJson(),
+          p.layers.single.mesh!.toJson(),
+        );
+        await storage.startVideo(p);
+        for (var f = 0; f < p.frames; f++) {
+          p.layers.single.mesh = p.layers.single.mesh!.copyWith(
+            rotationY: f * 20.0,
+          );
+          final image = await SceneRenderer.rasterize(p, f, {});
+          try {
+            final data = await image.toByteData(
+              format: ui.ImageByteFormat.rawRgba,
+            );
+            await storage.videoFrame(Uint8List.sublistView(data!), f);
+          } finally {
+            image.dispose();
+          }
+        }
+        expect((await storage.finishVideo()).length, greaterThan(1000));
+      } finally {
+        await storage.cancelVideo();
+        await storage.delete(p.id);
+        if (restoredId != null) await storage.delete(restoredId);
       }
-      expect((await storage.finishVideo()).length, greaterThan(1000));
-    } finally {
-      await storage.cancelVideo();
-      await storage.delete(p.id);
-      if (restoredId != null) await storage.delete(restoredId);
-    }
-  });
+    },
+  );
   testWidgets('real Android atomic document save/load/delete and H264 stream', (
     tester,
   ) async {
@@ -279,107 +315,113 @@ void main() {
       }
     },
   );
-  testWidgets(
-    'real Flutter create, add layer, close and reopen persisted scene',
-    (tester) async {
-      final storage = StudioStorage();
-      final priorPreferences = await storage.loadPreferences();
-      addTearDown(() => storage.savePreferences(priorPreferences));
-      await storage.savePreferences(const StudioPreferences());
-      final captureKey = GlobalKey();
-      await tester.pumpWidget(
-        RepaintBoundary(key: captureKey, child: const StudioApp()),
-      );
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-      await tester.tap(find.text('New project'));
-      await tester.pumpAndSettle();
-      await captureFlutter(tester, captureKey, 'creation');
-      await tester.tap(find.text('Video'));
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-      await tester.enterText(find.byType(TextField).last, 'Runtime fixture');
-      await tester.tap(find.widgetWithText(FilledButton, 'Create'));
-      // pumpAndSettle waits for frame animations, not asynchronous Android file
-      // IO. Wait for the actual editor route after the native save completes.
-      final editorDeadline = Stopwatch()..start();
-      while (find.byType(StudioEditor).evaluate().isEmpty &&
-          editorDeadline.elapsed < const Duration(seconds: 15)) {
-        await tester.pump(const Duration(milliseconds: 100));
-      }
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-      expect(find.byType(StudioEditor), findsOneWidget,
-        reason: 'Editor must open after successful native document save. Visible text: '
-          + tester.widgetList<Text>(find.byType(Text)).map((t) => t.data ?? '').join(' | '));
-      expect(
-        find.text('No layers yet — add a shape, text or photo.'),
-        findsOneWidget,
-      );
-      await tester.tap(find.byTooltip('Add layer'));
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-      await tester.tap(find.text('Rectangle'));
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-      expect(find.text('Rectangle 1'), findsWidgets);
-      await captureFlutter(tester, captureKey, 'editor');
-      await tester.tap(find.byTooltip('Save and close'));
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-      await tester.tap(find.text('Runtime fixture'));
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-      expect(find.text('Rectangle 1'), findsWidgets);
-      final persisted = (await storage.loadProjects()).firstWhere(
-        (p) => p.name == 'Runtime fixture',
-      );
-      expect(persisted.layers.length, 1);
-      expect(persisted.layers.single.kind, LayerKind.rectangle);
-      await tester.tap(find.byTooltip('Save and close'));
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-      // Let the real thumbnail rasterizer finish before capturing the Home page.
-      await Future<void>.delayed(const Duration(milliseconds: 250));
-      await tester.pumpAndSettle();
-      await captureFlutter(tester, captureKey, 'home-dark');
-      await tester.tap(find.text('Import').first);
-      await tester.pumpAndSettle();
-      expect(find.text('Template via link'), findsOneWidget);
-      expect(find.text('Multiple projects / ZIP / RAR'), findsOneWidget);
-      await captureFlutter(tester, captureKey, 'imports');
-      await tester.tap(find.byTooltip('Close Import'));
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-      await tester.tap(find.byKey(const ValueKey('nav-2')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Light'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('nav-0')));
-      await tester.pumpAndSettle();
-      await captureFlutter(tester, captureKey, 'home-light');
-      final savedPreferences = await storage.loadPreferences();
-      expect(savedPreferences.displayName, '');
-      expect(savedPreferences.mode, ThemeMode.light);
-      await tester.pumpWidget(const SizedBox.shrink());
-      await tester.pumpAndSettle();
-      await tester.pumpWidget(const StudioApp());
-      await tester.pumpAndSettle();
-      expect(find.text('Profile'), findsNothing);
-      expect(find.text('Community'), findsNothing);
-      expect(
-        Theme.of(
-          tester.element(find.byKey(const ValueKey('new-project'))),
-        ).brightness,
-        Brightness.light,
-      );
-      expect(tester.takeException(), isNull);
-      await tester.pumpWidget(const SizedBox.shrink());
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-      await storage.delete(persisted.id);
-    },
-  );
+  testWidgets('real Flutter create, add layer, close and reopen persisted scene', (
+    tester,
+  ) async {
+    final storage = StudioStorage();
+    final priorPreferences = await storage.loadPreferences();
+    addTearDown(() => storage.savePreferences(priorPreferences));
+    await storage.savePreferences(const StudioPreferences());
+    final captureKey = GlobalKey();
+    await tester.pumpWidget(
+      RepaintBoundary(key: captureKey, child: const StudioApp()),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text('New project'));
+    await tester.pumpAndSettle();
+    await captureFlutter(tester, captureKey, 'creation');
+    await tester.tap(find.text('Video'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tester.enterText(find.byType(TextField).last, 'Runtime fixture');
+    await tester.tap(find.widgetWithText(FilledButton, 'Create'));
+    // pumpAndSettle waits for frame animations, not asynchronous Android file
+    // IO. Wait for the actual editor route after the native save completes.
+    final editorDeadline = Stopwatch()..start();
+    while (find.byType(StudioEditor).evaluate().isEmpty &&
+        editorDeadline.elapsed < const Duration(seconds: 15)) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(
+      find.byType(StudioEditor),
+      findsOneWidget,
+      reason:
+          'Editor must open after successful native document save. Visible text: ' +
+          tester
+              .widgetList<Text>(find.byType(Text))
+              .map((t) => t.data ?? '')
+              .join(' | '),
+    );
+    expect(
+      find.text('No layers yet — add a shape, text or photo.'),
+      findsOneWidget,
+    );
+    await tester.tap(find.byTooltip('Add layer'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text('Rectangle'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Rectangle 1'), findsWidgets);
+    await captureFlutter(tester, captureKey, 'editor');
+    await tester.tap(find.byTooltip('Save and close'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text('Runtime fixture'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Rectangle 1'), findsWidgets);
+    final persisted = (await storage.loadProjects()).firstWhere(
+      (p) => p.name == 'Runtime fixture',
+    );
+    expect(persisted.layers.length, 1);
+    expect(persisted.layers.single.kind, LayerKind.rectangle);
+    await tester.tap(find.byTooltip('Save and close'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    // Let the real thumbnail rasterizer finish before capturing the Home page.
+    await Future<void>.delayed(const Duration(milliseconds: 250));
+    await tester.pumpAndSettle();
+    await captureFlutter(tester, captureKey, 'home-dark');
+    await tester.tap(find.text('Import').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Template via link'), findsOneWidget);
+    expect(find.text('Multiple projects / ZIP / RAR'), findsOneWidget);
+    await captureFlutter(tester, captureKey, 'imports');
+    await tester.tap(find.byTooltip('Close Import'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byKey(const ValueKey('nav-2')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Light'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('nav-0')));
+    await tester.pumpAndSettle();
+    await captureFlutter(tester, captureKey, 'home-light');
+    final savedPreferences = await storage.loadPreferences();
+    expect(savedPreferences.displayName, '');
+    expect(savedPreferences.mode, ThemeMode.light);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(const StudioApp());
+    await tester.pumpAndSettle();
+    expect(find.text('Profile'), findsNothing);
+    expect(find.text('Community'), findsNothing);
+    expect(
+      Theme.of(
+        tester.element(find.byKey(const ValueKey('new-project'))),
+      ).brightness,
+      Brightness.light,
+    );
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await storage.delete(persisted.id);
+  });
 }
 
 Future<void> captureFlutter(

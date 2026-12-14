@@ -86,7 +86,7 @@ void main() {
       await tester.tap(find.text('3D Labs'));
       await tester.pumpAndSettle();
       expect(find.textContaining('UV textures'), findsOneWidget);
-    expect(find.text('Create 3D cube'), findsOneWidget);
+      expect(find.text('Create 3D cube'), findsOneWidget);
       await tester.tap(find.byTooltip('Close 3D Labs'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Downloads'));

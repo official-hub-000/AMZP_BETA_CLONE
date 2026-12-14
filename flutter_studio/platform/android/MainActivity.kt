@@ -50,6 +50,9 @@ class MainActivity : FlutterActivity() {
                     require(value.getInt("schema")==1) { "Unknown preferences version" }
                     require(value.getString("displayName").length<=60) { "Display name too long" }
                     require(value.getString("theme") in listOf("system","light","dark")) { "Invalid theme" }
+                    if (value.has("aspect")) require(value.getString("aspect") in listOf("16:9","9:16","1:1","4:5")) { "Invalid aspect" }
+                    if (value.has("resolution")) require(value.getInt("resolution") in listOf(720,1080,2160)) { "Invalid resolution" }
+                    if (value.has("fps")) require(value.getInt("fps") in listOf(24,30,60)) { "Invalid frame rate" }
                     check(getSharedPreferences("studio-local", MODE_PRIVATE).edit().putString("preferences",json).commit()) { "Could not save preferences" }
                     null
                 }

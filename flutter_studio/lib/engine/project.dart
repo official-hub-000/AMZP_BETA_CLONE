@@ -192,7 +192,9 @@ class SceneLayer {
       name: j['name'] as String,
       text: j['text'] as String? ?? '',
       path: j['path'] as String?,
-      mesh: kind == LayerKind.mesh ? Mesh3.fromJson(Map<String, dynamic>.from(j['mesh'] as Map)) : null,
+      mesh: kind == LayerKind.mesh
+          ? Mesh3.fromJson(Map<String, dynamic>.from(j['mesh'] as Map))
+          : null,
       start: math.max(0, _i(j['start'], 0)),
       end: math.max(1, _i(j['end'], 150)),
       width: _d(j['width'], .45).clamp(.01, 4),
@@ -271,15 +273,24 @@ class StudioProject {
         'Project dimensions or duration outside supported limits',
       );
     }
-    if (j['layers'] is! List || (j['layers'] as List).length > 1000) throw const FormatException('Invalid scene layer count');
-    if (j['schema'] != 3 && (j['layers'] as List).any((l) => l is Map && (l['kind'] == 'mesh' || l.containsKey('mesh')))) {
+    if (j['layers'] is! List || (j['layers'] as List).length > 1000)
+      throw const FormatException('Invalid scene layer count');
+    if (j['schema'] != 3 &&
+        (j['layers'] as List).any(
+          (l) => l is Map && (l['kind'] == 'mesh' || l.containsKey('mesh')),
+        )) {
       throw const FormatException('3D meshes require scene schema 3');
     }
     var triangleCount = 0;
     for (final raw in j['layers'] as List) {
-      if (raw is Map && raw['mesh'] is Map && (raw['mesh'] as Map)['triangles'] is List) {
+      if (raw is Map &&
+          raw['mesh'] is Map &&
+          (raw['mesh'] as Map)['triangles'] is List) {
         triangleCount += ((raw['mesh'] as Map)['triangles'] as List).length;
-        if (triangleCount > 32768) throw const FormatException('Scene exceeds the 32768 triangle budget');
+        if (triangleCount > 32768)
+          throw const FormatException(
+            'Scene exceeds the 32768 triangle budget',
+          );
       }
     }
     return StudioProject(

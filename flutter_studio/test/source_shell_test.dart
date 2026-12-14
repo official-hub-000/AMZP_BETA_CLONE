@@ -72,6 +72,7 @@ void main() {
       expect(find.byKey(const ValueKey('edit-profile')), findsNothing);
       await tester.tap(find.byKey(const ValueKey('nav-2')));
       await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Light'));
       await tester.tap(find.text('Light'));
       await tester.pumpAndSettle();
       expect(StudioPreferences.decode(savedPreferences!).mode, ThemeMode.light);
@@ -120,7 +121,8 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('nav-2')));
     await tester.pumpAndSettle();
     failSave = true;
-    await tester.tap(find.text('Light'));
+    await tester.ensureVisible(find.text('Light'));
+      await tester.tap(find.text('Light'));
     await tester.pumpAndSettle();
     expect(savedPreferences, before);
     expect(find.textContaining('Could not save appearance'), findsOneWidget);

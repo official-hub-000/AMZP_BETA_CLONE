@@ -34,7 +34,8 @@ class StudioStorage {
   Future<Mesh3?> importObj() async {
     final bytes = await channel.invokeMethod<Uint8List>('readModelDocument');
     if (bytes == null) return null;
-    if (bytes.length > Mesh3.maxObjBytes) throw const FormatException('OBJ exceeds 4 MiB');
+    if (bytes.length > Mesh3.maxObjBytes)
+      throw const FormatException('OBJ exceeds 4 MiB');
     return Mesh3.fromObj(utf8.decode(bytes));
   }
 
