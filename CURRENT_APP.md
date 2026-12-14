@@ -19,9 +19,10 @@ requested feature set**.
 - **Missing:** full Nova rendering/3D/light-object parity, foreign preset/project
   importers (AE/AM/Node/VEGAS/ZIP), user/animated presets and new previews.
 
-APK: `AMZP_3dlabs_v175.apk`, 94,324,745 bytes.
-SHA-256: `88d36106bb8ae7e1e7e339a1494b06cefe324831ab7b216a7fbea0e04b999454`.
+APK: `AMZP_3dlabs_v175.apk`, 94,324,982 bytes.
+SHA-256: `154f2c579a045029790ac84a01f79c8c154bdb67c2022acac50925d7d99c516c`.
 Package: `com.alightcreative.motioo`; version code `9999999`, unchanged.
+Published by [successful GitHub build](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49233448536) from `d66f2112561a2231eff8ea67030d87dc710ff688`.
 Build, packaged assets and matching v174 signing certificate verified.
 **No Android runtime or upgrade/data acceptance was performed.**
 

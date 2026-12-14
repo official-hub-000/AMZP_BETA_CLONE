@@ -69,7 +69,7 @@ pixel equivalence, project reopening, or a data-safe upgrade.
 - Full apktool build, ZIP CRC, stored-entry alignment, signing and signature
   verification succeeded. APK signing certificate SHA-256 matches published v174:
   `c13de7f41ee931447e1469cff7740505aa8fe74ef306eecb5a1ff1c3cc6b47c1`.
-- Against signed v174, the only changed non-signature ZIP entries are
+- In the locally built APK compared against signed v174, the only changed non-signature ZIP entries are
   `AndroidManifest.xml`, `classes7.dex`, `classes9.dex`, and `classes10.dex`.
   There are 111 added entries: 110 effect/preset XMLs plus their index. No baseline
   entries removed. Resources, original assets and native libraries remain
@@ -78,13 +78,26 @@ pixel equivalence, project reopening, or a data-safe upgrade.
   rendering, visual/pixel parity, GPU performance, keyframing, lifecycle,
   save/reopen/process death, 3D import/export, OEM file pickers or in-place upgrade.
 
-## APK and installation precautions
+## Published APK and installation precautions
 
-- File: `AMZP_3dlabs_v175.apk` (94,324,745 bytes).
+The release asset was built and signed by [GitHub Actions run 49233448536](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49233448536)
+from `d66f2112561a2231eff8ea67030d87dc710ff688`. CI passed the 39 Python tests,
+193 linkage checks, full build/signature verification and all 111 new bundled
+file comparisons. It is not a byte-identical reproduction of the local ZIP;
+no whole-baseline ZIP comparison was performed on the CI artifact. The original
+source/assets/libraries are unchanged outside the listed port files.
+
+The separate APK attached in the conversation was built locally from the same
+app source. Its size is 94,324,745 bytes and its SHA-256 is
+`88d36106bb8ae7e1e7e339a1494b06cefe324831ab7b216a7fbea0e04b999454`. The values below identify the **GitHub download**, not that
+local attachment. Both are previews without Android device acceptance.
+
+
+- File: `AMZP_3dlabs_v175.apk` (94,324,982 bytes).
 - Package: `com.alightcreative.motioo`, unchanged.
 - Version name: `10.0.1.1-v175-native-port-preview`.
 - Version code: `9999999`, unchanged from the native baseline.
-- SHA-256: `88d36106bb8ae7e1e7e339a1494b06cefe324831ab7b216a7fbea0e04b999454`.
+- SHA-256: `154f2c579a045029790ac84a01f79c8c154bdb67c2022acac50925d7d99c516c`.
 - Same signer was verified; this alone does not guarantee project compatibility.
   Back up/export important projects before testing. Attempt an in-place install
   only over a compatible signed EditorsHub. **Do not uninstall or clear data.**

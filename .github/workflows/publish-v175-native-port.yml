@@ -36,7 +36,7 @@ jobs:
       - name: Verify exact bundled files, CRC and signer; prepare checksums
         run: |
           python - <<'PY'
-          import hashlib,json,subprocess,zipfile
+          import hashlib,json,re,subprocess,zipfile
           from pathlib import Path
           import jdk4py
           apk=Path('deliverables/AMZP_3dlabs_v175.apk')
@@ -54,8 +54,8 @@ jobs:
           digest=hashlib.sha256(apk.read_bytes()).hexdigest()
           Path(str(apk)+'.sha256').write_text(digest+'  '+apk.name+'\n')
           notes=Path('docs/editorshub-v175-build.md').read_text()
-          notes=notes.replace('88d36106bb8ae7e1e7e339a1494b06cefe324831ab7b216a7fbea0e04b999454',digest)
-          notes=notes.replace('94,324,745',format(apk.stat().st_size,','))
+          notes=re.sub(r'(?m)^- SHA-256: `[^`]+`\.$','- SHA-256: `'+digest+'`.',notes)
+          notes=re.sub(r'(?m)^- File: `AMZP_3dlabs_v175.apk` \([^\n]+ bytes\)\.$','- File: `AMZP_3dlabs_v175.apk` ('+format(apk.stat().st_size,',')+' bytes).',notes)
           Path('release-notes.md').write_text(notes+'\n\nGitHub Actions built source: `'+__import__('os').environ['GITHUB_SHA']+'`. This is still not Android runtime acceptance.\n')
           print('APK bytes:',apk.stat().st_size,'SHA256:',digest)
           PY
