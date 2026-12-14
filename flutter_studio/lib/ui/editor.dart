@@ -547,10 +547,22 @@ class _StudioEditorState extends State<_StudioEditorSession>
                 poseSlider(
                   'Scale',
                   p.scale,
-                  .05,
-                  4,
+                  math.max(.05, .05 * p.scale / p.verticalScale),
+                  math.min(10, 10 * p.scale / p.verticalScale),
                   (v) => p.copyWith(scale: v),
                 ),
+                poseSlider(
+                  'Vertical scale', p.verticalScale, .05, 10,
+                  (v) => p.copyWith(scaleY: v),
+                ),
+                if (l.kind == LayerKind.rectangle)
+                  _slider('Corner radius', l.cornerRadius, 0,
+                    math.max(l.cornerRadius, math.min(l.width * project.width, l.height * project.height) / 2),
+                    onStart: () => history.checkpoint(project),
+                    onChange: (v) {
+                      setState(() => l.cornerRadius = v);
+                      changed(); refresh(() {});
+                    }),
                 poseSlider(
                   'Rotation',
                   p.rotation,

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:collection';
 import 'dart:math' as math;
 import 'dart:ui';
 import 'mesh3d.dart';
@@ -120,7 +121,7 @@ class SceneLayer {
     Pose? pose,
     Map<int, Pose>? keys,
   }) : pose = pose ?? const Pose(),
-       keys = keys ?? {},
+       keys = SplayTreeMap<int, Pose>.of(keys ?? {}),
        easing = easing ?? {};
   final String id;
   final LayerKind kind;
@@ -137,24 +138,17 @@ class SceneLayer {
   bool get requiresSchema4 => cornerRadius != 16 || pose.scaleY != null || keys.values.any((p) => p.scaleY != null);
   final Map<int, SegmentEasing> easing;
   Pose pose;
-  final Map<int, Pose> keys;
+  final SplayTreeMap<int, Pose> keys;
   bool visibleAt(int frame) => !hidden && frame >= start && frame < end;
   Pose at(int frame) {
     if (keys.isEmpty) return pose;
-    final times = keys.keys.toList()..sort();
-    if (frame <= times.first) return keys[times.first]!;
-    if (frame >= times.last) return keys[times.last]!;
-    for (var i = 1; i < times.length; i++) {
-      if (frame <= times[i]) {
-        final a = times[i - 1], b = times[i];
-        return Pose.lerp(
-          keys[a]!,
-          keys[b]!,
-          easeSegment(easing[a] ?? SegmentEasing.linear, (frame - a) / (b - a)),
-        );
-      }
-    }
-    return pose;
+    final exact = keys[frame];
+    if (exact != null) return exact;
+    final a = keys.lastKeyBefore(frame), b = keys.firstKeyAfter(frame);
+    if (a == null) return keys[keys.firstKey()]!;
+    if (b == null) return keys[keys.lastKey()]!;
+    return Pose.lerp(keys[a]!, keys[b]!,
+      easeSegment(easing[a] ?? SegmentEasing.linear, (frame-a)/(b-a)));
   }
 
   void setPose(int frame, Pose value) {
