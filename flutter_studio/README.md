@@ -16,11 +16,11 @@ is **EditorsHub Next**. It can coexist with the legacy app.
 ## Implemented in source
 
 - v174-oriented Home shell with four tabs (Home / Tools / Settings / About), retained v174 fonts/glyphs/logo and four shortcuts,
-  EditorsHub branding and English labels. Existing Tools are a separate Home route.
+  EditorsHub branding and English labels. Existing Tools occupy the Tools tab.
   This is the first source-alignment slice, not exact full-screen parity.
 - Persisted appearance through Android private preferences. Profile/Community and
   their avatar/Feed routes are removed; old preferences are preserved, not wiped.
-  XML conversion remains explicitly planned; the ZIP shortcut is labelled for scene backups.
+  Legacy conversion remains explicitly unimplemented; Next backup restore is a separate action in Import.
 - Create, search, duplicate, rename, delete and reopen locally persisted scenes,
   with actual scene thumbnails. Duplicate IDs are distinct; layer/keyframe data
   is retained, while imported photo paths still reference shared app-private media.

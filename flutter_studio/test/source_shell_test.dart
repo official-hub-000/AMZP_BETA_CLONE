@@ -177,7 +177,7 @@ void main() {
     },
   );
 
-  testWidgets('three-tab source shell remains reachable with large text', (
+  testWidgets('four-tab v174 shell remains reachable with large text', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(320, 568);

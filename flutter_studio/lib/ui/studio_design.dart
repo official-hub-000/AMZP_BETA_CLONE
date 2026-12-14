@@ -195,7 +195,11 @@ class StudioPanel extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(radius),
         border: Border.all(
-          color: glass ? (Theme.of(context).brightness == Brightness.light ? const Color(0xb3ffffff) : const Color(0x3dffffff)) : c.outlineVariant,
+          color: glass
+              ? (Theme.of(context).brightness == Brightness.light
+                    ? const Color(0xb3ffffff)
+                    : const Color(0x3dffffff))
+              : c.outlineVariant,
           width: 1,
         ),
         color: glass ? null : c.surfaceContainerLow,

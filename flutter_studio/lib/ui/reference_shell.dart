@@ -13,8 +13,18 @@ class ReferenceNavigation extends StatelessWidget {
   final int selected;
   final ValueChanged<int> onSelected;
   static const labels = ['Home', 'Tools', 'Settings', 'About'];
-  static final icons = ['house', 'square_grid_2x2', 'slider_horizontal_3', 'info_circle'].map(V174Icons.named).toList();
-  static final activeIcons = ['house_fill', 'square_grid_2x2', 'slider_horizontal_3', 'info_circle_fill'].map(V174Icons.named).toList();
+  static final icons = [
+    'house',
+    'square_grid_2x2',
+    'slider_horizontal_3',
+    'info_circle',
+  ].map(V174Icons.named).toList();
+  static final activeIcons = [
+    'house_fill',
+    'square_grid_2x2',
+    'slider_horizontal_3',
+    'info_circle_fill',
+  ].map(V174Icons.named).toList();
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
@@ -91,12 +101,24 @@ class ReferenceWelcomeHeader extends StatelessWidget {
           Row(
             children: [
               SizedBox(
-                width: 44, height: 44,
-                child: Stack(clipBehavior: Clip.none, alignment: Alignment.center, children: [
-                  Positioned(left: -39, top: -39, width: 122, height: 122,
-                    child: ExcludeSemantics(child: Image.asset('assets/v174/logo-glow.png'))),
-                  Image.asset('assets/v174/logo.webp', width: 40, height: 40),
-                ]),
+                width: 44,
+                height: 44,
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  alignment: Alignment.center,
+                  children: [
+                    Positioned(
+                      left: -39,
+                      top: -39,
+                      width: 122,
+                      height: 122,
+                      child: ExcludeSemantics(
+                        child: Image.asset('assets/v174/logo-glow.png'),
+                      ),
+                    ),
+                    Image.asset('assets/v174/logo.webp', width: 40, height: 40),
+                  ],
+                ),
               ),
               const SizedBox(width: 14),
               Expanded(

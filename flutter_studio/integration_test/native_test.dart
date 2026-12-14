@@ -265,6 +265,7 @@ void main() {
       expect(tester.takeException(), isNull);
       await tester.tap(find.text('New project'));
       await tester.pumpAndSettle();
+      await captureFlutter(tester, captureKey, 'creation');
       await tester.tap(find.text('Video'));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
@@ -303,6 +304,14 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 250));
       await tester.pumpAndSettle();
       await captureFlutter(tester, captureKey, 'home-dark');
+      await tester.tap(find.text('Import').first);
+      await tester.pumpAndSettle();
+      expect(find.text('Template via link'), findsOneWidget);
+      expect(find.text('Multiple projects / ZIP / RAR'), findsOneWidget);
+      await captureFlutter(tester, captureKey, 'imports');
+      await tester.tap(find.byTooltip('Close Import'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
       await tester.tap(find.byKey(const ValueKey('nav-2')));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Light'));

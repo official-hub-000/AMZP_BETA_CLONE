@@ -272,28 +272,28 @@ class _StudioHomeState extends State<StudioHome> {
           if (!didPop && tab != 0) setState(() => tab = 0);
         },
         child: Scaffold(
-        extendBody: false,
-        body: SafeArea(
-          bottom: false,
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: 900),
-              child: IndexedStack(
-                index: tab,
-                children: [home(), tools(), settings(), about()],
+          extendBody: false,
+          body: SafeArea(
+            bottom: false,
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: 900),
+                child: IndexedStack(
+                  index: tab,
+                  children: [home(), tools(), settings(), about()],
+                ),
               ),
             ),
           ),
+          bottomNavigationBar: ReferenceNavigation(
+            selected: tab,
+            onSelected: (v) {
+              FocusManager.instance.primaryFocus?.unfocus();
+              setState(() => tab = v);
+            },
+          ),
         ),
-        bottomNavigationBar: ReferenceNavigation(
-          selected: tab,
-          onSelected: (v) {
-            FocusManager.instance.primaryFocus?.unfocus();
-            setState(() => tab = v);
-          },
-        ),
-      ),
       ),
     );
   }
@@ -453,90 +453,92 @@ class _StudioHomeState extends State<StudioHome> {
                 ...(recentExpanded ? filtered : filtered.take(6)).map(
                   (p) => Padding(
                     padding: const EdgeInsets.symmetric(vertical: 3),
-                    child: StudioPanel(glass: true, radius: 16,
+                    child: StudioPanel(
+                      glass: true,
+                      radius: 16,
                       padding: const EdgeInsets.symmetric(vertical: 7),
                       child: Row(
-                      children: [
-                        Expanded(
-                          child: InkWell(
-                            onTap: () => open(p),
-                            borderRadius: BorderRadius.circular(10),
-                            child: Row(
-                              children: [
-                                ProjectThumbnail(
-                                  key: ValueKey('thumbnail-${p.id}'),
-                                  project: p,
-                                ),
-                                SizedBox(width: 14),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        p.name,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: Theme.of(
-                                          context,
-                                        ).textTheme.titleSmall,
-                                      ),
-                                      SizedBox(height: 3),
-                                      Text(
-                                        'Scene · ${p.width} × ${p.height} · ${p.fps} fps',
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          color: c.onSurfaceVariant,
-                                        ),
-                                      ),
-                                    ],
+                        children: [
+                          Expanded(
+                            child: InkWell(
+                              onTap: () => open(p),
+                              borderRadius: BorderRadius.circular(10),
+                              child: Row(
+                                children: [
+                                  ProjectThumbnail(
+                                    key: ValueKey('thumbnail-${p.id}'),
+                                    project: p,
                                   ),
-                                ),
-                              ],
+                                  SizedBox(width: 14),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          p.name,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: Theme.of(
+                                            context,
+                                          ).textTheme.titleSmall,
+                                        ),
+                                        SizedBox(height: 3),
+                                        Text(
+                                          'Scene · ${p.width} × ${p.height} · ${p.fps} fps',
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color: c.onSurfaceVariant,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                        PopupMenuButton<String>(
-                          tooltip: 'Options for ${p.name}',
-                          icon: Icon(
-                            V174Icons.named('ellipsis'),
-                            size: 22,
-                            color: c.onSurfaceVariant,
+                          PopupMenuButton<String>(
+                            tooltip: 'Options for ${p.name}',
+                            icon: Icon(
+                              V174Icons.named('ellipsis'),
+                              size: 22,
+                              color: c.onSurfaceVariant,
+                            ),
+                            onSelected: (action) {
+                              if (action == 'open') {
+                                open(p);
+                              } else if (action == 'duplicate') {
+                                duplicate(p);
+                              } else if (action == 'rename') {
+                                rename(p);
+                              } else if (action == 'delete') {
+                                remove(p);
+                              }
+                            },
+                            itemBuilder: (_) => [
+                              PopupMenuItem(
+                                value: 'open',
+                                child: Text('Open project'),
+                              ),
+                              const PopupMenuItem(
+                                value: 'duplicate',
+                                child: Text('Duplicate project'),
+                              ),
+                              const PopupMenuItem(
+                                value: 'rename',
+                                child: Text('Rename project'),
+                              ),
+                              PopupMenuItem(
+                                value: 'delete',
+                                child: Text('Delete project'),
+                              ),
+                            ],
                           ),
-                          onSelected: (action) {
-                            if (action == 'open') {
-                              open(p);
-                            } else if (action == 'duplicate') {
-                              duplicate(p);
-                            } else if (action == 'rename') {
-                              rename(p);
-                            } else if (action == 'delete') {
-                              remove(p);
-                            }
-                          },
-                          itemBuilder: (_) => [
-                            PopupMenuItem(
-                              value: 'open',
-                              child: Text('Open project'),
-                            ),
-                            const PopupMenuItem(
-                              value: 'duplicate',
-                              child: Text('Duplicate project'),
-                            ),
-                            const PopupMenuItem(
-                              value: 'rename',
-                              child: Text('Rename project'),
-                            ),
-                            PopupMenuItem(
-                              value: 'delete',
-                              child: Text('Delete project'),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -586,20 +588,37 @@ class _StudioHomeState extends State<StudioHome> {
     title: 'New project',
     children: (sheetContext) => [
       for (final item in [
-        (icon: 'videocam', title: 'Video', detail: 'Create a video or motion design'),
-        (icon: 'waveform', title: 'Audio', detail: 'Edit music, voice and sound'),
-        (icon: 'photo', title: 'Photo', detail: 'Edit a photo or create a canvas'),
-      ]) V174CreationOption(
-        glyph: item.icon, title: item.title, detail: item.detail,
-        onTap: () {
-          Navigator.pop(sheetContext);
-          if (item.title == 'Audio') {
-            notice('Audio editing is not implemented in the independent engine yet.');
-          } else {
-            create(photo: item.title == 'Photo');
-          }
-        },
-      ),
+        (
+          icon: 'videocam',
+          title: 'Video',
+          detail: 'Create a video or motion design',
+        ),
+        (
+          icon: 'waveform',
+          title: 'Audio',
+          detail: 'Edit music, voice and sound',
+        ),
+        (
+          icon: 'photo',
+          title: 'Photo',
+          detail: 'Edit a photo or create a canvas',
+        ),
+      ])
+        V174CreationOption(
+          glyph: item.icon,
+          title: item.title,
+          detail: item.detail,
+          onTap: () {
+            Navigator.pop(sheetContext);
+            if (item.title == 'Audio') {
+              notice(
+                'Audio editing is not implemented in the independent engine yet.',
+              );
+            } else {
+              create(photo: item.title == 'Photo');
+            }
+          },
+        ),
     ],
   );
 
@@ -608,25 +627,52 @@ class _StudioHomeState extends State<StudioHome> {
     title: 'Import',
     children: (sheetContext) => [
       for (final title in [
-        'Photo, audio or video', 'Project XML', 'Multiple projects / ZIP / RAR',
-        'Project package', 'Template via link', 'Custom effect XML',
-      ]) SizedBox(width: double.infinity, child: TextButton(
-        style: TextButton.styleFrom(minimumSize: const Size(0, 48), textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400)),
-        onPressed: () {
-          Navigator.pop(sheetContext);
-          if (title == 'Photo, audio or video') {
-            showMedia();
-          } else {
-            notice('$title conversion is not implemented in the independent engine yet. No file was imported.');
-          }
-        }, child: Text(title),
-      )),
+        'Photo, audio or video',
+        'Project XML',
+        'Multiple projects / ZIP / RAR',
+        'Project package',
+        'Template via link',
+        'Custom effect XML',
+      ])
+        SizedBox(
+          width: double.infinity,
+          child: TextButton(
+            style: TextButton.styleFrom(
+              minimumSize: const Size(0, 48),
+              textStyle: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+              ),
+            ),
+            onPressed: () {
+              Navigator.pop(sheetContext);
+              if (title == 'Photo, audio or video') {
+                showMedia();
+              } else {
+                notice(
+                  '$title conversion is not implemented in the independent engine yet. No file was imported.',
+                );
+              }
+            },
+            child: Text(title),
+          ),
+        ),
       const Divider(),
-      const Text('Next-only backup restore below is separate from v174 project importing.', style: TextStyle(fontSize: 12)),
-      ListTile(key: const ValueKey('restore-project'),
+      const Text(
+        'Next-only backup restore below is separate from v174 project importing.',
+        style: TextStyle(fontSize: 12),
+      ),
+      ListTile(
+        key: const ValueKey('restore-project'),
         title: const Text('Import scene backup / ZIP'),
         leading: Icon(V174Icons.named('arrow_down_doc')),
-        onTap: importing ? null : () { Navigator.pop(sheetContext); restoreProject(); }),
+        onTap: importing
+            ? null
+            : () {
+                Navigator.pop(sheetContext);
+                restoreProject();
+              },
+      ),
     ],
   );
 
@@ -1006,9 +1052,18 @@ class _StudioHomeState extends State<StudioHome> {
           ),
         ),
         SizedBox(height: 12),
-        Center(child: Text('Video, audio & photo studio', style: TextStyle(fontSize: 13, color: c.onSurfaceVariant))),
+        Center(
+          child: Text(
+            'Video, audio & photo studio',
+            style: TextStyle(fontSize: 13, color: c.onSurfaceVariant),
+          ),
+        ),
         TextButton.icon(
-          onPressed: () => showLicensePage(context: context, applicationName: 'EditorsHub Next', applicationVersion: '0.7.0'),
+          onPressed: () => showLicensePage(
+            context: context,
+            applicationName: 'EditorsHub Next',
+            applicationVersion: '0.7.0',
+          ),
           icon: Icon(V174Icons.named('doc_text'), size: 20),
           label: const Text('Interface font licenses'),
         ),

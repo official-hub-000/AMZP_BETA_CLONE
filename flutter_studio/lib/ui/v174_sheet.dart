@@ -13,10 +13,8 @@ Future<void> showV174Sheet(
   useSafeArea: true,
   backgroundColor: Colors.transparent,
   barrierColor: Colors.black.withValues(alpha: .65),
-  builder: (sheetContext) => V174Sheet(
-    title: title,
-    children: children(sheetContext),
-  ),
+  builder: (sheetContext) =>
+      V174Sheet(title: title, children: children(sheetContext)),
 );
 
 class V174Sheet extends StatelessWidget {
@@ -30,7 +28,9 @@ class V174Sheet extends StatelessWidget {
     return SafeArea(
       top: false,
       child: ConstrainedBox(
-        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .9),
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * .9,
+        ),
         child: ClipRRect(
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
           child: StudioPanel(
@@ -40,20 +40,53 @@ class V174Sheet extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Container(width: 36, height: 5, margin: const EdgeInsets.only(bottom: 20),
-                  decoration: BoxDecoration(color: c.onSurface.withValues(alpha: .2), borderRadius: BorderRadius.circular(3))),
-                Row(children: [
-                  Expanded(child: Text(title, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, height: 27 / 22, color: c.onSurface))),
-                  const SizedBox(width: 8),
-                  IconButton(
-                    tooltip: 'Close $title',
-                    onPressed: () => Navigator.pop(context),
-                    style: IconButton.styleFrom(backgroundColor: c.surfaceContainerHighest, minimumSize: const Size(44, 44)),
-                    icon: Icon(V174Icons.named('xmark'), size: 17, color: c.onSurfaceVariant),
+                Container(
+                  width: 36,
+                  height: 5,
+                  margin: const EdgeInsets.only(bottom: 20),
+                  decoration: BoxDecoration(
+                    color: c.onSurface.withValues(alpha: .2),
+                    borderRadius: BorderRadius.circular(3),
                   ),
-                ]),
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w700,
+                          height: 27 / 22,
+                          color: c.onSurface,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    IconButton(
+                      tooltip: 'Close $title',
+                      onPressed: () => Navigator.pop(context),
+                      style: IconButton.styleFrom(
+                        backgroundColor: c.surfaceContainerHighest,
+                        minimumSize: const Size(44, 44),
+                      ),
+                      icon: Icon(
+                        V174Icons.named('xmark'),
+                        size: 17,
+                        color: c.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 20),
-                Flexible(child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: children))),
+                Flexible(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: children,
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
@@ -64,7 +97,13 @@ class V174Sheet extends StatelessWidget {
 }
 
 class V174CreationOption extends StatelessWidget {
-  const V174CreationOption({super.key, required this.glyph, required this.title, required this.detail, required this.onTap});
+  const V174CreationOption({
+    super.key,
+    required this.glyph,
+    required this.title,
+    required this.detail,
+    required this.onTap,
+  });
   final String glyph, title, detail;
   final VoidCallback onTap;
 
@@ -86,17 +125,55 @@ class V174CreationOption extends StatelessWidget {
               constraints: const BoxConstraints(minHeight: 80),
               child: Padding(
                 padding: const EdgeInsets.all(16),
-                child: Row(children: [
-                  SizedBox(width: 40, height: 40, child: Icon(V174Icons.named(glyph), size: 26, color: c.secondary)),
-                  const SizedBox(width: 12),
-                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(title, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, height: 22 / 16, color: c.onSurface)),
-                    const SizedBox(height: 3),
-                    Text(detail, style: TextStyle(fontSize: 12, height: 18 / 12, color: c.onSurfaceVariant)),
-                  ])),
-                  const SizedBox(width: 8),
-                  SizedBox(width: 20, height: 24, child: Icon(V174Icons.named('chevron_right'), size: 16, color: c.onSurfaceVariant)),
-                ]),
+                child: Row(
+                  children: [
+                    SizedBox(
+                      width: 40,
+                      height: 40,
+                      child: Icon(
+                        V174Icons.named(glyph),
+                        size: 26,
+                        color: c.secondary,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            title,
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                              height: 22 / 16,
+                              color: c.onSurface,
+                            ),
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            detail,
+                            style: TextStyle(
+                              fontSize: 12,
+                              height: 18 / 12,
+                              color: c.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    SizedBox(
+                      width: 20,
+                      height: 24,
+                      child: Icon(
+                        V174Icons.named('chevron_right'),
+                        size: 16,
+                        color: c.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
