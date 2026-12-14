@@ -1,10 +1,12 @@
-# EditorsHub native UI port — internal source, NOT a released replacement
+# EditorsHub native UI port — packaged test candidate (`1140`), NOT a completed app
 
-The user's screenshots show the Nova sandbox reaching original Home/Profile and an
-empty editor. They do not identify the installed version number or demonstrate
-save/export/rendering success. The requested target is the approved EditorsHub
-mockup **across the whole app**, not a reskinned Nova Home, HTML wrapper or a new
-set of disconnected buttons.
+The user's screenshots showed the Nova sandbox reaching original Home/Profile and an
+empty editor via `com.novaeditor.MainActivity`. Candidate `1140`
+(`EditorsHub-Nova-Lab-UI-TEST.apk`) registers `EditorsHubActivity` as the launcher,
+disables `com.novaeditor.MainActivity`, preserves `com.editorshub.nova.sandbox`
+data/signer and `INTERNET` denial, and wires real Nova save/load, media/text/shape
+creation and GPU effect application while keeping unfinished features explicitly
+labeled.
 
 ## Actual work in this directory
 

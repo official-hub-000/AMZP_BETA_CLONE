@@ -130,7 +130,7 @@ def main():
     java=str(Path(jdk4py.JAVA_HOME)/'bin/java');android=ROOT/'.local/java_tools/android.jar';ecj=ROOT/'.local/java_tools/ecj.jar'
     with tempfile.TemporaryDirectory(prefix='nova-adapter-tests-',dir=ROOT/'.local') as tmp:
         w=Path(tmp);src=w/'src';src.mkdir();fixture_sources(src)
-        sources=list(src.rglob('*.java'))+list((BASE/'java').rglob('*.java'))+[BASE/'tests/NovaAdapterTest.java',BASE/'tests/NovaArchiveTest.java']
+        sources=list(src.rglob('*.java'))+list((BASE/'java').rglob('*.java'))+[BASE/'tests/NovaAdapterTest.java',BASE/'tests/NovaArchiveTest.java',BASE/'tests/NovaLocalStoreTest.java']
         out=w/'classes';out.mkdir()
         subprocess.run([java,'-jar',str(ecj),'-nowarn','-source','1.7','-target','1.7','-proc:none','-bootclasspath',str(android),'-d',str(out)]+[str(s) for s in sources],check=True)
         for path in list(out.rglob('*.class')):
@@ -138,6 +138,7 @@ def main():
             if path.parent==out/'fixture':path.rename(out/path.name)
         subprocess.run([java,'-cp',str(out)+os.pathsep+str(android),'com.editorshub.nova.NovaAdapterTest'],check=True)
         subprocess.run([java,'-cp',str(out)+os.pathsep+str(android),'com.editorshub.nova.NovaArchiveTest',str(w)],check=True)
+        subprocess.run([java,'-cp',str(out)+os.pathsep+str(android),'com.editorshub.nova.NovaLocalStoreTest',str(w)],check=True)
 
 
 if __name__=='__main__':main()

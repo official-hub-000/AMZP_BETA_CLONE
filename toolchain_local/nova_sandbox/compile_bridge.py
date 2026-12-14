@@ -24,6 +24,9 @@ def main():
     if not out.is_relative_to(ROOT/'.local') or out.exists():ap.error('Output must be a new directory under .local')
     if json.loads((BASE/'engine-bindings.json').read_text())['members']!=SPECS:ap.error('Binding spec drift')
     if (BASE/'java/com/editorshub/nova/NovaBindings.java').read_text()!=generate(SPECS):ap.error('Generated binding source drift')
+    from make_creation_bindings import source as creation_source
+    creation_specs=json.loads((BASE/'creation-bindings.json').read_text())['members']
+    if (BASE/'java/com/editorshub/nova/NovaCreationBindings.java').read_text()!=creation_source(creation_specs):ap.error('Generated creation binding source drift')
     report=verify(args.reference.resolve())
     import jdk4py
     java=str(Path(jdk4py.JAVA_HOME)/'bin/java')

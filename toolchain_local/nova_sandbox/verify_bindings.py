@@ -22,6 +22,8 @@ def verify(reference):
         dexes=[DEX(z.read(n)) for n in ('classes.dex','classes2.dex')]
     classes={c.get_name():c for d in dexes for c in d.get_classes()}
     specs=json.loads((BASE/'engine-bindings.json').read_text())['members']
+    creation=BASE/'creation-bindings.json'
+    if creation.is_file():specs+=json.loads(creation.read_text())['members']
     checked=[]
     for spec in specs:
         owner=classes.get(descriptor(spec['owner']))

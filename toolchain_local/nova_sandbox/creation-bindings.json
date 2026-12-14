@@ -1,0 +1,478 @@
+{
+  "referenceVersion": "0.1118.0",
+  "members": [
+    {
+      "key": "layerDefault",
+      "owner": "com.novaeditor.model.Layer",
+      "name": "<init>",
+      "returns": "void",
+      "params": [
+        "java.lang.String",
+        "java.lang.String",
+        "com.novaeditor.model.LayerContent",
+        "com.novaeditor.model.Transform",
+        "com.novaeditor.model.BlendMode",
+        "java.util.List",
+        "com.novaeditor.model.PuppetState",
+        "long",
+        "long",
+        "int",
+        "boolean",
+        "boolean",
+        "boolean",
+        "boolean",
+        "java.lang.String",
+        "java.lang.String",
+        "java.util.List",
+        "float",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Vec2",
+        "com.novaeditor.model.Animated",
+        "boolean",
+        "com.novaeditor.model.MascaraDoGrupo",
+        "boolean",
+        "boolean",
+        "java.lang.Long",
+        "boolean",
+        "java.lang.String",
+        "java.util.List",
+        "boolean",
+        "int",
+        "re2"
+      ],
+      "kind": "constructor"
+    },
+    {
+      "key": "mediaDefault",
+      "owner": "com.novaeditor.model.LayerContent$Media",
+      "name": "<init>",
+      "returns": "void",
+      "params": [
+        "java.lang.String",
+        "com.novaeditor.model.MediaKind",
+        "java.lang.String",
+        "long",
+        "long",
+        "com.novaeditor.model.Animated",
+        "boolean",
+        "com.novaeditor.model.Animated",
+        "boolean",
+        "java.util.List",
+        "com.novaeditor.model.MatteDeVideo",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.MetodoDeQuadro",
+        "com.novaeditor.model.SomDoTempo",
+        "com.novaeditor.model.AjustesDeInterpolacao",
+        "boolean",
+        "boolean",
+        "int",
+        "re2"
+      ],
+      "kind": "constructor"
+    },
+    {
+      "key": "audioDefault",
+      "owner": "com.novaeditor.model.LayerContent$Audio",
+      "name": "<init>",
+      "returns": "void",
+      "params": [
+        "java.lang.String",
+        "java.lang.String",
+        "long",
+        "long",
+        "com.novaeditor.model.Animated",
+        "boolean",
+        "java.util.List",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.SomDoTempo",
+        "int",
+        "re2"
+      ],
+      "kind": "constructor"
+    },
+    {
+      "key": "textDefault",
+      "owner": "com.novaeditor.model.LayerContent$Text",
+      "name": "<init>",
+      "returns": "void",
+      "params": [
+        "java.lang.String",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "java.lang.String",
+        "com.novaeditor.model.TextAlignment",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.TextAnimation",
+        "java.util.List",
+        "com.novaeditor.model.AgrupamentoDaAncora",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "boolean",
+        "boolean",
+        "com.novaeditor.model.Contador",
+        "b84",
+        "boolean",
+        "com.novaeditor.model.FalaNoTexto",
+        "com.novaeditor.model.NotaDeResgate",
+        "com.novaeditor.model.ArcoIrisDoTexto",
+        "com.novaeditor.model.Vec2",
+        "boolean",
+        "boolean",
+        "java.util.List",
+        "long",
+        "int",
+        "re2"
+      ],
+      "kind": "constructor"
+    },
+    {
+      "key": "shapeDefault",
+      "owner": "com.novaeditor.model.LayerContent$Shape",
+      "name": "<init>",
+      "returns": "void",
+      "params": [
+        "java.lang.String",
+        "java.util.Map",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.ModoDePreenchimento",
+        "com.novaeditor.model.TipoDeGradiente",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "java.lang.String",
+        "boolean",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.AparoDoCaminho",
+        "int",
+        "re2"
+      ],
+      "kind": "constructor"
+    },
+    {
+      "key": "appStore",
+      "owner": "com.novaeditor.NovaApp",
+      "name": "k",
+      "returns": "ku8",
+      "params": [],
+      "kind": "field",
+      "static": false
+    },
+    {
+      "key": "imageKind",
+      "owner": "com.novaeditor.model.MediaKind",
+      "name": "IMAGE",
+      "returns": "com.novaeditor.model.MediaKind",
+      "params": [],
+      "kind": "field",
+      "static": true
+    },
+    {
+      "key": "videoKind",
+      "owner": "com.novaeditor.model.MediaKind",
+      "name": "VIDEO",
+      "returns": "com.novaeditor.model.MediaKind",
+      "params": [],
+      "kind": "field",
+      "static": true
+    },
+    {
+      "key": "animatedCompanion",
+      "owner": "com.novaeditor.model.Animated",
+      "name": "Companion",
+      "returns": "com.novaeditor.model.Animated$Companion",
+      "params": [],
+      "kind": "field",
+      "static": true
+    },
+    {
+      "key": "animatedFloat",
+      "owner": "com.novaeditor.model.Animated$Companion",
+      "name": "float",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [
+        "float"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "animatedInt",
+      "owner": "com.novaeditor.model.Animated$Companion",
+      "name": "int",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [
+        "int"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "animatedColor",
+      "owner": "com.novaeditor.model.Animated$Companion",
+      "name": "color",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [
+        "com.novaeditor.model.RgbaColor"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "newRgba",
+      "owner": "com.novaeditor.model.RgbaColor",
+      "name": "<init>",
+      "returns": "void",
+      "params": [
+        "float",
+        "float",
+        "float",
+        "float"
+      ],
+      "kind": "constructor"
+    },
+    {
+      "key": "liveShapesInstance",
+      "owner": "com.novaeditor.model.FormasVivasDoAm",
+      "name": "INSTANCE",
+      "returns": "com.novaeditor.model.FormasVivasDoAm",
+      "params": [],
+      "kind": "field",
+      "static": true
+    },
+    {
+      "key": "liveShapeGet",
+      "owner": "com.novaeditor.model.FormasVivasDoAm",
+      "name": "de",
+      "returns": "com.novaeditor.model.FormasVivasDoAm$Definicao",
+      "params": [
+        "java.lang.String"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "liveShapeAll",
+      "owner": "com.novaeditor.model.FormasVivasDoAm",
+      "name": "getTODAS",
+      "returns": "java.util.List",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "liveShapeParams",
+      "owner": "com.novaeditor.model.FormasVivasDoAm",
+      "name": "parametrosNovos",
+      "returns": "java.util.Map",
+      "params": [
+        "com.novaeditor.model.FormasVivasDoAm$Definicao",
+        "float"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "liveShapeId",
+      "owner": "com.novaeditor.model.FormasVivasDoAm$Definicao",
+      "name": "getId",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "liveShapeName",
+      "owner": "com.novaeditor.model.FormasVivasDoAm$Definicao",
+      "name": "getNome",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "liveShapeStroked",
+      "owner": "com.novaeditor.model.FormasVivasDoAm$Definicao",
+      "name": "getNasceComTraco",
+      "returns": "boolean",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "manifestIdOf",
+      "owner": "com.novaeditor.effects.EffectManifest",
+      "name": "getId",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "manifestNameEn",
+      "owner": "com.novaeditor.effects.EffectManifest",
+      "name": "getNameEn",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "manifestNamePt",
+      "owner": "com.novaeditor.effects.EffectManifest",
+      "name": "getName",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "manifestCategory",
+      "owner": "com.novaeditor.effects.EffectManifest",
+      "name": "getCategory",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "manifestDescEn",
+      "owner": "com.novaeditor.effects.EffectManifest",
+      "name": "getDescriptionEn",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "manifestInCatalog",
+      "owner": "com.novaeditor.effects.EffectManifest",
+      "name": "getNoCatalogo",
+      "returns": "boolean",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "storeListProjects",
+      "owner": "ku8",
+      "name": "f",
+      "returns": "java.util.List",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "projectEntryFile",
+      "owner": "fu8",
+      "name": "a",
+      "returns": "java.io.File",
+      "params": [],
+      "kind": "field",
+      "static": false
+    },
+    {
+      "key": "projectEntryId",
+      "owner": "fu8",
+      "name": "b",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "field",
+      "static": false
+    },
+    {
+      "key": "projectEntryModified",
+      "owner": "fu8",
+      "name": "c",
+      "returns": "long",
+      "params": [],
+      "kind": "field",
+      "static": false
+    },
+    {
+      "key": "projectEntryManifest",
+      "owner": "fu8",
+      "name": "f",
+      "returns": "bp6",
+      "params": [],
+      "kind": "field",
+      "static": false
+    },
+    {
+      "key": "manifestTitle",
+      "owner": "bp6",
+      "name": "c",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "field",
+      "static": false
+    },
+    {
+      "key": "manifestWidth",
+      "owner": "bp6",
+      "name": "f",
+      "returns": "int",
+      "params": [],
+      "kind": "field",
+      "static": false
+    },
+    {
+      "key": "manifestHeight",
+      "owner": "bp6",
+      "name": "g",
+      "returns": "int",
+      "params": [],
+      "kind": "field",
+      "static": false
+    },
+    {
+      "key": "novaPackageInstance",
+      "owner": "zp7",
+      "name": "a",
+      "returns": "zp7",
+      "params": [],
+      "kind": "field",
+      "static": true
+    },
+    {
+      "key": "novaPackageRead",
+      "owner": "zp7",
+      "name": "h",
+      "returns": "xp7",
+      "params": [
+        "java.io.File"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "novaPackageExtractMedia",
+      "owner": "zp7",
+      "name": "f",
+      "returns": "java.util.Map",
+      "params": [
+        "java.io.File",
+        "java.io.File"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "novaPackageJson",
+      "owner": "xp7",
+      "name": "a",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "field",
+      "static": false
+    }
+  ]
+}

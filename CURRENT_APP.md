@@ -5,18 +5,27 @@ exact existing EditorsHub mockup interface across the app, including editor,
 timeline and 3D Labs. No legacy EditorsHub-engine fallback. Standalone photo/audio
 editors are out of scope; in-timeline audio and image layers remain.
 
-## Native EditorsHub UI replacement — source port in progress
+## Native EditorsHub UI test APK (`1140`) — published candidate, incomplete
 
-The supplied sandbox screenshots show Nova's original Home/Profile and an empty
-editor, not the requested EditorsHub interface. A separate native Android Views
-activity now compiles against the Nova adapter, uses the approved fonts/icons and
-palette, and includes Home/navigation, route scaffolding, metadata catalogs and a
-native preview/timeline binding. It is **not registered in the published APK**.
-Whole-app UI parity, media-layer creation, reliable project storage/restore,
-playback/audio, many native panel actions, Labs and export remain incomplete.
-The activity must not replace the working diagnostic build while it cannot save
-projects. No WebView/HTML substitute or legacy renderer is used. See
-[native UI implementation and release gates](toolchain_local/nova_sandbox/ui/README.md).
+The supplied sandbox screenshots showed Nova's original Home/Profile and an empty
+editor because `1139` launched `com.novaeditor.MainActivity`. Same-package update
+**`1140` (`0.1118.0-editorshub-ui-001`)** replaces the launcher with the native
+Android Views `EditorsHubActivity` (disabling `com.novaeditor.MainActivity`),
+retains `INTERNET` denial and the exact 30-byte offline DNS repair, and connects
+durable workspace save/reopen (`NovaLocalStore`), preserved existing Nova project
+discovery and `.nova` package import, local image/video/audio layer import, text
+and 24 vector shape layers, layer transforms/keyframes/trim/reorder, and installed
+Nova GPU layer effects (`EffectRegistry`).
+
+- **Direct APK download:** `https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-nova-lab-ui-test/EditorsHub-Nova-Lab-UI-TEST.apk`
+- **Size / SHA-256:** `256,748,159` bytes · `7468e6a1717208a1afea6e90a9d68d441c76cc68df56445d31ddc6589fe426a2`
+- **Release notes & validation:** [docs/editorshub-nova-ui-test.md](docs/editorshub-nova-ui-test.md) · [docs/editorshub-nova-ui-test-validation.json](docs/editorshub-nova-ui-test-validation.json) · [UI port notes](toolchain_local/nova_sandbox/ui/README.md)
+
+**Important limitations:** Not Android-executed in CI and not a completed whole-app
+release. Realtime playback/audio, undo/redo, per-parameter effect sliders, native
+export encoding, 3D Labs rendering, foreign project converters, and exact measured
+visual parity remain unfinished and are visibly labeled in the UI. No WebView/HTML
+substitute or legacy renderer is used.
 
 ## Nova test download — user-reported crash; not recommended
 

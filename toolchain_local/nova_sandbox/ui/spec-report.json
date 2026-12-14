@@ -23,8 +23,10 @@
     "wholeAppComplete": false,
     "androidExecuted": false,
     "exactVisualParityVerified": false,
-    "durableSaveConnected": false,
-    "mediaImportConnected": false,
+    "durableSaveConnected": true,
+    "mediaImportConnected": true,
+    "shapeCreationConnected": true,
+    "layerEffectsConnected": true,
     "playbackConnected": false,
     "exportConnected": false,
     "labsRendererConnected": false
@@ -32,6 +34,6 @@
   "featureEntries": 111,
   "novaDefinitions": 1997,
   "panels": 68,
-  "nativeCommands": 17,
-  "assetBytes": 3503246
+  "nativeCommands": 21,
+  "assetBytes": 3503342
 }

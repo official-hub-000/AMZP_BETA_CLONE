@@ -20,7 +20,8 @@ TOKENS={'bg':'#12151a','surface':'#171c23','high':'#1e242e','chip':'#262c36',
 # These are actual binding operations, not a claim that every feature can call them.
 COMMANDS=['renameProject','renameLayer','visible','locked','trim','duplicate',
           'removeLayer','reorder','scalar','vector','moveKey','removeKey',
-          'addEffect','enableEffect','removeEffect','reorderEffect','seek']
+          'addEffect','enableEffect','removeEffect','reorderEffect','seek',
+          'save','addText','addMedia','addShape']
 
 
 def build():
@@ -48,7 +49,8 @@ def build():
                 nativeCommands=COMMANDS,inventory=inventory,panels=panels,detailLinks=details['featureLinks'],
                 backgrounds=details['backgrounds'],labs=labs,nova=nova,
                 acceptance=dict(nativeActivityImplemented=True,wholeAppComplete=False,androidExecuted=False,
-                    exactVisualParityVerified=False,durableSaveConnected=False,mediaImportConnected=False,
+                    exactVisualParityVerified=False,durableSaveConnected=True,mediaImportConnected=True,
+                    shapeCreationConnected=True,layerEffectsConnected=True,
                     playbackConnected=False,exportConnected=False,labsRendererConnected=False))
     DEST.mkdir(parents=True,exist_ok=True)
     (DEST/'studio.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n')

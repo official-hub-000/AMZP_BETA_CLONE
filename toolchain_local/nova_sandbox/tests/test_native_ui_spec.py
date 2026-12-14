@@ -73,7 +73,9 @@ class NativeUiSpecTests(unittest.TestCase):
     def test_no_completion_or_runtime_acceptance_claim(self):
         flags=self.spec['acceptance']
         self.assertTrue(flags['nativeActivityImplemented'])
-        for name in ['wholeAppComplete','androidExecuted','exactVisualParityVerified','durableSaveConnected','mediaImportConnected','playbackConnected','exportConnected','labsRendererConnected']:
+        for name in ['durableSaveConnected','mediaImportConnected','shapeCreationConnected','layerEffectsConnected']:
+            self.assertTrue(flags[name],name)
+        for name in ['wholeAppComplete','androidExecuted','exactVisualParityVerified','playbackConnected','exportConnected','labsRendererConnected']:
             self.assertFalse(flags[name],name)
         self.assertIn('field.setEnabled(false)',self.activity)
         self.assertIn('No processing, project change or file export was performed',self.activity)

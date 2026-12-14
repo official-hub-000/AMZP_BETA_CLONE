@@ -72,6 +72,26 @@ public final class NovaEditorBinding implements NovaPreview.FailureListener {
             View target=view.get();if(target!=null)target.onPlayhead(timeUs);
         }catch(RuntimeException error){report("Seek",error);}
     }
+    public interface SaveListener {
+        void onSaved(String slot,long nativeVersion);
+        void onSaveFailed(Throwable error);
+    }
+    public void save(final NovaProjectDocument codec,final NovaLocalStore store,final String slot,final String medium,SaveListener listener){
+        mainThread();if(closed)return;
+        if(codec==null||store==null||listener==null)throw new IllegalArgumentException("Persistence dependencies required");
+        final WeakReference<SaveListener> result=new WeakReference<SaveListener>(listener);
+        worker.execute(new Runnable(){public void run(){
+            // Accepted saves finish before the serialized session close, even on Activity destruction.
+            try {
+                final NovaSession.DocumentCapture capture=session.captureDocument(codec);
+                final NovaLocalStore.Record saved=store.save(slot,capture.name,medium,capture.width,capture.height,capture.document);
+                main.post(new Runnable(){public void run(){SaveListener target=result.get();if(!closed&&target!=null)target.onSaved(saved.id,capture.version);}});
+            }catch(final Exception error){main.post(new Runnable(){public void run(){SaveListener target=result.get();if(!closed&&target!=null)target.onSaveFailed(error);}});}
+        }});
+    }
+    public void addText(final String text){submit("Add text layer",new Command(){public void run(){session.addText(text);}});}
+    public void addMedia(final String name,final String uri,final String kind,final long durationUs){submit("Add media layer",new Command(){public void run(){session.addMedia(name,uri,kind,durationUs);}});}
+    public void addShape(final String label,final String shapeId,final int sides,final float cornerRadius){submit("Add shape layer",new Command(){public void run(){session.addShape(label,shapeId,sides,cornerRadius);}});}
     public void renameProject(final String name){submit("Rename project",new Command(){public void run(){session.renameProject(name);}});}
     public void renameLayer(final String id,final String name){submit("Rename layer",new Command(){public void run(){session.renameLayer(id,name);}});}
     public void visible(final String id,final boolean value){submit("Layer visibility",new Command(){public void run(){session.setVisible(id,value);}});}

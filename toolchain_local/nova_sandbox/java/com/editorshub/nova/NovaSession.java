@@ -123,6 +123,42 @@ public final class NovaSession {
             }
         });
     }
+    /** Same native read lock protects the document and saved metadata/version. */
+    public DocumentCapture captureDocument(final NovaProjectDocument codec) {
+        if(codec==null)throw new IllegalArgumentException("Native codec required");
+        return (DocumentCapture)read(new NovaReflection.Body(){public Object run(Object project){
+            return new DocumentCapture((String)api.call("projectName",project),(int)number("width",project),(int)number("height",project),number("version",holder),codec.encode(project));
+        }});
+    }
+    public static final class DocumentCapture {
+        public final String name,document;public final int width,height;public final long version;
+        DocumentCapture(String name,int width,int height,long version,String document){this.name=name;this.width=width;this.height=height;this.version=version;this.document=document;}
+    }
+    public void addText(final String text){
+        edit(new NovaReflection.Body(){public Object run(Object project){
+            NovaLayerFactory factory=new NovaLayerFactory(project.getClass().getClassLoader());
+            Object layer=factory.layer("Text",factory.text(text),number("duration",project));
+            api.call("addLayer",project,layer,Boolean.TRUE);return null;
+        }});
+    }
+    public void addMedia(final String name,final String uri,final String kind,final long durationUs){
+        checkName(name);
+        edit(new NovaReflection.Body(){public Object run(Object project){
+            NovaLayerFactory factory=new NovaLayerFactory(project.getClass().getClassLoader());
+            long end="Image".equals(kind)?number("duration",project):durationUs;
+            Object layer=factory.layer(name,factory.media(kind,uri,name,end),end);
+            api.call("addLayer",project,layer,Boolean.TRUE);
+            if(end>number("duration",project))api.call("setDuration",project,Long.valueOf(end));return null;
+        }});
+    }
+    public void addShape(final String label,final String shapeId,final int sides,final float cornerRadius){
+        checkName(label);
+        edit(new NovaReflection.Body(){public Object run(Object project){
+            NovaLayerFactory factory=new NovaLayerFactory(project.getClass().getClassLoader());
+            Object layer=factory.layer(label,factory.shape(shapeId,sides,cornerRadius),number("duration",project));
+            api.call("addLayer",project,layer,Boolean.TRUE);return null;
+        }});
+    }
     public void renameProject(final String name) {
         checkName(name);
         edit(new NovaReflection.Body() { public Object run(Object p) { return api.call("nameProject", p, name); }});
