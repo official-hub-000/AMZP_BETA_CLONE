@@ -84,6 +84,8 @@ jobs:
         run: ./tool/ci_command.sh ../hybrid_host/tool/test.sh
       - name: Compile retained-engine adapter against Flutter embedding and legacy signatures
         run: ./tool/ci_command.sh ../hybrid_host/tool/compile_android.sh
+      - name: Compile retained-host Dart entry bundle (not a combined APK)
+        run: ./tool/ci_command.sh flutter build bundle --debug --target lib/main_hybrid.dart
       - name: Collect build identity
         run: |
           cp build/app/outputs/flutter-apk/app-debug.apk EditorsHub-Next-0.7.0-preview.apk
