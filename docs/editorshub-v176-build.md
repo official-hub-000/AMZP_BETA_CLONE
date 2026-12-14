@@ -140,3 +140,16 @@ release notes and downloadable `.sha256` file. CI repeats baseline ZIP compariso
 manifest, DEX/compiled-hook, bundled-effect, library and signature checks against
 the pinned published v175 APK before uploading. Those checks do not establish
 Android runtime behavior or full feature completion.
+
+## Publication record
+
+[GitHub Actions run 49241284397](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49241284397)
+completed successfully from app source `80779ab6cdce1691287fde3005e5022f2811c013`.
+The release APK is 94,341,459 bytes, SHA-256
+`70b97a9d429b9d3a424c1839f5300bac35d334ad01a40198b7b1a0ab8112499c`.
+The APK, checksum and package-validation JSON are uploaded in the
+[v176 phone-test release](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-v176-native-presets-phone-test).
+This is distinct from the local attachment/ZIP hash above. CI verified that only
+the manifest and classes9 payload differ from the final pinned published v175
+APK (`abdc6bc985490402eecbd3f60634a89bc0ba183ee9304fa023661ff92df41c17`).
+No Android runtime or full-port completion claim is added by publication.

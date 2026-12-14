@@ -27,8 +27,7 @@ Package: `com.alightcreative.motioo`; code `9999999`, unchanged.
 Version: `10.0.1.1-v176-native-presets-phone-test`.
 Only the manifest and classes9 DEX change versus v175. Original resources/assets,
 other DEXes and all 15 native libraries are preserved. Signing certificate matches
-v174/v175. Build/package/host checks passed locally; CI repeats package verification
-before release. See [scope, checks and phone test steps](docs/editorshub-v176-build.md).
+v174/v175. Build/package/host checks passed locally. [GitHub build 49241284397](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49241284397) also passed the pinned-baseline package checks and published the APK. See [scope, checks and phone test steps](docs/editorshub-v176-build.md).
 
 **Back up/export important projects first. Do not uninstall or clear app data.**
 Attempt only an in-place update over a compatible signed app; if Android refuses,
