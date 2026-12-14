@@ -286,24 +286,48 @@ public final class NovaSession {
                     long endUs = number("end", layer);
                     boolean vis = ((Boolean) api.call("visible", layer)).booleanValue();
                     boolean lck = ((Boolean) api.call("locked", layer)).booleanValue();
-                    rows.add(new LayerRow(lid, (String) api.call("layerName", layer),
-                            kindName, startUs, endUs, vis, lck, effects));
+                    boolean solo = false;
+                    String blend = "NORMAL";
+                    String parentId = null;
+                    boolean clipped = false;
+                    int maskCount = 0;
                     if (creation != null) {
-                        boolean solo = ((Boolean) creation.call("layerSolo", layer)).booleanValue();
+                        solo = ((Boolean) creation.call("layerSolo", layer)).booleanValue();
+                        Object bm = creation.call("layerBlendMode", layer);
+                        if (bm != null) blend = bm.toString();
+                        parentId = (String) creation.call("layerParentId", layer);
+                        clipped = ((Boolean) creation.call("layerClipped", layer)).booleanValue();
+                        List<?> ms = (List<?>) creation.call("layerMasks", layer);
+                        if (ms != null) maskCount = ms.size();
                         boolean audibleLayer = anySolo ? solo : vis;
                         extractAudioClip(clips, lid, content, startUs, endUs, audibleLayer);
                     }
+                    rows.add(new LayerRow(lid, (String) api.call("layerName", layer),
+                            kindName, startUs, endUs, vis, lck, effects, solo, blend, parentId, clipped, maskCount));
                 }
                 double fps = 30.0;
                 boolean usesCam = false;
+                List<MarkerRow> markers = new ArrayList<MarkerRow>();
                 if (creation != null) {
                     Object fr = creation.call("projectFrameRate", project);
                     if (fr != null) fps = ((Number) creation.call("fpsValue", fr)).doubleValue();
                     usesCam = ((Boolean) creation.call("projectUsesCamera", project)).booleanValue();
+                    List<?> rawMarkers = (List<?>) creation.call("projectMarkers", project);
+                    if (rawMarkers != null) {
+                        for (int mi = 0; mi < rawMarkers.size(); mi++) {
+                            Object mk = rawMarkers.get(mi);
+                            markers.add(new MarkerRow(
+                                    mi,
+                                    ((Number) creation.call("markerTimeUs", mk)).longValue(),
+                                    (String) creation.call("markerLabel", mk),
+                                    ((Number) creation.call("markerColorIndex", mk)).intValue(),
+                                    ((Number) creation.call("markerDurationUs", mk)).longValue()));
+                        }
+                    }
                 }
                 return new Snapshot((String) api.call("projectId", project), (String) api.call("projectName", project),
                         (int) number("width", project), (int) number("height", project), number("duration", project),
-                        number("version", holder), rows, u, r, ul, rl, fps, usesCam, clips);
+                        number("version", holder), rows, u, r, ul, rl, fps, usesCam, clips, markers);
             }
         });
     }
@@ -1009,6 +1033,12 @@ public final class NovaSession {
 
                 float camFocal = 50f, camZoom = 1f;
                 boolean camDof = false;
+                String textValue = null, fontFamily = null, blendMode = "NORMAL", parentId = null;
+                float fontSize = 64f;
+                boolean solo = false, clipped = false, curvedPath = false;
+                String modifierLabel = "NENHUM", exprSource = "", exprError = "";
+                List<MaskRow> maskRows = new ArrayList<MaskRow>();
+                List<PuppetPinRow> pinRows = new ArrayList<PuppetPinRow>();
                 if (creation != null) {
                     Object cam = creation.call("projectCamera", project);
                     if (cam != null) {
@@ -1016,12 +1046,966 @@ public final class NovaSession {
                         camZoom = evalFloat(creation.call("cameraZoom", cam), timelineUs, 1f);
                         camDof = ((Boolean) creation.call("cameraDof", cam)).booleanValue();
                     }
+                    solo = ((Boolean) creation.call("layerSolo", l)).booleanValue();
+                    clipped = ((Boolean) creation.call("layerClipped", l)).booleanValue();
+                    parentId = (String) creation.call("layerParentId", l);
+                    Object bm = creation.call("layerBlendMode", l);
+                    if (bm != null) blendMode = bm.toString();
+                    Object posAnim = api.call("transformPosition", tr);
+                    curvedPath = ((Boolean) creation.call("animatedCurvedPath", posAnim)).booleanValue();
+                    Object mod = creation.call("animatedModifier", posAnim);
+                    if (mod != null) {
+                        Object mk = creation.call("modifierKind", mod);
+                        if (mk != null) modifierLabel = mk.toString();
+                    }
+                    Object ex = creation.call("animatedExpr", posAnim);
+                    if (ex != null && ((Boolean) creation.call("animatedExprActive", posAnim)).booleanValue()) {
+                        String src = (String) creation.call("exprSource", ex);
+                        String err = (String) creation.call("exprError", ex);
+                        exprSource = src == null ? "" : src;
+                        exprError = err == null ? "" : err;
+                    }
+                    if (creation.type("com.novaeditor.model.LayerContent$Text").isInstance(content)) {
+                        textValue = (String) creation.call("textContent", content);
+                        fontFamily = (String) creation.call("textFontFamily", content);
+                        fontSize = evalFloat(creation.call("textFontSize", content), localUs, 64f);
+                    }
+                    List<?> rawMasks = (List<?>) creation.call("layerMasks", l);
+                    if (rawMasks != null) {
+                        for (int mi = 0; mi < rawMasks.size(); mi++) {
+                            Object m = rawMasks.get(mi);
+                            Object sh = creation.call("maskShape", m);
+                            Object md = creation.call("maskMode", m);
+                            maskRows.add(new MaskRow(mi,
+                                    (String) creation.call("maskName", m),
+                                    sh == null ? "RECTANGLE" : sh.toString(),
+                                    md == null ? "ADD" : md.toString(),
+                                    ((Boolean) creation.call("maskEnabled", m)).booleanValue(),
+                                    ((Boolean) creation.call("maskInverted", m)).booleanValue(),
+                                    evalFloat(creation.call("maskFeather", m), localUs, 0f)));
+                        }
+                    }
+                    Object puppet = creation.call("layerPuppet", l);
+                    if (puppet != null && ((Boolean) creation.call("puppetEnabled", puppet)).booleanValue()) {
+                        List<?> rawPins = (List<?>) creation.call("puppetPins", puppet);
+                        if (rawPins != null) {
+                            for (Object pin : rawPins) {
+                                Object pv = api.call("valueAt", creation.call("puppetPinPosition", pin), Long.valueOf(localUs));
+                                float ppx = pv != null ? ((Number) api.call("vecX", pv)).floatValue() : 0f;
+                                float ppy = pv != null ? ((Number) api.call("vecY", pv)).floatValue() : 0f;
+                                Object pt = creation.call("puppetPinType", pin);
+                                pinRows.add(new PuppetPinRow(
+                                        (String) creation.call("puppetPinId", pin),
+                                        (String) creation.call("puppetPinName", pin),
+                                        pt == null ? "POSITION" : pt.toString(),
+                                        ppx, ppy));
+                            }
+                        }
+                    }
                 }
 
                 return new LayerDetail(layerId, localUs, px, py, pz, sx, sy, rot, opa,
-                        effectDetails, m3d, light, camFocal, camZoom, camDof);
+                        effectDetails, m3d, light, camFocal, camZoom, camDof,
+                        solo, clipped, blendMode, parentId, curvedPath, modifierLabel,
+                        exprSource, exprError, textValue, fontFamily, fontSize, maskRows, pinRows);
             }
         });
+    }
+
+    public void addSolid(final String label, final float r, final float g, final float b, final float a) {
+        checkName(label);
+        finite(r); finite(g); finite(b); finite(a);
+        editLabeled("Add Solid", null, new NovaReflection.Body() {
+            public Object run(Object project) {
+                NovaLayerFactory factory = new NovaLayerFactory(project.getClass().getClassLoader());
+                int w = (int) number("width", project);
+                int h = (int) number("height", project);
+                Object layer = factory.layer(label, factory.solid(r, g, b, a, Integer.valueOf(w), Integer.valueOf(h)), number("duration", project));
+                api.call("addLayer", project, layer, Boolean.TRUE);
+                return null;
+            }
+        });
+    }
+
+    public void addAdjustmentLayer(final String label) {
+        checkName(label);
+        editLabeled("Add Adjustment Layer", null, new NovaReflection.Body() {
+            public Object run(Object project) {
+                NovaLayerFactory factory = new NovaLayerFactory(project.getClass().getClassLoader());
+                Object layer = factory.layer(label, factory.adjustment(), number("duration", project));
+                api.call("addLayer", project, layer, Boolean.TRUE);
+                return null;
+            }
+        });
+    }
+
+    public void addGroupLayer(final String label) {
+        checkName(label);
+        editLabeled("Add Group", null, new NovaReflection.Body() {
+            public Object run(Object project) {
+                NovaLayerFactory factory = new NovaLayerFactory(project.getClass().getClassLoader());
+                Object layer = factory.layer(label, factory.group(), number("duration", project));
+                api.call("addLayer", project, layer, Boolean.TRUE);
+                return null;
+            }
+        });
+    }
+
+    public void addNullLayer(final String label) {
+        checkName(label);
+        editLabeled("Add Null Controller", null, new NovaReflection.Body() {
+            public Object run(Object project) {
+                NovaLayerFactory factory = new NovaLayerFactory(project.getClass().getClassLoader());
+                Object layer = factory.layer(label, factory.nullObject(), number("duration", project));
+                api.call("addLayer", project, layer, Boolean.TRUE);
+                return null;
+            }
+        });
+    }
+
+    public void addBoneLayer(final String label, final float lengthPx) {
+        checkName(label); finite(lengthPx);
+        editLabeled("Add IK Bone", null, new NovaReflection.Body() {
+            public Object run(Object project) {
+                NovaLayerFactory factory = new NovaLayerFactory(project.getClass().getClassLoader());
+                Object layer = factory.layer(label, factory.bone(lengthPx), number("duration", project));
+                api.call("addLayer", project, layer, Boolean.TRUE);
+                return null;
+            }
+        });
+    }
+
+    public void addMidiLayer(final String label, final String uri, final byte[] midiBytes, final long durationUs, final boolean cascade) {
+        checkName(label);
+        editLabeled("Add MIDI Visualizer", null, new NovaReflection.Body() {
+            public Object run(Object project) {
+                NovaLayerFactory factory = new NovaLayerFactory(project.getClass().getClassLoader());
+                long dur = durationUs > 0 ? durationUs : number("duration", project);
+                Object layer = factory.layer(label, factory.midi(uri, midiBytes, label, dur, cascade), dur);
+                api.call("addLayer", project, layer, Boolean.TRUE);
+                if (dur > number("duration", project)) api.call("setDuration", project, Long.valueOf(dur));
+                return null;
+            }
+        });
+    }
+
+    public void addCounterTextLayer(final String label, final String mode, final double fromVal, final double toVal,
+                                    final long durationUs, final int decimals, final String prefix, final String suffix) {
+        checkName(label);
+        editLabeled("Add Counter Text", null, new NovaReflection.Body() {
+            public Object run(Object project) {
+                NovaLayerFactory factory = new NovaLayerFactory(project.getClass().getClassLoader());
+                long dur = durationUs > 0 ? durationUs : number("duration", project);
+                Object cnt = factory.counter(mode, fromVal, toVal, dur, decimals, prefix, suffix);
+                Object txt = factory.textFull("0", 96f, null, "CENTER", 1f, 1f, 1f, 1f, 0f, 0f, 0f, 0f, 1f, null, cnt, null, null);
+                Object layer = factory.layer(label, txt, dur);
+                api.call("addLayer", project, layer, Boolean.TRUE);
+                return null;
+            }
+        });
+    }
+
+    public String splitLayerAt(final String layerId, final long timelineUs) {
+        if (creation == null) throw new IllegalStateException("Layer operations unavailable");
+        final String[] outId = new String[1];
+        editLabeled("Split Layer", layerId, new NovaReflection.Body() {
+            public Object run(Object project) {
+                layer(project, layerId, true);
+                Object ops = creation.call("layerOpsInstance", null);
+                Object created = creation.call("layerOpsSplit", ops, project, layerId, Long.valueOf(timelineUs));
+                if (created != null) outId[0] = (String) api.call("layerId", created);
+                return null;
+            }
+        });
+        return outId[0];
+    }
+
+    public void setLayerSpeed(final String layerId, final float speed, final long timelineUs) {
+        finite(speed);
+        if (speed <= 0.05f || speed > 16f) throw new IllegalArgumentException("Speed must be between 0.05x and 16x");
+        if (creation == null) throw new IllegalStateException("Layer operations unavailable");
+        editLabeled("Set Clip Speed", layerId, new NovaReflection.Body() {
+            public Object run(Object project) {
+                Object l = layer(project, layerId, true);
+                Object ops = creation.call("layerOpsInstance", null);
+                creation.call("layerOpsSetSpeed", ops, l, Float.valueOf(speed), Long.valueOf(timelineUs));
+                return null;
+            }
+        });
+    }
+
+    public void applySpeedRamp(final String layerId, final String presetName) {
+        if (creation == null) throw new IllegalStateException("Speed ramp bindings unavailable");
+        editLabeled("Speed Ramp", layerId, new NovaReflection.Body() {
+            public Object run(Object project) {
+                Object l = layer(project, layerId, true);
+                Object content = api.call("content", l);
+                Object speedAnim = null;
+                if (creation.type("com.novaeditor.model.LayerContent$Media").isInstance(content))
+                    speedAnim = creation.call("mediaSpeed", content);
+                else if (creation.type("com.novaeditor.model.LayerContent$Audio").isInstance(content))
+                    speedAnim = creation.call("audioSpeed", content);
+                if (speedAnim == null) throw new IllegalArgumentException("Select a Video or Audio layer for Speed Ramp");
+                String key = (presetName == null || presetName.trim().length() == 0) ? "RAMPA_SUAVE" : presetName.trim().toUpperCase(Locale.US);
+                Object preset = creation.call("rampPresetValueOf", null, key);
+                List<?> segs = (List<?>) creation.call("rampPresetSegments", preset);
+                long dur = Math.max(100000L, number("end", l) - number("start", l));
+                Object applier = creation.call("rampApplierInstance", null);
+                creation.call("rampApply", applier, speedAnim, Long.valueOf(0L), segs, Long.valueOf(dur));
+                return null;
+            }
+        });
+    }
+
+    public void setSolo(final String layerId, final boolean solo) {
+        if (creation == null) return;
+        editLabeled(solo ? "Solo Layer" : "Unsolo Layer", layerId, new NovaReflection.Body() {
+            public Object run(Object project) {
+                creation.call("setLayerSolo", layer(project, layerId, false), Boolean.valueOf(solo));
+                return null;
+            }
+        });
+    }
+
+    public void setBlendMode(final String layerId, final String blendModeName) {
+        if (creation == null) return;
+        editLabeled("Blend Mode", layerId, new NovaReflection.Body() {
+            public Object run(Object project) {
+                Object l = layer(project, layerId, true);
+                Object bm = creation.call("blendModeValueOf", null, blendModeName.trim().toUpperCase(Locale.US));
+                creation.call("setLayerBlendMode", l, bm);
+                return null;
+            }
+        });
+    }
+
+    public List<String> availableBlendModes() {
+        List<String> out = new ArrayList<String>();
+        if (creation == null) { out.add("NORMAL"); return out; }
+        Object[] vals = (Object[]) creation.call("blendModeValues", null);
+        if (vals != null) for (Object v : vals) out.add(v.toString());
+        return out;
+    }
+
+    public void setParentLayer(final String layerId, final String parentLayerId) {
+        if (creation == null) return;
+        if (layerId != null && layerId.equals(parentLayerId)) throw new IllegalArgumentException("Layer cannot parent itself");
+        editLabeled("Parent Layer", layerId, new NovaReflection.Body() {
+            public Object run(Object project) {
+                Object l = layer(project, layerId, true);
+                String target = (parentLayerId == null || parentLayerId.trim().length() == 0 || "none".equalsIgnoreCase(parentLayerId))
+                        ? null : parentLayerId.trim();
+                if (target != null && api.call("layer", project, target) == null)
+                    throw new IllegalArgumentException("Parent layer not found");
+                creation.call("setLayerParentId", l, target);
+                return null;
+            }
+        });
+    }
+
+    public void setTrackMatteClipped(final String layerId, final boolean clipped) {
+        if (creation == null) return;
+        editLabeled("Track Matte", layerId, new NovaReflection.Body() {
+            public Object run(Object project) {
+                creation.call("setLayerClipped", layer(project, layerId, true), Boolean.valueOf(clipped));
+                return null;
+            }
+        });
+    }
+
+    public boolean hasCopiedLayerStyle() {
+        if (creation == null) return false;
+        return ((Boolean) creation.call("styleHasCopied", creation.call("styleClipboardInstance", null))).booleanValue();
+    }
+
+    public void copyLayerStyle(final String layerId) {
+        if (creation == null) return;
+        read(new NovaReflection.Body() {
+            public Object run(Object project) {
+                Object l = layer(project, layerId, false);
+                creation.call("styleCopy", creation.call("styleClipboardInstance", null), l);
+                return Boolean.TRUE;
+            }
+        });
+    }
+
+    public void pasteLayerStyle(final String layerId) {
+        if (creation == null) return;
+        editLabeled("Paste Style", layerId, new NovaReflection.Body() {
+            public Object run(Object project) {
+                Object l = layer(project, layerId, true);
+                creation.call("stylePaste", creation.call("styleClipboardInstance", null), l);
+                return null;
+            }
+        });
+    }
+
+    public void setCompositionSettings(final int width, final int height, final int fpsNum, final int fpsDen,
+                                       final long durationUs, final Float bgR, final Float bgG, final Float bgB, final Float bgA) {
+        checkSize(width, height); checkRate(fpsNum, fpsDen);
+        if (durationUs <= 0) throw new IllegalArgumentException("Duration must be positive");
+        editLabeled("Composition Settings", null, new NovaReflection.Body() {
+            public Object run(Object project) {
+                api.call("setWidth", project, Integer.valueOf(width));
+                api.call("setHeight", project, Integer.valueOf(height));
+                api.call("setFrameRate", project, api.call("frameRate", null, Integer.valueOf(fpsNum), Integer.valueOf(fpsDen)));
+                api.call("setDuration", project, Long.valueOf(durationUs));
+                if (creation != null && bgR != null && bgG != null && bgB != null && bgA != null) {
+                    Object rgba = creation.call("newRgba", null, bgR, bgG, bgB, bgA);
+                    creation.call("setProjectBgColor", project, rgba);
+                }
+                return null;
+            }
+        });
+    }
+
+    public void setCompositionGrid(final String modelId, final float spacingDp, final float radiusDp) {
+        if (creation == null) return;
+        editLabeled("Composition Grid", null, new NovaReflection.Body() {
+            public Object run(Object project) {
+                if (modelId == null || modelId.trim().length() == 0 || "none".equalsIgnoreCase(modelId)) {
+                    creation.call("setProjectCompGrid", project, new Object[]{null});
+                } else {
+                    Object grid = creation.call("newCompGrid", null, modelId.trim(), Float.valueOf(spacingDp),
+                            Float.valueOf(radiusDp), Long.valueOf(0xFF1E242EL), Collections.emptyMap());
+                    creation.call("setProjectCompGrid", project, grid);
+                }
+                return null;
+            }
+        });
+    }
+
+    public void addMask(final String layerId, final String shapeKind, final String modeKind,
+                        final float widthPx, final float heightPx, final float featherPx, final boolean inverted) {
+        if (creation == null) return;
+        editLabeled("Add Mask", layerId, new NovaReflection.Body() {
+            @SuppressWarnings("unchecked")
+            public Object run(Object project) {
+                Object l = layer(project, layerId, true);
+                NovaLayerFactory factory = new NovaLayerFactory(project.getClass().getClassLoader());
+                List<Object> masks = (List<Object>) creation.call("layerMasks", l);
+                Object mask = factory.mask("Mask " + (masks.size() + 1), shapeKind, modeKind, widthPx, heightPx, featherPx, inverted);
+                masks.add(mask);
+                return null;
+            }
+        });
+    }
+
+    public void updateMask(final String layerId, final int maskIndex, final String modeKind,
+                           final float featherPx, final boolean inverted, final boolean enabled) {
+        if (creation == null) return;
+        editLabeled("Update Mask", layerId, new NovaReflection.Body() {
+            public Object run(Object project) {
+                Object l = layer(project, layerId, true);
+                List<?> masks = (List<?>) creation.call("layerMasks", l);
+                if (masks == null || maskIndex < 0 || maskIndex >= masks.size()) throw new IllegalArgumentException("Mask not found");
+                Object m = masks.get(maskIndex);
+                if (modeKind != null && modeKind.length() > 0) {
+                    String mk = modeKind.trim().toUpperCase(Locale.US);
+                    String mf = "SUBTRACT".equals(mk) ? "maskModeSubtract" : ("INTERSECT".equals(mk) ? "maskModeIntersect"
+                            : ("DIFFERENCE".equals(mk) ? "maskModeDifference" : "maskModeAdd"));
+                    creation.call("setMaskMode", m, creation.call(mf, null));
+                }
+                if (featherPx >= 0f) api.call("setStatic", creation.call("maskFeather", m), Float.valueOf(featherPx));
+                creation.call("setMaskInverted", m, Boolean.valueOf(inverted));
+                creation.call("setMaskEnabled", m, Boolean.valueOf(enabled));
+                return null;
+            }
+        });
+    }
+
+    public void removeMask(final String layerId, final int maskIndex) {
+        if (creation == null) return;
+        editLabeled("Remove Mask", layerId, new NovaReflection.Body() {
+            public Object run(Object project) {
+                Object l = layer(project, layerId, true);
+                List<?> masks = (List<?>) creation.call("layerMasks", l);
+                if (masks != null && maskIndex >= 0 && maskIndex < masks.size()) masks.remove(maskIndex);
+                return null;
+            }
+        });
+    }
+
+    public void addProjectMarker(final long timeUs, final String label, final int colorIndex, final long durationUs, final boolean segmentation) {
+        if (creation == null) return;
+        editLabeled("Add Marker", null, new NovaReflection.Body() {
+            @SuppressWarnings("unchecked")
+            public Object run(Object project) {
+                List<Object> markers = (List<Object>) creation.call("projectMarkers", project);
+                String safe = (label == null || label.trim().length() == 0) ? ("M" + (markers.size() + 1)) : label.trim();
+                Object mk = creation.call("newMarker", null, Long.valueOf(Math.max(0L, timeUs)), safe,
+                        Integer.valueOf(Math.max(0, colorIndex)), Long.valueOf(Math.max(0L, durationUs)),
+                        Integer.valueOf(0), Boolean.FALSE, Boolean.valueOf(segmentation));
+                markers.add(mk);
+                return null;
+            }
+        });
+    }
+
+    public void removeProjectMarker(final int markerIndex) {
+        if (creation == null) return;
+        editLabeled("Remove Marker", null, new NovaReflection.Body() {
+            public Object run(Object project) {
+                List<?> markers = (List<?>) creation.call("projectMarkers", project);
+                if (markers != null && markerIndex >= 0 && markerIndex < markers.size()) markers.remove(markerIndex);
+                return null;
+            }
+        });
+    }
+
+    public void addPuppetPin(final String layerId, final String name, final String pinType, final float x, final float y) {
+        finite(x); finite(y);
+        if (creation == null) return;
+        editLabeled("Add Puppet Pin", layerId, new NovaReflection.Body() {
+            @SuppressWarnings("unchecked")
+            public Object run(Object project) {
+                Object l = layer(project, layerId, true);
+                Object puppet = creation.call("layerPuppet", l);
+                if (puppet == null) {
+                    puppet = creation.call("newPuppetState", null);
+                    creation.call("setLayerPuppet", l, puppet);
+                }
+                creation.call("setPuppetEnabled", puppet, Boolean.TRUE);
+                List<Object> pins = (List<Object>) creation.call("puppetPins", puppet);
+                NovaLayerFactory factory = new NovaLayerFactory(project.getClass().getClassLoader());
+                pins.add(factory.puppetPin(name == null ? ("Pin " + (pins.size() + 1)) : name, pinType, x, y));
+                return null;
+            }
+        });
+    }
+
+    public void movePuppetPin(final String layerId, final String pinId, final float x, final float y,
+                              final long timelineUs, final boolean keyframe) {
+        finite(x); finite(y);
+        if (creation == null) return;
+        editLabeled("Move Puppet Pin", layerId, new NovaReflection.Body() {
+            public Object run(Object project) {
+                Object l = layer(project, layerId, true);
+                Object puppet = creation.call("layerPuppet", l);
+                if (puppet == null) return null;
+                long localUs = ((Number) api.call("localTime", l, Long.valueOf(timelineUs))).longValue();
+                for (Object pin : (List<?>) creation.call("puppetPins", puppet)) {
+                    if (pinId.equals(creation.call("puppetPinId", pin))) {
+                        setAnimated(creation.call("puppetPinPosition", pin),
+                                api.call("vec2", null, Float.valueOf(x), Float.valueOf(y)), localUs, keyframe);
+                        break;
+                    }
+                }
+                return null;
+            }
+        });
+    }
+
+    public void clearPuppet(final String layerId) {
+        if (creation == null) return;
+        editLabeled("Clear Puppet Warp", layerId, new NovaReflection.Body() {
+            public Object run(Object project) {
+                creation.call("setLayerPuppet", layer(project, layerId, true), new Object[]{null});
+                return null;
+            }
+        });
+    }
+
+    public void bindBoneIk(final String boneLayerId, final boolean stretch, final boolean pinTip, final long timelineUs) {
+        if (creation == null) return;
+        editLabeled("Bind Bone IK", boneLayerId, new NovaReflection.Body() {
+            public Object run(Object project) {
+                layer(project, boneLayerId, true);
+                Object ops = creation.call("ikOpsInstance", null);
+                creation.call("ikBind", ops, project, boneLayerId, Long.valueOf(timelineUs));
+                creation.call("ikSetStretch", ops, project, boneLayerId, Boolean.valueOf(stretch));
+                creation.call("ikSetPinTip", ops, project, boneLayerId, Boolean.valueOf(pinTip), Long.valueOf(timelineUs));
+                return null;
+            }
+        });
+    }
+
+    public void setPropertyModifier(final String layerId, final String target, final String modifierKindName, final float scaleFactor) {
+        finite(scaleFactor);
+        if (creation == null) return;
+        editLabeled("Property Modifier", layerId, new NovaReflection.Body() {
+            public Object run(Object project) {
+                Object l = layer(project, layerId, true);
+                Object anim = resolveAnimatedTrack(l, target);
+                String k = (modifierKindName == null || modifierKindName.trim().length() == 0)
+                        ? "NENHUM" : modifierKindName.trim().toUpperCase(Locale.US);
+                if ("NENHUM".equals(k) || "NONE".equals(k)) {
+                    creation.call("setAnimatedModifier", anim, new Object[]{null});
+                } else {
+                    Object kind = creation.call("modifierKindValueOf", null, k);
+                    Object mod = creation.call("modifierDefaultFor", creation.call("modifierCompanion", null),
+                            kind, Float.valueOf(Math.max(0.1f, scaleFactor)));
+                    creation.call("setAnimatedModifier", anim, mod);
+                }
+                return null;
+            }
+        });
+    }
+
+    public void setPropertyExpression(final String layerId, final String target, final String expressionCode, final boolean active) {
+        if (creation == null) return;
+        editLabeled("Expression", layerId, new NovaReflection.Body() {
+            public Object run(Object project) {
+                Object l = layer(project, layerId, true);
+                Object anim = resolveAnimatedTrack(l, target);
+                if (expressionCode == null || expressionCode.trim().length() == 0 || !active) {
+                    creation.call("setAnimatedExprActive", anim, Boolean.FALSE);
+                    if (expressionCode != null && expressionCode.trim().length() == 0)
+                        creation.call("setAnimatedExpr", anim, new Object[]{null});
+                } else {
+                    Object expr = creation.call("newExpr", null, expressionCode.trim());
+                    creation.call("setAnimatedExpr", anim, expr);
+                    creation.call("setAnimatedExprActive", anim, Boolean.TRUE);
+                }
+                return null;
+            }
+        });
+    }
+
+    public void setCurvedMotionPath(final String layerId, final boolean curved) {
+        if (creation == null) return;
+        editLabeled("Motion Path Curve", layerId, new NovaReflection.Body() {
+            public Object run(Object project) {
+                Object tr = api.call("transform", layer(project, layerId, true));
+                creation.call("setAnimatedCurvedPath", api.call("transformPosition", tr), Boolean.valueOf(curved));
+                return null;
+            }
+        });
+    }
+
+    public void updateTextLayer(final String layerId, final String newText, final Float fontSize,
+                                final String fontFamily, final String alignment,
+                                final Float r, final Float g, final Float b, final Float a,
+                                final Float strokeWidth, final String animatorName,
+                                final Boolean rainbow, final Boolean ransom) {
+        if (creation == null) return;
+        editLabeled("Update Text", layerId, new NovaReflection.Body() {
+            public Object run(Object project) {
+                Object l = layer(project, layerId, true);
+                Object old = api.call("content", l);
+                if (!creation.type("com.novaeditor.model.LayerContent$Text").isInstance(old))
+                    throw new IllegalArgumentException("Selected layer is not a Text layer");
+                String txt = newText != null && newText.length() > 0 ? newText : (String) creation.call("textContent", old);
+                float fs = fontSize != null ? fontSize.floatValue() : evalFloat(creation.call("textFontSize", old), 0L, 64f);
+                String ff = fontFamily != null ? fontFamily : (String) creation.call("textFontFamily", old);
+                Object oldAlign = creation.call("textAlignment", old);
+                String al = alignment != null ? alignment : (oldAlign == null ? "CENTER" : oldAlign.toString());
+                Object oldRgba = api.call("valueAt", creation.call("textColor", old), Long.valueOf(0L));
+                float cr = r != null ? r.floatValue() : (oldRgba != null ? ((Number) creation.call("rgbaR", oldRgba)).floatValue() : 1f);
+                float cg = g != null ? g.floatValue() : (oldRgba != null ? ((Number) creation.call("rgbaG", oldRgba)).floatValue() : 1f);
+                float cb = b != null ? b.floatValue() : (oldRgba != null ? ((Number) creation.call("rgbaB", oldRgba)).floatValue() : 1f);
+                float ca = a != null ? a.floatValue() : (oldRgba != null ? ((Number) creation.call("rgbaA", oldRgba)).floatValue() : 1f);
+                float sw = strokeWidth != null ? strokeWidth.floatValue() : evalFloat(creation.call("textStrokeWidth", old), 0L, 0f);
+                NovaLayerFactory factory = new NovaLayerFactory(project.getClass().getClassLoader());
+                long dur = Math.max(500000L, number("end", l) - number("start", l));
+                Object anim = (animatorName != null && animatorName.length() > 0 && !"NONE".equalsIgnoreCase(animatorName))
+                        ? factory.textAnimation(animatorName, "CHARACTER", Math.min(dur, 1200000L))
+                        : (animatorName == null ? creation.call("textAnimation", old) : null);
+                Object cnt = creation.call("textCounter", old);
+                Object rns = ransom != null ? (ransom.booleanValue() ? creation.call("newRansomNote", null) : null)
+                        : creation.call("textRansom", old);
+                Object rbw = rainbow != null ? (rainbow.booleanValue() ? creation.call("newRainbowText", null) : null)
+                        : creation.call("textRainbow", old);
+                Object updated = factory.textFull(txt, fs, ff, al, cr, cg, cb, ca, sw, 0f, 0f, 0f, 1f, anim, cnt, rns, rbw);
+                creation.call("setLayerContent", l, updated);
+                return null;
+            }
+        });
+    }
+
+    public List<String> galleryFontFamilies() {
+        List<String> out = new ArrayList<String>();
+        out.add("");
+        if (creation == null) return out;
+        String[] builtIns = new String[]{
+                "galeria:Anton-Regular.ttf", "galeria:BebasNeue-Regular.ttf", "galeria:Cinzel-Bold.ttf",
+                "galeria:Comfortaa-Bold.ttf", "galeria:JetBrainsMono-Bold.ttf", "galeria:Lobster-Regular.ttf",
+                "galeria:Montserrat-Black.ttf", "galeria:Orbitron-Bold.ttf", "galeria:Oswald-Bold.ttf",
+                "galeria:Pacifico-Regular.ttf", "galeria:PermanentMarker-Regular.ttf", "galeria:PlayfairDisplay-Bold.ttf",
+                "galeria:Poppins-ExtraBold.ttf", "galeria:PressStart2P-Regular.ttf", "galeria:Righteous-Regular.ttf",
+                "galeria:RubikMonoOne-Regular.ttf"
+        };
+        for (String b : builtIns) out.add(b);
+        return out;
+    }
+
+    public void setShapeTrimPath(final String layerId, final float startPct, final float endPct,
+                                 final float offsetDeg, final long timelineUs, final boolean keyframe) {
+        finite(startPct); finite(endPct); finite(offsetDeg);
+        if (creation == null) return;
+        editLabeled("Trim Path", layerId, new NovaReflection.Body() {
+            public Object run(Object project) {
+                Object l = layer(project, layerId, true);
+                Object content = api.call("content", l);
+                if (!creation.type("com.novaeditor.model.LayerContent$Shape").isInstance(content))
+                    throw new IllegalArgumentException("Select a Shape layer for Trim Paths");
+                long localUs = ((Number) api.call("localTime", l, Long.valueOf(timelineUs))).longValue();
+                Object trim = creation.call("shapeTrim", content);
+                if (trim != null) {
+                    setAnimated(creation.call("trimStart", trim), Float.valueOf(Math.max(0f, Math.min(1f, startPct))), localUs, keyframe);
+                    setAnimated(creation.call("trimEnd", trim), Float.valueOf(Math.max(0f, Math.min(1f, endPct))), localUs, keyframe);
+                    setAnimated(creation.call("trimOffset", trim), Float.valueOf(offsetDeg), localUs, keyframe);
+                } else {
+                    Object comp = creation.call("animatedCompanion", null);
+                    Object s = creation.call("animatedFloat", comp, Float.valueOf(Math.max(0f, Math.min(1f, startPct))));
+                    Object e = creation.call("animatedFloat", comp, Float.valueOf(Math.max(0f, Math.min(1f, endPct))));
+                    Object o = creation.call("animatedAngle", comp, Float.valueOf(offsetDeg));
+                    Object aparo = creation.call("newTrimPath", null, s, e, o, Boolean.FALSE);
+                    Object[] args = creation.defaults("shapeDefault");
+                    args[0] = creation.call("shapeId", content);
+                    args[1] = creation.call("shapeParams", content);
+                    args[2] = creation.call("shapeFill", content);
+                    args[3] = creation.call("shapeStrokeColor", content);
+                    args[4] = creation.call("shapeStrokeWidth", content);
+                    args[18] = aparo;
+                    args[args.length - 2] = Integer.valueOf(((1 << 19) - 1) & ~((1 << 0) | (1 << 1) | (1 << 2) | (1 << 3) | (1 << 4) | (1 << 18)));
+                    creation.call("setLayerContent", l, creation.call("shapeDefault", null, args));
+                }
+                return null;
+            }
+        });
+    }
+
+    public List<PresetSummary> listAnimationPresets() {
+        List<PresetSummary> out = new ArrayList<PresetSummary>();
+        if (creation == null) return out;
+        List<?> all = (List<?>) creation.call("animPresetsAll", creation.call("animPresetsInstance", null));
+        if (all != null) {
+            for (Object p : all) {
+                String id = (String) creation.call("animPresetId", p);
+                String name = (String) creation.call("animPresetNameEn", p);
+                Object catObj = creation.call("animPresetCategory", p);
+                String cat = catObj != null ? (String) creation.call("animPresetCategoryLabel", catObj) : "Preset";
+                double dur = ((Number) creation.call("animPresetDurationS", p)).doubleValue();
+                out.add(new PresetSummary(id, name == null ? id : name, cat == null ? "Preset" : cat, (float) dur));
+            }
+        }
+        return out;
+    }
+
+    public void applyAnimationPreset(final String layerId, final String presetId, final long timelineUs,
+                                     final float durationS, final float intensity) {
+        if (creation == null) return;
+        final Object preset = creation.call("animPresetById", creation.call("animPresetsInstance", null), presetId);
+        if (preset == null) throw new IllegalArgumentException("Animation preset not found: " + presetId);
+        editLabeled("Apply Animation Preset", layerId, new NovaReflection.Body() {
+            public Object run(Object project) {
+                Object l = layer(project, layerId, true);
+                float dur = durationS > 0.05f ? durationS : (float) ((Number) creation.call("animPresetDurationS", preset)).doubleValue();
+                float amp = intensity > 0f ? intensity : 1f;
+                creation.call("animPresetApply", preset, l, project, Long.valueOf(timelineUs), Float.valueOf(dur), Float.valueOf(amp), null);
+                return null;
+            }
+        });
+    }
+
+    public List<PresetSummary> listCreativeCollections() {
+        List<PresetSummary> out = new ArrayList<PresetSummary>();
+        if (creation == null) return out;
+        List<?> all = (List<?>) creation.call("creativeCollectionsAll", creation.call("creativeCollectionsInstance", null));
+        if (all != null) {
+            for (Object c : all) {
+                String id = (String) creation.call("creativeCollectionId", c);
+                String en = (String) creation.call("creativeCollectionNameEn", c);
+                String pt = (String) creation.call("creativeCollectionNamePt", c);
+                out.add(new PresetSummary(id, (en != null && en.length() > 0) ? en : (pt != null ? pt : id), "Creative Stack", 0f));
+            }
+        }
+        return out;
+    }
+
+    public void applyCreativeCollection(final String layerId, final String collectionId) {
+        if (creation == null) return;
+        Object inst = creation.call("creativeCollectionsInstance", null);
+        List<?> all = (List<?>) creation.call("creativeCollectionsAll", inst);
+        Object found = null;
+        if (all != null) {
+            for (Object c : all) {
+                if (collectionId.equals(creation.call("creativeCollectionId", c))) { found = c; break; }
+            }
+        }
+        if (found == null) throw new IllegalArgumentException("Creative collection not found: " + collectionId);
+        final Object targetCol = found;
+        editLabeled("Apply Creative Stack", layerId, new NovaReflection.Body() {
+            @SuppressWarnings("unchecked")
+            public Object run(Object project) {
+                Object l = layer(project, layerId, true);
+                Object lookupCb = api.callback(new NovaReflection.Body() {
+                    public Object run(Object idObj) {
+                        return idObj instanceof String ? api.call("registryGet", registry, idObj) : null;
+                    }
+                });
+                List<?> steps = (List<?>) creation.call("creativeCollectionsResolve",
+                        creation.call("creativeCollectionsInstance", null), targetCol, lookupCb);
+                List<Object> effects = (List<Object>) api.call("effects", l);
+                if (steps != null) {
+                    for (Object step : steps) {
+                        Object manifest = creation.call("creativeStepManifest", step);
+                        if (manifest == null) continue;
+                        Object eff = api.call("effectFrom", api.call("effectCompanion", null), manifest);
+                        creation.call("effectFillMissing", eff, manifest);
+                        Object preset = creation.call("creativeStepPreset", step);
+                        if (preset != null) applyEffectPresetObject(eff, manifest, preset);
+                        effects.add(eff);
+                    }
+                }
+                return null;
+            }
+        });
+    }
+
+    @SuppressWarnings("unchecked")
+    private void applyEffectPresetObject(Object eff, Object manifest, Object preset) {
+        List<?> params = (List<?>) creation.call("manifestParams", manifest);
+        Map<String, Object> values = (Map<String, Object>) api.call("effectValues", eff);
+        Object comp = creation.call("animatedCompanion", null);
+        if (params != null && values != null) {
+            for (Object p : params) {
+                String pid = (String) creation.call("paramId", p);
+                Object val = creation.call("effectPresetValueFor", preset, p);
+                if (val == null) continue;
+                Object cur = values.get(pid);
+                if (cur != null && api.type("com.novaeditor.model.Animated").isInstance(cur)) {
+                    api.call("setStatic", cur, val);
+                } else if (val instanceof Float) {
+                    values.put(pid, creation.call("animatedFloat", comp, val));
+                } else {
+                    values.put(pid, val);
+                }
+            }
+            creation.call("effectFixTypes", eff, manifest);
+        }
+    }
+
+    public List<PresetSummary> listEffectPresets(String manifestId) {
+        List<PresetSummary> out = new ArrayList<PresetSummary>();
+        if (creation == null || manifestId == null) return out;
+        Object manifest = api.call("registryGet", registry, manifestId);
+        if (manifest == null) return out;
+        List<?> presets = (List<?>) creation.call("manifestPresets", manifest);
+        if (presets != null) {
+            for (Object p : presets) {
+                String id = (String) creation.call("effectPresetId", p);
+                String en = (String) creation.call("effectPresetNameEn", p);
+                String pt = (String) creation.call("effectPresetNamePt", p);
+                out.add(new PresetSummary(id, (en != null && en.length() > 0) ? en : (pt != null ? pt : id), "Preset", 0f));
+            }
+        }
+        return out;
+    }
+
+    public void applyEffectPreset(final String layerId, final String effectId, final String presetId) {
+        if (creation == null) return;
+        editLabeled("Apply Effect Preset", layerId, new NovaReflection.Body() {
+            public Object run(Object project) {
+                Object l = layer(project, layerId, true);
+                Object e = effect(l, effectId);
+                Object manifest = api.call("registryGet", registry, api.call("manifestId", e));
+                if (manifest == null) return null;
+                List<?> presets = (List<?>) creation.call("manifestPresets", manifest);
+                if (presets != null) {
+                    for (Object p : presets) {
+                        if (presetId.equals(creation.call("effectPresetId", p))) {
+                            applyEffectPresetObject(e, manifest, p);
+                            break;
+                        }
+                    }
+                }
+                return null;
+            }
+        });
+    }
+
+    public void addAudioEffect(final String layerId, final String fxType, final float amount) {
+        finite(amount);
+        if (creation == null) return;
+        editLabeled("Add Audio FX", layerId, new NovaReflection.Body() {
+            @SuppressWarnings("unchecked")
+            public Object run(Object project) {
+                Object l = layer(project, layerId, true);
+                Object content = api.call("content", l);
+                List<Object> list = null;
+                if (creation.type("com.novaeditor.model.LayerContent$Audio").isInstance(content))
+                    list = (List<Object>) creation.call("audioLayerEffects", content);
+                else if (creation.type("com.novaeditor.model.LayerContent$Media").isInstance(content))
+                    list = (List<Object>) creation.call("mediaAudioEffects", content);
+                if (list == null) throw new IllegalArgumentException("Select an Audio or Video layer for Audio FX");
+                Map<String, Object> params = new java.util.LinkedHashMap<String, Object>();
+                params.put("mix", Float.valueOf(Math.max(0f, Math.min(1f, amount))));
+                params.put("amount", Float.valueOf(amount));
+                Object def = creation.call("newAudioFxDef", null, fxType, params, Boolean.TRUE, Collections.emptyMap());
+                list.add(def);
+                return null;
+            }
+        });
+    }
+
+    public List<String> applyNovaTemplateJson(final String templateJson, final long playheadUs) {
+        if (creation == null) throw new IllegalStateException("Template bindings unavailable");
+        if (templateJson == null || templateJson.trim().length() == 0) throw new IllegalArgumentException("Empty template JSON");
+        Object jsonCodec = creation.call("templateJsonCodec", null);
+        Object serializer = creation.call("templateDtoSerializer", creation.call("templateDtoCompanion", null));
+        final Object dto = api.call("decodeDto", jsonCodec, serializer, templateJson);
+        if (dto == null) throw new IllegalArgumentException("Invalid .novatemplate payload");
+        final List<String> addedIds = new ArrayList<String>();
+        editLabeled("Apply Template", null, new NovaReflection.Body() {
+            public Object run(Object project) {
+                Object req = creation.call("newTemplateRequest", null, Long.valueOf(Math.max(0L, playheadUs)), null, null, Collections.emptyMap());
+                Object lookupCb = api.callback(new NovaReflection.Body() {
+                    public Object run(Object idObj) {
+                        return idObj instanceof String ? api.call("registryGet", registry, idObj) : null;
+                    }
+                });
+                Object res = creation.call("applyTemplate", null, project, dto, req, lookupCb, Long.valueOf(Math.max(0L, playheadUs)));
+                if (res != null) {
+                    List<?> ids = (List<?>) creation.call("templateResultLayerIds", res);
+                    if (ids != null) for (Object id : ids) if (id instanceof String) addedIds.add((String) id);
+                }
+                long tDur = ((Number) creation.call("templateDurationUs", dto)).longValue();
+                long needed = Math.max(number("duration", project), Math.max(0L, playheadUs) + Math.max(1000000L, tDur));
+                api.call("setDuration", project, Long.valueOf(needed));
+                return null;
+            }
+        });
+        return addedIds;
+    }
+
+    public String exportNovaTemplateJson(final String title, final String description, final List<String> selectedIds) {
+        if (creation == null) throw new IllegalStateException("Template bindings unavailable");
+        return (String) read(new NovaReflection.Body() {
+            public Object run(Object project) {
+                List<Object> chosen = new ArrayList<Object>();
+                List<?> all = (List<?>) api.call("layers", project);
+                if (selectedIds != null && !selectedIds.isEmpty()) {
+                    for (Object l : all) {
+                        if (selectedIds.contains(api.call("layerId", l))) chosen.add(l);
+                    }
+                }
+                if (chosen.isEmpty()) chosen.addAll(all);
+                if (chosen.isEmpty()) throw new IllegalStateException("Add at least one layer before exporting a template");
+                String t = (title == null || title.trim().length() == 0) ? (String) api.call("projectName", project) : title.trim();
+                String d = description == null ? "Exported by EditorsHub" : description.trim();
+                Object dto = creation.call("exportTemplate", null, project, chosen, t, d, "EditorsHub",
+                        Collections.singletonList("studio"), null, null, Integer.valueOf(192));
+                Object jsonCodec = creation.call("templateJsonCodec", null);
+                Object serializer = creation.call("templateDtoSerializer", creation.call("templateDtoCompanion", null));
+                return api.call("encodeDto", jsonCodec, serializer, dto);
+            }
+        });
+    }
+
+    /** Record an Undo checkpoint immediately before an interactive canvas drag gesture begins. */
+    public synchronized void recordGestureUndo(final String label, final String selectedLayerId) {
+        active();
+        if (undoHistory == null || creation == null) return;
+        read(new NovaReflection.Body() {
+            public Object run(Object project) {
+                Object clone = api.call("projectClone", project);
+                creation.call("undoRecord", undoHistory, clone, label == null ? "Transform" : label, selectedLayerId, null);
+                return Boolean.TRUE;
+            }
+        });
+    }
+
+    /** High-rate mutation used during live canvas gizmo drag without cloning the project on every frame. */
+    public synchronized void updateTransformLive(final String id, final float posX, final float posY,
+                                                 final float scaleX, final float scaleY, final float rotationDeg,
+                                                 final long timelineUs, final boolean keyframe) {
+        active();
+        finite(posX); finite(posY); finite(scaleX); finite(scaleY); finite(rotationDeg);
+        api.call("edit", holder, api.callback(new NovaReflection.Body() {
+            public Object run(Object project) {
+                if (((Boolean) api.call("readOnly", project)).booleanValue()) return Boolean.FALSE;
+                Object l = api.call("layer", project, id);
+                if (l == null || ((Boolean) api.call("locked", l)).booleanValue()) return Boolean.FALSE;
+                long localUs = ((Number) api.call("localTime", l, Long.valueOf(timelineUs))).longValue();
+                Object tr = api.call("transform", l);
+                setAnimated(api.call("transformPosition", tr), api.call("vec2", null, Float.valueOf(posX), Float.valueOf(posY)), localUs, keyframe);
+                setAnimated(api.call("transformScale", tr), api.call("vec2", null, Float.valueOf(scaleX), Float.valueOf(scaleY)), localUs, keyframe);
+                setAnimated(api.call("transformRotation", tr), Float.valueOf(rotationDeg), localUs, keyframe);
+                return Boolean.TRUE;
+            }
+        }));
+    }
+
+    public List<CanvasLayerBox> canvasOverlays(final long timelineUs) {
+        @SuppressWarnings("unchecked")
+        List<CanvasLayerBox> out = (List<CanvasLayerBox>) read(new NovaReflection.Body() {
+            public Object run(Object project) {
+                List<CanvasLayerBox> boxes = new ArrayList<CanvasLayerBox>();
+                int compW = (int) number("width", project);
+                int compH = (int) number("height", project);
+                for (Object l : (List<?>) api.call("layers", project)) {
+                    if (!((Boolean) api.call("visible", l)).booleanValue()) continue;
+                    long start = number("start", l), end = number("end", l);
+                    if (timelineUs < start || timelineUs > end) continue;
+                    Object content = api.call("content", l);
+                    String kind = content.getClass().getSimpleName();
+                    if ("Audio".equals(kind)) continue;
+                    long localUs = ((Number) api.call("localTime", l, Long.valueOf(timelineUs))).longValue();
+                    Object tr = api.call("transform", l);
+                    Object pv = api.call("valueAt", api.call("transformPosition", tr), Long.valueOf(localUs));
+                    Object sv = api.call("valueAt", api.call("transformScale", tr), Long.valueOf(localUs));
+                    Object av = api.call("valueAt", api.call("transformAnchor", tr), Long.valueOf(localUs));
+                    float px = pv != null ? ((Number) api.call("vecX", pv)).floatValue() : 0f;
+                    float py = pv != null ? ((Number) api.call("vecY", pv)).floatValue() : 0f;
+                    float sx = sv != null ? ((Number) api.call("vecX", sv)).floatValue() : 1f;
+                    float sy = sv != null ? ((Number) api.call("vecY", sv)).floatValue() : 1f;
+                    float ax = av != null ? ((Number) api.call("vecX", av)).floatValue() : 0f;
+                    float ay = av != null ? ((Number) api.call("vecY", av)).floatValue() : 0f;
+                    float rot = evalFloat(api.call("transformRotation", tr), localUs, 0f);
+                    float bw = compW * 0.55f, bh = compH * 0.35f;
+                    if ("Solid".equals(kind) || "Media".equals(kind) || "Adjustment".equals(kind)) {
+                        bw = compW * 0.85f; bh = compH * 0.85f;
+                    } else if ("Shape".equals(kind)) {
+                        bw = 420f; bh = 420f;
+                    } else if ("Text".equals(kind) && creation != null) {
+                        float fs = evalFloat(creation.call("textFontSize", content), localUs, 64f);
+                        String tv = (String) creation.call("textContent", content);
+                        int len = tv == null ? 4 : Math.max(2, Math.min(24, tv.length()));
+                        bw = Math.max(160f, fs * 0.62f * len);
+                        bh = Math.max(90f, fs * 1.6f);
+                    } else if ("Nulo".equals(kind) || "Luz".equals(kind) || "Camera".equals(kind) || "Osso".equals(kind)) {
+                        bw = 180f; bh = 180f;
+                    }
+                    boxes.add(new CanvasLayerBox(
+                            (String) api.call("layerId", l),
+                            (String) api.call("layerName", l),
+                            kind,
+                            ((Boolean) api.call("locked", l)).booleanValue(),
+                            px, py, sx, sy, rot, ax, ay, bw, bh));
+                }
+                return boxes;
+            }
+        });
+        return out;
+    }
+
+    public List<MediaAssetRef> mediaAssets() {
+        if (creation == null) return Collections.emptyList();
+        @SuppressWarnings("unchecked")
+        List<MediaAssetRef> out = (List<MediaAssetRef>) read(new NovaReflection.Body() {
+            public Object run(Object project) {
+                List<MediaAssetRef> refs = new ArrayList<MediaAssetRef>();
+                for (Object l : (List<?>) api.call("layers", project)) {
+                    Object c = api.call("content", l);
+                    if (creation.type("com.novaeditor.model.LayerContent$Media").isInstance(c)) {
+                        String u = (String) creation.call("mediaUri", c);
+                        Object k = creation.call("mediaKind", c);
+                        Object imgK = creation.call("imageKind", null);
+                        if (u != null && u.length() > 0) refs.add(new MediaAssetRef(u, imgK != null && imgK.equals(k) ? "Image" : "Video"));
+                    } else if (creation.type("com.novaeditor.model.LayerContent$Audio").isInstance(c)) {
+                        String u = (String) creation.call("audioUri", c);
+                        if (u != null && u.length() > 0) refs.add(new MediaAssetRef(u, "Audio"));
+                    } else if (creation.type("com.novaeditor.model.LayerContent$Model3D").isInstance(c)) {
+                        String u = (String) creation.call("model3dUri", c);
+                        if (u != null && u.length() > 0) refs.add(new MediaAssetRef(u, "Model3D"));
+                    }
+                }
+                return refs;
+            }
+        });
+        return out;
     }
 
     private List<KeyRow> extractKeys(Object anim) {
@@ -1034,6 +2018,63 @@ public final class NovaSession {
         return rows;
     }
 
+    public static final class MediaAssetRef {
+        public final String uri, kind;
+        public MediaAssetRef(String uri, String kind) { this.uri = uri; this.kind = kind; }
+    }
+
+    public static final class PresetSummary {
+        public final String id, name, category;
+        public final float durationS;
+        public PresetSummary(String id, String name, String category, float durationS) {
+            this.id = id; this.name = name; this.category = category; this.durationS = durationS;
+        }
+    }
+
+    public static final class MarkerRow {
+        public final int index;
+        public final long timeUs, durationUs;
+        public final String label;
+        public final int colorIndex;
+        public MarkerRow(int index, long timeUs, String label, int colorIndex, long durationUs) {
+            this.index = index; this.timeUs = timeUs; this.label = label == null ? "" : label;
+            this.colorIndex = colorIndex; this.durationUs = durationUs;
+        }
+    }
+
+    public static final class MaskRow {
+        public final int index;
+        public final String name, shape, mode;
+        public final boolean enabled, inverted;
+        public final float feather;
+        public MaskRow(int index, String name, String shape, String mode, boolean enabled, boolean inverted, float feather) {
+            this.index = index; this.name = name == null ? "Mask" : name;
+            this.shape = shape; this.mode = mode; this.enabled = enabled; this.inverted = inverted; this.feather = feather;
+        }
+    }
+
+    public static final class PuppetPinRow {
+        public final String id, name, type;
+        public final float x, y;
+        public PuppetPinRow(String id, String name, String type, float x, float y) {
+            this.id = id; this.name = name; this.type = type; this.x = x; this.y = y;
+        }
+    }
+
+    public static final class CanvasLayerBox {
+        public final String id, name, kind;
+        public final boolean locked;
+        public final float posX, posY, scaleX, scaleY, rotationDeg, anchorX, anchorY, baseWidth, baseHeight;
+        public CanvasLayerBox(String id, String name, String kind, boolean locked,
+                              float posX, float posY, float scaleX, float scaleY, float rotationDeg,
+                              float anchorX, float anchorY, float baseWidth, float baseHeight) {
+            this.id = id; this.name = name; this.kind = kind; this.locked = locked;
+            this.posX = posX; this.posY = posY; this.scaleX = scaleX; this.scaleY = scaleY;
+            this.rotationDeg = rotationDeg; this.anchorX = anchorX; this.anchorY = anchorY;
+            this.baseWidth = baseWidth; this.baseHeight = baseHeight;
+        }
+    }
+
     public static final class Snapshot {
         public final String id, name;
         public final int width, height;
@@ -1044,14 +2085,23 @@ public final class NovaSession {
         public final double fps;
         public final boolean usesCamera;
         public final List<AudioClipRow> audioClips;
+        public final List<MarkerRow> markers;
 
         Snapshot(String id, String name, int w, int h, long duration, long version, List<LayerRow> rows) {
-            this(id, name, w, h, duration, version, rows, false, false, "", "", 30.0, false, Collections.<AudioClipRow>emptyList());
+            this(id, name, w, h, duration, version, rows, false, false, "", "", 30.0, false,
+                    Collections.<AudioClipRow>emptyList(), Collections.<MarkerRow>emptyList());
         }
 
         Snapshot(String id, String name, int w, int h, long duration, long version, List<LayerRow> rows,
                  boolean canUndo, boolean canRedo, String undoLabel, String redoLabel,
                  double fps, boolean usesCamera, List<AudioClipRow> audioClips) {
+            this(id, name, w, h, duration, version, rows, canUndo, canRedo, undoLabel, redoLabel,
+                    fps, usesCamera, audioClips, Collections.<MarkerRow>emptyList());
+        }
+
+        Snapshot(String id, String name, int w, int h, long duration, long version, List<LayerRow> rows,
+                 boolean canUndo, boolean canRedo, String undoLabel, String redoLabel,
+                 double fps, boolean usesCamera, List<AudioClipRow> audioClips, List<MarkerRow> markers) {
             this.id = id; this.name = name; width = w; height = h; durationUs = duration; this.version = version;
             layers = Collections.unmodifiableList(new ArrayList<LayerRow>(rows));
             this.canUndo = canUndo; this.canRedo = canRedo;
@@ -1060,6 +2110,7 @@ public final class NovaSession {
             this.fps = fps > 0 ? fps : 30.0;
             this.usesCamera = usesCamera;
             this.audioClips = Collections.unmodifiableList(new ArrayList<AudioClipRow>(audioClips));
+            this.markers = markers == null ? Collections.<MarkerRow>emptyList() : Collections.unmodifiableList(new ArrayList<MarkerRow>(markers));
         }
     }
 
@@ -1068,10 +2119,19 @@ public final class NovaSession {
         public final long startUs, endUs;
         public final boolean visible, locked;
         public final List<EffectRow> effects;
+        public final boolean solo, clipped;
+        public final String blendMode, parentId;
+        public final int maskCount;
         LayerRow(String id, String name, String kind, long start, long end, boolean visible, boolean locked, List<EffectRow> effects) {
+            this(id, name, kind, start, end, visible, locked, effects, false, "NORMAL", null, false, 0);
+        }
+        LayerRow(String id, String name, String kind, long start, long end, boolean visible, boolean locked,
+                 List<EffectRow> effects, boolean solo, String blendMode, String parentId, boolean clipped, int maskCount) {
             this.id = id; this.name = name; contentKind = kind; startUs = start; endUs = end;
             this.visible = visible; this.locked = locked;
             this.effects = Collections.unmodifiableList(new ArrayList<EffectRow>(effects));
+            this.solo = solo; this.blendMode = blendMode == null ? "NORMAL" : blendMode;
+            this.parentId = parentId; this.clipped = clipped; this.maskCount = maskCount;
         }
     }
 
@@ -1198,17 +2258,46 @@ public final class NovaSession {
         public final LightDetail light;
         public final float cameraFocalLength, cameraZoom;
         public final boolean cameraDof;
+        public final boolean solo, clipped, curvedPath;
+        public final String blendMode, parentId, modifierKind, expressionSource, expressionError;
+        public final String textValue, fontFamily;
+        public final float fontSize;
+        public final List<MaskRow> masks;
+        public final List<PuppetPinRow> puppetPins;
 
         LayerDetail(String layerId, long localTimeUs, float posX, float posY, float posZ,
                     float scaleX, float scaleY, float rotation, float opacity,
                     List<EffectDetail> effects, Model3DDetail model3d, LightDetail light,
                     float cameraFocalLength, float cameraZoom, boolean cameraDof) {
+            this(layerId, localTimeUs, posX, posY, posZ, scaleX, scaleY, rotation, opacity,
+                    effects, model3d, light, cameraFocalLength, cameraZoom, cameraDof,
+                    false, false, "NORMAL", null, false, "NENHUM", "", "", null, null, 64f,
+                    Collections.<MaskRow>emptyList(), Collections.<PuppetPinRow>emptyList());
+        }
+
+        LayerDetail(String layerId, long localTimeUs, float posX, float posY, float posZ,
+                    float scaleX, float scaleY, float rotation, float opacity,
+                    List<EffectDetail> effects, Model3DDetail model3d, LightDetail light,
+                    float cameraFocalLength, float cameraZoom, boolean cameraDof,
+                    boolean solo, boolean clipped, String blendMode, String parentId,
+                    boolean curvedPath, String modifierKind, String expressionSource, String expressionError,
+                    String textValue, String fontFamily, float fontSize,
+                    List<MaskRow> masks, List<PuppetPinRow> puppetPins) {
             this.layerId = layerId; this.localTimeUs = localTimeUs;
             this.posX = posX; this.posY = posY; this.posZ = posZ;
             this.scaleX = scaleX; this.scaleY = scaleY; this.rotation = rotation; this.opacity = opacity;
             this.effects = Collections.unmodifiableList(new ArrayList<EffectDetail>(effects));
             this.model3d = model3d; this.light = light;
             this.cameraFocalLength = cameraFocalLength; this.cameraZoom = cameraZoom; this.cameraDof = cameraDof;
+            this.solo = solo; this.clipped = clipped; this.curvedPath = curvedPath;
+            this.blendMode = blendMode == null ? "NORMAL" : blendMode;
+            this.parentId = parentId;
+            this.modifierKind = modifierKind == null ? "NENHUM" : modifierKind;
+            this.expressionSource = expressionSource == null ? "" : expressionSource;
+            this.expressionError = expressionError == null ? "" : expressionError;
+            this.textValue = textValue; this.fontFamily = fontFamily; this.fontSize = fontSize;
+            this.masks = masks == null ? Collections.<MaskRow>emptyList() : Collections.unmodifiableList(new ArrayList<MaskRow>(masks));
+            this.puppetPins = puppetPins == null ? Collections.<PuppetPinRow>emptyList() : Collections.unmodifiableList(new ArrayList<PuppetPinRow>(puppetPins));
         }
     }
 }

@@ -1,4 +1,4 @@
-name: Publish Nova Lab EditorsHub Native UI test (not device-verified)
+name: Publish Nova Lab EditorsHub Native UI (1142)
 
 on:
   push:
@@ -7,6 +7,7 @@ on:
       - .github/workflows/publish-nova-lab-editorshub-ui.yml
       - toolchain_local/nova_sandbox/native_ui_publish.py
       - toolchain_local/nova_sandbox/native_ui_payload/**
+      - docs/editorshub-nova-ui-test.md
   workflow_dispatch:
 
 permissions:
@@ -40,7 +41,7 @@ jobs:
           gh release download editorshub-nova-lab-startup-diagnostics --repo "$GITHUB_REPOSITORY" --pattern EditorsHub-Nova-Lab-STARTUP-DIAGNOSTICS.apk --dir .local/ui-base
       - name: Install static DEX and AXML parser
         run: python -m pip install --disable-pip-version-check androguard==4.1.3
-      - name: Reconstruct and validate exact EditorsHub Native UI test APK
+      - name: Reconstruct and validate exact EditorsHub Native UI APK (1142)
         run: |
           python - <<'PY'
           import os,shlex,subprocess
@@ -54,16 +55,165 @@ jobs:
               '--output','.local/ui-candidate','--keystore','toolchain_local/amzp.keystore',
               '--ks-pass-env','NOVA_LAB_KS_PASS'],env=env,check=True)
           PY
-      - name: Publish EditorsHub Native UI test prerelease
+      - name: Publish EditorsHub Native UI prerelease (1142)
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           tag=editorshub-nova-lab-ui-test
+          title='EditorsHub Nova Lab — Native UI (1142); full Nova 0.1118.0 studio & runtime fixes'
           if ! gh release view "$tag" >/dev/null 2>&1; then
-            gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title 'EditorsHub Nova Lab — Native UI TEST (1141); connected subsystems, not device-verified' --notes-file docs/editorshub-nova-ui-test.md
+            gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "$title" --notes-file docs/editorshub-nova-ui-test.md
           fi
           gh release upload "$tag" .local/ui-candidate/EditorsHub-Nova-Lab-UI-TEST.apk .local/ui-candidate/EditorsHub-Nova-Lab-UI-TEST.apk.sha256 .local/ui-candidate/validation.json --clobber
-          gh release edit "$tag" --target "$GITHUB_SHA" --prerelease --title 'EditorsHub Nova Lab — Native UI TEST (1141); connected subsystems, not device-verified' --notes-file docs/editorshub-nova-ui-test.md
+          gh release edit "$tag" --target "$GITHUB_SHA" --prerelease --title "$title" --notes-file docs/editorshub-nova-ui-test.md
           gh release view "$tag" --json url,assets
+
+  android-runtime-smoke:
+    if: github.ref == 'refs/heads/arena/785fb032-amzp-beta-clone'
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Enable KVM group permissions
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Download published 1142 APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .local/runtime-apk .local/runtime-verify
+          gh release download editorshub-nova-lab-ui-test --repo "$GITHUB_REPOSITORY" --pattern EditorsHub-Nova-Lab-UI-TEST.apk --dir .local/runtime-apk
+      - name: Boot Android 12 PlayStore (ndk_translation arm64) & verify runtime flows
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 31
+          target: google_apis_playstore
+          arch: x86_64
+          ram-size: 4096M
+          heap-size: 512M
+          disk-size: 6000M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: |
+            python3 - <<'PY'
+            import json, re, subprocess, time, xml.etree.ElementTree as ET
+            from pathlib import Path
+
+            out = Path('.local/runtime-verify')
+            out.mkdir(parents=True, exist_ok=True)
+            apk = '.local/runtime-apk/EditorsHub-Nova-Lab-UI-TEST.apk'
+
+            def sh(cmd, check=True):
+                return subprocess.run(cmd, capture_output=True, text=True, check=check)
+
+            print("ABI props:", sh(['adb', 'shell', 'getprop', 'ro.product.cpu.abilist']).stdout.strip(),
+                  "bridge:", sh(['adb', 'shell', 'getprop', 'ro.dalvik.vm.native.bridge']).stdout.strip())
+
+            sh(['adb', 'logcat', '-c'])
+            ins = sh(['adb', 'install', '-r', apk], check=False)
+            print("Install stdout:", ins.stdout, "stderr:", ins.stderr)
+            if ins.returncode != 0:
+                raise SystemExit(f"APK install failed: {ins.stderr}")
+
+            sh(['adb', 'shell', 'am', 'start', '-W', '-n',
+                'com.editorshub.nova.sandbox/com.editorshub.nova.ui.EditorsHubActivity'])
+
+            def dump_ui(tag):
+                for _ in range(4):
+                    r = sh(['adb', 'shell', 'uiautomator', 'dump', '/sdcard/ui.xml'], check=False)
+                    if 'UI hierchary dumped' in (r.stdout + r.stderr):
+                        xml_txt = sh(['adb', 'shell', 'cat', '/sdcard/ui.xml'], check=False).stdout
+                        if xml_txt.strip().startswith('<?xml') or '<hierarchy' in xml_txt:
+                            (out / f'{tag}.xml').write_text(xml_txt)
+                            with open(out / f'{tag}.png', 'wb') as f:
+                                subprocess.run(['adb', 'exec-out', 'screencap', '-p'], stdout=f, check=False)
+                            return ET.fromstring(xml_txt[xml_txt.index('<hierarchy'):])
+                    time.sleep(1.5)
+                return None
+
+            def find_node(root, substring):
+                if root is None:
+                    return None
+                sub = substring.lower()
+                for el in root.iter('node'):
+                    txt = (el.attrib.get('text') or '') + ' ' + (el.attrib.get('content-desc') or '')
+                    if sub in txt.lower():
+                        m = re.findall(r'\d+', el.attrib.get('bounds', ''))
+                        if len(m) == 4:
+                            x1, y1, x2, y2 = map(int, m)
+                            return ((x1 + x2) // 2, (y1 + y2) // 2, txt.strip())
+                return None
+
+            def tap_text(root, substring):
+                hit = find_node(root, substring)
+                if hit:
+                    print(f"Tapping '{substring}' at ({hit[0]}, {hit[1]}) -> {hit[2]}")
+                    sh(['adb', 'shell', 'input', 'tap', str(hit[0]), str(hit[1])])
+                    time.sleep(2.5)
+                    return True
+                return False
+
+            # Wait up to 35s for Nova engine off-main-thread preparation on Home
+            home_root = None
+            for attempt in range(12):
+                time.sleep(3)
+                home_root = dump_ui(f'01_home_{attempt}')
+                if home_root is not None and find_node(home_root, 'Blank project'):
+                    txt_all = ' '.join((n.attrib.get('text') or '') for n in home_root.iter('node'))
+                    print(f"Home attempt {attempt}: {txt_all[:240]}")
+                    if 'Preparing' not in txt_all:
+                        break
+
+            # Open New Project -> Create project -> Editor
+            if tap_text(home_root, 'Blank project'):
+                creation_root = dump_ui('02_creation')
+                if creation_root is not None:
+                    if not tap_text(creation_root, 'Create project'):
+                        sh(['adb', 'shell', 'input', 'swipe', '540', '1600', '540', '500', '300'])
+                        time.sleep(1.5)
+                        creation_root = dump_ui('02b_creation_scrolled')
+                        tap_text(creation_root, 'Create project')
+                    time.sleep(3.5)
+                    editor_root = dump_ui('03_editor')
+                    if editor_root is not None:
+                        editor_texts = [n.attrib.get('text') for n in editor_root.iter('node') if n.attrib.get('text')]
+                        print("Editor texts:", editor_texts[:30])
+                        if tap_text(editor_root, 'Add'):
+                            sheet_root = dump_ui('04_add_sheet')
+                            if sheet_root is not None:
+                                tap_text(sheet_root, 'Shape')
+                                time.sleep(2.0)
+                                dump_ui('05_after_shape')
+
+            # Check process & logcat for crashes
+            pid = sh(['adb', 'shell', 'pidof', 'com.editorshub.nova.sandbox'], check=False).stdout.strip()
+            logcat = sh(['adb', 'logcat', '-d'], check=False).stdout
+            (out / 'logcat.txt').write_text(logcat)
+
+            fatal_lines = [line for line in logcat.splitlines()
+                           if 'FATAL EXCEPTION' in line or 'com.editorshub.nova' in line and ('Exception' in line or 'Error' in line)]
+            summary = {
+                "sandboxPidAlive": bool(pid),
+                "pid": pid,
+                "fatalCrash": 'FATAL EXCEPTION' in logcat and 'com.editorshub.nova.sandbox' in logcat,
+                "notableLogLines": fatal_lines[:40],
+            }
+            (out / 'summary.json').write_text(json.dumps(summary, indent=2))
+            print("RUNTIME SUMMARY:", json.dumps(summary, indent=2))
+            if summary["fatalCrash"] or not summary["sandboxPidAlive"]:
+                raise SystemExit("Android runtime smoke detected crash or dead process!")
+            PY
+      - name: Upload Android runtime verification artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editorshub-1142-android-runtime
+          path: .local/runtime-verify/

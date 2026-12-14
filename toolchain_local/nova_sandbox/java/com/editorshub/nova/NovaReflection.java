@@ -93,6 +93,19 @@ class NovaReflection {
             }
         });
     }
+    final Object callback0(final Runnable body) {
+        return Proxy.newProxyInstance(loader, new Class<?>[]{type("hs4")}, new InvocationHandler() {
+            public Object invoke(Object proxy, Method method, Object[] args) {
+                if (method.getDeclaringClass() == Object.class) {
+                    if ("equals".equals(method.getName())) return Boolean.valueOf(proxy == args[0]);
+                    if ("hashCode".equals(method.getName())) return Integer.valueOf(System.identityHashCode(proxy));
+                    return "EditorsHub/Nova callback0";
+                }
+                body.run();
+                return null;
+            }
+        });
+    }
     static RuntimeException failure(Throwable error) {
         if (error instanceof Error) throw (Error) error;
         return error instanceof RuntimeException ? (RuntimeException) error :

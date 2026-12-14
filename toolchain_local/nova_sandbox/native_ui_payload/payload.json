@@ -1,8 +1,8 @@
 {
   "purpose": "Portable EditorsHub native UI candidate payload only; no reference APK or private user files.",
   "payloads": {
-    "manifest.axml": "87893ec8943c19433153e87da18b4a2e913225a19b86290732e5f11999756dba",
-    "editorshub-ui-classes3.dex": "b38c3ec27cc10af7104e194c4a30dcc4501cc660661b052a415d3f08a146a1b4"
+    "manifest.axml": "db31d8a512695292f475a595d6620a73845fac30966f0722cbb7dccf13153c3a",
+    "editorshub-ui-classes3.dex": "eaf1a29970ca8682693fb71715b6003cbe1b752b37921562f0d72eb014e5c261"
   },
   "assets": {
     "assets/editorshub_native/studio.json": "06d9a9ded679132ee798783a63a11801c5b784802430a91b67c70fcdcf2905cd",
@@ -14,6 +14,6 @@
     "assets/editorshub_ui/licenses/ROBOTO_LICENSE.txt": "ee94f8704aa81e9a3bf4271e8320e99d975a3ee08ea45a088b494b918476ec12",
     "assets/editorshub_ui/logo.webp": "e0dc83cfe6ca9b72550fc454a105bb38b13246ca283956de5e81c554308bf5a6"
   },
-  "expectedApkSha256": "b4196f677261921c7af0cf36ba8d67909fe76d3d6d5ec00f7fd57427de546591",
-  "expectedApkBytes": 256965247
+  "expectedApkSha256": "ae70af7104b8c0c59a26c5f3e15763d6658c46ac448653612404cbfb701c3c9e",
+  "expectedApkBytes": 257182336
 }

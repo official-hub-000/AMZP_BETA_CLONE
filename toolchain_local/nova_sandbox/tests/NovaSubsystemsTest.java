@@ -276,6 +276,160 @@ public final class NovaSubsystemsTest {
         NovaForeignImporter.ImportResult jsonRes = NovaForeignImporter.importFile(cl, registry, null, jsonFile, work);
         check(".aep (JSON)".equals(jsonRes.sourceFormat));
         check(jsonRes.layersImported == 1 && jsonRes.width == 1080 && jsonRes.height == 1080);
+
+        // 6. RAR5 & RAR4 extraction + .rar project bundle import + path traversal rejection
+        String rarXml = "<scene title=\"RarScene\" width=\"1080\" height=\"1920\" fps=\"60\" totalTime=\"3000\">"
+                + "<text id=\"t1\" label=\"RarTitle\" startTime=\"0\" endTime=\"3000\"><content>From RAR5</content></text></scene>";
+        File rar5File = new File(work, "bundle5.rar");
+        writeFile(rar5File, buildSyntheticRar5("scene.xml", rarXml.getBytes(UTF8)));
+        NovaForeignImporter.ImportResult rarRes = NovaForeignImporter.importFile(cl, registry, null, rar5File, work);
+        check(rarRes.sourceFormat.contains(".rar"));
+        check("RarScene".equals(rarRes.projectName));
+        check(rarRes.layersImported == 1);
+
+        final File unsafeRar5 = new File(work, "traversal5.rar");
+        writeFile(unsafeRar5, buildSyntheticRar5("../escape.xml", rarXml.getBytes(UTF8)));
+        fails(new Action() {
+            public void run() throws Exception {
+                com.editorshub.nova.NovaArchive.extract(unsafeRar5, work, com.editorshub.nova.NovaArchive.DEFAULT_LIMITS);
+            }
+        });
+
+        File rar4File = new File(work, "bundle4.rar");
+        writeFile(rar4File, buildSyntheticRar4("scene.xml", rarXml.getBytes(UTF8)));
+        NovaForeignImporter.ImportResult rar4Res = NovaForeignImporter.importFile(cl, registry, null, rar4File, work);
+        check(rar4Res.sourceFormat.contains(".rar"));
+        check(rar4Res.layersImported == 1);
+
+        // 7. .ffx After Effects FXPr RIFX preset import
+        byte[] ffxBytes = buildSyntheticRifxEggAep();
+        ffxBytes[8] = 'F'; ffxBytes[9] = 'X'; ffxBytes[10] = 'P'; ffxBytes[11] = 'r';
+        File ffxFile = new File(work, "glow_preset.ffx");
+        writeFile(ffxFile, ffxBytes);
+        NovaForeignImporter.ImportResult ffxRes = NovaForeignImporter.importFile(cl, registry, null, ffxFile, work);
+        check(".ffx".equals(ffxRes.sourceFormat));
+        check(ffxRes.layersImported == 2);
+
+        // 8. Offline .novatemplate + EH1: GZIP+Base64 share code + NovaLocalStore template & preferences persistence
+        String tmplJson = "{\"formatVersion\":1,\"title\":\"NeonTest\",\"aspectRatio\":\"9:16\",\"durationUs\":4000000,"
+                + "\"layers\":[{\"nm\":\"NeonText\",\"ty\":5,\"ip\":0,\"op\":120}]}";
+        String ehCode = NovaForeignImporter.encodeOfflineTemplateShareCode(tmplJson);
+        check(ehCode.startsWith("EH1:"));
+        String decodedEh = NovaForeignImporter.resolveOfflineTemplatePayload(
+                "nova://template/share?payload=" + ehCode, null, null);
+        check(tmplJson.equals(decodedEh));
+
+        File storeRoot = new File(work, "store_root");
+        storeRoot.mkdirs();
+        com.editorshub.nova.NovaLocalStore store = new com.editorshub.nova.NovaLocalStore(storeRoot);
+        store.saveTemplateCode("tmpl-neon-01", "Neon Sign", tmplJson);
+        String byShortCode = NovaForeignImporter.resolveOfflineTemplatePayload("TMPL-NEON-01", store, null);
+        check(tmplJson.equals(byShortCode));
+        check(store.listSavedTemplates().size() == 1);
+
+        com.editorshub.nova.NovaLocalStore.Preferences p = store.loadPreferences();
+        check(p.showGizmos && !p.lowResPreview);
+        p.lowResPreview = true;
+        p.showGrid = true;
+        p.defaultFps = 24;
+        store.savePreferences(p);
+        com.editorshub.nova.NovaLocalStore.Preferences p2 = store.loadPreferences();
+        check(p2.lowResPreview && p2.showGrid && p2.defaultFps == 24);
+    }
+
+    private static byte[] buildSyntheticRar5(String entryName, byte[] payload) throws Exception {
+        java.util.zip.CRC32 dataCrc = new java.util.zip.CRC32();
+        dataCrc.update(payload);
+        byte[] nameBytes = entryName.getBytes(UTF8);
+
+        ByteArrayOutputStream fileBody = new ByteArrayOutputStream();
+        fileBody.write(2); // headerType = File
+        fileBody.write(2); // headerFlags = has data area
+        writeVint(fileBody, payload.length); // dataSize
+        fileBody.write(4); // fileFlags = has data CRC32
+        writeVint(fileBody, payload.length); // unpackedSize
+        fileBody.write(0); // attributes
+        ByteBuffer crcLe = ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN);
+        crcLe.putInt((int) dataCrc.getValue());
+        fileBody.write(crcLe.array());
+        fileBody.write(0); // compInfo (method = 0 store)
+        fileBody.write(0); // hostOs
+        writeVint(fileBody, nameBytes.length);
+        fileBody.write(nameBytes);
+        byte[] bodyBytes = fileBody.toByteArray();
+
+        ByteArrayOutputStream sizePrefix = new ByteArrayOutputStream();
+        writeVint(sizePrefix, bodyBytes.length);
+        byte[] sizeBytes = sizePrefix.toByteArray();
+
+        java.util.zip.CRC32 headCrc = new java.util.zip.CRC32();
+        headCrc.update(sizeBytes);
+        headCrc.update(bodyBytes);
+
+        // End of archive block (headerType=5, headerFlags=0)
+        byte[] endBody = new byte[]{5, 0};
+        byte[] endSize = new byte[]{2};
+        java.util.zip.CRC32 endCrc = new java.util.zip.CRC32();
+        endCrc.update(endSize);
+        endCrc.update(endBody);
+
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        out.write(new byte[]{0x52, 0x61, 0x72, 0x21, 0x1A, 0x07, 0x01, 0x00});
+        ByteBuffer hCrcLe = ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt((int) headCrc.getValue());
+        out.write(hCrcLe.array());
+        out.write(sizeBytes);
+        out.write(bodyBytes);
+        out.write(payload);
+        ByteBuffer eCrcLe = ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt((int) endCrc.getValue());
+        out.write(eCrcLe.array());
+        out.write(endSize);
+        out.write(endBody);
+        return out.toByteArray();
+    }
+
+    private static void writeVint(ByteArrayOutputStream out, long val) {
+        long v = val;
+        while (true) {
+            int b = (int) (v & 0x7FL);
+            v >>>= 7;
+            if (v == 0L) { out.write(b); break; }
+            out.write(b | 0x80);
+        }
+    }
+
+    private static byte[] buildSyntheticRar4(String entryName, byte[] payload) throws Exception {
+        java.util.zip.CRC32 dataCrc = new java.util.zip.CRC32();
+        dataCrc.update(payload);
+        byte[] nameBytes = entryName.getBytes(UTF8);
+        int headSize = 7 + 25 + nameBytes.length;
+        ByteBuffer hdr = ByteBuffer.allocate(headSize).order(ByteOrder.LITTLE_ENDIAN);
+        hdr.putShort((short) 0); // headCrc (not enforced on RAR4 main/file block)
+        hdr.put((byte) 0x74);    // File block
+        hdr.putShort((short) 0x8000);
+        hdr.putShort((short) headSize);
+        hdr.putInt(payload.length); // packSize
+        hdr.putInt(payload.length); // unpSize
+        hdr.put((byte) 0);          // hostOs
+        hdr.putInt((int) dataCrc.getValue());
+        hdr.putInt(0);              // ftime
+        hdr.put((byte) 29);         // unpVer
+        hdr.put((byte) 0x30);       // method = Store
+        hdr.putShort((short) nameBytes.length);
+        hdr.putInt(0);              // attr
+        hdr.put(nameBytes);
+
+        ByteBuffer endHdr = ByteBuffer.allocate(7).order(ByteOrder.LITTLE_ENDIAN);
+        endHdr.putShort((short) 0x3DC4);
+        endHdr.put((byte) 0x7B);
+        endHdr.putShort((short) 0x4000);
+        endHdr.putShort((short) 7);
+
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        out.write(new byte[]{0x52, 0x61, 0x72, 0x21, 0x1A, 0x07, 0x00});
+        out.write(hdr.array());
+        out.write(payload);
+        out.write(endHdr.array());
+        return out.toByteArray();
     }
 
     private static byte[] buildSyntheticRifxEggAep() throws Exception {

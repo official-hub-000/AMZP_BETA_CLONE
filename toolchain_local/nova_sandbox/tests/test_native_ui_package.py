@@ -48,7 +48,7 @@ class NativeUiPackageTests(unittest.TestCase):
         diag=startup.patch_startup(ET.fromstring(xml))
         patched=candidate_manifest(diag)
         self.assertEqual(patched.get(A+'versionCode'),CODE)
-        self.assertEqual(int(CODE),1141)
+        self.assertEqual(int(CODE),1142)
         self.assertEqual(patched.get(A+'versionName'),VERSION)
         self.assertFalse(any(e.get(A+'name')=='android.permission.INTERNET' for e in patched))
         app=patched.find('application')

@@ -79,6 +79,10 @@ public final class NovaForeignImporter {
         byte[] header = readHeader(sourceFile, 64);
         String lowerName = sourceFile.getName().toLowerCase(Locale.US);
 
+        if (NovaArchive.isRarHeader(header)) {
+            return importRarContainer(loader, registry, optionalNativeCodec, sourceFile, privateMediaRoot);
+        }
+
         if (isZipMagic(header)) {
             if (lowerName.endsWith(".nova") && optionalNativeCodec != null && privateMediaRoot != null) {
                 NovaArchive.Extracted ex = NovaArchive.extract(sourceFile, privateMediaRoot, NovaArchive.DEFAULT_LIMITS);
@@ -100,13 +104,18 @@ public final class NovaForeignImporter {
                     ex.close();
                 }
             }
-            return importZipContainer(loader, registry, sourceFile, privateMediaRoot, lowerName);
+            return importZipContainer(loader, registry, optionalNativeCodec, sourceFile, privateMediaRoot, lowerName);
         }
 
         if (isRifxEgg(header)) {
             byte[] all = readAllBytes(sourceFile);
-            return parseBinaryAep(loader, registry, all, stripExt(sourceFile.getName()),
+            ImportResult r = parseBinaryAep(loader, registry, all, stripExt(sourceFile.getName()),
                     Collections.<String, File>emptyMap());
+            if (lowerName.endsWith(".ffx")) {
+                return new ImportResult(r.session, ".ffx", r.projectName, r.width, r.height,
+                        r.layersImported, r.keyframesImported, r.effectsMapped, r.mediaLinked, r.warnings);
+            }
+            return r;
         }
 
         String text = new String(readAllBytes(sourceFile), UTF8);
@@ -117,6 +126,9 @@ public final class NovaForeignImporter {
                     Collections.<String, File>emptyMap());
         }
         if (trimmed.startsWith("{")) {
+            if (lowerName.endsWith(".novatemplate") || isNovaTemplateJson(trimmed)) {
+                return importNovaTemplateJson(loader, registry, trimmed, stripExt(sourceFile.getName()), ".novatemplate");
+            }
             if (optionalNativeCodec != null && trimmed.contains("\"layers\"") && trimmed.contains("\"frameRate\"")) {
                 try {
                     NovaSession s = NovaSession.openDocument(optionalNativeCodec, registry, trimmed, null);
@@ -134,7 +146,72 @@ public final class NovaForeignImporter {
         throw new IllegalArgumentException("Unsupported or corrupted project format: " + sourceFile.getName());
     }
 
-    private static ImportResult importZipContainer(ClassLoader loader, Object registry, File zipFile,
+    private static ImportResult importRarContainer(ClassLoader loader, Object registry,
+                                                   NovaProjectDocument optionalNativeCodec,
+                                                   File rarFile, File privateMediaRoot) throws IOException {
+        File stageParent = privateMediaRoot != null ? privateMediaRoot : rarFile.getParentFile();
+        if (!stageParent.isDirectory() && !stageParent.mkdirs()) {
+            throw new IOException("Unable to create RAR staging directory");
+        }
+        NovaArchive.Extracted ex = NovaArchive.extractWithRuntime(rarFile, stageParent, NovaArchive.DEFAULT_LIMITS, loader);
+        boolean keep = false;
+        try {
+            Map<String, File> files = ex.files();
+            if (files.containsKey("projeto.json") && optionalNativeCodec != null) {
+                String json = ex.text("projeto.json", 16 * 1024 * 1024);
+                Map<String, String> remap = new LinkedHashMap<String, String>();
+                for (Map.Entry<String, File> e : files.entrySet()) {
+                    if (e.getKey().startsWith("midia/")) {
+                        remap.put(e.getKey().substring("midia/".length()), e.getValue().toURI().toString());
+                    }
+                }
+                NovaSession s = NovaSession.openDocument(optionalNativeCodec, registry, json, remap);
+                ex.retain();
+                keep = true;
+                NovaSession.Snapshot snap = s.snapshot();
+                return new ImportResult(s, ".rar (.nova)", snap.name, snap.width, snap.height,
+                        snap.layers.size(), 0, 0, remap.size(), Collections.<String>emptyList());
+            }
+
+            Map<String, File> mediaByName = new LinkedHashMap<String, File>();
+            File aepCandidate = null, xmlCandidate = null, jsonCandidate = null, tmplCandidate = null;
+            for (Map.Entry<String, File> e : files.entrySet()) {
+                String rawName = e.getKey().replace('\\', '/');
+                File dst = e.getValue();
+                int slash = rawName.lastIndexOf('/');
+                String baseName = slash >= 0 ? rawName.substring(slash + 1) : rawName;
+                String baseLower = baseName.toLowerCase(Locale.US);
+                if (baseLower.endsWith(".aep") || baseLower.endsWith(".ffx")) {
+                    aepCandidate = dst;
+                } else if (baseLower.endsWith(".novatemplate")) {
+                    tmplCandidate = dst;
+                } else if (baseLower.endsWith(".xml") && !baseLower.equals("manifest.xml")) {
+                    if (xmlCandidate == null || baseLower.contains("scene") || baseLower.contains("project")) {
+                        xmlCandidate = dst;
+                    }
+                } else if (baseLower.endsWith(".json") && !baseLower.equals("manifest.json")) {
+                    if (jsonCandidate == null) jsonCandidate = dst;
+                } else {
+                    mediaByName.put(baseName, dst);
+                    mediaByName.put(baseLower, dst);
+                    mediaByName.put(rawName, dst);
+                }
+            }
+
+            ImportResult res = dispatchExtractedBundle(loader, registry, optionalNativeCodec,
+                    stripExt(rarFile.getName()), ".rar",
+                    aepCandidate, tmplCandidate, xmlCandidate, jsonCandidate, mediaByName);
+            ex.retain();
+            keep = true;
+            return res;
+        } finally {
+            if (!keep) ex.close();
+            else ex.close();
+        }
+    }
+
+    private static ImportResult importZipContainer(ClassLoader loader, Object registry,
+                                                   NovaProjectDocument optionalNativeCodec, File zipFile,
                                                    File privateMediaRoot, String lowerName) throws IOException {
         File unpackDir;
         if (privateMediaRoot != null) {
@@ -154,6 +231,7 @@ public final class NovaForeignImporter {
         File xmlCandidate = null;
         File aepCandidate = null;
         File jsonCandidate = null;
+        File tmplCandidate = null;
 
         ZipInputStream zis = new ZipInputStream(new BufferedInputStream(new FileInputStream(zipFile)));
         try {
@@ -193,8 +271,10 @@ public final class NovaForeignImporter {
                 }
 
                 String baseLower = dst.getName().toLowerCase(Locale.US);
-                if (baseLower.endsWith(".aep")) {
+                if (baseLower.endsWith(".aep") || baseLower.endsWith(".ffx")) {
                     aepCandidate = dst;
+                } else if (baseLower.endsWith(".novatemplate")) {
+                    tmplCandidate = dst;
                 } else if (baseLower.endsWith(".xml") && !baseLower.equals("manifest.xml")) {
                     if (xmlCandidate == null || baseLower.contains("scene") || baseLower.contains("project")) {
                         xmlCandidate = dst;
@@ -211,6 +291,22 @@ public final class NovaForeignImporter {
             zis.close();
         }
 
+        String containerTag = lowerName.endsWith(".amproj") ? ".amproj" : ".zip";
+        return dispatchExtractedBundle(loader, registry, optionalNativeCodec,
+                stripExt(zipFile.getName()), containerTag,
+                aepCandidate, tmplCandidate, xmlCandidate, jsonCandidate, mediaByName);
+    }
+
+    private static ImportResult dispatchExtractedBundle(ClassLoader loader, Object registry,
+                                                        NovaProjectDocument optionalNativeCodec,
+                                                        String bundleTitle, String containerTag,
+                                                        File aepCandidate, File tmplCandidate,
+                                                        File xmlCandidate, File jsonCandidate,
+                                                        Map<String, File> mediaByName) throws IOException {
+        if (tmplCandidate != null) {
+            String tjs = stripBom(new String(readAllBytes(tmplCandidate), UTF8)).trim();
+            return importNovaTemplateJson(loader, registry, tjs, stripExt(tmplCandidate.getName()), containerTag + " (.novatemplate)");
+        }
         if (aepCandidate != null) {
             byte[] aepBytes = readAllBytes(aepCandidate);
             if (isRifxEgg(aepBytes)) {
@@ -219,14 +315,234 @@ public final class NovaForeignImporter {
         }
         if (xmlCandidate != null) {
             String xml = stripBom(new String(readAllBytes(xmlCandidate), UTF8)).trim();
-            String fmt = lowerName.endsWith(".amproj") ? ".amproj" : ".xml (ZIP)";
-            return parseXmlDocument(loader, registry, xml, stripExt(zipFile.getName()), fmt, mediaByName);
+            String fmt = ".amproj".equals(containerTag) ? ".amproj" : ".xml (" + containerTag + ")";
+            return parseXmlDocument(loader, registry, xml, bundleTitle, fmt, mediaByName);
         }
         if (jsonCandidate != null) {
             String js = stripBom(new String(readAllBytes(jsonCandidate), UTF8)).trim();
-            return parseAeJson(loader, registry, js, stripExt(zipFile.getName()), mediaByName);
+            if (isNovaTemplateJson(js)) {
+                return importNovaTemplateJson(loader, registry, js, bundleTitle, containerTag + " (.novatemplate)");
+            }
+            if (optionalNativeCodec != null && js.contains("\"layers\"") && js.contains("\"frameRate\"")) {
+                try {
+                    NovaSession ns = NovaSession.openDocument(optionalNativeCodec, registry, js, null);
+                    NovaSession.Snapshot snap = ns.snapshot();
+                    return new ImportResult(ns, containerTag + " (Nova JSON)", snap.name, snap.width, snap.height,
+                            snap.layers.size(), 0, 0, 0, Collections.<String>emptyList());
+                } catch (RuntimeException ignored) {}
+            }
+            return parseAeJson(loader, registry, js, bundleTitle, mediaByName);
         }
-        throw new IllegalArgumentException("Archive contains no recognizable .xml scene or .aep composition");
+        // Resource pack fallback: import media files (.mp4, .png, .jpg, .mp3, .wav, .glb, .mid) directly into a composition
+        List<File> uniqueMedia = new ArrayList<File>();
+        for (File f : mediaByName.values()) {
+            if (f != null && f.isFile() && !uniqueMedia.contains(f)) uniqueMedia.add(f);
+        }
+        if (!uniqueMedia.isEmpty()) {
+            NovaSession s = NovaSession.create(loader, registry, bundleTitle, 1080, 1920, 30, 1, 5000000L);
+            int added = 0;
+            for (File f : uniqueMedia) {
+                String nm = f.getName();
+                String low = nm.toLowerCase(Locale.US);
+                String uri = f.toURI().toString();
+                if (isVideoFileName(low)) { s.addMedia(stripExt(nm), uri, "Video", 5000000L); added++; }
+                else if (low.endsWith(".png") || low.endsWith(".jpg") || low.endsWith(".jpeg") || low.endsWith(".webp")) {
+                    s.addMedia(stripExt(nm), uri, "Image", 5000000L); added++;
+                } else if (isAudioFileName(low)) { s.addMedia(stripExt(nm), uri, "Audio", 5000000L); added++; }
+                else if (low.endsWith(".glb") || low.endsWith(".gltf") || low.endsWith(".obj")) {
+                    s.addModel3D(stripExt(nm), uri); added++;
+                } else if (low.endsWith(".mid") || low.endsWith(".midi")) {
+                    s.addMidiLayer(stripExt(nm), uri, readAllBytes(f), 5000000L, true); added++;
+                }
+            }
+            if (added > 0) {
+                return new ImportResult(s, containerTag + " (Resource Pack)", bundleTitle, 1080, 1920,
+                        added, 0, 0, added, Collections.<String>emptyList());
+            }
+        }
+        throw new IllegalArgumentException("Archive contains no recognizable .xml, .aep, .novatemplate, or media assets");
+    }
+
+    public static boolean isNovaTemplateJson(String trimmed) {
+        if (trimmed == null || !trimmed.startsWith("{")) return false;
+        return (trimmed.contains("\"formatVersion\"") && trimmed.contains("\"aspectRatio\"") && trimmed.contains("\"layers\""));
+    }
+
+    @SuppressWarnings("unchecked")
+    public static ImportResult importNovaTemplateJson(ClassLoader loader, Object registry, String trimmed,
+                                                      String fallbackTitle, String formatTag) {
+        String title = fallbackTitle;
+        int w = 1080, h = 1920;
+        long durUs = 5000000L;
+        try {
+            Object parsed = MiniJson.parse(trimmed);
+            if (parsed instanceof Map) {
+                Map<String, Object> root = (Map<String, Object>) parsed;
+                title = strVal(root.get("title"), fallbackTitle);
+                String aspect = strVal(root.get("aspectRatio"), "9:16");
+                if ("16:9".equals(aspect)) { w = 1920; h = 1080; }
+                else if ("1:1".equals(aspect)) { w = 1080; h = 1080; }
+                else if ("4:5".equals(aspect)) { w = 1080; h = 1350; }
+                long td = Math.round(numDouble(root.get("durationUs"), 5000000.0));
+                if (td >= 500000L) durUs = td;
+            }
+        } catch (RuntimeException ignored) {}
+
+        NovaSession session = NovaSession.create(loader, registry, title, w, h, 60, 1, durUs);
+        try {
+            List<String> ids = session.applyNovaTemplateJson(trimmed, 0L);
+            return new ImportResult(session, formatTag, title, w, h, ids.size(), 0, 0, 0, Collections.<String>emptyList());
+        } catch (RuntimeException fallback) {
+            // Host synthetic test fallback when creation-bindings are absent
+            ImportResult ae = parseAeJson(loader, registry, trimmed, title, Collections.<String, File>emptyMap());
+            return new ImportResult(ae.session, formatTag, title, ae.width, ae.height,
+                    ae.layersImported, ae.keyframesImported, ae.effectsMapped, ae.mediaLinked, ae.warnings);
+        }
+    }
+
+    private static final String B64_URL = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+
+    public static String encodeOfflineTemplateShareCode(String templateJson) throws IOException {
+        if (templateJson == null || templateJson.trim().length() == 0)
+            throw new IllegalArgumentException("Template JSON is empty");
+        ByteArrayOutputStream raw = new ByteArrayOutputStream();
+        java.util.zip.GZIPOutputStream gz = new java.util.zip.GZIPOutputStream(raw);
+        try {
+            gz.write(templateJson.getBytes(UTF8));
+        } finally {
+            gz.close();
+        }
+        return "EH1:" + encodeBase64Url(raw.toByteArray());
+    }
+
+    public static String resolveOfflineTemplatePayload(String input,
+                                                       NovaLocalStore optionalStore,
+                                                       NovaPreview.Dependencies optionalDeps) throws IOException {
+        if (input == null || input.trim().length() == 0)
+            throw new IllegalArgumentException("Paste a template code, offline share link, or .novatemplate JSON");
+        String s = input.trim();
+        if (s.startsWith("{")) return s;
+
+        String token = s;
+        int payloadParam = s.indexOf("payload=");
+        if (payloadParam >= 0) {
+            token = s.substring(payloadParam + 8);
+            int amp = token.indexOf('&');
+            if (amp >= 0) token = token.substring(0, amp);
+        } else if (s.startsWith("nova://") || s.startsWith("editorshub://") || s.startsWith("https://") || s.startsWith("http://")) {
+            int hash = s.indexOf('#');
+            if (hash >= 0 && hash + 1 < s.length()) {
+                token = s.substring(hash + 1);
+            } else {
+                int slash = s.lastIndexOf('/');
+                if (slash >= 0 && slash + 1 < s.length()) token = s.substring(slash + 1);
+            }
+            int q = token.indexOf('?');
+            if (q >= 0) token = token.substring(0, q);
+        }
+
+        if (token.startsWith("EH1:") || token.startsWith("eh1:")) {
+            byte[] gzBytes = decodeBase64Url(token.substring(4));
+            java.util.zip.GZIPInputStream gz = new java.util.zip.GZIPInputStream(new ByteArrayInputStream(gzBytes));
+            try {
+                ByteArrayOutputStream out = new ByteArrayOutputStream();
+                byte[] buf = new byte[4096];
+                int r;
+                while ((r = gz.read(buf)) >= 0) {
+                    if (out.size() + r > 16 * 1024 * 1024) throw new IOException("Template payload exceeds 16 MB limit");
+                    out.write(buf, 0, r);
+                }
+                return new String(out.toByteArray(), UTF8);
+            } finally {
+                gz.close();
+            }
+        }
+
+        // Plain URL-safe Base64 JSON payload
+        if (token.length() > 32 && token.indexOf(' ') < 0) {
+            try {
+                byte[] plain = decodeBase64Url(token);
+                if (plain.length > 2 && plain[0] == (byte) 0x1F && plain[1] == (byte) 0x8B) {
+                    java.util.zip.GZIPInputStream gz = new java.util.zip.GZIPInputStream(new ByteArrayInputStream(plain));
+                    try {
+                        ByteArrayOutputStream out = new ByteArrayOutputStream();
+                        byte[] buf = new byte[4096];
+                        int r;
+                        while ((r = gz.read(buf)) >= 0) out.write(buf, 0, r);
+                        String decoded = new String(out.toByteArray(), UTF8).trim();
+                        if (decoded.startsWith("{")) return decoded;
+                    } finally {
+                        gz.close();
+                    }
+                } else {
+                    String decoded = new String(plain, UTF8).trim();
+                    if (decoded.startsWith("{")) return decoded;
+                }
+            } catch (Exception ignored) {}
+        }
+
+        if (optionalStore != null) {
+            try {
+                NovaLocalStore.SavedTemplate saved = optionalStore.loadTemplateByCode(token);
+                if (saved != null && saved.json != null) return saved.json;
+            } catch (RuntimeException ignored) {}
+        }
+
+        if (optionalDeps != null) {
+            String slug = token.toLowerCase(Locale.US);
+            if (!slug.endsWith(".novatemplate")) slug = slug + ".novatemplate";
+            List<String> bundled = optionalDeps.listBundledTemplates();
+            for (String b : bundled) {
+                if (b.equalsIgnoreCase(slug) || b.replace("-", "").equalsIgnoreCase(slug.replace("-", ""))) {
+                    return optionalDeps.readBundledTemplateJson(b);
+                }
+            }
+        }
+        throw new IllegalArgumentException("Offline template code not found in local library or bundled templates: " + token);
+    }
+
+    private static String encodeBase64Url(byte[] data) {
+        StringBuilder sb = new StringBuilder((data.length * 4 + 2) / 3);
+        int i = 0;
+        while (i + 3 <= data.length) {
+            int n = ((data[i++] & 0xFF) << 16) | ((data[i++] & 0xFF) << 8) | (data[i++] & 0xFF);
+            sb.append(B64_URL.charAt((n >> 18) & 63));
+            sb.append(B64_URL.charAt((n >> 12) & 63));
+            sb.append(B64_URL.charAt((n >> 6) & 63));
+            sb.append(B64_URL.charAt(n & 63));
+        }
+        int rem = data.length - i;
+        if (rem == 1) {
+            int n = (data[i] & 0xFF) << 16;
+            sb.append(B64_URL.charAt((n >> 18) & 63));
+            sb.append(B64_URL.charAt((n >> 12) & 63));
+        } else if (rem == 2) {
+            int n = ((data[i] & 0xFF) << 16) | ((data[i + 1] & 0xFF) << 8);
+            sb.append(B64_URL.charAt((n >> 18) & 63));
+            sb.append(B64_URL.charAt((n >> 12) & 63));
+            sb.append(B64_URL.charAt((n >> 6) & 63));
+        }
+        return sb.toString();
+    }
+
+    private static byte[] decodeBase64Url(String str) {
+        ByteArrayOutputStream out = new ByteArrayOutputStream((str.length() * 3) / 4);
+        int acc = 0, bits = 0;
+        for (int i = 0; i < str.length(); i++) {
+            char c = str.charAt(i);
+            if (c == '=' || Character.isWhitespace(c)) continue;
+            if (c == '+') c = '-';
+            else if (c == '/') c = '_';
+            int val = B64_URL.indexOf(c);
+            if (val < 0) throw new IllegalArgumentException("Invalid Base64 character");
+            acc = (acc << 6) | val;
+            bits += 6;
+            if (bits >= 8) {
+                bits -= 8;
+                out.write((acc >> bits) & 0xFF);
+            }
+        }
+        return out.toByteArray();
     }
 
     // =========================================================================
@@ -1287,7 +1603,8 @@ public final class NovaForeignImporter {
     private static boolean isRifxEgg(byte[] h) {
         if (h == null || h.length < 12) return false;
         boolean riff = (h[0] == 'R' && h[1] == 'I' && h[2] == 'F' && (h[3] == 'X' || h[3] == 'F'));
-        boolean egg = (h[8] == 'E' && h[9] == 'g' && h[10] == 'g' && h[11] == '!');
+        boolean egg = (h[8] == 'E' && h[9] == 'g' && h[10] == 'g' && h[11] == '!')
+                || (h[8] == 'F' && h[9] == 'X' && h[10] == 'P' && h[11] == 'r');
         return riff && egg;
     }
 

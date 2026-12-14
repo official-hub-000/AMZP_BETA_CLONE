@@ -53,6 +53,7 @@ public final class NovaEditorBinding implements NovaPreview.FailureListener {
     private final WeakReference<View> view;
     private final NovaSession session;
     private NovaPreview preview;
+    private NovaPreview.Dependencies dependencies;
     private NovaPlaybackController playback;
     private volatile NovaExporter.CancelToken activeExportCancel;
     private volatile boolean exporting;
@@ -71,6 +72,10 @@ public final class NovaEditorBinding implements NovaPreview.FailureListener {
         initPlayback(optionalContext);
     }
 
+    public void attachDependencies(NovaPreview.Dependencies deps) {
+        this.dependencies = deps;
+    }
+
     private void initPlayback(Context context) {
         if (playback != null) playback.release();
         playback = new NovaPlaybackController(context, new NovaPlaybackController.Listener() {
@@ -86,6 +91,10 @@ public final class NovaEditorBinding implements NovaPreview.FailureListener {
             }
             public void onPlaybackStateChanged(boolean isPlaying, boolean isLooping, boolean isMuted, float speed) {
                 if (closed) return;
+                if (preview != null) {
+                    try { preview.setPlayingState(isPlaying); }
+                    catch (RuntimeException ignored) {}
+                }
                 View target = view.get();
                 if (target != null) target.onPlayhead(playheadUs);
             }
@@ -317,8 +326,29 @@ public final class NovaEditorBinding implements NovaPreview.FailureListener {
     }
 
     public void addText(final String text) { submit("Add text layer", new Command() { public void run() { session.addText(text); } }); }
-    public void addMedia(final String name, final String uri, final String kind, final long durationUs) { submit("Add media layer", new Command() { public void run() { session.addMedia(name, uri, kind, durationUs); } }); }
+    public void addMedia(final String name, final String uri, final String kind, final long durationUs) {
+        submit("Add media layer", new Command() {
+            public void run() {
+                if (dependencies != null) dependencies.warmMediaUri(uri, kind);
+                session.addMedia(name, uri, kind, durationUs);
+            }
+        });
+    }
     public void addShape(final String label, final String shapeId, final int sides, final float cornerRadius) { submit("Add shape layer", new Command() { public void run() { session.addShape(label, shapeId, sides, cornerRadius); } }); }
+    public void addSolid(final String label, final float r, final float g, final float b, final float a) { submit("Add solid layer", new Command() { public void run() { session.addSolid(label, r, g, b, a); } }); }
+    public void addAdjustmentLayer(final String label) { submit("Add adjustment layer", new Command() { public void run() { session.addAdjustmentLayer(label); } }); }
+    public void addGroupLayer(final String label) { submit("Add group", new Command() { public void run() { session.addGroupLayer(label); } }); }
+    public void addNullLayer(final String label) { submit("Add null controller", new Command() { public void run() { session.addNullLayer(label); } }); }
+    public void addBoneLayer(final String label, final float lengthPx) { submit("Add IK bone", new Command() { public void run() { session.addBoneLayer(label, lengthPx); } }); }
+    public void addMidiLayer(final String label, final String uri, final byte[] midiBytes, final long durationUs, final boolean cascade) {
+        submit("Add MIDI layer", new Command() { public void run() { session.addMidiLayer(label, uri, midiBytes, durationUs, cascade); } });
+    }
+    public void addCounterTextLayer(final String label, final String mode, final double fromVal, final double toVal,
+                                    final long durationUs, final int decimals, final String prefix, final String suffix) {
+        submit("Add counter text", new Command() {
+            public void run() { session.addCounterTextLayer(label, mode, fromVal, toVal, durationUs, decimals, prefix, suffix); }
+        });
+    }
     public void renameProject(final String name) { submit("Rename project", new Command() { public void run() { session.renameProject(name); } }); }
     public void renameLayer(final String id, final String name) { submit("Rename layer", new Command() { public void run() { session.renameLayer(id, name); } }); }
     public void visible(final String id, final boolean value) { submit("Layer visibility", new Command() { public void run() { session.setVisible(id, value); } }); }
@@ -521,7 +551,9 @@ public final class NovaEditorBinding implements NovaPreview.FailureListener {
                     File glb = new File(dir, "prim_" + kind + "_" + System.currentTimeMillis() + ".glb");
                     writeBytesToFile(glb, NovaProceduralGlb.generatePrimitive(kind));
                     String title = Character.toUpperCase(kind.charAt(0)) + kind.substring(1) + " 3D";
-                    session.addModel3D(title, glb.toURI().toString());
+                    String uri = glb.toURI().toString();
+                    if (dependencies != null) dependencies.warmMediaUri(uri, "Model3D");
+                    session.addModel3D(title, uri);
                 } catch (java.io.IOException e) {
                     throw new RuntimeException(e);
                 }
@@ -541,7 +573,9 @@ public final class NovaEditorBinding implements NovaPreview.FailureListener {
                     File targetGlb = new File(dir, "model_" + System.currentTimeMillis() + ".glb");
                     writeBytesToFile(targetGlb, glbBytes);
                     String label = (displayName != null && displayName.trim().length() > 0) ? displayName.trim() : sourceFile.getName();
-                    session.addModel3D(label, targetGlb.toURI().toString());
+                    String uri = targetGlb.toURI().toString();
+                    if (dependencies != null) dependencies.warmMediaUri(uri, "Model3D");
+                    session.addModel3D(label, uri);
                 } catch (java.io.IOException e) {
                     throw new RuntimeException(e);
                 }
@@ -607,6 +641,178 @@ public final class NovaEditorBinding implements NovaPreview.FailureListener {
         final long time = playheadUs;
         submit("Adjust Scene Camera", new Command() {
             public void run() { session.updateSceneCamera(param, x, y, z, flag, time, keyframe); }
+        });
+    }
+
+    // =========================================================================
+    // SUBSYSTEM 6: NOVA 0.1118.0 ADVANCED TIMELINE, MASKS, PUPPET, IK, FX & TEMPLATES
+    // =========================================================================
+
+    public void splitLayerAtPlayhead(final String layerId) {
+        final long time = playheadUs;
+        submit("Split layer", new Command() { public void run() { session.splitLayerAt(layerId, time); } });
+    }
+
+    public void setLayerSpeed(final String layerId, final float speed) {
+        final long time = playheadUs;
+        submit("Set clip speed", new Command() { public void run() { session.setLayerSpeed(layerId, speed, time); } });
+    }
+
+    public void applySpeedRamp(final String layerId, final String presetName) {
+        submit("Speed ramp", new Command() { public void run() { session.applySpeedRamp(layerId, presetName); } });
+    }
+
+    public void setSolo(final String layerId, final boolean solo) {
+        submit("Solo layer", new Command() { public void run() { session.setSolo(layerId, solo); } });
+    }
+
+    public void setBlendMode(final String layerId, final String blendMode) {
+        submit("Blend mode", new Command() { public void run() { session.setBlendMode(layerId, blendMode); } });
+    }
+
+    public void setParentLayer(final String layerId, final String parentId) {
+        submit("Parent layer", new Command() { public void run() { session.setParentLayer(layerId, parentId); } });
+    }
+
+    public void setTrackMatteClipped(final String layerId, final boolean clipped) {
+        submit("Track matte", new Command() { public void run() { session.setTrackMatteClipped(layerId, clipped); } });
+    }
+
+    public void setCompositionSettings(final int width, final int height, final int fpsNum, final int fpsDen,
+                                       final long durationUs, final Float bgR, final Float bgG, final Float bgB, final Float bgA) {
+        submit("Composition settings", new Command() {
+            public void run() { session.setCompositionSettings(width, height, fpsNum, fpsDen, durationUs, bgR, bgG, bgB, bgA); }
+        });
+    }
+
+    public void setCompositionGrid(final String modelId, final float spacingDp, final float radiusDp) {
+        submit("Composition grid", new Command() {
+            public void run() { session.setCompositionGrid(modelId, spacingDp, radiusDp); }
+        });
+    }
+
+    public void addMask(final String layerId, final String shapeKind, final String modeKind,
+                        final float widthPx, final float heightPx, final float featherPx, final boolean inverted) {
+        submit("Add mask", new Command() {
+            public void run() { session.addMask(layerId, shapeKind, modeKind, widthPx, heightPx, featherPx, inverted); }
+        });
+    }
+
+    public void updateMask(final String layerId, final int maskIndex, final String modeKind,
+                           final float featherPx, final boolean inverted, final boolean enabled) {
+        submit("Update mask", new Command() {
+            public void run() { session.updateMask(layerId, maskIndex, modeKind, featherPx, inverted, enabled); }
+        });
+    }
+
+    public void removeMask(final String layerId, final int maskIndex) {
+        submit("Remove mask", new Command() { public void run() { session.removeMask(layerId, maskIndex); } });
+    }
+
+    public void addProjectMarkerAtPlayhead(final String label, final int colorIndex, final long durationUs, final boolean segmentation) {
+        final long time = playheadUs;
+        submit("Add marker", new Command() {
+            public void run() { session.addProjectMarker(time, label, colorIndex, durationUs, segmentation); }
+        });
+    }
+
+    public void removeProjectMarker(final int markerIndex) {
+        submit("Remove marker", new Command() { public void run() { session.removeProjectMarker(markerIndex); } });
+    }
+
+    public void addPuppetPin(final String layerId, final String name, final String pinType, final float x, final float y) {
+        submit("Add puppet pin", new Command() {
+            public void run() { session.addPuppetPin(layerId, name, pinType, x, y); }
+        });
+    }
+
+    public void movePuppetPin(final String layerId, final String pinId, final float x, final float y, final boolean keyframe) {
+        final long time = playheadUs;
+        submit("Move puppet pin", new Command() {
+            public void run() { session.movePuppetPin(layerId, pinId, x, y, time, keyframe); }
+        });
+    }
+
+    public void clearPuppet(final String layerId) {
+        submit("Clear puppet", new Command() { public void run() { session.clearPuppet(layerId); } });
+    }
+
+    public void bindBoneIk(final String boneLayerId, final boolean stretch, final boolean pinTip) {
+        final long time = playheadUs;
+        submit("Bind bone IK", new Command() {
+            public void run() { session.bindBoneIk(boneLayerId, stretch, pinTip, time); }
+        });
+    }
+
+    public void setPropertyModifier(final String layerId, final String target, final String modifierKind, final float scale) {
+        submit("Property modifier", new Command() {
+            public void run() { session.setPropertyModifier(layerId, target, modifierKind, scale); }
+        });
+    }
+
+    public void setPropertyExpression(final String layerId, final String target, final String expr, final boolean active) {
+        submit("Expression", new Command() {
+            public void run() { session.setPropertyExpression(layerId, target, expr, active); }
+        });
+    }
+
+    public void setCurvedMotionPath(final String layerId, final boolean curved) {
+        submit("Motion path", new Command() { public void run() { session.setCurvedMotionPath(layerId, curved); } });
+    }
+
+    public void updateTextLayer(final String layerId, final String newText, final Float fontSize,
+                                final String fontFamily, final String alignment,
+                                final Float r, final Float g, final Float b, final Float a,
+                                final Float strokeWidth, final String animatorName,
+                                final Boolean rainbow, final Boolean ransom) {
+        submit("Update text", new Command() {
+            public void run() {
+                session.updateTextLayer(layerId, newText, fontSize, fontFamily, alignment,
+                        r, g, b, a, strokeWidth, animatorName, rainbow, ransom);
+            }
+        });
+    }
+
+    public void setShapeTrimPath(final String layerId, final float startPct, final float endPct,
+                                 final float offsetDeg, final boolean keyframe) {
+        final long time = playheadUs;
+        submit("Trim path", new Command() {
+            public void run() { session.setShapeTrimPath(layerId, startPct, endPct, offsetDeg, time, keyframe); }
+        });
+    }
+
+    public void applyAnimationPreset(final String layerId, final String presetId, final float durationS, final float intensity) {
+        final long time = playheadUs;
+        submit("Apply animation preset", new Command() {
+            public void run() { session.applyAnimationPreset(layerId, presetId, time, durationS, intensity); }
+        });
+    }
+
+    public void applyCreativeCollection(final String layerId, final String collectionId) {
+        submit("Apply creative stack", new Command() {
+            public void run() { session.applyCreativeCollection(layerId, collectionId); }
+        });
+    }
+
+    public void applyEffectPreset(final String layerId, final String effectId, final String presetId) {
+        submit("Apply effect preset", new Command() {
+            public void run() { session.applyEffectPreset(layerId, effectId, presetId); }
+        });
+    }
+
+    public void addAudioEffect(final String layerId, final String fxType, final float amount) {
+        submit("Add audio FX", new Command() {
+            public void run() { session.addAudioEffect(layerId, fxType, amount); }
+        });
+    }
+
+    public void applyNovaTemplateJson(final String templateJson) {
+        final long time = playheadUs;
+        submit("Apply template", new Command() {
+            public void run() {
+                session.applyNovaTemplateJson(templateJson, time);
+                if (dependencies != null) dependencies.warmSessionMedia(session);
+            }
         });
     }
 
