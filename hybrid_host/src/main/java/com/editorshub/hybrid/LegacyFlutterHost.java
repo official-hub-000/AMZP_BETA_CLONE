@@ -37,6 +37,7 @@ public final class LegacyFlutterHost implements AutoCloseable,
     private LegacyEngineChannel channel;
     private PlatformPlugin platform;
     private boolean registered;
+    private Runnable unregisterBack;
 
     private LegacyFlutterHost(MainActivity owner) { this.owner = owner; }
 
@@ -80,6 +81,15 @@ public final class LegacyFlutterHost implements AutoCloseable,
         // TextureView avoids a separate SurfaceView covering retained native dialogs.
         view = new FlutterView(owner, new FlutterTextureView(owner));
         view.setTag("editorshub-flutter-host");
+        // Pre-33 system back arrives as a key event. Do not rename or replace
+        // MainActivity's registered native onBackPressed method.
+        view.setOnKeyListener(new View.OnKeyListener() {
+            @Override public boolean onKey(View source, int keyCode, android.view.KeyEvent event) {
+                if (keyCode != android.view.KeyEvent.KEYCODE_BACK || !state.interactive()) return false;
+                if (event.getAction() == android.view.KeyEvent.ACTION_UP && !event.isCanceled()) onBackPressed();
+                return true;
+            }
+        });
         view.attachToFlutterEngine(engine);
         content.addView(view, new ViewGroup.LayoutParams(-1, -1));
         view.getViewTreeObserver().addOnWindowFocusChangeListener(this);
@@ -120,6 +130,15 @@ public final class LegacyFlutterHost implements AutoCloseable,
     }
     private void synchronizeLifecycle() {
         if (engine == null || state.closed()) return;
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            if (state.interactive() && unregisterBack == null)
+                unregisterBack = Api33.register(owner, new Runnable() {
+                    @Override public void run() { onBackPressed(); }
+                });
+            else if (!state.interactive() && unregisterBack != null) {
+                unregisterBack.run(); unregisterBack = null;
+            }
+        }
         if (!state.resumed() || !state.visible()) engine.getLifecycleChannel().appIsPaused();
         else if (state.interactive()) engine.getLifecycleChannel().appIsResumed();
         else engine.getLifecycleChannel().appIsInactive();
@@ -150,6 +169,7 @@ public final class LegacyFlutterHost implements AutoCloseable,
         mainThread();
         if (state.closed()) return;
         state.close();
+        if (unregisterBack != null) { unregisterBack.run(); unregisterBack = null; }
         if (registered) owner.getApplication().unregisterActivityLifecycleCallbacks(this);
         if (channel != null) channel.close();
         if (platform != null) platform.destroy();
@@ -161,6 +181,20 @@ public final class LegacyFlutterHost implements AutoCloseable,
         }
         if (engine != null) { engine.getLifecycleChannel().appIsDetached(); engine.destroy(); }
         channel = null; platform = null; view = null; engine = null;
+    }
+    /** Keep API-33-only types out of the outer class for API-24 devices. */
+    @android.annotation.TargetApi(33)
+    private static final class Api33 {
+        static Runnable register(Activity owner, final Runnable back) {
+            final android.window.OnBackInvokedDispatcher dispatcher = owner.getOnBackInvokedDispatcher();
+            final android.window.OnBackInvokedCallback callback = new android.window.OnBackInvokedCallback() {
+                @Override public void onBackInvoked() { back.run(); }
+            };
+            dispatcher.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, callback);
+            return new Runnable() {
+                @Override public void run() { dispatcher.unregisterOnBackInvokedCallback(callback); }
+            };
+        }
     }
     private static void mainThread() {
         if (Looper.myLooper() != Looper.getMainLooper())

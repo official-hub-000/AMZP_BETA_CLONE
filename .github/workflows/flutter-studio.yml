@@ -70,7 +70,7 @@ jobs:
             flutter_studio/integration_test
             flutter_studio/pubspec.lock
       - run: ./tool/ci_command.sh flutter analyze --no-fatal-infos
-      - run: ./tool/ci_command.sh flutter test --reporter expanded
+      - run: CI_LOG_PATH=build/flutter-unit-test.log ./tool/ci_command.sh flutter test --reporter expanded
       - name: Build independent preview APK (development signing only)
         run: |
           ./tool/ci_command.sh bash -c '
@@ -81,11 +81,32 @@ jobs:
             exit 1
           '
       - name: Verify hybrid dispatcher protocol (JVM, not legacy runtime)
-        run: ./tool/ci_command.sh ../hybrid_host/tool/test.sh
+        run: CI_LOG_PATH=build/hybrid-jvm-test.log ./tool/ci_command.sh ../hybrid_host/tool/test.sh
       - name: Compile retained-engine adapter against Flutter embedding and legacy signatures
-        run: ./tool/ci_command.sh ../hybrid_host/tool/compile_android.sh
+        run: CI_LOG_PATH=build/hybrid-compile.log ./tool/ci_command.sh ../hybrid_host/tool/compile_android.sh
       - name: Compile retained-host Dart entry bundle (not a combined APK)
-        run: ./tool/ci_command.sh flutter build bundle --debug --target lib/main_hybrid.dart
+        run: CI_LOG_PATH=build/hybrid-bundle.log ./tool/ci_command.sh flutter build bundle --debug --target lib/main_hybrid.dart
+      - name: Record hybrid source verification evidence (not retained runtime)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PYTHON'
+          import json,os,re,subprocess
+          from pathlib import Path
+          tests=Path('build/flutter-unit-test.log').read_text()
+          jvm=Path('build/hybrid-jvm-test.log').read_text()
+          compile_log=Path('build/hybrid-compile.log').read_text()
+          counts=re.findall(r'\+(\d+): All tests passed!',tests)
+          dispatcher=re.search(r'PASS: (\d+) legacy protocol assertions',jvm)
+          host=re.search(r'PASS (\d+) host policy assertions',jvm)
+          assert counts and dispatcher and host and 'PASS: adapter compiled' in compile_log
+          evidence={'source':os.environ['GITHUB_SHA'],'flutterTests':int(counts[-1]),'dispatcherAssertions':int(dispatcher[1]),'hostPolicyAssertions':int(host[1]),'androidEmbeddingCompilation':True,'hybridDartBundleCompiled':True,'combinedApkAssembled':False,'retainedRuntimeTested':False}
+          Path('build/hybrid-verification.json').write_text(json.dumps(evidence,indent=2))
+          payload={'name':'Hybrid source verification evidence','head_sha':os.environ['GITHUB_SHA'],'status':'completed','conclusion':'success','output':{'title':'Host source checks only — not hybrid Android acceptance','summary':'No combined APK or retained native runtime is established by these checks.','text':json.dumps(evidence,indent=2)}}
+          Path('build/hybrid-evidence-check.json').write_text(json.dumps(payload))
+          subprocess.run(['gh','api','repos/'+os.environ['GH_REPO']+'/check-runs','--method','POST','--input','build/hybrid-evidence-check.json','--silent'],check=True)
+          PYTHON
       - name: Collect build identity
         run: |
           cp build/app/outputs/flutter-apk/app-debug.apk EditorsHub-Next-0.7.0-preview.apk

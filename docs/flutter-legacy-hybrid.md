@@ -57,6 +57,32 @@ that the v174 engine did not already implement. The full requested scope remains
   again against the live native store, rather than trusting stale Dart objects.
 - `LegacyEngineChannel`: Flutter MethodChannel adapter with main-thread checks,
   explicit close/detach, sanitized errors and no standalone-engine fallback.
+- `LegacyFlutterHost`: an Activity-owned FlutterEngine/FlutterTextureView host.
+  Installation requires a real initialized MainActivity and leaves its content,
+  protected Application and Activity-result/permission ownership intact. Partial
+  installation failures remove acquired Flutter resources. Explicit native
+  handoff hides/pauses Flutter; Activity resume does not undo that handoff.
+  Return requires an explicit native shell boundary. Lifecycle/focus and engine,
+  channel, platform plugin and view teardown are implemented. API-33 system back
+  registration is scoped to interactive Flutter; older back-key dispatch uses
+  the focused Flutter view. The registered native MainActivity method is not
+  renamed or replaced. Both paths still require Android runtime validation.
+- `HostState`: independently tested surface policy. Native work must stay exposed
+  across pause/resume, focus changes and background/foreground transitions.
+
+`flutter_studio/lib/main_hybrid.dart` is a separate retained-host Dart entry
+point. It lists real native project metadata through the channel and dispatches
+open/create/import requests without independent JSON conversion. It handles
+loading, host absence, native failures, paging, refresh on explicit surface
+return, and disposal during pending transport. Native command receipts are not
+presented as completed operations. This entry point does **not** yet implement
+the entire v174 navigation/editor/effects/settings/export interface.
+
+The hybrid bundle must be compiled with `--target lib/main_hybrid.dart`. The
+host intentionally disables automatic plugin registration: this entry uses core
+Flutter channels only; native document/permission/import/export handling stays
+in the retained Activities. Future ActivityAware plugins would require explicit
+ActivityControlSurface and lifecycle/result integration, not silent registration.
 
 `flutter_studio/lib/platform/legacy_engine.dart` is the matching typed Flutter
 client. It refuses incompatible/missing hosts, retains ID/type/FPHS, validates
@@ -81,9 +107,13 @@ Before enabling a hybrid APK:
 
 1. Assemble Flutter runtime/assets with the retained host, Dex, resources,
    providers and required native libraries; audit class/resource collisions.
-2. Attach after genuine native initialization; implement FlutterView/native
-   preview surface ownership, pause/resume, focus/back, document and Activity
-   result forwarding, detach/reconnect and process restoration.
+2. Wire the implemented host to the retained startup/show/creation-dismissal
+   boundaries after genuine native initialization. Do not cover inbound links,
+   shares, native creation dialogs or editor sessions on resume. Validate actual
+   FlutterView/native editor surface and system-back ownership on Android,
+   document/Activity-result delivery, detach/reconnect and process restoration.
+   Host source implementation and JVM surface-policy tests do not satisfy this
+   attachment/runtime gate.
 3. Verify a separate Next package can initialize the protected legacy runtime
    without renaming its binary/JNI class names. Package/resource/provider/signing
    compatibility is an acceptance gate, not an assumed solved problem. Do not
@@ -123,3 +153,16 @@ API. Earlier legacy native entry point and ProjectInfo/SceneType descriptors wer
 also inspected directly in retained smali; this is ABI inspection, not startup,
 playback or save/export acceptance. The hybrid host remains unassembled/unattached
 at this source revision, and no release/download was replaced.
+
+### Host source verification
+
+[Run 49217503462](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49217503462)
+succeeded for source `f0f40490ffa2ac381714e4c0c21582aa91ebad8d`:
+Flutter analysis and engine/widget/client tests (including six new hybrid-home
+mock-transport tests), 32 dispatcher plus 25 host-policy JVM assertions, real
+Android/Flutter host compilation, compilation of `main_hybrid.dart` into a Dart
+bundle, and the existing independent APK/emulator regression lane. The 41-file
+formatted source snapshot was decoded and validated through the Checks API.
+The subsequent back-callback and bundled-font corrections require their own CI
+run. None of this is a combined APK, protected-startup execution or full-screen
+migration acceptance. No release was published or replaced.

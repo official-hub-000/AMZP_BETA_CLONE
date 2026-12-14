@@ -1,5 +1,5 @@
 name: flutterstudio
-description: Independent EditorsHub Flutter editor and scene engine.
+description: EditorsHub Flutter UI with a retained-engine host and independent regression lane.
 publish_to: none
 version: 0.7.0+7
 environment:
