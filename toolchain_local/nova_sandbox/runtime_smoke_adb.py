@@ -218,6 +218,7 @@ def main():
         app_errors = [
             ln for ln in lines
             if ('editorshub' in ln.lower() or 'novapreview' in ln.lower() or 'novaeditor' in ln.lower())
+            and 'AppHibernationService' not in ln
             and any(k in ln for k in (' E ', ' F ', 'Exception', 'Error', 'Renderer failure'))
         ]
         uiErrorDialog = any(

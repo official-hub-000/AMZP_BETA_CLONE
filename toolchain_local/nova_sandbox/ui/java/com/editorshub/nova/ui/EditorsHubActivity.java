@@ -1136,19 +1136,11 @@ public final class EditorsHubActivity extends Activity implements NovaEditorBind
                 final float finalSz = Math.max(12f, Math.min(600f, sz));
                 final String finalTxt = txt;
                 if (binding != null) {
-                    binding.addText(finalTxt);
-                    main.postDelayed(new Runnable() {
-                        public void run() {
-                            NovaSession.LayerRow sel = selected();
-                            if (binding != null && sel != null) {
-                                binding.updateTextLayer(sel.id, finalTxt, Float.valueOf(finalSz),
-                                        chosenFont[0].length() == 0 ? null : chosenFont[0], "CENTER",
-                                        Float.valueOf(1f), Float.valueOf(1f), Float.valueOf(1f), Float.valueOf(1f),
-                                        Float.valueOf(0f), chosenAnim[0],
-                                        Boolean.valueOf(rainbowCb.isChecked()), Boolean.valueOf(ransomCb.isChecked()));
-                            }
-                        }
-                    }, 120L);
+                    binding.addConfiguredTextLayer(finalTxt, Float.valueOf(finalSz),
+                            chosenFont[0].length() == 0 ? null : chosenFont[0], "CENTER",
+                            Float.valueOf(1f), Float.valueOf(1f), Float.valueOf(1f), Float.valueOf(1f),
+                            Float.valueOf(0f), chosenAnim[0],
+                            Boolean.valueOf(rainbowCb.isChecked()), Boolean.valueOf(ransomCb.isChecked()));
                 }
                 closeSheet();
             }
@@ -3226,9 +3218,18 @@ public final class EditorsHubActivity extends Activity implements NovaEditorBind
 
     public void onProject(NovaSession.Snapshot value) {
         if (destroyed) return;
+        java.util.Set<String> prevIds = new java.util.HashSet<String>();
+        if (snapshot != null) {
+            for (NovaSession.LayerRow r : snapshot.layers) prevIds.add(r.id);
+        }
         snapshot = value;
         main.removeCallbacks(autosave);
         if (value.version > savedVersion) main.postDelayed(autosave, 750);
+        if (!prevIds.isEmpty() && value.layers.size() > prevIds.size()) {
+            for (NovaSession.LayerRow r : value.layers) {
+                if (!prevIds.contains(r.id)) { selectedId = r.id; break; }
+            }
+        }
         if (selected() == null) {
             selectedId = value.layers.isEmpty() ? null : value.layers.get(value.layers.size() - 1).id;
         }

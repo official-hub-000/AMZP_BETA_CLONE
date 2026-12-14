@@ -760,6 +760,21 @@ public final class NovaEditorBinding implements NovaPreview.FailureListener {
         submit("Motion path", new Command() { public void run() { session.setCurvedMotionPath(layerId, curved); } });
     }
 
+    public void addConfiguredTextLayer(final String text, final Float fontSize, final String fontFamily,
+                                       final String alignment, final Float r, final Float g, final Float b, final Float a,
+                                       final Float strokeWidth, final String animatorName,
+                                       final Boolean rainbow, final Boolean ransom) {
+        submit("Add text", new Command() {
+            public void run() {
+                String id = session.addText(text);
+                if (id != null) {
+                    session.updateTextLayer(id, text, fontSize, fontFamily, alignment,
+                            r, g, b, a, strokeWidth, animatorName, rainbow, ransom);
+                }
+            }
+        });
+    }
+
     public void updateTextLayer(final String layerId, final String newText, final Float fontSize,
                                 final String fontFamily, final String alignment,
                                 final Float r, final Float g, final Float b, final Float a,

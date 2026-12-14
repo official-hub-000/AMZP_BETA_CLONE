@@ -378,12 +378,15 @@ public final class NovaSession {
         DocumentCapture(String name,int width,int height,long version,String document){this.name=name;this.width=width;this.height=height;this.version=version;this.document=document;}
     }
 
-    public void addText(final String text){
+    public String addText(final String text){
+        final String[] outId = new String[1];
         editLabeled("Add Text", null, new NovaReflection.Body(){public Object run(Object project){
             NovaLayerFactory factory=new NovaLayerFactory(project.getClass().getClassLoader());
             Object layer=factory.layer("Text",factory.text(text),number("duration",project));
+            outId[0] = (String) api.call("layerId", layer);
             api.call("addLayer",project,layer,Boolean.TRUE);return null;
         }});
+        return outId[0];
     }
 
     public void addMedia(final String name,final String uri,final String kind,final long durationUs){
