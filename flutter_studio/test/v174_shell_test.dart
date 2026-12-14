@@ -79,14 +79,15 @@ void main() {
   }
 
   testWidgets(
-    '3D and Downloads disclose limitations and never mutate documents',
+    '3D options disclose geometry limits and Downloads does not mutate documents',
     (tester) async {
       await tester.pumpWidget(const StudioApp());
       await tester.pumpAndSettle();
       await tester.tap(find.text('3D Labs'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('not implemented'), findsOneWidget);
-      await tester.pageBack();
+      expect(find.textContaining('UV textures'), findsOneWidget);
+    expect(find.text('Create 3D cube'), findsOneWidget);
+      await tester.tap(find.byTooltip('Close 3D Labs'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Downloads'));
       await tester.pumpAndSettle();

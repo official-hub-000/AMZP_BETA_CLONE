@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'project.dart';
+import 'mesh3d.dart';
 
 /// Single renderer used by preview, PNG and frame-by-frame MP4 export.
 class SceneRenderer {
@@ -86,6 +87,9 @@ class SceneRenderer {
       }
       final paint = Paint()..color = layer.color;
       switch (layer.kind) {
+        case LayerKind.mesh:
+          final mesh = layer.mesh;
+          if (mesh != null) MeshRenderer.draw(canvas, rect, mesh, layer.color);
         case LayerKind.rectangle:
           canvas.drawRRect(
             RRect.fromRectAndRadius(rect, const Radius.circular(16)),

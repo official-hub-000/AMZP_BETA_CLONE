@@ -81,7 +81,7 @@ class MainActivity : FlutterActivity() {
                 }
                 "restoreProjectBundle" -> async(result) {
                     val document=JSONObject(call.argument<String>("json") ?: error("Missing scene"))
-                    require(document.getInt("schema") in 1..2) { "Unknown scene version" }
+                    require(document.getInt("schema") in 1..3) { "Unknown scene version" }
                     val assets=call.argument<Map<String,ByteArray>>("media") ?: error("Missing media")
                     require(assets.size<=128) { "Too many photos" }
                     require(assets.values.sumOf { it.size.toLong() }<=40L*1024*1024) { "Photos exceed 40 MiB" }
@@ -128,12 +128,16 @@ class MainActivity : FlutterActivity() {
                         json
                     } catch(e:Exception) { temp.delete();folder.deleteRecursively();throw e }
                 }
-                "importImage", "exportFile", "readProjectBundle" -> {
+                "importImage", "exportFile", "readProjectBundle", "readModelDocument" -> {
                     if(pending!=null) { result.error("BUSY","Finish the open file picker first",null) }
                     else {
                         pending=result
                         try {
-                            if(call.method=="readProjectBundle") {
+                            if(call.method=="readModelDocument") {
+                                startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                                    type="*/*"; addCategory(Intent.CATEGORY_OPENABLE)
+                                },4004)
+                            } else if(call.method=="readProjectBundle") {
                                 startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
                                     type="*/*"; addCategory(Intent.CATEGORY_OPENABLE)
                                 },4003)
@@ -173,14 +177,23 @@ class MainActivity : FlutterActivity() {
     @Deprecated("Android callback required for framework picker integration")
     override fun onActivityResult(requestCode: Int,resultCode: Int,data: Intent?) {
         super.onActivityResult(requestCode,resultCode,data)
-        if(requestCode!=4001 && requestCode!=4002 && requestCode!=4003) return
+        if(requestCode !in 4001..4004) return
         val result=pending ?: return
         val bytes=exportBytes
         pending=null;exportBytes=null
         val uri=data?.data
         if(resultCode!=Activity.RESULT_OK || uri==null) { result.success(if(requestCode==4002) false else null);return }
         async(result) {
-            if(requestCode==4003) {
+            if(requestCode==4004) {
+                contentResolver.openInputStream(uri).use { input ->
+                    check(input!=null) { "Cannot read selected OBJ" }
+                    val output=java.io.ByteArrayOutputStream()
+                    val buffer=ByteArray(65536);var total=0
+                    while(true) { val n=input.read(buffer);if(n<0)break;total+=n
+                        require(total<=4*1024*1024) { "OBJ exceeds 4 MiB" };output.write(buffer,0,n) }
+                    output.toByteArray()
+                }
+            } else if(requestCode==4003) {
                 contentResolver.openInputStream(uri).use { input ->
                     check(input!=null) { "Cannot read backup" }
                     val output=java.io.ByteArrayOutputStream()

@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import '../engine/project.dart';
 import '../engine/renderer.dart';
+import '../engine/mesh3d.dart';
 import '../platform/storage.dart';
 import 'studio_design.dart';
 import 'editor_geometry.dart';
@@ -195,6 +196,7 @@ class _StudioEditorState extends State<_StudioEditorSession>
   }
 
   void add(LayerKind kind, {String? path}) {
+    if (project.layers.length >= 1000) { notice('Scene layer limit reached.'); return; }
     final l = SceneLayer(
       id: newId(),
       kind: kind,
@@ -241,16 +243,35 @@ class _StudioEditorState extends State<_StudioEditorSession>
           (icon: 'circle', label: 'Ellipse', kind: LayerKind.ellipse),
           (icon: 'textformat', label: 'Text', kind: LayerKind.text),
           (icon: 'photo', label: 'Photo', kind: LayerKind.image),
+          (icon: 'cube', label: '3D cube', kind: LayerKind.mesh),
         ]) OutlinedButton.icon(
           icon: Icon(V174Icons.named(item.icon), size: 20), label: Text(item.label),
           onPressed: () {
             setState(() => panel = _EditorPanel.none);
-            if (item.kind == LayerKind.image) { importImage(); } else { add(item.kind); }
+            if (item.kind == LayerKind.image) { importImage(); } else if (item.kind == LayerKind.mesh) { addMesh(Mesh3.cube()); } else { add(item.kind); }
           },
         ),
       ],
     )),
   ]);
+
+  void addMesh(Mesh3 mesh) {
+    if (project.layers.length >= 1000 || project.layers.fold<int>(0, (n, l) => n + (l.mesh?.triangles.length ?? 0)) + mesh.triangles.length > 32768) {
+      notice('Scene mesh/layer budget reached.'); return;
+    }
+    edit(() {
+      final l = SceneLayer(id: newId(), kind: LayerKind.mesh, name: '3D model ${project.layers.length + 1}',
+        mesh: mesh, end: project.frames, width: .8, height: .8);
+      project.layers.add(l); selected = l.id;
+      panel = _EditorPanel.properties;
+    });
+  }
+
+  Future<void> importObj() async {
+    stop();
+    try { final mesh = await widget.storage.importObj(); if (mesh != null && mounted) addMesh(mesh); }
+    catch (e) { notice('OBJ import failed; project was not changed. $e'); }
+  }
 
   Widget panelHeading(String title) => SizedBox(height: 44, child: Row(children: [
     const SizedBox(width: 12),
@@ -403,6 +424,21 @@ class _StudioEditorState extends State<_StudioEditorSession>
                     ),
                   ],
                 ),
+                if (l.mesh != null) ...[
+                  const Text('3D geometry · flat shaded', style: TextStyle(fontWeight: FontWeight.w600)),
+                  for (final axis in ['X', 'Y', 'Z']) _slider('3D rotation $axis',
+                    axis == 'X' ? l.mesh!.rotationX : axis == 'Y' ? l.mesh!.rotationY : l.mesh!.rotationZ,
+                    -180, 180, onStart: () => history.checkpoint(project), onChange: (v) {
+                      setState(() => l.mesh = l.mesh!.copyWith(rotationX: axis == 'X' ? v : null, rotationY: axis == 'Y' ? v : null, rotationZ: axis == 'Z' ? v : null));
+                      changed(); refresh(() {});
+                    }),
+                  _slider('Camera distance', l.mesh!.cameraDistance, 2, 20,
+                    onStart: () => history.checkpoint(project), onChange: (v) {
+                      setState(() => l.mesh = l.mesh!.copyWith(cameraDistance: v)); changed(); refresh(() {});
+                    }),
+                  SwitchListTile(contentPadding: EdgeInsets.zero, title: const Text('Wireframe'),
+                    value: l.mesh!.wireframe, onChanged: (v) { edit(() => l.mesh = l.mesh!.copyWith(wireframe: v)); refresh(() {}); }),
+                ],
                 poseSlider(
                   'X position',
                   p.x,
@@ -1204,6 +1240,7 @@ class _StudioEditorState extends State<_StudioEditorSession>
   Future<void> workspaceTools() => showV174Sheet(context, title: 'Workspace tools', children: (c) => [
     ListTile(title: const Text('Project settings'), onTap: () { Navigator.pop(c); projectSettings(); }),
     ListTile(title: const Text('Import photo'), onTap: () { Navigator.pop(c); importImage(); }),
+    ListTile(title: const Text('Import 3D OBJ (geometry only)'), onTap: () { Navigator.pop(c); importObj(); }),
     ListTile(title: const Text('Add layer'), onTap: () { Navigator.pop(c); addMenu(); }),
     ListTile(title: const Text('Export'), onTap: () { Navigator.pop(c); exportMenu(); }),
   ]);
@@ -1387,7 +1424,6 @@ class _StudioEditorState extends State<_StudioEditorSession>
                               stop();
                               setState(() { selected = l.id; panel = _EditorPanel.properties; });
                             },
-                            onDoubleTap: inspect,
                             child: Padding(
                               padding: EdgeInsets.symmetric(
                                 horizontal: 12,

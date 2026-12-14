@@ -10,6 +10,7 @@ import 'dart:ui' as ui;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:flutterstudio/engine/project.dart';
+import 'package:flutterstudio/engine/mesh3d.dart';
 import 'package:flutterstudio/engine/renderer.dart';
 import 'package:flutterstudio/platform/storage.dart';
 import 'package:flutterstudio/platform/preferences.dart';
@@ -18,6 +19,33 @@ import 'package:flutterstudio/ui/editor.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets('3D geometry persists, portable-restores and encodes real H264 frames', (tester) async {
+    final storage = StudioStorage();
+    final p = StudioProject(id: '999000333', name: '3D integration fixture', width: 128, height: 128, frames: 4, fps: 24,
+      layers: [SceneLayer(id: '1', kind: LayerKind.mesh, name: 'Cube', mesh: Mesh3.cube(), end: 4)]);
+    String? restoredId;
+    try {
+      await storage.save(p);
+      final saved = (await storage.loadProjects()).firstWhere((s) => s.id == p.id);
+      expect(saved.layers.single.mesh!.toJson(), p.layers.single.mesh!.toJson());
+      final restored = await storage.restorePortableBytes(await storage.portableBackup(p));
+      restoredId = restored.id;
+      expect(restored.id, isNot(p.id));
+      expect(restored.layers.single.mesh!.toJson(), p.layers.single.mesh!.toJson());
+      await storage.startVideo(p);
+      for (var f = 0; f < p.frames; f++) {
+        p.layers.single.mesh = p.layers.single.mesh!.copyWith(rotationY: f * 20.0);
+        final image = await SceneRenderer.rasterize(p, f, {});
+        try { final data = await image.toByteData(format: ui.ImageByteFormat.rawRgba); await storage.videoFrame(Uint8List.sublistView(data!), f); }
+        finally { image.dispose(); }
+      }
+      expect((await storage.finishVideo()).length, greaterThan(1000));
+    } finally {
+      await storage.cancelVideo();
+      await storage.delete(p.id);
+      if (restoredId != null) await storage.delete(restoredId);
+    }
+  });
   testWidgets('real Android atomic document save/load/delete and H264 stream', (
     tester,
   ) async {

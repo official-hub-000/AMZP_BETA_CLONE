@@ -1,8 +1,9 @@
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui';
+import 'mesh3d.dart';
 
-enum LayerKind { rectangle, ellipse, text, image }
+enum LayerKind { rectangle, ellipse, text, image, mesh }
 
 enum LayerBlend { normal, multiply, screen, overlay, add }
 
@@ -91,6 +92,7 @@ class SceneLayer {
     this.color = const Color(0xff6d5dfc),
     this.text = 'Your story',
     this.path,
+    this.mesh,
     this.hidden = false,
     this.locked = false,
     this.blend = LayerBlend.normal,
@@ -108,6 +110,7 @@ class SceneLayer {
   final LayerKind kind;
   String name, text;
   String? path;
+  Mesh3? mesh;
   int start, end;
   double width, height;
   Color color;
@@ -151,6 +154,7 @@ class SceneLayer {
     'name': name,
     'text': text,
     'path': path,
+    if (mesh != null) 'mesh': mesh!.toJson(),
     'start': start,
     'end': end,
     'width': width,
@@ -178,12 +182,17 @@ class SceneLayer {
       if (frame != null && frame >= 0)
         keys[frame] = Pose.fromJson(Map<String, dynamic>.from(v as Map));
     });
+    if ((kind == LayerKind.mesh) != (j['mesh'] is Map) ||
+        (kind != LayerKind.mesh && j.containsKey('mesh'))) {
+      throw const FormatException('Missing or unexpected 3D mesh');
+    }
     return SceneLayer(
       id: j['id'] as String,
       kind: kind,
       name: j['name'] as String,
       text: j['text'] as String? ?? '',
       path: j['path'] as String?,
+      mesh: kind == LayerKind.mesh ? Mesh3.fromJson(Map<String, dynamic>.from(j['mesh'] as Map)) : null,
       start: math.max(0, _i(j['start'], 0)),
       end: math.max(1, _i(j['end'], 150)),
       width: _d(j['width'], .45).clamp(.01, 4),
@@ -229,7 +238,7 @@ class StudioProject {
   Color background;
   final List<SceneLayer> layers;
   Map<String, dynamic> toJson() => {
-    'schema': 2,
+    'schema': layers.any((l) => l.kind == LayerKind.mesh) ? 3 : 2,
     'id': id,
     'name': name,
     'width': width,
@@ -242,7 +251,7 @@ class StudioProject {
   String encode() => jsonEncode(toJson());
   factory StudioProject.decode(String source) {
     final j = jsonDecode(source) as Map<String, dynamic>;
-    if (j['schema'] != 1 && j['schema'] != 2)
+    if (j['schema'] != 1 && j['schema'] != 2 && j['schema'] != 3)
       throw FormatException(
         'Unsupported project version; original saved file was not changed',
       );
@@ -261,6 +270,17 @@ class StudioProject {
       throw FormatException(
         'Project dimensions or duration outside supported limits',
       );
+    }
+    if (j['layers'] is! List || (j['layers'] as List).length > 1000) throw const FormatException('Invalid scene layer count');
+    if (j['schema'] != 3 && (j['layers'] as List).any((l) => l is Map && (l['kind'] == 'mesh' || l.containsKey('mesh')))) {
+      throw const FormatException('3D meshes require scene schema 3');
+    }
+    var triangleCount = 0;
+    for (final raw in j['layers'] as List) {
+      if (raw is Map && raw['mesh'] is Map && (raw['mesh'] as Map)['triangles'] is List) {
+        triangleCount += ((raw['mesh'] as Map)['triangles'] as List).length;
+        if (triangleCount > 32768) throw const FormatException('Scene exceeds the 32768 triangle budget');
+      }
     }
     return StudioProject(
       id: j['id'] as String,

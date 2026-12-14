@@ -8,6 +8,7 @@ import 'v174_sheet.dart';
 import 'local_name_dialog.dart';
 import 'package:flutter/services.dart';
 import '../engine/project.dart';
+import '../engine/mesh3d.dart';
 import '../platform/storage.dart';
 import 'editor.dart';
 import 'studio_design.dart';
@@ -686,11 +687,23 @@ class _StudioHomeState extends State<StudioHome> {
     'The v174 download manager has not been rebuilt. No legacy files are read or changed.',
     null,
   );
-  void show3d() => showWorkspace(
-    '3D Labs',
-    '3D creation and model importing are not implemented in the independent engine yet.',
-    null,
-  );
+  Future<void> show3d() => showV174Sheet(context, title: '3D Labs', children: (c) => [
+    const Text('Flat-shaded geometry: create a cube or import a convex geometry-only Wavefront OBJ. UV textures, external materials, GLB and FBX are not supported. Triangle sorting is not a GPU depth buffer.'),
+    ListTile(leading: Icon(V174Icons.named('cube')), title: const Text('Create 3D cube'), onTap: () { Navigator.pop(c); createMeshProject(Mesh3.cube()); }),
+    ListTile(leading: Icon(V174Icons.named('arrow_down_doc')), title: const Text('Import 3D OBJ (geometry only)'), onTap: () async {
+      Navigator.pop(c);
+      try { final mesh = await storage.importObj(); if (mesh != null && mounted) await createMeshProject(mesh); }
+      catch (e) { notice('OBJ import failed; no project was created. $e'); }
+    }),
+  ]);
+
+  Future<void> createMeshProject(Mesh3 mesh) async {
+    final p = StudioProject(id: newId(), name: '3D scene', layers: [
+      SceneLayer(id: newId(), kind: LayerKind.mesh, name: '3D model', mesh: mesh, end: 150, width: .8, height: .8),
+    ]);
+    try { await storage.save(p); if (mounted) await open(p); }
+    catch (e) { notice('Could not save 3D scene: $e'); }
+  }
 
   void showWorkspace(String title, String explanation, VoidCallback? action) {
     Navigator.of(context).push(
@@ -1095,7 +1108,7 @@ class _StudioHomeState extends State<StudioHome> {
               ),
               SizedBox(height: 10),
               Text(
-                'Source video/audio tracks, sound export, advanced effects, freeform masks, 3D, AI processing and legacy conversion remain unfinished. Planned controls are labelled and disabled. No cloud services are connected.',
+                'Source video/audio tracks, sound export, advanced effects, freeform masks, textured/intersecting 3D, AI processing and legacy conversion remain unfinished. Planned controls are labelled and disabled. No cloud services are connected.',
               ),
               SizedBox(height: 12),
               Text(

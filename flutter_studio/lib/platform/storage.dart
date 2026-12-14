@@ -1,4 +1,6 @@
 import 'dart:typed_data';
+import 'dart:convert';
+import '../engine/mesh3d.dart';
 import 'package:flutter/services.dart';
 import '../engine/project.dart';
 import '../engine/portable_scene.dart';
@@ -29,6 +31,13 @@ class StudioStorage {
   Future<void> delete(String id) =>
       channel.invokeMethod<void>('deleteProject', {'id': id});
   Future<String?> importImage() => channel.invokeMethod<String>('importImage');
+  Future<Mesh3?> importObj() async {
+    final bytes = await channel.invokeMethod<Uint8List>('readModelDocument');
+    if (bytes == null) return null;
+    if (bytes.length > Mesh3.maxObjBytes) throw const FormatException('OBJ exceeds 4 MiB');
+    return Mesh3.fromObj(utf8.decode(bytes));
+  }
+
   Future<void> exportFile(String name, String mime, Uint8List bytes) async {
     final saved = await channel.invokeMethod<bool>('exportFile', {
       'name': name,
