@@ -44,7 +44,7 @@ jobs:
         run: |
           mkdir -p .local/ci-baseline
           gh release download editorshub-v175-native-port-preview --pattern AMZP_3dlabs_v175.apk --dir .local/ci-baseline
-          echo '154f2c579a045029790ac84a01f79c8c154bdb67c2022acac50925d7d99c516c  .local/ci-baseline/AMZP_3dlabs_v175.apk' | sha256sum --check --strict
+          echo 'abdc6bc985490402eecbd3f60634a89bc0ba183ee9304fa023661ff92df41c17  .local/ci-baseline/AMZP_3dlabs_v175.apk' | sha256sum --check --strict
       - name: Build and sign native APK
         run: |
           mkdir -p deliverables
