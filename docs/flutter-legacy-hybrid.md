@@ -166,3 +166,23 @@ formatted source snapshot was decoded and validated through the Checks API.
 The subsequent back-callback and bundled-font corrections require their own CI
 run. None of this is a combined APK, protected-startup execution or full-screen
 migration acceptance. No release was published or replaced.
+
+### Latest verified host source (including scoped back and font fixes)
+
+Source `837c1b27c37dff1e06fed20f50902b6b80eafc40`,
+[run 49219103841](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49219103841),
+completed successfully. Its **Hybrid source verification evidence** check reports:
+
+- 102 Flutter engine/widget/client tests.
+- 32 dispatcher and 25 host-policy JVM assertions.
+- Android/Flutter embedding compilation and retained-host Dart bundle compilation.
+- `combinedApkAssembled: false`; `retainedRuntimeTested: false`.
+
+The existing independent APK/emulator regression lane also passed; its five
+synthetic captures still are not retained-engine evidence. The 41-file source
+snapshot was decoded/validated, and the two new Dart files match CI formatting.
+The implemented host has **not** yet been connected to the protected native
+startup/navigation boundaries or packaged with retained Dex/resources/JNI. Full
+Flutter UI migration and native end-to-end acceptance are still outstanding.
+The legacy manifest, startup methods, installed data and released APKs were not
+changed by this work.
