@@ -1,0 +1,61 @@
+const fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
+const mods=path.resolve('.local/design_validation/node_modules');
+const {chromium}=require(path.join(mods,'playwright-core'));
+(async()=>{
+ const binary=(await import(path.join(mods,'@sparticuz/chromium/build/index.js'))).default;
+ const browser=await chromium.launch({executablePath:await binary.executablePath(),args:binary.args,headless:true});
+ try{
+  const page=await browser.newPage({viewport:{width:390,height:844}}),errors=[],requests=[];
+  page.on('pageerror',e=>errors.push(e.stack));
+  page.on('request',r=>{if(/^https?:/.test(r.url()))requests.push(r.url())});
+  await page.goto('file://'+path.resolve('design-proposals/EditorsHub-Complete-Mockup.html'));
+  await page.evaluate(()=>document.fonts.ready);
+  assert.equal(await page.locator('[data-medium]').count(),3);
+  assert.equal(await page.evaluate(()=>NOVA_EFFECTS.effects.length),1997);
+  assert.equal(await page.evaluate(()=>inventory.features.length),111);
+  // Bundled fonts, images and intro all resolve offline.
+  assert.equal(await page.locator('img').evaluateAll(es=>es.filter(e=>!e.complete||!e.naturalWidth).length),0);
+  await page.locator('[data-action="nova-browser"]').first().click();
+  assert.equal(await page.locator('[data-nova-effect]').count(),36);
+  await page.locator('#novaFamily').selectOption('ae');
+  assert.equal(await page.evaluate(()=>novaFamily),'ae');
+  await page.locator('#novaSearch').fill('4-Color');
+  assert.equal(await page.locator('[data-nova-effect]').count(),1);
+  await page.locator('[data-nova-effect]').click();
+  assert((await page.locator('#sheetTitle').textContent()).includes('4-Color'));
+  await page.locator('[data-nova-param]').first().fill('0.25');
+  const key=await page.locator('[data-nova-param]').first().getAttribute('data-nova-param');
+  await page.keyboard.press('Escape');await page.locator('[data-nova-effect]').click();
+  assert.equal(await page.locator(`[data-nova-param="${key}"]`).inputValue(),'0.25');
+  await page.locator('[data-action="nova-reset"]').click();
+  assert.equal(await page.locator(`[data-nova-param="${key}"]`).inputValue(),'0.1');
+  await page.keyboard.press('Escape');
+  // Every effect renders an actual parameter dialog, including uncommon widgets.
+  const effects=await page.evaluate(()=>NOVA_EFFECTS.effects.length);
+  const total=await page.evaluate(n=>{for(let i=0;i<n;i++){novaEffect(i);if(!document.querySelector('#sheetTitle'))throw Error('Missing dialog '+i)}close();return n},effects);
+  assert.equal(total,1997);
+  await page.locator('[data-tab="0"]').click();
+  await page.locator('[data-action="complete-directory"]').first().click();
+  await page.locator('[data-action="video-workspace"]').click();
+  await page.locator('#projectName').fill('Offline Nova studio');
+  await page.locator('#createProject').click();
+  assert.equal(await page.evaluate(()=>state.project.mode),'Video');
+  await page.evaluate(()=>{addLayer('shape','Rectangle');render()});
+  await page.locator('.nova-editor-strip [data-action="nova-browser"]').click();
+  await page.locator('#novaSearch').fill('4-Color');await page.locator('[data-nova-effect]').click();
+  await page.locator('[data-action="nova-attach"]').click();
+  assert.equal(await page.evaluate(()=>selected().novaDrafts.length),1);
+  assert.equal(await page.evaluate(()=>selected().novaDrafts[0].nativeApplied),false);
+  await page.keyboard.press('Escape');
+  await page.evaluate(()=>{state.editor=false;state.tab=0;render()});
+  fs.mkdirSync('.local/design_validation/complete',{recursive:true});
+  await page.screenshot({path:'.local/design_validation/complete/home.png'});
+  await page.locator('[data-action="nova-browser"]').first().click();
+  await page.locator('#novaSearch').fill('');await page.locator('#novaFamily').selectOption('All');
+  await page.screenshot({path:'.local/design_validation/complete/nova.png'});
+  await page.setViewportSize({width:1280,height:900});await page.evaluate(()=>{$('#app').classList.add('wide');render()});
+  assert.equal(await page.locator('body').evaluate(e=>e.scrollWidth>innerWidth),false);
+  assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
+  console.log('PASS: offline HTML; all 1,997 effect panels; source control drafts/reset; layer draft attachment; 111 feature entries; project creation; mobile/desktop; no external requests or JS errors.');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exit(1)});
