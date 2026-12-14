@@ -74,3 +74,18 @@ marked with a crash warning rather than republished as a successful repair.
   previously published foundation remains unrelated to UI-completion acceptance.
 - Do not delete user data, uninstall existing apps, change source Drive sharing,
   or publish private diagnostics as part of that investigation.
+
+## Follow-up: immediate closure confirmed
+
+The user confirmed failure immediately on opening, before accessing editor
+controls. Static inspection identifies two extra calls near the beginning of the
+old native activity's `onCreate`, reaching injected native dialog/status classes
+and the PhantomPatcher loader. Those calls are absent from the newer checked
+startup code. This narrows the code to inspect but does not establish causation.
+The old and new checked ARM64 ELF load segments advertise 16 KB alignment; no
+simple 4 KB ELF-alignment defect was found in that check.
+
+An isolated [diagnostic update](editorshub-nova-startup-diagnostics.md) is now
+implemented to obtain the affected process's evidence. It preserves the old
+engine and does not guess at a repair or disable unknown native code. Android
+startup remains untested in this environment.

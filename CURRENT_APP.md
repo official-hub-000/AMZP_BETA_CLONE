@@ -11,6 +11,14 @@ editors are out of scope; in-timeline audio and image layers remain.
 not treat package/signature checks as startup acceptance or recommend this build
 as working. No replacement/fix has been verified.**
 
+The user confirmed **immediate startup closure**. A same-package diagnostic update
+(version code 1138, Android 11+) has been built with an isolated recovery launcher,
+private bounded exception capture and Android process-exit evidence. Its build,
+payload/signature checks and host tests pass, but **it has not been executed on
+Android and is not a verified repair or the requested full app**. See
+[startup diagnostics](docs/editorshub-nova-startup-diagnostics.md). No project
+reset, data clearing or automatic diagnostics upload is implemented.
+
 A Drive recheck found a newer supplied Nova **0.1128.0** reference. Its full ZIP
 and signatures validate; its native dependency names and signer differ from the
 older modified 0.1118.0 reference. Existing bindings remain pinned to 0.1118.0 and

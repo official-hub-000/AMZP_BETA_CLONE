@@ -23,3 +23,6 @@ __pycache__/
 
 # Private external recovery file IDs
 reference-analysis/recovery-private.json
+
+# Private connector downloads; never commit source APKs or phone diagnostics
+google_drive/
