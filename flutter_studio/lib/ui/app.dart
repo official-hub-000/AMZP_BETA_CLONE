@@ -151,7 +151,11 @@ class _StudioHomeState extends State<StudioHome> {
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      builder: (_) => NewProjectDialog(photo: photo, asSheet: true, defaults: widget.preferences),
+      builder: (_) => NewProjectDialog(
+        photo: photo,
+        asSheet: true,
+        defaults: widget.preferences,
+      ),
     );
     if (project == null || !mounted) return;
     if (initialLayer != null)
@@ -981,22 +985,44 @@ class _StudioHomeState extends State<StudioHome> {
   }
 
   bool savingDefaults = false;
-  Widget defaultChoice<T>(String title, List<T> choices, T selected,
-      StudioPreferences Function(T) apply, String Function(T) label) => Padding(
+  Widget defaultChoice<T>(
+    String title,
+    List<T> choices,
+    T selected,
+    StudioPreferences Function(T) apply,
+    String Function(T) label,
+  ) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 8),
-    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(title, style: const TextStyle(fontSize: 15)),
-      const SizedBox(height: 8),
-      Wrap(spacing: 6, runSpacing: 6, children: [for (final value in choices)
-        ChoiceChip(label: Text(label(value)), selected: selected == value,
-          onSelected: savingDefaults || widget.onPreferences == null ? null : (_) async {
-            setState(() => savingDefaults = true);
-            try { await widget.onPreferences!(apply(value)); }
-            catch (e) { notice('Could not save project defaults: $e'); }
-            finally { if (mounted) setState(() => savingDefaults = false); }
-          }),
-      ]),
-    ]),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(title, style: const TextStyle(fontSize: 15)),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (final value in choices)
+              ChoiceChip(
+                label: Text(label(value)),
+                selected: selected == value,
+                onSelected: savingDefaults || widget.onPreferences == null
+                    ? null
+                    : (_) async {
+                        setState(() => savingDefaults = true);
+                        try {
+                          await widget.onPreferences!(apply(value));
+                        } catch (e) {
+                          notice('Could not save project defaults: $e');
+                        } finally {
+                          if (mounted) setState(() => savingDefaults = false);
+                        }
+                      },
+              ),
+          ],
+        ),
+      ],
+    ),
   );
 
   Widget settings() {
@@ -1015,16 +1041,36 @@ class _StudioHomeState extends State<StudioHome> {
           ),
         ],
         sectionLabel('NEW PROJECT DEFAULTS'),
-        StudioPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          defaultChoice<String>('Aspect ratio', StudioPreferences.aspects, widget.preferences.aspect,
-            (v) => widget.preferences.copyWith(aspect: v), (v) => v),
-          const Divider(),
-          defaultChoice<int>('Resolution', StudioPreferences.resolutions, widget.preferences.resolution,
-            (v) => widget.preferences.copyWith(resolution: v), (v) => v == 2160 ? '4K' : '${v}p'),
-          const Divider(),
-          defaultChoice<int>('Frames per second', StudioPreferences.frameRates, widget.preferences.fps,
-            (v) => widget.preferences.copyWith(fps: v), (v) => '$v'),
-        ])),
+        StudioPanel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              defaultChoice<String>(
+                'Aspect ratio',
+                StudioPreferences.aspects,
+                widget.preferences.aspect,
+                (v) => widget.preferences.copyWith(aspect: v),
+                (v) => v,
+              ),
+              const Divider(),
+              defaultChoice<int>(
+                'Resolution',
+                StudioPreferences.resolutions,
+                widget.preferences.resolution,
+                (v) => widget.preferences.copyWith(resolution: v),
+                (v) => v == 2160 ? '4K' : '${v}p',
+              ),
+              const Divider(),
+              defaultChoice<int>(
+                'Frames per second',
+                StudioPreferences.frameRates,
+                widget.preferences.fps,
+                (v) => widget.preferences.copyWith(fps: v),
+                (v) => '$v',
+              ),
+            ],
+          ),
+        ),
         const SizedBox(height: 24),
         sectionLabel('APPEARANCE'),
         StudioPanel(
@@ -1207,7 +1253,12 @@ class _StudioHomeState extends State<StudioHome> {
 int mathMin(int a, int b) => a < b ? a : b;
 
 class NewProjectDialog extends StatefulWidget {
-  const NewProjectDialog({super.key, this.photo = false, this.asSheet = false, this.defaults = const StudioPreferences()});
+  const NewProjectDialog({
+    super.key,
+    this.photo = false,
+    this.asSheet = false,
+    this.defaults = const StudioPreferences(),
+  });
   final StudioPreferences defaults;
   final bool photo, asSheet;
   @override
@@ -1223,7 +1274,9 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
   @override
   void initState() {
     super.initState();
-    aspect = widget.photo ? 2 : StudioPreferences.aspects.indexOf(widget.defaults.aspect);
+    aspect = widget.photo
+        ? 2
+        : StudioPreferences.aspects.indexOf(widget.defaults.aspect);
     resolution = widget.defaults.resolution;
     fps = widget.defaults.fps;
   }
@@ -1237,7 +1290,10 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
-    final dims = StudioPreferences.dimensions(StudioPreferences.aspects[aspect], resolution);
+    final dims = StudioPreferences.dimensions(
+      StudioPreferences.aspects[aspect],
+      resolution,
+    );
     final form = ConstrainedBox(
       constraints: BoxConstraints(
         maxWidth: 460,
@@ -1362,9 +1418,16 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
                     key: const ValueKey('project-resolution'),
                     initialValue: resolution,
                     decoration: const InputDecoration(labelText: 'Resolution'),
-                    items: [for (final v in StudioPreferences.resolutions)
-                      DropdownMenuItem(value: v, child: Text(v == 2160 ? '4K' : '${v}p'))],
-                    onChanged: (v) { if (v != null) setState(() => resolution = v); },
+                    items: [
+                      for (final v in StudioPreferences.resolutions)
+                        DropdownMenuItem(
+                          value: v,
+                          child: Text(v == 2160 ? '4K' : '${v}p'),
+                        ),
+                    ],
+                    onChanged: (v) {
+                      if (v != null) setState(() => resolution = v);
+                    },
                   ),
                   const SizedBox(height: 12),
                   StudioPanel(

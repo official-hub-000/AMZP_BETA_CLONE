@@ -94,6 +94,8 @@ void main() {
         expect(find.text('Motion canvas'), findsOneWidget);
         await tester.tap(find.byKey(ValueKey('nav-2')));
         await tester.pumpAndSettle();
+        expect(find.text('NEW PROJECT DEFAULTS'), findsOneWidget);
+        await tester.scrollUntilVisible(find.text('APPEARANCE'), 150, scrollable: find.descendant(of: find.byKey(const PageStorageKey('mockup-settings')), matching: find.byType(Scrollable)).first);
         expect(find.text('APPEARANCE'), findsOneWidget);
         await tester.tap(find.byKey(ValueKey('nav-3')));
         await tester.pumpAndSettle();

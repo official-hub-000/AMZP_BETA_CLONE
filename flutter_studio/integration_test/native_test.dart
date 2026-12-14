@@ -396,6 +396,9 @@ void main() {
     expect(tester.takeException(), isNull);
     await tester.tap(find.byKey(const ValueKey('nav-2')));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Light'), 150, scrollable: find.descendant(of: find.byKey(const PageStorageKey('mockup-settings')), matching: find.byType(Scrollable)).first);
+    await Scrollable.ensureVisible(tester.element(find.text('Light')), alignment: .25);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Light'));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('nav-0')));

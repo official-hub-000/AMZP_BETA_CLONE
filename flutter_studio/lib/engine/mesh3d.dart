@@ -132,7 +132,7 @@ class Mesh3 {
     'wireframe': wireframe,
   };
   factory Mesh3.fromJson(Map<String, dynamic> j) {
-    if (j['version'] != 1 ||
+    if (j['version'] != 1 || j['wireframe'] is! bool ||
         j['vertices'] is! List ||
         j['triangles'] is! List ||
         (j['vertices'] as List).length > maxVertices ||

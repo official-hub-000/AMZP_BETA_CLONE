@@ -239,6 +239,10 @@ class StudioProject {
   int frames;
   Color background;
   final List<SceneLayer> layers;
+  static const maxLayers = 1000, maxSceneTriangles = 32768;
+  bool canAppend({Mesh3? mesh}) => layers.length < maxLayers &&
+    layers.fold<int>(0, (n, l) => n + (l.mesh?.triangles.length ?? 0)) +
+      (mesh?.triangles.length ?? 0) <= maxSceneTriangles;
   Map<String, dynamic> toJson() => {
     'schema': layers.any((l) => l.kind == LayerKind.mesh) ? 3 : 2,
     'id': id,
@@ -273,7 +277,7 @@ class StudioProject {
         'Project dimensions or duration outside supported limits',
       );
     }
-    if (j['layers'] is! List || (j['layers'] as List).length > 1000)
+    if (j['layers'] is! List || (j['layers'] as List).length > maxLayers)
       throw const FormatException('Invalid scene layer count');
     if (j['schema'] != 3 &&
         (j['layers'] as List).any(
@@ -287,7 +291,7 @@ class StudioProject {
           raw['mesh'] is Map &&
           (raw['mesh'] as Map)['triangles'] is List) {
         triangleCount += ((raw['mesh'] as Map)['triangles'] as List).length;
-        if (triangleCount > 32768)
+        if (triangleCount > maxSceneTriangles)
           throw const FormatException(
             'Scene exceeds the 32768 triangle budget',
           );

@@ -195,11 +195,14 @@ class _StudioEditorState extends State<_StudioEditorSession>
     changed();
   }
 
+  bool canAppend({Mesh3? mesh}) {
+    if (project.canAppend(mesh: mesh)) return true;
+    notice('Scene mesh/layer budget reached.');
+    return false;
+  }
+
   void add(LayerKind kind, {String? path}) {
-    if (project.layers.length >= 1000) {
-      notice('Scene layer limit reached.');
-      return;
-    }
+    if (!canAppend()) return;
     final l = SceneLayer(
       id: newId(),
       kind: kind,
@@ -278,16 +281,7 @@ class _StudioEditorState extends State<_StudioEditorSession>
   );
 
   void addMesh(Mesh3 mesh) {
-    if (project.layers.length >= 1000 ||
-        project.layers.fold<int>(
-                  0,
-                  (n, l) => n + (l.mesh?.triangles.length ?? 0),
-                ) +
-                mesh.triangles.length >
-            32768) {
-      notice('Scene mesh/layer budget reached.');
-      return;
-    }
+    if (!canAppend(mesh: mesh)) return;
     edit(() {
       final l = SceneLayer(
         id: newId(),
@@ -467,6 +461,7 @@ class _StudioEditorState extends State<_StudioEditorSession>
                       ),
                     OutlinedButton.icon(
                       onPressed: () {
+                        if (!canAppend(mesh: l.mesh)) return;
                         edit(() {
                           final clone = SceneLayer.fromJson({
                             ...l.toJson(),
@@ -1653,11 +1648,12 @@ class _StudioEditorState extends State<_StudioEditorSession>
             ? null
             : () {
                 Navigator.pop(c);
+                final copy = SceneLayer.fromJson({
+                  ...jsonDecode(copiedLayer!) as Map<String, dynamic>,
+                  'id': newId(),
+                });
+                if (!canAppend(mesh: copy.mesh)) return;
                 edit(() {
-                  final copy = SceneLayer.fromJson({
-                    ...jsonDecode(copiedLayer!) as Map<String, dynamic>,
-                    'id': newId(),
-                  });
                   project.layers.add(copy);
                   selected = copy.id;
                 });
@@ -1669,6 +1665,7 @@ class _StudioEditorState extends State<_StudioEditorSession>
   void splitSelected() {
     final l = layer;
     if (l == null || frame <= l.start || frame >= l.end) return;
+    if (!canAppend(mesh: l.mesh)) return;
     edit(() {
       final right = SceneLayer.fromJson({
         ...l.toJson(),
