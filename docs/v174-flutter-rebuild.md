@@ -30,7 +30,7 @@ presenting a catalog or recognizing a file signature.
 These are presentation/behavior references only. The legacy native engine is not
 linked, embedded or launched by the Flutter rebuild.
 
-## 0.7.0 first correction — implemented, not full parity
+## Shell foundation — implemented, not full parity
 
 - Four bottom tabs: **Home / Tools / Settings / About**. Tools is no longer a
   separate pushed screen from Home. No Community/Profile screens.
@@ -48,27 +48,58 @@ linked, embedded or launched by the Flutter rebuild.
   The transport height is corrected to 44. This is not full-screen pixel parity.
 - Import presents the six retained v174 entry labels. Unsupported conversions
   explicitly report that no file was imported; they do not open a fake importer.
-  Existing Next backup restore is a separately described action below the menu. 3D/Downloads entry pages explicitly
-  disclose missing implementations. Media supports still-photo import only.
+  Existing Next backup restore is a separately described action below the menu.
+  Downloads explicitly discloses its missing implementation. Media supports still-photo import only.
+
+## Editor composition, geometry-only 3D and project defaults
+
+The app remains version 0.7.0; these are source changes, not a declaration of a
+finished app or a new release.
+
+- Editor phone zones use the retained v174 geometry: top 52 / mode 28 / handle 8 /
+  transport 44, with bounded preview, timeline and inline add/properties contexts.
+  Settings/export are at the top; undo/redo, playhead seek and timecode are in the
+  transport. Layer actions include copy/paste, duplicate, split and delete.
+  Wide screens retain the independent side-by-side adaptation. Geometry tests are
+  not proof of full-screen pixel parity.
+- 3D Labs now creates actual editable cube scenes or reads geometry-only OBJ via
+  Android's document picker. Normalized mesh geometry is self-contained in scene
+  schema 3; existing 2D scenes continue writing schema 2 and schema 1 remains
+  readable. Meshes persist through undo/redo and portable backup/restore.
+- The shared scene renderer draws these meshes in preview, thumbnails, PNG and
+  MP4 frame rasterization. Rotation axes, perspective camera distance, wireframe,
+  color and the existing layer transforms/compositing are editable. Mesh-axis
+  animation, textures/materials, lighting rigs, GLB/FBX and GPU depth buffering are
+  not implemented. Sorted triangles cannot correctly resolve all intersecting
+  geometry. This is **not full Nova/Aurea 3D compatibility**.
+- OBJ is bounded to 4 MiB / 4096 vertices / 8192 triangles, convex planar faces,
+  finite coordinates and validated positive/relative indices. External materials
+  and unsupported directives are rejected, not fetched. UV/normal records are
+  validated but not applied. Scenes are bounded to 1000 layers / 32768 triangles;
+  insertion, duplicate, split and paste enforce those budgets before mutation.
+- New-project defaults persist aspect ratio, 720p/1080p/4K resolution and
+  24/30/60 fps. Creation uses the saved values and permits explicit overrides.
+  Old appearance preferences migrate without losing the retained legacy name.
+  Even-pixel preset dimensions remain inside the scene's 3840-pixel edge limit.
+  Actual MP4 encoding is conditional on the device encoder's size/rate support;
+  showing a preset is not verification of 4K export on any particular device.
 
 ## Still missing / acceptance gates
 
-The Tools page and tool catalog, Settings, About, project-library selection,
-workspace pages, creation forms, editor/timeline/context sheets, effect browsers,
-export dialogs and their workflows all still need faithful v174 reconstruction.
-The current adaptive editor is **not** v174's composed layout. Home itself still
-needs screenshot comparison, title gradient/animation/glow fidelity, project-card
-styling and complete library/menu/workspace behavior. No whole-screen pixel match
-has been established. Menu entries with explicit limitations are not completed
-features.
+The Tools catalog, complete Settings/About, project-library selection, workspaces,
+creation forms, editor/timeline/context details, effect browsers, export dialogs
+and their workflows still need faithful v174 reconstruction. The editor now has
+source-derived composed phone geometry, but no whole-screen pixel match has been
+established. Home still needs screenshot comparison, animation/glow fidelity and
+complete library/menu/workspace behavior. Entries with explicit limitations are
+not completed features.
 
 No original-format link/XML/ZIP/RAR/AEP/AEPX/Blurrr conversion, video/audio source
-editing, full Nova effect implementation, 3D, or full v174 feature parity is
-claimed. The 1,851 Nova metadata entries remain unimplemented/unverified. Real
-project samples are not available; synthetic tests do not establish compatibility.
+editing, full Nova effects or full v174 feature parity is claimed. The 1,851 Nova
+metadata entries remain unimplemented/unverified. Real project samples are not
+available; synthetic tests do not establish cross-app compatibility.
 
 Each migrated screen must be checked at phone/short-window sizes, dark/light,
 large text and Android runtime, then behavior checked with actual saved data.
-0.6 test evidence does not validate the new shell. The 0.7 correction passed 63
-widget/engine and four Android tests; see `flutter-studio-0.7.0-validation.md`
-for the exact successful source/run/artifact, rendered captures and limits.
+Historical shell evidence is in `flutter-studio-0.7.0-validation.md`; newer
+implementation/test evidence is tracked in `editor-mesh-defaults-validation.md`.
