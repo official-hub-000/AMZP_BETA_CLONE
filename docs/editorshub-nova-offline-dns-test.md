@@ -9,6 +9,12 @@ Nova 0.1128.0.
 
 [Download OFFLINE DNS TEST APK](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-nova-lab-offline-dns-test/EditorsHub-Nova-Lab-OFFLINE-DNS-TEST.apk)
 
+Publication succeeded in [GitHub Actions run 49292527361](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49292527361).
+CI independently reconstructed the candidate from the pinned public diagnostic base
+and required the exact same signed APK digest as the local build before upload.
+The release API's asset size and SHA-256 digest also match the values below.
+This is publication/package verification, not Android runtime testing.
+
 - Install as an **update to Nova Lab**, package `com.editorshub.nova.sandbox`.
 - Same Lab signing certificate; version code **1139**, above diagnostic 1138.
 - Android **11/API 30+**. The affected phone reports API 36; startup there has not
