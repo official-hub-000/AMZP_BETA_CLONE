@@ -12,7 +12,8 @@ Nova's engine. No substitute interface or legacy-engine fallback is authorized.
 - `NovaReflection` / generated `NovaBindings`: version-specific, cached access to
   actual compiled Nova types. This handles Nova's unnamed-package callback types
   without inventing Java source package names or recompiling incomplete JADX
-  bodies. Bindings fail if required classes/methods/fields or return types differ.
+  bodies. Bindings fail if required classes/methods/fields, return types or
+  static/instance flags differ, both at verification and at runtime.
 - `NovaSession`: creates or attaches to a real Nova `ProjectHolder`; obtains
   immutable project/layer/effect/keyframe UI snapshots using native locked reads.
   Mutations run through native `ProjectHolder.edit`, preserving Nova's version,
@@ -26,6 +27,21 @@ Nova's engine. No substitute interface or legacy-engine fallback is authorized.
   the reference. Seeking updates the actual native time field. Disposal uses the
   same native runnable as the reference surface owner. It does not implement a
   replacement shader, bitmap still, browser Canvas or simulated animation.
+- `NovaProjectDocument`: calls the native `cu8.v` / `cu8.I` project/DTO
+  converters and `ProjectDto.Companion.serializer()` through the real `ku8.c/d`
+  configured reader/writer. `NovaSession.encodeDocument` serializes inside the
+  holder's read lock. `openDocument` decodes into a new holder/session; it does
+  not replace the current project on failed input. Media remapping goes through
+  native `cu8.c`, not a custom project-model translation. **This is document
+  serialization, not a complete save/media package or native load-coroutine port.**
+- `NovaArchive`: real bounded ZIP staging, with entry/file/total byte budgets,
+  CRC/actual-size verification, duplicate/path rejection, interruption handling,
+  strict UTF-8 reads, and failed-import cleanup. All output names are generated
+  in an app-private directory; archive paths never become filesystem paths and
+  ZIP symlinks are never recreated. Successful staging is temporary unless its
+  caller explicitly retains it after successful native decoding. **Manifest
+  interpretation, dependency collection and durable project-store integration
+  are not connected yet.**
 - `NovaEditorBinding`: connects editor commands to the session on a serialized
   worker, posts immutable snapshots/errors to a weakly held UI target, drives the
   native preview playhead and handles pause/resume/close. Stale deliveries and
@@ -58,25 +74,32 @@ installable app's mockup UI. The prior foundation APK is unchanged.
 
 ## Verification actually performed
 
-1. All **83** binding targets were verified against the SHA-pinned original
+1. All **92** binding targets were verified against the SHA-pinned original
    `classes.dex` / `classes2.dex`: exact class/member names, descriptors, access and
    static/instance kind. Native renderer/surface/context-factory/disposer and
    callback interface relationships were also checked.
-2. All five Java source files compiled at Java 7 / Android API signatures, then
-   dexed successfully. The helper DEX contains **57** helper classes only, all
+2. All seven Java source files compiled at Java 7 / Android API signatures, then
+   dexed successfully. The helper DEX contains **62** helper classes only, all
    under `com.editorshub.nova`; no native-model test fixtures, compile stubs or
    legacy EditorsHub-engine classes are packaged.
-3. **61 synthetic host assertions** exercise adapter routing/state snapshots,
+3. **76 synthetic host assertions** exercise adapter routing/state snapshots,
    layer/effect operations, local keyframe time conversion, immutable snapshots,
    validation, lock/read-only/timeout/closed-session errors. They use explicitly
    synthetic native-signature fixtures, **not the actual Android engine**.
-4. **33 Python tests** pass for package policy, archives, approved mockup reference
-   locks, generated binding/spec consistency and engine-owner allowlists.
+4. **67 actual archive safety assertions** exercise the production `NovaArchive`
+   implementation on the host JVM: STORED/DEFLATED data, path traversal, duplicate
+   names, CRC corruption, forged size metadata, truncation, entry/byte budgets,
+   invalid UTF-8, interruption, staging cleanup and explicit retention. This is
+   real filesystem/ZIP code, but still not Android execution.
+5. **35 Python tests** pass for package policy, archives, approved mockup reference
+   locks, generated binding/spec consistency and engine-owner/static-contract allowlists.
 
 Compiled report: [engine component linkage](editorshub-nova-engine-linkage.json).
 
 No Android execution, reference rendering, pixel/behavior comparison, audible
-playback, phone install, save/reopen or video export was performed.
+playback, phone install, actual-engine save/reopen or video export was performed. The synthetic document
+codec fixtures validate adapter routing/errors only, not native serialization
+fidelity or imported-project compatibility.
 
 ## Reproduce
 
@@ -98,7 +121,7 @@ compiled DEX. The helper DEX builder never includes the test runner/fixtures.
 
 **Not complete. Not published.** The approved mockup layout/control hierarchy and
 all its navigation/panels are not yet implemented on Nova. Native playback/audio,
-undo/redo integration, persistence/save/open, foreign-project/link import controls,
+undo/redo integration, durable persistence/media-package save/open, foreign-project/link import controls,
 export controls and the complete 3D object/material/light/camera UI still need
 implementation/integration and reference tests. The underlying reference's
 capabilities are not certified by preserving its assets or checking signatures.

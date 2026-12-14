@@ -9,16 +9,16 @@ EFFECT = 'com.novaeditor.effects.'
 SPECS = []
 
 
-def method(key, owner, name, returns, *params):
-    SPECS.append(dict(key=key, owner=owner, name=name, returns=returns, params=list(params), kind='method'))
+def method(key, owner, name, returns, *params, static=False):
+    SPECS.append(dict(key=key, owner=owner, name=name, returns=returns, params=list(params), kind='method', static=static))
 
 
 def constructor(key, owner, *params):
     SPECS.append(dict(key=key, owner=owner, name='<init>', returns='void', params=list(params), kind='constructor'))
 
 
-def field(key, owner, name, returns):
-    SPECS.append(dict(key=key, owner=owner, name=name, returns=returns, params=[], kind='field'))
+def field(key, owner, name, returns, static=False):
+    SPECS.append(dict(key=key, owner=owner, name=name, returns=returns, params=[], kind='field', static=static))
 
 
 P, H, L, T, AN, V, K, EI, EM = [MODEL+x for x in ['Project','ProjectHolder','Layer','Transform','Animated','Vec2','Keyframe']]+[EFFECT+x for x in ['EffectInstance','EffectManifest']]
@@ -58,7 +58,7 @@ for key,name,ret in [('keyId','getId','java.lang.String'),('keyTime','getTimeUs'
 method('vecX',V,'getX','float');method('vecY',V,'getY','float')
 for key,name,ret in [('effectId','getId','java.lang.String'),('manifestId','getManifestId','java.lang.String'),('enabled','getEnabled','boolean'),('effectValues','getValues','java.util.Map')]:method(key,EI,name,ret)
 method('setEnabled',EI,'setEnabled','void','boolean')
-field('effectCompanion',EI,'Companion',EI+'$Companion')
+field('effectCompanion',EI,'Companion',EI+'$Companion',static=True)
 method('effectFrom',EI+'$Companion','from',EI,EM)
 method('registryGet',EFFECT+'EffectRegistry','get',EM,'java.lang.String')
 method('registryAll',EFFECT+'EffectRegistry','getAll','java.util.List')
@@ -68,8 +68,20 @@ field('appMedia','com.novaeditor.NovaApp','j','it6')
 constructor('renderer','re7',H,EFFECT+'EffectRegistry','android.content.Context','it6')
 constructor('surface','yr8','android.content.Context','re7')
 constructor('disposeRenderer','h6','java.lang.Object','int')
-field('contextFactory','ry1','a','ry1')
+field('contextFactory','ry1','a','ry1',static=True)
 for key,name,typ in [('renderTime','h','long'),('renderStop','W','boolean'),('renderDetached','X','boolean')]:field(key,'re7',name,typ)
+
+# Native project documents: the real DTO converter and configured native serializers.
+# Document serialization is not a self-contained archive/media save.
+field('storeReader','ku8','c','at5')
+field('storeWriter','ku8','d','at5')
+field('projectDtoCompanion','au8','Companion','com.novaeditor.persistence.ProjectDto$Companion',static=True)
+method('projectSerializer','com.novaeditor.persistence.ProjectDto$Companion','serializer','jw5')
+method('decodeDto','vr5','b','java.lang.Object','jw5','java.lang.String')
+method('encodeDto','vr5','d','java.lang.String','jw5','java.lang.Object')
+method('projectToDto','cu8','v','au8',P,static=True)
+method('dtoToProject','cu8','I',P,'au8',static=True)
+method('remapDto','cu8','c','au8','au8','java.util.Map',static=True)
 
 
 def generate(specs):
@@ -79,6 +91,8 @@ def generate(specs):
     for spec in specs:
         args=[spec['key'],spec['owner'],spec['name'],spec['returns']]+spec['params']
         lines.append('        bind'+spec['kind'].title()+'('+', '.join(json.dumps(a) for a in args)+');')
+        if spec['kind'] != 'constructor':
+            lines.append('        expectStatic('+json.dumps(spec['key'])+', '+str(spec['static']).lower()+');')
     lines += ['    }','}','']
     return '\n'.join(lines)
 

@@ -17,6 +17,11 @@ M='com.novaeditor.model.'
 E='com.novaeditor.effects.'
 # These hand-written fixture bodies are not recovered engine implementations.
 BODIES={
+'projectToDto':'au8 dto=new au8();dto.project=p0;return dto;',
+'projectSerializer':'return new fixture.jw5();',
+'decodeDto':'if(!"fixture-document".equals(p1))throw new IllegalArgumentException("Fixture invalid document");fixture.au8 dto=new fixture.au8();dto.project=new com.novaeditor.model.Project();return dto;',
+'encodeDto':'return "fixture-document";', 'dtoToProject':'return p0.project;',
+'remapDto':'remaps++;return p0;',
 'newProject':'', 'newHolder':'this.project=p0;', 'vec2':'this.x=p0;this.y=p1;',
 'frameRate':'', 'read':'if(timeoutRead)return null;return p0.invoke(project);',
 'edit':'if(timeoutEdit)return null;try{return p0.invoke(project);}finally{version++;}',
@@ -43,6 +48,8 @@ BODIES={
 'registryGet':'return "valid".equals(p0)?new EffectManifest():null;', 'registryAll':'return new java.util.ArrayList();',
 }
 EXTRAS={
+'au8':'public com.novaeditor.model.Project project;',
+'cu8':'public static int remaps;',
 M+'Project':'public String name="default";public int width=1,height=1;public long duration=100;public boolean readOnly;public java.util.List layers=new java.util.ArrayList();',
 M+'ProjectHolder':'public Project project;public long version;public boolean timeoutRead,timeoutEdit;',
 M+'Layer':'static int next;public String id="layer-"+(next++),name="Layer";public long start=100,end=1000;public boolean visible=true,locked;public java.util.List effects=new java.util.ArrayList();public Transform transform=new Transform();',
@@ -68,21 +75,24 @@ def fixture_sources(destination):
     for s in specs:groups.setdefault(s['owner'],[]).append(s)
     for s in specs:
         for t in [s['returns']]+s['params']:
-            if t.startswith(('com.novaeditor.','fixture.')) or t in ('ss4','it6'):
+            if t.startswith(('com.novaeditor.','fixture.')) or ('.' not in t and t not in ('void','int','long','float','boolean')):
                 groups.setdefault(t,[])
-    # Nested Companion is emitted inside EffectInstance, not a second file.
-    companion=groups.pop(E+'EffectInstance$Companion')
+    for owner in list(groups):
+        if '$' in owner:groups.setdefault(owner.rpartition('$')[0],[])
+    nested = {owner: groups.pop(owner) for owner in list(groups) if '$' in owner}
     for owner,members in groups.items():
         if owner=='ss4':continue
         effective=owner if '.' in owner else 'fixture.'+owner
         package,_,name=effective.rpartition('.')
-        lines=['package '+package+';', 'public class '+name+' {',EXTRAS.get(owner,'')]
-        all_members=members[:]
-        if owner==E+'EffectInstance':
-            nested=['public static class Companion {']
-            for c in companion:nested.append(emit_member(c,'Companion'))
-            nested.append('}');lines+=nested
-        for member in all_members:lines.append(emit_member(member,name))
+        inheritance=' extends fixture.vr5' if owner=='at5' else ''
+        lines=['package '+package+';', 'public class '+name+inheritance+' {',EXTRAS.get(owner,'')]
+        for nested_owner, nested_members in nested.items():
+            parent, _, child = nested_owner.rpartition('$')
+            if parent == owner:
+                lines.append('public static class '+child+' {')
+                for c in nested_members:lines.append(emit_member(c,child))
+                lines.append('}')
+        for member in members:lines.append(emit_member(member,name))
         lines.append('}')
         path=destination/Path(effective.replace('.','/')+'.java');path.parent.mkdir(parents=True,exist_ok=True);path.write_text('\n'.join(lines))
     p=destination/'fixture/ss4.java';p.parent.mkdir(exist_ok=True);p.write_text('package fixture;public interface ss4 {Object invoke(Object value);}')
@@ -91,9 +101,9 @@ def fixture_sources(destination):
 def emit_member(s, name):
     typ=java_type(s['returns']);params=','.join(java_type(t)+' p'+str(i) for i,t in enumerate(s['params']))
     if s['kind']=='field':
-        static=s['key'] in ('effectCompanion','contextFactory')
-        return 'public '+('static ' if static else '')+typ+' '+s['name']+('=new '+typ+'()' if static else '')+';'
-    prefix='public '+(name if s['kind']=='constructor' else typ+' '+s['name'])+'('+params+') {'
+        static=s.get('static',False)
+        return 'public '+('static ' if static else '')+typ+' '+s['name']+('=new '+typ+'()' if static or s['key'] in ('storeReader','storeWriter') else '')+';'
+    prefix='public '+('static ' if s.get('static',False) else '')+(name if s['kind']=='constructor' else typ+' '+s['name'])+'('+params+') {'
     return prefix+BODIES.get(s['key'],'throw new UnsupportedOperationException("Synthetic fixture: '+s['key']+'");')+'}'
 
 
@@ -105,7 +115,7 @@ def patch_class(data):
         tag=data[offset];offset+=1;result.append(tag)
         if tag==1:
             length=struct.unpack_from('>H',data,offset)[0];offset+=2;text=data[offset:offset+length];offset+=length
-            for name in ('ss4','it6','re7','yr8','h6','ry1'):text=text.replace(('fixture/'+name).encode(),name.encode())
+            for name in ('ss4','it6','re7','yr8','h6','ry1','ku8','au8','at5','vr5','cu8','jw5'):text=text.replace(('fixture/'+name).encode(),name.encode())
             result+=struct.pack('>H',len(text))+text
         else:
             size={3:4,4:4,5:8,6:8,7:2,8:2,9:4,10:4,11:4,12:4,15:3,16:2,18:4}[tag]
@@ -120,13 +130,14 @@ def main():
     java=str(Path(jdk4py.JAVA_HOME)/'bin/java');android=ROOT/'.local/java_tools/android.jar';ecj=ROOT/'.local/java_tools/ecj.jar'
     with tempfile.TemporaryDirectory(prefix='nova-adapter-tests-',dir=ROOT/'.local') as tmp:
         w=Path(tmp);src=w/'src';src.mkdir();fixture_sources(src)
-        sources=list(src.rglob('*.java'))+list((BASE/'java').rglob('*.java'))+[BASE/'tests/NovaAdapterTest.java']
+        sources=list(src.rglob('*.java'))+list((BASE/'java').rglob('*.java'))+[BASE/'tests/NovaAdapterTest.java',BASE/'tests/NovaArchiveTest.java']
         out=w/'classes';out.mkdir()
         subprocess.run([java,'-jar',str(ecj),'-nowarn','-source','1.7','-target','1.7','-proc:none','-bootclasspath',str(android),'-d',str(out)]+[str(s) for s in sources],check=True)
         for path in list(out.rglob('*.class')):
             path.write_bytes(patch_class(path.read_bytes()))
             if path.parent==out/'fixture':path.rename(out/path.name)
         subprocess.run([java,'-cp',str(out)+os.pathsep+str(android),'com.editorshub.nova.NovaAdapterTest'],check=True)
+        subprocess.run([java,'-cp',str(out)+os.pathsep+str(android),'com.editorshub.nova.NovaArchiveTest',str(w)],check=True)
 
 
 if __name__=='__main__':main()

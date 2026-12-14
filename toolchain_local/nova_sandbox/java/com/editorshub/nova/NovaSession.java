@@ -38,6 +38,25 @@ public final class NovaSession {
         api.call("setDuration", project, Long.valueOf(durationUs));
         return new NovaSession(api, api.call("newHolder", null, project), registry);
     }
+    /** Serialize while the native holder read lock is held. Does not save media or clear dirty state. */
+    public String encodeDocument(final NovaProjectDocument codec) {
+        if (codec == null) throw new IllegalArgumentException("Missing native document codec");
+        return (String) read(new NovaReflection.Body() {
+            public Object run(Object project) { return codec.encode(project); }
+        });
+    }
+    /** Decode into a NEW session; a failed import never replaces the currently edited project. */
+    public static NovaSession openDocument(NovaProjectDocument codec, Object registry, String text,
+                                           java.util.Map<String, String> mediaRemap) {
+        if (codec == null || registry == null) throw new IllegalArgumentException("Missing Nova state");
+        Object project = codec.decode(text, mediaRemap);
+        NovaBindings api = new NovaBindings(project.getClass().getClassLoader());
+        NovaSession result = new NovaSession(api, api.call("newHolder", null, project), registry);
+        Snapshot snapshot = result.snapshot();
+        checkSize(snapshot.width, snapshot.height);
+        if (snapshot.durationUs <= 0) throw new IllegalArgumentException("Invalid imported project duration");
+        return result;
+    }
     private void active() { if (closed) throw new IllegalStateException("Editor session is closed"); }
     /** The caller closes the renderer before closing this adapter. No app files are deleted. */
     public synchronized void close() { closed = true; }

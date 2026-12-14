@@ -26,9 +26,27 @@ class BindingTests(unittest.TestCase):
 
     def test_engine_owner_allowlist(self):
         for s in SPECS:
-            self.assertTrue(s['owner'].startswith(('com.novaeditor.',)) or s['owner'] in ('re7','yr8','h6','ry1'))
+            self.assertTrue(s['owner'].startswith(('com.novaeditor.',)) or s['owner'] in ('re7','yr8','h6','ry1','ku8','au8','vr5','cu8'))
             self.assertNotIn('com.alightcreative',s['owner'])
             self.assertNotIn('com.nextmotion',s['owner'])
+
+    def test_explicit_static_contracts(self):
+        for spec in SPECS:
+            if spec['kind'] != 'constructor':
+                self.assertIs(type(spec['static']), bool)
+        self.assertEqual({s['key'] for s in SPECS if s.get('static')},
+                         {'effectCompanion','contextFactory','projectDtoCompanion',
+                          'projectToDto','dtoToProject','remapDto'})
+
+    def test_native_document_converter_contracts(self):
+        specs={s['key']:s for s in SPECS}
+        self.assertEqual(specs['projectToDto']['params'],['com.novaeditor.model.Project'])
+        self.assertEqual(specs['projectToDto']['returns'],'au8')
+        self.assertEqual(specs['dtoToProject']['params'],['au8'])
+        self.assertEqual(specs['remapDto']['params'],['au8','java.util.Map'])
+        self.assertEqual(specs['encodeDto']['owner'],'vr5')
+        self.assertEqual(specs['storeReader']['name'],'c')
+        self.assertEqual(specs['storeWriter']['name'],'d')
 
     def test_no_packaged_fixture_sources(self):
         for p in (BASE/'java').rglob('*.java'):

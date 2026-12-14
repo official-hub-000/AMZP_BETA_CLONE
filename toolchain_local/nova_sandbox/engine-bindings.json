@@ -49,7 +49,8 @@
       "params": [
         "ss4"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "edit",
@@ -59,7 +60,8 @@
       "params": [
         "ss4"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "replace",
@@ -69,7 +71,8 @@
       "params": [
         "com.novaeditor.model.Project"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "version",
@@ -77,7 +80,8 @@
       "name": "getVersao",
       "returns": "long",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "projectClone",
@@ -85,7 +89,8 @@
       "name": "clone",
       "returns": "com.novaeditor.model.Project",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "projectId",
@@ -93,7 +98,8 @@
       "name": "getId",
       "returns": "java.lang.String",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "projectName",
@@ -101,7 +107,8 @@
       "name": "getName",
       "returns": "java.lang.String",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "width",
@@ -109,7 +116,8 @@
       "name": "getWidth",
       "returns": "int",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "height",
@@ -117,7 +125,8 @@
       "name": "getHeight",
       "returns": "int",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "duration",
@@ -125,7 +134,8 @@
       "name": "getDurationUs",
       "returns": "long",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "layers",
@@ -133,7 +143,8 @@
       "name": "getLayers",
       "returns": "java.util.List",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "readOnly",
@@ -141,7 +152,8 @@
       "name": "getSomenteLeitura",
       "returns": "boolean",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "nameProject",
@@ -151,7 +163,8 @@
       "params": [
         "java.lang.String"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "setWidth",
@@ -161,7 +174,8 @@
       "params": [
         "int"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "setHeight",
@@ -171,7 +185,8 @@
       "params": [
         "int"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "setDuration",
@@ -181,7 +196,8 @@
       "params": [
         "long"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "setFrameRate",
@@ -191,7 +207,8 @@
       "params": [
         "com.novaeditor.model.FrameRate"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "layer",
@@ -201,7 +218,8 @@
       "params": [
         "java.lang.String"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "localTime",
@@ -211,7 +229,8 @@
       "params": [
         "long"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "removeLayer",
@@ -221,7 +240,8 @@
       "params": [
         "java.lang.String"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "moveLayer",
@@ -232,7 +252,8 @@
         "int",
         "int"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "addLayer",
@@ -243,7 +264,8 @@
         "com.novaeditor.model.Layer",
         "boolean"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "layerId",
@@ -251,7 +273,8 @@
       "name": "getId",
       "returns": "java.lang.String",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "layerName",
@@ -259,7 +282,8 @@
       "name": "getName",
       "returns": "java.lang.String",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "content",
@@ -267,7 +291,8 @@
       "name": "getContent",
       "returns": "com.novaeditor.model.LayerContent",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "start",
@@ -275,7 +300,8 @@
       "name": "getStartUs",
       "returns": "long",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "end",
@@ -283,7 +309,8 @@
       "name": "getEndUs",
       "returns": "long",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "visible",
@@ -291,7 +318,8 @@
       "name": "getVisible",
       "returns": "boolean",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "locked",
@@ -299,7 +327,8 @@
       "name": "getLocked",
       "returns": "boolean",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "effects",
@@ -307,7 +336,8 @@
       "name": "getEffects",
       "returns": "java.util.List",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "transform",
@@ -315,7 +345,8 @@
       "name": "getTransform",
       "returns": "com.novaeditor.model.Transform",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "duplicate",
@@ -323,7 +354,8 @@
       "name": "duplicate",
       "returns": "com.novaeditor.model.Layer",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "renameLayer",
@@ -333,7 +365,8 @@
       "params": [
         "java.lang.String"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "setStart",
@@ -343,7 +376,8 @@
       "params": [
         "long"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "setEnd",
@@ -353,7 +387,8 @@
       "params": [
         "long"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "setVisible",
@@ -363,7 +398,8 @@
       "params": [
         "boolean"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "setLocked",
@@ -373,7 +409,8 @@
       "params": [
         "boolean"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "transformPosition",
@@ -381,7 +418,8 @@
       "name": "getPosition",
       "returns": "com.novaeditor.model.Animated",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "transformPositionZ",
@@ -389,7 +427,8 @@
       "name": "getPositionZ",
       "returns": "com.novaeditor.model.Animated",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "transformScale",
@@ -397,7 +436,8 @@
       "name": "getScale",
       "returns": "com.novaeditor.model.Animated",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "transformRotation",
@@ -405,7 +445,8 @@
       "name": "getRotation",
       "returns": "com.novaeditor.model.Animated",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "transformRotationX",
@@ -413,7 +454,8 @@
       "name": "getRotationX",
       "returns": "com.novaeditor.model.Animated",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "transformRotationY",
@@ -421,7 +463,8 @@
       "name": "getRotationY",
       "returns": "com.novaeditor.model.Animated",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "transformOpacity",
@@ -429,7 +472,8 @@
       "name": "getOpacity",
       "returns": "com.novaeditor.model.Animated",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "transformAnchor",
@@ -437,7 +481,8 @@
       "name": "getAnchor",
       "returns": "com.novaeditor.model.Animated",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "transformSkew",
@@ -445,7 +490,8 @@
       "name": "getSkew",
       "returns": "com.novaeditor.model.Animated",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "keyframes",
@@ -453,7 +499,8 @@
       "name": "getKeyframes",
       "returns": "java.util.List",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "animated",
@@ -461,7 +508,8 @@
       "name": "isAnimated",
       "returns": "boolean",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "staticValue",
@@ -469,7 +517,8 @@
       "name": "getStaticValue",
       "returns": "java.lang.Object",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "valueAt",
@@ -479,7 +528,8 @@
       "params": [
         "long"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "setStatic",
@@ -489,7 +539,8 @@
       "params": [
         "java.lang.Object"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "setKey",
@@ -501,7 +552,8 @@
         "java.lang.Object",
         "com.novaeditor.model.Easing"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "moveKey",
@@ -512,7 +564,8 @@
         "java.lang.String",
         "long"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "removeKey",
@@ -522,7 +575,8 @@
       "params": [
         "java.lang.String"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "keyById",
@@ -532,7 +586,8 @@
       "params": [
         "java.lang.String"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "keyId",
@@ -540,7 +595,8 @@
       "name": "getId",
       "returns": "java.lang.String",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "keyTime",
@@ -548,7 +604,8 @@
       "name": "getTimeUs",
       "returns": "long",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "keyValue",
@@ -556,7 +613,8 @@
       "name": "getValue",
       "returns": "java.lang.Object",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "vecX",
@@ -564,7 +622,8 @@
       "name": "getX",
       "returns": "float",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "vecY",
@@ -572,7 +631,8 @@
       "name": "getY",
       "returns": "float",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "effectId",
@@ -580,7 +640,8 @@
       "name": "getId",
       "returns": "java.lang.String",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "manifestId",
@@ -588,7 +649,8 @@
       "name": "getManifestId",
       "returns": "java.lang.String",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "enabled",
@@ -596,7 +658,8 @@
       "name": "getEnabled",
       "returns": "boolean",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "effectValues",
@@ -604,7 +667,8 @@
       "name": "getValues",
       "returns": "java.util.Map",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "setEnabled",
@@ -614,7 +678,8 @@
       "params": [
         "boolean"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "effectCompanion",
@@ -622,7 +687,8 @@
       "name": "Companion",
       "returns": "com.novaeditor.effects.EffectInstance$Companion",
       "params": [],
-      "kind": "field"
+      "kind": "field",
+      "static": true
     },
     {
       "key": "effectFrom",
@@ -632,7 +698,8 @@
       "params": [
         "com.novaeditor.effects.EffectManifest"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "registryGet",
@@ -642,7 +709,8 @@
       "params": [
         "java.lang.String"
       ],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "registryAll",
@@ -650,7 +718,8 @@
       "name": "getAll",
       "returns": "java.util.List",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "appInitialize",
@@ -658,7 +727,8 @@
       "name": "a",
       "returns": "void",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "appRegistry",
@@ -666,7 +736,8 @@
       "name": "d",
       "returns": "com.novaeditor.effects.EffectRegistry",
       "params": [],
-      "kind": "method"
+      "kind": "method",
+      "static": false
     },
     {
       "key": "appMedia",
@@ -674,7 +745,8 @@
       "name": "j",
       "returns": "it6",
       "params": [],
-      "kind": "field"
+      "kind": "field",
+      "static": false
     },
     {
       "key": "renderer",
@@ -717,7 +789,8 @@
       "name": "a",
       "returns": "ry1",
       "params": [],
-      "kind": "field"
+      "kind": "field",
+      "static": true
     },
     {
       "key": "renderTime",
@@ -725,7 +798,8 @@
       "name": "h",
       "returns": "long",
       "params": [],
-      "kind": "field"
+      "kind": "field",
+      "static": false
     },
     {
       "key": "renderStop",
@@ -733,7 +807,8 @@
       "name": "W",
       "returns": "boolean",
       "params": [],
-      "kind": "field"
+      "kind": "field",
+      "static": false
     },
     {
       "key": "renderDetached",
@@ -741,7 +816,102 @@
       "name": "X",
       "returns": "boolean",
       "params": [],
-      "kind": "field"
+      "kind": "field",
+      "static": false
+    },
+    {
+      "key": "storeReader",
+      "owner": "ku8",
+      "name": "c",
+      "returns": "at5",
+      "params": [],
+      "kind": "field",
+      "static": false
+    },
+    {
+      "key": "storeWriter",
+      "owner": "ku8",
+      "name": "d",
+      "returns": "at5",
+      "params": [],
+      "kind": "field",
+      "static": false
+    },
+    {
+      "key": "projectDtoCompanion",
+      "owner": "au8",
+      "name": "Companion",
+      "returns": "com.novaeditor.persistence.ProjectDto$Companion",
+      "params": [],
+      "kind": "field",
+      "static": true
+    },
+    {
+      "key": "projectSerializer",
+      "owner": "com.novaeditor.persistence.ProjectDto$Companion",
+      "name": "serializer",
+      "returns": "jw5",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "decodeDto",
+      "owner": "vr5",
+      "name": "b",
+      "returns": "java.lang.Object",
+      "params": [
+        "jw5",
+        "java.lang.String"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "encodeDto",
+      "owner": "vr5",
+      "name": "d",
+      "returns": "java.lang.String",
+      "params": [
+        "jw5",
+        "java.lang.Object"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "projectToDto",
+      "owner": "cu8",
+      "name": "v",
+      "returns": "au8",
+      "params": [
+        "com.novaeditor.model.Project"
+      ],
+      "kind": "method",
+      "static": true
+    },
+    {
+      "key": "dtoToProject",
+      "owner": "cu8",
+      "name": "I",
+      "returns": "com.novaeditor.model.Project",
+      "params": [
+        "au8"
+      ],
+      "kind": "method",
+      "static": true
+    },
+    {
+      "key": "remapDto",
+      "owner": "cu8",
+      "name": "c",
+      "returns": "au8",
+      "params": [
+        "au8",
+        "java.util.Map"
+      ],
+      "kind": "method",
+      "static": true
     }
   ]
 }

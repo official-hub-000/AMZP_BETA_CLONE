@@ -1,7 +1,7 @@
 {
   "status": "PASS: compiled linkage only; NOT Android execution",
   "referenceSha256": "839fd7653eb717debd25f4104e27e23be73488ecb5d12f6b1835d99404641553",
-  "verifiedMembers": 83,
+  "verifiedMembers": 92,
   "members": [
     "newProject",
     "newHolder",
@@ -85,13 +85,22 @@
     "contextFactory",
     "renderTime",
     "renderStop",
-    "renderDetached"
+    "renderDetached",
+    "storeReader",
+    "storeWriter",
+    "projectDtoCompanion",
+    "projectSerializer",
+    "decodeDto",
+    "encodeDto",
+    "projectToDto",
+    "dtoToProject",
+    "remapDto"
   ],
   "rendererInterfaceVerified": true,
   "androidExecuted": false,
   "uiIntegrated": false,
-  "compiledHelperClasses": 57,
-  "helperDexBytes": 45208,
+  "compiledHelperClasses": 62,
+  "helperDexBytes": 57412,
   "fullAppBuilt": false,
-  "sourceFiles": 5
+  "sourceFiles": 7
 }

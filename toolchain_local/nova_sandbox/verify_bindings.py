@@ -37,7 +37,7 @@ def verify(reference):
         if len(members)!=1 or 'public' not in members[0].get_access_flags_string().split():
             raise ValueError('Missing/nonpublic engine member: '+spec['key']+' '+signature)
         static='static' in members[0].get_access_flags_string().split()
-        expected_static=spec['key'] in ('effectCompanion','contextFactory')
+        expected_static=spec.get('static',False)
         if static!=expected_static:raise ValueError('Static/instance mismatch: '+spec['key'])
         checked.append(spec['key'])
     if 'Landroid/opengl/GLSurfaceView$Renderer;' not in classes['Lre7;'].get_interfaces():

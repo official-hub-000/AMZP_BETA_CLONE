@@ -10,7 +10,7 @@ public final class NovaAdapterTest {
     interface Action {void run();}
     static void check(boolean value){checks++;if(!value)throw new AssertionError("check "+checks);}
     static void fails(Action action){checks++;try{action.run();}catch(RuntimeException expected){return;}throw new AssertionError("Expected rejection "+checks);}
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         final Project project=new Project();final ProjectHolder holder=new ProjectHolder(project);
         final Layer layer=new Layer();project.layers.add(layer);
         final EffectRegistry registry=new EffectRegistry();
@@ -67,7 +67,36 @@ public final class NovaAdapterTest {
         fails(new Action(){public void run(){NovaSession.create(null,null,"x",0,1,1,1,1);}});
         fails(new Action(){public void run(){NovaSession.create(null,null,"x",1,1,1,0,1);}});
         fails(new Action(){public void run(){NovaSession.create(null,null,"x",1,1,1,1,0);}});
+        final Object store=Class.forName("ku8").newInstance();
+        final NovaProjectDocument codec=new NovaProjectDocument(store);
+        check("fixture-document".equals(session.encodeDocument(codec)));
+        final java.util.Map<String,String> remap=new java.util.HashMap<String,String>();
+        remap.put("content://fixture/media","/private/staged-media.mp4");
+        NovaSession reopened=NovaSession.openDocument(codec,registry,"fixture-document",remap);
+        check(reopened.snapshot().name.equals("default"));
+        check(Class.forName("cu8").getField("remaps").getInt(null)==1);
+        check(holder.project==project); // opening never replaces an existing session
+        fails(new Action(){public void run(){NovaSession.openDocument(codec,registry,"bad",remap);}});
+        check(holder.project==project);
+        fails(new Action(){public void run(){NovaSession.openDocument(codec,registry,"",remap);}});
+        fails(new Action(){public void run(){NovaSession.openDocument(codec,registry,"fixture-document",null);}});
+        remap.put("bad",null);
+        fails(new Action(){public void run(){NovaSession.openDocument(codec,registry,"fixture-document",remap);}});
+        remap.remove("bad");
+        fails(new Action(){public void run(){new NovaProjectDocument(null);}});
+        fails(new Action(){public void run(){new NovaProjectDocument(project);}});
+        holder.timeoutRead=true;
+        fails(new Action(){public void run(){session.encodeDocument(codec);}});
+        holder.timeoutRead=false;
+        final NovaReflection reflection=new NovaReflection(project.getClass().getClassLoader());
+        reflection.bindMethod("staticCheck","cu8","v","au8","com.novaeditor.model.Project");
+        reflection.expectStatic("staticCheck",true);
+        fails(new Action(){public void run(){reflection.expectStatic("staticCheck",false);}});
+        Class.forName("ku8").getField("c").set(store,null);
+        fails(new Action(){public void run(){new NovaProjectDocument(store);}});
+        reopened.close();
         session.close();fails(new Action(){public void run(){session.snapshot();}});fails(new Action(){public void run(){session.renameProject("closed");}});
+        fails(new Action(){public void run(){session.encodeDocument(codec);}});
         System.out.println("PASS "+checks+" SYNTHETIC adapter-routing assertions; no actual Android/Nova execution");
     }
 }

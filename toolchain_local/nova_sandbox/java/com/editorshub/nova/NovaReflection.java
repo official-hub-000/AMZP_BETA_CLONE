@@ -52,6 +52,13 @@ class NovaReflection {
     private void put(String key, Object member) {
         if (members.put(key, member) != null) throw new IllegalStateException("Duplicate engine binding: " + key);
     }
+    final void expectStatic(String key, boolean expected) {
+        Object member = members.get(key);
+        int flags = member instanceof Method ? ((Method) member).getModifiers() :
+                member instanceof Field ? ((Field) member).getModifiers() : 0;
+        if (Modifier.isStatic(flags) != expected)
+            throw new IllegalStateException("Static/instance engine binding mismatch: " + key);
+    }
     final Object call(String key, Object receiver, Object... values) {
         Object member = members.get(key);
         try {

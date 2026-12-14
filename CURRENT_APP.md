@@ -16,10 +16,12 @@ source and its drafts were not modified.
 
 Native [engine-backed component implementation](docs/editorshub-nova-engine-integration.md)
 now exists for project/layer/effect/keyframe operations, native preview seeking
-and an asynchronous editor presenter. It compiles to a helper DEX with **83 actual
-DEX member contracts verified**, **61 synthetic host assertions**, and **33 Python
-tests** passing. It is **not integrated into the mockup UI or an installable full
-app**; no playback/save/import/export/3D parity or Android execution is claimed.
+and an asynchronous editor presenter. It compiles to a helper DEX with **92 actual
+DEX member contracts verified**, **76 synthetic adapter assertions**, **67 actual
+host archive assertions**, and **35 Python tests** passing. Native DTO document
+encoding/decoding and bounded ZIP staging are implemented as components; full
+durable project/media save-open is not integrated. It is **not integrated into the mockup UI or an installable full
+app**; no playback/full-save/import/export/3D parity or Android execution is claimed.
 No partial app was published for this component work.
 
 The v177 material below is **historical**, not the new app or its completion.
