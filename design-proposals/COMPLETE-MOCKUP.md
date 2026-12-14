@@ -1,5 +1,9 @@
 # EditorsHub standalone HTML mockup
 
+[One-click HTML download (6.7 MiB)](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-html-mockup/EditorsHub-Complete-Mockup.html)
+
+This is a release attachment, not a GitHub source-code page. Download it, then open the saved `.html` file in a browser.
+
 Open `EditorsHub-Complete-Mockup.html` in a modern browser. It is a single offline file with embedded styles, scripts, fonts, images and intro video. No installation, APK or server is required. Use **All features & workspaces** on Home, or **Tools**, to explore. Imported local files stay in the browser session.
 
 ## Preserved approved interface
