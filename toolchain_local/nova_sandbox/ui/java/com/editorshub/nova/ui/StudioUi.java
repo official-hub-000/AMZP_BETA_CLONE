@@ -56,10 +56,14 @@ final class StudioUi {
         v.setTypeface(strong?bold:regular);v.setIncludeFontPadding(false);v.setGravity(Gravity.CENTER_VERTICAL);
         v.setLetterSpacing(-.1f/sp);return v;
     }
-    TextView icon(String name,String description,int color){
-        TextView v=label("",23,color,false);int cp=glyphs.optInt(name,0);
+    String glyphString(String name){
+        int cp=glyphs.optInt(name,0);
         if(cp==0)throw new IllegalArgumentException("Missing reference glyph: "+name);
-        v.setTypeface(icons);v.setText(new String(Character.toChars(cp)));v.setGravity(Gravity.CENTER);
+        return new String(Character.toChars(cp));
+    }
+    TextView icon(String name,String description,int color){
+        TextView v=label("",23,color,false);
+        v.setTypeface(icons);v.setText(glyphString(name));v.setGravity(Gravity.CENTER);
         v.setContentDescription(description);v.setMinimumWidth(dp(44));v.setMinimumHeight(dp(44));return v;
     }
     TextView button(String title,boolean primary,final Runnable action){

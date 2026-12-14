@@ -158,6 +158,69 @@
       "kind": "constructor"
     },
     {
+      "key": "model3dDefault",
+      "owner": "com.novaeditor.model.LayerContent$Model3D",
+      "name": "<init>",
+      "returns": "void",
+      "params": [
+        "java.lang.String",
+        "java.lang.String",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "boolean",
+        "int",
+        "com.novaeditor.model.Animated",
+        "boolean",
+        "java.lang.String",
+        "com.novaeditor.model.OclusaoDeAmbiente",
+        "java.util.Set",
+        "java.util.Map",
+        "int",
+        "re2"
+      ],
+      "kind": "constructor"
+    },
+    {
+      "key": "luzDefault",
+      "owner": "com.novaeditor.model.LayerContent$Luz",
+      "name": "<init>",
+      "returns": "void",
+      "params": [
+        "com.novaeditor.model.TipoDeLuz",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "com.novaeditor.model.Animated",
+        "java.lang.String",
+        "java.lang.Float",
+        "int",
+        "re2"
+      ],
+      "kind": "constructor"
+    },
+    {
+      "key": "cameraLayerDefault",
+      "owner": "com.novaeditor.model.LayerContent$Camera",
+      "name": "<init>",
+      "returns": "void",
+      "params": [
+        "com.novaeditor.model.Camera",
+        "int",
+        "re2"
+      ],
+      "kind": "constructor"
+    },
+    {
       "key": "appStore",
       "owner": "com.novaeditor.NovaApp",
       "name": "k",
@@ -216,12 +279,56 @@
       "static": false
     },
     {
+      "key": "animatedBool",
+      "owner": "com.novaeditor.model.Animated$Companion",
+      "name": "bool",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [
+        "boolean"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
       "key": "animatedColor",
       "owner": "com.novaeditor.model.Animated$Companion",
       "name": "color",
       "returns": "com.novaeditor.model.Animated",
       "params": [
         "com.novaeditor.model.RgbaColor"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "animatedVec2",
+      "owner": "com.novaeditor.model.Animated$Companion",
+      "name": "vec2",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [
+        "com.novaeditor.model.Vec2"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "animatedVec3",
+      "owner": "com.novaeditor.model.Animated$Companion",
+      "name": "vec3",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [
+        "com.novaeditor.model.Vec3"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "animatedAngle",
+      "owner": "com.novaeditor.model.Animated$Companion",
+      "name": "angle",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [
+        "float"
       ],
       "kind": "method",
       "static": false
@@ -238,6 +345,466 @@
         "float"
       ],
       "kind": "constructor"
+    },
+    {
+      "key": "rgbaR",
+      "owner": "com.novaeditor.model.RgbaColor",
+      "name": "getR",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "rgbaG",
+      "owner": "com.novaeditor.model.RgbaColor",
+      "name": "getG",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "rgbaB",
+      "owner": "com.novaeditor.model.RgbaColor",
+      "name": "getB",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "rgbaA",
+      "owner": "com.novaeditor.model.RgbaColor",
+      "name": "getA",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "newVec3",
+      "owner": "com.novaeditor.model.Vec3",
+      "name": "<init>",
+      "returns": "void",
+      "params": [
+        "float",
+        "float",
+        "float"
+      ],
+      "kind": "constructor"
+    },
+    {
+      "key": "vec3X",
+      "owner": "com.novaeditor.model.Vec3",
+      "name": "getX",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "vec3Y",
+      "owner": "com.novaeditor.model.Vec3",
+      "name": "getY",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "vec3Z",
+      "owner": "com.novaeditor.model.Vec3",
+      "name": "getZ",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "projectBgColor",
+      "owner": "com.novaeditor.model.Project",
+      "name": "getBackgroundColor",
+      "returns": "com.novaeditor.model.RgbaColor",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "setProjectBgColor",
+      "owner": "com.novaeditor.model.Project",
+      "name": "setBackgroundColor",
+      "returns": "void",
+      "params": [
+        "com.novaeditor.model.RgbaColor"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "projectFrameRate",
+      "owner": "com.novaeditor.model.Project",
+      "name": "getFrameRate",
+      "returns": "com.novaeditor.model.FrameRate",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "fpsValue",
+      "owner": "com.novaeditor.model.FrameRate",
+      "name": "getFps",
+      "returns": "double",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "fpsNum",
+      "owner": "com.novaeditor.model.FrameRate",
+      "name": "getNumerator",
+      "returns": "int",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "fpsDen",
+      "owner": "com.novaeditor.model.FrameRate",
+      "name": "getDenominator",
+      "returns": "int",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "projectCamera",
+      "owner": "com.novaeditor.model.Project",
+      "name": "getCamera",
+      "returns": "com.novaeditor.model.Camera",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "projectUsesCamera",
+      "owner": "com.novaeditor.model.Project",
+      "name": "getUsaCamera",
+      "returns": "boolean",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "setProjectUsesCamera",
+      "owner": "com.novaeditor.model.Project",
+      "name": "setUsaCamera",
+      "returns": "void",
+      "params": [
+        "boolean"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "layerSolo",
+      "owner": "com.novaeditor.model.Layer",
+      "name": "getSolo",
+      "returns": "boolean",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "setLayerSolo",
+      "owner": "com.novaeditor.model.Layer",
+      "name": "setSolo",
+      "returns": "void",
+      "params": [
+        "boolean"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "setLayerContent",
+      "owner": "com.novaeditor.model.Layer",
+      "name": "setContent",
+      "returns": "void",
+      "params": [
+        "com.novaeditor.model.LayerContent"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "newUndoHistory",
+      "owner": "com.novaeditor.model.UndoHistory",
+      "name": "<init>",
+      "returns": "void",
+      "params": [],
+      "kind": "constructor"
+    },
+    {
+      "key": "undoRecord",
+      "owner": "com.novaeditor.model.UndoHistory",
+      "name": "record",
+      "returns": "void",
+      "params": [
+        "com.novaeditor.model.Project",
+        "java.lang.String",
+        "java.lang.String",
+        "java.lang.String"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "undoCanUndo",
+      "owner": "com.novaeditor.model.UndoHistory",
+      "name": "getCanUndo",
+      "returns": "boolean",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "undoCanRedo",
+      "owner": "com.novaeditor.model.UndoHistory",
+      "name": "getCanRedo",
+      "returns": "boolean",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "undoLabel",
+      "owner": "com.novaeditor.model.UndoHistory",
+      "name": "getUndoLabel",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "redoLabel",
+      "owner": "com.novaeditor.model.UndoHistory",
+      "name": "getRedoLabel",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "undoApply",
+      "owner": "com.novaeditor.model.UndoHistory",
+      "name": "undo",
+      "returns": "com.novaeditor.model.UndoHistory$Restauro",
+      "params": [
+        "com.novaeditor.model.Project",
+        "java.lang.String"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "redoApply",
+      "owner": "com.novaeditor.model.UndoHistory",
+      "name": "redo",
+      "returns": "com.novaeditor.model.UndoHistory$Restauro",
+      "params": [
+        "com.novaeditor.model.Project",
+        "java.lang.String"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "undoClear",
+      "owner": "com.novaeditor.model.UndoHistory",
+      "name": "clear",
+      "returns": "void",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "restauroProject",
+      "owner": "com.novaeditor.model.UndoHistory$Restauro",
+      "name": "getProject",
+      "returns": "com.novaeditor.model.Project",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "restauroSelection",
+      "owner": "com.novaeditor.model.UndoHistory$Restauro",
+      "name": "getSelecao",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "keyEasing",
+      "owner": "com.novaeditor.model.Keyframe",
+      "name": "getEasing",
+      "returns": "com.novaeditor.model.Easing",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "easingLabel",
+      "owner": "com.novaeditor.model.Easing",
+      "name": "getLabel",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "easingEval",
+      "owner": "com.novaeditor.model.Easing",
+      "name": "ease",
+      "returns": "float",
+      "params": [
+        "float"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "easingLinear",
+      "owner": "com.novaeditor.model.Easing$Linear",
+      "name": "INSTANCE",
+      "returns": "com.novaeditor.model.Easing$Linear",
+      "params": [],
+      "kind": "field",
+      "static": true
+    },
+    {
+      "key": "easingHold",
+      "owner": "com.novaeditor.model.Easing$Hold",
+      "name": "INSTANCE",
+      "returns": "com.novaeditor.model.Easing$Hold",
+      "params": [],
+      "kind": "field",
+      "static": true
+    },
+    {
+      "key": "easingCompanion",
+      "owner": "com.novaeditor.model.Easing",
+      "name": "Companion",
+      "returns": "com.novaeditor.model.Easing$Companion",
+      "params": [],
+      "kind": "field",
+      "static": true
+    },
+    {
+      "key": "easingEaseIn",
+      "owner": "com.novaeditor.model.Easing$Companion",
+      "name": "getEaseIn",
+      "returns": "com.novaeditor.model.Easing$CubicBezier",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "easingEaseOut",
+      "owner": "com.novaeditor.model.Easing$Companion",
+      "name": "getEaseOut",
+      "returns": "com.novaeditor.model.Easing$CubicBezier",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "easingEaseInOut",
+      "owner": "com.novaeditor.model.Easing$Companion",
+      "name": "getEaseInOut",
+      "returns": "com.novaeditor.model.Easing$CubicBezier",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "easingSmooth",
+      "owner": "com.novaeditor.model.Easing$Companion",
+      "name": "getSmooth",
+      "returns": "com.novaeditor.model.Easing$CubicBezier",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "easingOvershoot",
+      "owner": "com.novaeditor.model.Easing$Companion",
+      "name": "getOvershoot",
+      "returns": "com.novaeditor.model.Easing$CubicBezier",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "easingAnticipate",
+      "owner": "com.novaeditor.model.Easing$Companion",
+      "name": "getAnticipate",
+      "returns": "com.novaeditor.model.Easing$CubicBezier",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "newCubicBezier",
+      "owner": "com.novaeditor.model.Easing$CubicBezier",
+      "name": "<init>",
+      "returns": "void",
+      "params": [
+        "float",
+        "float",
+        "float",
+        "float",
+        "java.lang.String"
+      ],
+      "kind": "constructor"
+    },
+    {
+      "key": "bezierX1",
+      "owner": "com.novaeditor.model.Easing$CubicBezier",
+      "name": "getX1",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "bezierY1",
+      "owner": "com.novaeditor.model.Easing$CubicBezier",
+      "name": "getY1",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "bezierX2",
+      "owner": "com.novaeditor.model.Easing$CubicBezier",
+      "name": "getX2",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "bezierY2",
+      "owner": "com.novaeditor.model.Easing$CubicBezier",
+      "name": "getY2",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
     },
     {
       "key": "liveShapesInstance",
@@ -362,6 +929,697 @@
       "static": false
     },
     {
+      "key": "manifestParams",
+      "owner": "com.novaeditor.effects.EffectManifest",
+      "name": "getParams",
+      "returns": "java.util.List",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "manifestVisibleParams",
+      "owner": "com.novaeditor.effects.EffectManifest",
+      "name": "getParamsVisiveis",
+      "returns": "java.util.List",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "paramId",
+      "owner": "com.novaeditor.effects.EffectParam",
+      "name": "getId",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "paramLabel",
+      "owner": "com.novaeditor.effects.EffectParam",
+      "name": "getLabel",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "sliderMin",
+      "owner": "com.novaeditor.effects.SliderParam",
+      "name": "getMin",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "sliderMax",
+      "owner": "com.novaeditor.effects.SliderParam",
+      "name": "getMax",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "sliderStep",
+      "owner": "com.novaeditor.effects.SliderParam",
+      "name": "getStep",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "sliderDefault",
+      "owner": "com.novaeditor.effects.SliderParam",
+      "name": "getDefault",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "sliderIsInt",
+      "owner": "com.novaeditor.effects.SliderParam",
+      "name": "isInteger",
+      "returns": "boolean",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "switchDefault",
+      "owner": "com.novaeditor.effects.SwitchParam",
+      "name": "getDefault",
+      "returns": "boolean",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "colorDefault",
+      "owner": "com.novaeditor.effects.ColorParam",
+      "name": "getDefault",
+      "returns": "com.novaeditor.model.RgbaColor",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "pointDefaultX",
+      "owner": "com.novaeditor.effects.PointParam",
+      "name": "getDefaultX",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "pointDefaultY",
+      "owner": "com.novaeditor.effects.PointParam",
+      "name": "getDefaultY",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "pointMin",
+      "owner": "com.novaeditor.effects.PointParam",
+      "name": "getMin",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "pointMax",
+      "owner": "com.novaeditor.effects.PointParam",
+      "name": "getMax",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "selectorDefault",
+      "owner": "com.novaeditor.effects.SelectorParam",
+      "name": "getDefault",
+      "returns": "int",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "selectorOptions",
+      "owner": "com.novaeditor.effects.SelectorParam",
+      "name": "getOptions",
+      "returns": "java.util.List",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "selectorValues",
+      "owner": "com.novaeditor.effects.SelectorParam",
+      "name": "getValores",
+      "returns": "java.util.List",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "xyzDefaultX",
+      "owner": "com.novaeditor.effects.XyzParam",
+      "name": "getDefaultX",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "xyzDefaultY",
+      "owner": "com.novaeditor.effects.XyzParam",
+      "name": "getDefaultY",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "xyzDefaultZ",
+      "owner": "com.novaeditor.effects.XyzParam",
+      "name": "getDefaultZ",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "xyzMin",
+      "owner": "com.novaeditor.effects.XyzParam",
+      "name": "getMin",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "xyzMax",
+      "owner": "com.novaeditor.effects.XyzParam",
+      "name": "getMax",
+      "returns": "float",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "effectFloatParam",
+      "owner": "com.novaeditor.effects.EffectInstance",
+      "name": "floatParam",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [
+        "java.lang.String"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "effectColorParam",
+      "owner": "com.novaeditor.effects.EffectInstance",
+      "name": "colorParam",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [
+        "java.lang.String"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "effectPointParam",
+      "owner": "com.novaeditor.effects.EffectInstance",
+      "name": "pointParam",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [
+        "java.lang.String"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "effectFixTypes",
+      "owner": "com.novaeditor.effects.EffectInstance",
+      "name": "consertarTipos",
+      "returns": "void",
+      "params": [
+        "com.novaeditor.effects.EffectManifest"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "effectFillMissing",
+      "owner": "com.novaeditor.effects.EffectInstance",
+      "name": "preencherFaltantes",
+      "returns": "void",
+      "params": [
+        "com.novaeditor.effects.EffectManifest"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "mediaUri",
+      "owner": "com.novaeditor.model.LayerContent$Media",
+      "name": "getUri",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "mediaKind",
+      "owner": "com.novaeditor.model.LayerContent$Media",
+      "name": "getKind",
+      "returns": "com.novaeditor.model.MediaKind",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "mediaSourceInUs",
+      "owner": "com.novaeditor.model.LayerContent$Media",
+      "name": "getSourceInPointUs",
+      "returns": "long",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "mediaSourceDurUs",
+      "owner": "com.novaeditor.model.LayerContent$Media",
+      "name": "getSourceDurationUs",
+      "returns": "long",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "mediaGain",
+      "owner": "com.novaeditor.model.LayerContent$Media",
+      "name": "getGain",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "mediaSpeed",
+      "owner": "com.novaeditor.model.LayerContent$Media",
+      "name": "getSpeed",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "mediaMuted",
+      "owner": "com.novaeditor.model.LayerContent$Media",
+      "name": "getMuted",
+      "returns": "boolean",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "mediaLoop",
+      "owner": "com.novaeditor.model.LayerContent$Media",
+      "name": "getEmLaco",
+      "returns": "boolean",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "audioUri",
+      "owner": "com.novaeditor.model.LayerContent$Audio",
+      "name": "getUri",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "audioName",
+      "owner": "com.novaeditor.model.LayerContent$Audio",
+      "name": "getDisplayName",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "audioSourceInUs",
+      "owner": "com.novaeditor.model.LayerContent$Audio",
+      "name": "getSourceInPointUs",
+      "returns": "long",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "audioSourceDurUs",
+      "owner": "com.novaeditor.model.LayerContent$Audio",
+      "name": "getSourceDurationUs",
+      "returns": "long",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "audioGain",
+      "owner": "com.novaeditor.model.LayerContent$Audio",
+      "name": "getGain",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "audioSpeed",
+      "owner": "com.novaeditor.model.LayerContent$Audio",
+      "name": "getSpeed",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "audioMuted",
+      "owner": "com.novaeditor.model.LayerContent$Audio",
+      "name": "getMuted",
+      "returns": "boolean",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "model3dUri",
+      "owner": "com.novaeditor.model.LayerContent$Model3D",
+      "name": "getUri",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "model3dName",
+      "owner": "com.novaeditor.model.LayerContent$Model3D",
+      "name": "getDisplayName",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "model3dSize",
+      "owner": "com.novaeditor.model.LayerContent$Model3D",
+      "name": "getSize",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "model3dSpin",
+      "owner": "com.novaeditor.model.LayerContent$Model3D",
+      "name": "getSpin",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "model3dLightAngle",
+      "owner": "com.novaeditor.model.LayerContent$Model3D",
+      "name": "getLightAngle",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "model3dAmbient",
+      "owner": "com.novaeditor.model.LayerContent$Model3D",
+      "name": "getAmbient",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "model3dRim",
+      "owner": "com.novaeditor.model.LayerContent$Model3D",
+      "name": "getRim",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "model3dBrilho",
+      "owner": "com.novaeditor.model.LayerContent$Model3D",
+      "name": "getBrilho",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "model3dMetal",
+      "owner": "com.novaeditor.model.LayerContent$Model3D",
+      "name": "getMetal",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "model3dReflexo",
+      "owner": "com.novaeditor.model.LayerContent$Model3D",
+      "name": "getReflexo",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "model3dVidro",
+      "owner": "com.novaeditor.model.LayerContent$Model3D",
+      "name": "getVidro",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "model3dColor",
+      "owner": "com.novaeditor.model.LayerContent$Model3D",
+      "name": "getColor",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "model3dTwoSided",
+      "owner": "com.novaeditor.model.LayerContent$Model3D",
+      "name": "getDoisLados",
+      "returns": "boolean",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "newCamera",
+      "owner": "com.novaeditor.model.Camera",
+      "name": "<init>",
+      "returns": "void",
+      "params": [],
+      "kind": "constructor"
+    },
+    {
+      "key": "cameraLayerGet",
+      "owner": "com.novaeditor.model.LayerContent$Camera",
+      "name": "getCamera",
+      "returns": "com.novaeditor.model.Camera",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "cameraPosition",
+      "owner": "com.novaeditor.model.Camera",
+      "name": "getPosition",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "cameraRotation",
+      "owner": "com.novaeditor.model.Camera",
+      "name": "getRotation",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "cameraFocalLength",
+      "owner": "com.novaeditor.model.Camera",
+      "name": "getFocalLength",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "cameraZoom",
+      "owner": "com.novaeditor.model.Camera",
+      "name": "getZoom",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "cameraDof",
+      "owner": "com.novaeditor.model.Camera",
+      "name": "getProfundidadeDeCampo",
+      "returns": "boolean",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "setCameraDof",
+      "owner": "com.novaeditor.model.Camera",
+      "name": "setProfundidadeDeCampo",
+      "returns": "void",
+      "params": [
+        "boolean"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "lightDirectional",
+      "owner": "com.novaeditor.model.TipoDeLuz",
+      "name": "DIRECIONAL",
+      "returns": "com.novaeditor.model.TipoDeLuz",
+      "params": [],
+      "kind": "field",
+      "static": true
+    },
+    {
+      "key": "lightPoint",
+      "owner": "com.novaeditor.model.TipoDeLuz",
+      "name": "PONTO",
+      "returns": "com.novaeditor.model.TipoDeLuz",
+      "params": [],
+      "kind": "field",
+      "static": true
+    },
+    {
+      "key": "lightSpot",
+      "owner": "com.novaeditor.model.TipoDeLuz",
+      "name": "HOLOFOTE",
+      "returns": "com.novaeditor.model.TipoDeLuz",
+      "params": [],
+      "kind": "field",
+      "static": true
+    },
+    {
+      "key": "lightTipo",
+      "owner": "com.novaeditor.model.LayerContent$Luz",
+      "name": "getTipo",
+      "returns": "com.novaeditor.model.TipoDeLuz",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "lightIntensity",
+      "owner": "com.novaeditor.model.LayerContent$Luz",
+      "name": "getIntensidade",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "lightColor",
+      "owner": "com.novaeditor.model.LayerContent$Luz",
+      "name": "getColor",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "lightRange",
+      "owner": "com.novaeditor.model.LayerContent$Luz",
+      "name": "getAlcance",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "lightCone",
+      "owner": "com.novaeditor.model.LayerContent$Luz",
+      "name": "getAbertura",
+      "returns": "com.novaeditor.model.Animated",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "gltfInstance",
+      "owner": "com.novaeditor.model.GltfParaGlb",
+      "name": "INSTANCE",
+      "returns": "com.novaeditor.model.GltfParaGlb",
+      "params": [],
+      "kind": "field",
+      "static": true
+    },
+    {
+      "key": "gltfIsJson",
+      "owner": "com.novaeditor.model.GltfParaGlb",
+      "name": "ehGltfJson",
+      "returns": "boolean",
+      "params": [
+        "[B"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "gltfPack",
+      "owner": "com.novaeditor.model.GltfParaGlb",
+      "name": "empacotar",
+      "returns": "[B",
+      "params": [
+        "[B",
+        "ss4"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
       "key": "storeListProjects",
       "owner": "ku8",
       "name": "f",
@@ -369,6 +1627,18 @@
       "params": [],
       "kind": "method",
       "static": false
+    },
+    {
+      "key": "storeBuildManifest",
+      "owner": "ku8",
+      "name": "k",
+      "returns": "bp6",
+      "params": [
+        "com.novaeditor.model.Project",
+        "java.lang.String"
+      ],
+      "kind": "method",
+      "static": true
     },
     {
       "key": "projectEntryFile",
@@ -466,12 +1736,175 @@
       "static": false
     },
     {
+      "key": "novaPackageWrite",
+      "owner": "zp7",
+      "name": "e",
+      "returns": "java.io.Serializable",
+      "params": [
+        "java.io.File",
+        "java.lang.String",
+        "bp6",
+        "[B",
+        "java.util.ArrayList",
+        "java.util.Map",
+        "int"
+      ],
+      "kind": "method",
+      "static": true
+    },
+    {
       "key": "novaPackageJson",
       "owner": "xp7",
       "name": "a",
       "returns": "java.lang.String",
       "params": [],
       "kind": "field",
+      "static": false
+    },
+    {
+      "key": "newOffscreenEgl",
+      "owner": "ps3",
+      "name": "<init>",
+      "returns": "void",
+      "params": [
+        "boolean"
+      ],
+      "kind": "constructor"
+    },
+    {
+      "key": "eglCreatePbuffer",
+      "owner": "ps3",
+      "name": "b",
+      "returns": "android.opengl.EGLSurface",
+      "params": [
+        "int",
+        "int"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "eglMakeCurrent",
+      "owner": "ps3",
+      "name": "e",
+      "returns": "void",
+      "params": [
+        "android.opengl.EGLSurface"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "eglDestroySurface",
+      "owner": "ps3",
+      "name": "g",
+      "returns": "void",
+      "params": [
+        "android.opengl.EGLSurface"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "eglRelease",
+      "owner": "ps3",
+      "name": "f",
+      "returns": "void",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "textContent",
+      "owner": "com.novaeditor.model.LayerContent$Text",
+      "name": "getText",
+      "returns": "java.lang.String",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "newFrameRenderer",
+      "owner": "ji9",
+      "name": "<init>",
+      "returns": "void",
+      "params": [
+        "it6",
+        "android.content.Context",
+        "com.novaeditor.effects.EffectRegistry"
+      ],
+      "kind": "constructor"
+    },
+    {
+      "key": "frameRendererInit",
+      "owner": "sx1",
+      "name": "l0",
+      "returns": "void",
+      "params": [
+        "ji9"
+      ],
+      "kind": "method",
+      "static": true
+    },
+    {
+      "key": "frameRendererRead",
+      "owner": "ji9",
+      "name": "q1",
+      "returns": "[B",
+      "params": [
+        "com.novaeditor.model.Project",
+        "long",
+        "[B"
+      ],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "frameRendererPost",
+      "owner": "sx1",
+      "name": "F",
+      "returns": "void",
+      "params": [
+        "ji9",
+        "com.novaeditor.model.Project",
+        "long"
+      ],
+      "kind": "method",
+      "static": true
+    },
+    {
+      "key": "frameRendererClose",
+      "owner": "ji9",
+      "name": "w2",
+      "returns": "void",
+      "params": [],
+      "kind": "method",
+      "static": false
+    },
+    {
+      "key": "newGifEncoder",
+      "owner": "vf1",
+      "name": "<init>",
+      "returns": "void",
+      "params": [
+        "java.io.BufferedOutputStream",
+        "int",
+        "int",
+        "boolean",
+        "boolean"
+      ],
+      "kind": "constructor"
+    },
+    {
+      "key": "gifWriteFrame",
+      "owner": "vf1",
+      "name": "f",
+      "returns": "void",
+      "params": [
+        "int",
+        "[I"
+      ],
+      "kind": "method",
       "static": false
     }
   ]

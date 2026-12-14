@@ -22,9 +22,13 @@ class NovaReflection {
         if ("int".equals(name)) return Integer.TYPE;
         if ("long".equals(name)) return Long.TYPE;
         if ("float".equals(name)) return Float.TYPE;
+        if ("double".equals(name)) return Double.TYPE;
         if ("boolean".equals(name)) return Boolean.TYPE;
         try { return Class.forName(name, false, loader); }
         catch (ClassNotFoundException error) { throw failure(error); }
+    }
+    final boolean has(String key) {
+        return members.containsKey(key);
     }
     private Class<?>[] types(String[] names) {
         Class<?>[] values = new Class<?>[names.length];

@@ -21,7 +21,11 @@ TOKENS={'bg':'#12151a','surface':'#171c23','high':'#1e242e','chip':'#262c36',
 COMMANDS=['renameProject','renameLayer','visible','locked','trim','duplicate',
           'removeLayer','reorder','scalar','vector','moveKey','removeKey',
           'addEffect','enableEffect','removeEffect','reorderEffect','seek',
-          'save','addText','addMedia','addShape']
+          'save','addText','addMedia','addShape',
+          'play','pausePlayback','togglePlayPause','stepFrames','setLooping','setMuted','setPlaybackSpeed',
+          'undo','redo','inspectLayer','keys','setEffectFloat','setEffectSwitch','setEffectSelector',
+          'setEffectColor','setEffectVec','setKeyframeEasing','exportProject','cancelExport',
+          'addPrimitive3D','importModel3D','addLight3D','addCamera3D','updateModel3D','updateLight3D','updateSceneCamera']
 
 
 def build():
@@ -51,7 +55,9 @@ def build():
                 acceptance=dict(nativeActivityImplemented=True,wholeAppComplete=False,androidExecuted=False,
                     exactVisualParityVerified=False,durableSaveConnected=True,mediaImportConnected=True,
                     shapeCreationConnected=True,layerEffectsConnected=True,
-                    playbackConnected=False,exportConnected=False,labsRendererConnected=False))
+                    playbackConnected=True,undoRedoConnected=True,effectParametersConnected=True,
+                    easingCurvesConnected=True,exportConnected=True,labsRendererConnected=True,
+                    foreignImportersConnected=True))
     DEST.mkdir(parents=True,exist_ok=True)
     (DEST/'studio.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n')
     report={k:result[k] for k in ['schema','reference','renderer','routes','acceptance']}

@@ -1,11 +1,11 @@
 {
   "purpose": "Portable EditorsHub native UI candidate payload only; no reference APK or private user files.",
   "payloads": {
-    "manifest.axml": "6beea8ae9d74e5d70aba7fa45bab81e1ff87d36fa35d64f9f09e8bf9715b2f45",
-    "editorshub-ui-classes3.dex": "5dea5d8f5a011c627b1f28f95220e7f764bdd3a41ce73298031d389c3096f933"
+    "manifest.axml": "87893ec8943c19433153e87da18b4a2e913225a19b86290732e5f11999756dba",
+    "editorshub-ui-classes3.dex": "b38c3ec27cc10af7104e194c4a30dcc4501cc660661b052a415d3f08a146a1b4"
   },
   "assets": {
-    "assets/editorshub_native/studio.json": "376503cb79cbbb0f056780823936c945c4c5cffb5af53a5b2a5eb94f67e2353b",
+    "assets/editorshub_native/studio.json": "06d9a9ded679132ee798783a63a11801c5b784802430a91b67c70fcdcf2905cd",
     "assets/editorshub_ui/CupertinoIcons.ttf": "67c44fe9183b002e79dde7f6977e2988661c9a3e4a3c5fce968787efdbed823c",
     "assets/editorshub_ui/Roboto-400.ttf": "c76bbfa0c89791a8f3c6c25c5676ff3cc4a65833e521898127396c9c1ffe850a",
     "assets/editorshub_ui/Roboto-700.ttf": "778389781dd8d894f53d1d25d1dc64f1788af2632b948574a7c56ff33c84f62f",
@@ -14,6 +14,6 @@
     "assets/editorshub_ui/licenses/ROBOTO_LICENSE.txt": "ee94f8704aa81e9a3bf4271e8320e99d975a3ee08ea45a088b494b918476ec12",
     "assets/editorshub_ui/logo.webp": "e0dc83cfe6ca9b72550fc454a105bb38b13246ca283956de5e81c554308bf5a6"
   },
-  "expectedApkSha256": "7468e6a1717208a1afea6e90a9d68d441c76cc68df56445d31ddc6589fe426a2",
-  "expectedApkBytes": 256748159
+  "expectedApkSha256": "b4196f677261921c7af0cf36ba8d67909fe76d3d6d5ec00f7fd57427de546591",
+  "expectedApkBytes": 256965247
 }

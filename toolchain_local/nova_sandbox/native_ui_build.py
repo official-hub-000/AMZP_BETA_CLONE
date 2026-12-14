@@ -32,8 +32,8 @@ ROOT=Path(__file__).resolve().parents[2]
 BASE=Path(__file__).parent
 BASE_SHA='82a89821b9967dbf77bdf1a24c659c8ac4266908d8f7a3bef56295d0795a022f'
 SIGNER='c13de7f41ee931447e1469cff7740505aa8fe74ef306eecb5a1ff1c3cc6b47c1'
-CODE='1140'
-VERSION='0.1118.0-editorshub-ui-001'
+CODE='1141'
+VERSION='0.1118.0-editorshub-ui-002'
 NAME='EditorsHub-Nova-Lab-UI-TEST.apk'
 UI_ACTIVITY='com.editorshub.nova.ui.EditorsHubActivity'
 FIXED_ZIP_TIME=(1981,1,1,0,0,0)
@@ -221,7 +221,7 @@ def main():
     # Stamp startup recovery copy so its Launch button opens EditorsHubActivity, never Nova MainActivity.
     startup_copy=out/'startup-source';startup_copy.mkdir();classes=out/'classes';classes.mkdir()
     for source in sorted((BASE/'startup/java').rglob('*.java')):
-        text=source.read_text().replace('startup-001','editorshub-ui-001')
+        text=source.read_text().replace('startup-001','editorshub-ui-002')
         if source.name=='RecoveryActivity.java':
             text=text.replace('com.novaeditor.MainActivity',UI_ACTIVITY)
             text=text.replace('This diagnostic update does not integrate Nova 0.1128.0 or the EditorsHub mockup.',

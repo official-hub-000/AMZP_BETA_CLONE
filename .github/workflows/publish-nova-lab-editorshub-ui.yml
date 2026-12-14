@@ -62,8 +62,8 @@ jobs:
           set -euo pipefail
           tag=editorshub-nova-lab-ui-test
           if ! gh release view "$tag" >/dev/null 2>&1; then
-            gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title 'EditorsHub Nova Lab — Native UI TEST (1140); incomplete, not device-verified' --notes-file docs/editorshub-nova-ui-test.md
+            gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title 'EditorsHub Nova Lab — Native UI TEST (1141); connected subsystems, not device-verified' --notes-file docs/editorshub-nova-ui-test.md
           fi
           gh release upload "$tag" .local/ui-candidate/EditorsHub-Nova-Lab-UI-TEST.apk .local/ui-candidate/EditorsHub-Nova-Lab-UI-TEST.apk.sha256 .local/ui-candidate/validation.json --clobber
-          gh release edit "$tag" --prerelease --title 'EditorsHub Nova Lab — Native UI TEST (1140); incomplete, not device-verified' --notes-file docs/editorshub-nova-ui-test.md
+          gh release edit "$tag" --target "$GITHUB_SHA" --prerelease --title 'EditorsHub Nova Lab — Native UI TEST (1141); connected subsystems, not device-verified' --notes-file docs/editorshub-nova-ui-test.md
           gh release view "$tag" --json url,assets

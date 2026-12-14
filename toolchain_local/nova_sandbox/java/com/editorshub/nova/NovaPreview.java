@@ -66,6 +66,9 @@ public final class NovaPreview extends FrameLayout {
     public static final class Dependencies {
         private final NovaBindings api;private final Object registry,media;private final Application application;
         private Dependencies(NovaBindings api,Object registry,Object media,Application application) {this.api=api;this.registry=registry;this.media=media;this.application=application;}
+        Application application(){return application;}
+        Object nativeRegistry(){return registry;}
+        Object nativeMedia(){return media;}
         public NovaProjectDocument documents(){
             NovaCreationBindings creation=new NovaCreationBindings(application.getClassLoader());
             return new NovaProjectDocument(creation.call("appStore",application));
@@ -145,6 +148,12 @@ public final class NovaPreview extends FrameLayout {
                     stage.delete();
                 }
             }
+        }
+        public NovaForeignImporter.ImportResult importForeignProject(NovaProjectDocument codec,File sourceFile,File privateMediaRoot) throws IOException {
+            if(sourceFile==null||!sourceFile.isFile())throw new IOException("Missing project file");
+            if(privateMediaRoot!=null&&!privateMediaRoot.getCanonicalFile().getParentFile().equals(application.getFilesDir().getCanonicalFile()))
+                throw new IOException("Linked media staging directory rejected");
+            return NovaForeignImporter.importFile(api.type("com.novaeditor.model.Project").getClassLoader(),registry,codec,sourceFile,privateMediaRoot);
         }
         public NovaSession newSession(String name,int width,int height,int numerator,int denominator,long durationUs) {
             return NovaSession.create(api.type("com.novaeditor.model.Project").getClassLoader(),registry,name,width,height,numerator,denominator,durationUs);

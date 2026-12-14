@@ -7,6 +7,7 @@ import android.media.MediaMetadataRetriever;
 import android.net.Uri;
 import android.provider.OpenableColumns;
 import java.io.*;
+import java.util.Locale;
 import java.util.UUID;
 
 /** Copy a user-picked local document into app-private ownership before decoding.
@@ -18,6 +19,11 @@ final class StudioMediaImport {
         final String uri,name,kind;final long durationUs;
         Result(String uri,String name,String kind,long duration){this.uri=uri;this.name=name;this.kind=kind;durationUs=duration;}
     }
+    static final class CopiedDocument {
+        final File file;
+        final String displayName;
+        CopiedDocument(File file,String displayName){this.file=file;this.displayName=displayName;}
+    }
     private static File privateDir(Context context) throws IOException {
         File root=new File(context.getFilesDir(),"editorshub-studio-media-v1");
         if(!root.getCanonicalFile().getParentFile().equals(context.getFilesDir().getCanonicalFile()))
@@ -26,6 +32,27 @@ final class StudioMediaImport {
         return root;
     }
     static File mediaRoot(Context context) throws IOException {return privateDir(context);}
+    static File exportsRoot(Context context) throws IOException {
+        File external=context.getExternalFilesDir("Exports");
+        if(external!=null&&(external.isDirectory()||external.mkdirs()))return external;
+        File fallback=new File(context.getFilesDir(),"editorshub-exports-v1");
+        if(!fallback.isDirectory()&&!fallback.mkdirs())throw new IOException("Cannot create exports directory");
+        return fallback;
+    }
+    static void copyToDocumentUri(Context context,File sourceFile,Uri destinationUri) throws IOException {
+        if(sourceFile==null||!sourceFile.isFile())throw new IOException("Exported file not found");
+        if(destinationUri==null)throw new IOException("Missing destination URI");
+        OutputStream out=context.getContentResolver().openOutputStream(destinationUri,"w");
+        if(out==null)throw new IOException("Cannot open selected destination for writing");
+        try {
+            FileInputStream in=new FileInputStream(sourceFile);
+            try {
+                byte[] buf=new byte[65536];int n;
+                while((n=in.read(buf))>0)out.write(buf,0,n);
+                out.flush();
+            } finally { in.close(); }
+        } finally { out.close(); }
+    }
     static File copyPackage(Context context,Uri uri) throws IOException {
         if(uri==null||!"content".equals(uri.getScheme()))throw new IOException("Choose a .nova package through Android's file picker");
         File root=privateDir(context),file=new File(root,UUID.randomUUID()+".nova");
@@ -34,6 +61,39 @@ final class StudioMediaImport {
             streamToFile(context,uri,file);
             retained=true;return file;
         }finally{if(!retained&&file.isFile())file.delete();}
+    }
+    static CopiedDocument copyDocument(Context context,Uri uri,String fallbackExt) throws IOException {
+        if(uri==null||!"content".equals(uri.getScheme()))throw new IOException("Choose a local file through Android's file picker");
+        String display=queryDisplayName(context,uri);
+        String ext=safeExtension(display,fallbackExt);
+        File root=privateDir(context);
+        File temp=new File(root,UUID.randomUUID()+ext);
+        boolean retained=false;
+        try {
+            String resolvedName=streamToFile(context,uri,temp);
+            retained=true;
+            return new CopiedDocument(temp,resolvedName);
+        } finally {
+            if(!retained&&temp.isFile())temp.delete();
+        }
+    }
+    private static String queryDisplayName(Context context,Uri uri) {
+        Cursor cursor=context.getContentResolver().query(uri,new String[]{OpenableColumns.DISPLAY_NAME},null,null,null);
+        if(cursor!=null)try{if(cursor.moveToFirst()){
+            int n=cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+            if(n>=0&&!cursor.isNull(n))return cursor.getString(n);
+        }}finally{cursor.close();}
+        return "";
+    }
+    private static String safeExtension(String name,String fallbackExt) {
+        if(name!=null){
+            int dot=name.lastIndexOf('.');
+            if(dot>=0&&dot+1<name.length()&&name.length()-dot<=12){
+                String candidate=name.substring(dot).toLowerCase(Locale.US);
+                if(candidate.matches("\\.[a-z0-9]+"))return candidate;
+            }
+        }
+        return (fallbackExt!=null&&fallbackExt.startsWith("."))?fallbackExt:".bin";
     }
     private static String streamToFile(Context context,Uri uri,File file) throws IOException {
         String name="Imported media";

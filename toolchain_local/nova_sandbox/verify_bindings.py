@@ -10,7 +10,9 @@ BASE = Path(__file__).parent
 
 
 def descriptor(name):
-    return {'void':'V','int':'I','long':'J','float':'F','boolean':'Z'}.get(name) or 'L'+name.replace('.','/')+';'
+    if name.startswith('['):
+        return name.replace('.','/')
+    return {'void':'V','int':'I','long':'J','float':'F','double':'D','boolean':'Z'}.get(name) or 'L'+name.replace('.','/')+';'
 
 
 def verify(reference):

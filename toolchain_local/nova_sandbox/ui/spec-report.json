@@ -27,13 +27,17 @@
     "mediaImportConnected": true,
     "shapeCreationConnected": true,
     "layerEffectsConnected": true,
-    "playbackConnected": false,
-    "exportConnected": false,
-    "labsRendererConnected": false
+    "playbackConnected": true,
+    "undoRedoConnected": true,
+    "effectParametersConnected": true,
+    "easingCurvesConnected": true,
+    "exportConnected": true,
+    "labsRendererConnected": true,
+    "foreignImportersConnected": true
   },
   "featureEntries": 111,
   "novaDefinitions": 1997,
   "panels": 68,
-  "nativeCommands": 21,
-  "assetBytes": 3503342
+  "nativeCommands": 47,
+  "assetBytes": 3503842
 }
