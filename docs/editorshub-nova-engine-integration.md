@@ -5,6 +5,15 @@ This is internal implementation work toward the user's single full-app request,
 The requirement remains the complete approved EditorsHub mockup interface on
 Nova's engine. No substitute interface or legacy-engine fallback is authorized.
 
+## Subsequent native UI source work
+
+An internal Android Views activity and native timeline now compile with the engine
+components using `compile_bridge.py --include-native-ui`. They use the approved
+mockup assets and data rather than a browser wrapper or the old Nova UI. This is
+an incomplete source port, not an integrated full APK or exact-parity acceptance.
+See [UI source status and release blockers](../toolchain_local/nova_sandbox/ui/README.md).
+The remaining detailed record below describes the earlier component milestone.
+
 ## Code added
 
 `toolchain_local/nova_sandbox/java/com/editorshub/nova/` now contains:

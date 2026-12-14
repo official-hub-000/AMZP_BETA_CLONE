@@ -5,6 +5,19 @@ exact existing EditorsHub mockup interface across the app, including editor,
 timeline and 3D Labs. No legacy EditorsHub-engine fallback. Standalone photo/audio
 editors are out of scope; in-timeline audio and image layers remain.
 
+## Native EditorsHub UI replacement — source port in progress
+
+The supplied sandbox screenshots show Nova's original Home/Profile and an empty
+editor, not the requested EditorsHub interface. A separate native Android Views
+activity now compiles against the Nova adapter, uses the approved fonts/icons and
+palette, and includes Home/navigation, route scaffolding, metadata catalogs and a
+native preview/timeline binding. It is **not registered in the published APK**.
+Whole-app UI parity, media-layer creation, reliable project storage/restore,
+playback/audio, many native panel actions, Labs and export remain incomplete.
+The activity must not replace the working diagnostic build while it cannot save
+projects. No WebView/HTML substitute or legacy renderer is used. See
+[native UI implementation and release gates](toolchain_local/nova_sandbox/ui/README.md).
+
 ## Nova test download — user-reported crash; not recommended
 
 **The user reports that this APK crashes. A supplied API 36 diagnostic report now
