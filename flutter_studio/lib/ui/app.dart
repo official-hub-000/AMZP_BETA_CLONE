@@ -233,6 +233,31 @@ class _StudioHomeState extends State<StudioHome> {
     }
   }
 
+  Future<void> importProjectXml() async {
+    if (importing) return;
+    setState(() => importing = true);
+    try {
+      final scene = await storage.readSceneXml();
+      if (scene == null || !mounted) return;
+      final accept = await showDialog<bool>(context: context, builder: (c) => AlertDialog(
+        title: const Text('Review XML scene'),
+        content: Text('${scene.name}\n${scene.width} × ${scene.height} · ${scene.fps} fps\n${scene.layers.length} shape layers · ${scene.frames} frames\n\nThis converter accepts supported shape geometry and transform animation only. Unsupported layer types, effects and media references reject the whole import rather than silently dropping them. A new independent project will be created; existing drafts will not be replaced.'),
+        scrollable: true,
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Import scene')),
+        ],
+      ));
+      if (accept != true || !mounted) return;
+      await storage.save(scene);
+      if (mounted) await open(scene);
+    } catch (e) {
+      notice('XML import failed; existing drafts were not changed: $e');
+    } finally {
+      if (mounted) setState(() => importing = false);
+    }
+  }
+
   Future<void> restoreProject() async {
     if (importing) return;
     setState(() => importing = true);
@@ -664,6 +689,8 @@ class _StudioHomeState extends State<StudioHome> {
               Navigator.pop(sheetContext);
               if (title == 'Photo, audio or video') {
                 showMedia();
+              } else if (title == 'Project XML') {
+                importProjectXml();
               } else {
                 notice(
                   '$title conversion is not implemented in the independent engine yet. No file was imported.',
@@ -675,7 +702,7 @@ class _StudioHomeState extends State<StudioHome> {
         ),
       const Divider(),
       const Text(
-        'Next-only backup restore below is separate from v174 project importing.',
+        'Project XML currently converts supported shape scenes only. Backup restore below remains separate from legacy project conversion.',
         style: TextStyle(fontSize: 12),
       ),
       ListTile(

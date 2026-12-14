@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 import 'dart:convert';
 import '../engine/mesh3d.dart';
+import '../engine/scene_xml.dart';
 import 'package:flutter/services.dart';
 import '../engine/project.dart';
 import '../engine/portable_scene.dart';
@@ -37,6 +38,13 @@ class StudioStorage {
     if (bytes.length > Mesh3.maxObjBytes)
       throw const FormatException('OBJ exceeds 4 MiB');
     return Mesh3.fromObj(utf8.decode(bytes));
+  }
+
+  Future<StudioProject?> readSceneXml() async {
+    final bytes = await channel.invokeMethod<Uint8List>('readSceneXml');
+    if (bytes == null) return null;
+    if (bytes.length > SceneXml.maxBytes) throw const FormatException('XML exceeds 4 MiB');
+    return SceneXml.decode(utf8.decode(bytes), id: newId());
   }
 
   Future<void> exportFile(String name, String mime, Uint8List bytes) async {

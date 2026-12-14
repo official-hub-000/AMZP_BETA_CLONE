@@ -62,7 +62,7 @@ class SceneRenderer {
       canvas.save();
       canvas.translate(p.x * project.width, p.y * project.height);
       canvas.rotate(p.rotation * math.pi / 180);
-      canvas.scale(p.scale);
+      canvas.scale(p.scale, p.verticalScale);
       final w = layer.width * project.width, h = layer.height * project.height;
       final rect = Rect.fromCenter(center: Offset.zero, width: w, height: h);
       if (layer.mask == LayerMask.ellipse) {
@@ -92,7 +92,7 @@ class SceneRenderer {
           if (mesh != null) MeshRenderer.draw(canvas, rect, mesh, layer.color);
         case LayerKind.rectangle:
           canvas.drawRRect(
-            RRect.fromRectAndRadius(rect, const Radius.circular(16)),
+            RRect.fromRectAndRadius(rect, Radius.circular(layer.cornerRadius)),
             paint,
           );
         case LayerKind.ellipse:
@@ -174,7 +174,7 @@ class SceneRenderer {
       final py =
           (x * project.width * math.sin(rad) +
               y * project.height * math.cos(rad)) /
-          p.scale;
+          p.verticalScale;
       final halfW = layer.width * project.width / 2;
       final halfH = layer.height * project.height / 2;
       if (px.abs() > halfW || py.abs() > halfH || p.opacity <= 0) continue;
@@ -212,7 +212,7 @@ class ScenePainter extends CustomPainter {
       final rect = Rect.fromCenter(
         center: Offset.zero,
         width: l.width * size.width * p.scale,
-        height: l.height * size.height * p.scale,
+        height: l.height * size.height * p.verticalScale,
       );
       canvas.drawRect(
         rect,

@@ -1,5 +1,7 @@
 import 'dart:convert';
 import '../test/fixtures/project_zip.dart';
+import '../test/fixtures/scene_xml.dart';
+import 'package:flutterstudio/engine/scene_xml.dart';
 import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutterstudio/engine/portable_scene.dart';
@@ -19,6 +21,30 @@ import 'package:flutterstudio/ui/editor.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets('XML scene converts and preserves axis scale through native save and portable restore', (tester) async {
+    final storage=StudioStorage();
+    final scene=SceneXml.decode(sceneXmlFixture,id:'999000444');
+    String? restoredId;
+    try {
+      await storage.save(scene);
+      final saved=(await storage.loadProjects()).firstWhere((p)=>p.id==scene.id);
+      expect(saved.encode(),scene.encode());
+      final restored=await storage.restorePortableBytes(await storage.portableBackup(saved));
+      restoredId=restored.id;
+      expect(restored.layers.first.pose.verticalScale,.5);
+      expect(restored.layers.first.cornerRadius,0);
+      expect(restored.id,isNot(scene.id));
+      final frame=await SceneRenderer.rasterize(restored,0,{});
+      try {
+        final data=await frame.toByteData(format:ui.ImageByteFormat.rawRgba);
+        expect(data!.getUint8((45*200+60)*4),255);
+        expect(data.getUint8((30*200+60)*4),0);
+      } finally { frame.dispose(); }
+    } finally {
+      await storage.delete(scene.id);
+      if(restoredId!=null) await storage.delete(restoredId);
+    }
+  });
   testWidgets(
     '3D geometry persists, portable-restores and encodes real H264 frames',
     (tester) async {
