@@ -268,7 +268,7 @@
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->replace(Ljava/lang/String;)V
 
     .line 84
-    const-string v0, "Effect IDs and parameter types passed native parser validation. Keyframe times/curves stay as stored; media references are not copied and cross-layer links are not remapped. AM scenes supply layer effects only, not layer transforms or a full project conversion."
+    const-string v0, "Effect IDs and parameter types passed native parser validation. Keyframe times/curves stay as stored; media references are not copied and cross-layer links are not remapped. AM XML and AE JSON supply layer effects only, not transforms or a full project conversion. AE JSON supports static Tint only; no keyframes, expressions, HDR, LUTs or other plugins."
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->words(Ljava/lang/String;)V
 
@@ -1103,7 +1103,7 @@
     .line 40
     :cond_9f
     :try_start_9f
-    const-string v0, "Choose native presets or AM XML effect stacks"
+    const-string v0, "Choose native/AM XML or AE JSON (static Tint only)"
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->progress(Ljava/lang/String;)V
 

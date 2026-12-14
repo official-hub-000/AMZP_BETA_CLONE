@@ -145,7 +145,7 @@ for name in ['com/alightcreative/app/motion/scene/SceneHolder.java',
              'com/alightcreative/app/motion/scene/Smoothing.java',
              'com/alightcreative/app/motion/scene/KeyableKt.java']:
     sources.append(str(STUDIO/'stubs'/name))
-sources.extend(str(STUDIO/(n+'.java')) for n in ['EditorsHubPresetCodec','EditorsHubPresetEngine'])
+sources.extend(str(STUDIO/(n+'.java')) for n in ['EditorsHubStrictJson','EditorsHubAeJsonTint','EditorsHubPresetCodec','EditorsHubPresetEngine'])
 java=str(Path(jdk4py.JAVA_HOME)/'bin/java')
 android=ROOT/'.local/java_tools/android.jar'
 if (ROOT/'.local/java_tools/ecj.jar').exists() and android.exists():

@@ -76,6 +76,22 @@ class NativePresetContracts(unittest.TestCase):
         self.assertIn('renderer=new SceneThumbnailMaker(',request)
         self.assertIn('still',source)
 
+    def test_ae_json_tint_mapping_is_installed_and_not_general_compatibility(self):
+        source=self.source('EditorsHubAeJsonTint')
+        self.assertIn('static ADBE Tint effect stacks only',source)
+        self.assertIn('if(!"ADBE Tint".equals(source.get("matchName")))',source)
+        self.assertIn('Animated, expression or plugin properties cannot be flattened',source)
+        self.assertIn('HDR/out-of-range AE Tint colors are unsupported',source)
+        self.assertIn('Boolean.toString(!((Boolean)enabled).booleanValue())',source)
+        effect=ET.parse(ROOT/'assets/editorshub_nova/a131c4934e953c9b31a5c5cd.xml').getroot()
+        self.assertIn('EFFECT_ID="'+effect.get('id')+'"',source)
+        self.assertEqual({p.get('id') for p in effect.find('params') if p.tag in ('color','spinner')},
+                         {'mapBlackTo','mapWhiteTo','amountToTint'})
+        codec=self.source('EditorsHubPresetCodec')
+        self.assertIn('EditorsHubAeJsonTint.decode(xml)',codec)
+        self.assertIn('!lower.endsWith(".json")',codec)
+        self.assertIn('static Tint only',self.source('EditorsHubPresetTransfer'))
+
     def test_transport_requires_confirmation_and_never_extracts_zip(self):
         source=self.source('EditorsHubPresetTransfer')
         self.assertIn('EXTRA_ALLOW_MULTIPLE,true',source);self.assertIn('data.getClipData()',source)
@@ -113,7 +129,7 @@ class NativePresetContracts(unittest.TestCase):
         self.assertIn('Render before / after preview',source)
         self.assertIn('without retiming',source)
         self.assertIn('not a converted project',source)
-        self.assertIn('AE, Node and VEGAS files need separate converters',self.source('EditorsHubPresetCodec'))
+        self.assertIn('Binary AE, Node and VEGAS files need separate converters',self.source('EditorsHubPresetCodec'))
 
 
 if __name__=='__main__':unittest.main()

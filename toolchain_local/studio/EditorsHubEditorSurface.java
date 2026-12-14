@@ -23,7 +23,11 @@ public final class EditorsHubEditorSurface {
         if("headerBg".equals(n)&&view instanceof ImageView){ImageView bg=(ImageView)view;if(bg.getImageTintList()==null||bg.getImageTintList().getDefaultColor()!=p.chip)bg.setImageTintList(ColorStateList.valueOf(p.chip));return true;}
         if("layerVisibilityToggle".equals(n)||"layerSelectionCheckmark".equals(n)){if(view instanceof ImageView)((ImageView)view).setImageTintList(ColorStateList.valueOf(p.text));return true;}
         if("shapeThumbnail".equals(n)&&view instanceof ImageView){ImageView icon=(ImageView)view;ColorStateList ink=ColorStateList.valueOf(p.text);if(icon.getImageTintList()==null||icon.getImageTintList().getDefaultColor()!=p.text)icon.setImageTintList(ink);if(view.getParent() instanceof View)((View)view.getParent()).setBackgroundColor(p.high);return true;}
-        if("addPopup".equals(n)||"elementFragmentHolder".equals(n)||"elementLargeFragmentHolder".equals(n)||"quickAddBar".equals(n)||"animatorSettingsList".equals(n)||"effectSettingsList".equals(n)){if(!(view.getBackground() instanceof android.graphics.drawable.ColorDrawable)||((android.graphics.drawable.ColorDrawable)view.getBackground()).getColor()!=p.surface)view.setBackgroundColor(p.surface);}
+        // Fragment hosts are drawn over transport/timeline/FAB even when empty. Painting
+        // them opaque hides the editor. Keep the original transparent host contract;
+        // the appearance walker still themes the actual fragment's child views.
+        if(EditorsHubEditorLayers.transparentHost(n)){if(view.getBackground()!=null)view.setBackground(null);return true;}
+        if("addPopup".equals(n)||"quickAddBar".equals(n)||"animatorSettingsList".equals(n)||"effectSettingsList".equals(n)){if(!(view.getBackground() instanceof android.graphics.drawable.ColorDrawable)||((android.graphics.drawable.ColorDrawable)view.getBackground()).getColor()!=p.surface)view.setBackgroundColor(p.surface);}
         if(!chrome(view))return false;
         int color=view.isEnabled()?p.text:p.muted;
         for(View current=view;current!=null;){if(current.isSelected()||current.isActivated()){color=p.accent;break;}String currentName=name(current);if("elementTabHolder".equals(currentName))break;android.view.ViewParent parent=current.getParent();current=parent instanceof View?(View)parent:null;}

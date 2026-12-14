@@ -9,7 +9,10 @@ The user has offered to perform phone testing; no device acceptance is claimed.
 
 The working branch now adds native before/after **still-preview integration** for
 user effect presets. This is not in the v176 download below. Compilation and host
-checks pass; Android GPU execution is unverified. AE/Node/VEGAS converters and full
+checks pass; Android GPU execution is unverified. Subsequent source work removes
+opaque backgrounds from empty editor fragment hosts (a defect matching the blank
+lower-editor report) and adds **static Tint-only AE JSON** effect-stack conversion.
+Neither change is in the v176 download. Binary AE, Node/VEGAS converters and full
 Nova renderer/light parity remain unimplemented. **No new APK or release has been
 built for this work**, following the request to finish first, then build the full
 app. See [current implementation and remaining gaps](docs/editorshub-native-port-remaining.md).

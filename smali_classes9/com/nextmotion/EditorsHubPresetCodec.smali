@@ -105,6 +105,30 @@
 
     .prologue
     .line 152
+    if-eqz p0, :cond_13
+
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "{"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_13
+
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubAeJsonTint;->decode(Ljava/lang/String;)Ljava/util/ArrayList;
+
+    move-result-object v0
+
+    .line 159
+    :goto_12
+    return-object v0
+
+    .line 153
+    :cond_13
     invoke-static {p0}, Lcom/nextmotion/EditorsHubPresetCodec;->document(Ljava/lang/String;)Lorg/w3c/dom/Document;
 
     move-result-object v0
@@ -117,7 +141,7 @@
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 153
+    .line 154
     const-string v2, "editorshub-preset"
 
     invoke-interface {v0}, Lorg/w3c/dom/Element;->getTagName()Ljava/lang/String;
@@ -128,7 +152,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_21
+    if-eqz v2, :cond_35
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetCodec;->own(Lorg/w3c/dom/Element;)Lcom/nextmotion/EditorsHubPresetCodec$Stack;
 
@@ -136,12 +160,14 @@
 
     invoke-virtual {v1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 158
-    :cond_20
-    return-object v1
+    :cond_33
+    move-object v0, v1
 
-    .line 154
-    :cond_21
+    .line 159
+    goto :goto_12
+
+    .line 155
+    :cond_35
     const-string v2, "scene"
 
     invoke-interface {v0}, Lorg/w3c/dom/Element;->getTagName()Ljava/lang/String;
@@ -152,9 +178,9 @@
 
     move-result v2
 
-    if-eqz v2, :cond_55
+    if-eqz v2, :cond_69
 
-    .line 155
+    .line 156
     invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetCodec;->children(Lorg/w3c/dom/Element;)Ljava/util/ArrayList;
 
     move-result-object v0
@@ -163,19 +189,19 @@
 
     move-result-object v2
 
-    :goto_35
+    :goto_49
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-nez v0, :cond_49
+    if-nez v0, :cond_5d
 
-    .line 156
+    .line 157
     invoke-virtual {v1}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v0
 
-    if-eqz v0, :cond_20
+    if-eqz v0, :cond_33
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -185,8 +211,8 @@
 
     throw v0
 
-    .line 155
-    :cond_49
+    .line 156
+    :cond_5d
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v0
@@ -197,13 +223,13 @@
 
     invoke-static {v0, v3, v1}, Lcom/nextmotion/EditorsHubPresetCodec;->scene(Lorg/w3c/dom/Element;Ljava/lang/String;Ljava/util/ArrayList;)V
 
-    goto :goto_35
+    goto :goto_49
 
-    .line 157
-    :cond_55
+    .line 158
+    :cond_69
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Not an EditorsHub preset or AM scene XML. AE, Node and VEGAS files need separate converters"
+    const-string v1, "Not an EditorsHub preset or AM scene XML. Binary AE, Node and VEGAS files need separate converters; AE JSON supports static Tint exports only"
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
@@ -237,7 +263,7 @@
 
     const/4 v2, 0x0
 
-    .line 161
+    .line 162
     array-length v0, p0
 
     if-le v0, v12, :cond_10
@@ -250,19 +276,19 @@
 
     throw v0
 
-    .line 162
+    .line 163
     :cond_10
     array-length v0, p0
 
     const/4 v1, 0x4
 
-    if-lt v0, v1, :cond_105
+    if-lt v0, v1, :cond_10d
 
     aget-byte v0, p0, v2
 
     const/16 v1, 0x50
 
-    if-ne v0, v1, :cond_105
+    if-ne v0, v1, :cond_10d
 
     const/4 v0, 0x1
 
@@ -270,9 +296,9 @@
 
     const/16 v1, 0x4b
 
-    if-ne v0, v1, :cond_105
+    if-ne v0, v1, :cond_10d
 
-    .line 163
+    .line 164
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
@@ -289,7 +315,7 @@
 
     move v4, v2
 
-    .line 164
+    .line 165
     :cond_32
     :goto_32
     :try_start_32
@@ -301,15 +327,15 @@
 
     if-nez v6, :cond_49
 
-    .line 174
+    .line 175
     invoke-virtual {v5}, Ljava/util/zip/ZipInputStream;->close()V
 
-    .line 175
+    .line 176
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v1
 
-    if-eqz v1, :cond_118
+    if-eqz v1, :cond_120
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -319,7 +345,7 @@
 
     throw v0
 
-    .line 165
+    .line 166
     :cond_49
     add-int/lit8 v4, v4, 0x1
 
@@ -338,7 +364,7 @@
     :try_end_57
     .catchall {:try_start_4f .. :try_end_57} :catchall_57
 
-    .line 174
+    .line 175
     :catchall_57
     move-exception v0
 
@@ -346,7 +372,7 @@
 
     throw v0
 
-    .line 166
+    .line 167
     :cond_5c
     :try_start_5c
     invoke-virtual {v6}, Ljava/util/zip/ZipEntry;->getName()Ljava/lang/String;
@@ -386,7 +412,7 @@
 
     throw v0
 
-    .line 167
+    .line 168
     :cond_80
     const-string v1, "/"
 
@@ -401,14 +427,14 @@
     :goto_88
     if-lt v1, v9, :cond_a2
 
-    .line 168
+    .line 169
     invoke-virtual {v6}, Ljava/util/zip/ZipEntry;->isDirectory()Z
 
     move-result v1
 
     if-nez v1, :cond_32
 
-    .line 169
+    .line 170
     const/high16 v1, 0x200000
 
     invoke-static {v5, v1}, Lcom/nextmotion/EditorsHubPresetCodec;->read(Ljava/io/InputStream;I)[B
@@ -429,7 +455,7 @@
 
     throw v0
 
-    .line 167
+    .line 168
     :cond_a2
     aget-object v10, v8, v1
 
@@ -454,7 +480,7 @@
 
     goto :goto_88
 
-    .line 170
+    .line 171
     :cond_b7
     sget-object v3, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
@@ -462,22 +488,30 @@
 
     move-result-object v3
 
-    .line 172
+    .line 173
     const-string v8, ".xml"
 
     invoke-virtual {v3, v8}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
     move-result v8
 
-    if-nez v8, :cond_ea
+    if-nez v8, :cond_f2
 
     const-string v8, ".ehpreset"
 
     invoke-virtual {v3, v8}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
+    move-result v8
+
+    if-nez v8, :cond_f2
+
+    const-string v8, ".json"
+
+    invoke-virtual {v3, v8}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
     move-result v3
 
-    if-nez v3, :cond_ea
+    if-nez v3, :cond_f2
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -507,8 +541,8 @@
 
     throw v0
 
-    .line 173
-    :cond_ea
+    .line 174
+    :cond_f2
     invoke-static {v6}, Lcom/nextmotion/EditorsHubPresetCodec;->utf8([B)Ljava/lang/String;
 
     move-result-object v3
@@ -525,7 +559,7 @@
 
     const/16 v6, 0x40
 
-    if-le v3, v6, :cond_119
+    if-le v3, v6, :cond_121
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -534,14 +568,14 @@
     invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
     throw v0
-    :try_end_105
-    .catchall {:try_start_5c .. :try_end_105} :catchall_57
+    :try_end_10d
+    .catchall {:try_start_5c .. :try_end_10d} :catchall_57
 
-    .line 177
-    :cond_105
+    .line 178
+    :cond_10d
     array-length v0, p0
 
-    if-le v0, v3, :cond_110
+    if-le v0, v3, :cond_118
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -551,7 +585,7 @@
 
     throw v0
 
-    :cond_110
+    :cond_118
     invoke-static {p0}, Lcom/nextmotion/EditorsHubPresetCodec;->utf8([B)Ljava/lang/String;
 
     move-result-object v0
@@ -560,10 +594,10 @@
 
     move-result-object v0
 
-    :cond_118
+    :cond_120
     return-object v0
 
-    :cond_119
+    :cond_121
     move v3, v1
 
     goto/16 :goto_32

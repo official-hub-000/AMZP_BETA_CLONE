@@ -143,7 +143,7 @@
 
     const-string v1, "Import presets / AM effect stacks"
 
-    const-string v2, "Multiple native preset XMLs or ZIP. Each AM layer becomes its own effect-stack preset, not a converted project."
+    const-string v2, "Native/AM XML, AE JSON (static Tint only), or ZIP. Layer effects only, not a converted project."
 
     new-instance v3, Lcom/nextmotion/EditorsHubPresetLibrary$2;
 

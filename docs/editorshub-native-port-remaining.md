@@ -56,7 +56,7 @@ composition/time and not assume source/host tests establish visual equivalence.
 | Area | Current gap / required implementation |
 |---|---|
 | AE `.ffx` / `.aep` | Bounded binary readers plus property/effect mapping, keyframe interpolation, units, expressions/plugin rejection or execution, and layer/media/scene conversion. Recognition of `RIFX` is not conversion. |
-| AE JSON | An explicit supported exporter schema and translation of its properties/curves into installed native effect types; arbitrary AE JSON is not one format. |
+| AE JSON | Static `ADBE Tint` effect-stack conversion is now implemented for the explicitly documented v1 JSON shape below. Other effects, animation, expressions, LUT/HDR data and general project conversion remain unsupported. |
 | Node Video `.nv` | Package/project decoding, graph/node/texture/timing translation and a renderer for operations the native engine lacks. Accepting the extension or extracting a ZIP is not sufficient. |
 | VEGAS `.sfpreset` | A real format reader and plugin/parameter translation; no plaintext `.sfpreset` implementation was located in the searched donor Java/smali sources. That search result does not prove no encoded implementation exists. |
 | Full Nova renderer | Specialized/multipass render stages, extra texture inputs and custom uniforms, extended parameter schemas and specialized simulation/mesh passes still exceed the current native single-pass adapter. |
@@ -84,8 +84,11 @@ Concrete inspected examples from donor revision
 - `docs/nova-native-build-report.json` retains exact per-effect adapter rejection
   reasons. They are not reclassified as supported by adding a preview action.
 
-No real AE/Node/VEGAS sample corpus or expected reference renders have been
-provided. Format/renderer implementation can continue from source, but calling
+No reference-verified AE/Node/VEGAS compatibility corpus or expected reference
+renders have been provided. During the later inspection, six real donor `.nv`
+mini-projects were located under `assets/nodevideo-minis/` (including JSON graphs,
+`DataEffect` paths and `$id`/`$ref` objects). They are source material for a future
+Node reader/renderer port, not proof that any of these projects now converts. Format/renderer implementation can continue from source, but calling
 full compatibility accepted also requires fixtures with known parameter, timing,
 media and visual outcomes. A user's willingness to phone-test is not a substitute
 for implementing the missing readers/renderer.
@@ -120,3 +123,109 @@ the new engine/state suites), plus the separate 50 Python Nova/adapter/preset
 contracts. The historical v174-only package validator was not relabeled or used
 as validation of this unpublished source. The original APK and published release
 are unchanged; no new Android build/install/runtime result is claimed.
+
+## Subsequent source work: blank lower editor and first AE JSON subset
+
+### Editor occlusion repair
+
+The native editor XML places `elementLargeFragmentHolder` **after** playBar,
+timeline, the Add button and overflow in drawing order, and anchors it from the
+playBar to the screen bottom. These hosts remain visible even when empty. The
+appearance pass previously set their backgrounds to the opaque theme surface.
+This independently reproducible source defect explains how an otherwise intact
+lower editor can be completely painted over; it matches the blank-area report.
+It is not proof that every preview/render issue on the user's device has the same
+cause.
+
+`EditorsHubEditorLayers.transparentHost` now identifies only the two exact native
+fragment-host IDs. `EditorsHubEditorSurface.style` clears their backgrounds and
+returns before generic recoloring. The appearance walker still traverses and
+themes actual child fragments. Nothing forces visibility, removes children,
+changes constraints/size, takes over input, or replaces native callbacks. Native
+SurfaceView/media pixels are not repainted. This restores the original transparent
+host contract, not a fake replacement timeline or screenshot overlay.
+
+### AE JSON static Tint effect-stack conversion
+
+`EditorsHubStrictJson` is a bounded strict JSON parser: 2 MiB character cap (the
+transport enforces the byte cap), depth 64, 40,000 value nodes, 256 KiB strings,
+finite numeric values, checked surrogate pairs, cancellation, duplicate-key and
+trailing-data rejection. It never constructs objects from `$type` or executes
+scripts. XML and JSON ZIP members share the existing expanded-byte/count/path
+budgets; a partly unsupported archive is rejected, not silently partially saved.
+
+`EditorsHubAeJsonTint` converts a narrowly defined v1 AeExport-shaped JSON document:
+
+```json
+{
+  "app": "After Effects",
+  "version": 1,
+  "layers": [{
+    "name": "Tint example",
+    "effects": [{
+      "matchName": "ADBE Tint",
+      "enabled": true,
+      "params": [
+        {"matchName":"ADBE Tint-0001","prop":{"dims":4,"static":[0,0,0,1]}},
+        {"matchName":"ADBE Tint-0002","prop":{"dims":4,"static":[1,1,1,1]}},
+        {"matchName":"ADBE Tint-0003","prop":{"dims":1,"static":[75]}}
+      ]
+    }]
+  }]
+}
+```
+
+This example is synthetic, not an imported user file or a reference render.
+`Adobe After Effects` is also accepted as the `app` string. Unknown fields are
+rejected except documented AeExport metadata: root `comp`; layer `index`,
+`inPoint`, `outPoint`, `startTime`, `transform`, `timeRemap`, `frameBlending`,
+`stretch`; effect `name`; parameter `name`/`index`; property `min`/`max`.
+These project/layer metadata are not applied: this route imports **effects only**
+and the confirmation says so. Each layer must contain a supported nonempty effect
+stack. No layer, effect, or unsupported animation is silently skipped.
+
+Mapping to the installed native Tint asset uses the donor's explicit match-name
+mapping in `pg.smali`: `ADBE Tint-0001` → `mapBlackTo`, `-0002` → `mapWhiteTo`,
+`-0003` → `amountToTint`. Map RGB is rounded to 8-bit (the donor Tint shader uses
+8-bit map colors); map alpha is ignored/opaque as in Tint semantics. Amount stays
+0–100; out-of-range/HDR colors are rejected. Disabled effects retain a native
+`hidden` flag. Effects and layers retain order/separation. Source IDs/display names
+are not substituted for the native registry ID.
+
+Supported properties are **static only**. Nonempty `keys`, curves, `looks`, plugin
+blocks, expressions or LUTs are rejected, as are unknown effect/parameter IDs,
+missing/duplicate parameters, malformed dimensions and schema versions. This does
+not import `.ffx`/`.aep`, arbitrary AE JSON, other AE effects, transforms, media or
+full projects. Node/VEGAS files and Nova renderer/light parity are still missing.
+The parser is not itself a renderer or a foreign plugin implementation.
+
+The existing preset importer invokes this conversion before native effect/type
+validation and batch confirmation/storage. Preset import UI names the static-Tint
+restriction explicitly. There is no extra permission, network path, registry
+replacement or project-data migration.
+
+### Latest checks and release status
+
+- Compilation Java → DEX → smali succeeded.
+- **62** actual bounded-JSON/Tint conversion assertions, including malformed input,
+  exact native ID/values/disabled flags, layers/order, and atomic rejection of
+  unsupported mixed XML/JSON ZIP content. Fixtures are synthetic; not AE runtime
+  or full foreign-file compatibility acceptance.
+- **17** actual Java fragment-host policy assertions; **55** source/Z-order model
+  checks for the blank lower editor. Not Android screenshot comparison.
+- Full current sweep: **32/32 host/source suites**, plus **51** Python
+  inventory/adapter/preset contracts. The historical v174 APK validator is excluded,
+  not repurposed to claim new package acceptance.
+- Native linkage: **245** method-descriptor/access/static-instance checks and
+  **587** class/interface invocation-kind checks.
+- No Android device/emulator execution, installed-data update, new APK, release or
+  full-completion claim. Published v176 is unchanged and contains neither this
+  repair nor this converter nor the preceding native preset-preview integration.
+
+Additional checks:
+
+```sh
+PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/studio/tests/editor_layers.sh
+python3 toolchain_local/studio/tests/editor_occlusion_regressions.py
+PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/studio/tests/ae_json_tint.sh
+```
