@@ -1,11 +1,12 @@
-# EditorsHub v174 independent rebuild — current contract
+# EditorsHub v174 rebuild — current contract
 
 ## User correction (authoritative)
 
 The user rejected the Aurea-derived preview and the mixed Aurea Home/v174 editor
 contract. **EditorsHub v174 is now the visual and workflow reference throughout**:
-every screen, layout, control and existing workflow. The user explicitly chose to
-keep the independent Flutter/new engine rather than reuse the v174 native engine.
+every screen, layout, control and existing workflow. The user's latest architecture decision is **Flutter UI with reuse of the
+legacy Java/Kotlin/Dex/JNI engine**, superseding the earlier independent-engine
+choice. See `flutter-legacy-hybrid.md` for the current integration boundary.
 The original package and drafts must remain untouched. English EditorsHub branding
 and removal of Community/Profile remain standing requirements.
 
@@ -27,10 +28,17 @@ presenting a catalog or recognizing a file signature.
 - `EditorsHubImports.java` and linked legacy import entry points: required import
   workflow, not implementation of conversion in the new engine.
 
-These are presentation/behavior references only. The legacy native engine is not
-linked, embedded or launched by the Flutter rebuild.
+The retained sources now also inform the authorized native-engine connection.
+The bridge source has been added, but an initialized legacy host is not yet
+embedded in a combined Flutter APK. The independent app described below remains
+an earlier implementation/test lane, not the new target engine architecture.
 
-## Shell foundation — implemented, not full parity
+## Existing independent lane — implemented, not full parity
+
+The following sections describe the preserved independent implementation, not a
+claim that the authorized hybrid host is already assembled.
+
+### Shell foundation
 
 - Four bottom tabs: **Home / Tools / Settings / About**. Tools is no longer a
   separate pushed screen from Home. No Community/Profile screens.
