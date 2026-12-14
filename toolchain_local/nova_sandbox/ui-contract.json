@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "entry": "design-proposals/studio.html",
+  "engine": "Nova 0.1118.0",
+  "legacyEditorsHubEngineAllowed": false,
+  "authority": "Existing composed EditorsHub studio mockup. No substitute design; viewer chrome and simulated processing are not app features.",
+  "stylesheetOrder": [
+    "aurea-reference/reference.css",
+    "aurea-reference/fidelity.css",
+    "aurea-reference/editorshub.css",
+    "aurea-reference/creation.css",
+    "aurea-reference/labs-accurate.css",
+    "aurea-reference/full-fidelity.css",
+    "aurea-reference/feature-details.css"
+  ],
+  "scriptOrder": [
+    "aurea-reference/inventory.js",
+    "aurea-reference/reference.js",
+    "aurea-reference/editorshub.js",
+    "aurea-reference/creation.js",
+    "aurea-reference/polish.js",
+    "aurea-reference/app-evidence.js",
+    "aurea-reference/labs-accurate.js",
+    "aurea-reference/source-accuracy.js",
+    "aurea-reference/full-audit.js",
+    "aurea-reference/full-fidelity.js",
+    "aurea-reference/detail-evidence.js",
+    "aurea-reference/feature-details.js"
+  ],
+  "sourceHashes": {
+    "design-proposals/studio.html": "e835cae98118435ce7d83ee0d28c464bc0fea66db3ee9f2a785d8b27c5c38550",
+    "design-proposals/aurea-reference/reference.css": "2c8bc80b3fa6a8aced232eb7e61c7718968e2142ca445914a45e81776d42f906",
+    "design-proposals/aurea-reference/fidelity.css": "eddf9166cd939454694263d18fdd8a03d9454c76e39c49d11862ee0b313f6e72",
+    "design-proposals/aurea-reference/editorshub.css": "f4fe396b97a8996c4ed2baefce05bc4393c31fecac5df5ae1159e3bc0a65ad3c",
+    "design-proposals/aurea-reference/creation.css": "d2413ff38d59f9167a0eb9ff65a246b7a55877505f17c9c0b37879637832b5c6",
+    "design-proposals/aurea-reference/labs-accurate.css": "ead8f82a2e86a6159e90e325e13094f589a6ca98c5114d9c9b59e3eab68d2c65",
+    "design-proposals/aurea-reference/full-fidelity.css": "69c404a115563c44e5324709d11756d1536b61aebcf451bd589b64c1452c631d",
+    "design-proposals/aurea-reference/feature-details.css": "cf33296c2021001958b61c12d8db20b69c372d346e08054235193eb4eb1eaf60",
+    "design-proposals/aurea-reference/inventory.js": "ecaa01965d1e8b9644c16c73449310abdfa10ecd8a4964596d14564d4fdf5ca6",
+    "design-proposals/aurea-reference/reference.js": "f5d444327e8075fe81d65916b3ff4e85ae60fdac5f62e62fdacace95567f9232",
+    "design-proposals/aurea-reference/editorshub.js": "aeafa4874cb32d9011769d92301e03bf5cf19404c58c6d3a534bb285a2f4896e",
+    "design-proposals/aurea-reference/creation.js": "247b2e0460cccc9e2c8a09abc478de4fd1b4914eb55e956c0f7a428e52eb4a0c",
+    "design-proposals/aurea-reference/polish.js": "6d85ae5339d1ffe7763f22bd97e264c2aaac51f594c24efdfe30e7735dd994c8",
+    "design-proposals/aurea-reference/app-evidence.js": "17e64f05dde356f47b7cbbad020c6540e3229124d2e4176e2dcb6881c751ff0d",
+    "design-proposals/aurea-reference/labs-accurate.js": "fe9a554d1eb2fce66d4bfbc338239f2d8fe1fe1ff5a732e1922219644534bd02",
+    "design-proposals/aurea-reference/source-accuracy.js": "e3ae8c29b04753aa505e9743033a8c2fc75fe592b01f1955b5053d322642f4c4",
+    "design-proposals/aurea-reference/full-audit.js": "c14284a6348d0e87b559080982d6032c1bf229fe711dc227f5bcb83b10e4e04d",
+    "design-proposals/aurea-reference/full-fidelity.js": "f4e3efb1b456d6aeb3e72c76d35d11c4025bcbd38c4c0a469ea217437deb6066",
+    "design-proposals/aurea-reference/detail-evidence.js": "cbd3c7f7ba76df3d91cb3161a63b8fbff3bb80896aaabcee43854ca007db290f",
+    "design-proposals/aurea-reference/feature-details.js": "0aac3249117c3aa3c3558ce7ae6229f15ebf066edd0195c2a22f6d68340179d0",
+    "toolchain_local/studio/reference/final-contract.json": "af919d4e54426773b514456fa077aebf351ef8bc478a17336415e2ec8102747f",
+    "toolchain_local/studio/mockup_icon_manifest.json": "ecc52a712f7b3b0d6ef310df40a05a7f6ea4299ebdc6a6c04c0d75944e45682d",
+    "toolchain_local/studio/mockup_typography_manifest.json": "8d35a3b3b80d71eaad72172b75b185bb2aaa9edf11d797fc05a7255e51dc1b24"
+  },
+  "excludedWorkspaces": [
+    "standalone photo editor",
+    "standalone audio editor"
+  ],
+  "retainedMediaCapabilities": [
+    "image layers in video",
+    "audio tracks in video",
+    "music trim and synchronization"
+  ],
+  "uiImplementationStatus": "Not yet implemented on Nova; source-locked only",
+  "forbiddenShortcuts": [
+    "Nova UI behind a redesigned home presented as finished",
+    "WebView mockup standing in for engine integration",
+    "legacy EditorsHub renderer fallback",
+    "claiming visual parity from source hashes"
+  ],
+  "acceptanceSurfaces": [
+    "home and four-tab navigation",
+    "project creation and link/file imports",
+    "projects and media library",
+    "tools directory and settings",
+    "editor header and preview transport",
+    "timeline layers and keyframes",
+    "layer/text/drawing/effect panels",
+    "render export and progress",
+    "3D Labs viewport/object/camera/light panels"
+  ],
+  "knownReferenceGaps": [
+    "Composed About function requires explicit design resolution before exact-parity acceptance."
+  ]
+}

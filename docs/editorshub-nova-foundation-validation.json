@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "PASS: package-only; NOT Android acceptance",
+  "package": "com.editorshub.nova.sandbox",
+  "label": "EditorsHub Nova Lab",
+  "network": "INTERNET permission absent",
+  "referenceSha256": "839fd7653eb717debd25f4104e27e23be73488ecb5d12f6b1835d99404641553",
+  "apkSha256": "f09e052d66943fc15c3cbe1cf90ccc3c84cbfd8fdac636076a6dcff75370a133",
+  "apkBytes": 252467057,
+  "signerSha256": "c13de7f41ee931447e1469cff7740505aa8fe74ef306eecb5a1ff1c3cc6b47c1",
+  "changedPayloadEntries": [
+    "AndroidManifest.xml"
+  ],
+  "preservedEntryCount": 4399,
+  "preservedDex": [
+    "classes.dex",
+    "classes2.dex"
+  ],
+  "preservedNativeLibraries": 24,
+  "preservedEffectDefinitions": 1851,
+  "permissions": [
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.FOREGROUND_SERVICE",
+    "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+    "android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING",
+    "android.permission.MODIFY_AUDIO_SETTINGS",
+    "android.permission.POST_NOTIFICATIONS",
+    "android.permission.POST_PROMOTED_NOTIFICATIONS",
+    "android.permission.READ_EXTERNAL_STORAGE",
+    "android.permission.READ_MEDIA_AUDIO",
+    "android.permission.READ_MEDIA_IMAGES",
+    "android.permission.READ_MEDIA_VIDEO",
+    "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.RECORD_AUDIO",
+    "android.permission.WAKE_LOCK",
+    "android.permission.WRITE_EXTERNAL_STORAGE",
+    "com.android.vending.BILLING",
+    "com.editorshub.nova.sandbox.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+  ],
+  "androidExecuted": false,
+  "mockupUiImplemented": false,
+  "openRisks": [
+    "Modified-distribution hooks retained, not security-cleared",
+    "New identity/signature may affect startup, providers and project/export code",
+    "Original resource-table package retained; dynamic resource lookup untested",
+    "Cloud/link services intentionally unavailable in offline foundation",
+    "Shared/public storage paths may overlap other apps; private storage has separate identity",
+    "Original Nova UI remains; mockup replacement has not started"
+  ]
+}

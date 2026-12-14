@@ -1,3 +1,23 @@
+# Active direction: EditorsHub mockup interface on Nova's engine
+
+The user has authorized starting a **separate Nova-based application** with the
+exact existing EditorsHub mockup interface across the app, including editor,
+timeline and 3D Labs. No legacy EditorsHub-engine fallback. Standalone photo/audio
+editors are out of scope; in-timeline audio and image layers remain.
+
+The first [isolated foundation milestone](docs/editorshub-nova-foundation.md) now
+builds/signs an internal offline package under `com.editorshub.nova.sandbox`, with
+both original DEX files and all other non-manifest payloads preserved. **27 tests
+and compiled-package validation passed. No Android execution.** The actual
+mockup UI is **not yet implemented on Nova**; original Nova UI remains in this
+internal artifact. Modified-distribution hooks and runtime identity changes are
+open review/testing risks. No new release was published. Existing EditorsHub app
+source and its drafts were not modified.
+
+The v177 material below is **historical**, not the new app or its completion.
+
+---
+
 # EditorsHub — native v177 editor repair and limited Tint imports
 
 **The complete requested AE/Node/VEGAS/Nova renderer port is still unfinished.**
