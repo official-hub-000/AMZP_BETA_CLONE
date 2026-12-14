@@ -47,14 +47,17 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           python3 - <<'PYTHON'
-          import base64,gzip,json,os
+          import base64,gzip,json,os,subprocess
           from pathlib import Path
           files={str(p):p.read_text() for p in [*Path('lib').rglob('*.dart'),*Path('test').rglob('*.dart'),*Path('integration_test').rglob('*.dart'),Path('pubspec.lock')]}
           packed=base64.b64encode(gzip.compress(json.dumps(files).encode())).decode()
-          assert len(packed)<65000
-          Path('formatted-check.json').write_text(json.dumps({'name':'Flutter formatted source','head_sha':os.environ['GITHUB_SHA'],'status':'completed','conclusion':'success','output':{'title':'Formatted source snapshot','summary':'Gzipped base64 JSON of public project sources for reproducible local formatting. No runtime data.','text':packed}}))
+          chunks=[packed[i:i+60000] for i in range(0,len(packed),60000)]
+          print('Formatted source transport:',len(packed),'base64 bytes in',len(chunks),'parts')
+          for index,chunk in enumerate(chunks):
+              suffix='' if len(chunks)==1 else ' part '+str(index+1)+' of '+str(len(chunks))
+              Path('formatted-check.json').write_text(json.dumps({'name':'Flutter formatted source'+suffix,'head_sha':os.environ['GITHUB_SHA'],'status':'completed','conclusion':'success','output':{'title':'Formatted source snapshot','summary':'Concatenate numbered parts, decode base64 and gunzip JSON of public project sources. No runtime data.','text':chunk}}))
+              subprocess.run(['gh','api','repos/'+os.environ['GH_REPO']+'/check-runs','--method','POST','--input','formatted-check.json','--silent'],check=True)
           PYTHON
-          gh api "repos/$GH_REPO/check-runs" --method POST --input formatted-check.json --silent
       - uses: actions/upload-artifact@v4
         with:
           name: formatted-flutter-source
