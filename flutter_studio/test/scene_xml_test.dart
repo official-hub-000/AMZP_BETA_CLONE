@@ -127,6 +127,14 @@ void main() {
       expect(scaled.verticalScale, 1);
     },
   );
+  test('unsupported envelope and size/radius combinations never silently change shape', () {
+    expect(() => SceneXml.decode('<project><other/>$sceneXmlFixture</project>',id:'123'),throwsFormatException);
+    expect(() => SceneXml.decode('''<scene width="200" height="100" fps="10"><shape s=".roundrect" endTime="1000">
+      <property name="size"><kf t="0" v="40,20"/><kf t="1" v="80,40"/></property>
+      </shape></scene>''',id:'123'),throwsFormatException);
+    final wrapped=SceneXml.decode('<project>$sceneXmlFixture</project>',id:'123');
+    expect(wrapped.layers.length,2);
+  });
   test('native XML picker validates/cancels without saving any file', () async {
     Uint8List? bytes;
     final calls = <String>[];

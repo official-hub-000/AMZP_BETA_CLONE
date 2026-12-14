@@ -45,6 +45,13 @@ class SceneXml {
     }
     if (scenes.length != 1) throw const FormatException('Expected exactly one scene; nested/multiple scenes are not supported');
     final scene = scenes.single;
+    final root = document.rootElement;
+    if (!identical(root, scene)) {
+      if (_tag(root) != 'project' || root.attributes.isNotEmpty ||
+          root.childElements.length != 1 || !identical(root.childElements.single, scene)) {
+        throw const FormatException('Unsupported XML project envelope');
+      }
+    }
     _onlyAttributes(scene, {'width','height','exportwidth','exportheight','fps','title','totaltime','bgcolor','version'});
     final width = _integer(_attr(scene, 'width') ?? _attr(scene, 'exportwidth') ?? '', 16, 3840, 'Scene width');
     final height = _integer(_attr(scene, 'height') ?? _attr(scene, 'exportheight') ?? '', 16, 3840, 'Scene height');
@@ -112,6 +119,9 @@ class SceneXml {
       final radius = radiusProperty?.at(0).first ?? (shape == '.roundrect' ? 16.0 : 0.0);
       if (radius < 0 || radius > 3840) throw const FormatException('Invalid shape corner radius');
       final size = geometry['size'] ?? _Property.fixed([200,200]);
+      if (size.animated && kind == LayerKind.rectangle && radius != 0) {
+        throw const FormatException('Animated size with fixed rounded corners cannot be converted without changing geometry');
+      }
       final baseSize = size.at(0);
       if (baseSize.any((v) => v < 1 || v > 4 * math.max(width,height))) throw const FormatException('Unsupported shape dimensions');
       if (baseSize[0] / width > 4 || baseSize[1] / height > 4 || baseSize[0] / width < .01 || baseSize[1] / height < .01) {
