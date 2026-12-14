@@ -1,5 +1,5 @@
 {
-  "observedEpoch": 1797186079.312159,
+  "observedEpoch": 1797218249.034352,
   "workers": [
     {
       "pid": 301310,
@@ -28,7 +28,7 @@
       "modernApi": false
     },
     {
-      "pid": 339736,
+      "pid": 477347,
       "script": "native_library.py",
       "apps": [],
       "waitForLock": false,
@@ -109,12 +109,13 @@
         "queueState": "running",
         "attemptStates": {
           "discovered_set_processed": 18,
+          "incomplete": 6,
           "running": 1
         },
         "fullRecoveryVerified": false,
         "functionLedgerStates": {
-          "recovered": 1167,
-          "no_pseudocode": 13
+          "recovered": 3817,
+          "no_pseudocode": 64
         }
       }
     },
@@ -150,12 +151,12 @@
       "native": {
         "queueState": "queued",
         "attemptStates": {
-          "discovered_set_processed": 17
+          "discovered_set_processed": 23
         },
         "fullRecoveryVerified": false,
         "functionLedgerStates": {
-          "recovered": 178,
-          "no_pseudocode": 5
+          "recovered": 244,
+          "no_pseudocode": 8
         }
       }
     },
@@ -226,11 +227,11 @@
         "attemptStates": {
           "data_container_not_elf": 2,
           "discovered_set_processed": 7,
-          "incomplete": 10
+          "incomplete": 15
         },
         "fullRecoveryVerified": false,
         "functionLedgerStates": {
-          "recovered": 3209,
+          "recovered": 3512,
           "no_pseudocode": 42
         }
       }
@@ -265,6 +266,6 @@
       }
     }
   },
-  "checkpointStoreBytes": 28474,
+  "checkpointStoreBytes": 660330,
   "warning": "Counts describe attempts and heuristic function discovery, not correct original-source recovery. Liveness is only true at observation time."
 }

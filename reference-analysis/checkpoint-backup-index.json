@@ -599,6 +599,53 @@
           "sha256": "29907b8ad42c27d936e486811fd12b35d2efbf38301c8074df4c15bb19e2af73"
         }
       ]
+    },
+    {
+      "batch": "008",
+      "privateDriveFileName": "EditorsHub-reference-checkpoints-008.zip",
+      "bytes": 307574,
+      "md5": "1ffab7be762f6f904f3d8991f3270918",
+      "sha256": "86b21c34a876d89220c5ec4364def3370897b5a872222cdb4d3146feca2317a0",
+      "sizeAndChecksumVerified": true,
+      "permissionsVerified": "owner only",
+      "members": [
+        {
+          "path": "reference-checkpoints/lightroom-arm64-v8a-libabsl_flags_commandlineflag.so.zip",
+          "bytes": 2652,
+          "sha256": "12089e34dfa30eaaf119558b620cc99b3f8fad1f028fba3e7431bc1c0da52185"
+        },
+        {
+          "path": "reference-checkpoints/lightroom-arm64-v8a-libabsl_random_seed_gen_exception.so.zip",
+          "bytes": 2030,
+          "sha256": "8b48e12d07f3843a23fd1a9739b49fb73c1eb8b7ef0aefb76cbe59f54a29ea28"
+        },
+        {
+          "path": "reference-checkpoints/nova-arm64-v8a-libPhantomPatcher.so.zip",
+          "bytes": 25822,
+          "sha256": "7b4302de98bb592161c3618eb4ed8a96c0507efa7dda4ae5a27e0e76a25af2b7"
+        },
+        {
+          "path": "reference-checkpoints/nova-arm64-v8a-libc++_shared.so.zip",
+          "bytes": 76922,
+          "sha256": "c01221619a0ac6f8123b054fcdc5c3ad7810064677cf2c7255f15a67e4543aa9"
+        },
+        {
+          "path": "reference-checkpoints/nova-armeabi-v7a-libdiscord_partner_sdk.so.zip",
+          "bytes": 875,
+          "sha256": "4aa61dfdf48d0026c2eb1db370bc2b6747021335d059c457f2487a3b36344264"
+        },
+        {
+          "path": "reference-checkpoints/picsart-armeabi-v7a-libgifencoder.so.zip",
+          "bytes": 100980,
+          "sha256": "051da9326e8a091eebf055296135008cb69089f2062e6dd2999c49280520ff67"
+        },
+        {
+          "path": "reference-checkpoints/picsart-armeabi-v7a-libgifimage.so.zip",
+          "bytes": 95223,
+          "sha256": "488b105a718c2e0e74597b67da01194fa41c172660c5fbbc6ddd4d82480c60d8"
+        }
+      ],
+      "verifiedEpoch": 1797216954.7112675
     }
   ]
 }

@@ -69,4 +69,6 @@ project samples are not available; synthetic tests do not establish compatibilit
 
 Each migrated screen must be checked at phone/short-window sizes, dark/light,
 large text and Android runtime, then behavior checked with actual saved data.
-0.6 test evidence does not validate the new shell; see its dedicated CI run.
+0.6 test evidence does not validate the new shell. The 0.7 correction passed 63
+widget/engine and four Android tests; see `flutter-studio-0.7.0-validation.md`
+for the exact successful source/run/artifact, rendered captures and limits.

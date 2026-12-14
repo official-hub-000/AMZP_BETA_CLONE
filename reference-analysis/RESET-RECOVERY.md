@@ -108,3 +108,15 @@ After changing recovery scripts, upload a fresh small catalog as well as pushing
 source. Do not publish user media, diagnostic archives or decompiled proprietary
 code into this public repository. No cloud-compute service or always-on worker
 has been provisioned.
+
+## Newer incremental checkpoints
+
+- 007: two owner-only Drive bundles, 100,661,343 bytes combined, 24 exact
+  checkpoint archives, with matching server size/MD5. Public member hashes are in
+  `checkpoint-backup-index.json`; private file mapping remains ignored.
+- 008: `EditorsHub-reference-checkpoints-008.zip`, 307,574 bytes, seven exact
+  checkpoint archives, MD5 `1ffab7be762f6f904f3d8991f3270918` matched remotely;
+  permission listing contained only the owner. Restore after 005/006/007 while
+  comparing any repeated paths, never overwrite a newer version blindly.
+- These snapshots do not cover worker output produced after their member hashes
+  were recorded. Keeping workers live does not establish continuous replication.

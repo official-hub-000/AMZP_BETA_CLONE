@@ -383,10 +383,130 @@
       "checkpoint": "reference-checkpoints/picsart-arm64-v8a-libpl_droidsonroids_gif.so.zip"
     },
     ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libgifencoder.so": {
-      "status": "running",
+      "status": "incomplete",
       "startedEpoch": 1797186042.54079,
       "inputSha256": "32af2e95597d2af3226665c166fc63c8065c209e533db4f292110095105ca511",
-      "output": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libgifencoder.so.analysis"
+      "output": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libgifencoder.so.analysis",
+      "exitCode": "timeout",
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libgifencoder.so",
+        "phase": "decompiling",
+        "complete": false,
+        "startedEpoch": 1797186043.2644756,
+        "discoveredFunctions": 927,
+        "processed": 840,
+        "recovered": 832,
+        "failed": 8,
+        "updatedEpoch": 1797216383.4260082
+      },
+      "endedEpoch": 1797216383.5330808,
+      "checkpoint": "reference-checkpoints/picsart-armeabi-v7a-libgifencoder.so.zip"
+    },
+    ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libgifimage.so": {
+      "status": "incomplete",
+      "startedEpoch": 1797216565.1166973,
+      "inputSha256": "0a10e184300cfbc64a770f872ddbd9c5185fa10f26d960ddc809f2fdb39dedc3",
+      "output": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libgifimage.so.analysis",
+      "exitCode": "timeout",
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libgifimage.so",
+        "phase": "decompiling",
+        "complete": false,
+        "startedEpoch": 1797216565.876549,
+        "discoveredFunctions": 1450,
+        "processed": 631,
+        "recovered": 614,
+        "failed": 17,
+        "updatedEpoch": 1797216744.9688268
+      },
+      "endedEpoch": 1797216745.1666732,
+      "checkpoint": "reference-checkpoints/picsart-armeabi-v7a-libgifimage.so.zip"
+    },
+    ".local/reference_recovery/picsart/native/lib/arm64-v8a/libgifencoder.so": {
+      "status": "incomplete",
+      "startedEpoch": 1797216927.3148158,
+      "inputSha256": "febf6e8b4bccb7d517793204c2116ea08cec0f5f9bff2de6f6d34909e16918eb",
+      "output": ".local/reference_recovery/picsart/native/lib/arm64-v8a/libgifencoder.so.analysis",
+      "exitCode": "timeout",
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/arm64-v8a/libgifencoder.so",
+        "phase": "decompiling",
+        "complete": false,
+        "startedEpoch": 1797216928.15204,
+        "discoveredFunctions": 599,
+        "processed": 399,
+        "recovered": 379,
+        "failed": 20,
+        "updatedEpoch": 1797217107.2584794
+      },
+      "endedEpoch": 1797217107.3610396,
+      "checkpoint": "reference-checkpoints/picsart-arm64-v8a-libgifencoder.so.zip"
+    },
+    ".local/reference_recovery/picsart/native/lib/arm64-v8a/libgifimage.so": {
+      "status": "incomplete",
+      "startedEpoch": 1797217289.173544,
+      "inputSha256": "9f605249728da7091569772a38a4dde298ed48e1e73fed3da0e4b662ef38715c",
+      "output": ".local/reference_recovery/picsart/native/lib/arm64-v8a/libgifimage.so.analysis",
+      "exitCode": "timeout",
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/arm64-v8a/libgifimage.so",
+        "phase": "decompiling",
+        "complete": false,
+        "startedEpoch": 1797217289.9448218,
+        "discoveredFunctions": 900,
+        "processed": 425,
+        "recovered": 424,
+        "failed": 1,
+        "updatedEpoch": 1797217469.096182
+      },
+      "endedEpoch": 1797217469.2210815,
+      "checkpoint": "reference-checkpoints/picsart-arm64-v8a-libgifimage.so.zip"
+    },
+    ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libnative-imagetranscoder.so": {
+      "status": "incomplete",
+      "startedEpoch": 1797217651.5523329,
+      "inputSha256": "40905f1c50315f66362a8e10e2ac19d1df62c3f1800bc2ee639047d09c9f1bd9",
+      "output": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libnative-imagetranscoder.so.analysis",
+      "exitCode": "timeout",
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libnative-imagetranscoder.so",
+        "phase": "decompiling",
+        "complete": false,
+        "startedEpoch": 1797217652.3180447,
+        "discoveredFunctions": 1854,
+        "processed": 194,
+        "recovered": 192,
+        "failed": 2,
+        "updatedEpoch": 1797217745.8564897
+      },
+      "endedEpoch": 1797217831.5965965,
+      "checkpoint": "reference-checkpoints/picsart-armeabi-v7a-libnative-imagetranscoder.so.zip"
+    },
+    ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libstatic-webp.so": {
+      "status": "incomplete",
+      "startedEpoch": 1797218013.836275,
+      "inputSha256": "2f2293b5ff51c39de312cd44ded89a116b3908c9fa0f3cb405727957c6a5992f",
+      "output": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libstatic-webp.so.analysis",
+      "exitCode": "timeout",
+      "progress": {
+        "library": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libstatic-webp.so",
+        "phase": "decompiling",
+        "complete": false,
+        "startedEpoch": 1797218014.6213279,
+        "discoveredFunctions": 2016,
+        "processed": 388,
+        "recovered": 380,
+        "failed": 8,
+        "updatedEpoch": 1797218192.692977
+      },
+      "endedEpoch": 1797218193.8773482,
+      "checkpoint": "reference-checkpoints/picsart-armeabi-v7a-libstatic-webp.so.zip"
+    },
+    ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libapplovin-native-crash-reporter.so": {
+      "status": "running",
+      "startedEpoch": 1797218197.2450202,
+      "inputSha256": "51b7b1a6234fdd835eb846745ad04a8e69581c53489ad9d18fa7f5d603793a73",
+      "output": ".local/reference_recovery/picsart/native/lib/armeabi-v7a/libapplovin-native-crash-reporter.so.analysis"
     }
   },
   "fullRecoveryVerified": false,

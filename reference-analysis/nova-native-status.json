@@ -350,6 +350,86 @@
       },
       "endedEpoch": 1797186041.1792405,
       "checkpoint": "reference-checkpoints/nova-arm64-v8a-libPhantomPatcher.so.zip"
+    },
+    ".local/reference_recovery/nova/native/lib/arm64-v8a/libc++_shared.so": {
+      "status": "incomplete",
+      "startedEpoch": 1797216383.5509996,
+      "inputSha256": "92ee8da641b969254cc8723f64aa115d36c8ffa87115e38bc9cb89e3eefee839",
+      "output": ".local/reference_recovery/nova/native/lib/arm64-v8a/libc++_shared.so.analysis",
+      "exitCode": "timeout",
+      "progress": {
+        "library": ".local/reference_recovery/nova/native/lib/arm64-v8a/libc++_shared.so",
+        "phase": "decompiling",
+        "complete": false,
+        "startedEpoch": 1797216387.081593,
+        "discoveredFunctions": 4040,
+        "processed": 303,
+        "recovered": 303,
+        "failed": 0,
+        "updatedEpoch": 1797216563.5333457
+      },
+      "endedEpoch": 1797216563.6051712,
+      "checkpoint": "reference-checkpoints/nova-arm64-v8a-libc++_shared.so.zip"
+    },
+    ".local/reference_recovery/nova/native/lib/armeabi-v7a/libdiscord_partner_sdk.so": {
+      "status": "incomplete",
+      "startedEpoch": 1797216745.1837637,
+      "inputSha256": "f3d15e9fb954fceb4e73d7b0e1c16a6807b79f1a7df20c7eb3acb0388fea210f",
+      "output": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libdiscord_partner_sdk.so.analysis",
+      "exitCode": "timeout",
+      "progress": {
+        "library": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libdiscord_partner_sdk.so",
+        "phase": "discovering_functions",
+        "complete": false,
+        "startedEpoch": 1797216746.0160098
+      },
+      "endedEpoch": 1797216925.2317848,
+      "checkpoint": "reference-checkpoints/nova-armeabi-v7a-libdiscord_partner_sdk.so.zip"
+    },
+    ".local/reference_recovery/nova/native/lib/arm64-v8a/libdiscord_partner_sdk.so": {
+      "status": "incomplete",
+      "startedEpoch": 1797217107.3802094,
+      "inputSha256": "3ea9205cbab2074209ca7658187b50b748226657c7b5ba8266e435a1dfee7095",
+      "output": ".local/reference_recovery/nova/native/lib/arm64-v8a/libdiscord_partner_sdk.so.analysis",
+      "exitCode": "timeout",
+      "progress": {
+        "library": ".local/reference_recovery/nova/native/lib/arm64-v8a/libdiscord_partner_sdk.so",
+        "phase": "discovering_functions",
+        "complete": false,
+        "startedEpoch": 1797217108.2243085
+      },
+      "endedEpoch": 1797217287.4217315,
+      "checkpoint": "reference-checkpoints/nova-arm64-v8a-libdiscord_partner_sdk.so.zip"
+    },
+    ".local/reference_recovery/nova/native/lib/armeabi-v7a/libonnxruntime.so": {
+      "status": "incomplete",
+      "startedEpoch": 1797217469.247874,
+      "inputSha256": "4f401f1e9a53f40cc1078a9721de23dc05b48bef4ecd0fbf93f34e3885e6ff9b",
+      "output": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libonnxruntime.so.analysis",
+      "exitCode": "timeout",
+      "progress": {
+        "library": ".local/reference_recovery/nova/native/lib/armeabi-v7a/libonnxruntime.so",
+        "phase": "discovering_functions",
+        "complete": false,
+        "startedEpoch": 1797217470.1110973
+      },
+      "endedEpoch": 1797217649.3102171,
+      "checkpoint": "reference-checkpoints/nova-armeabi-v7a-libonnxruntime.so.zip"
+    },
+    ".local/reference_recovery/nova/native/lib/arm64-v8a/libonnxruntime.so": {
+      "status": "incomplete",
+      "startedEpoch": 1797217831.6052217,
+      "inputSha256": "850f897a50d369b3305582244210f5649be9cfeb193c5807fba14146301616c7",
+      "output": ".local/reference_recovery/nova/native/lib/arm64-v8a/libonnxruntime.so.analysis",
+      "exitCode": "timeout",
+      "progress": {
+        "library": ".local/reference_recovery/nova/native/lib/arm64-v8a/libonnxruntime.so",
+        "phase": "discovering_functions",
+        "complete": false,
+        "startedEpoch": 1797217832.3644083
+      },
+      "endedEpoch": 1797218011.6549404,
+      "checkpoint": "reference-checkpoints/nova-arm64-v8a-libonnxruntime.so.zip"
     }
   },
   "fullRecoveryVerified": false,
