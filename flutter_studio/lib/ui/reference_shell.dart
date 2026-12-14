@@ -1,11 +1,8 @@
-// Layout adapted with user-authorized reuse from ruanpablo9928-sys/aurea,
-// revision 1c226f827db2231a1adee9f041e0b713c780cb2c. See docs/aurea-source-ui-target.md.
-import 'dart:ui';
-import 'package:flutter/cupertino.dart';
+import 'v174_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Source HomeShell layout, translated and connected to EditorsHub routes.
+/// Retained EditorsHub v174 navigation geometry and packaged glyphs.
 /// Unlike the source's fixed-height labels, large text may grow this bar.
 class ReferenceNavigation extends StatelessWidget {
   const ReferenceNavigation({
@@ -15,33 +12,16 @@ class ReferenceNavigation extends StatelessWidget {
   });
   final int selected;
   final ValueChanged<int> onSelected;
-  static const labels = ['Home', 'Settings', 'About'];
-  static const icons = [
-    CupertinoIcons.house,
-    CupertinoIcons.slider_horizontal_3,
-    CupertinoIcons.info_circle,
-  ];
-  static const activeIcons = [
-    CupertinoIcons.house_fill,
-    CupertinoIcons.slider_horizontal_3,
-    CupertinoIcons.info_circle_fill,
-  ];
+  static const labels = ['Home', 'Tools', 'Settings', 'About'];
+  static final icons = ['home', 'tools', 'settings', 'info'].map(V174Icons.named).toList();
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
     final scale = MediaQuery.textScalerOf(context).scale(10.5) / 10.5;
-    return ClipRect(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-        child: DecoratedBox(
+    return DecoratedBox(
           decoration: BoxDecoration(
-            color: c.surface.withValues(alpha: .72),
-            border: Border(
-              top: BorderSide(
-                color: c.onSurface.withValues(alpha: .08),
-                width: .5,
-              ),
-            ),
+            color: Theme.of(context).scaffoldBackgroundColor,
+            border: Border(top: BorderSide(color: c.outlineVariant, width: 1)),
           ),
           child: SafeArea(
             top: false,
@@ -71,7 +51,7 @@ class ReferenceNavigation extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Icon(
-                                active ? activeIcons[i] : icons[i],
+                                icons[i],
                                 size: 24,
                                 color: color,
                               ),
@@ -97,8 +77,6 @@ class ReferenceNavigation extends StatelessWidget {
               ),
             ),
           ),
-        ),
-      ),
     );
   }
 }
@@ -122,7 +100,7 @@ class ReferenceWelcomeHeader extends StatelessWidget {
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: c.primary.withValues(alpha: .35),
+                      color: c.primary.withValues(alpha: .10),
                       blurRadius: 18,
                       spreadRadius: 1,
                     ),
@@ -132,7 +110,7 @@ class ReferenceWelcomeHeader extends StatelessWidget {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(10),
                     child: Image.asset(
-                      'assets/editorshub-icon.webp',
+                      'assets/v174/logo.webp',
                       width: 40,
                       height: 40,
                     ),
@@ -174,7 +152,7 @@ class ReferenceWelcomeHeader extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            'Your motion, photo and creative workspace.',
+            'Your video, audio and photo studio.',
             style: TextStyle(
               fontSize: 12.5,
               color: c.onSurfaceVariant,
@@ -216,14 +194,14 @@ class ReferenceShortcut extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(12),
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+            padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 5),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
                   icon,
                   size: 20,
-                  color: onTap == null ? c.onSurfaceVariant : c.primary,
+                  color: c.primary,
                 ),
                 const SizedBox(height: 5),
                 Text(
@@ -238,8 +216,7 @@ class ReferenceShortcut extends StatelessWidget {
                 ),
                 Text(
                   subtitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 10, color: c.onSurfaceVariant),
                 ),
               ],

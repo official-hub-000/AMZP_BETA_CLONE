@@ -2,19 +2,19 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Shared engine-preview tokens, now aligned toward the authorized Aurea source.
+/// Tokens ported from the retained EditorsHub v174 palette and typography.
 /// Exact full-screen parity is tracked separately; the editor stays graphite.
 abstract final class StudioDesign {
-  static const graphite = Color(0xff12151a);
-  static const surface = Color(0xff171c23);
-  static const high = Color(0xff1e242e);
+  static const graphite = Color(0xff000000);
+  static const surface = Color(0xff0a0a0a);
+  static const high = Color(0xff141414);
   static const lime = Color(0xffb8ff3d);
   static const teal = Color(0xff1ed6b1);
   static const violet = Color(0xff7c62ff);
-  static const muted = Color(0xff8b94a3);
+  static const muted = Color(0xffa3abb8);
   static const pagePadding = 20.0;
   static const editorBarHeight = 52.0;
-  static const transportHeight = 48.0; // 44px reference, enlarged touch target.
+  static const transportHeight = 44.0;
 
   static ThemeData theme(Brightness brightness) {
     final dark = brightness == Brightness.dark;
@@ -23,10 +23,10 @@ abstract final class StudioDesign {
     final raised = dark ? high : const Color(0xffedeff3);
     final text = dark ? const Color(0xffe9edf2) : const Color(0xff14171c);
     final secondaryText = dark
-        ? const Color(0xffa1a9b5)
-        : const Color(0xff59616f);
+        ? const Color(0xffa3abb8)
+        : const Color(0xff596273);
     // Light accent is darker than the decorative reference lime for readable text.
-    final accent = dark ? lime : const Color(0xff477000);
+    final accent = dark ? lime : const Color(0xff4b7600);
     final line = dark ? const Color(0xff303641) : const Color(0xffd9dce2);
     final scheme = ColorScheme.fromSeed(seedColor: lime, brightness: brightness)
         .copyWith(
@@ -36,7 +36,7 @@ abstract final class StudioDesign {
               ? const Color(0xff2a3a16)
               : const Color(0xffe3f5c2),
           onPrimaryContainer: dark ? lime : const Color(0xff294300),
-          secondary: dark ? teal : const Color(0xff087d67),
+          secondary: dark ? teal : const Color(0xff087a65),
           onSecondary: dark ? graphite : Colors.white,
           secondaryContainer: dark
               ? const Color(0xff173c36)
@@ -66,6 +66,7 @@ abstract final class StudioDesign {
         );
     return ThemeData(
       useMaterial3: true,
+      fontFamily: 'EditorsHubRoboto',
       brightness: brightness,
       colorScheme: scheme,
       scaffoldBackgroundColor: bg,
@@ -199,7 +200,9 @@ class StudioPanel extends StatelessWidget {
             ? LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [c.surfaceContainerHigh, c.surfaceContainerLow],
+                colors: Theme.of(context).brightness == Brightness.light
+                    ? const [Color(0xfaffffff), Color(0xf0e9eef5)]
+                    : const [Color(0xf5232832), Color(0xf511151e)],
               )
             : null,
       ),

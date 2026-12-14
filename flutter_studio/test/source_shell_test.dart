@@ -70,7 +70,7 @@ void main() {
       expect(find.text('Feed'), findsNothing);
       expect(find.byKey(const ValueKey('header-profile')), findsNothing);
       expect(find.byKey(const ValueKey('edit-profile')), findsNothing);
-      await tester.tap(find.byKey(const ValueKey('nav-1')));
+      await tester.tap(find.byKey(const ValueKey('nav-2')));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Light'));
       await tester.pumpAndSettle();
@@ -117,7 +117,7 @@ void main() {
     final before = savedPreferences;
     await tester.pumpWidget(const StudioApp());
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('nav-1')));
+    await tester.tap(find.byKey(const ValueKey('nav-2')));
     await tester.pumpAndSettle();
     failSave = true;
     await tester.tap(find.text('Light'));

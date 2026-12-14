@@ -1,7 +1,7 @@
 name: flutterstudio
 description: Independent EditorsHub Flutter editor and scene engine.
 publish_to: none
-version: 0.6.0+6
+version: 0.7.0+7
 environment:
   sdk: '>=3.8.0 <4.0.0'
 dependencies:
@@ -16,5 +16,23 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 flutter:
   uses-material-design: true
+  fonts:
+    - family: EditorsHubRoboto
+      fonts:
+        - asset: assets/v174/Roboto-400.ttf
+          weight: 400
+        - asset: assets/v174/Roboto-500.ttf
+          weight: 500
+        - asset: assets/v174/Roboto-600.ttf
+          weight: 600
+        - asset: assets/v174/Roboto-700.ttf
+          weight: 700
+        - asset: assets/v174/Roboto-800.ttf
+          weight: 800
+    - family: EditorsHubIcons
+      fonts:
+        - asset: assets/v174/CupertinoIcons.ttf
   assets:
+    - assets/v174/logo.webp
+    - assets/v174/logo-glow.png
     - assets/editorshub-icon.webp

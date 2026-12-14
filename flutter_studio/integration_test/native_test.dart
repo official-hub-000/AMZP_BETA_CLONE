@@ -265,6 +265,8 @@ void main() {
       expect(tester.takeException(), isNull);
       await tester.tap(find.text('New project'));
       await tester.pumpAndSettle();
+      await tester.tap(find.text('Video'));
+      await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       await tester.enterText(find.byType(TextField).last, 'Runtime fixture');
       await tester.tap(find.widgetWithText(FilledButton, 'Create'));
@@ -301,7 +303,7 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 250));
       await tester.pumpAndSettle();
       await captureFlutter(tester, captureKey, 'home-dark');
-      await tester.tap(find.byKey(const ValueKey('nav-1')));
+      await tester.tap(find.byKey(const ValueKey('nav-2')));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Light'));
       await tester.pumpAndSettle();

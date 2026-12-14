@@ -28,9 +28,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('New project'), findsNWidgets(2));
       expect(tester.takeException(), null);
+      await tester.tap(find.text('Video'));
+      await tester.pumpAndSettle();
+      expect(find.text('Create'), findsOneWidget);
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('open-tools')));
+      await tester.tap(find.byKey(const ValueKey('nav-1')));
       await tester.pumpAndSettle();
       expect(find.text('Motion canvas'), findsOneWidget);
       expect(tester.takeException(), null);

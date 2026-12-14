@@ -19,7 +19,7 @@ void main() {
   );
   test('reference tokens and paired text/control contrast', () {
     final dark = StudioDesign.theme(Brightness.dark).colorScheme;
-    expect(dark.surface, Color(0xff12151a));
+    expect(dark.surface, Color(0xff000000));
     expect(dark.primary, Color(0xffb8ff3d));
     expect(dark.secondary, Color(0xff1ed6b1));
     for (final brightness in Brightness.values) {
@@ -52,7 +52,7 @@ void main() {
   for (final size in [Size(320, 568), Size(393, 852), Size(800, 400)]) {
     for (final brightness in Brightness.values) {
       testWidgets(
-        'three source tabs and disabled plans fit $size $brightness',
+        'four v174 tabs and dock fit $size $brightness',
         (tester) async {
           tester.view.physicalSize = size;
           tester.view.devicePixelRatio = 1;
@@ -70,25 +70,26 @@ void main() {
             ),
           );
           await tester.pumpAndSettle();
-          for (var i = 0; i < 3; i++) {
+          for (var i = 0; i < 4; i++) {
             expect(find.byKey(ValueKey('nav-$i')), findsOneWidget);
           }
-          final xml = find.byWidgetPredicate(
-            (w) => w is ReferenceShortcut && w.title == 'XML',
-          );
-          final ink = tester.widget<InkWell>(
-            find.descendant(of: xml, matching: find.byType(InkWell)),
-          );
-          expect(ink.onTap, isNull);
+          for (final title in ['Media', 'Import', '3D Labs', 'Downloads']) {
+            expect(find.byWidgetPredicate((w) => w is ReferenceShortcut && w.title == title), findsOneWidget);
+          }
+          expect(find.byKey(const ValueKey('project-search')), findsNothing);
+          expect(find.text('Your video, audio and photo studio.'), findsOneWidget);
           expect(find.text('Community'), findsNothing);
           expect(find.text('Profile'), findsNothing);
           expect(find.text('Feed'), findsNothing);
           await tester.tap(find.byKey(ValueKey('nav-1')));
           await tester.pumpAndSettle();
-          expect(find.text('APPEARANCE'), findsOneWidget);
+          expect(find.text('Motion canvas'), findsOneWidget);
           await tester.tap(find.byKey(ValueKey('nav-2')));
           await tester.pumpAndSettle();
-          expect(find.text('NEXT · FLUTTER PREVIEW 0.6.0'), findsOneWidget);
+          expect(find.text('APPEARANCE'), findsOneWidget);
+          await tester.tap(find.byKey(ValueKey('nav-3')));
+          await tester.pumpAndSettle();
+          expect(find.text('NEXT · FLUTTER PREVIEW 0.7.0'), findsOneWidget);
           expect(tester.takeException(), isNull);
         },
       );
@@ -99,7 +100,7 @@ void main() {
   ) async {
     await tester.pumpWidget(StudioApp());
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(ValueKey('open-tools')));
+    await tester.tap(find.byKey(ValueKey('nav-1')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(ValueKey('tool-search')), 'import');
     await tester.pumpAndSettle();
