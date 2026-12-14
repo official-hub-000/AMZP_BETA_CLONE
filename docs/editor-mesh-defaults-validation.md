@@ -74,6 +74,22 @@ PNG SHA-256 values:
 | creation | `98aefc7c11dcc1b5f73dc22941884bd6276ddcdaf28afc85c0642cfe45c1d80b` |
 | imports | `127e275c3aae8cd90009a443287024276420044c63e907887252314cc9faa9a7` |
 
+## Direct APK download
+
+[EditorsHub-Next.apk](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-next-build-9da37e238/EditorsHub-Next.apk)
+
+Published by successful [workflow 49210661295](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49210661295).
+This workflow reused the exact successful build above, verified its source/run
+identity and raw APK checksum, then attached it to a clearly marked incomplete
+prerelease. It did not rebuild or imply full-app completion.
+
+Raw APK: 76,158,736 bytes, SHA-256
+`cfe08c80691f8613f16bbb2a8c1567bef2022897de163a2f06656f8de755f718`
+(as independently reported in the GitHub release asset metadata).
+[SHA256SUMS](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-next-build-9da37e238/SHA256SUMS)
+is attached to the release. Development signing and all documented functionality
+limitations still apply. This is not the fully completed clone the user requested.
+
 ## Local checks
 
 - 19 reference-analysis/monitor/recovery tests passed in this continuation.
