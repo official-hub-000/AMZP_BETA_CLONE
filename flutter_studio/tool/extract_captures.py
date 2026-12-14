@@ -12,7 +12,7 @@ for name, index, count, encoded in re.findall(
     parts, expected = captures.setdefault(name, ({}, int(count)))
     assert expected == int(count), f'Conflicting chunk counts for {name}'
     parts[int(index)] = encoded
-assert set(captures) == {'editor', 'home-dark', 'home-light'}, 'Missing runtime captures'
+assert set(captures) == {'editor', 'home-dark', 'home-light', 'creation', 'imports'}, 'Missing runtime captures'
 destination.mkdir(parents=True, exist_ok=True)
 for name, (parts, count) in captures.items():
     assert set(parts) == set(range(count)), f'Incomplete runtime capture: {name}'
