@@ -145,23 +145,38 @@ def main():
                 created = tap_text(creation_root, 'Create project', wait_s=4.0)
             steps_log.append(f'tap_create_project={created}')
 
-            editor_root = dump_ui('03_editor')
+            editor_root = None
+            surfaces = []
+            for ed_try in range(10):
+                editor_root = dump_ui(f'03_editor_{ed_try}')
+                surfaces = find_class(editor_root, 'SurfaceView')
+                if surfaces or any('Exception' in t or 'No successful operation' in t for t in visible_texts(editor_root)):
+                    break
+                time.sleep(2.5)
             ed_txts = visible_texts(editor_root)
             steps_log.append(f'editor_texts: {ed_txts[:24]}')
-            steps_log.append(f'surface_views: {find_class(editor_root, "SurfaceView")}')
+            steps_log.append(f'surface_views: {surfaces}')
 
-            # 3. Add Shape layer
+            # 3. Add Shape layer -> opens shape picker -> select Rectangle
             if tap_text(editor_root, 'Add', wait_s=2.0):
                 add_root = dump_ui('04_add_sheet')
                 steps_log.append(f'add_sheet_texts: {visible_texts(add_root)[:22]}')
-                if tap_text(add_root, 'Rectangle', wait_s=2.5) or tap_text(add_root, 'Shape', wait_s=2.5):
+                if tap_text(add_root, 'Shape', wait_s=2.0):
+                    shape_picker = dump_ui('04b_shape_picker')
+                    tap_text(shape_picker, 'Rectangle', wait_s=2.5)
                     after_shape = dump_ui('05_after_shape')
                     steps_log.append(f'after_shape_texts: {visible_texts(after_shape)[:24]}')
 
-                    # 4. Add Text layer
+                    # 4. Add Text layer -> opens text studio sheet -> Add Text Layer
                     if tap_text(after_shape, 'Add', wait_s=2.0):
                         add_root2 = dump_ui('06_add_sheet_text')
-                        if tap_text(add_root2, 'Text', wait_s=2.5):
+                        if tap_text(add_root2, 'Text', wait_s=2.0):
+                            txt_sheet = dump_ui('06b_text_sheet')
+                            if not tap_text(txt_sheet, 'Add Text Layer', wait_s=2.5):
+                                sh(['adb', 'shell', 'input', 'swipe', '540', '1500', '540', '500', '300'], check=False)
+                                time.sleep(1.0)
+                                txt_sheet = dump_ui('06c_text_sheet_scroll')
+                                tap_text(txt_sheet, 'Add Text Layer', wait_s=2.5)
                             after_text = dump_ui('07_after_text')
                             steps_log.append(f'after_text_texts: {visible_texts(after_text)[:24]}')
 
@@ -205,9 +220,11 @@ def main():
             ('Exception' in s or 'No successful operation is claimed' in s or 'Nova renderer' in s)
             for s in steps_log
         )
+        has_gl_surface = any('surface_views: [' in s and 'surface_views: []' not in s for s in steps_log)
         summary = {
             'sandboxAlive': bool(pid),
             'pid': pid,
+            'hasGlSurfaceView': has_gl_surface,
             'fatalCrashCount': len(fatal_blocks),
             'uiErrorDialog': uiErrorDialog,
             'fatalBlocks': fatal_blocks[:3],
@@ -217,7 +234,7 @@ def main():
         (OUT / 'summary.json').write_text(json.dumps(summary, indent=2))
         print(json.dumps(summary, indent=2), flush=True)
 
-        if fatal_blocks or not pid or uiErrorDialog:
+        if fatal_blocks or not pid or uiErrorDialog or not has_gl_surface:
             emit_annotation('error', 'RUNTIME_CRASH_OR_ERROR_DIALOG', json.dumps(summary, indent=2)[:3500])
             return 1
 

@@ -2,7 +2,7 @@
   "purpose": "Portable EditorsHub native UI candidate payload only; no reference APK or private user files.",
   "payloads": {
     "manifest.axml": "db31d8a512695292f475a595d6620a73845fac30966f0722cbb7dccf13153c3a",
-    "editorshub-ui-classes3.dex": "916e008358305bb9bd32fd53fbdc85ff99dfd0eca00f10b29b274263617e70ad"
+    "editorshub-ui-classes3.dex": "bfde554c51731e035d4497b1182c640ecd34e7beae7865dddfd1e906893cd5eb"
   },
   "assets": {
     "assets/editorshub_native/studio.json": "06d9a9ded679132ee798783a63a11801c5b784802430a91b67c70fcdcf2905cd",
@@ -14,6 +14,6 @@
     "assets/editorshub_ui/licenses/ROBOTO_LICENSE.txt": "ee94f8704aa81e9a3bf4271e8320e99d975a3ee08ea45a088b494b918476ec12",
     "assets/editorshub_ui/logo.webp": "e0dc83cfe6ca9b72550fc454a105bb38b13246ca283956de5e81c554308bf5a6"
   },
-  "expectedApkSha256": "ba92468a06e964efb8038aef1332f610383d28bea256696d9227c5f3912954ca",
+  "expectedApkSha256": "6c319e40c59769c52ba0bf12afc9de76d086bf2e3601faba3b59ebd3b7e91ffe",
   "expectedApkBytes": 257182336
 }

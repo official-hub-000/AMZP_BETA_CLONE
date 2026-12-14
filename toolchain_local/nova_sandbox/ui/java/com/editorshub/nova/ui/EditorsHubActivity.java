@@ -96,7 +96,7 @@ public final class EditorsHubActivity extends Activity implements NovaEditorBind
     private final ExecutorService initialization = Executors.newSingleThreadExecutor();
     private final ArrayDeque<String> back = new ArrayDeque<String>();
     private String route = "home", medium = "Video", selectedId;
-    private NovaPreview.Dependencies dependencies;
+    private volatile NovaPreview.Dependencies dependencies;
     private NovaEditorBinding binding;
     private NovaPreview preview;
     private NovaSession.Snapshot snapshot;
@@ -104,11 +104,12 @@ public final class EditorsHubActivity extends Activity implements NovaEditorBind
     private boolean destroyed, resumed, creating, saving, leaveAfterSave, importing, scrubbing;
     private int generation;
     private long playheadUs, savedVersion = -1;
-    private String engineError, workspaceSlot, restoreSlot, pickerMedium, foreignFallbackExt = ".xml";
+    private volatile String engineError;
+    private String workspaceSlot, restoreSlot, pickerMedium, foreignFallbackExt = ".xml";
     private String pendingImportBanner, pendingTemplateExportJson;
     private Dialog sheet;
-    private NovaLocalStore store;
-    private NovaProjectDocument codec;
+    private volatile NovaLocalStore store;
+    private volatile NovaProjectDocument codec;
     private List<NovaLocalStore.Record> savedProjects = Collections.emptyList();
     private List<NovaPreview.NativeProjectEntry> legacyNovaProjects = Collections.emptyList();
     private List<NovaPreview.EffectEntry> installedEffects = Collections.emptyList();
@@ -184,6 +185,7 @@ public final class EditorsHubActivity extends Activity implements NovaEditorBind
                     final NovaLocalStore workspace = new NovaLocalStore(getFilesDir());
                     final NovaLocalStore.Preferences loadedPrefs = workspace.loadPreferences();
                     final NovaProjectDocument documents = prepared.documents();
+                    dependencies = prepared; store = workspace; codec = documents;
                     final List<NovaLocalStore.Record> records = workspace.list();
                     final List<NovaPreview.EffectEntry> effects = prepared.installedEffects();
                     List<NovaPreview.NativeProjectEntry> existing = Collections.emptyList();
@@ -192,10 +194,10 @@ public final class EditorsHubActivity extends Activity implements NovaEditorBind
                     main.post(new Runnable() {
                         public void run() {
                             if (destroyed) return;
-                            dependencies = prepared; store = workspace; prefs = loadedPrefs;
-                            codec = documents; savedProjects = records; installedEffects = effects; legacyNovaProjects = preserved;
+                            prefs = loadedPrefs;
+                            savedProjects = records; installedEffects = effects; legacyNovaProjects = preserved;
                             if (restoreSlot != null) { String id = restoreSlot; restoreSlot = null; openSaved(id); }
-                            else if (!"editor".equals(route)) render();
+                            else if (!"editor".equals(route) && !"labs".equals(route)) render();
                         }
                     });
                 } catch (final Exception error) {
@@ -530,7 +532,7 @@ public final class EditorsHubActivity extends Activity implements NovaEditorBind
         }
         TextView create = ui.button(creating ? "Creating…" : ("Photo".equals(medium) ? "Create blank canvas" : "Create project"), !"Photo".equals(medium), new Runnable() {
             public void run() {
-                if (dependencies == null) { message("Nova engine", engineError == null ? "Engine initialization is still in progress." : engineError); return; }
+                if (engineError != null) { message("Nova engine", engineError); return; }
                 try {
                     int w = Integer.parseInt(width.getText().toString()), h = Integer.parseInt(height.getText().toString()), rate = Integer.parseInt(fps.getText().toString());
                     if (w < 1 || h < 1 || w > 8192 || h > 8192 || rate < 1 || rate > 240)
@@ -579,6 +581,7 @@ public final class EditorsHubActivity extends Activity implements NovaEditorBind
             public void run() {
                 NovaSession built = null;
                 try {
+                    if (dependencies == null) throw new IllegalStateException(engineError != null ? engineError : "Nova engine did not initialize");
                     built = dependencies.newSession(name, width, height, fps, 1, first == null ? 5000000L : first.durationUs);
                     if (first != null) {
                         dependencies.warmMediaUri(first.uri, first.kind);
