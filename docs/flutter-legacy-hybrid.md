@@ -101,5 +101,25 @@ compiled against Android and the retained **compile-only** signatures locally.
 No stubs are copied into any APK. Flutter tests exercise the protocol with mocked
 transport. CI additionally compiles the Android channel against the real Flutter
 embedding JAR and runs the existing independent Android regression lane. These
-are compatibility checks, not hybrid-runtime acceptance. CI results are appended
-below once available. No new finished-app release is claimed or published.
+are compatibility checks, not hybrid-runtime acceptance. No new finished-app
+release is claimed or published.
+
+### Verified CI evidence
+
+Source: `2866907ce884e0ac60bce6a53bd7af12e4df927c`.
+[Run 49215544286](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49215544286)
+completed successfully:
+
+- Flutter analysis and all 96 engine/widget/client tests.
+- 32 JVM dispatcher assertions.
+- Java adapter compilation against the real Flutter embedding JAR, Android API
+  35 and retained compile-only legacy signatures.
+- Existing independent debug APK build and six independent Android integration
+  tests, with five synthetic runtime captures. These six tests do **not** execute
+  the retained legacy engine through the new bridge.
+
+The 39-file formatted source snapshot was decoded/validated through the Checks
+API. Earlier legacy native entry point and ProjectInfo/SceneType descriptors were
+also inspected directly in retained smali; this is ABI inspection, not startup,
+playback or save/export acceptance. The hybrid host remains unassembled/unattached
+at this source revision, and no release/download was replaced.
