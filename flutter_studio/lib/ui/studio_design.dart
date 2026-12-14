@@ -27,11 +27,11 @@ abstract final class StudioDesign {
         : const Color(0xff596273);
     // Light accent is darker than the decorative reference lime for readable text.
     final accent = dark ? lime : const Color(0xff4b7600);
-    final line = dark ? const Color(0xff303641) : const Color(0xffd9dce2);
+    final line = dark ? const Color(0x24ffffff) : const Color(0x14000000);
     final scheme = ColorScheme.fromSeed(seedColor: lime, brightness: brightness)
         .copyWith(
           primary: accent,
-          onPrimary: dark ? graphite : Colors.white,
+          onPrimary: dark ? const Color(0xff0b0e12) : Colors.white,
           primaryContainer: dark
               ? const Color(0xff2a3a16)
               : const Color(0xffe3f5c2),
@@ -59,7 +59,7 @@ abstract final class StudioDesign {
           surfaceContainer: raised,
           surfaceContainerHigh: raised,
           surfaceContainerHighest: dark
-              ? const Color(0xff262c36)
+              ? const Color(0xff202020)
               : const Color(0xffe4e7ec),
           outline: dark ? const Color(0xff707a89) : const Color(0xff737d8b),
           outlineVariant: line,
@@ -194,7 +194,10 @@ class StudioPanel extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(radius),
-        border: Border.all(color: c.outlineVariant, width: .7),
+        border: Border.all(
+          color: glass ? (Theme.of(context).brightness == Brightness.light ? const Color(0xb3ffffff) : const Color(0x3dffffff)) : c.outlineVariant,
+          width: 1,
+        ),
         color: glass ? null : c.surfaceContainerLow,
         gradient: glass
             ? LinearGradient(

@@ -1,3 +1,8 @@
+> **Current target:** exact EditorsHub v174 throughout, independently rebuilt in
+> Flutter/new engine. The user rejected the Aurea-derived preview. The 0.7 shell
+> correction is only an initial increment, not full v174 parity. See
+> `docs/v174-flutter-rebuild.md` at repository root for current gaps.
+
 # EditorsHub Next — independent Flutter rewrite
 
 **Status: first working engine slice, NOT the completed replacement app.**
@@ -10,7 +15,7 @@ is **EditorsHub Next**. It can coexist with the legacy app.
 
 ## Implemented in source
 
-- Authorized Aurea-source Home shell with three retained tabs (Home / Settings / About), Cupertino icon font, translucent navigation, compact shortcuts,
+- v174-oriented Home shell with four tabs (Home / Tools / Settings / About), retained v174 fonts/glyphs/logo and four shortcuts,
   EditorsHub branding and English labels. Existing Tools are a separate Home route.
   This is the first source-alignment slice, not exact full-screen parity.
 - Persisted appearance through Android private preferences. Profile/Community and
@@ -108,7 +113,7 @@ intentional accessibility differences and visual-validation boundaries. Android
 integration tests capture synthetic dark/light Home and editor surfaces. These
 are review evidence, not approved goldens or physical-device acceptance.
 
-## Current source alignment (0.3.0)
+## Historical source alignment (0.3.0; superseded)
 
 The user superseded the HTML mockup with the linked Aurea Flutter source. They
 confirmed all existing EditorsHub features, EditorsHub identity, English labels,
@@ -137,9 +142,9 @@ See `docs/flutter-studio-0.5.0-validation.md` for exact executed acceptance and
 remaining limits. Video/audio editing and complete legacy/Aurea parity are not
 implemented by this increment.
 
-## 0.6.0 scope correction
+## Historical 0.6.0 scope correction (superseded visual target)
 
-The confirmed visual contract is now **Aurea main/Home + v174 EditorsHub editor**,
+The then-confirmed visual contract was **Aurea main/Home + v174 EditorsHub editor**,
 without Community/Profile. The current editor is not yet exact v174 parity.
 ZIP importing in this increment is a bounded single portable-scene transport,
 not v174 XML/ZIP/RAR or Alight Motion link conversion. See

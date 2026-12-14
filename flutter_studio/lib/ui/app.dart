@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import '../platform/preferences.dart';
 import 'reference_shell.dart';
 import 'v174_icons.dart';
+import 'v174_sheet.dart';
 import 'local_name_dialog.dart';
 import 'package:flutter/services.dart';
 import '../engine/project.dart';
@@ -137,10 +138,10 @@ class _StudioHomeState extends State<StudioHome> {
   }
 
   void notice(String message) {
-    if (mounted)
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(message)));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> create({bool photo = false, LayerKind? initialLayer}) async {
@@ -265,7 +266,12 @@ class _StudioHomeState extends State<StudioHome> {
     final dark = Theme.of(context).brightness == Brightness.dark;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
-      child: Scaffold(
+      child: PopScope(
+        canPop: tab == 0,
+        onPopInvokedWithResult: (didPop, result) {
+          if (!didPop && tab != 0) setState(() => tab = 0);
+        },
+        child: Scaffold(
         extendBody: false,
         body: SafeArea(
           bottom: false,
@@ -287,6 +293,7 @@ class _StudioHomeState extends State<StudioHome> {
             setState(() => tab = v);
           },
         ),
+      ),
       ),
     );
   }
@@ -329,16 +336,40 @@ class _StudioHomeState extends State<StudioHome> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 for (final item in [
-                  (icon: 'photo_on_rectangle', title: 'Media', detail: 'Library', action: showMedia),
-                  (icon: 'import', title: 'Import', detail: 'XML / package', action: showImports),
-                  (icon: 'cube', title: '3D Labs', detail: 'Create in 3D', action: show3d),
-                  (icon: 'arrow_down', title: 'Downloads', detail: 'Manage files', action: showDownloads),
+                  (
+                    icon: 'photo_on_rectangle',
+                    title: 'Media',
+                    detail: 'Library',
+                    action: showMedia,
+                  ),
+                  (
+                    icon: 'import',
+                    title: 'Import',
+                    detail: 'XML / package',
+                    action: showImports,
+                  ),
+                  (
+                    icon: 'cube',
+                    title: '3D Labs',
+                    detail: 'Create in 3D',
+                    action: show3d,
+                  ),
+                  (
+                    icon: 'arrow_down',
+                    title: 'Downloads',
+                    detail: 'Manage files',
+                    action: showDownloads,
+                  ),
                 ]) ...[
                   if (item.title != 'Media') const SizedBox(width: 8),
-                  Expanded(child: ReferenceShortcut(
-                    icon: V174Icons.named(item.icon), title: item.title,
-                    subtitle: item.detail, onTap: item.action,
-                  )),
+                  Expanded(
+                    child: ReferenceShortcut(
+                      icon: V174Icons.named(item.icon),
+                      title: item.title,
+                      subtitle: item.detail,
+                      onTap: item.action,
+                    ),
+                  ),
                 ],
               ],
             ),
@@ -384,14 +415,15 @@ class _StudioHomeState extends State<StudioHome> {
                   ],
                 ),
                 SizedBox(height: 12),
-                if (projects.isNotEmpty) TextField(
-                  key: ValueKey('project-search'),
-                  onChanged: (v) => setState(() => query = v),
-                  decoration: InputDecoration(
-                    hintText: 'Search projects',
-                    prefixIcon: Icon(Icons.search, size: 19),
+                if (projects.isNotEmpty)
+                  TextField(
+                    key: ValueKey('project-search'),
+                    onChanged: (v) => setState(() => query = v),
+                    decoration: InputDecoration(
+                      hintText: 'Search projects',
+                      prefixIcon: Icon(Icons.search, size: 19),
+                    ),
                   ),
-                ),
                 SizedBox(height: 8),
                 if (loading)
                   Padding(
@@ -420,8 +452,10 @@ class _StudioHomeState extends State<StudioHome> {
                   ),
                 ...(recentExpanded ? filtered : filtered.take(6)).map(
                   (p) => Padding(
-                    padding: EdgeInsets.symmetric(vertical: 7),
-                    child: Row(
+                    padding: const EdgeInsets.symmetric(vertical: 3),
+                    child: StudioPanel(glass: true, radius: 16,
+                      padding: const EdgeInsets.symmetric(vertical: 7),
+                      child: Row(
                       children: [
                         Expanded(
                           child: InkWell(
@@ -447,7 +481,7 @@ class _StudioHomeState extends State<StudioHome> {
                                           context,
                                         ).textTheme.titleSmall,
                                       ),
-                                      SizedBox(height: 4),
+                                      SizedBox(height: 3),
                                       Text(
                                         'Scene · ${p.width} × ${p.height} · ${p.fps} fps',
                                         maxLines: 2,
@@ -467,7 +501,8 @@ class _StudioHomeState extends State<StudioHome> {
                         PopupMenuButton<String>(
                           tooltip: 'Options for ${p.name}',
                           icon: Icon(
-                            Icons.more_horiz,
+                            V174Icons.named('ellipsis'),
+                            size: 22,
                             color: c.onSurfaceVariant,
                           ),
                           onSelected: (action) {
@@ -502,25 +537,36 @@ class _StudioHomeState extends State<StudioHome> {
                         ),
                       ],
                     ),
+                    ),
                   ),
                 ),
                 if (filtered.length > 6)
-                  TextButton(onPressed: () => setState(() => recentExpanded = !recentExpanded),
-                    child: Text(recentExpanded ? 'Show less' : 'Show all')),
-
+                  TextButton(
+                    onPressed: () =>
+                        setState(() => recentExpanded = !recentExpanded),
+                    child: Text(recentExpanded ? 'Show less' : 'Show all'),
+                  ),
               ],
             ),
           ),
           ListTile(
             key: const ValueKey('open-tools'),
-            leading: Icon(V174Icons.named('wand_stars'), color: c.primary, size: 21),
+            leading: Icon(
+              V174Icons.named('wand_stars'),
+              color: c.primary,
+              size: 21,
+            ),
             title: const Text('AMZP Tools'),
             subtitle: const Text('All pages · eight slots per page'),
             trailing: Icon(V174Icons.named('chevron_right'), size: 15),
             onTap: openTools,
           ),
           ListTile(
-            leading: Icon(V174Icons.named('sparkles'), color: c.primary, size: 21),
+            leading: Icon(
+              V174Icons.named('sparkles'),
+              color: c.primary,
+              size: 21,
+            ),
             title: const Text('Filters & Video Effects'),
             subtitle: const Text('Selected layer or full composition'),
             trailing: Icon(V174Icons.named('chevron_right'), size: 15),
@@ -535,19 +581,16 @@ class _StudioHomeState extends State<StudioHome> {
     setState(() => tab = 1);
   }
 
-  Future<void> showCreation() => showModalBottomSheet<void>(
-    context: context,
-    showDragHandle: true,
-    isScrollControlled: true,
-    useSafeArea: true,
-    builder: (sheetContext) => SafeArea(child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
-      const ListTile(title: Text('New project')),
+  Future<void> showCreation() => showV174Sheet(
+    context,
+    title: 'New project',
+    children: (sheetContext) => [
       for (final item in [
         (icon: 'videocam', title: 'Video', detail: 'Create a video or motion design'),
         (icon: 'waveform', title: 'Audio', detail: 'Edit music, voice and sound'),
         (icon: 'photo', title: 'Photo', detail: 'Edit a photo or create a canvas'),
-      ]) ListTile(
-        leading: Icon(V174Icons.named(item.icon)), title: Text(item.title), subtitle: Text(item.detail),
+      ]) V174CreationOption(
+        glyph: item.icon, title: item.title, detail: item.detail,
         onTap: () {
           Navigator.pop(sheetContext);
           if (item.title == 'Audio') {
@@ -557,37 +600,74 @@ class _StudioHomeState extends State<StudioHome> {
           }
         },
       ),
-      TextButton(onPressed: () => Navigator.pop(sheetContext), child: const Text('Cancel')),
-    ]))),
+    ],
   );
 
-  Future<void> showImports() => showModalBottomSheet<void>(
-    context: context, showDragHandle: true,
-    builder: (sheetContext) => SafeArea(child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
-      const ListTile(title: Text('Import')),
-      const Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: Text(
-        'v174 link, XML and package conversion is not implemented yet. The scene backup importer below only restores Next documents, not legacy projects.')),
-      ListTile(leading: Icon(V174Icons.named('photo')), title: const Text('Media'),
-        onTap: () { Navigator.pop(sheetContext); showMedia(); }),
-      ListTile(key: const ValueKey('restore-project'), leading: Icon(V174Icons.named('arrow_down_doc')),
+  Future<void> showImports() => showV174Sheet(
+    context,
+    title: 'Import',
+    children: (sheetContext) => [
+      for (final title in [
+        'Photo, audio or video', 'Project XML', 'Multiple projects / ZIP / RAR',
+        'Project package', 'Template via link', 'Custom effect XML',
+      ]) SizedBox(width: double.infinity, child: TextButton(
+        style: TextButton.styleFrom(minimumSize: const Size(0, 48), textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400)),
+        onPressed: () {
+          Navigator.pop(sheetContext);
+          if (title == 'Photo, audio or video') {
+            showMedia();
+          } else {
+            notice('$title conversion is not implemented in the independent engine yet. No file was imported.');
+          }
+        }, child: Text(title),
+      )),
+      const Divider(),
+      const Text('Next-only backup restore below is separate from v174 project importing.', style: TextStyle(fontSize: 12)),
+      ListTile(key: const ValueKey('restore-project'),
         title: const Text('Import scene backup / ZIP'),
+        leading: Icon(V174Icons.named('arrow_down_doc')),
         onTap: importing ? null : () { Navigator.pop(sheetContext); restoreProject(); }),
-    ]))),
+    ],
   );
 
-  void showMedia() => showWorkspace('Media', 'Only still photos are supported by the independent engine at present.', importPhoto);
-  void showDownloads() => showWorkspace('Downloads', 'The v174 download manager has not been rebuilt. No legacy files are read or changed.', null);
-  void show3d() => showWorkspace('3D Labs', '3D creation and model importing are not implemented in the independent engine yet.', null);
+  void showMedia() => showWorkspace(
+    'Media',
+    'Only still photos are supported by the independent engine at present.',
+    importPhoto,
+  );
+  void showDownloads() => showWorkspace(
+    'Downloads',
+    'The v174 download manager has not been rebuilt. No legacy files are read or changed.',
+    null,
+  );
+  void show3d() => showWorkspace(
+    '3D Labs',
+    '3D creation and model importing are not implemented in the independent engine yet.',
+    null,
+  );
 
   void showWorkspace(String title, String explanation, VoidCallback? action) {
-    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => Scaffold(
-      appBar: AppBar(title: Text(title)),
-      body: ListView(padding: const EdgeInsets.all(20), children: [
-        Text(explanation),
-        if (action != null) Padding(padding: const EdgeInsets.only(top: 20), child:
-          FilledButton(onPressed: action, child: const Text('Import photo'))),
-      ]),
-    )));
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: Text(title)),
+          body: ListView(
+            padding: const EdgeInsets.all(20),
+            children: [
+              Text(explanation),
+              if (action != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 20),
+                  child: FilledButton(
+                    onPressed: action,
+                    child: const Text('Import photo'),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   Future<void> duplicate(StudioProject project) async {
@@ -903,7 +983,7 @@ class _StudioHomeState extends State<StudioHome> {
               ClipRRect(
                 borderRadius: BorderRadius.circular(18),
                 child: Image.asset(
-                  'assets/editorshub-icon.webp',
+                  'assets/v174/logo.webp',
                   width: 72,
                   height: 72,
                 ),
@@ -925,6 +1005,13 @@ class _StudioHomeState extends State<StudioHome> {
             ],
           ),
         ),
+        SizedBox(height: 12),
+        Center(child: Text('Video, audio & photo studio', style: TextStyle(fontSize: 13, color: c.onSurfaceVariant))),
+        TextButton.icon(
+          onPressed: () => showLicensePage(context: context, applicationName: 'EditorsHub Next', applicationVersion: '0.7.0'),
+          icon: Icon(V174Icons.named('doc_text'), size: 20),
+          label: const Text('Interface font licenses'),
+        ),
         SizedBox(height: 28),
         StudioPanel(
           glass: true,
@@ -932,12 +1019,12 @@ class _StudioHomeState extends State<StudioHome> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Aurea source is the design reference',
+                'EditorsHub v174 is the reference',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               SizedBox(height: 10),
               Text(
-                'The Home shell is being adapted from the authorized Aurea source with EditorsHub branding and English text. The earlier HTML mockup is superseded. This is an incremental implementation, not exact full-screen parity yet. Community services and unsupported import formats are not connected.',
+                'All screens and workflows are being rebuilt against EditorsHub v174 in a separate Flutter app and independent engine. The Aurea Home design has been rejected. This increment does not yet match every v174 screen or feature. The original app and its projects are not changed.',
               ),
             ],
           ),

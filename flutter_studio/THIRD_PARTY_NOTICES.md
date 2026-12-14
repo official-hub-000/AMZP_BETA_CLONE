@@ -24,3 +24,20 @@ are not covered by the user's authorization for the Aurea reference. See
 
 PicsArt/Lightroom/Aurea APK decompilation outputs have not been copied into this
 application. They remain a separate, private reference-analysis activity.
+
+## Retained v174 presentation assets
+
+The 0.7 shell is ported from this repository's retained EditorsHub v174 Java
+presentation sources, not the previously rejected Aurea Home target. Earlier
+Aurea-derived layout history above is retained for provenance. Font files and
+logo assets are exact copies from `assets/editorshub_ui/` at the repository root.
+The Roboto font weights and Cupertino glyph font retain their packaged license
+texts in `assets/v174/licenses/`; these texts are also registered with Flutter's
+license collection and accessible from About → Interface font licenses.
+
+- Roboto: Copyright 2011 The Roboto Project Authors, SIL Open Font License 1.1.
+- CupertinoIcons: see `CUPERTINO_LICENSE.txt` for the complete MIT license and
+  copyright attribution supplied with the retained font.
+
+The legacy engine, its native libraries and recovered APK implementation code
+are not packaged into the independent Flutter app by this presentation port.

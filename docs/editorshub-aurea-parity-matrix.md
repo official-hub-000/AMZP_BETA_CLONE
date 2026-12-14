@@ -1,3 +1,5 @@
+> Current visual target: **v174 throughout**, not Aurea or a mixed target. Historical source mappings in this matrix do not override that contract.
+
 # EditorsHub functionality × Aurea source layout
 
 ## Current contract
@@ -6,9 +8,9 @@ See `import-and-layout-contract.md` for the latest explicit decisions and traced
 importer evidence. It supersedes earlier whole-app-Aurea assumptions:
 
 - All existing **v174** EditorsHub features; preserve the original app/projects.
-- **GitHub Aurea main/Home layout; v174 EditorsHub editor layout**, English and
-  EditorsHub branding. Authorized Aurea source is pinned at
-  `1c226f827db2231a1adee9f041e0b713c780cb2c`.
+- **EditorsHub v174 throughout**, English and EditorsHub branding. The user
+  rejected the Aurea-derived preview and reconfirmed independent Flutter/new engine.
+  See `v174-flutter-rebuild.md` for current migration status.
 - Community/Profile/Feed/avatar routes are removed, not a promised social service.
 - Explicit additional scope: Aurea/Nova multi-app project import, exact v174
   Alight Motion link/ZIP workflows, all Nova effects with categories, and 3D.
@@ -24,14 +26,14 @@ per-command tracing under the baseline above.
 
 ## Matrix
 
-| EditorsHub workflow | Aurea reference destination | Current independent Flutter status / next acceptance gate |
+| EditorsHub workflow | v174 reference destination / historical mapping | Current independent Flutter status / next acceptance gate |
 | --- | --- | --- |
-| Home/project library | ProjectsTab, welcome header, compact recents | Create/open/delete/search and actual thumbnails exist. Aurea source header/dock retained; 0.6 uses the requested three-tab shell; no exact whole-screen parity claim. |
+| Home/project library | ProjectsTab, welcome header, compact recents | Create/open/delete/search and actual thumbnails exist. 0.7 replaces the rejected Aurea-derived shell with v174 four-tab navigation/dock and retained assets. Exact whole-screen parity remains open. |
 | Project duplicate/rename | Project options action sheet/menu | Added real duplicate/rename with unique document IDs and preserved layer/keyframe state; must pass UI/native-save tests. Current popup remains Material rather than source Cupertino sheet. |
 | Advanced project selection/folders/sharing | Project library menus | Not implemented. Need explicit multi-selection/folder model and portable format, not a decorative menu. |
 | New project/aspect/resolution/fps | NewProjectSheet | Current aspect/background/duration/fps controls work within engine limits. 0.4.0 uses a keyboard-aware bottom sheet; internal source form fidelity and capability-qualified resolutions/fps remain open. |
 | Alight Motion project links | v174 Import template via link | Exact native entry traced; independent resolver/conversion not reimplemented. No generic downloader passed off as the same feature. |
-| Legacy XML/ZIP/RAR project packages | v174 SAF/native importers | Open. 0.6 ZIP shortcut supports one new-engine portable scene only; it does not establish legacy ZIP/XML compatibility. |
+| Legacy XML/ZIP/RAR project packages | v174 SAF/native importers | Open. The Next backup action in Import supports one new-engine portable scene only; it does not establish legacy ZIP/XML compatibility. |
 | AE/AEPX/Blurrr and other Nova importers | Source-specific converters | Static format evidence and models found; conversion/runtime acceptance remains open. |
 | Video source import/decode | Media shortcut / editor add layer | Missing. Current media import accepts photos only and says so. Establish source-PTS trim, decoding and resource lifecycle first. |
 | Timeline video editing | EditorScreen / TimelineView | Current scene-layer trim/order/seek/playback are a foundation, not video clip parity. Split/ripple/multiclip/audio-sync still missing. |
@@ -49,8 +51,8 @@ per-command tracing under the baseline above.
 | Settings/theme | SettingsTab | 0.3.0 adds private local persistence for appearance. Remaining original settings need semantic audit; do not add fake switches. |
 | Profile | Removed by user request | No Profile tab, avatar route or edit-profile screen in 0.6. Existing stored preference values are retained but not shown as a profile. |
 | About | AboutTab | EditorsHub identity/limits present; full source layout/notice/license presentation still open. |
-| Community / Feed | Removed by user request | Community tab/screen and Feed shortcut removed in 0.6. Main navigation is Home, Settings, About. |
-| Existing Tools access | Home extension action | Implemented motion/photo/text starters and real filtering retained as a separate route, not deleted to make room for reference navigation. |
+| Community / Feed | Removed by user request | Community tab/screen and Feed shortcut removed in 0.6. Main navigation is now Home, Tools, Settings, About. |
+| Existing Tools access | Home extension action | Implemented motion/photo/text starters and real filtering retained in Tools tab; exact v174 paginated catalog/workflows remain open. |
 
 ## Validation gates
 

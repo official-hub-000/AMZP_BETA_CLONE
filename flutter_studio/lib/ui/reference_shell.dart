@@ -13,70 +13,67 @@ class ReferenceNavigation extends StatelessWidget {
   final int selected;
   final ValueChanged<int> onSelected;
   static const labels = ['Home', 'Tools', 'Settings', 'About'];
-  static final icons = ['home', 'tools', 'settings', 'info'].map(V174Icons.named).toList();
+  static final icons = ['house', 'square_grid_2x2', 'slider_horizontal_3', 'info_circle'].map(V174Icons.named).toList();
+  static final activeIcons = ['house_fill', 'square_grid_2x2', 'slider_horizontal_3', 'info_circle_fill'].map(V174Icons.named).toList();
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
     final scale = MediaQuery.textScalerOf(context).scale(10.5) / 10.5;
     return DecoratedBox(
-          decoration: BoxDecoration(
-            color: Theme.of(context).scaffoldBackgroundColor,
-            border: Border(top: BorderSide(color: c.outlineVariant, width: 1)),
-          ),
-          child: SafeArea(
-            top: false,
-            child: SizedBox(
-              height: 54 + (scale > 1 ? (scale - 1) * 14 : 0),
-              child: Row(
-                children: List.generate(labels.length, (i) {
-                  final active = selected == i;
-                  final color = active ? c.primary : c.onSurfaceVariant;
-                  return Expanded(
-                    child: Semantics(
-                      selected: active,
-                      button: true,
-                      label: labels[i],
-                      excludeSemantics: true,
-                      child: Tooltip(
-                        message: labels[i],
-                        child: InkWell(
-                          key: ValueKey('nav-$i'),
-                          onTap: () {
-                            if (!active) {
-                              HapticFeedback.selectionClick();
-                              onSelected(i);
-                            }
-                          },
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                icons[i],
-                                size: 24,
-                                color: color,
-                              ),
-                              const SizedBox(height: 3),
-                              Text(
-                                labels[i],
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 10.5,
-                                  fontWeight: FontWeight.w500,
-                                  letterSpacing: .1,
-                                  color: color,
-                                ),
-                              ),
-                            ],
+      decoration: BoxDecoration(
+        color: Theme.of(context).scaffoldBackgroundColor,
+        border: Border(top: BorderSide(color: c.outlineVariant, width: 1)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: 54 + (scale > 1 ? (scale - 1) * 14 : 0),
+          child: Row(
+            children: List.generate(labels.length, (i) {
+              final active = selected == i;
+              final color = active ? c.primary : c.onSurfaceVariant;
+              return Expanded(
+                child: Semantics(
+                  selected: active,
+                  button: true,
+                  label: labels[i],
+                  excludeSemantics: true,
+                  child: Tooltip(
+                    message: labels[i],
+                    child: InkWell(
+                      key: ValueKey('nav-$i'),
+                      onTap: () {
+                        if (!active) {
+                          HapticFeedback.selectionClick();
+                          onSelected(i);
+                        }
+                      },
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(icons[i], size: 24, color: color),
+                          const SizedBox(height: 3),
+                          Text(
+                            labels[i],
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w500,
+                              letterSpacing: .1,
+                              color: color,
+                            ),
                           ),
-                        ),
+                        ],
                       ),
                     ),
-                  );
-                }),
-              ),
-            ),
+                  ),
+                ),
+              );
+            }),
           ),
+        ),
+      ),
     );
   }
 }
@@ -93,29 +90,13 @@ class ReferenceWelcomeHeader extends StatelessWidget {
         children: [
           Row(
             children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: c.primary.withValues(alpha: .10),
-                      blurRadius: 18,
-                      spreadRadius: 1,
-                    ),
-                  ],
-                ),
-                child: Center(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: Image.asset(
-                      'assets/v174/logo.webp',
-                      width: 40,
-                      height: 40,
-                    ),
-                  ),
-                ),
+              SizedBox(
+                width: 44, height: 44,
+                child: Stack(clipBehavior: Clip.none, alignment: Alignment.center, children: [
+                  Positioned(left: -39, top: -39, width: 122, height: 122,
+                    child: ExcludeSemantics(child: Image.asset('assets/v174/logo-glow.png'))),
+                  Image.asset('assets/v174/logo.webp', width: 40, height: 40),
+                ]),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -128,6 +109,7 @@ class ReferenceWelcomeHeader extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 13,
+                        height: 17 / 13,
                         fontWeight: FontWeight.w500,
                         color: c.onSurfaceVariant,
                         letterSpacing: .2,
@@ -140,6 +122,7 @@ class ReferenceWelcomeHeader extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 24,
+                        height: 29 / 24,
                         fontWeight: FontWeight.w800,
                         letterSpacing: -.6,
                         color: c.onSurface,
@@ -155,7 +138,8 @@ class ReferenceWelcomeHeader extends StatelessWidget {
             'Your video, audio and photo studio.',
             style: TextStyle(
               fontSize: 12.5,
-              color: c.onSurfaceVariant,
+              height: 18 / 12.5,
+              color: c.onSurfaceVariant.withValues(alpha: .85),
               letterSpacing: .1,
             ),
           ),
@@ -198,11 +182,7 @@ class ReferenceShortcut extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  icon,
-                  size: 20,
-                  color: c.primary,
-                ),
+                Icon(icon, size: 20, color: c.primary),
                 const SizedBox(height: 5),
                 Text(
                   title,

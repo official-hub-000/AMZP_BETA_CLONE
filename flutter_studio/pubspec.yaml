@@ -33,6 +33,7 @@ flutter:
       fonts:
         - asset: assets/v174/CupertinoIcons.ttf
   assets:
+    - assets/v174/licenses/
     - assets/v174/logo.webp
     - assets/v174/logo-glow.png
     - assets/editorshub-icon.webp

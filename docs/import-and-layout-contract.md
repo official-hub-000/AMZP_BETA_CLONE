@@ -1,9 +1,12 @@
 # Confirmed import, layout, effects and 3D expansion
 
-## Current user decisions (supersede the earlier whole-app Aurea target)
+## Current user decisions (supersede both Aurea and mixed-layout targets)
 
-- Main app/Home: authorized GitHub Aurea layout, EditorsHub branding, English.
-- Editor: **existing EditorsHub v174**, not Aurea's editor layout.
+- **All screens, layouts, controls and workflows: EditorsHub v174 throughout.**
+  The user rejected Aurea Home and explicitly reconfirmed independent Flutter/new
+  engine rather than native-engine reuse. EditorsHub branding, English.
+- See `v174-flutter-rebuild.md` for retained source paths, the first correction and
+  the substantial remaining gaps. No instant or full-parity completion claim.
 - Remove Community and Profile, including Feed/avatar entry points. Preserve old
   preferences/documents rather than deleting user data as part of UI removal.
 - Feature reference: retained v166-based **v174**. All its existing functionality

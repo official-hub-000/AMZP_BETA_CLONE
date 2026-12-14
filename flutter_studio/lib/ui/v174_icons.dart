@@ -2,7 +2,8 @@ import 'package:flutter/widgets.dart';
 
 /// Exact codepoints and font asset used by retained EditorsHub v174.
 abstract final class V174Icons {
-  static IconData named(String name) => glyphs[name] ?? (throw ArgumentError('Unknown v174 glyph: $name'));
+  static IconData named(String name) =>
+      glyphs[name] ?? (throw ArgumentError('Unknown v174 glyph: $name'));
   static const glyphs = <String, IconData>{
     'add': IconData(62601, fontFamily: 'EditorsHubIcons'),
     'alt': IconData(62679, fontFamily: 'EditorsHubIcons'),
@@ -13,7 +14,10 @@ abstract final class V174Icons {
     'arrow_right': IconData(62730, fontFamily: 'EditorsHubIcons'),
     'arrow_right_to_line': IconData(62740, fontFamily: 'EditorsHubIcons'),
     'arrow_up': IconData(62310, fontFamily: 'EditorsHubIcons'),
-    'arrow_up_left_arrow_down_right': IconData(62342, fontFamily: 'EditorsHubIcons'),
+    'arrow_up_left_arrow_down_right': IconData(
+      62342,
+      fontFamily: 'EditorsHubIcons',
+    ),
     'arrow_uturn_left': IconData(62788, fontFamily: 'EditorsHubIcons'),
     'arrow_uturn_right': IconData(62793, fontFamily: 'EditorsHubIcons'),
     'asterisk_circle_fill': IconData(62835, fontFamily: 'EditorsHubIcons'),
@@ -121,7 +125,10 @@ abstract final class V174Icons {
     'shift': IconData(63444, fontFamily: 'EditorsHubIcons'),
     'skew': IconData(63449, fontFamily: 'EditorsHubIcons'),
     'slider_horizontal_3': IconData(63452, fontFamily: 'EditorsHubIcons'),
-    'slider_horizontal_below_rectangle': IconData(63453, fontFamily: 'EditorsHubIcons'),
+    'slider_horizontal_below_rectangle': IconData(
+      63453,
+      fontFamily: 'EditorsHubIcons',
+    ),
     'smallcircle_circle': IconData(63455, fontFamily: 'EditorsHubIcons'),
     'sparkles': IconData(63464, fontFamily: 'EditorsHubIcons'),
     'speaker_2': IconData(63467, fontFamily: 'EditorsHubIcons'),
@@ -132,7 +139,10 @@ abstract final class V174Icons {
     'square_grid_2x2': IconData(63492, fontFamily: 'EditorsHubIcons'),
     'square_on_circle': IconData(63500, fontFamily: 'EditorsHubIcons'),
     'square_on_square': IconData(63501, fontFamily: 'EditorsHubIcons'),
-    'square_stack_3d_down_right': IconData(63511, fontFamily: 'EditorsHubIcons'),
+    'square_stack_3d_down_right': IconData(
+      63511,
+      fontFamily: 'EditorsHubIcons',
+    ),
     'star': IconData(63519, fontFamily: 'EditorsHubIcons'),
     'star_fill': IconData(63522, fontFamily: 'EditorsHubIcons'),
     'stop': IconData(63528, fontFamily: 'EditorsHubIcons'),

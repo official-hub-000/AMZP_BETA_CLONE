@@ -51,48 +51,55 @@ void main() {
   );
   for (final size in [Size(320, 568), Size(393, 852), Size(800, 400)]) {
     for (final brightness in Brightness.values) {
-      testWidgets(
-        'four v174 tabs and dock fit $size $brightness',
-        (tester) async {
-          tester.view.physicalSize = size;
-          tester.view.devicePixelRatio = 1;
-          addTearDown(tester.view.resetPhysicalSize);
-          addTearDown(tester.view.resetDevicePixelRatio);
-          await tester.pumpWidget(
-            MaterialApp(
-              theme: StudioDesign.theme(brightness),
-              home: StudioHome(
-                mode: brightness == Brightness.dark
-                    ? ThemeMode.dark
-                    : ThemeMode.light,
-                onTheme: (_) {},
-              ),
+      testWidgets('four v174 tabs and dock fit $size $brightness', (
+        tester,
+      ) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: StudioDesign.theme(brightness),
+            home: StudioHome(
+              mode: brightness == Brightness.dark
+                  ? ThemeMode.dark
+                  : ThemeMode.light,
+              onTheme: (_) {},
             ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        for (var i = 0; i < 4; i++) {
+          expect(find.byKey(ValueKey('nav-$i')), findsOneWidget);
+        }
+        for (final title in ['Media', 'Import', '3D Labs', 'Downloads']) {
+          expect(
+            find.byWidgetPredicate(
+              (w) => w is ReferenceShortcut && w.title == title,
+            ),
+            findsOneWidget,
           );
-          await tester.pumpAndSettle();
-          for (var i = 0; i < 4; i++) {
-            expect(find.byKey(ValueKey('nav-$i')), findsOneWidget);
-          }
-          for (final title in ['Media', 'Import', '3D Labs', 'Downloads']) {
-            expect(find.byWidgetPredicate((w) => w is ReferenceShortcut && w.title == title), findsOneWidget);
-          }
-          expect(find.byKey(const ValueKey('project-search')), findsNothing);
-          expect(find.text('Your video, audio and photo studio.'), findsOneWidget);
-          expect(find.text('Community'), findsNothing);
-          expect(find.text('Profile'), findsNothing);
-          expect(find.text('Feed'), findsNothing);
-          await tester.tap(find.byKey(ValueKey('nav-1')));
-          await tester.pumpAndSettle();
-          expect(find.text('Motion canvas'), findsOneWidget);
-          await tester.tap(find.byKey(ValueKey('nav-2')));
-          await tester.pumpAndSettle();
-          expect(find.text('APPEARANCE'), findsOneWidget);
-          await tester.tap(find.byKey(ValueKey('nav-3')));
-          await tester.pumpAndSettle();
-          expect(find.text('NEXT · FLUTTER PREVIEW 0.7.0'), findsOneWidget);
-          expect(tester.takeException(), isNull);
-        },
-      );
+        }
+        expect(find.byKey(const ValueKey('project-search')), findsNothing);
+        expect(
+          find.text('Your video, audio and photo studio.'),
+          findsOneWidget,
+        );
+        expect(find.text('Community'), findsNothing);
+        expect(find.text('Profile'), findsNothing);
+        expect(find.text('Feed'), findsNothing);
+        await tester.tap(find.byKey(ValueKey('nav-1')));
+        await tester.pumpAndSettle();
+        expect(find.text('Motion canvas'), findsOneWidget);
+        await tester.tap(find.byKey(ValueKey('nav-2')));
+        await tester.pumpAndSettle();
+        expect(find.text('APPEARANCE'), findsOneWidget);
+        await tester.tap(find.byKey(ValueKey('nav-3')));
+        await tester.pumpAndSettle();
+        expect(find.text('NEXT · FLUTTER PREVIEW 0.7.0'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
     }
   }
   testWidgets('available tool search never exposes mock AI routes', (
