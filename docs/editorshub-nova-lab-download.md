@@ -30,3 +30,14 @@ Rechecked before publication: APK signature verification, archive integrity, iso
 
 APK size: 252,467,057 bytes.
 SHA-256: `f09e052d66943fc15c3cbe1cf90ccc3c84cbfd8fdac636076a6dcff75370a133`.
+
+## Published files
+
+- [Direct APK download](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-nova-lab-offline-test/EditorsHub-Nova-Lab-INCOMPLETE.apk)
+- [SHA-256 file](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-nova-lab-offline-test/EditorsHub-Nova-Lab-INCOMPLETE.apk.sha256)
+- [Release page](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-nova-lab-offline-test)
+- [Successful publication workflow](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49282741369)
+
+The uploaded GitHub asset's digest and size match the local validated APK. The
+workflow transports and verifies the existing foundation; it does not implement
+the missing UI or claim a new full-app build.

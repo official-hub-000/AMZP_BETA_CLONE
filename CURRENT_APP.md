@@ -5,13 +5,24 @@ exact existing EditorsHub mockup interface across the app, including editor,
 timeline and 3D Labs. No legacy EditorsHub-engine fallback. Standalone photo/audio
 editors are out of scope; in-timeline audio and image layers remain.
 
+## Available Nova test download — incomplete
+
+At the user's subsequent request to provide an available download, the previously
+built offline foundation has now been published as an explicitly incomplete
+prerelease. It still has **Nova's original UI**, not the approved mockup, and does
+**not** integrate the newer adapter/document/archive sources. This is not the
+completed app and is not a data-safe-upgrade or runtime-acceptance claim.
+
+[Download Nova Lab test APK](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-nova-lab-offline-test/EditorsHub-Nova-Lab-INCOMPLETE.apk)
+· [Limitations and installation cautions](docs/editorshub-nova-lab-download.md).
+
 The first [isolated foundation milestone](docs/editorshub-nova-foundation.md) now
 builds/signs an internal offline package under `com.editorshub.nova.sandbox`, with
 both original DEX files and all other non-manifest payloads preserved. **27 tests
 and compiled-package validation passed. No Android execution.** The actual
 mockup UI is **not yet implemented on Nova**; original Nova UI remains in this
 internal artifact. Modified-distribution hooks and runtime identity changes are
-open review/testing risks. No new release was published. Existing EditorsHub app
+open review/testing risks. The foundation-only test download is linked above. Existing EditorsHub app
 source and its drafts were not modified.
 
 Native [engine-backed component implementation](docs/editorshub-nova-engine-integration.md)
