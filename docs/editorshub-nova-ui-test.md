@@ -6,7 +6,7 @@
 
 - **APK:** `EditorsHub-Nova-Lab-UI-TEST.apk`
 - **Size:** `257,182,336` bytes
-- **SHA-256:** `ae70af7104b8c0c59a26c5f3e15763d6658c46ac448653612404cbfb701c3c9e`
+- **SHA-256:** `ba92468a06e964efb8038aef1332f610383d28bea256696d9227c5f3912954ca`
 - **Package / Signer:** `com.editorshub.nova.sandbox` · `c13de7f41ee931447e1469cff7740505aa8fe74ef306eecb5a1ff1c3cc6b47c1`
 - **Network policy:** `INTERNET` permission remains absent; offline DNS `UnknownHostException("Offline")` patch remains active.
 - **Upgrade safety:** Updates directly over `1138` / `1139` / `1140` / `1141` **without uninstalling or clearing app data**. Existing Nova projects under `files/projects/` and EditorsHub projects under `files/editorshub-studio-projects-v1/` remain untouched.

@@ -201,10 +201,15 @@ def main():
             and any(k in ln for k in (' E ', ' F ', 'Exception', 'Error', 'Renderer failure'))
         ]
 
+        uiErrorDialog = any(
+            ('Exception' in s or 'No successful operation is claimed' in s or 'Nova renderer' in s)
+            for s in steps_log
+        )
         summary = {
             'sandboxAlive': bool(pid),
             'pid': pid,
             'fatalCrashCount': len(fatal_blocks),
+            'uiErrorDialog': uiErrorDialog,
             'fatalBlocks': fatal_blocks[:3],
             'appErrors': app_errors[:25],
             'steps': steps_log,
@@ -212,8 +217,8 @@ def main():
         (OUT / 'summary.json').write_text(json.dumps(summary, indent=2))
         print(json.dumps(summary, indent=2), flush=True)
 
-        if fatal_blocks or not pid:
-            emit_annotation('error', 'RUNTIME_CRASH_DETECTED', json.dumps(summary, indent=2)[:3500])
+        if fatal_blocks or not pid or uiErrorDialog:
+            emit_annotation('error', 'RUNTIME_CRASH_OR_ERROR_DIALOG', json.dumps(summary, indent=2)[:3500])
             return 1
 
         emit_annotation('notice', 'RUNTIME_VERIFIED_OK', json.dumps(summary, indent=2)[:3500])

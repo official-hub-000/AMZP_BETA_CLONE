@@ -328,6 +328,23 @@ public final class NovaPreview extends FrameLayout {
         }
     }
 
+    private final Runnable warmupFast = new Runnable() {
+        public void run() {
+            if (!closed && !failed) {
+                wakeRendererFlags();
+                surface.requestRender();
+            }
+        }
+    };
+    private final Runnable warmupSlow = new Runnable() {
+        public void run() {
+            if (!closed && !failed) {
+                wakeRendererFlags();
+                surface.requestRender();
+            }
+        }
+    };
+
     public NovaPreview(Context context, NovaSession session, Dependencies dependencies, FailureListener failures) {
         super(context);
         mainThread();
@@ -346,13 +363,11 @@ public final class NovaPreview extends FrameLayout {
         surface.setEGLConfigChooser(8, 8, 8, 8, 0, 0);
         if (creation != null) {
             try {
-                creation.call("renderDelayedCallback", renderer,
-                        creation.call("newDelayedRenderCb", null, Integer.valueOf(19), renderer, surface));
-                creation.call("videoFrameReadyCb", null,
-                        creation.call("newAsyncRenderCb", null, surface, Integer.valueOf(0)));
                 creation.call("modelCacheSetReady", creation.call("modelCacheInstance", null),
-                        creation.call("newAsyncRenderCb", null, surface, Integer.valueOf(1)));
+                        creation.call("newAsyncRenderCb", null, surface, Integer.valueOf(0)));
                 creation.call("envCacheSetReady", creation.call("envCacheInstance", null),
+                        creation.call("newAsyncRenderCb", null, surface, Integer.valueOf(1)));
+                creation.call("videoFrameReadyCb", null,
                         creation.call("newAsyncRenderCb", null, surface, Integer.valueOf(2)));
             } catch (Throwable ignored) {
                 // Optional async hooks
@@ -371,13 +386,13 @@ public final class NovaPreview extends FrameLayout {
                 try {
                     wakeRendererFlags();
                     delegate.onSurfaceChanged(gl, width, height);
+                    scheduleWarmupFrames();
                 } catch (Throwable e) { fail(e); }
             }
             public void onDrawFrame(GL10 gl) {
                 if (closed || failed) return;
                 try {
-                    api.call("renderStop", renderer, Boolean.FALSE);
-                    if (creation != null) creation.call("renderUnfocused", renderer, Boolean.FALSE);
+                    wakeRendererFlags();
                     delegate.onDrawFrame(gl);
                 } catch (Throwable e) { fail(e); }
             }
@@ -393,9 +408,16 @@ public final class NovaPreview extends FrameLayout {
         api.call("renderStop", renderer, Boolean.FALSE);
         api.call("renderDetached", renderer, Boolean.FALSE);
         if (creation != null) {
-            creation.call("renderUnfocused", renderer, Boolean.FALSE);
+            creation.call("renderUnfocused", renderer, Boolean.TRUE);
             creation.call("renderDirty", renderer, Boolean.TRUE);
         }
+    }
+
+    private void scheduleWarmupFrames() {
+        surface.removeCallbacks(warmupFast);
+        surface.removeCallbacks(warmupSlow);
+        surface.postDelayed(warmupFast, 60L);
+        surface.postDelayed(warmupSlow, 260L);
     }
 
     @Override
@@ -404,6 +426,7 @@ public final class NovaPreview extends FrameLayout {
         if (!closed && !failed) {
             wakeRendererFlags();
             surface.requestRender();
+            scheduleWarmupFrames();
         }
     }
 
@@ -490,6 +513,7 @@ public final class NovaPreview extends FrameLayout {
         if (closed || failed) return;
         wakeRendererFlags();
         surface.requestRender();
+        scheduleWarmupFrames();
         gizmo.refreshOverlays();
     }
 
@@ -499,7 +523,9 @@ public final class NovaPreview extends FrameLayout {
         if (timelineUs < 0) throw new IllegalArgumentException("Negative project time");
         this.currentTimelineUs = timelineUs;
         api.call("renderTime", renderer, Long.valueOf(timelineUs));
-        invalidateFrame();
+        wakeRendererFlags();
+        surface.requestRender();
+        gizmo.refreshOverlays();
     }
 
     public void resumeRendering() {
@@ -511,12 +537,15 @@ public final class NovaPreview extends FrameLayout {
             resumed = true;
         }
         surface.requestRender();
+        scheduleWarmupFrames();
         gizmo.refreshOverlays();
     }
 
     public void pauseRendering() {
         mainThread();
         if (!closed && resumed) {
+            surface.removeCallbacks(warmupFast);
+            surface.removeCallbacks(warmupSlow);
             surface.onPause();
             resumed = false;
         }
@@ -528,6 +557,14 @@ public final class NovaPreview extends FrameLayout {
         if (closed) return;
         closed = true;
         boundSession = null;
+        surface.removeCallbacks(warmupFast);
+        surface.removeCallbacks(warmupSlow);
+        if (creation != null) {
+            try {
+                creation.call("modelCacheSetReady", creation.call("modelCacheInstance", null), new Object[]{null});
+                creation.call("envCacheSetReady", creation.call("envCacheInstance", null), new Object[]{null});
+            } catch (Throwable ignored) {}
+        }
         api.call("renderStop", renderer, Boolean.TRUE);
         api.call("renderDetached", renderer, Boolean.TRUE);
         surface.queueEvent((Runnable) api.call("disposeRenderer", null, renderer, Integer.valueOf(24)));
