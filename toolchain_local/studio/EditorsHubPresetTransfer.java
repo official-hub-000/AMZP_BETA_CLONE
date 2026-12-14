@@ -37,7 +37,7 @@ public final class EditorsHubPresetTransfer extends Activity {
                 Intent intent=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/xml").putExtra(Intent.EXTRA_TITLE,safeName(item.stack.name)+".ehpreset.xml");
                 progress("Choose where to save the preset");startActivityForResult(intent,EXPORT);
             }else{
-                progress("Choose native/AM XML or AE JSON (static Tint only)");
+                progress("Choose native/AM XML, AE JSON or Node .nv (static Tint only)");
                 Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE,true)
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
                 startActivityForResult(intent,IMPORT);
@@ -81,7 +81,7 @@ public final class EditorsHubPresetTransfer extends Activity {
     private static boolean content(Uri uri){return uri!=null&&"content".equalsIgnoreCase(uri.getScheme());}
     private void confirm(final ArrayList<EditorsHubPresetCodec.Stack> stacks){
         processing=false;stage="confirm";replace("Import "+stacks.size()+" effect presets?");
-        words("Effect IDs and parameter types passed native parser validation. Keyframe times/curves stay as stored; media references are not copied and cross-layer links are not remapped. AM XML and AE JSON supply layer effects only, not transforms or a full project conversion. AE JSON supports static Tint only; no keyframes, expressions, HDR, LUTs or other plugins.");
+        words("Effect IDs and parameter types passed native parser validation. Keyframe times/curves stay as stored; media references are not copied and cross-layer links are not remapped. AM XML, AE JSON and Node .nv supply layer effects only, not transforms or a full project conversion. AE JSON and Node .nv support static Tint only; no keyframes, modulation, masks, expressions, HDR, LUTs or other plugins.");
         for(EditorsHubPresetCodec.Stack stack:stacks)words(stack.name+" · "+stack.effects.size()+" effects");
         button("Add all to my preset library",new Runnable(){public void run(){
             processing=true;stage="processing";progress("Saving validated preset batch…");

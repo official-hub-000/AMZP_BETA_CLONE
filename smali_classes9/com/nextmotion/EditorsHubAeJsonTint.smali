@@ -36,7 +36,7 @@
     .end annotation
 
     .prologue
-    .line 40
+    .line 43
     const/4 v0, 0x5
 
     new-array v0, v0, [Ljava/lang/String;
@@ -73,7 +73,7 @@
 
     invoke-static {p0, v0}, Lcom/nextmotion/EditorsHubAeJsonTint;->fields(Ljava/util/Map;[Ljava/lang/String;)V
 
-    .line 41
+    .line 44
     const-string v0, "ADBE Tint"
 
     const-string v1, "matchName"
@@ -114,7 +114,7 @@
 
     throw v0
 
-    .line 42
+    .line 45
     :cond_48
     const-string v0, "lut"
 
@@ -136,7 +136,7 @@
 
     throw v0
 
-    .line 43
+    .line 46
     :cond_5c
     const-string v0, "enabled"
 
@@ -156,7 +156,7 @@
 
     throw v0
 
-    .line 44
+    .line 47
     :cond_6e
     const-string v1, "params"
 
@@ -186,7 +186,7 @@
 
     throw v0
 
-    .line 45
+    .line 48
     :cond_89
     const-string v2, "<effect/>"
 
@@ -223,12 +223,12 @@
 
     invoke-interface {v3, v4, v0}, Lorg/w3c/dom/Element;->setAttribute(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 46
+    .line 49
     new-instance v4, Ljava/util/HashSet;
 
     invoke-direct {v4}, Ljava/util/HashSet;-><init>()V
 
-    .line 47
+    .line 50
     invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v5
@@ -240,26 +240,26 @@
 
     if-nez v0, :cond_c2
 
-    .line 64
+    .line 67
     invoke-static {v3}, Lcom/nextmotion/EditorsHubPresetCodec;->serialize(Lorg/w3c/dom/Node;)Ljava/lang/String;
 
     move-result-object v0
 
     return-object v0
 
-    .line 45
+    .line 48
     :cond_c0
     const/4 v0, 0x1
 
     goto :goto_a5
 
-    .line 47
+    .line 50
     :cond_c2
     invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 48
+    .line 51
     const-string v1, "parameter"
 
     invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAeJsonTint;->object(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/Map;
@@ -308,7 +308,7 @@
 
     move-result-object v7
 
-    .line 49
+    .line 52
     invoke-virtual {v4, v7}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
 
     move-result v0
@@ -323,7 +323,7 @@
 
     throw v0
 
-    .line 50
+    .line 53
     :cond_100
     const-string v0, "ADBE Tint-0001"
 
@@ -345,7 +345,7 @@
 
     move v1, v0
 
-    .line 51
+    .line 54
     :goto_112
     if-nez v1, :cond_127
 
@@ -365,7 +365,7 @@
 
     throw v0
 
-    .line 50
+    .line 53
     :cond_124
     const/4 v0, 0x1
 
@@ -373,7 +373,7 @@
 
     goto :goto_112
 
-    .line 52
+    .line 55
     :cond_127
     const-string v0, "prop"
 
@@ -453,7 +453,7 @@
 
     invoke-static {v6, v0}, Lcom/nextmotion/EditorsHubAeJsonTint;->fields(Ljava/util/Map;[Ljava/lang/String;)V
 
-    .line 53
+    .line 56
     const-string v0, "keys"
 
     invoke-interface {v6, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -537,7 +537,7 @@
 
     throw v0
 
-    .line 54
+    .line 57
     :cond_1c0
     const-string v0, "curvaAnimada"
 
@@ -559,7 +559,7 @@
 
     throw v0
 
-    .line 55
+    .line 58
     :cond_1d4
     const-string v0, "static"
 
@@ -577,7 +577,7 @@
 
     const/4 v0, 0x4
 
-    .line 56
+    .line 59
     :goto_1e3
     const-string v9, "dims"
 
@@ -610,13 +610,13 @@
 
     throw v0
 
-    .line 55
+    .line 58
     :cond_200
     const/4 v0, 0x1
 
     goto :goto_1e3
 
-    .line 57
+    .line 60
     :cond_202
     const-string v0, "property"
 
@@ -650,7 +650,7 @@
     :goto_21f
     invoke-interface {v6, v7, v0}, Lorg/w3c/dom/Element;->setAttribute(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 58
+    .line 61
     if-eqz v1, :cond_27e
 
     const/4 v0, 0x0
@@ -662,7 +662,7 @@
 
     if-lt v1, v7, :cond_24e
 
-    .line 60
+    .line 63
     const-string v1, "value"
 
     sget-object v7, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
@@ -687,13 +687,13 @@
 
     invoke-interface {v6, v1, v0}, Lorg/w3c/dom/Element;->setAttribute(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 62
+    .line 65
     :goto_240
     invoke-interface {v3, v6}, Lorg/w3c/dom/Element;->appendChild(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
 
     goto/16 :goto_b5
 
-    .line 57
+    .line 60
     :cond_245
     const-string v0, "mapWhiteTo"
 
@@ -709,7 +709,7 @@
 
     goto :goto_21f
 
-    .line 58
+    .line 61
     :cond_24e
     invoke-interface {v8, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
@@ -764,7 +764,7 @@
 
     goto :goto_226
 
-    .line 61
+    .line 64
     :cond_27e
     const/4 v0, 0x0
 
@@ -810,11 +810,44 @@
 .end method
 
 .method public static decode(Ljava/lang/String;)Ljava/util/ArrayList;
-    .registers 14
+    .registers 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
             "Ljava/lang/String;",
+            ")",
+            "Ljava/util/ArrayList",
+            "<",
+            "Lcom/nextmotion/EditorsHubPresetCodec$Stack;",
+            ">;"
+        }
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .prologue
+    .line 24
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubStrictJson;->parse(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubAeJsonTint;->decodeObject(Ljava/lang/Object;)Ljava/util/ArrayList;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method static decodeObject(Ljava/lang/Object;)Ljava/util/ArrayList;
+    .registers 14
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/Object;",
             ")",
             "Ljava/util/ArrayList",
             "<",
@@ -840,14 +873,10 @@
 
     const/4 v8, 0x0
 
-    .line 24
-    invoke-static {p0}, Lcom/nextmotion/EditorsHubStrictJson;->parse(Ljava/lang/String;)Ljava/lang/Object;
+    .line 27
+    const-string v0, "root"
 
-    move-result-object v0
-
-    const-string v1, "root"
-
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAeJsonTint;->object(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/Map;
+    invoke-static {p0, v0}, Lcom/nextmotion/EditorsHubAeJsonTint;->object(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/Map;
 
     move-result-object v0
 
@@ -871,7 +900,7 @@
 
     invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAeJsonTint;->fields(Ljava/util/Map;[Ljava/lang/String;)V
 
-    .line 25
+    .line 28
     const-string v1, "app"
 
     invoke-interface {v0, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -890,7 +919,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_48
+    if-nez v2, :cond_44
 
     const-string v2, "Adobe After Effects"
 
@@ -898,7 +927,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_48
+    if-nez v1, :cond_44
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -908,8 +937,8 @@
 
     throw v0
 
-    .line 26
-    :cond_48
+    .line 29
+    :cond_44
     const-string v1, "version"
 
     invoke-interface {v0, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -924,7 +953,7 @@
 
     cmpl-double v1, v2, v4
 
-    if-eqz v1, :cond_60
+    if-eqz v1, :cond_5c
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -934,13 +963,13 @@
 
     throw v0
 
-    .line 27
-    :cond_60
+    .line 30
+    :cond_5c
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 28
+    .line 31
     const-string v2, "layers"
 
     invoke-interface {v0, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -957,7 +986,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_7f
+    if-nez v2, :cond_7b
 
     invoke-interface {v0}, Ljava/util/List;->size()I
 
@@ -965,9 +994,9 @@
 
     const/16 v3, 0x40
 
-    if-le v2, v3, :cond_87
+    if-le v2, v3, :cond_83
 
-    :cond_7f
+    :cond_7b
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "AE JSON must contain 1 to 64 layers"
@@ -976,29 +1005,29 @@
 
     throw v0
 
-    .line 29
-    :cond_87
+    .line 32
+    :cond_83
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
 
-    :goto_8b
+    :goto_87
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
-    if-nez v2, :cond_92
+    if-nez v2, :cond_8e
 
-    .line 37
+    .line 40
     return-object v1
 
-    .line 29
-    :cond_92
+    .line 32
+    :cond_8e
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v2
 
-    .line 30
+    .line 33
     const-string v3, "layer"
 
     invoke-static {v2, v3}, Lcom/nextmotion/EditorsHubAeJsonTint;->object(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/Map;
@@ -1061,7 +1090,7 @@
 
     invoke-static {v2, v3}, Lcom/nextmotion/EditorsHubAeJsonTint;->fields(Ljava/util/Map;[Ljava/lang/String;)V
 
-    .line 31
+    .line 34
     const-string v3, "name"
 
     invoke-interface {v2, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -1090,19 +1119,19 @@
 
     invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
 
-    .line 32
+    .line 35
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
 
-    :goto_f3
+    :goto_ef
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v5
 
-    if-nez v5, :cond_103
+    if-nez v5, :cond_ff
 
-    .line 35
+    .line 38
     const-string v2, "AE JSON \u00b7 static Tint"
 
     invoke-static {v3, v2, v4}, Lcom/nextmotion/EditorsHubPresetCodec;->stack(Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;)Lcom/nextmotion/EditorsHubPresetCodec$Stack;
@@ -1111,10 +1140,10 @@
 
     invoke-virtual {v1, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    goto :goto_8b
+    goto :goto_87
 
-    .line 32
-    :cond_103
+    .line 35
+    :cond_ff
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v5
@@ -1125,7 +1154,7 @@
 
     const/16 v7, 0x40
 
-    if-lt v6, v7, :cond_117
+    if-lt v6, v7, :cond_113
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -1135,7 +1164,7 @@
 
     throw v0
 
-    :cond_117
+    :cond_113
     const-string v6, "effect"
 
     invoke-static {v5, v6}, Lcom/nextmotion/EditorsHubAeJsonTint;->object(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/Map;
@@ -1148,7 +1177,7 @@
 
     invoke-virtual {v4, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    goto :goto_f3
+    goto :goto_ef
 .end method
 
 .method private static varargs fields(Ljava/util/Map;[Ljava/lang/String;)V

@@ -88,9 +88,28 @@ class NativePresetContracts(unittest.TestCase):
         self.assertEqual({p.get('id') for p in effect.find('params') if p.tag in ('color','spinner')},
                          {'mapBlackTo','mapWhiteTo','amountToTint'})
         codec=self.source('EditorsHubPresetCodec')
-        self.assertIn('EditorsHubAeJsonTint.decode(xml)',codec)
+        self.assertIn('EditorsHubPresetJson.decode(xml)',codec)
+        self.assertIn('EditorsHubAeJsonTint.decodeObject(value)',self.source('EditorsHubPresetJson'))
         self.assertIn('!lower.endsWith(".json")',codec)
         self.assertIn('static Tint only',self.source('EditorsHubPresetTransfer'))
+
+    def test_node_json_reader_is_narrow_and_restorable(self):
+        node=self.source('EditorsHubNodeJson');dispatch=self.source('EditorsHubPresetJson')
+        self.assertIn('EditorsHubNodeJson.decode(root)',dispatch)
+        for text in ['Static, unmasked _Tint only','WiggleEnabled','BandEnabled','KeyFrames',
+                     'Referenced Node parameters are unsupported','Masked Node effects require',
+                     'Unsupported Node field','Unsupported/missing Node Tint parameters']:
+            self.assertIn(text,node)
+        asset=ET.parse(ROOT/'assets/editorshub_imports/node-tint-v1.xml').getroot()
+        self.assertIn('EFFECT_ID="'+asset.get('id')+'"',node)
+        self.assertIn('vec3(0.30, 0.59, 0.11)',asset.find('shader').text)
+        self.assertIn('rgb / c.a',asset.find('shader').text.replace('c.rgb','rgb'))
+        restore=self.source('EditorsHubImportedEffects')
+        self.assertIn('!EditorsHubNodeJson.EFFECT_ID.equals(id)',restore)
+        self.assertIn('VisualEffectKt.amzpRegister(effect)',restore)
+        self.assertIn('EditorsHubImportedEffects.resolve(id,context)',self.source('EditorsHubNovaEffects'))
+        self.assertNotIn('visualEffectById(',restore) # No recursion across registry init latch.
+        self.assertIn('!lower.endsWith(".nv")',self.source('EditorsHubPresetCodec'))
 
     def test_transport_requires_confirmation_and_never_extracts_zip(self):
         source=self.source('EditorsHubPresetTransfer')
@@ -129,7 +148,7 @@ class NativePresetContracts(unittest.TestCase):
         self.assertIn('Render before / after preview',source)
         self.assertIn('without retiming',source)
         self.assertIn('not a converted project',source)
-        self.assertIn('Binary AE, Node and VEGAS files need separate converters',self.source('EditorsHubPresetCodec'))
+        self.assertIn('Binary AE and VEGAS files need separate converters',self.source('EditorsHubPresetCodec'))
 
 
 if __name__=='__main__':unittest.main()

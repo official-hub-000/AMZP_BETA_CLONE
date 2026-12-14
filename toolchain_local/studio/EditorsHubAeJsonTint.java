@@ -21,7 +21,10 @@ public final class EditorsHubAeJsonTint {
     private static void fields(Map<?,?> obj,String... allowed){HashSet<String> keys=new HashSet<String>();for(String key:allowed)keys.add(key);for(Object key:obj.keySet())if(!keys.contains(key))throw new IllegalArgumentException("Unsupported AE JSON field: "+key);}
     private static boolean nonempty(Object value){return value!=null&&(!(value instanceof String)||((String)value).length()>0)&&(!(value instanceof List)||!((List<?>)value).isEmpty());}
     public static ArrayList<EditorsHubPresetCodec.Stack> decode(String json)throws Exception{
-        Map<?,?> root=object(EditorsHubStrictJson.parse(json),"root");fields(root,"app","version","comp","layers");
+        return decodeObject(EditorsHubStrictJson.parse(json));
+    }
+    static ArrayList<EditorsHubPresetCodec.Stack> decodeObject(Object value)throws Exception{
+        Map<?,?> root=object(value,"root");fields(root,"app","version","comp","layers");
         String app=string(root.get("app"),"app");if(!"After Effects".equals(app)&&!"Adobe After Effects".equals(app))throw new IllegalArgumentException("Supported JSON: After Effects v1 static Tint export only; Node/VEGAS JSON needs a separate converter");
         if(number(root.get("version"))!=1)throw new IllegalArgumentException("Unsupported AE JSON schema version");
         ArrayList<EditorsHubPresetCodec.Stack> out=new ArrayList<EditorsHubPresetCodec.Stack>();

@@ -8,11 +8,13 @@ if [ -f .local/java_tools/ecj.jar ] && [ -f .local/java_tools/android.jar ]; the
  "$JAVA_HOME/bin/java" -jar .local/java_tools/ecj.jar -source 1.7 -target 1.7 -proc:none \
   -bootclasspath .local/java_tools/android.jar -d "$DEST" \
   toolchain_local/studio/EditorsHubStrictJson.java toolchain_local/studio/EditorsHubAeJsonTint.java \
+  toolchain_local/studio/EditorsHubNodeJson.java toolchain_local/studio/EditorsHubPresetJson.java \
   toolchain_local/studio/EditorsHubPresetCodec.java toolchain_local/studio/EditorsHubPresetStore.java \
   toolchain_local/studio/tests/EditorsHubPresetTest.java
 else
  javac -source 7 -target 7 -d "$DEST" \
   toolchain_local/studio/EditorsHubStrictJson.java toolchain_local/studio/EditorsHubAeJsonTint.java \
+  toolchain_local/studio/EditorsHubNodeJson.java toolchain_local/studio/EditorsHubPresetJson.java \
   toolchain_local/studio/EditorsHubPresetCodec.java toolchain_local/studio/EditorsHubPresetStore.java \
   toolchain_local/studio/tests/EditorsHubPresetTest.java
 fi

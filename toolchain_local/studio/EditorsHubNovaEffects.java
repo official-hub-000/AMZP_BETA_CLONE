@@ -40,6 +40,7 @@ public final class EditorsHubNovaEffects {
     public static VisualEffect resolve(String id){
         if(id==null||!id.startsWith("editorshub.nova."))return null;
         Context context=GmCustomRegistry.app(null);if(context==null)return null;
+        VisualEffect imported=EditorsHubImportedEffects.resolve(id,context);if(imported!=null)return imported;
         for(Entry entry:entries(context))if(entry.id.equals(id)){
             try{
                 VisualEffect effect=VisualEffectParserKt.visualEffectFromXml(FxPack.readAsset(context,entry.asset),Uri.parse("file:///android_asset"),GmCustomRegistry.iap(context));

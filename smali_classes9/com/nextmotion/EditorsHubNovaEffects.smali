@@ -242,7 +242,7 @@
 
     if-nez v1, :cond_c
 
-    .line 50
+    .line 51
     :cond_b
     :goto_b
     return-object v0
@@ -256,6 +256,18 @@
     if-eqz v2, :cond_b
 
     .line 43
+    invoke-static {p0, v2}, Lcom/nextmotion/EditorsHubImportedEffects;->resolve(Ljava/lang/String;Landroid/content/Context;)Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_1a
+
+    move-object v0, v1
+
+    goto :goto_b
+
+    .line 44
+    :cond_1a
     invoke-static {v2}, Lcom/nextmotion/EditorsHubNovaEffects;->entries(Landroid/content/Context;)[Lcom/nextmotion/EditorsHubNovaEffects$Entry;
 
     move-result-object v3
@@ -264,7 +276,7 @@
 
     const/4 v1, 0x0
 
-    :goto_18
+    :goto_20
     if-ge v1, v4, :cond_b
 
     aget-object v5, v3, v1
@@ -275,10 +287,10 @@
 
     move-result v6
 
-    if-eqz v6, :cond_67
+    if-eqz v6, :cond_6f
 
-    .line 45
-    :try_start_24
+    .line 46
+    :try_start_2c
     iget-object v1, v5, Lcom/nextmotion/EditorsHubNovaEffects$Entry;->asset:Ljava/lang/String;
 
     invoke-static {v2, v1}, Lcom/nextmotion/FxPack;->readAsset(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
@@ -299,8 +311,8 @@
 
     move-result-object v1
 
-    .line 46
-    if-eqz v1, :cond_44
+    .line 47
+    if-eqz v1, :cond_4c
 
     invoke-virtual {v1}, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;->getId()Ljava/lang/String;
 
@@ -310,9 +322,9 @@
 
     move-result v2
 
-    if-nez v2, :cond_62
+    if-nez v2, :cond_6a
 
-    :cond_44
+    :cond_4c
     new-instance v1, Ljava/lang/IllegalArgumentException;
 
     const-string v2, "Bundled ID mismatch"
@@ -320,11 +332,11 @@
     invoke-direct {v1, v2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
     throw v1
-    :try_end_4c
-    .catch Ljava/lang/Exception; {:try_start_24 .. :try_end_4c} :catch_4c
+    :try_end_54
+    .catch Ljava/lang/Exception; {:try_start_2c .. :try_end_54} :catch_54
 
-    .line 48
-    :catch_4c
+    .line 49
+    :catch_54
     move-exception v1
 
     const-string v2, "EditorsHubEffects"
@@ -347,20 +359,20 @@
 
     goto :goto_b
 
-    .line 47
-    :cond_62
-    :try_start_62
+    .line 48
+    :cond_6a
+    :try_start_6a
     invoke-static {v1}, Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;->amzpRegister(Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffect;)V
-    :try_end_65
-    .catch Ljava/lang/Exception; {:try_start_62 .. :try_end_65} :catch_4c
+    :try_end_6d
+    .catch Ljava/lang/Exception; {:try_start_6a .. :try_end_6d} :catch_54
 
     move-object v0, v1
 
     goto :goto_b
 
-    .line 43
-    :cond_67
+    .line 44
+    :cond_6f
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_18
+    goto :goto_20
 .end method

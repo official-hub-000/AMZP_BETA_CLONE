@@ -29,7 +29,7 @@ import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 import org.xml.sax.helpers.DefaultHandler;
 
-/** Bounded effect-stack transport, including a static AE JSON Tint subset.
+/** Bounded effect-stack transport, including static AE/Node JSON Tint subsets.
  * Never executes scripts or extracts archive paths; not an AE/VEGAS/Node project converter. AM scene import extracts each
  * layer's effect stack separately, not a flattened or fabricated full project.
  */
@@ -149,13 +149,13 @@ public final class EditorsHubPresetCodec {
         for(Element e:children(layer))if(!"effect".equals(e.getTagName())&&!"property".equals(e.getTagName()))scene(e,label,out);
     }
     public static ArrayList<Stack> decode(String xml,String fallbackName)throws Exception{
-        if(xml!=null&&xml.trim().startsWith("{"))return EditorsHubAeJsonTint.decode(xml);
+        if(xml!=null&&xml.trim().startsWith("{"))return EditorsHubPresetJson.decode(xml);
         Element root=document(xml).getDocumentElement();ArrayList<Stack> out=new ArrayList<Stack>();
         if("editorshub-preset".equals(root.getTagName()))out.add(own(root));
         else if("scene".equals(root.getTagName())){
             for(Element layer:children(root))scene(layer,"",out);
             if(out.isEmpty())throw new IllegalArgumentException("This AM XML has no layer effect stacks; use Project XML to import the project");
-        }else throw new IllegalArgumentException("Not an EditorsHub preset or AM scene XML. Binary AE, Node and VEGAS files need separate converters; AE JSON supports static Tint exports only");
+        }else throw new IllegalArgumentException("Not an EditorsHub preset or AM scene XML. Binary AE and VEGAS files need separate converters; AE/Node JSON supports static Tint exports only");
         return out;
     }
     public static ArrayList<Stack> decode(byte[] bytes,String name)throws Exception{
@@ -170,7 +170,7 @@ public final class EditorsHubPresetCodec {
                 byte[] data=read(zip,MAX_BYTES);total+=data.length;if(total>MAX_TOTAL)throw new IllegalArgumentException("ZIP expands beyond the import limit");
                 String lower=path.toLowerCase(Locale.ROOT);
                 // Reject unsupported archive members instead of claiming a partially imported package.
-                if(!lower.endsWith(".xml")&&!lower.endsWith(".ehpreset")&&!lower.endsWith(".json"))throw new IllegalArgumentException("ZIP contains unsupported file: "+text(path,"file",240));
+                if(!lower.endsWith(".xml")&&!lower.endsWith(".ehpreset")&&!lower.endsWith(".json")&&!lower.endsWith(".nv"))throw new IllegalArgumentException("ZIP contains unsupported file: "+text(path,"file",240));
                 out.addAll(decode(utf8(data),path));if(out.size()>MAX_STACKS)throw new IllegalArgumentException("Too many presets in ZIP");
             }}finally{zip.close();}
             if(out.isEmpty())throw new IllegalArgumentException("ZIP has no presets");return out;

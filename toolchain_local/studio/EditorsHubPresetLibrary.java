@@ -34,7 +34,7 @@ public final class EditorsHubPresetLibrary {
     private EditorsHubPresetLibrary(Activity activity,ArrayList<EditorsHubPresetStore.Item> entries){
         owner=activity;items=entries;palette=EditorsHubTheme.palette(owner);sheet=new EditorsHubSheet(owner,"My effect presets",true);
         sheet.action("Save selected layer's effects","Keep the effect order, native values, keyframes and curves. Media files are referenced, not bundled.",new Runnable(){public void run(){save(owner);}});
-        sheet.action("Import presets / AM effect stacks","Native/AM XML, AE JSON (static Tint only), or ZIP. Layer effects only, not a converted project.",new Runnable(){public void run(){transfer(owner,null);}});
+        sheet.action("Import presets / AM effect stacks","Native/AM XML, AE JSON or Node .nv (static Tint only), or ZIP. Layer effects only, not a converted project.",new Runnable(){public void run(){transfer(owner,null);}});
         EditText search=field(owner,"Search presets or categories");search.setContentDescription("Search saved effect presets");sheet.body.addView(search,new LinearLayout.LayoutParams(-1,-2));
         HorizontalScrollView scroller=new HorizontalScrollView(owner);scroller.setHorizontalScrollBarEnabled(false);categories=new LinearLayout(owner);scroller.addView(categories,new HorizontalScrollView.LayoutParams(-2,-2));sheet.body.addView(scroller);
         count=EditorsHubUi.label(owner,"",12,400,18,palette.muted);count.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);sheet.body.addView(count);

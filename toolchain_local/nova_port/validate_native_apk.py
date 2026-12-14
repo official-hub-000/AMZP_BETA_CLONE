@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the v176 APK package, signer, native payload and real compiled hooks.
+"""Verify the native v176/v177 APK package, signer, native payload and real compiled hooks.
 Requires androguard==4.1.3 and jdk4py. Not Android runtime acceptance.
 """
 import argparse
@@ -22,26 +22,34 @@ NS='{http://schemas.android.com/apk/res/android}'
 SIGNER='c13de7f41ee931447e1469cff7740505aa8fe74ef306eecb5a1ff1c3cc6b47c1'
 
 
-def validate(apk, baseline):
+def validate(apk, baseline, profile='v176'):
+    assert profile in ('v176','v177')
+    version={'v176':'10.0.1.1-v176-native-presets-phone-test','v177':'10.0.1.1-v177-native-editor-imports'}[profile]
+    added_assets=set() if profile=='v176' else {'assets/editorshub_imports/node-tint-v1.xml'}
+    expected_activities={'com.nextmotion.EditorsHubPresetTransfer'} if profile=='v176' else set()
     java=str(Path(jdk4py.JAVA_HOME)/'bin/java')
     signature=subprocess.run([java,'-jar','toolchain_local/apksigner.jar','verify','--verbose','--print-certs',str(apk)],capture_output=True,text=True,check=True)
     assert 'Signer #1 certificate SHA-256 digest: '+SIGNER in signature.stdout
     with ZipFile(apk) as z,ZipFile(baseline) as old:
         assert z.testzip() is None
         assert len(z.namelist())==len(set(z.namelist()))
-        assert set(z.namelist())==set(old.namelist()),'No extra/removed ZIP payload entries expected for this module'
-        changed=[n for n in sorted(z.namelist()) if z.read(n)!=old.read(n) and not n.startswith('META-INF/')]
+        assert set(z.namelist())-set(old.namelist())==added_assets,'Unexpected added ZIP payload'
+        assert not set(old.namelist())-set(z.namelist()),'Unexpected removed ZIP payload'
+        changed=[n for n in sorted(set(z.namelist())&set(old.namelist())) if z.read(n)!=old.read(n) and not n.startswith('META-INF/')]
         assert changed==['AndroidManifest.xml','classes9.dex'],changed
         manifest=ET.fromstring(AXMLPrinter(z.read('AndroidManifest.xml')).get_xml())
         previous=ET.fromstring(AXMLPrinter(old.read('AndroidManifest.xml')).get_xml())
         assert manifest.get('package')==previous.get('package')=='com.alightcreative.motioo'
         assert manifest.get(NS+'versionCode')==previous.get(NS+'versionCode')=='9999999'
-        assert manifest.get(NS+'versionName')=='10.0.1.1-v176-native-presets-phone-test'
+        assert manifest.get(NS+'versionName')==version
+        if profile=='v177':assert previous.get(NS+'versionName')=='10.0.1.1-v176-native-presets-phone-test'
+        assert manifest.find('uses-sdk').attrib==previous.find('uses-sdk').attrib
+        assert manifest.find('application').attrib==previous.find('application').attrib
         assert [p.attrib for p in manifest.findall('uses-permission')]==[p.attrib for p in previous.findall('uses-permission')]
         before={a.get(NS+'name'):a.attrib for a in previous.find('application').findall('activity')}
         after={a.get(NS+'name'):a.attrib for a in manifest.find('application').findall('activity')}
         assert all(after[name]==attrs for name,attrs in before.items()),'Existing Activity declaration changed'
-        assert set(after)-set(before)=={'com.nextmotion.EditorsHubPresetTransfer'}
+        assert set(after)-set(before)==expected_activities
         assert after['com.nextmotion.EditorsHubPresetTransfer'][NS+'exported']=='false'
         assert not any(n.startswith('assets/editorshub_effect_presets') for n in z.namelist()),'No user data bundled'
         index=json.loads(z.read('assets/editorshub_nova/index.json'))
@@ -72,6 +80,22 @@ def validate(apk, baseline):
             assert instructions(family),family
         assert 'EditorsHubPresetLibrary;->show' in instructions('ToolRoutes')
         assert 'EditorsHubFxCatalog;->matches' in instructions('FxBrowser')
+        if profile=='v177':
+            assert 'SceneKt;->copyUpdatingElement' in engine
+            assert 'SceneThumbnailMaker;->makeThumbnailAsync' in instructions('PresetPreview')
+            assert 'EditorsHubEditorLayers;->transparentHost' in instructions('EditorSurface')
+            assert 'Landroid/view/View;->setBackground' in instructions('EditorSurface')
+            assert 'EditorsHubNodeJson;->decode' in instructions('PresetJson')
+            assert 'EditorsHubAeJsonTint;->decodeObject' in instructions('PresetJson')
+            assert 'Quantized Node parameter drivers are unsupported' in instructions('NodeJson')
+            assert 'Node parameter requires unsupported implicit clamping' in instructions('NodeJson')
+            assert 'VisualEffectKt;->amzpRegister' in instructions('ImportedEffects')
+            assert 'EditorsHubImportedEffects;->resolve' in instructions('NovaEffects')
+            shader=z.read('assets/editorshub_imports/node-tint-v1.xml')
+            assert hashlib.sha256(shader).hexdigest()=='b3a071fa5d184688eaa437f300fd5b09ffcd67dde3a3354bd06d659f1a8c099b'
+            xml=ET.fromstring(shader)
+            assert xml.get('id')=='editorshub.nova.a52359990eb55cbec1a94b71'
+            assert 'vec3(0.30, 0.59, 0.11)' in xml.find('shader').text
         with apk.open('rb') as stream:
             for item in z.infolist():
                 if item.compress_type!=ZIP_STORED:continue
@@ -79,17 +103,20 @@ def validate(apk, baseline):
                 assert (item.header_offset+30+nl+el)%4==0,item.filename
     return {'schema':1,'artifact':apk.name,'baseline':baseline.name,'bytes':apk.stat().st_size,
             'sha256':hashlib.sha256(apk.read_bytes()).hexdigest(),'package':'com.alightcreative.motioo',
-            'versionName':'10.0.1.1-v176-native-presets-phone-test','signerCertificateSha256':SIGNER,
-            'nonSignaturePayloadChanges':changed,'duplicateClassDescriptors':0,'dexClassCounts':counts,
+            'versionName':version,'signerCertificateSha256':SIGNER,
+            'nonSignaturePayloadChanges':changed,'addedPayloadEntries':sorted(added_assets),'duplicateClassDescriptors':0,'dexClassCounts':counts,
             'nativeNonHelperDescriptorsRetainedFromDex9':len(retained),'nativeLibrariesVerified':len(native_libraries),
-            'newPermissions':0,'newActivities':[{'name':'com.nextmotion.EditorsHubPresetTransfer','exported':False}],
+            'newPermissions':0,'newActivities':[{'name':name,'exported':False} for name in sorted(expected_activities)],
             'bundledEffectsAndRecipesVerified':110,'newNativePresetCompiledHooksVerified':True,
+            'onDemandNativeStillPreviewHooksVerified':profile=='v177','staticAeTintJsonReaderPackaged':profile=='v177',
+            'staticNodeTintJsonReaderPackaged':profile=='v177','binaryAeImportSupported':False,
+            'vegasImportSupported':False,'fullNodeProjectImportSupported':False,
             'AndroidRuntimeTested':False,'fullNovaFeaturePortComplete':False}
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--apk',type=Path,required=True);parser.add_argument('--baseline',type=Path,required=True)
-    parser.add_argument('--report',type=Path,required=True);args=parser.parse_args()
-    report=validate(args.apk,args.baseline);args.report.parent.mkdir(parents=True,exist_ok=True)
+    parser.add_argument('--report',type=Path,required=True);parser.add_argument('--profile',choices=('v176','v177'),default='v176');args=parser.parse_args()
+    report=validate(args.apk,args.baseline,args.profile);args.report.parent.mkdir(parents=True,exist_ok=True)
     args.report.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

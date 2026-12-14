@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "artifact": "AMZP_3dlabs_v177.apk",
+  "baseline": "AMZP_3dlabs_v176.apk",
+  "bytes": 94353503,
+  "sha256": "f60e42da956df6587d143b5ed55fe7fcb2556385ea2e8d20c595010653c1aa2b",
+  "package": "com.alightcreative.motioo",
+  "versionName": "10.0.1.1-v177-native-editor-imports",
+  "signerCertificateSha256": "c13de7f41ee931447e1469cff7740505aa8fe74ef306eecb5a1ff1c3cc6b47c1",
+  "nonSignaturePayloadChanges": [
+    "AndroidManifest.xml",
+    "classes9.dex"
+  ],
+  "addedPayloadEntries": [
+    "assets/editorshub_imports/node-tint-v1.xml"
+  ],
+  "duplicateClassDescriptors": 0,
+  "dexClassCounts": {
+    "classes.dex": 7417,
+    "classes10.dex": 179,
+    "classes2.dex": 10380,
+    "classes3.dex": 9704,
+    "classes4.dex": 10891,
+    "classes5.dex": 7929,
+    "classes6.dex": 8622,
+    "classes7.dex": 2142,
+    "classes8.dex": 133,
+    "classes9.dex": 2618
+  },
+  "nativeNonHelperDescriptorsRetainedFromDex9": 2274,
+  "nativeLibrariesVerified": 15,
+  "newPermissions": 0,
+  "newActivities": [],
+  "bundledEffectsAndRecipesVerified": 110,
+  "newNativePresetCompiledHooksVerified": true,
+  "onDemandNativeStillPreviewHooksVerified": true,
+  "staticAeTintJsonReaderPackaged": true,
+  "staticNodeTintJsonReaderPackaged": true,
+  "binaryAeImportSupported": false,
+  "vegasImportSupported": false,
+  "fullNodeProjectImportSupported": false,
+  "AndroidRuntimeTested": false,
+  "fullNovaFeaturePortComplete": false
+}
