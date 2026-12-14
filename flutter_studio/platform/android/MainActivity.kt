@@ -243,7 +243,7 @@ private class VideoWriter(val file:File,val width:Int,val height:Int,val fps:Int
     private var frameCount=0
     private val info=MediaCodec.BufferInfo()
     init {
-        require(width%2==0 && height%2==0 && width in 16..1920 && height in 16..1920)
+        require(width%2==0 && height%2==0 && width in 16..3840 && height in 16..3840 && fps in 1..60) { "Unsupported video dimensions or frame rate" }
         val candidates=MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos.filter { it.isEncoder && it.supportedTypes.any { t -> t.equals("video/avc",true) } }
         val choice=candidates.mapNotNull { c ->
             val caps=c.getCapabilitiesForType("video/avc")

@@ -79,7 +79,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Video'));
     await tester.pumpAndSettle();
-    expect(find.text('1080 × 1920 pixels'), findsOneWidget);
+    expect(find.textContaining('1080 × 1920 pixels'), findsOneWidget);
     final element = tester.element(find.byType(NewProjectDialog));
     final route = ModalRoute.of(element)!;
     StudioProject? result;

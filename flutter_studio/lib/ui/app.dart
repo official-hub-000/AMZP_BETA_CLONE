@@ -119,6 +119,17 @@ class _StudioHomeState extends State<StudioHome> {
     load();
   }
 
+  @override
+  void didUpdateWidget(covariant StudioHome oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // The persistent error/retry field can be above a scrolled settings panel.
+    // Surface new failures immediately as well; never imply a failed write saved.
+    if (widget.preferencesError != null && widget.preferencesError != oldWidget.preferencesError) {
+      final message = widget.preferencesError!;
+      WidgetsBinding.instance.addPostFrameCallback((_) { if (mounted) notice(message); });
+    }
+  }
+
   Future<void> load() async {
     setState(() {
       loading = true;
@@ -972,7 +983,7 @@ class _StudioHomeState extends State<StudioHome> {
         Text('Coming later', style: Theme.of(context).textTheme.titleMedium),
         SizedBox(height: 8),
         Text(
-          'Audio editing · Advanced effects · 3D Labs · AI tools',
+          'Audio editing · Advanced effects · Textured 3D · AI tools',
           style: TextStyle(color: c.onSurfaceVariant),
         ),
         SizedBox(height: 8),
@@ -1437,7 +1448,7 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
                         SizedBox(width: 12),
                         Expanded(
                           child: Text(
-                            '${dims.$1} × ${dims.$2} pixels',
+                            '${dims.$1} × ${dims.$2} pixels\nMP4 resolution and frame rate depend on the device encoder.',
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
                         ),
