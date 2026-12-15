@@ -92,9 +92,9 @@ jobs:
           assert len(chunks)<=10, 'Too much output for one annotation step'
           for i,chunk in enumerate(chunks): print(f'::notice title=EditorsHubAeImport-{i+1}-OF-{len(chunks)}::{chunk}')
           PY
-      - name: Record generated transfer smali group 0
+      - name: Record transfer smali group 0 part 0
         run: |
-          python - <<'PY'
+          python - <<'PYCODE'
           import subprocess,tarfile,io,base64,gzip
           files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
           files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
@@ -104,14 +104,65 @@ jobs:
           stream=io.BytesIO()
           with tarfile.open(fileobj=stream,mode='w') as tar:
               for f in files: tar.add(f)
-          data=base64.b64encode(gzip.compress(stream.getvalue())).decode()
+          data=base64.b64encode(gzip.compress(stream.getvalue(),mtime=0)).decode()
           chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
-          assert len(chunks)<=10, 'Too much output for one group'
-          for i,chunk in enumerate(chunks): print(f'::notice title=TransferG0-{i+1}-OF-{len(chunks)}::{chunk}')
-          PY
-      - name: Record generated transfer smali group 1
+          assert len(chunks)<=40, 'Transfer group too large'
+          for i in range(0*10,min((0+1)*10,len(chunks))): print(f'::notice title=TransferG0-{i+1}-OF-{len(chunks)}::{chunks[i]}')
+          PYCODE
+      - name: Record transfer smali group 0 part 1
         run: |
-          python - <<'PY'
+          python - <<'PYCODE'
+          import subprocess,tarfile,io,base64,gzip
+          files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
+          files=[f for i,f in enumerate(files) if i%4==0]
+          assert files
+          stream=io.BytesIO()
+          with tarfile.open(fileobj=stream,mode='w') as tar:
+              for f in files: tar.add(f)
+          data=base64.b64encode(gzip.compress(stream.getvalue(),mtime=0)).decode()
+          chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
+          assert len(chunks)<=40, 'Transfer group too large'
+          for i in range(1*10,min((1+1)*10,len(chunks))): print(f'::notice title=TransferG0-{i+1}-OF-{len(chunks)}::{chunks[i]}')
+          PYCODE
+      - name: Record transfer smali group 0 part 2
+        run: |
+          python - <<'PYCODE'
+          import subprocess,tarfile,io,base64,gzip
+          files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
+          files=[f for i,f in enumerate(files) if i%4==0]
+          assert files
+          stream=io.BytesIO()
+          with tarfile.open(fileobj=stream,mode='w') as tar:
+              for f in files: tar.add(f)
+          data=base64.b64encode(gzip.compress(stream.getvalue(),mtime=0)).decode()
+          chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
+          assert len(chunks)<=40, 'Transfer group too large'
+          for i in range(2*10,min((2+1)*10,len(chunks))): print(f'::notice title=TransferG0-{i+1}-OF-{len(chunks)}::{chunks[i]}')
+          PYCODE
+      - name: Record transfer smali group 0 part 3
+        run: |
+          python - <<'PYCODE'
+          import subprocess,tarfile,io,base64,gzip
+          files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
+          files=[f for i,f in enumerate(files) if i%4==0]
+          assert files
+          stream=io.BytesIO()
+          with tarfile.open(fileobj=stream,mode='w') as tar:
+              for f in files: tar.add(f)
+          data=base64.b64encode(gzip.compress(stream.getvalue(),mtime=0)).decode()
+          chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
+          assert len(chunks)<=40, 'Transfer group too large'
+          for i in range(3*10,min((3+1)*10,len(chunks))): print(f'::notice title=TransferG0-{i+1}-OF-{len(chunks)}::{chunks[i]}')
+          PYCODE
+      - name: Record transfer smali group 1 part 0
+        run: |
+          python - <<'PYCODE'
           import subprocess,tarfile,io,base64,gzip
           files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
           files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
@@ -121,14 +172,65 @@ jobs:
           stream=io.BytesIO()
           with tarfile.open(fileobj=stream,mode='w') as tar:
               for f in files: tar.add(f)
-          data=base64.b64encode(gzip.compress(stream.getvalue())).decode()
+          data=base64.b64encode(gzip.compress(stream.getvalue(),mtime=0)).decode()
           chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
-          assert len(chunks)<=10, 'Too much output for one group'
-          for i,chunk in enumerate(chunks): print(f'::notice title=TransferG1-{i+1}-OF-{len(chunks)}::{chunk}')
-          PY
-      - name: Record generated transfer smali group 2
+          assert len(chunks)<=40, 'Transfer group too large'
+          for i in range(0*10,min((0+1)*10,len(chunks))): print(f'::notice title=TransferG1-{i+1}-OF-{len(chunks)}::{chunks[i]}')
+          PYCODE
+      - name: Record transfer smali group 1 part 1
         run: |
-          python - <<'PY'
+          python - <<'PYCODE'
+          import subprocess,tarfile,io,base64,gzip
+          files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
+          files=[f for i,f in enumerate(files) if i%4==1]
+          assert files
+          stream=io.BytesIO()
+          with tarfile.open(fileobj=stream,mode='w') as tar:
+              for f in files: tar.add(f)
+          data=base64.b64encode(gzip.compress(stream.getvalue(),mtime=0)).decode()
+          chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
+          assert len(chunks)<=40, 'Transfer group too large'
+          for i in range(1*10,min((1+1)*10,len(chunks))): print(f'::notice title=TransferG1-{i+1}-OF-{len(chunks)}::{chunks[i]}')
+          PYCODE
+      - name: Record transfer smali group 1 part 2
+        run: |
+          python - <<'PYCODE'
+          import subprocess,tarfile,io,base64,gzip
+          files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
+          files=[f for i,f in enumerate(files) if i%4==1]
+          assert files
+          stream=io.BytesIO()
+          with tarfile.open(fileobj=stream,mode='w') as tar:
+              for f in files: tar.add(f)
+          data=base64.b64encode(gzip.compress(stream.getvalue(),mtime=0)).decode()
+          chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
+          assert len(chunks)<=40, 'Transfer group too large'
+          for i in range(2*10,min((2+1)*10,len(chunks))): print(f'::notice title=TransferG1-{i+1}-OF-{len(chunks)}::{chunks[i]}')
+          PYCODE
+      - name: Record transfer smali group 1 part 3
+        run: |
+          python - <<'PYCODE'
+          import subprocess,tarfile,io,base64,gzip
+          files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
+          files=[f for i,f in enumerate(files) if i%4==1]
+          assert files
+          stream=io.BytesIO()
+          with tarfile.open(fileobj=stream,mode='w') as tar:
+              for f in files: tar.add(f)
+          data=base64.b64encode(gzip.compress(stream.getvalue(),mtime=0)).decode()
+          chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
+          assert len(chunks)<=40, 'Transfer group too large'
+          for i in range(3*10,min((3+1)*10,len(chunks))): print(f'::notice title=TransferG1-{i+1}-OF-{len(chunks)}::{chunks[i]}')
+          PYCODE
+      - name: Record transfer smali group 2 part 0
+        run: |
+          python - <<'PYCODE'
           import subprocess,tarfile,io,base64,gzip
           files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
           files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
@@ -138,14 +240,65 @@ jobs:
           stream=io.BytesIO()
           with tarfile.open(fileobj=stream,mode='w') as tar:
               for f in files: tar.add(f)
-          data=base64.b64encode(gzip.compress(stream.getvalue())).decode()
+          data=base64.b64encode(gzip.compress(stream.getvalue(),mtime=0)).decode()
           chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
-          assert len(chunks)<=10, 'Too much output for one group'
-          for i,chunk in enumerate(chunks): print(f'::notice title=TransferG2-{i+1}-OF-{len(chunks)}::{chunk}')
-          PY
-      - name: Record generated transfer smali group 3
+          assert len(chunks)<=40, 'Transfer group too large'
+          for i in range(0*10,min((0+1)*10,len(chunks))): print(f'::notice title=TransferG2-{i+1}-OF-{len(chunks)}::{chunks[i]}')
+          PYCODE
+      - name: Record transfer smali group 2 part 1
         run: |
-          python - <<'PY'
+          python - <<'PYCODE'
+          import subprocess,tarfile,io,base64,gzip
+          files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
+          files=[f for i,f in enumerate(files) if i%4==2]
+          assert files
+          stream=io.BytesIO()
+          with tarfile.open(fileobj=stream,mode='w') as tar:
+              for f in files: tar.add(f)
+          data=base64.b64encode(gzip.compress(stream.getvalue(),mtime=0)).decode()
+          chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
+          assert len(chunks)<=40, 'Transfer group too large'
+          for i in range(1*10,min((1+1)*10,len(chunks))): print(f'::notice title=TransferG2-{i+1}-OF-{len(chunks)}::{chunks[i]}')
+          PYCODE
+      - name: Record transfer smali group 2 part 2
+        run: |
+          python - <<'PYCODE'
+          import subprocess,tarfile,io,base64,gzip
+          files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
+          files=[f for i,f in enumerate(files) if i%4==2]
+          assert files
+          stream=io.BytesIO()
+          with tarfile.open(fileobj=stream,mode='w') as tar:
+              for f in files: tar.add(f)
+          data=base64.b64encode(gzip.compress(stream.getvalue(),mtime=0)).decode()
+          chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
+          assert len(chunks)<=40, 'Transfer group too large'
+          for i in range(2*10,min((2+1)*10,len(chunks))): print(f'::notice title=TransferG2-{i+1}-OF-{len(chunks)}::{chunks[i]}')
+          PYCODE
+      - name: Record transfer smali group 2 part 3
+        run: |
+          python - <<'PYCODE'
+          import subprocess,tarfile,io,base64,gzip
+          files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
+          files=[f for i,f in enumerate(files) if i%4==2]
+          assert files
+          stream=io.BytesIO()
+          with tarfile.open(fileobj=stream,mode='w') as tar:
+              for f in files: tar.add(f)
+          data=base64.b64encode(gzip.compress(stream.getvalue(),mtime=0)).decode()
+          chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
+          assert len(chunks)<=40, 'Transfer group too large'
+          for i in range(3*10,min((3+1)*10,len(chunks))): print(f'::notice title=TransferG2-{i+1}-OF-{len(chunks)}::{chunks[i]}')
+          PYCODE
+      - name: Record transfer smali group 3 part 0
+        run: |
+          python - <<'PYCODE'
           import subprocess,tarfile,io,base64,gzip
           files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
           files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
@@ -155,11 +308,62 @@ jobs:
           stream=io.BytesIO()
           with tarfile.open(fileobj=stream,mode='w') as tar:
               for f in files: tar.add(f)
-          data=base64.b64encode(gzip.compress(stream.getvalue())).decode()
+          data=base64.b64encode(gzip.compress(stream.getvalue(),mtime=0)).decode()
           chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
-          assert len(chunks)<=10, 'Too much output for one group'
-          for i,chunk in enumerate(chunks): print(f'::notice title=TransferG3-{i+1}-OF-{len(chunks)}::{chunk}')
-          PY
+          assert len(chunks)<=40, 'Transfer group too large'
+          for i in range(0*10,min((0+1)*10,len(chunks))): print(f'::notice title=TransferG3-{i+1}-OF-{len(chunks)}::{chunks[i]}')
+          PYCODE
+      - name: Record transfer smali group 3 part 1
+        run: |
+          python - <<'PYCODE'
+          import subprocess,tarfile,io,base64,gzip
+          files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
+          files=[f for i,f in enumerate(files) if i%4==3]
+          assert files
+          stream=io.BytesIO()
+          with tarfile.open(fileobj=stream,mode='w') as tar:
+              for f in files: tar.add(f)
+          data=base64.b64encode(gzip.compress(stream.getvalue(),mtime=0)).decode()
+          chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
+          assert len(chunks)<=40, 'Transfer group too large'
+          for i in range(1*10,min((1+1)*10,len(chunks))): print(f'::notice title=TransferG3-{i+1}-OF-{len(chunks)}::{chunks[i]}')
+          PYCODE
+      - name: Record transfer smali group 3 part 2
+        run: |
+          python - <<'PYCODE'
+          import subprocess,tarfile,io,base64,gzip
+          files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
+          files=[f for i,f in enumerate(files) if i%4==3]
+          assert files
+          stream=io.BytesIO()
+          with tarfile.open(fileobj=stream,mode='w') as tar:
+              for f in files: tar.add(f)
+          data=base64.b64encode(gzip.compress(stream.getvalue(),mtime=0)).decode()
+          chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
+          assert len(chunks)<=40, 'Transfer group too large'
+          for i in range(2*10,min((2+1)*10,len(chunks))): print(f'::notice title=TransferG3-{i+1}-OF-{len(chunks)}::{chunks[i]}')
+          PYCODE
+      - name: Record transfer smali group 3 part 3
+        run: |
+          python - <<'PYCODE'
+          import subprocess,tarfile,io,base64,gzip
+          files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          files=sorted(set(f for f in files if f.split('/')[-1].startswith('EditorsHubPresetTransfer')))
+          files=[f for i,f in enumerate(files) if i%4==3]
+          assert files
+          stream=io.BytesIO()
+          with tarfile.open(fileobj=stream,mode='w') as tar:
+              for f in files: tar.add(f)
+          data=base64.b64encode(gzip.compress(stream.getvalue(),mtime=0)).decode()
+          chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
+          assert len(chunks)<=40, 'Transfer group too large'
+          for i in range(3*10,min((3+1)*10,len(chunks))): print(f'::notice title=TransferG3-{i+1}-OF-{len(chunks)}::{chunks[i]}')
+          PYCODE
       - name: Download pinned v181 baseline
         env:
           GH_TOKEN: ${{ github.token }}
