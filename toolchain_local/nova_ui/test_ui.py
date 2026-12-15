@@ -46,7 +46,9 @@ print(p.manifest(s))'''
         activity=(ROOT/'EditorActivity.java').read_text()
         for symbol in ('"fd"','"Fj"','"Wa"','"Fb"','"Zk"','"bh"','"O8"','"N8"'):
             self.assertIn(symbol,activity)
-        self.assertIn('Preview and playback are not connected',activity)
+        self.assertIn('Preview is experimental; playback not connected.',activity)
+        self.assertIn('new NovaPreview(this,vm)',activity)
+        self.assertIn('preview.update(current)',activity)
         self.assertIn('finish()',activity)
         self.assertIn('project==previous',(ROOT/'NovaBridge.java').read_text())
     def test_test_build_is_distinct_and_versioned(self):
@@ -54,7 +56,7 @@ print(p.manifest(s))'''
         code = "import toolchain_local.nova_ui.package_ui as p; print(p.VERSION, p.CODE, p.TEST_LABEL)"
         env=dict(os.environ, NOVA_UI_TEST_BUILD='1')
         out=subprocess.check_output([sys.executable,'-c',code],env=env,text=True)
-        self.assertIn('eh-editor-test2 1154 EditorsHub Nova TEST',out)
+        self.assertIn('eh-editor-test3 1155 EditorsHub Nova TEST',out)
         self.assertEqual(package.CODE,'1152')
     def test_engine_inventory_filters_candidate_names(self):
         spec=importlib.util.spec_from_file_location('inventory_engine',ROOT/'inventory_engine.py')
