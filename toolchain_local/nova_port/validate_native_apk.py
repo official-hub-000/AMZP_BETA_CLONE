@@ -34,7 +34,7 @@ def validate(apk, baseline, profile='v176', zip_followup=False):
         'v181':'10.0.1.1-v181-ae-project-import-beta',
         'v182':'10.0.1.1-v182-nova-presets-beta',
     }[profile]
-    if zip_followup: version='10.0.1.1-v182-preset-zip-test1'
+    if zip_followup: version='10.0.1.1-v182-aep-large-test2'
     expected_activities={'com.nextmotion.EditorsHubPresetTransfer'} if profile=='v176' else {'com.nextmotion.EditorsHubAeImport'} if profile=='v181' else set()
     java=str(Path(jdk4py.JAVA_HOME)/'bin/java')
     signature=subprocess.run([java,'-jar','toolchain_local/apksigner.jar','verify','--verbose','--print-certs',str(apk)],capture_output=True,text=True,check=True)

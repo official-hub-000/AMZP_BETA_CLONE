@@ -216,7 +216,7 @@ public final class EditorsHubAeImport extends Activity {
     }
     private void readProject(final int index) {
         run("Decoding After Effects project…",new Work(){public void execute()throws Exception {
-            InputStream in=new FileInputStream(projects.get(index));try{project=EditorsHubAeProjectReader.read(in);}finally{in.close();}
+            project=EditorsHubAeProjectReader.read(projects.get(index));
             post(new Runnable(){public void run(){chooseComposition();}});
         }});
     }

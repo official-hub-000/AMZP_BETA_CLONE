@@ -3,6 +3,9 @@ package com.nextmotion;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.nio.channels.FileChannel;
 import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;
 import java.nio.charset.Charset;
@@ -25,10 +28,11 @@ import java.util.LinkedHashMap;
  * must be resolved by the eventual converter, not guessed by this reader.
  */
 public final class EditorsHubAeProjectReader {
-    public static final int MAX_BYTES = 32 * 1024 * 1024;
+    public static final int MAX_BYTES = 128 * 1024 * 1024;
+    private static final int MAX_STREAM_BYTES = 32 * 1024 * 1024;
     private static final int MAX_DEPTH = 64, MAX_CHUNKS = 100000, MAX_TEXT = 65536;
     private static final Charset UTF8 = Charset.forName("UTF-8");
-    private final byte[] bytes;
+    private final ByteBuffer bytes;
     private int chunkCount;
 
     public static final class Project {
@@ -120,7 +124,7 @@ public final class EditorsHubAeProjectReader {
             this.tag=tag;this.subtype=subtype;this.offset=offset;this.size=size;this.children=children;
         }
     }
-    private EditorsHubAeProjectReader(byte[] bytes) {this.bytes=bytes;}
+    private EditorsHubAeProjectReader(ByteBuffer bytes) {this.bytes=bytes.asReadOnlyBuffer();}
     private static <T> List<T> immutable(List<T> values) {
         return Collections.unmodifiableList(new ArrayList<T>(values));
     }
@@ -132,19 +136,31 @@ public final class EditorsHubAeProjectReader {
         ByteArrayOutputStream out=new ByteArrayOutputStream();byte[] block=new byte[16384];int total=0;
         while (true) {
             if (Thread.currentThread().isInterrupted()) throw bad("cancelled");
-            int count=stream.read(block,0,Math.min(block.length,MAX_BYTES-total+1));
+            int count=stream.read(block,0,Math.min(block.length,MAX_STREAM_BYTES-total+1));
             if(count<0) break;
             if(count==0) {int one=stream.read();if(one<0)break;out.write(one);total++;}
             else {out.write(block,0,count);total+=count;}
-            if(total>MAX_BYTES) throw bad("32 MiB size limit");
+            if(total>MAX_STREAM_BYTES) throw bad("32 MiB stream limit; use the file importer for larger AEPs");
         }
-        return new EditorsHubAeProjectReader(out.toByteArray()).decode();
+        return new EditorsHubAeProjectReader(ByteBuffer.wrap(out.toByteArray())).decode();
+    }
+    /** Read a bounded private file without copying the entire project into Java heap. */
+    public static Project read(File file) throws IOException {
+        if(file==null)throw bad("missing input");
+        FileInputStream input=new FileInputStream(file);
+        try {
+            FileChannel channel=input.getChannel();long size=channel.size();
+            if(size<12)throw bad("short input");
+            if(size>MAX_BYTES)throw bad("128 MiB file limit");
+            try {return new EditorsHubAeProjectReader(channel.map(FileChannel.MapMode.READ_ONLY,0,size)).decode();}
+            catch(OutOfMemoryError error){throw bad("not enough address space to open project; close other apps and retry");}
+        } finally {input.close();}
     }
     private Project decode() throws IOException {
-        if(bytes.length<12 || !"RIFX".equals(four(0)) || !"Egg!".equals(four(8)))
+        if(bytes.limit()<12 || !"RIFX".equals(four(0)) || !"Egg!".equals(four(8)))
             throw bad("expected binary RIFX/Egg! project");
         long length=u32(4);
-        if(length<4 || length>bytes.length-8) throw bad("root length");
+        if(length<4 || length>bytes.limit()-8) throw bad("root length");
         // AE permits an XMP packet AFTER the declared RIFX body. Never parse it
         // as chunks or XML. Limit still covers the complete input including XMP.
         List<Chunk> roots=chunks(12,(int)(length+8),0);
@@ -211,9 +227,9 @@ public final class EditorsHubAeProjectReader {
         long denominator=u32(p+108);
         if(denominator==0) throw bad("zero stretch denominator");
         Layer result=new Layer(u32(p),u32(p+40),u32(p+132),text(required(parent,"Utf8",0)),
-            bytes[p+131]&255,ratio(p+12,true),ratio(p+20,true),ratio(p+28,true),
-            (int)u32(p+8)*100.0/denominator,bytes[p+38]&255,bytes[p+39]&255);
-        result.blend=bytes[p+99]&255;result.matte=bytes[p+107]&255;
+            bytes.get(p+131)&255,ratio(p+12,true),ratio(p+20,true),ratio(p+28,true),
+            (int)u32(p+8)*100.0/denominator,bytes.get(p+38)&255,bytes.get(p+39)&255);
+        result.blend=bytes.get(p+99)&255;result.matte=bytes.get(p+107)&255;
         Chunk tree=list(parent,"tdgp");
         if(tree!=null) scanProperties(tree,"",result,result.properties,true);
         return result;
@@ -225,7 +241,7 @@ public final class EditorsHubAeProjectReader {
         for(Chunk c:parent.children)if(tag.equals(c.tag))return c;return null;
     }
     private String terminated(Chunk c) throws IOException {
-        int n=0;while(n<c.size&&bytes[c.offset+n]!=0)n++;
+        int n=0;while(n<c.size&&bytes.get(c.offset+n)!=0)n++;
         return text(new Chunk(c.tag,"",c.offset,n,Collections.<Chunk>emptyList()));
     }
     private void footage(Chunk parent,Item item) throws IOException {
@@ -274,7 +290,7 @@ public final class EditorsHubAeProjectReader {
                 Chunk tree="tdgp".equals(c.subtype)?c:list(c,"tdgp");
                 if(tree==null)continue;
                 Chunk flags=optional(tree,"tdsb");
-                node.enabled=ancestorsEnabled&&(flags==null||flags.size<4||(bytes[flags.offset+3]&1)!=0);
+                node.enabled=ancestorsEnabled&&(flags==null||flags.size<4||(bytes.get(flags.offset+3)&1)!=0);
                 nodes.add(node);
                 if("ADBE Effect Parade".equals(group)&&"sspc".equals(c.subtype)) {
                     layer.sourceEffects++;layer.effects.add(node);
@@ -289,20 +305,20 @@ public final class EditorsHubAeProjectReader {
     }
     private Property property(Chunk body,Chunk meta,Layer layer,String match) throws IOException {
         Property result=new Property();int dim=u16(meta.offset+2);result.dimensions=dim;
-        result.animated=bytes[meta.offset+68]!=0;
+        result.animated=bytes.get(meta.offset+68)!=0;
         Chunk expression=optional(body,"Utf8");
         if(expression!=null&&expression.size>0) {
             result.expression=terminated(expression);
-            result.expressionEnabled=result.expression.length()>0&&(bytes[meta.offset+119]&1)==0;
+            result.expressionEnabled=result.expression.length()>0&&(bytes.get(meta.offset+119)&1)==0;
             if(result.expressionEnabled)layer.expressions++;
         }
         if(dim<1||dim>4) {result.keysComplete=false;return result;}
         Chunk flags=optional(body,"tdsb");
-        result.separated=flags!=null&&flags.size>=3&&(bytes[flags.offset+2]&8)!=0;
+        result.separated=flags!=null&&flags.size>=3&&(bytes.get(flags.offset+2)&8)!=0;
         Chunk value=optional(body,"cdat");
         if(value!=null&&value.size>=dim*8) {
             result.value=new double[dim];for(int n=0;n<dim;n++)result.value[n]=f64(value.offset+n*8);
-            normalize(result.value,match,(bytes[meta.offset+59]&1)!=0);
+            normalize(result.value,match,(bytes.get(meta.offset+59)&1)!=0);
         }
         Chunk list=list(body,"list");if(list==null){result.keysComplete=!result.animated;return result;}
         Chunk header=optional(list,"lhd3"),data=optional(list,"ldat");
@@ -310,19 +326,19 @@ public final class EditorsHubAeProjectReader {
         long count=u32(header.offset+8),size=u32(header.offset+16);
         if(count>10000||size==0||size*count>data.size)throw bad("keyframe list bounds");
         layer.sourceKeys+=(int)count;result.animated|=count>0;
-        boolean spatial=(bytes[meta.offset+5]&8)!=0;
+        boolean spatial=(bytes.get(meta.offset+5)&8)!=0;
         int expected=spatial?56+dim*24:8+dim*40;
-        if((bytes[header.offset+23]&255)!=4||size<expected||!((dim==1&&size==48)||(dim==2&&(size==88||size==104))||(dim==3&&size==128))){result.keysComplete=false;return result;}
+        if((bytes.get(header.offset+23)&255)!=4||size<expected||!((dim==1&&size==48)||(dim==2&&(size==88||size==104))||(dim==3&&size==128))){result.keysComplete=false;return result;}
         long base=u32(meta.offset+12);if(base==0){result.keysComplete=false;return result;}
         double factor=layer.stretchPercent==0?1:layer.stretchPercent/100;
         for(int n=0;n<count;n++) {
             int p=data.offset+(int)(n*size);Key key=new Key();
             key.time=layer.startSeconds+(int)u32(p)/(double)base*factor;
             if(factor<0)key.time+=factor/3000;
-            key.curved=(bytes[p+4]!=1||bytes[p+5]!=1||spatial);
+            key.curved=(bytes.get(p+4)!=1||bytes.get(p+5)!=1||spatial);
             key.value=new double[dim];int offset=spatial?56:8;
             for(int d=0;d<dim;d++)key.value[d]=f64(p+offset+d*8);
-            normalize(key.value,match,(bytes[meta.offset+59]&1)!=0);
+            normalize(key.value,match,(bytes.get(meta.offset+59)&1)!=0);
             result.keys.add(key);
         }
         if(!result.keys.isEmpty())result.value=result.keys.get(0).value;
@@ -364,24 +380,25 @@ public final class EditorsHubAeProjectReader {
     private String text(Chunk chunk) throws IOException {
         if(chunk.size>MAX_TEXT) throw bad("text length limit");
         try {
+            ByteBuffer input=bytes.asReadOnlyBuffer();input.position(chunk.offset);input.limit(chunk.offset+chunk.size);
             return UTF8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
                 .onUnmappableCharacter(CodingErrorAction.REPORT)
-                .decode(ByteBuffer.wrap(bytes,chunk.offset,chunk.size)).toString();
+                .decode(input).toString();
         } catch(CharacterCodingException error) {throw bad("invalid UTF-8 name");}
     }
     private String four(int offset) throws IOException {
-        if(offset<0 || offset>bytes.length-4) throw bad("short fourCC");
+        if(offset<0 || offset>bytes.limit()-4) throw bad("short fourCC");
         char[] value=new char[4];
-        for(int i=0;i<4;i++) {int c=bytes[offset+i]&255;if(c<32||c>126)throw bad("invalid fourCC");value[i]=(char)c;}
+        for(int i=0;i<4;i++) {int c=bytes.get(offset+i)&255;if(c<32||c>126)throw bad("invalid fourCC");value[i]=(char)c;}
         return new String(value);
     }
     private long u32(int offset) throws IOException {
-        if(offset<0 || offset>bytes.length-4) throw bad("short integer");
-        return ((long)(bytes[offset]&255)<<24)|((long)(bytes[offset+1]&255)<<16)
-            |((long)(bytes[offset+2]&255)<<8)|(long)(bytes[offset+3]&255);
+        if(offset<0 || offset>bytes.limit()-4) throw bad("short integer");
+        return ((long)(bytes.get(offset)&255)<<24)|((long)(bytes.get(offset+1)&255)<<16)
+            |((long)(bytes.get(offset+2)&255)<<8)|(long)(bytes.get(offset+3)&255);
     }
     private int u16(int offset) throws IOException {
-        if(offset<0 || offset>bytes.length-2) throw bad("short integer");
-        return ((bytes[offset]&255)<<8)|(bytes[offset+1]&255);
+        if(offset<0 || offset>bytes.limit()-2) throw bad("short integer");
+        return ((bytes.get(offset)&255)<<8)|(bytes.get(offset+1)&255);
     }
 }

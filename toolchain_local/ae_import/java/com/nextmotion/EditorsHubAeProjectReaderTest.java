@@ -221,6 +221,15 @@ public final class EditorsHubAeProjectReaderTest {
             public int read(){return remain-->0?0:-1;}
             public int read(byte[] b,int off,int len){if(remain==0)return -1;int n=Math.min(remain,len);remain-=n;return n;}};
         try {EditorsHubAeProjectReader.read(huge);throw new AssertionError("size limit");}catch(IOException expected){passed++;}
+        java.io.File temp=java.io.File.createTempFile("editorshub-aep-large-", ".aep");
+        try {
+            java.io.RandomAccessFile large=new java.io.RandomAccessFile(temp,"rw");
+            try{large.write(valid);large.setLength(75L*1024*1024);}finally{large.close();}
+            check(EditorsHubAeProjectReader.read(temp).layerCount()==1,"large file-backed AEP with trailing data");passed++;
+            large=new java.io.RandomAccessFile(temp,"rw");
+            try{large.setLength((long)EditorsHubAeProjectReader.MAX_BYTES+1);}finally{large.close();}
+            try{EditorsHubAeProjectReader.read(temp);throw new AssertionError("file size limit");}catch(IOException expected){passed++;}
+        }finally{temp.delete();}
         extensionChecks();
         System.out.println("AEP reader checks passed: "+passed);
     }

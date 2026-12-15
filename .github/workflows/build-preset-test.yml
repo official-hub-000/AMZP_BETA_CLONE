@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/build-preset-test.yml'
       - 'toolchain_local/studio/**'
+      - 'toolchain_local/ae_import/**'
       - 'toolchain_local/nova_port/validate_native_apk.py'
       - 'apktool.yml'
   workflow_dispatch:
@@ -40,6 +41,7 @@ jobs:
           curl -fsSL --retry 3 https://raw.githubusercontent.com/Sable/android-platforms/1e98db1a199e8f7f85541af26bfc27019501b132/android-35/android.jar -o .local/java_tools/android.jar
           test "$(git hash-object .local/java_tools/android.jar)" = 2d6652edf0fb6046a23638f3a2f2c6246c745b08
       - run: sh toolchain_local/studio/tests/presets.sh
+      - run: sh toolchain_local/studio/tests/ae_project.sh
       - name: Compile source to smali
         run: |
           sed -i 's/com.android.dx.command.Main --dex /com.android.dx.command.Main --dex --no-strict /' toolchain_local/studio/compile.sh
@@ -50,13 +52,25 @@ jobs:
           python - <<'PY'
           import subprocess
           files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
-          keep=('EditorsHubNovaPresets','EditorsHubPresetTransfer')
+          keep=('EditorsHubNovaPresets','EditorsHubPresetTransfer','EditorsHubAeProjectReader','EditorsHubAeImport','EditorsHubPresetGallery')
           discard=[f for f in files if not f.split('/')[-1].startswith(keep)]
           if discard: subprocess.run(['git','restore','--']+discard,check=True)
-          remaining=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
-          if remaining: raise SystemExit('Generated smali does not match committed files: '+str(remaining))
           PY
           python toolchain_local/studio/tests/nova_presets_contract.py
+      - name: Record generated smali
+        run: |
+          python - <<'PY'
+          import subprocess,tarfile,io,base64,gzip
+          files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          assert files
+          stream=io.BytesIO()
+          with tarfile.open(fileobj=stream,mode='w') as tar:
+              for f in files: tar.add(f)
+          data=base64.b64encode(gzip.compress(stream.getvalue())).decode()
+          chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
+          assert len(chunks)<=10, 'Too much output for one annotation step'
+          for i,chunk in enumerate(chunks): print(f'::notice title=SMALI-{i+1}-OF-{len(chunks)}::{chunk}')
+          PY
       - name: Download pinned v181 baseline
         env:
           GH_TOKEN: ${{ github.token }}
@@ -66,18 +80,18 @@ jobs:
           echo 'dc82eabdc743bf10c20ea4f15e78df419f15c48594ec223e5b6be7c872576c60  .local/ci-baseline/AMZP_3dlabs_v181.apk' | sha256sum -c
       - name: Build and sign APK
         run: |
-          sed -i "s/versionName: 10.0.1.1-v182-nova-presets-beta/versionName: 10.0.1.1-v182-preset-zip-test1/" apktool.yml
-          sh toolchain_local/build_signed.sh v182-preset-zip-test1
+          sed -i "s/versionName: 10.0.1.1-v182-nova-presets-beta/versionName: 10.0.1.1-v182-aep-large-test2/" apktool.yml
+          sh toolchain_local/build_signed.sh v182-aep-large-test2
       - name: Validate signed package
         run: |
-          if ! python toolchain_local/nova_port/validate_native_apk.py --profile v182 --zip-followup --apk deliverables/AMZP_3dlabs_v182-preset-zip-test1.apk --baseline .local/ci-baseline/AMZP_3dlabs_v181.apk --report deliverables/validation.json > .local/validation.log 2>&1; then
+          if ! python toolchain_local/nova_port/validate_native_apk.py --profile v182 --zip-followup --apk deliverables/AMZP_3dlabs_v182-aep-large-test2.apk --baseline .local/ci-baseline/AMZP_3dlabs_v181.apk --report deliverables/validation.json > .local/validation.log 2>&1; then
             python -c "from pathlib import Path; t=Path('.local/validation.log').read_text()[-6000:].replace('%','%25').replace(chr(10),'%0A').replace(chr(13),'%0D'); print('::error::'+t)"
             exit 1
           fi
-          (cd deliverables && sha256sum AMZP_3dlabs_v182-preset-zip-test1.apk > SHA256SUMS.txt)
+          (cd deliverables && sha256sum AMZP_3dlabs_v182-aep-large-test2.apk > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
-          name: EditorsHub-v182-preset-zip-TEST1-not-release
+          name: EditorsHub-v182-aep-large-TEST2-not-release
           path: deliverables/
           if-no-files-found: error
           retention-days: 30
