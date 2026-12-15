@@ -21,7 +21,7 @@ def collect(apk):
             dex=DEX(z.read(dexname))
             for cls in dex.get_classes():
                 name=cls.get_name();superclass=cls.get_superclassname() or ''
-                interfaces=cls.get_interfaces(); force=name in ('Ljn;','Lcom/novaeditor/MainActivity;')
+                interfaces=cls.get_interfaces(); force=name=='Ljn;'
                 interesting=force or bool(SURFACE.search(superclass+' '+str(interfaces)))
                 methods=[]
                 for method in cls.get_methods():
@@ -31,9 +31,9 @@ def collect(apk):
                     if name=='Ljz3;' and any('Ljz3;->t Ljn;' in ins for ins in all_ins):
                         output['jz3_t_methods'].append({'method':method.get_name()+method.get_descriptor().replace(' ',''),'instructions':[ins for ins in all_ins if re.search(r'Ljz3;->t Ljn;|Ljn;->|->Wa\(|->Qh\(|->fd\(',ins)][:20]})
                     matches=[i for i in all_ins if SURFACE.search(i)]
-                    if interesting or (matches and (name.startswith('Lcom/novaeditor/') or not name.startswith(('Landroid','Lkotlin','Ljava/')))):
-                        if force or interesting:ins=all_ins[:200]
-                        else:ins=matches[:20]
+                    if interesting and not name.startswith(('Landroid','Lkotlin','Ljava/')):
+                        if force:ins=all_ins[:200]
+                        else:ins=matches[:10]
                         methods.append({'method':method.get_name()+method.get_descriptor().replace(' ',''),'instructions':ins})
                 if methods:output['classes'].append({'class':name,'superclass':superclass,'interfaces':interfaces,'methods':methods})
             del dex
@@ -41,7 +41,10 @@ def collect(apk):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('apk',type=Path);p.add_argument('output',type=Path);a=p.parse_args()
-    report=collect(a.apk);raw=json.dumps(report,separators=(',',':')).encode();a.output.write_bytes(raw)
+    part=int(os.environ.get('NOVA_TRACE_PART','0'))
+    if part==0 or not a.output.exists():
+        report=collect(a.apk);raw=json.dumps(report,separators=(',',':')).encode();a.output.write_bytes(raw)
+    else:raw=a.output.read_bytes()
     enc=base64.b64encode(gzip.compress(raw,mtime=0)).decode();chunks=[enc[i:i+3000] for i in range(0,len(enc),3000)];print('chunks:',len(chunks))
     part=int(os.environ.get('NOVA_TRACE_PART','0'))
     if len(chunks)<=60:
