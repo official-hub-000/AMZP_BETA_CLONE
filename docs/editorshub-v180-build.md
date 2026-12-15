@@ -32,3 +32,9 @@ See [machine-readable local validation](editorshub-v180-validation-report.json).
 ## Device check
 
 Android runtime/visual testing has not been performed. Install over the existing app **without uninstalling or clearing data**, after backing up important projects. Check both **AMZP Tools → Filters / Video Effects** and the separate native **Effects → +** browser. Existing v179 startup/GPU/visual-parity acceptance remains outstanding.
+
+## Published correction
+
+[Download v180](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v180-restore-amzp-tools/AMZP_3dlabs_v180.apk). Published size: **125,438,675 bytes**. SHA-256: `18f595ef0fec7bceb2474d587f7e412604b64592a6d52b5f405b507e27778dc5`.
+
+[CI run 49518406722](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49518406722) passed all active tests, signed-package validation against the pinned published v179 APK, and release publication from source `31f469c19`. Android runtime remains untested.

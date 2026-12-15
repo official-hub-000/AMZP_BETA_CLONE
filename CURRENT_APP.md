@@ -25,7 +25,15 @@ installation without uninstalling or clearing app data.** Because Nova Lab used
 separate package `com.editorshub.nova.sandbox`, uninstalling `EditorsHub Nova Lab`
 does not affect `com.alightcreative.motioo` projects.
 
-### 1. EditorsHub v179 (unified native Effect Browser, device-test prerelease)
+### 1. EditorsHub v180 (AMZP Tools restoration; native additions retained)
+- **Direct APK download:** [Download AMZP_3dlabs_v180.apk](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v180-restore-amzp-tools/AMZP_3dlabs_v180.apk)
+- **Release page:** [editorshub-v180-restore-amzp-tools](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-v180-restore-amzp-tools)
+- **Version:** `10.0.1.1-v180-restore-amzp-tools` (`versionCode 9999999`)
+- **Published size / SHA-256:** `125,438,675` bytes · `18f595ef0fec7bceb2474d587f7e412604b64592a6d52b5f405b507e27778dc5`
+- **Correction:** Original **AMZP Tools → Filters / Video Effects** catalogues restored exactly to their pre-v179 implementation. The native **Effects → +** additions and categories remain available separately. Integration must be additive: do not remove or redirect the existing AMZP Tools options.
+- **Validation:** [CI passed](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49518406722): 61 unit tests, 15 shell suites, 19 active Python suites and signed-APK validation. Only manifest version and classes9 payload changed from v179. **On-device runtime testing remains outstanding.** See [build notes](docs/editorshub-v180-build.md).
+
+### 2. EditorsHub v179 (unified native Effect Browser, device-test prerelease)
 - **Direct APK download:** [Download AMZP_3dlabs_v179.apk](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v179-native-effect-browser/AMZP_3dlabs_v179.apk)
 - **Release page:** [editorshub-v179-native-effect-browser](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-v179-native-effect-browser)
 - **Version:** `10.0.1.1-v179-native-effect-browser` (`versionCode 9999999`)
@@ -34,7 +42,7 @@ does not affect `com.alightcreative.motioo` projects.
 - **New categories:** Stylize & Glitch, Transitions, Motion & Time. Existing categories, Custom imports, original effects and saved IDs are preserved.
 - **Validation:** [CI passed](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49515432355): 61 unit tests, 15 shell suites, 19 active Python suites and signed-APK/DEX/resource validation. **On-phone parsing, browser performance and rendering still require testing.** See [build notes](docs/editorshub-v179-build.md).
 
-### 2. EditorsHub v178 (full Nova catalog, device-test prerelease)
+### 3. EditorsHub v178 (full Nova catalog, device-test prerelease)
 - **Direct APK download:** [Download AMZP_3dlabs_v178.apk](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v178-nova-full-catalog/AMZP_3dlabs_v178.apk)
 - **Release page:** [editorshub-v178-nova-full-catalog](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-v178-nova-full-catalog)
 - **Version:** `10.0.1.1-v178-nova-full-catalog` (`versionCode 9999999`)
@@ -43,21 +51,21 @@ does not affect `com.alightcreative.motioo` projects.
 - **Contents:** 1,997 effects + 174 presets, 37 lookup textures, 1,226 unique WebP thumbnails. All 110 prior Nova catalog IDs retained.
 - **Validation:** 1,962 shaders compiled offline; source/unit suites and signed-package checks passed. **Android rendering/runtime and visual parity are not yet verified.** See [build notes and test limitations](docs/editorshub-v178-build.md).
 
-### 3. EditorsHub v177 (latest pre-Nova-Lab native build)
+### 4. EditorsHub v177 (latest pre-Nova-Lab native build)
 - **Direct APK download:** [Download AMZP_3dlabs_v177.apk](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v177-native-editor-imports/AMZP_3dlabs_v177.apk)
 - **Release page:** [editorshub-v177-native-editor-imports](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-v177-native-editor-imports)
 - **Version:** `10.0.1.1-v177-native-editor-imports` (`versionCode 9999999`)
 - **Size / SHA-256:** `94,353,748` bytes · `9fd96f8f1efb973a6fee50fbc79195ca827a8dbe8c74c564dc4f95df96fa8b7a`
 - **Notes:** Includes lower-editor fragment-host occlusion repair, native user-preset library + isolated before/after still previews, 102 adapted native-ABI effects + 8 recipes, original 3D Labs tools, and static AE/Node Tint preset import. See [docs/editorshub-v177-build.md](docs/editorshub-v177-build.md).
 
-### 4. EditorsHub v174 (clean v166-based UI & glass-styling baseline)
+### 5. EditorsHub v174 (clean v166-based UI & glass-styling baseline)
 - **Direct APK download:** [Download AMZP_3dlabs_v174.apk](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v174-v166-glass-repairs/AMZP_3dlabs_v174.apk)
 - **Release page:** [editorshub-v174-v166-glass-repairs](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-v174-v166-glass-repairs)
 - **Version:** `10.0.1.1-v174` (`versionCode 9999999`)
 - **Size / SHA-256:** `94,186,871` bytes · `80c595043e25fc3c6ab170d90c06ca94847bcf22eb00bd155bdecc81733a46a9`
 - **Notes:** Clean v166-based native EditorsHub with contrast fixes, creation-backdrop fixes, and frosted-glass surface styling before the v175–v177 partial Nova-effect/preset port. See [docs/editorshub-v174-build.md](docs/editorshub-v174-build.md).
 
-### 5. EditorsHub v166 (original baseline release)
+### 6. EditorsHub v166 (original baseline release)
 - **Direct APK download:** [Download AMZP_3dlabs_v166.apk](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v166-full-app/AMZP_3dlabs_v166.apk)
 - **Release page:** [editorshub-v166-full-app](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-v166-full-app)
 - **Version:** `10.0.1.1-v166` (`versionCode 9999999`)
