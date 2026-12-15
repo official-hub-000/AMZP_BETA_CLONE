@@ -66,3 +66,9 @@ PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/build_signed.sh v179
 ```
 
 The release workflow builds the checked-in smali/assets on a clean runner, tests all active suites, downloads the pinned published v178 baseline, verifies the binary and publishes the APK with its exact checksum/report. CI ZIP metadata can differ from the locally verified artifact above; the release attachments are authoritative for the published binary.
+
+## Published CI build
+
+[Download v179 APK](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v179-native-effect-browser/AMZP_3dlabs_v179.apk). Published size: **125,438,576 bytes**. SHA-256: `f7e020cdf52c0a4331b46c48740aedd005daf30e118692b76116338877c54bba`.
+
+[GitHub Actions run 49515432355](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49515432355) passed all active tests, rebuilt from `869b33aa7`, verified the signed APK against the pinned published v178 baseline, and uploaded the APK, checksum and exact-binary validation report. Android runtime/visual acceptance remains outstanding.
