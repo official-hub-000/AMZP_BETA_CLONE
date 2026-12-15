@@ -73,7 +73,9 @@ jobs:
           gh release download editorshub-v181-ae-project-import-beta --pattern AMZP_3dlabs_v181.apk --dir .local/ci-baseline
           echo 'dc82eabdc743bf10c20ea4f15e78df419f15c48594ec223e5b6be7c872576c60  .local/ci-baseline/AMZP_3dlabs_v181.apk' | sha256sum -c
       - name: Build and sign APK
-        run: sh toolchain_local/build_signed.sh v182-preset-zip-test1
+        run: |
+          sed -i "s/versionName: 10.0.1.1-v182-nova-presets-beta/versionName: 10.0.1.1-v182-preset-zip-test1/" apktool.yml
+          sh toolchain_local/build_signed.sh v182-preset-zip-test1
       - name: Validate signed package
         run: |
           python toolchain_local/nova_port/validate_native_apk.py --profile v182 --zip-followup --apk deliverables/AMZP_3dlabs_v182-preset-zip-test1.apk --baseline .local/ci-baseline/AMZP_3dlabs_v181.apk --report deliverables/validation.json
