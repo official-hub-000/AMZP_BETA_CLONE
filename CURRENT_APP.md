@@ -1,77 +1,8 @@
-# Latest app: EditorsHub Nova v3 — EditorsHub v182-style Home
+# Active app: EditorsHub (native `com.alightcreative.motioo`, Nova Lab retired)
 
-**[Download EditorsHub_Nova_v3.apk](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-nova-ui-v3/EditorsHub_Nova_v3.apk)**
-
-- Uses the same verified Drive-based Nova engine as v2, **not AMZP or the rejected ModderSU donor**.
-- v182-style black/lime Home, fonts/icons/logo, New project form, recent-project cards/search, shortcuts, five-tab navigation and Home appearance settings.
-- Buttons call the original Nova project creation/open/import operations and real Effects/Media/Presets/AI workspaces.
-- **Home/navigation update only:** the timeline and native editor workspaces retain Nova's original interface. This is not a complete editor reskin.
-- Package `com.editorshub.nova.standalone`; label **EditorsHub Nova**; version `0.1128.0-eh-nova3`, code **1152**. Same release key as v2 for in-place updates.
-- Both original DEX files (**17,015 classes**), all original assets/resources and **18 native libraries** verified byte-identical to v2; new UI isolated in an additional DEX. Public resource IDs retained.
-- Published APK: **263,569,512 bytes**; SHA-256 `0ab30b06c01c101f91fd584f9f82a08f7eb5c0f31b6c8f0aa4b2be5ac3a53161`.
-- Built/published from `66082f18afe6b2d0cedcab8c3ff1ac08abf5de7e`; [CI 49559128829 passed](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49559128829). All 16 Python guards, Java handoff tests, real DEX bridge contracts and actual APK validation passed.
-- [UI/build scope and device checklist](docs/nova-ui-v3.md) · [Release, checksum and actual APK validation report](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-nova-ui-v3).
-- **Android runtime/visual/import/export testing remains outstanding.** No device or emulator was available.
-
-Back up projects before updating. Do not uninstall AMZP or clear app data. The separate AMZP Tools catalogue and AMZP project storage are not modified.
-
----
-
-# Previous app: EditorsHub Nova v2 — corrected Drive 0.1128.0 base
-
-**[Download EditorsHub_Nova_v2.apk](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-nova-drive-v2/EditorsHub_Nova_v2.apk)**
-
-- Built from the checksum/signature-verified private Drive `NovaEditor-0.1128.0.apk`, not the rejected ModderSU repository donor and not AMZP.
-- Label **EditorsHub Nova**; package `com.editorshub.nova.standalone`; version `0.1128.0-eh-nova2`, code `1151`; Android 8+, ARM64/ARMv7.
-- Both original DEX files are byte-for-byte unchanged: **17,015 original classes**. All **4,469 DEX/asset/native payload files**, **18 native libraries** and the original raw resource were verified. Public resource IDs and original components/permissions retained with package-private identity updates.
-- **262,658,889 bytes**; SHA-256 `a8a891dc7338ea5da6be98741d99b2e25ba5a115114a8270d62a6c080bd54b50`.
-- Build source `70277ce84761f2787603f4fc6ebe7b6b0bd9bfd2`; [publication CI 49553925756 passed](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49553925756).
-- [Build/validation scope](docs/nova-drive-v2-build.md) · [Release and report](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-nova-drive-v2).
-- **Device startup/rendering/full-format compatibility is not certified.** The code is the verified Drive input's unchanged Nova engine, not the limited AMZP conversion bridge.
-
-Back up projects; install alongside AMZP without clearing its data. The v2 APK
-can update standalone v1 because it retains that package and release key.
-
----
-
-# Nova source correction — previous standalone v1 rejected
-
-**Do not use the previously published Nova standalone v1 as a clean Nova build.**
-The repository donor was based on `Nova_Editor_0.1118.0_ModderSU.apk`, not the newer
-Drive input. The user identified this error; a Drive recheck confirmed a distinct
-`NovaEditor-0.1128.0.apk` / build 1150 with a different signing certificate and
-without the three named patcher libraries in the old donor. The old standalone
-build path now rejects those modded-source markers. The corrected Drive-based v2 replacement is now published above.
-
-See [Drive provenance recheck](docs/nova-drive-provenance-recheck.md).
-
-## Previous standalone v1 record (rejected source; historical only)
-
-The latest request switches the **new APK** from AMZP to the complete Nova Editor
-engine. The signed **EditorsHub Nova v1** standalone beta is now published:
-
-- **[Download EditorsHub_Nova_v1.apk](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-nova-standalone-v1/EditorsHub_Nova_v1.apk)**
-- Package `com.editorshub.nova.standalone`; label **EditorsHub Nova**; Android 8+;
-  donor ARM64/ARMv7 libraries retained. Installs separately from AMZP and original Nova.
-- Complete donor `official-hub-000/EditorsHub` at `8a8a538a3a797dffe05939481132de2c41a1a8b4`;
-  no Nova-to-AMZP bridge and no AMZP engine in this APK.
-- Build source `14458fa4e0de6096edc9a0450791b433bd2033d1`;
-  [CI 49548064208 passed](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49548064208).
-- **252,340,937 bytes**; SHA-256 `f1694054fa53530f99de2cdea5a07b8f41a92a822b2291826a8363e0523d86b8`.
-- All **15,603 donor class descriptors** and **4,066 asset/native/raw files**
-  preserved and verified, along with resource IDs, isolated identity and signer.
-- **Android execution/rendering and actual file-format behavior remain untested.**
-  [Build scope, package details and release notes](docs/nova-standalone-v1.md).
-
-**Keep AMZP installed and do not clear its data.** This app has its own private
-storage; it does not automatically migrate AMZP projects. The older Nova Lab
-sandbox remains retired and is not the implementation used here.
-
-## Retained AMZP release history
-
-Earlier requests returned the active build from the separate
-`com.editorshub.nova.sandbox` Nova Lab experiment to native **EditorsHub**
-(`com.alightcreative.motioo`). Those AMZP releases remain available below.
+At the user's request, the active application is returned from the separate
+`com.editorshub.nova.sandbox` Nova Lab experiment to the native **EditorsHub**
+application (`com.alightcreative.motioo`).
 
 - Pre-Nova-Lab native EditorsHub source checkpoint: `a410f4310` (`49a71839e` app source).
 - v178 extends that native checkpoint with the full Nova catalog and reviewed
@@ -83,9 +14,9 @@ Earlier requests returned the active build from the separate
 
 ---
 
-## v182 beta development scope
+## Restored v182 checkpoint
 
-The user selected **Android-only** for the expanded AE import request. Current source/smali add bounded static Tint, simple filled rectangle/ellipse paths, numeric literal expressions and positive affine remapping, plus binary color/scale/opacity unit fixes. **Text, masks, full 3D, general expressions/plugins and complex remaps remain unfinished; v182 is a partial device-test beta.** See [development scope and validation](docs/ae-android-extensions-progress.md). Published v181 below does not contain these changes.
+The user selected **Android-only** for the expanded AE import request. Current source/smali add bounded static Tint, simple filled rectangle/ellipse paths, numeric literal expressions and positive affine remapping, plus binary color/scale/opacity unit fixes. **Text, masks, full 3D, general expressions/plugins and complex remaps remain unfinished.** See [development scope and validation](docs/ae-android-extensions-progress.md). Published v181 below does not contain these changes.
 
 The user also selected **retain AMZP** for Nova integration. v182 source/smali include a Presets tab with 174 installed recipes and local stacks, search/categories/bookmarks, an import sheet, and a bounded Nova `.nova`/JSON **effect-stack** bridge (including timed linear/Bezier keys). Original AMZP Tools and the native Effect Browser remain intact. The FileProvider reflection fix is also regenerated. This is **not full Nova/Aurea/AE/Node/VEGAS compatibility** and is not device/render verified. See [Nova preset scope and tests](docs/nova-presets-bridge.md). Published v181 does not include these changes.
 
@@ -101,13 +32,11 @@ separate package `com.editorshub.nova.sandbox`, uninstalling `EditorsHub Nova La
 does not affect `com.alightcreative.motioo` projects.
 
 ### Latest: EditorsHub v182 (Nova presets + FileProvider fix beta)
-- **Direct APK:** [Download AMZP_3dlabs_v182.apk](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v182-nova-presets-beta/AMZP_3dlabs_v182.apk)
-- **Release:** [editorshub-v182-nova-presets-beta](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-v182-nova-presets-beta)
-- Version `10.0.1.1-v182-nova-presets-beta`; ARM64; retained package, versionCode and signer above.
-- Source `782676b9cda284d1ef1c5d0ab156e02c29583dc1`; [CI passed](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49543500284).
-- Size **125,475,531 bytes**; SHA-256 `d5ebdbf74adf65c527a55ddec6ce2db175edb20d2b2c8406cc96d37d91213c36`.
-- Full host regression pipeline, independent generated AEP fixtures, signed APK/package delta/catalog/DEX/alignment validation passed against pinned v181. Only manifest/version and classes9 payload changed; original Tools, native libraries and other assets/resources/DEX retained.
-- **Full project/format compatibility is not established; Android startup/render/save/export remains untested.** Published as a prerelease, not certified full compatibility. [Build scope and compatibility matrix](docs/editorshub-v182-build.md).
+- **[Download AMZP_3dlabs_v182.apk](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v182-nova-presets-beta/AMZP_3dlabs_v182.apk)**
+- [Release and validation report](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-v182-nova-presets-beta); source checkpoint `782676b9cda284d1ef1c5d0ab156e02c29583dc1`.
+- ARM64; package `com.alightcreative.motioo`; version `10.0.1.1-v182-nova-presets-beta`; code `9999999`; signer unchanged from the releases below.
+- APK SHA-256: `d5ebdbf74adf65c527a55ddec6ce2db175edb20d2b2c8406cc96d37d91213c36`.
+- [Publication CI passed](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49543500284). The published build was not Android device, rendering, or project upgrade tested in the editing environment. Back up projects; do not uninstall or clear data.
 
 ### 1. EditorsHub v181 (Tools-only Nova removal + partial AE import beta)
 - **Direct APK download:** [Download AMZP_3dlabs_v181.apk](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v181-ae-project-import-beta/AMZP_3dlabs_v181.apk)
