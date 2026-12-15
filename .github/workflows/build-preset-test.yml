@@ -53,22 +53,10 @@ jobs:
           keep=('EditorsHubNovaPresets','EditorsHubPresetTransfer')
           discard=[f for f in files if not f.split('/')[-1].startswith(keep)]
           if discard: subprocess.run(['git','restore','--']+discard,check=True)
+          remaining=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
+          if remaining: raise SystemExit('Generated smali does not match committed files: '+str(remaining))
           PY
           python toolchain_local/studio/tests/nova_presets_contract.py
-      - name: Record generated smali as annotations for source synchronization
-        run: |
-          python - <<'PY'
-          import subprocess,tarfile,io,base64,gzip
-          files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
-          assert files and any('EditorsHubNovaPresets' in f for f in files) and any('EditorsHubPresetTransfer' in f for f in files)
-          stream=io.BytesIO()
-          with tarfile.open(fileobj=stream,mode='w') as tar:
-              for f in files: tar.add(f)
-          data=base64.b64encode(gzip.compress(stream.getvalue())).decode()
-          chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
-          assert len(chunks)<=10
-          for i,chunk in enumerate(chunks): print(f'::notice title=SMALI-{i+1}-OF-{len(chunks)}::{chunk}')
-          PY
       - name: Download pinned v181 baseline
         env:
           GH_TOKEN: ${{ github.token }}

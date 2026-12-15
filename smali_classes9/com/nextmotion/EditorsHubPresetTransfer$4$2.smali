@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 82
+    .line 81
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$2;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$4;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$2;->val$stacks:Ljava/util/ArrayList;
@@ -44,7 +44,7 @@
     .registers 3
 
     .prologue
-    .line 82
+    .line 81
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$2;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$4;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetTransfer$4;->access$0(Lcom/nextmotion/EditorsHubPresetTransfer$4;)Lcom/nextmotion/EditorsHubPresetTransfer;

@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 90
+    .line 89
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPresetTransfer$5;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubPresetTransfer$5;->val$stacks:Ljava/util/ArrayList;
@@ -42,7 +42,7 @@
     .registers 2
 
     .prologue
-    .line 90
+    .line 89
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$5;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
     return-object v0
@@ -54,7 +54,7 @@
     .registers 4
 
     .prologue
-    .line 91
+    .line 90
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$5;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
     const/4 v1, 0x1
@@ -73,7 +73,7 @@
 
     invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$6(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/String;)V
 
-    .line 92
+    .line 91
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$5;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
     new-instance v1, Lcom/nextmotion/EditorsHubPresetTransfer$5$1;
@@ -82,12 +82,12 @@
 
     invoke-direct {v1, p0, v2}, Lcom/nextmotion/EditorsHubPresetTransfer$5$1;-><init>(Lcom/nextmotion/EditorsHubPresetTransfer$5;Ljava/util/ArrayList;)V
 
-    .line 95
+    .line 94
     const-string v2, "EditorsHub-preset-commit"
 
-    .line 92
+    .line 91
     invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$7(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 96
+    .line 95
     return-void
 .end method

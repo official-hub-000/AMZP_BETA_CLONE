@@ -41,7 +41,7 @@
 
 # direct methods
 .method public constructor <init>(Lcom/nextmotion/EditorsHubNovaPresets$Assets;)V
-    .registers 8
+    .registers 7
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -97,11 +97,11 @@
 
     invoke-static {v1}, Lcom/nextmotion/EditorsHubNovaPresets;->number(Ljava/lang/Object;)D
 
-    move-result-wide v2
+    move-result-wide v1
 
-    const-wide/high16 v4, 0x3ff0000000000000L    # 1.0
+    const-wide/high16 v3, 0x3ff0000000000000L    # 1.0
 
-    cmpl-double v1, v2, v4
+    cmpl-double v1, v1, v3
 
     if-eqz v1, :cond_3c
 
@@ -342,7 +342,7 @@
     .end annotation
 
     .prologue
-    .line 189
+    .line 214
     invoke-interface {p0, p1}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
 
     move-result v0
@@ -397,15 +397,15 @@
 
     const/4 v0, 0x0
 
-    .line 89
+    .line 114
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 90
+    .line 115
     if-eqz p2, :cond_c6
 
-    .line 91
+    .line 116
     const-string v0, "version"
 
     invoke-interface {p1, v0}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
@@ -438,7 +438,7 @@
 
     throw v0
 
-    .line 92
+    .line 117
     :cond_2b
     const-string v0, "durationUs"
 
@@ -448,7 +448,7 @@
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubNovaPresets;->micros(Ljava/lang/Object;)J
 
-    .line 93
+    .line 118
     const-string v0, "layers"
 
     invoke-interface {p1, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -477,7 +477,7 @@
 
     throw v0
 
-    .line 94
+    .line 119
     :cond_4f
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -490,7 +490,7 @@
 
     if-nez v2, :cond_66
 
-    .line 109
+    .line 134
     :goto_59
     invoke-virtual {v1}, Ljava/util/ArrayList;->isEmpty()Z
 
@@ -506,13 +506,13 @@
 
     throw v0
 
-    .line 94
+    .line 119
     :cond_66
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v2
 
-    .line 95
+    .line 120
     invoke-static {}, Lcom/nextmotion/EditorsHubNovaPresets;->cancelled()V
 
     const-string v3, "project layer"
@@ -521,7 +521,7 @@
 
     move-result-object v2
 
-    .line 96
+    .line 121
     const-string v3, "startUs"
 
     invoke-interface {v2, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -530,22 +530,22 @@
 
     invoke-static {v3}, Lcom/nextmotion/EditorsHubNovaPresets;->micros(Ljava/lang/Object;)J
 
-    move-result-wide v4
+    move-result-wide v3
 
-    const-string v3, "endUs"
+    const-string v5, "endUs"
 
-    invoke-interface {v2, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-interface {v2, v5}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v3
+    move-result-object v5
 
-    invoke-static {v3}, Lcom/nextmotion/EditorsHubNovaPresets;->micros(Ljava/lang/Object;)J
+    invoke-static {v5}, Lcom/nextmotion/EditorsHubNovaPresets;->micros(Ljava/lang/Object;)J
 
-    move-result-wide v6
+    move-result-wide v5
 
-    .line 97
-    cmp-long v3, v6, v4
+    .line 122
+    cmp-long v7, v5, v3
 
-    if-gtz v3, :cond_92
+    if-gtz v7, :cond_92
 
     const-string v0, "invalid layer span"
 
@@ -555,22 +555,22 @@
 
     throw v0
 
-    .line 98
+    .line 123
     :cond_92
-    const-string v3, "effects"
+    const-string v7, "effects"
 
-    invoke-interface {v2, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-interface {v2, v7}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v3
+    move-result-object v7
 
     const-string v8, "layer effects"
 
-    invoke-static {v3, v8}, Lcom/nextmotion/EditorsHubNovaPresets;->array(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/List;
+    invoke-static {v7, v8}, Lcom/nextmotion/EditorsHubNovaPresets;->array(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/List;
 
-    move-result-object v3
+    move-result-object v7
 
-    .line 99
-    invoke-interface {v3}, Ljava/util/List;->isEmpty()Z
+    .line 124
+    invoke-interface {v7}, Ljava/util/List;->isEmpty()Z
 
     move-result v8
 
@@ -586,15 +586,15 @@
 
     move-result-object v2
 
-    sub-long v4, v6, v4
+    sub-long v3, v5, v3
 
-    invoke-direct {p0, v2, v3, v4, v5}, Lcom/nextmotion/EditorsHubNovaPresets;->stack(Ljava/lang/String;Ljava/util/List;J)Lcom/nextmotion/EditorsHubPresetCodec$Stack;
+    invoke-direct {p0, v2, v7, v3, v4}, Lcom/nextmotion/EditorsHubNovaPresets;->stack(Ljava/lang/String;Ljava/util/List;J)Lcom/nextmotion/EditorsHubPresetCodec$Stack;
 
     move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 100
+    .line 125
     :cond_b7
     invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
 
@@ -612,7 +612,7 @@
 
     throw v0
 
-    .line 105
+    .line 130
     :cond_c6
     const/16 v2, 0x8
 
@@ -658,7 +658,7 @@
 
     invoke-static {p1, v2}, Lcom/nextmotion/EditorsHubNovaPresets;->fields(Ljava/util/Map;[Ljava/lang/String;)V
 
-    .line 106
+    .line 131
     const/4 v2, 0x5
 
     new-array v2, v2, [Ljava/lang/String;
@@ -688,7 +688,7 @@
     :goto_108
     if-lt v0, v3, :cond_133
 
-    .line 107
+    .line 132
     const-string v0, "name"
 
     invoke-interface {p1, v0}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
@@ -720,9 +720,9 @@
 
     move-result-object v2
 
-    const-wide/16 v4, 0x0
+    const-wide/16 v3, 0x0
 
-    invoke-direct {p0, v0, v2, v4, v5}, Lcom/nextmotion/EditorsHubNovaPresets;->stack(Ljava/lang/String;Ljava/util/List;J)Lcom/nextmotion/EditorsHubPresetCodec$Stack;
+    invoke-direct {p0, v0, v2, v3, v4}, Lcom/nextmotion/EditorsHubNovaPresets;->stack(Ljava/lang/String;Ljava/util/List;J)Lcom/nextmotion/EditorsHubPresetCodec$Stack;
 
     move-result-object v0
 
@@ -730,7 +730,7 @@
 
     goto/16 :goto_59
 
-    .line 106
+    .line 131
     :cond_133
     aget-object v4, v2, v0
 
@@ -757,19 +757,19 @@
 
     goto :goto_108
 
-    .line 107
+    .line 132
     :cond_149
     const-string v0, "Nova preset"
 
     goto :goto_11c
 
-    .line 109
+    .line 134
     :cond_14c
     return-object v1
 .end method
 
 .method private static easing(Ljava/util/Map;)Ljava/lang/String;
-    .registers 13
+    .registers 16
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -780,7 +780,13 @@
     .end annotation
 
     .prologue
-    .line 191
+    const-wide/high16 v13, 0x4059000000000000L    # 100.0
+
+    const-wide/high16 v11, 0x3ff0000000000000L    # 1.0
+
+    const-wide/16 v9, 0x0
+
+    .line 216
     const/16 v0, 0x8
 
     new-array v0, v0, [Ljava/lang/String;
@@ -835,7 +841,7 @@
 
     invoke-static {p0, v0}, Lcom/nextmotion/EditorsHubNovaPresets;->fields(Ljava/util/Map;[Ljava/lang/String;)V
 
-    .line 192
+    .line 217
     const-string v0, "numeros"
 
     invoke-interface {p0, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -846,7 +852,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_49
+    if-nez v0, :cond_4f
 
     sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
@@ -860,9 +866,9 @@
 
     move-result v0
 
-    if-eqz v0, :cond_50
+    if-eqz v0, :cond_56
 
-    :cond_49
+    :cond_4f
     const-string v0, "advanced easing not mapped"
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubNovaPresets;->bad(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
@@ -871,8 +877,8 @@
 
     throw v0
 
-    .line 193
-    :cond_50
+    .line 218
+    :cond_56
     const-string v0, "kind"
 
     invoke-interface {p0, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -889,23 +895,23 @@
 
     move-result v1
 
-    if-eqz v1, :cond_65
+    if-eqz v1, :cond_6b
 
     const-string v0, "linear"
 
-    .line 198
-    :goto_64
+    .line 223
+    :goto_6a
     return-object v0
 
-    .line 194
-    :cond_65
+    .line 219
+    :cond_6b
     const-string v1, "bezier"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-nez v1, :cond_81
+    if-nez v1, :cond_87
 
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -927,8 +933,8 @@
 
     throw v0
 
-    .line 196
-    :cond_81
+    .line 221
+    :cond_87
     const-string v0, "x1"
 
     invoke-static {p0, v0}, Lcom/nextmotion/EditorsHubNovaPresets;->coordinate(Ljava/util/Map;Ljava/lang/String;)D
@@ -953,52 +959,40 @@
 
     move-result-wide v6
 
-    .line 197
-    const-wide/16 v8, 0x0
+    .line 222
+    cmpg-double v8, v0, v9
 
-    cmpg-double v8, v0, v8
+    if-ltz v8, :cond_bf
 
-    if-ltz v8, :cond_c5
+    cmpl-double v8, v0, v11
 
-    const-wide/high16 v8, 0x3ff0000000000000L    # 1.0
+    if-gtz v8, :cond_bf
 
-    cmpl-double v8, v0, v8
+    cmpg-double v8, v4, v9
 
-    if-gtz v8, :cond_c5
+    if-ltz v8, :cond_bf
 
-    const-wide/16 v8, 0x0
+    cmpl-double v8, v4, v11
 
-    cmpg-double v8, v4, v8
-
-    if-ltz v8, :cond_c5
-
-    const-wide/high16 v8, 0x3ff0000000000000L    # 1.0
-
-    cmpl-double v8, v4, v8
-
-    if-gtz v8, :cond_c5
+    if-gtz v8, :cond_bf
 
     invoke-static {v2, v3}, Ljava/lang/Math;->abs(D)D
 
     move-result-wide v8
 
-    const-wide/high16 v10, 0x4059000000000000L    # 100.0
+    cmpl-double v8, v8, v13
 
-    cmpl-double v8, v8, v10
-
-    if-gtz v8, :cond_c5
+    if-gtz v8, :cond_bf
 
     invoke-static {v6, v7}, Ljava/lang/Math;->abs(D)D
 
     move-result-wide v8
 
-    const-wide/high16 v10, 0x4059000000000000L    # 100.0
+    cmpl-double v8, v8, v13
 
-    cmpl-double v8, v8, v10
+    if-lez v8, :cond_c6
 
-    if-lez v8, :cond_cc
-
-    :cond_c5
+    :cond_bf
     const-string v0, "invalid Bezier easing"
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubNovaPresets;->bad(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
@@ -1007,8 +1001,8 @@
 
     throw v0
 
-    .line 198
-    :cond_cc
+    .line 223
+    :cond_c6
     new-instance v8, Ljava/lang/StringBuilder;
 
     const-string v9, "cubicBezier "
@@ -1053,11 +1047,11 @@
 
     move-result-object v0
 
-    goto/16 :goto_64
+    goto/16 :goto_6a
 .end method
 
 .method private effect(Ljava/util/Map;J)Ljava/lang/String;
-    .registers 14
+    .registers 13
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -1084,7 +1078,7 @@
 
     const/4 v4, 0x0
 
-    .line 117
+    .line 142
     const/16 v0, 0xc
 
     new-array v0, v0, [Ljava/lang/String;
@@ -1153,7 +1147,7 @@
 
     invoke-static {p1, v0}, Lcom/nextmotion/EditorsHubNovaPresets;->fields(Ljava/util/Map;[Ljava/lang/String;)V
 
-    .line 118
+    .line 143
     const/4 v0, 0x7
 
     new-array v1, v0, [Ljava/lang/String;
@@ -1197,7 +1191,7 @@
     :goto_6a
     if-lt v0, v2, :cond_87
 
-    .line 119
+    .line 144
     const-string v0, "id"
 
     invoke-interface {p1, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -1226,7 +1220,7 @@
 
     throw v0
 
-    .line 118
+    .line 143
     :cond_87
     aget-object v3, v1, v0
 
@@ -1265,7 +1259,7 @@
 
     goto :goto_6a
 
-    .line 120
+    .line 145
     :cond_aa
     const-string v0, "enabled"
 
@@ -1285,7 +1279,7 @@
 
     throw v0
 
-    .line 121
+    .line 146
     :cond_bb
     const-string v0, "manifestId"
 
@@ -1305,7 +1299,7 @@
 
     check-cast v0, Ljava/lang/String;
 
-    .line 122
+    .line 147
     if-nez v0, :cond_e3
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -1328,7 +1322,7 @@
 
     throw v0
 
-    .line 123
+    .line 148
     :cond_e3
     iget-object v1, p0, Lcom/nextmotion/EditorsHubNovaPresets;->definitions:Ljava/util/Map;
 
@@ -1338,10 +1332,10 @@
 
     check-cast v1, Lorg/w3c/dom/Element;
 
-    .line 124
+    .line 149
     if-nez v1, :cond_13a
 
-    .line 125
+    .line 150
     iget-object v1, p0, Lcom/nextmotion/EditorsHubNovaPresets;->assets:Lcom/nextmotion/EditorsHubNovaPresets$Assets;
 
     invoke-interface {v1, v0}, Lcom/nextmotion/EditorsHubNovaPresets$Assets;->read(Ljava/lang/String;)Ljava/lang/String;
@@ -1356,7 +1350,7 @@
 
     move-result-object v1
 
-    .line 126
+    .line 151
     const-string v3, "effect"
 
     invoke-interface {v1}, Lorg/w3c/dom/Element;->getTagName()Ljava/lang/String;
@@ -1416,7 +1410,7 @@
 
     throw v0
 
-    .line 127
+    .line 152
     :cond_135
     iget-object v0, p0, Lcom/nextmotion/EditorsHubNovaPresets;->definitions:Ljava/util/Map;
 
@@ -1425,12 +1419,12 @@
     :cond_13a
     move-object v3, v1
 
-    .line 129
+    .line 154
     new-instance v6, Ljava/util/HashMap;
 
     invoke-direct {v6}, Ljava/util/HashMap;-><init>()V
 
-    .line 130
+    .line 155
     invoke-interface {v3}, Lorg/w3c/dom/Element;->getFirstChild()Lorg/w3c/dom/Node;
 
     move-result-object v1
@@ -1438,7 +1432,7 @@
     :goto_144
     if-nez v1, :cond_191
 
-    .line 132
+    .line 157
     new-instance v0, Ljava/lang/StringBuilder;
 
     const-string v1, "<effect id=\""
@@ -1488,7 +1482,7 @@
 
     move-result-object v2
 
-    .line 133
+    .line 158
     const-string v0, "values"
 
     invoke-interface {p1, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -1517,7 +1511,7 @@
 
     throw v0
 
-    .line 130
+    .line 155
     :cond_191
     instance-of v0, v1, Lorg/w3c/dom/Element;
 
@@ -1539,7 +1533,7 @@
 
     if-eqz v0, :cond_1aa
 
-    .line 131
+    .line 156
     invoke-interface {v1}, Lorg/w3c/dom/Node;->getFirstChild()Lorg/w3c/dom/Node;
 
     move-result-object v2
@@ -1547,7 +1541,7 @@
     :goto_1a8
     if-nez v2, :cond_1af
 
-    .line 130
+    .line 155
     :cond_1aa
     invoke-interface {v1}, Lorg/w3c/dom/Node;->getNextSibling()Lorg/w3c/dom/Node;
 
@@ -1555,7 +1549,7 @@
 
     goto :goto_144
 
-    .line 131
+    .line 156
     :cond_1af
     instance-of v0, v2, Lorg/w3c/dom/Element;
 
@@ -1587,10 +1581,10 @@
     :cond_1c7
     move v0, v5
 
-    .line 132
+    .line 157
     goto :goto_16c
 
-    .line 134
+    .line 159
     :cond_1c9
     invoke-interface {v0}, Ljava/util/Map;->entrySet()Ljava/util/Set;
 
@@ -1607,7 +1601,7 @@
 
     if-nez v0, :cond_1e2
 
-    .line 147
+    .line 172
     const-string v0, "</effect>"
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -1620,7 +1614,7 @@
 
     return-object v0
 
-    .line 134
+    .line 159
     :cond_1e2
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1628,7 +1622,7 @@
 
     check-cast v0, Ljava/util/Map$Entry;
 
-    .line 135
+    .line 160
     invoke-interface {v0}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
     move-result-object v1
@@ -1643,7 +1637,7 @@
 
     check-cast v1, Lorg/w3c/dom/Element;
 
-    .line 136
+    .line 161
     if-nez v1, :cond_20c
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -1666,13 +1660,13 @@
 
     throw v0
 
-    .line 137
+    .line 162
     :cond_20c
     invoke-interface {v1}, Lorg/w3c/dom/Element;->getTagName()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 138
+    .line 163
     const-string v5, "slider"
 
     invoke-virtual {v5, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1692,7 +1686,7 @@
     :cond_220
     const-string v1, "float"
 
-    .line 145
+    .line 170
     :goto_222
     invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
@@ -1712,7 +1706,7 @@
 
     goto :goto_1d1
 
-    .line 139
+    .line 164
     :cond_234
     const-string v5, "color"
 
@@ -1726,7 +1720,7 @@
 
     goto :goto_222
 
-    .line 140
+    .line 165
     :cond_23f
     const-string v5, "switch"
 
@@ -1740,7 +1734,7 @@
 
     goto :goto_222
 
-    .line 141
+    .line 166
     :cond_24a
     const-string v5, "selector"
 
@@ -1754,7 +1748,7 @@
 
     goto :goto_222
 
-    .line 142
+    .line 167
     :cond_255
     const-string v5, "point"
 
@@ -1768,7 +1762,7 @@
 
     goto :goto_222
 
-    .line 143
+    .line 168
     :cond_260
     const-string v5, "xyz"
 
@@ -1782,7 +1776,7 @@
 
     goto :goto_222
 
-    .line 144
+    .line 169
     :cond_26b
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -2127,7 +2121,7 @@
     .end annotation
 
     .prologue
-    .line 150
+    .line 175
     const/16 v2, 0x8
 
     new-array v2, v2, [Ljava/lang/String;
@@ -2184,7 +2178,7 @@
 
     invoke-static {v0, v2}, Lcom/nextmotion/EditorsHubNovaPresets;->fields(Ljava/util/Map;[Ljava/lang/String;)V
 
-    .line 151
+    .line 176
     const/4 v2, 0x2
 
     new-array v3, v2, [Ljava/lang/String;
@@ -2208,7 +2202,7 @@
     :goto_40
     if-lt v2, v4, :cond_84
 
-    .line 152
+    .line 177
     const-string v2, "modifier"
 
     move-object/from16 v0, p2
@@ -2276,7 +2270,7 @@
 
     throw v2
 
-    .line 151
+    .line 176
     :cond_84
     aget-object v5, v3, v2
 
@@ -2323,7 +2317,7 @@
 
     goto :goto_40
 
-    .line 153
+    .line 178
     :cond_af
     const-string v2, "expressao"
 
@@ -2377,7 +2371,7 @@
 
     throw v2
 
-    .line 154
+    .line 179
     :cond_e3
     const-string v2, "kind"
 
@@ -2389,9 +2383,9 @@
 
     invoke-static {v2}, Lcom/nextmotion/EditorsHubNovaPresets;->string(Ljava/lang/Object;)Ljava/lang/String;
 
-    move-result-object v8
+    move-result-object v7
 
-    .line 155
+    .line 180
     const-string v2, "color"
 
     move-object/from16 v0, p1
@@ -2404,11 +2398,11 @@
 
     const-string v2, "COLOR"
 
-    invoke-virtual {v8, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v7, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    .line 156
+    .line 181
     :goto_ff
     if-nez v2, :cond_177
 
@@ -2434,7 +2428,7 @@
 
     throw v2
 
-    .line 155
+    .line 180
     :cond_117
     const-string v2, "vec2"
 
@@ -2448,7 +2442,7 @@
 
     const-string v2, "VEC2"
 
-    invoke-virtual {v8, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v7, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
@@ -2467,7 +2461,7 @@
 
     const-string v2, "VEC3"
 
-    invoke-virtual {v8, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v7, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
@@ -2486,7 +2480,7 @@
 
     const-string v2, "BOOL"
 
-    invoke-virtual {v8, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v7, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
@@ -2505,7 +2499,7 @@
 
     const-string v2, "INT"
 
-    invoke-virtual {v8, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v7, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
@@ -2514,7 +2508,7 @@
     :cond_15b
     const-string v2, "FLOAT"
 
-    invoke-virtual {v8, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v7, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
@@ -2522,7 +2516,7 @@
 
     const-string v2, "ANGLE"
 
-    invoke-virtual {v8, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v7, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
@@ -2530,7 +2524,7 @@
 
     const-string v2, "INT"
 
-    invoke-virtual {v8, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v7, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
@@ -2545,7 +2539,7 @@
 
     goto :goto_ff
 
-    .line 157
+    .line 182
     :cond_177
     const-string v2, "staticValue"
 
@@ -2557,11 +2551,11 @@
 
     move-object/from16 v0, p1
 
-    invoke-static {v2, v0, v8}, Lcom/nextmotion/EditorsHubNovaPresets;->value(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v2, v0, v7}, Lcom/nextmotion/EditorsHubNovaPresets;->value(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 158
+    .line 183
     const-string v2, "keys"
 
     move-object/from16 v0, p2
@@ -2576,7 +2570,7 @@
 
     move-result-object v2
 
-    .line 159
+    .line 184
     :goto_193
     invoke-interface {v2}, Ljava/util/List;->size()I
 
@@ -2594,7 +2588,7 @@
 
     throw v2
 
-    .line 158
+    .line 183
     :cond_1a2
     const-string v2, "keys"
 
@@ -2612,7 +2606,7 @@
 
     goto :goto_193
 
-    .line 160
+    .line 185
     :cond_1b1
     new-instance v4, Ljava/lang/StringBuilder;
 
@@ -2650,7 +2644,7 @@
 
     move-result-object v4
 
-    .line 161
+    .line 186
     invoke-interface {v2}, Ljava/util/List;->isEmpty()Z
 
     move-result v5
@@ -2685,15 +2679,15 @@
 
     move-result-object v2
 
-    .line 171
+    .line 196
     :goto_1f9
     return-object v2
 
-    .line 162
+    .line 187
     :cond_1fa
-    const-wide/16 v6, 0x0
+    const-wide/16 v5, 0x0
 
-    cmp-long v3, p3, v6
+    cmp-long v3, p3, v5
 
     if-lez v3, :cond_214
 
@@ -2726,7 +2720,7 @@
 
     throw v2
 
-    .line 163
+    .line 188
     :cond_21b
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -2736,30 +2730,34 @@
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    move-result-object v9
+    move-result-object v8
 
     const-wide/16 v4, -0x1
 
     const-string v3, "linear"
 
-    .line 164
+    .line 189
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
-    move-result-object v10
+    move-result-object v9
 
     move-object v2, v3
 
-    :goto_22f
-    invoke-interface {v10}, Ljava/util/Iterator;->hasNext()Z
+    move-wide v15, v4
 
-    move-result v3
+    move-wide v3, v15
 
-    if-nez v3, :cond_240
+    :goto_231
+    invoke-interface {v9}, Ljava/util/Iterator;->hasNext()Z
 
-    .line 171
+    move-result v5
+
+    if-nez v5, :cond_242
+
+    .line 196
     const-string v2, "</property>"
 
-    invoke-virtual {v9, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v8, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
@@ -2769,65 +2767,65 @@
 
     goto :goto_1f9
 
-    .line 164
-    :cond_240
-    invoke-interface {v10}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    .line 189
+    :cond_242
+    invoke-interface {v9}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    move-result-object v3
+    move-result-object v5
 
-    .line 165
+    .line 190
     invoke-static {}, Lcom/nextmotion/EditorsHubNovaPresets;->cancelled()V
 
     const-string v6, "keyframe"
 
-    invoke-static {v3, v6}, Lcom/nextmotion/EditorsHubNovaPresets;->object(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/Map;
+    invoke-static {v5, v6}, Lcom/nextmotion/EditorsHubNovaPresets;->object(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/Map;
 
-    move-result-object v3
+    move-result-object v10
 
-    const/4 v6, 0x4
+    const/4 v5, 0x4
 
-    new-array v6, v6, [Ljava/lang/String;
+    new-array v5, v5, [Ljava/lang/String;
 
-    const/4 v7, 0x0
+    const/4 v6, 0x0
 
     const-string v11, "timeUs"
 
-    aput-object v11, v6, v7
+    aput-object v11, v5, v6
 
-    const/4 v7, 0x1
+    const/4 v6, 0x1
 
     const-string v11, "value"
 
-    aput-object v11, v6, v7
+    aput-object v11, v5, v6
 
-    const/4 v7, 0x2
+    const/4 v6, 0x2
 
     const-string v11, "easing"
 
-    aput-object v11, v6, v7
+    aput-object v11, v5, v6
 
-    const/4 v7, 0x3
+    const/4 v6, 0x3
 
     const-string v11, "id"
 
-    aput-object v11, v6, v7
+    aput-object v11, v5, v6
 
-    invoke-static {v3, v6}, Lcom/nextmotion/EditorsHubNovaPresets;->fields(Ljava/util/Map;[Ljava/lang/String;)V
+    invoke-static {v10, v5}, Lcom/nextmotion/EditorsHubNovaPresets;->fields(Ljava/util/Map;[Ljava/lang/String;)V
 
-    const-string v6, "timeUs"
+    const-string v5, "timeUs"
 
-    invoke-interface {v3, v6}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-interface {v10, v5}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v6
+    move-result-object v5
 
-    invoke-static {v6}, Lcom/nextmotion/EditorsHubNovaPresets;->micros(Ljava/lang/Object;)J
+    invoke-static {v5}, Lcom/nextmotion/EditorsHubNovaPresets;->micros(Ljava/lang/Object;)J
 
-    move-result-wide v6
+    move-result-wide v5
 
-    .line 166
-    cmp-long v4, v6, v4
+    .line 191
+    cmp-long v3, v5, v3
 
-    if-gtz v4, :cond_27c
+    if-gtz v3, :cond_27e
 
     const-string v2, "keyframes must be strictly ordered"
 
@@ -2837,70 +2835,70 @@
 
     throw v2
 
-    .line 167
-    :cond_27c
-    const-string v4, "<kf t=\""
+    .line 192
+    :cond_27e
+    const-string v3, "<kf t=\""
 
-    invoke-virtual {v9, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v8, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v4
+    move-result-object v3
 
-    long-to-double v12, v6
+    long-to-double v11, v5
 
     move-wide/from16 v0, p3
 
-    long-to-double v14, v0
+    long-to-double v13, v0
 
-    div-double/2addr v12, v14
+    div-double/2addr v11, v13
 
-    invoke-static {v12, v13}, Ljava/lang/Double;->toString(D)Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {v11, v12}, Ljava/lang/Double;->toString(D)Ljava/lang/String;
 
     move-result-object v4
 
-    const-string v5, "\" v=\""
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v3
+
+    const-string v4, "\" v=\""
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v4, "value"
+
+    invoke-interface {v10, v4}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v4
-
-    const-string v5, "value"
-
-    invoke-interface {v3, v5}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v5
 
     move-object/from16 v0, p1
 
-    invoke-static {v5, v0, v8}, Lcom/nextmotion/EditorsHubNovaPresets;->value(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {v4, v0, v7}, Lcom/nextmotion/EditorsHubNovaPresets;->value(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
-    const-string v5, "\" e=\""
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v3
 
-    move-result-object v4
+    const-string v4, "\" e=\""
 
-    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
-    const-string v4, "\"/>"
+    const-string v3, "\"/>"
 
-    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 169
+    .line 194
     const-string v2, "easing"
 
-    invoke-interface {v3, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-interface {v10, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v2
 
@@ -2914,13 +2912,13 @@
 
     move-result-object v2
 
-    move-wide v4, v6
+    move-wide v3, v5
 
-    goto/16 :goto_22f
+    goto/16 :goto_231
 .end method
 
 .method private stack(Ljava/lang/String;Ljava/util/List;J)Lcom/nextmotion/EditorsHubPresetCodec$Stack;
-    .registers 10
+    .registers 9
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -2938,7 +2936,7 @@
     .end annotation
 
     .prologue
-    .line 112
+    .line 137
     invoke-interface {p2}, Ljava/util/List;->isEmpty()Z
 
     move-result v0
@@ -2962,7 +2960,7 @@
 
     throw v0
 
-    .line 113
+    .line 138
     :cond_15
     new-instance v0, Ljava/util/ArrayList;
 
@@ -2979,7 +2977,7 @@
 
     if-nez v2, :cond_2b
 
-    .line 114
+    .line 139
     const-string v1, "Imported Nova effects"
 
     invoke-static {p1, v1, v0}, Lcom/nextmotion/EditorsHubPresetCodec;->stack(Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;)Lcom/nextmotion/EditorsHubPresetCodec$Stack;
@@ -2988,7 +2986,7 @@
 
     return-object v0
 
-    .line 113
+    .line 138
     :cond_2b
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -3048,15 +3046,25 @@
 .end method
 
 .method private static value(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .registers 13
+    .registers 16
 
     .prologue
-    .line 174
+    const/4 v2, 0x2
+
+    const/4 v3, 0x1
+
+    const-wide/high16 v11, 0x3ff0000000000000L    # 1.0
+
+    const/4 v1, 0x4
+
+    const/4 v4, 0x0
+
+    .line 199
     const-string v0, "property vector"
 
     invoke-static {p0, v0}, Lcom/nextmotion/EditorsHubNovaPresets;->array(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/List;
 
-    move-result-object v2
+    move-result-object v5
 
     const-string v0, "color"
 
@@ -3064,17 +3072,17 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1c
+    if-eqz v0, :cond_22
 
-    const/4 v0, 0x4
+    move v0, v1
 
-    .line 175
-    :goto_f
-    invoke-interface {v2}, Ljava/util/List;->size()I
+    .line 200
+    :goto_15
+    invoke-interface {v5}, Ljava/util/List;->size()I
 
-    move-result v1
+    move-result v6
 
-    if-eq v1, v0, :cond_32
+    if-eq v6, v0, :cond_38
 
     const-string v0, "parameter dimension mismatch"
 
@@ -3084,153 +3092,133 @@
 
     throw v0
 
-    .line 174
-    :cond_1c
+    .line 199
+    :cond_22
     const-string v0, "vec2"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_26
+    if-eqz v0, :cond_2c
 
-    const/4 v0, 0x2
+    move v0, v2
 
-    goto :goto_f
+    goto :goto_15
 
-    :cond_26
+    :cond_2c
     const-string v0, "vec3"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_30
+    if-eqz v0, :cond_36
 
     const/4 v0, 0x3
 
-    goto :goto_f
+    goto :goto_15
 
-    :cond_30
-    const/4 v0, 0x1
+    :cond_36
+    move v0, v3
 
-    goto :goto_f
+    goto :goto_15
 
-    .line 175
-    :cond_32
-    new-instance v3, Ljava/lang/StringBuilder;
+    .line 200
+    :cond_38
+    new-instance v6, Ljava/lang/StringBuilder;
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 176
-    const-string v1, "color"
+    .line 201
+    const-string v7, "color"
 
-    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p1, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v1
+    move-result v7
 
-    if-eqz v1, :cond_a5
+    if-eqz v7, :cond_a0
 
-    .line 177
-    const/4 v0, 0x4
+    .line 202
+    new-array v6, v1, [I
 
-    new-array v1, v0, [I
+    move v0, v4
 
-    const/4 v0, 0x0
+    :goto_48
+    if-lt v0, v1, :cond_77
 
-    :goto_43
-    const/4 v3, 0x4
-
-    if-lt v0, v3, :cond_7a
-
-    .line 178
+    .line 203
     sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
 
-    const-string v2, "#%02x%02x%02x%02x"
+    const-string v5, "#%02x%02x%02x%02x"
 
-    const/4 v3, 0x4
+    new-array v1, v1, [Ljava/lang/Object;
 
-    new-array v3, v3, [Ljava/lang/Object;
+    const/4 v7, 0x3
 
-    const/4 v4, 0x0
+    aget v7, v6, v7
 
-    const/4 v5, 0x3
+    invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    aget v5, v1, v5
+    move-result-object v7
 
-    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    aput-object v7, v1, v4
 
-    move-result-object v5
+    aget v4, v6, v4
 
-    aput-object v5, v3, v4
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    const/4 v4, 0x1
+    move-result-object v4
 
-    const/4 v5, 0x0
+    aput-object v4, v1, v3
 
-    aget v5, v1, v5
+    aget v3, v6, v3
 
-    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v5
-
-    aput-object v5, v3, v4
-
-    const/4 v4, 0x2
-
-    const/4 v5, 0x1
-
-    aget v5, v1, v5
-
-    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v5
-
-    aput-object v5, v3, v4
-
-    const/4 v4, 0x3
-
-    const/4 v5, 0x2
-
-    aget v1, v1, v5
-
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v1
-
-    aput-object v1, v3, v4
-
-    invoke-static {v0, v2, v3}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 187
-    :goto_79
-    return-object v0
-
-    .line 177
-    :cond_7a
-    invoke-interface {v2, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v3
 
-    invoke-static {v3}, Lcom/nextmotion/EditorsHubNovaPresets;->number(Ljava/lang/Object;)D
+    aput-object v3, v1, v2
 
-    move-result-wide v4
+    const/4 v3, 0x3
 
-    const-wide/16 v6, 0x0
+    aget v2, v6, v2
 
-    cmpg-double v3, v4, v6
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    if-ltz v3, :cond_8e
+    move-result-object v2
 
-    const-wide/high16 v6, 0x3ff0000000000000L    # 1.0
+    aput-object v2, v1, v3
 
-    cmpl-double v3, v4, v6
+    invoke-static {v0, v5, v1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
-    if-lez v3, :cond_95
+    move-result-object v0
 
-    :cond_8e
+    .line 212
+    :goto_76
+    return-object v0
+
+    .line 202
+    :cond_77
+    invoke-interface {v5, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v7
+
+    invoke-static {v7}, Lcom/nextmotion/EditorsHubNovaPresets;->number(Ljava/lang/Object;)D
+
+    move-result-wide v7
+
+    const-wide/16 v9, 0x0
+
+    cmpg-double v9, v7, v9
+
+    if-ltz v9, :cond_89
+
+    cmpl-double v9, v7, v11
+
+    if-lez v9, :cond_90
+
+    :cond_89
     const-string v0, "HDR color not mapped"
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubNovaPresets;->bad(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
@@ -3239,56 +3227,56 @@
 
     throw v0
 
-    :cond_95
-    const-wide v6, 0x406fe00000000000L    # 255.0
+    :cond_90
+    const-wide v9, 0x406fe00000000000L    # 255.0
 
-    mul-double/2addr v4, v6
+    mul-double/2addr v7, v9
 
-    invoke-static {v4, v5}, Ljava/lang/Math;->round(D)J
+    invoke-static {v7, v8}, Ljava/lang/Math;->round(D)J
 
-    move-result-wide v4
+    move-result-wide v7
 
-    long-to-int v3, v4
+    long-to-int v7, v7
 
-    aput v3, v1, v0
+    aput v7, v6, v0
 
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_43
+    goto :goto_48
 
-    .line 180
-    :cond_a5
-    const/4 v1, 0x0
+    :cond_a0
+    move v1, v4
 
-    :goto_a6
-    if-lt v1, v0, :cond_ad
+    .line 205
+    :goto_a1
+    if-lt v1, v0, :cond_a8
 
-    .line 187
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    .line 212
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
 
-    goto :goto_79
+    goto :goto_76
 
-    .line 181
-    :cond_ad
-    invoke-interface {v2, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    .line 206
+    :cond_a8
+    invoke-interface {v5, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    move-result-object v4
+    move-result-object v2
 
-    invoke-static {v4}, Lcom/nextmotion/EditorsHubNovaPresets;->number(Ljava/lang/Object;)D
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubNovaPresets;->number(Ljava/lang/Object;)D
 
-    move-result-wide v4
+    move-result-wide v2
 
-    invoke-static {v4, v5}, Ljava/lang/Math;->abs(D)D
+    invoke-static {v2, v3}, Ljava/lang/Math;->abs(D)D
 
-    move-result-wide v6
+    move-result-wide v7
 
-    const-wide v8, 0x41cdcd6500000000L    # 1.0E9
+    const-wide v9, 0x41cdcd6500000000L    # 1.0E9
 
-    cmpl-double v6, v6, v8
+    cmpl-double v4, v7, v9
 
-    if-lez v6, :cond_c9
+    if-lez v4, :cond_c4
 
     const-string v0, "numeric parameter outside native limits"
 
@@ -3298,27 +3286,25 @@
 
     throw v0
 
-    .line 182
-    :cond_c9
-    const-string v6, "bool"
+    .line 207
+    :cond_c4
+    const-string v4, "bool"
 
-    invoke-virtual {p1, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p1, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v6
+    move-result v4
 
-    if-eqz v6, :cond_f0
+    if-eqz v4, :cond_e7
 
     const-wide/16 v0, 0x0
 
-    cmpl-double v0, v4, v0
+    cmpl-double v0, v2, v0
 
-    if-eqz v0, :cond_e4
+    if-eqz v0, :cond_dd
 
-    const-wide/high16 v0, 0x3ff0000000000000L    # 1.0
+    cmpl-double v0, v2, v11
 
-    cmpl-double v0, v4, v0
-
-    if-eqz v0, :cond_e4
+    if-eqz v0, :cond_dd
 
     const-string v0, "invalid boolean"
 
@@ -3328,39 +3314,37 @@
 
     throw v0
 
-    :cond_e4
-    const-wide/high16 v0, 0x3ff0000000000000L    # 1.0
+    :cond_dd
+    cmpl-double v0, v2, v11
 
-    cmpl-double v0, v4, v0
-
-    if-nez v0, :cond_ed
+    if-nez v0, :cond_e4
 
     const-string v0, "true"
 
-    goto :goto_79
+    goto :goto_76
 
-    :cond_ed
+    :cond_e4
     const-string v0, "false"
 
-    goto :goto_79
+    goto :goto_76
 
-    .line 183
-    :cond_f0
-    const-string v6, "INT"
+    .line 208
+    :cond_e7
+    const-string v4, "INT"
 
-    invoke-virtual {p2, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p2, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v6
+    move-result v4
 
-    if-eqz v6, :cond_107
+    if-eqz v4, :cond_fe
 
-    invoke-static {v4, v5}, Ljava/lang/Math;->rint(D)D
+    invoke-static {v2, v3}, Ljava/lang/Math;->rint(D)D
 
-    move-result-wide v6
+    move-result-wide v7
 
-    cmpl-double v6, v4, v6
+    cmpl-double v4, v2, v7
 
-    if-eqz v6, :cond_107
+    if-eqz v4, :cond_fe
 
     const-string v0, "fractional integer parameter"
 
@@ -3370,43 +3354,43 @@
 
     throw v0
 
-    .line 184
-    :cond_107
-    const-string v6, "int"
+    .line 209
+    :cond_fe
+    const-string v4, "int"
 
-    invoke-virtual {p1, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p1, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v6
+    move-result v4
 
-    if-eqz v6, :cond_116
+    if-eqz v4, :cond_10d
 
-    double-to-int v0, v4
+    double-to-int v0, v2
 
     invoke-static {v0}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
 
     move-result-object v0
 
-    goto/16 :goto_79
+    goto/16 :goto_76
 
-    .line 185
-    :cond_116
-    if-lez v1, :cond_11d
+    .line 210
+    :cond_10d
+    if-lez v1, :cond_114
 
-    const/16 v6, 0x2c
+    const/16 v4, 0x2c
 
-    invoke-virtual {v3, v6}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    :cond_11d
-    invoke-static {v4, v5}, Ljava/lang/Double;->toString(D)Ljava/lang/String;
+    :cond_114
+    invoke-static {v2, v3}, Ljava/lang/Double;->toString(D)Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v2
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 180
+    .line 205
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_a6
+    goto :goto_a1
 .end method
 
 .method private static xml(Ljava/lang/String;)Ljava/lang/String;
@@ -3459,6 +3443,408 @@
 
 
 # virtual methods
+.method public decodeTransfer([BLjava/lang/String;)Ljava/util/ArrayList;
+    .registers 16
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "([B",
+            "Ljava/lang/String;",
+            ")",
+            "Ljava/util/ArrayList",
+            "<",
+            "Lcom/nextmotion/EditorsHubPresetCodec$Stack;",
+            ">;"
+        }
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .prologue
+    .line 90
+    invoke-virtual {p0, p1}, Lcom/nextmotion/EditorsHubNovaPresets;->tryDecode([B)Ljava/util/ArrayList;
+
+    move-result-object v0
+
+    .line 91
+    if-eqz v0, :cond_7
+
+    .line 111
+    :cond_6
+    :goto_6
+    return-object v0
+
+    .line 92
+    :cond_7
+    array-length v0, p1
+
+    const/4 v1, 0x4
+
+    if-lt v0, v1, :cond_19
+
+    const/4 v0, 0x0
+
+    aget-byte v0, p1, v0
+
+    const/16 v1, 0x50
+
+    if-ne v0, v1, :cond_19
+
+    const/4 v0, 0x1
+
+    aget-byte v0, p1, v0
+
+    const/16 v1, 0x4b
+
+    if-eq v0, v1, :cond_1e
+
+    :cond_19
+    invoke-static {p1, p2}, Lcom/nextmotion/EditorsHubPresetCodec;->decode([BLjava/lang/String;)Ljava/util/ArrayList;
+
+    move-result-object v0
+
+    goto :goto_6
+
+    .line 93
+    :cond_1e
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    .line 94
+    new-instance v4, Ljava/util/HashSet;
+
+    invoke-direct {v4}, Ljava/util/HashSet;-><init>()V
+
+    const/4 v2, 0x0
+
+    const/4 v1, 0x0
+
+    .line 95
+    new-instance v5, Ljava/util/zip/ZipInputStream;
+
+    new-instance v3, Ljava/io/ByteArrayInputStream;
+
+    invoke-direct {v3, p1}, Ljava/io/ByteArrayInputStream;-><init>([B)V
+
+    invoke-direct {v5, v3}, Ljava/util/zip/ZipInputStream;-><init>(Ljava/io/InputStream;)V
+
+    move v12, v1
+
+    move v1, v2
+
+    move v2, v12
+
+    .line 96
+    :goto_37
+    :try_start_37
+    invoke-virtual {v5}, Ljava/util/zip/ZipInputStream;->getNextEntry()Ljava/util/zip/ZipEntry;
+    :try_end_3a
+    .catchall {:try_start_37 .. :try_end_3a} :catchall_5d
+
+    move-result-object v6
+
+    if-nez v6, :cond_4d
+
+    .line 110
+    invoke-virtual {v5}, Ljava/util/zip/ZipInputStream;->close()V
+
+    .line 111
+    invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_6
+
+    const-string v0, "ZIP has no presets"
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubNovaPresets;->bad(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
+
+    move-result-object v0
+
+    throw v0
+
+    .line 97
+    :cond_4d
+    :try_start_4d
+    invoke-static {}, Lcom/nextmotion/EditorsHubNovaPresets;->cancelled()V
+
+    add-int/lit8 v3, v1, 0x1
+
+    const/16 v1, 0x100
+
+    if-le v3, v1, :cond_62
+
+    const-string v0, "too many package entries"
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubNovaPresets;->bad(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
+
+    move-result-object v0
+
+    throw v0
+    :try_end_5d
+    .catchall {:try_start_4d .. :try_end_5d} :catchall_5d
+
+    .line 110
+    :catchall_5d
+    move-exception v0
+
+    invoke-virtual {v5}, Ljava/util/zip/ZipInputStream;->close()V
+
+    throw v0
+
+    .line 98
+    :cond_62
+    :try_start_62
+    invoke-virtual {v6}, Ljava/util/zip/ZipEntry;->getName()Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 99
+    const-string v1, "/"
+
+    invoke-virtual {v7, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_7e
+
+    const/16 v1, 0x5c
+
+    invoke-virtual {v7, v1}, Ljava/lang/String;->indexOf(I)I
+
+    move-result v1
+
+    if-gez v1, :cond_7e
+
+    const-string v1, "^[A-Za-z]:.*"
+
+    invoke-virtual {v7, v1}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_85
+
+    :cond_7e
+    const-string v0, "unsafe package path"
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubNovaPresets;->bad(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
+
+    move-result-object v0
+
+    throw v0
+
+    .line 100
+    :cond_85
+    const-string v1, "/"
+
+    invoke-virtual {v7, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v8
+
+    array-length v9, v8
+
+    const/4 v1, 0x0
+
+    :goto_8d
+    if-lt v1, v9, :cond_9c
+
+    .line 101
+    invoke-virtual {v4, v7}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_b0
+
+    const-string v0, "duplicate package path"
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubNovaPresets;->bad(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
+
+    move-result-object v0
+
+    throw v0
+
+    .line 100
+    :cond_9c
+    aget-object v10, v8, v1
+
+    const-string v11, ".."
+
+    invoke-virtual {v10, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_ad
+
+    const-string v0, "unsafe package path"
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubNovaPresets;->bad(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
+
+    move-result-object v0
+
+    throw v0
+
+    :cond_ad
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_8d
+
+    .line 102
+    :cond_b0
+    invoke-virtual {v6}, Ljava/util/zip/ZipEntry;->isDirectory()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_b8
+
+    move v1, v3
+
+    goto :goto_37
+
+    .line 103
+    :cond_b8
+    sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {v7, v1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 104
+    const-string v6, ".xml"
+
+    invoke-virtual {v1, v6}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v6
+
+    if-nez v6, :cond_e5
+
+    const-string v6, ".ehpreset"
+
+    invoke-virtual {v1, v6}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v6
+
+    if-nez v6, :cond_e5
+
+    const-string v6, ".json"
+
+    invoke-virtual {v1, v6}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v6
+
+    if-nez v6, :cond_e5
+
+    const-string v6, ".nv"
+
+    invoke-virtual {v1, v6}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_e5
+
+    const-string v0, "unsupported archive member"
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubNovaPresets;->bad(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
+
+    move-result-object v0
+
+    throw v0
+
+    .line 105
+    :cond_e5
+    const/high16 v1, 0x200000
+
+    const/high16 v6, 0x1000000
+
+    sub-int/2addr v6, v2
+
+    invoke-static {v1, v6}, Ljava/lang/Math;->min(II)I
+
+    move-result v1
+
+    invoke-static {v5, v1}, Lcom/nextmotion/EditorsHubPresetCodec;->read(Ljava/io/InputStream;I)[B
+
+    move-result-object v6
+
+    array-length v1, v6
+
+    add-int/2addr v2, v1
+
+    .line 106
+    array-length v1, v6
+
+    const/4 v8, 0x4
+
+    if-lt v1, v8, :cond_10d
+
+    const/4 v1, 0x0
+
+    aget-byte v1, v6, v1
+
+    const/16 v8, 0x50
+
+    if-ne v1, v8, :cond_10d
+
+    const/4 v1, 0x1
+
+    aget-byte v1, v6, v1
+
+    const/16 v8, 0x4b
+
+    if-ne v1, v8, :cond_10d
+
+    const-string v0, "nested archives are not supported"
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubNovaPresets;->bad(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
+
+    move-result-object v0
+
+    throw v0
+
+    .line 107
+    :cond_10d
+    invoke-virtual {p0, v6}, Lcom/nextmotion/EditorsHubNovaPresets;->tryDecode([B)Ljava/util/ArrayList;
+
+    move-result-object v1
+
+    .line 108
+    if-nez v1, :cond_117
+
+    invoke-static {v6, v7}, Lcom/nextmotion/EditorsHubPresetCodec;->decode([BLjava/lang/String;)Ljava/util/ArrayList;
+
+    move-result-object v1
+
+    .line 109
+    :cond_117
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v1
+
+    const/16 v6, 0x40
+
+    if-le v1, v6, :cond_129
+
+    const-string v0, "too many effect stacks"
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubNovaPresets;->bad(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
+
+    move-result-object v0
+
+    throw v0
+    :try_end_129
+    .catchall {:try_start_62 .. :try_end_129} :catchall_5d
+
+    :cond_129
+    move v1, v3
+
+    goto/16 :goto_37
+.end method
+
 .method public tryDecode([B)Ljava/util/ArrayList;
     .registers 15
     .annotation system Ldalvik/annotation/Signature;
@@ -3501,7 +3887,7 @@
 
     const/4 v1, 0x4
 
-    if-lt v0, v1, :cond_120
+    if-lt v0, v1, :cond_126
 
     const/4 v0, 0x0
 
@@ -3509,7 +3895,7 @@
 
     const/16 v1, 0x50
 
-    if-ne v0, v1, :cond_120
+    if-ne v0, v1, :cond_126
 
     const/4 v0, 0x1
 
@@ -3517,7 +3903,7 @@
 
     const/16 v1, 0x4b
 
-    if-ne v0, v1, :cond_120
+    if-ne v0, v1, :cond_126
 
     .line 51
     new-instance v5, Ljava/util/zip/ZipInputStream;
@@ -3541,44 +3927,41 @@
 
     invoke-direct {v6}, Ljava/util/HashSet;-><init>()V
 
-    move v4, v3
-
     .line 53
-    :cond_35
-    :goto_35
-    :try_start_35
+    :goto_34
+    :try_start_34
     invoke-virtual {v5}, Ljava/util/zip/ZipInputStream;->getNextEntry()Ljava/util/zip/ZipEntry;
-    :try_end_38
-    .catchall {:try_start_35 .. :try_end_38} :catchall_54
+    :try_end_37
+    .catchall {:try_start_34 .. :try_end_37} :catchall_53
 
     move-result-object v7
 
-    if-nez v7, :cond_44
+    if-nez v7, :cond_43
 
     .line 69
     invoke-virtual {v5}, Ljava/util/zip/ZipInputStream;->close()V
 
     .line 70
-    if-nez v2, :cond_ee
+    if-nez v2, :cond_f4
 
-    if-nez v1, :cond_ee
+    if-nez v1, :cond_f4
 
     const/4 v0, 0x0
 
     .line 86
-    :goto_43
+    :goto_42
     return-object v0
 
     .line 54
-    :cond_44
-    :try_start_44
+    :cond_43
+    :try_start_43
     invoke-static {}, Lcom/nextmotion/EditorsHubNovaPresets;->cancelled()V
 
-    add-int/lit8 v4, v4, 0x1
+    add-int/lit8 v4, v3, 0x1
 
     const/16 v3, 0x100
 
-    if-le v4, v3, :cond_59
+    if-le v4, v3, :cond_58
 
     const-string v0, "too many package entries"
 
@@ -3587,11 +3970,11 @@
     move-result-object v0
 
     throw v0
-    :try_end_54
-    .catchall {:try_start_44 .. :try_end_54} :catchall_54
+    :try_end_53
+    .catchall {:try_start_43 .. :try_end_53} :catchall_53
 
     .line 69
-    :catchall_54
+    :catchall_53
     move-exception v0
 
     invoke-virtual {v5}, Ljava/util/zip/ZipInputStream;->close()V
@@ -3599,8 +3982,8 @@
     throw v0
 
     .line 55
-    :cond_59
-    :try_start_59
+    :cond_58
+    :try_start_58
     invoke-virtual {v7}, Ljava/util/zip/ZipEntry;->getName()Ljava/lang/String;
 
     move-result-object v8
@@ -3612,7 +3995,7 @@
 
     move-result v3
 
-    if-nez v3, :cond_75
+    if-nez v3, :cond_74
 
     const/16 v3, 0x5c
 
@@ -3620,7 +4003,7 @@
 
     move-result v3
 
-    if-gez v3, :cond_75
+    if-gez v3, :cond_74
 
     const-string v3, "^[A-Za-z]:.*"
 
@@ -3628,9 +4011,9 @@
 
     move-result v3
 
-    if-eqz v3, :cond_7c
+    if-eqz v3, :cond_7b
 
-    :cond_75
+    :cond_74
     const-string v0, "unsafe package path"
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubNovaPresets;->bad(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
@@ -3640,7 +4023,7 @@
     throw v0
 
     .line 57
-    :cond_7c
+    :cond_7b
     const-string v3, "/"
 
     invoke-virtual {v8, v3}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
@@ -3651,15 +4034,15 @@
 
     const/4 v3, 0x0
 
-    :goto_84
-    if-lt v3, v10, :cond_93
+    :goto_83
+    if-lt v3, v10, :cond_92
 
     .line 58
     invoke-virtual {v6, v8}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
 
     move-result v3
 
-    if-nez v3, :cond_a7
+    if-nez v3, :cond_a6
 
     const-string v0, "duplicate package path"
 
@@ -3670,7 +4053,7 @@
     throw v0
 
     .line 57
-    :cond_93
+    :cond_92
     aget-object v11, v9, v3
 
     const-string v12, ".."
@@ -3679,7 +4062,7 @@
 
     move-result v11
 
-    if-eqz v11, :cond_a4
+    if-eqz v11, :cond_a3
 
     const-string v0, "unsafe package path"
 
@@ -3689,20 +4072,25 @@
 
     throw v0
 
-    :cond_a4
+    :cond_a3
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_84
+    goto :goto_83
 
     .line 59
-    :cond_a7
+    :cond_a6
     invoke-virtual {v7}, Ljava/util/zip/ZipEntry;->isDirectory()Z
 
     move-result v3
 
-    if-nez v3, :cond_35
+    if-eqz v3, :cond_ae
+
+    move v3, v4
+
+    goto :goto_34
 
     .line 61
+    :cond_ae
     const-string v3, "projeto.json"
 
     invoke-virtual {v3, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -3716,12 +4104,12 @@
     move-result v3
 
     .line 62
-    if-nez v7, :cond_bd
+    if-nez v7, :cond_be
 
-    if-eqz v3, :cond_d4
+    if-eqz v3, :cond_d7
 
     .line 63
-    :cond_bd
+    :cond_be
     const/high16 v3, 0x200000
 
     const/high16 v8, 0x1000000
@@ -3741,41 +4129,50 @@
     add-int/2addr v0, v8
 
     .line 64
-    if-eqz v7, :cond_d1
+    if-eqz v7, :cond_d3
 
     move-object v2, v3
 
-    goto/16 :goto_35
+    move v3, v4
 
-    :cond_d1
+    goto/16 :goto_34
+
+    :cond_d3
     move-object v1, v3
 
+    move v3, v4
+
     .line 65
-    goto/16 :goto_35
+    goto/16 :goto_34
 
     .line 66
-    :cond_d4
+    :cond_d7
     const/16 v3, 0x2000
 
     new-array v3, v3, [B
 
     .line 67
-    :cond_d8
+    :cond_db
     invoke-virtual {v5, v3}, Ljava/util/zip/ZipInputStream;->read([B)I
 
     move-result v7
 
     const/4 v8, -0x1
 
-    if-eq v7, v8, :cond_35
+    if-ne v7, v8, :cond_e5
 
+    move v3, v4
+
+    goto/16 :goto_34
+
+    :cond_e5
     invoke-static {}, Lcom/nextmotion/EditorsHubNovaPresets;->cancelled()V
 
     add-int/2addr v0, v7
 
     const/high16 v7, 0x1000000
 
-    if-le v0, v7, :cond_d8
+    if-le v0, v7, :cond_db
 
     const-string v0, "package expansion exceeds preset transfer budget"
 
@@ -3784,17 +4181,17 @@
     move-result-object v0
 
     throw v0
-    :try_end_ee
-    .catchall {:try_start_59 .. :try_end_ee} :catchall_54
+    :try_end_f4
+    .catchall {:try_start_58 .. :try_end_f4} :catchall_53
 
     .line 72
-    :cond_ee
-    if-nez v2, :cond_106
+    :cond_f4
+    if-nez v2, :cond_10c
 
     move-object v0, v1
 
-    :goto_f1
-    :try_start_f1
+    :goto_f7
+    :try_start_f7
     invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetCodec;->utf8([B)Ljava/lang/String;
 
     move-result-object v0
@@ -3806,41 +4203,41 @@
     const-string v3, "projeto.json"
 
     invoke-static {v0, v3}, Lcom/nextmotion/EditorsHubNovaPresets;->object(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/Map;
-    :try_end_fe
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_f1 .. :try_end_fe} :catch_108
+    :try_end_104
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_f7 .. :try_end_104} :catch_10e
 
     move-result-object v0
 
     .line 74
-    :goto_ff
+    :goto_105
     const/4 v1, 0x1
 
     invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubNovaPresets;->decode(Ljava/util/Map;Z)Ljava/util/ArrayList;
 
     move-result-object v0
 
-    goto/16 :goto_43
+    goto/16 :goto_42
 
-    :cond_106
+    :cond_10c
     move-object v0, v2
 
     .line 72
-    goto :goto_f1
+    goto :goto_f7
 
     .line 73
-    :catch_108
+    :catch_10e
     move-exception v0
 
     invoke-static {}, Lcom/nextmotion/EditorsHubNovaPresets;->cancelled()V
 
-    if-eqz v1, :cond_110
+    if-eqz v1, :cond_116
 
-    if-nez v2, :cond_111
+    if-nez v2, :cond_117
 
-    :cond_110
+    :cond_116
     throw v0
 
-    :cond_111
+    :cond_117
     invoke-static {v1}, Lcom/nextmotion/EditorsHubPresetCodec;->utf8([B)Ljava/lang/String;
 
     move-result-object v0
@@ -3855,22 +4252,22 @@
 
     move-result-object v0
 
-    goto :goto_ff
+    goto :goto_105
 
     .line 76
-    :cond_120
+    :cond_126
     array-length v0, p1
 
     const/high16 v1, 0x200000
 
-    if-le v0, v1, :cond_128
+    if-le v0, v1, :cond_12e
 
     const/4 v0, 0x0
 
-    goto/16 :goto_43
+    goto/16 :goto_42
 
     .line 77
-    :cond_128
+    :cond_12e
     invoke-static {p1}, Lcom/nextmotion/EditorsHubPresetCodec;->utf8([B)Ljava/lang/String;
 
     move-result-object v0
@@ -3885,14 +4282,14 @@
 
     move-result v1
 
-    if-nez v1, :cond_13b
+    if-nez v1, :cond_141
 
     const/4 v0, 0x0
 
-    goto/16 :goto_43
+    goto/16 :goto_42
 
     .line 78
-    :cond_13b
+    :cond_141
     invoke-static {v0}, Lcom/nextmotion/EditorsHubStrictJson;->parse(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v0
@@ -3910,7 +4307,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_164
+    if-eqz v0, :cond_16a
 
     const-string v0, "fpsNumerator"
 
@@ -3918,7 +4315,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_164
+    if-eqz v0, :cond_16a
 
     const-string v0, "durationUs"
 
@@ -3926,7 +4323,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_164
+    if-eqz v0, :cond_16a
 
     const/4 v0, 0x1
 
@@ -3934,17 +4331,17 @@
 
     move-result-object v0
 
-    goto/16 :goto_43
+    goto/16 :goto_42
 
     .line 80
-    :cond_164
+    :cond_16a
     const-string v0, "manifestId"
 
     invoke-interface {v2, v0}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_194
+    if-eqz v0, :cond_19a
 
     const-string v0, "values"
 
@@ -3952,16 +4349,16 @@
 
     move-result v0
 
-    if-eqz v0, :cond_194
+    if-eqz v0, :cond_19a
 
     .line 81
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    const-wide/16 v4, 0x0
+    const-wide/16 v3, 0x0
 
-    invoke-direct {p0, v2, v4, v5}, Lcom/nextmotion/EditorsHubNovaPresets;->effect(Ljava/util/Map;J)Ljava/lang/String;
+    invoke-direct {p0, v2, v3, v4}, Lcom/nextmotion/EditorsHubNovaPresets;->effect(Ljava/util/Map;J)Ljava/lang/String;
 
     move-result-object v0
 
@@ -3982,10 +4379,10 @@
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    goto/16 :goto_43
+    goto/16 :goto_42
 
     .line 84
-    :cond_194
+    :cond_19a
     const-string v0, "effects"
 
     invoke-interface {v2, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -3995,7 +4392,7 @@
     .line 85
     instance-of v0, v1, Ljava/util/List;
 
-    if-eqz v0, :cond_1cb
+    if-eqz v0, :cond_1d1
 
     move-object v0, v1
 
@@ -4005,7 +4402,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_1cb
+    if-nez v0, :cond_1d1
 
     move-object v0, v1
 
@@ -4019,7 +4416,7 @@
 
     instance-of v0, v0, Ljava/util/Map;
 
-    if-eqz v0, :cond_1cb
+    if-eqz v0, :cond_1d1
 
     check-cast v1, Ljava/util/List;
 
@@ -4037,7 +4434,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1cb
+    if-eqz v0, :cond_1d1
 
     const/4 v0, 0x0
 
@@ -4045,11 +4442,11 @@
 
     move-result-object v0
 
-    goto/16 :goto_43
+    goto/16 :goto_42
 
     .line 86
-    :cond_1cb
+    :cond_1d1
     const/4 v0, 0x0
 
-    goto/16 :goto_43
+    goto/16 :goto_42
 .end method

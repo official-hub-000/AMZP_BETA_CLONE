@@ -271,7 +271,8 @@ def validate(apk, baseline, profile='v176', zip_followup=False):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--apk',type=Path,required=True);parser.add_argument('--baseline',type=Path,required=True)
-    parser.add_argument('--report',type=Path,required=True);parser.add_argument('--profile',choices=('v176','v177','v178','v179','v180','v181','v182'),default='v176');args=parser.parse_args()
+    parser.add_argument('--report',type=Path,required=True);parser.add_argument('--profile',choices=('v176','v177','v178','v179','v180','v181','v182'),default='v176')
     parser.add_argument('--zip-followup',action='store_true',help='Validate the labelled mixed-preset ZIP follow-up, not the original v182 release')
+    args=parser.parse_args()
     report=validate(args.apk,args.baseline,args.profile,args.zip_followup);args.report.parent.mkdir(parents=True,exist_ok=True)
     args.report.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
