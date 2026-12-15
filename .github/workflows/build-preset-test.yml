@@ -42,7 +42,10 @@ jobs:
       - run: sh toolchain_local/studio/tests/presets.sh
       - name: Compile source to smali
         run: |
-          sh toolchain_local/studio/compile.sh
+          if ! sh toolchain_local/studio/compile.sh > .local/compile.log 2>&1; then
+            python -c "from pathlib import Path; t=Path('.local/compile.log').read_text()[-6000:].replace('%','%25').replace(chr(10),'%0A').replace(chr(13),'%0D'); print('::error::'+t)"
+            exit 1
+          fi
           python - <<'PY'
           import subprocess
           files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
