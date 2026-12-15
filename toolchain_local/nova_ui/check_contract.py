@@ -5,7 +5,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 METHODS={
- 'Ljz3;':{'Kb':'()Loa0;','ti':'(Loa0;)V','Cb':'()Ljava/util/List;','af':'(Lwq9;)V','K5':'(Ljava/lang/String;IILcom/novaeditor/model/FrameRate;JLcom/novaeditor/model/RgbaColor;)V'},
+ 'Ljz3;':{'Kb':'()Loa0;','ti':'(Loa0;)V','Cb':'()Ljava/util/List;','Mc':'(Ljava/lang/String;)V','af':'(Lwq9;)V','K5':'(Ljava/lang/String;IILcom/novaeditor/model/FrameRate;JLcom/novaeditor/model/RgbaColor;)V'},
  'Lcom/novaeditor/model/FrameRate;':{'<init>':'(II)V'},
  'Lcom/novaeditor/model/RgbaColor;':{'<init>':'(FFFF)V'},
 }

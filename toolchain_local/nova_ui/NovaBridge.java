@@ -10,7 +10,7 @@ import java.util.List;
 final class NovaBridge {
     private final Activity activity;
     private Object vm;
-    private Method screen, navigate, projects, open, create;
+    private Method screen, navigate, projects, open, create, importer;
     private Class<?> screens, frameRate, rgba;
     NovaBridge(Activity owner) { activity=owner; }
     boolean ready() throws Exception {
@@ -21,6 +21,7 @@ final class NovaBridge {
         screens=Class.forName("oa0");frameRate=Class.forName("com.novaeditor.model.FrameRate");rgba=Class.forName("com.novaeditor.model.RgbaColor");
         screen=type.getMethod("Kb");navigate=type.getMethod("ti",screens);projects=type.getMethod("Cb");
         open=type.getMethod("af",Class.forName("wq9"));
+        importer=type.getMethod("Mc",String.class);
         create=type.getMethod("K5",String.class,int.class,int.class,frameRate,long.class,rgba);
         vm=candidate;
         return true;
@@ -39,6 +40,7 @@ final class NovaBridge {
         return result;
     }
     void open(Entry entry) throws Exception { open.invoke(vm,entry.nativeEntry); }
+    void importProject(String uri) throws Exception { importer.invoke(vm,uri); }
     static Object field(Object item,String name) throws Exception { return item.getClass().getField(name).get(item); }
     static final class Entry {
         final Object nativeEntry;

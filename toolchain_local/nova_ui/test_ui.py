@@ -28,10 +28,12 @@ class UiGuards(unittest.TestCase):
         glyphs=json.loads(Path('assets/editorshub_ui/glyphs.json').read_text())
         for name in ('plus','photo_on_rectangle','arrow_down_doc','sparkles','square_on_square','square_grid_2x2','wand_stars','slider_horizontal_3','house','house_fill','info_circle','chevron_right'):
             self.assertIn(name,glyphs)
-    def test_import_uses_native_view_dispatch_not_conversion(self):
+    def test_import_uses_native_project_dispatch_not_media_intent(self):
         source=(ROOT/'ImportActivity.java').read_text()
-        self.assertIn('Intent.ACTION_OPEN_DOCUMENT',source);self.assertIn('Intent.ACTION_VIEW',source)
-        self.assertIn('com.novaeditor.MainActivity',source);self.assertIn('takePersistableUriPermission',source)
+        self.assertIn('Intent.ACTION_OPEN_DOCUMENT',source);self.assertIn('pending_project_uri',source)
+        self.assertNotIn('Intent.ACTION_VIEW',source);self.assertIn('takePersistableUriPermission',source)
+        self.assertIn('bridge.importProject(pending)',(ROOT/'Studio.java').read_text())
+        self.assertIn('getMethod("Mc",String.class)',(ROOT/'NovaBridge.java').read_text())
         self.assertNotIn('file://',source)
     def test_no_engine_source_or_stubs_compiled(self):
         script=(ROOT/'compile.sh').read_text()

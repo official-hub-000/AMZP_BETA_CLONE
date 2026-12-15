@@ -63,6 +63,11 @@ final class Studio {
         if(!resumed||destroyed)return;
         try{
             if(bridge.ready()){
+                String pending=preferences.getString("pending_project_uri",null);
+                if(pending!=null){
+                    preferences.edit().remove("pending_project_uri").commit();
+                    state.handoff();hide();bridge.importProject(pending);
+                }
                 boolean nativeHome=bridge.home();
                 boolean show=state.update(nativeHome);
                 if(show){

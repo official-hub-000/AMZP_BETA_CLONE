@@ -14,7 +14,7 @@ ModderSU repository donor.
 - New-project form invokes Nova's actual project creation operation with name,
   dimensions, frame rate and duration; no conversion or sample project substitute.
 - Recent project cards invoke the original Nova project-opening operation.
-- Android file picker hands project URIs to Nova's original ACTION_VIEW handler,
+- Android file picker hands project URIs to Nova's original project dispatcher,
   retaining URI read grants. The shell does not interpret or convert formats.
 - Effects, Media, Presets and AI Lab open their actual Nova workspaces.
 - Native workspace remains accessible. When it is on its original Home screen,

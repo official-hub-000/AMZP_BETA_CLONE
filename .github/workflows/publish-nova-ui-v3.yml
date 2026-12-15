@@ -80,3 +80,5 @@ jobs:
         with:
           name: nova-ui-v3-validation
           path: deliverables/*.json
+
+# Native project imports are dispatched through the verified ViewModel bridge.

@@ -7,7 +7,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Toast;
 
-/** Android SAF only; dispatch the selected URI to Nova's original ACTION_VIEW importer. */
+/** Android SAF only; queue the selected URI for the original Nova project-import dispatcher. */
 public final class ImportActivity extends Activity {
     protected void onCreate(Bundle state){
         super.onCreate(state);
@@ -21,10 +21,9 @@ public final class ImportActivity extends Activity {
         if(request==41&&result==RESULT_OK&&data!=null&&data.getData()!=null){
             Uri uri=data.getData();
             try{getContentResolver().takePersistableUriPermission(uri,data.getFlags()&Intent.FLAG_GRANT_READ_URI_PERMISSION);}catch(SecurityException ignored){}
-            Intent open=new Intent(Intent.ACTION_VIEW).setClassName(this,"com.novaeditor.MainActivity").setData(uri);
-            open.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP|Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            open.setClipData(android.content.ClipData.newRawUri("Project",uri));
-            startActivity(open);
+            // Native onNewIntent handles media shares only. Do not send a project there.
+            // The resumed Home bridge consumes this once its original ViewModel is ready.
+            getSharedPreferences("editorshub_studio",0).edit().putString("pending_project_uri",uri.toString()).commit();
         }
         finish();
     }
