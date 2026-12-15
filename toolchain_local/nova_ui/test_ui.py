@@ -35,6 +35,13 @@ class UiGuards(unittest.TestCase):
         self.assertIn('bridge.importProject(pending)',(ROOT/'Studio.java').read_text())
         self.assertIn('getMethod("Mc",String.class)',(ROOT/'NovaBridge.java').read_text())
         self.assertNotIn('file://',source)
+    def test_test_build_is_distinct_and_versioned(self):
+        import os, subprocess, sys
+        code = "import toolchain_local.nova_ui.package_ui as p; print(p.VERSION, p.CODE, p.TEST_LABEL)"
+        env=dict(os.environ, NOVA_UI_TEST_BUILD='1')
+        out=subprocess.check_output([sys.executable,'-c',code],env=env,text=True)
+        self.assertIn('eh-editor-test1 1153 EditorsHub Nova TEST',out)
+        self.assertEqual(package.CODE,'1152')
     def test_engine_inventory_filters_candidate_names(self):
         spec=importlib.util.spec_from_file_location('inventory_engine',ROOT/'inventory_engine.py')
         inventory=importlib.util.module_from_spec(spec);spec.loader.exec_module(inventory)

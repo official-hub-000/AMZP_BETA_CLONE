@@ -10,7 +10,7 @@ import subprocess
 import sys
 import xml.etree.ElementTree as E
 from zipfile import ZipFile,ZIP_STORED
-from package_ui import BASE_SHA,PACKAGE,VERSION,CODE,NS,UI,sha
+from package_ui import BASE_SHA,PACKAGE,VERSION,CODE,NS,UI,sha,TEST_BUILD,TEST_LABEL
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'nova_standalone'))
 from validate import dex_classes,SIGNER
 from drive_v2 import INPUT_SHA,BLOCKED
@@ -32,6 +32,9 @@ def validate(base,apk,java='java'):
         assert after.get('package')==PACKAGE and after.get(NS+'versionName')==VERSION and after.get(NS+'versionCode')==CODE
         for k in (NS+'versionName',NS+'versionCode'):before.set(k,after.get(k))
         app=after.find('application');original=before.find('application')
+        if TEST_BUILD:
+            assert app.get(NS+'label')==TEST_LABEL, 'Test app must be visibly labelled'
+            original.set(NS+'label',TEST_LABEL)
         added=[x for x in app if x.get(NS+'name','').startswith(UI)]
         assert {(x.tag,x.get(NS+'name')) for x in added}=={('provider',UI+'StudioProvider'),('activity',UI+'ImportActivity')}
         for x in added:
@@ -74,7 +77,7 @@ def validate(base,apk,java='java'):
             'originalAssetsNativeResourcesByteIdentical':len(retained),'nativeLibrariesVerified':len(native),
             'addedUiAssetFiles':len(assets),'addedClassesOnlyInUiNamespace':True,'publicResourceIdsUnchanged':True,
             'AndroidRuntimeTested':False,'AndroidRenderingVerified':False,'fullFormatCompatibilityVerified':False,
-            'scope':'v182 Home presentation and native-action wiring; original Nova editor workspaces are not reskinned. APK signature, engine/payload preservation and resource IDs verified, not device operation.'}
+            'scope':'Test build: Nova editor and timeline remain native and are not reskinned. APK signature, engine/payload preservation and resource IDs verified, not device operation.' if TEST_BUILD else 'v182 Home presentation and native-action wiring; original Nova editor workspaces are not reskinned. APK signature, engine/payload preservation and resource IDs verified, not device operation.'}
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--base',type=Path,required=True);p.add_argument('--apk',type=Path,required=True);p.add_argument('--java',default='java');p.add_argument('--report',type=Path,required=True);a=p.parse_args();result=validate(a.base,a.apk,a.java);a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
