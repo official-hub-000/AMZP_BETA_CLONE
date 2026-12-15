@@ -133,3 +133,44 @@ complete EditorsHub UI replacement. CI passed unit/source guards, Java compile,
 DEX call-site checks, signing and original Nova engine/resource preservation;
 no on-device startup, interactions, save/reopen, preview, rendering or export
 was tested.
+
+## Experimental preview test 3
+
+[Test APK 3](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49595885483/artifacts/16905664940)
+adds an **unverified** real Nova OpenGL preview to the opt-in timeline screen.
+It uses the same standalone package and signer, `EditorsHub Nova TEST`, version
+`0.1128.0-eh-editor-test3` (code 1155). Existing Nova v3/test 1/test 2 installs
+can update in place, but backing up projects first is essential. Android will
+normally reject a downgrade to those older builds; uninstalling to downgrade
+would delete the standalone app's private projects. AMZP remains separate.
+
+The pinned Nova DEX shows native `Lne2;->H` constructs `c28` with the live
+`ProjectHolder`, `EffectRegistry`, application context and `qd7`; the native
+factory creates `lo9`, a `GLSurfaceView`, with that renderer and Nova's EGL
+context factory. The experimental screen constructs **its own** view/renderer;
+it never reparents or hides Nova's native editor. It queues the live `Wa()`
+playhead to the renderer's `h` field on the GL thread, requests a frame on
+seek/project version changes and retries at the foreground 300ms tick for late
+assets. It pauses the GL view when the activity pauses. Synchronous setup/bridge
+errors leave the timeline visible and offer the existing Nova editor fallback;
+GL-thread crashes, GPU issues and incomplete media/effect handling remain
+possible. This preview does not install all of the native editor's renderer
+callbacks: correctness, asynchronous decoding and lifecycle parity are unknown.
+
+CI [49595885483](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49595885483)
+passed Java compilation, source guards, pinned DEX descriptor and renderer
+call-site checks, signing, and byte-for-byte original engine/resource checks.
+**No Android or GPU device was available.** There is no evidence yet that the
+preview displays correctly, follows seeking, releases correctly, renders all
+layer types or preserves effects. Test with a disposable project, compare
+frames at several slider positions to Nova, then return to Nova and check the
+project. Report a black screen, crash, incorrect frame, or failure to return.
+The slider seeks on release rather than continuously while dragging.
+
+Static playback tracing also identifies `jz3.Lf()` touching Nova's playing state
+and audio setup, and `jz3.sf()` stopping audio and setting it false. These are
+candidates only: their lifecycle, actual playback loop, video/audio sync and
+surface requirements have not been verified, so **no playback button has been
+added**. Preview, playback, the full editor, Tools and Settings remain
+incomplete and no visual parity is claimed. The original editor remains the
+default entry and the test screen stays explicitly labelled experimental.
