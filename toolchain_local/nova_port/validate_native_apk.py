@@ -200,7 +200,7 @@ def validate(apk, baseline, profile='v176'):
         if profile=='v181':
             assert after['com.nextmotion.EditorsHubAeImport'][NS+'exported']=='false'
             assert 'EditorsHubAeImport' in instructions('Imports')
-            ae=instructions('AeImport')
+            ae='\n'.join(i.get_output() for c in dex9.get_classes() if c.get_name().startswith('Lcom/nextmotion/EditorsHubAeImport') for m in c.get_methods() for i in m.get_instructions())
             for token in ['EditorsHubAeScene;->convert','unserializeScene','com.alightcreative.app.motion.scene.serializer.SceneSerializerKt','Review partial import','Continue to import','getUriForFile']:
                 assert token in ae,token
             for token in ['RIFX','Egg!','zero time denominator']:

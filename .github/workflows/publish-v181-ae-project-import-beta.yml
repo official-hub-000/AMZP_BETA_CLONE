@@ -74,7 +74,16 @@ jobs:
           sh toolchain_local/build_signed.sh v181
       - name: Verify package delta, full catalog, DEX, alignment and signer
         run: |
-          python toolchain_local/nova_port/validate_native_apk.py --profile v181 --apk deliverables/AMZP_3dlabs_v181.apk --baseline .local/ci-baseline/AMZP_3dlabs_v180.apk --report deliverables/AMZP_3dlabs_v181.validation.json
+          python - <<'PY'
+          import subprocess
+          cmd=['python','toolchain_local/nova_port/validate_native_apk.py','--profile','v181','--apk','deliverables/AMZP_3dlabs_v181.apk','--baseline','.local/ci-baseline/AMZP_3dlabs_v180.apk','--report','deliverables/AMZP_3dlabs_v181.validation.json']
+          result=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+          print(result.stdout)
+          if result.returncode:
+              message=result.stdout[-4000:].replace('%','%25').replace('\r','%0D').replace('\n','%0A')
+              print('::error::'+message)
+              raise SystemExit(result.returncode)
+          PY
           (cd deliverables && sha256sum AMZP_3dlabs_v181.apk > AMZP_3dlabs_v181.apk.sha256)
           python - <<'PY'
           import json, os
