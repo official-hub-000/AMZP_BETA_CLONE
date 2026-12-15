@@ -16,11 +16,18 @@ public final class EditorsHubImports {
     public static void show(final MainActivity owner,final Actions actions){
         final EditorsHubSheet sheet=new EditorsHubSheet(owner,"Import",false);
         entry(owner,sheet,"Import presets (limited formats)",new ImportPresets(owner));
+        entry(owner,sheet,"After Effects project (.aep / .zip / .rar) · beta",new ImportAeProject(owner));
         entry(owner,sheet,"Project XML",new Runnable(){public void run(){EditorsHubFilePicker.open(owner,"xml",false);}});
         entry(owner,sheet,"Project package",new Runnable(){public void run(){EditorsHubFilePicker.open(owner,"project",false);}});
         entry(owner,sheet,"Template via link",new Runnable(){public void run(){link(owner);}});
         entry(owner,sheet,"Custom effect XML",new Runnable(){public void run(){EditorsHubEffectActivity.open(owner);}});
         sheet.show();
+    }
+    /** Experimental project conversion creates a separate project only after review. */
+    private static final class ImportAeProject implements Runnable {
+        private final MainActivity owner;
+        ImportAeProject(MainActivity owner){this.owner=owner;}
+        public void run(){owner.startActivity(new android.content.Intent(owner,EditorsHubAeImport.class));}
     }
     /** Opens the existing bounded preset transfer; unsupported formats remain explicit failures. */
     private static final class ImportPresets implements Runnable {

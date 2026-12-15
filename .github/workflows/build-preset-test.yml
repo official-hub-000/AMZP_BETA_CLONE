@@ -15,7 +15,7 @@ on:
       - 'toolchain_local/studio/EditorsHubPreset*.java'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -66,18 +66,26 @@ jobs:
               bn={x for x in b.namelist() if not x.startswith('META-INF/')}
               assert zn==bn
               changed=[x for x in zn if z.read(x)!=b.read(x)]
-              assert set(changed)<= {'classes9.dex','AndroidManifest.xml'},changed
+              assert set(changed)<= {'classes9.dex','AndroidManifest.xml','res/xml/file_paths.xml'},changed
               assert 'classes9.dex' in changed
               new=ET.fromstring(AXMLPrinter(z.read('AndroidManifest.xml')).get_xml())
               old=ET.fromstring(AXMLPrinter(b.read('AndroidManifest.xml')).get_xml())
-              assert ET.tostring(new)==ET.tostring(old), 'Manifest differs from v180'
+              ns='{http://schemas.android.com/apk/res/android}'
+              app=new.find('application'); assert app is not None
+              added=[a for a in app.findall('activity') if a.get(ns+'name')=='com.nextmotion.EditorsHubAeImport']
+              assert len(added)==1 and added[0].get(ns+'exported')=='false' and not list(added[0])
+              app.remove(added[0]); assert ET.tostring(new)==ET.tostring(old), 'Unexpected manifest changes'
+              paths=ET.fromstring(AXMLPrinter(z.read('res/xml/file_paths.xml')).get_xml())
+              oldpaths=ET.fromstring(AXMLPrinter(b.read('res/xml/file_paths.xml')).get_xml())
+              addedpaths=[p for p in paths if p.tag=='files-path' and p.get('name')=='ae_import' and p.get('path')=='ae_import/']
+              assert len(addedpaths)==1; paths.remove(addedpaths[0]); assert ET.tostring(paths)==ET.tostring(oldpaths)
               dex=DEX(z.read('classes9.dex'))
               cls=dex.get_class('Lcom/nextmotion/EditorsHubImports;'); assert cls
               methods=[m for m in cls.get_methods() if m.get_name()=='show']; assert len(methods)==1
               text='\n'.join(i.get_output() for i in methods[0].get_instructions())
               for s in ('Photo, audio or video','Multiple projects / ZIP / RAR','My effect presets / AM effect stacks'): assert s not in text,s
-              for s in ('Import presets (limited formats)','Project XML','Project package','Template via link','Custom effect XML'): assert s in text,s
-              assert text.count('->entry(')==5
+              for s in ('After Effects project (.aep / .zip / .rar) · beta','Import presets (limited formats)','Project XML','Project package','Template via link','Custom effect XML'): assert s in text,s
+              assert text.count('->entry(')==6
               action=dex.get_class('Lcom/nextmotion/EditorsHubImports$ImportPresets;'); assert action
               action_text='\n'.join(i.get_output() for m in action.get_methods() for i in m.get_instructions())
               assert 'EditorsHubPresetTransfer' in action_text and '->startActivity(' in action_text
@@ -85,6 +93,9 @@ jobs:
               node_text='\n'.join(i.get_output() for m in node.get_methods() for i in m.get_instructions())
               assert 'EditorsHubNodeGraph' in node_text
               assert dex.get_class('Lcom/nextmotion/EditorsHubNodeGraph;')
+              assert dex.get_class('Lcom/nextmotion/EditorsHubAeImport;')
+              assert dex.get_class('Lcom/nextmotion/EditorsHubAeProjectReader;')
+              assert dex.get_class('Lcom/nextmotion/EditorsHubAeScene;')
           print('v180 payload, manifest, signer and compiled import menu verified')
           PY
           (cd deliverables && sha256sum AMZP_3dlabs_v180-ae-linear-tint.apk > SHA256SUMS.txt)
@@ -94,8 +105,3 @@ jobs:
           path: deliverables/
           if-no-files-found: error
           retention-days: 30
-      - name: Publish direct APK download
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create editorshub-v180-ae-linear-tint-test --target "$GITHUB_SHA" --prerelease --title 'EditorsHub v180 — AE linear Tint test' --notes 'Experimental AE JSON Tint support with explicit linear keyframes; Node JSON static Tint. FFX, AEP and general effects remain unsupported. Automated tests use synthetic fixtures; Android playback has not been tested.' deliverables/AMZP_3dlabs_v180-ae-linear-tint.apk deliverables/SHA256SUMS.txt

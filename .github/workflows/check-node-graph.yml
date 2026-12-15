@@ -45,6 +45,8 @@ jobs:
           sh toolchain_local/studio/tests/node_json_tint.sh
           sh toolchain_local/studio/tests/presets.sh
           sh toolchain_local/studio/tests/ae_json_tint.sh
+          sh toolchain_local/studio/tests/ae_project.sh
+          python toolchain_local/studio/tests/ae_project_contract.py
       - name: Compile studio sources
         run: |
           sed -i 's/com.android.dx.command.Main --dex /com.android.dx.command.Main --dex --no-strict /' toolchain_local/studio/compile.sh
@@ -54,5 +56,5 @@ jobs:
           fi
       - name: Verify generated importer smali is committed
         run: |
-          git diff --exit-code -- 'smali_classes9/com/nextmotion/EditorsHubNodeGraph*.smali' 'smali_classes9/com/nextmotion/EditorsHubNodeJson*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeJsonTint*.smali'
+          git diff --exit-code -- 'smali_classes9/com/nextmotion/EditorsHubNodeGraph*.smali' 'smali_classes9/com/nextmotion/EditorsHubNodeJson*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeJsonTint*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeImport*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeProjectReader*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeFeatures*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeScene*.smali' 'smali_classes9/com/nextmotion/EditorsHubProviderMethods*.smali'
           test -z "$(git ls-files --others --exclude-standard -- 'smali_classes9/com/nextmotion/EditorsHubNodeGraph*.smali' 'smali_classes9/com/nextmotion/EditorsHubNodeJson*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeJsonTint*.smali')"

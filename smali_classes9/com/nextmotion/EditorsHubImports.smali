@@ -279,6 +279,14 @@
 
     invoke-static {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubImports;->entry(Landroid/app/Activity;Lcom/nextmotion/EditorsHubSheet;Ljava/lang/String;Ljava/lang/Runnable;)V
 
+    const-string v1, "After Effects project (.aep / .zip / .rar) · beta"
+
+    new-instance v2, Lcom/nextmotion/EditorsHubImports$ImportAeProject;
+
+    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubImports$ImportAeProject;-><init>(Lcom/alightcreative/app/motion/activities/main/MainActivity;)V
+
+    invoke-static {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubImports;->entry(Landroid/app/Activity;Lcom/nextmotion/EditorsHubSheet;Ljava/lang/String;Ljava/lang/Runnable;)V
+
     .line 19
     const-string v1, "Project XML"
 
