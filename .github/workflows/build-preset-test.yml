@@ -37,8 +37,8 @@ jobs:
           curl -fsSL --retry 3 https://repo.maven.apache.org/maven2/org/eclipse/jdt/ecj/3.16.0/ecj-3.16.0.jar.sha1 -o .local/java_tools/ecj.sha1
           echo "$(cat .local/java_tools/ecj.sha1)  .local/java_tools/ecj.jar" | sha1sum -c
           curl -fsSL --retry 3 https://repo.maven.apache.org/maven2/com/google/android/tools/dx/1.7/dx-1.7.jar -o .local/java_tools/dx.jar
-          curl -fsSL --retry 3 https://raw.githubusercontent.com/Sable/android-platforms/3ed570f09966d3c6a26e83eb847f3a0b75c99a3e/android-28/android.jar -o .local/java_tools/android.jar
-          echo 'd20853d289a5161d9cf1c1268d7923076487d4fa68c970b0733e2d5a0ccfc3c5  .local/java_tools/android.jar' | sha256sum -c
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/Sable/android-platforms/1e98db1a199e8f7f85541af26bfc27019501b132/android-35/android.jar -o .local/java_tools/android.jar
+          test "$(git hash-object .local/java_tools/android.jar)" = 2d6652edf0fb6046a23638f3a2f2c6246c745b08
       - run: sh toolchain_local/studio/tests/presets.sh
       - name: Compile source to smali
         run: |
