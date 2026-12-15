@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 64
+    .line 65
     iput-object p1, p0, Lcom/nextmotion/EditorsHubFxBrowser$6;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -51,7 +51,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 65
+    .line 66
     if-ltz p3, :cond_f
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$6;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
@@ -69,11 +69,11 @@
     :cond_f
     move v0, v1
 
-    .line 68
+    .line 69
     :goto_10
     return v0
 
-    .line 65
+    .line 66
     :cond_11
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$6;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
@@ -99,7 +99,7 @@
 
     aget-object v0, v2, v0
 
-    .line 66
+    .line 67
     iget-object v2, p0, Lcom/nextmotion/EditorsHubFxBrowser$6;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
     invoke-static {v2}, Lcom/nextmotion/EditorsHubFxBrowser;->access$2(Lcom/nextmotion/EditorsHubFxBrowser;)Ljava/util/HashSet;
@@ -120,7 +120,7 @@
 
     invoke-virtual {v3, v0}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
 
-    .line 67
+    .line 68
     :cond_3e
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$6;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
@@ -156,7 +156,7 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 68
+    .line 69
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$6;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$8(Lcom/nextmotion/EditorsHubFxBrowser;)Landroid/app/Activity;

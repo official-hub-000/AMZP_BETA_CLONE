@@ -41,17 +41,54 @@
 
 # virtual methods
 .method public run()V
-    .registers 3
+    .registers 7
 
     .prologue
-    .line 80
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$owner:Landroid/app/Activity;
+    .line 81
+    new-instance v0, Lcom/nextmotion/EditorsHubSheet;
 
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$item:Lcom/nextmotion/EditorsHubPresetStore$Item;
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$owner:Landroid/app/Activity;
 
-    iget-object v1, v1, Lcom/nextmotion/EditorsHubPresetStore$Item;->id:Ljava/lang/String;
+    const-string v2, "Delete preset?"
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPresetLibrary;->access$4(Landroid/app/Activity;Ljava/lang/String;)V
+    const/4 v3, 0x1
 
+    invoke-direct {v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubSheet;-><init>(Landroid/app/Activity;Ljava/lang/String;Z)V
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "Delete "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v2, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$item:Lcom/nextmotion/EditorsHubPresetStore$Item;
+
+    iget-object v2, v2, Lcom/nextmotion/EditorsHubPresetStore$Item;->stack:Lcom/nextmotion/EditorsHubPresetCodec$Stack;
+
+    iget-object v2, v2, Lcom/nextmotion/EditorsHubPresetCodec$Stack;->name:Ljava/lang/String;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    new-instance v3, Lcom/nextmotion/EditorsHubPresetLibrary$11$1;
+
+    iget-object v4, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$owner:Landroid/app/Activity;
+
+    iget-object v5, p0, Lcom/nextmotion/EditorsHubPresetLibrary$11;->val$item:Lcom/nextmotion/EditorsHubPresetStore$Item;
+
+    invoke-direct {v3, p0, v4, v5}, Lcom/nextmotion/EditorsHubPresetLibrary$11$1;-><init>(Lcom/nextmotion/EditorsHubPresetLibrary$11;Landroid/app/Activity;Lcom/nextmotion/EditorsHubPresetStore$Item;)V
+
+    invoke-virtual {v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubSheet;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
+
+    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubSheet;->show()V
+
+    .line 82
     return-void
 .end method

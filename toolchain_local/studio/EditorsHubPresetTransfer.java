@@ -37,7 +37,7 @@ public final class EditorsHubPresetTransfer extends Activity {
                 Intent intent=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/xml").putExtra(Intent.EXTRA_TITLE,safeName(item.stack.name)+".ehpreset.xml");
                 progress("Choose where to save the preset");startActivityForResult(intent,EXPORT);
             }else{
-                progress("Choose native/AM XML, Nova .nova/effect JSON, AE JSON or Node .nv. Nova supplies effect stacks only; AE/Node JSON currently supports static Tint.");
+                progress("Choose native/AM XML, AE JSON or Node .nv (static Tint only)");
                 Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE,true)
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
                 startActivityForResult(intent,IMPORT);
@@ -67,43 +67,12 @@ public final class EditorsHubPresetTransfer extends Activity {
             int grant=data.getFlags()&Intent.FLAG_GRANT_READ_URI_PERMISSION;
             if(grant!=0)try{getContentResolver().takePersistableUriPermission(uri,grant);}catch(SecurityException ignored){}uris.add(uri);
         }
-        if(uris.size()==1){chooseImportType(uris);return;}
-        importPresets(uris);
-    }
-    private void chooseImportType(final ArrayList<Uri> uris){
-        stage="choose";replace("What are you importing?");
-        words("After Effects projects and preset stacks use different importers. Choose the project option for a .aep or an archive containing an AE project.");
-        button("After Effects project (.aep / ZIP / RAR)",new Runnable(){public void run(){openAeProject(uris.get(0));}});
-        button("Preset or preset ZIP",new Runnable(){public void run(){importPresets(uris);}});
-        sheet.show();
-    }
-    private void openAeProject(Uri uri){
-        try{
-            Intent project=new Intent(this,EditorsHubAeImport.class).setData(uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            startActivity(project);finish();
-        }catch(RuntimeException error){message("Project import unavailable","Open Home → Import → After Effects project and select the file again. No preset was imported.");}
-    }
-    private void importPresets(final ArrayList<Uri> uris){
         processing=true;stage="processing";progress("Reading and validating the complete batch…");
         startWorker(new Runnable(){public void run(){try{
-            for(final Uri uri:uris){
-                InputStream header=getContentResolver().openInputStream(uri);boolean aep;
-                try{aep=EditorsHubAeProjectReader.isProjectHeader(header);}finally{if(header!=null)header.close();}
-                if(aep){
-                    if(uris.size()!=1)throw new IllegalArgumentException("An After Effects project must be imported on its own. Select it separately from presets.");
-                    runOnUiThread(new Runnable(){public void run(){
-                        if(cancelled.get()||isFinishing()||isDestroyed())return;
-                        openAeProject(uri);
-                    }});return;
-                }
-            }
             final ArrayList<EditorsHubPresetCodec.Stack> stacks=new ArrayList<EditorsHubPresetCodec.Stack>();int total=0;
-            EditorsHubNovaPresets nova=new EditorsHubNovaPresets(new EditorsHubNovaPresets.Assets(){public String read(String path)throws Exception{return FxPack.readAsset(EditorsHubPresetTransfer.this,path);}});
             for(Uri uri:uris){if(cancelled.get())return;InputStream in=getContentResolver().openInputStream(uri);byte[] bytes;
                 try{bytes=EditorsHubPresetCodec.read(in,EditorsHubPresetCodec.MAX_TOTAL-total);}finally{if(in!=null)in.close();}
-                total+=bytes.length;
-                ArrayList<EditorsHubPresetCodec.Stack> decoded=nova.decodeTransfer(bytes,"Imported preset");
-                stacks.addAll(decoded);if(stacks.size()>EditorsHubPresetCodec.MAX_STACKS)throw new IllegalArgumentException("A batch can contain at most 64 effect stacks");
+                total+=bytes.length;stacks.addAll(EditorsHubPresetCodec.decode(bytes,"Imported preset"));if(stacks.size()>EditorsHubPresetCodec.MAX_STACKS)throw new IllegalArgumentException("A batch can contain at most 64 effect stacks");
             }
             for(EditorsHubPresetCodec.Stack stack:stacks){if(cancelled.get())return;EditorsHubPresetEngine.validate(stack);}
             runOnUiThread(new Runnable(){public void run(){if(cancelled.get()||isFinishing()||isDestroyed())return;confirm(stacks);}});
@@ -112,7 +81,7 @@ public final class EditorsHubPresetTransfer extends Activity {
     private static boolean content(Uri uri){return uri!=null&&"content".equalsIgnoreCase(uri.getScheme());}
     private void confirm(final ArrayList<EditorsHubPresetCodec.Stack> stacks){
         processing=false;stage="confirm";replace("Import "+stacks.size()+" effect presets?");
-        words("Effect IDs and parameter types passed native parser validation. Keyframe times/curves stay as stored; media references are not copied and cross-layer links are not remapped. Nova .nova/JSON, AM XML, AE JSON and Node .nv supply layer effects only, not transforms or a full project conversion. Nova numeric/color parameters and linear/Bezier keys are bridged to installed native effects; unsupported payloads reject the batch. AE JSON and Node .nv support static Tint only; no keyframes, modulation, masks, expressions, HDR, LUTs or other plugins.");
+        words("Effect IDs and parameter types passed native parser validation. Keyframe times/curves stay as stored; media references are not copied and cross-layer links are not remapped. AM XML, AE JSON and Node .nv supply layer effects only, not transforms or a full project conversion. AE JSON and Node .nv support static Tint only; no keyframes, modulation, masks, expressions, HDR, LUTs or other plugins.");
         for(EditorsHubPresetCodec.Stack stack:stacks)words(stack.name+" · "+stack.effects.size()+" effects");
         button("Add all to my preset library",new Runnable(){public void run(){
             processing=true;stage="processing";progress("Saving validated preset batch…");

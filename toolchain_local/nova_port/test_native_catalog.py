@@ -95,7 +95,7 @@ class NativeBrowserTests(unittest.TestCase):
 
     def test_amzp_tools_catalogues_are_preserved_alongside_native_browser(self):
         # Native integration is additive. Never redirect/remove AMZP filter/effect options.
-        for name in ['EditorsHubToolRoutes.java','EditorsHubToolGroups.java']:
+        for name in ['EditorsHubFxBrowser.java','EditorsHubToolRoutes.java','EditorsHubToolGroups.java']:
             path='toolchain_local/studio/'+name
             before=subprocess.check_output(['git','show','ad27123ee:'+path],cwd=ROOT,text=True)
             self.assertEqual((ROOT/path).read_text(),before,name)
@@ -103,12 +103,6 @@ class NativeBrowserTests(unittest.TestCase):
         show=browser.split('public static void show(',1)[1]
         self.assertNotIn('owner).d(0x7f0a0079)',show)
         self.assertIn('new EditorsHubFxBrowser(',show)
-        self.assertNotIn('EditorsHubNovaEffects.entries(owner)',browser)
-        self.assertNotIn('added.length',browser)
-        self.assertIn('int total=names.length;',browser)
-        self.assertIn('System.arraycopy(names,0,labels,0,names.length)',browser)
-        self.assertIn('System.arraycopy(assets,0,paths,0,assets.length)',browser)
-        self.assertNotIn('Browse 2,400+',browser)
         self.assertIn('FxGlobal.apply(owner,paths[index],labels[index])',browser)
         self.assertIn('FxPack.apply(owner,paths[index],labels[index])',browser)
         for path in ['smali_classes9/com/nextmotion/FxPack.smali','smali_classes9/com/nextmotion/FxGlobal.smali']:

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths
   xmlns:android="http://schemas.android.com/apk/res/android">
-    <files-path name="ae_import" path="ae_import/" />
     <cache-path name="share" path="share/" />
     <cache-path name="export" path="export/" />
     <cache-path name="debug" path="debug/" />

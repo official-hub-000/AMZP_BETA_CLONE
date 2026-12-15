@@ -1,3 +1,0 @@
-# Optional workstation audit dependency only; not an Android runtime dependency.
-# py-aep is MIT licensed: https://github.com/forticheprod/py-aep
-py-aep==0.21.0

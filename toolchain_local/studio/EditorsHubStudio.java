@@ -44,7 +44,7 @@ public final class EditorsHubStudio {
     private View welcomeLogo,welcomeWords,welcomeSubtitle;
     private TextView count;
     private FrameLayout pages;
-    private View homePage,toolsPage,settingsPage,aboutPage,presetsPage;
+    private View homePage,toolsPage,settingsPage,aboutPage;
     private EditorsHubWorkspace mediaWorkspace,downloadWorkspace;
     private TextView recentToggle;
     private boolean recentExpanded;
@@ -103,7 +103,7 @@ public final class EditorsHubStudio {
         catch(LinkageError error){if(next.root!=null&&next.root.getParent()==parent)parent.removeView(next.root);EditorsHubTheme.window(owner,palette);Log.e("EditorsHubTheme","Previous shell retained",error);return;}
         parent.removeView(root);
         next.projectSearch.setText(next.recentQuery);
-        if(tab==8)next.showPresets();else if(tab==1)next.showTools();else if(tab==2)next.showSettings();else if(tab==3)next.showAbout();else if(tab==6)next.showWorkspace(false);else if(tab==7)next.showWorkspace(true);
+        if(tab==1)next.showTools();else if(tab==2)next.showSettings();else if(tab==3)next.showAbout();else if(tab==6)next.showWorkspace(false);else if(tab==7)next.showWorkspace(true);
         next.root.post(new Runnable(){public void run(){
             next.homeList.setSelectionFromTop(position,offset);
             View page=tab==2?next.settingsPage:tab==3?next.aboutPage:null;if(page!=null)page.scrollTo(0,scrollY);
@@ -354,7 +354,6 @@ public final class EditorsHubStudio {
         mainNav.removeAllViews();
         navItem(mainNav,activeTab==0?"house_fill":"house","Home",-1,activeTab==0);
         navItem(mainNav,"square_grid_2x2","Tools",3,activeTab==1);
-        navItem(mainNav,"square_on_square","Presets",8,activeTab==8);
         navItem(mainNav,"slider_horizontal_3","Settings",4,activeTab==2);
         navItem(mainNav,activeTab==3?"info_circle_fill":"info_circle","About",5,activeTab==3);
     }
@@ -372,10 +371,6 @@ public final class EditorsHubStudio {
     private void showHome(){if(pages==null)return;selectPage(0,homePage);refreshRecent();}
     private void showTools(){
         try{if(toolsPage==null)toolsPage=EditorsHubToolDirectory.content(owner);selectPage(1,toolsPage);}
-        catch(RuntimeException error){failure(error);}catch(LinkageError error){failure(error);}
-    }
-    private void showPresets(){
-        try{if(presetsPage!=null&&presetsPage.getParent()==pages)pages.removeView(presetsPage);presetsPage=EditorsHubPresetGallery.content(owner);selectPage(8,presetsPage);}
         catch(RuntimeException error){failure(error);}catch(LinkageError error){failure(error);}
     }
     private void showSettings(){
@@ -427,7 +422,6 @@ public final class EditorsHubStudio {
         if(target==1){showImports();return;}
         if(target==6){showWorkspace(false);return;}
         if(target==7){showWorkspace(true);return;}
-        if(target==8){showPresets();return;}
         try{
             if(target==0)EditorsHubNativeBridge.projects(owner);
             else if(target==1)EditorsHubNativeBridge.imports(owner);

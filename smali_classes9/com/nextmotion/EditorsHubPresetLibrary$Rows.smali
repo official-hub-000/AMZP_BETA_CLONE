@@ -23,7 +23,7 @@
     .registers 2
 
     .prologue
-    .line 64
+    .line 63
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPresetLibrary$Rows;->this$0:Lcom/nextmotion/EditorsHubPresetLibrary;
 
     invoke-direct {p0}, Landroid/widget/BaseAdapter;-><init>()V
@@ -35,7 +35,7 @@
     .registers 3
 
     .prologue
-    .line 64
+    .line 63
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubPresetLibrary$Rows;-><init>(Lcom/nextmotion/EditorsHubPresetLibrary;)V
 
     return-void
@@ -47,7 +47,7 @@
     .registers 2
 
     .prologue
-    .line 65
+    .line 64
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetLibrary$Rows;->this$0:Lcom/nextmotion/EditorsHubPresetLibrary;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetLibrary;->access$0(Lcom/nextmotion/EditorsHubPresetLibrary;)Ljava/util/ArrayList;
@@ -65,7 +65,7 @@
     .registers 3
 
     .prologue
-    .line 65
+    .line 64
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetLibrary$Rows;->this$0:Lcom/nextmotion/EditorsHubPresetLibrary;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetLibrary;->access$0(Lcom/nextmotion/EditorsHubPresetLibrary;)Ljava/util/ArrayList;
@@ -83,7 +83,7 @@
     .registers 4
 
     .prologue
-    .line 65
+    .line 64
     int-to-long v0, p1
 
     return-wide v0
@@ -97,7 +97,7 @@
 
     const/16 v6, 0xc
 
-    .line 67
+    .line 66
     instance-of v0, p2, Landroid/widget/TextView;
 
     if-eqz v0, :cond_6e
@@ -117,7 +117,7 @@
 
     check-cast v0, Lcom/nextmotion/EditorsHubPresetStore$Item;
 
-    .line 68
+    .line 67
     new-instance v1, Ljava/lang/StringBuilder;
 
     iget-object v2, v0, Lcom/nextmotion/EditorsHubPresetStore$Item;->stack:Lcom/nextmotion/EditorsHubPresetCodec$Stack;
@@ -204,7 +204,7 @@
 
     return-object p2
 
-    .line 67
+    .line 66
     :cond_6e
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetLibrary$Rows;->this$0:Lcom/nextmotion/EditorsHubPresetLibrary;
 

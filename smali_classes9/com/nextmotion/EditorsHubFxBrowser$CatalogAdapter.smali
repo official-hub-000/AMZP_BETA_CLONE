@@ -23,7 +23,7 @@
     .registers 2
 
     .prologue
-    .line 108
+    .line 109
     iput-object p1, p0, Lcom/nextmotion/EditorsHubFxBrowser$CatalogAdapter;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
     invoke-direct {p0}, Landroid/widget/BaseAdapter;-><init>()V
@@ -35,7 +35,7 @@
     .registers 3
 
     .prologue
-    .line 108
+    .line 109
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubFxBrowser$CatalogAdapter;-><init>(Lcom/nextmotion/EditorsHubFxBrowser;)V
 
     return-void
@@ -47,7 +47,7 @@
     .registers 2
 
     .prologue
-    .line 109
+    .line 110
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$CatalogAdapter;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$0(Lcom/nextmotion/EditorsHubFxBrowser;)Ljava/util/ArrayList;
@@ -65,7 +65,7 @@
     .registers 4
 
     .prologue
-    .line 109
+    .line 110
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$CatalogAdapter;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$1(Lcom/nextmotion/EditorsHubFxBrowser;)[Ljava/lang/String;
@@ -97,7 +97,7 @@
     .registers 4
 
     .prologue
-    .line 109
+    .line 110
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$CatalogAdapter;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubFxBrowser;->access$0(Lcom/nextmotion/EditorsHubFxBrowser;)Ljava/util/ArrayList;
@@ -123,7 +123,7 @@
     .registers 9
 
     .prologue
-    .line 110
+    .line 111
     instance-of v0, p2, Lcom/nextmotion/EditorsHubFxBrowser$Card;
 
     if-eqz v0, :cond_b6
@@ -321,7 +321,7 @@
     .registers 2
 
     .prologue
-    .line 109
+    .line 110
     const/4 v0, 0x1
 
     return v0

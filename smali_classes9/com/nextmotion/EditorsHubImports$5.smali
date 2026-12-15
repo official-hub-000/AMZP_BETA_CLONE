@@ -37,17 +37,13 @@
 
 # virtual methods
 .method public run()V
-    .registers 4
+    .registers 2
 
     .prologue
     .line 22
     iget-object v0, p0, Lcom/nextmotion/EditorsHubImports$5;->val$owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
-    const-string v1, "project"
-
-    const/4 v2, 0x0
-
-    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubFilePicker;->open(Landroid/app/Activity;Ljava/lang/String;Z)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubImports;->link(Lcom/alightcreative/app/motion/activities/main/MainActivity;)V
 
     return-void
 .end method

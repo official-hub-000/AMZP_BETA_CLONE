@@ -81,8 +81,6 @@
 
 .field private final palette:Lcom/nextmotion/EditorsHubPalette;
 
-.field private presetsPage:Landroid/view/View;
-
 .field private projectSearch:Landroid/widget/EditText;
 
 .field private recentExpanded:Z
@@ -311,7 +309,7 @@
     .registers 1
 
     .prologue
-    .line 415
+    .line 410
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubStudio;->createProject()V
 
     return-void
@@ -331,7 +329,7 @@
     .registers 2
 
     .prologue
-    .line 422
+    .line 417
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubStudio;->route(I)V
 
     return-void
@@ -341,7 +339,7 @@
     .registers 1
 
     .prologue
-    .line 441
+    .line 435
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubStudio;->leave()V
 
     return-void
@@ -381,7 +379,7 @@
     .registers 1
 
     .prologue
-    .line 372
+    .line 371
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubStudio;->showHome()V
 
     return-void
@@ -471,7 +469,7 @@
     .registers 1
 
     .prologue
-    .line 409
+    .line 404
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubStudio;->showImports()V
 
     return-void
@@ -481,7 +479,7 @@
     .registers 2
 
     .prologue
-    .line 395
+    .line 390
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubStudio;->showWorkspace(Z)V
 
     return-void
@@ -511,7 +509,7 @@
     .registers 3
 
     .prologue
-    .line 444
+    .line 438
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubStudio;->dp(F)I
 
     move-result v0
@@ -523,7 +521,7 @@
     .registers 2
 
     .prologue
-    .line 442
+    .line 436
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubStudio;->failure(Ljava/lang/Throwable;)V
 
     return-void
@@ -553,7 +551,7 @@
     .registers 8
 
     .prologue
-    .line 447
+    .line 441
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, -0x1
@@ -691,7 +689,7 @@
     .registers 3
 
     .prologue
-    .line 443
+    .line 437
     new-instance v0, Lcom/nextmotion/EditorsHubStudio$27;
 
     invoke-direct {v0, p0, p1}, Lcom/nextmotion/EditorsHubStudio$27;-><init>(Lcom/nextmotion/EditorsHubStudio;Ljava/lang/Runnable;)V
@@ -779,7 +777,7 @@
     .registers 6
 
     .prologue
-    .line 416
+    .line 411
     new-instance v0, Lcom/nextmotion/EditorsHubSheet;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
@@ -790,7 +788,7 @@
 
     invoke-direct {v0, v1, v2, v3}, Lcom/nextmotion/EditorsHubSheet;-><init>(Landroid/app/Activity;Ljava/lang/String;Z)V
 
-    .line 417
+    .line 412
     const-string v1, "videocam"
 
     const-string v2, "Video"
@@ -803,7 +801,7 @@
 
     invoke-virtual {v0, v1, v2, v3, v4}, Lcom/nextmotion/EditorsHubSheet;->option(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 418
+    .line 413
     const-string v1, "waveform"
 
     const-string v2, "Audio"
@@ -816,7 +814,7 @@
 
     invoke-virtual {v0, v1, v2, v3, v4}, Lcom/nextmotion/EditorsHubSheet;->option(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 419
+    .line 414
     const-string v1, "photo"
 
     const-string v2, "Photo"
@@ -829,10 +827,10 @@
 
     invoke-virtual {v0, v1, v2, v3, v4}, Lcom/nextmotion/EditorsHubSheet;->option(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 420
+    .line 415
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubSheet;->show()V
 
-    .line 421
+    .line 416
     return-void
 .end method
 
@@ -971,7 +969,7 @@
     .registers 3
 
     .prologue
-    .line 444
+    .line 438
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
     invoke-virtual {v0}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->getResources()Landroid/content/res/Resources;
@@ -1023,7 +1021,7 @@
     .registers 5
 
     .prologue
-    .line 442
+    .line 436
     const-string v0, "EditorsHubStudio"
 
     const-string v1, "Native workflow unavailable"
@@ -2570,7 +2568,7 @@
     .registers 5
 
     .prologue
-    .line 440
+    .line 434
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
     new-instance v1, Landroid/content/Intent;
@@ -2596,7 +2594,7 @@
     .registers 3
 
     .prologue
-    .line 441
+    .line 435
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->root:Landroid/widget/FrameLayout;
 
     const/16 v1, 0x8
@@ -2950,11 +2948,9 @@
 .end method
 
 .method private navigationItems()V
-    .registers 11
+    .registers 10
 
     .prologue
-    const/16 v9, 0x8
-
     const/4 v8, 0x3
 
     const/4 v7, 0x0
@@ -2971,22 +2967,22 @@
 
     iget v0, p0, Lcom/nextmotion/EditorsHubStudio;->activeTab:I
 
-    if-nez v0, :cond_64
+    if-nez v0, :cond_52
 
     const-string v2, "house_fill"
 
-    :goto_12
+    :goto_10
     const-string v3, "Home"
 
     const/4 v4, -0x1
 
     iget v0, p0, Lcom/nextmotion/EditorsHubStudio;->activeTab:I
 
-    if-nez v0, :cond_67
+    if-nez v0, :cond_55
 
     move v5, v6
 
-    :goto_1a
+    :goto_18
     move-object v0, p0
 
     invoke-direct/range {v0 .. v5}, Lcom/nextmotion/EditorsHubStudio;->navItem(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;IZ)V
@@ -3000,11 +2996,11 @@
 
     iget v0, p0, Lcom/nextmotion/EditorsHubStudio;->activeTab:I
 
-    if-ne v0, v6, :cond_69
+    if-ne v0, v6, :cond_57
 
     move v5, v6
 
-    :goto_29
+    :goto_27
     move-object v0, p0
 
     move v4, v8
@@ -3012,26 +3008,6 @@
     invoke-direct/range {v0 .. v5}, Lcom/nextmotion/EditorsHubStudio;->navItem(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;IZ)V
 
     .line 357
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio;->mainNav:Landroid/widget/LinearLayout;
-
-    const-string v2, "square_on_square"
-
-    const-string v3, "Presets"
-
-    iget v0, p0, Lcom/nextmotion/EditorsHubStudio;->activeTab:I
-
-    if-ne v0, v9, :cond_6b
-
-    move v5, v6
-
-    :goto_39
-    move-object v0, p0
-
-    move v4, v9
-
-    invoke-direct/range {v0 .. v5}, Lcom/nextmotion/EditorsHubStudio;->navItem(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;IZ)V
-
-    .line 358
     iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio;->mainNav:Landroid/widget/LinearLayout;
 
     const-string v2, "slider_horizontal_3"
@@ -3044,82 +3020,76 @@
 
     const/4 v5, 0x2
 
-    if-ne v0, v5, :cond_6d
+    if-ne v0, v5, :cond_59
 
     move v5, v6
 
-    :goto_4b
+    :goto_39
     move-object v0, p0
 
     invoke-direct/range {v0 .. v5}, Lcom/nextmotion/EditorsHubStudio;->navItem(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;IZ)V
 
-    .line 359
+    .line 358
     iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio;->mainNav:Landroid/widget/LinearLayout;
 
     iget v0, p0, Lcom/nextmotion/EditorsHubStudio;->activeTab:I
 
-    if-ne v0, v8, :cond_6f
+    if-ne v0, v8, :cond_5b
 
     const-string v2, "info_circle_fill"
 
-    :goto_57
+    :goto_45
     const-string v3, "About"
 
     const/4 v4, 0x5
 
     iget v0, p0, Lcom/nextmotion/EditorsHubStudio;->activeTab:I
 
-    if-ne v0, v8, :cond_72
+    if-ne v0, v8, :cond_5e
 
     move v5, v6
 
-    :goto_5f
+    :goto_4d
     move-object v0, p0
 
     invoke-direct/range {v0 .. v5}, Lcom/nextmotion/EditorsHubStudio;->navItem(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;IZ)V
 
-    .line 360
+    .line 359
     return-void
 
     .line 355
-    :cond_64
+    :cond_52
     const-string v2, "house"
 
-    goto :goto_12
+    goto :goto_10
 
-    :cond_67
+    :cond_55
     move v5, v7
 
-    goto :goto_1a
+    goto :goto_18
 
-    :cond_69
+    :cond_57
     move v5, v7
 
     .line 356
-    goto :goto_29
+    goto :goto_27
 
-    :cond_6b
+    :cond_59
     move v5, v7
 
     .line 357
     goto :goto_39
 
-    :cond_6d
-    move v5, v7
-
     .line 358
-    goto :goto_4b
-
-    .line 359
-    :cond_6f
+    :cond_5b
     const-string v2, "info_circle"
 
-    goto :goto_57
+    goto :goto_45
 
-    :cond_72
+    :cond_5e
     move v5, v7
 
-    goto :goto_5f
+    goto :goto_4d
 .end method
 
 .method private openLibrary()V
@@ -3634,7 +3604,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_7b
+    if-nez v2, :cond_79
 
     move v4, v1
 
@@ -3646,7 +3616,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_86
+    if-nez v2, :cond_84
 
     move v6, v1
 
@@ -3680,8 +3650,8 @@
     :try_start_59
     invoke-direct {v2, v0}, Lcom/nextmotion/EditorsHubStudio;->install(Landroid/view/ViewGroup;)V
     :try_end_5c
-    .catch Ljava/lang/RuntimeException; {:try_start_59 .. :try_end_5c} :catch_a2
-    .catch Ljava/lang/LinkageError; {:try_start_59 .. :try_end_5c} :catch_c4
+    .catch Ljava/lang/RuntimeException; {:try_start_59 .. :try_end_5c} :catch_a0
+    .catch Ljava/lang/LinkageError; {:try_start_59 .. :try_end_5c} :catch_c2
 
     .line 104
     iget-object v7, p0, Lcom/nextmotion/EditorsHubStudio;->root:Landroid/widget/FrameLayout;
@@ -3696,15 +3666,13 @@
     invoke-virtual {v0, v7}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
     .line 106
-    const/16 v0, 0x8
+    if-ne v5, v8, :cond_e4
 
-    if-ne v5, v0, :cond_e6
-
-    invoke-direct {v2}, Lcom/nextmotion/EditorsHubStudio;->showPresets()V
+    invoke-direct {v2}, Lcom/nextmotion/EditorsHubStudio;->showTools()V
 
     .line 107
-    :cond_6f
-    :goto_6f
+    :cond_6d
+    :goto_6d
     iget-object v7, v2, Lcom/nextmotion/EditorsHubStudio;->root:Landroid/widget/FrameLayout;
 
     new-instance v0, Lcom/nextmotion/EditorsHubStudio$2;
@@ -3718,7 +3686,7 @@
     goto :goto_1e
 
     .line 97
-    :cond_7b
+    :cond_79
     iget-object v2, p0, Lcom/nextmotion/EditorsHubStudio;->homeList:Landroid/widget/ListView;
 
     invoke-virtual {v2, v1}, Landroid/widget/ListView;->getChildAt(I)Landroid/view/View;
@@ -3732,12 +3700,12 @@
     goto :goto_38
 
     .line 98
-    :cond_86
-    if-ne v5, v9, :cond_93
+    :cond_84
+    if-ne v5, v9, :cond_91
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubStudio;->settingsPage:Landroid/view/View;
 
-    if-eqz v2, :cond_93
+    if-eqz v2, :cond_91
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubStudio;->settingsPage:Landroid/view/View;
 
@@ -3747,12 +3715,12 @@
 
     goto :goto_41
 
-    :cond_93
-    if-ne v5, v10, :cond_a0
+    :cond_91
+    if-ne v5, v10, :cond_9e
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubStudio;->aboutPage:Landroid/view/View;
 
-    if-eqz v2, :cond_a0
+    if-eqz v2, :cond_9e
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubStudio;->aboutPage:Landroid/view/View;
 
@@ -3762,18 +3730,18 @@
 
     goto :goto_41
 
-    :cond_a0
+    :cond_9e
     move v6, v1
 
     goto :goto_41
 
     .line 102
-    :catch_a2
+    :catch_a0
     move-exception v1
 
     iget-object v3, v2, Lcom/nextmotion/EditorsHubStudio;->root:Landroid/widget/FrameLayout;
 
-    if-eqz v3, :cond_b4
+    if-eqz v3, :cond_b2
 
     iget-object v3, v2, Lcom/nextmotion/EditorsHubStudio;->root:Landroid/widget/FrameLayout;
 
@@ -3781,13 +3749,13 @@
 
     move-result-object v3
 
-    if-ne v3, v0, :cond_b4
+    if-ne v3, v0, :cond_b2
 
     iget-object v2, v2, Lcom/nextmotion/EditorsHubStudio;->root:Landroid/widget/FrameLayout;
 
     invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
-    :cond_b4
+    :cond_b2
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubStudio;->palette:Lcom/nextmotion/EditorsHubPalette;
@@ -3803,12 +3771,12 @@
     goto/16 :goto_1e
 
     .line 103
-    :catch_c4
+    :catch_c2
     move-exception v1
 
     iget-object v3, v2, Lcom/nextmotion/EditorsHubStudio;->root:Landroid/widget/FrameLayout;
 
-    if-eqz v3, :cond_d6
+    if-eqz v3, :cond_d4
 
     iget-object v3, v2, Lcom/nextmotion/EditorsHubStudio;->root:Landroid/widget/FrameLayout;
 
@@ -3816,13 +3784,13 @@
 
     move-result-object v3
 
-    if-ne v3, v0, :cond_d6
+    if-ne v3, v0, :cond_d4
 
     iget-object v2, v2, Lcom/nextmotion/EditorsHubStudio;->root:Landroid/widget/FrameLayout;
 
     invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
-    :cond_d6
+    :cond_d4
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubStudio;->palette:Lcom/nextmotion/EditorsHubPalette;
@@ -3838,51 +3806,44 @@
     goto/16 :goto_1e
 
     .line 106
-    :cond_e6
-    if-ne v5, v8, :cond_ec
-
-    invoke-direct {v2}, Lcom/nextmotion/EditorsHubStudio;->showTools()V
-
-    goto :goto_6f
-
-    :cond_ec
-    if-ne v5, v9, :cond_f3
+    :cond_e4
+    if-ne v5, v9, :cond_ea
 
     invoke-direct {v2}, Lcom/nextmotion/EditorsHubStudio;->showSettings()V
 
-    goto/16 :goto_6f
+    goto :goto_6d
 
-    :cond_f3
-    if-ne v5, v10, :cond_fa
+    :cond_ea
+    if-ne v5, v10, :cond_f1
 
     invoke-direct {v2}, Lcom/nextmotion/EditorsHubStudio;->showAbout()V
 
-    goto/16 :goto_6f
+    goto/16 :goto_6d
 
-    :cond_fa
+    :cond_f1
     const/4 v0, 0x6
 
-    if-ne v5, v0, :cond_102
+    if-ne v5, v0, :cond_f9
 
     invoke-direct {v2, v1}, Lcom/nextmotion/EditorsHubStudio;->showWorkspace(Z)V
 
-    goto/16 :goto_6f
+    goto/16 :goto_6d
 
-    :cond_102
+    :cond_f9
     const/4 v0, 0x7
 
-    if-ne v5, v0, :cond_6f
+    if-ne v5, v0, :cond_6d
 
     invoke-direct {v2, v8}, Lcom/nextmotion/EditorsHubStudio;->showWorkspace(Z)V
 
-    goto/16 :goto_6f
+    goto/16 :goto_6d
 .end method
 
 .method private ripple(II)Landroid/graphics/drawable/RippleDrawable;
     .registers 7
 
     .prologue
-    .line 449
+    .line 443
     new-instance v0, Landroid/graphics/drawable/RippleDrawable;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio;->palette:Lcom/nextmotion/EditorsHubPalette;
@@ -3926,17 +3887,17 @@
 
     const/4 v1, 0x1
 
-    .line 423
+    .line 418
     if-nez p1, :cond_a
 
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubStudio;->openLibrary()V
 
-    .line 439
+    .line 433
     :cond_9
     :goto_9
     return-void
 
-    .line 424
+    .line 419
     :cond_a
     if-ne p1, v2, :cond_10
 
@@ -3944,7 +3905,7 @@
 
     goto :goto_9
 
-    .line 425
+    .line 420
     :cond_10
     const/4 v0, 0x4
 
@@ -3954,7 +3915,7 @@
 
     goto :goto_9
 
-    .line 426
+    .line 421
     :cond_17
     const/4 v0, 0x5
 
@@ -3964,7 +3925,7 @@
 
     goto :goto_9
 
-    .line 427
+    .line 422
     :cond_1e
     if-ne p1, v1, :cond_24
 
@@ -3972,7 +3933,7 @@
 
     goto :goto_9
 
-    .line 428
+    .line 423
     :cond_24
     if-ne p1, v3, :cond_2b
 
@@ -3982,7 +3943,7 @@
 
     goto :goto_9
 
-    .line 429
+    .line 424
     :cond_2b
     if-ne p1, v4, :cond_31
 
@@ -3990,76 +3951,66 @@
 
     goto :goto_9
 
-    .line 430
+    .line 426
     :cond_31
-    const/16 v0, 0x8
+    if-nez p1, :cond_3e
 
-    if-ne p1, v0, :cond_39
+    :try_start_33
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
-    invoke-direct {p0}, Lcom/nextmotion/EditorsHubStudio;->showPresets()V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubNativeBridge;->projects(Lcom/alightcreative/app/motion/activities/main/MainActivity;)V
+    :try_end_38
+    .catch Ljava/lang/RuntimeException; {:try_start_33 .. :try_end_38} :catch_39
+    .catch Ljava/lang/LinkageError; {:try_start_33 .. :try_end_38} :catch_46
 
     goto :goto_9
 
     .line 432
-    :cond_39
-    if-nez p1, :cond_46
-
-    :try_start_3b
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubNativeBridge;->projects(Lcom/alightcreative/app/motion/activities/main/MainActivity;)V
-    :try_end_40
-    .catch Ljava/lang/RuntimeException; {:try_start_3b .. :try_end_40} :catch_41
-    .catch Ljava/lang/LinkageError; {:try_start_3b .. :try_end_40} :catch_4e
-
-    goto :goto_9
-
-    .line 438
-    :catch_41
+    :catch_39
     move-exception v0
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubStudio;->failure(Ljava/lang/Throwable;)V
 
     goto :goto_9
 
-    .line 433
-    :cond_46
-    if-ne p1, v1, :cond_53
+    .line 427
+    :cond_3e
+    if-ne p1, v1, :cond_4b
 
-    :try_start_48
+    :try_start_40
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubNativeBridge;->imports(Lcom/alightcreative/app/motion/activities/main/MainActivity;)V
-    :try_end_4d
-    .catch Ljava/lang/RuntimeException; {:try_start_48 .. :try_end_4d} :catch_41
-    .catch Ljava/lang/LinkageError; {:try_start_48 .. :try_end_4d} :catch_4e
+    :try_end_45
+    .catch Ljava/lang/RuntimeException; {:try_start_40 .. :try_end_45} :catch_39
+    .catch Ljava/lang/LinkageError; {:try_start_40 .. :try_end_45} :catch_46
 
     goto :goto_9
 
-    .line 438
-    :catch_4e
+    .line 432
+    :catch_46
     move-exception v0
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubStudio;->failure(Ljava/lang/Throwable;)V
 
     goto :goto_9
 
-    .line 434
-    :cond_53
+    .line 428
+    :cond_4b
     const/4 v0, 0x2
 
-    if-ne p1, v0, :cond_5c
+    if-ne p1, v0, :cond_54
 
-    :try_start_56
+    :try_start_4e
     const-string v0, "com.amzp.labs.LabsHostActivity"
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubStudio;->launch(Ljava/lang/String;)V
 
     goto :goto_9
 
-    .line 435
-    :cond_5c
-    if-ne p1, v2, :cond_64
+    .line 429
+    :cond_54
+    if-ne p1, v2, :cond_5c
 
     const-string v0, "com.nextmotion.AmzpToolsPage"
 
@@ -4067,9 +4018,9 @@
 
     goto :goto_9
 
-    .line 436
-    :cond_64
-    if-ne p1, v3, :cond_6c
+    .line 430
+    :cond_5c
+    if-ne p1, v3, :cond_64
 
     const-string v0, "com.alightcreative.app.motion.activities.mediabrowser.MediaBrowser"
 
@@ -4077,8 +4028,8 @@
 
     goto :goto_9
 
-    .line 437
-    :cond_6c
+    .line 431
+    :cond_64
     if-ne p1, v4, :cond_9
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
@@ -4090,9 +4041,9 @@
     invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v0, v1}, Lcom/alightcreative/app/motion/activities/main/MainActivity;->startActivity(Landroid/content/Intent;)V
-    :try_end_7a
-    .catch Ljava/lang/RuntimeException; {:try_start_56 .. :try_end_7a} :catch_41
-    .catch Ljava/lang/LinkageError; {:try_start_56 .. :try_end_7a} :catch_4e
+    :try_end_72
+    .catch Ljava/lang/RuntimeException; {:try_start_4e .. :try_end_72} :catch_39
+    .catch Ljava/lang/LinkageError; {:try_start_4e .. :try_end_72} :catch_46
 
     goto :goto_9
 .end method
@@ -4101,7 +4052,7 @@
     .registers 3
 
     .prologue
-    .line 445
+    .line 439
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
@@ -4125,7 +4076,7 @@
 
     const/4 v3, -0x1
 
-    .line 363
+    .line 362
     invoke-virtual {p2}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v0
@@ -4134,7 +4085,7 @@
 
     if-eq v0, v4, :cond_26
 
-    .line 364
+    .line 363
     invoke-virtual {p2}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v0
@@ -4151,7 +4102,7 @@
 
     invoke-virtual {v0, p2}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
-    .line 365
+    .line 364
     :cond_1c
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->pages:Landroid/widget/FrameLayout;
 
@@ -4161,7 +4112,7 @@
 
     invoke-virtual {v0, p2, v4}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 367
+    .line 366
     :cond_26
     iget v0, p0, Lcom/nextmotion/EditorsHubStudio;->activeTab:I
 
@@ -4177,7 +4128,7 @@
     :goto_2f
     move v3, v2
 
-    .line 368
+    .line 367
     :goto_30
     iget-object v4, p0, Lcom/nextmotion/EditorsHubStudio;->pages:Landroid/widget/FrameLayout;
 
@@ -4187,12 +4138,12 @@
 
     if-lt v3, v4, :cond_4c
 
-    .line 369
+    .line 368
     if-eqz v0, :cond_3d
 
     invoke-static {p2, v1}, Lcom/nextmotion/EditorsHubMotion;->page(Landroid/view/View;I)V
 
-    .line 370
+    .line 369
     :cond_3d
     iput p1, p0, Lcom/nextmotion/EditorsHubStudio;->activeTab:I
 
@@ -4202,13 +4153,13 @@
 
     invoke-virtual {v0}, Landroid/widget/FrameLayout;->requestFocus()Z
 
-    .line 371
+    .line 370
     return-void
 
     :cond_48
     move v0, v2
 
-    .line 367
+    .line 366
     goto :goto_2b
 
     :cond_4a
@@ -4216,7 +4167,7 @@
 
     goto :goto_2f
 
-    .line 368
+    .line 367
     :cond_4c
     iget-object v4, p0, Lcom/nextmotion/EditorsHubStudio;->pages:Landroid/widget/FrameLayout;
 
@@ -4247,7 +4198,7 @@
     .registers 6
 
     .prologue
-    .line 448
+    .line 442
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
@@ -4595,7 +4546,7 @@
     .registers 3
 
     .prologue
-    .line 392
+    .line 387
     :try_start_0
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->aboutPage:Landroid/view/View;
 
@@ -4619,11 +4570,11 @@
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_12} :catch_13
     .catch Ljava/lang/LinkageError; {:try_start_0 .. :try_end_12} :catch_18
 
-    .line 394
+    .line 389
     :goto_12
     return-void
 
-    .line 393
+    .line 388
     :catch_13
     move-exception v0
 
@@ -4643,7 +4594,7 @@
     .registers 3
 
     .prologue
-    .line 372
+    .line 371
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->pages:Landroid/widget/FrameLayout;
 
     if-nez v0, :cond_5
@@ -4667,7 +4618,7 @@
     .registers 3
 
     .prologue
-    .line 410
+    .line 405
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
     new-instance v1, Lcom/nextmotion/EditorsHubStudio$23;
@@ -4676,72 +4627,8 @@
 
     invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubImports;->show(Lcom/alightcreative/app/motion/activities/main/MainActivity;Lcom/nextmotion/EditorsHubImports$Actions;)V
 
-    .line 414
+    .line 409
     return-void
-.end method
-
-.method private showPresets()V
-    .registers 3
-
-    .prologue
-    .line 378
-    :try_start_0
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->presetsPage:Landroid/view/View;
-
-    if-eqz v0, :cond_15
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->presetsPage:Landroid/view/View;
-
-    invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio;->pages:Landroid/widget/FrameLayout;
-
-    if-ne v0, v1, :cond_15
-
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->pages:Landroid/widget/FrameLayout;
-
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio;->presetsPage:Landroid/view/View;
-
-    invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->removeView(Landroid/view/View;)V
-
-    :cond_15
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetGallery;->content(Landroid/app/Activity;)Landroid/view/View;
-
-    move-result-object v0
-
-    iput-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->presetsPage:Landroid/view/View;
-
-    const/16 v0, 0x8
-
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio;->presetsPage:Landroid/view/View;
-
-    invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubStudio;->selectPage(ILandroid/view/View;)V
-    :try_end_24
-    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_24} :catch_25
-    .catch Ljava/lang/LinkageError; {:try_start_0 .. :try_end_24} :catch_2a
-
-    .line 380
-    :goto_24
-    return-void
-
-    .line 379
-    :catch_25
-    move-exception v0
-
-    invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubStudio;->failure(Ljava/lang/Throwable;)V
-
-    goto :goto_24
-
-    :catch_2a
-    move-exception v0
-
-    invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubStudio;->failure(Ljava/lang/Throwable;)V
-
-    goto :goto_24
 .end method
 
 .method public static showProjects(Landroid/app/Activity;)V
@@ -4810,7 +4697,7 @@
     .registers 5
 
     .prologue
-    .line 383
+    .line 378
     :try_start_0
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->settingsPage:Landroid/view/View;
 
@@ -4818,7 +4705,7 @@
 
     const/4 v0, 0x0
 
-    .line 384
+    .line 379
     :goto_5
     iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
@@ -4826,7 +4713,7 @@
 
     move-result-object v1
 
-    .line 385
+    .line 380
     iget-object v2, p0, Lcom/nextmotion/EditorsHubStudio;->settingsPage:Landroid/view/View;
 
     if-eqz v2, :cond_20
@@ -4847,7 +4734,7 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/FrameLayout;->removeView(Landroid/view/View;)V
 
-    .line 386
+    .line 381
     :cond_20
     iput-object v1, p0, Lcom/nextmotion/EditorsHubStudio;->settingsPage:Landroid/view/View;
 
@@ -4857,18 +4744,18 @@
 
     invoke-direct {p0, v2, v3}, Lcom/nextmotion/EditorsHubStudio;->selectPage(ILandroid/view/View;)V
 
-    .line 387
+    .line 382
     new-instance v2, Lcom/nextmotion/EditorsHubStudio$21;
 
     invoke-direct {v2, p0, v0}, Lcom/nextmotion/EditorsHubStudio$21;-><init>(Lcom/nextmotion/EditorsHubStudio;I)V
 
     invoke-virtual {v1, v2}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 
-    .line 390
+    .line 385
     :goto_30
     return-void
 
-    .line 383
+    .line 378
     :cond_31
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->settingsPage:Landroid/view/View;
 
@@ -4881,7 +4768,7 @@
 
     goto :goto_5
 
-    .line 389
+    .line 384
     :catch_38
     move-exception v0
 
@@ -4901,7 +4788,7 @@
     .registers 3
 
     .prologue
-    .line 374
+    .line 373
     :try_start_0
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->toolsPage:Landroid/view/View;
 
@@ -4925,11 +4812,11 @@
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_12} :catch_13
     .catch Ljava/lang/LinkageError; {:try_start_0 .. :try_end_12} :catch_18
 
-    .line 376
+    .line 375
     :goto_12
     return-void
 
-    .line 375
+    .line 374
     :catch_13
     move-exception v0
 
@@ -4949,17 +4836,17 @@
     .registers 5
 
     .prologue
-    .line 397
+    .line 392
     if-eqz p1, :cond_23
 
     :try_start_2
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->downloadWorkspace:Lcom/nextmotion/EditorsHubWorkspace;
 
-    .line 398
+    .line 393
     :goto_4
     if-nez v0, :cond_36
 
-    .line 399
+    .line 394
     new-instance v0, Lcom/nextmotion/EditorsHubWorkspace;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubStudio;->owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
@@ -4970,14 +4857,14 @@
 
     invoke-direct {v0, v1, p1, v2}, Lcom/nextmotion/EditorsHubWorkspace;-><init>(Lcom/alightcreative/app/motion/activities/main/MainActivity;ZLcom/nextmotion/EditorsHubWorkspace$Actions;)V
 
-    .line 404
+    .line 399
     if-eqz p1, :cond_26
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->downloadWorkspace:Lcom/nextmotion/EditorsHubWorkspace;
 
     move-object v1, v0
 
-    .line 406
+    .line 401
     :goto_17
     invoke-virtual {v1}, Lcom/nextmotion/EditorsHubWorkspace;->refresh()V
 
@@ -4990,17 +4877,17 @@
 
     invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubStudio;->selectPage(ILandroid/view/View;)V
 
-    .line 408
+    .line 403
     :goto_22
     return-void
 
-    .line 397
+    .line 392
     :cond_23
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->mediaWorkspace:Lcom/nextmotion/EditorsHubWorkspace;
 
     goto :goto_4
 
-    .line 404
+    .line 399
     :cond_26
     iput-object v0, p0, Lcom/nextmotion/EditorsHubStudio;->mediaWorkspace:Lcom/nextmotion/EditorsHubWorkspace;
     :try_end_28
@@ -5011,13 +4898,13 @@
 
     goto :goto_17
 
-    .line 406
+    .line 401
     :cond_2a
     const/4 v0, 0x6
 
     goto :goto_1d
 
-    .line 407
+    .line 402
     :catch_2c
     move-exception v0
 
@@ -5056,7 +4943,7 @@
     .registers 6
 
     .prologue
-    .line 446
+    .line 440
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, 0x0

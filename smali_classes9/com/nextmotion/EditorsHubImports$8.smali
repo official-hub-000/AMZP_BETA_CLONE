@@ -3,12 +3,12 @@
 .source "EditorsHubImports.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/nextmotion/EditorsHubImports;->show(Lcom/alightcreative/app/motion/activities/main/MainActivity;Lcom/nextmotion/EditorsHubImports$Actions;)V
+    value = Lcom/nextmotion/EditorsHubImports;->entry(Landroid/app/Activity;Lcom/nextmotion/EditorsHubSheet;Ljava/lang/String;Ljava/lang/Runnable;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,16 +18,20 @@
 
 
 # instance fields
-.field private final synthetic val$owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
+.field private final synthetic val$run:Ljava/lang/Runnable;
+
+.field private final synthetic val$sheet:Lcom/nextmotion/EditorsHubSheet;
 
 
 # direct methods
-.method constructor <init>(Lcom/alightcreative/app/motion/activities/main/MainActivity;)V
-    .registers 2
+.method constructor <init>(Lcom/nextmotion/EditorsHubSheet;Ljava/lang/Runnable;)V
+    .registers 3
 
     .prologue
-    .line 25
-    iput-object p1, p0, Lcom/nextmotion/EditorsHubImports$8;->val$owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
+    .line 28
+    iput-object p1, p0, Lcom/nextmotion/EditorsHubImports$8;->val$sheet:Lcom/nextmotion/EditorsHubSheet;
+
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubImports$8;->val$run:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,14 +40,20 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 2
+.method public onClick(Landroid/view/View;)V
+    .registers 3
 
     .prologue
-    .line 25
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubImports$8;->val$owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
+    .line 28
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubImports$8;->val$sheet:Lcom/nextmotion/EditorsHubSheet;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubEffectActivity;->open(Landroid/app/Activity;)V
+    iget-object v0, v0, Lcom/nextmotion/EditorsHubSheet;->dialog:Landroid/app/Dialog;
+
+    invoke-virtual {v0}, Landroid/app/Dialog;->dismiss()V
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubImports$8;->val$run:Ljava/lang/Runnable;
+
+    invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
     return-void
 .end method

@@ -37,15 +37,13 @@
 
 # virtual methods
 .method public run()V
-    .registers 3
+    .registers 2
 
     .prologue
     .line 24
     iget-object v0, p0, Lcom/nextmotion/EditorsHubImports$7;->val$owner:Lcom/alightcreative/app/motion/activities/main/MainActivity;
 
-    const-string v1, "My effect presets"
-
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubToolRoutes;->open(Landroid/app/Activity;Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubEffectActivity;->open(Landroid/app/Activity;)V
 
     return-void
 .end method
