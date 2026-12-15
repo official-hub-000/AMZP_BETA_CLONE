@@ -35,6 +35,30 @@ class UiGuards(unittest.TestCase):
         self.assertIn('bridge.importProject(pending)',(ROOT/'Studio.java').read_text())
         self.assertIn('getMethod("Mc",String.class)',(ROOT/'NovaBridge.java').read_text())
         self.assertNotIn('file://',source)
+    def test_engine_inventory_filters_candidate_names(self):
+        spec=importlib.util.spec_from_file_location('inventory_engine',ROOT/'inventory_engine.py')
+        inventory=importlib.util.module_from_spec(spec);spec.loader.exec_module(inventory)
+        for name in ('TimelineView','seekTo','getProject','Export'):
+            self.assertTrue(inventory.matches(name))
+        self.assertFalse(inventory.matches('nova'))
+        self.assertEqual(len(inventory.SHA256),64)
+    def test_tools_directory_keeps_verified_nova_routes(self):
+        source=(ROOT/'Studio.java').read_text()
+        self.assertIn('toolsDirectory(body)',source)
+        self.assertIn('renderTools(results,s.toString())',source)
+        for route in ('m','k','j'):
+            self.assertIn('nativeRoute("'+route+'")',source)
+        self.assertIn('public void run(){importProject();}',source)
+        self.assertIn('public void run(){nativeHome();}',source)
+        self.assertIn('No matching tools',source)
+    def test_project_format_presets_only_fill_native_creation_fields(self):
+        source=(ROOT/'Studio.java').read_text()
+        for preset in ('"16:9",1920,1080','"9:16",1080,1920','"1:1",1080,1080','"4:5",864,1080','"4:3",1440,1080'):
+            self.assertIn('formatPreset(formats,'+preset,source)
+        self.assertIn('width.setText(String.valueOf(w));height.setText(String.valueOf(h));',source)
+        self.assertIn('bridge.create(title,w,h,rate,seconds*1000000L,false)',source)
+        self.assertIn('number(width,64,7680)',source)
+        self.assertIn('number(height,64,7680)',source)
     def test_no_engine_source_or_stubs_compiled(self):
         script=(ROOT/'compile.sh').read_text()
         self.assertIn('toolchain_local/nova_ui/*.java',script);self.assertNotIn('smali',script)

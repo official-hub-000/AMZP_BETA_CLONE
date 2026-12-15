@@ -170,12 +170,7 @@ final class Studio {
             String title=tab==1?"Tools":tab==2?"Presets":tab==3?"Settings":"About";
             inset(body,label(title,25,800,palette.text),0,20);
             if(tab==1){
-                inset(body,label("Original Nova workspaces",13,400,palette.muted),0,14);
-                body.addView(listRow("Effects Browser","sparkles","All original effects and categories",new Action(){public void run()throws Exception{nativeRoute("m");}}));
-                body.addView(listRow("Media Library","photo_on_rectangle","Browse local media and downloads",new Action(){public void run()throws Exception{nativeRoute("k");}}));
-                body.addView(listRow("AI Lab","wand_stars","Nova's original AI workspace",new Action(){public void run()throws Exception{nativeRoute("j");}}));
-                body.addView(listRow("Import project","arrow_down_doc","Use Nova's original file importer",new Action(){public void run(){importProject();}}));
-                body.addView(listRow("Native workspace","square_grid_2x2","All original tools and preferences",new Action(){public void run(){nativeHome();}}));
+                toolsDirectory(body);
             }else if(tab==2){
                 inset(body,label("Keep your original presets and import workflow.",14,400,palette.muted),0,20);
                 body.addView(listRow("Open preset library","square_on_square","Original Nova preset browser",new Action(){public void run()throws Exception{nativeRoute("n");}}));
@@ -193,6 +188,30 @@ final class Studio {
             ScrollView scroll=new ScrollView(owner);scroll.setFillViewport(true);scroll.addView(body);page=scroll;
         }
         pages.addView(page,new FrameLayout.LayoutParams(-1,-1));nav();
+    }
+    /** Directory tiles retain the real Nova routes; unavailable AMZP-only tools are not invented. */
+    private void toolsDirectory(LinearLayout body){
+        inset(body,label("Browse Nova tools and workspaces",13,400,palette.muted),0,14);
+        final EditText search=new EditText(owner);search.setSingleLine(true);search.setTextSize(14);search.setTextColor(palette.text);search.setHintTextColor(palette.muted);search.setHint("Search tools");search.setContentDescription("Search tools");search.setPadding(dp(12),0,dp(12),0);search.setBackground(shape(palette.surface,10));
+        LinearLayout.LayoutParams searchParams=new LinearLayout.LayoutParams(-1,dp(46));searchParams.leftMargin=dp(20);searchParams.rightMargin=dp(20);searchParams.bottomMargin=dp(16);body.addView(search,searchParams);
+        final LinearLayout results=column();LinearLayout.LayoutParams resultParams=new LinearLayout.LayoutParams(-1,-2);resultParams.leftMargin=dp(20);resultParams.rightMargin=dp(20);body.addView(results,resultParams);
+        search.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int start,int count,int after){}public void onTextChanged(CharSequence s,int start,int before,int count){renderTools(results,s.toString());}public void afterTextChanged(Editable e){}});
+        renderTools(results,"");
+    }
+    private void renderTools(LinearLayout results,String query){
+        results.removeAllViews();
+        String[] titles={"Effects Browser","Media Library","AI Lab","Import project","Native workspace"};
+        String[] icons={"sparkles","photo_on_rectangle","wand_stars","arrow_down_doc","square_grid_2x2"};
+        String[] subtitles={"Original effects","Local media","Nova AI tools","Nova importer","All Nova tools"};
+        Action[] actions={new Action(){public void run()throws Exception{nativeRoute("m");}},new Action(){public void run()throws Exception{nativeRoute("k");}},new Action(){public void run()throws Exception{nativeRoute("j");}},new Action(){public void run(){importProject();}},new Action(){public void run(){nativeHome();}}};
+        String term=query.trim().toLowerCase(Locale.ROOT);LinearLayout current=null;int found=0;
+        for(int i=0;i<titles.length;i++){
+            if(!(titles[i]+" "+subtitles[i]).toLowerCase(Locale.ROOT).contains(term))continue;
+            if(found%2==0){current=row();LinearLayout.LayoutParams rowParams=new LinearLayout.LayoutParams(-1,-2);if(found>0)rowParams.topMargin=dp(8);results.addView(current,rowParams);}
+            shortcut(current,icons[i],titles[i],subtitles[i],actions[i]);found++;
+        }
+        if(found%2==1)current.addView(new View(owner),new LinearLayout.LayoutParams(0,1,1));
+        if(found==0)results.addView(label("No matching tools",14,400,palette.muted));
     }
     private void nav(){
         navigation.removeAllViews();String[] names={"Home","Tools","Presets","Settings","About"};String[] glyphs={tab==0?"house_fill":"house","square_grid_2x2","square_on_square","slider_horizontal_3","info_circle"};
@@ -229,13 +248,26 @@ final class Studio {
     }
     private void createProject(){
         LinearLayout body=column();body.setPadding(dp(24),dp(8),dp(24),dp(12));
-        final EditText name=input(body,"Project name","New project",false);final EditText width=input(body,"Width (64–7680)","1080",true);final EditText height=input(body,"Height (64–7680)","1920",true);final EditText fps=input(body,"Frame rate (1–240)","30",true);final EditText duration=input(body,"Duration in seconds (1–3600)","10",true);
+        final EditText name=input(body,"Project name","New project",false);
+        body.addView(label("Format presets",12,500,palette.muted));
+        final LinearLayout formats=row();body.addView(formats,new LinearLayout.LayoutParams(-1,dp(48)));
+        final EditText width=input(body,"Width (64–7680)","1080",true);final EditText height=input(body,"Height (64–7680)","1920",true);
+        formatPreset(formats,"16:9",1920,1080,width,height);formatPreset(formats,"9:16",1080,1920,width,height);
+        formatPreset(formats,"1:1",1080,1080,width,height);formatPreset(formats,"4:5",864,1080,width,height);formatPreset(formats,"4:3",1440,1080,width,height);
+        final EditText fps=input(body,"Frame rate (1–240)","30",true);final EditText duration=input(body,"Duration in seconds (1–3600)","10",true);
         ScrollView form=new ScrollView(owner);form.addView(body);
         sheet=new AlertDialog.Builder(owner,palette.light?AlertDialog.THEME_DEVICE_DEFAULT_LIGHT:AlertDialog.THEME_DEVICE_DEFAULT_DARK).setTitle("New project").setView(form).setNegativeButton("Cancel",null).setPositiveButton("Create",null).create();
         sheet.setOnShowListener(new android.content.DialogInterface.OnShowListener(){public void onShow(android.content.DialogInterface d){sheet.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(palette.accent);sheet.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(click(new Action(){public void run()throws Exception{
             int w=number(width,64,7680),h=number(height,64,7680),rate=number(fps,1,240),seconds=number(duration,1,3600);String title=name.getText().toString().trim();if(title.length()==0){name.setError("Enter a project name");return;}
             bridge.create(title,w,h,rate,seconds*1000000L,false);state.handoff();sheet.dismiss();hide();
         }}));}});sheet.show();
+    }
+    /** Presets only populate the editable fields; Nova remains the project owner. */
+    private void formatPreset(LinearLayout row,String title,final int w,final int h,final EditText width,final EditText height){
+        TextView button=label(title,13,600,palette.text);button.setGravity(Gravity.CENTER);button.setBackground(ripple(palette.surface,8));
+        button.setContentDescription("Set project format "+title+", "+w+" by "+h);
+        button.setOnClickListener(new View.OnClickListener(){public void onClick(View v){width.setText(String.valueOf(w));height.setText(String.valueOf(h));}});
+        LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(0,dp(40),1);if(row.getChildCount()>0)params.leftMargin=dp(4);row.addView(button,params);
     }
     private int number(EditText field,int min,int max){try{int value=Integer.parseInt(field.getText().toString());if(value>=min&&value<=max)return value;}catch(NumberFormatException ignored){}field.setError("Use "+min+"–"+max);field.requestFocus();throw new IllegalArgumentException("Check the highlighted project setting");}
     private EditText input(LinearLayout body,String hint,String value,boolean numeric){body.addView(label(hint,12,500,palette.muted));EditText e=new EditText(owner);e.setText(value);e.setTextSize(15);e.setTextColor(palette.text);e.setSingleLine(true);e.setSelectAllOnFocus(true);e.setTypeface(EditorsHubUi.font(owner,400));if(numeric)e.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);body.addView(e,new LinearLayout.LayoutParams(-1,dp(44)));return e;}
