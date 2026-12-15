@@ -95,12 +95,19 @@ workspace virtualenv (the system interpreter lacks Pillow). These checks are **n
 acceptance**. Device tap, import, native apply, preview, save/reopen and export
 still need to be verified.
 
-## Mixed preset ZIP follow-up (source, not packaged)
+## Mixed preset ZIP follow-up (device-test APK)
 
 The transfer source now dispatches supported Nova DTO JSON, native/AM XML,
 and the existing AE/Node JSON subset within the same bounded ZIP. The entire
 batch remains subject to native validation and additive confirmation; unknown
 members, nested ZIPs and unsupported parameters reject it. This is not a VEGAS,
 FFX, full AE or community importer. Nova project ZIP handling is unchanged.
-Until regenerated smali is compiled into a new APK, this improvement is not in
-v182 or any published app. Host tests cannot establish device compatibility.
+The regenerated smali is committed and included in the labelled, non-publishing
+[test APK artifact](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49611735072/artifacts/16912249664).
+[CI run 49611735072](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49611735072)
+passed host tests, source/smali consistency, compilation, signing and v181-based
+package validation. No Android device, import/apply flow or rendering was tested.
+The test uses package `com.alightcreative.motioo` and version code 9999999,
+with version name `10.0.1.1-v182-preset-zip-test1`. Back up projects before
+installing; never uninstall or clear data. This does not contain all Nova
+presets, Puppet/Bones, 3D/light tools, or complete AE/VEGAS import.
