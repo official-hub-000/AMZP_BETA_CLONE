@@ -3,7 +3,7 @@ on:
   push:
     branches: [arena/6f1dc3c0-amzp-beta-clone]
     paths:
-      - '.github/workflows/build-v180-import-menu.yml'
+      - '.github/workflows/build-preset-test.yml'
       - 'toolchain_local/studio/EditorsHubImports.java'
       - 'toolchain_local/studio/tests/import_menu_contract.py'
       - 'smali_classes9/com/nextmotion/EditorsHubImports.smali'
