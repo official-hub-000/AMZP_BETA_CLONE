@@ -1298,7 +1298,7 @@
     .registers 4
 
     .prologue
-    .line 126
+    .line 122
     invoke-direct {p0, p1, p2}, Lcom/nextmotion/EditorsHubFxBrowser;->round(II)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v0
@@ -1310,7 +1310,7 @@
     .registers 6
 
     .prologue
-    .line 125
+    .line 121
     invoke-direct {p0, p1, p2, p3, p4}, Lcom/nextmotion/EditorsHubFxBrowser;->label(Ljava/lang/String;III)Landroid/widget/TextView;
 
     move-result-object v0
@@ -1352,7 +1352,7 @@
     .registers 1
 
     .prologue
-    .line 93
+    .line 89
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubFxBrowser;->synchronizePlayback()V
 
     return-void
@@ -1382,7 +1382,7 @@
     .registers 1
 
     .prologue
-    .line 109
+    .line 105
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubFxBrowser;->filter()V
 
     return-void
@@ -1412,7 +1412,7 @@
     .registers 1
 
     .prologue
-    .line 100
+    .line 96
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubFxBrowser;->stopPreviews()V
 
     return-void
@@ -1442,7 +1442,7 @@
     .registers 1
 
     .prologue
-    .line 101
+    .line 97
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubFxBrowser;->categories()V
 
     return-void
@@ -1462,7 +1462,7 @@
     .registers 1
 
     .prologue
-    .line 105
+    .line 101
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubFxBrowser;->providers()V
 
     return-void
@@ -1532,7 +1532,7 @@
     .registers 3
 
     .prologue
-    .line 127
+    .line 123
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubFxBrowser;->dp(F)I
 
     move-result v0
@@ -1550,7 +1550,7 @@
 
     const/high16 v8, 0x41200000    # 10.0f
 
-    .line 102
+    .line 98
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser;->chips:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
@@ -1572,7 +1572,7 @@
     :goto_18
     if-lt v0, v3, :cond_25
 
-    .line 103
+    .line 99
     invoke-virtual {v1}, Ljava/util/LinkedHashSet;->iterator()Ljava/util/Iterator;
 
     move-result-object v3
@@ -1584,10 +1584,10 @@
 
     if-nez v0, :cond_2d
 
-    .line 104
+    .line 100
     return-void
 
-    .line 102
+    .line 98
     :cond_25
     aget-object v4, v2, v0
 
@@ -1597,7 +1597,7 @@
 
     goto :goto_18
 
-    .line 103
+    .line 99
     :cond_2d
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1754,7 +1754,7 @@
     .registers 3
 
     .prologue
-    .line 127
+    .line 123
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser;->owner:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
@@ -1780,7 +1780,7 @@
     .registers 10
 
     .prologue
-    .line 110
+    .line 106
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser;->labels:[Ljava/lang/String;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubFxBrowser;->groups:[Ljava/lang/String;
@@ -1805,7 +1805,7 @@
 
     iput-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser;->matches:Ljava/util/ArrayList;
 
-    .line 111
+    .line 107
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser;->count:Landroid/widget/TextView;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1858,7 +1858,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/GridView;->setSelection(I)V
 
-    .line 112
+    .line 108
     return-void
 .end method
 
@@ -1866,7 +1866,7 @@
     .registers 11
 
     .prologue
-    .line 125
+    .line 121
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser;->owner:Landroid/app/Activity;
 
     int-to-float v2, p2
@@ -1898,7 +1898,7 @@
 
     const/high16 v8, 0x41200000    # 10.0f
 
-    .line 106
+    .line 102
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser;->providerChips:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
@@ -1928,7 +1928,7 @@
     :goto_22
     if-lt v0, v3, :cond_2f
 
-    .line 107
+    .line 103
     invoke-virtual {v1}, Ljava/util/LinkedHashSet;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
@@ -1940,10 +1940,10 @@
 
     if-nez v0, :cond_37
 
-    .line 108
+    .line 104
     return-void
 
-    .line 106
+    .line 102
     :cond_2f
     aget-object v4, v2, v0
 
@@ -1953,7 +1953,7 @@
 
     goto :goto_22
 
-    .line 107
+    .line 103
     :cond_37
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -2072,7 +2072,7 @@
     .registers 5
 
     .prologue
-    .line 126
+    .line 122
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
@@ -2111,51 +2111,32 @@
 
     if-eqz v0, :cond_f
 
-    .line 92
+    .line 88
     :cond_e
     :goto_e
     return-void
 
-    .line 79
+    .line 78
     :cond_f
-    and-int/lit8 v0, p1, 0x2
+    if-eqz p2, :cond_1d
 
-    if-nez v0, :cond_20
+    if-eqz p3, :cond_1d
 
-    instance-of v0, p0, Lcom/alightcreative/app/motion/activities/EditActivity;
-
-    if-eqz v0, :cond_20
-
-    .line 80
-    check-cast p0, Lcom/alightcreative/app/motion/activities/EditActivity;
-
-    const v0, 0x7f0a0079
-
-    invoke-virtual {p0, v0}, Lcom/alightcreative/app/motion/activities/EditActivity;->d(I)V
-
-    goto :goto_e
-
-    .line 82
-    :cond_20
-    if-eqz p2, :cond_2e
-
-    if-eqz p3, :cond_2e
-
-    if-eqz p4, :cond_2e
+    if-eqz p4, :cond_1d
 
     array-length v0, p2
 
     array-length v1, p3
 
-    if-ne v0, v1, :cond_2e
+    if-ne v0, v1, :cond_1d
 
     array-length v0, p2
 
     array-length v1, p4
 
-    if-eq v0, v1, :cond_36
+    if-eq v0, v1, :cond_25
 
-    :cond_2e
+    :cond_1d
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "Invalid native effect catalogue"
@@ -2164,18 +2145,18 @@
 
     throw v0
 
-    .line 83
-    :cond_36
+    .line 79
+    :cond_25
     sget-object v0, Lcom/nextmotion/FxPack;->dlg:Landroid/app/Dialog;
 
-    if-eqz v0, :cond_3f
+    if-eqz v0, :cond_2e
 
     sget-object v0, Lcom/nextmotion/FxPack;->dlg:Landroid/app/Dialog;
 
     invoke-virtual {v0}, Landroid/app/Dialog;->dismiss()V
 
-    .line 84
-    :cond_3f
+    .line 80
+    :cond_2e
     new-instance v0, Lcom/nextmotion/EditorsHubFxBrowser;
 
     move-object v1, p0
@@ -2198,7 +2179,7 @@
 
     invoke-virtual {v1}, Landroid/app/Dialog;->show()V
 
-    .line 85
+    .line 81
     iget-object v1, v0, Lcom/nextmotion/EditorsHubFxBrowser;->dialog:Landroid/app/Dialog;
 
     invoke-virtual {v1}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
@@ -2207,7 +2188,7 @@
 
     if-eqz v3, :cond_e
 
-    .line 86
+    .line 82
     const v1, 0x106000d
 
     invoke-virtual {v3, v1}, Landroid/view/Window;->setBackgroundDrawableResource(I)V
@@ -2224,7 +2205,7 @@
 
     invoke-virtual {v3, v1}, Landroid/view/Window;->setGravity(I)V
 
-    .line 87
+    .line 83
     new-instance v2, Landroid/graphics/Rect;
 
     invoke-direct {v2}, Landroid/graphics/Rect;-><init>()V
@@ -2239,30 +2220,30 @@
 
     invoke-virtual {v1, v2}, Landroid/view/View;->getWindowVisibleDisplayFrame(Landroid/graphics/Rect;)V
 
-    .line 88
+    .line 84
     invoke-virtual {v2}, Landroid/graphics/Rect;->height()I
 
     move-result v1
 
-    if-lez v1, :cond_b2
+    if-lez v1, :cond_a1
 
     invoke-virtual {v2}, Landroid/graphics/Rect;->height()I
 
     move-result v1
 
-    .line 89
-    :goto_89
+    .line 85
+    :goto_78
     invoke-virtual {v2}, Landroid/graphics/Rect;->width()I
 
     move-result v4
 
-    if-lez v4, :cond_bd
+    if-lez v4, :cond_ac
 
     invoke-virtual {v2}, Landroid/graphics/Rect;->width()I
 
     move-result v2
 
-    :goto_93
+    :goto_82
     const/high16 v4, 0x44200000    # 640.0f
 
     invoke-direct {v0, v4}, Lcom/nextmotion/EditorsHubFxBrowser;->dp(F)I
@@ -2283,7 +2264,7 @@
 
     invoke-virtual {v3, v2, v1}, Landroid/view/Window;->setLayout(II)V
 
-    .line 90
+    .line 86
     iget-object v1, v0, Lcom/nextmotion/EditorsHubFxBrowser;->p:Lcom/nextmotion/EditorsHubPalette;
 
     invoke-static {v3, v1}, Lcom/nextmotion/EditorsHubAppearance;->window(Landroid/view/Window;Lcom/nextmotion/EditorsHubPalette;)V
@@ -2294,8 +2275,8 @@
 
     goto/16 :goto_e
 
-    .line 88
-    :cond_b2
+    .line 84
+    :cond_a1
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -2306,10 +2287,10 @@
 
     iget v1, v1, Landroid/util/DisplayMetrics;->heightPixels:I
 
-    goto :goto_89
+    goto :goto_78
 
-    .line 89
-    :cond_bd
+    .line 85
+    :cond_ac
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v2
@@ -2320,7 +2301,7 @@
 
     iget v2, v2, Landroid/util/DisplayMetrics;->widthPixels:I
 
-    goto :goto_93
+    goto :goto_82
 .end method
 
 .method private stopPreviews()V
@@ -2329,7 +2310,7 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 100
+    .line 96
     move v1, v2
 
     :goto_2
@@ -2380,7 +2361,7 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 94
+    .line 90
     new-instance v5, Landroid/graphics/Rect;
 
     invoke-direct {v5}, Landroid/graphics/Rect;-><init>()V
@@ -2389,7 +2370,7 @@
 
     move v3, v2
 
-    .line 95
+    .line 91
     :goto_8
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser;->grid:Landroid/widget/GridView;
 
@@ -2399,10 +2380,10 @@
 
     if-lt v1, v0, :cond_11
 
-    .line 99
+    .line 95
     return-void
 
-    .line 95
+    .line 91
     :cond_11
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser;->grid:Landroid/widget/GridView;
 
@@ -2422,7 +2403,7 @@
 
     check-cast v0, Lcom/nextmotion/EditorsHubFxBrowser$Card;
 
-    .line 96
+    .line 92
     iget-boolean v4, p0, Lcom/nextmotion/EditorsHubFxBrowser;->animatePreviews:Z
 
     if-eqz v4, :cond_52
@@ -2459,7 +2440,7 @@
 
     const/4 v4, 0x1
 
-    .line 97
+    .line 93
     :goto_45
     iget-object v0, v0, Lcom/nextmotion/EditorsHubFxBrowser$Card;->preview:Lcom/nextmotion/EditorsHubAssetPreview;
 
@@ -2469,7 +2450,7 @@
 
     add-int/lit8 v3, v3, 0x1
 
-    .line 95
+    .line 91
     :cond_4e
     add-int/lit8 v0, v1, 0x1
 
@@ -2480,6 +2461,6 @@
     :cond_52
     move v4, v2
 
-    .line 96
+    .line 92
     goto :goto_45
 .end method

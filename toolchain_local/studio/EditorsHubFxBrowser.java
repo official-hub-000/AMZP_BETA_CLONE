@@ -75,10 +75,6 @@ public final class EditorsHubFxBrowser {
     }
     public static void show(Activity owner,int mode,String[] labels,String[] paths,int[] colors){
         if(owner==null||owner.isFinishing()||owner.isDestroyed())return;
-        // Selected-layer catalogues now live in the real Effect Browser. Preserve explicit global apply mode.
-        if((mode&2)==0&&owner instanceof com.alightcreative.app.motion.activities.EditActivity){
-            ((com.alightcreative.app.motion.activities.EditActivity)owner).d(0x7f0a0079);return;
-        }
         if(labels==null||paths==null||colors==null||labels.length!=paths.length||labels.length!=colors.length)throw new IllegalArgumentException("Invalid native effect catalogue");
         if(FxPack.dlg!=null)FxPack.dlg.dismiss();
         EditorsHubFxBrowser browser=new EditorsHubFxBrowser(owner,mode,labels,paths,colors);FxPack.dlg=browser.dialog;browser.dialog.show();

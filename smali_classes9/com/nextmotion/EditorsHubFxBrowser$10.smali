@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 107
+    .line 103
     iput-object p1, p0, Lcom/nextmotion/EditorsHubFxBrowser$10;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubFxBrowser$10;->val$name:Ljava/lang/String;
@@ -44,7 +44,7 @@
     .registers 4
 
     .prologue
-    .line 107
+    .line 103
     iget-object v0, p0, Lcom/nextmotion/EditorsHubFxBrowser$10;->this$0:Lcom/nextmotion/EditorsHubFxBrowser;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubFxBrowser$10;->val$name:Ljava/lang/String;

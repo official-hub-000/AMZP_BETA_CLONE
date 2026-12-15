@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the native v176/v177/v178/v179 APK package, signer, native payload and real compiled hooks.
+"""Verify the native v176/v177/v178/v179/v180 APK package, signer, native payload and real compiled hooks.
 Requires androguard==4.1.3 and jdk4py. Not Android runtime acceptance.
 """
 import argparse
@@ -23,12 +23,13 @@ SIGNER='c13de7f41ee931447e1469cff7740505aa8fe74ef306eecb5a1ff1c3cc6b47c1'
 
 
 def validate(apk, baseline, profile='v176'):
-    assert profile in ('v176','v177','v178','v179')
+    assert profile in ('v176','v177','v178','v179','v180')
     version={
         'v176':'10.0.1.1-v176-native-presets-phone-test',
         'v177':'10.0.1.1-v177-native-editor-imports',
         'v178':'10.0.1.1-v178-nova-full-catalog',
         'v179':'10.0.1.1-v179-native-effect-browser',
+        'v180':'10.0.1.1-v180-restore-amzp-tools',
     }[profile]
     expected_activities={'com.nextmotion.EditorsHubPresetTransfer'} if profile=='v176' else set()
     java=str(Path(jdk4py.JAVA_HOME)/'bin/java')
@@ -42,6 +43,8 @@ def validate(apk, baseline, profile='v176'):
             assert added_actual==set(),'Unexpected added ZIP payload'
         elif profile=='v177':
             assert added_actual=={'assets/editorshub_imports/node-tint-v1.xml'},'Unexpected added ZIP payload'
+        elif profile=='v180':
+            assert added_actual==set(),added_actual
         elif profile=='v179':
             assert added_actual=={'assets/editorshub_native/index.json'},added_actual
         else:
@@ -49,6 +52,8 @@ def validate(apk, baseline, profile='v176'):
         assert not set(old.namelist())-set(z.namelist()),'Unexpected removed ZIP payload'
         changed=[n for n in sorted(set(z.namelist())&set(old.namelist())) if z.read(n)!=old.read(n) and not n.startswith('META-INF/')]
         if profile in ('v176','v177'):
+            assert changed==['AndroidManifest.xml','classes9.dex'],changed
+        elif profile=='v180':
             assert changed==['AndroidManifest.xml','classes9.dex'],changed
         elif profile=='v179':
             assert changed==['AndroidManifest.xml','classes2.dex','classes7.dex','classes9.dex','resources.arsc'],changed
@@ -63,6 +68,7 @@ def validate(apk, baseline, profile='v176'):
         if profile=='v177':assert previous.get(NS+'versionName')=='10.0.1.1-v176-native-presets-phone-test'
         if profile=='v178':assert previous.get(NS+'versionName')=='10.0.1.1-v177-native-editor-imports'
         if profile=='v179':assert previous.get(NS+'versionName')=='10.0.1.1-v178-nova-full-catalog'
+        if profile=='v180':assert previous.get(NS+'versionName')=='10.0.1.1-v179-native-effect-browser'
         assert manifest.find('uses-sdk').attrib==previous.find('uses-sdk').attrib
         assert manifest.find('application').attrib==previous.find('application').attrib
         assert [p.attrib for p in manifest.findall('uses-permission')]==[p.attrib for p in previous.findall('uses-permission')]
@@ -73,7 +79,7 @@ def validate(apk, baseline, profile='v176'):
         assert after['com.nextmotion.EditorsHubPresetTransfer'][NS+'exported']=='false'
         assert not any(n.startswith('assets/editorshub_effect_presets') for n in z.namelist()),'No user data bundled'
         index=json.loads(z.read('assets/editorshub_nova/index.json'))
-        expected_effects=2171 if profile in ('v178','v179') else 110
+        expected_effects=2171 if profile in ('v178','v179','v180') else 110
         assert len(index['effects'])==expected_effects,len(index['effects'])
         thumbs_seen=set()
         for row in index['effects']:
@@ -82,7 +88,7 @@ def validate(apk, baseline, profile='v176'):
                 tb=z.read('assets/'+row['thumb'])
                 assert tb[:4]==b'RIFF' and tb[8:12]==b'WEBP',row['thumb']
                 thumbs_seen.add(row['thumb'])
-        if profile in ('v178','v179'):
+        if profile in ('v178','v179','v180'):
             assert len(thumbs_seen)==1226,len(thumbs_seen)
             tex_entries=[n for n in z.namelist() if n.startswith('assets/editorshub_nova/tex/')]
             assert len(tex_entries)==37,len(tex_entries)
@@ -91,7 +97,7 @@ def validate(apk, baseline, profile='v176'):
         native_libraries=[n for n in z.namelist() if n.startswith('lib/') and n.endswith('.so')]
         for name in native_libraries:assert z.read(name)==Path(name).read_bytes()
         native_browser_index=None
-        if profile=='v179':
+        if profile in ('v179','v180'):
             from build_native_catalog import build
             native_browser_index=json.loads(z.read('assets/editorshub_native/index.json'))
             assert native_browser_index==build()
@@ -112,14 +118,14 @@ def validate(apk, baseline, profile='v176'):
             dex=DEX(z.read(name));names={c.get_name() for c in dex.get_classes()}
             assert not names&all_names,'Duplicate class descriptors';all_names|=names;counts[name]=len(names)
             if name=='classes9.dex':dex9=dex
-            elif name=='classes2.dex' and profile in ('v178','v179'):
+            elif name=='classes2.dex' and profile in ('v178','v179','v180'):
                 c2=dex.get_class('LfV/OuM;')
                 assert c2 is not None
                 dex2_oum='\n'.join(i.get_output() for m in c2.get_methods() for i in m.get_instructions())
-                if profile=='v179':
+                if profile in ('v179','v180'):
                     cat=dex.get_class('LxT/S;');assert cat is not None
                     category_hook='\n'.join(i.get_output() for m in cat.get_methods() if m.get_name()=='<clinit>' for i in m.get_instructions())
-            elif name=='classes7.dex' and profile=='v179':
+            elif name=='classes7.dex' and profile in ('v179','v180'):
                 kt=dex.get_class('Lcom/alightcreative/app/motion/scene/visualeffect/VisualEffectKt;');assert kt is not None
                 init_hook='\n'.join(i.get_output() for m in kt.get_methods() if m.get_name()=='initVisualEffects$lambda$37' for i in m.get_instructions())
             del dex;gc.collect()
@@ -138,7 +144,7 @@ def validate(apk, baseline, profile='v176'):
             assert instructions(family),family
         assert 'EditorsHubPresetLibrary;->show' in instructions('ToolRoutes')
         assert 'EditorsHubFxCatalog;->matches' in instructions('FxBrowser')
-        if profile in ('v177','v178','v179'):
+        if profile in ('v177','v178','v179','v180'):
             assert 'SceneKt;->copyUpdatingElement' in engine
             assert 'SceneThumbnailMaker;->makeThumbnailAsync' in instructions('PresetPreview')
             assert 'EditorsHubEditorLayers;->transparentHost' in instructions('EditorSurface')
@@ -154,7 +160,7 @@ def validate(apk, baseline, profile='v176'):
             xml=ET.fromstring(shader)
             assert xml.get('id')=='editorshub.nova.a52359990eb55cbec1a94b71'
             assert 'vec3(0.30, 0.59, 0.11)' in xml.find('shader').text
-        if profile in ('v178','v179'):
+        if profile in ('v178','v179','v180'):
             assert dex2_oum is not None
             assert 'EditorsHubNovaEffects;->activeTexEnum(I)I' in dex2_oum
             assert 'EditorsHubNovaEffects;->activeTexUnit(I)I' in dex2_oum
@@ -163,12 +169,19 @@ def validate(apk, baseline, profile='v176'):
             nova_ins=instructions('NovaEffects')
             assert 'glGetIntegerv' in nova_ins
             assert 'EditorsHubFxCatalog;->previewPath(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;' in instructions('FxBrowser')
-        if profile=='v179':
+        if profile in ('v179','v180'):
             assert 'EditorsHubNativeCatalog;->categories' in category_hook
             assert 'EditorsHubNativeCatalog;->install' in init_hook
             assert init_hook.index('EditorsHubNativeCatalog;->install')<init_hook.index('CountDownLatch;->countDown')
             browser=instructions('FxBrowser')
-            assert 'EditActivity;->d(I)V' in browser
+            if profile=='v179':
+                assert 'EditActivity;->d(I)V' in browser
+            else:
+                assert 'EditActivity;->d(I)V' not in browser
+                assert 'EditorsHubFxBrowser;-><init>' in browser
+                callbacks='\n'.join(instructions('FxBrowser$'+str(i)) for i in range(1,11))
+                assert 'FxPack;->apply' in callbacks
+                assert 'FxGlobal;->apply' in callbacks
             helper=instructions('NativeCatalog')
             assert 'VisualEffectParserKt;->visualEffectFromXml' in helper
             assert 'Ljava/util/Map;->put' in helper
@@ -191,18 +204,19 @@ def validate(apk, baseline, profile='v176'):
             'newPermissions':0,'newActivities':[{'name':name,'exported':False} for name in sorted(expected_activities)],
             'bundledEffectsAndRecipesVerified':expected_effects,'bundledNovaThumbnailsVerified':len(thumbs_seen),
             'newNativePresetCompiledHooksVerified':True,
-            'onDemandNativeStillPreviewHooksVerified':profile in ('v177','v178','v179'),'staticAeTintJsonReaderPackaged':profile in ('v177','v178','v179'),
-            'staticNodeTintJsonReaderPackaged':profile in ('v177','v178','v179'),'binaryAeImportSupported':False,
+            'onDemandNativeStillPreviewHooksVerified':profile in ('v177','v178','v179','v180'),'staticAeTintJsonReaderPackaged':profile in ('v177','v178','v179','v180'),
+            'staticNodeTintJsonReaderPackaged':profile in ('v177','v178','v179','v180'),'binaryAeImportSupported':False,
             'vegasImportSupported':False,'fullNodeProjectImportSupported':False,
-            'AndroidRuntimeTested':False,'fullNovaEffectCatalogPortComplete':profile in ('v178','v179'),
+            'AndroidRuntimeTested':False,'fullNovaEffectCatalogPortComplete':profile in ('v178','v179','v180'),
             'nativeBrowserCatalogEntriesVerified':len(native_browser_index['effects']) if native_browser_index else 0,
             'nativeBrowserCategories':native_browser_index['categories'] if native_browser_index else {},
-            'nativeBrowserCompiledHooksVerified':profile=='v179'}
+            'nativeBrowserCompiledHooksVerified':profile in ('v179','v180'),
+            'amzpToolsOriginalCataloguesRestored':profile=='v180'}
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--apk',type=Path,required=True);parser.add_argument('--baseline',type=Path,required=True)
-    parser.add_argument('--report',type=Path,required=True);parser.add_argument('--profile',choices=('v176','v177','v178','v179'),default='v176');args=parser.parse_args()
+    parser.add_argument('--report',type=Path,required=True);parser.add_argument('--profile',choices=('v176','v177','v178','v179','v180'),default='v176');args=parser.parse_args()
     report=validate(args.apk,args.baseline,args.profile);args.report.parent.mkdir(parents=True,exist_ok=True)
     args.report.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

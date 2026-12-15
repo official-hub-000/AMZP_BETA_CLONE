@@ -93,10 +93,19 @@ class NativeBrowserTests(unittest.TestCase):
         self.assertEqual(len(after)-len(before),3)
         self.assertEqual(len(after.values()),len(set(after.values())))
 
-    def test_primary_entrypoint_is_native_not_separate_dialog(self):
+    def test_amzp_tools_catalogues_are_preserved_alongside_native_browser(self):
+        # Native integration is additive. Never redirect/remove AMZP filter/effect options.
+        for name in ['EditorsHubFxBrowser.java','EditorsHubToolRoutes.java','EditorsHubToolGroups.java']:
+            path='toolchain_local/studio/'+name
+            before=subprocess.check_output(['git','show','ad27123ee:'+path],cwd=ROOT,text=True)
+            self.assertEqual((ROOT/path).read_text(),before,name)
         browser=(ROOT/'toolchain_local/studio/EditorsHubFxBrowser.java').read_text()
         show=browser.split('public static void show(',1)[1]
-        self.assertLess(show.index('owner).d(0x7f0a0079)'),show.index('new EditorsHubFxBrowser('))
-        self.assertIn('(mode&2)==0',show) # preserve explicit apply-to-all workflow
+        self.assertNotIn('owner).d(0x7f0a0079)',show)
+        self.assertIn('new EditorsHubFxBrowser(',show)
+        self.assertIn('FxGlobal.apply(owner,paths[index],labels[index])',browser)
+        self.assertIn('FxPack.apply(owner,paths[index],labels[index])',browser)
+        for path in ['smali_classes9/com/nextmotion/FxPack.smali','smali_classes9/com/nextmotion/FxGlobal.smali']:
+            self.assertEqual((ROOT/path).read_bytes(),subprocess.check_output(['git','show','ad27123ee:'+path],cwd=ROOT))
 
 if __name__=='__main__':unittest.main()
