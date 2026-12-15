@@ -70,3 +70,16 @@ verified AE/Aurea/Node/VEGAS compatibility.
 
 The CI release appends the actual build commit, APK size and SHA-256 below and
 publishes a machine-readable validation report with runtime fields set to false.
+
+## Published binary
+
+- [Direct APK download](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-nova-standalone-v1/EditorsHub_Nova_v1.apk)
+- [Release, checksum and validation report](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-nova-standalone-v1)
+- Build source: `14458fa4e0de6096edc9a0450791b433bd2033d1`.
+- [CI 49548064208](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49548064208): **success** for tests, full Nova assembly, signing, payload/class/resource validation and publication.
+- APK size: **252,340,937 bytes**.
+- APK SHA-256: `f1694054fa53530f99de2cdea5a07b8f41a92a822b2291826a8363e0523d86b8`.
+
+GitHub release metadata confirms the published asset and source commit. No local
+APK download or Android execution is claimed; the binary was built and validated
+in CI before publication.

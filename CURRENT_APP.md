@@ -1,8 +1,30 @@
-# Active app: EditorsHub (native `com.alightcreative.motioo`, Nova Lab retired)
+# Latest requested app: EditorsHub Nova (standalone Nova engine)
 
-At the user's request, the active application is returned from the separate
-`com.editorshub.nova.sandbox` Nova Lab experiment to the native **EditorsHub**
-application (`com.alightcreative.motioo`).
+The latest request switches the **new APK** from AMZP to the complete Nova Editor
+engine. The signed **EditorsHub Nova v1** standalone beta is now published:
+
+- **[Download EditorsHub_Nova_v1.apk](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-nova-standalone-v1/EditorsHub_Nova_v1.apk)**
+- Package `com.editorshub.nova.standalone`; label **EditorsHub Nova**; Android 8+;
+  donor ARM64/ARMv7 libraries retained. Installs separately from AMZP and original Nova.
+- Complete donor `official-hub-000/EditorsHub` at `8a8a538a3a797dffe05939481132de2c41a1a8b4`;
+  no Nova-to-AMZP bridge and no AMZP engine in this APK.
+- Build source `14458fa4e0de6096edc9a0450791b433bd2033d1`;
+  [CI 49548064208 passed](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49548064208).
+- **252,340,937 bytes**; SHA-256 `f1694054fa53530f99de2cdea5a07b8f41a92a822b2291826a8363e0523d86b8`.
+- All **15,603 donor class descriptors** and **4,066 asset/native/raw files**
+  preserved and verified, along with resource IDs, isolated identity and signer.
+- **Android execution/rendering and actual file-format behavior remain untested.**
+  [Build scope, package details and release notes](docs/nova-standalone-v1.md).
+
+**Keep AMZP installed and do not clear its data.** This app has its own private
+storage; it does not automatically migrate AMZP projects. The older Nova Lab
+sandbox remains retired and is not the implementation used here.
+
+## Retained AMZP release history
+
+Earlier requests returned the active build from the separate
+`com.editorshub.nova.sandbox` Nova Lab experiment to native **EditorsHub**
+(`com.alightcreative.motioo`). Those AMZP releases remain available below.
 
 - Pre-Nova-Lab native EditorsHub source checkpoint: `a410f4310` (`49a71839e` app source).
 - v178 extends that native checkpoint with the full Nova catalog and reviewed
