@@ -147,7 +147,7 @@ PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/ae_import/test_reader.sh
 ```
 
 Raw layer trim values are deliberately not presented as normalized timeline
-bounds. The real sample includes time-remapped precomps with raw out-points of
+bounds. The real sample includes source-bounded precomps with raw out-points of
 22.5 seconds but visible spans under 2 seconds. Straight descriptor-to-timeline
 copying would therefore be incorrect.
 

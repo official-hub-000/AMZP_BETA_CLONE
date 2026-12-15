@@ -26,11 +26,12 @@ PATH="$PWD/.venv/bin:$PATH" sh toolchain_local/ae_import/test_reader.sh
 ```
 
 The Java model distinguishes `rawSourceInSeconds` / `rawSourceOutSeconds` from
-composition timing. In particular, AE time-remapped precomps in the real sample
+composition timing. In particular, AE source-bounded precomps in the real sample
 store trim values that differ substantially from the visible layer span.
 Using those raw values as AM timeline bounds would produce a wrong timeline.
-No normalization is guessed here. Empty explicit layer names must eventually
-be resolved through their source item, not replaced by arbitrary placeholders.
+The scene converter clamps ordinary positive-speed sources and explicitly reports
+untranslated time remap. Empty item names resolve through the source alias or
+solid metadata, rather than becoming arbitrary placeholders.
 
 The decoder bounds the complete input to 32 MiB, depth to 64 and chunk count
 to 100,000, checks unsigned sizes against parent bounds, handles opaque

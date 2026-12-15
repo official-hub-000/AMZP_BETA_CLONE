@@ -89,3 +89,22 @@ or visual output has already passed on a phone.
 6. Treat green-screen/effect, text, remap and animation-curve differences as
    declared unsupported behavior, not verified parity. Report crashes, malformed
    scene errors, missing supported layers or broken media links for correction.
+
+## Published signed artifact
+
+- Source commit: `2341e3992efbc7d5e37af7076b3067698b54ea72`
+- [Successful build and package validation](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49530808761)
+- [Release page](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-v181-ae-project-import-beta)
+- [APK download](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v181-ae-project-import-beta/AMZP_3dlabs_v181.apk)
+- Size: **125,459,146 bytes**
+- SHA-256 (CI output and GitHub asset digest): `dc82eabdc743bf10c20ea4f15e78df419f15c48594ec223e5b6be7c872576c60`
+- Package: `com.alightcreative.motioo`; versionCode `9999999`
+- Signing certificate SHA-256: `c13de7f41ee931447e1469cff7740505aa8fe74ef306eecb5a1ff1c3cc6b47c1`
+- Compared with the pinned published v180 APK: only manifest, classes9 and the
+  reviewed FileProvider XML changed, plus the added MIT notice. Original native
+  libraries, other DEX files, resources table and full effect assets are retained.
+
+The APK and validation report are published release assets. Downloading the
+release assets back into this sandbox was blocked at the release-assets host;
+no local download/revalidation is claimed. CI validation and the GitHub asset
+digest identify the published binary. Android runtime remains untested.
