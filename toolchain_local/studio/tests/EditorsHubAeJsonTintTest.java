@@ -38,6 +38,17 @@ public final class EditorsHubAeJsonTintTest {
         ok(EditorsHubPresetCodec.decode(("\uFEFF"+json()).getBytes("UTF-8"),"fixture").size()==1,"UTF-8 BOM JSON");
         String two=json().replace("\"layers\":["+layer()+"]","\"layers\":["+layer()+","+layer()+"]");ok(EditorsHubPresetCodec.decode(two,"fixture").size()==2,"layers stay separate");
         ok(EditorsHubPresetCodec.decode(json().replace(effect(),effect()+","+effect()),"fixture").get(0).effects.size()==2,"ordered effect stack");
+        String keyed=param(3,"[37.5]",1).replace("\"keys\":[]","\"keys\":[{\"t\":2,\"v\":[10],\"inInterp\":\"linear\",\"outInterp\":\"linear\"},{\"t\":6,\"v\":[80],\"inInterp\":\"linear\",\"outInterp\":\"linear\"}]");
+        String animated=json().replace("\"name\":\"Tint & test\"","\"name\":\"Tint & test\",\"inPoint\":2,\"outPoint\":6").replace(param(3,"[37.5]",1),keyed);
+        EditorsHubPresetCodec.Stack animation=EditorsHubPresetCodec.decode(animated,"animated.json").get(0);
+        ok(animation.category.equals("AE JSON · linear Tint"),"animated category");
+        ok(animation.xml.contains("t=\"0.0\" v=\"10.0\"")&&animation.xml.contains("t=\"1.0\" v=\"80.0\""),"linear keyframe values and normalized times preserved");
+        ok(!animation.xml.contains("name=\"amountToTint\" type=\"float\" value="),"keyframes do not mix static values");
+        bad(animated.replace("\"outInterp\":\"linear\"","\"outInterp\":\"bezier\""));
+        bad(animated.replace("\"t\":6","\"t\":7"));
+        bad(animated.replace("\"t\":6","\"t\":2"));
+        bad(animated.replace("\"inPoint\":2,\"outPoint\":6,",""));
+        bad(animated.replace("\"v\":[80]","\"v\":[101]"));
         bad(json().replace("ADBE Tint\"","ThirdParty Blur\""));bad(json().replace("After Effects","Node Video"));bad(json().replace("\"version\":1","\"version\":2"));
         bad(json().replace("\"keys\":[]","\"keys\":[{\"t\":0,\"v\":[1]}]"));bad(json().replace("\"expressao\":\"\"","\"expressao\":\"wiggle(5,5)\""));
         bad(json().replace("\"curvaAnimada\":false","\"curvaAnimada\":true"));bad(json().replace("\"curvaAnimada\":false","\"curvaAnimada\":\"false\""));
