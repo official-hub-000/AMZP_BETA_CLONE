@@ -92,18 +92,6 @@ jobs:
           trap 'echo "::error::APK validation failed; see report and validator output"' ERR
           NOVA_UI_TEST_BUILD=1 python toolchain_local/nova_ui/validate_ui.py --base .local/nova-ui-v3/EditorsHub_Nova_v2.apk --apk deliverables/EditorsHub_Nova_EDITOR_TEST2.apk --report deliverables/EditorsHub_Nova_EDITOR_TEST2.validation.json
           (cd deliverables && sha256sum EditorsHub_Nova_EDITOR_TEST2.apk > EditorsHub_Nova_EDITOR_TEST2.apk.sha256)
-      - name: Inventory candidate editor engine symbols
-        run: python toolchain_local/nova_ui/inventory_engine.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-engine-candidates.json
-      - name: Inspect candidate editor interfaces
-        run: python toolchain_local/nova_ui/inspect_editor_symbols.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-editor-symbols.json
-      - name: Trace candidate editor call sites
-        run: python toolchain_local/nova_ui/trace_editor_calls.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-editor-trace.json
-      - name: Trace timing and selection candidates 1
-        run: NOVA_TRACE_PART=0 python toolchain_local/nova_ui/trace_time_api.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-time-trace.json
-      - name: Trace timing and selection candidates 2
-        run: NOVA_TRACE_PART=1 python toolchain_local/nova_ui/trace_time_api.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-time-trace.json
-      - name: Trace timing and selection candidates 3
-        run: NOVA_TRACE_PART=2 python toolchain_local/nova_ui/trace_time_api.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-time-trace.json
       - name: Inspect preview surface 1
         run: NOVA_TRACE_PART=0 python toolchain_local/nova_ui/trace_preview_api.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-preview-trace.json
       - name: Inspect preview surface 2
