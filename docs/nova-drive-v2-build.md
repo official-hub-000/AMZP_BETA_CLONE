@@ -80,3 +80,16 @@ Executed locally with Apktool 2.12.1, the pinned Android-36 framework blob
 **Android startup, native imports, GPU rendering, save/reopen/export and external
 account services have not been executed on a device here.** Package/source
 preservation is verified, not full runtime or file-format compatibility.
+
+## Published result
+
+- [Download EditorsHub_Nova_v2.apk](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-nova-drive-v2/EditorsHub_Nova_v2.apk)
+- [Release, SHA-256 file and actual APK validation report](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-nova-drive-v2)
+- Local build/source commit: `70277ce84761f2787603f4fc6ebe7b6b0bd9bfd2`.
+- Publication workflow source: `44d2a2c31b627f92133a03ebd97ffc26249896cb`.
+- [Publication CI 49553925756](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49553925756): **success**. It repeated the 10 helper tests, checked the transported APK against the full local SHA-256 and byte size, verified signer/identity/class census, and published the exact binary plus checksum/report.
+
+The sandbox cannot upload directly to GitHub's release-assets host. Three newly
+generated app-distribution chunks (not the original private input parts) were
+staged via Drive for the publication runner, which checked each SHA-256 and
+reassembled one installable APK. Original input files remain private.

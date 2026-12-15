@@ -1,3 +1,20 @@
+# Latest app: EditorsHub Nova v2 — corrected Drive 0.1128.0 base
+
+**[Download EditorsHub_Nova_v2.apk](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-nova-drive-v2/EditorsHub_Nova_v2.apk)**
+
+- Built from the checksum/signature-verified private Drive `NovaEditor-0.1128.0.apk`, not the rejected ModderSU repository donor and not AMZP.
+- Label **EditorsHub Nova**; package `com.editorshub.nova.standalone`; version `0.1128.0-eh-nova2`, code `1151`; Android 8+, ARM64/ARMv7.
+- Both original DEX files are byte-for-byte unchanged: **17,015 original classes**. All **4,469 DEX/asset/native payload files**, **18 native libraries** and the original raw resource were verified. Public resource IDs and original components/permissions retained with package-private identity updates.
+- **262,658,889 bytes**; SHA-256 `a8a891dc7338ea5da6be98741d99b2e25ba5a115114a8270d62a6c080bd54b50`.
+- Build source `70277ce84761f2787603f4fc6ebe7b6b0bd9bfd2`; [publication CI 49553925756 passed](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49553925756).
+- [Build/validation scope](docs/nova-drive-v2-build.md) · [Release and report](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-nova-drive-v2).
+- **Device startup/rendering/full-format compatibility is not certified.** The code is the verified Drive input's unchanged Nova engine, not the limited AMZP conversion bridge.
+
+Back up projects; install alongside AMZP without clearing its data. The v2 APK
+can update standalone v1 because it retains that package and release key.
+
+---
+
 # Nova source correction — previous standalone v1 rejected
 
 **Do not use the previously published Nova standalone v1 as a clean Nova build.**
@@ -5,8 +22,7 @@ The repository donor was based on `Nova_Editor_0.1118.0_ModderSU.apk`, not the n
 Drive input. The user identified this error; a Drive recheck confirmed a distinct
 `NovaEditor-0.1128.0.apk` / build 1150 with a different signing certificate and
 without the three named patcher libraries in the old donor. The old standalone
-build path now rejects those modded-source markers. No replacement APK has been
-published from the corrected Drive input yet.
+build path now rejects those modded-source markers. The corrected Drive-based v2 replacement is now published above.
 
 See [Drive provenance recheck](docs/nova-drive-provenance-recheck.md).
 
