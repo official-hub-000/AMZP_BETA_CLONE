@@ -62,7 +62,7 @@ community taxonomy. General point/integer semantics and rendering still require
 Android acceptance testing.
 
 The existing FileProvider reflection fix remains in the working tree and
-regenerated smali. No new APK or release was published for this change.
+regenerated smali. These changes are now published in the [v182 device-test beta](editorshub-v182-build.md); Android runtime/render acceptance remains outstanding.
 
 ## Executed checks
 

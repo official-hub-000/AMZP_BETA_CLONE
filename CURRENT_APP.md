@@ -14,11 +14,11 @@ application (`com.alightcreative.motioo`).
 
 ---
 
-## Unreleased development checkpoint
+## v182 beta development scope
 
-The user selected **Android-only** for the expanded AE import request. Current source/smali add bounded static Tint, simple filled rectangle/ellipse paths, numeric literal expressions and positive affine remapping, plus binary color/scale/opacity unit fixes. **Text, masks, full 3D, general expressions/plugins and complex remaps remain unfinished; no new APK has been published.** See [development scope and validation](docs/ae-android-extensions-progress.md). Published v181 below does not contain these changes.
+The user selected **Android-only** for the expanded AE import request. Current source/smali add bounded static Tint, simple filled rectangle/ellipse paths, numeric literal expressions and positive affine remapping, plus binary color/scale/opacity unit fixes. **Text, masks, full 3D, general expressions/plugins and complex remaps remain unfinished; v182 is a partial device-test beta.** See [development scope and validation](docs/ae-android-extensions-progress.md). Published v181 below does not contain these changes.
 
-The user also selected **retain AMZP** for Nova integration. Unreleased source/smali now include a Presets tab with 174 installed recipes and local stacks, search/categories/bookmarks, an import sheet, and a bounded Nova `.nova`/JSON **effect-stack** bridge (including timed linear/Bezier keys). Original AMZP Tools and the native Effect Browser remain intact. The FileProvider reflection fix is also regenerated. This is **not full Nova/Aurea/AE/Node/VEGAS compatibility** and is not device/render verified. See [Nova preset scope and tests](docs/nova-presets-bridge.md). Published v181 does not include these changes.
+The user also selected **retain AMZP** for Nova integration. v182 source/smali include a Presets tab with 174 installed recipes and local stacks, search/categories/bookmarks, an import sheet, and a bounded Nova `.nova`/JSON **effect-stack** bridge (including timed linear/Bezier keys). Original AMZP Tools and the native Effect Browser remain intact. The FileProvider reflection fix is also regenerated. This is **not full Nova/Aurea/AE/Node/VEGAS compatibility** and is not device/render verified. See [Nova preset scope and tests](docs/nova-presets-bridge.md). Published v181 does not include these changes.
 
 ## Published signed EditorsHub APKs (`com.alightcreative.motioo`)
 
@@ -30,6 +30,15 @@ and signing certificate SHA-256
 installation without uninstalling or clearing app data.** Because Nova Lab used
 separate package `com.editorshub.nova.sandbox`, uninstalling `EditorsHub Nova Lab`
 does not affect `com.alightcreative.motioo` projects.
+
+### Latest: EditorsHub v182 (Nova presets + FileProvider fix beta)
+- **Direct APK:** [Download AMZP_3dlabs_v182.apk](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v182-nova-presets-beta/AMZP_3dlabs_v182.apk)
+- **Release:** [editorshub-v182-nova-presets-beta](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-v182-nova-presets-beta)
+- Version `10.0.1.1-v182-nova-presets-beta`; ARM64; retained package, versionCode and signer above.
+- Source `782676b9cda284d1ef1c5d0ab156e02c29583dc1`; [CI passed](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49543500284).
+- Size **125,475,531 bytes**; SHA-256 `d5ebdbf74adf65c527a55ddec6ce2db175edb20d2b2c8406cc96d37d91213c36`.
+- Full host regression pipeline, independent generated AEP fixtures, signed APK/package delta/catalog/DEX/alignment validation passed against pinned v181. Only manifest/version and classes9 payload changed; original Tools, native libraries and other assets/resources/DEX retained.
+- **Full project/format compatibility is not established; Android startup/render/save/export remains untested.** Published as a prerelease, not certified full compatibility. [Build scope and compatibility matrix](docs/editorshub-v182-build.md).
 
 ### 1. EditorsHub v181 (Tools-only Nova removal + partial AE import beta)
 - **Direct APK download:** [Download AMZP_3dlabs_v181.apk](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v181-ae-project-import-beta/AMZP_3dlabs_v181.apk)

@@ -7,11 +7,11 @@ routes to retained 3D functionality. The complete requested feature set is still
 NOT implemented. This dependency map describes the earlier survey, not runtime
 compatibility or an APK acceptance certificate; see v175 notes for current scope.
 
-## Latest unreleased integration
+## Latest integration (v182 beta)
 
 The user selected retention of the AMZP engine and Tools. A native Presets tab,
 installed/local gallery and bounded Nova JSON/`.nova` effect-stack bridge are now
-implemented and compiled. See [current preset scope and checks](nova-presets-bridge.md).
+implemented, compiled and published as the [v182 device-test beta](editorshub-v182-build.md). See [current preset scope and checks](nova-presets-bridge.md).
 The historical survey below is not the current feature-completion claim.
 
 ## Authorized scope

@@ -72,3 +72,17 @@ cross-layer references and advanced effect payloads are not silently fabricated.
 The CI release adds actual APK size, SHA-256 and source commit below and publishes
 a machine-readable package validation report. Runtime verification fields remain
 false rather than being inferred from a successful build.
+
+## Published binary and executed CI
+
+- [Download signed v182 APK](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v182-nova-presets-beta/AMZP_3dlabs_v182.apk)
+- [Release and package validation assets](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-v182-nova-presets-beta)
+- Source commit: `782676b9cda284d1ef1c5d0ab156e02c29583dc1`.
+- [CI run 49543500284](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49543500284): **success**, including the host suites, independent generated AEP fixtures, APK build/signing, pinned-v181 package validation and prerelease publication.
+- APK size: **125,475,531 bytes**.
+- APK SHA-256: `d5ebdbf74adf65c527a55ddec6ce2db175edb20d2b2c8406cc96d37d91213c36`.
+
+Publication and asset identity were confirmed through GitHub release metadata.
+The editing sandbox cannot fetch GitHub's redirected release-asset/log hosts;
+the pipeline itself downloaded/verified the pinned baseline and validated the
+new binary before publishing. Android runtime/rendering is still **not tested**.
