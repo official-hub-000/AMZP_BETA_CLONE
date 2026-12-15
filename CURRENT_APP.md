@@ -1,4 +1,23 @@
-# Latest app: EditorsHub Nova v2 — corrected Drive 0.1128.0 base
+# Latest app: EditorsHub Nova v3 — EditorsHub v182-style Home
+
+**[Download EditorsHub_Nova_v3.apk](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-nova-ui-v3/EditorsHub_Nova_v3.apk)**
+
+- Uses the same verified Drive-based Nova engine as v2, **not AMZP or the rejected ModderSU donor**.
+- v182-style black/lime Home, fonts/icons/logo, New project form, recent-project cards/search, shortcuts, five-tab navigation and Home appearance settings.
+- Buttons call the original Nova project creation/open/import operations and real Effects/Media/Presets/AI workspaces.
+- **Home/navigation update only:** the timeline and native editor workspaces retain Nova's original interface. This is not a complete editor reskin.
+- Package `com.editorshub.nova.standalone`; label **EditorsHub Nova**; version `0.1128.0-eh-nova3`, code **1152**. Same release key as v2 for in-place updates.
+- Both original DEX files (**17,015 classes**), all original assets/resources and **18 native libraries** verified byte-identical to v2; new UI isolated in an additional DEX. Public resource IDs retained.
+- Published APK: **263,569,512 bytes**; SHA-256 `0ab30b06c01c101f91fd584f9f82a08f7eb5c0f31b6c8f0aa4b2be5ac3a53161`.
+- Built/published from `66082f18afe6b2d0cedcab8c3ff1ac08abf5de7e`; [CI 49559128829 passed](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49559128829). All 16 Python guards, Java handoff tests, real DEX bridge contracts and actual APK validation passed.
+- [UI/build scope and device checklist](docs/nova-ui-v3.md) · [Release, checksum and actual APK validation report](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-nova-ui-v3).
+- **Android runtime/visual/import/export testing remains outstanding.** No device or emulator was available.
+
+Back up projects before updating. Do not uninstall AMZP or clear app data. The separate AMZP Tools catalogue and AMZP project storage are not modified.
+
+---
+
+# Previous app: EditorsHub Nova v2 — corrected Drive 0.1128.0 base
 
 **[Download EditorsHub_Nova_v2.apk](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-nova-drive-v2/EditorsHub_Nova_v2.apk)**
 
