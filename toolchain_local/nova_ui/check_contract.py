@@ -5,7 +5,9 @@ from pathlib import Path
 from zipfile import ZipFile
 
 METHODS={
- 'Ljz3;':{'Kb':'()Loa0;','ti':'(Loa0;)V','Cb':'()Ljava/util/List;','Mc':'(Ljava/lang/String;)V','af':'(Lwq9;)V','K5':'(Ljava/lang/String;IILcom/novaeditor/model/FrameRate;JLcom/novaeditor/model/RgbaColor;)V','Zk':'()V','bh':'()V','O8':'()Z','N8':'()Z'},
+ 'Ljz3;':{'Kb':'()Loa0;','ti':'(Loa0;)V','Cb':'()Ljava/util/List;','Mc':'(Ljava/lang/String;)V','af':'(Lwq9;)V','K5':'(Ljava/lang/String;IILcom/novaeditor/model/FrameRate;JLcom/novaeditor/model/RgbaColor;)V','Zk':'()V','bh':'()V','O8':'()Z','N8':'()Z','fb':'()Lcom/novaeditor/model/Project;','Wa':'()J','fd':'(J)V','Qh':'(J)V','Fj':'(Ljava/lang/String;)V','Fb':'()Ljava/lang/String;'},
+ 'Lcom/novaeditor/model/Project;':{'getName':'()Ljava/lang/String;','getLayers':'()Ljava/util/List;','getDurationUs':'()J'},
+ 'Lcom/novaeditor/model/Layer;':{'getId':'()Ljava/lang/String;','getName':'()Ljava/lang/String;','getStartUs':'()J','getEndUs':'()J'},
  'Lcom/novaeditor/model/FrameRate;':{'<init>':'(II)V'},
  'Lcom/novaeditor/model/RgbaColor;':{'<init>':'(FFFF)V'},
 }
@@ -23,6 +25,10 @@ HISTORY_CALLS = {
     'bh': ('UndoHistory;->redo(', 'ProjectHolder;->getProject(', 'Ljz3;->L3('),
     'O8': ('UndoHistory;->getCanUndo(',),
     'N8': ('UndoHistory;->getCanRedo(',),
+    'fd': ('Project;->getDurationUs(', 'FrameRate;->snapToFrame(', 'Ljz3;->Qh('),
+    'Qh': ('FrameRate;->snapToFrame(', 'Ljz3;->pj('),
+    'Fj': ('Ljz3;->m ', 'Lxt8;->setValue('),
+    'Fb': ('Ljz3;->m ', 'Lxt8;->getValue('),
 }
 
 def check(apk):

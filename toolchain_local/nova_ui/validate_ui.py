@@ -36,7 +36,9 @@ def validate(base,apk,java='java'):
             assert app.get(NS+'label')==TEST_LABEL, 'Test app must be visibly labelled'
             original.set(NS+'label',TEST_LABEL)
         added=[x for x in app if x.get(NS+'name','').startswith(UI)]
-        assert {(x.tag,x.get(NS+'name')) for x in added}=={('provider',UI+'StudioProvider'),('activity',UI+'ImportActivity')}
+        expected={('provider',UI+'StudioProvider'),('activity',UI+'ImportActivity')}
+        if TEST_BUILD:expected.add(('activity',UI+'EditorActivity'))
+        assert {(x.tag,x.get(NS+'name')) for x in added}==expected
         for x in added:
             assert x.get(NS+'exported')=='false'
             if x.tag=='provider':assert x.get(NS+'authorities')==PACKAGE+'.studio'
@@ -77,7 +79,7 @@ def validate(base,apk,java='java'):
             'originalAssetsNativeResourcesByteIdentical':len(retained),'nativeLibrariesVerified':len(native),
             'addedUiAssetFiles':len(assets),'addedClassesOnlyInUiNamespace':True,'publicResourceIdsUnchanged':True,
             'AndroidRuntimeTested':False,'AndroidRenderingVerified':False,'fullFormatCompatibilityVerified':False,
-            'scope':'Test build: Nova editor and timeline remain native and are not reskinned. APK signature, engine/payload preservation and resource IDs verified, not device operation.' if TEST_BUILD else 'v182 Home presentation and native-action wiring; original Nova editor workspaces are not reskinned. APK signature, engine/payload preservation and resource IDs verified, not device operation.'}
+            'scope':'Experimental opt-in timeline screen; native Nova editor remains the fallback. APK signature, engine/payload preservation and resource IDs verified, not device operation.' if TEST_BUILD else 'v182 Home presentation and native-action wiring; original Nova editor workspaces are not reskinned. APK signature, engine/payload preservation and resource IDs verified, not device operation.'}
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--base',type=Path,required=True);p.add_argument('--apk',type=Path,required=True);p.add_argument('--java',default='java');p.add_argument('--report',type=Path,required=True);a=p.parse_args();result=validate(a.base,a.apk,a.java);a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))

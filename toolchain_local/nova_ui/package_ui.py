@@ -12,8 +12,8 @@ from zipfile import ZipFile
 BASE_SHA='a8a891dc7338ea5da6be98741d99b2e25ba5a115114a8270d62a6c080bd54b50'
 PACKAGE='com.editorshub.nova.standalone'
 TEST_BUILD=os.environ.get('NOVA_UI_TEST_BUILD')=='1'
-VERSION='0.1128.0-eh-editor-test1' if TEST_BUILD else '0.1128.0-eh-nova3'
-CODE='1153' if TEST_BUILD else '1152'
+VERSION='0.1128.0-eh-editor-test2' if TEST_BUILD else '0.1128.0-eh-nova3'
+CODE='1154' if TEST_BUILD else '1152'
 TEST_LABEL='EditorsHub Nova TEST'
 NS='{http://schemas.android.com/apk/res/android}'
 UI='com.editorshub.nova.ui.'
@@ -35,6 +35,7 @@ def manifest(text):
 '''
     assert text.count('    </application>')==1
     if TEST_BUILD:
+        addition += '        <activity android:name="com.editorshub.nova.ui.EditorActivity" android:exported="false" android:theme="@android:style/Theme.Material.NoActionBar"/>\n'
         match=re.search(r'<application\b[^>]*>',text,re.S)
         assert match and len(re.findall(r'android:label="[^"]*"',match.group()))==1,'Application label not found uniquely'
         app_tag=re.sub(r'android:label="[^"]*"','android:label="'+TEST_LABEL+'"',match.group(),count=1)

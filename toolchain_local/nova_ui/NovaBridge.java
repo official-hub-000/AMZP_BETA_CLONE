@@ -40,6 +40,14 @@ final class NovaBridge {
         return result;
     }
     void open(Entry entry) throws Exception { open.invoke(vm,entry.nativeEntry); }
+    Object currentProject() throws Exception { return vm.getClass().getMethod("fb").invoke(vm); }
+    Object editorVmIfReady(String name,Object previous) throws Exception {
+        if(home())return null;
+        Object project=vm.getClass().getMethod("fb").invoke(vm);
+        if(project==null||project==previous)return null;
+        Object current=project.getClass().getMethod("getName").invoke(project);
+        return name.equals(current)?vm:null;
+    }
     void importProject(String uri) throws Exception { importer.invoke(vm,uri); }
     static Object field(Object item,String name) throws Exception { return item.getClass().getField(name).get(item); }
     static final class Entry {

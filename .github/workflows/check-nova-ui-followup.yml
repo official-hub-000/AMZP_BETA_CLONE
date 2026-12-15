@@ -86,12 +86,12 @@ jobs:
           NOVA_UI_TEST_BUILD=1 python toolchain_local/nova_ui/package_ui.py --base .local/nova-ui-v3/EditorsHub_Nova_v2.apk --source .local/nova-ui-v3/source --dex .local/nova-ui-v3/compiled/classes3.dex
           java -Xmx1g -jar toolchain_local/apktool.jar b .local/nova-ui-v3/source -p .local/nova-ui-v3/framework -o .local/nova-ui-v3/unsigned.apk
           python toolchain_local/align_apk.py .local/nova-ui-v3/unsigned.apk .local/nova-ui-v3/aligned.apk
-          java -jar toolchain_local/apksigner.jar sign --ks toolchain_local/amzp.keystore --ks-pass pass:amzpmod2026 --out deliverables/EditorsHub_Nova_EDITOR_TEST1.apk .local/nova-ui-v3/aligned.apk
+          java -jar toolchain_local/apksigner.jar sign --ks toolchain_local/amzp.keystore --ks-pass pass:amzpmod2026 --out deliverables/EditorsHub_Nova_EDITOR_TEST2.apk .local/nova-ui-v3/aligned.apk
       - name: Validate exact engine preservation, additive UI, resources, identity and signer
         run: |
           trap 'echo "::error::APK validation failed; see report and validator output"' ERR
-          NOVA_UI_TEST_BUILD=1 python toolchain_local/nova_ui/validate_ui.py --base .local/nova-ui-v3/EditorsHub_Nova_v2.apk --apk deliverables/EditorsHub_Nova_EDITOR_TEST1.apk --report deliverables/EditorsHub_Nova_EDITOR_TEST1.validation.json
-          (cd deliverables && sha256sum EditorsHub_Nova_EDITOR_TEST1.apk > EditorsHub_Nova_EDITOR_TEST1.apk.sha256)
+          NOVA_UI_TEST_BUILD=1 python toolchain_local/nova_ui/validate_ui.py --base .local/nova-ui-v3/EditorsHub_Nova_v2.apk --apk deliverables/EditorsHub_Nova_EDITOR_TEST2.apk --report deliverables/EditorsHub_Nova_EDITOR_TEST2.validation.json
+          (cd deliverables && sha256sum EditorsHub_Nova_EDITOR_TEST2.apk > EditorsHub_Nova_EDITOR_TEST2.apk.sha256)
       - name: Inventory candidate editor engine symbols
         run: python toolchain_local/nova_ui/inventory_engine.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-engine-candidates.json
       - name: Inspect candidate editor interfaces
@@ -116,10 +116,10 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: EditorsHub-Nova-EDITOR-TEST1-APK
+          name: EditorsHub-Nova-EDITOR-TEST2-APK
           path: |
-            deliverables/EditorsHub_Nova_EDITOR_TEST1.apk
-            deliverables/EditorsHub_Nova_EDITOR_TEST1.apk.sha256
-            deliverables/EditorsHub_Nova_EDITOR_TEST1.validation.json
+            deliverables/EditorsHub_Nova_EDITOR_TEST2.apk
+            deliverables/EditorsHub_Nova_EDITOR_TEST2.apk.sha256
+            deliverables/EditorsHub_Nova_EDITOR_TEST2.validation.json
           if-no-files-found: error
           retention-days: 14

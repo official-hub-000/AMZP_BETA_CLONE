@@ -35,12 +35,26 @@ class UiGuards(unittest.TestCase):
         self.assertIn('bridge.importProject(pending)',(ROOT/'Studio.java').read_text())
         self.assertIn('getMethod("Mc",String.class)',(ROOT/'NovaBridge.java').read_text())
         self.assertNotIn('file://',source)
+    def test_experimental_editor_has_separate_private_activity_and_real_actions(self):
+        import os, subprocess, sys
+        script = r'''import toolchain_local.nova_ui.package_ui as p
+s='<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="'+p.PACKAGE+'"><application android:name="com.novaeditor.NovaApp" android:label="@string/app_name">\n    </application></manifest>'
+print(p.manifest(s))'''
+        out=subprocess.check_output([sys.executable,'-c',script],env=dict(os.environ,NOVA_UI_TEST_BUILD='1'),text=True)
+        self.assertIn('EditorActivity" android:exported="false"',out)
+        self.assertIn('android:label="EditorsHub Nova TEST"',out)
+        activity=(ROOT/'EditorActivity.java').read_text()
+        for symbol in ('"fd"','"Fj"','"Wa"','"Fb"','"Zk"','"bh"','"O8"','"N8"'):
+            self.assertIn(symbol,activity)
+        self.assertIn('Preview and playback are not connected',activity)
+        self.assertIn('finish()',activity)
+        self.assertIn('project==previous',(ROOT/'NovaBridge.java').read_text())
     def test_test_build_is_distinct_and_versioned(self):
         import os, subprocess, sys
         code = "import toolchain_local.nova_ui.package_ui as p; print(p.VERSION, p.CODE, p.TEST_LABEL)"
         env=dict(os.environ, NOVA_UI_TEST_BUILD='1')
         out=subprocess.check_output([sys.executable,'-c',code],env=env,text=True)
-        self.assertIn('eh-editor-test1 1153 EditorsHub Nova TEST',out)
+        self.assertIn('eh-editor-test2 1154 EditorsHub Nova TEST',out)
         self.assertEqual(package.CODE,'1152')
     def test_engine_inventory_filters_candidate_names(self):
         spec=importlib.util.spec_from_file_location('inventory_engine',ROOT/'inventory_engine.py')

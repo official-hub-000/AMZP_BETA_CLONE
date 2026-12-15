@@ -59,6 +59,9 @@ final class Studio {
     private int tab;
     private String query="",signature="";
     private long lastRefresh;
+    private String pendingTimeline;
+    private Object previousTimelineProject;
+    private long pendingTimelineDeadline;
     private final Runnable tick=new Runnable(){public void run(){
         if(!resumed||destroyed)return;
         try{
@@ -69,6 +72,13 @@ final class Studio {
                     state.handoff();hide();bridge.importProject(pending);
                 }
                 boolean nativeHome=bridge.home();
+                if(pendingTimeline!=null){
+                    if(System.currentTimeMillis()>pendingTimelineDeadline){pendingTimeline=null;Toast.makeText(owner,"Timeline test could not open. Continue in Nova editor.",Toast.LENGTH_LONG).show();}
+                    else {
+                        Object candidate=bridge.editorVmIfReady(pendingTimeline,previousTimelineProject);
+                        if(candidate!=null){pendingTimeline=null;previousTimelineProject=null;EditorSession.set(candidate);owner.startActivity(new Intent(owner,EditorActivity.class));}
+                    }
+                }
                 boolean show=state.update(nativeHome);
                 if(show){
                     if(dialog==null)install();
@@ -92,6 +102,7 @@ final class Studio {
     void pause(){resumed=false;ui.removeCallbacks(tick);if(dialog!=null)dialog.hide();returnChip(false);}
     void destroy(){destroyed=true;pause();if(sheet!=null)sheet.dismiss();if(dialog!=null)dialog.dismiss();if(returnHome!=null&&returnHome.getParent() instanceof ViewGroup)((ViewGroup)returnHome.getParent()).removeView(returnHome);thumbnails.shutdownNow();cache.evictAll();}
     private void failOpen(Throwable error){
+        pendingTimeline=null;
         Log.e("EditorsHubStudio","Presentation unavailable; original Nova UI retained",error);
         state.handoff();if(dialog!=null)dialog.hide();returnChip(true);
     }
@@ -234,7 +245,12 @@ final class Studio {
             final NovaBridge.Entry entry=visible.get(index);LinearLayout outer=column();outer.setPadding(dp(20),dp(4),dp(20),dp(4));LinearLayout card=row();card.setGravity(Gravity.CENTER_VERTICAL);card.setPadding(dp(12),dp(12),dp(12),dp(12));card.setBackground(ripple(palette.surface,14));
             final ImageView thumb=new ImageView(owner);thumb.setBackground(shape(palette.high,8));thumb.setClipToOutline(true);thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);thumb.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);card.addView(thumb,new LinearLayout.LayoutParams(dp(64),dp(64)));loadThumbnail(thumb,entry);
             LinearLayout words=column();TextView name=label(entry.name,15,600,palette.text);name.setMaxLines(2);words.addView(name);TextView details=label(entry.details,11,400,palette.muted);LinearLayout.LayoutParams dt=new LinearLayout.LayoutParams(-1,-2);dt.topMargin=dp(6);words.addView(details,dt);LinearLayout.LayoutParams wp=new LinearLayout.LayoutParams(0,-2,1);wp.leftMargin=dp(14);card.addView(words,wp);card.addView(icon("chevron_right",16,palette.muted),new LinearLayout.LayoutParams(dp(22),dp(30)));
-            card.setContentDescription("Open project "+entry.name);card.setOnClickListener(click(new Action(){public void run()throws Exception{state.handoff();bridge.open(entry);hide();}}));outer.addView(card);return outer;
+            card.setContentDescription("Open project "+entry.name);card.setOnClickListener(click(new Action(){public void run()throws Exception{pendingTimeline=null;state.handoff();bridge.open(entry);hide();}}));outer.addView(card);
+            if(EditorSession.supported(owner)){
+                TextView timeline=label("Open experimental timeline",12,600,palette.accent);timeline.setPadding(dp(8),dp(10),dp(8),dp(10));timeline.setGravity(Gravity.CENTER);timeline.setContentDescription("Open experimental timeline for "+entry.name);
+                timeline.setOnClickListener(click(new Action(){public void run()throws Exception{previousTimelineProject=bridge.currentProject();pendingTimeline=entry.name;pendingTimelineDeadline=System.currentTimeMillis()+12000;state.handoff();bridge.open(entry);hide();}}));outer.addView(timeline);
+            }
+            return outer;
         }
     }
     private void loadThumbnail(final ImageView image,final NovaBridge.Entry e){
