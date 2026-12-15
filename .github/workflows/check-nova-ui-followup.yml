@@ -98,6 +98,8 @@ jobs:
         run: python toolchain_local/nova_ui/inspect_editor_symbols.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-editor-symbols.json
       - name: Trace candidate editor call sites
         run: python toolchain_local/nova_ui/trace_editor_calls.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-editor-trace.json
+      - name: Trace timing and selection candidates
+        run: python toolchain_local/nova_ui/trace_time_api.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-time-trace.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
