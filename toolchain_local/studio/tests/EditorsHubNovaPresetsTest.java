@@ -63,6 +63,13 @@ public final class EditorsHubNovaPresetsTest {
         for(String payload:new String[]{"content","animadoresDeTexto","agrupamentoDaAncora","alinhamentoDoAgrupamento","animacaoDaCamada"})rejectJson(preset(effect(SCALAR)).replace("\"content\":null,", "\""+payload+"\":{\"x\":1},"),"non-effect preset payload "+payload);
         ok(decode("{\"effects\":[{\"type\":\"Tint\"}]}")==null,"non-Nova JSON dispatch");
         ok(nova.tryDecode("<effect id=\"a\"/>".getBytes("UTF-8"))==null,"native XML dispatch");
+        byte[] nativeXml="<editorshub-preset version=\"1\" name=\"Native\"><effect id=\"example.effect\"/></editorshub-preset>".getBytes("UTF-8");
+        byte[] mixed=zip(new String[]{"nova.json","native.xml"},new byte[][]{preset(effect(SCALAR)).getBytes("UTF-8"),nativeXml});
+        ok(nova.decodeTransfer(mixed,"batch").size()==2,"mixed Nova and native preset ZIP");
+        final byte[] unsupported=zip(new String[]{"valid.json","bad.sfpreset"},new byte[][]{preset(effect(SCALAR)).getBytes("UTF-8"),new byte[0]});
+        reject(new Work(){public void run()throws Exception{nova.decodeTransfer(unsupported,"batch");}},"unsupported mixed ZIP member rejects entire batch");
+        final byte[] nested=zip(new String[]{"nested.json"},new byte[][]{mixed});
+        reject(new Work(){public void run()throws Exception{nova.decodeTransfer(nested,"batch");}},"nested ZIP");
         final byte[] dto=project(effect(animated)).getBytes("UTF-8");
         ok(nova.tryDecode(zip(new String[]{"manifesto.json","projeto.json","media/a.bin"},new byte[][]{"{}".getBytes("UTF-8"),dto,new byte[10]})).size()==1,"donor project ZIP with ignored media");
         ok(nova.tryDecode(zip(new String[]{"projeto-reserva.json"},new byte[][]{dto})).size()==1,"backup-only package");

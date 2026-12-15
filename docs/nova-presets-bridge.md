@@ -94,3 +94,13 @@ wiring checks and the packaged provider and AE import contracts. The AE reader's
 workspace virtualenv (the system interpreter lacks Pillow). These checks are **not Android UI/deserialization/render
 acceptance**. Device tap, import, native apply, preview, save/reopen and export
 still need to be verified.
+
+## Mixed preset ZIP follow-up (source, not packaged)
+
+The transfer source now dispatches supported Nova DTO JSON, native/AM XML,
+and the existing AE/Node JSON subset within the same bounded ZIP. The entire
+batch remains subject to native validation and additive confirmation; unknown
+members, nested ZIPs and unsupported parameters reject it. This is not a VEGAS,
+FFX, full AE or community importer. Nova project ZIP handling is unchanged.
+Until regenerated smali is compiled into a new APK, this improvement is not in
+v182 or any published app. Host tests cannot establish device compatibility.

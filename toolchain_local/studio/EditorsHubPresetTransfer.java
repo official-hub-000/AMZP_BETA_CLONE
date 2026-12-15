@@ -74,8 +74,7 @@ public final class EditorsHubPresetTransfer extends Activity {
             for(Uri uri:uris){if(cancelled.get())return;InputStream in=getContentResolver().openInputStream(uri);byte[] bytes;
                 try{bytes=EditorsHubPresetCodec.read(in,EditorsHubPresetCodec.MAX_TOTAL-total);}finally{if(in!=null)in.close();}
                 total+=bytes.length;
-                ArrayList<EditorsHubPresetCodec.Stack> decoded=nova.tryDecode(bytes);
-                if(decoded==null)decoded=EditorsHubPresetCodec.decode(bytes,"Imported preset");
+                ArrayList<EditorsHubPresetCodec.Stack> decoded=nova.decodeTransfer(bytes,"Imported preset");
                 stacks.addAll(decoded);if(stacks.size()>EditorsHubPresetCodec.MAX_STACKS)throw new IllegalArgumentException("A batch can contain at most 64 effect stacks");
             }
             for(EditorsHubPresetCodec.Stack stack:stacks){if(cancelled.get())return;EditorsHubPresetEngine.validate(stack);}

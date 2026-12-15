@@ -85,6 +85,31 @@ public final class EditorsHubNovaPresets {
         if(values instanceof List&&!((List<?>)values).isEmpty()&&((List<?>)values).get(0) instanceof Map&&((Map<?,?>)((List<?>)values).get(0)).containsKey("manifestId"))return decode(root,false);
         return null;
     }
+    /** Decode one document or a bounded mixed ZIP of supported effect-stack documents. */
+    public ArrayList<EditorsHubPresetCodec.Stack> decodeTransfer(byte[] data,String name)throws Exception {
+        ArrayList<EditorsHubPresetCodec.Stack> decoded=tryDecode(data);
+        if(decoded!=null)return decoded;
+        if(data.length<4||data[0]!='P'||data[1]!='K')return EditorsHubPresetCodec.decode(data,name);
+        ArrayList<EditorsHubPresetCodec.Stack> out=new ArrayList<EditorsHubPresetCodec.Stack>();
+        HashSet<String> names=new HashSet<String>();int count=0,total=0;ZipEntry entry;
+        ZipInputStream zip=new ZipInputStream(new ByteArrayInputStream(data));
+        try {while((entry=zip.getNextEntry())!=null) {
+            cancelled();if(++count>EditorsHubPresetCodec.MAX_ZIP_ENTRIES)throw bad("too many package entries");
+            String path=entry.getName();
+            if(path.startsWith("/")||path.indexOf('\\')>=0||path.matches("^[A-Za-z]:.*"))throw bad("unsafe package path");
+            for(String part:path.split("/"))if(part.equals(".."))throw bad("unsafe package path");
+            if(!names.add(path))throw bad("duplicate package path");
+            if(entry.isDirectory())continue;
+            String lower=path.toLowerCase(Locale.ROOT);
+            if(!lower.endsWith(".xml")&&!lower.endsWith(".ehpreset")&&!lower.endsWith(".json")&&!lower.endsWith(".nv"))throw bad("unsupported archive member");
+            byte[] member=EditorsHubPresetCodec.read(zip,Math.min(EditorsHubPresetCodec.MAX_BYTES,EditorsHubPresetCodec.MAX_TOTAL-total));total+=member.length;
+            if(member.length>=4&&member[0]=='P'&&member[1]=='K')throw bad("nested archives are not supported");
+            ArrayList<EditorsHubPresetCodec.Stack> part=tryDecode(member);
+            if(part==null)part=EditorsHubPresetCodec.decode(member,path);
+            out.addAll(part);if(out.size()>EditorsHubPresetCodec.MAX_STACKS)throw bad("too many effect stacks");
+        }}finally{zip.close();}
+        if(out.isEmpty())throw bad("ZIP has no presets");return out;
+    }
     private ArrayList<EditorsHubPresetCodec.Stack> decode(Map<?,?> root,boolean project)throws Exception {
         ArrayList<EditorsHubPresetCodec.Stack> out=new ArrayList<EditorsHubPresetCodec.Stack>();
         if(project) {

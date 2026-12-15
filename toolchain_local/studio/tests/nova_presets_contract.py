@@ -30,7 +30,7 @@ gallery=source('EditorsHubPresetGallery')
 for token in ['GridView','setNumColumns(2)','EditorsHubPresetGalleryModel.filter','getStringSet("favorites"','EditorsHubPresetTransfer.class','EditorsHubPresetEngine.validate(stack)','EditorsHubPresetEngine.apply(owner,stack)','EditorsHubPresetPreview.show(owner,stack)','store(owner).add(batch)']:
     check(token in gallery,'gallery connection: '+token)
 transfer=source('EditorsHubPresetTransfer')
-check(transfer.index('nova.tryDecode(bytes)')<transfer.index('EditorsHubPresetCodec.decode(bytes'), 'Nova ZIP/DTO dispatch precedes generic decoding')
+check('nova.decodeTransfer(bytes' in transfer and source('EditorsHubNovaPresets').index('tryDecode(data)') < source('EditorsHubNovaPresets').index('EditorsHubPresetCodec.decode(data,name)'), 'Nova ZIP/DTO dispatch precedes generic decoding')
 check(transfer.index('EditorsHubPresetEngine.validate(stack)')<transfer.index('confirm(stacks)'), 'native validation precedes confirmation')
 check('Intent.EXTRA_ALLOW_MULTIPLE,true' in transfer,'multi-select preserved')
 check('store(EditorsHubPresetTransfer.this).add(stacks,cancelled)' in transfer,'atomic cancellable existing store commit retained')
