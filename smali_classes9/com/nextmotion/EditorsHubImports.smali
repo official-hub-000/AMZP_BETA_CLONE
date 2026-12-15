@@ -271,30 +271,12 @@
 
     invoke-direct {v0, p0, v1, v2}, Lcom/nextmotion/EditorsHubSheet;-><init>(Landroid/app/Activity;Ljava/lang/String;Z)V
 
-    .line 18
-    const-string v1, "Photo, audio or video"
-
-    new-instance v2, Lcom/nextmotion/EditorsHubImports$1;
-
-    invoke-direct {v2, p1, p0}, Lcom/nextmotion/EditorsHubImports$1;-><init>(Lcom/nextmotion/EditorsHubImports$Actions;Lcom/alightcreative/app/motion/activities/main/MainActivity;)V
-
-    invoke-static {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubImports;->entry(Landroid/app/Activity;Lcom/nextmotion/EditorsHubSheet;Ljava/lang/String;Ljava/lang/Runnable;)V
-
     .line 19
     const-string v1, "Project XML"
 
     new-instance v2, Lcom/nextmotion/EditorsHubImports$2;
 
     invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubImports$2;-><init>(Lcom/alightcreative/app/motion/activities/main/MainActivity;)V
-
-    invoke-static {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubImports;->entry(Landroid/app/Activity;Lcom/nextmotion/EditorsHubSheet;Ljava/lang/String;Ljava/lang/Runnable;)V
-
-    .line 20
-    const-string v1, "Multiple projects / ZIP / RAR"
-
-    new-instance v2, Lcom/nextmotion/EditorsHubImports$3;
-
-    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubImports$3;-><init>(Lcom/alightcreative/app/motion/activities/main/MainActivity;)V
 
     invoke-static {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubImports;->entry(Landroid/app/Activity;Lcom/nextmotion/EditorsHubSheet;Ljava/lang/String;Ljava/lang/Runnable;)V
 
@@ -313,15 +295,6 @@
     new-instance v2, Lcom/nextmotion/EditorsHubImports$5;
 
     invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubImports$5;-><init>(Lcom/alightcreative/app/motion/activities/main/MainActivity;)V
-
-    invoke-static {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubImports;->entry(Landroid/app/Activity;Lcom/nextmotion/EditorsHubSheet;Ljava/lang/String;Ljava/lang/Runnable;)V
-
-    .line 23
-    const-string v1, "My effect presets / AM effect stacks"
-
-    new-instance v2, Lcom/nextmotion/EditorsHubImports$6;
-
-    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubImports$6;-><init>(Lcom/alightcreative/app/motion/activities/main/MainActivity;)V
 
     invoke-static {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubImports;->entry(Landroid/app/Activity;Lcom/nextmotion/EditorsHubSheet;Ljava/lang/String;Ljava/lang/Runnable;)V
 

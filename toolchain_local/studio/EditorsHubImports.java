@@ -9,18 +9,15 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import com.alightcreative.app.motion.activities.main.MainActivity;
 
-/** Six-entry import sheet; actual documents go to retained parsers, never a mock success. */
+/** Import sheet; actual documents go to retained parsers, never a mock success. */
 public final class EditorsHubImports {
     public interface Actions {void media();void project();}
     private EditorsHubImports(){}
     public static void show(final MainActivity owner,final Actions actions){
         final EditorsHubSheet sheet=new EditorsHubSheet(owner,"Import",false);
-        entry(owner,sheet,"Photo, audio or video",new Runnable(){public void run(){actions.media();EditorsHubFilePicker.open(owner,"media",false);}});
         entry(owner,sheet,"Project XML",new Runnable(){public void run(){EditorsHubFilePicker.open(owner,"xml",false);}});
-        entry(owner,sheet,"Multiple projects / ZIP / RAR",new Runnable(){public void run(){EditorsHubFilePicker.open(owner,"archive",false);}});
         entry(owner,sheet,"Project package",new Runnable(){public void run(){EditorsHubFilePicker.open(owner,"project",false);}});
         entry(owner,sheet,"Template via link",new Runnable(){public void run(){link(owner);}});
-        entry(owner,sheet,"My effect presets / AM effect stacks",new Runnable(){public void run(){EditorsHubToolRoutes.open(owner,"My effect presets");}});
         entry(owner,sheet,"Custom effect XML",new Runnable(){public void run(){EditorsHubEffectActivity.open(owner);}});
         sheet.show();
     }
