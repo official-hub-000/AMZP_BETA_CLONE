@@ -54,13 +54,7 @@ jobs:
             python -c "from pathlib import Path; t=Path('.local/compile.log').read_text()[-6000:].replace('%','%25').replace(chr(10),'%0A').replace(chr(13),'%0D'); print('::error::'+t)"
             exit 1
           fi
-      - name: Capture generated AE features smali
+      - name: Verify generated importer smali is committed
         run: |
-          python - <<'PYCODE'
-          from pathlib import Path
-          import gzip,base64
-          data=base64.b64encode(gzip.compress(Path('smali_classes9/com/nextmotion/EditorsHubAeFeatures.smali').read_bytes())).decode()
-          chunks=[data[i:i+3500] for i in range(0,len(data),3500)]
-          assert len(chunks)<=10
-          for i,chunk in enumerate(chunks): print(f'::notice title=AeFeaturesSmali-{i+1}-OF-{len(chunks)}::{chunk}')
-          PYCODE
+          git diff --exit-code -- 'smali_classes9/com/nextmotion/EditorsHubNodeGraph*.smali' 'smali_classes9/com/nextmotion/EditorsHubNodeJson*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeJsonTint*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeImport*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeProjectReader*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeFeatures*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeScene*.smali' 'smali_classes9/com/nextmotion/EditorsHubProviderMethods*.smali'
+          test -z "$(git ls-files --others --exclude-standard -- 'smali_classes9/com/nextmotion/EditorsHubNodeGraph*.smali' 'smali_classes9/com/nextmotion/EditorsHubNodeJson*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeJsonTint*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeImport*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeProjectReader*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeFeatures*.smali' 'smali_classes9/com/nextmotion/EditorsHubAeScene*.smali' 'smali_classes9/com/nextmotion/EditorsHubProviderMethods*.smali')"

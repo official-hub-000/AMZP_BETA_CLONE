@@ -27,7 +27,7 @@
 .end method
 
 .method public static affineRemap(Lcom/nextmotion/EditorsHubAeProjectReader$Property;DD)[D
-    .registers 20
+    .registers 18
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/io/IOException;
@@ -98,11 +98,11 @@
 
     const-wide v4, 0x3e7ad7f29abcaf48L    # 1.0E-7
 
-    add-double v4, v4, p1
+    add-double/2addr v4, p1
 
     cmpl-double v2, v2, v4
 
-    if-gtz v2, :cond_4e
+    if-gtz v2, :cond_4d
 
     iget-wide v2, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->time:D
 
@@ -112,9 +112,9 @@
 
     cmpg-double v2, v2, v4
 
-    if-gez v2, :cond_56
+    if-gez v2, :cond_55
 
-    :cond_4e
+    :cond_4d
     new-instance v0, Ljava/io/IOException;
 
     const-string v1, "remap keys do not cover visible span"
@@ -124,7 +124,7 @@
     throw v0
 
     .line 177
-    :cond_56
+    :cond_55
     iget-wide v2, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->time:D
 
     iget-wide v4, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->time:D
@@ -136,7 +136,7 @@
 
     cmpg-double v4, v2, v4
 
-    if-lez v4, :cond_6d
+    if-lez v4, :cond_6c
 
     iget-object v4, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->value:[D
 
@@ -144,7 +144,7 @@
 
     const/4 v5, 0x1
 
-    if-ne v4, v5, :cond_6d
+    if-ne v4, v5, :cond_6c
 
     iget-object v4, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->value:[D
 
@@ -152,9 +152,9 @@
 
     const/4 v5, 0x1
 
-    if-eq v4, v5, :cond_75
+    if-eq v4, v5, :cond_74
 
-    :cond_6d
+    :cond_6c
     new-instance v0, Ljava/io/IOException;
 
     const-string v1, "invalid remap key range"
@@ -164,7 +164,7 @@
     throw v0
 
     .line 179
-    :cond_75
+    :cond_74
     iget-object v1, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->value:[D
 
     const/4 v4, 0x0
@@ -182,19 +182,19 @@
     div-double/2addr v4, v2
 
     .line 180
-    const-wide v2, 0x3f50624dd2f1a9fcL    # 0.001
+    const-wide v1, 0x3f50624dd2f1a9fcL    # 0.001
 
-    cmpg-double v1, v4, v2
+    cmpg-double v1, v4, v1
 
-    if-ltz v1, :cond_90
+    if-ltz v1, :cond_8f
 
-    const-wide/high16 v2, 0x4059000000000000L    # 100.0
+    const-wide/high16 v1, 0x4059000000000000L    # 100.0
 
-    cmpl-double v1, v4, v2
+    cmpl-double v1, v4, v1
 
-    if-lez v1, :cond_98
+    if-lez v1, :cond_97
 
-    :cond_90
+    :cond_8f
     new-instance v0, Ljava/io/IOException;
 
     const-string v1, "freeze, reverse or out-of-range remap speed"
@@ -204,44 +204,46 @@
     throw v0
 
     .line 181
-    :cond_98
-    const-wide v2, -0x10000000000001L
+    :cond_97
+    const-wide v1, -0x10000000000001L
 
     .line 182
-    iget-object v1, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Property;->keys:Ljava/util/List;
+    iget-object v3, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Property;->keys:Ljava/util/List;
 
-    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v6
+
+    move-wide v2, v1
 
     :goto_a3
     invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-nez v1, :cond_cf
+    if-nez v1, :cond_d0
 
     .line 187
     iget-object v1, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->value:[D
 
     const/4 v2, 0x0
 
-    aget-wide v2, v1, v2
+    aget-wide v1, v1, v2
 
-    iget-wide v0, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->time:D
+    iget-wide v6, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->time:D
 
-    sub-double v0, p1, v0
+    sub-double v6, p1, v6
 
-    mul-double/2addr v0, v4
+    mul-double/2addr v6, v4
 
-    add-double/2addr v0, v2
+    add-double v0, v1, v6
 
     .line 188
     const-wide/16 v2, 0x0
 
     cmpg-double v2, v0, v2
 
-    if-ltz v2, :cond_c7
+    if-ltz v2, :cond_c8
 
     sub-double v2, p3, p1
 
@@ -253,9 +255,9 @@
 
     cmpl-double v2, v2, v6
 
-    if-lez v2, :cond_10f
+    if-lez v2, :cond_111
 
-    :cond_c7
+    :cond_c8
     new-instance v0, Ljava/io/IOException;
 
     const-string v1, "remap source time out of range"
@@ -265,7 +267,7 @@
     throw v0
 
     .line 182
-    :cond_cf
+    :cond_d0
     invoke-interface {v6}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v1
@@ -275,7 +277,7 @@
     .line 183
     iget-boolean v7, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->curved:Z
 
-    if-nez v7, :cond_104
+    if-nez v7, :cond_105
 
     iget-object v7, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->value:[D
 
@@ -283,13 +285,13 @@
 
     const/4 v8, 0x1
 
-    if-ne v7, v8, :cond_104
+    if-ne v7, v8, :cond_105
 
-    iget-wide v8, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->time:D
+    iget-wide v7, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->time:D
 
-    cmpg-double v2, v8, v2
+    cmpg-double v2, v7, v2
 
-    if-lez v2, :cond_104
+    if-lez v2, :cond_105
 
     iget-object v2, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->value:[D
 
@@ -301,32 +303,32 @@
 
     const/4 v8, 0x0
 
-    aget-wide v8, v7, v8
+    aget-wide v7, v7, v8
 
-    iget-wide v10, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->time:D
+    iget-wide v9, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->time:D
 
-    iget-wide v12, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->time:D
+    iget-wide v11, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->time:D
 
-    sub-double/2addr v10, v12
+    sub-double/2addr v9, v11
 
-    mul-double/2addr v10, v4
+    mul-double/2addr v9, v4
 
-    add-double/2addr v8, v10
+    add-double/2addr v7, v9
 
-    sub-double/2addr v2, v8
+    sub-double/2addr v2, v7
 
     invoke-static {v2, v3}, Ljava/lang/Math;->abs(D)D
 
     move-result-wide v2
 
-    const-wide v8, 0x3e7ad7f29abcaf48L    # 1.0E-7
+    const-wide v7, 0x3e7ad7f29abcaf48L    # 1.0E-7
 
-    cmpl-double v2, v2, v8
+    cmpl-double v2, v2, v7
 
-    if-lez v2, :cond_10c
+    if-lez v2, :cond_10d
 
     .line 184
-    :cond_104
+    :cond_105
     new-instance v0, Ljava/io/IOException;
 
     const-string v1, "non-affine, hold or curved remap"
@@ -336,13 +338,15 @@
     throw v0
 
     .line 185
-    :cond_10c
-    iget-wide v2, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->time:D
+    :cond_10d
+    iget-wide v1, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->time:D
+
+    move-wide v2, v1
 
     goto :goto_a3
 
     .line 189
-    :cond_10f
+    :cond_111
     const/4 v2, 0x2
 
     new-array v2, v2, [D
@@ -359,7 +363,7 @@
 .end method
 
 .method private static color([D)Ljava/lang/String;
-    .registers 9
+    .registers 8
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/io/IOException;
@@ -403,19 +407,19 @@
 
     .line 47
     :cond_18
-    aget-wide v4, p0, v0
+    aget-wide v3, p0, v0
 
-    const-wide/16 v6, 0x0
+    const-wide/16 v5, 0x0
 
-    cmpg-double v3, v4, v6
+    cmpg-double v3, v3, v5
 
     if-ltz v3, :cond_28
 
-    aget-wide v4, p0, v0
+    aget-wide v3, p0, v0
 
-    const-wide/high16 v6, 0x3ff0000000000000L    # 1.0
+    const-wide/high16 v5, 0x3ff0000000000000L    # 1.0
 
-    cmpl-double v3, v4, v6
+    cmpl-double v3, v3, v5
 
     if-lez v3, :cond_30
 
@@ -436,17 +440,17 @@
 
     shl-int/lit8 v2, v2, 0x8
 
-    aget-wide v4, p0, v0
+    aget-wide v3, p0, v0
 
-    const-wide v6, 0x406fe00000000000L    # 255.0
+    const-wide v5, 0x406fe00000000000L    # 255.0
 
-    mul-double/2addr v4, v6
+    mul-double/2addr v3, v5
 
-    invoke-static {v4, v5}, Ljava/lang/Math;->round(D)J
+    invoke-static {v3, v4}, Ljava/lang/Math;->round(D)J
 
-    move-result-wide v4
+    move-result-wide v3
 
-    long-to-int v3, v4
+    long-to-int v3, v3
 
     or-int/2addr v2, v3
 
@@ -572,9 +576,9 @@
 
     const/4 v9, 0x1
 
-    const-wide/high16 v4, 0x4059000000000000L    # 100.0
+    const-wide/high16 v3, 0x4059000000000000L    # 100.0
 
-    const-wide/16 v6, 0x0
+    const-wide/16 v5, 0x0
 
     .line 160
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->children:Ljava/util/List;
@@ -623,26 +627,26 @@
     if-eqz v1, :cond_45
 
     :cond_2d
-    move-wide v2, v6
+    move-wide v1, v5
 
-    move v1, v8
+    move v7, v8
 
     .line 167
     :goto_2f
-    invoke-static {v0, v1, p1}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
+    invoke-static {v0, v7, p1}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
 
-    move-result-object v1
+    move-result-object v7
 
-    array-length v11, v1
+    array-length v11, v7
 
     const/4 v0, 0x0
 
     :goto_35
     if-ge v0, v11, :cond_c
 
-    aget-wide v12, v1, v0
+    aget-wide v12, v7, v0
 
-    cmpl-double v12, v12, v2
+    cmpl-double v12, v12, v1
 
     if-eqz v12, :cond_88
 
@@ -666,9 +670,9 @@
 
     if-eqz v1, :cond_52
 
-    move-wide v2, v4
+    move-wide v1, v3
 
-    move v1, v8
+    move v7, v8
 
     goto :goto_2f
 
@@ -684,9 +688,9 @@
 
     if-eqz v1, :cond_5f
 
-    move-wide v2, v4
+    move-wide v1, v3
 
-    move v1, v9
+    move v7, v9
 
     goto :goto_2f
 
@@ -723,9 +727,9 @@
     if-eqz v1, :cond_80
 
     :cond_7d
-    move-wide v2, v6
+    move-wide v1, v5
 
-    move v1, v9
+    move v7, v9
 
     goto :goto_2f
 
@@ -1233,7 +1237,7 @@
 .end method
 
 .method public static tint(Lcom/nextmotion/EditorsHubAeProjectReader$Node;Ljava/util/Set;)Ljava/lang/String;
-    .registers 13
+    .registers 12
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -1253,9 +1257,9 @@
     .end annotation
 
     .prologue
-    const/4 v10, 0x4
+    const/4 v9, 0x4
 
-    const-wide/16 v8, 0x0
+    const-wide/16 v7, 0x0
 
     const/4 v3, 0x1
 
@@ -1384,9 +1388,9 @@
 
     move-result-object v5
 
-    aget-wide v6, v5, v2
+    aget-wide v5, v5, v2
 
-    cmpl-double v5, v6, v8
+    cmpl-double v5, v5, v7
 
     if-eqz v5, :cond_1e
 
@@ -1424,7 +1428,7 @@
 
     move-result-object v0
 
-    invoke-static {v0, v10, p1}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
+    invoke-static {v0, v9, p1}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
 
     move-result-object v0
 
@@ -1439,7 +1443,7 @@
 
     move-result-object v1
 
-    invoke-static {v1, v10, p1}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
+    invoke-static {v1, v9, p1}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
 
     move-result-object v1
 
@@ -1461,7 +1465,7 @@
     aget-wide v4, v4, v2
 
     .line 67
-    cmpg-double v6, v4, v8
+    cmpg-double v6, v4, v7
 
     if-ltz v6, :cond_bd
 
@@ -1589,87 +1593,233 @@
 
     .prologue
     .line 90
-    const/4 v2, 0x0
+    const/4 v1, 0x0
 
     .line 91
     move-object/from16 v0, p0
 
-    iget-object v3, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->properties:Ljava/util/List;
+    iget-object v2, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->properties:Ljava/util/List;
 
-    invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
-    move-result-object v4
+    move-result-object v3
 
-    move-object v3, v2
+    move-object v2, v1
 
     :cond_a
     :goto_a
-    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
 
-    move-result v2
+    move-result v1
 
-    if-nez v2, :cond_1e
+    if-nez v1, :cond_1e
 
     .line 92
-    if-eqz v3, :cond_16
+    if-eqz v2, :cond_16
 
-    iget-boolean v2, v3, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->enabled:Z
+    iget-boolean v1, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->enabled:Z
 
-    if-nez v2, :cond_30
+    if-nez v1, :cond_30
 
     :cond_16
-    new-instance v2, Ljava/io/IOException;
+    new-instance v1, Ljava/io/IOException;
 
-    const-string v3, "no enabled vector contents decoded"
+    const-string v2, "no enabled vector contents decoded"
 
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+    invoke-direct {v1, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
-    throw v2
+    throw v1
 
     .line 91
     :cond_1e
-    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    move-result-object v2
+    move-result-object v1
 
-    check-cast v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;
+    check-cast v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;
 
-    const-string v5, "ADBE Root Vectors Group"
+    const-string v4, "ADBE Root Vectors Group"
 
-    iget-object v6, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
+    iget-object v5, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
 
-    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v4, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v5
+    move-result v4
 
-    if-eqz v5, :cond_a
+    if-eqz v4, :cond_a
 
-    move-object v3, v2
+    move-object v2, v1
 
     goto :goto_a
 
     .line 93
     :cond_30
-    iget-object v3, v3, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->children:Ljava/util/List;
+    iget-object v2, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->children:Ljava/util/List;
 
     .line 94
-    invoke-interface {v3}, Ljava/util/List;->size()I
+    invoke-interface {v2}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    const/4 v3, 0x1
+
+    if-ne v1, v3, :cond_d2
+
+    const-string v3, "ADBE Vector Group"
+
+    const/4 v1, 0x0
+
+    invoke-interface {v2, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;
+
+    iget-object v1, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
+
+    invoke-virtual {v3, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_d2
+
+    .line 95
+    const/4 v1, 0x0
+
+    invoke-interface {v2, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;
+
+    .line 96
+    iget-boolean v2, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->enabled:Z
+
+    if-nez v2, :cond_5d
+
+    new-instance v1, Ljava/io/IOException;
+
+    const-string v2, "disabled vector group"
+
+    invoke-direct {v1, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v1
+
+    .line 97
+    :cond_5d
+    iget-object v2, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->children:Ljava/util/List;
+
+    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v3
+
+    :cond_63
+    :goto_63
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
-    const/4 v4, 0x1
+    if-nez v2, :cond_7d
 
-    if-ne v2, v4, :cond_d2
+    .line 104
+    const-string v2, "ADBE Vectors Group"
 
-    const-string v4, "ADBE Vector Group"
+    invoke-virtual {v1, v2}, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->child(Ljava/lang/String;)Lcom/nextmotion/EditorsHubAeProjectReader$Node;
 
-    const/4 v2, 0x0
+    move-result-object v1
 
-    invoke-interface {v3, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    .line 105
+    if-eqz v1, :cond_75
+
+    iget-boolean v2, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->enabled:Z
+
+    if-nez v2, :cond_cf
+
+    :cond_75
+    new-instance v1, Ljava/io/IOException;
+
+    const-string v2, "no enabled vector group contents"
+
+    invoke-direct {v1, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v1
+
+    .line 97
+    :cond_7d
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v2
 
     check-cast v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;
+
+    .line 98
+    const-string v4, "ADBE Vector Transform Group"
+
+    iget-object v5, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
+
+    invoke-virtual {v4, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_93
+
+    move-object/from16 v0, p1
+
+    invoke-static {v2, v0}, Lcom/nextmotion/EditorsHubAeFeatures;->identity(Lcom/nextmotion/EditorsHubAeProjectReader$Node;Ljava/util/Set;)V
+
+    goto :goto_63
+
+    .line 99
+    :cond_93
+    const-string v4, "ADBE Vector Blend Mode"
+
+    iget-object v5, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
+
+    invoke-virtual {v4, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_ad
+
+    const/4 v4, 0x1
+
+    move-object/from16 v0, p1
+
+    invoke-static {v2, v4, v0}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
+
+    move-result-object v4
+
+    const/4 v5, 0x0
+
+    aget-wide v4, v4, v5
+
+    const-wide/high16 v6, 0x3ff0000000000000L    # 1.0
+
+    cmpl-double v4, v4, v6
+
+    if-eqz v4, :cond_63
+
+    .line 101
+    :cond_ad
+    const-string v4, "ADBE Vector Materials Group"
+
+    iget-object v5, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
+
+    invoke-virtual {v4, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_bd
+
+    move-object/from16 v0, p0
+
+    iget-boolean v4, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->is3d:Z
+
+    if-eqz v4, :cond_63
+
+    .line 102
+    :cond_bd
+    const-string v4, "ADBE Vectors Group"
 
     iget-object v2, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
 
@@ -1677,354 +1827,241 @@
 
     move-result v2
 
-    if-eqz v2, :cond_d2
+    if-nez v2, :cond_63
 
-    .line 95
-    const/4 v2, 0x0
+    new-instance v1, Ljava/io/IOException;
 
-    invoke-interface {v3, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    const-string v2, "unsupported vector group option"
 
-    move-result-object v2
+    invoke-direct {v1, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
-    check-cast v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;
-
-    .line 96
-    iget-boolean v3, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->enabled:Z
-
-    if-nez v3, :cond_5d
-
-    new-instance v2, Ljava/io/IOException;
-
-    const-string v3, "disabled vector group"
-
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
-
-    throw v2
-
-    .line 97
-    :cond_5d
-    iget-object v3, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->children:Ljava/util/List;
-
-    invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-
-    move-result-object v4
-
-    :cond_63
-    :goto_63
-    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v3
-
-    if-nez v3, :cond_7d
-
-    .line 104
-    const-string v3, "ADBE Vectors Group"
-
-    invoke-virtual {v2, v3}, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->child(Ljava/lang/String;)Lcom/nextmotion/EditorsHubAeProjectReader$Node;
-
-    move-result-object v2
-
-    .line 105
-    if-eqz v2, :cond_75
-
-    iget-boolean v3, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->enabled:Z
-
-    if-nez v3, :cond_cf
-
-    :cond_75
-    new-instance v2, Ljava/io/IOException;
-
-    const-string v3, "no enabled vector group contents"
-
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
-
-    throw v2
-
-    .line 97
-    :cond_7d
-    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v3
-
-    check-cast v3, Lcom/nextmotion/EditorsHubAeProjectReader$Node;
-
-    .line 98
-    const-string v5, "ADBE Vector Transform Group"
-
-    iget-object v6, v3, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
-
-    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v5
-
-    if-eqz v5, :cond_93
-
-    move-object/from16 v0, p1
-
-    invoke-static {v3, v0}, Lcom/nextmotion/EditorsHubAeFeatures;->identity(Lcom/nextmotion/EditorsHubAeProjectReader$Node;Ljava/util/Set;)V
-
-    goto :goto_63
-
-    .line 99
-    :cond_93
-    const-string v5, "ADBE Vector Blend Mode"
-
-    iget-object v6, v3, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
-
-    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v5
-
-    if-eqz v5, :cond_ad
-
-    const/4 v5, 0x1
-
-    move-object/from16 v0, p1
-
-    invoke-static {v3, v5, v0}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
-
-    move-result-object v5
-
-    const/4 v6, 0x0
-
-    aget-wide v6, v5, v6
-
-    const-wide/high16 v8, 0x3ff0000000000000L    # 1.0
-
-    cmpl-double v5, v6, v8
-
-    if-eqz v5, :cond_63
-
-    .line 101
-    :cond_ad
-    const-string v5, "ADBE Vector Materials Group"
-
-    iget-object v6, v3, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
-
-    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v5
-
-    if-eqz v5, :cond_bd
-
-    move-object/from16 v0, p0
-
-    iget-boolean v5, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->is3d:Z
-
-    if-eqz v5, :cond_63
-
-    .line 102
-    :cond_bd
-    const-string v5, "ADBE Vectors Group"
-
-    iget-object v3, v3, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
-
-    invoke-virtual {v5, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-nez v3, :cond_63
-
-    new-instance v2, Ljava/io/IOException;
-
-    const-string v3, "unsupported vector group option"
-
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
-
-    throw v2
+    throw v1
 
     .line 105
     :cond_cf
-    iget-object v2, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->children:Ljava/util/List;
+    iget-object v1, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->children:Ljava/util/List;
 
-    move-object v3, v2
+    move-object v2, v1
 
     .line 107
     :cond_d2
-    const/4 v5, 0x0
+    const/4 v3, 0x0
 
-    const/4 v2, 0x0
+    const/4 v1, 0x0
 
     .line 108
-    invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
-    move-result-object v6
+    move-result-object v5
 
-    move-object v4, v2
+    move-object v4, v3
 
-    :goto_d9
-    invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
+    move-object v3, v1
 
-    move-result v2
+    :goto_da
+    invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
 
-    if-nez v2, :cond_f9
+    move-result v1
+
+    if-nez v1, :cond_fa
 
     .line 114
-    if-eqz v5, :cond_f1
+    if-eqz v4, :cond_f2
 
-    if-eqz v4, :cond_f1
+    if-eqz v3, :cond_f2
 
-    invoke-interface {v3}, Ljava/util/List;->size()I
+    invoke-interface {v2}, Ljava/util/List;->size()I
 
-    move-result v2
+    move-result v1
 
-    const/4 v6, 0x2
+    const/4 v5, 0x2
 
-    if-ne v2, v6, :cond_f1
+    if-ne v1, v5, :cond_f2
 
-    const/4 v2, 0x0
+    const/4 v1, 0x0
 
-    invoke-interface {v3, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    invoke-interface {v2, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    move-result-object v2
+    move-result-object v1
 
-    if-eq v2, v5, :cond_139
+    if-eq v1, v4, :cond_13a
 
-    :cond_f1
-    new-instance v2, Ljava/io/IOException;
+    :cond_f2
+    new-instance v1, Ljava/io/IOException;
 
-    const-string v3, "requires one primitive and one fill"
+    const-string v2, "requires one primitive and one fill"
 
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+    invoke-direct {v1, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
-    throw v2
+    throw v1
 
     .line 108
-    :cond_f9
-    invoke-interface {v6}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    :cond_fa
+    invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    move-result-object v2
+    move-result-object v1
 
-    check-cast v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;
+    check-cast v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;
 
     .line 109
-    iget-boolean v7, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->enabled:Z
+    iget-boolean v6, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->enabled:Z
 
-    if-nez v7, :cond_10b
+    if-nez v6, :cond_10c
 
-    new-instance v2, Ljava/io/IOException;
+    new-instance v1, Ljava/io/IOException;
 
-    const-string v3, "disabled vector operator"
+    const-string v2, "disabled vector operator"
 
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+    invoke-direct {v1, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
-    throw v2
+    throw v1
 
     .line 110
-    :cond_10b
-    const-string v7, "ADBE Vector Shape - Rect"
+    :cond_10c
+    const-string v6, "ADBE Vector Shape - Rect"
 
-    iget-object v8, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
+    iget-object v7, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
 
-    invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v7
-
-    if-nez v7, :cond_11f
-
-    const-string v7, "ADBE Vector Shape - Ellipse"
-
-    iget-object v8, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
-
-    invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v7
-
-    if-eqz v7, :cond_123
-
-    :cond_11f
-    if-nez v5, :cond_123
-
-    move-object v5, v2
-
-    goto :goto_d9
-
-    .line 111
-    :cond_123
-    const-string v7, "ADBE Vector Graphic - Fill"
-
-    iget-object v8, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
-
-    invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v7
-
-    if-eqz v7, :cond_131
-
-    if-nez v4, :cond_131
-
-    move-object v4, v2
-
-    goto :goto_d9
-
-    .line 112
-    :cond_131
-    new-instance v2, Ljava/io/IOException;
-
-    const-string v3, "requires one primitive and one fill without modifiers"
-
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
-
-    throw v2
-
-    .line 115
-    :cond_139
-    const-string v2, "ADBE Vector Shape - Ellipse"
-
-    iget-object v3, v5, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
-
-    invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v6, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v6
 
+    if-nez v6, :cond_120
+
+    const-string v6, "ADBE Vector Shape - Ellipse"
+
+    iget-object v7, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
+
+    invoke-virtual {v6, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_124
+
+    :cond_120
+    if-nez v4, :cond_124
+
+    move-object v4, v1
+
+    goto :goto_da
+
+    .line 111
+    :cond_124
+    const-string v6, "ADBE Vector Graphic - Fill"
+
+    iget-object v7, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
+
+    invoke-virtual {v6, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_132
+
+    if-nez v3, :cond_132
+
+    move-object v3, v1
+
+    goto :goto_da
+
+    .line 112
+    :cond_132
+    new-instance v1, Ljava/io/IOException;
+
+    const-string v2, "requires one primitive and one fill without modifiers"
+
+    invoke-direct {v1, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v1
+
+    .line 115
+    :cond_13a
+    const-string v1, "ADBE Vector Shape - Ellipse"
+
+    iget-object v2, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
     .line 116
-    if-eqz v6, :cond_1c6
+    if-eqz v5, :cond_1c7
 
-    const-string v2, "ADBE Vector Ellipse "
+    const-string v1, "ADBE Vector Ellipse "
 
-    move-object v3, v2
+    move-object v2, v1
 
     .line 117
-    :goto_146
-    iget-object v2, v5, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->children:Ljava/util/List;
+    :goto_147
+    iget-object v1, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->children:Ljava/util/List;
 
-    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
-    move-result-object v7
+    move-result-object v6
 
-    :cond_14c
-    invoke-interface {v7}, Ljava/util/Iterator;->hasNext()Z
+    :cond_14d
+    invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
 
-    move-result v2
+    move-result v1
 
-    if-nez v2, :cond_1cb
+    if-nez v1, :cond_1cc
 
     .line 123
-    iget-object v2, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->children:Ljava/util/List;
+    iget-object v1, v3, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->children:Ljava/util/List;
 
-    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
-    move-result-object v7
+    move-result-object v6
 
-    :cond_158
-    invoke-interface {v7}, Ljava/util/Iterator;->hasNext()Z
+    :cond_159
+    invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
 
-    move-result v2
+    move-result v1
 
-    if-nez v2, :cond_256
+    if-nez v1, :cond_257
 
     .line 130
-    new-instance v2, Ljava/lang/StringBuilder;
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-static {v3}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v2}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
-    move-result-object v7
+    move-result-object v6
 
-    invoke-direct {v2, v7}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-direct {v1, v6}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    const-string v7, "Size"
+    const-string v6, "Size"
 
-    invoke-virtual {v2, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v4, v1}, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->child(Ljava/lang/String;)Lcom/nextmotion/EditorsHubAeProjectReader$Node;
+
+    move-result-object v1
+
+    const/4 v6, 0x2
+
+    move-object/from16 v0, p1
+
+    invoke-static {v1, v6, v0}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
+
+    move-result-object v1
+
+    .line 131
+    new-instance v6, Ljava/lang/StringBuilder;
+
+    invoke-static {v2}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-direct {v6, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    const-string v2, "Position"
+
+    invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
@@ -2032,850 +2069,819 @@
 
     move-result-object v2
 
-    invoke-virtual {v5, v2}, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->child(Ljava/lang/String;)Lcom/nextmotion/EditorsHubAeProjectReader$Node;
+    invoke-virtual {v4, v2}, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->child(Ljava/lang/String;)Lcom/nextmotion/EditorsHubAeProjectReader$Node;
 
     move-result-object v2
 
-    const/4 v7, 0x2
+    const/4 v4, 0x2
 
     move-object/from16 v0, p1
 
-    invoke-static {v2, v7, v0}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
+    invoke-static {v2, v4, v0}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
 
     move-result-object v2
-
-    .line 131
-    new-instance v7, Ljava/lang/StringBuilder;
-
-    invoke-static {v3}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-direct {v7, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    const-string v3, "Position"
-
-    invoke-virtual {v7, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-virtual {v5, v3}, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->child(Ljava/lang/String;)Lcom/nextmotion/EditorsHubAeProjectReader$Node;
-
-    move-result-object v3
-
-    const/4 v5, 0x2
-
-    move-object/from16 v0, p1
-
-    invoke-static {v3, v5, v0}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
-
-    move-result-object v3
 
     .line 132
-    const/4 v5, 0x0
+    const/4 v4, 0x0
 
-    aget-wide v8, v2, v5
+    aget-wide v6, v1, v4
 
-    const-wide/16 v10, 0x0
+    const-wide/16 v8, 0x0
 
-    cmpg-double v5, v8, v10
+    cmpg-double v4, v6, v8
 
-    if-lez v5, :cond_1be
+    if-lez v4, :cond_1bf
 
-    const/4 v5, 0x1
+    const/4 v4, 0x1
 
-    aget-wide v8, v2, v5
+    aget-wide v6, v1, v4
 
-    const-wide/16 v10, 0x0
+    const-wide/16 v8, 0x0
 
-    cmpg-double v5, v8, v10
+    cmpg-double v4, v6, v8
 
-    if-lez v5, :cond_1be
+    if-lez v4, :cond_1bf
 
-    const/4 v5, 0x0
+    const/4 v4, 0x0
 
-    aget-wide v8, v2, v5
+    aget-wide v6, v1, v4
 
-    const-wide/high16 v10, 0x40e0000000000000L    # 32768.0
+    const-wide/high16 v8, 0x40e0000000000000L    # 32768.0
 
-    cmpl-double v5, v8, v10
+    cmpl-double v4, v6, v8
 
-    if-gtz v5, :cond_1be
+    if-gtz v4, :cond_1bf
 
-    const/4 v5, 0x1
+    const/4 v4, 0x1
 
-    aget-wide v8, v2, v5
+    aget-wide v6, v1, v4
 
-    const-wide/high16 v10, 0x40e0000000000000L    # 32768.0
+    const-wide/high16 v8, 0x40e0000000000000L    # 32768.0
 
-    cmpl-double v5, v8, v10
+    cmpl-double v4, v6, v8
 
-    if-lez v5, :cond_2c6
+    if-lez v4, :cond_2c7
 
-    :cond_1be
-    new-instance v2, Ljava/io/IOException;
+    :cond_1bf
+    new-instance v1, Ljava/io/IOException;
 
-    const-string v3, "invalid primitive size"
+    const-string v2, "invalid primitive size"
 
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+    invoke-direct {v1, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
-    throw v2
+    throw v1
 
     .line 116
-    :cond_1c6
-    const-string v2, "ADBE Vector Rect "
+    :cond_1c7
+    const-string v1, "ADBE Vector Rect "
 
-    move-object v3, v2
+    move-object v2, v1
 
-    goto/16 :goto_146
+    goto/16 :goto_147
 
     .line 117
-    :cond_1cb
-    invoke-interface {v7}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    :cond_1cc
+    invoke-interface {v6}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    move-result-object v2
+    move-result-object v1
 
-    check-cast v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;
+    check-cast v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;
 
     .line 118
-    iget-object v8, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
+    iget-object v7, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
 
-    new-instance v9, Ljava/lang/StringBuilder;
+    new-instance v8, Ljava/lang/StringBuilder;
 
-    invoke-static {v3}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v10
-
-    invoke-direct {v9, v10}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    const-string v10, "Size"
-
-    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {v2}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v9
 
-    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-direct {v8, v9}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    const-string v9, "Size"
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-nez v7, :cond_14d
+
+    iget-object v7, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
+
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-static {v2}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v9
 
-    invoke-virtual {v8, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-direct {v8, v9}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    move-result v8
+    const-string v9, "Position"
 
-    if-nez v8, :cond_14c
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v8, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
+    move-result-object v8
 
-    new-instance v9, Ljava/lang/StringBuilder;
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-static {v3}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+    move-result-object v8
 
-    move-result-object v10
+    invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    invoke-direct {v9, v10}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    move-result v7
 
-    const-string v10, "Position"
-
-    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v9
-
-    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v9
-
-    invoke-virtual {v8, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v8
-
-    if-nez v8, :cond_14c
+    if-nez v7, :cond_14d
 
     .line 119
-    if-nez v6, :cond_234
+    if-nez v5, :cond_235
 
-    iget-object v8, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
+    iget-object v7, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
 
-    new-instance v9, Ljava/lang/StringBuilder;
+    new-instance v8, Ljava/lang/StringBuilder;
 
-    invoke-static {v3}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v10
-
-    invoke-direct {v9, v10}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    const-string v10, "Roundness"
-
-    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {v2}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v9
 
-    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-direct {v8, v9}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    move-result-object v9
+    const-string v9, "Roundness"
 
-    invoke-virtual {v8, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v8
-
-    if-eqz v8, :cond_234
-
-    const/4 v8, 0x1
-
-    move-object/from16 v0, p1
-
-    invoke-static {v2, v8, v0}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v8
 
-    const/4 v9, 0x0
-
-    aget-wide v8, v8, v9
-
-    const-wide/16 v10, 0x0
-
-    cmpl-double v8, v8, v10
-
-    if-eqz v8, :cond_14c
-
-    .line 120
-    :cond_234
-    iget-object v8, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
-
-    const-string v9, "ADBE Vector Shape Direction"
-
-    invoke-virtual {v8, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v8
-
-    if-eqz v8, :cond_24e
-
-    const/4 v8, 0x1
-
-    move-object/from16 v0, p1
-
-    invoke-static {v2, v8, v0}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
-
-    move-result-object v2
-
-    const/4 v8, 0x0
-
-    aget-wide v8, v2, v8
-
-    const-wide/high16 v10, 0x3ff0000000000000L    # 1.0
-
-    cmpl-double v2, v8, v10
-
-    if-eqz v2, :cond_14c
-
-    .line 121
-    :cond_24e
-    new-instance v2, Ljava/io/IOException;
-
-    const-string v3, "unsupported primitive option"
-
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
-
-    throw v2
-
-    .line 123
-    :cond_256
-    invoke-interface {v7}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;
-
-    .line 124
-    iget-object v8, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
-
-    const-string v9, "ADBE Vector Fill Color"
-
-    invoke-virtual {v8, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v8
-
-    if-nez v8, :cond_158
-
-    iget-object v8, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
-
-    const-string v9, "ADBE Vector Fill Opacity"
-
-    invoke-virtual {v8, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v8
-
-    if-nez v8, :cond_158
-
-    .line 125
-    iget-object v8, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
-
-    const-string v9, "ADBE Vector Fill Rule"
-
-    invoke-virtual {v8, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v8
-
-    if-eqz v8, :cond_28a
-
-    const/4 v8, 0x1
-
-    move-object/from16 v0, p1
-
-    invoke-static {v2, v8, v0}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v8
 
-    const/4 v9, 0x0
+    invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    aget-wide v8, v8, v9
+    move-result v7
 
-    const-wide/high16 v10, 0x3ff0000000000000L    # 1.0
-
-    cmpl-double v8, v8, v10
-
-    if-eqz v8, :cond_158
-
-    .line 126
-    :cond_28a
-    iget-object v8, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
-
-    const-string v9, "ADBE Vector Blend Mode"
-
-    invoke-virtual {v8, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v8
-
-    if-eqz v8, :cond_2a4
-
-    const/4 v8, 0x1
-
-    move-object/from16 v0, p1
-
-    invoke-static {v2, v8, v0}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
-
-    move-result-object v8
-
-    const/4 v9, 0x0
-
-    aget-wide v8, v8, v9
-
-    const-wide/high16 v10, 0x3ff0000000000000L    # 1.0
-
-    cmpl-double v8, v8, v10
-
-    if-eqz v8, :cond_158
-
-    .line 127
-    :cond_2a4
-    iget-object v8, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
-
-    const-string v9, "ADBE Vector Composite Order"
-
-    invoke-virtual {v8, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v8
-
-    if-eqz v8, :cond_2be
-
-    const/4 v8, 0x1
-
-    move-object/from16 v0, p1
-
-    invoke-static {v2, v8, v0}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
-
-    move-result-object v2
-
-    const/4 v8, 0x0
-
-    aget-wide v8, v2, v8
-
-    const-wide/high16 v10, 0x3ff0000000000000L    # 1.0
-
-    cmpl-double v2, v8, v10
-
-    if-eqz v2, :cond_158
-
-    .line 128
-    :cond_2be
-    new-instance v2, Ljava/io/IOException;
-
-    const-string v3, "unsupported fill option"
-
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
-
-    throw v2
-
-    .line 133
-    :cond_2c6
-    new-instance v5, Lcom/nextmotion/EditorsHubAeFeatures$VectorShape;
-
-    invoke-direct {v5}, Lcom/nextmotion/EditorsHubAeFeatures$VectorShape;-><init>()V
-
-    .line 134
-    const-string v7, "ADBE Vector Fill Color"
-
-    invoke-virtual {v4, v7}, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->child(Ljava/lang/String;)Lcom/nextmotion/EditorsHubAeProjectReader$Node;
-
-    move-result-object v7
-
-    const/4 v8, 0x4
-
-    move-object/from16 v0, p1
-
-    invoke-static {v7, v8, v0}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
-
-    move-result-object v7
-
-    .line 135
-    const/4 v8, 0x3
-
-    aget-wide v8, v7, v8
-
-    const-wide/high16 v10, 0x3ff0000000000000L    # 1.0
-
-    cmpl-double v8, v8, v10
-
-    if-eqz v8, :cond_2e9
-
-    new-instance v2, Ljava/io/IOException;
-
-    const-string v3, "translucent fill color not yet mapped"
-
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
-
-    throw v2
-
-    .line 136
-    :cond_2e9
-    invoke-static {v7}, Lcom/nextmotion/EditorsHubAeFeatures;->color([D)Ljava/lang/String;
-
-    move-result-object v7
-
-    iput-object v7, v5, Lcom/nextmotion/EditorsHubAeFeatures$VectorShape;->fill:Ljava/lang/String;
-
-    .line 137
-    const-string v7, "ADBE Vector Fill Opacity"
-
-    invoke-virtual {v4, v7}, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->child(Ljava/lang/String;)Lcom/nextmotion/EditorsHubAeProjectReader$Node;
-
-    move-result-object v4
+    if-eqz v7, :cond_235
 
     const/4 v7, 0x1
 
     move-object/from16 v0, p1
 
-    invoke-static {v4, v7, v0}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
+    invoke-static {v1, v7, v0}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
 
-    move-result-object v4
+    move-result-object v7
+
+    const/4 v8, 0x0
+
+    aget-wide v7, v7, v8
+
+    const-wide/16 v9, 0x0
+
+    cmpl-double v7, v7, v9
+
+    if-eqz v7, :cond_14d
+
+    .line 120
+    :cond_235
+    iget-object v7, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
+
+    const-string v8, "ADBE Vector Shape Direction"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_24f
+
+    const/4 v7, 0x1
+
+    move-object/from16 v0, p1
+
+    invoke-static {v1, v7, v0}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
+
+    move-result-object v1
 
     const/4 v7, 0x0
 
-    aget-wide v8, v4, v7
+    aget-wide v7, v1, v7
 
-    const-wide/high16 v10, 0x4059000000000000L    # 100.0
+    const-wide/high16 v9, 0x3ff0000000000000L    # 1.0
 
-    div-double/2addr v8, v10
+    cmpl-double v1, v7, v9
 
-    iput-wide v8, v5, Lcom/nextmotion/EditorsHubAeFeatures$VectorShape;->opacity:D
+    if-eqz v1, :cond_14d
+
+    .line 121
+    :cond_24f
+    new-instance v1, Ljava/io/IOException;
+
+    const-string v2, "unsupported primitive option"
+
+    invoke-direct {v1, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v1
+
+    .line 123
+    :cond_257
+    invoke-interface {v6}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;
+
+    .line 124
+    iget-object v7, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
+
+    const-string v8, "ADBE Vector Fill Color"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-nez v7, :cond_159
+
+    iget-object v7, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
+
+    const-string v8, "ADBE Vector Fill Opacity"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-nez v7, :cond_159
+
+    .line 125
+    iget-object v7, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
+
+    const-string v8, "ADBE Vector Fill Rule"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_28b
+
+    const/4 v7, 0x1
+
+    move-object/from16 v0, p1
+
+    invoke-static {v1, v7, v0}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
+
+    move-result-object v7
+
+    const/4 v8, 0x0
+
+    aget-wide v7, v7, v8
+
+    const-wide/high16 v9, 0x3ff0000000000000L    # 1.0
+
+    cmpl-double v7, v7, v9
+
+    if-eqz v7, :cond_159
+
+    .line 126
+    :cond_28b
+    iget-object v7, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
+
+    const-string v8, "ADBE Vector Blend Mode"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_2a5
+
+    const/4 v7, 0x1
+
+    move-object/from16 v0, p1
+
+    invoke-static {v1, v7, v0}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
+
+    move-result-object v7
+
+    const/4 v8, 0x0
+
+    aget-wide v7, v7, v8
+
+    const-wide/high16 v9, 0x3ff0000000000000L    # 1.0
+
+    cmpl-double v7, v7, v9
+
+    if-eqz v7, :cond_159
+
+    .line 127
+    :cond_2a5
+    iget-object v7, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
+
+    const-string v8, "ADBE Vector Composite Order"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_2bf
+
+    const/4 v7, 0x1
+
+    move-object/from16 v0, p1
+
+    invoke-static {v1, v7, v0}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
+
+    move-result-object v1
+
+    const/4 v7, 0x0
+
+    aget-wide v7, v1, v7
+
+    const-wide/high16 v9, 0x3ff0000000000000L    # 1.0
+
+    cmpl-double v1, v7, v9
+
+    if-eqz v1, :cond_159
+
+    .line 128
+    :cond_2bf
+    new-instance v1, Ljava/io/IOException;
+
+    const-string v2, "unsupported fill option"
+
+    invoke-direct {v1, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v1
+
+    .line 133
+    :cond_2c7
+    new-instance v4, Lcom/nextmotion/EditorsHubAeFeatures$VectorShape;
+
+    invoke-direct {v4}, Lcom/nextmotion/EditorsHubAeFeatures$VectorShape;-><init>()V
+
+    .line 134
+    const-string v6, "ADBE Vector Fill Color"
+
+    invoke-virtual {v3, v6}, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->child(Ljava/lang/String;)Lcom/nextmotion/EditorsHubAeProjectReader$Node;
+
+    move-result-object v6
+
+    const/4 v7, 0x4
+
+    move-object/from16 v0, p1
+
+    invoke-static {v6, v7, v0}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
+
+    move-result-object v6
+
+    .line 135
+    const/4 v7, 0x3
+
+    aget-wide v7, v6, v7
+
+    const-wide/high16 v9, 0x3ff0000000000000L    # 1.0
+
+    cmpl-double v7, v7, v9
+
+    if-eqz v7, :cond_2ea
+
+    new-instance v1, Ljava/io/IOException;
+
+    const-string v2, "translucent fill color not yet mapped"
+
+    invoke-direct {v1, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v1
+
+    .line 136
+    :cond_2ea
+    invoke-static {v6}, Lcom/nextmotion/EditorsHubAeFeatures;->color([D)Ljava/lang/String;
+
+    move-result-object v6
+
+    iput-object v6, v4, Lcom/nextmotion/EditorsHubAeFeatures$VectorShape;->fill:Ljava/lang/String;
+
+    .line 137
+    const-string v6, "ADBE Vector Fill Opacity"
+
+    invoke-virtual {v3, v6}, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->child(Ljava/lang/String;)Lcom/nextmotion/EditorsHubAeProjectReader$Node;
+
+    move-result-object v3
+
+    const/4 v6, 0x1
+
+    move-object/from16 v0, p1
+
+    invoke-static {v3, v6, v0}, Lcom/nextmotion/EditorsHubAeFeatures;->constant(Lcom/nextmotion/EditorsHubAeProjectReader$Node;ILjava/util/Set;)[D
+
+    move-result-object v3
+
+    const/4 v6, 0x0
+
+    aget-wide v6, v3, v6
+
+    const-wide/high16 v8, 0x4059000000000000L    # 100.0
+
+    div-double/2addr v6, v8
+
+    iput-wide v6, v4, Lcom/nextmotion/EditorsHubAeFeatures$VectorShape;->opacity:D
 
     .line 140
-    iget-wide v8, v5, Lcom/nextmotion/EditorsHubAeFeatures$VectorShape;->opacity:D
+    iget-wide v6, v4, Lcom/nextmotion/EditorsHubAeFeatures$VectorShape;->opacity:D
 
-    const-wide/high16 v10, 0x3ff0000000000000L    # 1.0
+    const-wide/high16 v8, 0x3ff0000000000000L    # 1.0
 
-    cmpl-double v4, v8, v10
+    cmpl-double v3, v6, v8
 
-    if-eqz v4, :cond_314
+    if-eqz v3, :cond_315
 
-    new-instance v2, Ljava/io/IOException;
+    new-instance v1, Ljava/io/IOException;
 
-    const-string v3, "translucent vector fill not yet mapped"
+    const-string v2, "translucent vector fill not yet mapped"
 
-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+    invoke-direct {v1, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
-    throw v2
+    throw v1
 
     .line 141
-    :cond_314
-    const/4 v4, 0x0
-
-    aget-wide v8, v3, v4
-
-    const/4 v4, 0x1
-
-    aget-wide v10, v3, v4
-
+    :cond_315
     const/4 v3, 0x0
 
-    aget-wide v12, v2, v3
-
-    const-wide/high16 v14, 0x4000000000000000L    # 2.0
-
-    div-double/2addr v12, v14
+    aget-wide v6, v2, v3
 
     const/4 v3, 0x1
 
     aget-wide v2, v2, v3
 
-    const-wide/high16 v14, 0x4000000000000000L    # 2.0
+    const/4 v8, 0x0
 
-    div-double/2addr v2, v14
+    aget-wide v8, v1, v8
+
+    const-wide/high16 v10, 0x4000000000000000L    # 2.0
+
+    div-double/2addr v8, v10
+
+    const/4 v10, 0x1
+
+    aget-wide v10, v1, v10
+
+    const-wide/high16 v12, 0x4000000000000000L    # 2.0
+
+    div-double/2addr v10, v12
 
     .line 142
-    if-nez v6, :cond_37d
+    if-nez v5, :cond_37e
 
-    new-instance v4, Ljava/lang/StringBuilder;
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    const-string v6, "M "
+    const-string v5, "M "
 
-    invoke-direct {v4, v6}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-direct {v1, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    sub-double v6, v8, v12
+    sub-double v12, v6, v8
 
-    sub-double v14, v10, v2
+    sub-double v14, v2, v10
 
-    invoke-static {v6, v7, v14, v15}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
+    invoke-static {v12, v13, v14, v15}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
 
-    move-result-object v6
+    move-result-object v5
 
-    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v4
+    move-result-object v1
 
-    const-string v6, " L "
+    const-string v5, " L "
 
-    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v4
+    move-result-object v1
 
-    add-double v6, v8, v12
+    add-double v12, v6, v8
 
-    sub-double v14, v10, v2
+    sub-double v14, v2, v10
 
-    invoke-static {v6, v7, v14, v15}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
+    invoke-static {v12, v13, v14, v15}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
 
-    move-result-object v6
+    move-result-object v5
 
-    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v4
+    move-result-object v1
 
-    const-string v6, " L "
+    const-string v5, " L "
 
-    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v4
+    move-result-object v1
 
-    add-double v6, v8, v12
+    add-double v12, v6, v8
 
-    add-double v14, v10, v2
+    add-double v14, v2, v10
 
-    invoke-static {v6, v7, v14, v15}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
+    invoke-static {v12, v13, v14, v15}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
 
-    move-result-object v6
+    move-result-object v5
 
-    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v4
+    move-result-object v1
 
-    const-string v6, " L "
+    const-string v5, " L "
 
-    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v4
+    move-result-object v1
 
-    sub-double v6, v8, v12
+    sub-double v5, v6, v8
 
     add-double/2addr v2, v10
 
-    invoke-static {v6, v7, v2, v3}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
+    invoke-static {v5, v6, v2, v3}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
 
     move-result-object v2
 
-    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v2
+    move-result-object v1
 
-    const-string v3, " Z"
+    const-string v2, " Z"
 
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v2
+    move-result-object v1
 
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v1
 
-    iput-object v2, v5, Lcom/nextmotion/EditorsHubAeFeatures$VectorShape;->path:Ljava/lang/String;
+    iput-object v1, v4, Lcom/nextmotion/EditorsHubAeFeatures$VectorShape;->path:Ljava/lang/String;
 
     .line 151
-    :goto_37c
-    return-object v5
+    :goto_37d
+    return-object v4
 
     .line 145
-    :cond_37d
-    const-wide v6, 0x3fe1ac5111534a23L    # 0.5522847498307936
+    :cond_37e
+    const-wide v12, 0x3fe1ac5111534a23L    # 0.5522847498307936
 
     .line 146
-    new-instance v4, Ljava/lang/StringBuilder;
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    const-string v14, "M "
+    const-string v5, "M "
 
-    invoke-direct {v4, v14}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-direct {v1, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    add-double v14, v8, v12
-
-    invoke-static {v14, v15, v10, v11}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
-
-    move-result-object v14
-
-    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    const-string v14, " C "
-
-    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    add-double v14, v8, v12
-
-    mul-double v16, v6, v2
-
-    add-double v16, v16, v10
-
-    invoke-static/range {v14 .. v17}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
-
-    move-result-object v14
-
-    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    const-string v14, " "
-
-    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    mul-double v14, v6, v12
-
-    add-double/2addr v14, v8
-
-    add-double v16, v10, v2
-
-    invoke-static/range {v14 .. v17}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
-
-    move-result-object v14
-
-    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    const-string v14, " "
-
-    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    add-double v14, v10, v2
-
-    invoke-static {v8, v9, v14, v15}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
-
-    move-result-object v14
-
-    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    .line 147
-    const-string v14, " C "
-
-    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    mul-double v14, v6, v12
-
-    sub-double v14, v8, v14
-
-    add-double v16, v10, v2
-
-    invoke-static/range {v14 .. v17}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
-
-    move-result-object v14
-
-    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    const-string v14, " "
-
-    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    sub-double v14, v8, v12
-
-    mul-double v16, v6, v2
-
-    add-double v16, v16, v10
-
-    invoke-static/range {v14 .. v17}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
-
-    move-result-object v14
-
-    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    const-string v14, " "
-
-    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    sub-double v14, v8, v12
-
-    invoke-static {v14, v15, v10, v11}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
-
-    move-result-object v14
-
-    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    .line 148
-    const-string v14, " C "
-
-    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    sub-double v14, v8, v12
-
-    mul-double v16, v6, v2
-
-    sub-double v16, v10, v16
-
-    invoke-static/range {v14 .. v17}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
-
-    move-result-object v14
-
-    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    const-string v14, " "
-
-    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    mul-double v14, v6, v12
-
-    sub-double v14, v8, v14
-
-    sub-double v16, v10, v2
-
-    invoke-static/range {v14 .. v17}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
-
-    move-result-object v14
-
-    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    const-string v14, " "
-
-    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    sub-double v14, v10, v2
-
-    invoke-static {v8, v9, v14, v15}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
-
-    move-result-object v14
-
-    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    .line 149
-    const-string v14, " C "
-
-    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    mul-double v14, v6, v12
-
-    add-double/2addr v14, v8
-
-    sub-double v16, v10, v2
-
-    invoke-static/range {v14 .. v17}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
-
-    move-result-object v14
-
-    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    const-string v14, " "
-
-    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    add-double v14, v8, v12
-
-    mul-double/2addr v2, v6
-
-    sub-double v2, v10, v2
+    add-double v14, v6, v8
 
     invoke-static {v14, v15, v2, v3}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
 
+    move-result-object v5
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v5, " C "
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    add-double v14, v6, v8
+
+    mul-double v16, v12, v10
+
+    add-double v16, v16, v2
+
+    invoke-static/range {v14 .. v17}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v5, " "
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    mul-double v14, v12, v8
+
+    add-double/2addr v14, v6
+
+    add-double v16, v2, v10
+
+    invoke-static/range {v14 .. v17}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v5, " "
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    add-double v14, v2, v10
+
+    invoke-static {v6, v7, v14, v15}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    .line 147
+    const-string v5, " C "
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    mul-double v14, v12, v8
+
+    sub-double v14, v6, v14
+
+    add-double v16, v2, v10
+
+    invoke-static/range {v14 .. v17}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v5, " "
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    sub-double v14, v6, v8
+
+    mul-double v16, v12, v10
+
+    add-double v16, v16, v2
+
+    invoke-static/range {v14 .. v17}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v5, " "
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    sub-double v14, v6, v8
+
+    invoke-static {v14, v15, v2, v3}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    .line 148
+    const-string v5, " C "
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    sub-double v14, v6, v8
+
+    mul-double v16, v12, v10
+
+    sub-double v16, v2, v16
+
+    invoke-static/range {v14 .. v17}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v5, " "
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    mul-double v14, v12, v8
+
+    sub-double v14, v6, v14
+
+    sub-double v16, v2, v10
+
+    invoke-static/range {v14 .. v17}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v5, " "
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    sub-double v14, v2, v10
+
+    invoke-static {v6, v7, v14, v15}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    .line 149
+    const-string v5, " C "
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    mul-double v14, v12, v8
+
+    add-double/2addr v14, v6
+
+    sub-double v16, v2, v10
+
+    invoke-static/range {v14 .. v17}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v5, " "
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    add-double v14, v6, v8
+
+    mul-double/2addr v10, v12
+
+    sub-double v10, v2, v10
+
+    invoke-static {v14, v15, v10, v11}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v5, " "
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    add-double v5, v6, v8
+
+    invoke-static {v5, v6, v2, v3}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
+
     move-result-object v2
 
-    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v2
+    move-result-object v1
 
-    const-string v3, " "
+    const-string v2, " Z"
 
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v2
+    move-result-object v1
 
-    add-double v6, v8, v12
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-static {v6, v7, v10, v11}, Lcom/nextmotion/EditorsHubAeFeatures;->pair(DD)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    const-string v3, " Z"
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
+    move-result-object v1
 
     .line 146
-    iput-object v2, v5, Lcom/nextmotion/EditorsHubAeFeatures$VectorShape;->path:Ljava/lang/String;
+    iput-object v1, v4, Lcom/nextmotion/EditorsHubAeFeatures$VectorShape;->path:Ljava/lang/String;
 
-    goto/16 :goto_37c
+    goto/16 :goto_37d
 .end method
