@@ -14,6 +14,12 @@ application (`com.alightcreative.motioo`).
 
 ---
 
+## Unreleased development checkpoint
+
+The user selected **Android-only** for the expanded AE import request. Current source/smali add bounded static Tint, simple filled rectangle/ellipse paths, numeric literal expressions and positive affine remapping, plus binary color/scale/opacity unit fixes. **Text, masks, full 3D, general expressions/plugins and complex remaps remain unfinished; no new APK has been published.** See [development scope and validation](docs/ae-android-extensions-progress.md). Published v181 below does not contain these changes.
+
+The user also selected **retain AMZP** for Nova integration. Unreleased source/smali now include a Presets tab with 174 installed recipes and local stacks, search/categories/bookmarks, an import sheet, and a bounded Nova `.nova`/JSON **effect-stack** bridge (including timed linear/Bezier keys). Original AMZP Tools and the native Effect Browser remain intact. The FileProvider reflection fix is also regenerated. This is **not full Nova/Aurea/AE/Node/VEGAS compatibility** and is not device/render verified. See [Nova preset scope and tests](docs/nova-presets-bridge.md). Published v181 does not include these changes.
+
 ## Published signed EditorsHub APKs (`com.alightcreative.motioo`)
 
 All releases below use package `com.alightcreative.motioo`, `versionCode 9999999`,

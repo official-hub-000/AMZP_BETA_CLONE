@@ -74,6 +74,9 @@ public final class EditorsHubAeProjectReader {
         public final List<String> warnings=new ArrayList<String>();
         public int sourceKeys,sourceEffects,expressions;
         public boolean remap;
+        public Property timeRemap;
+        public final List<Node> properties=new ArrayList<Node>();
+        public final List<Node> effects=new ArrayList<Node>();
         public int blend,matte;
         private Layer(long id, long source, long parent, String name, int type,
                       double start, double in, double out, double stretch,
@@ -89,9 +92,24 @@ public final class EditorsHubAeProjectReader {
         public double[] value;
         public boolean curved;
     }
+    /** Ordered match-name tree: retains effect parameters and unsupported groups.
+     * Never treats imported strings as executable code. */
+    public static final class Node {
+        public String match;
+        public boolean enabled=true;
+        public Property property;
+        public final List<Node> children=new ArrayList<Node>();
+        public Node child(String name) {
+            for(Node n:children)if(name.equals(n.match))return n;
+            return null;
+        }
+    }
     public static final class Property {
         public double[] value;
-        public boolean separated;
+        public int dimensions;
+        public boolean separated, animated, keysComplete=true;
+        public String expression="";
+        public boolean expressionEnabled;
         public List<Key> keys=new ArrayList<Key>();
     }
     private static final class Chunk {
@@ -197,7 +215,7 @@ public final class EditorsHubAeProjectReader {
             (int)u32(p+8)*100.0/denominator,bytes[p+38]&255,bytes[p+39]&255);
         result.blend=bytes[p+99]&255;result.matte=bytes[p+107]&255;
         Chunk tree=list(parent,"tdgp");
-        if(tree!=null) scanProperties(tree,"",result);
+        if(tree!=null) scanProperties(tree,"",result,result.properties,true);
         return result;
     }
     private Chunk list(Chunk parent,String subtype) {
@@ -239,49 +257,63 @@ public final class EditorsHubAeProjectReader {
         }
     }
     private static int channel(double v) {return Math.max(0,Math.min(255,(int)Math.round(v*255)));}
-    private void scanProperties(Chunk parent,String group,Layer layer) throws IOException {
+    private void scanProperties(Chunk parent,String group,Layer layer,List<Node> nodes,boolean ancestorsEnabled) throws IOException {
         String match="";
         for(Chunk c:parent.children) {
             if("tdmn".equals(c.tag)){match=terminated(c);continue;}
-            if(!"LIST".equals(c.tag))continue;
-            if("ADBE Effect Parade".equals(group)&&"sspc".equals(c.subtype)) {
-                layer.sourceEffects++;layer.warnings.add("Effect not converted: "+match);
-            }
+            if(!"LIST".equals(c.tag)||"ADBE Group End".equals(match))continue;
+            Node node=new Node();node.match=match;
             if("tdbs".equals(c.subtype)) {
                 Chunk meta=optional(c,"tdb4");if(meta==null||meta.size<124)continue;
-                Chunk expression=optional(c,"Utf8");if(expression!=null&&expression.size>0)layer.expressions++;
-                Property value=property(c,meta,layer);
+                Property value=property(c,meta,layer,match);node.property=value;nodes.add(node);
                 if("ADBE Transform Group".equals(group))layer.transforms.put(match,value);
-                if("ADBE Time Remapping".equals(match)&&!value.keys.isEmpty())layer.remap=true;
-                if(("ADBE Mask Parade".equals(group)||"ADBE Root Vectors Group".equals(group))&&!match.equals("ADBE Group End"))
-                    layer.warnings.add("Mask/shape data not converted");
-            } else if("tdgp".equals(c.subtype)) {
+                if("ADBE Time Remapping".equals(match)) {
+                    layer.timeRemap=value;layer.remap=value.animated;
+                }
+            } else if("tdgp".equals(c.subtype)||"sspc".equals(c.subtype)) {
+                Chunk tree="tdgp".equals(c.subtype)?c:list(c,"tdgp");
+                if(tree==null)continue;
+                Chunk flags=optional(tree,"tdsb");
+                node.enabled=ancestorsEnabled&&(flags==null||flags.size<4||(bytes[flags.offset+3]&1)!=0);
+                nodes.add(node);
+                if("ADBE Effect Parade".equals(group)&&"sspc".equals(c.subtype)) {
+                    layer.sourceEffects++;layer.effects.add(node);
+                }
                 if("ADBE Mask Parade".equals(group))layer.warnings.add("Mask not converted");
-                scanProperties(c,match,layer);
-            } else if("sspc".equals(c.subtype)) {
-                Chunk tree=list(c,"tdgp");if(tree!=null)scanProperties(tree,match,layer);
+                scanProperties(tree,match,layer,node.children,node.enabled);
+            } else {
+                // Retain unknown property wrappers so converters reject, not silently drop, modifiers.
+                nodes.add(node);
             }
         }
     }
-    private Property property(Chunk body,Chunk meta,Layer layer) throws IOException {
-        Property result=new Property();int dim=u16(meta.offset+2);
-        if(dim<1||dim>4) return result;
+    private Property property(Chunk body,Chunk meta,Layer layer,String match) throws IOException {
+        Property result=new Property();int dim=u16(meta.offset+2);result.dimensions=dim;
+        result.animated=bytes[meta.offset+68]!=0;
+        Chunk expression=optional(body,"Utf8");
+        if(expression!=null&&expression.size>0) {
+            result.expression=terminated(expression);
+            result.expressionEnabled=result.expression.length()>0&&(bytes[meta.offset+119]&1)==0;
+            if(result.expressionEnabled)layer.expressions++;
+        }
+        if(dim<1||dim>4) {result.keysComplete=false;return result;}
         Chunk flags=optional(body,"tdsb");
         result.separated=flags!=null&&flags.size>=3&&(bytes[flags.offset+2]&8)!=0;
         Chunk value=optional(body,"cdat");
         if(value!=null&&value.size>=dim*8) {
             result.value=new double[dim];for(int n=0;n<dim;n++)result.value[n]=f64(value.offset+n*8);
+            normalize(result.value,match,(bytes[meta.offset+59]&1)!=0);
         }
-        Chunk list=list(body,"list");if(list==null)return result;
+        Chunk list=list(body,"list");if(list==null){result.keysComplete=!result.animated;return result;}
         Chunk header=optional(list,"lhd3"),data=optional(list,"ldat");
-        if(header==null||data==null||header.size<24)return result;
+        if(header==null||data==null||header.size<24){result.keysComplete=false;return result;}
         long count=u32(header.offset+8),size=u32(header.offset+16);
         if(count>10000||size==0||size*count>data.size)throw bad("keyframe list bounds");
-        layer.sourceKeys+=(int)count;
+        layer.sourceKeys+=(int)count;result.animated|=count>0;
         boolean spatial=(bytes[meta.offset+5]&8)!=0;
         int expected=spatial?56+dim*24:8+dim*40;
-        if((bytes[header.offset+23]&255)!=4||size<expected||!((dim==1&&size==48)||(dim==2&&(size==88||size==104))||(dim==3&&size==128)))return result;
-        long base=u32(meta.offset+12);if(base==0)return result;
+        if((bytes[header.offset+23]&255)!=4||size<expected||!((dim==1&&size==48)||(dim==2&&(size==88||size==104))||(dim==3&&size==128))){result.keysComplete=false;return result;}
+        long base=u32(meta.offset+12);if(base==0){result.keysComplete=false;return result;}
         double factor=layer.stretchPercent==0?1:layer.stretchPercent/100;
         for(int n=0;n<count;n++) {
             int p=data.offset+(int)(n*size);Key key=new Key();
@@ -290,10 +322,20 @@ public final class EditorsHubAeProjectReader {
             key.curved=(bytes[p+4]!=1||bytes[p+5]!=1||spatial);
             key.value=new double[dim];int offset=spatial?56:8;
             for(int d=0;d<dim;d++)key.value[d]=f64(p+offset+d*8);
+            normalize(key.value,match,(bytes[meta.offset+59]&1)!=0);
             result.keys.add(key);
         }
         if(!result.keys.isEmpty())result.value=result.keys.get(0).value;
         return result;
+    }
+    /** Normalize raw storage units to AE's public property units before mapping.
+     * Layer scale/opacity fractions and ARGB/255 colors differ from JSON exports. */
+    private static void normalize(double[] value,String match,boolean color) {
+        if("ADBE Opacity".equals(match)||"ADBE Scale".equals(match)||"ADBE Mask Opacity".equals(match))
+            for(int i=0;i<value.length;i++)value[i]*=100;
+        if(value.length==4&&(color||"ADBE Tint-0001".equals(match)||"ADBE Tint-0002".equals(match)||"ADBE Vector Fill Color".equals(match))) {
+            double alpha=value[0];value[0]=value[1]/255;value[1]=value[2]/255;value[2]=value[3]/255;value[3]=alpha/255;
+        }
     }
     private double f64(int offset) throws IOException {
         long bits=(u32(offset)<<32)|u32(offset+4);double value=Double.longBitsToDouble(bits);

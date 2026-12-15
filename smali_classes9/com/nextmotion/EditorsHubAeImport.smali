@@ -1631,7 +1631,7 @@
     move-result-object v0
 
     .line 59
-    const-string v1, "Choose .aep, or a ZIP/RAR containing a project and its footage. Import creates a new AM project through the existing project importer.\n\nThis is a partial converter, not full AE parity. Unsupported effects/plugins, text/shape content, masks, 3D, time remap and audio mixing are not translated. Transform curves currently use linear interpolation. A detailed report appears before you continue. Original files and existing projects are not overwritten."
+    const-string v1, "Choose .aep, or a ZIP/RAR containing a project and its footage. Import creates a new AM project through the existing project importer.\n\nThis is a partial converter, not full AE parity. Limited mappings cover explicit static Tint, simple filled rectangles/ellipses, numeric literal expressions and positive constant-slope time remap. Other plugins, general expressions, text, complex shapes, masks, 3D and audio mixing are not translated. Transform curves currently use linear interpolation. A detailed report appears before you continue. Original files and existing projects are not overwritten."
 
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
@@ -1765,7 +1765,7 @@
 .end method
 
 .method private privateUri(Ljava/io/File;)Landroid/net/Uri;
-    .registers 10
+    .registers 7
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -1773,14 +1773,6 @@
     .end annotation
 
     .prologue
-    const/4 v7, 0x3
-
-    const/4 v6, 0x2
-
-    const/4 v5, 0x1
-
-    const/4 v4, 0x0
-
     .line 150
     const-string v0, "androidx.core.content.FileProvider"
 
@@ -1789,38 +1781,34 @@
     move-result-object v0
 
     .line 151
-    const-string v1, "getUriForFile"
+    const-class v1, Landroid/content/Context;
 
-    new-array v2, v7, [Ljava/lang/Class;
+    const-class v2, Landroid/net/Uri;
 
-    const-class v3, Landroid/content/Context;
-
-    aput-object v3, v2, v4
-
-    const-class v3, Ljava/lang/String;
-
-    aput-object v3, v2, v5
-
-    const-class v3, Ljava/io/File;
-
-    aput-object v3, v2, v6
-
-    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubProviderMethods;->uriForFile(Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
 
     .line 152
     const/4 v1, 0x0
 
-    new-array v2, v7, [Ljava/lang/Object;
+    const/4 v2, 0x3
 
-    aput-object p0, v2, v4
+    new-array v2, v2, [Ljava/lang/Object;
 
-    const-string v3, "com.alightcreative.app.motion.fileprovides"
+    const/4 v3, 0x0
 
-    aput-object v3, v2, v5
+    aput-object p0, v2, v3
 
-    aput-object p1, v2, v6
+    const/4 v3, 0x1
+
+    const-string v4, "com.alightcreative.app.motion.fileprovides"
+
+    aput-object v4, v2, v3
+
+    const/4 v3, 0x2
+
+    aput-object p1, v2, v3
 
     invoke-virtual {v0, v1, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 

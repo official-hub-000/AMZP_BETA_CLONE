@@ -51,7 +51,7 @@
 
 # virtual methods
 .method public run()V
-    .registers 6
+    .registers 7
 
     .prologue
     .line 72
@@ -63,117 +63,136 @@
     const/4 v0, 0x0
 
     .line 73
+    new-instance v3, Lcom/nextmotion/EditorsHubNovaPresets;
+
+    new-instance v1, Lcom/nextmotion/EditorsHubPresetTransfer$4$1;
+
+    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubPresetTransfer$4$1;-><init>(Lcom/nextmotion/EditorsHubPresetTransfer$4;)V
+
+    invoke-direct {v3, v1}, Lcom/nextmotion/EditorsHubNovaPresets;-><init>(Lcom/nextmotion/EditorsHubNovaPresets$Assets;)V
+
+    .line 74
     iget-object v1, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4;->val$uris:Ljava/util/ArrayList;
 
     invoke-virtual {v1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
-    move-result-object v3
+    move-result-object v4
 
     move v1, v0
 
-    :goto_d
-    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+    :cond_17
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-nez v0, :cond_28
+    if-nez v0, :cond_32
 
-    .line 77
+    .line 81
     invoke-virtual {v2}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v1
 
-    :goto_17
+    :goto_21
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-nez v0, :cond_7e
+    if-nez v0, :cond_8e
 
-    .line 78
+    .line 82
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
-    new-instance v1, Lcom/nextmotion/EditorsHubPresetTransfer$4$1;
+    new-instance v1, Lcom/nextmotion/EditorsHubPresetTransfer$4$2;
 
-    invoke-direct {v1, p0, v2}, Lcom/nextmotion/EditorsHubPresetTransfer$4$1;-><init>(Lcom/nextmotion/EditorsHubPresetTransfer$4;Ljava/util/ArrayList;)V
+    invoke-direct {v1, p0, v2}, Lcom/nextmotion/EditorsHubPresetTransfer$4$2;-><init>(Lcom/nextmotion/EditorsHubPresetTransfer$4;Ljava/util/ArrayList;)V
 
     invoke-virtual {v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    .line 79
-    :cond_27
-    :goto_27
+    .line 83
+    :cond_31
+    :goto_31
     return-void
 
-    .line 73
-    :cond_28
-    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    .line 74
+    :cond_32
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Landroid/net/Uri;
 
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
+    iget-object v5, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
-    invoke-static {v4}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$0(Lcom/nextmotion/EditorsHubPresetTransfer;)Ljava/util/concurrent/atomic/AtomicBoolean;
+    invoke-static {v5}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$0(Lcom/nextmotion/EditorsHubPresetTransfer;)Ljava/util/concurrent/atomic/AtomicBoolean;
 
-    move-result-object v4
+    move-result-object v5
 
-    invoke-virtual {v4}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+    invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
 
-    move-result v4
+    move-result v5
 
-    if-nez v4, :cond_27
+    if-nez v5, :cond_31
 
-    iget-object v4, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
+    iget-object v5, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
-    invoke-virtual {v4}, Lcom/nextmotion/EditorsHubPresetTransfer;->getContentResolver()Landroid/content/ContentResolver;
+    invoke-virtual {v5}, Lcom/nextmotion/EditorsHubPresetTransfer;->getContentResolver()Landroid/content/ContentResolver;
 
-    move-result-object v4
+    move-result-object v5
 
-    invoke-virtual {v4, v0}, Landroid/content/ContentResolver;->openInputStream(Landroid/net/Uri;)Ljava/io/InputStream;
-    :try_end_43
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_43} :catch_6b
+    invoke-virtual {v5, v0}, Landroid/content/ContentResolver;->openInputStream(Landroid/net/Uri;)Ljava/io/InputStream;
+    :try_end_4d
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_4d} :catch_7b
 
     move-result-object v0
 
-    .line 74
-    const/high16 v4, 0x1000000
+    .line 75
+    const/high16 v5, 0x1000000
 
-    sub-int/2addr v4, v1
+    sub-int/2addr v5, v1
 
-    :try_start_47
-    invoke-static {v0, v4}, Lcom/nextmotion/EditorsHubPresetCodec;->read(Ljava/io/InputStream;I)[B
-    :try_end_4a
-    .catchall {:try_start_47 .. :try_end_4a} :catchall_77
+    :try_start_51
+    invoke-static {v0, v5}, Lcom/nextmotion/EditorsHubPresetCodec;->read(Ljava/io/InputStream;I)[B
+    :try_end_54
+    .catchall {:try_start_51 .. :try_end_54} :catchall_87
 
-    move-result-object v4
+    move-result-object v5
 
-    if-eqz v0, :cond_50
+    if-eqz v0, :cond_5a
 
-    :try_start_4d
+    :try_start_57
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
 
-    .line 75
-    :cond_50
-    array-length v0, v4
+    .line 76
+    :cond_5a
+    array-length v0, v5
 
-    add-int/2addr v0, v1
+    add-int/2addr v1, v0
 
-    const-string v1, "Imported preset"
+    .line 77
+    invoke-virtual {v3, v5}, Lcom/nextmotion/EditorsHubNovaPresets;->tryDecode([B)Ljava/util/ArrayList;
 
-    invoke-static {v4, v1}, Lcom/nextmotion/EditorsHubPresetCodec;->decode([BLjava/lang/String;)Ljava/util/ArrayList;
+    move-result-object v0
 
-    move-result-object v1
+    .line 78
+    if-nez v0, :cond_68
 
-    invoke-virtual {v2, v1}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
+    const-string v0, "Imported preset"
+
+    invoke-static {v5, v0}, Lcom/nextmotion/EditorsHubPresetCodec;->decode([BLjava/lang/String;)Ljava/util/ArrayList;
+
+    move-result-object v0
+
+    .line 79
+    :cond_68
+    invoke-virtual {v2, v0}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
 
     invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
 
-    move-result v1
+    move-result v0
 
-    const/16 v4, 0x40
+    const/16 v5, 0x40
 
-    if-le v1, v4, :cond_94
+    if-le v0, v5, :cond_17
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -182,37 +201,37 @@
     invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
     throw v0
-    :try_end_6b
-    .catch Ljava/lang/Exception; {:try_start_4d .. :try_end_6b} :catch_6b
+    :try_end_7b
+    .catch Ljava/lang/Exception; {:try_start_57 .. :try_end_7b} :catch_7b
 
-    .line 79
-    :catch_6b
+    .line 83
+    :catch_7b
     move-exception v0
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4;->this$0:Lcom/nextmotion/EditorsHubPresetTransfer;
 
-    new-instance v2, Lcom/nextmotion/EditorsHubPresetTransfer$4$2;
+    new-instance v2, Lcom/nextmotion/EditorsHubPresetTransfer$4$3;
 
-    invoke-direct {v2, p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer$4$2;-><init>(Lcom/nextmotion/EditorsHubPresetTransfer$4;Ljava/lang/Exception;)V
+    invoke-direct {v2, p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer$4$3;-><init>(Lcom/nextmotion/EditorsHubPresetTransfer$4;Ljava/lang/Exception;)V
 
     invoke-virtual {v1, v2}, Lcom/nextmotion/EditorsHubPresetTransfer;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    goto :goto_27
+    goto :goto_31
 
-    .line 74
-    :catchall_77
+    .line 75
+    :catchall_87
     move-exception v1
 
-    if-eqz v0, :cond_7d
+    if-eqz v0, :cond_8d
 
-    :try_start_7a
+    :try_start_8a
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
 
-    :cond_7d
+    :cond_8d
     throw v1
 
-    .line 77
-    :cond_7e
+    .line 81
+    :cond_8e
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v0
@@ -229,16 +248,11 @@
 
     move-result v3
 
-    if-nez v3, :cond_27
+    if-nez v3, :cond_31
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetEngine;->validate(Lcom/nextmotion/EditorsHubPresetCodec$Stack;)V
-    :try_end_93
-    .catch Ljava/lang/Exception; {:try_start_7a .. :try_end_93} :catch_6b
+    :try_end_a3
+    .catch Ljava/lang/Exception; {:try_start_8a .. :try_end_a3} :catch_7b
 
-    goto :goto_17
-
-    :cond_94
-    move v1, v0
-
-    goto/16 :goto_d
+    goto/16 :goto_21
 .end method

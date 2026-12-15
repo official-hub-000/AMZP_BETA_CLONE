@@ -33,8 +33,9 @@ public final class EditorsHubPresetLibrary {
     private final Rows rows=new Rows();
     private EditorsHubPresetLibrary(Activity activity,ArrayList<EditorsHubPresetStore.Item> entries){
         owner=activity;items=entries;palette=EditorsHubTheme.palette(owner);sheet=new EditorsHubSheet(owner,"My effect presets",true);
+        sheet.action("Browse installed presets","Search bundled looks alongside your imported stacks.",new Runnable(){public void run(){EditorsHubPresetGallery.show(owner);}});
         sheet.action("Save selected layer's effects","Keep the effect order, native values, keyframes and curves. Media files are referenced, not bundled.",new Runnable(){public void run(){save(owner);}});
-        sheet.action("Import presets / AM effect stacks","Native/AM XML, AE JSON or Node .nv (static Tint only), or ZIP. Layer effects only, not a converted project.",new Runnable(){public void run(){transfer(owner,null);}});
+        sheet.action("Import presets / AM effect stacks","Native/AM XML, Nova .nova/effect JSON, AE JSON or Node .nv (static Tint only), or ZIP. Layer effects only, not a converted project.",new Runnable(){public void run(){transfer(owner,null);}});
         EditText search=field(owner,"Search presets or categories");search.setContentDescription("Search saved effect presets");sheet.body.addView(search,new LinearLayout.LayoutParams(-1,-2));
         HorizontalScrollView scroller=new HorizontalScrollView(owner);scroller.setHorizontalScrollBarEnabled(false);categories=new LinearLayout(owner);scroller.addView(categories,new HorizontalScrollView.LayoutParams(-2,-2));sheet.body.addView(scroller);
         count=EditorsHubUi.label(owner,"",12,400,18,palette.muted);count.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);sheet.body.addView(count);
@@ -67,7 +68,7 @@ public final class EditorsHubPresetLibrary {
             row.setText(item.stack.name+"\n"+item.stack.category+" · "+item.stack.effects.size()+" effects");row.setPadding(12,18,12,18);row.setMinimumHeight(Math.round(64*owner.getResources().getDisplayMetrics().density));return row;
         }
     }
-    private static void details(final Activity owner,final EditorsHubPresetStore.Item item){
+    static void details(final Activity owner,final EditorsHubPresetStore.Item item){
         EditorsHubSheet menu=new EditorsHubSheet(owner,item.stack.name,true);
         menu.action("Apply to selected layer","Append "+item.stack.effects.size()+" effects in one update. Existing effects stay. Keyframe times are preserved without retiming.",new Runnable(){public void run(){
             try{EditorsHubPresetEngine.apply(owner,store(owner).get(item.id).stack);android.widget.Toast.makeText(owner,"Applied preset: "+item.stack.name,0).show();}catch(Exception error){failure(owner,error);}

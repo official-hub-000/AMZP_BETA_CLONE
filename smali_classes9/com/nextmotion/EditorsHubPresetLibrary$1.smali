@@ -47,7 +47,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetLibrary;->access$3(Landroid/app/Activity;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetGallery;->show(Landroid/app/Activity;)V
 
     return-void
 .end method

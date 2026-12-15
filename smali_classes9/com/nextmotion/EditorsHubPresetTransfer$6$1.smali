@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 99
+    .line 103
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6$1;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$6;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 4
 
     .prologue
-    .line 99
+    .line 103
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6$1;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$6;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetTransfer$6;->access$0(Lcom/nextmotion/EditorsHubPresetTransfer$6;)Lcom/nextmotion/EditorsHubPresetTransfer;

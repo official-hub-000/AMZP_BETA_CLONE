@@ -52,10 +52,10 @@
     .end annotation
 
     .prologue
-    .line 101
+    .line 119
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 102
+    .line 120
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->tag:Ljava/lang/String;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->subtype:Ljava/lang/String;
@@ -66,6 +66,6 @@
 
     iput-object p5, p0, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->children:Ljava/util/List;
 
-    .line 103
+    .line 121
     return-void
 .end method

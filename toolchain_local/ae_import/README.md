@@ -1,5 +1,7 @@
 # AEP project import tooling and beta app integration
 
+**Unreleased source extensions:** Android-only static Tint, explicitly decoded simple filled rectangle/ellipse shapes, literal numeric expressions and positive affine time remapping are now implemented as bounded subsets. They are **not in the published v181 APK**. Text, masks, full 3D and general plugin/expression/remap support remain unfinished. See [development checkpoint](../../docs/ae-android-extensions-progress.md) for exact restrictions and validation.
+
 The app now has a **partial beta** import path in `EditorsHubAeImport.java`,
 `EditorsHubAeProjectReader.java` and `EditorsHubAeScene.java` under
 `toolchain_local/studio/`. See `docs/editorshub-v181-build.md` for exact scope,
@@ -30,7 +32,7 @@ composition timing. In particular, AE source-bounded precomps in the real sample
 store trim values that differ substantially from the visible layer span.
 Using those raw values as AM timeline bounds would produce a wrong timeline.
 The scene converter clamps ordinary positive-speed sources and explicitly reports
-untranslated time remap. Empty item names resolve through the source alias or
+unsupported time remap (only the documented affine subset is mapped in unreleased source). Empty item names resolve through the source alias or
 solid metadata, rather than becoming arbitrary placeholders.
 
 The decoder bounds the complete input to 32 MiB, depth to 64 and chunk count
@@ -42,6 +44,6 @@ are skipped within their declared lengths. Unknown item types are rejected.
 It is a limited parser, not a promise to read every AE release or malformed
 file safely enough for an exposed parsing service.
 
-**Still unsupported:** exact interpolation, time-remap conversion, effect/mask/matte mapping, text/shape contents, expressions, 3D and audio mixing. Native handoff/runtime behavior remains untested on a device. The private sample and generated reports stay outside source
+**Still unsupported in current source:** exact interpolation, non-affine/frozen/reversed remapping, effects outside explicit static Tint, mask/matte mapping, text and complex shape contents, expressions other than numeric literals, full 3D and audio mixing. Native handoff/runtime behavior remains untested on a device. The private sample and generated reports stay outside source
 control. The optional upstream dependency is MIT licensed; see
 `THIRD_PARTY_NOTICES.md`.

@@ -56,7 +56,7 @@ public final class EditorsHubAeImport extends Activity {
     }
     private void notice() {
         replace(new AlertDialog.Builder(this).setTitle("After Effects project import · beta")
-            .setMessage("Choose .aep, or a ZIP/RAR containing a project and its footage. Import creates a new AM project through the existing project importer.\n\nThis is a partial converter, not full AE parity. Unsupported effects/plugins, text/shape content, masks, 3D, time remap and audio mixing are not translated. Transform curves currently use linear interpolation. A detailed report appears before you continue. Original files and existing projects are not overwritten.")
+            .setMessage("Choose .aep, or a ZIP/RAR containing a project and its footage. Import creates a new AM project through the existing project importer.\n\nThis is a partial converter, not full AE parity. Limited mappings cover explicit static Tint, simple filled rectangles/ellipses, numeric literal expressions and positive constant-slope time remap. Other plugins, general expressions, text, complex shapes, masks, 3D and audio mixing are not translated. Transform curves currently use linear interpolation. A detailed report appears before you continue. Original files and existing projects are not overwritten.")
             .setPositiveButton("Choose project",new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int which){pick(SOURCE);}})
             .setNegativeButton("Cancel",new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int which){finish();}}).create());
     }
@@ -148,7 +148,7 @@ public final class EditorsHubAeImport extends Activity {
     }
     private Uri privateUri(File file)throws Exception {
         Class<?> provider=Class.forName("androidx.core.content.FileProvider");
-        Method get=provider.getMethod("getUriForFile",android.content.Context.class,String.class,File.class);
+        Method get=EditorsHubProviderMethods.uriForFile(provider,android.content.Context.class,Uri.class);
         return (Uri)get.invoke(null,this,"com.alightcreative.app.motion.fileprovides",file);
     }
     private void load(Uri uri)throws Exception {

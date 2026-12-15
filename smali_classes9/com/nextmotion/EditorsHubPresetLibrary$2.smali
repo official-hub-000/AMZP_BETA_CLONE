@@ -37,7 +37,7 @@
 
 # virtual methods
 .method public run()V
-    .registers 3
+    .registers 2
 
     .prologue
     .line 37
@@ -47,9 +47,7 @@
 
     move-result-object v0
 
-    const/4 v1, 0x0
-
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPresetLibrary;->access$4(Landroid/app/Activity;Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetLibrary;->access$3(Landroid/app/Activity;)V
 
     return-void
 .end method

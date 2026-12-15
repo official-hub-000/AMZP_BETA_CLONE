@@ -12,13 +12,15 @@ import java.util.Set;
 public final class EditorsHubAeScene {
     public static final class Result {
         public String xml;
-        public int layers,keys,media,placeholders,effectsSkipped,expressionsSkipped;
+        public int layers,keys,media,placeholders,effectsSkipped,expressionsSkipped,effectsConverted,expressionsConverted,vectorShapes,remapsConverted;
         public final Set<String> notes=new LinkedHashSet<String>();
         public String report() {
             StringBuilder out=new StringBuilder("Partial After Effects conversion\n\n");
             out.append(layers).append(" timeline layers · ").append(keys).append(" transform keys\n")
                .append(media).append(" media layers · ").append(placeholders).append(" non-rendering placeholders\n")
-               .append(effectsSkipped).append(" effect instances skipped · ").append(expressionsSkipped).append(" expressions skipped\n\n");
+               .append(effectsConverted).append(" effects converted · ").append(effectsSkipped).append(" effect instances skipped\n")
+               .append(expressionsConverted).append(" literal expressions converted · ").append(expressionsSkipped).append(" active expressions skipped\n")
+               .append(vectorShapes).append(" simple vector shapes · ").append(remapsConverted).append(" affine time remaps\n\n");
             for(String note:notes)out.append("• ").append(note).append('\n');
             return out.toString();
         }
@@ -27,6 +29,7 @@ public final class EditorsHubAeScene {
     private final Map<String,String> media;
     private final Result result=new Result();
     private int expanded;
+    private Set<EditorsHubAeProjectReader.Property> layerLiterals;
     private EditorsHubAeScene(EditorsHubAeProjectReader.Project p,Map<String,String> media) {
         this.media=media;
         for(EditorsHubAeProjectReader.Item i:p.items)items.put(Long.valueOf(i.id),i);
@@ -36,7 +39,7 @@ public final class EditorsHubAeScene {
         EditorsHubAeProjectReader.Item item=converter.items.get(Long.valueOf(comp));
         if(!(item instanceof EditorsHubAeProjectReader.Composition))throw new IOException("Select a composition");
         converter.result.notes.add("Beta conversion, not full After Effects parity. Review the timeline and rendering before use.");
-        converter.result.notes.add("AE effects/plugins, expressions, text/shape contents, masks, track mattes, layer styles, 3D cameras/lights, time remap and audio mixing are not translated.");
+        converter.result.notes.add("Only explicitly decoded static Tint, single filled rectangle/ellipse shapes, numeric literal expressions and positive affine time remaps have extension mappings. Other effects/plugins, general expressions, text, complex shapes, masks, track mattes, layer styles, 3D cameras/lights and audio mixing are not translated.");
         converter.result.notes.add("Transform key values/times are retained where decoded; all interpolation is linear (AE Bezier, hold, roving and spatial handles are not preserved).");
         converter.result.xml="<?xml version=\"1.0\" encoding=\"utf-8\"?>"+converter.scene((EditorsHubAeProjectReader.Composition)item,new HashSet<Long>(),0);
         return converter.result;
@@ -58,6 +61,7 @@ public final class EditorsHubAeScene {
         for(EditorsHubAeProjectReader.Layer layer:comp.layers) {
             if(++expanded>2000)throw new IOException("Expanded layer limit (2000) exceeded");
             EditorsHubAeProjectReader.Item source=items.get(Long.valueOf(layer.sourceId));
+            layerLiterals=new HashSet<EditorsHubAeProjectReader.Property>();
             double factor=layer.stretchPercent==0?1:layer.stretchPercent/100.0;
             double start=layer.startSeconds+layer.rawSourceInSeconds*factor;
             double end=layer.startSeconds+layer.rawSourceOutSeconds*factor;
@@ -75,11 +79,28 @@ public final class EditorsHubAeScene {
             }
             String uri=source==null?null:media.get(mediaKey(source.fileName));
             boolean nested=source instanceof EditorsHubAeProjectReader.Composition;
-            boolean visual=layer.type==0&&!layer.adjustment&&factor>0&&(nested||source!=null&&(source.solid||uri!=null));
+            EditorsHubAeFeatures.VectorShape vector=null;
+            if(layer.type==4&&!layer.adjustment&&factor>0) {
+                Set<EditorsHubAeProjectReader.Property> used=new HashSet<EditorsHubAeProjectReader.Property>();
+                try {vector=EditorsHubAeFeatures.vector(layer,used);layerLiterals.addAll(used);}
+                catch(IOException unsupported){result.notes.add("Shape not converted: "+label(layer,source)+" ("+unsupported.getMessage()+")");}
+            }
+            boolean visual=!layer.adjustment&&factor>0&&(vector!=null||layer.type==0&&(nested||source!=null&&(source.solid||uri!=null)));
             String tag=visual?(nested?"embedScene":"shape"):"nullobj";
             result.layers++;result.effectsSkipped+=layer.sourceEffects;result.expressionsSkipped+=layer.expressions;
             result.notes.addAll(layer.warnings);
-            if(layer.remap)result.notes.add("Time remap skipped; source plays at constant layer speed.");
+            double sourceIn=(start-layer.startSeconds)/factor,speed=1/factor;
+            if(layer.remap) {
+                try {
+                    if(!visual||vector!=null||source==null||source.still)throw new IOException("requires a timed media or composition source");
+                    double[] mapping=EditorsHubAeFeatures.affineRemap(layer.timeRemap,start,end);
+                    if(source.duration>0&&mapping[0]+(end-start)*mapping[1]>source.duration+1e-7)
+                        throw new IOException("remap exceeds source duration");
+                    sourceIn=mapping[0];speed=mapping[1];result.remapsConverted++;
+                } catch(IOException unsupported) {
+                    result.notes.add("Time remap not converted: "+label(layer,source)+" ("+unsupported.getMessage()+"); constant layer speed retained.");
+                }
+            }
             if(layer.matte!=0)result.notes.add("Track matte omitted: "+label(layer,source));
             if(layer.blend!=0)result.notes.add("AE blend modes use normal compositing in this beta.");
             if(layer.is3d)result.notes.add("3D layers use only their 2D transform components.");
@@ -96,8 +117,9 @@ public final class EditorsHubAeScene {
                 else result.notes.add("Missing parent link dropped: "+label(layer,source));
             }
             if(visual) {
-                out.append(" speed=\"").append(num(1/factor)).append("\" inTime=\"").append(ms((start-layer.startSeconds)/factor)).append('"');
-                if(!nested) {
+                out.append(" speed=\"").append(num(speed)).append("\" inTime=\"").append(ms(sourceIn)).append('"');
+                if(vector!=null)out.append(" fillType=\"color\"");
+                else if(!nested) {
                     if(source.solid)out.append(" fillType=\"color\"");
                     else {
                         if(!uri.startsWith("content://")&&!uri.startsWith("file://"))throw new IOException("Invalid private media URI");
@@ -109,7 +131,22 @@ public final class EditorsHubAeScene {
             }
             out.append('>');
             transform(out,layer,source,comp,start,end);
-            if(visual&&nested)out.append(scene((EditorsHubAeProjectReader.Composition)source,new HashSet<Long>(ancestors),depth+1));
+            if(visual)for(EditorsHubAeProjectReader.Node effect:layer.effects) {
+                Set<EditorsHubAeProjectReader.Property> used=new HashSet<EditorsHubAeProjectReader.Property>();
+                try {
+                    String mapped=EditorsHubAeFeatures.tint(effect,used);
+                    out.append(mapped);result.effectsConverted++;result.effectsSkipped--;layerLiterals.addAll(used);
+                } catch(IOException unsupported) {
+                    result.notes.add("Effect not converted: "+effect.match+" ("+unsupported.getMessage()+")");
+                }
+            }
+            result.expressionsConverted+=layerLiterals.size();result.expressionsSkipped-=layerLiterals.size();
+            if(vector!=null) {
+                out.append("<fillColor value=\"").append(vector.fill).append("\"/><path d=\"").append(vector.path).append("\"/>");
+                result.vectorShapes++;
+                result.notes.add("Simple vector shapes become editable paths; ellipses use a four-cubic approximation. Shape operators and grouping are not preserved.");
+            }
+            else if(visual&&nested)out.append(scene((EditorsHubAeProjectReader.Composition)source,new HashSet<Long>(ancestors),depth+1));
             else if(visual) {
                 if(source.solid)out.append("<fillColor value=\"").append(String.format(Locale.US,"#%08x",source.color)).append("\"/>");
                 double w=source.width/2.0,h=source.height/2.0;
@@ -131,7 +168,8 @@ public final class EditorsHubAeScene {
         out.append("<transform lockAspectRatio=\"false\">");
         double w=source==null?comp.width:source.width,h=source==null?comp.height:source.height;
         prop(out,layer,"ADBE Position","location",new double[]{comp.width/2.0,comp.height/2.0,0},1,0,0,start,end,3);
-        prop(out,layer,"ADBE Anchor Point","pivot",new double[]{.5,.5,0},w,-w/2,-h/2,start,end,2);
+        if(layer.type==4)prop(out,layer,"ADBE Anchor Point","pivot",new double[]{0,0},1,0,0,start,end,2);
+        else prop(out,layer,"ADBE Anchor Point","pivot",new double[]{.5,.5,0},w,-w/2,-h/2,start,end,2);
         prop(out,layer,"ADBE Scale","scale",new double[]{100,100,100},.01,0,0,start,end,2);
         prop(out,layer,"ADBE Rotate Z","rotation",new double[]{0},1,0,0,start,end,1);
         prop(out,layer,"ADBE Opacity","opacity",new double[]{100},.01,0,0,start,end,1);
@@ -139,7 +177,19 @@ public final class EditorsHubAeScene {
     }
     private void prop(StringBuilder out,EditorsHubAeProjectReader.Layer layer,String match,String tag,double[] fallback,
                       double scale,double ox,double oy,double start,double end,int dims) throws IOException {
-        EditorsHubAeProjectReader.Property p=layer.transforms.get(match);
+        EditorsHubAeProjectReader.Property raw=layer.transforms.get(match);
+        EditorsHubAeProjectReader.Property p=EditorsHubAeFeatures.resolve(raw,layerLiterals);
+        if(raw!=null&&p==null) {
+            result.notes.add("Expression not converted: "+match+" on "+layer.explicitName+"; pre-expression values retained.");
+            p=raw;
+        }
+        // A literal Anchor expression returns pixels; the AEP's ordinary anchor stream
+        // is normalized to source dimensions. Convert only the newly resolved literal.
+        if(p!=null&&p!=raw&&layer.type!=4&&"ADBE Anchor Point".equals(match)) {
+            if(scale>0)p.value[0]/=scale;
+            if(p.value.length>1&&oy!=0)p.value[1]/=(-oy*2);
+        }
+        if(p!=null&&!p.keysComplete)result.notes.add("Some animation keys could not be decoded: "+match+" on "+layer.explicitName);
         if(p!=null&&p.separated)result.notes.add("Separated position dimensions are not translated; combined/default position retained.");
         double[] value=p!=null&&p.value!=null?p.value:fallback;
         out.append('<').append(tag).append(" value=\"").append(vector(value,dims,scale,ox,oy,match,layer,fallback)).append("\">");
@@ -155,7 +205,7 @@ public final class EditorsHubAeScene {
         for(int d=0;d<dims;d++) {
             double value=d<values.length?values[d]:d<fallback.length?fallback[d]:0;
             double multiplier=scale;
-            if(match.equals("ADBE Anchor Point")&&d==1)multiplier=-oy*2;
+            if(layer.type!=4&&match.equals("ADBE Anchor Point")&&d==1)multiplier=-oy*2;
             value=value*multiplier+(d==0?ox:d==1?oy:0);
             if(d>0)out.append(',');out.append(num(value));
         }

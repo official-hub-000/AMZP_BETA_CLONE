@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 412
+    .line 417
     iput-object p1, p0, Lcom/nextmotion/EditorsHubStudio$24;->this$0:Lcom/nextmotion/EditorsHubStudio;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 3
 
     .prologue
-    .line 412
+    .line 417
     :try_start_0
     iget-object v0, p0, Lcom/nextmotion/EditorsHubStudio$24;->this$0:Lcom/nextmotion/EditorsHubStudio;
 

@@ -49,9 +49,7 @@
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubPresetLibrary$10;->val$item:Lcom/nextmotion/EditorsHubPresetStore$Item;
 
-    iget-object v1, v1, Lcom/nextmotion/EditorsHubPresetStore$Item;->id:Ljava/lang/String;
-
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPresetLibrary;->access$4(Landroid/app/Activity;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPresetLibrary;->access$11(Landroid/app/Activity;Lcom/nextmotion/EditorsHubPresetStore$Item;)V
 
     return-void
 .end method

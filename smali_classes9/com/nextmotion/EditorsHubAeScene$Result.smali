@@ -15,7 +15,11 @@
 
 
 # instance fields
+.field public effectsConverted:I
+
 .field public effectsSkipped:I
+
+.field public expressionsConverted:I
 
 .field public expressionsSkipped:I
 
@@ -37,6 +41,10 @@
 .end field
 
 .field public placeholders:I
+
+.field public remapsConverted:I
+
+.field public vectorShapes:I
 
 .field public xml:Ljava/lang/String;
 
@@ -124,13 +132,38 @@
     move-result-object v0
 
     .line 21
+    iget v2, p0, Lcom/nextmotion/EditorsHubAeScene$Result;->effectsConverted:I
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, " effects converted \u00b7 "
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
     iget v2, p0, Lcom/nextmotion/EditorsHubAeScene$Result;->effectsSkipped:I
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    const-string v2, " effect instances skipped \u00b7 "
+    const-string v2, " effect instances skipped\n"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    .line 22
+    iget v2, p0, Lcom/nextmotion/EditorsHubAeScene$Result;->expressionsConverted:I
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, " literal expressions converted \u00b7 "
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -142,33 +175,58 @@
 
     move-result-object v0
 
-    const-string v2, " expressions skipped\n\n"
+    const-string v2, " active expressions skipped\n"
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 22
+    move-result-object v0
+
+    .line 23
+    iget v2, p0, Lcom/nextmotion/EditorsHubAeScene$Result;->vectorShapes:I
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, " simple vector shapes \u00b7 "
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget v2, p0, Lcom/nextmotion/EditorsHubAeScene$Result;->remapsConverted:I
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, " affine time remaps\n\n"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 24
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeScene$Result;->notes:Ljava/util/Set;
 
     invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
 
-    :goto_54
+    :goto_84
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-nez v0, :cond_5f
+    if-nez v0, :cond_8f
 
-    .line 23
+    .line 25
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
 
     return-object v0
 
-    .line 22
-    :cond_5f
+    .line 24
+    :cond_8f
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v0
@@ -189,5 +247,5 @@
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    goto :goto_54
+    goto :goto_84
 .end method
