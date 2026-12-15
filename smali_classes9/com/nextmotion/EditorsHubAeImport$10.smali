@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 224
+    .line 236
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAeImport$10;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     iput p2, p0, Lcom/nextmotion/EditorsHubAeImport$10;->val$index:I
@@ -42,7 +42,7 @@
     .registers 2
 
     .prologue
-    .line 224
+    .line 236
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$10;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     return-object v0
@@ -59,12 +59,12 @@
     .end annotation
 
     .prologue
-    .line 225
+    .line 237
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAeImport$10;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$10;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubAeImport;->access$16(Lcom/nextmotion/EditorsHubAeImport;)Ljava/util/ArrayList;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubAeImport;->access$18(Lcom/nextmotion/EditorsHubAeImport;)Ljava/util/ArrayList;
 
     move-result-object v0
 
@@ -80,17 +80,17 @@
 
     move-result-object v0
 
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubAeImport;->access$17(Lcom/nextmotion/EditorsHubAeImport;Lcom/nextmotion/EditorsHubAeProjectReader$Project;)V
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubAeImport;->access$19(Lcom/nextmotion/EditorsHubAeImport;Lcom/nextmotion/EditorsHubAeProjectReader$Project;)V
 
-    .line 226
+    .line 238
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$10;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     new-instance v1, Lcom/nextmotion/EditorsHubAeImport$10$1;
 
     invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubAeImport$10$1;-><init>(Lcom/nextmotion/EditorsHubAeImport$10;)V
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->access$9(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/Runnable;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->access$3(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/Runnable;)V
 
-    .line 227
+    .line 239
     return-void
 .end method

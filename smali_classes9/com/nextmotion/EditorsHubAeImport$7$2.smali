@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 125
+    .line 132
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAeImport$7$2;->this$1:Lcom/nextmotion/EditorsHubAeImport$7;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 3
 
     .prologue
-    .line 125
+    .line 132
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$7$2;->this$1:Lcom/nextmotion/EditorsHubAeImport$7;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubAeImport$7;->access$0(Lcom/nextmotion/EditorsHubAeImport$7;)Lcom/nextmotion/EditorsHubAeImport;
@@ -49,7 +49,7 @@
 
     const-string v1, "A required native importer component is unavailable. No project was created."
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->access$14(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->access$16(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/String;)V
 
     return-void
 .end method

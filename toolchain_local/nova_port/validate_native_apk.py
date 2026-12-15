@@ -231,6 +231,9 @@ def validate(apk, baseline, profile='v176', zip_followup=False):
             assert ('EditorsHubNovaPresets;->decodeTransfer' if zip_followup else 'EditorsHubNovaPresets;->tryDecode') in transfer
             if zip_followup:
                 assert 'EditorsHubNovaPresets;->tryDecode' in instructions('NovaPresets')
+                assert 'EditorsHubAeProjectReader;->isProjectHeader' in transfer
+                assert 'EditorsHubAeImport;' in transfer
+                assert 'EditorsHubAeProjectReader;->read(Ljava/io/File;)' in family_instructions('AeImport')
             assert 'EditorsHubPresetEngine;->validate' in transfer
             assert 'EditorsHubPresetGallery;->content' in instructions('Studio')
             gallery=family_instructions('PresetGallery')

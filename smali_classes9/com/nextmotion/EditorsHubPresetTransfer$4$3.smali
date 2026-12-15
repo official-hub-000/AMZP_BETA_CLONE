@@ -20,18 +20,18 @@
 # instance fields
 .field final synthetic this$1:Lcom/nextmotion/EditorsHubPresetTransfer$4;
 
-.field private final synthetic val$error:Ljava/lang/Exception;
+.field private final synthetic val$stacks:Ljava/util/ArrayList;
 
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubPresetTransfer$4;Ljava/lang/Exception;)V
+.method constructor <init>(Lcom/nextmotion/EditorsHubPresetTransfer$4;Ljava/util/ArrayList;)V
     .registers 3
 
     .prologue
-    .line 82
+    .line 95
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$3;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$4;
 
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$3;->val$error:Ljava/lang/Exception;
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$3;->val$stacks:Ljava/util/ArrayList;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -41,25 +41,64 @@
 
 # virtual methods
 .method public run()V
-    .registers 4
+    .registers 3
 
     .prologue
-    .line 82
+    .line 95
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$3;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$4;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetTransfer$4;->access$0(Lcom/nextmotion/EditorsHubPresetTransfer$4;)Lcom/nextmotion/EditorsHubPresetTransfer;
 
     move-result-object v0
 
-    const-string v1, "No presets imported"
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$0(Lcom/nextmotion/EditorsHubPresetTransfer;)Ljava/util/concurrent/atomic/AtomicBoolean;
 
-    iget-object v2, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$3;->val$error:Ljava/lang/Exception;
+    move-result-object v0
 
-    invoke-static {v2}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$2(Ljava/lang/Exception;)Ljava/lang/String;
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
 
-    move-result-object v2
+    move-result v0
 
-    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$3(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/String;Ljava/lang/String;)V
+    if-nez v0, :cond_28
 
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$3;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$4;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetTransfer$4;->access$0(Lcom/nextmotion/EditorsHubPresetTransfer$4;)Lcom/nextmotion/EditorsHubPresetTransfer;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->isFinishing()Z
+
+    move-result v0
+
+    if-nez v0, :cond_28
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$3;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$4;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetTransfer$4;->access$0(Lcom/nextmotion/EditorsHubPresetTransfer$4;)Lcom/nextmotion/EditorsHubPresetTransfer;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->isDestroyed()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_29
+
+    :cond_28
+    :goto_28
     return-void
+
+    :cond_29
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$3;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$4;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetTransfer$4;->access$0(Lcom/nextmotion/EditorsHubPresetTransfer$4;)Lcom/nextmotion/EditorsHubPresetTransfer;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubPresetTransfer$4$3;->val$stacks:Ljava/util/ArrayList;
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$2(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/util/ArrayList;)V
+
+    goto :goto_28
 .end method

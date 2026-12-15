@@ -93,3 +93,14 @@ This is not literally unlimited and does not improve AE feature coverage.
 The source and smali are exercised by a non-publishing test build. No device,
 large real project or rendered parity test has been performed. Unsupported AE
 features remain partial and reports must be reviewed before project import.
+
+## AEP selected in Presets: test 4 handoff
+
+When a single file selected in the preset picker has the binary RIFX/Egg!
+project signature, the picker forwards the same document URI and read access
+to the separate AE project importer before applying preset size limits. The
+project importer still shows its partial-conversion notice and requires the
+user to continue. A project selected with multiple presets is rejected with
+instructions to select it separately; ZIP/RAR detection is unchanged. No
+preset or project is silently created. File-header and host contract tests do
+not verify Android URI grants or the actual device flow.

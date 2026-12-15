@@ -30,7 +30,7 @@
     .registers 4
 
     .prologue
-    .line 108
+    .line 115
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAeImport$6;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     iput-boolean p2, p0, Lcom/nextmotion/EditorsHubAeImport$6;->val$source:Z
@@ -46,7 +46,7 @@
     .registers 2
 
     .prologue
-    .line 108
+    .line 115
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$6;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     return-object v0
@@ -63,7 +63,7 @@
     .end annotation
 
     .prologue
-    .line 109
+    .line 116
     iget-boolean v0, p0, Lcom/nextmotion/EditorsHubAeImport$6;->val$source:Z
 
     if-eqz v0, :cond_1f
@@ -80,9 +80,9 @@
 
     check-cast v0, Landroid/net/Uri;
 
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubAeImport;->access$1(Lcom/nextmotion/EditorsHubAeImport;Landroid/net/Uri;)V
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubAeImport;->access$5(Lcom/nextmotion/EditorsHubAeImport;Landroid/net/Uri;)V
 
-    .line 116
+    .line 123
     :cond_12
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$6;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
@@ -92,12 +92,12 @@
 
     invoke-direct {v1, p0, v2}, Lcom/nextmotion/EditorsHubAeImport$6$1;-><init>(Lcom/nextmotion/EditorsHubAeImport$6;Z)V
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->access$9(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/Runnable;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->access$3(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/Runnable;)V
 
-    .line 117
+    .line 124
     return-void
 
-    .line 110
+    .line 117
     :cond_1f
     new-instance v1, Ljava/util/HashSet;
 
@@ -116,7 +116,7 @@
 
     if-nez v0, :cond_63
 
-    .line 112
+    .line 119
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$6;->val$uris:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
@@ -136,14 +136,14 @@
 
     check-cast v0, Landroid/net/Uri;
 
-    .line 113
+    .line 120
     iget-object v2, p0, Lcom/nextmotion/EditorsHubAeImport$6;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    invoke-static {v2, v0}, Lcom/nextmotion/EditorsHubAeImport;->access$2(Lcom/nextmotion/EditorsHubAeImport;Landroid/net/Uri;)Ljava/lang/String;
+    invoke-static {v2, v0}, Lcom/nextmotion/EditorsHubAeImport;->access$6(Lcom/nextmotion/EditorsHubAeImport;Landroid/net/Uri;)Ljava/lang/String;
 
     move-result-object v2
 
-    invoke-static {v2}, Lcom/nextmotion/EditorsHubAeImport;->access$3(Ljava/lang/String;)Z
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubAeImport;->access$7(Ljava/lang/String;)Z
 
     move-result v3
 
@@ -169,7 +169,7 @@
 
     throw v0
 
-    .line 110
+    .line 117
     :cond_63
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -177,10 +177,10 @@
 
     check-cast v0, Landroid/net/Uri;
 
-    .line 111
+    .line 118
     iget-object v3, p0, Lcom/nextmotion/EditorsHubAeImport$6;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    invoke-static {v3, v0}, Lcom/nextmotion/EditorsHubAeImport;->access$2(Lcom/nextmotion/EditorsHubAeImport;Landroid/net/Uri;)Ljava/lang/String;
+    invoke-static {v3, v0}, Lcom/nextmotion/EditorsHubAeImport;->access$6(Lcom/nextmotion/EditorsHubAeImport;Landroid/net/Uri;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -202,11 +202,11 @@
 
     throw v0
 
-    .line 114
+    .line 121
     :cond_81
     iget-object v3, p0, Lcom/nextmotion/EditorsHubAeImport$6;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    invoke-static {v3, v2}, Lcom/nextmotion/EditorsHubAeImport;->access$4(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/String;)Ljava/io/File;
+    invoke-static {v3, v2}, Lcom/nextmotion/EditorsHubAeImport;->access$8(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/String;)Ljava/io/File;
 
     move-result-object v3
 
@@ -214,13 +214,13 @@
 
     const-wide v5, 0x7fffffffffffffffL
 
-    invoke-static {v4, v0, v3, v5, v6}, Lcom/nextmotion/EditorsHubAeImport;->access$5(Lcom/nextmotion/EditorsHubAeImport;Landroid/net/Uri;Ljava/io/File;J)V
+    invoke-static {v4, v0, v3, v5, v6}, Lcom/nextmotion/EditorsHubAeImport;->access$9(Lcom/nextmotion/EditorsHubAeImport;Landroid/net/Uri;Ljava/io/File;J)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$6;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     const/4 v4, 0x1
 
-    invoke-static {v0, v2, v3, v4}, Lcom/nextmotion/EditorsHubAeImport;->access$6(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/String;Ljava/io/File;Z)V
+    invoke-static {v0, v2, v3, v4}, Lcom/nextmotion/EditorsHubAeImport;->access$10(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/String;Ljava/io/File;Z)V
 
     goto :goto_36
 .end method

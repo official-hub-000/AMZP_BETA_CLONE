@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 237
+    .line 249
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
     .registers 2
 
     .prologue
-    .line 237
+    .line 249
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     return-object v0
@@ -65,18 +65,18 @@
 
     const/4 v5, 0x0
 
-    .line 238
+    .line 250
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubAeImport;->access$18(Lcom/nextmotion/EditorsHubAeImport;)Lcom/nextmotion/EditorsHubAeProjectReader$Project;
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubAeImport;->access$20(Lcom/nextmotion/EditorsHubAeImport;)Lcom/nextmotion/EditorsHubAeProjectReader$Project;
 
     move-result-object v1
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    invoke-static {v2}, Lcom/nextmotion/EditorsHubAeImport;->access$21(Lcom/nextmotion/EditorsHubAeImport;)Lcom/nextmotion/EditorsHubAeProjectReader$Composition;
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubAeImport;->access$23(Lcom/nextmotion/EditorsHubAeImport;)Lcom/nextmotion/EditorsHubAeProjectReader$Composition;
 
     move-result-object v2
 
@@ -84,7 +84,7 @@
 
     iget-object v4, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    invoke-static {v4}, Lcom/nextmotion/EditorsHubAeImport;->access$22(Lcom/nextmotion/EditorsHubAeImport;)Ljava/util/Map;
+    invoke-static {v4}, Lcom/nextmotion/EditorsHubAeImport;->access$24(Lcom/nextmotion/EditorsHubAeImport;)Ljava/util/Map;
 
     move-result-object v4
 
@@ -92,12 +92,12 @@
 
     move-result-object v1
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->access$23(Lcom/nextmotion/EditorsHubAeImport;Lcom/nextmotion/EditorsHubAeScene$Result;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->access$25(Lcom/nextmotion/EditorsHubAeImport;Lcom/nextmotion/EditorsHubAeScene$Result;)V
 
-    .line 239
+    .line 251
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubAeImport;->access$24(Lcom/nextmotion/EditorsHubAeImport;)Lcom/nextmotion/EditorsHubAeScene$Result;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubAeImport;->access$26(Lcom/nextmotion/EditorsHubAeImport;)Lcom/nextmotion/EditorsHubAeScene$Result;
 
     move-result-object v0
 
@@ -113,11 +113,11 @@
 
     throw v0
 
-    .line 240
+    .line 252
     :cond_34
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubAeImport;->access$25(Lcom/nextmotion/EditorsHubAeImport;)Ljava/util/Set;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubAeImport;->access$27(Lcom/nextmotion/EditorsHubAeImport;)Ljava/util/Set;
 
     move-result-object v0
 
@@ -129,7 +129,7 @@
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubAeImport;->access$24(Lcom/nextmotion/EditorsHubAeImport;)Lcom/nextmotion/EditorsHubAeScene$Result;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubAeImport;->access$26(Lcom/nextmotion/EditorsHubAeImport;)Lcom/nextmotion/EditorsHubAeScene$Result;
 
     move-result-object v0
 
@@ -143,7 +143,7 @@
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    invoke-static {v2}, Lcom/nextmotion/EditorsHubAeImport;->access$25(Lcom/nextmotion/EditorsHubAeImport;)Ljava/util/Set;
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubAeImport;->access$27(Lcom/nextmotion/EditorsHubAeImport;)Ljava/util/Set;
 
     move-result-object v2
 
@@ -161,7 +161,7 @@
 
     invoke-interface {v0, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 242
+    .line 254
     :cond_64
     const-string v0, "com.alightcreative.app.motion.scene.serializer.SceneSerializerKt"
 
@@ -169,7 +169,7 @@
 
     move-result-object v0
 
-    .line 243
+    .line 255
     const-string v1, "unserializeScene"
 
     new-array v2, v9, [Ljava/lang/Class;
@@ -194,14 +194,14 @@
 
     move-result-object v0
 
-    .line 244
+    .line 256
     const/4 v1, 0x0
 
     new-array v2, v9, [Ljava/lang/Object;
 
     iget-object v3, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    invoke-static {v3}, Lcom/nextmotion/EditorsHubAeImport;->access$24(Lcom/nextmotion/EditorsHubAeImport;)Lcom/nextmotion/EditorsHubAeScene$Result;
+    invoke-static {v3}, Lcom/nextmotion/EditorsHubAeImport;->access$26(Lcom/nextmotion/EditorsHubAeImport;)Lcom/nextmotion/EditorsHubAeScene$Result;
 
     move-result-object v3
 
@@ -231,18 +231,18 @@
 
     move-result-object v1
 
-    .line 245
+    .line 257
     if-eqz v1, :cond_b7
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    invoke-static {v0, v1, v5}, Lcom/nextmotion/EditorsHubAeImport;->access$26(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/Object;I)I
+    invoke-static {v0, v1, v5}, Lcom/nextmotion/EditorsHubAeImport;->access$28(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/Object;I)I
 
     move-result v0
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    invoke-static {v2}, Lcom/nextmotion/EditorsHubAeImport;->access$24(Lcom/nextmotion/EditorsHubAeImport;)Lcom/nextmotion/EditorsHubAeScene$Result;
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubAeImport;->access$26(Lcom/nextmotion/EditorsHubAeImport;)Lcom/nextmotion/EditorsHubAeScene$Result;
 
     move-result-object v2
 
@@ -250,7 +250,7 @@
 
     if-eq v0, v2, :cond_bf
 
-    .line 246
+    .line 258
     :cond_b7
     new-instance v0, Ljava/io/IOException;
 
@@ -260,7 +260,7 @@
 
     throw v0
 
-    .line 247
+    .line 259
     :cond_bf
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -288,7 +288,7 @@
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    invoke-static {v2}, Lcom/nextmotion/EditorsHubAeImport;->access$21(Lcom/nextmotion/EditorsHubAeImport;)Lcom/nextmotion/EditorsHubAeProjectReader$Composition;
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubAeImport;->access$23(Lcom/nextmotion/EditorsHubAeImport;)Lcom/nextmotion/EditorsHubAeProjectReader$Composition;
 
     move-result-object v2
 
@@ -296,7 +296,7 @@
 
     if-ne v0, v2, :cond_103
 
-    .line 248
+    .line 260
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -323,7 +323,7 @@
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubAeImport;->access$21(Lcom/nextmotion/EditorsHubAeImport;)Lcom/nextmotion/EditorsHubAeProjectReader$Composition;
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubAeImport;->access$23(Lcom/nextmotion/EditorsHubAeImport;)Lcom/nextmotion/EditorsHubAeProjectReader$Composition;
 
     move-result-object v1
 
@@ -331,7 +331,7 @@
 
     if-eq v0, v1, :cond_10b
 
-    .line 249
+    .line 261
     :cond_103
     new-instance v0, Ljava/io/IOException;
 
@@ -341,7 +341,7 @@
 
     throw v0
 
-    .line 250
+    .line 262
     :cond_10b
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
@@ -349,8 +349,8 @@
 
     invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubAeImport$13$1;-><init>(Lcom/nextmotion/EditorsHubAeImport$13;)V
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->access$9(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/Runnable;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->access$3(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/Runnable;)V
 
-    .line 251
+    .line 263
     return-void
 .end method

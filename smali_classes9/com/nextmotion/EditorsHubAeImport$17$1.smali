@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 277
+    .line 289
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAeImport$17$1;->this$1:Lcom/nextmotion/EditorsHubAeImport$17;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubAeImport$17$1;->val$uri:Landroid/net/Uri;
@@ -44,7 +44,7 @@
     .registers 4
 
     .prologue
-    .line 279
+    .line 291
     :try_start_0
     new-instance v0, Landroid/content/Intent;
 
@@ -64,7 +64,7 @@
 
     move-result-object v0
 
-    .line 280
+    .line 292
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAeImport$17$1;->val$uri:Landroid/net/Uri;
 
     const-string v2, "application/xml"
@@ -87,7 +87,7 @@
 
     move-result-object v0
 
-    .line 281
+    .line 293
     const-string v1, "Converted AE scene"
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubAeImport$17$1;->val$uri:Landroid/net/Uri;
@@ -114,7 +114,7 @@
 
     const/4 v1, 0x1
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->access$30(Lcom/nextmotion/EditorsHubAeImport;Z)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->access$32(Lcom/nextmotion/EditorsHubAeImport;Z)V
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$17$1;->this$1:Lcom/nextmotion/EditorsHubAeImport$17;
 
@@ -126,11 +126,11 @@
     :try_end_4f
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_4f} :catch_50
 
-    .line 283
+    .line 295
     :goto_4f
     return-void
 
-    .line 282
+    .line 294
     :catch_50
     move-exception v0
 
@@ -142,7 +142,7 @@
 
     const-string v1, "The native project importer could not be opened. No project was created."
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->access$14(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->access$16(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/String;)V
 
     goto :goto_4f
 .end method

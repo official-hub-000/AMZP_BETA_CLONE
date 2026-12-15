@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 271
+    .line 283
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAeImport$17;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
     .registers 2
 
     .prologue
-    .line 271
+    .line 283
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$17;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     return-object v0
@@ -55,12 +55,12 @@
     .end annotation
 
     .prologue
-    .line 272
+    .line 284
     new-instance v0, Ljava/io/File;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAeImport$17;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubAeImport;->access$12(Lcom/nextmotion/EditorsHubAeImport;)Ljava/io/File;
+    invoke-static {v1}, Lcom/nextmotion/EditorsHubAeImport;->access$14(Lcom/nextmotion/EditorsHubAeImport;)Ljava/io/File;
 
     move-result-object v1
 
@@ -72,11 +72,11 @@
 
     invoke-direct {v1, v0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
-    .line 273
+    .line 285
     :try_start_12
     iget-object v2, p0, Lcom/nextmotion/EditorsHubAeImport$17;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    invoke-static {v2}, Lcom/nextmotion/EditorsHubAeImport;->access$24(Lcom/nextmotion/EditorsHubAeImport;)Lcom/nextmotion/EditorsHubAeScene$Result;
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubAeImport;->access$26(Lcom/nextmotion/EditorsHubAeImport;)Lcom/nextmotion/EditorsHubAeScene$Result;
 
     move-result-object v2
 
@@ -96,14 +96,14 @@
 
     invoke-virtual {v1}, Ljava/io/FileOutputStream;->close()V
 
-    .line 274
+    .line 286
     new-instance v1, Ljava/io/FileOutputStream;
 
     new-instance v2, Ljava/io/File;
 
     iget-object v3, p0, Lcom/nextmotion/EditorsHubAeImport$17;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    invoke-static {v3}, Lcom/nextmotion/EditorsHubAeImport;->access$12(Lcom/nextmotion/EditorsHubAeImport;)Ljava/io/File;
+    invoke-static {v3}, Lcom/nextmotion/EditorsHubAeImport;->access$14(Lcom/nextmotion/EditorsHubAeImport;)Ljava/io/File;
 
     move-result-object v3
 
@@ -113,11 +113,11 @@
 
     invoke-direct {v1, v2}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
-    .line 275
+    .line 287
     :try_start_3b
     iget-object v2, p0, Lcom/nextmotion/EditorsHubAeImport$17;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    invoke-static {v2}, Lcom/nextmotion/EditorsHubAeImport;->access$24(Lcom/nextmotion/EditorsHubAeImport;)Lcom/nextmotion/EditorsHubAeScene$Result;
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubAeImport;->access$26(Lcom/nextmotion/EditorsHubAeImport;)Lcom/nextmotion/EditorsHubAeScene$Result;
 
     move-result-object v2
 
@@ -137,26 +137,26 @@
 
     invoke-virtual {v1}, Ljava/io/FileOutputStream;->close()V
 
-    .line 276
+    .line 288
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAeImport$17;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubAeImport;->access$29(Lcom/nextmotion/EditorsHubAeImport;Ljava/io/File;)Landroid/net/Uri;
+    invoke-static {v1, v0}, Lcom/nextmotion/EditorsHubAeImport;->access$31(Lcom/nextmotion/EditorsHubAeImport;Ljava/io/File;)Landroid/net/Uri;
 
     move-result-object v0
 
-    .line 277
+    .line 289
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAeImport$17;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     new-instance v2, Lcom/nextmotion/EditorsHubAeImport$17$1;
 
     invoke-direct {v2, p0, v0}, Lcom/nextmotion/EditorsHubAeImport$17$1;-><init>(Lcom/nextmotion/EditorsHubAeImport$17;Landroid/net/Uri;)V
 
-    invoke-static {v1, v2}, Lcom/nextmotion/EditorsHubAeImport;->access$9(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/Runnable;)V
+    invoke-static {v1, v2}, Lcom/nextmotion/EditorsHubAeImport;->access$3(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/Runnable;)V
 
-    .line 284
+    .line 296
     return-void
 
-    .line 273
+    .line 285
     :catchall_62
     move-exception v0
 
@@ -164,7 +164,7 @@
 
     throw v0
 
-    .line 275
+    .line 287
     :catchall_67
     move-exception v0
 

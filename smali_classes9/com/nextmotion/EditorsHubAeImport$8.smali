@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 129
+    .line 136
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAeImport$8;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubAeImport$8;->val$action:Ljava/lang/Runnable;
@@ -44,10 +44,10 @@
     .registers 2
 
     .prologue
-    .line 129
+    .line 136
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$8;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubAeImport;->access$10(Lcom/nextmotion/EditorsHubAeImport;)Ljava/util/concurrent/atomic/AtomicBoolean;
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubAeImport;->access$12(Lcom/nextmotion/EditorsHubAeImport;)Ljava/util/concurrent/atomic/AtomicBoolean;
 
     move-result-object v0
 
