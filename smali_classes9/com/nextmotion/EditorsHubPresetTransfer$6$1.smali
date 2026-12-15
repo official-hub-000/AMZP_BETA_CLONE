@@ -20,14 +20,18 @@
 # instance fields
 .field final synthetic this$1:Lcom/nextmotion/EditorsHubPresetTransfer$6;
 
+.field private final synthetic val$uri:Landroid/net/Uri;
+
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubPresetTransfer$6;)V
-    .registers 2
+.method constructor <init>(Lcom/nextmotion/EditorsHubPresetTransfer$6;Landroid/net/Uri;)V
+    .registers 3
 
     .prologue
-    .line 116
+    .line 94
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6$1;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$6;
+
+    iput-object p2, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6$1;->val$uri:Landroid/net/Uri;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -37,21 +41,66 @@
 
 # virtual methods
 .method public run()V
-    .registers 4
+    .registers 3
 
     .prologue
-    .line 116
+    .line 95
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6$1;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$6;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetTransfer$6;->access$0(Lcom/nextmotion/EditorsHubPresetTransfer$6;)Lcom/nextmotion/EditorsHubPresetTransfer;
 
     move-result-object v0
 
-    const-string v1, "Preset exported"
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$2(Lcom/nextmotion/EditorsHubPresetTransfer;)Ljava/util/concurrent/atomic/AtomicBoolean;
 
-    const-string v2, "The native effect-stack XML was written. It preserves values and keyframe data; referenced media remains separate."
+    move-result-object v0
 
-    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$1(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
 
+    move-result v0
+
+    if-nez v0, :cond_28
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6$1;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$6;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetTransfer$6;->access$0(Lcom/nextmotion/EditorsHubPresetTransfer$6;)Lcom/nextmotion/EditorsHubPresetTransfer;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->isFinishing()Z
+
+    move-result v0
+
+    if-nez v0, :cond_28
+
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6$1;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$6;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetTransfer$6;->access$0(Lcom/nextmotion/EditorsHubPresetTransfer$6;)Lcom/nextmotion/EditorsHubPresetTransfer;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->isDestroyed()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_29
+
+    .line 97
+    :cond_28
+    :goto_28
     return-void
+
+    .line 96
+    :cond_29
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6$1;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$6;
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetTransfer$6;->access$0(Lcom/nextmotion/EditorsHubPresetTransfer$6;)Lcom/nextmotion/EditorsHubPresetTransfer;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6$1;->val$uri:Landroid/net/Uri;
+
+    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$0(Lcom/nextmotion/EditorsHubPresetTransfer;Landroid/net/Uri;)V
+
+    goto :goto_28
 .end method

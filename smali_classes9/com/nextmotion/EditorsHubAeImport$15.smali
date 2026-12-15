@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 279
+    .line 288
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAeImport$15;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 5
 
     .prologue
-    .line 279
+    .line 288
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$15;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     const/4 v1, 0x2

@@ -51,7 +51,37 @@
     return-void
 .end method
 
-.method static synthetic access$0(Lcom/nextmotion/EditorsHubPresetTransfer;)Ljava/util/concurrent/atomic/AtomicBoolean;
+.method static synthetic access$0(Lcom/nextmotion/EditorsHubPresetTransfer;Landroid/net/Uri;)V
+    .registers 2
+
+    .prologue
+    .line 80
+    invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubPresetTransfer;->openAeProject(Landroid/net/Uri;)V
+
+    return-void
+.end method
+
+.method static synthetic access$1(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/util/ArrayList;)V
+    .registers 2
+
+    .prologue
+    .line 86
+    invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubPresetTransfer;->importPresets(Ljava/util/ArrayList;)V
+
+    return-void
+.end method
+
+.method static synthetic access$10(Lcom/nextmotion/EditorsHubPresetTransfer;)Ljava/lang/String;
+    .registers 2
+
+    .prologue
+    .line 24
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->exportId:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method static synthetic access$2(Lcom/nextmotion/EditorsHubPresetTransfer;)Ljava/util/concurrent/atomic/AtomicBoolean;
     .registers 2
 
     .prologue
@@ -61,27 +91,17 @@
     return-object v0
 .end method
 
-.method static synthetic access$1(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/String;Ljava/lang/String;)V
-    .registers 3
-
-    .prologue
-    .line 56
-    invoke-direct {p0, p1, p2}, Lcom/nextmotion/EditorsHubPresetTransfer;->message(Ljava/lang/String;Ljava/lang/String;)V
-
-    return-void
-.end method
-
-.method static synthetic access$2(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/util/ArrayList;)V
+.method static synthetic access$3(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/util/ArrayList;)V
     .registers 2
 
     .prologue
-    .line 99
+    .line 113
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubPresetTransfer;->confirm(Ljava/util/ArrayList;)V
 
     return-void
 .end method
 
-.method static synthetic access$3(Ljava/lang/Exception;)Ljava/lang/String;
+.method static synthetic access$4(Ljava/lang/Exception;)Ljava/lang/String;
     .registers 2
 
     .prologue
@@ -93,7 +113,17 @@
     return-object v0
 .end method
 
-.method static synthetic access$4(Lcom/nextmotion/EditorsHubPresetTransfer;Z)V
+.method static synthetic access$5(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/String;Ljava/lang/String;)V
+    .registers 3
+
+    .prologue
+    .line 56
+    invoke-direct {p0, p1, p2}, Lcom/nextmotion/EditorsHubPresetTransfer;->message(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method static synthetic access$6(Lcom/nextmotion/EditorsHubPresetTransfer;Z)V
     .registers 2
 
     .prologue
@@ -103,7 +133,7 @@
     return-void
 .end method
 
-.method static synthetic access$5(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/String;)V
+.method static synthetic access$7(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/String;)V
     .registers 2
 
     .prologue
@@ -113,7 +143,7 @@
     return-void
 .end method
 
-.method static synthetic access$6(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/String;)V
+.method static synthetic access$8(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/String;)V
     .registers 2
 
     .prologue
@@ -123,24 +153,14 @@
     return-void
 .end method
 
-.method static synthetic access$7(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/Runnable;Ljava/lang/String;)V
+.method static synthetic access$9(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/Runnable;Ljava/lang/String;)V
     .registers 3
 
     .prologue
-    .line 119
+    .line 133
     invoke-direct {p0, p1, p2}, Lcom/nextmotion/EditorsHubPresetTransfer;->startWorker(Ljava/lang/Runnable;Ljava/lang/String;)V
 
     return-void
-.end method
-
-.method static synthetic access$8(Lcom/nextmotion/EditorsHubPresetTransfer;)Ljava/lang/String;
-    .registers 2
-
-    .prologue
-    .line 24
-    iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->exportId:Ljava/lang/String;
-
-    return-object v0
 .end method
 
 .method private button(Ljava/lang/String;Ljava/lang/Runnable;)V
@@ -219,6 +239,60 @@
     return-void
 .end method
 
+.method private chooseImportType(Ljava/util/ArrayList;)V
+    .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/ArrayList",
+            "<",
+            "Landroid/net/Uri;",
+            ">;)V"
+        }
+    .end annotation
+
+    .prologue
+    .line 74
+    const-string v0, "choose"
+
+    iput-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->stage:Ljava/lang/String;
+
+    const-string v0, "What are you importing?"
+
+    invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->replace(Ljava/lang/String;)V
+
+    .line 75
+    const-string v0, "After Effects projects and preset stacks use different importers. Choose the project option for a .aep or an archive containing an AE project."
+
+    invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->words(Ljava/lang/String;)V
+
+    .line 76
+    const-string v0, "After Effects project (.aep / ZIP / RAR)"
+
+    new-instance v1, Lcom/nextmotion/EditorsHubPresetTransfer$4;
+
+    invoke-direct {v1, p0, p1}, Lcom/nextmotion/EditorsHubPresetTransfer$4;-><init>(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/util/ArrayList;)V
+
+    invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->button(Ljava/lang/String;Ljava/lang/Runnable;)V
+
+    .line 77
+    const-string v0, "Preset or preset ZIP"
+
+    new-instance v1, Lcom/nextmotion/EditorsHubPresetTransfer$5;
+
+    invoke-direct {v1, p0, p1}, Lcom/nextmotion/EditorsHubPresetTransfer$5;-><init>(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/util/ArrayList;)V
+
+    invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->button(Ljava/lang/String;Ljava/lang/Runnable;)V
+
+    .line 78
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->sheet:Lcom/nextmotion/EditorsHubSheet;
+
+    invoke-virtual {v0}, Lcom/nextmotion/EditorsHubSheet;->show()V
+
+    .line 79
+    return-void
+.end method
+
 .method private confirm(Ljava/util/ArrayList;)V
     .registers 6
     .annotation system Ldalvik/annotation/Signature;
@@ -232,7 +306,7 @@
     .end annotation
 
     .prologue
-    .line 100
+    .line 114
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->processing:Z
@@ -267,12 +341,12 @@
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->replace(Ljava/lang/String;)V
 
-    .line 101
+    .line 115
     const-string v0, "Effect IDs and parameter types passed native parser validation. Keyframe times/curves stay as stored; media references are not copied and cross-layer links are not remapped. Nova .nova/JSON, AM XML, AE JSON and Node .nv supply layer effects only, not transforms or a full project conversion. Nova numeric/color parameters and linear/Bezier keys are bridged to installed native effects; unsupported payloads reject the batch. AE JSON and Node .nv support static Tint only; no keyframes, modulation, masks, expressions, HDR, LUTs or other plugins."
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->words(Ljava/lang/String;)V
 
-    .line 102
+    .line 116
     invoke-virtual {p1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v1
@@ -284,24 +358,24 @@
 
     if-nez v0, :cond_42
 
-    .line 103
+    .line 117
     const-string v0, "Add all to my preset library"
 
-    new-instance v1, Lcom/nextmotion/EditorsHubPresetTransfer$5;
+    new-instance v1, Lcom/nextmotion/EditorsHubPresetTransfer$7;
 
-    invoke-direct {v1, p0, p1}, Lcom/nextmotion/EditorsHubPresetTransfer$5;-><init>(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/util/ArrayList;)V
+    invoke-direct {v1, p0, p1}, Lcom/nextmotion/EditorsHubPresetTransfer$7;-><init>(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/util/ArrayList;)V
 
     invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->button(Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 109
+    .line 123
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->sheet:Lcom/nextmotion/EditorsHubSheet;
 
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubSheet;->show()V
 
-    .line 110
+    .line 124
     return-void
 
-    .line 102
+    .line 116
     :cond_42
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -354,7 +428,7 @@
     .registers 3
 
     .prologue
-    .line 98
+    .line 112
     if-eqz p0, :cond_10
 
     const-string v0, "content"
@@ -384,7 +458,7 @@
     .registers 4
 
     .prologue
-    .line 112
+    .line 126
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->processing:Z
@@ -397,18 +471,59 @@
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->progress(Ljava/lang/String;)V
 
-    .line 113
-    new-instance v0, Lcom/nextmotion/EditorsHubPresetTransfer$6;
+    .line 127
+    new-instance v0, Lcom/nextmotion/EditorsHubPresetTransfer$8;
 
-    invoke-direct {v0, p0, p1}, Lcom/nextmotion/EditorsHubPresetTransfer$6;-><init>(Lcom/nextmotion/EditorsHubPresetTransfer;Landroid/net/Uri;)V
+    invoke-direct {v0, p0, p1}, Lcom/nextmotion/EditorsHubPresetTransfer$8;-><init>(Lcom/nextmotion/EditorsHubPresetTransfer;Landroid/net/Uri;)V
 
-    .line 117
+    .line 131
     const-string v1, "EditorsHub-preset-export"
 
-    .line 113
+    .line 127
     invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->startWorker(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 118
+    .line 132
+    return-void
+.end method
+
+.method private importPresets(Ljava/util/ArrayList;)V
+    .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/ArrayList",
+            "<",
+            "Landroid/net/Uri;",
+            ">;)V"
+        }
+    .end annotation
+
+    .prologue
+    .line 87
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->processing:Z
+
+    const-string v0, "processing"
+
+    iput-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->stage:Ljava/lang/String;
+
+    const-string v0, "Reading and validating the complete batch\u2026"
+
+    invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->progress(Ljava/lang/String;)V
+
+    .line 88
+    new-instance v0, Lcom/nextmotion/EditorsHubPresetTransfer$6;
+
+    invoke-direct {v0, p0, p1}, Lcom/nextmotion/EditorsHubPresetTransfer$6;-><init>(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/util/ArrayList;)V
+
+    .line 110
+    const-string v1, "EditorsHub-preset-import"
+
+    .line 88
+    invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->startWorker(Ljava/lang/Runnable;Ljava/lang/String;)V
+
+    .line 111
     return-void
 .end method
 
@@ -463,6 +578,52 @@
     invoke-virtual {v0}, Lcom/nextmotion/EditorsHubSheet;->show()V
 
     goto :goto_c
+.end method
+
+.method private openAeProject(Landroid/net/Uri;)V
+    .registers 4
+
+    .prologue
+    .line 82
+    :try_start_0
+    new-instance v0, Landroid/content/Intent;
+
+    const-class v1, Lcom/nextmotion/EditorsHubAeImport;
+
+    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    invoke-virtual {v0, p1}, Landroid/content/Intent;->setData(Landroid/net/Uri;)Landroid/content/Intent;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    move-result-object v0
+
+    .line 83
+    invoke-virtual {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->startActivity(Landroid/content/Intent;)V
+
+    invoke-virtual {p0}, Lcom/nextmotion/EditorsHubPresetTransfer;->finish()V
+    :try_end_16
+    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_16} :catch_17
+
+    .line 85
+    :goto_16
+    return-void
+
+    .line 84
+    :catch_17
+    move-exception v0
+
+    const-string v0, "Project import unavailable"
+
+    const-string v1, "Open Home \u2192 Import \u2192 After Effects project and select the file again. No preset was imported."
+
+    invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->message(Ljava/lang/String;Ljava/lang/String;)V
+
+    goto :goto_16
 .end method
 
 .method private progress(Ljava/lang/String;)V
@@ -608,7 +769,7 @@
     .registers 4
 
     .prologue
-    .line 119
+    .line 133
     new-instance v0, Ljava/lang/Thread;
 
     invoke-direct {v0, p1, p2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
@@ -691,7 +852,7 @@
 
     if-eq p1, v1, :cond_c
 
-    .line 97
+    .line 72
     :goto_b
     return-void
 
@@ -840,34 +1001,21 @@
 
     move-result v0
 
-    if-nez v0, :cond_a2
+    if-nez v0, :cond_96
 
     .line 70
-    iput-boolean v5, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->processing:Z
+    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
 
-    const-string v0, "processing"
+    move-result v0
 
-    iput-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->stage:Ljava/lang/String;
+    if-ne v0, v5, :cond_be
 
-    const-string v0, "Reading and validating the complete batch\u2026"
-
-    invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubPresetTransfer;->progress(Ljava/lang/String;)V
-
-    .line 71
-    new-instance v0, Lcom/nextmotion/EditorsHubPresetTransfer$4;
-
-    invoke-direct {v0, p0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer$4;-><init>(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/util/ArrayList;)V
-
-    .line 96
-    const-string v1, "EditorsHub-preset-import"
-
-    .line 71
-    invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->startWorker(Ljava/lang/Runnable;Ljava/lang/String;)V
+    invoke-direct {p0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->chooseImportType(Ljava/util/ArrayList;)V
 
     goto/16 :goto_b
 
     .line 66
-    :cond_a2
+    :cond_96
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v0
@@ -878,7 +1026,7 @@
 
     move-result v3
 
-    if-nez v3, :cond_b7
+    if-nez v3, :cond_ab
 
     const-string v0, "Import rejected"
 
@@ -889,7 +1037,7 @@
     goto/16 :goto_b
 
     .line 67
-    :cond_b7
+    :cond_ab
     invoke-virtual {p3}, Landroid/content/Intent;->getFlags()I
 
     move-result v3
@@ -897,27 +1045,33 @@
     and-int/lit8 v3, v3, 0x1
 
     .line 68
-    if-eqz v3, :cond_c6
+    if-eqz v3, :cond_ba
 
-    :try_start_bf
+    :try_start_b3
     invoke-virtual {p0}, Lcom/nextmotion/EditorsHubPresetTransfer;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object v4
 
     invoke-virtual {v4, v0, v3}, Landroid/content/ContentResolver;->takePersistableUriPermission(Landroid/net/Uri;I)V
-    :try_end_c6
-    .catch Ljava/lang/SecurityException; {:try_start_bf .. :try_end_c6} :catch_ca
+    :try_end_ba
+    .catch Ljava/lang/SecurityException; {:try_start_b3 .. :try_end_ba} :catch_c3
 
-    :cond_c6
-    :goto_c6
+    :cond_ba
+    :goto_ba
     invoke-virtual {v1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     goto :goto_85
 
-    :catch_ca
+    .line 71
+    :cond_be
+    invoke-direct {p0, v1}, Lcom/nextmotion/EditorsHubPresetTransfer;->importPresets(Ljava/util/ArrayList;)V
+
+    goto/16 :goto_b
+
+    :catch_c3
     move-exception v3
 
-    goto :goto_c6
+    goto :goto_ba
 .end method
 
 .method protected onCreate(Landroid/os/Bundle;)V
@@ -1155,7 +1309,7 @@
     .registers 3
 
     .prologue
-    .line 120
+    .line 134
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer;->cancelled:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v1, 0x1

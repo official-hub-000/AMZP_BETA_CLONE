@@ -151,7 +151,7 @@
 
     .prologue
     .line 167
-    invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubAeImport;->loadDetectedAep(Landroid/net/Uri;)V
+    invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubAeImport;->loadSelectedProject(Landroid/net/Uri;)V
 
     return-void
 .end method
@@ -175,7 +175,7 @@
     .registers 1
 
     .prologue
-    .line 241
+    .line 250
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAeImport;->chooseComposition()V
 
     return-void
@@ -215,7 +215,7 @@
     .registers 1
 
     .prologue
-    .line 304
+    .line 313
     invoke-static {p0}, Lcom/nextmotion/EditorsHubAeImport;->remove(Ljava/io/File;)V
 
     return-void
@@ -235,7 +235,7 @@
     .registers 2
 
     .prologue
-    .line 235
+    .line 244
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubAeImport;->readProject(I)V
 
     return-void
@@ -265,7 +265,7 @@
     .registers 1
 
     .prologue
-    .line 230
+    .line 239
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAeImport;->chooseProject()V
 
     return-void
@@ -295,7 +295,7 @@
     .registers 1
 
     .prologue
-    .line 248
+    .line 257
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAeImport;->prepare()V
 
     return-void
@@ -360,7 +360,7 @@
     .end annotation
 
     .prologue
-    .line 265
+    .line 274
     invoke-direct {p0, p1, p2}, Lcom/nextmotion/EditorsHubAeImport;->nativeLayerCount(Ljava/lang/Object;I)I
 
     move-result v0
@@ -372,7 +372,7 @@
     .registers 1
 
     .prologue
-    .line 275
+    .line 284
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAeImport;->confirm()V
 
     return-void
@@ -392,7 +392,7 @@
     .registers 1
 
     .prologue
-    .line 282
+    .line 291
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAeImport;->handoff()V
 
     return-void
@@ -444,7 +444,7 @@
     .end annotation
 
     .prologue
-    .line 172
+    .line 181
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubAeImport;->load(Landroid/net/Uri;)V
 
     return-void
@@ -466,7 +466,7 @@
     .registers 2
 
     .prologue
-    .line 183
+    .line 192
     invoke-static {p0}, Lcom/nextmotion/EditorsHubAeImport;->mediaName(Ljava/lang/String;)Z
 
     move-result v0
@@ -546,12 +546,12 @@
     .registers 6
 
     .prologue
-    .line 242
+    .line 251
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 243
+    .line 252
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport;->project:Lcom/nextmotion/EditorsHubAeProjectReader$Project;
 
     iget-object v0, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Project;->compositions:Ljava/util/List;
@@ -567,7 +567,7 @@
 
     if-nez v0, :cond_46
 
-    .line 244
+    .line 253
     new-instance v0, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -578,7 +578,7 @@
 
     move-result-object v2
 
-    .line 245
+    .line 254
     invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
 
     move-result v0
@@ -599,7 +599,7 @@
 
     move-result-object v0
 
-    .line 246
+    .line 255
     const-string v1, "Add footage files"
 
     new-instance v2, Lcom/nextmotion/EditorsHubAeImport$12;
@@ -614,13 +614,13 @@
 
     move-result-object v0
 
-    .line 244
+    .line 253
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubAeImport;->replace(Landroid/app/AlertDialog;)V
 
-    .line 247
+    .line 256
     return-void
 
-    .line 243
+    .line 252
     :cond_46
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -673,7 +673,7 @@
     .registers 4
 
     .prologue
-    .line 231
+    .line 240
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport;->projects:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
@@ -688,11 +688,11 @@
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubAeImport;->readProject(I)V
 
-    .line 234
+    .line 243
     :goto_d
     return-void
 
-    .line 232
+    .line 241
     :cond_e
     new-instance v0, Landroid/app/AlertDialog$Builder;
 
@@ -704,7 +704,7 @@
 
     move-result-object v1
 
-    .line 233
+    .line 242
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport;->projectNames:Ljava/util/ArrayList;
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubAeImport;->projectNames:Ljava/util/ArrayList;
@@ -733,7 +733,7 @@
 
     move-result-object v0
 
-    .line 232
+    .line 241
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubAeImport;->replace(Landroid/app/AlertDialog;)V
 
     goto :goto_d
@@ -743,7 +743,7 @@
     .registers 4
 
     .prologue
-    .line 276
+    .line 285
     new-instance v0, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -754,7 +754,7 @@
 
     move-result-object v0
 
-    .line 277
+    .line 286
     new-instance v1, Ljava/lang/StringBuilder;
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubAeImport;->converted:Lcom/nextmotion/EditorsHubAeScene$Result;
@@ -783,7 +783,7 @@
 
     move-result-object v0
 
-    .line 278
+    .line 287
     const-string v1, "Continue to import"
 
     new-instance v2, Lcom/nextmotion/EditorsHubAeImport$14;
@@ -794,7 +794,7 @@
 
     move-result-object v0
 
-    .line 279
+    .line 288
     const-string v1, "Add footage"
 
     new-instance v2, Lcom/nextmotion/EditorsHubAeImport$15;
@@ -805,7 +805,7 @@
 
     move-result-object v0
 
-    .line 280
+    .line 289
     const-string v1, "Cancel"
 
     new-instance v2, Lcom/nextmotion/EditorsHubAeImport$16;
@@ -820,10 +820,10 @@
 
     move-result-object v0
 
-    .line 276
+    .line 285
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubAeImport;->replace(Landroid/app/AlertDialog;)V
 
-    .line 281
+    .line 290
     return-void
 .end method
 
@@ -1023,17 +1023,17 @@
     .prologue
     const-wide/32 v0, 0x7fffffff
 
-    .line 192
+    .line 201
     invoke-static {p1}, Lcom/nextmotion/EditorsHubAeImport;->safeEntry(Ljava/lang/String;)V
 
     if-eqz p2, :cond_9
 
-    .line 199
+    .line 208
     :cond_8
     :goto_8
     return-void
 
-    .line 193
+    .line 202
     :cond_9
     sget-object v2, Ljava/util/Locale;->US:Ljava/util/Locale;
 
@@ -1047,7 +1047,7 @@
 
     move-result v2
 
-    .line 194
+    .line 203
     if-nez v2, :cond_1d
 
     invoke-static {p1}, Lcom/nextmotion/EditorsHubAeImport;->mediaName(Ljava/lang/String;)Z
@@ -1056,7 +1056,7 @@
 
     if-eqz v3, :cond_8
 
-    .line 195
+    .line 204
     :cond_1d
     if-eqz v2, :cond_2b
 
@@ -1072,7 +1072,7 @@
 
     throw v0
 
-    .line 196
+    .line 205
     :cond_2b
     if-eqz v2, :cond_3f
 
@@ -1094,7 +1094,7 @@
 
     throw v0
 
-    .line 197
+    .line 206
     :cond_3f
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubAeImport;->newFile(Ljava/lang/String;)Ljava/io/File;
 
@@ -1105,7 +1105,7 @@
     :goto_45
     invoke-direct {p0, p5, v3, v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->copy(Ljava/io/InputStream;Ljava/io/File;J)V
 
-    .line 198
+    .line 207
     if-eqz v2, :cond_5f
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport;->projects:Ljava/util/ArrayList;
@@ -1122,13 +1122,13 @@
 
     goto :goto_8
 
-    .line 197
+    .line 206
     :cond_59
     const-wide v0, 0x7fffffffffffffffL
 
     goto :goto_45
 
-    .line 198
+    .line 207
     :cond_5f
     const/4 v0, 0x0
 
@@ -1182,7 +1182,7 @@
     .registers 3
 
     .prologue
-    .line 283
+    .line 292
     const-string v0, "Preparing scene document\u2026"
 
     new-instance v1, Lcom/nextmotion/EditorsHubAeImport$17;
@@ -1191,7 +1191,7 @@
 
     invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->run(Ljava/lang/String;Lcom/nextmotion/EditorsHubAeImport$Work;)V
 
-    .line 297
+    .line 306
     return-void
 .end method
 
@@ -1204,7 +1204,7 @@
     .end annotation
 
     .prologue
-    .line 173
+    .line 182
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubAeImport;->name(Landroid/net/Uri;)Ljava/lang/String;
 
     move-result-object v2
@@ -1219,7 +1219,7 @@
 
     move-result-object v4
 
-    .line 174
+    .line 183
     const-string v0, ".aep"
 
     invoke-virtual {v3, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
@@ -1233,7 +1233,7 @@
     :goto_19
     invoke-direct {p0, p1, v4, v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->copyUri(Landroid/net/Uri;Ljava/io/File;J)V
 
-    .line 175
+    .line 184
     const-string v0, ".aep"
 
     invoke-virtual {v3, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
@@ -1250,17 +1250,17 @@
 
     invoke-virtual {v0, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 182
+    .line 191
     :cond_2e
     return-void
 
-    .line 174
+    .line 183
     :cond_2f
     const-wide v0, 0x7fffffffffffffffL
 
     goto :goto_19
 
-    .line 177
+    .line 186
     :cond_35
     :try_start_35
     const-string v0, ".zip"
@@ -1275,11 +1275,11 @@
     :try_end_40
     .catchall {:try_start_35 .. :try_end_40} :catchall_5f
 
-    .line 180
+    .line 189
     :goto_40
     invoke-virtual {v4}, Ljava/io/File;->delete()Z
 
-    .line 181
+    .line 190
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport;->projects:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
@@ -1296,7 +1296,7 @@
 
     throw v0
 
-    .line 178
+    .line 187
     :cond_53
     :try_start_53
     const-string v0, ".rar"
@@ -1313,7 +1313,7 @@
 
     goto :goto_40
 
-    .line 180
+    .line 189
     :catchall_5f
     move-exception v0
 
@@ -1321,7 +1321,7 @@
 
     throw v0
 
-    .line 179
+    .line 188
     :cond_64
     :try_start_64
     new-instance v0, Ljava/io/IOException;
@@ -1344,7 +1344,7 @@
     .end annotation
 
     .prologue
-    .line 168
+    .line 177
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubAeImport;->name(Landroid/net/Uri;)Ljava/lang/String;
 
     move-result-object v0
@@ -1353,12 +1353,12 @@
 
     move-result-object v1
 
-    .line 169
+    .line 178
     const-wide/32 v2, 0x7fffffff
 
     invoke-direct {p0, p1, v1, v2, v3}, Lcom/nextmotion/EditorsHubAeImport;->copyUri(Landroid/net/Uri;Ljava/io/File;J)V
 
-    .line 170
+    .line 179
     iget-object v2, p0, Lcom/nextmotion/EditorsHubAeImport;->projects:Ljava/util/ArrayList;
 
     invoke-virtual {v2, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
@@ -1367,15 +1367,173 @@
 
     invoke-virtual {v1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 171
+    .line 180
     return-void
+.end method
+
+.method private loadSelectedProject(Landroid/net/Uri;)V
+    .registers 7
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .prologue
+    .line 168
+    invoke-virtual {p0}, Lcom/nextmotion/EditorsHubAeImport;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Landroid/content/ContentResolver;->openInputStream(Landroid/net/Uri;)Ljava/io/InputStream;
+
+    move-result-object v0
+
+    .line 169
+    :try_start_8
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubAeProjectReader;->sourceKind(Ljava/io/InputStream;)Ljava/lang/String;
+    :try_end_b
+    .catchall {:try_start_8 .. :try_end_b} :catchall_1d
+
+    move-result-object v1
+
+    if-eqz v0, :cond_11
+
+    invoke-virtual {v0}, Ljava/io/InputStream;->close()V
+
+    .line 170
+    :cond_11
+    const-string v0, "aep"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_24
+
+    invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubAeImport;->loadDetectedAep(Landroid/net/Uri;)V
+
+    .line 175
+    :cond_1c
+    return-void
+
+    .line 169
+    :catchall_1d
+    move-exception v1
+
+    if-eqz v0, :cond_23
+
+    invoke-virtual {v0}, Ljava/io/InputStream;->close()V
+
+    :cond_23
+    throw v1
+
+    .line 171
+    :cond_24
+    const-string v0, "zip"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_3c
+
+    const-string v0, "rar"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_3c
+
+    new-instance v0, Ljava/io/IOException;
+
+    const-string v1, "This file is not a recognized binary AEP, ZIP or RAR. No project was imported."
+
+    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    .line 172
+    :cond_3c
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v2, "selected."
+
+    invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubAeImport;->newFile(Ljava/lang/String;)Ljava/io/File;
+
+    move-result-object v2
+
+    const-wide v3, 0x7fffffffffffffffL
+
+    invoke-direct {p0, p1, v2, v3, v4}, Lcom/nextmotion/EditorsHubAeImport;->copyUri(Landroid/net/Uri;Ljava/io/File;J)V
+
+    .line 173
+    :try_start_57
+    const-string v0, "zip"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_75
+
+    invoke-direct {p0, v2}, Lcom/nextmotion/EditorsHubAeImport;->unzip(Ljava/io/File;)V
+    :try_end_62
+    .catchall {:try_start_57 .. :try_end_62} :catchall_79
+
+    :goto_62
+    invoke-virtual {v2}, Ljava/io/File;->delete()Z
+
+    .line 174
+    iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport;->projects:Ljava/util/ArrayList;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1c
+
+    new-instance v0, Ljava/io/IOException;
+
+    const-string v1, "The selected archive contains no .aep project"
+
+    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    .line 173
+    :cond_75
+    :try_start_75
+    invoke-direct {p0, v2}, Lcom/nextmotion/EditorsHubAeImport;->unrar(Ljava/io/File;)V
+    :try_end_78
+    .catchall {:try_start_75 .. :try_end_78} :catchall_79
+
+    goto :goto_62
+
+    :catchall_79
+    move-exception v0
+
+    invoke-virtual {v2}, Ljava/io/File;->delete()Z
+
+    throw v0
 .end method
 
 .method private static mediaName(Ljava/lang/String;)Z
     .registers 3
 
     .prologue
-    .line 184
+    .line 193
     sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
@@ -1525,7 +1683,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 266
+    .line 275
     const/16 v0, 0xc
 
     if-le p2, v0, :cond_d
@@ -1538,7 +1696,7 @@
 
     throw v0
 
-    .line 267
+    .line 276
     :cond_d
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1560,7 +1718,7 @@
 
     check-cast v0, Ljava/util/List;
 
-    .line 268
+    .line 277
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
@@ -1575,16 +1733,16 @@
 
     if-nez v3, :cond_2d
 
-    .line 273
+    .line 282
     return v0
 
-    .line 268
+    .line 277
     :cond_2d
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v3
 
-    .line 269
+    .line 278
     add-int/lit8 v0, v0, 0x1
 
     const/16 v4, 0x7d0
@@ -1599,7 +1757,7 @@
 
     throw v0
 
-    .line 270
+    .line 279
     :cond_3f
     invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1619,7 +1777,7 @@
 
     move-result-object v3
 
-    .line 271
+    .line 280
     if-eqz v3, :cond_26
 
     add-int/lit8 v4, p2, 0x1
@@ -1854,7 +2012,7 @@
     .registers 3
 
     .prologue
-    .line 249
+    .line 258
     const-string v0, "Converting a new scene and checking its native format\u2026"
 
     new-instance v1, Lcom/nextmotion/EditorsHubAeImport$13;
@@ -1863,7 +2021,7 @@
 
     invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->run(Ljava/lang/String;Lcom/nextmotion/EditorsHubAeImport$Work;)V
 
-    .line 264
+    .line 273
     return-void
 .end method
 
@@ -1967,7 +2125,7 @@
     .registers 4
 
     .prologue
-    .line 236
+    .line 245
     const-string v0, "Decoding After Effects project\u2026"
 
     new-instance v1, Lcom/nextmotion/EditorsHubAeImport$10;
@@ -1976,7 +2134,7 @@
 
     invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->run(Ljava/lang/String;Lcom/nextmotion/EditorsHubAeImport$Work;)V
 
-    .line 240
+    .line 249
     return-void
 .end method
 
@@ -2051,14 +2209,14 @@
     .registers 5
 
     .prologue
-    .line 305
+    .line 314
     if-nez p0, :cond_3
 
-    .line 306
+    .line 315
     :goto_2
     return-void
 
-    .line 305
+    .line 314
     :cond_3
     invoke-virtual {p0}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
@@ -2187,7 +2345,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 187
+    .line 196
     const/16 v1, 0x5c
 
     const/16 v2, 0x2f
@@ -2196,7 +2354,7 @@
 
     move-result-object v1
 
-    .line 188
+    .line 197
     const-string v2, "/"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -2228,7 +2386,7 @@
 
     throw v0
 
-    .line 189
+    .line 198
     :cond_27
     const-string v2, "/"
 
@@ -2241,10 +2399,10 @@
     :goto_2e
     if-lt v0, v2, :cond_31
 
-    .line 190
+    .line 199
     return-void
 
-    .line 189
+    .line 198
     :cond_31
     aget-object v3, v1, v0
 
@@ -2283,7 +2441,7 @@
 
     const/4 v11, 0x0
 
-    .line 214
+    .line 223
     const-string v0, "com.github.junrar.Archive"
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
@@ -2308,7 +2466,7 @@
 
     move-result-object v7
 
-    .line 216
+    .line 225
     :try_start_1a
     sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
@@ -2346,7 +2504,7 @@
     :try_end_3a
     .catchall {:try_start_1a .. :try_end_3a} :catchall_3a
 
-    .line 228
+    .line 237
     :catchall_3a
     move-exception v0
 
@@ -2364,7 +2522,7 @@
 
     throw v0
 
-    .line 217
+    .line 226
     :cond_49
     :try_start_49
     const-string v0, "getFileHeaders"
@@ -2387,7 +2545,7 @@
 
     check-cast v0, Ljava/util/List;
 
-    .line 218
+    .line 227
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v1
@@ -2404,7 +2562,7 @@
 
     throw v0
 
-    .line 219
+    .line 228
     :cond_6b
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -2420,7 +2578,7 @@
 
     if-nez v0, :cond_83
 
-    .line 228
+    .line 237
     const-string v0, "close"
 
     new-array v1, v11, [Ljava/lang/Class;
@@ -2433,17 +2591,17 @@
 
     invoke-virtual {v0, v7, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 229
+    .line 238
     return-void
 
-    .line 219
+    .line 228
     :cond_83
     :try_start_83
     invoke-interface {v8}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v2
 
-    .line 220
+    .line 229
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAeImport;->check()V
 
     invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -2472,7 +2630,7 @@
 
     invoke-static {v1}, Lcom/nextmotion/EditorsHubAeImport;->safeEntry(Ljava/lang/String;)V
 
-    .line 221
+    .line 230
     sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     const-string v3, "isDirectory"
@@ -2499,7 +2657,7 @@
 
     if-nez v0, :cond_6f
 
-    .line 222
+    .line 231
     sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
@@ -2520,7 +2678,7 @@
 
     if-eqz v0, :cond_6f
 
-    .line 223
+    .line 232
     :cond_cf
     sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
@@ -2556,7 +2714,7 @@
 
     throw v0
 
-    .line 224
+    .line 233
     :cond_ef
     const-string v0, "getFullUnpackSize"
 
@@ -2582,7 +2740,7 @@
 
     move-result-wide v3
 
-    .line 225
+    .line 234
     const-string v0, "getInputStream"
 
     const/4 v9, 0x1
@@ -2613,7 +2771,7 @@
     :try_end_11d
     .catchall {:try_start_83 .. :try_end_11d} :catchall_3a
 
-    .line 226
+    .line 235
     const/4 v2, 0x0
 
     move-object v0, p0
@@ -2647,12 +2805,12 @@
     .end annotation
 
     .prologue
-    .line 201
+    .line 210
     new-instance v6, Ljava/util/zip/ZipFile;
 
     invoke-direct {v6, p1}, Ljava/util/zip/ZipFile;-><init>(Ljava/io/File;)V
 
-    .line 203
+    .line 212
     :try_start_5
     invoke-virtual {v6}, Ljava/util/zip/ZipFile;->size()I
 
@@ -2672,7 +2830,7 @@
     :try_end_15
     .catchall {:try_start_5 .. :try_end_15} :catchall_15
 
-    .line 210
+    .line 219
     :catchall_15
     move-exception v0
 
@@ -2680,14 +2838,14 @@
 
     throw v0
 
-    .line 204
+    .line 213
     :cond_1a
     :try_start_1a
     invoke-virtual {v6}, Ljava/util/zip/ZipFile;->entries()Ljava/util/Enumeration;
 
     move-result-object v7
 
-    .line 205
+    .line 214
     :cond_1e
     :goto_1e
     invoke-interface {v7}, Ljava/util/Enumeration;->hasMoreElements()Z
@@ -2698,13 +2856,13 @@
 
     if-nez v0, :cond_28
 
-    .line 210
+    .line 219
     invoke-virtual {v6}, Ljava/util/zip/ZipFile;->close()V
 
-    .line 211
+    .line 220
     return-void
 
-    .line 206
+    .line 215
     :cond_28
     :try_start_28
     invoke-direct {p0}, Lcom/nextmotion/EditorsHubAeImport;->check()V
@@ -2721,7 +2879,7 @@
 
     invoke-static {v1}, Lcom/nextmotion/EditorsHubAeImport;->safeEntry(Ljava/lang/String;)V
 
-    .line 207
+    .line 216
     invoke-virtual {v0}, Ljava/util/zip/ZipEntry;->isDirectory()Z
 
     move-result v1
@@ -2756,7 +2914,7 @@
 
     if-eqz v1, :cond_1e
 
-    .line 208
+    .line 217
     :cond_5a
     invoke-virtual {v6, v0}, Ljava/util/zip/ZipFile;->getInputStream(Ljava/util/zip/ZipEntry;)Ljava/io/InputStream;
     :try_end_5d
@@ -3140,7 +3298,7 @@
     .registers 4
 
     .prologue
-    .line 299
+    .line 308
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport;->cancelled:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v1, 0x1
@@ -3153,7 +3311,7 @@
 
     invoke-virtual {v0}, Ljava/lang/Thread;->interrupt()V
 
-    .line 300
+    .line 309
     :cond_d
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAeImport;->dialog:Landroid/app/AlertDialog;
 
@@ -3169,7 +3327,7 @@
 
     invoke-virtual {v1}, Landroid/app/AlertDialog;->dismiss()V
 
-    .line 301
+    .line 310
     :cond_1c
     iget-boolean v1, p0, Lcom/nextmotion/EditorsHubAeImport;->handedOff:Z
 
@@ -3188,10 +3346,10 @@
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubAeImport;->remove(Ljava/io/File;)V
 
-    .line 302
+    .line 311
     :cond_2d
     invoke-super {p0}, Landroid/app/Activity;->onDestroy()V
 
-    .line 303
+    .line 312
     return-void
 .end method

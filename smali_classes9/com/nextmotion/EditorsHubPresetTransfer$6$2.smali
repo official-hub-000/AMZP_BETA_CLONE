@@ -3,7 +3,7 @@
 .source "EditorsHubPresetTransfer.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Lcom/nextmotion/EditorsHubNovaPresets$Assets;
 
 
 # annotations
@@ -20,18 +20,14 @@
 # instance fields
 .field final synthetic this$1:Lcom/nextmotion/EditorsHubPresetTransfer$6;
 
-.field private final synthetic val$error:Ljava/lang/Exception;
-
 
 # direct methods
-.method constructor <init>(Lcom/nextmotion/EditorsHubPresetTransfer$6;Ljava/lang/Exception;)V
-    .registers 3
+.method constructor <init>(Lcom/nextmotion/EditorsHubPresetTransfer$6;)V
+    .registers 2
 
     .prologue
-    .line 117
+    .line 101
     iput-object p1, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6$2;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$6;
-
-    iput-object p2, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6$2;->val$error:Ljava/lang/Exception;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -40,44 +36,25 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 5
+.method public read(Ljava/lang/String;)Ljava/lang/String;
+    .registers 3
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
 
     .prologue
-    .line 117
+    .line 101
     iget-object v0, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6$2;->this$1:Lcom/nextmotion/EditorsHubPresetTransfer$6;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubPresetTransfer$6;->access$0(Lcom/nextmotion/EditorsHubPresetTransfer$6;)Lcom/nextmotion/EditorsHubPresetTransfer;
 
     move-result-object v0
 
-    const-string v1, "Export failed"
+    invoke-static {v0, p1}, Lcom/nextmotion/FxPack;->readAsset(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
-    new-instance v2, Ljava/lang/StringBuilder;
+    move-result-object v0
 
-    iget-object v3, p0, Lcom/nextmotion/EditorsHubPresetTransfer$6$2;->val$error:Ljava/lang/Exception;
-
-    invoke-static {v3}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$3(Ljava/lang/Exception;)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-static {v3}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    const-string v3, " The destination may contain a partial file."
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-static {v0, v1, v2}, Lcom/nextmotion/EditorsHubPresetTransfer;->access$1(Lcom/nextmotion/EditorsHubPresetTransfer;Ljava/lang/String;Ljava/lang/String;)V
-
-    return-void
+    return-object v0
 .end method

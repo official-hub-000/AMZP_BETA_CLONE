@@ -113,7 +113,7 @@
     .registers 6
 
     .prologue
-    .line 289
+    .line 293
     const/4 v0, 0x0
 
     const/16 v1, 0xff
@@ -158,7 +158,7 @@
     .end annotation
 
     .prologue
-    .line 188
+    .line 192
     const/16 v2, 0x40
 
     move/from16 v0, p3
@@ -173,13 +173,13 @@
 
     throw v2
 
-    .line 189
+    .line 193
     :cond_d
     new-instance v8, Ljava/util/ArrayList;
 
     invoke-direct {v8}, Ljava/util/ArrayList;-><init>()V
 
-    .line 190
+    .line 194
     :goto_12
     move/from16 v0, p1
 
@@ -187,10 +187,10 @@
 
     if-lt v0, v1, :cond_19
 
-    .line 206
+    .line 210
     return-object v8
 
-    .line 191
+    .line 195
     :cond_19
     invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
 
@@ -210,7 +210,7 @@
 
     throw v2
 
-    .line 192
+    .line 196
     :cond_2a
     sub-int v2, p2, p1
 
@@ -226,7 +226,7 @@
 
     throw v2
 
-    .line 193
+    .line 197
     :cond_37
     move-object/from16 v0, p0
 
@@ -250,7 +250,7 @@
 
     throw v2
 
-    .line 194
+    .line 198
     :cond_4d
     invoke-direct/range {p0 .. p1}, Lcom/nextmotion/EditorsHubAeProjectReader;->four(I)Ljava/lang/String;
 
@@ -274,14 +274,14 @@
 
     add-long v11, v4, v9
 
-    .line 195
+    .line 199
     const-wide/16 v4, 0x1
 
     and-long/2addr v4, v9
 
     add-long v13, v11, v4
 
-    .line 196
+    .line 200
     move/from16 v0, p2
 
     int-to-long v4, v0
@@ -298,7 +298,7 @@
 
     throw v2
 
-    .line 197
+    .line 201
     :cond_74
     add-int/lit8 v5, p1, 0x8
 
@@ -308,7 +308,7 @@
 
     move-result-object v7
 
-    .line 198
+    .line 202
     const-string v2, "LIST"
 
     invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -317,7 +317,7 @@
 
     if-eqz v2, :cond_aa
 
-    .line 199
+    .line 203
     const-wide/16 v15, 0x4
 
     cmp-long v2, v9, v15
@@ -332,7 +332,7 @@
 
     throw v2
 
-    .line 200
+    .line 204
     :cond_91
     move-object/from16 v0, p0
 
@@ -340,7 +340,7 @@
 
     move-result-object v4
 
-    .line 202
+    .line 206
     const-string v2, "btdk"
 
     invoke-virtual {v2, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -361,7 +361,7 @@
 
     move-result-object v7
 
-    .line 204
+    .line 208
     :cond_aa
     new-instance v2, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;
 
@@ -406,7 +406,7 @@
     .end annotation
 
     .prologue
-    .line 209
+    .line 213
     move-object/from16 v0, p1
 
     iget-object v4, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->children:Ljava/util/List;
@@ -423,10 +423,10 @@
 
     if-nez v4, :cond_f
 
-    .line 238
+    .line 242
     return-void
 
-    .line 209
+    .line 213
     :cond_f
     invoke-interface/range {v16 .. v16}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -434,7 +434,7 @@
 
     check-cast v4, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;
 
-    .line 210
+    .line 214
     const-string v5, "Fold"
 
     iget-object v6, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->subtype:Ljava/lang/String;
@@ -468,7 +468,7 @@
 
     goto :goto_8
 
-    .line 211
+    .line 215
     :cond_35
     const-string v5, "Item"
 
@@ -480,7 +480,7 @@
 
     if-eqz v5, :cond_8
 
-    .line 212
+    .line 216
     const-string v5, "idta"
 
     const/16 v6, 0x14
@@ -501,7 +501,7 @@
 
     move-result-object v7
 
-    .line 213
+    .line 217
     iget v6, v5, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->offset:I
 
     move-object/from16 v0, p0
@@ -520,7 +520,7 @@
 
     move-result-wide v5
 
-    .line 214
+    .line 218
     const-wide/16 v8, 0x0
 
     cmp-long v8, v5, v8
@@ -548,7 +548,7 @@
 
     throw v4
 
-    .line 215
+    .line 219
     :cond_7d
     move-object/from16 v0, p0
 
@@ -556,12 +556,12 @@
 
     move-result-object v7
 
-    .line 216
+    .line 220
     const/4 v8, 0x4
 
     if-ne v11, v8, :cond_13e
 
-    .line 217
+    .line 221
     const-string v8, "cdta"
 
     const/16 v9, 0xa0
@@ -574,7 +574,7 @@
 
     iget v12, v8, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->offset:I
 
-    .line 218
+    .line 222
     add-int/lit16 v8, v12, 0x8c
 
     move-object/from16 v0, p0
@@ -591,7 +591,7 @@
 
     move-result v9
 
-    .line 219
+    .line 223
     add-int/lit16 v10, v12, 0x9c
 
     move-object/from16 v0, p0
@@ -618,7 +618,7 @@
 
     add-double/2addr v10, v13
 
-    .line 220
+    .line 224
     add-int/lit8 v12, v12, 0x2c
 
     const/4 v13, 0x0
@@ -629,7 +629,7 @@
 
     move-result-wide v12
 
-    .line 221
+    .line 225
     if-eqz v8, :cond_cc
 
     if-eqz v9, :cond_cc
@@ -649,7 +649,7 @@
 
     throw v4
 
-    .line 222
+    .line 226
     :cond_d3
     new-instance v14, Ljava/util/ArrayList;
 
@@ -659,7 +659,7 @@
 
     invoke-direct {v15}, Ljava/util/HashSet;-><init>()V
 
-    .line 223
+    .line 227
     iget-object v4, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->children:Ljava/util/List;
 
     invoke-interface {v4}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -674,21 +674,21 @@
 
     if-nez v4, :cond_101
 
-    .line 228
+    .line 232
     new-instance v4, Lcom/nextmotion/EditorsHubAeProjectReader$Composition;
 
     const/4 v15, 0x0
 
     invoke-direct/range {v4 .. v15}, Lcom/nextmotion/EditorsHubAeProjectReader$Composition;-><init>(JLjava/lang/String;IIDDLjava/util/List;Lcom/nextmotion/EditorsHubAeProjectReader$Composition;)V
 
-    .line 229
+    .line 233
     iput-wide v12, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Composition;->duration:D
 
     iput v8, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->width:I
 
     iput v9, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->height:I
 
-    .line 230
+    .line 234
     move-object/from16 v0, p3
 
     invoke-interface {v0, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
@@ -699,7 +699,7 @@
 
     goto/16 :goto_8
 
-    .line 223
+    .line 227
     :cond_101
     invoke-interface/range {v17 .. v17}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -719,14 +719,14 @@
 
     if-eqz v18, :cond_e3
 
-    .line 224
+    .line 228
     move-object/from16 v0, p0
 
     invoke-direct {v0, v4}, Lcom/nextmotion/EditorsHubAeProjectReader;->layer(Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;)Lcom/nextmotion/EditorsHubAeProjectReader$Layer;
 
     move-result-object v4
 
-    .line 225
+    .line 229
     iget-wide v0, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->id:J
 
     move-wide/from16 v18, v0
@@ -762,13 +762,13 @@
 
     throw v4
 
-    .line 226
+    .line 230
     :cond_13a
     invoke-interface {v14, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto :goto_e3
 
-    .line 231
+    .line 235
     :cond_13e
     const/4 v8, 0x1
 
@@ -778,7 +778,7 @@
 
     if-ne v11, v8, :cond_16a
 
-    .line 232
+    .line 236
     :cond_144
     new-instance v8, Lcom/nextmotion/EditorsHubAeProjectReader$Item;
 
@@ -792,7 +792,7 @@
 
     invoke-direct/range {v8 .. v14}, Lcom/nextmotion/EditorsHubAeProjectReader$Item;-><init>(JILjava/lang/String;Lcom/nextmotion/EditorsHubAeProjectReader$Item;Lcom/nextmotion/EditorsHubAeProjectReader$Item;)V
 
-    .line 233
+    .line 237
     const/4 v5, 0x7
 
     if-ne v11, v5, :cond_155
@@ -801,13 +801,13 @@
 
     invoke-direct {v0, v4, v8}, Lcom/nextmotion/EditorsHubAeProjectReader;->footage(Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;Lcom/nextmotion/EditorsHubAeProjectReader$Item;)V
 
-    .line 234
+    .line 238
     :cond_155
     move-object/from16 v0, p2
 
     invoke-interface {v0, v8}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 235
+    .line 239
     const/4 v5, 0x1
 
     if-ne v11, v5, :cond_8
@@ -824,7 +824,7 @@
 
     goto/16 :goto_8
 
-    .line 236
+    .line 240
     :cond_16a
     const-string v4, "unknown item type"
 
@@ -848,7 +848,7 @@
 
     const/4 v4, 0x0
 
-    .line 174
+    .line 178
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeProjectReader;->bytes:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v0}, Ljava/nio/ByteBuffer;->limit()I
@@ -883,7 +883,7 @@
 
     if-nez v0, :cond_2c
 
-    .line 175
+    .line 179
     :cond_25
     const-string v0, "expected binary RIFX/Egg! project"
 
@@ -893,7 +893,7 @@
 
     throw v0
 
-    .line 176
+    .line 180
     :cond_2c
     const/4 v0, 0x4
 
@@ -901,7 +901,7 @@
 
     move-result-wide v0
 
-    .line 177
+    .line 181
     const-wide/16 v2, 0x4
 
     cmp-long v2, v0, v2
@@ -931,7 +931,7 @@
 
     throw v0
 
-    .line 180
+    .line 184
     :cond_4b
     const-wide/16 v2, 0x8
 
@@ -943,7 +943,7 @@
 
     move-result-object v0
 
-    .line 181
+    .line 185
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
@@ -952,12 +952,12 @@
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 182
+    .line 186
     new-instance v3, Ljava/util/HashSet;
 
     invoke-direct {v3}, Ljava/util/HashSet;-><init>()V
 
-    .line 183
+    .line 187
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v4
@@ -970,7 +970,7 @@
 
     if-nez v0, :cond_79
 
-    .line 184
+    .line 188
     invoke-interface {v2}, Ljava/util/List;->isEmpty()Z
 
     move-result v0
@@ -985,7 +985,7 @@
 
     throw v0
 
-    .line 183
+    .line 187
     :cond_79
     invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1007,7 +1007,7 @@
 
     goto :goto_66
 
-    .line 185
+    .line 189
     :cond_8d
     new-instance v0, Lcom/nextmotion/EditorsHubAeProjectReader$Project;
 
@@ -1027,7 +1027,7 @@
     .end annotation
 
     .prologue
-    .line 375
+    .line 379
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubAeProjectReader;->u32(I)J
 
     move-result-wide v0
@@ -1040,7 +1040,7 @@
 
     float-to-double v0, v0
 
-    .line 376
+    .line 380
     invoke-static {v0, v1}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v2
@@ -1075,7 +1075,7 @@
     .end annotation
 
     .prologue
-    .line 371
+    .line 375
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubAeProjectReader;->u32(I)J
 
     move-result-wide v0
@@ -1096,7 +1096,7 @@
 
     move-result-wide v0
 
-    .line 372
+    .line 376
     invoke-static {v0, v1}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v2
@@ -1135,7 +1135,7 @@
 
     const/4 v2, 0x0
 
-    .line 262
+    .line 266
     const-string v0, "Pin "
 
     invoke-direct {p0, p1, v0}, Lcom/nextmotion/EditorsHubAeProjectReader;->list(Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;Ljava/lang/String;)Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;
@@ -1152,7 +1152,7 @@
 
     throw v0
 
-    .line 263
+    .line 267
     :cond_11
     const-string v0, "sspc"
 
@@ -1164,7 +1164,7 @@
 
     iget v0, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->offset:I
 
-    .line 264
+    .line 268
     add-int/lit8 v4, v0, 0x20
 
     invoke-direct {p0, v4}, Lcom/nextmotion/EditorsHubAeProjectReader;->u16(I)I
@@ -1189,7 +1189,7 @@
 
     iput-wide v4, p2, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->duration:D
 
-    .line 265
+    .line 269
     iget-wide v4, p2, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->duration:D
 
     const-wide/16 v6, 0x0
@@ -1203,14 +1203,14 @@
     :goto_3c
     iput-boolean v0, p2, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->still:Z
 
-    .line 266
+    .line 270
     const-string v0, "opti"
 
     invoke-direct {p0, v3, v0}, Lcom/nextmotion/EditorsHubAeProjectReader;->optional(Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;Ljava/lang/String;)Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;
 
     move-result-object v6
 
-    .line 267
+    .line 271
     if-eqz v6, :cond_b9
 
     iget v0, v6, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->size:I
@@ -1236,12 +1236,12 @@
     :goto_5a
     iput-boolean v1, p2, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->solid:Z
 
-    .line 268
+    .line 272
     iget-boolean v0, p2, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->solid:Z
 
     if-eqz v0, :cond_bb
 
-    .line 269
+    .line 273
     iget-object v0, p2, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->name:Ljava/lang/String;
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -1280,7 +1280,7 @@
 
     iput-object v0, p2, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->name:Ljava/lang/String;
 
-    .line 270
+    .line 274
     :cond_87
     const/high16 v0, -0x1000000
 
@@ -1332,7 +1332,7 @@
 
     iput v0, p2, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->color:I
 
-    .line 288
+    .line 292
     :cond_b6
     :goto_b6
     return-void
@@ -1340,16 +1340,16 @@
     :cond_b7
     move v0, v2
 
-    .line 265
+    .line 269
     goto :goto_3c
 
     :cond_b9
     move v1, v2
 
-    .line 267
+    .line 271
     goto :goto_5a
 
-    .line 272
+    .line 276
     :cond_bb
     const-string v0, "Als2"
 
@@ -1361,11 +1361,11 @@
 
     const/4 v0, 0x0
 
-    .line 273
+    .line 277
     :goto_c4
     if-eqz v0, :cond_f6
 
-    .line 275
+    .line 279
     :try_start_c6
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubAeProjectReader;->terminated(Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;)Ljava/lang/String;
 
@@ -1375,12 +1375,12 @@
 
     move-result-object v0
 
-    .line 276
+    .line 280
     instance-of v1, v0, Ljava/util/Map;
 
     if-eqz v1, :cond_f6
 
-    .line 277
+    .line 281
     check-cast v0, Ljava/util/Map;
 
     const-string v1, "fullpath"
@@ -1389,12 +1389,12 @@
 
     move-result-object v0
 
-    .line 278
+    .line 282
     instance-of v1, v0, Ljava/lang/String;
 
     if-eqz v1, :cond_f6
 
-    .line 279
+    .line 283
     check-cast v0, Ljava/lang/String;
 
     const/16 v1, 0x5c
@@ -1405,7 +1405,7 @@
 
     move-result-object v0
 
-    .line 280
+    .line 284
     const/16 v1, 0x2f
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->lastIndexOf(I)I
@@ -1422,7 +1422,7 @@
     :try_end_f6
     .catch Ljava/lang/IllegalArgumentException; {:try_start_c6 .. :try_end_f6} :catch_116
 
-    .line 285
+    .line 289
     :cond_f6
     iget-object v0, p2, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->fileName:Ljava/lang/String;
 
@@ -1436,7 +1436,7 @@
 
     iput-object v0, p2, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->fileName:Ljava/lang/String;
 
-    .line 286
+    .line 290
     :cond_102
     iget-object v0, p2, Lcom/nextmotion/EditorsHubAeProjectReader$Item;->name:Ljava/lang/String;
 
@@ -1452,7 +1452,7 @@
 
     goto :goto_b6
 
-    .line 272
+    .line 276
     :cond_10f
     const-string v1, "alas"
 
@@ -1462,7 +1462,7 @@
 
     goto :goto_c4
 
-    .line 283
+    .line 287
     :catch_116
     move-exception v0
 
@@ -1486,7 +1486,7 @@
     .prologue
     const/4 v4, 0x4
 
-    .line 404
+    .line 408
     if-ltz p1, :cond_d
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeProjectReader;->bytes:Ljava/nio/ByteBuffer;
@@ -1508,24 +1508,24 @@
 
     throw v0
 
-    .line 405
+    .line 409
     :cond_14
     new-array v1, v4, [C
 
-    .line 406
+    .line 410
     const/4 v0, 0x0
 
     :goto_17
     if-lt v0, v4, :cond_1f
 
-    .line 407
+    .line 411
     new-instance v0, Ljava/lang/String;
 
     invoke-direct {v0, v1}, Ljava/lang/String;-><init>([C)V
 
     return-object v0
 
-    .line 406
+    .line 410
     :cond_1f
     iget-object v2, p0, Lcom/nextmotion/EditorsHubAeProjectReader;->bytes:Ljava/nio/ByteBuffer;
 
@@ -1592,7 +1592,7 @@
 .end method
 
 .method public static isProjectHeader(Ljava/io/InputStream;)Z
-    .registers 8
+    .registers 3
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/io/IOException;
@@ -1600,158 +1600,18 @@
     .end annotation
 
     .prologue
-    const/16 v6, 0x67
+    .line 150
+    const-string v0, "aep"
 
-    const/4 v3, 0x1
+    invoke-static {p0}, Lcom/nextmotion/EditorsHubAeProjectReader;->sourceKind(Ljava/io/InputStream;)Ljava/lang/String;
 
-    const/4 v1, 0x0
+    move-result-object v1
 
-    .line 135
-    if-nez p0, :cond_d
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    const-string v0, "missing input"
+    move-result v0
 
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubAeProjectReader;->bad(Ljava/lang/String;)Ljava/io/IOException;
-
-    move-result-object v0
-
-    throw v0
-
-    .line 136
-    :cond_d
-    const/16 v0, 0xc
-
-    new-array v4, v0, [B
-
-    move v0, v1
-
-    .line 137
-    :goto_12
-    array-length v2, v4
-
-    if-lt v0, v2, :cond_4d
-
-    .line 144
-    aget-byte v0, v4, v1
-
-    const/16 v2, 0x52
-
-    if-ne v0, v2, :cond_4c
-
-    aget-byte v0, v4, v3
-
-    const/16 v2, 0x49
-
-    if-ne v0, v2, :cond_4c
-
-    const/4 v0, 0x2
-
-    aget-byte v0, v4, v0
-
-    const/16 v2, 0x46
-
-    if-ne v0, v2, :cond_4c
-
-    const/4 v0, 0x3
-
-    aget-byte v0, v4, v0
-
-    const/16 v2, 0x58
-
-    if-ne v0, v2, :cond_4c
-
-    .line 145
-    const/16 v0, 0x8
-
-    aget-byte v0, v4, v0
-
-    const/16 v2, 0x45
-
-    if-ne v0, v2, :cond_4c
-
-    const/16 v0, 0x9
-
-    aget-byte v0, v4, v0
-
-    if-ne v0, v6, :cond_4c
-
-    const/16 v0, 0xa
-
-    aget-byte v0, v4, v0
-
-    if-ne v0, v6, :cond_4c
-
-    const/16 v0, 0xb
-
-    aget-byte v0, v4, v0
-
-    const/16 v2, 0x21
-
-    if-ne v0, v2, :cond_4c
-
-    move v1, v3
-
-    .line 144
-    :cond_4c
-    return v1
-
-    .line 138
-    :cond_4d
-    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Ljava/lang/Thread;->isInterrupted()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_5e
-
-    const-string v0, "cancelled"
-
-    invoke-static {v0}, Lcom/nextmotion/EditorsHubAeProjectReader;->bad(Ljava/lang/String;)Ljava/io/IOException;
-
-    move-result-object v0
-
-    throw v0
-
-    .line 139
-    :cond_5e
-    array-length v2, v4
-
-    sub-int/2addr v2, v0
-
-    invoke-virtual {p0, v4, v0, v2}, Ljava/io/InputStream;->read([BII)I
-
-    move-result v2
-
-    .line 140
-    if-ltz v2, :cond_4c
-
-    .line 141
-    if-nez v2, :cond_75
-
-    invoke-virtual {p0}, Ljava/io/InputStream;->read()I
-
-    move-result v5
-
-    if-ltz v5, :cond_4c
-
-    add-int/lit8 v2, v0, 0x1
-
-    int-to-byte v5, v5
-
-    aput-byte v5, v4, v0
-
-    move v0, v2
-
-    goto :goto_12
-
-    .line 142
-    :cond_75
-    add-int/2addr v0, v2
-
-    goto :goto_12
+    return v0
 .end method
 
 .method private layer(Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;)Lcom/nextmotion/EditorsHubAeProjectReader$Layer;
@@ -1763,7 +1623,7 @@
     .end annotation
 
     .prologue
-    .line 240
+    .line 244
     const-string v2, "ldta"
 
     const/16 v3, 0xa0
@@ -1780,7 +1640,7 @@
 
     move/from16 v22, v0
 
-    .line 241
+    .line 245
     add-int/lit8 v2, v22, 0x6c
 
     move-object/from16 v0, p0
@@ -1789,7 +1649,7 @@
 
     move-result-wide v17
 
-    .line 242
+    .line 246
     const-wide/16 v2, 0x0
 
     cmp-long v2, v17, v2
@@ -1804,7 +1664,7 @@
 
     throw v2
 
-    .line 243
+    .line 247
     :cond_25
     new-instance v2, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;
 
@@ -1852,7 +1712,7 @@
 
     move-result-object v9
 
-    .line 244
+    .line 248
     move-object/from16 v0, p0
 
     iget-object v10, v0, Lcom/nextmotion/EditorsHubAeProjectReader;->bytes:Ljava/nio/ByteBuffer;
@@ -1899,7 +1759,7 @@
 
     move-result-wide v15
 
-    .line 245
+    .line 249
     add-int/lit8 v19, v22, 0x8
 
     move-object/from16 v0, p0
@@ -1970,12 +1830,12 @@
 
     move/from16 v20, v0
 
-    .line 243
+    .line 247
     const/16 v21, 0x0
 
     invoke-direct/range {v2 .. v21}, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;-><init>(JJJLjava/lang/String;IDDDDIILcom/nextmotion/EditorsHubAeProjectReader$Layer;)V
 
-    .line 246
+    .line 250
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lcom/nextmotion/EditorsHubAeProjectReader;->bytes:Ljava/nio/ByteBuffer;
@@ -2004,7 +1864,7 @@
 
     iput v3, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->matte:I
 
-    .line 247
+    .line 251
     const-string v3, "tdgp"
 
     move-object/from16 v0, p0
@@ -2015,7 +1875,7 @@
 
     move-result-object v4
 
-    .line 248
+    .line 252
     if-eqz v4, :cond_f9
 
     const-string v5, ""
@@ -2030,7 +1890,7 @@
 
     invoke-direct/range {v3 .. v8}, Lcom/nextmotion/EditorsHubAeProjectReader;->scanProperties(Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;Ljava/lang/String;Lcom/nextmotion/EditorsHubAeProjectReader$Layer;Ljava/util/List;Z)V
 
-    .line 249
+    .line 253
     :cond_f9
     return-object v2
 .end method
@@ -2039,7 +1899,7 @@
     .registers 6
 
     .prologue
-    .line 252
+    .line 256
     iget-object v0, p1, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->children:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -2090,7 +1950,7 @@
 
     const-wide v6, 0x406fe00000000000L    # 255.0
 
-    .line 364
+    .line 368
     const-string v0, "ADBE Opacity"
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2118,13 +1978,13 @@
     :cond_21
     move v0, v1
 
-    .line 365
+    .line 369
     :goto_22
     array-length v2, p0
 
     if-lt v0, v2, :cond_59
 
-    .line 366
+    .line 370
     :cond_25
     array-length v0, p0
 
@@ -2158,7 +2018,7 @@
 
     if-eqz v0, :cond_58
 
-    .line 367
+    .line 371
     :cond_43
     aget-wide v2, p0, v1
 
@@ -2184,11 +2044,11 @@
 
     aput-wide v0, p0, v10
 
-    .line 369
+    .line 373
     :cond_58
     return-void
 
-    .line 365
+    .line 369
     :cond_59
     aget-wide v2, p0, v0
 
@@ -2207,7 +2067,7 @@
     .registers 6
 
     .prologue
-    .line 255
+    .line 259
     iget-object v0, p1, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->children:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -2253,7 +2113,7 @@
     .end annotation
 
     .prologue
-    .line 321
+    .line 325
     new-instance v6, Lcom/nextmotion/EditorsHubAeProjectReader$Property;
 
     invoke-direct {v6}, Lcom/nextmotion/EditorsHubAeProjectReader$Property;-><init>()V
@@ -2272,7 +2132,7 @@
 
     iput v10, v6, Lcom/nextmotion/EditorsHubAeProjectReader$Property;->dimensions:I
 
-    .line 322
+    .line 326
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lcom/nextmotion/EditorsHubAeProjectReader;->bytes:Ljava/nio/ByteBuffer;
@@ -2294,7 +2154,7 @@
     :goto_24
     iput-boolean v3, v6, Lcom/nextmotion/EditorsHubAeProjectReader$Property;->animated:Z
 
-    .line 323
+    .line 327
     const-string v3, "Utf8"
 
     move-object/from16 v0, p0
@@ -2305,14 +2165,14 @@
 
     move-result-object v3
 
-    .line 324
+    .line 328
     if-eqz v3, :cond_69
 
     iget v4, v3, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->size:I
 
     if-lez v4, :cond_69
 
-    .line 325
+    .line 329
     move-object/from16 v0, p0
 
     invoke-direct {v0, v3}, Lcom/nextmotion/EditorsHubAeProjectReader;->terminated(Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;)Ljava/lang/String;
@@ -2321,7 +2181,7 @@
 
     iput-object v3, v6, Lcom/nextmotion/EditorsHubAeProjectReader$Property;->expression:Ljava/lang/String;
 
-    .line 326
+    .line 330
     iget-object v3, v6, Lcom/nextmotion/EditorsHubAeProjectReader$Property;->expression:Ljava/lang/String;
 
     invoke-virtual {v3}, Ljava/lang/String;->length()I
@@ -2353,7 +2213,7 @@
     :goto_59
     iput-boolean v3, v6, Lcom/nextmotion/EditorsHubAeProjectReader$Property;->expressionEnabled:Z
 
-    .line 327
+    .line 331
     iget-boolean v3, v6, Lcom/nextmotion/EditorsHubAeProjectReader$Property;->expressionEnabled:Z
 
     if-eqz v3, :cond_69
@@ -2368,7 +2228,7 @@
 
     iput v3, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->expressions:I
 
-    .line 329
+    .line 333
     :cond_69
     const/4 v3, 0x1
 
@@ -2385,23 +2245,23 @@
 
     move-object v3, v6
 
-    .line 359
+    .line 363
     :goto_73
     return-object v3
 
-    .line 322
+    .line 326
     :cond_74
     const/4 v3, 0x0
 
     goto :goto_24
 
-    .line 326
+    .line 330
     :cond_76
     const/4 v3, 0x0
 
     goto :goto_59
 
-    .line 330
+    .line 334
     :cond_78
     const-string v3, "tdsb"
 
@@ -2413,7 +2273,7 @@
 
     move-result-object v3
 
-    .line 331
+    .line 335
     if-eqz v3, :cond_e4
 
     iget v4, v3, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->size:I
@@ -2443,7 +2303,7 @@
     :goto_9a
     iput-boolean v3, v6, Lcom/nextmotion/EditorsHubAeProjectReader$Property;->separated:Z
 
-    .line 332
+    .line 336
     const-string v3, "cdat"
 
     move-object/from16 v0, p0
@@ -2454,7 +2314,7 @@
 
     move-result-object v4
 
-    .line 333
+    .line 337
     if-eqz v4, :cond_cf
 
     iget v3, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->size:I
@@ -2463,7 +2323,7 @@
 
     if-lt v3, v5, :cond_cf
 
-    .line 334
+    .line 338
     new-array v3, v10, [D
 
     iput-object v3, v6, Lcom/nextmotion/EditorsHubAeProjectReader$Property;->value:[D
@@ -2473,7 +2333,7 @@
     :goto_b3
     if-lt v3, v10, :cond_e6
 
-    .line 335
+    .line 339
     iget-object v4, v6, Lcom/nextmotion/EditorsHubAeProjectReader$Property;->value:[D
 
     move-object/from16 v0, p0
@@ -2501,7 +2361,7 @@
 
     invoke-static {v4, v0, v3}, Lcom/nextmotion/EditorsHubAeProjectReader;->normalize([DLjava/lang/String;Z)V
 
-    .line 337
+    .line 341
     :cond_cf
     const-string v3, "list"
 
@@ -2528,13 +2388,13 @@
 
     goto :goto_73
 
-    .line 331
+    .line 335
     :cond_e4
     const/4 v3, 0x0
 
     goto :goto_9a
 
-    .line 334
+    .line 338
     :cond_e6
     iget-object v5, v6, Lcom/nextmotion/EditorsHubAeProjectReader$Property;->value:[D
 
@@ -2556,19 +2416,19 @@
 
     goto :goto_b3
 
-    .line 335
+    .line 339
     :cond_f8
     const/4 v3, 0x0
 
     goto :goto_ca
 
-    .line 337
+    .line 341
     :cond_fa
     const/4 v3, 0x1
 
     goto :goto_e0
 
-    .line 338
+    .line 342
     :cond_fc
     const-string v4, "lhd3"
 
@@ -2586,7 +2446,7 @@
 
     move-result-object v11
 
-    .line 339
+    .line 343
     if-eqz v4, :cond_116
 
     if-eqz v11, :cond_116
@@ -2606,7 +2466,7 @@
 
     goto/16 :goto_73
 
-    .line 340
+    .line 344
     :cond_11c
     iget v3, v4, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->offset:I
 
@@ -2628,7 +2488,7 @@
 
     move-result-wide v14
 
-    .line 341
+    .line 345
     const-wide/16 v7, 0x2710
 
     cmp-long v3, v12, v7
@@ -2662,7 +2522,7 @@
 
     throw v3
 
-    .line 342
+    .line 346
     :cond_14e
     move-object/from16 v0, p3
 
@@ -2691,7 +2551,7 @@
 
     iput-boolean v3, v6, Lcom/nextmotion/EditorsHubAeProjectReader$Property;->animated:Z
 
-    .line 343
+    .line 347
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lcom/nextmotion/EditorsHubAeProjectReader;->bytes:Ljava/nio/ByteBuffer;
@@ -2714,7 +2574,7 @@
 
     move v9, v3
 
-    .line 344
+    .line 348
     :goto_178
     if-eqz v9, :cond_1c0
 
@@ -2722,7 +2582,7 @@
 
     add-int/lit8 v3, v3, 0x38
 
-    .line 345
+    .line 349
     :goto_17e
     move-object/from16 v0, p0
 
@@ -2795,13 +2655,13 @@
 
     goto/16 :goto_73
 
-    .line 342
+    .line 346
     :cond_1bb
     const/4 v3, 0x0
 
     goto :goto_161
 
-    .line 343
+    .line 347
     :cond_1bd
     const/4 v3, 0x0
 
@@ -2809,7 +2669,7 @@
 
     goto :goto_178
 
-    .line 344
+    .line 348
     :cond_1c0
     mul-int/lit8 v3, v10, 0x28
 
@@ -2817,7 +2677,7 @@
 
     goto :goto_17e
 
-    .line 346
+    .line 350
     :cond_1c5
     move-object/from16 v0, p2
 
@@ -2845,7 +2705,7 @@
 
     goto/16 :goto_73
 
-    .line 347
+    .line 351
     :cond_1dd
     move-object/from16 v0, p3
 
@@ -2859,7 +2719,7 @@
 
     const-wide/high16 v3, 0x3ff0000000000000L    # 1.0
 
-    .line 348
+    .line 352
     :goto_1e9
     const/4 v5, 0x0
 
@@ -2874,7 +2734,7 @@
 
     if-ltz v5, :cond_212
 
-    .line 358
+    .line 362
     iget-object v3, v6, Lcom/nextmotion/EditorsHubAeProjectReader$Property;->keys:Ljava/util/List;
 
     invoke-interface {v3}, Ljava/util/List;->isEmpty()Z
@@ -2900,10 +2760,10 @@
     :cond_207
     move-object v3, v6
 
-    .line 359
+    .line 363
     goto/16 :goto_73
 
-    .line 347
+    .line 351
     :cond_20a
     move-object/from16 v0, p3
 
@@ -2915,7 +2775,7 @@
 
     goto :goto_1e9
 
-    .line 349
+    .line 353
     :cond_212
     iget v5, v11, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->offset:I
 
@@ -2935,7 +2795,7 @@
 
     invoke-direct/range {v19 .. v19}, Lcom/nextmotion/EditorsHubAeProjectReader$Key;-><init>()V
 
-    .line 350
+    .line 354
     move-object/from16 v0, p3
 
     iget-wide v0, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->startSeconds:D
@@ -2976,7 +2836,7 @@
 
     iput-wide v0, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->time:D
 
-    .line 351
+    .line 355
     const-wide/16 v20, 0x0
 
     cmpg-double v5, v3, v20
@@ -3001,7 +2861,7 @@
 
     iput-wide v0, v2, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->time:D
 
-    .line 352
+    .line 356
     :cond_263
     move-object/from16 v0, p0
 
@@ -3040,7 +2900,7 @@
 
     iput-boolean v5, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->curved:Z
 
-    .line 353
+    .line 357
     new-array v5, v10, [D
 
     move-object/from16 v0, v19
@@ -3051,14 +2911,14 @@
 
     const/16 v5, 0x38
 
-    .line 354
+    .line 358
     :goto_28e
     const/4 v7, 0x0
 
     :goto_28f
     if-lt v7, v10, :cond_2c2
 
-    .line 355
+    .line 359
     move-object/from16 v0, v19
 
     iget-object v7, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Key;->value:[D
@@ -3092,33 +2952,33 @@
 
     invoke-static {v7, v0, v5}, Lcom/nextmotion/EditorsHubAeProjectReader;->normalize([DLjava/lang/String;Z)V
 
-    .line 356
+    .line 360
     iget-object v5, v6, Lcom/nextmotion/EditorsHubAeProjectReader$Property;->keys:Ljava/util/List;
 
     move-object/from16 v0, v19
 
     invoke-interface {v5, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 348
+    .line 352
     add-int/lit8 v5, v8, 0x1
 
     move v8, v5
 
     goto/16 :goto_1eb
 
-    .line 352
+    .line 356
     :cond_2bd
     const/4 v5, 0x1
 
     goto :goto_280
 
-    .line 353
+    .line 357
     :cond_2bf
     const/16 v5, 0x8
 
     goto :goto_28e
 
-    .line 354
+    .line 358
     :cond_2c2
     move-object/from16 v0, v19
 
@@ -3146,7 +3006,7 @@
 
     goto :goto_28f
 
-    .line 355
+    .line 359
     :cond_2db
     const/4 v5, 0x0
 
@@ -3162,14 +3022,14 @@
     .end annotation
 
     .prologue
-    .line 379
+    .line 383
     add-int/lit8 v0, p1, 0x4
 
     invoke-direct {p0, v0}, Lcom/nextmotion/EditorsHubAeProjectReader;->u32(I)J
 
     move-result-wide v2
 
-    .line 380
+    .line 384
     const-wide/16 v0, 0x0
 
     cmp-long v0, v2, v0
@@ -3184,13 +3044,13 @@
 
     throw v0
 
-    .line 381
+    .line 385
     :cond_13
     invoke-direct {p0, p1}, Lcom/nextmotion/EditorsHubAeProjectReader;->u32(I)J
 
     move-result-wide v0
 
-    .line 382
+    .line 386
     if-eqz p2, :cond_1b
 
     long-to-int v0, v0
@@ -3216,7 +3076,7 @@
     .end annotation
 
     .prologue
-    .line 163
+    .line 167
     if-nez p0, :cond_9
 
     const-string v0, "missing input"
@@ -3227,13 +3087,13 @@
 
     throw v0
 
-    .line 164
+    .line 168
     :cond_9
     new-instance v6, Ljava/io/FileInputStream;
 
     invoke-direct {v6, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
 
-    .line 166
+    .line 170
     :try_start_e
     invoke-virtual {v6}, Ljava/io/FileInputStream;->getChannel()Ljava/nio/channels/FileChannel;
 
@@ -3243,7 +3103,7 @@
 
     move-result-wide v4
 
-    .line 167
+    .line 171
     const-wide/16 v1, 0xc
 
     cmp-long v1, v4, v1
@@ -3260,7 +3120,7 @@
     :try_end_23
     .catchall {:try_start_e .. :try_end_23} :catchall_23
 
-    .line 171
+    .line 175
     :catchall_23
     move-exception v0
 
@@ -3268,7 +3128,7 @@
 
     throw v0
 
-    .line 168
+    .line 172
     :cond_28
     const-wide/32 v1, 0x7fffffff
 
@@ -3287,7 +3147,7 @@
     :try_end_36
     .catchall {:try_start_2f .. :try_end_36} :catchall_23
 
-    .line 169
+    .line 173
     :cond_36
     :try_start_36
     new-instance v7, Lcom/nextmotion/EditorsHubAeProjectReader;
@@ -3309,13 +3169,13 @@
 
     move-result-object v0
 
-    .line 171
+    .line 175
     invoke-virtual {v6}, Ljava/io/FileInputStream;->close()V
 
-    .line 169
+    .line 173
     return-object v0
 
-    .line 170
+    .line 174
     :catch_4b
     move-exception v0
 
@@ -3344,7 +3204,7 @@
 
     const/4 v1, 0x0
 
-    .line 149
+    .line 153
     if-nez p0, :cond_c
 
     const-string v0, "missing input"
@@ -3355,7 +3215,7 @@
 
     throw v0
 
-    .line 150
+    .line 154
     :cond_c
     new-instance v2, Ljava/io/ByteArrayOutputStream;
 
@@ -3367,7 +3227,7 @@
 
     move v0, v1
 
-    .line 152
+    .line 156
     :cond_16
     invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
 
@@ -3387,7 +3247,7 @@
 
     throw v0
 
-    .line 153
+    .line 157
     :cond_27
     array-length v4, v3
 
@@ -3403,10 +3263,10 @@
 
     move-result v4
 
-    .line 154
+    .line 158
     if-gez v4, :cond_48
 
-    .line 159
+    .line 163
     :cond_36
     new-instance v0, Lcom/nextmotion/EditorsHubAeProjectReader;
 
@@ -3426,7 +3286,7 @@
 
     return-object v0
 
-    .line 155
+    .line 159
     :cond_48
     if-nez v4, :cond_5e
 
@@ -3440,7 +3300,7 @@
 
     add-int/lit8 v0, v0, 0x1
 
-    .line 157
+    .line 161
     :goto_55
     if-le v0, v6, :cond_16
 
@@ -3452,7 +3312,7 @@
 
     throw v0
 
-    .line 156
+    .line 160
     :cond_5e
     invoke-virtual {v2, v3, v1, v4}, Ljava/io/ByteArrayOutputStream;->write([BII)V
 
@@ -3470,10 +3330,10 @@
     .end annotation
 
     .prologue
-    .line 385
+    .line 389
     const/4 v0, 0x0
 
-    .line 386
+    .line 390
     iget-object v1, p1, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->children:Ljava/util/List;
 
     invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -3490,7 +3350,7 @@
 
     if-nez v0, :cond_2e
 
-    .line 391
+    .line 395
     if-eqz v1, :cond_14
 
     iget v0, v1, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->size:I
@@ -3524,7 +3384,7 @@
 
     throw v0
 
-    .line 386
+    .line 390
     :cond_2e
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -3540,7 +3400,7 @@
 
     if-eqz v3, :cond_8
 
-    .line 388
+    .line 392
     if-eqz v1, :cond_60
 
     const-string v0, "Utf8"
@@ -3580,10 +3440,10 @@
     :cond_60
     move-object v1, v0
 
-    .line 389
+    .line 393
     goto :goto_8
 
-    .line 392
+    .line 396
     :cond_62
     return-object v1
 .end method
@@ -3610,10 +3470,10 @@
     .end annotation
 
     .prologue
-    .line 291
+    .line 295
     const-string v2, ""
 
-    .line 292
+    .line 296
     iget-object v0, p1, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->children:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -3628,10 +3488,10 @@
 
     if-nez v0, :cond_f
 
-    .line 319
+    .line 323
     return-void
 
-    .line 292
+    .line 296
     :cond_f
     invoke-interface {v6}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -3639,7 +3499,7 @@
 
     check-cast v0, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;
 
-    .line 293
+    .line 297
     const-string v1, "tdmn"
 
     iget-object v3, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->tag:Ljava/lang/String;
@@ -3656,7 +3516,7 @@
 
     goto :goto_8
 
-    .line 294
+    .line 298
     :cond_24
     const-string v1, "LIST"
 
@@ -3676,14 +3536,14 @@
 
     if-nez v1, :cond_8
 
-    .line 295
+    .line 299
     new-instance v5, Lcom/nextmotion/EditorsHubAeProjectReader$Node;
 
     invoke-direct {v5}, Lcom/nextmotion/EditorsHubAeProjectReader$Node;-><init>()V
 
     iput-object v2, v5, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->match:Ljava/lang/String;
 
-    .line 296
+    .line 300
     const-string v1, "tdbs"
 
     iget-object v3, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->subtype:Ljava/lang/String;
@@ -3694,7 +3554,7 @@
 
     if-eqz v1, :cond_7a
 
-    .line 297
+    .line 301
     const-string v1, "tdb4"
 
     invoke-direct {p0, v0, v1}, Lcom/nextmotion/EditorsHubAeProjectReader;->optional(Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;Ljava/lang/String;)Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;
@@ -3709,7 +3569,7 @@
 
     if-lt v3, v4, :cond_8
 
-    .line 298
+    .line 302
     invoke-direct {p0, v0, v1, p3, v2}, Lcom/nextmotion/EditorsHubAeProjectReader;->property(Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;Lcom/nextmotion/EditorsHubAeProjectReader$Layer;Ljava/lang/String;)Lcom/nextmotion/EditorsHubAeProjectReader$Property;
 
     move-result-object v0
@@ -3718,7 +3578,7 @@
 
     invoke-interface {p4, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 299
+    .line 303
     const-string v1, "ADBE Transform Group"
 
     invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -3731,7 +3591,7 @@
 
     invoke-interface {v1, v2, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 300
+    .line 304
     :cond_6b
     const-string v1, "ADBE Time Remapping"
 
@@ -3741,7 +3601,7 @@
 
     if-eqz v1, :cond_8
 
-    .line 301
+    .line 305
     iput-object v0, p3, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->timeRemap:Lcom/nextmotion/EditorsHubAeProjectReader$Property;
 
     iget-boolean v0, v0, Lcom/nextmotion/EditorsHubAeProjectReader$Property;->animated:Z
@@ -3750,7 +3610,7 @@
 
     goto :goto_8
 
-    .line 303
+    .line 307
     :cond_7a
     const-string v1, "tdgp"
 
@@ -3772,7 +3632,7 @@
 
     if-eqz v1, :cond_fe
 
-    .line 304
+    .line 308
     :cond_8e
     const-string v1, "tdgp"
 
@@ -3786,18 +3646,18 @@
 
     move-object v1, v0
 
-    .line 305
+    .line 309
     :goto_99
     if-eqz v1, :cond_8
 
-    .line 306
+    .line 310
     const-string v3, "tdsb"
 
     invoke-direct {p0, v1, v3}, Lcom/nextmotion/EditorsHubAeProjectReader;->optional(Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;Ljava/lang/String;)Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;
 
     move-result-object v3
 
-    .line 307
+    .line 311
     if-eqz p5, :cond_fc
 
     if-eqz v3, :cond_b8
@@ -3828,10 +3688,10 @@
     :goto_b9
     iput-boolean v3, v5, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->enabled:Z
 
-    .line 308
+    .line 312
     invoke-interface {p4, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 309
+    .line 313
     const-string v3, "ADBE Effect Parade"
 
     invoke-virtual {v3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -3850,7 +3710,7 @@
 
     if-eqz v0, :cond_db
 
-    .line 310
+    .line 314
     iget v0, p3, Lcom/nextmotion/EditorsHubAeProjectReader$Layer;->sourceEffects:I
 
     add-int/lit8 v0, v0, 0x1
@@ -3861,7 +3721,7 @@
 
     invoke-interface {v0, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 312
+    .line 316
     :cond_db
     const-string v0, "ADBE Mask Parade"
 
@@ -3877,7 +3737,7 @@
 
     invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 313
+    .line 317
     :cond_ea
     iget-object v4, v5, Lcom/nextmotion/EditorsHubAeProjectReader$Node;->children:Ljava/util/List;
 
@@ -3891,7 +3751,7 @@
 
     goto/16 :goto_8
 
-    .line 304
+    .line 308
     :cond_f5
     const-string v1, "tdgp"
 
@@ -3901,17 +3761,311 @@
 
     goto :goto_99
 
-    .line 307
+    .line 311
     :cond_fc
     const/4 v3, 0x0
 
     goto :goto_b9
 
-    .line 316
+    .line 320
     :cond_fe
     invoke-interface {p4, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto/16 :goto_8
+.end method
+
+.method public static sourceKind(Ljava/io/InputStream;)Ljava/lang/String;
+    .registers 10
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    .prologue
+    const/4 v8, 0x4
+
+    const/4 v7, 0x1
+
+    const/4 v1, 0x0
+
+    const/4 v6, 0x2
+
+    const/4 v5, 0x3
+
+    .line 135
+    if-nez p0, :cond_e
+
+    const-string v0, "missing input"
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubAeProjectReader;->bad(Ljava/lang/String;)Ljava/io/IOException;
+
+    move-result-object v0
+
+    throw v0
+
+    .line 136
+    :cond_e
+    const/16 v0, 0xc
+
+    new-array v3, v0, [B
+
+    move v0, v1
+
+    .line 137
+    :goto_13
+    array-length v2, v3
+
+    if-lt v0, v2, :cond_55
+
+    .line 144
+    :cond_16
+    const/16 v2, 0xc
+
+    if-lt v0, v2, :cond_7f
+
+    aget-byte v2, v3, v1
+
+    const/16 v4, 0x52
+
+    if-ne v2, v4, :cond_7f
+
+    aget-byte v2, v3, v7
+
+    const/16 v4, 0x49
+
+    if-ne v2, v4, :cond_7f
+
+    aget-byte v2, v3, v6
+
+    const/16 v4, 0x46
+
+    if-ne v2, v4, :cond_7f
+
+    aget-byte v2, v3, v5
+
+    const/16 v4, 0x58
+
+    if-ne v2, v4, :cond_7f
+
+    .line 145
+    const/16 v2, 0x8
+
+    aget-byte v2, v3, v2
+
+    const/16 v4, 0x45
+
+    if-ne v2, v4, :cond_7f
+
+    const/16 v2, 0x9
+
+    aget-byte v2, v3, v2
+
+    const/16 v4, 0x67
+
+    if-ne v2, v4, :cond_7f
+
+    const/16 v2, 0xa
+
+    aget-byte v2, v3, v2
+
+    const/16 v4, 0x67
+
+    if-ne v2, v4, :cond_7f
+
+    const/16 v2, 0xb
+
+    aget-byte v2, v3, v2
+
+    const/16 v4, 0x21
+
+    if-ne v2, v4, :cond_7f
+
+    const-string v0, "aep"
+
+    .line 148
+    :goto_54
+    return-object v0
+
+    .line 138
+    :cond_55
+    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/Thread;->isInterrupted()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_66
+
+    const-string v0, "cancelled"
+
+    invoke-static {v0}, Lcom/nextmotion/EditorsHubAeProjectReader;->bad(Ljava/lang/String;)Ljava/io/IOException;
+
+    move-result-object v0
+
+    throw v0
+
+    .line 139
+    :cond_66
+    array-length v2, v3
+
+    sub-int/2addr v2, v0
+
+    invoke-virtual {p0, v3, v0, v2}, Ljava/io/InputStream;->read([BII)I
+
+    move-result v2
+
+    .line 140
+    if-ltz v2, :cond_16
+
+    .line 141
+    if-nez v2, :cond_7d
+
+    invoke-virtual {p0}, Ljava/io/InputStream;->read()I
+
+    move-result v4
+
+    if-ltz v4, :cond_16
+
+    add-int/lit8 v2, v0, 0x1
+
+    int-to-byte v4, v4
+
+    aput-byte v4, v3, v0
+
+    move v0, v2
+
+    goto :goto_13
+
+    .line 142
+    :cond_7d
+    add-int/2addr v0, v2
+
+    goto :goto_13
+
+    .line 146
+    :cond_7f
+    if-lt v0, v8, :cond_ad
+
+    aget-byte v2, v3, v1
+
+    const/16 v4, 0x50
+
+    if-ne v2, v4, :cond_ad
+
+    aget-byte v2, v3, v7
+
+    const/16 v4, 0x4b
+
+    if-ne v2, v4, :cond_ad
+
+    aget-byte v2, v3, v6
+
+    if-ne v2, v5, :cond_95
+
+    aget-byte v2, v3, v5
+
+    if-eq v2, v8, :cond_aa
+
+    :cond_95
+    aget-byte v2, v3, v6
+
+    const/4 v4, 0x5
+
+    if-ne v2, v4, :cond_9f
+
+    aget-byte v2, v3, v5
+
+    const/4 v4, 0x6
+
+    if-eq v2, v4, :cond_aa
+
+    :cond_9f
+    aget-byte v2, v3, v6
+
+    const/4 v4, 0x7
+
+    if-ne v2, v4, :cond_ad
+
+    aget-byte v2, v3, v5
+
+    const/16 v4, 0x8
+
+    if-ne v2, v4, :cond_ad
+
+    :cond_aa
+    const-string v0, "zip"
+
+    goto :goto_54
+
+    .line 147
+    :cond_ad
+    const/4 v2, 0x7
+
+    if-lt v0, v2, :cond_e2
+
+    aget-byte v0, v3, v1
+
+    const/16 v1, 0x52
+
+    if-ne v0, v1, :cond_e2
+
+    aget-byte v0, v3, v7
+
+    const/16 v1, 0x61
+
+    if-ne v0, v1, :cond_e2
+
+    aget-byte v0, v3, v6
+
+    const/16 v1, 0x72
+
+    if-ne v0, v1, :cond_e2
+
+    aget-byte v0, v3, v5
+
+    const/16 v1, 0x21
+
+    if-ne v0, v1, :cond_e2
+
+    aget-byte v0, v3, v8
+
+    const/16 v1, 0x1a
+
+    if-ne v0, v1, :cond_e2
+
+    const/4 v0, 0x5
+
+    aget-byte v0, v3, v0
+
+    const/4 v1, 0x7
+
+    if-ne v0, v1, :cond_e2
+
+    const/4 v0, 0x6
+
+    aget-byte v0, v3, v0
+
+    if-eqz v0, :cond_de
+
+    const/4 v0, 0x6
+
+    aget-byte v0, v3, v0
+
+    if-ne v0, v7, :cond_e2
+
+    :cond_de
+    const-string v0, "rar"
+
+    goto/16 :goto_54
+
+    .line 148
+    :cond_e2
+    const-string v0, "unknown"
+
+    goto/16 :goto_54
 .end method
 
 .method private terminated(Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;)Ljava/lang/String;
@@ -3923,7 +4077,7 @@
     .end annotation
 
     .prologue
-    .line 258
+    .line 262
     const/4 v4, 0x0
 
     :goto_1
@@ -3943,7 +4097,7 @@
 
     if-nez v0, :cond_24
 
-    .line 259
+    .line 263
     :cond_10
     new-instance v0, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;
 
@@ -3965,7 +4119,7 @@
 
     return-object v0
 
-    .line 258
+    .line 262
     :cond_24
     add-int/lit8 v4, v4, 0x1
 
@@ -3981,7 +4135,7 @@
     .end annotation
 
     .prologue
-    .line 395
+    .line 399
     iget v0, p1, Lcom/nextmotion/EditorsHubAeProjectReader$Chunk;->size:I
 
     const/high16 v1, 0x10000
@@ -3996,7 +4150,7 @@
 
     throw v0
 
-    .line 397
+    .line 401
     :cond_d
     :try_start_d
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeProjectReader;->bytes:Ljava/nio/ByteBuffer;
@@ -4017,7 +4171,7 @@
 
     invoke-virtual {v0, v1}, Ljava/nio/ByteBuffer;->limit(I)Ljava/nio/Buffer;
 
-    .line 398
+    .line 402
     sget-object v1, Lcom/nextmotion/EditorsHubAeProjectReader;->UTF8:Ljava/nio/charset/Charset;
 
     invoke-virtual {v1}, Ljava/nio/charset/Charset;->newDecoder()Ljava/nio/charset/CharsetDecoder;
@@ -4030,14 +4184,14 @@
 
     move-result-object v1
 
-    .line 399
+    .line 403
     sget-object v2, Ljava/nio/charset/CodingErrorAction;->REPORT:Ljava/nio/charset/CodingErrorAction;
 
     invoke-virtual {v1, v2}, Ljava/nio/charset/CharsetDecoder;->onUnmappableCharacter(Ljava/nio/charset/CodingErrorAction;)Ljava/nio/charset/CharsetDecoder;
 
     move-result-object v1
 
-    .line 400
+    .line 404
     invoke-virtual {v1, v0}, Ljava/nio/charset/CharsetDecoder;->decode(Ljava/nio/ByteBuffer;)Ljava/nio/CharBuffer;
 
     move-result-object v0
@@ -4048,10 +4202,10 @@
 
     move-result-object v0
 
-    .line 398
+    .line 402
     return-object v0
 
-    .line 401
+    .line 405
     :catch_3b
     move-exception v0
 
@@ -4073,7 +4227,7 @@
     .end annotation
 
     .prologue
-    .line 415
+    .line 419
     if-ltz p1, :cond_c
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeProjectReader;->bytes:Ljava/nio/ByteBuffer;
@@ -4095,7 +4249,7 @@
 
     throw v0
 
-    .line 416
+    .line 420
     :cond_13
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeProjectReader;->bytes:Ljava/nio/ByteBuffer;
 
@@ -4131,7 +4285,7 @@
     .end annotation
 
     .prologue
-    .line 410
+    .line 414
     if-ltz p1, :cond_c
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeProjectReader;->bytes:Ljava/nio/ByteBuffer;
@@ -4153,7 +4307,7 @@
 
     throw v0
 
-    .line 411
+    .line 415
     :cond_13
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeProjectReader;->bytes:Ljava/nio/ByteBuffer;
 
@@ -4187,7 +4341,7 @@
 
     or-long/2addr v0, v2
 
-    .line 412
+    .line 416
     iget-object v2, p0, Lcom/nextmotion/EditorsHubAeProjectReader;->bytes:Ljava/nio/ByteBuffer;
 
     add-int/lit8 v3, p1, 0x2
@@ -4204,10 +4358,10 @@
 
     shl-long/2addr v2, v4
 
-    .line 411
+    .line 415
     or-long/2addr v0, v2
 
-    .line 412
+    .line 416
     iget-object v2, p0, Lcom/nextmotion/EditorsHubAeProjectReader;->bytes:Ljava/nio/ByteBuffer;
 
     add-int/lit8 v3, p1, 0x3
@@ -4220,7 +4374,7 @@
 
     int-to-long v2, v2
 
-    .line 411
+    .line 415
     or-long/2addr v0, v2
 
     return-wide v0

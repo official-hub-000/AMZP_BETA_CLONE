@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 249
+    .line 258
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
     .registers 2
 
     .prologue
-    .line 249
+    .line 258
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     return-object v0
@@ -65,7 +65,7 @@
 
     const/4 v5, 0x0
 
-    .line 250
+    .line 259
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
@@ -94,7 +94,7 @@
 
     invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->access$25(Lcom/nextmotion/EditorsHubAeImport;Lcom/nextmotion/EditorsHubAeScene$Result;)V
 
-    .line 251
+    .line 260
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
     invoke-static {v0}, Lcom/nextmotion/EditorsHubAeImport;->access$26(Lcom/nextmotion/EditorsHubAeImport;)Lcom/nextmotion/EditorsHubAeScene$Result;
@@ -113,7 +113,7 @@
 
     throw v0
 
-    .line 252
+    .line 261
     :cond_34
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
@@ -161,7 +161,7 @@
 
     invoke-interface {v0, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 254
+    .line 263
     :cond_64
     const-string v0, "com.alightcreative.app.motion.scene.serializer.SceneSerializerKt"
 
@@ -169,7 +169,7 @@
 
     move-result-object v0
 
-    .line 255
+    .line 264
     const-string v1, "unserializeScene"
 
     new-array v2, v9, [Ljava/lang/Class;
@@ -194,7 +194,7 @@
 
     move-result-object v0
 
-    .line 256
+    .line 265
     const/4 v1, 0x0
 
     new-array v2, v9, [Ljava/lang/Object;
@@ -231,7 +231,7 @@
 
     move-result-object v1
 
-    .line 257
+    .line 266
     if-eqz v1, :cond_b7
 
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
@@ -250,7 +250,7 @@
 
     if-eq v0, v2, :cond_bf
 
-    .line 258
+    .line 267
     :cond_b7
     new-instance v0, Ljava/io/IOException;
 
@@ -260,7 +260,7 @@
 
     throw v0
 
-    .line 259
+    .line 268
     :cond_bf
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -296,7 +296,7 @@
 
     if-ne v0, v2, :cond_103
 
-    .line 260
+    .line 269
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -331,7 +331,7 @@
 
     if-eq v0, v1, :cond_10b
 
-    .line 261
+    .line 270
     :cond_103
     new-instance v0, Ljava/io/IOException;
 
@@ -341,7 +341,7 @@
 
     throw v0
 
-    .line 262
+    .line 271
     :cond_10b
     iget-object v0, p0, Lcom/nextmotion/EditorsHubAeImport$13;->this$0:Lcom/nextmotion/EditorsHubAeImport;
 
@@ -351,6 +351,6 @@
 
     invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubAeImport;->access$3(Lcom/nextmotion/EditorsHubAeImport;Ljava/lang/Runnable;)V
 
-    .line 263
+    .line 272
     return-void
 .end method

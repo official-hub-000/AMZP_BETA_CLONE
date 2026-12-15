@@ -28,7 +28,7 @@
     .registers 3
 
     .prologue
-    .line 289
+    .line 298
     iput-object p1, p0, Lcom/nextmotion/EditorsHubAeImport$17$1;->this$1:Lcom/nextmotion/EditorsHubAeImport$17;
 
     iput-object p2, p0, Lcom/nextmotion/EditorsHubAeImport$17$1;->val$uri:Landroid/net/Uri;
@@ -44,7 +44,7 @@
     .registers 4
 
     .prologue
-    .line 291
+    .line 300
     :try_start_0
     new-instance v0, Landroid/content/Intent;
 
@@ -64,7 +64,7 @@
 
     move-result-object v0
 
-    .line 292
+    .line 301
     iget-object v1, p0, Lcom/nextmotion/EditorsHubAeImport$17$1;->val$uri:Landroid/net/Uri;
 
     const-string v2, "application/xml"
@@ -87,7 +87,7 @@
 
     move-result-object v0
 
-    .line 293
+    .line 302
     const-string v1, "Converted AE scene"
 
     iget-object v2, p0, Lcom/nextmotion/EditorsHubAeImport$17$1;->val$uri:Landroid/net/Uri;
@@ -126,11 +126,11 @@
     :try_end_4f
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_4f} :catch_50
 
-    .line 295
+    .line 304
     :goto_4f
     return-void
 
-    .line 294
+    .line 303
     :catch_50
     move-exception v0
 
