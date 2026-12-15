@@ -67,6 +67,23 @@ public final class EditorsHubPresetTransfer extends Activity {
             int grant=data.getFlags()&Intent.FLAG_GRANT_READ_URI_PERMISSION;
             if(grant!=0)try{getContentResolver().takePersistableUriPermission(uri,grant);}catch(SecurityException ignored){}uris.add(uri);
         }
+        if(uris.size()==1){chooseImportType(uris);return;}
+        importPresets(uris);
+    }
+    private void chooseImportType(final ArrayList<Uri> uris){
+        stage="choose";replace("What are you importing?");
+        words("After Effects projects and preset stacks use different importers. Choose the project option for a .aep or an archive containing an AE project.");
+        button("After Effects project (.aep / ZIP / RAR)",new Runnable(){public void run(){openAeProject(uris.get(0));}});
+        button("Preset or preset ZIP",new Runnable(){public void run(){importPresets(uris);}});
+        sheet.show();
+    }
+    private void openAeProject(Uri uri){
+        try{
+            Intent project=new Intent(this,EditorsHubAeImport.class).setData(uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(project);finish();
+        }catch(RuntimeException error){message("Project import unavailable","Open Home → Import → After Effects project and select the file again. No preset was imported.");}
+    }
+    private void importPresets(final ArrayList<Uri> uris){
         processing=true;stage="processing";progress("Reading and validating the complete batch…");
         startWorker(new Runnable(){public void run(){try{
             for(final Uri uri:uris){
@@ -76,10 +93,7 @@ public final class EditorsHubPresetTransfer extends Activity {
                     if(uris.size()!=1)throw new IllegalArgumentException("An After Effects project must be imported on its own. Select it separately from presets.");
                     runOnUiThread(new Runnable(){public void run(){
                         if(cancelled.get()||isFinishing()||isDestroyed())return;
-                        try{
-                            Intent project=new Intent(EditorsHubPresetTransfer.this,EditorsHubAeImport.class).setData(uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                            startActivity(project);finish();
-                        }catch(RuntimeException error){message("Project import unavailable","Open Home → Import → After Effects project and select the file again. No preset was imported.");}
+                        openAeProject(uri);
                     }});return;
                 }
             }

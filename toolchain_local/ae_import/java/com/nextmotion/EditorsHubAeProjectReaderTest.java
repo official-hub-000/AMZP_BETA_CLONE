@@ -233,6 +233,9 @@ public final class EditorsHubAeProjectReaderTest {
         check(EditorsHubAeProjectReader.isProjectHeader(new ByteArrayInputStream(valid)),"binary AEP signature detection");passed++;
         check(!EditorsHubAeProjectReader.isProjectHeader(new ByteArrayInputStream(ascii("RIFX"))),"truncated header is not AEP");passed++;
         check(!EditorsHubAeProjectReader.isProjectHeader(new ByteArrayInputStream(ascii("not a project file"))),"non-AEP header");passed++;
+        check("zip".equals(EditorsHubAeProjectReader.sourceKind(new ByteArrayInputStream(new byte[]{'P','K',3,4}))),"ZIP signature");passed++;
+        check("rar".equals(EditorsHubAeProjectReader.sourceKind(new ByteArrayInputStream(new byte[]{'R','a','r','!',26,7,1,0}))),"RAR signature");passed++;
+        check("unknown".equals(EditorsHubAeProjectReader.sourceKind(new ByteArrayInputStream(ascii("not a project")))),"unknown file type");passed++;
         extensionChecks();
         System.out.println("AEP reader checks passed: "+passed);
     }

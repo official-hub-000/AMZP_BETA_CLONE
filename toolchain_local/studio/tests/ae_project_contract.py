@@ -18,7 +18,9 @@ assert not list(a.findall('intent-filter'))
 transfer = (src / 'EditorsHubPresetTransfer.java').read_text()
 assert 'isProjectHeader(header)' in transfer and 'EditorsHubAeImport.class' in transfer
 assert 'Intent.FLAG_GRANT_READ_URI_PERMISSION' in transfer
-assert 'notice(selected)' in activity and 'loadDetectedAep(selected)' in activity
+assert 'notice(selected)' in activity and 'loadSelectedProject(selected)' in activity
+assert 'chooseImportType(uris)' in transfer and 'Preset or preset ZIP' in transfer
+assert 'sourceKind(stream)' in activity and 'unzip(source)' in activity and 'unrar(source)' in activity
 assert 'After Effects project (.aep / .zip / .rar)' in (src / 'EditorsHubImports.java').read_text()
 for required in ['ACTION_OPEN_DOCUMENT', 'Review partial import', 'Continue to import',
                  'unserializeScene', 'EditorsHubProviderMethods.uriForFile', 'com.github.junrar.Archive',

@@ -66,7 +66,7 @@ public final class EditorsHubAeImport extends Activity {
             .setPositiveButton(selected==null?"Choose project":"Import selected project",new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int which){
                 if(selected==null){pick(SOURCE);return;}
                 run("Reading selected After Effects project…",new Work(){public void execute()throws Exception{
-                    loadDetectedAep(selected);post(new Runnable(){public void run(){chooseProject();}});
+                    loadSelectedProject(selected);post(new Runnable(){public void run(){chooseProject();}});
                 }});
             }})
             .setNegativeButton("Cancel",new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int which){finish();}}).create());
@@ -163,6 +163,15 @@ public final class EditorsHubAeImport extends Activity {
         Class<?> provider=Class.forName("androidx.core.content.FileProvider");
         Method get=EditorsHubProviderMethods.uriForFile(provider,android.content.Context.class,Uri.class);
         return (Uri)get.invoke(null,this,"com.alightcreative.app.motion.fileprovides",file);
+    }
+    private void loadSelectedProject(Uri uri)throws Exception {
+        InputStream stream=getContentResolver().openInputStream(uri);String kind;
+        try{kind=EditorsHubAeProjectReader.sourceKind(stream);}finally{if(stream!=null)stream.close();}
+        if("aep".equals(kind)){loadDetectedAep(uri);return;}
+        if(!"zip".equals(kind)&&!"rar".equals(kind))throw new IOException("This file is not a recognized binary AEP, ZIP or RAR. No project was imported.");
+        File source=newFile("selected."+kind);copyUri(uri,source,Long.MAX_VALUE);
+        try{if("zip".equals(kind))unzip(source);else unrar(source);}finally{source.delete();}
+        if(projects.isEmpty())throw new IOException("The selected archive contains no .aep project");
     }
     private void loadDetectedAep(Uri uri)throws Exception {
         String title=name(uri);File source=newFile(title);

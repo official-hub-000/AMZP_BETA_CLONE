@@ -130,20 +130,24 @@ public final class EditorsHubAeProjectReader {
     }
     private static IOException bad(String reason) {return new IOException("Invalid/unsupported AEP: "+reason);}
 
-    /** Identify a binary AEP without loading the project; the caller owns the stream. */
-    public static boolean isProjectHeader(InputStream stream) throws IOException {
+    /** Identify a binary project or supported archive without loading it. */
+    public static String sourceKind(InputStream stream) throws IOException {
         if(stream==null)throw bad("missing input");
         byte[] header=new byte[12];int length=0;
         while(length<header.length){
             if(Thread.currentThread().isInterrupted())throw bad("cancelled");
             int n=stream.read(header,length,header.length-length);
-            if(n<0)return false;
-            if(n==0){int one=stream.read();if(one<0)return false;header[length++]=(byte)one;}
+            if(n<0)break;
+            if(n==0){int one=stream.read();if(one<0)break;header[length++]=(byte)one;}
             else length+=n;
         }
-        return header[0]=='R'&&header[1]=='I'&&header[2]=='F'&&header[3]=='X'
-            &&header[8]=='E'&&header[9]=='g'&&header[10]=='g'&&header[11]=='!';
+        if(length>=12&&header[0]=='R'&&header[1]=='I'&&header[2]=='F'&&header[3]=='X'
+            &&header[8]=='E'&&header[9]=='g'&&header[10]=='g'&&header[11]=='!')return "aep";
+        if(length>=4&&header[0]=='P'&&header[1]=='K'&&((header[2]==3&&header[3]==4)||(header[2]==5&&header[3]==6)||(header[2]==7&&header[3]==8)))return "zip";
+        if(length>=7&&header[0]=='R'&&header[1]=='a'&&header[2]=='r'&&header[3]=='!'&&header[4]==0x1a&&header[5]==7&&(header[6]==0||header[6]==1))return "rar";
+        return "unknown";
     }
+    public static boolean isProjectHeader(InputStream stream) throws IOException {return "aep".equals(sourceKind(stream));}
     /** Caller owns/closes the stream. The reader never retains it. */
     public static Project read(InputStream stream) throws IOException {
         if (stream==null) throw bad("missing input");
