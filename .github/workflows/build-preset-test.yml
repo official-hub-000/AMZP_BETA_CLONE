@@ -21,7 +21,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
+      - name: Fetch pinned Tools baseline for contract
+        run: git fetch --depth=1 origin ad27123eea4163efef2fc9edf0cf458d91435c8c
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
