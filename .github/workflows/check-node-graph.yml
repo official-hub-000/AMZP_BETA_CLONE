@@ -7,6 +7,8 @@ on:
       - 'toolchain_local/nova_port/java/com/nextmotion/audit/**'
       - 'toolchain_local/nova_port/*node_graph.py'
       - 'toolchain_local/studio/**'
+      - 'smali_classes9/com/nextmotion/EditorsHubNodeGraph*.smali'
+      - 'smali_classes9/com/nextmotion/EditorsHubNodeJson*.smali'
   workflow_dispatch:
 permissions:
   contents: read
@@ -49,18 +51,7 @@ jobs:
             python -c "from pathlib import Path; t=Path('.local/compile.log').read_text()[-6000:].replace('%','%25').replace(chr(10),'%0A').replace(chr(13),'%0D'); print('::error::'+t)"
             exit 1
           fi
-      - name: Capture generated Node smali
+      - name: Verify generated Node smali is committed
         run: |
-          python - <<'PYCODE'
-          from pathlib import Path
-          import tarfile,io,base64,gzip
-          files=sorted(Path('smali_classes9/com/nextmotion').glob('EditorsHubNodeGraph*.smali'))+sorted(Path('smali_classes9/com/nextmotion').glob('EditorsHubNodeJson*.smali'))
-          assert files
-          data=io.BytesIO()
-          with tarfile.open(fileobj=data,mode='w') as tar:
-              for f in files: tar.add(str(f))
-          encoded=base64.b64encode(gzip.compress(data.getvalue())).decode()
-          chunks=[encoded[i:i+3500] for i in range(0,len(encoded),3500)]
-          assert len(chunks)<=10
-          for i,chunk in enumerate(chunks): print(f'::notice title=NodeGraphSmali-{i+1}-OF-{len(chunks)}::{chunk}')
-          PYCODE
+          git diff --exit-code -- 'smali_classes9/com/nextmotion/EditorsHubNodeGraph*.smali' 'smali_classes9/com/nextmotion/EditorsHubNodeJson*.smali'
+          test -z "$(git ls-files --others --exclude-standard -- 'smali_classes9/com/nextmotion/EditorsHubNodeGraph*.smali' 'smali_classes9/com/nextmotion/EditorsHubNodeJson*.smali')"

@@ -12,7 +12,7 @@
     .registers 1
 
     .prologue
-    .line 14
+    .line 15
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -22,7 +22,7 @@
     .registers 6
 
     .prologue
-    .line 81
+    .line 84
     invoke-interface {p0}, Lorg/w3c/dom/Element;->getOwnerDocument()Lorg/w3c/dom/Document;
 
     move-result-object v0
@@ -54,7 +54,7 @@
     .registers 5
 
     .prologue
-    .line 19
+    .line 20
     instance-of v0, p0, Ljava/lang/Boolean;
 
     if-nez v0, :cond_19
@@ -89,7 +89,7 @@
     return v0
 .end method
 
-.method private static color(Ljava/lang/Object;)Ljava/lang/String;
+.method private static color(Ljava/lang/Object;Lcom/nextmotion/EditorsHubNodeGraph;)Ljava/lang/String;
     .registers 14
 
     .prologue
@@ -99,14 +99,14 @@
 
     const/4 v5, 0x2
 
-    const/4 v12, 0x1
+    const/4 v11, 0x1
 
     const/4 v2, 0x0
 
-    .line 75
+    .line 79
     const-string v0, "PColor"
 
-    invoke-static {p0, v0}, Lcom/nextmotion/EditorsHubNodeJson;->parameter(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/Map;
+    invoke-static {p0, v0, p1}, Lcom/nextmotion/EditorsHubNodeJson;->parameter(Ljava/lang/Object;Ljava/lang/String;Lcom/nextmotion/EditorsHubNodeGraph;)Ljava/util/Map;
 
     move-result-object v0
 
@@ -120,27 +120,13 @@
 
     invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNodeJson;->object(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/Map;
 
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Lcom/nextmotion/EditorsHubNodeGraph;->resolve(Ljava/lang/Object;)Ljava/util/Map;
+
     move-result-object v3
 
-    .line 76
-    const-string v0, "$ref"
-
-    invoke-interface {v3, v0}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_27
-
-    new-instance v0, Ljava/lang/IllegalArgumentException;
-
-    const-string v1, "Referenced Node colors are unsupported"
-
-    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw v0
-
-    .line 77
-    :cond_27
+    .line 80
     const/4 v0, 0x5
 
     new-array v0, v0, [Ljava/lang/String;
@@ -151,7 +137,7 @@
 
     const-string v1, "r"
 
-    aput-object v1, v0, v12
+    aput-object v1, v0, v11
 
     const-string v1, "g"
 
@@ -167,7 +153,7 @@
 
     invoke-static {v3, v0}, Lcom/nextmotion/EditorsHubNodeJson;->fields(Ljava/util/Map;[Ljava/lang/String;)V
 
-    .line 78
+    .line 81
     new-array v4, v4, [Ljava/lang/String;
 
     const-string v0, "r"
@@ -176,7 +162,7 @@
 
     const-string v0, "g"
 
-    aput-object v0, v4, v12
+    aput-object v0, v4, v11
 
     const-string v0, "b"
 
@@ -192,15 +178,15 @@
 
     move v0, v2
 
-    :goto_56
-    if-lt v1, v5, :cond_69
+    :goto_4a
+    if-lt v1, v5, :cond_5d
 
-    .line 79
+    .line 82
     sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     const-string v3, "#FF%06X"
 
-    new-array v4, v12, [Ljava/lang/Object;
+    new-array v4, v11, [Ljava/lang/Object;
 
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -214,8 +200,8 @@
 
     return-object v0
 
-    .line 78
-    :cond_69
+    .line 81
+    :cond_5d
     aget-object v6, v4, v1
 
     invoke-interface {v3, v6}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -224,21 +210,21 @@
 
     invoke-static {v7}, Lcom/nextmotion/EditorsHubNodeJson;->number(Ljava/lang/Object;)D
 
-    move-result-wide v8
+    move-result-wide v7
 
-    const-wide/16 v10, 0x0
+    const-wide/16 v9, 0x0
 
-    cmpg-double v7, v8, v10
+    cmpg-double v9, v7, v9
 
-    if-ltz v7, :cond_7f
+    if-ltz v9, :cond_73
 
-    const-wide/high16 v10, 0x3ff0000000000000L    # 1.0
+    const-wide/high16 v9, 0x3ff0000000000000L    # 1.0
 
-    cmpl-double v7, v8, v10
+    cmpl-double v9, v7, v9
 
-    if-lez v7, :cond_87
+    if-lez v9, :cond_7b
 
-    :cond_7f
+    :cond_73
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "HDR Node colors are unsupported"
@@ -247,20 +233,20 @@
 
     throw v0
 
-    :cond_87
-    const-string v7, "a"
+    :cond_7b
+    const-string v9, "a"
 
-    invoke-virtual {v7, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v9, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v6
 
-    if-nez v6, :cond_9d
+    if-nez v6, :cond_92
 
     shl-int/lit8 v0, v0, 0x8
 
-    const-wide v6, 0x406fe00000000000L    # 255.0
+    const-wide v9, 0x406fe00000000000L    # 255.0
 
-    mul-double/2addr v6, v8
+    mul-double v6, v7, v9
 
     invoke-static {v6, v7}, Ljava/lang/Math;->round(D)J
 
@@ -270,19 +256,21 @@
 
     or-int/2addr v0, v6
 
-    :cond_9d
+    :cond_92
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_56
+    goto :goto_4a
 .end method
 
-.method private static convert(Ljava/util/Map;)Ljava/lang/String;
-    .registers 7
+.method private static convert(Ljava/util/Map;Lcom/nextmotion/EditorsHubNodeGraph;)Ljava/lang/String;
+    .registers 8
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
             "Ljava/util/Map",
-            "<**>;)",
+            "<**>;",
+            "Lcom/nextmotion/EditorsHubNodeGraph;",
+            ")",
             "Ljava/lang/String;"
         }
     .end annotation
@@ -296,7 +284,7 @@
     .prologue
     const/4 v5, 0x3
 
-    .line 46
+    .line 50
     const-string v0, "$ref"
 
     invoke-interface {p0, v0}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
@@ -313,7 +301,7 @@
 
     throw v0
 
-    .line 47
+    .line 51
     :cond_11
     const/16 v0, 0xa
 
@@ -379,7 +367,7 @@
 
     invoke-static {p0, v0}, Lcom/nextmotion/EditorsHubNodeJson;->fields(Ljava/util/Map;[Ljava/lang/String;)V
 
-    .line 48
+    .line 52
     const-string v0, "DataPath"
 
     invoke-interface {p0, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -392,7 +380,7 @@
 
     move-result-object v0
 
-    .line 49
+    .line 53
     const-string v1, "_Effect/(?:_[A-Za-z0-9]+/)*_Tint"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
@@ -421,7 +409,7 @@
 
     throw v1
 
-    .line 50
+    .line 54
     :cond_74
     const-string v0, "UseMask"
 
@@ -460,7 +448,7 @@
 
     throw v0
 
-    .line 51
+    .line 55
     :cond_98
     const-string v0, "Params"
 
@@ -474,11 +462,15 @@
 
     move-result-object v0
 
+    invoke-virtual {p1, v0}, Lcom/nextmotion/EditorsHubNodeGraph;->resolve(Ljava/lang/Object;)Ljava/util/Map;
+
+    move-result-object v0
+
     new-instance v1, Ljava/util/HashSet;
 
     invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
 
-    .line 52
+    .line 56
     invoke-interface {v0}, Ljava/util/Map;->keySet()Ljava/util/Set;
 
     move-result-object v2
@@ -487,20 +479,20 @@
 
     move-result-object v2
 
-    :cond_b1
-    :goto_b1
+    :cond_b5
+    :goto_b5
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v3
 
-    if-nez v3, :cond_dd
+    if-nez v3, :cond_e1
 
-    .line 53
+    .line 57
     invoke-virtual {v1}, Ljava/util/HashSet;->size()I
 
     move-result v2
 
-    if-ne v2, v5, :cond_d5
+    if-ne v2, v5, :cond_d9
 
     const-string v2, "_map_black_to"
 
@@ -508,7 +500,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_d5
+    if-eqz v2, :cond_d9
 
     const-string v2, "_map_white_to"
 
@@ -516,7 +508,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_d5
+    if-eqz v2, :cond_d9
 
     const-string v2, "_amount_to_tint"
 
@@ -524,9 +516,9 @@
 
     move-result v1
 
-    if-nez v1, :cond_f3
+    if-nez v1, :cond_f7
 
-    :cond_d5
+    :cond_d9
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "Unsupported/missing Node Tint parameters"
@@ -535,8 +527,8 @@
 
     throw v0
 
-    .line 52
-    :cond_dd
+    .line 56
+    :cond_e1
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v3
@@ -547,7 +539,7 @@
 
     move-result v4
 
-    if-nez v4, :cond_b1
+    if-nez v4, :cond_b5
 
     const-string v4, "parameter key"
 
@@ -557,10 +549,10 @@
 
     invoke-virtual {v1, v3}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
 
-    goto :goto_b1
+    goto :goto_b5
 
-    .line 54
-    :cond_f3
+    .line 58
+    :cond_f7
     const-string v1, "<effect/>"
 
     invoke-static {v1}, Lcom/nextmotion/EditorsHubPresetCodec;->document(Ljava/lang/String;)Lorg/w3c/dom/Document;
@@ -597,7 +589,7 @@
 
     invoke-interface {v1, v2, v3}, Lorg/w3c/dom/Element;->setAttribute(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 55
+    .line 59
     const-string v2, "mapBlackTo"
 
     const-string v3, "color"
@@ -608,7 +600,7 @@
 
     move-result-object v4
 
-    invoke-static {v4}, Lcom/nextmotion/EditorsHubNodeJson;->color(Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v4, p1}, Lcom/nextmotion/EditorsHubNodeJson;->color(Ljava/lang/Object;Lcom/nextmotion/EditorsHubNodeGraph;)Ljava/lang/String;
 
     move-result-object v4
 
@@ -624,13 +616,13 @@
 
     move-result-object v4
 
-    invoke-static {v4}, Lcom/nextmotion/EditorsHubNodeJson;->color(Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v4, p1}, Lcom/nextmotion/EditorsHubNodeJson;->color(Ljava/lang/Object;Lcom/nextmotion/EditorsHubNodeGraph;)Ljava/lang/String;
 
     move-result-object v4
 
     invoke-static {v1, v2, v3, v4}, Lcom/nextmotion/EditorsHubNodeJson;->add(Lorg/w3c/dom/Element;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 56
+    .line 60
     const-string v2, "_amount_to_tint"
 
     invoke-interface {v0, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -639,7 +631,7 @@
 
     const-string v2, "PFloat"
 
-    invoke-static {v0, v2}, Lcom/nextmotion/EditorsHubNodeJson;->parameter(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/Map;
+    invoke-static {v0, v2, p1}, Lcom/nextmotion/EditorsHubNodeJson;->parameter(Ljava/lang/Object;Ljava/lang/String;Lcom/nextmotion/EditorsHubNodeGraph;)Ljava/util/Map;
 
     move-result-object v0
 
@@ -657,15 +649,15 @@
 
     cmpg-double v0, v2, v4
 
-    if-ltz v0, :cond_15d
+    if-ltz v0, :cond_161
 
     const-wide/high16 v4, 0x3ff0000000000000L    # 1.0
 
     cmpl-double v0, v2, v4
 
-    if-lez v0, :cond_165
+    if-lez v0, :cond_169
 
-    :cond_15d
+    :cond_161
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "Node Tint amount outside 0\u20131"
@@ -674,8 +666,8 @@
 
     throw v0
 
-    .line 57
-    :cond_165
+    .line 61
+    :cond_169
     const-string v0, "amountToTint"
 
     const-string v4, "float"
@@ -694,7 +686,7 @@
 .end method
 
 .method public static decode(Ljava/util/Map;)Ljava/util/ArrayList;
-    .registers 3
+    .registers 5
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -714,21 +706,30 @@
     .end annotation
 
     .prologue
-    .line 22
+    .line 23
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    const/4 v1, 0x0
+    .line 24
+    new-instance v1, Lcom/nextmotion/EditorsHubNodeGraph;
 
-    invoke-static {p0, v0, v1}, Lcom/nextmotion/EditorsHubNodeJson;->walk(Ljava/util/Map;Ljava/util/ArrayList;I)V
+    invoke-direct {v1, p0}, Lcom/nextmotion/EditorsHubNodeGraph;-><init>(Ljava/lang/Object;)V
 
-    .line 23
+    const/4 v2, 0x0
+
+    new-instance v3, Ljava/util/IdentityHashMap;
+
+    invoke-direct {v3}, Ljava/util/IdentityHashMap;-><init>()V
+
+    invoke-static {p0, v0, v2, v1, v3}, Lcom/nextmotion/EditorsHubNodeJson;->walk(Ljava/util/Map;Ljava/util/ArrayList;ILcom/nextmotion/EditorsHubNodeGraph;Ljava/util/IdentityHashMap;)V
+
+    .line 25
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v1
 
-    if-eqz v1, :cond_17
+    if-eqz v1, :cond_21
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -738,7 +739,7 @@
 
     throw v0
 
-    :cond_17
+    :cond_21
     return-object v0
 .end method
 
@@ -755,7 +756,7 @@
     .end annotation
 
     .prologue
-    .line 20
+    .line 21
     new-instance v1, Ljava/util/HashSet;
 
     invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
@@ -839,7 +840,7 @@
     .end annotation
 
     .prologue
-    .line 16
+    .line 17
     instance-of v0, p0, Ljava/util/List;
 
     if-nez v0, :cond_19
@@ -874,7 +875,7 @@
     .registers 3
 
     .prologue
-    .line 18
+    .line 19
     instance-of v0, p0, Ljava/lang/Number;
 
     if-nez v0, :cond_c
@@ -911,7 +912,7 @@
     .end annotation
 
     .prologue
-    .line 15
+    .line 16
     instance-of v0, p0, Ljava/util/Map;
 
     if-nez v0, :cond_19
@@ -942,13 +943,14 @@
     return-object p0
 .end method
 
-.method private static parameter(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/Map;
-    .registers 10
+.method private static parameter(Ljava/lang/Object;Ljava/lang/String;Lcom/nextmotion/EditorsHubNodeGraph;)Ljava/util/Map;
+    .registers 11
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
             "Ljava/lang/Object;",
             "Ljava/lang/String;",
+            "Lcom/nextmotion/EditorsHubNodeGraph;",
             ")",
             "Ljava/util/Map",
             "<**>;"
@@ -962,31 +964,18 @@
 
     const/4 v0, 0x0
 
-    .line 60
+    .line 64
     const-string v1, "parameter"
 
     invoke-static {p0, v1}, Lcom/nextmotion/EditorsHubNodeJson;->object(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/Map;
 
     move-result-object v1
 
-    const-string v2, "$ref"
+    invoke-virtual {p2, v1}, Lcom/nextmotion/EditorsHubNodeGraph;->resolve(Ljava/lang/Object;)Ljava/util/Map;
 
-    invoke-interface {v1, v2}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
+    move-result-object v1
 
-    move-result v2
-
-    if-eqz v2, :cond_19
-
-    new-instance v0, Ljava/lang/IllegalArgumentException;
-
-    const-string v1, "Referenced Node parameters are unsupported"
-
-    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw v0
-
-    .line 61
-    :cond_19
+    .line 65
     new-instance v2, Ljava/lang/StringBuilder;
 
     const-string v3, "NodeVideo.Data."
@@ -1017,7 +1006,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_42
+    if-nez v2, :cond_36
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -1027,8 +1016,8 @@
 
     throw v0
 
-    .line 62
-    :cond_42
+    .line 66
+    :cond_36
     const/16 v2, 0x1c
 
     new-array v2, v2, [Ljava/lang/String;
@@ -1197,7 +1186,7 @@
 
     invoke-static {v1, v2}, Lcom/nextmotion/EditorsHubNodeJson;->fields(Ljava/util/Map;[Ljava/lang/String;)V
 
-    .line 63
+    .line 67
     const-string v2, "Nested"
 
     invoke-interface {v1, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -1210,7 +1199,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_fc
+    if-eqz v2, :cond_f0
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -1220,8 +1209,8 @@
 
     throw v0
 
-    .line 64
-    :cond_fc
+    .line 68
+    :cond_f0
     const-string v2, "Cycle"
 
     invoke-interface {v1, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -1236,7 +1225,7 @@
 
     cmpl-double v2, v2, v4
 
-    if-eqz v2, :cond_114
+    if-eqz v2, :cond_108
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -1246,8 +1235,8 @@
 
     throw v0
 
-    .line 65
-    :cond_114
+    .line 69
+    :cond_108
     const-string v2, "WiggleEnabled"
 
     invoke-interface {v1, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -1260,7 +1249,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_130
+    if-nez v2, :cond_124
 
     const-string v2, "BandEnabled"
 
@@ -1274,9 +1263,9 @@
 
     move-result v2
 
-    if-eqz v2, :cond_138
+    if-eqz v2, :cond_12c
 
-    :cond_130
+    :cond_124
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "Node wiggle/audio modulation cannot be flattened to a static value"
@@ -1285,8 +1274,8 @@
 
     throw v0
 
-    .line 66
-    :cond_138
+    .line 70
+    :cond_12c
     const-string v2, "KeyFrames"
 
     invoke-interface {v1, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -1303,7 +1292,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_152
+    if-nez v2, :cond_146
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -1313,8 +1302,8 @@
 
     throw v0
 
-    .line 67
-    :cond_152
+    .line 71
+    :cond_146
     new-array v2, v7, [Ljava/lang/String;
 
     const-string v3, "SnapToInt"
@@ -1327,17 +1316,17 @@
 
     array-length v3, v2
 
-    :goto_15d
-    if-lt v0, v3, :cond_1a7
+    :goto_151
+    if-lt v0, v3, :cond_19b
 
-    .line 68
+    .line 72
     const-string v0, "Clamp"
 
     invoke-interface {v1, v0}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_1c4
+    if-eqz v0, :cond_1b8
 
     const-string v0, "Clamp"
 
@@ -1351,9 +1340,9 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1c4
+    if-eqz v0, :cond_1b8
 
-    .line 69
+    .line 73
     const-string v0, "Min"
 
     invoke-interface {v1, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -1384,20 +1373,20 @@
 
     move-result-wide v6
 
-    .line 70
+    .line 74
     cmpl-double v0, v2, v4
 
-    if-gtz v0, :cond_19f
+    if-gtz v0, :cond_193
 
     cmpg-double v0, v6, v2
 
-    if-ltz v0, :cond_19f
+    if-ltz v0, :cond_193
 
     cmpl-double v0, v6, v4
 
-    if-lez v0, :cond_1c4
+    if-lez v0, :cond_1b8
 
-    :cond_19f
+    :cond_193
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     const-string v1, "Node parameter requires unsupported implicit clamping"
@@ -1406,15 +1395,15 @@
 
     throw v0
 
-    .line 67
-    :cond_1a7
+    .line 71
+    :cond_19b
     aget-object v4, v2, v0
 
     invoke-interface {v1, v4}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_1c1
+    if-eqz v5, :cond_1b5
 
     invoke-interface {v1, v4}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1424,7 +1413,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_1c1
+    if-eqz v4, :cond_1b5
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -1434,13 +1423,13 @@
 
     throw v0
 
-    :cond_1c1
+    :cond_1b5
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_15d
+    goto :goto_151
 
-    .line 72
-    :cond_1c4
+    .line 76
+    :cond_1b8
     return-object v1
 .end method
 
@@ -1448,7 +1437,7 @@
     .registers 5
 
     .prologue
-    .line 17
+    .line 18
     instance-of v0, p0, Ljava/lang/String;
 
     if-nez v0, :cond_19
@@ -1479,8 +1468,8 @@
     return-object p0
 .end method
 
-.method private static walk(Ljava/util/Map;Ljava/util/ArrayList;I)V
-    .registers 10
+.method private static walk(Ljava/util/Map;Ljava/util/ArrayList;ILcom/nextmotion/EditorsHubNodeGraph;Ljava/util/IdentityHashMap;)V
+    .registers 13
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -1489,7 +1478,14 @@
             "Ljava/util/ArrayList",
             "<",
             "Lcom/nextmotion/EditorsHubPresetCodec$Stack;",
-            ">;I)V"
+            ">;I",
+            "Lcom/nextmotion/EditorsHubNodeGraph;",
+            "Ljava/util/IdentityHashMap",
+            "<",
+            "Ljava/util/Map",
+            "<**>;",
+            "Ljava/lang/Boolean;",
+            ">;)V"
         }
     .end annotation
 
@@ -1500,10 +1496,10 @@
     .end annotation
 
     .prologue
-    const/16 v6, 0x40
+    const/16 v7, 0x40
 
-    .line 26
-    if-le p2, v6, :cond_c
+    .line 28
+    if-le p2, v7, :cond_c
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -1513,99 +1509,104 @@
 
     throw v0
 
-    .line 27
+    .line 29
     :cond_c
-    const-string v0, "$ref"
+    invoke-virtual {p3, p0}, Lcom/nextmotion/EditorsHubNodeGraph;->resolve(Ljava/lang/Object;)Ljava/util/Map;
 
-    invoke-interface {p0, v0}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
+    move-result-object v0
 
-    move-result v0
+    .line 30
+    sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
-    if-eqz v0, :cond_1c
+    invoke-virtual {p4, v0, v1}, Ljava/util/IdentityHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_20
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Referenced Node layers require a graph converter"
+    const-string v1, "Cyclic Node layer hierarchy"
 
     invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
     throw v0
 
-    .line 28
-    :cond_1c
-    const-string v0, "Name"
+    .line 31
+    :cond_20
+    const-string v1, "Name"
 
-    invoke-interface {p0, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    const-string v1, "layer Name"
-
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNodeJson;->text(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    const-string v1, "Type"
-
-    invoke-interface {p0, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-interface {v0, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
 
-    invoke-static {v1}, Lcom/nextmotion/EditorsHubNodeJson;->number(Ljava/lang/Object;)D
+    const-string v2, "layer Name"
 
-    const-string v1, "Hided"
-
-    invoke-interface {p0, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-static {v1, v2}, Lcom/nextmotion/EditorsHubNodeJson;->text(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
-    const-string v2, "layer Hided"
+    const-string v2, "Type"
 
-    invoke-static {v1, v2}, Lcom/nextmotion/EditorsHubNodeJson;->bool(Ljava/lang/Object;Ljava/lang/String;)Z
-
-    .line 29
-    new-instance v1, Ljava/util/ArrayList;
-
-    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
-
-    .line 30
-    const-string v2, "Props"
-
-    invoke-interface {p0, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-interface {v0, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v2
 
+    invoke-static {v2}, Lcom/nextmotion/EditorsHubNodeJson;->number(Ljava/lang/Object;)D
+
+    const-string v2, "Hided"
+
+    invoke-interface {v0, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    const-string v3, "layer Hided"
+
+    invoke-static {v2, v3}, Lcom/nextmotion/EditorsHubNodeJson;->bool(Ljava/lang/Object;Ljava/lang/String;)Z
+
+    .line 32
+    new-instance v2, Ljava/util/ArrayList;
+
+    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
+
+    .line 33
     const-string v3, "Props"
 
-    invoke-static {v2, v3}, Lcom/nextmotion/EditorsHubNodeJson;->list(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/List;
+    invoke-interface {v0, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v2
+    move-result-object v3
 
-    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    const-string v4, "Props"
 
-    move-result-object v2
+    invoke-static {v3, v4}, Lcom/nextmotion/EditorsHubNodeJson;->list(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/List;
 
-    :cond_51
-    :goto_51
-    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+    move-result-object v3
+
+    invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v3
+
+    :cond_55
+    :goto_55
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v4
+
+    if-nez v4, :cond_6f
+
+    .line 42
+    invoke-virtual {v2}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v3
 
-    if-nez v3, :cond_6b
+    if-nez v3, :cond_e5
 
-    .line 39
-    invoke-virtual {v1}, Ljava/util/ArrayList;->isEmpty()Z
-
-    move-result v2
-
-    if-nez v2, :cond_dd
-
-    .line 40
+    .line 43
     invoke-virtual {p1}, Ljava/util/ArrayList;->size()I
 
-    move-result v2
+    move-result v3
 
-    if-lt v2, v6, :cond_d4
+    if-lt v3, v7, :cond_dc
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -1615,46 +1616,50 @@
 
     throw v0
 
-    .line 30
-    :cond_6b
-    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v3
-
-    .line 31
-    const-string v4, "property"
-
-    invoke-static {v3, v4}, Lcom/nextmotion/EditorsHubNodeJson;->object(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/Map;
-
-    move-result-object v3
-
-    const-string v4, "$type"
-
-    invoke-interface {v3, v4}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    .line 33
+    :cond_6f
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v4
 
-    const-string v5, "property $type"
+    .line 34
+    const-string v5, "property"
 
-    invoke-static {v4, v5}, Lcom/nextmotion/EditorsHubNodeJson;->text(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v4, v5}, Lcom/nextmotion/EditorsHubNodeJson;->object(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/Map;
 
     move-result-object v4
 
-    .line 32
-    const-string v5, "NodeVideo.Data.DataEffect, Assembly-CSharp"
+    invoke-virtual {p3, v4}, Lcom/nextmotion/EditorsHubNodeGraph;->resolve(Ljava/lang/Object;)Ljava/util/Map;
 
-    invoke-virtual {v5, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result-object v4
+
+    const-string v5, "$type"
+
+    invoke-interface {v4, v5}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v5
+
+    const-string v6, "property $type"
+
+    invoke-static {v5, v6}, Lcom/nextmotion/EditorsHubNodeJson;->text(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    .line 35
+    const-string v6, "NodeVideo.Data.DataEffect, Assembly-CSharp"
+
+    invoke-virtual {v6, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_a7
+
+    .line 36
+    invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
 
     move-result v5
 
-    if-eqz v5, :cond_9f
-
-    .line 33
-    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
-
-    move-result v4
-
-    if-lt v4, v6, :cond_97
+    if-lt v5, v7, :cond_9f
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -1664,50 +1669,50 @@
 
     throw v0
 
-    :cond_97
-    invoke-static {v3}, Lcom/nextmotion/EditorsHubNodeJson;->convert(Ljava/util/Map;)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-virtual {v1, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    goto :goto_51
-
-    .line 34
     :cond_9f
-    const-string v3, "NodeVideo.Data.DataTransform, Assembly-CSharp"
+    invoke-static {v4, p3}, Lcom/nextmotion/EditorsHubNodeJson;->convert(Ljava/util/Map;Lcom/nextmotion/EditorsHubNodeGraph;)Ljava/lang/String;
 
-    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result-object v4
 
-    move-result v3
+    invoke-virtual {v2, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    if-nez v3, :cond_51
+    goto :goto_55
 
-    const-string v3, "NodeVideo.Data.DataAudio, Assembly-CSharp"
+    .line 37
+    :cond_a7
+    const-string v4, "NodeVideo.Data.DataTransform, Assembly-CSharp"
 
-    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v4, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v3
+    move-result v4
 
-    if-nez v3, :cond_51
+    if-nez v4, :cond_55
 
-    const-string v3, "NodeVideo.Data.DataProjectSetting, Assembly-CSharp"
+    const-string v4, "NodeVideo.Data.DataAudio, Assembly-CSharp"
 
-    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v4, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v3
+    move-result v4
 
-    if-nez v3, :cond_51
+    if-nez v4, :cond_55
 
-    const-string v3, "NodeVideo.Data.Data3DSettings, Assembly-CSharp"
+    const-string v4, "NodeVideo.Data.DataProjectSetting, Assembly-CSharp"
 
-    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v4, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v3
+    move-result v4
 
-    if-nez v3, :cond_51
+    if-nez v4, :cond_55
 
-    .line 35
+    const-string v4, "NodeVideo.Data.Data3DSettings, Assembly-CSharp"
+
+    invoke-virtual {v4, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_55
+
+    .line 38
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1716,7 +1721,7 @@
 
     invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v1
 
@@ -1728,59 +1733,62 @@
 
     throw v0
 
-    .line 41
-    :cond_d4
-    const-string v2, "Node JSON \u00b7 static Tint"
+    .line 44
+    :cond_dc
+    const-string v3, "Node JSON \u00b7 static Tint"
 
-    invoke-static {v0, v2, v1}, Lcom/nextmotion/EditorsHubPresetCodec;->stack(Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;)Lcom/nextmotion/EditorsHubPresetCodec$Stack;
+    invoke-static {v1, v3, v2}, Lcom/nextmotion/EditorsHubPresetCodec;->stack(Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;)Lcom/nextmotion/EditorsHubPresetCodec$Stack;
 
-    move-result-object v0
+    move-result-object v1
 
-    invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    invoke-virtual {p1, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 43
-    :cond_dd
-    const-string v0, "ChildList"
-
-    invoke-interface {p0, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v0
-
+    .line 46
+    :cond_e5
     const-string v1, "ChildList"
 
-    invoke-static {v0, v1}, Lcom/nextmotion/EditorsHubNodeJson;->list(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/List;
+    invoke-interface {v0, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v0
+    move-result-object v1
 
-    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    const-string v2, "ChildList"
 
-    move-result-object v0
+    invoke-static {v1, v2}, Lcom/nextmotion/EditorsHubNodeJson;->list(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/List;
 
-    :goto_ed
-    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+    move-result-object v1
 
-    move-result v1
+    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
-    if-nez v1, :cond_f4
+    move-result-object v1
 
-    .line 44
+    :goto_f5
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-nez v2, :cond_ff
+
+    .line 47
+    invoke-virtual {p4, v0}, Ljava/util/IdentityHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 48
     return-void
 
-    .line 43
-    :cond_f4
-    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    .line 46
+    :cond_ff
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    move-result-object v1
+    move-result-object v2
 
-    const-string v2, "child layer"
+    const-string v3, "child layer"
 
-    invoke-static {v1, v2}, Lcom/nextmotion/EditorsHubNodeJson;->object(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/Map;
+    invoke-static {v2, v3}, Lcom/nextmotion/EditorsHubNodeJson;->object(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/Map;
 
-    move-result-object v1
+    move-result-object v2
 
-    add-int/lit8 v2, p2, 0x1
+    add-int/lit8 v3, p2, 0x1
 
-    invoke-static {v1, p1, v2}, Lcom/nextmotion/EditorsHubNodeJson;->walk(Ljava/util/Map;Ljava/util/ArrayList;I)V
+    invoke-static {v2, p1, v3, p3, p4}, Lcom/nextmotion/EditorsHubNodeJson;->walk(Ljava/util/Map;Ljava/util/ArrayList;ILcom/nextmotion/EditorsHubNodeGraph;Ljava/util/IdentityHashMap;)V
 
-    goto :goto_ed
+    goto :goto_f5
 .end method
