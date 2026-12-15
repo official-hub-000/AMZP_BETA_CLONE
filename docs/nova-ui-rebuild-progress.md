@@ -34,16 +34,20 @@ list for the pinned APK as a starting point; keyword matches are not proof of
 an operation or its safety. Obfuscated names require inspecting callers and
 state transitions as well as Android runtime tests before connecting controls.
 
-The user's reference screenshots were not present in the current workspace or
-this turn; the existing v182 implementation is the available design reference.
-Further visual parity must be checked against the actual screenshots and devices.
+The user supplied screenshots: the black EditorsHub editor with centered playhead,
+transport row and lime add button is the target; the generic project dialog
+and Nova editor are explicitly rejected. Settings and categorized Tools also
+have supplied references. Visual parity must still be checked on devices.
 
 ## Validation limits
 
 Python source guards are not Android behavioral tests. The CI workflow reproduces
 v3's compilation, signer and payload checks and never publishes or replaces the
-existing release. The generated build uses v3's package/version identity for
-validation only; **do not install it as a release**. Startup, accessibility,
+existing release. The test build is labelled **EditorsHub Nova TEST**, with version code 1153,
+uses the standalone Nova package and v3 signer, and is not a release. It can
+update standalone Nova v3 in place; back up projects first. Android generally
+blocks downgrade back to v3 without uninstalling, which would remove the app’s
+private data: do not uninstall or clear data. AMZP remains a separate package. Startup, accessibility,
 layout, interaction, importer execution, save/reopen, render and export require
 on-device testing with disposable projects. Full requested UI is not complete.
 
@@ -64,3 +68,28 @@ selection, rendering, or even the correct entry point. No new editor action is
 bound to them. Next, trace call sites and Nova's state/event flow, then verify
 behavior using disposable projects on an Android device before replacing any
 native interactive editor or timeline surface.
+
+
+## Editor operation mapping (static, not device verified)
+
+Inspection against the pinned v2 DEX shows public `jz3.Zk()V` and `bh()V`
+calling `UndoHistory.undo` and `redo` respectively, obtaining the current
+project from `ProjectHolder` and then calling `jz3.L3(Restauro)`; `O8()Z`
+and `N8()Z` call the corresponding history availability getters. Automated
+contract checks validate these descriptors and call-site anchors. This is
+stronger than a name match but does **not** prove lifecycle, UI-state updates,
+threading, save integrity, or runtime behavior. No replacement controls are
+bound to these operations yet.
+
+| Requested operation | Current status |
+| --- | --- |
+| Undo/redo | Candidate ViewModel entry points and availability getters statically traced; device behavior and replacement UI remain unverified. |
+| Playback and seeking | Not mapped to safe ViewModel entry points or observed state. |
+| Layer selection | Layer/project read APIs found; state selection/multiselect and notification not mapped. |
+| Add media | Several URI entry points exist; dispatch, permission lifetime and project mutation contracts are not established. |
+| Project settings and export | Not mapped to safe Nova editor flows. |
+| Tools and Settings | Remain incomplete; AMZP-only tools/preferences cannot be assumed to exist in Nova. |
+
+The test APK still displays the rejected native Nova editor and generic project
+setup form. It is only for baseline/screenshots, **not** a test of the requested
+editor replacement. The build changes neither Nova engine bytecode nor AMZP.
