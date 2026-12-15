@@ -1,0 +1,25 @@
+name: Check Node graph indexing
+on:
+  push:
+    branches: [arena/6f1dc3c0-amzp-beta-clone]
+    paths:
+      - '.github/workflows/check-node-graph.yml'
+      - 'toolchain_local/nova_port/java/com/nextmotion/audit/**'
+      - 'toolchain_local/nova_port/*node_graph.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: |
+          mkdir -p .local/node-graph-tests
+          javac --release 7 -d .local/node-graph-tests toolchain_local/nova_port/java/com/nextmotion/audit/*.java
+          java -cp .local/node-graph-tests com.nextmotion.audit.NodeGraphIndexTest
+      - run: python3 -m unittest discover -s toolchain_local/nova_port -p test_audit_node_graph.py -v
