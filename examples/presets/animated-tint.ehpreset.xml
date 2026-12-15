@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<editorshub-preset version="1" name="Animated Tint example" category="Examples">
+  <effect id="editorshub.nova.a131c4934e953c9b31a5c5cd">
+    <property name="amountToTint" type="float">
+      <kf t="0" v="0"/>
+      <kf t="1" v="100"/>
+    </property>
+  </effect>
+</editorshub-preset>

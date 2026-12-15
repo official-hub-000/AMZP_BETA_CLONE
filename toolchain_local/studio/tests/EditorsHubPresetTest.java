@@ -22,6 +22,11 @@ public final class EditorsHubPresetTest {
     static byte[] zip(String[] names,byte[][] values)throws Exception{ByteArrayOutputStream out=new ByteArrayOutputStream();ZipOutputStream z=new ZipOutputStream(out);for(int i=0;i<names.length;i++){z.putNextEntry(new ZipEntry(names[i]));if(values[i]!=null)z.write(values[i]);z.closeEntry();}z.close();return out.toByteArray();}
     static void rejectXml(final String xml)throws Exception{rejected(new Task(){public void run()throws Exception{EditorsHubPresetCodec.decode(xml,"test");}},"XML "+xml.substring(0,Math.min(xml.length(),70)));}
     public static void main(String[] args)throws Exception{
+        byte[] example=Files.readAllBytes(new File("examples/presets/animated-tint.ehpreset.xml").toPath());
+        ArrayList<EditorsHubPresetCodec.Stack> exampleStacks=EditorsHubPresetCodec.decode(example,"animated-tint.ehpreset.xml");
+        ok(exampleStacks.size()==1,"portable example contains one preset");
+        ok(exampleStacks.get(0).xml.contains("editorshub.nova.a131c4934e953c9b31a5c5cd"),"portable example retains Tint effect id");
+        ok(exampleStacks.get(0).xml.contains("t=\"0\" v=\"0\"")&&exampleStacks.get(0).xml.contains("t=\"1\" v=\"100\""),"portable example retains both animation keys");
         EditorsHubPresetCodec.Stack sample=sample();
         ok(sample.name.equals("Test & look"),"escaped name");ok(sample.category.equals("Color"),"category");
         ok(sample.effects.size()==1,"single effect");ok(sample.xml.contains("ehDisabledGroups=\"1,3\""),"disabled groups retained");
