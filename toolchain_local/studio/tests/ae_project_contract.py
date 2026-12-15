@@ -18,7 +18,7 @@ assert not list(a.findall('intent-filter'))
 assert 'After Effects project (.aep / .zip / .rar)' in (src / 'EditorsHubImports.java').read_text()
 for required in ['ACTION_OPEN_DOCUMENT', 'Review partial import', 'Continue to import',
                  'unserializeScene', 'EditorsHubProviderMethods.uriForFile', 'com.github.junrar.Archive',
-                 'safeEntry', 'MAX_TOTAL', 'No project imported', 'handedOff=true',
+                 'safeEntry', 'STORAGE_RESERVE', 'remainingBudget', 'getUsableSpace()', 'No project imported', 'handedOff=true',
                  'ambiguous', 'getFullUnpackSize', 'getInputStream', 'check()']:
     assert required in activity, required
 for forbidden in ['Runtime.getRuntime', 'ProcessBuilder', 'java.net', 'System.loadLibrary',

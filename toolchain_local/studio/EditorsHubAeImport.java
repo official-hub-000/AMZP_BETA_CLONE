@@ -32,14 +32,14 @@ import java.util.zip.ZipFile;
 /** SAF-only additive partial AEP conversion. Confirm report before native import. */
 public final class EditorsHubAeImport extends Activity {
     private static final int SOURCE=1,MEDIA=2;
-    private static final long MAX_INPUT=256L*1024*1024,MAX_FILE=128L*1024*1024,MAX_TOTAL=512L*1024*1024;
+    private static final long STORAGE_RESERVE=64L*1024*1024;
     private final AtomicBoolean cancelled=new AtomicBoolean();
     private final ArrayList<File> projects=new ArrayList<File>();
     private final ArrayList<String> projectNames=new ArrayList<String>();
     private final Map<String,String> media=new HashMap<String,String>();
     private final Set<String> ambiguous=new HashSet<String>();
     private File directory;
-    private long extracted;
+    private long remainingBudget;
     private boolean handedOff;
     private volatile Thread worker;
     private AlertDialog dialog;
@@ -52,6 +52,10 @@ public final class EditorsHubAeImport extends Activity {
         if(state!=null){error("Import interrupted. Please select the source again; existing projects were not changed.");return;}
         directory=new File(getFilesDir(),"ae_import/"+UUID.randomUUID().toString());
         if(!directory.mkdirs()){error("Cannot create private import workspace");return;}
+        long usable=directory.getUsableSpace();
+        if(usable<=STORAGE_RESERVE){error("Not enough free storage to safely stage this import");return;}
+        // Reserve a quarter of free storage and at least 64 MiB, including for archive expansion.
+        remainingBudget=Math.min(usable-STORAGE_RESERVE,usable-usable/4);
         notice();
     }
     private void notice() {
@@ -107,7 +111,7 @@ public final class EditorsHubAeImport extends Activity {
                 if(!selectedNames.add(EditorsHubAeScene.mediaKey(name(uri))))throw new IOException("Choose one footage file per basename");
             }for(Uri uri:uris) {
                 String name=name(uri);if(!mediaName(name))throw new IOException("Unsupported footage file: "+name);
-                File file=newFile(name);copyUri(uri,file,MAX_FILE);remember(name,file,true);
+                File file=newFile(name);copyUri(uri,file,Long.MAX_VALUE);remember(name,file,true);
             }}
             post(new Runnable(){public void run(){if(source)chooseProject();else chooseComposition();}});
         }});
@@ -136,7 +140,9 @@ public final class EditorsHubAeImport extends Activity {
     private void copy(InputStream in,File file,long limit)throws Exception {
         long count=0;OutputStream out=new FileOutputStream(file);boolean ok=false;
         try {byte[] buffer=new byte[32768];while(true){check();int n=in.read(buffer);if(n<0)break;if(n==0)continue;
-            count+=n;extracted+=n;if(count>limit||extracted>MAX_TOTAL)throw new IOException("Import size limit exceeded (128 MiB/file, 512 MiB total)");out.write(buffer,0,n);}
+            if(n>limit-count)throw new IOException("AEP exceeds the current reader address range (2 GiB)");
+            if(n>remainingBudget||directory.getUsableSpace()<STORAGE_RESERVE+n)throw new IOException("Not enough free storage for this import and its expanded contents; existing projects were not changed");
+            count+=n;remainingBudget-=n;out.write(buffer,0,n);}
             out.flush();ok=true;
         }finally{out.close();if(!ok)file.delete();}
     }
@@ -153,7 +159,7 @@ public final class EditorsHubAeImport extends Activity {
     }
     private void load(Uri uri)throws Exception {
         String name=name(uri),lower=name.toLowerCase(Locale.US);File source=newFile(name);
-        copyUri(uri,source,lower.endsWith(".aep")?EditorsHubAeProjectReader.MAX_BYTES:MAX_INPUT);
+        copyUri(uri,source,lower.endsWith(".aep")?EditorsHubAeProjectReader.MAX_BYTES:Long.MAX_VALUE);
         if(lower.endsWith(".aep")){projects.add(source);projectNames.add(name);return;}
         try {
             if(lower.endsWith(".zip"))unzip(source);
@@ -174,9 +180,9 @@ public final class EditorsHubAeImport extends Activity {
         safeEntry(name);if(directory)return;
         boolean aep=name.toLowerCase(Locale.US).endsWith(".aep");
         if(!aep&&!mediaName(name))return;
-        if(size>MAX_FILE)throw new IOException("Archive file exceeds 128 MiB limit");
+        if(aep&&size>EditorsHubAeProjectReader.MAX_BYTES)throw new IOException("AEP exceeds the current reader address range (2 GiB)");
         if(aep&&projects.size()>=16)throw new IOException("Archive exceeds 16 AEP projects");
-        File file=newFile(name);copy(input,file,aep?EditorsHubAeProjectReader.MAX_BYTES:MAX_FILE);
+        File file=newFile(name);copy(input,file,aep?EditorsHubAeProjectReader.MAX_BYTES:Long.MAX_VALUE);
         if(aep){projects.add(file);projectNames.add(EditorsHubAeScene.basename(name));}else remember(name,file,false);
     }
     private void unzip(File source)throws Exception {

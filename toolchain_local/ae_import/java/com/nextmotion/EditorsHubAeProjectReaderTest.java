@@ -217,7 +217,7 @@ public final class EditorsHubAeProjectReaderTest {
         bad=valid.clone();bad[find(bad,"Test composition")]=(byte)255;reject(bad);
         byte[] deep=comp(2);for(int i=0;i<66;i++)deep=list("Fold",deep);reject(root(deep));
         Thread.currentThread().interrupt();try {reject(valid);}finally{Thread.interrupted();}
-        InputStream huge=new InputStream(){int remain=EditorsHubAeProjectReader.MAX_BYTES+1;
+        InputStream huge=new InputStream(){int remain=32*1024*1024+1;
             public int read(){return remain-->0?0:-1;}
             public int read(byte[] b,int off,int len){if(remain==0)return -1;int n=Math.min(remain,len);remain-=n;return n;}};
         try {EditorsHubAeProjectReader.read(huge);throw new AssertionError("size limit");}catch(IOException expected){passed++;}

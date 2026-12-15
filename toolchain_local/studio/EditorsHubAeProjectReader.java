@@ -28,7 +28,7 @@ import java.util.LinkedHashMap;
  * must be resolved by the eventual converter, not guessed by this reader.
  */
 public final class EditorsHubAeProjectReader {
-    public static final int MAX_BYTES = 128 * 1024 * 1024;
+    public static final int MAX_BYTES = Integer.MAX_VALUE;
     private static final int MAX_STREAM_BYTES = 32 * 1024 * 1024;
     private static final int MAX_DEPTH = 64, MAX_CHUNKS = 100000, MAX_TEXT = 65536;
     private static final Charset UTF8 = Charset.forName("UTF-8");
@@ -151,7 +151,7 @@ public final class EditorsHubAeProjectReader {
         try {
             FileChannel channel=input.getChannel();long size=channel.size();
             if(size<12)throw bad("short input");
-            if(size>MAX_BYTES)throw bad("128 MiB file limit");
+            if(size>MAX_BYTES)throw bad("AEP exceeds the current reader address range (2 GiB)");
             try {return new EditorsHubAeProjectReader(channel.map(FileChannel.MapMode.READ_ONLY,0,size)).decode();}
             catch(OutOfMemoryError error){throw bad("not enough address space to open project; close other apps and retry");}
         } finally {input.close();}
