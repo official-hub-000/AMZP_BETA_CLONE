@@ -2328,4 +2328,3 @@ def build_lut_preamble(lut_id: str, emit_canto: bool = False, emit_docolorista: 
         f"vec3 {lut_id}Aplicar(vec3 col) {{ return {lut_id}Aplicar(col, false); }}"
     )
     return "\n".join(parts)
-

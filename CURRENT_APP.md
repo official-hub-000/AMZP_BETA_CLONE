@@ -28,7 +28,8 @@ does not affect `com.alightcreative.motioo` projects.
 - **Direct APK download:** [Download AMZP_3dlabs_v178.apk](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/download/editorshub-v178-nova-full-catalog/AMZP_3dlabs_v178.apk)
 - **Release page:** [editorshub-v178-nova-full-catalog](https://github.com/official-hub-000/AMZP_BETA_CLONE/releases/tag/editorshub-v178-nova-full-catalog)
 - **Version:** `10.0.1.1-v178-nova-full-catalog` (`versionCode 9999999`)
-- **Size / SHA-256:** `125,245,785` bytes · `9f3f22179a391b0183e3bdccfe724b851dea184d246a21b78d1815aafdda555a`
+- **Locally verified build size / SHA-256:** `125,245,785` bytes · `9f3f22179a391b0183e3bdccfe724b851dea184d246a21b78d1815aafdda555a`
+- **Published binary checksum:** use the release attachment `AMZP_3dlabs_v178.apk.sha256`; CI rebuilds can differ from local APK bytes.
 - **Contents:** 1,997 effects + 174 presets, 37 lookup textures, 1,226 unique WebP thumbnails. All 110 prior Nova catalog IDs retained.
 - **Validation:** 1,962 shaders compiled offline; source/unit suites and signed-package checks passed. **Android rendering/runtime and visual parity are not yet verified.** See [build notes and test limitations](docs/editorshub-v178-build.md).
 
