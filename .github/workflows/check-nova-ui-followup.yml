@@ -92,18 +92,14 @@ jobs:
           trap 'echo "::error::APK validation failed; see report and validator output"' ERR
           NOVA_UI_TEST_BUILD=1 python toolchain_local/nova_ui/validate_ui.py --base .local/nova-ui-v3/EditorsHub_Nova_v2.apk --apk deliverables/EditorsHub_Nova_EDITOR_TEST2.apk --report deliverables/EditorsHub_Nova_EDITOR_TEST2.validation.json
           (cd deliverables && sha256sum EditorsHub_Nova_EDITOR_TEST2.apk > EditorsHub_Nova_EDITOR_TEST2.apk.sha256)
-      - name: Inspect preview surface 1
-        run: NOVA_TRACE_PART=0 python toolchain_local/nova_ui/trace_preview_api.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-preview-trace.json
-      - name: Inspect preview surface 2
-        run: NOVA_TRACE_PART=1 python toolchain_local/nova_ui/trace_preview_api.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-preview-trace.json
-      - name: Inspect preview surface 3
-        run: NOVA_TRACE_PART=2 python toolchain_local/nova_ui/trace_preview_api.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-preview-trace.json
-      - name: Inspect preview surface 4
-        run: NOVA_TRACE_PART=3 python toolchain_local/nova_ui/trace_preview_api.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-preview-trace.json
-      - name: Inspect preview surface 5
-        run: NOVA_TRACE_PART=4 python toolchain_local/nova_ui/trace_preview_api.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-preview-trace.json
-      - name: Inspect preview surface 6
-        run: NOVA_TRACE_PART=5 python toolchain_local/nova_ui/trace_preview_api.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-preview-trace.json
+      - name: Inspect surface construction 1
+        run: NOVA_TRACE_PART=0 python toolchain_local/nova_ui/trace_preview_construction.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-surface-construction.json
+      - name: Inspect surface construction 2
+        run: NOVA_TRACE_PART=1 python toolchain_local/nova_ui/trace_preview_construction.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-surface-construction.json
+      - name: Inspect surface construction 3
+        run: NOVA_TRACE_PART=2 python toolchain_local/nova_ui/trace_preview_construction.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-surface-construction.json
+      - name: Inspect surface construction 4
+        run: NOVA_TRACE_PART=3 python toolchain_local/nova_ui/trace_preview_construction.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-surface-construction.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
