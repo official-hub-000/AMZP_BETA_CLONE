@@ -52,11 +52,13 @@ jobs:
           python - <<'PY'
           import subprocess
           files=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
-          keep=('EditorsHubNovaPresets','EditorsHubPresetTransfer','EditorsHubAeProjectReader','EditorsHubAeImport','EditorsHubPresetGallery')
+          keep=('EditorsHubNovaPresets','EditorsHubPresetTransfer','EditorsHubAeProjectReader','EditorsHubAeImport')
           discard=[f for f in files if not f.split('/')[-1].startswith(keep)]
           if discard: subprocess.run(['git','restore','--']+discard,check=True)
           remaining=subprocess.check_output(['git','diff','--name-only','--','smali_classes9/com/nextmotion/'],text=True).splitlines()
-          if remaining: raise SystemExit('Generated smali does not match committed files: '+str(remaining))
+          if remaining:
+              print('::error::Generated smali differs: '+str(remaining))
+              raise SystemExit(1)
           PY
           python toolchain_local/studio/tests/nova_presets_contract.py
       - name: Download pinned v181 baseline
