@@ -104,3 +104,10 @@ user to continue. A project selected with multiple presets is rejected with
 instructions to select it separately; ZIP/RAR detection is unchanged. No
 preset or project is silently created. File-header and host contract tests do
 not verify Android URI grants or the actual device flow.
+
+[Test 4 APK](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49628660783/artifacts/16921872305)
+was built in [CI 49628660783](https://github.com/official-hub-000/AMZP_BETA_CLONE/actions/runs/49628660783).
+Compilation, host reader tests, source/smali checks, package validation and
+signing passed. This is a non-published device test; no Android device, URI
+grant flow, actual user file, or rendering has been verified. It retains the
+storage and compatibility limitations described above.
