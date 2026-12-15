@@ -31,6 +31,7 @@ jobs:
       - run: pip install jdk4py==25.0.5.1 androguard==4.1.3 Pillow
       - name: Provision Java compiler and dx
         run: |
+          trap 'echo "::error::Provisioning failed at line $LINENO (command: $BASH_COMMAND)"' ERR
           mkdir -p .local/java_tools
           curl -fsSL --retry 3 https://repo.maven.apache.org/maven2/org/eclipse/jdt/ecj/3.16.0/ecj-3.16.0.jar -o .local/java_tools/ecj.jar
           echo 'b848e8207eee5462a3d49b11e32ee7b5646b67bdbc9bc75cb69c5a011e56040c  .local/java_tools/ecj.jar' | sha256sum -c
