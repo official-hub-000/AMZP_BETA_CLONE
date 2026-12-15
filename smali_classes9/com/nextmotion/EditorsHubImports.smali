@@ -271,6 +271,14 @@
 
     invoke-direct {v0, p0, v1, v2}, Lcom/nextmotion/EditorsHubSheet;-><init>(Landroid/app/Activity;Ljava/lang/String;Z)V
 
+    const-string v1, "Import presets (limited formats)"
+
+    new-instance v2, Lcom/nextmotion/EditorsHubImports$ImportPresets;
+
+    invoke-direct {v2, p0}, Lcom/nextmotion/EditorsHubImports$ImportPresets;-><init>(Lcom/alightcreative/app/motion/activities/main/MainActivity;)V
+
+    invoke-static {p0, v0, v1, v2}, Lcom/nextmotion/EditorsHubImports;->entry(Landroid/app/Activity;Lcom/nextmotion/EditorsHubSheet;Ljava/lang/String;Ljava/lang/Runnable;)V
+
     .line 19
     const-string v1, "Project XML"
 

@@ -6,7 +6,8 @@ on:
       - '.github/workflows/build-preset-test.yml'
       - 'toolchain_local/studio/EditorsHubImports.java'
       - 'toolchain_local/studio/tests/import_menu_contract.py'
-      - 'smali_classes9/com/nextmotion/EditorsHubImports.smali'
+      - 'smali_classes9/com/nextmotion/EditorsHubImports*.smali'
+      - 'toolchain_local/studio/EditorsHubPreset*.java'
   workflow_dispatch:
 permissions:
   contents: write
@@ -28,6 +29,7 @@ jobs:
           java-version: '17'
       - run: python -m pip install jdk4py==25.0.5.1 androguard==4.1.3
       - run: python toolchain_local/studio/tests/import_menu_contract.py
+      - run: sh toolchain_local/studio/tests/presets.sh
       - name: Download published v180 baseline
         env:
           GH_TOKEN: ${{ github.token }}
@@ -67,8 +69,11 @@ jobs:
               methods=[m for m in cls.get_methods() if m.get_name()=='show']; assert len(methods)==1
               text='\n'.join(i.get_output() for i in methods[0].get_instructions())
               for s in ('Photo, audio or video','Multiple projects / ZIP / RAR','My effect presets / AM effect stacks'): assert s not in text,s
-              for s in ('Project XML','Project package','Template via link','Custom effect XML'): assert s in text,s
-              assert text.count('->entry(')==4
+              for s in ('Import presets (limited formats)','Project XML','Project package','Template via link','Custom effect XML'): assert s in text,s
+              assert text.count('->entry(')==5
+              action=dex.get_class('Lcom/nextmotion/EditorsHubImports$ImportPresets;'); assert action
+              action_text='\n'.join(i.get_output() for m in action.get_methods() for i in m.get_instructions())
+              assert 'EditorsHubPresetTransfer' in action_text and '->startActivity(' in action_text
           print('v180 payload, manifest, signer and compiled import menu verified')
           PY
           (cd deliverables && sha256sum AMZP_3dlabs_v180-import-menu.apk > SHA256SUMS.txt)
@@ -82,4 +87,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create editorshub-v180-import-menu --target "$GITHUB_SHA" --prerelease --title 'EditorsHub v180 — simplified import menu' --notes 'Based on v180; removes the three marked Import menu entries. Automated package checks passed; Android runtime not tested.' deliverables/AMZP_3dlabs_v180-import-menu.apk deliverables/SHA256SUMS.txt
+          gh release create editorshub-v180-preset-import-limited --target "$GITHUB_SHA" --prerelease --title 'EditorsHub v180 — limited preset import' --notes 'Experimental limited preset import: native/AM XML and static Tint subsets of AE JSON and Node NV. No FFX or AEP support, no Nova parity. Automated checks only; Android runtime not tested.' deliverables/AMZP_3dlabs_v180-import-menu.apk deliverables/SHA256SUMS.txt

@@ -15,11 +15,18 @@ public final class EditorsHubImports {
     private EditorsHubImports(){}
     public static void show(final MainActivity owner,final Actions actions){
         final EditorsHubSheet sheet=new EditorsHubSheet(owner,"Import",false);
+        entry(owner,sheet,"Import presets (limited formats)",new ImportPresets(owner));
         entry(owner,sheet,"Project XML",new Runnable(){public void run(){EditorsHubFilePicker.open(owner,"xml",false);}});
         entry(owner,sheet,"Project package",new Runnable(){public void run(){EditorsHubFilePicker.open(owner,"project",false);}});
         entry(owner,sheet,"Template via link",new Runnable(){public void run(){link(owner);}});
         entry(owner,sheet,"Custom effect XML",new Runnable(){public void run(){EditorsHubEffectActivity.open(owner);}});
         sheet.show();
+    }
+    /** Opens the existing bounded preset transfer; unsupported formats remain explicit failures. */
+    private static final class ImportPresets implements Runnable {
+        private final MainActivity owner;
+        ImportPresets(MainActivity owner){this.owner=owner;}
+        public void run(){owner.startActivity(new android.content.Intent(owner,EditorsHubPresetTransfer.class));}
     }
     private static void entry(Activity owner,final EditorsHubSheet sheet,String title,final Runnable run){
         EditorsHubPalette p=EditorsHubTheme.palette(owner);TextView button=EditorsHubUi.label(owner,title,14,400,20,p.accent);button.setGravity(Gravity.CENTER);button.setMinimumHeight(Math.round(48*owner.getResources().getDisplayMetrics().density));button.setPadding(0,12,0,12);button.setFocusable(true);button.setOnClickListener(new View.OnClickListener(){public void onClick(View v){sheet.dialog.dismiss();run.run();}});sheet.body.addView(button,new LinearLayout.LayoutParams(-1,-2));
