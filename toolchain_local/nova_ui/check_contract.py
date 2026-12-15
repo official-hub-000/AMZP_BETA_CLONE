@@ -6,7 +6,7 @@ from zipfile import ZipFile
 
 METHODS={
  'Ljz3;':{'Kb':'()Loa0;','ti':'(Loa0;)V','Cb':'()Ljava/util/List;','Mc':'(Ljava/lang/String;)V','af':'(Lwq9;)V','K5':'(Ljava/lang/String;IILcom/novaeditor/model/FrameRate;JLcom/novaeditor/model/RgbaColor;)V','Zk':'()V','bh':'()V','O8':'()Z','N8':'()Z','fb':'()Lcom/novaeditor/model/Project;','Wa':'()J','fd':'(J)V','Qh':'(J)V','Fj':'(Ljava/lang/String;)V','Fb':'()Ljava/lang/String;','fa':'()Lcom/novaeditor/model/ProjectHolder;'},
- 'Lc28;':{'<init>':'(Lcom/novaeditor/model/ProjectHolder;Lcom/novaeditor/effects/EffectRegistry;Landroid/content/Context;Lqd7;)V','onDrawFrame':'(Ljavax/microedition/khronos/opengles/GL10;)V'},
+ 'Lc28;':{'<init>':'(Lcom/novaeditor/model/ProjectHolder;Lcom/novaeditor/effects/EffectRegistry;Landroid/content/Context;Lqd7;)V','onDrawFrame':'(Ljavax/microedition/khronos/opengles/GL10;)V','a':'(Ltja;)V'},
  'Llo9;':{'<init>':'(Landroid/content/Context;Lc28;)V'},
  'Lcom/novaeditor/model/ProjectHolder;':{'getVersao':'()J'},
  'Lcom/novaeditor/model/Project;':{'getName':'()Ljava/lang/String;','getLayers':'()Ljava/util/List;','getDurationUs':'()J'},
@@ -54,6 +54,11 @@ def check(apk):
                     assert len(matching)==1,(name,member,descriptor)
                     if name not in ('Lc28;','Llo9;'):
                         assert matching[0].get_access_flags()&1,(name,member,'not public')
+                    if name=='Lc28;' and member=='a':
+                        code=matching[0].get_code()
+                        body='\n'.join(ins.get_output() for ins in code.get_bc().get_instructions())
+                        for call in ('Lc28;->h J','ProjectHolder;->tentarFoto(', 'Ltja;->t('):
+                            assert call in body,(name,member,'missing render anchor',call)
                     if name=='Ljz3;' and member in HISTORY_CALLS:
                         code=matching[0].get_code()
                         assert code is not None,(name,member,'no code')

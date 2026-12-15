@@ -92,14 +92,14 @@ jobs:
           trap 'echo "::error::APK validation failed; see report and validator output"' ERR
           NOVA_UI_TEST_BUILD=1 python toolchain_local/nova_ui/validate_ui.py --base .local/nova-ui-v3/EditorsHub_Nova_v2.apk --apk deliverables/EditorsHub_Nova_EDITOR_TEST3.apk --report deliverables/EditorsHub_Nova_EDITOR_TEST3.validation.json
           (cd deliverables && sha256sum EditorsHub_Nova_EDITOR_TEST3.apk > EditorsHub_Nova_EDITOR_TEST3.apk.sha256)
-      - name: Inspect preview state 1
-        run: NOVA_TRACE_PART=0 python toolchain_local/nova_ui/trace_preview_state.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-preview-state.json
-      - name: Inspect preview state 2
-        run: NOVA_TRACE_PART=1 python toolchain_local/nova_ui/trace_preview_state.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-preview-state.json
-      - name: Inspect preview state 3
-        run: NOVA_TRACE_PART=2 python toolchain_local/nova_ui/trace_preview_state.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-preview-state.json
-      - name: Inspect preview state 4
-        run: NOVA_TRACE_PART=3 python toolchain_local/nova_ui/trace_preview_state.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-preview-state.json
+      - name: Inspect playback state 1
+        run: NOVA_TRACE_PART=0 python toolchain_local/nova_ui/trace_playback_state.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-playback-state.json
+      - name: Inspect playback state 2
+        run: NOVA_TRACE_PART=1 python toolchain_local/nova_ui/trace_playback_state.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-playback-state.json
+      - name: Inspect playback state 3
+        run: NOVA_TRACE_PART=2 python toolchain_local/nova_ui/trace_playback_state.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-playback-state.json
+      - name: Inspect playback state 4
+        run: NOVA_TRACE_PART=3 python toolchain_local/nova_ui/trace_playback_state.py .local/nova-ui-v3/EditorsHub_Nova_v2.apk deliverables/nova-playback-state.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
